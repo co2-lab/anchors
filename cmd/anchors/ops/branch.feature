@@ -2,7 +2,7 @@
 # @anchors
 #   code: BCFBA
 #   ref: BCSBR
-#   updated_at: 2026-11-18
+#   updated_at: 2026-11-28
 #   layer: feature
 
 @BCSBR
@@ -55,6 +55,12 @@ Feature: Branch — confront merges and commits with the project's branch flow
     Given a review stage requiring contains production and a fresh, listed version, production with a fix develop lacks, and develop at 1.0.1 not listed
     When develop → review is checked with its head commit, then after taking production and listing 1.0.1, and review → production is checked
     Then the first fails naming both requirements, the second passes, and review → production asks nothing of its head
+
+  @BCSBR-B06 @unit-level
+  Scenario: A stage of the base whose when: the pull request's changes leave out is skipped, and confronted when they touch it
+    Given production released app 1.0.0, and an app stage on production with when changed app/** asking a fresh version
+    When a hotfix changing only the backend is checked, and then the same hotfix touching the app
+    Then the first skips the app stage, answering none of its requirements, and the second fails on the app's version
 
   @BCSBR-E04 @unit-level
   Scenario: A stage that confronts the head with no head commit given refuses the check

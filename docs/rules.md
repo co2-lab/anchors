@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:da9a88f87f1306dc — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:1e164d054886166f — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1990,6 +1990,8 @@ in `layers/`.
 
 - [BCSBR-B05 — `branch check` on an allowed pull request answers the `version:` and `contains:` requirements of every stage that runs on its base, on the head commit and for the base branch (VRQRA), one line each; a requirement that does not hold fails the check naming the stage. `same_as_passed` is left to the stage, and the other requirements are about the merge, which has not happened. (`checkStages`)](layers/comando.md#bcsbr--branch--confront-merges-and-commits-with-the-projects-branch-flow)
 
+- [BCSBR-B06 — A stage of the base with `when:` (PCSPP-B05) is confronted with the files the pull request changed since it left the base — `origin/<base>` fetched, from their merge base to the head commit —: when none matches its globs, the stage is skipped, saying so, and none of its requirements is answered; when one matches, it is answered as any other. Changes that cannot be read leave the stage confronted, with a warning naming why. (`checkStages`, `pullChanges`)](layers/comando.md#bcsbr--branch--confront-merges-and-commits-with-the-projects-branch-flow)
+
 - [BCSBR-E01 — A pull request's head or base, or a push's branch or sha, is given neither by flag nor by the CI's environment.](layers/comando.md#bcsbr--branch--confront-merges-and-commits-with-the-projects-branch-flow)
 
 - [BCSBR-E02 — A push cannot be confronted: `gh` is not in the PATH, GitHub does not answer, or its answer is not read.](layers/comando.md#bcsbr--branch--confront-merges-and-commits-with-the-projects-branch-flow)
@@ -2517,6 +2519,8 @@ in `layers/`.
 - [PCSPA-B07 — `record` and `run` of a stage that releases write its release (RLSTA) once the stage passed, before the record; a release that fails is recorded as the stage's failure.](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
 
 - [PCSPA-B08 — A list of requirements holds when every one of them does, saying why each held; the first that does not hold refuses the list, naming it. Inside an `any:`, a refusal names why each path failed.](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
+
+- [PCSPA-B09 — A stage with `when:` is confronted with the files its merge changed against the first parent: when none matches, `can-run` passes it as skipped — confronting no requirement — and `run` and `record` run nothing and record nothing, no status and no tag; when one matches, the stage is confronted as any other. With `$GITHUB_OUTPUT` set, `can-run` appends `applies=false` or `applies=true`. Changes that cannot be read leave the stage confronted, with a warning naming why. (`stageSkipped`, `mergeChanges`)](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
 
 - [PCSPA-E01 — The stage is not declared in `pipeline.stages`.](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
 
@@ -3960,6 +3964,8 @@ in `layers/`.
 
 - [PCSPP-B03 — A stage names the product whose release it records (`release:`).](layers/config.md#pcspp--pipeline--the-stages-a-workflow-asks-about-what-each-requires-and-what-validates-it)
 
+- [PCSPP-B05 — A stage's `when: { changed: [...] }` applies it to a merge whose changed files match one of its globs, naming the first that does, and leaves out a merge that matches none; a stage with no `when:` applies to every merge. (`Stage.Applies`)](layers/config.md#pcspp--pipeline--the-stages-a-workflow-asks-about-what-each-requires-and-what-validates-it)
+
 - [PCSPP-B04 — A list of requirements is read as one path, all of whose requirements must hold, and written back in brackets; inside an `any:` it pairs the requirements of each path.](layers/config.md#pcspp--pipeline--the-stages-a-workflow-asks-about-what-each-requires-and-what-validates-it)
 
 - [PCSPP-E01 — A stage has neither `run` nor `verify`; a requirement is an unknown word, an unknown key or empty; `passed:` names no stage; a branch pattern is neither glob nor regular expression.](layers/config.md#pcspp--pipeline--the-stages-a-workflow-asks-about-what-each-requires-and-what-validates-it)
@@ -3969,6 +3975,8 @@ in `layers/`.
 - [PCSPP-E03 — `release:` names a product `versioning:` does not declare.](layers/config.md#pcspp--pipeline--the-stages-a-workflow-asks-about-what-each-requires-and-what-validates-it)
 
 - [PCSPP-E04 — An empty list of requirements, or a requirement inside a list that would itself refuse the configuration.](layers/config.md#pcspp--pipeline--the-stages-a-workflow-asks-about-what-each-requires-and-what-validates-it)
+
+- [PCSPP-E05 — `when:` names no file (`changed:` empty or absent), a pattern that is no glob, or a key it does not know.](layers/config.md#pcspp--pipeline--the-stages-a-workflow-asks-about-what-each-requires-and-what-validates-it)
 
 ### [PSRSA — PushReview — the evidence each push carries: a review of its commits and the judgments they reach](layers/config.md#psrsa--pushreview--the-evidence-each-push-carries-a-review-of-its-commits-and-the-judgments-they-reach)
 

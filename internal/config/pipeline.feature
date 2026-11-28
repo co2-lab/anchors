@@ -2,7 +2,7 @@
 # @anchors
 #   code: PCFPP
 #   ref: PCSPP
-#   updated_at: 2026-11-19
+#   updated_at: 2026-11-28
 #   layer: feature
 
 @PCSPP
@@ -49,6 +49,18 @@ Feature: Pipeline — the stages a workflow asks about, what each requires, and 
     Given production-release with any of two lists: passed review-release with same_as_passed, and from hotfix/* with fresh
     When the configuration is loaded
     Then each path holds its two requirements, written back in brackets
+
+  @PCSPP-B05 @unit-level
+  Scenario: A stage's when: names the files a merge must change for it to apply
+    Given production-release with when changed apps/site/** and packages/shared/**
+    When merges touching packages/shared and touching only packages/api are confronted
+    Then the first applies it, naming the shared file, the second leaves it out, and a stage with no when applies to every merge
+
+  @PCSPP-E05 @unit-level
+  Scenario: A when: that names no file, or no glob, refuses the configuration
+    Given a when with no changed files, one with a pattern that is no glob, and one with an unknown key
+    When the configuration is loaded
+    Then it does not load, naming why
 
   @PCSPP-E04 @unit-level
   Scenario: An empty list, or a requirement inside a list that does not hold up, refuses the configuration

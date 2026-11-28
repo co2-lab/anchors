@@ -9,6 +9,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/bmatcuk/doublestar/v4"
 	"gopkg.in/yaml.v3"
 )
 
@@ -40,6 +41,33 @@ type Stage struct {
 	// Release names the product whose tag the stage writes when it passes, on its sha, with
 	// the version the sha carries — and the GitHub Release of that tag, with its changelog.
 	Release string `yaml:"release,omitempty"`
+	// When says what a merge must change for the stage to apply: one that changes none of it
+	// skips the stage — no requirement confronted, nothing run, no tag. A stage of a branch
+	// several products ship from asked every merge for a new version of its product
+	// (reported from a project: a backend hotfix refused for the site's version).
+	When *StageWhen `yaml:"when,omitempty"`
+}
+
+// StageWhen is the condition a stage applies under.
+type StageWhen struct {
+	// Changed are the globs of the files the stage is about, from the project root.
+	Changed []string `yaml:"changed" path:"glob"`
+}
+
+// Applies says whether a merge that changed files applies the stage, and the first file
+// that does; a stage with no when: applies to every merge.
+func (s Stage) Applies(files []string) (bool, string) {
+	if s.When == nil {
+		return true, ""
+	}
+	for _, f := range files {
+		for _, g := range s.When.Changed {
+			if ok, _ := doublestar.Match(g, f); ok {
+				return true, f
+			}
+		}
+	}
+	return false, ""
 }
 
 // Requirement is one condition of a stage: `flow` — the sha came by the branch flow —, a
@@ -215,8 +243,9 @@ func (p *Pipeline) StageNames() []string {
 }
 
 // validatePipeline refuses a stage nothing executes or validates, a stage requiring a stage
-// that does not exist, a version asked of no product or with nothing asked, and an empty
-// requirement: each would let a stage run unconfronted.
+// that does not exist, a version asked of no product or with nothing asked, an empty
+// requirement, and a when: that names no file or no glob: each would let a stage run
+// unconfronted.
 func validatePipeline(p *Pipeline, v Versioning) error {
 	for _, name := range p.StageNames() {
 		s := p.Stages[name]
@@ -232,6 +261,16 @@ func validatePipeline(p *Pipeline, v Versioning) error {
 			if _, ok := v[s.Release]; !ok {
 				_, _, err := v.Pick(s.Release, "release:")
 				return fmt.Errorf("pipeline.stages.%s: release: %w", name, err)
+			}
+		}
+		if s.When != nil {
+			if len(s.When.Changed) == 0 {
+				return fmt.Errorf("pipeline.stages.%s: when: name the files the stage is about (changed:)", name)
+			}
+			for _, g := range s.When.Changed {
+				if !doublestar.ValidatePattern(g) {
+					return fmt.Errorf("pipeline.stages.%s: when.changed: %q is no glob", name, g)
+				}
 			}
 		}
 		if err := validateRequirements(p, v, name, s.Requires); err != nil {

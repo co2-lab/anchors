@@ -2,7 +2,7 @@
 # @anchors
 #   code: PCFPA
 #   ref: PCSPA
-#   updated_at: 2026-11-19
+#   updated_at: 2026-11-28
 #   layer: feature
 
 @PCSPA
@@ -73,3 +73,9 @@ Feature: Pipeline — ask whether a stage may run, and record that it passed
     Given production-release reached by review with same_as_passed or by a hotfix with fresh, and a hotfix at 1.0.1, then one back at 1.0.0
     When can-run asks production-release on each merge
     Then the first may run by the hotfix path naming both reasons, and the second is refused naming why each path failed
+
+  @PCSPA-B09 @unit-level
+  Scenario: A stage whose when: the merge leaves out is skipped, and one it touches is confronted
+    Given production-release with when changed apps/site/**, and a hotfix merge
+    When can-run, run and record ask it on a merge of the api alone, can-run on one touching the site, and on changes that cannot be read
+    Then the first is skipped with applies=false and nothing run or recorded, the second confronted with applies=true, and the third confronted with a warning

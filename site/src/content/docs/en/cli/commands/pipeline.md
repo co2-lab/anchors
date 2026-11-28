@@ -44,6 +44,12 @@ A stage with release: <product> writes, when it passes, the product's tag on its
 version the sha carries, and the tag's GitHub Release with its changelog (contents: write). A tag
 already on the sha is a rerun; on another sha, the version was released twice, and the record fails.
 
+A stage with when: { changed: [<glob>, …] } applies only to a merge that changes one of those
+files — against its first parent, and on a pull request against where it left the base.
+Another is skipped: branch check passes it, can-run says so, exits 0 and writes applies=false
+into $GITHUB_OUTPUT (applies=true when it applies) for the jobs after it, and run and record do
+nothing — no status, no tag. Changes that cannot be read leave the stage to its requirements.
+
 A stage the configuration does not declare does not run. The branch and the sha come from
 --branch and --sha, or $GITHUB_REF_NAME and $GITHUB_SHA. The pass is a commit status
 anchors/pipeline/<stage>, written and read with the gh CLI (GH_TOKEN, statuses: write).

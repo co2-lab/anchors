@@ -288,3 +288,45 @@ func TestPipeline_paths(t *testing.T) {
 		}
 	})
 }
+
+func TestPipeline_aStageTheMergeLeavesOut(t *testing.T) {
+	t.Run("PCSPA-B09: A stage whose when: the merge leaves out is skipped — can-run says so and exits clean with applies=false, run and record do nothing; a merge it touches, or changes that cannot be read, confront it", func(t *testing.T) {})
+	root := pipelineProject(t)
+	body, _ := os.ReadFile(filepath.Join(root, "anchors.yaml"))
+	withWhen := strings.Replace(string(body), "      verify: verify-prod\n", "      verify: verify-prod\n      when: { changed: [\"apps/site/**\"] }\n", 1)
+	if err := os.WriteFile(filepath.Join(root, "anchors.yaml"), []byte(withWhen), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	f := fakeForge(t, withHead(pr(10, "hotfix/api", "production", "p1"), "h1"))
+	changes := []string{"packages/api/x.ts"}
+	var changesErr error
+	old := mergeChanges
+	mergeChanges = func(string, string) ([]string, error) { return changes, changesErr }
+	t.Cleanup(func() { mergeChanges = old })
+	output := filepath.Join(t.TempDir(), "out")
+	t.Setenv("GITHUB_OUTPUT", output)
+	out, err := runPipeline(t, root, "can-run", "production-release", "--branch", "production", "--sha", "p1")
+	got, _ := os.ReadFile(output)
+	if err != nil || !strings.Contains(out, "○ production-release is skipped on production (p1): the merge changes none of apps/site/**") || strings.Contains(out, "✓ flow") || string(got) != "applies=false\n" {
+		t.Errorf("a merge outside the stage's files skips it: %v %q\n%s", err, got, out)
+	}
+	for _, sub := range []string{"run", "record"} {
+		if out, err := runPipeline(t, root, sub, "production-release", "--branch", "production", "--sha", "p1"); err != nil || !strings.Contains(out, "is skipped") {
+			t.Errorf("%s of a skipped stage does nothing: %v\n%s", sub, err, out)
+		}
+	}
+	if len(f.ran) != 0 || f.statuses["p1|anchors/pipeline/production-release"] != "" {
+		t.Errorf("nothing ran, nothing recorded: %v %v", f.ran, f.statuses)
+	}
+	os.Remove(output)
+	changes = []string{"packages/api/x.ts", "apps/site/index.html"}
+	out, err = runPipeline(t, root, "can-run", "production-release", "--branch", "production", "--sha", "p1")
+	got, _ = os.ReadFile(output)
+	if err != nil || !strings.Contains(out, "✓ flow") || string(got) != "applies=true\n" {
+		t.Errorf("a merge touching the stage's files confronts it: %v %q\n%s", err, got, out)
+	}
+	changesErr = errors.New("no parent")
+	if out, err := runPipeline(t, root, "can-run", "production-release", "--branch", "production", "--sha", "p1"); err != nil || !strings.Contains(out, "⚠ when: not read (no parent) — the stage is confronted") || !strings.Contains(out, "✓ flow") {
+		t.Errorf("changes that cannot be read confront the stage: %v\n%s", err, out)
+	}
+}

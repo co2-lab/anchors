@@ -132,6 +132,12 @@ A stage with release: <product> writes, when it passes, the product's tag on its
 version the sha carries, and the tag's GitHub Release with its changelog (contents: write). A tag
 already on the sha is a rerun; on another sha, the version was released twice, and the record fails.
 
+A stage with when: { changed: [<glob>, …] } applies only to a merge that changes one of those
+files — against its first parent, and on a pull request against where it left the base.
+Another is skipped: branch check passes it, can-run says so, exits 0 and writes applies=false
+into $GITHUB_OUTPUT (applies=true when it applies) for the jobs after it, and run and record do
+nothing — no status, no tag. Changes that cannot be read leave the stage to its requirements.
+
 A stage the configuration does not declare does not run. The branch and the sha come from
 --branch and --sha, or $GITHUB_REF_NAME and $GITHUB_SHA. The pass is a commit status
 anchors/pipeline/<stage>, written and read with the gh CLI (GH_TOKEN, statuses: write).`,
@@ -190,6 +196,9 @@ func newPipelineCanRunCmd() *cobra.Command {
 	return stageCommand("can-run", "Refuse a stage that may not run on this branch and sha", func(t stageTarget) error {
 		lines, err := canRun(t)
 		fmt.Print(lines)
+		if errors.Is(err, errSkipped) {
+			return nil
+		}
 		return err
 	})
 }
@@ -202,6 +211,10 @@ func newPipelineRecordCmd() *cobra.Command {
 		if strings.TrimSpace(t.stage.Verify) == "" {
 			return fmt.Errorf("✗ %s declares no verify: — a stage the Anchors runs is run with `anchors pipeline run %s`", t.name, t.name)
 		}
+		if skip, why := stageSkipped(t); skip {
+			fmt.Printf("○ %s is skipped on %s (%s): the merge %s — nothing verified, recorded or tagged\n", t.name, t.branch, short(t.sha), why)
+			return nil
+		}
 		return finish(t, runCommand(t.root, t.stage.Verify), "verify")
 	})
 	cmd.Aliases = []string{"done"}
@@ -212,6 +225,9 @@ func newPipelineRunCmd() *cobra.Command {
 	return stageCommand("run", "Run a stage: can-run, its run:, its verify:, and the record", func(t stageTarget) error {
 		lines, err := canRun(t)
 		fmt.Print(lines)
+		if errors.Is(err, errSkipped) {
+			return nil
+		}
 		if err != nil {
 			return err
 		}
@@ -254,7 +270,11 @@ func finish(t stageTarget, stepErr error, step string) error {
 	return nil
 }
 
-// canRun confronts the stage with its branches and requirements, and says each one.
+// errSkipped is a stage its when: leaves out: it may not run, and it did not fail.
+var errSkipped = errors.New("skipped")
+
+// canRun confronts the stage with its branches, its when: and its requirements, and says
+// each one.
 func canRun(t stageTarget) (string, error) {
 	var b strings.Builder
 	if len(t.stage.Branches) > 0 {
@@ -265,6 +285,13 @@ func canRun(t stageTarget) (string, error) {
 		if !on {
 			return "", fmt.Errorf("✗ %s does not run on %s — it runs on %s", t.name, t.branch, strings.Join(t.stage.Branches, ", "))
 		}
+	}
+	skip, why := stageSkipped(t)
+	if skip {
+		return fmt.Sprintf("○ %s is skipped on %s (%s): the merge %s\n", t.name, t.branch, short(t.sha), why), errSkipped
+	}
+	if why != "" {
+		fmt.Fprintf(&b, "⚠ %s\n", why)
 	}
 	e := &stageEval{t: t}
 	var failed []string
@@ -402,4 +429,68 @@ func (e *stageEval) holds(r config.Requirement) (bool, string) {
 		whys = append(whys, a.String()+": "+why)
 	}
 	return false, "none holds — " + strings.Join(whys, "; ")
+}
+
+// mergeChanges are the files a merge commit changed against its first parent — the branch
+// before the merge.
+var mergeChanges = func(root, sha string) ([]string, error) {
+	return diffNames(root, sha+"^1", sha)
+}
+
+// pullChanges are the files a pull request's head changed since it left the base, the head
+// of origin/<base> fetched.
+var pullChanges = func(root, base, sha string) ([]string, error) {
+	ref := "refs/remotes/origin/" + base
+	_ = exec.Command("git", "-C", root, "fetch", "-q", "--no-tags", "origin", "+refs/heads/"+base+":"+ref).Run()
+	out, err := exec.Command("git", "-C", root, "merge-base", ref, sha).Output()
+	if err != nil {
+		return nil, fmt.Errorf("no common commit of origin/%s and %s (a checkout with fetch-depth: 0 has it)", base, short(sha))
+	}
+	return diffNames(root, strings.TrimSpace(string(out)), sha)
+}
+
+func diffNames(root, from, to string) ([]string, error) {
+	out, err := exec.Command("git", "-C", root, "diff", "--name-only", "--no-renames", from, to).Output()
+	if err != nil {
+		return nil, fmt.Errorf("the files %s changed against %s: %v", short(to), from, err)
+	}
+	var files []string
+	for _, l := range strings.Split(strings.TrimSpace(string(out)), "\n") {
+		if l != "" {
+			files = append(files, l)
+		}
+	}
+	return files, nil
+}
+
+// skipped says whether a stage's when: leaves the change out, and why. Changes that cannot be
+// read leave the stage to its requirements, saying so: a skip must be proven, not assumed.
+func skipped(st config.Stage, files []string, err error) (bool, string) {
+	if st.When == nil {
+		return false, ""
+	}
+	if err != nil {
+		return false, "when: not read (" + err.Error() + ") — the stage is confronted"
+	}
+	if ok, _ := st.Applies(files); ok {
+		return false, ""
+	}
+	return true, "changes none of " + strings.Join(st.When.Changed, ", ")
+}
+
+// stageSkipped is skipped for the merge a stage runs on; it says, into $GITHUB_OUTPUT when
+// set, whether the stage applies (applies=true|false), so the jobs after can-run follow it.
+func stageSkipped(t stageTarget) (bool, string) {
+	if t.stage.When == nil {
+		return false, ""
+	}
+	files, err := mergeChanges(t.root, t.sha)
+	skip, why := skipped(t.stage, files, err)
+	if out := os.Getenv("GITHUB_OUTPUT"); out != "" {
+		if f, ferr := os.OpenFile(out, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644); ferr == nil {
+			fmt.Fprintf(f, "applies=%t\n", !skip)
+			f.Close()
+		}
+	}
+	return skip, why
 }

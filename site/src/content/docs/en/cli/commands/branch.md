@@ -42,8 +42,9 @@ Refuse a pull request, or a push, the branch flow does not allow.
 ```text
 On a pull request, refuses a head the flow does not take into the base, and a head that
 does not meet what the stages of the base ask of its version and of the branches it contains
-(the version: and contains: requirements of pipeline:). The head commit comes from --head-sha,
-or the event's pull_request.head.sha.
+(the version: and contains: requirements of pipeline:) — a stage whose when: the pull
+request's changes leave out is skipped. The head commit comes from --head-sha, or the event's
+pull_request.head.sha.
 
 On a push, refuses a push to a guarded branch that is not the merge of an allowed pull request.
 ```

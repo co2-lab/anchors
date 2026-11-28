@@ -1,6 +1,6 @@
 <!-- @anchors
   code: BCSBR
-  updated_at: 2026-11-18
+  updated_at: 2026-11-28
   layer: comando
 -->
 # Branch — confront merges and commits with the project's branch flow
@@ -45,6 +45,7 @@ guard is that a protected branch takes no commit of its own (`anchors branch gua
 | `BCSBR-B03` | `branch guard` fails on a branch the flow protects, naming the heads it takes; on another branch, or a detached HEAD, it passes. (`guardCommit`) |
 | `BCSBR-B04` | The merged pull request of a commit is the one GitHub associates with it; when none of those was merged as that commit, the recently closed pull requests are read for the one whose merge commit it is — the association is an index GitHub fills apart from the merge, and it can lag or never come. (`pullsOf`) |
 | `BCSBR-B05` | `branch check` on an allowed pull request answers the `version:` and `contains:` requirements of every stage that runs on its base, on the head commit and for the base branch (VRQRA), one line each; a requirement that does not hold fails the check naming the stage. `same_as_passed` is left to the stage, and the other requirements are about the merge, which has not happened. (`checkStages`) |
+| `BCSBR-B06` | A stage of the base with `when:` (PCSPP-B05) is confronted with the files the pull request changed since it left the base — `origin/<base>` fetched, from their merge base to the head commit —: when none matches its globs, the stage is skipped, saying so, and none of its requirements is answered; when one matches, it is answered as any other. Changes that cannot be read leave the stage confronted, with a warning naming why. (`checkStages`, `pullChanges`) |
 
 ## Errors
 

@@ -1,6 +1,6 @@
 <!-- @anchors
   code: PCSPP
-  updated_at: 2026-11-19
+  updated_at: 2026-11-28
   layer: config
 -->
 # Pipeline — the stages a workflow asks about, what each requires, and what validates it
@@ -66,6 +66,18 @@ a stage reached by two paths asks each path its own requirements.
             - [{ from: "hotfix/*" }, { version: { fresh: true } }]
 ```
 
+`when: { changed: [<glob>, …] }` makes the stage apply only to a merge that changes one of those
+files, from the project root: on a branch several products ship from, a stage of one product does
+not ask a merge of another for a new version (PCSPA-B09, BCSBR-B06).
+
+```yaml
+    site-release:
+      branches: [production]
+      when: { changed: ["apps/site/**"] }
+      requires: [flow, { version: { product: site, fresh: true } }]
+      release: site
+```
+
 `release: <product>` makes the stage write that product's tag
 when it passes (RLSTA). `workflows:`
 are the globs `pipeline-wired` reads, GitHub's by default; `unguarded:` names the workflows that call
@@ -80,6 +92,7 @@ no stage, each with its reason.
 | `version:` | `product`, `fresh`, `listed` (`file`, `keys`, `where`), `same_as_passed`, `expected`, at least one asked | a product not declared, several and none named, nothing asked, another key, a stage or a listing file that do not exist | this unit: refuses the configuration (`PCSPP-E02`) |
 | `contains:` | one branch's name | a pattern | this unit: refuses the configuration (`PCSPP-E02`) |
 | `release:` | a product of `versioning:` | any other name | this unit: refuses the configuration (`PCSPP-E03`) |
+| `when:` | `changed:`, a list of one or more globs | an empty list, a pattern that is no glob, another key | this unit: refuses the configuration (`PCSPP-E05`) |
 | `passed:` | a declared stage | a name no stage has | this unit: refuses the configuration (`PCSPP-E01`) |
 | a branch pattern | as `branch_flow:` reads it (BFSBR) | neither glob nor regular expression | this unit: refuses the configuration (`PCSPP-E01`) |
 
@@ -90,6 +103,7 @@ no stage, each with its reason.
 | `PCSPP-B01` | A stage declares the branches it runs on, its requirements in order — `flow`, `gates:`, `passed:`, `from:`, `any:`, each written back as declared —, and the commands that run and validate it; the stages are listed sorted, the unguarded workflows keep their reasons, and the workflows default to `.github/workflows/*.yml` and `*.yaml`. (`StageNames`, `WorkflowGlobs`, `Requirement.String`) |
 | `PCSPP-B02` | A stage asks of the version its sha carries — the product, and any of `fresh`, `listed` with its fields, `same_as_passed` and `expected` — and of a branch whose head the sha contains; each is written back as declared, the product left out when it was. (`VersionRequirement.String`) |
 | `PCSPP-B03` | A stage names the product whose release it records (`release:`). |
+| `PCSPP-B05` | A stage's `when: { changed: [...] }` applies it to a merge whose changed files match one of its globs, naming the first that does, and leaves out a merge that matches none; a stage with no `when:` applies to every merge. (`Stage.Applies`) |
 | `PCSPP-B04` | A list of requirements is read as one path, all of whose requirements must hold, and written back in brackets; inside an `any:` it pairs the requirements of each path. |
 
 ## Errors
@@ -100,3 +114,4 @@ no stage, each with its reason.
 | `PCSPP-E02` | `version:` names a product `versioning:` does not declare, names none among several, asks nothing, has a key it does not know, `same_as_passed:` names no stage, or `listed:` names no file while the product declares no `released:`; `contains:` is a pattern. | The configuration does not load, naming the stage and the field. | A version asked of nothing, or a branch no one can fetch, would let the stage run unconfronted. |
 | `PCSPP-E03` | `release:` names a product `versioning:` does not declare. | The configuration does not load, naming the stage and the products. | A release of no product would write a tag no one reads. |
 | `PCSPP-E04` | An empty list of requirements, or a requirement inside a list that would itself refuse the configuration. | The configuration does not load, naming the stage. | An empty path requires nothing, and would let the stage run by it. |
+| `PCSPP-E05` | `when:` names no file (`changed:` empty or absent), a pattern that is no glob, or a key it does not know. | The configuration does not load, naming the stage. | A `when:` that matches nothing would skip the stage on every merge, unconfronted. |

@@ -1,6 +1,6 @@
 <!-- @anchors
   code: PCSPA
-  updated_at: 2026-11-19
+  updated_at: 2026-11-28
   layer: comando
 -->
 # Pipeline — ask whether a stage may run, and record that it passed
@@ -22,6 +22,10 @@ What passed is recorded where the next stage reads it — on the sha, as the com
 it there —, and else of the head the sha was merged from: the review commit that came into
 production, whatever merge commit the pull request made.
 
+A stage whose `when: { changed: [...] }` (PCSPP-B05) the merge leaves out is skipped: it is neither
+run nor failed, and nothing is recorded on its sha — no status, no tag. `can-run` exits clean saying
+so, and writes `applies=false` into `$GITHUB_OUTPUT` for the jobs after it.
+
 A stage the configuration does not declare does not run.
 
 ## Domain
@@ -32,6 +36,7 @@ A stage the configuration does not declare does not run.
 | the branch and the sha | `--branch`, `--sha`, or `$GITHUB_REF_NAME`, `$GITHUB_SHA` | missing | this unit: refuses (`PCSPA-E02`) |
 | the pull request of a sha, the statuses of a commit | what `gh api` answers | no `gh`, no answer | this unit: the requirement fails (`PCSPA-E03`) |
 | `run:`, `verify:` | a shell command, run in the project's root | — | the project |
+| the files a merge changed | `git diff --name-only <sha>^1 <sha>` | no first parent in the checkout, no git | this unit: the stage is confronted, saying so (`PCSPA-B09`) |
 | `gates: <phase>` | the phase `anchors verify --phase <phase> --all` confronts | — | the configuration |
 
 ## Effects
@@ -46,6 +51,7 @@ A stage the configuration does not declare does not run.
 | `PCSPA-B06` | `version:` and `contains:` are answered on the stage's sha, for the branch the stage runs on (VRQRA); `same_as_passed:` against the commit that passed the stage, found as `passed:` finds it. (`passedBy`) |
 | `PCSPA-B07` | `record` and `run` of a stage that releases write its release (RLSTA) once the stage passed, before the record; a release that fails is recorded as the stage's failure. |
 | `PCSPA-B08` | A list of requirements holds when every one of them does, saying why each held; the first that does not hold refuses the list, naming it. Inside an `any:`, a refusal names why each path failed. |
+| `PCSPA-B09` | A stage with `when:` is confronted with the files its merge changed against the first parent: when none matches, `can-run` passes it as skipped — confronting no requirement — and `run` and `record` run nothing and record nothing, no status and no tag; when one matches, the stage is confronted as any other. With `$GITHUB_OUTPUT` set, `can-run` appends `applies=false` or `applies=true`. Changes that cannot be read leave the stage confronted, with a warning naming why. (`stageSkipped`, `mergeChanges`) |
 
 ## Errors
 

@@ -122,8 +122,9 @@ func newBranchCheckCmd() *cobra.Command {
 		Short: "Refuse a pull request, or a push, the branch flow does not allow",
 		Long: `On a pull request, refuses a head the flow does not take into the base, and a head that
 does not meet what the stages of the base ask of its version and of the branches it contains
-(the version: and contains: requirements of pipeline:). The head commit comes from --head-sha,
-or the event's pull_request.head.sha.
+(the version: and contains: requirements of pipeline:) — a stage whose when: the pull
+request's changes leave out is skipped. The head commit comes from --head-sha, or the event's
+pull_request.head.sha.
 
 On a push, refuses a push to a guarded branch that is not the merge of an allowed pull request.`,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -187,7 +188,7 @@ func eventHeadSHA() string {
 
 // checkStages confronts a pull request's head with what the stages of its base ask of the
 // version and of the branches it contains, so a refusal shows on the pull request and not
-// later in the stage. same_as_passed is left to the stage: nothing has passed on a pull
+// later in the stage. A stage whose when: the pull request's changes leave out is skipped. same_as_passed is left to the stage: nothing has passed on a pull
 // request yet. The other requirements — the flow, the gates, a stage passed, the head it
 // comes from — are about the merge, which has not happened.
 func checkStages(root string, cfg *config.Config, base, sha string) (string, error) {
@@ -201,6 +202,20 @@ func checkStages(root string, cfg *config.Config, base, sha string) (string, err
 		}
 		if !on {
 			continue
+		}
+		if st.When != nil {
+			if sha == "" {
+				return b.String(), errHeadSHA
+			}
+			files, err := pullChanges(root, base, sha)
+			skip, why := skipped(st, files, err)
+			if skip {
+				fmt.Fprintf(&b, "\n○ %s: skipped — the pull request %s", name, why)
+				continue
+			}
+			if why != "" {
+				fmt.Fprintf(&b, "\n⚠ %s: %s", name, why)
+			}
 		}
 		for _, r := range st.Requires {
 			var ok bool

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:6456c8ba371badb7 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:af5548ba97b82da3 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1812,6 +1812,8 @@ is what the test proves.
 
 - [A pull request's head meets what the stages of its base ask of the version and of the branches it contains, same_as_passed left to the stage](layers/comando.md#bcsbr--branch--confront-merges-and-commits-with-the-projects-branch-flow) `BCSBR-B05`
 
+- [A stage of the base whose when: the pull request's changes leave out is skipped, and confronted when they touch it](layers/comando.md#bcsbr--branch--confront-merges-and-commits-with-the-projects-branch-flow) `BCSBR-B06`
+
 - [A stage that confronts the head with no head commit given refuses the check](layers/comando.md#bcsbr--branch--confront-merges-and-commits-with-the-projects-branch-flow) `BCSBR-E04`
 
 - [The latest release by default](layers/comando.md#clgcm--anchors-changelog--the-technical-changelog-printed-or-written) `CLGCM-B01`
@@ -2287,6 +2289,8 @@ is what the test proves.
 - [record of a stage that releases writes its release once the stage passed](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed) `PCSPA-B07`
 
 - [A list inside any: is a path that holds when all of its requirements do, and a refusal names why each path failed](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed) `PCSPA-B08`
+
+- [A stage whose when: the merge leaves out is skipped, and one it touches is confronted](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed) `PCSPA-B09`
 
 - [The root receives the seventeen operation commands](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point) `OPRGP-B01`
 
@@ -3623,6 +3627,10 @@ is what the test proves.
 - [A stage that releases a product versioning: does not declare refuses the configuration](layers/config.md#pcspp-e03--a-stage-that-releases-a-product-versioning-does-not-declare-refuses-the-configuration) `PCSPP-E03`
 
 - [A list of requirements is one path of an any:, all of which hold](layers/config.md#pcspp-b04--a-list-of-requirements-is-one-path-of-an-any-all-of-which-hold) `PCSPP-B04`
+
+- [A stage's when: names the files a merge must change for it to apply](layers/config.md#pcspp-b05--a-stages-when-names-the-files-a-merge-must-change-for-it-to-apply) `PCSPP-B05`
+
+- [A when: that names no file, or no glob, refuses the configuration](layers/config.md#pcspp-e05--a-when-that-names-no-file-or-no-glob-refuses-the-configuration) `PCSPP-E05`
 
 - [An empty list, or a requirement inside a list that does not hold up, refuses the configuration](layers/config.md#pcspp-e04--an-empty-list-or-a-requirement-inside-a-list-that-does-not-hold-up-refuses-the-configuration) `PCSPP-E04`
 

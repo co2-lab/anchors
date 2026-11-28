@@ -202,3 +202,34 @@ func TestPipeline_paths(t *testing.T) {
 		}
 	})
 }
+
+func TestPipeline_when(t *testing.T) {
+	t.Run("PCSPP-B05: A stage's when: names the files a merge must change for it to apply", func(t *testing.T) {
+		c, err := loadRaw(t, strings.Replace(versionedPipeline, "      branches: [production]\n", "      branches: [production]\n      when: { changed: [\"apps/site/**\", \"packages/shared/**\"] }\n", 1))
+		if err != nil {
+			t.Fatal(err)
+		}
+		st := c.Pipeline.Stages["production-release"]
+		if ok, f := st.Applies([]string{"packages/api/x.ts", "packages/shared/y.ts"}); !ok || f != "packages/shared/y.ts" {
+			t.Errorf("a merge touching one of its files applies it: %v %q", ok, f)
+		}
+		if ok, _ := st.Applies([]string{"packages/api/x.ts"}); ok {
+			t.Error("a merge touching none of its files leaves it out")
+		}
+		if ok, _ := c.Pipeline.Stages["review-release"].Applies(nil); !ok {
+			t.Error("a stage with no when: applies to every merge")
+		}
+	})
+	t.Run("PCSPP-E05: A when: that names no file, or no glob, refuses the configuration", func(t *testing.T) {
+		for when, says := range map[string]string{
+			"when: { changed: [] }":        "name the files the stage is about",
+			"when: { changed: [\"a/[\"] }": "is no glob",
+			"when: { paths: [a] }":         "paths",
+		} {
+			body := strings.Replace(versionedPipeline, "      branches: [production]\n", "      branches: [production]\n      "+when+"\n", 1)
+			if _, err := loadRaw(t, body); err == nil || !strings.Contains(err.Error(), says) {
+				t.Errorf("%s: %v, want %q", when, err, says)
+			}
+		}
+	})
+}

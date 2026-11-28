@@ -246,3 +246,31 @@ func TestBranchCheck_theStagesOfTheBase(t *testing.T) {
 		}
 	})
 }
+
+func TestBranchCheck_aStageTheChangesLeaveOut(t *testing.T) {
+	t.Run("BCSBR-B06: A stage of the base whose when: the pull request's changes leave out is skipped, and confronted when they touch it", func(t *testing.T) {})
+	root := releasedRepo(t)
+	t.Setenv("GITHUB_EVENT_PATH", "")
+	gitIn(t, root, "checkout", "-q", "production")
+	site := strings.Replace(releasedProject, "    production-release:\n", `    app-release:
+      branches: [production]
+      when: { changed: ["app/**"] }
+      requires:
+        - version: { fresh: true }
+      verify: x
+    production-release:
+`, 1)
+	commitFiles(t, root, "chore: the app's stage", map[string]string{"anchors.yaml": site})
+	gitIn(t, root, "push", "-q", "origin", "production")
+	gitIn(t, root, "checkout", "-q", "-b", "hotfix/backend", "production")
+	head := commitFiles(t, root, "fix: the backend", map[string]string{"backend/x.go": "package x\n"})
+	out, err := runBranch(t, root, "check", "--head", "hotfix/backend", "--base", "production", "--head-sha", head)
+	if err != nil || !strings.Contains(out, "○ app-release: skipped — the pull request changes none of app/**") || strings.Contains(out, "app-release: version") {
+		t.Errorf("a hotfix of the backend alone skips the app's stage: %v\n%s", err, out)
+	}
+	head = commitFiles(t, root, "fix: the app too", map[string]string{"app/screen.txt": "x\n"})
+	out, err = runBranch(t, root, "check", "--head", "hotfix/backend", "--base", "production", "--head-sha", head)
+	if err == nil || !strings.Contains(out, "✗ app-release: version: fresh") {
+		t.Errorf("a hotfix touching the app is confronted with the app's version: %v\n%s", err, out)
+	}
+}
