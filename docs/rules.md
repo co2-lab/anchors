@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:1e164d054886166f — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:acf91e02e670a193 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -3164,6 +3164,8 @@ in `layers/`.
 
 - [PRCMS-B09 — With `push_review.require_gates`, the blocking gates a commit or a push charges — judgment left to `require_judgment` — run over what the pushed files reach, every file read as the pushed tip holds it, with no waiver a commit message declared; each failure refuses the push naming the gate, the target and the pushed commit whose message waived it, and an edit not committed is not what the push sends. (`gatesOverPush`)](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
 
+- [PRCMS-B10 — Each ref a push sends is confronted as the override of its destination branch says (BROVB) — the remote ref git hands the hook, else the run's branch —, saying the override it took: a push to a feature branch and one to develop ask what each branch asks. A project whose `push_review` asks nothing still confronts a branch whose override asks something. (`readPushRefs`, `RunBranch`)](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
+
 - [PRCMS-E01 — No verdict, both verdicts, no `--by`, or a range with no commit that owes a review.](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
 
 ### [QLCMQ — QualityCommands — the quality domain puts its thirteen commands under the root command](layers/comando.md#qlcmq--qualitycommands--the-quality-domain-puts-its-thirteen-commands-under-the-root-command)
@@ -3533,6 +3535,16 @@ in `layers/`.
 - [BFSBR-B03 — A branch pattern is a glob whose `*` does not cross `/` — `hotfix/*` names `hotfix/login`, not `hotfix/a/b` —, or a regular expression after `re:`, matched whole. (`BranchMatches`)](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit)
 
 - [BFSBR-E01 — A pattern of `merges` or `protected` is neither a glob nor a regular expression.](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit)
+
+### [BROVB — Branch overrides — what a branch pattern changes of the push's demands and of the gates](layers/config.md#brovb--branch-overrides--what-a-branch-pattern-changes-of-the-pushs-demands-and-of-the-gates)
+
+- [BROVB-B01 — On a branch a pattern matches, the gates are only those `only_gates` names, when given, in their declared order, each with the fields `gates` gives in place of its own, and `push_review` has the fields the override gives in place of the project's; the declared gates are left as they were, and the run is told the branch, the pattern and how many of the declared gates run. (`ApplyBranch`, `overlayGate`)](layers/config.md#brovb--branch-overrides--what-a-branch-pattern-changes-of-the-pushs-demands-and-of-the-gates)
+
+- [BROVB-B02 — A branch no pattern matches, or no branch at all, takes nothing: the gates and the push's demands are the declared ones. (`ApplyBranch`)](layers/config.md#brovb--branch-overrides--what-a-branch-pattern-changes-of-the-pushs-demands-and-of-the-gates)
+
+- [BROVB-E01 — A pattern matches a protected branch or is no pattern; `only_gates` or `gates` names a gate not declared; a gate's override has a field gates lack, renames the gate, or leaves levels out of order; `push_review` has a field it lacks or a value it refuses.](layers/config.md#brovb--branch-overrides--what-a-branch-pattern-changes-of-the-pushs-demands-and-of-the-gates)
+
+- [BROVB-E02 — Two patterns match the branch of the run.](layers/config.md#brovb--branch-overrides--what-a-branch-pattern-changes-of-the-pushs-demands-and-of-the-gates)
 
 ### [CMMRC — Comments — how the project's files write a comment, declared in the dialect](layers/config.md#cmmrc--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
 

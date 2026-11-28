@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:af5548ba97b82da3 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:21935b8fd2439092 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -2712,6 +2712,8 @@ is what the test proves.
 
 - [The check says the waivers that spared nothing](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) ``
 
+- [The check takes the override of the branch it confronts and says it](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) ``
+
 - [The scenarios of one spec are listed as proven or not](layers/comando.md#cvcmc--coveragecommand--answers-the-confidence-questions-from-the-ingested-signals-by-scenario-by-line-of-the-diff-and-the-delta) `CVCMC-B01`
 
 - [A code another unit owns, cited in prose, is not a declared scenario](layers/comando.md#cvcmc--coveragecommand--answers-the-confidence-questions-from-the-ingested-signals-by-scenario-by-line-of-the-diff-and-the-delta) `CVCMC-B02`
@@ -2889,6 +2891,8 @@ is what the test proves.
 - [The push asks the judgments its changes reach](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook) `PRCMS-B08`
 
 - [The push asks the blocking gates to pass, with no waiver of a commit message](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook) `PRCMS-B09`
+
+- [Each ref a push sends is confronted as the override of its destination branch says](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook) `PRCMS-B10`
 
 - [The quality domain registers exactly its thirteen commands](layers/comando.md#qlcmq--qualitycommands--the-quality-domain-puts-its-thirteen-commands-under-the-root-command) `QLCMQ-B01`
 
@@ -3237,6 +3241,14 @@ is what the test proves.
 - [A branch pattern is a glob whose * does not cross /, or a regular expression after re:](layers/config.md#bfsbr-b03--a-branch-pattern-is-a-glob-whose--does-not-cross--or-a-regular-expression-after-re) `BFSBR-B03`
 
 - [A branch pattern that is neither a glob nor a regular expression refuses the configuration](layers/config.md#bfsbr-e01--a-branch-pattern-that-is-neither-a-glob-nor-a-regular-expression-refuses-the-configuration) `BFSBR-E01`
+
+- [A branch a pattern matches runs only the gates it names, with the fields it gives, and the push asks what it says](layers/config.md#brovb-b01--a-branch-a-pattern-matches-runs-only-the-gates-it-names-with-the-fields-it-gives-and-the-push-asks-what-it-says) `BROVB-B01`
+
+- [A branch no pattern matches, or no branch known, runs as the project declares](layers/config.md#brovb-b02--a-branch-no-pattern-matches-or-no-branch-known-runs-as-the-project-declares) `BROVB-B02`
+
+- [An override of a protected branch, of a gate not declared, or with a field the gate or push_review lacks refuses the configuration](layers/config.md#brovb-e01--an-override-of-a-protected-branch-of-a-gate-not-declared-or-with-a-field-the-gate-or-push-review-lacks-refuses-the-configuration) `BROVB-E01`
+
+- [A branch two patterns match is refused naming both](layers/config.md#brovb-e02--a-branch-two-patterns-match-is-refused-naming-both) `BROVB-E02`
 
 - [A file's syntax is the first entry that covers it, or Anchors' own for its formats](layers/config.md#cmmrc-b01--a-files-syntax-is-the-first-entry-that-covers-it-or-anchors-own-for-its-formats) `CMMRC-B01`
 

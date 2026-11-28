@@ -3141,3 +3141,27 @@ func TestCheckSaysTheWaiversThatSparedNothing(t *testing.T) {
 		t.Errorf("the waiver that spared is not said; the other two are:\n%s", out)
 	}
 }
+
+func TestCheckTakesTheBranchOverride(t *testing.T) {
+	t.Run("CGPCH-B103: The check takes the override of the branch it confronts — $ANCHORS_BRANCH, a pull request's base, the branch pushed or checked out — and says it", func(t *testing.T) {})
+	englishOutput(t)
+	yaml := "version: 2\nlayers:\n  code:\n    kind: code\n    pattern: \"*.go\"\ngates:\n" +
+		"  - name: cheap\n    on: [code]\n    blocking: true\n    run: \"true\"\n" +
+		"  - name: costly\n    on: [code]\n    blocking: true\n    run: \"false\"\n" +
+		"branch_overrides:\n  \"feat/*\":\n    only_gates: [cheap]\n"
+	dir := qProject(t, yaml, checkFiles(), checkGraph())
+	for _, v := range []string{"GITHUB_BASE_REF", "GITHUB_REF_NAME"} {
+		t.Setenv(v, "")
+	}
+	t.Setenv("ANCHORS_BRANCH", "feat/agent-1")
+	out, err := runQ(t, newCheckCmd(), "--root", dir, "--all", "--no-record")
+	if err != nil || !strings.Contains(out, `branch feat/agent-1 takes branch_overrides "feat/*": 1 of 2 gates run`) || strings.Contains(out, "costly") {
+		t.Errorf("a feature branch runs the cheap gate alone: %v\n%s", err, out)
+	}
+	t.Setenv("ANCHORS_BRANCH", "")
+	t.Setenv("GITHUB_BASE_REF", "develop")
+	t.Setenv("GITHUB_REF_NAME", "feat/agent-1")
+	if out, err := runQ(t, newCheckCmd(), "--root", dir, "--all", "--no-record"); err == nil || strings.Contains(out, "branch_overrides") {
+		t.Errorf("a pull request into develop is confronted by develop's gates, whole: %v\n%s", err, out)
+	}
+}

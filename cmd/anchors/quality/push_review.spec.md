@@ -1,6 +1,6 @@
 <!-- @anchors
   code: PRCMS
-  updated_at: 2026-11-11
+  updated_at: 2026-11-28
   layer: comando
 -->
 # PushReview — the review of what a push sends, recorded by whoever pushes and confronted by the pre-push hook
@@ -49,6 +49,7 @@ map owes no review, so the review's own commit, and the map's judgments, push wi
 | `PRCMS-B07` | Writing a review drops those older than `push_review.retention`. |
 | `PRCMS-B08` | With `push_review.require_judgment`, a push whose changed files reach a judgment gate with no verdict in the map the pushed tip holds is refused, naming each gate and target, and so is an ok review recorded over them; a verdict in a map the push does not send answers nothing. |
 | `PRCMS-B09` | With `push_review.require_gates`, the blocking gates a commit or a push charges — judgment left to `require_judgment` — run over what the pushed files reach, every file read as the pushed tip holds it, with no waiver a commit message declared; each failure refuses the push naming the gate, the target and the pushed commit whose message waived it, and an edit not committed is not what the push sends. (`gatesOverPush`) |
+| `PRCMS-B10` | Each ref a push sends is confronted as the override of its destination branch says (BROVB) — the remote ref git hands the hook, else the run's branch —, saying the override it took: a push to a feature branch and one to develop ask what each branch asks. A project whose `push_review` asks nothing still confronts a branch whose override asks something. (`readPushRefs`, `RunBranch`) |
 
 ## Errors
 

@@ -217,3 +217,29 @@ func TestPushReviewVerify_gatesWithoutWaivers(t *testing.T) {
 		t.Errorf("the committed fix lets the push through: %v", err)
 	}
 }
+
+func TestPushReviewVerify_eachRefByItsBranch(t *testing.T) {
+	t.Run("PRCMS-B10: Each ref a push sends is confronted as the override of its destination branch says", func(t *testing.T) {})
+	englishOutput(t)
+	t.Setenv("ANCHORS_BRANCH", "")
+	t.Setenv("GITHUB_BASE_REF", "")
+	t.Setenv("GITHUB_REF_NAME", "")
+	yaml := "version: 2\nlayers:\n  code:\n    kind: code\n    pattern: \"*.go\"\ngates:\n  - name: no-forbidden\n    on: [code]\n    blocking: true\n    run: \"! grep -q FORBIDDEN \\\"$1\\\"\"\npush_review:\n  require_gates: true\n" +
+		"branch_overrides:\n  \"feat/*\":\n    push_review: { require_gates: false }\n"
+	root, base := pushRepo(t, yaml, checkGraph())
+	writeQ(t, root, "a.go", "package a\n\n// FORBIDDEN\n")
+	gitIn(t, root, "commit", "-q", "-am", "feat: y")
+	head := pushHead(t, root)
+	push := func(ref string) error {
+		cmd := newPushReviewVerifyCmd()
+		cmd.SetIn(strings.NewReader("refs/heads/x " + head + " refs/heads/" + ref + " " + base + "\n"))
+		_, err := runQ(t, cmd, "--root", root)
+		return err
+	}
+	if err := push("feat/agent-1"); err != nil {
+		t.Errorf("a push to a feature branch skips the gates: %v", err)
+	}
+	if err := push("develop"); err == nil || !strings.Contains(err.Error(), "no-forbidden @ a.go") {
+		t.Errorf("a push to develop runs them: %v", err)
+	}
+}

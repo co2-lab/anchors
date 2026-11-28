@@ -2,7 +2,7 @@
 # @anchors
 #   code: PRCMF
 #   ref: PRCMS
-#   updated_at: 2026-11-11
+#   updated_at: 2026-11-28
 #   layer: feature
 
 @PRCMS
@@ -50,3 +50,8 @@ Feature: PushReview — the review of what a push sends, recorded by whoever pus
     When the push is confronted, the fix is written but not committed, and then committed
     Then the push is refused naming the gate, the target and the commit that waived it, the uncommitted fix changes nothing, and the committed one lets the push through
 
+  @PRCMS-B10 @unit-level
+  Scenario: Each ref a push sends is confronted as the override of its destination branch says
+    Given a blocking gate failing over the pushed commit, push_review asking the gates, and an override of feat/* that does not
+    When the commit is pushed to feat/agent-1, and to develop
+    Then the first passes and the second is refused naming the gate

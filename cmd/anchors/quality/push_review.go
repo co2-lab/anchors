@@ -135,7 +135,7 @@ func newPushReviewVerifyCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if !cfg.PushReview.Enforced() {
+			if !cfg.PushReview.Enforced() && len(cfg.BranchOverrides) == 0 {
 				return nil
 			}
 			var pushes []pushRange
@@ -149,7 +149,28 @@ func newPushReviewVerifyCmd() *cobra.Command {
 			}
 			var problems []string
 			for _, p := range pushes {
-				problems = append(problems, confrontPush(absRoot, cfg, p)...)
+				// Each ref is confronted as its destination branch's override says
+				// (`branch_overrides:`): a push to a feature branch and one to develop, in
+				// one push, ask what each branch asks.
+				branch := p.branch
+				if branch == "" {
+					branch = RunBranch(absRoot)
+				}
+				pc, err := config.Load(filepath.Join(absRoot, config.DefaultFile))
+				if err != nil {
+					return err
+				}
+				override, err := pc.ApplyBranch(branch)
+				if err != nil {
+					return err
+				}
+				if override != nil {
+					fmt.Fprintln(os.Stderr, i18n.T("push_review.branch_override", override.Branch, override.Pattern, override.Ran, override.Of))
+				}
+				if !pc.PushReview.Enforced() {
+					continue
+				}
+				problems = append(problems, confrontPush(absRoot, pc, p)...)
 			}
 			if len(problems) == 0 {
 				return nil
@@ -166,6 +187,8 @@ func newPushReviewVerifyCmd() *cobra.Command {
 type pushRange struct {
 	revs []string
 	tip  string
+	// branch is the remote branch the ref goes to; empty when the push did not say.
+	branch string
 }
 
 // readPushRefs reads the lines git gives the pre-push hook — `<local ref> <local sha> <remote
@@ -187,14 +210,15 @@ func readPushRefs(in io.Reader) ([]pushRange, error) {
 		}
 		seen = true
 		local, remote := f[1], f[3]
+		branch := strings.TrimPrefix(f[2], "refs/heads/")
 		if strings.Trim(local, "0") == "" {
 			continue
 		}
 		if strings.Trim(remote, "0") == "" {
-			out = append(out, pushRange{revs: []string{local, "--not", "--remotes"}, tip: local})
+			out = append(out, pushRange{revs: []string{local, "--not", "--remotes"}, tip: local, branch: branch})
 			continue
 		}
-		out = append(out, pushRange{revs: []string{remote + ".." + local}, tip: local})
+		out = append(out, pushRange{revs: []string{remote + ".." + local}, tip: local, branch: branch})
 	}
 	if err := sc.Err(); err != nil {
 		return nil, err

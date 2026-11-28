@@ -174,6 +174,12 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 			// read from the filtered list, they named it as missing.
 			declared := *cfg
 			declared.Gates = append([]config.Gate(nil), cfg.Gates...)
+			// The branch's override (`branch_overrides:`) after the copy: a gate it leaves
+			// out of the run is still declared.
+			override, err := cfg.ApplyBranch(RunBranch(absRoot))
+			if err != nil {
+				return err
+			}
 			cfg.Gates = filterGates(cfg.Gates, phase, category, skipSlow, perspective, dispensa)
 			if len(cfg.Gates) == 0 {
 				fmt.Println(i18n.T("check.no_gate_for_slice", phase, category))
@@ -259,6 +265,9 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 
 			warnIfMapStale(absRoot, mapPath, cfg, g)
 			fmt.Println(i18n.T("check.header", scope, len(nodes), len(cfg.Gates)))
+			if override != nil {
+				fmt.Println(i18n.T("check.branch_override", override.Branch, override.Pattern, override.Ran, override.Of))
+			}
 			fmt.Println()
 
 			// `all` chega até os gates: é o que permite ao gate que sabe varrer sozinho
@@ -2345,4 +2354,21 @@ func keepFixedEvidence(absRoot, mapPath string, fixes []gate.FixResult, cfg *con
 		return nil
 	})
 	return kept
+}
+
+// RunBranch is the branch a run confronts, the one whose `branch_overrides:` it takes:
+// $ANCHORS_BRANCH, else — in CI — a pull request's base, where its work lands, or the branch
+// pushed, else the branch checked out. Taking a pull request's head would let a feature
+// branch's loosened gates confront what lands on develop.
+func RunBranch(root string) string {
+	for _, v := range []string{"ANCHORS_BRANCH", "GITHUB_BASE_REF", "GITHUB_REF_NAME"} {
+		if b := strings.TrimSpace(os.Getenv(v)); b != "" {
+			return b
+		}
+	}
+	out, err := exec.Command("git", "-C", root, "symbolic-ref", "--short", "-q", "HEAD").Output()
+	if err != nil {
+		return ""
+	}
+	return strings.TrimSpace(string(out))
 }

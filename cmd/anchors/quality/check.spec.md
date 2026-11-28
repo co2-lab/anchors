@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CGPCH
-  updated_at: 2026-11-26
+  updated_at: 2026-11-28
   layer: comando
 -->
 # CheckGatePipeline — confronts the map's nodes against the declared gates, records the verdicts and reports the profile
@@ -80,6 +80,7 @@ timing-metrics flag's own spec; what the measurement shows is stated here.
 | `CGPCH-B100` | Awaited decisions show apart from the divergences: a ⏸ column in the table of gates, a line in the legend, a list after the findings — each with what it does, the gate, the target and its detail, where who decides is named —, and a line under the verdict counting them. (`printAwaiting`) |
 | `CGPCH-B101` | The arguments after the flags are files, and join `--changed` as the comma would: `--changed a b c` judges the three. (`positionalFiles`) |
 | `CGPCH-B102` | After the report, the check says each waiver restricted to a target that spared nothing: the targets that passed without it, or that it names no target this check confronts. It informs and blocks nothing. (`printIdleWaivers`) |
+| `CGPCH-B103` | The check takes the override of the branch it confronts (BROVB) — `$ANCHORS_BRANCH`, else a pull request's base (`$GITHUB_BASE_REF`), else the branch pushed (`$GITHUB_REF_NAME`), else the branch checked out — before the phase's filter, and says, under its header, the branch, the pattern and how many of the declared gates run; the gates it leaves out are still declared for the catalog's tips. A pull request is confronted by its base's gates, never its head's. (`RunBranch`) |
 | `CGPCH-B92` | A gate the project declares counts as declared in the catalog line and the governance tips even when this run leaves it out — `when: [manual]`, `skip_on`, another phase. |
 | `CGPCH-B08` | A gate that declares no perspective to skip runs both on the full sweep and on changed files. |
 | `CGPCH-B09` | A gate that declares it skips the change perspective is not charged on changed files and is charged on the full sweep. |

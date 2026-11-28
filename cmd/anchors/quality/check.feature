@@ -2,7 +2,7 @@
 # @anchors
 #   code: CHFTA
 #   ref: CGPCH
-#   updated_at: 2026-11-26
+#   updated_at: 2026-11-28
 #   layer: feature
 
 @CGPCH
@@ -701,3 +701,9 @@ Feature: CheckGatePipeline — confronts the map's nodes against the declared ga
     Given three waivers: one sparing a stale test, one naming a test that passes, one naming a code not confronted
     When the check reports
     Then the last two are said, with the test that passed, and the first is not
+
+  @CGPCH-B103 @unit-level
+  Scenario: The check takes the override of the branch it confronts and says it
+    Given a cheap gate and a costly failing one, and an override of feat/* that runs the cheap one alone
+    When the check runs with ANCHORS_BRANCH feat/agent-1, and in a pull request from feat/agent-1 into develop
+    Then the first runs the cheap gate alone and says the override, and the second runs both and fails

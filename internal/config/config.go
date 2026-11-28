@@ -136,6 +136,10 @@ type Config struct {
 	// PushReview asks each push to carry a review of its commits and the answers of the
 	// judgment gates they reach (see PushReview).
 	PushReview *PushReview `yaml:"push_review,omitempty"`
+	// BranchOverrides change, on the branches a pattern matches, the push's demands and the
+	// gates — which run, and what any of their fields says (BROVB). A run takes them through
+	// ApplyBranch, for the branch it confronts.
+	BranchOverrides map[string]BranchOverride `yaml:"branch_overrides,omitempty"`
 	// ContainersDecl é o que roda SEPARADO — o nível 2 do C4. A Estrutura diz o que cada
 	// peça é; isto diz onde ela roda. Ver containers.go.
 	ContainersDecl []Container  `yaml:"containers,omitempty"`
@@ -2269,6 +2273,9 @@ func Load(path string) (*Config, error) {
 		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
 	}
 	if err := validatePushReview(c.PushReview); err != nil {
+		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
+	}
+	if err := c.validateBranchOverrides(); err != nil {
 		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
 	}
 	if err := c.applyProjectSeverity(); err != nil {
