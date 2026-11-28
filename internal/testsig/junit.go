@@ -28,6 +28,10 @@ type CaseResult struct {
 	Seconds float64
 	// Failure is what the failure says: its message and its body, the stack included.
 	Failure string
+	// RanAt is the `timestamp` of the testsuite the case ran in — its own, else the nearest
+	// enclosing one's —, or empty when none carries one. A report merged from runs of
+	// different times dates each case by its suite.
+	RanAt string
 }
 
 // SuiteResult agrupa casos por arquivo/suite.
@@ -88,22 +92,25 @@ func ParseJUnitBytes(data []byte) (*ExecReport, error) {
 	var roots junitTestsuites
 	if err := xml.Unmarshal(data, &roots); err == nil && len(roots.Suites) > 0 {
 		for _, s := range roots.Suites {
-			collectSuite(s, rep)
+			collectSuite(s, rep, "")
 		}
 		return rep, nil
 	}
 	// tenta <testsuite> solto na raiz
 	var single junitTestsuite
 	if err := xml.Unmarshal(data, &single); err == nil {
-		collectSuite(single, rep)
+		collectSuite(single, rep, "")
 		return rep, nil
 	}
 	return rep, nil
 }
 
-func collectSuite(s junitTestsuite, rep *ExecReport) {
-	if t := strings.TrimSpace(s.Timestamp); t != "" && (rep.RanAt == "" || t < rep.RanAt) {
-		rep.RanAt = t
+func collectSuite(s junitTestsuite, rep *ExecReport, ranAt string) {
+	if t := strings.TrimSpace(s.Timestamp); t != "" {
+		ranAt = t
+		if rep.RanAt == "" || t < rep.RanAt {
+			rep.RanAt = t
+		}
 	}
 	for _, c := range s.Cases {
 		file := c.File
@@ -124,10 +131,11 @@ func collectSuite(s junitTestsuite, rep *ExecReport) {
 			Skipped: c.Skipped != nil,
 			Seconds: caseSeconds(c.Time),
 			Failure: failure,
+			RanAt:   ranAt,
 		})
 	}
 	for _, nested := range s.Suites {
-		collectSuite(nested, rep)
+		collectSuite(nested, rep, ranAt)
 	}
 }
 
@@ -197,6 +205,25 @@ func (r *ExecReport) PassedCodes() map[string]bool {
 		for _, code := range ScenarioCodesInCase(c.Name) {
 			for _, k := range withCapturedState(strings.ToUpper(code)) {
 				out[k] = true
+			}
+		}
+	}
+	return out
+}
+
+// PassedCodesRanAt is, for each code PassedCodes holds, the earliest RanAt of the cases that
+// passed it; a code no dated case passed is left out.
+func (r *ExecReport) PassedCodesRanAt() map[string]string {
+	out := map[string]string{}
+	for _, c := range r.Cases {
+		if c.Failed || c.Skipped || c.RanAt == "" {
+			continue
+		}
+		for _, code := range ScenarioCodesInCase(c.Name) {
+			for _, k := range withCapturedState(strings.ToUpper(code)) {
+				if t, ok := out[k]; !ok || c.RanAt < t {
+					out[k] = c.RanAt
+				}
 			}
 		}
 	}

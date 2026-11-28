@@ -123,16 +123,8 @@ func readReport(path string, aliases []codeAlias) (*testsig.ExecReport, error) {
 // runTime is when the run happened, and the commit it measured: `--ran-at` (a time, or a
 // commit), else the report's timestamp, else the report file's modification time.
 func (l LateRun) runTime(root, report string, rep *testsig.ExecReport) (time.Time, string, error) {
-	parse := func(s string) (time.Time, bool) {
-		for _, f := range []string{time.RFC3339Nano, "2006-01-02T15:04:05", "2006-01-02 15:04:05", "2006-01-02"} {
-			if t, err := time.ParseInLocation(f, s, time.Local); err == nil {
-				return t, true
-			}
-		}
-		return time.Time{}, false
-	}
 	if l.RanAt != "" {
-		if t, ok := parse(l.RanAt); ok {
+		if t, ok := parseRanAt(l.RanAt); ok {
 			sha, _ := gitmeta.CommitAt(root, t)
 			return t, sha, nil
 		}
@@ -144,7 +136,7 @@ func (l LateRun) runTime(root, report string, rep *testsig.ExecReport) (time.Tim
 		return t, sha, nil
 	}
 	if rep != nil && rep.RanAt != "" {
-		if t, ok := parse(rep.RanAt); ok {
+		if t, ok := parseRanAt(rep.RanAt); ok {
 			sha, _ := gitmeta.CommitAt(root, t)
 			return t, sha, nil
 		}
@@ -155,6 +147,69 @@ func (l LateRun) runTime(root, report string, rep *testsig.ExecReport) (time.Tim
 	}
 	sha, _ := gitmeta.CommitAt(root, fi.ModTime())
 	return fi.ModTime(), sha, nil
+}
+
+func parseRanAt(s string) (time.Time, bool) {
+	for _, f := range []string{time.RFC3339Nano, "2006-01-02T15:04:05", "2006-01-02 15:04:05", "2006-01-02"} {
+		if t, err := time.ParseInLocation(f, s, time.Local); err == nil {
+			return t, true
+		}
+	}
+	return time.Time{}, false
+}
+
+// suiteRuns places, in a report merged from runs of different times, each test file and each
+// proven code by the run of its own suites (mapx.RunAsOf.ByFile, ByCode): dated all by the
+// earliest suite, a later run's new tests read as changed after it. `--ran-at` dates the
+// whole report, and a report of one moment needs no more than its own run.
+func (l LateRun) suiteRuns(root string, g *mapx.Graph, cfg *config.Config, rep *testsig.ExecReport, fileOf func(c testsig.CaseResult) string, aliases []codeAlias) (byFile, byCode map[string]*mapx.RunAsOf) {
+	if l.RanAt != "" {
+		return nil, nil
+	}
+	moments := map[string]*mapx.RunAsOf{}
+	runOf := func(ts string) *mapx.RunAsOf {
+		if r, ok := moments[ts]; ok {
+			return r
+		}
+		var r *mapx.RunAsOf
+		if t, ok := parseRanAt(ts); ok {
+			sha, _ := gitmeta.CommitAt(root, t)
+			r = &mapx.RunAsOf{Unchanged: unchangedSince(root, g, cfg, t, sha, aliases), RanAt: t.Format(time.RFC3339), Remapped: aliasNames(aliases)}
+		}
+		moments[ts] = r
+		return r
+	}
+	distinct := map[string]bool{}
+	for _, c := range rep.Cases {
+		if c.RanAt != "" {
+			distinct[c.RanAt] = true
+		}
+	}
+	if len(distinct) < 2 {
+		return nil, nil
+	}
+	earliest := map[string]string{}
+	for _, c := range rep.Cases {
+		file := fileOf(c)
+		if c.RanAt == "" || file == "" {
+			continue
+		}
+		if t, ok := earliest[file]; !ok || c.RanAt < t {
+			earliest[file] = c.RanAt
+		}
+	}
+	byFile, byCode = map[string]*mapx.RunAsOf{}, map[string]*mapx.RunAsOf{}
+	for file, ts := range earliest {
+		if r := runOf(ts); r != nil {
+			byFile[file] = r
+		}
+	}
+	for code, ts := range rep.PassedCodesRanAt() {
+		if r := runOf(ts); r != nil {
+			byCode[code] = r
+		}
+	}
+	return byFile, byCode
 }
 
 // unchangedSince answers, for a file of the map, whether its evidence is the one the run

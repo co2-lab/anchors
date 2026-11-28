@@ -221,6 +221,16 @@ func IngestArtifactsLate(absRoot, mapPath, junit, lcov, mutation, layer, scope, 
 				if err != nil {
 					return fmt.Errorf("parse JUnit: %w", err)
 				}
+				// A reporter with no `file` attribute (Go's): the file is found from the
+				// case's class and its top-level test name, when exactly one test file of
+				// the project defines it.
+				fileOf := caseFileResolver(g, projectCfg, absRoot)
+				caseFile := func(c testsig.CaseResult) string {
+					if c.File != "" {
+						return c.File
+					}
+					return fileOf(c.Class, c.Name)
+				}
 				// A manual ingestion is stamped with what its run measured, not with the
 				// tree it finds.
 				if !ViaAnchorsTest {
@@ -232,22 +242,18 @@ func IngestArtifactsLate(absRoot, mapPath, junit, lcov, mutation, layer, scope, 
 					if lateCfg == nil {
 						lateCfg = &config.Config{}
 					}
-					g.SetRunAsOf(&mapx.RunAsOf{
+					run := &mapx.RunAsOf{
 						Unchanged: unchangedSince(absRoot, g, lateCfg, at, sha, aliases),
 						RanAt:     at.Format(time.RFC3339),
 						Remapped:  aliasNames(aliases),
-					})
+					}
+					run.ByFile, run.ByCode = late.suiteRuns(absRoot, g, lateCfg, rep, caseFile, aliases)
+					g.SetRunAsOf(run)
 					defer g.SetRunAsOf(nil)
 				}
 				byFile := map[string]mapx.ExecByFile{}
-				fileOf := caseFileResolver(g, projectCfg, absRoot)
 				for _, c := range rep.Cases {
-					if c.File == "" {
-						// A reporter with no `file` attribute (Go's): the file is found from the
-						// case's class and its top-level test name, when exactly one test file
-						// of the project defines it.
-						c.File = fileOf(c.Class, c.Name)
-					}
+					c.File = caseFile(c)
 					if c.File == "" {
 						continue // sem arquivo, não dá para amarrar ao nó
 					}

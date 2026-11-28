@@ -277,3 +277,26 @@ func TestParseJUnitBytes_ranAt(t *testing.T) {
 		t.Errorf("no timestamp: %+v", rep)
 	}
 }
+
+func TestParseJUnitBytes_eachCaseDatedByItsSuite(t *testing.T) {
+	t.Run("JUIJN-B15: Each case is dated by its suite, and each passed code by its earliest case", func(t *testing.T) {})
+	rep, err := ParseJUnitBytes([]byte(`<testsuites>
+<testsuite name="b" timestamp="2026-10-06T10:00:00"><testcase name="AAAAU-B01: later" file="b.test.ts"/><testsuite name="nested"><testcase name="AAAAU-B02: nested" file="b.test.ts"/></testsuite></testsuite>
+<testsuite name="a" timestamp="2026-10-02T10:00:00"><testcase name="AAAAU-B01: earlier" file="a.test.ts"/><testcase name="AAAAU-B03: failed" file="a.test.ts"><failure/></testcase></testsuite>
+<testsuite name="m"><testcase name="AAAAU-B04: undated" file="m.yaml"/></testsuite>
+</testsuites>`))
+	if err != nil || len(rep.Cases) != 5 {
+		t.Fatalf("%v %+v", err, rep)
+	}
+	got := []string{}
+	for _, c := range rep.Cases {
+		got = append(got, c.RanAt)
+	}
+	if strings.Join(got, ",") != "2026-10-06T10:00:00,2026-10-06T10:00:00,2026-10-02T10:00:00,2026-10-02T10:00:00," {
+		t.Errorf("each case its suite's timestamp, a nested suite its parent's: %v", got)
+	}
+	at := rep.PassedCodesRanAt()
+	if at["AAAAU-B01"] != "2026-10-02T10:00:00" || at["AAAAU-B02"] != "2026-10-06T10:00:00" || len(at) != 2 {
+		t.Errorf("each passed code by its earliest dated case, the failed and the undated left out: %v", at)
+	}
+}

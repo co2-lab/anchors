@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:b4e82027b3a827bc — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:6456c8ba371badb7 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1551,6 +1551,8 @@ is what the test proves.
 - [A report of an earlier run is stamped as that run found the files](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B24`
 
 - [A code renamed since the run is read through an alias](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B25`
+
+- [A report merged from runs of different times dates each suite by its own run](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B27`
 
 - [A late run that cannot be placed or read is refused](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-E07`
 
@@ -7964,6 +7966,8 @@ is what the test proves.
 
 - [A report's content is read, with when its run began](layers/infra.md#juijn--junitingest--the-runs-outcome-per-test-case-and-the-scenario-codes-each-case-proves-read-from-a-junit-report) `JUIJN-B14`
 
+- [Each case is dated by its suite, and each passed code by its earliest case](layers/infra.md#juijn--junitingest--the-runs-outcome-per-test-case-and-the-scenario-codes-each-case-proves-read-from-a-junit-report) `JUIJN-B15`
+
 - [Each record becomes one file's coverage in report order](layers/infra.md#lcinl--lcovingest--line-coverage-per-file-and-the-uncovered-lines-of-a-change-read-from-an-lcov-report) `LCINL-B01`
 
 - [A line with hits is covered and a line without is not](layers/infra.md#lcinl--lcovingest--line-coverage-per-file-and-the-uncovered-lines-of-a-change-read-from-an-lcov-report) `LCINL-B02`
@@ -8337,6 +8341,8 @@ is what the test proves.
 - [The suites another measurement holds and this signal does not are adopted, and the ones it has stay](layers/mapa.md#sgina-b24--the-suites-another-measurement-holds-and-this-signal-does-not-are-adopted-and-the-ones-it-has-stay) `SGINA-B24`
 
 - [A late run stamps what changed after it as changed](layers/mapa.md#sgina-b32--a-late-run-stamps-what-changed-after-it-as-changed) `SGINA-B32`
+
+- [Each test file and proven code of a merged report is stamped by its own run](layers/mapa.md#sgina-b36--each-test-file-and-proven-code-of-a-merged-report-is-stamped-by-its-own-run) `SGINA-B36`
 
 - [A suite proving only a scenario the spec no longer declares leaves](layers/mapa.md#sgina-b33--a-suite-proving-only-a-scenario-the-spec-no-longer-declares-leaves) `SGINA-B33`
 

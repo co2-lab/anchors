@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:01ea876e0ed63b37 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:da9a88f87f1306dc — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1685,6 +1685,8 @@ in `layers/`.
 - [NGSTI-B24 — A report outside the repository but inside another working copy — a worktree or a clone, the nearest folder above it holding a `.git` — is keyed by the external prefix and its path in that copy: two workspaces' reports of one run with the same file name keep each other's proof. (`relToWorkingCopy`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
 - [NGSTI-B25 — `--alias OLD=NEW` (repeatable) and `--alias-file` read the report and each file's content at the run's commit with a code renamed since — a unit's, and each of its scenarios, or one scenario's —, in one pass, a whole code at a time: a file whose only change is the rename keeps its proof fresh, and the signal records the aliases. (`remap`, `readReport`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
+
+- [NGSTI-B27 — A report merged from runs of different times, with no `--ran-at`, places each test file by the earliest suite timestamp of its cases and each proven code by the earliest suite that passed it, each confronted with the tree as its own run found it: a test written and run after the report's first suite is not stamped changed after the run. A report of one moment, or one `--ran-at` dates, is placed as a whole. (`suiteRuns`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
 - [NGSTI-B26 — A partial run's coverage is taken for the files its runner was handed — the impact path `anchors test --changed` gives `{{files}}` — and every other file in its report is left as it was, the count said. The tests related to a file are every test that can reach it, so its measurement is whole; another file was measured by a few of its tests, or reported at 0% unloaded (jest's `collectCoverageFrom`). The budget, selection and retry runs hand their batches the same way. A partial ingestion by hand, with no targets, takes the whole report. (`CoverageTargets`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
@@ -8762,6 +8764,8 @@ in `layers/`.
 
 - [JUIJN-B14 — A report is read from its content as from its file, and records the earliest `timestamp` its suites carry — when the run began —, or none when no suite carries one. (`ParseJUnitBytes`, `ExecReport.RanAt`)](layers/infra.md#juijn--junitingest--the-runs-outcome-per-test-case-and-the-scenario-codes-each-case-proves-read-from-a-junit-report)
 
+- [JUIJN-B15 — Each case records the `timestamp` of its suite, else of the nearest enclosing one, or none; each code a passed case names records the earliest of its dated cases — a report merged from runs of different times dates each by its own. (`CaseResult.RanAt`, `PassedCodesRanAt`)](layers/infra.md#juijn--junitingest--the-runs-outcome-per-test-case-and-the-scenario-codes-each-case-proves-read-from-a-junit-report)
+
 - [JUIJN-I01 — Every proven code is also a seen code: a run cannot prove what it did not measure.](layers/infra.md#juijn--junitingest--the-runs-outcome-per-test-case-and-the-scenario-codes-each-case-proves-read-from-a-junit-report)
 
 - [JUIJN-I02 — A scenario is proven only by a case that ran, passed, and names exactly that scenario: a skipped or failed case proves nothing, and a variant is never proven by its sibling or by its rule.](layers/infra.md#juijn--junitingest--the-runs-outcome-per-test-case-and-the-scenario-codes-each-case-proves-read-from-a-junit-report)
@@ -9159,6 +9163,8 @@ in `layers/`.
 - [SGINA-B31 — Dropping the external coverage for a full run removes the coverage of the reports from outside the repository only on the files that run covered and only of the run's own test layer — an entry with no layer recorded is `unit`, the default —, recomputes their coverage from what remains, and names each suite touched; a file the run did not cover, and another layer's coverage, keep it. (`DropExternalCoverage`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
 
 - [SGINA-B32 — A late ingestion's run placed (`SetRunAsOf`) stamps each file its proofs stand on — the test, each file and navigation row of its closure, each spec whose scenarios it proves — with its revision now when the run measured the same file, and `changed-after-run` otherwise, which no revision equals: the proof reads as stale, naming the file. The signals it stamps record when the run happened and the aliases it was read with. With no run placed, everything is stamped as the map holds it. (`RunAsOf`, `revAsOf`, `ChangedAfterRun`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
+
+- [SGINA-B36 — A run placed with runs of its own (`ByFile`, `ByCode`) stamps a test node — its file, its closure, its signal's time — by the run its report path names, and a spec by the earliest run among those that proved its codes; a file or a code with none is stamped by the report's run. (`runOfFile`, `runOfCodes`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
 
 - [SGINA-B33 — Each ingestion drops, from a spec's proof, the scenarios whose rule the spec no longer declares — from every suite, the ones this ingestion did not run included —, a suite left with none leaves with its revision, and what the spec proves and the revision it was proven at are recomputed: a suite nobody runs again keeps no spec stale through a scenario the spec renamed or removed. (`dropUndeclared`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
 

@@ -2,7 +2,7 @@
 # @anchors
 #   code: JNFTJ
 #   ref: JUIJN
-#   updated_at: 2026-10-20
+#   updated_at: 2026-11-28
 #   layer: feature
 
 @JUIJN
@@ -115,3 +115,9 @@ Feature: JUnitIngest — the run's outcome per test case, and the scenario codes
     Given a report whose two suites carry timestamps, and one whose suite carries none
     When each content is read
     Then the first records the earlier timestamp, the second none, and both read their cases
+
+  @JUIJN-B15 @unit-level
+  Scenario: Each case is dated by its suite, and each passed code by its earliest case
+    Given a report with suites of two timestamps, one nested with none of its own, and a suite with none
+    When it is read
+    Then each case carries its suite's timestamp or its parent's, and each passed code its earliest, the failed and the undated left out

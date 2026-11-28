@@ -972,6 +972,44 @@ func TestIngest_lateRunStampsWhatChanged(t *testing.T) {
 	}
 }
 
+func TestIngest_eachFileAndCodeStampedByItsOwnRun(t *testing.T) {
+	t.Run("SGINA-B36: Each test file and proven code of a merged report is stamped by its own run", func(t *testing.T) {})
+	g := &Graph{Nodes: []Node{
+		{ID: "old.test.ts", Kind: KindTest, Rev: "o1"},
+		{ID: "new.test.ts", Kind: KindTest, Rev: "n1"},
+		{ID: "a.spec.md", Kind: KindSpec, Code: "AAAAU", Rev: "s1"},
+		{ID: "b.spec.md", Kind: KindSpec, Code: "BBBBU", Rev: "b1"},
+	}}
+	// The report's run is the earliest; new.test.ts and b.spec.md did not exist at it.
+	first := &RunAsOf{Unchanged: func(id string) bool { return id == "old.test.ts" || id == "a.spec.md" }, RanAt: "2026-10-02T10:00:00Z"}
+	later := &RunAsOf{Unchanged: func(string) bool { return true }, RanAt: "2026-10-06T10:00:00Z"}
+	run := *first
+	run.ByFile = map[string]*RunAsOf{"old.test.ts": first, "new.test.ts": later}
+	run.ByCode = map[string]*RunAsOf{"AAAAU-B01": first, "BBBBU-B01": later, "BBBBU-B02": first}
+	g.SetRunAsOf(&run)
+	g.IngestExecutionSuite(map[string]ExecByFile{"old.test.ts": {Passed: 1}, "new.test.ts": {Passed: 1}},
+		map[string]bool{"AAAAU-B01": true, "BBBBU-B01": true}, nil,
+		map[string][]string{"a.spec.md": {"AAAAU-B01"}, "b.spec.md": {"BBBBU-B01"}}, "unit", "s", "now")
+	g.SetRunAsOf(nil)
+	if s := g.node("new.test.ts").Signal; s.AtRev != "n1" || s.RanAt != later.RanAt {
+		t.Errorf("the later suite's test is stamped by its own run: %+v", s)
+	}
+	if s := g.node("old.test.ts").Signal; s.AtRev != "o1" || s.RanAt != first.RanAt {
+		t.Errorf("the earlier suite's test keeps its run: %+v", s)
+	}
+	if s := g.node("b.spec.md").Signal; s.ProvenRevBySuite["s"] != "b1" || s.RanAt != later.RanAt {
+		t.Errorf("the spec proven by the later run alone is stamped by it: %+v", s)
+	}
+	// A code proven at two moments stands on the earliest: what every run behind it saw.
+	g.SetRunAsOf(&run)
+	g.IngestExecutionSuite(map[string]ExecByFile{}, map[string]bool{"BBBBU-B01": true, "BBBBU-B02": true}, nil,
+		map[string][]string{"b.spec.md": {"BBBBU-B01", "BBBBU-B02"}}, "unit", "s", "now")
+	g.SetRunAsOf(nil)
+	if s := g.node("b.spec.md").Signal; s.ProvenRevBySuite["s"] != ChangedAfterRun || s.RanAt != first.RanAt {
+		t.Errorf("a proof standing on an earlier run is stamped by it: %+v", s)
+	}
+}
+
 func TestIngest_dropsScenariosTheSpecNoLongerDeclares(t *testing.T) {
 	t.Run("SGINA-B33: A suite proving only a scenario the spec no longer declares leaves", func(t *testing.T) {})
 	g := &Graph{Nodes: []Node{

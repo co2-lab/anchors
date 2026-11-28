@@ -9,6 +9,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/co2-lab/anchors/internal/scan"
 )
@@ -29,22 +30,67 @@ type RunAsOf struct {
 	Unchanged func(id string) bool
 	RanAt     string
 	Remapped  []string
+	// ByFile and ByCode place what a report merged from runs of different times measured
+	// at another moment than the report's: a test file of the report (its path there), by
+	// the earliest run of its cases, and a proven code, by the earliest run that passed it.
+	// Dated by the report's earliest suite, a run's new tests read as changed after it.
+	ByFile map[string]*RunAsOf
+	ByCode map[string]*RunAsOf
 }
 
 // SetRunAsOf places the next ingestions' run (nil: as it ended).
 func (g *Graph) SetRunAsOf(r *RunAsOf) { g.runAsOf = r }
 
+// runOfFile is the run that measured a test node: the one of its file in the report, else
+// the report's.
+func (g *Graph) runOfFile(id string) *RunAsOf {
+	if r := g.runAsOf; r != nil && len(r.ByFile) > 0 {
+		if own, ok := matchReport(id, r.ByFile); ok {
+			return own
+		}
+	}
+	return g.runAsOf
+}
+
+// runOfCodes is the run that measured a node's proven codes: the earliest of theirs — a
+// proof stands only on what every run behind it saw —, else the report's.
+func (g *Graph) runOfCodes(codes []string) *RunAsOf {
+	r := g.runAsOf
+	if r == nil || len(r.ByCode) == 0 {
+		return r
+	}
+	var first *RunAsOf
+	var firstAt time.Time
+	for _, c := range codes {
+		own, ok := r.ByCode[c]
+		if !ok {
+			return r
+		}
+		at, err := time.Parse(time.RFC3339, own.RanAt)
+		if err != nil {
+			return r
+		}
+		if first == nil || at.Before(firstAt) {
+			first, firstAt = own, at
+		}
+	}
+	if first == nil {
+		return r
+	}
+	return first
+}
+
 // revAsOf is the revision a proof stamps for a file: its revision now, or ChangedAfterRun when
-// a late ingestion's run measured another content.
-func (g *Graph) revAsOf(id, now string) string {
-	if g.runAsOf == nil || g.runAsOf.Unchanged == nil {
+// the late ingestion's run that measured it saw another content.
+func revAsOf(run *RunAsOf, id, now string) string {
+	if run == nil || run.Unchanged == nil {
 		return now
 	}
 	file := id
 	if spec, _, isRow := strings.Cut(id, "#out:"); isRow {
 		file = spec
 	}
-	if g.runAsOf.Unchanged(file) {
+	if run.Unchanged(file) {
 		return now
 	}
 	return ChangedAfterRun
@@ -52,11 +98,11 @@ func (g *Graph) revAsOf(id, now string) string {
 
 // markRun writes, on a signal a late ingestion stamped, when the run happened and the aliases
 // it was read with.
-func (g *Graph) markRun(s *TestSignal) {
-	if g.runAsOf == nil {
+func markRun(run *RunAsOf, s *TestSignal) {
+	if run == nil {
 		return
 	}
-	s.RanAt, s.Remapped = g.runAsOf.RanAt, g.runAsOf.Remapped
+	s.RanAt, s.Remapped = run.RanAt, run.Remapped
 }
 
 // IngestExecution grava, nos nós de TESTE, quantos casos passaram/falharam/pularam,
@@ -114,16 +160,17 @@ func (g *Graph) IngestExecutionSuite(byFile map[string]ExecByFile, proven, seen 
 				if ex.Seconds > 0 {
 					n.Signal.recordSeconds(suiteOrLayer(suite, layer), ex.Seconds)
 				}
-				n.Signal.AtRev = g.revAsOf(n.ID, n.Rev)
+				run := g.runOfFile(n.ID)
+				n.Signal.AtRev = revAsOf(run, n.ID, n.Rev)
 				// Carimba também as revs do FECHO — o que este teste alcança descendo.
 				// É o que permite dizer depois "a evidência venceu porque o util que ele
 				// compõe mudou", e não só "o próprio arquivo de teste mudou".
 				n.Signal.ClosureRev = g.EvidenceClosure(n.ID)
 				for k, r := range n.Signal.ClosureRev {
-					n.Signal.ClosureRev[k] = g.revAsOf(k, r)
+					n.Signal.ClosureRev[k] = revAsOf(run, k, r)
 				}
 				n.Signal.IngestedAt = now
-				g.markRun(n.Signal)
+				markRun(run, n.Signal)
 				matchedFiles++
 			}
 		}
@@ -176,6 +223,7 @@ func (g *Graph) IngestExecutionSuite(byFile map[string]ExecByFile, proven, seen 
 				}
 				sort.Strings(pc)
 			}
+			run := g.runOfCodes(pc)
 			// GRAVA MESMO VAZIO. "Nenhum cenário provado" é informação, não ausência
 			// dela — e a ingestão é a medição inteira, não um acréscimo à anterior.
 			//
@@ -193,9 +241,9 @@ func (g *Graph) IngestExecutionSuite(byFile map[string]ExecByFile, proven, seen 
 					ensureSignal(n)
 					n.Signal.ProvenCodes = pc
 					n.Signal.refreshStale(pc)
-					n.Signal.AtRev = g.revAsOf(n.ID, n.Rev)
+					n.Signal.AtRev = revAsOf(run, n.ID, n.Rev)
 					n.Signal.IngestedAt = now
-					g.markRun(n.Signal)
+					markRun(run, n.Signal)
 					matchedCodes += len(pc)
 				}
 				continue
@@ -214,7 +262,7 @@ func (g *Graph) IngestExecutionSuite(byFile map[string]ExecByFile, proven, seen 
 				}
 				if len(pc) > 0 {
 					n.Signal.ProvenBySuite[suite] = pc
-					n.Signal.ProvenRevBySuite[suite] = g.revAsOf(n.ID, n.Rev)
+					n.Signal.ProvenRevBySuite[suite] = revAsOf(run, n.ID, n.Rev)
 				} else {
 					// The suite stopped proving anything here: it leaves the union, and
 					// leaves no empty entry behind in the versioned map.
@@ -225,7 +273,7 @@ func (g *Graph) IngestExecutionSuite(byFile map[string]ExecByFile, proven, seen 
 				n.Signal.refreshStale(pc)
 				n.Signal.AtRev = unionRev(n.Signal, n.Rev)
 				n.Signal.IngestedAt = now
-				g.markRun(n.Signal)
+				markRun(run, n.Signal)
 				matchedCodes += len(pc)
 			}
 		}

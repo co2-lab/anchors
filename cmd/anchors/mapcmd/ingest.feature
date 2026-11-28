@@ -2,7 +2,7 @@
 # @anchors
 #   code: INFTN
 #   ref: NGSTI
-#   updated_at: 2026-11-20
+#   updated_at: 2026-11-28
 #   layer: feature
 
 @NGSTI
@@ -213,6 +213,12 @@ Feature: Ingest — binds the test and log signals the project produced to the n
     Given a report of a run at a past commit, and since then the unit's code renamed in the spec and the test
     When the report is ingested with the alias of the old code to the new
     Then the scenario is proven under the new code, the proofs are fresh, and the signal records the alias and the time of the run
+
+  @NGSTI-B27 @unit-level
+  Scenario: A report merged from runs of different times dates each suite by its own run
+    Given a project committed at a past time, a test committed later, and a report merging a suite of each run with its own timestamp
+    When the report is ingested by hand with no ran-at
+    Then each test is fresh and records the time of its own suite's run
 
   @NGSTI-E07 @unit-level
   Scenario: A late run that cannot be placed or read is refused

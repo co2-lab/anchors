@@ -2,7 +2,7 @@
 # @anchors
 #   code: INFTD
 #   ref: SGINA
-#   updated_at: 2026-11-15
+#   updated_at: 2026-11-28
 #   layer: feature
 
 @SGINA
@@ -218,6 +218,12 @@ Feature: SignalIngestion — hanging the runner's results on the map's nodes
     Given a test reaching two code files, one of them changed after the run, and a spec it proves that changed after the run
     When the run is ingested placed in time
     Then the changed file and the spec's suite are stamped changed-after-run, the other file and the test as they are, the proof is stale naming the file, and the signals record when the run happened and its aliases
+
+  @SGINA-B36 @unit-level
+  Scenario: Each test file and proven code of a merged report is stamped by its own run
+    Given a report whose earliest run lacked a test file and a spec that a later run measured
+    When the report is ingested with each file and code placed by its own run
+    Then each test and the later spec are fresh with their own run's time, and a proof standing also on the earlier run is stamped by it
 
   @SGINA-B33 @unit-level
   Scenario: A suite proving only a scenario the spec no longer declares leaves

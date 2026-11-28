@@ -749,6 +749,44 @@ func TestIngest_lateReportStampedAsItsRunFound(t *testing.T) {
 	}
 }
 
+func TestIngest_mergedReportDatesEachSuite(t *testing.T) {
+	t.Run("NGSTI-B27: A report merged from runs of different times dates each suite by its own run", func(t *testing.T) {})
+	root, _ := gitProject(t)
+	// A test written after the first run, committed, and run on its own later.
+	writeProjectFile(t, root, "src/extra.test.ts", "test('extra', () => {})\n")
+	cmd := exec.Command("git", "-C", root, "add", "-A")
+	cmd.Env = shell.WithoutRepoEnv(os.Environ())
+	if out, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("git add: %v\n%s", err, out)
+	}
+	cmd = exec.Command("git", "-C", root, "commit", "-q", "-m", "extra")
+	cmd.Env = append(shell.WithoutRepoEnv(os.Environ()), "GIT_AUTHOR_DATE=2026-10-05T10:00:00Z", "GIT_COMMITTER_DATE=2026-10-05T10:00:00Z",
+		"GIT_AUTHOR_NAME=t", "GIT_AUTHOR_EMAIL=t@t", "GIT_COMMITTER_NAME=t", "GIT_COMMITTER_EMAIL=t@t", "GIT_CONFIG_GLOBAL=/dev/null")
+	if out, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("git commit: %v\n%s", err, out)
+	}
+	runCmd(t, newMapCmd(), "build", "--root", root)
+	writeProjectFile(t, root, "reports/merged.xml", `<?xml version="1.0"?>
+<testsuites>
+  <testsuite name="login" file="src/login.test.ts" timestamp="2026-10-02T10:00:00Z">
+    <testcase name="LOGIN-B01: checks the password" file="src/login.test.ts"/>
+  </testsuite>
+  <testsuite name="extra" file="src/extra.test.ts" timestamp="2026-10-06T10:00:00Z">
+    <testcase name="extra" file="src/extra.test.ts"/>
+  </testsuite>
+</testsuites>
+`)
+	runCmd(t, newIngestCmd(), "--root", root, "--junit", filepath.Join(root, "reports/merged.xml"))
+	extra := node(t, root, "src/extra.test.ts")
+	if extra.Signal == nil || extra.Signal.AtRev != extra.Rev || !strings.HasPrefix(extra.Signal.RanAt, "2026-10-06") {
+		t.Errorf("the later suite's test is placed by its own run, and fresh: %+v", extra.Signal)
+	}
+	login := node(t, root, "src/login.test.ts")
+	if login.Signal == nil || login.Signal.AtRev != login.Rev || !strings.HasPrefix(login.Signal.RanAt, "2026-10-02") {
+		t.Errorf("the earlier suite's test keeps its own run: %+v", login.Signal)
+	}
+}
+
 func TestIngest_lateReportThroughAnAlias(t *testing.T) {
 	t.Run("NGSTI-B25: A code renamed since the run is read through an alias", func(t *testing.T) {})
 	root, sha := gitProject(t)
