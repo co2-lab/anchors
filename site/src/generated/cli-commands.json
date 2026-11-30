@@ -180,6 +180,10 @@
     "slug": "docs/cli/commands/queue"
   },
   {
+    "label": "anchors radar",
+    "slug": "docs/cli/commands/radar"
+  },
+  {
     "label": "anchors reclaim",
     "slug": "docs/cli/commands/reclaim"
   },

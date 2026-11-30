@@ -29,7 +29,7 @@ is an `unknown command` for whoever follows the instruction.
 
 | Effect | Description |
 | --- | --- |
-| `OPRGP-B01` | The root receives the operation commands: board, branch, changelog, code, commit-msg, docs, freeze, generated-paths, init, install-hooks, load, migrate, new, pipeline, remote, settings, suggest, synthesize, thaw and version. |
+| `OPRGP-B01` | The root receives the operation commands: board, branch, changelog, code, commit-msg, docs, freeze, generated-paths, init, install-hooks, load, migrate, new, pipeline, radar, remote, settings, suggest, synthesize, thaw and version. |
 
 ## Invariants
 

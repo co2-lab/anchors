@@ -45,5 +45,6 @@ Commands of the same family — what tells each apart:
 | **`anchors governs`** | Show who each guide governs (and how many) — sizes the audit per guide |
 | [`anchors load`](/docs/cli/commands/load/) | Show what the machine lends its runs, the runs holding it and the runs waiting (`load:`) |
 | [`anchors remote`](/docs/cli/commands/remote/) | Run a project's command on another machine you keep, and bring its reports back |
+| [`anchors radar`](/docs/cli/commands/radar/) | Write each ADR's radar table from its data (between <!-- radar:start --> and <!-- radar:end -->) |
 
 <!-- cli-reference:end -->

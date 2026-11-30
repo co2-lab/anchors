@@ -213,11 +213,14 @@ Every gate below is generated from the catalog in the code. `anchors init` seeds
 | [`incident-closed`](/docs/gates/incident-closed/) | `incident` | Every incident record names a rule of a spec — the rule or the test added because of it |
 | [`inventory-specified`](/docs/gates/inventory-specified/) | `design` | Every component of the design inventory names a spec of the map |
 | [`layer-in-container`](/docs/gates/layer-in-container/) | `spec` | Every code layer is held by exactly one container of the architecture specs |
+| [`matrix-floor`](/docs/gates/matrix-floor/) | `adr` | An ADR's radar compares at least 3 criteria and 2 options, weights every criterion, scores every option inside the scale with evidence, and chooses the winner or explains why not |
+| [`matrix-guide-shape`](/docs/gates/matrix-guide-shape/) | `guide` `doc` | A module's method guide keeps its scale, criteria, weights and vetoes |
 | [`nav-annotated`](/docs/gates/nav-annotated/) | `code` | Every navigation call — back and reset included — carries `@navigates:` naming the screen it leads to, or `@no-nav: <reason>` |
 | [`nav-matches-spec`](/docs/gates/nav-matches-spec/) | `spec` | A screen's Out table and its code's `@navigates:` flags name the same screens |
 | [`nav-reachable`](/docs/gates/nav-reachable/) | `spec` | Every screen is reachable from the app's entry routes (`navigation.entry`) |
 | [`nav-symmetric`](/docs/gates/nav-symmetric/) | `spec` | A screen's Out leads to another exactly when that one's In comes from it |
 | [`operation-implemented`](/docs/gates/operation-implemented/) | `code` `contract` | Every operation of the contract has one handler marked @operationId, and every @operationId names an operation of the contract |
+| [`radar-rendered`](/docs/gates/radar-rendered/) | `adr` | The radar table an ADR shows is the one its data computes |
 | [`record-cited-exists`](/docs/gates/record-cited-exists/) | `spec` `code` `test` `doc` `adr` `decision` | Every record a file cites is declared |
 | [`record-cited-superseded`](/docs/gates/record-cited-superseded/) | `spec` `code` `test` `doc` | No file cites a superseded record instead of its successor |
 | [`record-code-unique`](/docs/gates/record-code-unique/) | `adr` `decision` `requirement` `principle` `premise` | No two records share a code |

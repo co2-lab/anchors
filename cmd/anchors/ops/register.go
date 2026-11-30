@@ -28,4 +28,5 @@ func Register(root *cobra.Command) {
 	root.AddCommand(newPipelineCmd())
 	root.AddCommand(newLoadCmd())
 	root.AddCommand(newRemoteCmd())
+	root.AddCommand(newRadarCmd())
 }

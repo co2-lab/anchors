@@ -2242,3 +2242,25 @@ func TestDesignLayer(t *testing.T) {
 		}
 	})
 }
+
+func TestModules(t *testing.T) {
+	t.Run("CNFGO-B89: The project adopts a conformance module, with its method guide and the severity that caps its gates", func(t *testing.T) {
+		c, err := load(t, "version: 8\nmodules:\n  architecture: { method: docs/radar.md, severity: { fail: inform } }\n")
+		if err != nil || c.Modules["architecture"].Method != "docs/radar.md" || c.Modules["architecture"].Severity.Fail != ActionInform {
+			t.Errorf("%v %+v", err, c)
+		}
+		if m, ok := ModuleOf("matrix-floor"); !ok || m != "architecture" {
+			t.Errorf("the module of a gate: %s %v", m, ok)
+		}
+	})
+	t.Run("CNFGO-E20: A module Anchors does not have, or a severity out of order, refuses the configuration", func(t *testing.T) {
+		for body, says := range map[string]string{
+			"modules:\n  risk: {}\n": "no module of that name",
+			"modules:\n  architecture: { severity: { fail: inform, pending: block } }\n": "modules.architecture.severity",
+		} {
+			if _, err := load(t, "version: 8\n"+body); err == nil || !strings.Contains(err.Error(), says) {
+				t.Errorf("%q: %v", body, err)
+			}
+		}
+	})
+}

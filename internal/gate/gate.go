@@ -712,17 +712,27 @@ func markSeverityAt(g config.Gate, root string, r *Result) {
 }
 
 // capByLayer lowers, after markSeverity, what the result's level does to what the target's
-// layer allows (`layers.<name>.severity`): a layer adopted gradually informs where its gates
+// layer allows (`layers.<name>.severity`), and to what the gate's module allows
+// (`modules.<name>.severity`): a layer or a module adopted gradually informs where its gates
 // would bar.
 func capByLayer(cfg *config.Config, n mapx.Node, r *Result) {
 	if cfg == nil || r.Action == "" {
 		return
 	}
+	level := map[Verdict]string{Fail: config.LevelFail, Diverge: config.LevelDivergence, Pending: config.LevelPending, Awaiting: config.LevelAwaiting}[r.Verdict]
+	// A module's severity caps its gates (`modules.<name>.severity`), as a layer's caps its files.
+	if mod, ok := config.ModuleOf(r.Gate); ok {
+		if m, adopted := cfg.Modules[mod]; adopted && m.Severity != nil {
+			if capped := (config.Layer{Severity: m.Severity}).CapAction(level, r.Action); capped != r.Action {
+				r.Action = capped
+				r.Impede = false
+			}
+		}
+	}
 	l, ok := cfg.Layers[n.Layer]
 	if !ok || l.Severity == nil {
 		return
 	}
-	level := map[Verdict]string{Fail: config.LevelFail, Diverge: config.LevelDivergence, Pending: config.LevelPending, Awaiting: config.LevelAwaiting}[r.Verdict]
 	if capped := l.CapAction(level, r.Action); capped != r.Action {
 		r.Action = capped
 		r.Impede = false

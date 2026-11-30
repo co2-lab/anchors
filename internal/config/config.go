@@ -151,10 +151,13 @@ type Config struct {
 	ArchitectureMode string `yaml:"architecture_mode,omitempty"`
 	// Notify routes the events Anchors produces to a chat, each through the webhook whose URL
 	// an environment variable holds (NTFYO).
-	Notify  []NotifyRoute `yaml:"notify,omitempty"`
-	Governs []GovernRule  `yaml:"governs,omitempty"` // dimensão vertical (arestas de alto grau)
-	Gates   []Gate        `yaml:"gates,omitempty"`   // os gates de qualidade (QUALITY §3-§5)
-	Recode  *Recode       `yaml:"recode,omitempty"`  // convenções de projeto p/ `anchors recode`
+	Notify []NotifyRoute `yaml:"notify,omitempty"`
+	// Modules are the conformance modules the project adopts (MTGTM): their method guide and
+	// the severity that caps their gates.
+	Modules map[string]Module `yaml:"modules,omitempty"`
+	Governs []GovernRule      `yaml:"governs,omitempty"` // dimensão vertical (arestas de alto grau)
+	Gates   []Gate            `yaml:"gates,omitempty"`   // os gates de qualidade (QUALITY §3-§5)
+	Recode  *Recode           `yaml:"recode,omitempty"`  // convenções de projeto p/ `anchors recode`
 	// Tests e Mutation declaram COMO este projeto produz sinal de teste: o comando é
 	// do projeto, a amarração ao mapa é do Anchors. Ver Suite.
 	// Severity is the project's default `severity` for its BLOCKING gates: each level a
@@ -2314,6 +2317,9 @@ func Load(path string) (*Config, error) {
 	default:
 		return nil, fmt.Errorf("%s: architecture_mode %q — write config, spec, dsl or none", filepath.Base(path), c.ArchitectureMode)
 	}
+	if err := c.validateModules(); err != nil {
+		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
+	}
 	if err := validateNotify(c.Notify); err != nil {
 		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
 	}
@@ -3913,6 +3919,51 @@ func validateNotify(routes []NotifyRoute) error {
 		}
 		if !envNameRE.MatchString(r.WebhookEnv) {
 			return fmt.Errorf("notify[%d]: webhook_env names the environment variable that holds the webhook's URL, never the URL itself; got %q", i, r.WebhookEnv)
+		}
+	}
+	return nil
+}
+
+// Module is a conformance module the project adopts: the method guide its judged gates read
+// (`method:`, a path in the project), and the severity that caps what its gates' verdicts do.
+type Module struct {
+	Method   string    `yaml:"method,omitempty" path:"read"`
+	Severity *Severity `yaml:"severity,omitempty"`
+}
+
+// ModuleGates are each module's gates, by name.
+var ModuleGates = map[string][]string{
+	"architecture": {
+		"record-code-unique", "record-shape", "record-cited-exists", "record-cited-superseded", "record-history-kept",
+		"decision-realised", "matrix-floor", "matrix-guide-shape", "radar-rendered",
+		"architecture-tree", "layer-in-container", "relationship-honored", "component-specified",
+		"api-on-relationship", "data-ownership", "containers-agree",
+	},
+}
+
+// ModuleOf is the module a gate belongs to, and whether it belongs to one.
+func ModuleOf(gate string) (string, bool) {
+	for m, gates := range ModuleGates {
+		for _, g := range gates {
+			if g == gate {
+				return m, true
+			}
+		}
+	}
+	return "", false
+}
+
+// validateModules refuses a module Anchors does not have, and a severity out of order.
+func (c *Config) validateModules() error {
+	for name, m := range c.Modules {
+		if _, ok := ModuleGates[name]; !ok {
+			return fmt.Errorf("modules.%s: no module of that name (architecture)", name)
+		}
+		if m.Severity != nil {
+			probe := Gate{Name: "modules." + name + ".severity", Blocking: Bool(true), Severity: m.Severity}
+			if err := probe.checkSeverity(); err != nil {
+				return err
+			}
 		}
 	}
 	return nil

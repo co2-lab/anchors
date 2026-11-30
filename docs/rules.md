@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:1de370fc6d3c8e33 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:305fbd049d2c9333 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2532,9 +2532,15 @@ in `layers/`.
 
 - [PCSPA-E03 — GitHub cannot be asked — no `gh`, no answer —, or `record` names a stage with no `verify:`.](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
 
+### [RDCMR — Radar — write each ADR's radar table from its data](layers/comando.md#rdcmr--radar--write-each-adrs-radar-table-from-its-data)
+
+- [RDCMR-B01 — Each ADR of the map that holds a radar gets its table written between its markers, saying its winner and choice; an ADR with no markers, or a block that does not read, is said and left; a table already the one the data computes is not written again. (`newRadarCmd`)](layers/comando.md#rdcmr--radar--write-each-adrs-radar-table-from-its-data)
+
+- [RDCMR-E01 — The root, the map, or an ADR of it cannot be read, or an ADR cannot be written.](layers/comando.md#rdcmr--radar--write-each-adrs-radar-table-from-its-data)
+
 ### [OPRGP — OpsRegister — the operation commands reach the CLI through one registration point](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point)
 
-- [OPRGP-B01 — The root receives the operation commands: board, branch, changelog, code, commit-msg, docs, freeze, generated-paths, init, install-hooks, load, migrate, new, pipeline, remote, settings, suggest, synthesize, thaw and version.](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point)
+- [OPRGP-B01 — The root receives the operation commands: board, branch, changelog, code, commit-msg, docs, freeze, generated-paths, init, install-hooks, load, migrate, new, pipeline, radar, remote, settings, suggest, synthesize, thaw and version.](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point)
 
 - [OPRGP-I01 — Each operation command is registered exactly once.](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point)
 
@@ -3756,6 +3762,8 @@ in `layers/`.
 
 - [CNFGO-B88 — A design layer declares the regular expression of a use of its tokens in the code (`token_pattern:`, its first group the token's path), and an item selector may find its items at every depth (`select: "**"` with `leaf:`). (DSGTD, ARITR)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
+- [CNFGO-B89 — The project adopts a conformance module (`modules:` — `architecture`), with the method guide its judged gates read (`method:`) and the severity that caps its gates; each gate's module is known. (MTGTM, `Module`, `ModuleOf`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+
 - [CNFGO-I01 — What the configuration writer saves, the loader reads back with the same layers and gates (`Save`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-I02 — Refusing unknown keys never refuses a known one: a file that uses only declared keys loads complete.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
@@ -3803,6 +3811,8 @@ in `layers/`.
 - [CNFGO-E18 — `architecture_mode` is another word.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-E19 — A notify route takes no event or one Anchors does not produce, or its `webhook_env` is no variable's name — a URL written in its place included.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+
+- [CNFGO-E20 — A module Anchors does not have, or a module's severity out of order.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 ### [CNTNR — Containers — what runs separately, and which layers run inside each](layers/config.md#cntnr--containers--what-runs-separately-and-which-layers-run-inside-each)
 
@@ -5577,6 +5587,22 @@ in `layers/`.
 - [MRPRM-X02 — Does not decide WHICH rules live at two ends.](layers/gate.md#mrprm--markerparity--the-same-rule-has-to-appear-at-both-ends-that-fulfil-it)
 
 - [MRPRM-X03 — Does not read a file whose comments the project does not declare (`dialect.comments`) — a binary among them.](layers/gate.md#mrprm--markerparity--the-same-rule-has-to-appear-at-both-ends-that-fulfil-it)
+
+### [MTGTM — Matrix gates — the radar's floor, its table, the method guide's shape, the module's severity](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity)
+
+- [MTGTM-B01 — A radar on the floor — enough criteria and options, every weight, every score in the scale with evidence, the winner chosen or the choice explained by an adjustment with a reason — passes; an ADR with no radar is skipped. (`checkMatrixFloor`, `adjusted`)](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity)
+
+- [MTGTM-B02 — The table between the ADR's markers being the one the radar's data computes passes. (`checkRadarRendered`)](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity)
+
+- [MTGTM-B03 — A module's method guide with headings for its scale, criteria, weights and vetoes, in English or Portuguese, passes; a file that is no module's guide is skipped. (`checkMatrixGuideShape`)](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity)
+
+- [MTGTM-B04 — A module's severity caps what its gates' verdicts do, as a layer's caps its files; a gate of no module is left as it is. (`capByLayer`, `config.ModuleOf`)](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity)
+
+- [MTGTM-E01 — Fewer than three criteria or two options, a criterion with no weight, a score out of the scale or with no evidence, no choice, a vetoed choice, or a choice other than the winner with no adjustment.](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity)
+
+- [MTGTM-E02 — No markers for the table, or a table other than the one the data computes.](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity)
+
+- [MTGTM-E03 — The guide lacks one of its four sections.](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity)
 
 ### [MKSTP — MockStampGenerator — writes the missing `@contract` stamps, and never rewrites one](layers/gate.md#mkstp--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
 
@@ -9689,6 +9715,14 @@ in `layers/`.
 - [PRFLP-I02 — A merge never unticks: an item ticked on our side is ticked in the result whatever their side says.](layers/scan.md#prflp--progressfile--a-plans-progress-companion-how-it-is-named-and-how-two-sides-of-it-merge)
 
 - [PRFLP-X01 — An item's identity is its text after the checkbox; an item whose text differs between the sides is two items, and both are kept.](layers/scan.md#prflp--progressfile--a-plans-progress-companion-how-it-is-named-and-how-two-sides-of-it-merge)
+
+### [DCMTD — Decision matrix — an ADR's radar, its data in the ADR, its result computed](layers/scan.md#dcmtd--decision-matrix--an-adrs-radar-its-data-in-the-adr-its-result-computed)
+
+- [DCMTD-B01 — An ADR's radar block is read; each option's weighted mean is the weights times its scores over the weights, and the winner is the best mean among the options no criterion vetoes, the first by name on a tie; an ADR with no block has no radar. (`ExtractRadar`, `Radar.Mean`, `Radar.Winner`)](layers/scan.md#dcmtd--decision-matrix--an-adrs-radar-its-data-in-the-adr-its-result-computed)
+
+- [DCMTD-B02 — The derived table lists each criterion's weight and each option's score, each option's weighted mean with its veto, and the winner and the choice; it is written between the ADR's markers, and read back from them. (`Radar.Table`, `WithRadarTable`, `RenderedRadar`)](layers/scan.md#dcmtd--decision-matrix--an-adrs-radar-its-data-in-the-adr-its-result-computed)
+
+- [DCMTD-E01 — The block is not YAML, or has a field the radar does not know.](layers/scan.md#dcmtd--decision-matrix--an-adrs-radar-its-data-in-the-adr-its-result-computed)
 
 ### [DCRCD — Decision records — the decisions the code depends on, in the project's own codes](layers/scan.md#dcrcd--decision-records--the-decisions-the-code-depends-on-in-the-projects-own-codes)
 

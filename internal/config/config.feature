@@ -641,3 +641,15 @@ Feature: Config — loads the project's anchors.yaml, refuses what it cannot hon
     Given a tokens layer with a token_pattern and a selector of every depth on $value
     When the configuration is loaded
     Then the layer carries both
+
+  @CNFGO-B89 @unit-level
+  Scenario: The project adopts a conformance module, with its method guide and the severity that caps its gates
+    Given the architecture module with a method guide and a fail that informs
+    When the configuration is loaded
+    Then the module carries both, and matrix-floor is one of its gates
+
+  @CNFGO-E20 @unit-level
+  Scenario: A module Anchors does not have, or a severity out of order, refuses the configuration
+    Given a module risk, and the architecture module with levels out of order
+    When each is loaded
+    Then neither loads, naming why

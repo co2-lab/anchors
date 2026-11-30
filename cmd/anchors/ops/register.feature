@@ -12,7 +12,7 @@ Feature: OpsRegister — the operation commands reach the CLI through one regist
   Scenario: The root receives the operation commands
     Given a bare root command
     When the operations are registered
-    Then its commands are board, branch, changelog, code, commit-msg, docs, freeze, generated-paths, init, install-hooks, load, migrate, new, pipeline, remote, settings, suggest, synthesize, thaw and version
+    Then its commands are board, branch, changelog, code, commit-msg, docs, freeze, generated-paths, init, install-hooks, load, migrate, new, pipeline, radar, remote, settings, suggest, synthesize, thaw and version
 
   @OPRGP-I01 @unit-level
   Scenario: Each operation command is registered exactly once

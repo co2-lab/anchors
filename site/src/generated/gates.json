@@ -706,6 +706,14 @@
         "slug": "docs/gates/layer-in-container"
       },
       {
+        "label": "matrix-floor",
+        "slug": "docs/gates/matrix-floor"
+      },
+      {
+        "label": "matrix-guide-shape",
+        "slug": "docs/gates/matrix-guide-shape"
+      },
+      {
         "label": "nav-annotated",
         "slug": "docs/gates/nav-annotated"
       },
@@ -724,6 +732,10 @@
       {
         "label": "operation-implemented",
         "slug": "docs/gates/operation-implemented"
+      },
+      {
+        "label": "radar-rendered",
+        "slug": "docs/gates/radar-rendered"
       },
       {
         "label": "record-cited-exists",

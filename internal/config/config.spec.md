@@ -172,6 +172,7 @@ patterns a spec governs.
 | `CNFGO-B86` | The project says which source of its architecture rules (`architecture_mode:` — `config`, the default, `spec`, `dsl`, `none`). (ARGTR, C4CNC) |
 | `CNFGO-B87` | `notify:` routes events — by name, or by family (`monitor.*`) — to a channel, through the webhook whose URL the environment variable it names holds (NTFYO). (`NotifyRoute`, `NotifyRoute.Takes`, `NotifyEvents`) |
 | `CNFGO-B88` | A design layer declares the regular expression of a use of its tokens in the code (`token_pattern:`, its first group the token's path), and an item selector may find its items at every depth (`select: "**"` with `leaf:`). (DSGTD, ARITR) |
+| `CNFGO-B89` | The project adopts a conformance module (`modules:` — `architecture`), with the method guide its judged gates read (`method:`) and the severity that caps its gates; each gate's module is known. (MTGTM, `Module`, `ModuleOf`) |
 
 ## Invariants
 
@@ -213,6 +214,7 @@ Most failures of the load are the refusals stated as behaviours; the rows below 
 | `CNFGO-E17` | A layer's `code_pattern` or `token_pattern` is no regular expression. | The configuration does not load, naming the layer's pattern. | A pattern that cannot match makes every record of the layer invisible. |
 | `CNFGO-E18` | `architecture_mode` is another word. | The configuration does not load, naming the modes. | A mode nobody can honour would leave the architecture with no source confronted. |
 | `CNFGO-E19` | A notify route takes no event or one Anchors does not produce, or its `webhook_env` is no variable's name — a URL written in its place included. | The configuration does not load, naming the route. | The URL is a secret, and the file is versioned. |
+| `CNFGO-E20` | A module Anchors does not have, or a module's severity out of order. | The configuration does not load, naming the module. | A module nobody ships, or a cap that reads backwards, would confront nothing as declared. |
 
 ## Open Decisions
 

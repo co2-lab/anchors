@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:4bea6d5cae29f265 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:e36379ece46f980d — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -2296,6 +2296,10 @@ is what the test proves.
 
 - [A stage's outcome, passed or failed, goes where the project routes it](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed) `PCSPA-B10`
 
+- [radar writes each ADR's table between its markers, says the one with none, and writes nothing twice](layers/comando.md#rdcmr--radar--write-each-adrs-radar-table-from-its-data) `RDCMR-B01`
+
+- [A map that cannot be read fails the command](layers/comando.md#rdcmr--radar--write-each-adrs-radar-table-from-its-data) `RDCMR-E01`
+
 - [The root receives the operation commands](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point) `OPRGP-B01`
 
 - [Each operation command is registered exactly once](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point) `OPRGP-I01`
@@ -3487,6 +3491,10 @@ is what the test proves.
 - [A route with no event, an unknown event, or a URL where the variable's name goes refuses the configuration](layers/config.md#cnfgo-e19--a-route-with-no-event-an-unknown-event-or-a-url-where-the-variables-name-goes-refuses-the-configuration) `CNFGO-E19`
 
 - [A design layer declares how the code uses its tokens, and finds them at every depth](layers/config.md#cnfgo-b88--a-design-layer-declares-how-the-code-uses-its-tokens-and-finds-them-at-every-depth) `CNFGO-B88`
+
+- [The project adopts a conformance module, with its method guide and the severity that caps its gates](layers/config.md#cnfgo-b89--the-project-adopts-a-conformance-module-with-its-method-guide-and-the-severity-that-caps-its-gates) `CNFGO-B89`
+
+- [A module Anchors does not have, or a severity out of order, refuses the configuration](layers/config.md#cnfgo-e20--a-module-anchors-does-not-have-or-a-severity-out-of-order-refuses-the-configuration) `CNFGO-E20`
 
 - [The declared containers come back as written, and a missing config has none](layers/config.md#cntnr-b01--the-declared-containers-come-back-as-written-and-a-missing-config-has-none) `CNTNR-B01`
 
@@ -5057,6 +5065,20 @@ is what the test proves.
 - [The gate does not decide which rules live at two ends](layers/gate.md#mrprm--markerparity--the-same-rule-has-to-appear-at-both-ends-that-fulfil-it) `MRPRM-X02`
 
 - [A file whose comments the project does not declare is not read](layers/gate.md#mrprm--markerparity--the-same-rule-has-to-appear-at-both-ends-that-fulfil-it) `MRPRM-X03`
+
+- [A radar on the floor passes; an ADR with none is skipped](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity) `MTGTM-B01`
+
+- [The table between the markers being the one the data computes passes](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity) `MTGTM-B02`
+
+- [A module's method guide with its four sections passes; another file is skipped](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity) `MTGTM-B03`
+
+- [A module's severity caps what its gates' verdicts do](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity) `MTGTM-B04`
+
+- [A radar off the floor fails naming each defect](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity) `MTGTM-E01`
+
+- [No markers, or a table other than the one the data computes, fails](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity) `MTGTM-E02`
+
+- [A guide missing one of its sections fails naming it](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity) `MTGTM-E03`
 
 - [A generated stamp passes the gate, and a change to its snippet fails it](layers/gate.md#mkstp--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one) `MKSTP-B01`
 
@@ -8803,6 +8825,12 @@ is what the test proves.
 - [An item whose text differs between the sides is kept twice](layers/scan.md#prflp-x01--an-item-whose-text-differs-between-the-sides-is-kept-twice) `PRFLP-X01`
 
 - [The project's progress file stays out of the map](layers/scan.md#prflp-b08--the-projects-progress-file-stays-out-of-the-map) `PRFLP-B08`
+
+- [An ADR's radar block is read, each mean computed, and the winner is the best one no criterion vetoes](layers/scan.md#dcmtd-b01--an-adrs-radar-block-is-read-each-mean-computed-and-the-winner-is-the-best-one-no-criterion-vetoes) `DCMTD-B01`
+
+- [The derived table is written between the ADR's markers](layers/scan.md#dcmtd-b02--the-derived-table-is-written-between-the-adrs-markers) `DCMTD-B02`
+
+- [A radar block that does not read, or has a field it lacks, is said](layers/scan.md#dcmtd-e01--a-radar-block-that-does-not-read-or-has-a-field-it-lacks-is-said) `DCMTD-E01`
 
 - [A log's rows whose first cell is a code are records, with the status in the project's words, the successor of a superseded one and why one is realised by no code](layers/scan.md#dcrcd-b01--a-logs-rows-whose-first-cell-is-a-code-are-records-with-the-status-in-the-projects-words-the-successor-of-a-superseded-one-and-why-one-is-realised-by-no-code) `DCRCD-B01`
 

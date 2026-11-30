@@ -1143,6 +1143,13 @@ func catalogChecks(chosen map[string]bool, projetoNovo bool) []config.Gate {
 		Measures: "every state a spec registers has its frame in the design (<CODE>-<state>)"})
 	add("code", config.Gate{Name: "inventory-specified", On: []string{"design"},
 		Measures: "every component of the design inventory names a spec of the map"})
+	// The decision matrix of an ADR (MTGTM).
+	add("code", config.Gate{Name: "matrix-floor", On: []string{"adr"},
+		Measures: "an ADR's radar compares at least 3 criteria and 2 options, weights every criterion, scores every option inside the scale with evidence, and chooses the winner or explains why not"})
+	add("code", config.Gate{Name: "radar-rendered", On: []string{"adr"},
+		Measures: "the radar table an ADR shows is the one its data computes"})
+	add("code", config.Gate{Name: "matrix-guide-shape", On: []string{"guide", "doc"},
+		Measures: "a module's method guide keeps its scale, criteria, weights and vetoes"})
 	add("code", config.Gate{Name: "api-contracts-resolve", On: []string{"code"}, Tags: []string{"interface"},
 		Measures: "every contract an API unit's body and responses cite is a spec with a Domain, and no response leaves its contract unsaid"})
 	add("code", config.Gate{Name: "api-errors-declared", On: []string{"code"}, Tags: []string{"interface"},
