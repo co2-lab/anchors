@@ -2,7 +2,7 @@
 # @anchors
 #   code: GTFTG
 #   ref: GTENG
-#   updated_at: 2026-11-26
+#   updated_at: 2026-11-30
 #   layer: feature
 
 @GTENG
@@ -326,3 +326,9 @@ Feature: GateEngine — which gates reach which node, and what the run concludes
     Given waivers naming a spec that passes and a code no node carries
     When the results are read
     Then both waivers are listed, the first with the spec that passed and the second with none
+
+  @GTENG-B42 @unit-level
+  Scenario: A layer's severity lowers what each level of a gate's verdict does on its files, and never raises it
+    Given a blocking gate failing on a spec of a layer
+    When the layer declares no severity, a fail that informs, and a fail that blocks on an informative gate
+    Then the first bars, the second informs, and the third does not bar

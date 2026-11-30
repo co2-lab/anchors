@@ -2169,3 +2169,17 @@ func TestLayerContractMode(t *testing.T) {
 		}
 	})
 }
+
+func TestLayerSeverity(t *testing.T) {
+	t.Run("CNFGO-B84: A layer declares a severity that caps its gates' verdicts on its files", func(t *testing.T) {
+		c, err := load(t, "version: 8\nlayers:\n  api:\n    kind: contract\n    pattern: \"*.yaml\"\n    severity: { fail: inform }\n")
+		if err != nil || c.Layers["api"].Severity == nil || c.Layers["api"].CapAction(LevelFail, ActionBlock) != ActionInform || c.Layers["api"].CapAction(LevelFail, ActionIgnore) != ActionIgnore {
+			t.Errorf("%v %+v", err, c)
+		}
+	})
+	t.Run("CNFGO-E16: A layer severity whose levels are out of order refuses the configuration", func(t *testing.T) {
+		if _, err := load(t, "version: 8\nlayers:\n  api:\n    kind: contract\n    pattern: \"*.yaml\"\n    severity: { fail: inform, pending: block }\n"); err == nil || !strings.Contains(err.Error(), "layers.api.severity") {
+			t.Errorf("%v", err)
+		}
+	})
+}

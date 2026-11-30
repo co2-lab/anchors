@@ -1759,3 +1759,26 @@ func TestWaiverSaysWhatItSpared(t *testing.T) {
 		t.Errorf("a gate that did not run says nothing of its waivers: %+v", got)
 	}
 }
+
+func TestLayerSeverityLowers(t *testing.T) {
+	t.Run("GTENG-B42: A layer's severity lowers what each level of a gate's verdict does on its files, and never raises it", func(t *testing.T) {})
+	root := t.TempDir()
+	if err := os.WriteFile(filepath.Join(root, "empty.md"), []byte("   \n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	g := config.Gate{Name: "non-empty", ID: "non-empty", On: []string{"spec"}, Check: "non-empty", Blocking: config.Bool(true)}
+	run := func(sev *config.Severity) Result {
+		cfg := &config.Config{Layers: map[string]config.Layer{"adopting": {Kind: "spec", Severity: sev}}}
+		return RunWithConfig([]config.Gate{g}, []mapx.Node{{ID: "empty.md", Kind: mapx.KindSpec, Layer: "adopting"}}, root, nil, cfg)[0]
+	}
+	if r := run(nil); r.Verdict != Fail || !r.Blocks() {
+		t.Fatalf("a blocking gate's failure bars: %+v", r)
+	}
+	if r := run(&config.Severity{Fail: config.ActionInform}); r.Verdict != Fail || r.Blocks() || r.Action != config.ActionInform {
+		t.Errorf("the layer's inform lowers it: %+v", r)
+	}
+	g.Blocking = config.Bool(false)
+	if r := run(&config.Severity{Fail: config.ActionBlock}); r.Blocks() {
+		t.Errorf("a layer never raises: %+v", r)
+	}
+}

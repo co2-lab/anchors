@@ -1715,10 +1715,13 @@ type Layer struct {
 	Mode string `yaml:"mode,omitempty"`
 	// Generate is the command that prints a `code`-mode contract from the code, for the file
 	// given as `$1`.
-	Generate string   `yaml:"generate,omitempty"`
-	Tags     []string `yaml:"tags,omitempty"`                // rótulos p/ governs (ex.: frontend, mobile)
-	Regime   string   `yaml:"regime,omitempty"`              // comportamental|declarativo|misto
-	Exclude  []string `yaml:"exclude,omitempty" path:"glob"` // globs a excluir (derivados que casam o glob amplo)
+	Generate string `yaml:"generate,omitempty"`
+	// Severity caps, on the layer's files, what each level of every gate's verdict does — the
+	// adoption of a layer new to the project: it lowers, and never raises.
+	Severity *Severity `yaml:"severity,omitempty"`
+	Tags     []string  `yaml:"tags,omitempty"`                // rótulos p/ governs (ex.: frontend, mobile)
+	Regime   string    `yaml:"regime,omitempty"`              // comportamental|declarativo|misto
+	Exclude  []string  `yaml:"exclude,omitempty" path:"glob"` // globs a excluir (derivados que casam o glob amplo)
 	// Support: globs, among the files of this layer, of files that SUPPORT the tests
 	// without being tests — sub-flows other flows call, suite aggregators, helper files.
 	// They stay in the map (a change to a helper still reaches every test that uses it),
@@ -3794,6 +3797,12 @@ func (c *Config) validateItems() error {
 		default:
 			return fmt.Errorf("layers.%s.mode: %q — write spec, contract, code or none", name, l.Mode)
 		}
+		if l.Severity != nil {
+			probe := Gate{Name: "layers." + name + ".severity", Blocking: Bool(true), Severity: l.Severity}
+			if err := probe.checkSeverity(); err != nil {
+				return err
+			}
+		}
 		for i, s := range c.Layers[name].Items {
 			if strings.TrimSpace(s.Kind) == "" || strings.TrimSpace(s.Select) == "" {
 				return fmt.Errorf("layers.%s.items[%d]: an item needs its kind and the path to it (select:)", name, i)
@@ -3801,4 +3810,18 @@ func (c *Config) validateItems() error {
 		}
 	}
 	return nil
+}
+
+// CapAction is the action a level of a verdict takes on a file of the layer: the gate's, lowered
+// to the layer's severity when the layer declares one weaker.
+func (l Layer) CapAction(level, action string) string {
+	if l.Severity == nil {
+		return action
+	}
+	limit := map[string]string{LevelFail: l.Severity.Fail, LevelDivergence: l.Severity.Divergence, LevelPending: l.Severity.Pending, LevelAwaiting: l.Severity.Awaiting}[level]
+	strength := map[string]int{ActionIgnore: 0, ActionInform: 1, ActionBlock: 2}
+	if limit == "" || strength[limit] >= strength[action] {
+		return action
+	}
+	return limit
 }

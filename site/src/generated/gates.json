@@ -700,6 +700,14 @@
       {
         "label": "used-by-declared",
         "slug": "docs/gates/used-by-declared"
+      },
+      {
+        "label": "version-tested",
+        "slug": "docs/gates/version-tested"
+      },
+      {
+        "label": "workflow-of-scenario",
+        "slug": "docs/gates/workflow-of-scenario"
       }
     ]
   }

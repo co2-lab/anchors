@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:19ba61d26c121f93 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:4bd82f4c4e5abb83 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -3734,6 +3734,8 @@ in `layers/`.
 
 - [CNFGO-B83 — A contract layer says which side rules it (`mode:` — `spec`, `contract`, `code`, `none`) and, in `code` mode, the command that prints it from the code (`generate:`); an item selector may name the contract's kind its items are twins of (`twin:`). (CNMDC)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
+- [CNFGO-B84 — A layer declares a severity (`severity:`, the levels of a gate's) that caps what its gates' verdicts do on its files: it lowers, never raises (GTENG-B42). (`Layer.CapAction`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+
 - [CNFGO-I01 — What the configuration writer saves, the loader reads back with the same layers and gates (`Save`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-I02 — Refusing unknown keys never refuses a known one: a file that uses only declared keys loads complete.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
@@ -3773,6 +3775,8 @@ in `layers/`.
 - [CNFGO-E14 — A layer's item has no kind or no path (`select`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-E15 — A layer's `mode` is not `spec`, `contract`, `code` or `none`, or is `code` with no `generate` command.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+
+- [CNFGO-E16 — A layer's severity has its levels out of order — a lesser level stronger than a graver one.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 ### [CNTNR — Containers — what runs separately, and which layers run inside each](layers/config.md#cntnr--containers--what-runs-separately-and-which-layers-run-inside-each)
 
@@ -4335,6 +4339,16 @@ in `layers/`.
 - [CNMDC-E01 — A `code`-mode contract differs from what its command prints, or the command fails.](layers/gate.md#cnmdc--contract-modes--which-side-of-a-contract-rules-and-its-twins-in-other-artifacts)
 
 - [CNMDC-E02 — A twin lacks a field its namesake has, or has one it lacks.](layers/gate.md#cnmdc--contract-modes--which-side-of-a-contract-rules-and-its-twins-in-other-artifacts)
+
+### [CNPRC — Contract proof — every promised version tested, every API workflow a declared scenario](layers/gate.md#cnprc--contract-proof--every-promised-version-tested-every-api-workflow-a-declared-scenario)
+
+- [CNPRC-B01 — Every version an operation promises — its own and those it still serves — that a test calls at that version passes. (`checkVersionTested`)](layers/gate.md#cnprc--contract-proof--every-promised-version-tested-every-api-workflow-a-declared-scenario)
+
+- [CNPRC-B02 — An API workflow tagged with a scenario the spec of its unit declares passes. (`checkWorkflowOfScenario`)](layers/gate.md#cnprc--contract-proof--every-promised-version-tested-every-api-workflow-a-declared-scenario)
+
+- [CNPRC-E01 — A promised version no test calls; a call outside a test counts for none.](layers/gate.md#cnprc--contract-proof--every-promised-version-tested-every-api-workflow-a-declared-scenario)
+
+- [CNPRC-E02 — A workflow names a scenario no spec declares.](layers/gate.md#cnprc--contract-proof--every-promised-version-tested-every-api-workflow-a-declared-scenario)
 
 ### [CSDCN — ContractStatusDeclared — the output contract lists the status codes the code really returns, and only those](layers/gate.md#csdcn--contractstatusdeclared--the-output-contract-lists-the-status-codes-the-code-really-returns-and-only-those)
 
@@ -5213,6 +5227,8 @@ in `layers/`.
 - [GTENG-B40 — A target a waiver names is still confronted. When the gate does not pass it, the result is a skip whose detail gives the waiver's reason and what it spared; when the gate passes it, the pass stands. Either way the result records which waiver matched it.](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes)
 
 - [GTENG-B41 — Of the gates that ran, a waiver restricted to a target that spared nothing is listed, with the targets that passed without it, or none when it matched no target confronted. (`Waiver.Idle`)](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes)
+
+- [GTENG-B42 — On a target whose layer declares a severity, each level of a gate's verdict does at most what the layer allows: a layer adopted gradually informs where its gates would bar, and never bars where they inform. (`capByLayer`, `Layer.CapAction`)](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes)
 
 - [GTENG-B06 — An UNREADABLE target does not apply: better to stop charging than to charge blind.](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes)
 

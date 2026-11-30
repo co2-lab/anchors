@@ -212,5 +212,7 @@ Every gate below is generated from the catalog in the code. `anchors init` seeds
 | [`schema-bound`](/docs/gates/schema-bound/) | `code` `test` | Every object the code marks as a schema of the contract binds, between @schema and @schema-end, the properties the contract has, as many as it declares |
 | [`twins-agree`](/docs/gates/twins-agree/) | `contract` `schema` `architecture` `design` | Every item another artifact holds as a twin of the contract's — a GraphQL type, a table — has the same fields as its namesake |
 | [`used-by-declared`](/docs/gates/used-by-declared/) | `code` `test` | Every symbol another file imports carries `@used-by:` with exactly the codes of who imports it |
+| [`version-tested`](/docs/gates/version-tested/) | `contract` | Every version an operation promises — its own and those it still serves — has a test marked @operationId: <id>@<version> |
+| [`workflow-of-scenario`](/docs/gates/workflow-of-scenario/) | `contract` | Every API workflow tagged with a scenario proves a scenario a spec declares |
 
 <!-- gate-reference:end -->

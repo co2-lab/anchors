@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:731e3f77458bcaf9 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:9dd18c1995e78c3b — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -3460,6 +3460,10 @@ is what the test proves.
 
 - [An unknown mode, or code mode with no generate command, refuses the configuration](layers/config.md#cnfgo-e15--an-unknown-mode-or-code-mode-with-no-generate-command-refuses-the-configuration) `CNFGO-E15`
 
+- [A layer declares a severity that caps its gates' verdicts on its files](layers/config.md#cnfgo-b84--a-layer-declares-a-severity-that-caps-its-gates-verdicts-on-its-files) `CNFGO-B84`
+
+- [A layer severity whose levels are out of order refuses the configuration](layers/config.md#cnfgo-e16--a-layer-severity-whose-levels-are-out-of-order-refuses-the-configuration) `CNFGO-E16`
+
 - [The declared containers come back as written, and a missing config has none](layers/config.md#cntnr-b01--the-declared-containers-come-back-as-written-and-a-missing-config-has-none) `CNTNR-B01`
 
 - [The internal containers are the declared ones without the external, in declared order](layers/config.md#cntnr-b02--the-internal-containers-are-the-declared-ones-without-the-external-in-declared-order) `CNTNR-B02`
@@ -3959,6 +3963,14 @@ is what the test proves.
 - [A contract that differs from what its command prints fails; a command that fails is pending](layers/gate.md#cnmdc--contract-modes--which-side-of-a-contract-rules-and-its-twins-in-other-artifacts) `CNMDC-E01`
 
 - [A twin missing a field of its namesake, or carrying one it lacks, fails naming both](layers/gate.md#cnmdc--contract-modes--which-side-of-a-contract-rules-and-its-twins-in-other-artifacts) `CNMDC-E02`
+
+- [Every version an operation promises has a test that calls it at that version](layers/gate.md#cnprc--contract-proof--every-promised-version-tested-every-api-workflow-a-declared-scenario) `CNPRC-B01`
+
+- [An API workflow tagged with a scenario a spec declares passes](layers/gate.md#cnprc--contract-proof--every-promised-version-tested-every-api-workflow-a-declared-scenario) `CNPRC-B02`
+
+- [A promised version no test calls fails naming it; a call outside a test proves nothing](layers/gate.md#cnprc--contract-proof--every-promised-version-tested-every-api-workflow-a-declared-scenario) `CNPRC-E01`
+
+- [A workflow naming a scenario no spec declares fails naming it](layers/gate.md#cnprc--contract-proof--every-promised-version-tested-every-api-workflow-a-declared-scenario) `CNPRC-E02`
 
 - [A status emitted and not declared is accused by number](layers/gate.md#csdcn--contractstatusdeclared--the-output-contract-lists-the-status-codes-the-code-really-returns-and-only-those) `CSDCN-B01`
 
@@ -4773,6 +4785,8 @@ is what the test proves.
 - [A waived target is still confronted, and the report says what the waiver spared](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes) `GTENG-B40`
 
 - [A waiver restricted to a target that spared nothing is listed](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes) `GTENG-B41`
+
+- [A layer's severity lowers what each level of a gate's verdict does on its files, and never raises it](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes) `GTENG-B42`
 
 - [The guidance points to the agreement](layers/gate.md#gdgtg--guidance-gates--the-working-agreement-is-one-file-and-the-others-point-to-it) `GDGTG-B01`
 

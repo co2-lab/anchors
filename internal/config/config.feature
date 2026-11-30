@@ -587,3 +587,15 @@ Feature: Config — loads the project's anchors.yaml, refuses what it cannot hon
     Given a layer with mode derived, and one in code mode with no command
     When each configuration is loaded
     Then neither loads, naming the modes or the missing command
+
+  @CNFGO-B84 @unit-level
+  Scenario: A layer declares a severity that caps its gates' verdicts on its files
+    Given a contract layer whose severity says fail informs
+    When the configuration is loaded
+    Then a blocking failure on it informs, and an ignored one stays ignored
+
+  @CNFGO-E16 @unit-level
+  Scenario: A layer severity whose levels are out of order refuses the configuration
+    Given a layer whose fail informs and whose pending blocks
+    When the configuration is loaded
+    Then it does not load, naming the layer's severity

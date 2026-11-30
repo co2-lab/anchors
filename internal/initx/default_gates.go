@@ -1097,6 +1097,10 @@ func catalogChecks(chosen map[string]bool, projetoNovo bool) []config.Gate {
 		Measures: "a contract the code rules (mode code) is the file its generate command prints"})
 	add("code", config.Gate{Name: "twins-agree", On: []string{"contract", "schema", "architecture", "design"},
 		Measures: "every item another artifact holds as a twin of the contract's — a GraphQL type, a table — has the same fields as its namesake"})
+	add("code", config.Gate{Name: "version-tested", On: []string{"contract"},
+		Measures: "every version an operation promises — its own and those it still serves — has a test marked @operationId: <id>@<version>"})
+	add("code", config.Gate{Name: "workflow-of-scenario", On: []string{"contract"},
+		Measures: "every API workflow tagged with a scenario proves a scenario a spec declares"})
 	add("code", config.Gate{Name: "api-contracts-resolve", On: []string{"code"}, Tags: []string{"interface"},
 		Measures: "every contract an API unit's body and responses cite is a spec with a Domain, and no response leaves its contract unsaid"})
 	add("code", config.Gate{Name: "api-errors-declared", On: []string{"code"}, Tags: []string{"interface"},

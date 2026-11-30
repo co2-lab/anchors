@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:f8a6b5b4795bf778 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:b14e39148b2686dc — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 102 units and 1520 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 103 units and 1525 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APISP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -355,6 +355,27 @@ namesake's, by name, read from both files — the types are the contract tests'.
 - **CNMDC-E01** — A `code`-mode contract differs from what its command prints, or the command fails.
 
 - **CNMDC-E02** — A twin lacks a field its namesake has, or has one it lacks.
+
+
+## CNPRC — Contract proof — every promised version tested, every API workflow a declared scenario
+
+A contract promises, for each operation, its current version and the older ones it still serves
+(`x-anchors-serves`, CNVRC). The client is tested against the version it declares and the
+backend against each it serves: a test that calls the operation at a version marks it
+(`@operationId: id@1.1.0`, CNMRC), and `version-tested` asks one test per promised version.
+
+An Arazzo workflow tagged with a scenario (`x-anchors-scenario: CODE-B03`, read as its item's
+code through the layer's selector) is the API-level twin of a feature scenario.
+`workflow-of-scenario` asks that the scenario it names is one a spec declares.
+
+
+- **CNPRC-B01** — Every version an operation promises — its own and those it still serves — that a test calls at that version passes. (`checkVersionTested`)
+
+- **CNPRC-B02** — An API workflow tagged with a scenario the spec of its unit declares passes. (`checkWorkflowOfScenario`)
+
+- **CNPRC-E01** — A promised version no test calls; a call outside a test counts for none.
+
+- **CNPRC-E02** — A workflow names a scenario no spec declares.
 
 
 ## CSDCN — ContractStatusDeclared — the output contract lists the status codes the code really returns, and only those
@@ -1733,6 +1754,8 @@ restricted to codes must leave the gate RUNNING to confront everybody else.
 - **GTENG-B40** — A target a waiver names is still confronted. When the gate does not pass it, the result is a skip whose detail gives the waiver's reason and what it spared; when the gate passes it, the pass stands. Either way the result records which waiver matched it.
 
 - **GTENG-B41** — Of the gates that ran, a waiver restricted to a target that spared nothing is listed, with the targets that passed without it, or none when it matched no target confronted. (`Waiver.Idle`)
+
+- **GTENG-B42** — On a target whose layer declares a severity, each level of a gate's verdict does at most what the layer allows: a layer adopted gradually informs where its gates would bar, and never bars where they inform. (`capByLayer`, `Layer.CapAction`)
 
 - **GTENG-B06** — An UNREADABLE target does not apply: better to stop charging than to charge blind.
 
