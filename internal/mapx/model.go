@@ -271,6 +271,9 @@ type Node struct {
 	// `schema:<Name>` for an object it binds, `operation:<id>` for a handler,
 	// `client:<id>@<version>` for a call that consumes one.
 	ContractUses []string `yaml:"contract_uses,omitempty,flow"`
+	// Architecture is what an architecture spec declares (ARSPR): its C4 level and element, the
+	// row of its parent it details, and its containers, components and relationships.
+	Architecture *scan.Architecture `yaml:"architecture,omitempty"`
 	// Frozen is the freeze that covers the whole node — its own header's, its unit's spec's,
 	// its doctrine document's —, by code or, with no doctrine, by reason
 	// (frozen.go).

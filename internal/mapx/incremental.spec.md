@@ -1,6 +1,6 @@
 <!-- @anchors
   code: GRINC
-  updated_at: 2026-10-08
+  updated_at: 2026-11-30
   layer: mapa
 -->
 # IncrementalMap — new files enter the map without the tree being read
@@ -40,6 +40,7 @@ the ingestion that follows a run.
 | `GRINC-B05` | A path the map already has is not read; a path the reader does not give (ignored, in no layer, missing) adds nothing. |
 | `GRINC-B07` | The anchors that may own a new file — beside it, or whose name the new file carries — are read, so an override their header layer chooses decides the new file's links as in the full build. |
 | `GRINC-B06` | On disk, the addition runs under the map's lock and the map is re-read first; with no map, nothing is written; the tree's missing governed files can be added by listing its paths, without reading the others. (`AddFilesAt`, `AddMissingAt`, `Reader`) |
+| `GRINC-B08` | A partial build keeps, on the files it does not read again, their artifact items and why they could not be read, their contract uses and their architecture, as a full build has them. (`standIns`) |
 
 ## Constraints
 

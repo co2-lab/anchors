@@ -105,7 +105,7 @@ of the nodes whose content did not change.
 | `GRBLG-B32` | A test's doubles are the code files its double specifiers name, each resolved as the dependency chain resolves an import — relative to the test or through a declared alias, with the declared extensions, else by the path's tail — to ONE file of the map; a specifier that names no file of the project, or several the test's folder does not decide between, is no double of the map. (`doubledFiles`, `Modules.File`) |
 | `GRBLG-B33` | A file that reads a data is tied by `reads-from`, carrying the data, to every other file that writes it; a data no file writes ties nothing. (`readsFromEdges`) |
 | `GRBLG-B34` | An artifact's node carries its items (ARITR) and why they could not be read; each spec whose code an item carries references the artifact, once. (`itemEdges`) |
-| `GRBLG-B35` | A file's contract annotations (CNMRC) become its contract uses — `schema:<Name>`, `operation:<id>` for a handler, `client:<id>@<version>` for a call, a qualified property's schema —, and the file references, once, each artifact that holds an item it uses. (`contractUses`, `itemEdges`) |
+| `GRBLG-B35` | A file's contract uses (CNMRC) are its node's, and the file references, once, each artifact that holds an item it uses. (`itemEdges`) |
 | `GRBLG-B23` | Filling signals from another map gives each node that has none the signal that map holds for the same file at the same revision, with its declarations of kept evidence; a node that has a signal keeps it, and a file at another revision gets nothing. (`FillSignals`) |
 
 ## Invariants

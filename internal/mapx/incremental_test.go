@@ -223,3 +223,19 @@ func TestAddFiles_aReaderThatFails(t *testing.T) {
 		t.Fatalf("the error comes back and the map is unchanged, got %v", err)
 	}
 }
+
+func TestAddFiles_keepsTheArtifactsOfTheFilesNotRead(t *testing.T) {
+	t.Run("GRINC-B08: A partial build keeps, on the files it does not read again, their items, their contract uses and their architecture", func(t *testing.T) {})
+	all := append(testFiles(),
+		scan.File{Path: "api.openapi.yaml", Layer: "contract", Kind: "contract", Rev: "c", Items: map[string]scan.Item{"operation:getCredits": {Rev: "o1"}}},
+		scan.File{Path: "src/handler.ts", Layer: "screen", Kind: "code", Rev: "h", ContractUses: []string{"operation:getCredits"}},
+		scan.File{Path: "arch.spec.md", Layer: "spec", Kind: "spec", Rev: "a", Architecture: &scan.Architecture{Level: "1", Element: "software-system"}},
+	)
+	g, _ := partialEqualsFull(t, all, testCfg(), "src/Login.spec.md")
+	if n := nodeByID(g, "src/handler.ts"); len(n.ContractUses) != 1 {
+		t.Errorf("the uses kept: %+v", *n)
+	}
+	if n := nodeByID(g, "arch.spec.md"); n.Architecture == nil || n.Architecture.Level != "1" {
+		t.Errorf("the architecture kept: %+v", *n)
+	}
+}

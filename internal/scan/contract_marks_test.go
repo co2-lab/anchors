@@ -5,6 +5,7 @@
 package scan
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/co2-lab/anchors/internal/config"
@@ -44,6 +45,10 @@ const label = "@property: notAMark"
 	}
 	if h, c := marks[5], marks[6]; h.Kind != "operation" || h.Version != "" || c.Name != "getOrgCredits" || c.Version != "1.1.0" {
 		t.Errorf("a handler, and a client call with its version: %+v %+v", h, c)
+	}
+	uses := contractUses(append(marks, ContractMark{Kind: "property", Name: "Other.field"}, ContractMark{Kind: "property", Name: "loose"}))
+	if strings.Join(uses, ",") != "client:getOrgCredits@1.1.0,operation:getOrgCredits,schema:OrgCredits,schema:Other,schema:Summary" {
+		t.Errorf("the items they bind, a qualified property's schema, sorted and once each: %v", uses)
 	}
 }
 

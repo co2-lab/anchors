@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:06722b0193cb6a1c — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:242eb28dc1fd4c0a — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -3813,6 +3813,14 @@ is what the test proves.
 - [A code file the spec specifies that cannot be read emits nothing](layers/gate.md#apisp--apispec--the-coherence-of-an-api-spec-and-its-error-codes-in-the-code) `APISP-E02`
 
 - [A section renamed by the project is found](layers/gate.md#apisp--apispec--the-coherence-of-an-api-spec-and-its-error-codes-in-the-code) `APISP-B06`
+
+- [An architecture spec whose level, element, parent and details agree with its place passes](layers/gate.md#argtr--architecture-gates--the-architecture-specs-confronted-with-one-another-and-with-the-code) `ARGTR-B01`
+
+- [The architecture agrees with the code, the contract and itself](layers/gate.md#argtr--architecture-gates--the-architecture-specs-confronted-with-one-another-and-with-the-code) `ARGTR-B02`
+
+- [A tree whose levels, elements, parents or details do not fit fails naming each](layers/gate.md#argtr--architecture-gates--the-architecture-specs-confronted-with-one-another-and-with-the-code) `ARGTR-E01`
+
+- [The architecture and the code disagree](layers/gate.md#argtr--architecture-gates--the-architecture-specs-confronted-with-one-another-and-with-the-code) `ARGTR-E02`
 
 - [Below the floor fails naming the lines](layers/gate.md#brcov--branchcoverage--the-tests-take-the-branches-the-code-has) `BRCOV-B01`
 
@@ -8268,7 +8276,7 @@ is what the test proves.
 
 - [An artifact's node carries its items, and each spec whose code an item carries references the artifact, once](layers/mapa.md#grblg-b34--an-artifacts-node-carries-its-items-and-each-spec-whose-code-an-item-carries-references-the-artifact-once) `GRBLG-B34`
 
-- [A file's contract annotations become its contract uses, and the file references the artifact that holds each item, once](layers/mapa.md#grblg-b35--a-files-contract-annotations-become-its-contract-uses-and-the-file-references-the-artifact-that-holds-each-item-once) `GRBLG-B35`
+- [A file's contract uses are its node's, and the file references the artifact that holds each item it uses, once](layers/mapa.md#grblg-b35--a-files-contract-uses-are-its-nodes-and-the-file-references-the-artifact-that-holds-each-item-it-uses-once) `GRBLG-B35`
 
 - [A test that was never ingested has no verdict](layers/mapa.md#evfra-b01--a-test-that-was-never-ingested-has-no-verdict) `EVFRA-B01`
 
@@ -8365,6 +8373,8 @@ is what the test proves.
 - [A relation an existing file declares toward the new one waits for the full build](layers/mapa.md#grinc-x01--a-relation-an-existing-file-declares-toward-the-new-one-waits-for-the-full-build) `GRINC-X01`
 
 - [A reader that fails changes nothing](layers/mapa.md#grinc-e01--a-reader-that-fails-changes-nothing) `GRINC-E01`
+
+- [A partial build keeps, on the files it does not read again, their items, their contract uses and their architecture](layers/mapa.md#grinc-b08--a-partial-build-keeps-on-the-files-it-does-not-read-again-their-items-their-contract-uses-and-their-architecture) `GRINC-B08`
 
 - [A test node sums its layers and records its revisions](layers/mapa.md#sgina-b01--a-test-node-sums-its-layers-and-records-its-revisions) `SGINA-B01`
 
@@ -8679,6 +8689,10 @@ is what the test proves.
 - [A project of several dialects has nothing to keep](layers/migra.md#mgsyn-b08--a-project-of-several-dialects-has-nothing-to-keep) `MGSYN-B08`
 
 ## scan
+
+- [An architecture spec's header gives its C4 level, element and details, and its tables its containers, components and relationships](layers/scan.md#arspr-b01--an-architecture-specs-header-gives-its-c4-level-element-and-details-and-its-tables-its-containers-components-and-relationships) `ARSPR-B01`
+
+- [A spec whose header declares no c4-level is no architecture spec](layers/scan.md#arspr-b02--a-spec-whose-header-declares-no-c4-level-is-no-architecture-spec) `ARSPR-B02`
 
 - [The contract annotations are read from the file's comments, with the schema's count, partial and attributes, and a client call's version](layers/scan.md#cnmrc-b01--the-contract-annotations-are-read-from-the-files-comments-with-the-schemas-count-partial-and-attributes-and-a-client-calls-version) `CNMRC-B01`
 

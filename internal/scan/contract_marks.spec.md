@@ -38,7 +38,7 @@ export interface OrgCredits {
 
 | Effect | Description |
 | --- | --- |
-| `CNMRC-B01` | The contract annotations are read, in order and with their lines, from the file's comments alone — a mark inside a string is text —: a schema with its count, `partial` and other attributes, its close, each property, a handler's operation and a client call's with its version. The gates read a file's marks the same way. (`extractContractMarks`, `ExtractContractMarks`) |
+| `CNMRC-B01` | The contract annotations are read, in order and with their lines, from the file's comments alone — a mark inside a string is text —: a schema with its count, `partial` and other attributes, its close, each property, a handler's operation and a client call's with its version. The gates read a file's marks the same way. The items they bind are the file's contract uses — `schema:<Name>` for an object or a qualified property, `operation:<id>` for a handler, `client:<id>@<version>` for a call —, sorted and once each. (`extractContractMarks`, `ExtractContractMarks`, `contractUses`) |
 | `CNMRC-B02` | A file whose comments nobody declared has no marks, and a schema's count that is not a number is read as none, which `schema-bound` reports: a mark read from text outside a comment, or a count guessed, would confront what nobody wrote. (`extractContractMarks`) |
 
 ## Errors

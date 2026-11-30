@@ -63,7 +63,8 @@ func Build(files []scan.File, cfg *config.Config, updatedAt map[string]string) *
 			OutRows:       f.OutRows,
 			Items:         f.Items,
 			ItemsError:    f.ItemsError,
-			ContractUses:  contractUses(f.ContractMarks),
+			ContractUses:  f.ContractUses,
+			Architecture:  f.Architecture,
 			Resources:     resourcesOf(f),
 		})
 		g.Nodes[len(g.Nodes)-1].setEvidence(f.Rev, f.Evidence)
@@ -1152,36 +1153,6 @@ func flagEdges(files []scan.File, cfg *config.Config) []Edge {
 		}
 	}
 	return edges
-}
-
-// contractUses are the contract items a file's annotations bind, sorted and once each.
-func contractUses(marks []scan.ContractMark) []string {
-	seen := map[string]bool{}
-	var out []string
-	add := func(s string) {
-		if !seen[s] {
-			seen[s] = true
-			out = append(out, s)
-		}
-	}
-	for _, m := range marks {
-		switch m.Kind {
-		case "schema":
-			add("schema:" + m.Name)
-		case "property":
-			if schema, _, ok := strings.Cut(m.Name, "."); ok {
-				add("schema:" + schema)
-			}
-		case "operation":
-			if m.Version != "" {
-				add("client:" + m.Name + "@" + m.Version)
-			} else {
-				add("operation:" + m.Name)
-			}
-		}
-	}
-	sort.Strings(out)
-	return out
 }
 
 // itemEdges ties each spec to the artifacts whose items carry its code (ARITR): a change to

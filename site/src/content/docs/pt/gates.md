@@ -198,17 +198,23 @@ Cada gate abaixo é gerado do catálogo no código. O `anchors init` semeia os q
 
 | Gate | Confronta | O que mede |
 | --- | --- | --- |
+| [`api-on-relationship`](/pt/docs/gates/api-on-relationship/) | `spec` | Every HTTP relationship names operations the contract has |
+| [`architecture-tree`](/pt/docs/gates/architecture-tree/) | `spec` | Every architecture spec sits where its c4-level, c4-element, parent and details say |
 | [`client-version-current`](/pt/docs/gates/client-version-current/) | `code` `test` | Every call that consumes an operation declares the operation's version, or one the contract still serves |
+| [`component-specified`](/pt/docs/gates/component-specified/) | `spec` | Every component of an architecture spec names a spec of the map |
 | [`contract-generated`](/pt/docs/gates/contract-generated/) | `contract` | A contract the code rules (mode code) is the file its generate command prints |
 | [`contract-version-bumped`](/pt/docs/gates/contract-version-bumped/) | `contract` | Every change of a contract's operation or schema since the base carries its jump: a minor or a major for its payload, a patch for its handler alone |
 | [`cross-unit-citation`](/pt/docs/gates/cross-unit-citation/) | `spec` | The spec cites no rule of another unit — a shared rule lives in the product |
+| [`data-ownership`](/pt/docs/gates/data-ownership/) | `spec` | Every store an architecture spec names is owned by one container |
 | [`dep-declared`](/pt/docs/gates/dep-declared/) | `code` `test` | Every import of a governed file carries `@dep:` with the code of the file it uses, or `@no-dep: <reason>` |
 | [`dep-honored`](/pt/docs/gates/dep-honored/) | `code` `test` | Every `@dep:` flag names the code of the file its import resolves to |
+| [`layer-in-container`](/pt/docs/gates/layer-in-container/) | `spec` | Every code layer is held by exactly one container of the architecture specs |
 | [`nav-annotated`](/pt/docs/gates/nav-annotated/) | `code` | Every navigation call — back and reset included — carries `@navigates:` naming the screen it leads to, or `@no-nav: <reason>` |
 | [`nav-matches-spec`](/pt/docs/gates/nav-matches-spec/) | `spec` | A screen's Out table and its code's `@navigates:` flags name the same screens |
 | [`nav-reachable`](/pt/docs/gates/nav-reachable/) | `spec` | Every screen is reachable from the app's entry routes (`navigation.entry`) |
 | [`nav-symmetric`](/pt/docs/gates/nav-symmetric/) | `spec` | A screen's Out leads to another exactly when that one's In comes from it |
 | [`operation-implemented`](/pt/docs/gates/operation-implemented/) | `code` `contract` | Every operation of the contract has one handler marked @operationId, and every @operationId names an operation of the contract |
+| [`relationship-honored`](/pt/docs/gates/relationship-honored/) | `spec` | Code in one container depends on another only along a declared relationship |
 | [`schema-bound`](/pt/docs/gates/schema-bound/) | `code` `test` | Every object the code marks as a schema of the contract binds, between @schema and @schema-end, the properties the contract has, as many as it declares |
 | [`twins-agree`](/pt/docs/gates/twins-agree/) | `contract` `schema` `architecture` `design` | Every item another artifact holds as a twin of the contract's — a GraphQL type, a table — has the same fields as its namesake |
 | [`used-by-declared`](/pt/docs/gates/used-by-declared/) | `code` `test` | Every symbol another file imports carries `@used-by:` with exactly the codes of who imports it |

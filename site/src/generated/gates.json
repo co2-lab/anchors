@@ -646,8 +646,20 @@
     "collapsed": true,
     "items": [
       {
+        "label": "api-on-relationship",
+        "slug": "docs/gates/api-on-relationship"
+      },
+      {
+        "label": "architecture-tree",
+        "slug": "docs/gates/architecture-tree"
+      },
+      {
         "label": "client-version-current",
         "slug": "docs/gates/client-version-current"
+      },
+      {
+        "label": "component-specified",
+        "slug": "docs/gates/component-specified"
       },
       {
         "label": "contract-generated",
@@ -662,12 +674,20 @@
         "slug": "docs/gates/cross-unit-citation"
       },
       {
+        "label": "data-ownership",
+        "slug": "docs/gates/data-ownership"
+      },
+      {
         "label": "dep-declared",
         "slug": "docs/gates/dep-declared"
       },
       {
         "label": "dep-honored",
         "slug": "docs/gates/dep-honored"
+      },
+      {
+        "label": "layer-in-container",
+        "slug": "docs/gates/layer-in-container"
       },
       {
         "label": "nav-annotated",
@@ -688,6 +708,10 @@
       {
         "label": "operation-implemented",
         "slug": "docs/gates/operation-implemented"
+      },
+      {
+        "label": "relationship-honored",
+        "slug": "docs/gates/relationship-honored"
       },
       {
         "label": "schema-bound",

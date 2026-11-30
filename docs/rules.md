@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:94b57fccd90466cd — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:bf86fd995524b648 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -4175,6 +4175,16 @@ in `layers/`.
 - [APISP-E01 — The spec beside the code file cannot be read, or there is none.](layers/gate.md#apisp--apispec--the-coherence-of-an-api-spec-and-its-error-codes-in-the-code)
 
 - [APISP-E02 — A contract's spec or one of the unit's code files cannot be read.](layers/gate.md#apisp--apispec--the-coherence-of-an-api-spec-and-its-error-codes-in-the-code)
+
+### [ARGTR — Architecture gates — the architecture specs confronted with one another and with the code](layers/gate.md#argtr--architecture-gates--the-architecture-specs-confronted-with-one-another-and-with-the-code)
+
+- [ARGTR-B01 — An architecture spec whose element is the one its level details — level 1 or 2 a `software-system`, 3 a `container`, 4 a `component` —, whose parent is an architecture spec one level up or at its level, and whose `details` names a row of that element in the parent's tables, detailed by no other child, passes. (`checkArchitectureTree`, `levelRange`, `detailsIn`)](layers/gate.md#argtr--architecture-gates--the-architecture-specs-confronted-with-one-another-and-with-the-code)
+
+- [ARGTR-B02 — Every code layer held by exactly one container, every dependency between code of two containers along a relationship from the first to the second, every component a spec of the map, every HTTP relationship on operations of the contract, and every store owned by one container pass. (`checkLayerInContainer`, `checkRelationshipHonored`, `checkComponentSpecified`, `checkAPIOnRelationship`, `checkDataOwnership`)](layers/gate.md#argtr--architecture-gates--the-architecture-specs-confronted-with-one-another-and-with-the-code)
+
+- [ARGTR-E01 — A level that is none, an element its level does not detail, a parent that is no architecture spec or not one level up, a child with no `details`, `details` naming no row, or an element detailed twice.](layers/gate.md#argtr--architecture-gates--the-architecture-specs-confronted-with-one-another-and-with-the-code)
+
+- [ARGTR-E02 — A layer in two containers or one the project does not declare, a dependency across containers with no relationship, a component with no spec, an HTTP relationship on an operation the contract lacks, a store owned twice; a code layer in no container, or an HTTP relationship naming no operation, diverge.](layers/gate.md#argtr--architecture-gates--the-architecture-specs-confronted-with-one-another-and-with-the-code)
 
 ### [BRCOV — BranchCoverage — the tests take the branches the code has](layers/gate.md#brcov--branchcoverage--the-tests-take-the-branches-the-code-has)
 
@@ -9086,7 +9096,7 @@ in `layers/`.
 
 - [GRBLG-B34 — An artifact's node carries its items (ARITR) and why they could not be read; each spec whose code an item carries references the artifact, once. (`itemEdges`)](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
 
-- [GRBLG-B35 — A file's contract annotations (CNMRC) become its contract uses — `schema:<Name>`, `operation:<id>` for a handler, `client:<id>@<version>` for a call, a qualified property's schema —, and the file references, once, each artifact that holds an item it uses. (`contractUses`, `itemEdges`)](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
+- [GRBLG-B35 — A file's contract uses (CNMRC) are its node's, and the file references, once, each artifact that holds an item it uses. (`itemEdges`)](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
 
 - [GRBLG-B23 — Filling signals from another map gives each node that has none the signal that map holds for the same file at the same revision, with its declarations of kept evidence; a node that has a signal keeps it, and a file at another revision gets nothing. (`FillSignals`)](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
 
@@ -9201,6 +9211,8 @@ in `layers/`.
 - [GRINC-B07 — The anchors that may own a new file — beside it, or whose name the new file carries — are read, so an override their header layer chooses decides the new file's links as in the full build.](layers/mapa.md#grinc--incrementalmap--new-files-enter-the-map-without-the-tree-being-read)
 
 - [GRINC-B06 — On disk, the addition runs under the map's lock and the map is re-read first; with no map, nothing is written; the tree's missing governed files can be added by listing its paths, without reading the others. (`AddFilesAt`, `AddMissingAt`, `Reader`)](layers/mapa.md#grinc--incrementalmap--new-files-enter-the-map-without-the-tree-being-read)
+
+- [GRINC-B08 — A partial build keeps, on the files it does not read again, their artifact items and why they could not be read, their contract uses and their architecture, as a full build has them. (`standIns`)](layers/mapa.md#grinc--incrementalmap--new-files-enter-the-map-without-the-tree-being-read)
 
 - [GRINC-X01 — A relation an EXISTING file declares toward the new one — a dependency row, a plan's seed, an `@realizes`, a scenario code cited in a test of another directory — waits for the next `map build`.](layers/mapa.md#grinc--incrementalmap--new-files-enter-the-map-without-the-tree-being-read)
 
@@ -9546,9 +9558,15 @@ in `layers/`.
 
 ## scan
 
+### [ARSPR — Architecture spec — the C4 level a spec draws, and the tables a diagram is drawn from](layers/scan.md#arspr--architecture-spec--the-c4-level-a-spec-draws-and-the-tables-a-diagram-is-drawn-from)
+
+- [ARSPR-B01 — An architecture spec's header gives its C4 level, element and details, and its tables give its containers with their layers and data, its components with their container and spec, and its relationships with their protocol and operations, read under titles and columns in English or Portuguese. (`extractArchitecture`, `tableUnder`)](layers/scan.md#arspr--architecture-spec--the-c4-level-a-spec-draws-and-the-tables-a-diagram-is-drawn-from)
+
+- [ARSPR-B02 — A spec whose header declares no `c4-level` is no architecture spec, whatever its sections. (`extractArchitecture`)](layers/scan.md#arspr--architecture-spec--the-c4-level-a-spec-draws-and-the-tables-a-diagram-is-drawn-from)
+
 ### [CNMRC — Contract marks — the annotations by which the code says which part of the contract it is](layers/scan.md#cnmrc--contract-marks--the-annotations-by-which-the-code-says-which-part-of-the-contract-it-is)
 
-- [CNMRC-B01 — The contract annotations are read, in order and with their lines, from the file's comments alone — a mark inside a string is text —: a schema with its count, `partial` and other attributes, its close, each property, a handler's operation and a client call's with its version. The gates read a file's marks the same way. (`extractContractMarks`, `ExtractContractMarks`)](layers/scan.md#cnmrc--contract-marks--the-annotations-by-which-the-code-says-which-part-of-the-contract-it-is)
+- [CNMRC-B01 — The contract annotations are read, in order and with their lines, from the file's comments alone — a mark inside a string is text —: a schema with its count, `partial` and other attributes, its close, each property, a handler's operation and a client call's with its version. The gates read a file's marks the same way. The items they bind are the file's contract uses — `schema:<Name>` for an object or a qualified property, `operation:<id>` for a handler, `client:<id>@<version>` for a call —, sorted and once each. (`extractContractMarks`, `ExtractContractMarks`, `contractUses`)](layers/scan.md#cnmrc--contract-marks--the-annotations-by-which-the-code-says-which-part-of-the-contract-it-is)
 
 - [CNMRC-B02 — A file whose comments nobody declared has no marks, and a schema's count that is not a number is read as none, which `schema-bound` reports: a mark read from text outside a comment, or a count guessed, would confront what nobody wrote. (`extractContractMarks`)](layers/scan.md#cnmrc--contract-marks--the-annotations-by-which-the-code-says-which-part-of-the-contract-it-is)
 

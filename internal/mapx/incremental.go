@@ -174,7 +174,7 @@ func (g *Graph) standIns(read []scan.File) []scan.File {
 			continue
 		}
 		f := scan.File{Path: n.ID, Kind: string(n.Kind), Layer: n.Layer, Rev: n.Rev,
-			Support: n.Support, Upstream: n.Upstream, Parent: n.Parent, Needs: n.Needs, Revises: n.Revises, OutRows: n.OutRows, Items: n.Items, ItemsError: n.ItemsError,
+			Support: n.Support, Upstream: n.Upstream, Parent: n.Parent, Needs: n.Needs, Revises: n.Revises, OutRows: n.OutRows, Items: n.Items, ItemsError: n.ItemsError, ContractUses: n.ContractUses, Architecture: n.Architecture,
 			Evidence: scan.Evidence{Rev: n.EvidenceRev, LineRev: n.LineRev, Rules: n.RuleRevs, Rest: n.RestRev}}
 		if f.Evidence.Rev == "" {
 			f.Evidence.Rev = n.Rev

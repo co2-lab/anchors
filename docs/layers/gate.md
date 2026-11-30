@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:bcee7d56e101637c — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:42db741953c4df7a — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 103 units and 1525 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 104 units and 1529 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APISP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -41,6 +41,28 @@ API unit's main code file — the layers tagged `interface` — and read the spe
 - **APISP-E01** — The spec beside the code file cannot be read, or there is none.
 
 - **APISP-E02** — A contract's spec or one of the unit's code files cannot be read.
+
+
+## ARGTR — Architecture gates — the architecture specs confronted with one another and with the code
+
+The architecture specs (ARSPR) say what the system is, level by level, in C4's words. These gates
+confront them with one another and with the code:
+
+- `architecture-tree`: each spec sits where its level and its parent say.
+- `layer-in-container`: every code layer is held by exactly one container.
+- `relationship-honored`: code in one container depends on another only along a relationship.
+- `component-specified`: a component names a spec of the map.
+- `api-on-relationship`: an HTTP relationship names operations the contract has (SCBNS).
+- `data-ownership`: every store is owned by one container.
+
+
+- **ARGTR-B01** — An architecture spec whose element is the one its level details — level 1 or 2 a `software-system`, 3 a `container`, 4 a `component` —, whose parent is an architecture spec one level up or at its level, and whose `details` names a row of that element in the parent's tables, detailed by no other child, passes. (`checkArchitectureTree`, `levelRange`, `detailsIn`)
+
+- **ARGTR-B02** — Every code layer held by exactly one container, every dependency between code of two containers along a relationship from the first to the second, every component a spec of the map, every HTTP relationship on operations of the contract, and every store owned by one container pass. (`checkLayerInContainer`, `checkRelationshipHonored`, `checkComponentSpecified`, `checkAPIOnRelationship`, `checkDataOwnership`)
+
+- **ARGTR-E01** — A level that is none, an element its level does not detail, a parent that is no architecture spec or not one level up, a child with no `details`, `details` naming no row, or an element detailed twice.
+
+- **ARGTR-E02** — A layer in two containers or one the project does not declare, a dependency across containers with no relationship, a component with no spec, an HTTP relationship on an operation the contract lacks, a store owned twice; a code layer in no container, or an HTTP relationship naming no operation, diverge.
 
 
 ## BRCOV — BranchCoverage — the tests take the branches the code has

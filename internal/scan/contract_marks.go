@@ -6,6 +6,7 @@ package scan
 
 import (
 	"regexp"
+	"sort"
 	"strconv"
 	"strings"
 
@@ -95,5 +96,35 @@ func extractContractMarks(content []byte, cs *config.Comments) []ContractMark {
 			}
 		}
 	}
+	return out
+}
+
+// contractUses are the contract items a file's annotations bind, sorted and once each.
+func contractUses(marks []ContractMark) []string {
+	seen := map[string]bool{}
+	var out []string
+	add := func(s string) {
+		if !seen[s] {
+			seen[s] = true
+			out = append(out, s)
+		}
+	}
+	for _, m := range marks {
+		switch m.Kind {
+		case "schema":
+			add("schema:" + m.Name)
+		case "property":
+			if schema, _, ok := strings.Cut(m.Name, "."); ok {
+				add("schema:" + schema)
+			}
+		case "operation":
+			if m.Version != "" {
+				add("client:" + m.Name + "@" + m.Version)
+			} else {
+				add("operation:" + m.Name)
+			}
+		}
+	}
+	sort.Strings(out)
 	return out
 }

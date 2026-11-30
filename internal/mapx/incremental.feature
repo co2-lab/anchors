@@ -2,7 +2,7 @@
 # @anchors
 #   code: INFTC
 #   ref: GRINC
-#   updated_at: 2026-10-03
+#   updated_at: 2026-11-30
 #   layer: feature
 
 @GRINC
@@ -61,3 +61,9 @@ Feature: IncrementalMap — new files enter the map without the tree being read
     Given a map and a reader that fails
     When a new file is added
     Then the error comes back and the map is as it was
+
+  @GRINC-B08 @unit-level
+  Scenario: A partial build keeps, on the files it does not read again, their items, their contract uses and their architecture
+    Given a contract with an operation, a handler using it, and a system architecture spec
+    When a spec is added by a partial build
+    Then the map equals the full build, and the handler's uses and the spec's architecture are kept

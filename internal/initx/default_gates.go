@@ -1101,6 +1101,19 @@ func catalogChecks(chosen map[string]bool, projetoNovo bool) []config.Gate {
 		Measures: "every version an operation promises — its own and those it still serves — has a test marked @operationId: <id>@<version>"})
 	add("code", config.Gate{Name: "workflow-of-scenario", On: []string{"contract"},
 		Measures: "every API workflow tagged with a scenario proves a scenario a spec declares"})
+	// The architecture specs (ARSPR): their tree, and the code against their containers.
+	add("code", config.Gate{Name: "architecture-tree", On: []string{"spec"},
+		Measures: "every architecture spec sits where its c4-level, c4-element, parent and details say"})
+	add("code", config.Gate{Name: "layer-in-container", On: []string{"spec"},
+		Measures: "every code layer is held by exactly one container of the architecture specs"})
+	add("code", config.Gate{Name: "relationship-honored", On: []string{"spec"},
+		Measures: "code in one container depends on another only along a declared relationship"})
+	add("code", config.Gate{Name: "component-specified", On: []string{"spec"},
+		Measures: "every component of an architecture spec names a spec of the map"})
+	add("code", config.Gate{Name: "api-on-relationship", On: []string{"spec"},
+		Measures: "every HTTP relationship names operations the contract has"})
+	add("code", config.Gate{Name: "data-ownership", On: []string{"spec"},
+		Measures: "every store an architecture spec names is owned by one container"})
 	add("code", config.Gate{Name: "api-contracts-resolve", On: []string{"code"}, Tags: []string{"interface"},
 		Measures: "every contract an API unit's body and responses cite is a spec with a Domain, and no response leaves its contract unsaid"})
 	add("code", config.Gate{Name: "api-errors-declared", On: []string{"code"}, Tags: []string{"interface"},
