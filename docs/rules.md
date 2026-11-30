@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:1ffd9ea4b8fc0be8 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:5b7c773b10e0c914 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -3754,6 +3754,8 @@ in `layers/`.
 
 - [CNFGO-B87 — `notify:` routes events — by name, or by family (`monitor.*`) — to a channel, through the webhook whose URL the environment variable it names holds (NTFYO). (`NotifyRoute`, `NotifyRoute.Takes`, `NotifyEvents`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
+- [CNFGO-B88 — A design layer declares the regular expression of a use of its tokens in the code (`token_pattern:`, its first group the token's path), and an item selector may find its items at every depth (`select: "**"` with `leaf:`). (DSGTD, ARITR)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+
 - [CNFGO-I01 — What the configuration writer saves, the loader reads back with the same layers and gates (`Save`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-I02 — Refusing unknown keys never refuses a known one: a file that uses only declared keys loads complete.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
@@ -3796,7 +3798,7 @@ in `layers/`.
 
 - [CNFGO-E16 — A layer's severity has its levels out of order — a lesser level stronger than a graver one.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
-- [CNFGO-E17 — A layer's `code_pattern` is no regular expression.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+- [CNFGO-E17 — A layer's `code_pattern` or `token_pattern` is no regular expression.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-E18 — `architecture_mode` is another word.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
@@ -4587,6 +4589,12 @@ in `layers/`.
 - [DEPHN-X02 — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dephn--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
 
 - [DEPHN-E01 — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dephn--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
+
+### [DSGTD — Design gates — the design as files, confronted with the code and the specs](layers/gate.md#dsgtd--design-gates--the-design-as-files-confronted-with-the-code-and-the-specs)
+
+- [DSGTD-B01 — Every token the code uses defined, every state a spec registers with its frame, and every component of an inventory with a spec of the map pass; with no token pattern, no state, or no frame in the design, the gate is skipped. (`checkTokenDefined`, `checkStatesDesigned`, `checkInventorySpecified`)](layers/gate.md#dsgtd--design-gates--the-design-as-files-confronted-with-the-code-and-the-specs)
+
+- [DSGTD-E01 — A token the design does not define, a state with no frame, a component with no spec.](layers/gate.md#dsgtd--design-gates--the-design-as-files-confronted-with-the-code-and-the-specs)
 
 ### [DCRQD — DocRequired — the aggregated document the unit must feed](layers/gate.md#dcrqd--docrequired--the-aggregated-document-the-unit-must-feed)
 
@@ -9649,6 +9657,8 @@ in `layers/`.
 - [ARITR-B01 — The layer's selectors find the artifact's items, each named by its `name` field or, with none, by its key, keyed `<kind>:<name>`, with its code and version, its fields — the keys of the map `fields` names, sorted —, a revision of its own content in a canonical form, the revision of its payload — the content without its code, version, the versions it serves and every `x-anchors-` field —, the names its `$ref`s point to, the versions its `serves` list names, and the contract kind its selector says it is a twin of (`twin:`): an item's revision moves with its content alone, and its payload's not with a version bump. (`itemsOf`, `selectPath`, `keysOf`, `withoutMeta`, `refsOf`, `listOf`, `ItemsOf`)](layers/scan.md#aritr--artifact-items--the-things-another-tools-file-holds-each-with-its-code-version-and-revision)
 
 - [ARITR-B02 — A layer's converter receives the file's content on stdin and its path as `$1`, and what it prints is read as JSON; what it printed is kept under `.anchors/cache/converter/`, by the converter and the content, so the same file is not converted twice. (`convert`)](layers/scan.md#aritr--artifact-items--the-things-another-tools-file-holds-each-with-its-code-version-and-revision)
+
+- [ARITR-B03 — A selector of every depth (`select: "**"`) finds each map holding its leaf key — a design token's `$value` —, named by its path of keys joined by dots, in sorted order. (`leaves`)](layers/scan.md#aritr--artifact-items--the-things-another-tools-file-holds-each-with-its-code-version-and-revision)
 
 - [ARITR-E01 — The converter fails, or the content is not YAML or JSON.](layers/scan.md#aritr--artifact-items--the-things-another-tools-file-holds-each-with-its-code-version-and-revision)
 

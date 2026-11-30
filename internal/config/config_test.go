@@ -2230,3 +2230,15 @@ func TestNotifyRoutes(t *testing.T) {
 		}
 	})
 }
+
+func TestDesignLayer(t *testing.T) {
+	t.Run("CNFGO-B88: A design layer declares how the code uses its tokens, and finds them at every depth", func(t *testing.T) {
+		c, err := load(t, "version: 8\nlayers:\n  tokens:\n    kind: design\n    pattern: \"t/*.json\"\n    token_pattern: 'token\\((\\w+)\\)'\n    items: [{ kind: token, select: \"**\", leaf: \"$value\" }]\n")
+		if err != nil || c.Layers["tokens"].TokenPattern == "" || c.Layers["tokens"].Items[0].Leaf != "$value" {
+			t.Errorf("%v %+v", err, c)
+		}
+		if _, err := load(t, "version: 8\nlayers:\n  tokens:\n    kind: design\n    pattern: \"t.json\"\n    token_pattern: 'token\\(('\n"); err == nil || !strings.Contains(err.Error(), "layers.tokens.token_pattern") {
+			t.Errorf("a token pattern that is none: %v", err)
+		}
+	})
+}

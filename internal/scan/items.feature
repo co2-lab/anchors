@@ -25,3 +25,9 @@ Feature: Artifact items
     Given a converter that writes to stderr and exits 3, and a content that does not read as YAML
     When each is read
     Then no items come, and the reason carries what the converter said, or that it is not YAML or JSON
+
+  @ARITR-B03 @unit-level
+  Scenario: A selector of every depth finds each map holding the leaf key, named by its path
+    Given W3C tokens nested two and three keys deep
+    When they are read with select ** and leaf $value
+    Then three tokens come, each named by its path

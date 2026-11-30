@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:e88aeab2b29b9428 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:1b4b2bb449857df3 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 106 units and 1539 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 107 units and 1541 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APISP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -727,6 +727,38 @@ no table passes.
 - **DEPHN-X02** — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
 
 - **DEPHN-E01** — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
+
+
+## DSGTD — Design gates — the design as files, confronted with the code and the specs
+
+The design lives in the repository as files, whatever tool drew it — Penpot, Figma, Tokens Studio,
+or none: the tokens in the W3C format, read as a layer's items at any depth
+(`select: "**"`, `leaf: "$value"`, ARITR), an inventory of components with the spec code in each,
+and a frame per state of a spec (`design/frames/<CODE>-S02.png`). A layer of the design says how
+the code uses a token (`token_pattern:`, its first group the token's path).
+
+```yaml
+layers:
+  tokens:
+    kind: design
+    pattern: "design/tokens/*.json"
+    headless: true
+    token_pattern: 'token\(["'']([\w.]+)["'']\)'
+    items: [{ kind: token, select: "**", leaf: "$value" }]
+  frames: { kind: design, pattern: "design/frames/*.png", headless: true }
+```
+
+- `token-defined`: every token the code uses exists in the tokens.
+- `states-designed`: every state a spec registers has its frame.
+- `inventory-specified`: every component of the inventory names a spec.
+
+A raw value where a token is required — a colour in a screen — is the layer's `forbid:` rule,
+which exists already.
+
+
+- **DSGTD-B01** — Every token the code uses defined, every state a spec registers with its frame, and every component of an inventory with a spec of the map pass; with no token pattern, no state, or no frame in the design, the gate is skipped. (`checkTokenDefined`, `checkStatesDesigned`, `checkInventorySpecified`)
+
+- **DSGTD-E01** — A token the design does not define, a state with no frame, a component with no spec.
 
 
 ## DCRQD — DocRequired — the aggregated document the unit must feed

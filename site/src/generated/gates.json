@@ -698,6 +698,10 @@
         "slug": "docs/gates/incident-closed"
       },
       {
+        "label": "inventory-specified",
+        "slug": "docs/gates/inventory-specified"
+      },
+      {
         "label": "layer-in-container",
         "slug": "docs/gates/layer-in-container"
       },
@@ -752,6 +756,14 @@
       {
         "label": "schema-bound",
         "slug": "docs/gates/schema-bound"
+      },
+      {
+        "label": "states-designed",
+        "slug": "docs/gates/states-designed"
+      },
+      {
+        "label": "token-defined",
+        "slug": "docs/gates/token-defined"
       },
       {
         "label": "twins-agree",

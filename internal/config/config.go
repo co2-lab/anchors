@@ -1734,9 +1734,12 @@ type Layer struct {
 	// Statuses are the project's words for a record's status, each mapped to its canonical name
 	// (`aceita: accepted`).
 	Statuses map[string]string `yaml:"statuses,omitempty"`
-	Tags     []string          `yaml:"tags,omitempty"`                // rótulos p/ governs (ex.: frontend, mobile)
-	Regime   string            `yaml:"regime,omitempty"`              // comportamental|declarativo|misto
-	Exclude  []string          `yaml:"exclude,omitempty" path:"glob"` // globs a excluir (derivados que casam o glob amplo)
+	// TokenPattern is the regular expression a use of one of the layer's design tokens matches
+	// in the code, its first group the token's path (DSGTD).
+	TokenPattern string   `yaml:"token_pattern,omitempty"`
+	Tags         []string `yaml:"tags,omitempty"`                // rótulos p/ governs (ex.: frontend, mobile)
+	Regime       string   `yaml:"regime,omitempty"`              // comportamental|declarativo|misto
+	Exclude      []string `yaml:"exclude,omitempty" path:"glob"` // globs a excluir (derivados que casam o glob amplo)
 	// Support: globs, among the files of this layer, of files that SUPPORT the tests
 	// without being tests — sub-flows other flows call, suite aggregators, helper files.
 	// They stay in the map (a change to a helper still reaches every test that uses it),
@@ -3799,6 +3802,9 @@ type ItemSelector struct {
 	// Twin is the kind of the contract's items these are a twin of — a GraphQL type, a table of
 	// a schema —: a twin and the item of the same name agree on their fields (CNMDC).
 	Twin string `yaml:"twin,omitempty"`
+	// Leaf, with `select: "**"`, is the key every item has at any depth — a design token's
+	// `$value` —; each is named by its path of keys, joined by dots.
+	Leaf string `yaml:"leaf,omitempty"`
 }
 
 // validateItems refuses a selector with no kind or no path: it would find nothing, or name
@@ -3820,9 +3826,11 @@ func (c *Config) validateItems() error {
 		default:
 			return fmt.Errorf("layers.%s.mode: %q — write spec, contract, code or none", name, l.Mode)
 		}
-		if p := strings.TrimSpace(l.CodePattern); p != "" {
-			if _, err := regexp.Compile(p); err != nil {
-				return fmt.Errorf("layers.%s.code_pattern: %v", name, err)
+		for field, p := range map[string]string{"code_pattern": l.CodePattern, "token_pattern": l.TokenPattern} {
+			if p = strings.TrimSpace(p); p != "" {
+				if _, err := regexp.Compile(p); err != nil {
+					return fmt.Errorf("layers.%s.%s: %v", name, field, err)
+				}
 			}
 		}
 		if l.Severity != nil {

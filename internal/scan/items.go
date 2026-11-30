@@ -66,7 +66,11 @@ func itemsOf(root, rel string, content []byte, l config.Layer) (map[string]Item,
 	}
 	items := map[string]Item{}
 	for _, s := range l.Items {
-		for _, m := range selectPath(doc, strings.Split(s.Select, "."), "") {
+		found := selectPath(doc, strings.Split(s.Select, "."), "")
+		if s.Select == "**" {
+			found = leaves(doc, s.Leaf, "")
+		}
+		for _, m := range found {
 			name := m.key
 			if s.Name != "" && s.Name != "$key" {
 				if v, ok := field(m.value, s.Name); ok {
@@ -85,6 +89,32 @@ func itemsOf(root, rel string, content []byte, l config.Layer) (map[string]Item,
 		}
 	}
 	return items, ""
+}
+
+// leaves are the maps at any depth that hold the key leaf — a design token's `$value` —, each
+// keyed by its path of keys joined by dots, in sorted order.
+func leaves(v any, leaf, path string) []match {
+	m, ok := v.(map[string]any)
+	if !ok {
+		return nil
+	}
+	if _, isLeaf := m[leaf]; isLeaf && leaf != "" && path != "" {
+		return []match{{key: path, value: m}}
+	}
+	keys := make([]string, 0, len(m))
+	for k := range m {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	var out []match
+	for _, k := range keys {
+		next := k
+		if path != "" {
+			next = path + "." + k
+		}
+		out = append(out, leaves(m[k], leaf, next)...)
+	}
+	return out
 }
 
 // match is a value a selector found, and the last key on its way.

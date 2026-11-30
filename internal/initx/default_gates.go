@@ -1134,6 +1134,13 @@ func catalogChecks(chosen map[string]bool, projetoNovo bool) []config.Gate {
 		Measures: "every failure a spec declares has a runbook that names it, when the project keeps runbooks"})
 	add("code", config.Gate{Name: "incident-closed", On: []string{"incident"},
 		Measures: "every incident record names a rule of a spec — the rule or the test added because of it"})
+	// The design as files (DSGTD): tokens, frames per state, the components' inventory.
+	add("code", config.Gate{Name: "token-defined", On: []string{"code"},
+		Measures: "every design token the code uses, by the design layer's token_pattern, exists in the tokens"})
+	add("code", config.Gate{Name: "states-designed", On: []string{"spec"},
+		Measures: "every state a spec registers has its frame in the design (<CODE>-<state>)"})
+	add("code", config.Gate{Name: "inventory-specified", On: []string{"design"},
+		Measures: "every component of the design inventory names a spec of the map"})
 	add("code", config.Gate{Name: "api-contracts-resolve", On: []string{"code"}, Tags: []string{"interface"},
 		Measures: "every contract an API unit's body and responses cite is a spec with a Domain, and no response leaves its contract unsaid"})
 	add("code", config.Gate{Name: "api-errors-declared", On: []string{"code"}, Tags: []string{"interface"},

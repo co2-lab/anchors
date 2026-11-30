@@ -89,3 +89,18 @@ func TestItemsOf_unreadable(t *testing.T) {
 		t.Errorf("a content that does not read: %q", why)
 	}
 }
+
+func TestItemsOf_deepLeaves(t *testing.T) {
+	t.Run("ARITR-B03: A selector of every depth finds each map holding the leaf key — a design token's $value —, named by its path", func(t *testing.T) {})
+	tokens := `{"color": {"bg": {"app": {"$value": "#fff", "$type": "color"}, "card": {"$value": "#eee"}}}, "space": {"md": {"$value": "16px"}}}`
+	l := config.Layer{Kind: "design", Items: []config.ItemSelector{{Kind: "token", Select: "**", Leaf: "$value"}}}
+	items, why := itemsOf(t.TempDir(), "tokens.json", []byte(tokens), l)
+	if why != "" || len(items) != 3 {
+		t.Fatalf("%q %+v", why, items)
+	}
+	for _, k := range []string{"token:color.bg.app", "token:color.bg.card", "token:space.md"} {
+		if _, ok := items[k]; !ok {
+			t.Errorf("missing %s in %+v", k, items)
+		}
+	}
+}

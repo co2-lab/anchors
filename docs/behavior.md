@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:8eaa7a722b8b5483 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:4fd6184c0e57fc00 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -3486,6 +3486,8 @@ is what the test proves.
 
 - [A route with no event, an unknown event, or a URL where the variable's name goes refuses the configuration](layers/config.md#cnfgo-e19--a-route-with-no-event-an-unknown-event-or-a-url-where-the-variables-name-goes-refuses-the-configuration) `CNFGO-E19`
 
+- [A design layer declares how the code uses its tokens, and finds them at every depth](layers/config.md#cnfgo-b88--a-design-layer-declares-how-the-code-uses-its-tokens-and-finds-them-at-every-depth) `CNFGO-B88`
+
 - [The declared containers come back as written, and a missing config has none](layers/config.md#cntnr-b01--the-declared-containers-come-back-as-written-and-a-missing-config-has-none) `CNTNR-B01`
 
 - [The internal containers are the declared ones without the external, in declared order](layers/config.md#cntnr-b02--the-internal-containers-are-the-declared-ones-without-the-external-in-declared-order) `CNTNR-B02`
@@ -4159,6 +4161,10 @@ is what the test proves.
 - [Each importer is read with its own dialect](layers/gate.md#dcgdp--dependencychain--every-import-flagged-with-the-code-it-uses-and-every-symbol-with-who-uses-it) `DCGDP-B18`
 
 - [A spec still carrying a Dependencies table diverges, pointing at the migration](layers/gate.md#dephn--dependencyhonored--a-spec-declares-no-dependency-the-code-does) `DEPHN-B09`
+
+- [Tokens defined, states designed, components specified; nothing to confront is skipped](layers/gate.md#dsgtd--design-gates--the-design-as-files-confronted-with-the-code-and-the-specs) `DSGTD-B01`
+
+- [A token the design lacks, a state with no frame, and a component with no spec fail naming each](layers/gate.md#dsgtd--design-gates--the-design-as-files-confronted-with-the-code-and-the-specs) `DSGTD-E01`
 
 - [A mandatory document that does not exist fails](layers/gate.md#dcrqd--docrequired--the-aggregated-document-the-unit-must-feed) `DCRQD-B01`
 
@@ -8769,6 +8775,8 @@ is what the test proves.
 - [A layer's converter turns the file into JSON, read on stdin with the path as $1, and what it printed is kept for the same content](layers/scan.md#aritr-b02--a-layers-converter-turns-the-file-into-json-read-on-stdin-with-the-path-as-1-and-what-it-printed-is-kept-for-the-same-content) `ARITR-B02`
 
 - [A converter that fails, or a content that is not YAML or JSON, gives no items and says why](layers/scan.md#aritr-e01--a-converter-that-fails-or-a-content-that-is-not-yaml-or-json-gives-no-items-and-says-why) `ARITR-E01`
+
+- [A selector of every depth finds each map holding the leaf key, named by its path](layers/scan.md#aritr-b03--a-selector-of-every-depth-finds-each-map-holding-the-leaf-key-named-by-its-path) `ARITR-B03`
 
 - [Only the progress suffix marks a progress file](layers/scan.md#prflp-b01--only-the-progress-suffix-marks-a-progress-file) `PRFLP-B01`
 

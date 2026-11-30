@@ -635,3 +635,9 @@ Feature: Config — loads the project's anchors.yaml, refuses what it cannot hon
     Given three routes, each with one of those defects
     When each configuration is loaded
     Then none loads, each naming its defect
+
+  @CNFGO-B88 @unit-level
+  Scenario: A design layer declares how the code uses its tokens, and finds them at every depth
+    Given a tokens layer with a token_pattern and a selector of every depth on $value
+    When the configuration is loaded
+    Then the layer carries both

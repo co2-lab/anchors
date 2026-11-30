@@ -50,6 +50,7 @@ the revision of its own content. The spec whose code an item carries references 
 | --- | --- |
 | `ARITR-B01` | The layer's selectors find the artifact's items, each named by its `name` field or, with none, by its key, keyed `<kind>:<name>`, with its code and version, its fields — the keys of the map `fields` names, sorted —, a revision of its own content in a canonical form, the revision of its payload — the content without its code, version, the versions it serves and every `x-anchors-` field —, the names its `$ref`s point to, the versions its `serves` list names, and the contract kind its selector says it is a twin of (`twin:`): an item's revision moves with its content alone, and its payload's not with a version bump. (`itemsOf`, `selectPath`, `keysOf`, `withoutMeta`, `refsOf`, `listOf`, `ItemsOf`) |
 | `ARITR-B02` | A layer's converter receives the file's content on stdin and its path as `$1`, and what it prints is read as JSON; what it printed is kept under `.anchors/cache/converter/`, by the converter and the content, so the same file is not converted twice. (`convert`) |
+| `ARITR-B03` | A selector of every depth (`select: "**"`) finds each map holding its leaf key — a design token's `$value` —, named by its path of keys joined by dots, in sorted order. (`leaves`) |
 
 ## Errors
 
