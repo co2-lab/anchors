@@ -25,6 +25,7 @@ confront them with one another and with the code:
 - `component-specified`: a component names a spec of the map.
 - `api-on-relationship`: an HTTP relationship names operations the contract has (SCBNS).
 - `data-ownership`: every store is owned by one container.
+- `containers-agree`: in `none` or `dsl` mode, the specs and the other source agree on the containers.
 
 ## Declaring it
 

@@ -31,3 +31,15 @@ Feature: Architecture gates
     Given a layer in two containers, a store owned twice, an operation gone, a dependency with no relationship, a component with no spec, and a code layer in no container
     When each is confronted
     Then each fails naming it, and the orphan layer diverges
+
+  @ARGTR-B03 @unit-level
+  Scenario: The architecture's sources agree on its containers
+    Given specs with app and backend, containers: with the same, and a workspace with the same containers
+    When they are confronted in none mode, in dsl mode, and in config mode
+    Then the first two pass and the third is skipped
+
+  @ARGTR-E03 @unit-level
+  Scenario: A container one source has and the other lacks, or held with other layers, fails naming both sides
+    Given containers: with app holding two layers and a queue the specs lack
+    When they are confronted in none mode
+    Then it fails naming backend, queue, and app's layers

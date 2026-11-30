@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:2f6f936b7b416cf8 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:b74fe7baa6f9bfc5 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -95,6 +95,8 @@ is what the test proves.
 - [Every spec layer is held by a container or named orphan](layers/apoio.md#c4cnc--c4containers--the-declared-containers-each-with-the-units-that-run-in-it-for-the-architecture-page) `C4CNC-I01`
 
 - [The containers are only the declared ones](layers/apoio.md#c4cnc--c4containers--the-declared-containers-each-with-the-units-that-run-in-it-for-the-architecture-page) `C4CNC-X01`
+
+- [In spec mode the containers come from the architecture specs, and the Structurizr DSL is drawn from them](layers/apoio.md#c4cnc--c4containers--the-declared-containers-each-with-the-units-that-run-in-it-for-the-architecture-page) `C4CNC-B05`
 
 - [The spec's content enters the compiled page](layers/apoio.md#dtcdc--doctemplatecompiler--compiles-documentation-pages-from-templates-that-reference-the-specs-content) `DTCDC-B01`
 
@@ -3474,6 +3476,10 @@ is what the test proves.
 
 - [A code pattern that is no regular expression refuses the configuration](layers/config.md#cnfgo-e17--a-code-pattern-that-is-no-regular-expression-refuses-the-configuration) `CNFGO-E17`
 
+- [The project says which source of its architecture rules](layers/config.md#cnfgo-b86--the-project-says-which-source-of-its-architecture-rules) `CNFGO-B86`
+
+- [Another architecture mode refuses the configuration](layers/config.md#cnfgo-e18--another-architecture-mode-refuses-the-configuration) `CNFGO-E18`
+
 - [The declared containers come back as written, and a missing config has none](layers/config.md#cntnr-b01--the-declared-containers-come-back-as-written-and-a-missing-config-has-none) `CNTNR-B01`
 
 - [The internal containers are the declared ones without the external, in declared order](layers/config.md#cntnr-b02--the-internal-containers-are-the-declared-ones-without-the-external-in-declared-order) `CNTNR-B02`
@@ -3825,6 +3831,10 @@ is what the test proves.
 - [A tree whose levels, elements, parents or details do not fit fails naming each](layers/gate.md#argtr--architecture-gates--the-architecture-specs-confronted-with-one-another-and-with-the-code) `ARGTR-E01`
 
 - [The architecture and the code disagree](layers/gate.md#argtr--architecture-gates--the-architecture-specs-confronted-with-one-another-and-with-the-code) `ARGTR-E02`
+
+- [The architecture's sources agree on its containers](layers/gate.md#argtr--architecture-gates--the-architecture-specs-confronted-with-one-another-and-with-the-code) `ARGTR-B03`
+
+- [A container one source has and the other lacks, or held with other layers, fails naming both sides](layers/gate.md#argtr--architecture-gates--the-architecture-specs-confronted-with-one-another-and-with-the-code) `ARGTR-E03`
 
 - [Below the floor fails naming the lines](layers/gate.md#brcov--branchcoverage--the-tests-take-the-branches-the-code-has) `BRCOV-B01`
 

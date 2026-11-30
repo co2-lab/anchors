@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:006a81165300b1fa — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:f28d5277d63cbdce — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -103,6 +103,8 @@ in `layers/`.
 - [C4CNC-B03 — The orphan layers are the layers that have specs and that no container declares.](layers/apoio.md#c4cnc--c4containers--the-declared-containers-each-with-the-units-that-run-in-it-for-the-architecture-page)
 
 - [C4CNC-B04 — Without a project configuration there are no containers and no orphan layers.](layers/apoio.md#c4cnc--c4containers--the-declared-containers-each-with-the-units-that-run-in-it-for-the-architecture-page)
+
+- [C4CNC-B05 — With `architecture_mode: spec`, the containers come from the architecture specs (ARSPR) — each once by name, its technology as its description, its layers, a container holding no layer of the project a third party's —, their talks from the relationships, each carrying the operations it names; the layers no spec container holds are the orphans; and `c4dsl` draws the Structurizr DSL of the system from them. (`declaredContainers`, `fnC4DSL`)](layers/apoio.md#c4cnc--c4containers--the-declared-containers-each-with-the-units-that-run-in-it-for-the-architecture-page)
 
 - [C4CNC-I01 — Every layer that has specs is either held by a declared container or named among the orphan layers — never neither.](layers/apoio.md#c4cnc--c4containers--the-declared-containers-each-with-the-units-that-run-in-it-for-the-architecture-page)
 
@@ -3746,6 +3748,8 @@ in `layers/`.
 
 - [CNFGO-B85 — A record layer declares the regular expression of its codes (`code_pattern:`) and the project's words for a status, each mapped to its canonical name (`statuses:`). (DCRCD)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
+- [CNFGO-B86 — The project says which source of its architecture rules (`architecture_mode:` — `config`, the default, `spec`, `dsl`, `none`). (ARGTR, C4CNC)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+
 - [CNFGO-I01 — What the configuration writer saves, the loader reads back with the same layers and gates (`Save`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-I02 — Refusing unknown keys never refuses a known one: a file that uses only declared keys loads complete.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
@@ -3789,6 +3793,8 @@ in `layers/`.
 - [CNFGO-E16 — A layer's severity has its levels out of order — a lesser level stronger than a graver one.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-E17 — A layer's `code_pattern` is no regular expression.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+
+- [CNFGO-E18 — `architecture_mode` is another word.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 ### [CNTNR — Containers — what runs separately, and which layers run inside each](layers/config.md#cntnr--containers--what-runs-separately-and-which-layers-run-inside-each)
 
@@ -4186,9 +4192,13 @@ in `layers/`.
 
 - [ARGTR-B02 — Every code layer held by exactly one container, every dependency between code of two containers along a relationship from the first to the second, every component a spec of the map, every HTTP relationship on operations of the contract, and every store owned by one container pass. (`checkLayerInContainer`, `checkRelationshipHonored`, `checkComponentSpecified`, `checkAPIOnRelationship`, `checkDataOwnership`)](layers/gate.md#argtr--architecture-gates--the-architecture-specs-confronted-with-one-another-and-with-the-code)
 
+- [ARGTR-B03 — In `architecture_mode: none` the architecture specs and `containers:` agree on the containers and their layers; in `dsl` the specs and a workspace's items of kind `container` agree on their names; in another mode, with one source, the gate is skipped. (`checkContainersAgree`)](layers/gate.md#argtr--architecture-gates--the-architecture-specs-confronted-with-one-another-and-with-the-code)
+
 - [ARGTR-E01 — A level that is none, an element its level does not detail, a parent that is no architecture spec or not one level up, a child with no `details`, `details` naming no row, or an element detailed twice.](layers/gate.md#argtr--architecture-gates--the-architecture-specs-confronted-with-one-another-and-with-the-code)
 
 - [ARGTR-E02 — A layer in two containers or one the project does not declare, a dependency across containers with no relationship, a component with no spec, an HTTP relationship on an operation the contract lacks, a store owned twice; a code layer in no container, or an HTTP relationship naming no operation, diverge.](layers/gate.md#argtr--architecture-gates--the-architecture-specs-confronted-with-one-another-and-with-the-code)
+
+- [ARGTR-E03 — A container one source declares and the other does not, or one held with other layers in `none` mode.](layers/gate.md#argtr--architecture-gates--the-architecture-specs-confronted-with-one-another-and-with-the-code)
 
 ### [BRCOV — BranchCoverage — the tests take the branches the code has](layers/gate.md#brcov--branchcoverage--the-tests-take-the-branches-the-code-has)
 
@@ -9578,7 +9588,7 @@ in `layers/`.
 
 ### [ARSPR — Architecture spec — the C4 level a spec draws, and the tables a diagram is drawn from](layers/scan.md#arspr--architecture-spec--the-c4-level-a-spec-draws-and-the-tables-a-diagram-is-drawn-from)
 
-- [ARSPR-B01 — An architecture spec's header gives its C4 level, element and details, and its tables give its containers with their layers and data, its components with their container and spec, and its relationships with their protocol and operations, read under titles and columns in English or Portuguese. (`extractArchitecture`, `tableUnder`)](layers/scan.md#arspr--architecture-spec--the-c4-level-a-spec-draws-and-the-tables-a-diagram-is-drawn-from)
+- [ARSPR-B01 — An architecture spec's header gives its C4 level, element and details, and its tables give its containers with their technology, layers and data, its components with their container and spec, and its relationships with their protocol and operations, read under titles and columns in English or Portuguese. (`extractArchitecture`, `tableUnder`)](layers/scan.md#arspr--architecture-spec--the-c4-level-a-spec-draws-and-the-tables-a-diagram-is-drawn-from)
 
 - [ARSPR-B02 — A spec whose header declares no `c4-level` is no architecture spec, whatever its sections. (`extractArchitecture`)](layers/scan.md#arspr--architecture-spec--the-c4-level-a-spec-draws-and-the-tables-a-diagram-is-drawn-from)
 

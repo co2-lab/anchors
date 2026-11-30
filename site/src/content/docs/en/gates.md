@@ -202,6 +202,7 @@ Every gate below is generated from the catalog in the code. `anchors init` seeds
 | [`architecture-tree`](/docs/gates/architecture-tree/) | `spec` | Every architecture spec sits where its c4-level, c4-element, parent and details say |
 | [`client-version-current`](/docs/gates/client-version-current/) | `code` `test` | Every call that consumes an operation declares the operation's version, or one the contract still serves |
 | [`component-specified`](/docs/gates/component-specified/) | `spec` | Every component of an architecture spec names a spec of the map |
+| [`containers-agree`](/docs/gates/containers-agree/) | `spec` | In architecture_mode none or dsl, the architecture specs and the other source agree on the containers and, with containers:, on their layers |
 | [`contract-generated`](/docs/gates/contract-generated/) | `contract` | A contract the code rules (mode code) is the file its generate command prints |
 | [`contract-version-bumped`](/docs/gates/contract-version-bumped/) | `contract` | Every change of a contract's operation or schema since the base carries its jump: a minor or a major for its payload, a patch for its handler alone |
 | [`cross-unit-citation`](/docs/gates/cross-unit-citation/) | `spec` | The spec cites no rule of another unit — a shared rule lives in the product |

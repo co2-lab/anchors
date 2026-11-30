@@ -2197,3 +2197,16 @@ func TestLayerRecords(t *testing.T) {
 		}
 	})
 }
+
+func TestArchitectureMode(t *testing.T) {
+	t.Run("CNFGO-B86: The project says which source of its architecture rules: config, spec, dsl or none", func(t *testing.T) {
+		if c, err := load(t, "version: 8\narchitecture_mode: spec\n"); err != nil || c.ArchitectureMode != "spec" {
+			t.Errorf("%v %+v", err, c)
+		}
+	})
+	t.Run("CNFGO-E18: Another architecture mode refuses the configuration", func(t *testing.T) {
+		if _, err := load(t, "version: 8\narchitecture_mode: diagram\n"); err == nil || !strings.Contains(err.Error(), "write config, spec, dsl or none") {
+			t.Errorf("%v", err)
+		}
+	})
+}

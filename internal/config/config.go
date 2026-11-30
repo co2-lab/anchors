@@ -142,10 +142,16 @@ type Config struct {
 	BranchOverrides map[string]BranchOverride `yaml:"branch_overrides,omitempty"`
 	// ContainersDecl é o que roda SEPARADO — o nível 2 do C4. A Estrutura diz o que cada
 	// peça é; isto diz onde ela roda. Ver containers.go.
-	ContainersDecl []Container  `yaml:"containers,omitempty"`
-	Governs        []GovernRule `yaml:"governs,omitempty"` // dimensão vertical (arestas de alto grau)
-	Gates          []Gate       `yaml:"gates,omitempty"`   // os gates de qualidade (QUALITY §3-§5)
-	Recode         *Recode      `yaml:"recode,omitempty"`  // convenções de projeto p/ `anchors recode`
+	ContainersDecl []Container `yaml:"containers,omitempty"`
+	// ArchitectureMode says which source of the architecture rules (ARGTR): `config` — the
+	// `containers:` above, the default —, `spec` — the architecture specs, which the pages and
+	// the Structurizr DSL are generated from —, `dsl` — a Structurizr workspace read as a
+	// layer's items, the specs confronted with it —, or `none` — every source confronted with
+	// the others.
+	ArchitectureMode string       `yaml:"architecture_mode,omitempty"`
+	Governs          []GovernRule `yaml:"governs,omitempty"` // dimensão vertical (arestas de alto grau)
+	Gates            []Gate       `yaml:"gates,omitempty"`   // os gates de qualidade (QUALITY §3-§5)
+	Recode           *Recode      `yaml:"recode,omitempty"`  // convenções de projeto p/ `anchors recode`
 	// Tests e Mutation declaram COMO este projeto produz sinal de teste: o comando é
 	// do projeto, a amarração ao mapa é do Anchors. Ver Suite.
 	// Severity is the project's default `severity` for its BLOCKING gates: each level a
@@ -2296,6 +2302,11 @@ func Load(path string) (*Config, error) {
 	}
 	if err := validatePushReview(c.PushReview); err != nil {
 		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
+	}
+	switch c.ArchitectureMode {
+	case "", "config", "spec", "dsl", "none":
+	default:
+		return nil, fmt.Errorf("%s: architecture_mode %q — write config, spec, dsl or none", filepath.Base(path), c.ArchitectureMode)
 	}
 	if err := c.validateItems(); err != nil {
 		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)

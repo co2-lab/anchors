@@ -662,6 +662,10 @@
         "slug": "docs/gates/component-specified"
       },
       {
+        "label": "containers-agree",
+        "slug": "docs/gates/containers-agree"
+      },
+      {
         "label": "contract-generated",
         "slug": "docs/gates/contract-generated"
       },

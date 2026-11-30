@@ -611,3 +611,15 @@ Feature: Config — loads the project's anchors.yaml, refuses what it cannot hon
     Given a decisions layer whose code_pattern leaves a group open
     When the configuration is loaded
     Then it does not load, naming the layer's pattern
+
+  @CNFGO-B86 @unit-level
+  Scenario: The project says which source of its architecture rules
+    Given architecture_mode spec
+    When the configuration is loaded
+    Then it carries the mode
+
+  @CNFGO-E18 @unit-level
+  Scenario: Another architecture mode refuses the configuration
+    Given architecture_mode diagram
+    When the configuration is loaded
+    Then it does not load, naming the modes

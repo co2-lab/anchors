@@ -2,7 +2,7 @@
 # @anchors
 #   code: C4FTC
 #   ref: C4CNC
-#   updated_at: 2026-10-03
+#   updated_at: 2026-11-30
 #   layer: feature
 
 @C4CNC
@@ -45,3 +45,9 @@ Feature: C4Containers — the declared containers, each with the units that run 
     Given a configuration declaring three containers over four layers of specs
     When the containers are listed
     Then exactly the three declared containers come back, by their declared names
+
+  @C4CNC-B05 @unit-level
+  Scenario: In spec mode the containers come from the architecture specs, and the Structurizr DSL is drawn from them
+    Given an architecture spec with app on the screen layer, a DynamoDB container with no layer, and app calling it over HTTPS on getCredits
+    When the containers, the orphan layers and the DSL are compiled in spec mode
+    Then app carries its unit and its talk, dynamo is a third party's, lambdas is an orphan, and the DSL has both containers and the relationship

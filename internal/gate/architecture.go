@@ -258,6 +258,65 @@ func checkDataOwnership(_ string, n mapx.Node, _ string, g *mapx.Graph, _ *confi
 	return Pass, i18n.T("gate.architecture.stores_ok", len(owners))
 }
 
+// containers-agree: the architecture's sources agree on its containers.
+//
+// In `none` mode the architecture specs and `containers:` both describe the containers, and in
+// `dsl` mode a Structurizr workspace does, read as a layer's items of kind `container`: each
+// name one source has, the other has too, and in `none` mode with the same layers.
+func checkContainersAgree(_ string, n mapx.Node, _ string, g *mapx.Graph, cfg *config.Config) (Verdict, string) {
+	if n.Architecture == nil || len(n.Architecture.Containers) == 0 || cfg == nil {
+		return Skip, i18n.T("gate.architecture.skip_no_containers")
+	}
+	if cfg.ArchitectureMode != "none" && cfg.ArchitectureMode != "dsl" {
+		return Skip, i18n.T("gate.architecture.skip_mode", cfg.ArchitectureMode)
+	}
+	if g == nil {
+		return pendingNoMap()
+	}
+	specs := map[string][]string{}
+	for _, c := range allContainers(g) {
+		specs[c.Name] = c.Layers
+	}
+	other := map[string][]string{}
+	source := "containers:"
+	if cfg.ArchitectureMode == "dsl" {
+		source = "the workspace"
+		for _, node := range g.Nodes {
+			for key := range node.Items {
+				if name, ok := strings.CutPrefix(key, "container:"); ok {
+					other[name] = nil
+				}
+			}
+		}
+	} else {
+		for _, c := range cfg.Containers() {
+			other[c.Name] = c.Layers
+		}
+	}
+	var problems []string
+	for name, layers := range specs {
+		theirs, ok := other[name]
+		switch {
+		case !ok:
+			problems = append(problems, i18n.T("gate.architecture.container_only_in", name, "the specs", source))
+		case cfg.ArchitectureMode == "none":
+			if missing, extra := difference(theirs, layers); len(missing) > 0 || len(extra) > 0 {
+				problems = append(problems, i18n.T("gate.architecture.container_layers_differ", name, strings.Join(layers, ", "), source, strings.Join(theirs, ", ")))
+			}
+		}
+	}
+	for name := range other {
+		if _, ok := specs[name]; !ok {
+			problems = append(problems, i18n.T("gate.architecture.container_only_in", name, source, "the specs"))
+		}
+	}
+	sort.Strings(problems)
+	if len(problems) > 0 {
+		return Fail, strings.Join(problems, "; ")
+	}
+	return Pass, i18n.T("gate.architecture.containers_agree", len(specs), source)
+}
+
 // allContainers are the containers every architecture spec of the map declares, once by name.
 func allContainers(g *mapx.Graph) []scan.ArchContainer {
 	seen := map[string]bool{}

@@ -55,7 +55,7 @@ func (c *Compiler) fnContainers() []Container {
 		return nil
 	}
 	var out []Container
-	for _, k := range c.Config.Containers() {
+	for _, k := range c.declaredContainers() {
 		box := Container{
 			Name: k.Name, Description: k.Description,
 			External: k.External, Layers: k.Layers, Talks: k.Talks,
@@ -107,7 +107,83 @@ func (c *Compiler) fnOrphanLayers() []string {
 	if c.Config == nil {
 		return nil
 	}
-	return c.Config.OrphanLayers(c.fnLayers())
+	if c.Config.ArchitectureMode != "spec" {
+		return c.Config.OrphanLayers(c.fnLayers())
+	}
+	held := map[string]bool{}
+	for _, k := range c.declaredContainers() {
+		for _, l := range k.Layers {
+			held[strings.ToLower(strings.TrimSpace(l))] = true
+		}
+	}
+	var out []string
+	for _, l := range c.fnLayers() {
+		if decl, ok := c.Config.Layers[l]; ok && decl.Kind != "" && decl.Kind != "code" {
+			continue
+		}
+		if !held[strings.ToLower(l)] {
+			out = append(out, l)
+		}
+	}
+	return out
+}
+
+// declaredContainers are the containers the architecture's source declares: the architecture
+// specs' in `spec` mode (ARGTR), `containers:` otherwise. In a spec, a container with no layer
+// of the project is a third party's — the database, the gateway —, and its relationships are
+// its talks, each carrying the operations it names.
+func (c *Compiler) declaredContainers() []config.Container {
+	if c.Config == nil {
+		return nil
+	}
+	if c.Config.ArchitectureMode != "spec" || c.Graph == nil {
+		return c.Config.Containers()
+	}
+	index := map[string]int{}
+	var out []config.Container
+	for _, n := range c.Graph.Nodes {
+		if n.Architecture == nil {
+			continue
+		}
+		for _, k := range n.Architecture.Containers {
+			if _, seen := index[k.Name]; seen {
+				continue
+			}
+			index[k.Name] = len(out)
+			out = append(out, config.Container{Name: k.Name, Description: k.Technology, Layers: k.Layers, External: len(k.Layers) == 0})
+		}
+	}
+	for _, n := range c.Graph.Nodes {
+		if n.Architecture == nil {
+			continue
+		}
+		for _, r := range n.Architecture.Relations {
+			if i, ok := index[r.From]; ok {
+				out[i].Talks = append(out[i].Talks, config.Talk{To: r.To, Protocol: r.Protocol, Why: r.Operation})
+			}
+		}
+	}
+	return out
+}
+
+// fnC4DSL is the Structurizr DSL of the architecture the specs declare (`spec` mode): the
+// system, its containers with their technology, and their relationships — for a project that
+// wants the workspace drawn in Structurizr from what its specs say.
+func (c *Compiler) fnC4DSL(system string) string {
+	var b strings.Builder
+	b.WriteString("workspace {\n  model {\n    system = softwareSystem \"" + system + "\" {\n")
+	containers := c.declaredContainers()
+	for _, k := range containers {
+		b.WriteString("      " + MermaidID(k.Name) + " = container \"" + k.Name + "\" \"\" \"" + k.Description + "\"\n")
+	}
+	b.WriteString("    }\n")
+	for _, k := range containers {
+		for _, t := range k.Talks {
+			b.WriteString("    " + MermaidID(k.Name) + " -> " + MermaidID(t.To) + " \"" + t.Why + "\" \"" + t.Protocol + "\"\n")
+		}
+	}
+	b.WriteString("  }\n  views {\n    container system {\n      include *\n      autolayout lr\n    }\n  }\n}\n")
+	return b.String()
 }
 
 // readFile lê um documento compilado — auxiliar dos testes de integração do compilador.

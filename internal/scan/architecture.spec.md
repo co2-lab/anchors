@@ -37,7 +37,7 @@ them, each child saying what it details.
 
 | Effect | Description |
 | --- | --- |
-| `ARSPR-B01` | An architecture spec's header gives its C4 level, element and details, and its tables give its containers with their layers and data, its components with their container and spec, and its relationships with their protocol and operations, read under titles and columns in English or Portuguese. (`extractArchitecture`, `tableUnder`) |
+| `ARSPR-B01` | An architecture spec's header gives its C4 level, element and details, and its tables give its containers with their technology, layers and data, its components with their container and spec, and its relationships with their protocol and operations, read under titles and columns in English or Portuguese. (`extractArchitecture`, `tableUnder`) |
 | `ARSPR-B02` | A spec whose header declares no `c4-level` is no architecture spec, whatever its sections. (`extractArchitecture`) |
 
 ## Errors

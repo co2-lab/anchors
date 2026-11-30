@@ -112,3 +112,36 @@ func TestArchitectureAgainstTheCode(t *testing.T) {
 		}
 	})
 }
+
+func TestContainersAgree(t *testing.T) {
+	root := archGraph().Nodes[0]
+	none := func() *config.Config {
+		cfg := archCfg()
+		cfg.ArchitectureMode = "none"
+		cfg.ContainersDecl = []config.Container{{Name: "app", Layers: []string{"screen"}}, {Name: "backend", Layers: []string{"handler"}}}
+		return cfg
+	}
+	t.Run("ARGTR-B03: In none mode the specs and containers: agree on the containers and their layers, in dsl mode the specs and the workspace's containers on their names; one source alone is skipped", func(t *testing.T) {
+		if v, msg := checkContainersAgree("", root, "", archGraph(), none()); v != Pass {
+			t.Errorf("none: %s %s", v, msg)
+		}
+		g := archGraph()
+		g.Nodes = append(g.Nodes, mapx.Node{ID: "workspace.json", Kind: "architecture", Items: map[string]scan.Item{"container:app": {}, "container:backend": {}}})
+		cfg := archCfg()
+		cfg.ArchitectureMode = "dsl"
+		if v, msg := checkContainersAgree("", root, "", g, cfg); v != Pass {
+			t.Errorf("dsl: %s %s", v, msg)
+		}
+		if v, _ := checkContainersAgree("", root, "", archGraph(), archCfg()); v != Skip {
+			t.Errorf("config mode: %s", v)
+		}
+	})
+	t.Run("ARGTR-E03: A container one source has and the other lacks, or held with other layers, fails naming both sides", func(t *testing.T) {
+		cfg := none()
+		cfg.ContainersDecl = []config.Container{{Name: "app", Layers: []string{"screen", "handler"}}, {Name: "queue"}}
+		v, msg := checkContainersAgree("", root, "", archGraph(), cfg)
+		if v != Fail || !strings.Contains(msg, "backend is in the specs and not in containers:") || !strings.Contains(msg, "queue is in containers: and not in the specs") || !strings.Contains(msg, "app holds [screen]") {
+			t.Errorf("%s %s", v, msg)
+		}
+	})
+}

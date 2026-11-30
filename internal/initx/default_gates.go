@@ -1112,6 +1112,8 @@ func catalogChecks(chosen map[string]bool, projetoNovo bool) []config.Gate {
 		Measures: "every component of an architecture spec names a spec of the map"})
 	add("code", config.Gate{Name: "api-on-relationship", On: []string{"spec"},
 		Measures: "every HTTP relationship names operations the contract has"})
+	add("code", config.Gate{Name: "containers-agree", On: []string{"spec"},
+		Measures: "in architecture_mode none or dsl, the architecture specs and the other source agree on the containers and, with containers:, on their layers"})
 	add("code", config.Gate{Name: "data-ownership", On: []string{"spec"},
 		Measures: "every store an architecture spec names is owned by one container"})
 	// The records of the project's decisions (DCRCD) and the files that cite them.

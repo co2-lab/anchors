@@ -325,6 +325,7 @@ func (c *Compiler) Funcs() template.FuncMap {
 		"layerDeps": c.fnLayerDeps,
 		// Os CONTÊINERES — o nível 2 do C4, e o que dá um diagrama de nível 3 a cada um.
 		"containers":         c.fnContainers,
+		"c4dsl":              c.fnC4DSL,
 		"internalContainers": c.fnInternalContainers,
 		"orphanLayers":       c.fnOrphanLayers,
 		"layerFiles":         c.fnLayerFiles,

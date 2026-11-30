@@ -29,9 +29,10 @@ type Architecture struct {
 
 // ArchContainer is a row of Containers: the container, the layers it holds, the data it owns.
 type ArchContainer struct {
-	Name   string   `yaml:"name"`
-	Layers []string `yaml:"layers,omitempty,flow"`
-	Data   []string `yaml:"data,omitempty,flow"`
+	Name       string   `yaml:"name"`
+	Technology string   `yaml:"technology,omitempty"`
+	Layers     []string `yaml:"layers,omitempty,flow"`
+	Data       []string `yaml:"data,omitempty,flow"`
 }
 
 // ArchComponent is a row of Components: its container, its name, the spec that is it.
@@ -65,15 +66,16 @@ var sectionTitles = map[string][]string{
 
 // columns are each column's names, in English and Portuguese.
 var columns = map[string][]string{
-	"name":      {"name", "nome", "container", "component", "componente"},
-	"container": {"container", "contêiner", "conteiner"},
-	"layers":    {"layers", "camadas"},
-	"data":      {"data", "dados", "data owned", "dados que possui", "owns"},
-	"spec":      {"spec", "code", "código", "codigo"},
-	"from":      {"from", "de"},
-	"to":        {"to", "para"},
-	"protocol":  {"protocol", "protocolo"},
-	"operation": {"operation", "operação", "operacao", "operationid"},
+	"name":       {"name", "nome", "container", "component", "componente"},
+	"technology": {"technology", "tecnologia", "tech"},
+	"container":  {"container", "contêiner", "conteiner"},
+	"layers":     {"layers", "camadas"},
+	"data":       {"data", "dados", "data owned", "dados que possui", "owns"},
+	"spec":       {"spec", "code", "código", "codigo"},
+	"from":       {"from", "de"},
+	"to":         {"to", "para"},
+	"protocol":   {"protocol", "protocolo"},
+	"operation":  {"operation", "operação", "operacao", "operationid"},
 }
 
 // extractArchitecture reads an architecture spec's header and tables; nil for a file whose header
@@ -98,7 +100,7 @@ func extractArchitecture(content []byte, cs *config.Comments, cfg *config.Config
 			name = row["container"]
 		}
 		if name != "" {
-			a.Containers = append(a.Containers, ArchContainer{Name: name, Layers: list(row["layers"]), Data: list(row["data"])})
+			a.Containers = append(a.Containers, ArchContainer{Name: name, Technology: row["technology"], Layers: list(row["layers"]), Data: list(row["data"])})
 		}
 	}
 	for _, row := range tableUnder(text, titlesOf("components", cfg)) {
@@ -181,7 +183,7 @@ func tableUnder(text string, titles []string) []map[string]string {
 // canonicalColumn is a header cell's canonical name, or empty.
 func canonicalColumn(h string) string {
 	h = strings.ToLower(strings.TrimSpace(h))
-	for _, key := range []string{"from", "to", "protocol", "operation", "layers", "data", "spec", "container", "name"} {
+	for _, key := range []string{"from", "to", "protocol", "operation", "layers", "data", "spec", "technology", "container", "name"} {
 		for _, n := range columns[key] {
 			if h == n {
 				return key

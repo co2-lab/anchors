@@ -249,6 +249,44 @@ handler; minor = qualquer mudança de payload; major = reformulação), `client-
 `version-tested`, `contract-generated`, `twins-agree`, `workflow-of-scenario`. Para adotar aos
 poucos, a camada aceita `severity: { fail: inform }`.
 
+### Arquitetura (C4) e decisões (ADRs)
+
+A spec de arquitetura é uma spec como as outras, com o nível C4 no cabeçalho e as tabelas de
+onde o diagrama sai. Uma só ou várias — cada filha diz o que detalha:
+
+```markdown
+<!-- @anchors
+  code: ARQSY
+  c4-level: 1-2
+  c4-element: software-system
+-->
+## Containers
+| Container | Tecnologia | Camadas | Dados que possui |
+| app | React Native | screen | — |
+| backend | Lambda | handler | dynamodb:Credits |
+
+## Relações
+| De | Para | Protocolo | Operação |
+| app | backend | HTTPS | getCredits |
+```
+
+Com `architecture_mode: spec`, as páginas C4 e o DSL do Structurizr (`{{ c4dsl "Sistema" }}` num
+template) saem das specs; `none` e `dsl` confrontam as specs com `containers:` ou com um workspace.
+
+ADRs e decisões são registros numa camada do seu tipo, com o padrão dos códigos do projeto:
+
+```yaml
+layers:
+  adrs:      { kind: adr,      pattern: "docs/adr/[0-9]*.md", code_pattern: 'ADR-\d{4}' }
+  decisions: { kind: decision, pattern: "docs/decisoes.md",   code_pattern: 'D-\d+', statuses: { aceita: accepted } }
+```
+
+O código cita a decisão que realiza escrevendo o código dela (`// D-14: lote de 100`). Os gates:
+`architecture-tree`, `layer-in-container`, `relationship-honored`, `component-specified`,
+`api-on-relationship`, `data-ownership`, `containers-agree`, `record-code-unique`,
+`record-shape`, `record-cited-exists`, `record-cited-superseded`, `record-history-kept`,
+`decision-realised`.
+
 ## 5. O ciclo de trabalho
 
 ```

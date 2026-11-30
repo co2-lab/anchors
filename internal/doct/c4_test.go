@@ -9,6 +9,8 @@ import (
 	"testing"
 
 	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/mapx"
+	"github.com/co2-lab/anchors/internal/scan"
 )
 
 func projectWithContainers(t *testing.T) *Compiler {
@@ -159,4 +161,39 @@ func TestContainers_everyLayerIsHeldOrOrphan(t *testing.T) {
 			}
 		}
 	})
+}
+
+func TestContainersFromTheArchitectureSpecs(t *testing.T) {
+	t.Run("C4CNC-B05: In spec mode the containers, their layers and talks come from the architecture specs, a container with no layer of the project a third party's, and the Structurizr DSL is drawn from them", func(t *testing.T) {})
+	c := projectWithContainers(t)
+	c.Config.ArchitectureMode = "spec"
+	c.Graph.Nodes = append(c.Graph.Nodes, mapx.Node{ID: "arch.spec.md", Kind: mapx.KindSpec, Architecture: &scan.Architecture{Level: "2",
+		Containers: []scan.ArchContainer{{Name: "app", Technology: "React Native", Layers: []string{"screen"}}, {Name: "dynamo", Technology: "DynamoDB"}},
+		Relations:  []scan.ArchRelation{{From: "app", To: "dynamo", Protocol: "HTTPS", Operation: "getCredits"}},
+	}})
+	boxes := c.fnContainers()
+	if len(boxes) != 2 || boxes[0].Name != "app" || boxes[0].Description != "React Native" || len(boxes[0].Units) != 1 || !boxes[1].External {
+		t.Fatalf("the specs' containers, their units, and a third party's: %+v", boxes)
+	}
+	if len(boxes[0].Talks) != 1 || boxes[0].Talks[0].To != "dynamo" || boxes[0].Talks[0].Why != "getCredits" {
+		t.Errorf("the relationships are the talks: %+v", boxes[0].Talks)
+	}
+	if orphans := c.fnOrphanLayers(); !slicesContain(orphans, "lambdas") || slicesContain(orphans, "screen") {
+		t.Errorf("the layers no spec container holds: %v", orphans)
+	}
+	dsl := c.fnC4DSL("Credits")
+	for _, want := range []string{`softwareSystem "Credits"`, `app = container "app" "" "React Native"`, `n_app -> n_dynamo "getCredits" "HTTPS"`, "autolayout lr"} {
+		if !strings.Contains(dsl, want) {
+			t.Errorf("missing %q in\n%s", want, dsl)
+		}
+	}
+}
+
+func slicesContain(list []string, s string) bool {
+	for _, x := range list {
+		if x == s {
+			return true
+		}
+	}
+	return false
 }
