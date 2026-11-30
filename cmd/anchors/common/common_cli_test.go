@@ -178,3 +178,21 @@ func TestLoadConfig_absentOrBroken(t *testing.T) {
 		t.Errorf("broken: its error — got %v", err)
 	}
 }
+
+func TestExpandFolders(t *testing.T) {
+	t.Run("CMCLC-B11: A folder argument is replaced by the map's files inside it, sorted; a file, or what names nothing, is kept", func(t *testing.T) {})
+	root := t.TempDir()
+	for _, p := range []string{"apps/mobile/.maestro/a.yaml", "apps/mobile/.maestro/b.yaml", "apps/web/c.ts"} {
+		if err := os.MkdirAll(filepath.Join(root, filepath.Dir(p)), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(root, p), []byte("x"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "apps/mobile/.maestro/b.yaml"}, {ID: "apps/mobile/.maestro/a.yaml"}, {ID: "apps/web/c.ts"}}}
+	got := ExpandFolders(root, []string{"apps/mobile/.maestro", "apps/web/c.ts", "gone"}, g)
+	if strings.Join(got, ",") != "apps/mobile/.maestro/a.yaml,apps/mobile/.maestro/b.yaml,apps/web/c.ts,gone" {
+		t.Errorf("%v", got)
+	}
+}

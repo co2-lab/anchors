@@ -243,3 +243,31 @@ func TestPushReviewVerify_eachRefByItsBranch(t *testing.T) {
 		t.Errorf("a push to develop runs them: %v", err)
 	}
 }
+
+func TestPushReviewVerify_saysTheStaleProofsBeyondThePush(t *testing.T) {
+	t.Run("PRCMS-B11: When the push meets stale proofs, it says how many more tests of the map have one beyond what it reaches, and how to list them all", func(t *testing.T) {})
+	englishOutput(t)
+	t.Setenv("ANCHORS_BRANCH", "")
+	t.Setenv("GITHUB_BASE_REF", "")
+	t.Setenv("GITHUB_REF_NAME", "")
+	g := &mapx.Graph{
+		Nodes: []mapx.Node{
+			{ID: "a.go", Kind: mapx.KindCode, Rev: "r1"},
+			{ID: "b.go", Kind: mapx.KindCode, Rev: "r2"},
+			{ID: "a.test.ts", Kind: mapx.KindTest, Rev: "t1", Signal: &mapx.TestSignal{Passed: 1, AtRev: "t1", ClosureRev: map[string]string{"a.go": "old"}}},
+			{ID: "b.test.ts", Kind: mapx.KindTest, Rev: "t2", Signal: &mapx.TestSignal{Passed: 1, AtRev: "t2", ClosureRev: map[string]string{"b.go": "old"}}},
+		},
+		Edges: []mapx.Edge{
+			{From: "a.test.ts", To: "a.go", Type: mapx.EdgeDependsOn},
+			{From: "b.test.ts", To: "b.go", Type: mapx.EdgeDependsOn},
+		},
+	}
+	yaml := "version: 2\nlayers:\n  code:\n    kind: code\n    pattern: \"*.go\"\n  test:\n    kind: test\n    pattern: \"*.test.ts\"\ngates:\n  - name: evidence-fresh\n    check: evidence-fresh\n    on: [test]\n    blocking: true\npush_review:\n  require_gates: true\n"
+	root, base := pushRepo(t, yaml, g)
+	writeQ(t, root, "a.test.ts", "test('x', () => {})\n")
+	writeQ(t, root, "b.test.ts", "test('y', () => {})\n")
+	_, err := runQ(t, newPushReviewVerifyCmd(), "--root", root, "--range", base+"..HEAD")
+	if err == nil || !strings.Contains(err.Error(), "evidence-fresh @ a.test.ts") || strings.Contains(err.Error(), "evidence-fresh @ b.test.ts") || !strings.Contains(err.Error(), "and 1 more test(s) of the map") {
+		t.Errorf("%v", err)
+	}
+}

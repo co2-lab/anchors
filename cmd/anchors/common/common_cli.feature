@@ -2,7 +2,7 @@
 # @anchors
 #   code: CCFCM
 #   ref: CMCLC
-#   updated_at: 2026-10-19
+#   updated_at: 2026-11-30
 #   layer: feature
 
 @CMCLC
@@ -79,3 +79,9 @@ Feature: CommonCLI — the contract every command shares: how a path becomes a n
     Given a root with no anchors.yaml, one with a valid one, and one with a field the binary does not know
     When the configuration is loaded for each
     Then the first is nil without error, the second loads, and the third answers its error
+
+  @CMCLC-B11 @unit-level
+  Scenario: A folder argument is replaced by the map's files inside it
+    Given a map with two flows under apps/mobile/.maestro and a file elsewhere
+    When the folder, the file and a name of nothing are expanded
+    Then the two flows come sorted, then the file and the name as they were

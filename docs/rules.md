@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:305fbd049d2c9333 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:b46a86ac771e7ada — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -641,6 +641,8 @@ in `layers/`.
 - [CMCLC-B09 — An exit code a command ends with is an error carrying the code, which says it: `exit status <code>`. (`ExitCode`)](layers/comando.md#cmclc--commoncli--the-contract-every-command-shares-how-a-path-becomes-a-node-how-not-governed-is-signalled-what-the-binary-says-it-is)
 
 - [CMCLC-B10 — The project's configuration is loaded once for the commands that read it: none answers nil and no error, one that exists and does not load answers its error — no command goes on as if a broken configuration were absent. (`LoadConfig`)](layers/comando.md#cmclc--commoncli--the-contract-every-command-shares-how-a-path-becomes-a-node-how-not-governed-is-signalled-what-the-binary-says-it-is)
+
+- [CMCLC-B11 — `ExpandFolders`: a folder argument — relative to the root, or from where the command runs — is replaced by the map's files inside it, sorted; a file, or an argument that names nothing, is kept for the command to judge. `check`, `impact` and `keep-evidence` read their arguments through it.](layers/comando.md#cmclc--commoncli--the-contract-every-command-shares-how-a-path-becomes-a-node-how-not-governed-is-signalled-what-the-binary-says-it-is)
 
 - [CMCLC-I01 — The same file named root-relative or absolute resolves to the same node identifier.](layers/comando.md#cmclc--commoncli--the-contract-every-command-shares-how-a-path-becomes-a-node-how-not-governed-is-signalled-what-the-binary-says-it-is)
 
@@ -3183,6 +3185,8 @@ in `layers/`.
 - [PRCMS-B09 — With `push_review.require_gates`, the blocking gates a commit or a push charges — judgment left to `require_judgment` — run over what the pushed files reach, every file read as the pushed tip holds it, with no waiver a commit message declared; each failure refuses the push naming the gate, the target and the pushed commit whose message waived it, and an edit not committed is not what the push sends. (`gatesOverPush`)](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
 
 - [PRCMS-B10 — Each ref a push sends is confronted as the override of its destination branch says (BROVB) — the remote ref git hands the hook, else the run's branch —, saying the override it took: a push to a feature branch and one to develop ask what each branch asks. A project whose `push_review` asks nothing still confronts a branch whose override asks something. (`readPushRefs`, `RunBranch`)](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
+
+- [PRCMS-B11 — When the gates over a push meet stale proofs, the refusal also says how many more tests of the map have a stale proof beyond what the push reaches, and that `anchors check --all --no-record` lists every one at once: a push confronts what it reaches, and the rest showed up push after push. (`staleBeyond`)](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
 
 - [PRCMS-E01 — No verdict, both verdicts, no `--by`, or a range with no commit that owes a review.](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
 

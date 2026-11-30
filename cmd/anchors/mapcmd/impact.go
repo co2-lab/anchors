@@ -133,7 +133,7 @@ func readTiesQuery(root, mapPath, propagate, format string, stopAt, args []strin
 		return q, fmt.Errorf("load map: %w (run `anchors map build`)", err)
 	}
 	q.absRoot, q.g = absRoot, g
-	for _, a := range args {
+	for _, a := range common.ExpandFolders(absRoot, args, g) {
 		target := relTo(absRoot, a)
 		if !nodeExists(g, target) {
 			return q, fmt.Errorf("file %q is not in the map", target)

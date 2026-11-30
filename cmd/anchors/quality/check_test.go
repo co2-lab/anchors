@@ -3200,3 +3200,16 @@ func TestCheckChangedClimbsNoFurtherWhenTheEvidenceHeld(t *testing.T) {
 		t.Errorf("the code changed: every dependent:\n%s", out)
 	}
 }
+
+func TestCheckTakesAFolder(t *testing.T) {
+	t.Run("CGPCH-B105: A folder after the flags names the governed files it holds — the map's files inside it", func(t *testing.T) {})
+	englishOutput(t)
+	files := map[string]string{"src/a.go": "package a\n", "src/b.go": "package a\n", "other/c.go": "package a\n"}
+	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "src/a.go", Kind: mapx.KindCode}, {ID: "src/b.go", Kind: mapx.KindCode}, {ID: "other/c.go", Kind: mapx.KindCode}}}
+	yaml := "version: 2\nlayers:\n  code:\n    kind: code\n    pattern: \"**/*.go\"\ngates:\n  - name: present\n    on: [code]\n    run: \"true\"\n"
+	dir := qProject(t, yaml, files, g)
+	out, err := runQ(t, newCheckCmd(), "--root", dir, "--no-record", "src")
+	if err != nil || !strings.Contains(out, "--changed (2 files)") {
+		t.Errorf("%v\n%s", err, out)
+	}
+}

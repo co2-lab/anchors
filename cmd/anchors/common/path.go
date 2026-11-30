@@ -9,6 +9,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 
 	"github.com/co2-lab/anchors/internal/config"
@@ -97,4 +98,33 @@ func LoadConfig(root string) (*config.Config, error) {
 		return nil, nil
 	}
 	return cfg, err
+}
+
+// ExpandFolders is the arguments with each folder — relative to the root, or from where the
+// command runs — replaced by the files of the map inside it, sorted: a folder names the
+// governed files it holds. A file, or an argument that names nothing, is kept as it is, for the
+// command to judge.
+func ExpandFolders(root string, args []string, g *mapx.Graph) []string {
+	var out []string
+	for _, a := range args {
+		rel := RelTo(root, a)
+		st, err := os.Stat(filepath.Join(root, filepath.FromSlash(rel)))
+		if err != nil || !st.IsDir() || g == nil {
+			out = append(out, a)
+			continue
+		}
+		prefix := strings.TrimSuffix(rel, "/") + "/"
+		if rel == "." {
+			prefix = ""
+		}
+		var inside []string
+		for _, n := range g.Nodes {
+			if strings.HasPrefix(n.ID, prefix) && !strings.Contains(n.ID, "://") {
+				inside = append(inside, n.ID)
+			}
+		}
+		sort.Strings(inside)
+		out = append(out, inside...)
+	}
+	return out
 }

@@ -713,3 +713,9 @@ Feature: CheckGatePipeline — confronts the map's nodes against the declared ga
     Given fmt.go, screen.go depending on it and top.go on the screen, committed
     When fmt.go changes only a comment, and then its code
     Then the first check confronts two nodes, and the second three
+
+  @CGPCH-B105 @unit-level
+  Scenario: A folder after the flags names the governed files it holds
+    Given a map with src/a.go, src/b.go and other/c.go
+    When the check is given the folder src
+    Then it confronts two files

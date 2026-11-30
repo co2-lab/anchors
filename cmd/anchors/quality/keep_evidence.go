@@ -87,7 +87,7 @@ unproven.`,
 			today := gitmeta.Today()
 			var files []string
 			err = mapx.Update(mapPath, func(g *mapx.Graph) error {
-				for _, a := range args {
+				for _, a := range common.ExpandFolders(absRoot, args, g) {
 					rel := filepath.ToSlash(common.RelTo(absRoot, a))
 					b, err := os.ReadFile(filepath.Join(absRoot, rel))
 					if err != nil {

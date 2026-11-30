@@ -2,7 +2,7 @@
 # @anchors
 #   code: PRCMF
 #   ref: PRCMS
-#   updated_at: 2026-11-28
+#   updated_at: 2026-11-30
 #   layer: feature
 
 @PRCMS
@@ -55,3 +55,9 @@ Feature: PushReview — the review of what a push sends, recorded by whoever pus
     Given a blocking gate failing over the pushed commit, push_review asking the gates, and an override of feat/* that does not
     When the commit is pushed to feat/agent-1, and to develop
     Then the first passes and the second is refused naming the gate
+
+  @PRCMS-B11 @unit-level
+  Scenario: When the push meets stale proofs, it says how many more the map has beyond it
+    Given two tests with stale proofs, and a push reaching one of them
+    When the push is confronted
+    Then it is refused for the one it reaches, and says one more test has a stale proof beyond it

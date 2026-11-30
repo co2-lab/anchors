@@ -120,6 +120,11 @@ instead of it being proven by the dependents.`,
 // a project: `check --changed a b c` judged `a` alone and read green over 1728 files it never read.
 func positionalFiles(absRoot, command string, args []string) ([]string, error) {
 	var files, unknown []string
+	// A folder names the governed files it holds: the map's nodes inside it.
+	if hasFolder(absRoot, args) {
+		g, _ := mapx.Load(filepath.Join(absRoot, mapx.DefaultPath))
+		args = common.ExpandFolders(absRoot, args, g)
+	}
 	for _, a := range args {
 		if f, ok := projectFile(absRoot, a); ok {
 			files = append(files, f)
@@ -140,6 +145,16 @@ func positionalFiles(absRoot, command string, args []string) ([]string, error) {
 			command, len(unknown), strings.Join(shown, " "), more)
 	}
 	return files, nil
+}
+
+// hasFolder says whether an argument names a folder.
+func hasFolder(absRoot string, args []string) bool {
+	for _, a := range args {
+		if st, err := os.Stat(filepath.Join(absRoot, filepath.FromSlash(common.RelTo(absRoot, a)))); err == nil && st.IsDir() {
+			return true
+		}
+	}
+	return false
 }
 
 // projectFile is the argument as a path the commands read — relative to the root when it names a

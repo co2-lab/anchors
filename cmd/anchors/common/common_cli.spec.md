@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CMCLC
-  updated_at: 2026-10-19
+  updated_at: 2026-11-30
   layer: comando
 -->
 # CommonCLI — the contract every command shares: how a path becomes a node, how "not governed" is signalled, what the binary says it is
@@ -49,6 +49,7 @@ says so plainly (`dev`, `none`, `unknown`) instead of pretending to be a release
 | `CMCLC-B08` | A command that takes files reads each argument as a file or as several separated by commas — the list a `--changed` flag takes —, drops blanks, keeps a file named twice once, and keeps the order; `TakesFiles` gives a command that reading and marks it. (`FileArgs`, `TakesFiles`) |
 | `CMCLC-B09` | An exit code a command ends with is an error carrying the code, which says it: `exit status <code>`. (`ExitCode`) |
 | `CMCLC-B10` | The project's configuration is loaded once for the commands that read it: none answers nil and no error, one that exists and does not load answers its error — no command goes on as if a broken configuration were absent. (`LoadConfig`) |
+| `CMCLC-B11` | `ExpandFolders`: a folder argument — relative to the root, or from where the command runs — is replaced by the map's files inside it, sorted; a file, or an argument that names nothing, is kept for the command to judge. `check`, `impact` and `keep-evidence` read their arguments through it. |
 
 ## Invariants
 

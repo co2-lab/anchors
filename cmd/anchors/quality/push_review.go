@@ -453,9 +453,13 @@ func gatesOverPush(root string, cfg *config.Config, p pushRange, files []string)
 	}
 	messages := pushMessages(root, p.revs)
 	var failed []string
+	staleHere := map[string]bool{}
 	for _, r := range gate.RunWithWaiver(gates, nodes, root, g, cfg, false, gate.Waiver{}) {
 		if r.Verdict == gate.Pass || r.Verdict == gate.Skip || r.Verdict == gate.Judge || !r.Blocks() {
 			continue
+		}
+		if r.Gate == "evidence-fresh" {
+			staleHere[r.Target] = true
 		}
 		line := r.Gate + " @ " + r.Target
 		if d := firstLine(r.Detail); d != "" {
@@ -470,7 +474,27 @@ func gatesOverPush(root string, cfg *config.Config, p pushRange, files []string)
 		return nil
 	}
 	sort.Strings(failed)
-	return []string{i18n.T("push_review.gates_failed", len(failed), bulletList(failed))}
+	out := []string{i18n.T("push_review.gates_failed", len(failed), bulletList(failed))}
+	// The push confronts what it reaches; a stale proof beyond it shows up on a later push. Said
+	// here, the whole list is one command away (reported from a project: each push revealed
+	// another batch of stale flows).
+	if len(staleHere) > 0 {
+		if more := staleBeyond(g, staleHere); more > 0 {
+			out = append(out, i18n.T("push_review.stale_beyond", more))
+		}
+	}
+	return out
+}
+
+// staleBeyond counts the map's tests whose proof is stale and that the push did not confront.
+func staleBeyond(g *mapx.Graph, confronted map[string]bool) int {
+	n := 0
+	for _, node := range g.Nodes {
+		if node.Kind == mapx.KindTest && !confronted[node.ID] && g.EvidenceStaleFor(node.ID) != nil {
+			n++
+		}
+	}
+	return n
 }
 
 // mapAt is the map as a commit holds it, or the map on disk when the commit holds none.
