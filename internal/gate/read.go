@@ -137,6 +137,7 @@ func ForgetRunState() {
 	gitStateMu.Lock()
 	gitStates = map[string]*runGit{}
 	gitStateMu.Unlock()
+	contractIndexes.Clear()
 }
 
 // lastCommitDate is the day of the last commit that touched the file, from one `git log`

@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:797915848288338b — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:b1a72ca713be7fcd — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 99 units and 1506 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 100 units and 1511 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APISP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -4229,6 +4229,32 @@ here respects projects that did not request this check.
 - **STASC-X03** — Does not validate or alter specifications or test code files.
 
 - **STASC-X04** — Does not restrict tags from being mapped to more than one rule type letter.
+
+
+## SCBNS — Schema bound — the code's objects and calls agree with the contract they mark
+
+The app wrote a field the backend had stopped accepting, and no one confronted the two sides
+(reported from a project, at a release). The code marks the objects that are schemas of the
+contract, the handlers that serve its operations and the calls that consume them (CNMRC); the
+contract is a layer whose items are its schemas and operations (ARITR).
+
+- `schema-bound` confronts each marked block: three counts agree — the declared `properties=N`,
+  the `@property` marks between `@schema` and `@schema-end`, and the schema's properties in the
+  contract —, and every name exists there. An object that binds a subset says `partial`, and is
+  confronted on its names only.
+- `operation-implemented` confronts each contract's operations with the handlers in the map —
+  exactly one each — and each file's `@operationId` with the contract's operations.
+
+
+- **SCBNS-B01** — An object bound between `@schema` and `@schema-end`, whose declared count, `@property` marks and the contract's properties agree, and each of whose names the contract has, passes; a loose use of a property, qualified, passes when the contract has it; a file with no mark is skipped. (`checkSchemaBound`)
+
+- **SCBNS-B02** — An object that says `partial` is confronted only on its names; one that binds fewer properties than the contract's without saying it fails, naming the contract's. (`checkSchemaBound`)
+
+- **SCBNS-B03** — Every operation of a contract has exactly one handler marked `@operationId`; one with none, or with several, fails naming them. (`checkOperationImplemented`)
+
+- **SCBNS-B04** — Every `@operationId` of a file of code — a handler's, or a client's with its version — names an operation of the contract. (`checkOperationImplemented`)
+
+- **SCBNS-E01** — A block left unclosed, nested in another, closed under another name, with no count or a count its marks do not reach; a loose property not qualified; a schema or a property the contract lacks.
 
 
 ## SCRQR — SectionRequired — the spec sections a unit's code calls for exist in its spec

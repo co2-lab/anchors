@@ -267,6 +267,10 @@ type Node struct {
 	// code, version and revision (scan.File.Items); ItemsError says why they could not be read.
 	Items      map[string]scan.Item `yaml:"items,omitempty"`
 	ItemsError string               `yaml:"items_error,omitempty"`
+	// ContractUses are the contract items the file's annotations bind (CNMRC):
+	// `schema:<Name>` for an object it binds, `operation:<id>` for a handler,
+	// `client:<id>@<version>` for a call that consumes one.
+	ContractUses []string `yaml:"contract_uses,omitempty,flow"`
 	// Frozen is the freeze that covers the whole node — its own header's, its unit's spec's,
 	// its doctrine document's —, by code or, with no doctrine, by reason
 	// (frozen.go).

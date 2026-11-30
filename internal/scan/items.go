@@ -32,6 +32,8 @@ type Item struct {
 	Code    string `yaml:"code,omitempty"`
 	Version string `yaml:"version,omitempty"`
 	Rev     string `yaml:"rev"`
+	// Fields are the keys of the item's map its selector names (`fields: properties`), sorted.
+	Fields []string `yaml:"fields,omitempty,flow"`
 }
 
 // itemsOf reads the items a layer's selectors find in a file, keyed `<kind>:<name>`, or why
@@ -67,7 +69,7 @@ func itemsOf(root, rel string, content []byte, l config.Layer) (map[string]Item,
 			code, _ := field(m.value, s.Code)
 			version, _ := field(m.value, s.Version)
 			canon, _ := yaml.Marshal(m.value)
-			items[s.Kind+":"+name] = Item{Code: code, Version: version, Rev: shortHash(canon)}
+			items[s.Kind+":"+name] = Item{Code: code, Version: version, Rev: shortHash(canon), Fields: keysOf(m.value, s.Fields)}
 		}
 	}
 	return items, ""
@@ -111,6 +113,24 @@ func selectPath(v any, path []string, key string) []match {
 			out = append(out, selectPath(e, path[1:], fmt.Sprint(i))...)
 		}
 	}
+	return out
+}
+
+// keysOf are the keys of a map field of the item, sorted; none when it has no such map.
+func keysOf(v any, name string) []string {
+	m, ok := v.(map[string]any)
+	if !ok || name == "" {
+		return nil
+	}
+	f, ok := m[name].(map[string]any)
+	if !ok {
+		return nil
+	}
+	out := make([]string, 0, len(f))
+	for k := range f {
+		out = append(out, k)
+	}
+	sort.Strings(out)
 	return out
 }
 

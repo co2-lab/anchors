@@ -1083,6 +1083,12 @@ func catalogChecks(chosen map[string]bool, projetoNovo bool) []config.Gate {
 	// the unit, named by `{CODE}-CT`, that loads the document. The tool is the project's.
 	add("code", config.Gate{Name: "contract-tested", On: []string{"code"}, Tags: []string{"interface"},
 		Measures: "every API unit has a contract scenario and a contract test that validates it against the project's OpenAPI document"})
+	// The contract a layer's items hold (ARITR), confronted with the code's annotations (CNMRC):
+	// the objects bound to its schemas, and the handlers and calls of its operations.
+	add("code", config.Gate{Name: "schema-bound", On: []string{"code", "test"},
+		Measures: "every object the code marks as a schema of the contract binds, between @schema and @schema-end, the properties the contract has, as many as it declares"})
+	add("code", config.Gate{Name: "operation-implemented", On: []string{"code", "contract"},
+		Measures: "every operation of the contract has one handler marked @operationId, and every @operationId names an operation of the contract"})
 	add("code", config.Gate{Name: "api-contracts-resolve", On: []string{"code"}, Tags: []string{"interface"},
 		Measures: "every contract an API unit's body and responses cite is a spec with a Domain, and no response leaves its contract unsaid"})
 	add("code", config.Gate{Name: "api-errors-declared", On: []string{"code"}, Tags: []string{"interface"},

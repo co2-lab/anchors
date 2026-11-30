@@ -1174,3 +1174,34 @@ func TestBuild_itemsTieTheArtifactToItsSpecs(t *testing.T) {
 		t.Errorf("one reference from the spec to the artifact: %+v", refs)
 	}
 }
+
+func TestBuild_annotationsReferenceTheContract(t *testing.T) {
+	t.Run("GRBLG-B35: A file's contract annotations become its contract uses, and the file references the artifact that holds each item, once", func(t *testing.T) {})
+	files := []scan.File{
+		{Path: "api.openapi.yaml", Layer: "contract", Kind: "contract", Rev: "c", Items: map[string]scan.Item{
+			"operation:getCredits": {Rev: "o1"}, "schema:Credits": {Rev: "s1"},
+		}},
+		{Path: "src/handler.ts", Layer: "screen", Kind: "code", Rev: "h", ContractMarks: []scan.ContractMark{
+			{Kind: "operation", Name: "getCredits"}, {Kind: "schema", Name: "Credits"}, {Kind: "property", Name: "balance"},
+		}},
+		{Path: "src/client.ts", Layer: "screen", Kind: "code", Rev: "k", ContractMarks: []scan.ContractMark{
+			{Kind: "operation", Name: "getCredits", Version: "1.1.0"}, {Kind: "property", Name: "Credits.balance"},
+		}},
+	}
+	g := Build(files, testCfg(), nil)
+	if u := nodeByID(g, "src/handler.ts").ContractUses; !slices.Equal(u, []string{"operation:getCredits", "schema:Credits"}) {
+		t.Errorf("a handler's uses: %v", u)
+	}
+	if u := nodeByID(g, "src/client.ts").ContractUses; !slices.Equal(u, []string{"client:getCredits@1.1.0", "schema:Credits"}) {
+		t.Errorf("a client's uses, and a qualified property's schema: %v", u)
+	}
+	refs := 0
+	for _, e := range g.Edges {
+		if e.Type == EdgeReferences && e.To == "api.openapi.yaml" {
+			refs++
+		}
+	}
+	if refs != 2 {
+		t.Errorf("each file references the contract once: %d", refs)
+	}
+}

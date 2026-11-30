@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:1f488f2fb4ad513b — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:7c8b1b40a7dd24f1 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -6138,6 +6138,16 @@ is what the test proves.
 
 - [Tags are permitted to map across multiple rule letters](layers/gate.md#stasc--scenariotypealigned--scenario-classification-tags-must-match-the-code-nature-letter) `STASC-X04`
 
+- [An object bound between @schema and @schema-end, its count, its marks and the contract's properties agreeing, passes](layers/gate.md#scbns--schema-bound--the-codes-objects-and-calls-agree-with-the-contract-they-mark) `SCBNS-B01`
+
+- [An object that binds a subset says partial, and is confronted only on its names](layers/gate.md#scbns--schema-bound--the-codes-objects-and-calls-agree-with-the-contract-they-mark) `SCBNS-B02`
+
+- [Every operation of a contract has one handler; one with none, or with several, fails naming them](layers/gate.md#scbns--schema-bound--the-codes-objects-and-calls-agree-with-the-contract-they-mark) `SCBNS-B03`
+
+- [Every @operationId of a file of code names an operation of the contract](layers/gate.md#scbns--schema-bound--the-codes-objects-and-calls-agree-with-the-contract-they-mark) `SCBNS-B04`
+
+- [A block unclosed, nested, closed by another name, with no count or another count, a loose property unqualified, a schema or a property the contract lacks, fails naming each](layers/gate.md#scbns--schema-bound--the-codes-objects-and-calls-agree-with-the-contract-they-mark) `SCBNS-E01`
+
 - [Nothing to confront leaves without a verdict](layers/gate.md#scrqr--sectionrequired--the-spec-sections-a-units-code-calls-for-exist-in-its-spec) `SCRQR-B01`
 
 - [A triggered section the spec lacks fails, named once](layers/gate.md#scrqr--sectionrequired--the-spec-sections-a-units-code-calls-for-exist-in-its-spec) `SCRQR-B02`
@@ -8208,6 +8218,8 @@ is what the test proves.
 
 - [An artifact's node carries its items, and each spec whose code an item carries references the artifact, once](layers/mapa.md#grblg-b34--an-artifacts-node-carries-its-items-and-each-spec-whose-code-an-item-carries-references-the-artifact-once) `GRBLG-B34`
 
+- [A file's contract annotations become its contract uses, and the file references the artifact that holds each item, once](layers/mapa.md#grblg-b35--a-files-contract-annotations-become-its-contract-uses-and-the-file-references-the-artifact-that-holds-each-item-once) `GRBLG-B35`
+
 - [A test that was never ingested has no verdict](layers/mapa.md#evfra-b01--a-test-that-was-never-ingested-has-no-verdict) `EVFRA-B01`
 
 - [The test's own change expires its evidence](layers/mapa.md#evfra-b02--the-tests-own-change-expires-its-evidence) `EVFRA-B02`
@@ -8617,6 +8629,10 @@ is what the test proves.
 - [A project of several dialects has nothing to keep](layers/migra.md#mgsyn-b08--a-project-of-several-dialects-has-nothing-to-keep) `MGSYN-B08`
 
 ## scan
+
+- [The contract annotations are read from the file's comments, with the schema's count, partial and attributes, and a client call's version](layers/scan.md#cnmrc-b01--the-contract-annotations-are-read-from-the-files-comments-with-the-schemas-count-partial-and-attributes-and-a-client-calls-version) `CNMRC-B01`
+
+- [Undeclared comments give no marks, and a count that is not a number is read as none](layers/scan.md#cnmrc-b02--undeclared-comments-give-no-marks-and-a-count-that-is-not-a-number-is-read-as-none) `CNMRC-B02`
 
 - [The built-in directories are skipped when nothing is declared](layers/scan.md#scigs-b01--the-built-in-directories-are-skipped-when-nothing-is-declared) `SCIGS-B01`
 

@@ -98,6 +98,8 @@ var checkersWithGraph = map[string]func(content string, n mapx.Node, root string
 	"bypass-proven":                   checkBypassProven,
 	"states-required":                 checkStatesRequired,
 	"header-layer-declared":           checkHeaderLayerDeclared,
+	"schema-bound":                    checkSchemaBound,
+	"operation-implemented":           checkOperationImplemented,
 	"presentation-exhaustive":         checkPresentationExhaustive,
 	"presentation-conflict":           checkPresentationConflict,
 	"presentation-copy-single-source": checkPresentationCopySingleSource,

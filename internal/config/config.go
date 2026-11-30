@@ -3750,14 +3750,17 @@ func (c *Config) CoverageDirectivesOrDefault() []string {
 }
 
 // ItemSelector says where a layer's artifacts hold their items: the kind of item, the path of
-// keys to it (`components.schemas.*`, `*` for every key or element), and the fields of the
-// item that give its name (`$key` for the last key on the path), its code and its version.
+// keys to it (`components.schemas.*`, `*` for every key or element), the fields of the item
+// that give its name (`$key` for the last key on the path), its code and its version, and the
+// map whose keys are its fields.
 type ItemSelector struct {
 	Kind    string `yaml:"kind"`
 	Select  string `yaml:"select"`
 	Name    string `yaml:"name,omitempty"`
 	Code    string `yaml:"code,omitempty"`
 	Version string `yaml:"version,omitempty"`
+	// Fields is the item's map whose keys are its fields — a schema's `properties`.
+	Fields string `yaml:"fields,omitempty"`
 }
 
 // validateItems refuses a selector with no kind or no path: it would find nothing, or name

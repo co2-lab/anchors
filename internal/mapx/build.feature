@@ -237,3 +237,9 @@ Feature: GraphBuild — projecting the declared structure onto the scanned files
     Given a spec CRDTS, a contract with an operation and a schema of CRDTS and a schema of none, and a data model whose items could not be read
     When the map is built
     Then the contract's node carries its three items, the data model's why, and one reference goes from the spec to the contract
+
+  @GRBLG-B35 @unit-level
+  Scenario: A file's contract annotations become its contract uses, and the file references the artifact that holds each item, once
+    Given a contract with an operation and a schema, a handler marking both and an unqualified property, and a client call with a version and a qualified property
+    When the map is built
+    Then the handler uses the operation and the schema, the client its call and the schema, and each references the contract once

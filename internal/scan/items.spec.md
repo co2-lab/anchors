@@ -41,14 +41,14 @@ the revision of its own content. The spec whose code an item carries references 
 | Input | Accepts | Outside the domain | Who guarantees |
 | --- | --- | --- | --- |
 | a selector's `select` | keys separated by `.`, `*` for every key of a map or element of a list | — | the configuration (CNFGO-E14) |
-| `name`, `code`, `version` | a scalar field of the item, `$key` for the last key on the path | a field that is missing or not a scalar | this unit: the item is named by its key, with no code or version |
+| `name`, `code`, `version` | a scalar field of the item, `$key` for the last key on the path; `fields` the item's map whose keys are its fields (`properties`) | a field that is missing or not a scalar | this unit: the item is named by its key, with no code or version |
 | the file | YAML or JSON, or anything its converter turns into JSON | another content, a converter that fails | this unit: no items, and why (`ARITR-E01`) |
 
 ## Effects
 
 | Effect | Description |
 | --- | --- |
-| `ARITR-B01` | The layer's selectors find the artifact's items, each named by its `name` field or, with none, by its key, keyed `<kind>:<name>`, with its code and version, and a revision of its own content in a canonical form: an item's revision moves with its content alone. (`itemsOf`, `selectPath`) |
+| `ARITR-B01` | The layer's selectors find the artifact's items, each named by its `name` field or, with none, by its key, keyed `<kind>:<name>`, with its code and version, its fields — the keys of the map `fields` names, sorted —, and a revision of its own content in a canonical form: an item's revision moves with its content alone. (`itemsOf`, `selectPath`, `keysOf`) |
 | `ARITR-B02` | A layer's converter receives the file's content on stdin and its path as `$1`, and what it prints is read as JSON; what it printed is kept under `.anchors/cache/converter/`, by the converter and the content, so the same file is not converted twice. (`convert`) |
 
 ## Errors

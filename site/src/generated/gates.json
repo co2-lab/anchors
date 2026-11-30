@@ -674,6 +674,14 @@
         "slug": "docs/gates/nav-symmetric"
       },
       {
+        "label": "operation-implemented",
+        "slug": "docs/gates/operation-implemented"
+      },
+      {
+        "label": "schema-bound",
+        "slug": "docs/gates/schema-bound"
+      },
+      {
         "label": "used-by-declared",
         "slug": "docs/gates/used-by-declared"
       }

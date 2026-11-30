@@ -63,6 +63,7 @@ func Build(files []scan.File, cfg *config.Config, updatedAt map[string]string) *
 			OutRows:       f.OutRows,
 			Items:         f.Items,
 			ItemsError:    f.ItemsError,
+			ContractUses:  contractUses(f.ContractMarks),
 			Resources:     resourcesOf(f),
 		})
 		g.Nodes[len(g.Nodes)-1].setEvidence(f.Rev, f.Evidence)
@@ -1153,9 +1154,41 @@ func flagEdges(files []scan.File, cfg *config.Config) []Edge {
 	return edges
 }
 
+// contractUses are the contract items a file's annotations bind, sorted and once each.
+func contractUses(marks []scan.ContractMark) []string {
+	seen := map[string]bool{}
+	var out []string
+	add := func(s string) {
+		if !seen[s] {
+			seen[s] = true
+			out = append(out, s)
+		}
+	}
+	for _, m := range marks {
+		switch m.Kind {
+		case "schema":
+			add("schema:" + m.Name)
+		case "property":
+			if schema, _, ok := strings.Cut(m.Name, "."); ok {
+				add("schema:" + schema)
+			}
+		case "operation":
+			if m.Version != "" {
+				add("client:" + m.Name + "@" + m.Version)
+			} else {
+				add("operation:" + m.Name)
+			}
+		}
+	}
+	sort.Strings(out)
+	return out
+}
+
 // itemEdges ties each spec to the artifacts whose items carry its code (ARITR): a change to
 // the spec reaches the contract, the table, the component that answers for it, and a change
-// to the artifact is confronted with the spec.
+// to the artifact is confronted with the spec. A file whose annotations bind an item
+// references the artifact that holds it (CNMRC): a change to the contract reaches the code
+// bound to it.
 func itemEdges(g *Graph) []Edge {
 	specs := map[string]string{}
 	for _, n := range g.Nodes {
@@ -1173,6 +1206,28 @@ func itemEdges(g *Graph) []Edge {
 			}
 			seen[spec] = true
 			out = append(out, Edge{From: spec, To: n.ID, Type: EdgeReferences})
+		}
+	}
+	holder := map[string]string{}
+	for _, n := range g.Nodes {
+		for key := range n.Items {
+			holder[key] = n.ID
+		}
+	}
+	for _, n := range g.Nodes {
+		seen := map[string]bool{}
+		for _, use := range n.ContractUses {
+			key := use
+			if id, ok := strings.CutPrefix(use, "client:"); ok {
+				id, _, _ = strings.Cut(id, "@")
+				key = "operation:" + id
+			}
+			to, ok := holder[key]
+			if !ok || to == n.ID || seen[to] {
+				continue
+			}
+			seen[to] = true
+			out = append(out, Edge{From: n.ID, To: to, Type: EdgeReferences})
 		}
 	}
 	return out

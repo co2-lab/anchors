@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:3207820c958b1322 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:dae32639c340f524 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -3730,7 +3730,7 @@ in `layers/`.
 
 - [CNFGO-B40 — When the derived files declare `patterns`, those patterns become the code patterns, the other derived files are kept, and `patterns` never becomes a derived file of its own; without it the declared files are used as they are (`PadroesDe`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
-- [CNFGO-B82 — A layer declares where its artifacts hold their items (`items:` — kind, `select`, and the fields of name, code and version) and the converter that reads a format that is not YAML or JSON (`converter:`); a layer's kind may name an artifact's: `contract`, `schema`, `architecture`, `design`, `adr`, `decision`, `requirement`, `principle`. (`ItemSelector`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+- [CNFGO-B82 — A layer declares where its artifacts hold their items (`items:` — kind, `select`, the fields of name, code and version, and the map of its fields) and the converter that reads a format that is not YAML or JSON (`converter:`); a layer's kind may name an artifact's: `contract`, `schema`, `architecture`, `design`, `adr`, `decision`, `requirement`, `principle`. (`ItemSelector`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-I01 — What the configuration writer saves, the loader reads back with the same layers and gates (`Save`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
@@ -6756,6 +6756,18 @@ in `layers/`.
 
 - [STASC-X04 — Does not restrict tags from being mapped to more than one rule type letter.](layers/gate.md#stasc--scenariotypealigned--scenario-classification-tags-must-match-the-code-nature-letter)
 
+### [SCBNS — Schema bound — the code's objects and calls agree with the contract they mark](layers/gate.md#scbns--schema-bound--the-codes-objects-and-calls-agree-with-the-contract-they-mark)
+
+- [SCBNS-B01 — An object bound between `@schema` and `@schema-end`, whose declared count, `@property` marks and the contract's properties agree, and each of whose names the contract has, passes; a loose use of a property, qualified, passes when the contract has it; a file with no mark is skipped. (`checkSchemaBound`)](layers/gate.md#scbns--schema-bound--the-codes-objects-and-calls-agree-with-the-contract-they-mark)
+
+- [SCBNS-B02 — An object that says `partial` is confronted only on its names; one that binds fewer properties than the contract's without saying it fails, naming the contract's. (`checkSchemaBound`)](layers/gate.md#scbns--schema-bound--the-codes-objects-and-calls-agree-with-the-contract-they-mark)
+
+- [SCBNS-B03 — Every operation of a contract has exactly one handler marked `@operationId`; one with none, or with several, fails naming them. (`checkOperationImplemented`)](layers/gate.md#scbns--schema-bound--the-codes-objects-and-calls-agree-with-the-contract-they-mark)
+
+- [SCBNS-B04 — Every `@operationId` of a file of code — a handler's, or a client's with its version — names an operation of the contract. (`checkOperationImplemented`)](layers/gate.md#scbns--schema-bound--the-codes-objects-and-calls-agree-with-the-contract-they-mark)
+
+- [SCBNS-E01 — A block left unclosed, nested in another, closed under another name, with no count or a count its marks do not reach; a loose property not qualified; a schema or a property the contract lacks.](layers/gate.md#scbns--schema-bound--the-codes-objects-and-calls-agree-with-the-contract-they-mark)
+
 ### [SCRQR — SectionRequired — the spec sections a unit's code calls for exist in its spec](layers/gate.md#scrqr--sectionrequired--the-spec-sections-a-units-code-calls-for-exist-in-its-spec)
 
 - [SCRQR-B01 — A node that is not a spec leaves without a verdict; a spec with no code leaves without one too, the missing code being `unit-complete`'s; so does a spec whose code's layers declare no requirement.](layers/gate.md#scrqr--sectionrequired--the-spec-sections-a-units-code-calls-for-exist-in-its-spec)
@@ -9014,6 +9026,8 @@ in `layers/`.
 
 - [GRBLG-B34 — An artifact's node carries its items (ARITR) and why they could not be read; each spec whose code an item carries references the artifact, once. (`itemEdges`)](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
 
+- [GRBLG-B35 — A file's contract annotations (CNMRC) become its contract uses — `schema:<Name>`, `operation:<id>` for a handler, `client:<id>@<version>` for a call, a qualified property's schema —, and the file references, once, each artifact that holds an item it uses. (`contractUses`, `itemEdges`)](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
+
 - [GRBLG-B23 — Filling signals from another map gives each node that has none the signal that map holds for the same file at the same revision, with its declarations of kept evidence; a node that has a signal keeps it, and a file at another revision gets nothing. (`FillSignals`)](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
 
 - [GRBLG-I01 — The same files and configuration always build the same graph, whatever order the files arrive in.](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
@@ -9472,6 +9486,12 @@ in `layers/`.
 
 ## scan
 
+### [CNMRC — Contract marks — the annotations by which the code says which part of the contract it is](layers/scan.md#cnmrc--contract-marks--the-annotations-by-which-the-code-says-which-part-of-the-contract-it-is)
+
+- [CNMRC-B01 — The contract annotations are read, in order and with their lines, from the file's comments alone — a mark inside a string is text —: a schema with its count, `partial` and other attributes, its close, each property, a handler's operation and a client call's with its version. The gates read a file's marks the same way. (`extractContractMarks`, `ExtractContractMarks`)](layers/scan.md#cnmrc--contract-marks--the-annotations-by-which-the-code-says-which-part-of-the-contract-it-is)
+
+- [CNMRC-B02 — A file whose comments nobody declared has no marks, and a schema's count that is not a number is read as none, which `schema-bound` reports: a mark read from text outside a comment, or a count guessed, would confront what nobody wrote. (`extractContractMarks`)](layers/scan.md#cnmrc--contract-marks--the-annotations-by-which-the-code-says-which-part-of-the-contract-it-is)
+
 ### [SCIGS — ScanIgnore — what the scan never sees: the built-in list, the project's `.gitignore`, and editor noise](layers/scan.md#scigs--scanignore--what-the-scan-never-sees-the-built-in-list-the-projects-gitignore-and-editor-noise)
 
 - [SCIGS-B01 — `LoadIgnore`: With nothing declared, the built-in directories (`node_modules`, `dist`, `build`, `vendor`, `.next`, `coverage`, `.expo`) are skipped.](layers/scan.md#scigs--scanignore--what-the-scan-never-sees-the-built-in-list-the-projects-gitignore-and-editor-noise)
@@ -9498,7 +9518,7 @@ in `layers/`.
 
 ### [ARITR — Artifact items — the things another tool's file holds, each with its code, version and revision](layers/scan.md#aritr--artifact-items--the-things-another-tools-file-holds-each-with-its-code-version-and-revision)
 
-- [ARITR-B01 — The layer's selectors find the artifact's items, each named by its `name` field or, with none, by its key, keyed `<kind>:<name>`, with its code and version, and a revision of its own content in a canonical form: an item's revision moves with its content alone. (`itemsOf`, `selectPath`)](layers/scan.md#aritr--artifact-items--the-things-another-tools-file-holds-each-with-its-code-version-and-revision)
+- [ARITR-B01 — The layer's selectors find the artifact's items, each named by its `name` field or, with none, by its key, keyed `<kind>:<name>`, with its code and version, its fields — the keys of the map `fields` names, sorted —, and a revision of its own content in a canonical form: an item's revision moves with its content alone. (`itemsOf`, `selectPath`, `keysOf`)](layers/scan.md#aritr--artifact-items--the-things-another-tools-file-holds-each-with-its-code-version-and-revision)
 
 - [ARITR-B02 — A layer's converter receives the file's content on stdin and its path as `$1`, and what it prints is read as JSON; what it printed is kept under `.anchors/cache/converter/`, by the converter and the content, so the same file is not converted twice. (`convert`)](layers/scan.md#aritr--artifact-items--the-things-another-tools-file-holds-each-with-its-code-version-and-revision)
 

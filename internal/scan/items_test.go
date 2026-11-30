@@ -32,7 +32,7 @@ components:
 
 var contractLayer = config.Layer{Kind: "contract", Items: []config.ItemSelector{
 	{Kind: "operation", Select: "paths.*.*", Name: "operationId", Code: "x-anchors-code", Version: "x-anchors-version"},
-	{Kind: "schema", Select: "components.schemas.*", Name: "$key", Code: "x-anchors-code", Version: "x-anchors-version"},
+	{Kind: "schema", Select: "components.schemas.*", Name: "$key", Code: "x-anchors-code", Version: "x-anchors-version", Fields: "properties"},
 }}
 
 func TestItemsOf_selectors(t *testing.T) {
@@ -44,6 +44,9 @@ func TestItemsOf_selectors(t *testing.T) {
 	op, sc := items["operation:getCredits"], items["schema:Credits"]
 	if op.Code != "CRDTS" || op.Version != "1.1.0" || sc.Code != "CRDTS" || sc.Version != "1.0.0" || op.Rev == "" || sc.Rev == op.Rev {
 		t.Errorf("named by its field or its key, with code, version and revision: %+v %+v", op, sc)
+	}
+	if strings.Join(sc.Fields, ",") != "balance" || op.Fields != nil {
+		t.Errorf("the schema's fields are the keys of its properties: %+v", sc)
 	}
 	if _, ok := items["operation:post"]; !ok {
 		t.Errorf("an item with no name field is named by its key: %+v", items)

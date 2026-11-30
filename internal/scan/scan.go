@@ -142,6 +142,8 @@ type File struct {
 	// them (ARITR); ItemsError says why they could not be read.
 	Items      map[string]Item
 	ItemsError string
+	// ContractMarks are the file's contract annotations (CNMRC).
+	ContractMarks []ContractMark
 	// Evidence are the revisions the file's proofs are measured against: its content without
 	// what proves nothing (see EvidenceOf).
 	Evidence Evidence
@@ -414,6 +416,7 @@ func fileOf(root, rel, layer, kind string, content []byte, cfg *config.Config) F
 		f.OutRows = extractOutRows(content)
 	}
 	f.Items, f.ItemsError = itemsOf(root, rel, content, cfg.Layers[layer])
+	f.ContractMarks = extractContractMarks(content, cs)
 	f.Evidence = EvidenceOf(kind, rel, content, cfg)
 	f.CaptureCodes = captureCodes(rel, content, cs)
 	f.Doubles = doublesOf(kind, rel, content, cfg)
