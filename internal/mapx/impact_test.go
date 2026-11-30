@@ -265,3 +265,25 @@ func TestRulersAndTestsHolding(t *testing.T) {
 		t.Errorf("a test reached is a test to run: %v", got)
 	}
 }
+
+func TestAnalyzeImpactHeld_climbsOneStep(t *testing.T) {
+	t.Run("IMANM-B11: A change that left the file's evidence as it was confronts its dependents, and the climb stops there", func(t *testing.T) {})
+	g := &Graph{
+		Nodes: []Node{{ID: "fmt.ts"}, {ID: "Screen.tsx"}, {ID: "Screen.VR.yaml"}, {ID: "dep.ts"}},
+		Edges: []Edge{
+			{From: "Screen.tsx", To: "fmt.ts", Type: EdgeDependsOn},
+			{From: "Screen.VR.yaml", To: "Screen.tsx", Type: EdgeDependsOn},
+			{From: "fmt.ts", To: "dep.ts", Type: EdgeDependsOn},
+		},
+	}
+	if got := g.AnalyzeImpact("fmt.ts").Validate; len(got) != 2 {
+		t.Fatalf("a change climbs to every dependent: %v", got)
+	}
+	held := g.AnalyzeImpactHeld("fmt.ts")
+	if len(held.Validate) != 1 || held.Validate[0] != "Screen.tsx" {
+		t.Errorf("one step up, no further: %v", held.Validate)
+	}
+	if len(held.Propagate) != 1 || held.Propagate[0] != "dep.ts" {
+		t.Errorf("what it depends on is as before: %v", held.Propagate)
+	}
+}

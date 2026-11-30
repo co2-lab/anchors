@@ -56,7 +56,21 @@ func (g *Graph) AnalyzeImpact(start string) Impact {
 	return Impact{
 		Origin:    start,
 		Propagate: g.propagateDown(start, adj, noProp),
-		Validate:  g.validateUp(start, adj),
+		Validate:  g.validateUp(start, adj, false),
+	}
+}
+
+// AnalyzeImpactHeld is AnalyzeImpact for a change that left the file's evidence as it was —
+// a header's date, a chain flag, a comment —: its dependents are confronted, and the climb
+// stops there, as it does past an import of types. A dependent cannot change with a file
+// whose evidence held; climbing on brought every test above into a change that touched none
+// of them (reported from a project: 324 visual tests over two headers' dates).
+func (g *Graph) AnalyzeImpactHeld(start string) Impact {
+	adj := g.adjacency()
+	return Impact{
+		Origin:    start,
+		Propagate: g.propagateDown(start, adj, g.noPropSet()),
+		Validate:  g.validateUp(start, adj, true),
 	}
 }
 
@@ -91,7 +105,7 @@ func (g *Graph) propagateDown(start string, adj adjacency, noProp map[string]boo
 // re-propaga a partir do pai (subir é validação, não propagação — para no pai, não
 // pega irmãos). Segue transitivamente para cima (o pai também é validado contra o
 // avô), mas nunca vira descida.
-func (g *Graph) validateUp(start string, adj adjacency) []string {
+func (g *Graph) validateUp(start string, adj adjacency, oneStep bool) []string {
 	visited := map[string]bool{start: true}
 	var reached []string
 	queue := []string{start}
@@ -109,7 +123,7 @@ func (g *Graph) validateUp(start string, adj adjacency) []string {
 			// cannot change with the file below it. Without this a sentence edited in the legal
 			// text reached, through the navigator every screen imports for its param types,
 			// every screen of the app and its spec (measured on a project: 195 nodes, 63 specs).
-			if e.NoSideEffect {
+			if e.NoSideEffect || oneStep {
 				continue
 			}
 			queue = append(queue, parent) // sobe mais (valida contra o avô), mas só SOBE

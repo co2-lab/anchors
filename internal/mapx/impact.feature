@@ -2,7 +2,7 @@
 # @anchors
 #   code: IMFTA
 #   ref: IMANM
-#   updated_at: 2026-11-16
+#   updated_at: 2026-11-30
 #   layer: feature
 
 @IMANM
@@ -79,3 +79,9 @@ Feature: ImpactAnalysis — what changing one file propagates to, and what it mu
     Given a navigator imported by another screen for its types alone, and that screen imported in turn
     When the impact of changing a module the navigator reaches is analysed
     Then the importer of types is in the validation list, and neither its own importer nor its spec is
+
+  @IMANM-B11 @unit-level
+  Scenario: A change that left the file's evidence as it was confronts its dependents, and the climb stops there
+    Given a formatter a screen depends on, a visual test of the screen, and a file the formatter depends on
+    When the impact of the formatter is taken whole, and as held
+    Then whole reaches the screen and the test; held, the screen alone, and the file below either way

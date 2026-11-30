@@ -222,6 +222,11 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 			// `selectNodes` devolve. Um gate que julga a mudança precisa dos primeiros;
 			// os demais, do raio. Ver Config.Alterados.
 			cfg.Alterados = normalizeChanged(changed, absRoot)
+			// A change is measured from HEAD: one that left a file's evidence as it was
+			// confronts its dependents, and climbs no further.
+			if !all {
+				defer setScopeBase("HEAD")()
+			}
 			nodes, scope, err := selectNodes(g, cfg, all, changed, absRoot)
 			if err != nil {
 				return err
@@ -1013,6 +1018,9 @@ func impactOf(g *mapx.Graph, cfg *config.Config, changed, root string) ([]string
 			"enforced and the pipeline certifies work that was never verified", target)
 	}
 	imp := g.AnalyzeImpact(target)
+	if evidenceHeld(g, cfg, root, target) {
+		imp = g.AnalyzeImpactHeld(target)
+	}
 	// o alvo + o que propaga a partir dele (os filhos a refazer). A validação
 	// (subir) é confronto contra os pais — entra como alvos também, para os gates
 	// que se aplicam a eles rodarem.
@@ -2371,4 +2379,40 @@ func RunBranch(root string) string {
 		return ""
 	}
 	return strings.TrimSpace(string(out))
+}
+
+// scopeBase is the commit a change is measured from — HEAD for a check, the remote's tip
+// for a push —; empty measures nothing, and every change climbs to all its dependents.
+var scopeBase string
+
+// setScopeBase makes the scope measure changes from base, and returns what restores it.
+func setScopeBase(base string) (restore func()) {
+	prev := scopeBase
+	scopeBase = base
+	return func() { scopeBase = prev }
+}
+
+// evidenceHeld says whether a changed file's evidence is the one it had at the base: its
+// content, read as the gates read it, and its content at the base, each without what proves
+// nothing. Anything that cannot be read — no base, a file new to it, an unreadable content —
+// is a change, and the scope stays whole. The file is read at the base, not the base's map:
+// a large map took two seconds to load, on every commit.
+func evidenceHeld(g *mapx.Graph, cfg *config.Config, root, target string) bool {
+	if scopeBase == "" || cfg == nil {
+		return false
+	}
+	n := g.Node(target)
+	if n == nil {
+		return false
+	}
+	before, ok := gitmeta.AtCommit(root, scopeBase, target)
+	if !ok {
+		return false
+	}
+	now, err := gate.ReadFile(root, target)
+	if err != nil {
+		return false
+	}
+	kind := string(n.Kind)
+	return scan.EvidenceOf(kind, target, now, cfg).Rev == scan.EvidenceOf(kind, target, before, cfg).Rev
 }

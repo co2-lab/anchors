@@ -191,6 +191,17 @@ type pushRange struct {
 	branch string
 }
 
+// base is the commit the ref's new commits start from — the remote's tip —, or empty for a
+// new branch.
+func (p pushRange) base() string {
+	if len(p.revs) == 1 {
+		if from, _, ok := strings.Cut(p.revs[0], ".."); ok {
+			return from
+		}
+	}
+	return ""
+}
+
 // readPushRefs reads the lines git gives the pre-push hook — `<local ref> <local sha> <remote
 // ref> <remote sha>` — into the commits each sends: after the remote's tip, or, for a new
 // branch, those no remote branch has. A deletion sends nothing. Nil when there is no input.
@@ -433,6 +444,9 @@ func gatesOverPush(root string, cfg *config.Config, p pushRange, files []string)
 	if len(present) == 0 || len(gates) == 0 {
 		return nil
 	}
+	// The push is measured from the remote's tip: a pushed change that left a file's evidence
+	// as it was confronts its dependents, and climbs no further.
+	defer setScopeBase(p.base())()
 	nodes, _, err := selectNodes(g, cfg, false, present, root)
 	if err != nil || len(nodes) == 0 {
 		return nil

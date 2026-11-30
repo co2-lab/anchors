@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:acf91e02e670a193 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:49c8a5636595ae92 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -9050,6 +9050,8 @@ in `layers/`.
 
 - [EVFRA-B16 — A test's evidence holds the writer of every data its unit reads (`reads-from`), and not what the writer itself uses: a change to the writer stales the reader's proof, a change to the writer's own dependencies is the writer's proof's. (`evidenceClosure`)](layers/mapa.md#evfra--evidencefreshness--a-tests-evidence-expires-when-anything-it-exercises-changes-not-only-its-own-file)
 
+- [EVFRA-B17 — A proof stamps each file of its closure with the file's evidence revision — its content without the header and the comments (RPSCR) —, and a stamp holds when it equals the file's evidence revision or its whole revision, the form earlier proofs carry: a run in another working tree, whose header carried another date, leaves a proof that holds where the code is the same, and a change of the evidence stales it, naming the file. (`EvidenceClosure`, `EvidenceStaleFor`)](layers/mapa.md#evfra--evidencefreshness--a-tests-evidence-expires-when-anything-it-exercises-changes-not-only-its-own-file)
+
 - [EVFRA-B13 — A proof's stored closure is read through today's rule: a file it holds that the rule leaves out — a screen on the path, what a util reaches — stales nothing; a file no rule reaches is judged as before. (`EvidenceStaleFor`)](layers/mapa.md#evfra--evidencefreshness--a-tests-evidence-expires-when-anything-it-exercises-changes-not-only-its-own-file)
 
 - [EVFRA-I01 — The closure never contains the test node itself.](layers/mapa.md#evfra--evidencefreshness--a-tests-evidence-expires-when-anything-it-exercises-changes-not-only-its-own-file)
@@ -9097,6 +9099,8 @@ in `layers/`.
 - [IMANM-B09 — `Rulers` are what governs, specifies, covers, tests or seeds the file, and what it realizes or is gated by, climbed through those ties alone; `TestsHolding` are the test files among the given nodes and those whose evidence closure holds one of them. (`Rulers`, `TestsHolding`)](layers/mapa.md#imanm--impactanalysis--what-changing-one-file-propagates-to-and-what-it-must-be-confronted-against)
 
 - [IMANM-B10 — Climbing for validation lists a parent tied by an import the project marks with no side effect on the tests (types alone), and does not climb past it: what imports that parent is not reached through it.](layers/mapa.md#imanm--impactanalysis--what-changing-one-file-propagates-to-and-what-it-must-be-confronted-against)
+
+- [IMANM-B11 — The impact of a change that left the file's evidence as it was confronts the file's direct dependents and climbs no further, as past an import of types; what the file depends on is reached as before. (`AnalyzeImpactHeld`)](layers/mapa.md#imanm--impactanalysis--what-changing-one-file-propagates-to-and-what-it-must-be-confronted-against)
 
 - [IMANM-I01 — The changed node never appears in its own lists, even when a cycle leads back to it.](layers/mapa.md#imanm--impactanalysis--what-changing-one-file-propagates-to-and-what-it-must-be-confronted-against)
 

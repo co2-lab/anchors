@@ -3165,3 +3165,38 @@ func TestCheckTakesTheBranchOverride(t *testing.T) {
 		t.Errorf("a pull request into develop is confronted by develop's gates, whole: %v\n%s", err, out)
 	}
 }
+
+func TestCheckChangedClimbsNoFurtherWhenTheEvidenceHeld(t *testing.T) {
+	t.Run("CGPCH-B104: A changed file whose evidence is the one it had at HEAD — a header's date, a comment — brings its dependents into the scope and climbs no further", func(t *testing.T) {})
+	englishOutput(t)
+	yaml := "version: 2\ndialects:\n  go:\n    family: go\n    loop: '\\bfor\\b'\n    comments:\n      - files: \"**/*.go\"\n        line: [\"//\"]\n" +
+		"layers:\n  code:\n    kind: code\n    pattern: \"*.go\"\n    dialect: go\ngates:\n  - name: present\n    on: [code]\n    run: \"true\"\n"
+	g := &mapx.Graph{
+		Nodes: []mapx.Node{{ID: "fmt.go", Kind: mapx.KindCode}, {ID: "screen.go", Kind: mapx.KindCode}, {ID: "top.go", Kind: mapx.KindCode}},
+		Edges: []mapx.Edge{
+			{From: "screen.go", To: "fmt.go", Type: mapx.EdgeDependsOn},
+			{From: "top.go", To: "screen.go", Type: mapx.EdgeDependsOn},
+		},
+	}
+	files := map[string]string{"fmt.go": "package a\n\n// formats\nconst x = 1\n", "screen.go": "package a\n", "top.go": "package a\n"}
+	dir := qProject(t, yaml, files, g)
+	for _, k := range []string{"GIT_AUTHOR_NAME", "GIT_COMMITTER_NAME"} {
+		t.Setenv(k, "t")
+	}
+	for _, k := range []string{"GIT_AUTHOR_EMAIL", "GIT_COMMITTER_EMAIL"} {
+		t.Setenv(k, "t@t")
+	}
+	gitIn(t, dir, "init", "-q")
+	gitIn(t, dir, "add", ".")
+	gitIn(t, dir, "commit", "-q", "-m", "base")
+	writeQ(t, dir, "fmt.go", "package a\n\n// formats money, used by the screen\nconst x = 1\n")
+	out, err := runQ(t, newCheckCmd(), "--root", dir, "--changed", "fmt.go", "--no-record")
+	if err != nil || !strings.Contains(out, "— 2 nodes") {
+		t.Errorf("a comment changed: the file and the dependent one step up, not the one above:\n%s", out)
+	}
+	writeQ(t, dir, "fmt.go", "package a\n\nconst x = 2\n")
+	out, err = runQ(t, newCheckCmd(), "--root", dir, "--changed", "fmt.go", "--no-record")
+	if err != nil || !strings.Contains(out, "— 3 nodes") {
+		t.Errorf("the code changed: every dependent:\n%s", out)
+	}
+}

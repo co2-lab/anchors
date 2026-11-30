@@ -1,6 +1,6 @@
 <!-- @anchors
   code: EVFRA
-  updated_at: 2026-11-18
+  updated_at: 2026-11-30
   layer: mapa
 -->
 # EvidenceFreshness — a test's evidence expires when anything it exercises changes, not only its own file
@@ -55,6 +55,7 @@ turn a precision improvement into a flood of false expirations on the day it shi
 | `EVFRA-B14` | A test's closure stops at the files it replaces with a double — wherever the walk meets one, not only among the test's own imports —: it neither holds them nor descends from them, so a change to a doubled module, or to what only it reaches, stales nothing; the double's stamp answers for that drift (`mock-stamped`). A stored closure that held a doubled file is read through this rule (B13). (`EvidenceClosure`, `Node.Doubles`) |
 | `EVFRA-B15` | Judging many tests reads the graph's shape once — its edges by node, where each node stands —, never a revision: a revision changed in place on a node after the first judgment is the one the next judgment reads. (`evidenceIndex`) |
 | `EVFRA-B16` | A test's evidence holds the writer of every data its unit reads (`reads-from`), and not what the writer itself uses: a change to the writer stales the reader's proof, a change to the writer's own dependencies is the writer's proof's. (`evidenceClosure`) |
+| `EVFRA-B17` | A proof stamps each file of its closure with the file's evidence revision — its content without the header and the comments (RPSCR) —, and a stamp holds when it equals the file's evidence revision or its whole revision, the form earlier proofs carry: a run in another working tree, whose header carried another date, leaves a proof that holds where the code is the same, and a change of the evidence stales it, naming the file. (`EvidenceClosure`, `EvidenceStaleFor`) |
 | `EVFRA-B13` | A proof's stored closure is read through today's rule: a file it holds that the rule leaves out — a screen on the path, what a util reaches — stales nothing; a file no rule reaches is judged as before. (`EvidenceStaleFor`) |
 
 ## Invariants

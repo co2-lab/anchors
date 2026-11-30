@@ -2,7 +2,7 @@
 # @anchors
 #   code: CHFTA
 #   ref: CGPCH
-#   updated_at: 2026-11-28
+#   updated_at: 2026-11-30
 #   layer: feature
 
 @CGPCH
@@ -707,3 +707,9 @@ Feature: CheckGatePipeline — confronts the map's nodes against the declared ga
     Given a cheap gate and a costly failing one, and an override of feat/* that runs the cheap one alone
     When the check runs with ANCHORS_BRANCH feat/agent-1, and in a pull request from feat/agent-1 into develop
     Then the first runs the cheap gate alone and says the override, and the second runs both and fails
+
+  @CGPCH-B104 @unit-level
+  Scenario: A changed file whose evidence held brings its dependents and climbs no further
+    Given fmt.go, screen.go depending on it and top.go on the screen, committed
+    When fmt.go changes only a comment, and then its code
+    Then the first check confronts two nodes, and the second three

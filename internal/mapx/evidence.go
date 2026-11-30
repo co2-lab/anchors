@@ -76,7 +76,9 @@ func (g *Graph) EvidenceStaleFor(id string) *EvidenceStale {
 			continue
 		}
 		atual, ok := ix.rev(g, alvo)
-		if ok && atual != revNaIngestao {
+		// A stamp holds when it is the file's evidence revision, or its whole revision — the
+		// form proofs were stamped in before, kept fresh by the rebuilds that carry them.
+		if ok && atual != revNaIngestao && ix.evidenceRev(g, alvo) != revNaIngestao {
 			out.Culprit = append(out.Culprit, alvo)
 		}
 		// A navigation row the test asserted that its spec no longer has: the navigation
@@ -112,9 +114,14 @@ func (g *Graph) EvidenceClosure(id string) map[string]string {
 func (g *Graph) evidenceClosure(id string, asserts bool, adj adjacency) map[string]string {
 	noProp := g.noPropSet()
 	ix := g.evidenceIndex()
+	// A file is stamped with its evidence revision — its content without the header and the
+	// comments —, not its whole revision: a run in another working tree, where the header
+	// carried another date, stamped a revision the merged tree never has, and the proof read
+	// as stale for good with the code the same (reported from a project: 554 visual tests stale
+	// over a palette whose code had not changed in a month).
 	rev := func(id string) (string, bool) {
 		if n := ix.node(g, id); n != nil {
-			return n.Rev, true
+			return n.evidenceRev(), true
 		}
 		return "", false
 	}
@@ -387,6 +394,16 @@ func (ix *evidenceIdx) node(g *Graph, id string) *Node {
 
 // rev is the current revision of a node, or of a navigation row (`OutRowKey`), read from the
 // node now; false when there is none.
+// evidenceRev is a key's evidence revision: a file's (Node.evidenceRev), or a navigation
+// row's revision, which has nothing to leave out.
+func (ix *evidenceIdx) evidenceRev(g *Graph, key string) string {
+	if n := ix.node(g, key); n != nil {
+		return n.evidenceRev()
+	}
+	r, _ := ix.rev(g, key)
+	return r
+}
+
 func (ix *evidenceIdx) rev(g *Graph, key string) (string, bool) {
 	if n := ix.node(g, key); n != nil {
 		return n.Rev, true

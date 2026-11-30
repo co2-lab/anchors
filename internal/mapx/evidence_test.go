@@ -376,3 +376,27 @@ func TestEvidenceClosure_holdsTheWriterOfWhatItsUnitReads(t *testing.T) {
 		t.Errorf("the writer's own dependency is not: %v", c)
 	}
 }
+
+func TestEvidenceStampedByItsEvidenceRevision(t *testing.T) {
+	t.Run("EVFRA-B17: A proof stamps each file by its evidence revision, and a stamp holds when it is the file's evidence revision or its whole one", func(t *testing.T) {})
+	g := evidenceGraph()
+	// The util's header changed in another working tree: its whole revision differs, its
+	// evidence does not.
+	g.Nodes[1].Rev, g.Nodes[1].EvidenceRev = "u-header-b", "u-ev"
+	if c := g.EvidenceClosure("suites/SM-03.yaml"); c["utils/login.yaml"] != "u-ev" || c["utils/launchApp.yaml"] != "l1" {
+		t.Fatalf("stamped by the evidence revision, or the whole one when they are the same: %v", c)
+	}
+	g.Nodes[0].Signal = &TestSignal{Passed: 1, AtRev: "t1", ClosureRev: map[string]string{"utils/login.yaml": "u-ev", "utils/launchApp.yaml": "l1"}}
+	if ev := g.EvidenceStaleFor("suites/SM-03.yaml"); ev != nil {
+		t.Errorf("a stamp of the evidence revision holds across another header: %+v", ev)
+	}
+	g.Nodes[0].Signal.ClosureRev["utils/login.yaml"] = "u-header-b"
+	if ev := g.EvidenceStaleFor("suites/SM-03.yaml"); ev != nil {
+		t.Errorf("a stamp of the whole revision, the earlier form, still holds: %+v", ev)
+	}
+	g.Nodes[1].EvidenceRev = "u-ev2"
+	g.Nodes[1].Rev = "u-header-c"
+	if ev := g.EvidenceStaleFor("suites/SM-03.yaml"); ev == nil || strings.Join(ev.Culprit, ",") != "utils/login.yaml" {
+		t.Errorf("a change of the evidence stales it, naming the file: %+v", ev)
+	}
+}

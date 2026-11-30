@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:21935b8fd2439092 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:403267e12dc4b11e — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -2713,6 +2713,8 @@ is what the test proves.
 - [The check says the waivers that spared nothing](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) ``
 
 - [The check takes the override of the branch it confronts and says it](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) ``
+
+- [A changed file whose evidence held brings its dependents and climbs no further](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) ``
 
 - [The scenarios of one spec are listed as proven or not](layers/comando.md#cvcmc--coveragecommand--answers-the-confidence-questions-from-the-ingested-signals-by-scenario-by-line-of-the-diff-and-the-delta) `CVCMC-B01`
 
@@ -8236,6 +8238,8 @@ is what the test proves.
 
 - [A reader's proof holds the writer of its data, and not what the writer uses](layers/mapa.md#evfra-b16--a-readers-proof-holds-the-writer-of-its-data-and-not-what-the-writer-uses) `EVFRA-B16`
 
+- [A proof stamps each file by its evidence revision, and a stamp holds when it is the file's evidence revision or its whole one](layers/mapa.md#evfra-b17--a-proof-stamps-each-file-by-its-evidence-revision-and-a-stamp-holds-when-it-is-the-files-evidence-revision-or-its-whole-one) `EVFRA-B17`
+
 - [The written format and the oldest readable format are both accepted](layers/mapa.md#mpfrm-b01--the-written-format-and-the-oldest-readable-format-are-both-accepted) `MPFRM-B01`
 
 - [A map from a newer binary is refused with the upgrade message](layers/mapa.md#mpfrm-b02--a-map-from-a-newer-binary-is-refused-with-the-upgrade-message) `MPFRM-B02`
@@ -8273,6 +8277,8 @@ is what the test proves.
 - [The rulers are what governs the file, and the tests are those reached or holding it](layers/mapa.md#imanm-b09--the-rulers-are-what-governs-the-file-and-the-tests-are-those-reached-or-holding-it) `IMANM-B09`
 
 - [A parent that imports only types is validated and not climbed past](layers/mapa.md#imanm-b10--a-parent-that-imports-only-types-is-validated-and-not-climbed-past) `IMANM-B10`
+
+- [A change that left the file's evidence as it was confronts its dependents, and the climb stops there](layers/mapa.md#imanm-b11--a-change-that-left-the-files-evidence-as-it-was-confronts-its-dependents-and-the-climb-stops-there) `IMANM-B11`
 
 - [A new file enters with the same nodes and edges the full build gives](layers/mapa.md#grinc-b01--a-new-file-enters-with-the-same-nodes-and-edges-the-full-build-gives) `GRINC-B01`
 

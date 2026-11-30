@@ -2,7 +2,7 @@
 # @anchors
 #   code: EVFTV
 #   ref: EVFRA
-#   updated_at: 2026-11-10
+#   updated_at: 2026-11-30
 #   layer: feature
 
 @EVFRA
@@ -117,3 +117,9 @@ Feature: EvidenceFreshness — a test's evidence expires when anything it exerci
     Given a test of a reader tied to the writer of its data, the writer depending on a helper
     When the test's evidence closure is taken
     Then it holds the writer and not the helper
+
+  @EVFRA-B17 @unit-level
+  Scenario: A proof stamps each file by its evidence revision, and a stamp holds when it is the file's evidence revision or its whole one
+    Given a util whose header changed in another working tree, its evidence the same
+    When a suite's closure is stamped, and confronted with a stamp of the evidence, of the whole revision, and after the evidence changed
+    Then it is stamped by the evidence, both stamps hold, and the change of evidence stales it naming the util

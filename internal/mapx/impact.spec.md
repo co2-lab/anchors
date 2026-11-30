@@ -1,6 +1,6 @@
 <!-- @anchors
   code: IMANM
-  updated_at: 2026-11-16
+  updated_at: 2026-11-30
   layer: mapa
 -->
 # ImpactAnalysis — what changing one file propagates to, and what it must be confronted against
@@ -45,6 +45,7 @@ gate, and executing the wave belongs to `propagate`.
 | `IMANM-B08` | `Dependencies` walks the same ties the other way: what the files import, read, capture or realize, and the specs, features and guides that rule them. (`Dependencies`, `DependencyCount`) |
 | `IMANM-B09` | `Rulers` are what governs, specifies, covers, tests or seeds the file, and what it realizes or is gated by, climbed through those ties alone; `TestsHolding` are the test files among the given nodes and those whose evidence closure holds one of them. (`Rulers`, `TestsHolding`) |
 | `IMANM-B10` | Climbing for validation lists a parent tied by an import the project marks with no side effect on the tests (types alone), and does not climb past it: what imports that parent is not reached through it. |
+| `IMANM-B11` | The impact of a change that left the file's evidence as it was confronts the file's direct dependents and climbs no further, as past an import of types; what the file depends on is reached as before. (`AnalyzeImpactHeld`) |
 
 ## Invariants
 

@@ -162,6 +162,10 @@ func SetFileSource(read func(rel string) ([]byte, error)) (restore func()) {
 	}
 }
 
+// ReadFile reads a project file as the gates read it: from the current source — the index in
+// the commit hook, the pushed tip in the pre-push hook —, else the tree.
+func ReadFile(root, rel string) ([]byte, error) { return readFile(root, rel) }
+
 // readFile reads a project file, `rel` relative to the root, from the current source.
 func readFile(root, rel string) ([]byte, error) {
 	fileSourceMu.RLock()
