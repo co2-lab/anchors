@@ -650,6 +650,10 @@
         "slug": "docs/gates/client-version-current"
       },
       {
+        "label": "contract-generated",
+        "slug": "docs/gates/contract-generated"
+      },
+      {
         "label": "contract-version-bumped",
         "slug": "docs/gates/contract-version-bumped"
       },
@@ -688,6 +692,10 @@
       {
         "label": "schema-bound",
         "slug": "docs/gates/schema-bound"
+      },
+      {
+        "label": "twins-agree",
+        "slug": "docs/gates/twins-agree"
       },
       {
         "label": "used-by-declared",

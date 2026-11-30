@@ -1093,6 +1093,10 @@ func catalogChecks(chosen map[string]bool, projetoNovo bool) []config.Gate {
 		Measures: "every change of a contract's operation or schema since the base carries its jump: a minor or a major for its payload, a patch for its handler alone"})
 	add("code", config.Gate{Name: "client-version-current", On: []string{"code", "test"},
 		Measures: "every call that consumes an operation declares the operation's version, or one the contract still serves"})
+	add("code", config.Gate{Name: "contract-generated", On: []string{"contract"},
+		Measures: "a contract the code rules (mode code) is the file its generate command prints"})
+	add("code", config.Gate{Name: "twins-agree", On: []string{"contract", "schema", "architecture", "design"},
+		Measures: "every item another artifact holds as a twin of the contract's — a GraphQL type, a table — has the same fields as its namesake"})
 	add("code", config.Gate{Name: "api-contracts-resolve", On: []string{"code"}, Tags: []string{"interface"},
 		Measures: "every contract an API unit's body and responses cite is a spec with a Domain, and no response leaves its contract unsaid"})
 	add("code", config.Gate{Name: "api-errors-declared", On: []string{"code"}, Tags: []string{"interface"},

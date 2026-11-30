@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:c55842f4f250af1d — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:f8a6b5b4795bf778 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 101 units and 1516 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 102 units and 1520 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APISP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -332,6 +332,29 @@ when its own file did not move.
 - **CTRIM-B06** — A rule is answered where it lives: by a revision added since the last commit to its own spec — the changed one or a spec that reads its data, every revision of a spec not yet in git counting as added —, naming it by its short or full code; or by one added to the changed spec naming it by its full code. A short code answers only its own spec's rule, never another unit's rule of the same letter and number. (`acknowledgedFullCodes`)
 
 - **CTRIM-B07** — The units that read this spec's data are found through the code: a file another spec specifies that imports — by its `@dep:` flag — a file this spec governs makes that spec a dependent; a spec still declaring the dependency in a table is one too, until it migrates. (`dependents`)
+
+
+## CNMDC — Contract modes — which side of a contract rules, and its twins in other artifacts
+
+A contract layer says which side rules it (`mode:`): `spec` — the specs compile it, and
+`docs-fresh` keeps it current —, `contract` — written by hand, the default —, `code` — a command
+the project declares prints it from the code (`generate:`, the file as `$1`), and the file is
+committed —, or `none` — nothing generates anything, and every end is confronted with the others.
+`contract-generated` confronts a `code`-mode contract with what its command prints today.
+
+One thing is often described twice: a GraphQL type and the contract's schema of the same name, a
+table and the schema stored in it. Another layer's selector says its items are twins of the
+contract's of a kind (`twin: schema`, ARITR); `twins-agree` confronts each twin's fields with its
+namesake's, by name, read from both files — the types are the contract tests'.
+
+
+- **CNMDC-B01** — A contract in `code` mode passes when the file is what its `generate` command prints, trailing line breaks apart; a contract in another mode is skipped. (`checkContractGenerated`)
+
+- **CNMDC-B02** — A twin whose fields are its namesake's passes; a twin with no namesake in the map diverges, naming it; a file with no twin is skipped. (`checkTwinsAgree`)
+
+- **CNMDC-E01** — A `code`-mode contract differs from what its command prints, or the command fails.
+
+- **CNMDC-E02** — A twin lacks a field its namesake has, or has one it lacks.
 
 
 ## CSDCN — ContractStatusDeclared — the output contract lists the status codes the code really returns, and only those

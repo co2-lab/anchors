@@ -199,6 +199,7 @@ Cada gate abaixo é gerado do catálogo no código. O `anchors init` semeia os q
 | Gate | Confronta | O que mede |
 | --- | --- | --- |
 | [`client-version-current`](/pt/docs/gates/client-version-current/) | `code` `test` | Every call that consumes an operation declares the operation's version, or one the contract still serves |
+| [`contract-generated`](/pt/docs/gates/contract-generated/) | `contract` | A contract the code rules (mode code) is the file its generate command prints |
 | [`contract-version-bumped`](/pt/docs/gates/contract-version-bumped/) | `contract` | Every change of a contract's operation or schema since the base carries its jump: a minor or a major for its payload, a patch for its handler alone |
 | [`cross-unit-citation`](/pt/docs/gates/cross-unit-citation/) | `spec` | The spec cites no rule of another unit — a shared rule lives in the product |
 | [`dep-declared`](/pt/docs/gates/dep-declared/) | `code` `test` | Every import of a governed file carries `@dep:` with the code of the file it uses, or `@no-dep: <reason>` |
@@ -209,6 +210,7 @@ Cada gate abaixo é gerado do catálogo no código. O `anchors init` semeia os q
 | [`nav-symmetric`](/pt/docs/gates/nav-symmetric/) | `spec` | A screen's Out leads to another exactly when that one's In comes from it |
 | [`operation-implemented`](/pt/docs/gates/operation-implemented/) | `code` `contract` | Every operation of the contract has one handler marked @operationId, and every @operationId names an operation of the contract |
 | [`schema-bound`](/pt/docs/gates/schema-bound/) | `code` `test` | Every object the code marks as a schema of the contract binds, between @schema and @schema-end, the properties the contract has, as many as it declares |
+| [`twins-agree`](/pt/docs/gates/twins-agree/) | `contract` `schema` `architecture` `design` | Every item another artifact holds as a twin of the contract's — a GraphQL type, a table — has the same fields as its namesake |
 | [`used-by-declared`](/pt/docs/gates/used-by-declared/) | `code` `test` | Every symbol another file imports carries `@used-by:` with exactly the codes of who imports it |
 
 <!-- gate-reference:end -->

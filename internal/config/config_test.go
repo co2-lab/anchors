@@ -2150,3 +2150,22 @@ func TestLayerItems(t *testing.T) {
 		}
 	})
 }
+
+func TestLayerContractMode(t *testing.T) {
+	t.Run("CNFGO-B83: A contract layer says which side rules it, and the command that prints it from the code", func(t *testing.T) {
+		c, err := load(t, "version: 8\nlayers:\n  api:\n    kind: contract\n    pattern: \"*.openapi.yaml\"\n    mode: code\n    generate: \"node gen.js\"\n")
+		if err != nil || c.Layers["api"].Mode != "code" || c.Layers["api"].Generate != "node gen.js" {
+			t.Errorf("%v %+v", err, c)
+		}
+	})
+	t.Run("CNFGO-E15: An unknown mode, or code mode with no generate command, refuses the configuration", func(t *testing.T) {
+		for body, says := range map[string]string{
+			"    mode: derived\n": "write spec, contract, code or none",
+			"    mode: code\n":    "generate:",
+		} {
+			if _, err := load(t, "version: 8\nlayers:\n  api:\n    kind: contract\n    pattern: \"*.openapi.yaml\"\n"+body); err == nil || !strings.Contains(err.Error(), says) {
+				t.Errorf("%q: %v", body, err)
+			}
+		}
+	})
+}

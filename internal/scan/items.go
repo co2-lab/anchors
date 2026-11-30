@@ -42,6 +42,8 @@ type Item struct {
 	Refs []string `yaml:"refs,omitempty,flow"`
 	// Serves are the older versions it still answers (the selector's `serves:` field).
 	Serves []string `yaml:"serves,omitempty,flow"`
+	// Twin is the kind of the contract's items this one is a twin of (the selector's `twin:`).
+	Twin string `yaml:"twin,omitempty"`
 }
 
 // itemsOf reads the items a layer's selectors find in a file, keyed `<kind>:<name>`, or why
@@ -79,7 +81,7 @@ func itemsOf(root, rel string, content []byte, l config.Layer) (map[string]Item,
 			canon, _ := yaml.Marshal(m.value)
 			payload, _ := yaml.Marshal(withoutMeta(m.value, s))
 			items[s.Kind+":"+name] = Item{Code: code, Version: version, Rev: shortHash(canon), Fields: keysOf(m.value, s.Fields),
-				Payload: shortHash(payload), Refs: refsOf(m.value), Serves: listOf(m.value, s.Serves)}
+				Payload: shortHash(payload), Refs: refsOf(m.value), Serves: listOf(m.value, s.Serves), Twin: s.Twin}
 		}
 	}
 	return items, ""

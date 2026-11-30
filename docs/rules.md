@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:01642193eebf0845 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:19ba61d26c121f93 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -3732,6 +3732,8 @@ in `layers/`.
 
 - [CNFGO-B82 — A layer declares where its artifacts hold their items (`items:` — kind, `select`, the fields of name, code and version, the map of its fields, and the list of the versions it serves) and the converter that reads a format that is not YAML or JSON (`converter:`); a layer's kind may name an artifact's: `contract`, `schema`, `architecture`, `design`, `adr`, `decision`, `requirement`, `principle`. (`ItemSelector`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
+- [CNFGO-B83 — A contract layer says which side rules it (`mode:` — `spec`, `contract`, `code`, `none`) and, in `code` mode, the command that prints it from the code (`generate:`); an item selector may name the contract's kind its items are twins of (`twin:`). (CNMDC)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+
 - [CNFGO-I01 — What the configuration writer saves, the loader reads back with the same layers and gates (`Save`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-I02 — Refusing unknown keys never refuses a known one: a file that uses only declared keys loads complete.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
@@ -3769,6 +3771,8 @@ in `layers/`.
 - [CNFGO-E13 — A `legacy` whose `before` or `until` is no date, whose `until` does not come after its `before`, that names no severity, or whose severity is stronger than the gate's at any level; a `cache` with no inputs or a glob that is none.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-E14 — A layer's item has no kind or no path (`select`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+
+- [CNFGO-E15 — A layer's `mode` is not `spec`, `contract`, `code` or `none`, or is `code` with no `generate` command.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 ### [CNTNR — Containers — what runs separately, and which layers run inside each](layers/config.md#cntnr--containers--what-runs-separately-and-which-layers-run-inside-each)
 
@@ -4321,6 +4325,16 @@ in `layers/`.
 - [CTRIM-B06 — A rule is answered where it lives: by a revision added since the last commit to its own spec — the changed one or a spec that reads its data, every revision of a spec not yet in git counting as added —, naming it by its short or full code; or by one added to the changed spec naming it by its full code. A short code answers only its own spec's rule, never another unit's rule of the same letter and number. (`acknowledgedFullCodes`)](layers/gate.md#ctrim--contractimpact--a-changed-field-names-the-rules-that-use-it-and-their-tests)
 
 - [CTRIM-B07 — The units that read this spec's data are found through the code: a file another spec specifies that imports — by its `@dep:` flag — a file this spec governs makes that spec a dependent; a spec still declaring the dependency in a table is one too, until it migrates. (`dependents`)](layers/gate.md#ctrim--contractimpact--a-changed-field-names-the-rules-that-use-it-and-their-tests)
+
+### [CNMDC — Contract modes — which side of a contract rules, and its twins in other artifacts](layers/gate.md#cnmdc--contract-modes--which-side-of-a-contract-rules-and-its-twins-in-other-artifacts)
+
+- [CNMDC-B01 — A contract in `code` mode passes when the file is what its `generate` command prints, trailing line breaks apart; a contract in another mode is skipped. (`checkContractGenerated`)](layers/gate.md#cnmdc--contract-modes--which-side-of-a-contract-rules-and-its-twins-in-other-artifacts)
+
+- [CNMDC-B02 — A twin whose fields are its namesake's passes; a twin with no namesake in the map diverges, naming it; a file with no twin is skipped. (`checkTwinsAgree`)](layers/gate.md#cnmdc--contract-modes--which-side-of-a-contract-rules-and-its-twins-in-other-artifacts)
+
+- [CNMDC-E01 — A `code`-mode contract differs from what its command prints, or the command fails.](layers/gate.md#cnmdc--contract-modes--which-side-of-a-contract-rules-and-its-twins-in-other-artifacts)
+
+- [CNMDC-E02 — A twin lacks a field its namesake has, or has one it lacks.](layers/gate.md#cnmdc--contract-modes--which-side-of-a-contract-rules-and-its-twins-in-other-artifacts)
 
 ### [CSDCN — ContractStatusDeclared — the output contract lists the status codes the code really returns, and only those](layers/gate.md#csdcn--contractstatusdeclared--the-output-contract-lists-the-status-codes-the-code-really-returns-and-only-those)
 
@@ -9530,7 +9544,7 @@ in `layers/`.
 
 ### [ARITR — Artifact items — the things another tool's file holds, each with its code, version and revision](layers/scan.md#aritr--artifact-items--the-things-another-tools-file-holds-each-with-its-code-version-and-revision)
 
-- [ARITR-B01 — The layer's selectors find the artifact's items, each named by its `name` field or, with none, by its key, keyed `<kind>:<name>`, with its code and version, its fields — the keys of the map `fields` names, sorted —, a revision of its own content in a canonical form, the revision of its payload — the content without its code, version, the versions it serves and every `x-anchors-` field —, the names its `$ref`s point to, and the versions its `serves` list names: an item's revision moves with its content alone, and its payload's not with a version bump. (`itemsOf`, `selectPath`, `keysOf`, `withoutMeta`, `refsOf`, `listOf`, `ItemsOf`)](layers/scan.md#aritr--artifact-items--the-things-another-tools-file-holds-each-with-its-code-version-and-revision)
+- [ARITR-B01 — The layer's selectors find the artifact's items, each named by its `name` field or, with none, by its key, keyed `<kind>:<name>`, with its code and version, its fields — the keys of the map `fields` names, sorted —, a revision of its own content in a canonical form, the revision of its payload — the content without its code, version, the versions it serves and every `x-anchors-` field —, the names its `$ref`s point to, the versions its `serves` list names, and the contract kind its selector says it is a twin of (`twin:`): an item's revision moves with its content alone, and its payload's not with a version bump. (`itemsOf`, `selectPath`, `keysOf`, `withoutMeta`, `refsOf`, `listOf`, `ItemsOf`)](layers/scan.md#aritr--artifact-items--the-things-another-tools-file-holds-each-with-its-code-version-and-revision)
 
 - [ARITR-B02 — A layer's converter receives the file's content on stdin and its path as `$1`, and what it prints is read as JSON; what it printed is kept under `.anchors/cache/converter/`, by the converter and the content, so the same file is not converted twice. (`convert`)](layers/scan.md#aritr--artifact-items--the-things-another-tools-file-holds-each-with-its-code-version-and-revision)
 

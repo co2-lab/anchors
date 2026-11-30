@@ -575,3 +575,15 @@ Feature: Config — loads the project's anchors.yaml, refuses what it cannot hon
     Given a layer whose item has a kind and no path
     When the configuration is loaded
     Then it does not load, naming the layer and the item
+
+  @CNFGO-B83 @unit-level
+  Scenario: A contract layer says which side rules it, and the command that prints it from the code
+    Given a contract layer in code mode with its generate command
+    When the configuration is loaded
+    Then the layer carries the mode and the command
+
+  @CNFGO-E15 @unit-level
+  Scenario: An unknown mode, or code mode with no generate command, refuses the configuration
+    Given a layer with mode derived, and one in code mode with no command
+    When each configuration is loaded
+    Then neither loads, naming the modes or the missing command

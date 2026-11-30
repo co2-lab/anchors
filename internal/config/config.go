@@ -1708,10 +1708,17 @@ type Layer struct {
 	Items []ItemSelector `yaml:"items,omitempty"`
 	// Converter is the command that turns a file of the layer whose format is neither YAML nor
 	// JSON into JSON: it reads the content on stdin, the path as `$1`, and prints the JSON.
-	Converter string   `yaml:"converter,omitempty"`
-	Tags      []string `yaml:"tags,omitempty"`                // rótulos p/ governs (ex.: frontend, mobile)
-	Regime    string   `yaml:"regime,omitempty"`              // comportamental|declarativo|misto
-	Exclude   []string `yaml:"exclude,omitempty" path:"glob"` // globs a excluir (derivados que casam o glob amplo)
+	Converter string `yaml:"converter,omitempty"`
+	// Mode says which side of a contract rules (CNMDC): `spec` (the specs compile it),
+	// `contract` (written by hand), `code` (Generate prints it from the code) or `none`
+	// (nothing generates anything; every end is confronted with the others).
+	Mode string `yaml:"mode,omitempty"`
+	// Generate is the command that prints a `code`-mode contract from the code, for the file
+	// given as `$1`.
+	Generate string   `yaml:"generate,omitempty"`
+	Tags     []string `yaml:"tags,omitempty"`                // rótulos p/ governs (ex.: frontend, mobile)
+	Regime   string   `yaml:"regime,omitempty"`              // comportamental|declarativo|misto
+	Exclude  []string `yaml:"exclude,omitempty" path:"glob"` // globs a excluir (derivados que casam o glob amplo)
 	// Support: globs, among the files of this layer, of files that SUPPORT the tests
 	// without being tests — sub-flows other flows call, suite aggregators, helper files.
 	// They stay in the map (a change to a helper still reaches every test that uses it),
@@ -3763,6 +3770,9 @@ type ItemSelector struct {
 	Fields string `yaml:"fields,omitempty"`
 	// Serves is the item's list of the older versions it still answers (`x-anchors-serves`).
 	Serves string `yaml:"serves,omitempty"`
+	// Twin is the kind of the contract's items these are a twin of — a GraphQL type, a table of
+	// a schema —: a twin and the item of the same name agree on their fields (CNMDC).
+	Twin string `yaml:"twin,omitempty"`
 }
 
 // validateItems refuses a selector with no kind or no path: it would find nothing, or name
@@ -3774,6 +3784,16 @@ func (c *Config) validateItems() error {
 	}
 	sort.Strings(names)
 	for _, name := range names {
+		l := c.Layers[name]
+		switch l.Mode {
+		case "", "spec", "contract", "none":
+		case "code":
+			if strings.TrimSpace(l.Generate) == "" {
+				return fmt.Errorf("layers.%s: mode code needs the command that prints the contract from the code (generate:)", name)
+			}
+		default:
+			return fmt.Errorf("layers.%s.mode: %q — write spec, contract, code or none", name, l.Mode)
+		}
 		for i, s := range c.Layers[name].Items {
 			if strings.TrimSpace(s.Kind) == "" || strings.TrimSpace(s.Select) == "" {
 				return fmt.Errorf("layers.%s.items[%d]: an item needs its kind and the path to it (select:)", name, i)

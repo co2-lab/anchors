@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:3d97e06e1ee7516c — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:731e3f77458bcaf9 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -3456,6 +3456,10 @@ is what the test proves.
 
 - [An item with no kind or no path refuses the configuration](layers/config.md#cnfgo-e14--an-item-with-no-kind-or-no-path-refuses-the-configuration) `CNFGO-E14`
 
+- [A contract layer says which side rules it, and the command that prints it from the code](layers/config.md#cnfgo-b83--a-contract-layer-says-which-side-rules-it-and-the-command-that-prints-it-from-the-code) `CNFGO-B83`
+
+- [An unknown mode, or code mode with no generate command, refuses the configuration](layers/config.md#cnfgo-e15--an-unknown-mode-or-code-mode-with-no-generate-command-refuses-the-configuration) `CNFGO-E15`
+
 - [The declared containers come back as written, and a missing config has none](layers/config.md#cntnr-b01--the-declared-containers-come-back-as-written-and-a-missing-config-has-none) `CNTNR-B01`
 
 - [The internal containers are the declared ones without the external, in declared order](layers/config.md#cntnr-b02--the-internal-containers-are-the-declared-ones-without-the-external-in-declared-order) `CNTNR-B02`
@@ -3947,6 +3951,14 @@ is what the test proves.
 - [A rule is answered by a revision added to its own spec, even one not yet in git, or by the changed spec's naming its full code; a short code answers only its own spec's rule](layers/gate.md#ctrim--contractimpact--a-changed-field-names-the-rules-that-use-it-and-their-tests) `CTRIM-B06`
 
 - [The dependent units are found through the code](layers/gate.md#ctrim--contractimpact--a-changed-field-names-the-rules-that-use-it-and-their-tests) `CTRIM-B07`
+
+- [A contract in code mode is the file its generate command prints; another mode is skipped](layers/gate.md#cnmdc--contract-modes--which-side-of-a-contract-rules-and-its-twins-in-other-artifacts) `CNMDC-B01`
+
+- [A twin with its namesake's fields passes; one with no namesake diverges; a file with no twin is skipped](layers/gate.md#cnmdc--contract-modes--which-side-of-a-contract-rules-and-its-twins-in-other-artifacts) `CNMDC-B02`
+
+- [A contract that differs from what its command prints fails; a command that fails is pending](layers/gate.md#cnmdc--contract-modes--which-side-of-a-contract-rules-and-its-twins-in-other-artifacts) `CNMDC-E01`
+
+- [A twin missing a field of its namesake, or carrying one it lacks, fails naming both](layers/gate.md#cnmdc--contract-modes--which-side-of-a-contract-rules-and-its-twins-in-other-artifacts) `CNMDC-E02`
 
 - [A status emitted and not declared is accused by number](layers/gate.md#csdcn--contractstatusdeclared--the-output-contract-lists-the-status-codes-the-code-really-returns-and-only-those) `CSDCN-B01`
 
