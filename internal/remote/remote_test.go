@@ -12,6 +12,7 @@ import (
 	"runtime"
 	"strings"
 	"testing"
+	"time"
 )
 
 // local reaches a "machine" that is a folder of this one: its home, and a PATH holding a fake
@@ -157,4 +158,39 @@ func TestLoad(t *testing.T) {
 			}
 		}
 	})
+}
+
+// late reads nothing the first time the run's output is asked for, and only once the run has
+// ended: what it printed before its end comes after the exit is seen.
+type late struct {
+	local
+	asked bool
+}
+
+func (l *late) Run(script string) (string, error) {
+	if strings.Contains(script, "tail -c +1 ") && !l.asked {
+		l.asked = true
+		for i := 0; i < 200; i++ {
+			if out, _ := l.local.Run("ls work/proj/.anchors/remote/*/exit 2>/dev/null"); strings.TrimSpace(out) != "" {
+				break
+			}
+			time.Sleep(10 * time.Millisecond)
+		}
+		return "", nil
+	}
+	return l.local.Run(script)
+}
+
+func TestRun_outputBeforeTheEndIsKept(t *testing.T) {
+	t.Run("RMRNR-B03: What the run printed between the last read and its end is still printed", func(t *testing.T) {})
+	pollEvery = 0
+	leader, l := machine(t, "v9.9.9")
+	m := Machine{Name: "ec2", SSH: "x", Path: "~/work/{project}", Session: "ec2-1"}
+	var out bytes.Buffer
+	if _, _, err := Run(m, &late{local: l}, Request{Root: leader, Project: "proj", Branch: "main", Version: "v9.9.9", Args: []string{"test"}, Out: &out}); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(out.String(), "ran test as ec2-1") {
+		t.Errorf("the output printed before the end: %q", out.String())
+	}
 }

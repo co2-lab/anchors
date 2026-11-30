@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:bf86fd995524b648 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:566af799872316c6 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -8617,6 +8617,8 @@ in `layers/`.
 - [RMRNR-B01 — A run sends HEAD to the machine's workspace, runs the command there detached with the machine's session, follows its output until it ends, returns its exit code, and brings back each report whose content the run changed, the machine's workspace path rewritten to the leader's root, with the commit sent. (`Run`)](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back)
 
 - [RMRNR-B02 — The user's machines are read from their file — none when it does not exist —, a machine is found by name, and a workspace's `{project}` is the project's folder name. (`Load`, `Find`, `Machine.Workspace`, `File`)](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back)
+
+- [RMRNR-B03 — What the run printed between the last read of its output and its end is printed once the end is seen: a run that ends between two reads loses none of its output. (`Run`)](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back)
 
 - [RMRNR-E01 — The machine's Anchors is another version, or its workspace has changes of its own.](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back)
 

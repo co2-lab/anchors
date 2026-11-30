@@ -31,3 +31,9 @@ Feature: Remote runs
     Given three machines files, each with one of those defects
     When each is loaded
     Then none loads, each naming its defect
+
+  @RMRNR-B03 @unit-level
+  Scenario: What the run printed between the last read and its end is still printed
+    Given a machine whose first read of the output comes back empty, once the run has ended
+    When a run is sent
+    Then its output is printed all the same

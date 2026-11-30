@@ -44,6 +44,7 @@ leader's.
 | --- | --- |
 | `RMRNR-B01` | A run sends HEAD to the machine's workspace, runs the command there detached with the machine's session, follows its output until it ends, returns its exit code, and brings back each report whose content the run changed, the machine's workspace path rewritten to the leader's root, with the commit sent. (`Run`) |
 | `RMRNR-B02` | The user's machines are read from their file — none when it does not exist —, a machine is found by name, and a workspace's `{project}` is the project's folder name. (`Load`, `Find`, `Machine.Workspace`, `File`) |
+| `RMRNR-B03` | What the run printed between the last read of its output and its end is printed once the end is seen: a run that ends between two reads loses none of its output. (`Run`) |
 
 ## Errors
 

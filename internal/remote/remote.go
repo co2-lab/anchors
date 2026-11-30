@@ -206,6 +206,9 @@ func Run(m Machine, t Transport, r Request) (exit int, brought []Brought, err er
 		code, err := t.Run("cd " + wsExpr(ws) + " && cat " + dir + "/exit 2>/dev/null")
 		if err == nil && strings.TrimSpace(code) != "" {
 			exit, _ = strconv.Atoi(strings.TrimSpace(code))
+			// What it printed between the last read and its end.
+			rest, _ := t.Run("cd " + wsExpr(ws) + " && tail -c +" + strconv.Itoa(offset+1) + " " + dir + "/out 2>/dev/null")
+			io.WriteString(r.Out, rest)
 			break
 		}
 		time.Sleep(pollEvery)

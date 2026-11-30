@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:242eb28dc1fd4c0a — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:d87ad0bfbe5520e2 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -7823,6 +7823,8 @@ is what the test proves.
 - [A machine with another Anchors version, or a workspace with changes of its own, is refused before anything runs](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back) `RMRNR-E01`
 
 - [A machine with no name, ssh or path, one declared twice, or an unknown field refuses the file](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back) `RMRNR-E02`
+
+- [What the run printed between the last read and its end is still printed](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back) `RMRNR-B03`
 
 - [A runner under the project that no record accounts for is a run found running](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs) `MNTRS-B01`
 
