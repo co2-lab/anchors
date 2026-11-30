@@ -6,6 +6,9 @@ package ops
 
 import (
 	"errors"
+	"io"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
@@ -328,5 +331,30 @@ func TestPipeline_aStageTheMergeLeavesOut(t *testing.T) {
 	changesErr = errors.New("no parent")
 	if out, err := runPipeline(t, root, "can-run", "production-release", "--branch", "production", "--sha", "p1"); err != nil || !strings.Contains(out, "⚠ when: not read (no parent) — the stage is confronted") || !strings.Contains(out, "✓ flow") {
 		t.Errorf("changes that cannot be read confront the stage: %v\n%s", err, out)
+	}
+}
+
+func TestPipeline_theOutcomeIsSaid(t *testing.T) {
+	t.Run("PCSPA-B10: A stage's outcome, passed or failed, goes where the project routes it", func(t *testing.T) {})
+	var heard []string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		b, _ := io.ReadAll(r.Body)
+		heard = append(heard, string(b))
+	}))
+	defer srv.Close()
+	t.Setenv("OPS_HOOK", srv.URL)
+	root := pipelineProject(t)
+	body, _ := os.ReadFile(filepath.Join(root, "anchors.yaml"))
+	if err := os.WriteFile(filepath.Join(root, "anchors.yaml"), append(body, []byte("notify:\n  - { events: [stage.*], channel: ops, webhook_env: OPS_HOOK }\n")...), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	f := fakeForge(t, pr(4, "develop", "review", "r1"))
+	if _, err := runPipeline(t, root, "record", "lint", "--branch", "review", "--sha", "r1"); err != nil {
+		t.Fatal(err)
+	}
+	f.failing["verify-lint"] = true
+	_, _ = runPipeline(t, root, "record", "lint", "--branch", "review", "--sha", "r2")
+	if len(heard) != 2 || !strings.Contains(heard[0], "lint passed on review") || !strings.Contains(heard[1], "lint failed on review") || !strings.Contains(heard[1], `"channel":"ops"`) {
+		t.Errorf("%v", heard)
 	}
 }

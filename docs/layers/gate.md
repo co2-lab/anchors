@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:1b85b919079e2c14 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:e88aeab2b29b9428 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 105 units and 1535 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 106 units and 1539 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APISP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -2656,6 +2656,27 @@ a code, and the item leaves the section.
 - **OPQSP-X02** — Does not FAIL the spec that does not have the section — it records the divergence and says how to close it.
 
 - **OPQSP-E01** — REF[OPQSP-X02]: the one handled path is the absent section, which X02 answers: recorded as a divergence, never failed
+
+
+## OPGTP — Operations — runbooks for the declared failures, incidents closed by a rule
+
+What happens in production comes back to the repository as markdown, in layers of their kind: a
+runbook (`kind: runbook`) for the failures the specs declare, and an incident record
+(`kind: incident`) that names what was seen and the rules or tests added because of it. Their
+sections are the project's, required as for any layer (`requires_sections`).
+
+- `runbook-for-failure`: every failure a spec declares (`CODE-E01`) is named by a runbook, when the
+  project keeps runbooks.
+- `incident-closed`: an incident names a rule of a spec that exists.
+
+
+- **OPGTP-B01** — A spec whose declared failures a runbook names passes; a project with no runbook, or a spec that declares no failure, is skipped. (`checkRunbookForFailure`)
+
+- **OPGTP-B02** — An incident that names a rule of a spec that exists is closed, naming the rules. (`checkIncidentClosed`)
+
+- **OPGTP-E01** — A declared failure no runbook names.
+
+- **OPGTP-E02** — An incident names no rule of a spec that exists.
 
 
 ## PGNHN — PaginationHonored — what promises a SET does not return the first page in silence

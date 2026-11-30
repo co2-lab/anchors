@@ -18,6 +18,9 @@ import (
 
 // Settings are the monitor's settings as the project declares them over the defaults.
 type Settings struct {
+	// OnEvent hears each event the monitor prints — where `notify:` sends it (NTFYO); nil
+	// hears nothing.
+	OnEvent func(Event)
 	Timing  Timing
 	Runners []Runner
 	Reports []string

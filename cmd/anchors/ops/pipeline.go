@@ -14,6 +14,7 @@ import (
 	"strings"
 
 	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/notify"
 	"github.com/co2-lab/anchors/internal/shell"
 	"github.com/spf13/cobra"
 )
@@ -254,6 +255,9 @@ func finish(t stageTarget, stepErr error, step string) error {
 			stepErr, step = err, "release"
 		} else {
 			fmt.Println(msg)
+			for _, p := range notify.Send(t.cfg.Notify, "release", msg) {
+				fmt.Fprintln(os.Stderr, p)
+			}
 		}
 	}
 	state, desc := "success", "passed"
@@ -262,6 +266,14 @@ func finish(t stageTarget, stepErr error, step string) error {
 	}
 	if err := setStatus(t.root, t.sha, statusContext(t.name), state, desc); err != nil {
 		return fmt.Errorf("record %s on %s: %w", t.name, short(t.sha), err)
+	}
+	// The stage's outcome is said where the project listens (`notify:`, NTFYO).
+	event, text := "stage.passed", fmt.Sprintf("✓ %s passed on %s (%s)", t.name, t.branch, short(t.sha))
+	if stepErr != nil {
+		event, text = "stage.failed", fmt.Sprintf("✗ %s failed on %s (%s): %s failed", t.name, t.branch, short(t.sha), step)
+	}
+	for _, p := range notify.Send(t.cfg.Notify, event, text) {
+		fmt.Fprintln(os.Stderr, p)
 	}
 	if stepErr != nil {
 		return fmt.Errorf("✗ %s: %s failed (%v), recorded as failure on %s", t.name, step, stepErr, short(t.sha))

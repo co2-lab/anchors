@@ -623,3 +623,15 @@ Feature: Config — loads the project's anchors.yaml, refuses what it cannot hon
     Given architecture_mode diagram
     When the configuration is loaded
     Then it does not load, naming the modes
+
+  @CNFGO-B87 @unit-level
+  Scenario: notify routes events by name or family to a channel, through the webhook a variable holds
+    Given a route taking monitor.* and release to ops through OPS_HOOK
+    When the configuration is loaded
+    Then it takes monitor.died and release, and not stage.failed
+
+  @CNFGO-E19 @unit-level
+  Scenario: A route with no event, an unknown event, or a URL where the variable's name goes refuses the configuration
+    Given three routes, each with one of those defects
+    When each configuration is loaded
+    Then none loads, each naming its defect

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:f28d5277d63cbdce — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:1ffd9ea4b8fc0be8 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2524,6 +2524,8 @@ in `layers/`.
 
 - [PCSPA-B09 — A stage with `when:` is confronted with the files its merge changed against the first parent: when none matches, `can-run` passes it as skipped — confronting no requirement — and `run` and `record` run nothing and record nothing, no status and no tag; when one matches, the stage is confronted as any other. With `$GITHUB_OUTPUT` set, `can-run` appends `applies=false` or `applies=true`. Changes that cannot be read leave the stage confronted, with a warning naming why. (`stageSkipped`, `mergeChanges`)](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
 
+- [PCSPA-B10 — Once recorded, a stage's outcome — passed, or failed naming the step — goes where `notify:` routes `stage.passed` and `stage.failed`, and a release written goes where it routes `release` (NTFYO). (`finish`)](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
+
 - [PCSPA-E01 — The stage is not declared in `pipeline.stages`.](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
 
 - [PCSPA-E02 — No branch or sha is given, by flag or environment.](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
@@ -3750,6 +3752,8 @@ in `layers/`.
 
 - [CNFGO-B86 — The project says which source of its architecture rules (`architecture_mode:` — `config`, the default, `spec`, `dsl`, `none`). (ARGTR, C4CNC)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
+- [CNFGO-B87 — `notify:` routes events — by name, or by family (`monitor.*`) — to a channel, through the webhook whose URL the environment variable it names holds (NTFYO). (`NotifyRoute`, `NotifyRoute.Takes`, `NotifyEvents`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+
 - [CNFGO-I01 — What the configuration writer saves, the loader reads back with the same layers and gates (`Save`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-I02 — Refusing unknown keys never refuses a known one: a file that uses only declared keys loads complete.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
@@ -3795,6 +3799,8 @@ in `layers/`.
 - [CNFGO-E17 — A layer's `code_pattern` is no regular expression.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-E18 — `architecture_mode` is another word.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+
+- [CNFGO-E19 — A notify route takes no event or one Anchors does not produce, or its `webhook_env` is no variable's name — a URL written in its place included.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 ### [CNTNR — Containers — what runs separately, and which layers run inside each](layers/config.md#cntnr--containers--what-runs-separately-and-which-layers-run-inside-each)
 
@@ -5831,6 +5837,16 @@ in `layers/`.
 - [OPQSP-X02 — Does not FAIL the spec that does not have the section — it records the divergence and says how to close it.](layers/gate.md#opqsp--openquestions--a-spec-with-an-open-question-is-not-ready-to-implement)
 
 - [OPQSP-E01 — REF[OPQSP-X02]: the one handled path is the absent section, which X02 answers: recorded as a divergence, never failed](layers/gate.md#opqsp--openquestions--a-spec-with-an-open-question-is-not-ready-to-implement)
+
+### [OPGTP — Operations — runbooks for the declared failures, incidents closed by a rule](layers/gate.md#opgtp--operations--runbooks-for-the-declared-failures-incidents-closed-by-a-rule)
+
+- [OPGTP-B01 — A spec whose declared failures a runbook names passes; a project with no runbook, or a spec that declares no failure, is skipped. (`checkRunbookForFailure`)](layers/gate.md#opgtp--operations--runbooks-for-the-declared-failures-incidents-closed-by-a-rule)
+
+- [OPGTP-B02 — An incident that names a rule of a spec that exists is closed, naming the rules. (`checkIncidentClosed`)](layers/gate.md#opgtp--operations--runbooks-for-the-declared-failures-incidents-closed-by-a-rule)
+
+- [OPGTP-E01 — A declared failure no runbook names.](layers/gate.md#opgtp--operations--runbooks-for-the-declared-failures-incidents-closed-by-a-rule)
+
+- [OPGTP-E02 — An incident names no rule of a spec that exists.](layers/gate.md#opgtp--operations--runbooks-for-the-declared-failures-incidents-closed-by-a-rule)
 
 ### [PGNHN — PaginationHonored — what promises a SET does not return the first page in silence](layers/gate.md#pgnhn--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
 
@@ -8417,6 +8433,12 @@ in `layers/`.
 - [LDQUS-B05 — Runs share the machine's leases through one file under a lock: a run that does not fit is recorded as waiting and says, then every 30 seconds, what holds the machine; a released lease admits it. (`Acquire`, `Read`, `Sorted`, `Dir`)](layers/infra.md#ldqus--loadqueue--the-machines-runs-admitted-by-what-they-cost)
 
 - [LDQUS-B06 — A lease or a waiter whose process died is dropped at the next read under the lock.](layers/infra.md#ldqus--loadqueue--the-machines-runs-admitted-by-what-they-cost)
+
+### [NTFYO — Notify — the events Anchors produces, said where the project listens](layers/infra.md#ntfyo--notify--the-events-anchors-produces-said-where-the-project-listens)
+
+- [NTFYO-B01 — An event goes, as an incoming webhook's message — its text, the route's channel, `anchors` as the sender —, to every route that takes it by name or by family, and to none other. (`Send`)](layers/infra.md#ntfyo--notify--the-events-anchors-produces-said-where-the-project-listens)
+
+- [NTFYO-E01 — A route's variable is unset, the webhook cannot be reached, or it answers other than 2xx.](layers/infra.md#ntfyo--notify--the-events-anchors-produces-said-where-the-project-listens)
 
 ### [OBPCB — ObligationPack — distributable sets of obligations from a norm, resolved against the project](layers/infra.md#obpcb--obligationpack--distributable-sets-of-obligations-from-a-norm-resolved-against-the-project)
 

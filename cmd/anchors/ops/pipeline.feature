@@ -2,7 +2,7 @@
 # @anchors
 #   code: PCFPA
 #   ref: PCSPA
-#   updated_at: 2026-11-28
+#   updated_at: 2026-11-30
 #   layer: feature
 
 @PCSPA
@@ -79,3 +79,9 @@ Feature: Pipeline — ask whether a stage may run, and record that it passed
     Given production-release with when changed apps/site/**, and a hotfix merge
     When can-run, run and record ask it on a merge of the api alone, can-run on one touching the site, and on changes that cannot be read
     Then the first is skipped with applies=false and nothing run or recorded, the second confronted with applies=true, and the third confronted with a warning
+
+  @PCSPA-B10 @unit-level
+  Scenario: A stage's outcome, passed or failed, goes where the project routes it
+    Given a route taking stage.* to ops
+    When lint is recorded passing, and then failing
+    Then the webhook hears it passed, then failed, on its channel

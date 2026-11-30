@@ -694,6 +694,10 @@
         "slug": "docs/gates/dep-honored"
       },
       {
+        "label": "incident-closed",
+        "slug": "docs/gates/incident-closed"
+      },
+      {
         "label": "layer-in-container",
         "slug": "docs/gates/layer-in-container"
       },
@@ -740,6 +744,10 @@
       {
         "label": "relationship-honored",
         "slug": "docs/gates/relationship-honored"
+      },
+      {
+        "label": "runbook-for-failure",
+        "slug": "docs/gates/runbook-for-failure"
       },
       {
         "label": "schema-bound",

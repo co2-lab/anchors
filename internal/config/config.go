@@ -148,10 +148,13 @@ type Config struct {
 	// the Structurizr DSL are generated from —, `dsl` — a Structurizr workspace read as a
 	// layer's items, the specs confronted with it —, or `none` — every source confronted with
 	// the others.
-	ArchitectureMode string       `yaml:"architecture_mode,omitempty"`
-	Governs          []GovernRule `yaml:"governs,omitempty"` // dimensão vertical (arestas de alto grau)
-	Gates            []Gate       `yaml:"gates,omitempty"`   // os gates de qualidade (QUALITY §3-§5)
-	Recode           *Recode      `yaml:"recode,omitempty"`  // convenções de projeto p/ `anchors recode`
+	ArchitectureMode string `yaml:"architecture_mode,omitempty"`
+	// Notify routes the events Anchors produces to a chat, each through the webhook whose URL
+	// an environment variable holds (NTFYO).
+	Notify  []NotifyRoute `yaml:"notify,omitempty"`
+	Governs []GovernRule  `yaml:"governs,omitempty"` // dimensão vertical (arestas de alto grau)
+	Gates   []Gate        `yaml:"gates,omitempty"`   // os gates de qualidade (QUALITY §3-§5)
+	Recode  *Recode       `yaml:"recode,omitempty"`  // convenções de projeto p/ `anchors recode`
 	// Tests e Mutation declaram COMO este projeto produz sinal de teste: o comando é
 	// do projeto, a amarração ao mapa é do Anchors. Ver Suite.
 	// Severity is the project's default `severity` for its BLOCKING gates: each level a
@@ -2308,6 +2311,9 @@ func Load(path string) (*Config, error) {
 	default:
 		return nil, fmt.Errorf("%s: architecture_mode %q — write config, spec, dsl or none", filepath.Base(path), c.ArchitectureMode)
 	}
+	if err := validateNotify(c.Notify); err != nil {
+		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
+	}
 	if err := c.validateItems(); err != nil {
 		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
 	}
@@ -3846,4 +3852,60 @@ func (l Layer) CapAction(level, action string) string {
 		return action
 	}
 	return limit
+}
+
+// NotifyEvents are the events a notify route may take: the monitor's (`monitor.stalled`,
+// `monitor.*`), a pipeline stage's (`stage.passed`, `stage.failed`), a release written, and
+// gates that bar a protected branch in CI.
+var NotifyEvents = []string{
+	"monitor.started", "monitor.progress", "monitor.stalled", "monitor.resumed", "monitor.died",
+	"monitor.finished", "monitor.ended", "monitor.report", "monitor.heartbeat",
+	"stage.passed", "stage.failed", "release", "gates.blocked",
+}
+
+// NotifyRoute sends some events to a channel, through the webhook whose URL the environment
+// variable it names holds.
+type NotifyRoute struct {
+	Events     []string `yaml:"events"`
+	Channel    string   `yaml:"channel,omitempty"`
+	WebhookEnv string   `yaml:"webhook_env"`
+}
+
+// Takes says whether the route takes the event: named, or by its family (`monitor.*`).
+func (r NotifyRoute) Takes(event string) bool {
+	for _, e := range r.Events {
+		if e == event || strings.HasSuffix(e, ".*") && strings.HasPrefix(event, strings.TrimSuffix(e, "*")) {
+			return true
+		}
+	}
+	return false
+}
+
+var envNameRE = regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_]*$`)
+
+// validateNotify refuses a route that takes no event, an event Anchors does not produce, and a
+// variable that is no environment variable's name — a URL written in its place included: the
+// URL is a secret, and the file is versioned.
+func validateNotify(routes []NotifyRoute) error {
+	known := map[string]bool{}
+	for _, e := range NotifyEvents {
+		known[e] = true
+		if family, _, ok := strings.Cut(e, "."); ok {
+			known[family+".*"] = true
+		}
+	}
+	for i, r := range routes {
+		if len(r.Events) == 0 {
+			return fmt.Errorf("notify[%d]: a route takes at least one event (%s)", i, strings.Join(NotifyEvents, ", "))
+		}
+		for _, e := range r.Events {
+			if !known[e] {
+				return fmt.Errorf("notify[%d]: %q is no event Anchors produces (%s)", i, e, strings.Join(NotifyEvents, ", "))
+			}
+		}
+		if !envNameRE.MatchString(r.WebhookEnv) {
+			return fmt.Errorf("notify[%d]: webhook_env names the environment variable that holds the webhook's URL, never the URL itself; got %q", i, r.WebhookEnv)
+		}
+	}
+	return nil
 }

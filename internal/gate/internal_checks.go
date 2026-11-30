@@ -113,6 +113,8 @@ var checkersWithGraph = map[string]func(content string, n mapx.Node, root string
 	"api-on-relationship":             checkAPIOnRelationship,
 	"data-ownership":                  checkDataOwnership,
 	"containers-agree":                checkContainersAgree,
+	"runbook-for-failure":             checkRunbookForFailure,
+	"incident-closed":                 checkIncidentClosed,
 	"record-code-unique":              checkRecordCodeUnique,
 	"record-shape":                    checkRecordShape,
 	"record-cited-exists":             checkRecordCitedExists,

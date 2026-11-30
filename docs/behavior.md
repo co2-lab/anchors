@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:b74fe7baa6f9bfc5 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:8eaa7a722b8b5483 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -2294,6 +2294,8 @@ is what the test proves.
 
 - [A stage whose when: the merge leaves out is skipped, and one it touches is confronted](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed) `PCSPA-B09`
 
+- [A stage's outcome, passed or failed, goes where the project routes it](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed) `PCSPA-B10`
+
 - [The root receives the operation commands](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point) `OPRGP-B01`
 
 - [Each operation command is registered exactly once](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point) `OPRGP-I01`
@@ -3479,6 +3481,10 @@ is what the test proves.
 - [The project says which source of its architecture rules](layers/config.md#cnfgo-b86--the-project-says-which-source-of-its-architecture-rules) `CNFGO-B86`
 
 - [Another architecture mode refuses the configuration](layers/config.md#cnfgo-e18--another-architecture-mode-refuses-the-configuration) `CNFGO-E18`
+
+- [notify routes events by name or family to a channel, through the webhook a variable holds](layers/config.md#cnfgo-b87--notify-routes-events-by-name-or-family-to-a-channel-through-the-webhook-a-variable-holds) `CNFGO-B87`
+
+- [A route with no event, an unknown event, or a URL where the variable's name goes refuses the configuration](layers/config.md#cnfgo-e19--a-route-with-no-event-an-unknown-event-or-a-url-where-the-variables-name-goes-refuses-the-configuration) `CNFGO-E19`
 
 - [The declared containers come back as written, and a missing config has none](layers/config.md#cntnr-b01--the-declared-containers-come-back-as-written-and-a-missing-config-has-none) `CNTNR-B01`
 
@@ -5293,6 +5299,14 @@ is what the test proves.
 - [A code the question cites as context does not close it](layers/gate.md#opqsp--openquestions--a-spec-with-an-open-question-is-not-ready-to-implement) `OPQSP-B08`
 
 - [An identified open decision awaits a person's decision, naming who decides](layers/gate.md#opqsp--openquestions--a-spec-with-an-open-question-is-not-ready-to-implement) `OPQSP-B09`
+
+- [Every failure a spec declares that a runbook names passes; no runbook, or no failure, is skipped](layers/gate.md#opgtp--operations--runbooks-for-the-declared-failures-incidents-closed-by-a-rule) `OPGTP-B01`
+
+- [An incident that names a rule of a spec that exists is closed](layers/gate.md#opgtp--operations--runbooks-for-the-declared-failures-incidents-closed-by-a-rule) `OPGTP-B02`
+
+- [A failure no runbook names fails naming it](layers/gate.md#opgtp--operations--runbooks-for-the-declared-failures-incidents-closed-by-a-rule) `OPGTP-E01`
+
+- [An incident that names no rule of a spec that exists fails](layers/gate.md#opgtp--operations--runbooks-for-the-declared-failures-incidents-closed-by-a-rule) `OPGTP-E02`
 
 - [A limit received from the caller passes](layers/gate.md#pgnhn--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence) `PGNHN-B01`
 
@@ -7643,6 +7657,10 @@ is what the test proves.
 - [Runs share the machine's leases: a run that does not fit waits, saying for what, until a lease is released](layers/infra.md#ldqus--loadqueue--the-machines-runs-admitted-by-what-they-cost) `LDQUS-B05`
 
 - [A lease whose process died is reclaimed](layers/infra.md#ldqus--loadqueue--the-machines-runs-admitted-by-what-they-cost) `LDQUS-B06`
+
+- [An event goes to every route that takes it — by name or by family —, and to none other](layers/infra.md#ntfyo--notify--the-events-anchors-produces-said-where-the-project-listens) `NTFYO-B01`
+
+- [A route whose variable is unset, or a webhook that refuses, is said and does not stop the others](layers/infra.md#ntfyo--notify--the-events-anchors-produces-said-where-the-project-listens) `NTFYO-E01`
 
 - [A pack file gives its metadata and its obligations](layers/infra.md#obpcb--obligationpack--distributable-sets-of-obligations-from-a-norm-resolved-against-the-project) `OBPCB-B01`
 

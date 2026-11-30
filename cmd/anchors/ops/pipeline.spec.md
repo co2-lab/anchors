@@ -1,6 +1,6 @@
 <!-- @anchors
   code: PCSPA
-  updated_at: 2026-11-28
+  updated_at: 2026-11-30
   layer: comando
 -->
 # Pipeline — ask whether a stage may run, and record that it passed
@@ -52,6 +52,7 @@ A stage the configuration does not declare does not run.
 | `PCSPA-B07` | `record` and `run` of a stage that releases write its release (RLSTA) once the stage passed, before the record; a release that fails is recorded as the stage's failure. |
 | `PCSPA-B08` | A list of requirements holds when every one of them does, saying why each held; the first that does not hold refuses the list, naming it. Inside an `any:`, a refusal names why each path failed. |
 | `PCSPA-B09` | A stage with `when:` is confronted with the files its merge changed against the first parent: when none matches, `can-run` passes it as skipped — confronting no requirement — and `run` and `record` run nothing and record nothing, no status and no tag; when one matches, the stage is confronted as any other. With `$GITHUB_OUTPUT` set, `can-run` appends `applies=false` or `applies=true`. Changes that cannot be read leave the stage confronted, with a warning naming why. (`stageSkipped`, `mergeChanges`) |
+| `PCSPA-B10` | Once recorded, a stage's outcome — passed, or failed naming the step — goes where `notify:` routes `stage.passed` and `stage.failed`, and a release written goes where it routes `release` (NTFYO). (`finish`) |
 
 ## Errors
 

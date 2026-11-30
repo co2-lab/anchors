@@ -1129,6 +1129,11 @@ func catalogChecks(chosen map[string]bool, projetoNovo bool) []config.Gate {
 		Measures: "no record is erased from its file: it is revised or superseded"})
 	add("code", config.Gate{Name: "decision-realised", On: []string{"adr", "decision"},
 		Measures: "every accepted decision is cited where it is carried out, or says @no-code: why"})
+	// Operations (OPGTP): runbooks and incident records, in markdown layers of their kind.
+	add("code", config.Gate{Name: "runbook-for-failure", On: []string{"spec"},
+		Measures: "every failure a spec declares has a runbook that names it, when the project keeps runbooks"})
+	add("code", config.Gate{Name: "incident-closed", On: []string{"incident"},
+		Measures: "every incident record names a rule of a spec — the rule or the test added because of it"})
 	add("code", config.Gate{Name: "api-contracts-resolve", On: []string{"code"}, Tags: []string{"interface"},
 		Measures: "every contract an API unit's body and responses cite is a spec with a Domain, and no response leaves its contract unsaid"})
 	add("code", config.Gate{Name: "api-errors-declared", On: []string{"code"}, Tags: []string{"interface"},

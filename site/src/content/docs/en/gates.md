@@ -210,6 +210,7 @@ Every gate below is generated from the catalog in the code. `anchors init` seeds
 | [`decision-realised`](/docs/gates/decision-realised/) | `adr` `decision` | Every accepted decision is cited where it is carried out, or says @no-code: why |
 | [`dep-declared`](/docs/gates/dep-declared/) | `code` `test` | Every import of a governed file carries `@dep:` with the code of the file it uses, or `@no-dep: <reason>` |
 | [`dep-honored`](/docs/gates/dep-honored/) | `code` `test` | Every `@dep:` flag names the code of the file its import resolves to |
+| [`incident-closed`](/docs/gates/incident-closed/) | `incident` | Every incident record names a rule of a spec — the rule or the test added because of it |
 | [`layer-in-container`](/docs/gates/layer-in-container/) | `spec` | Every code layer is held by exactly one container of the architecture specs |
 | [`nav-annotated`](/docs/gates/nav-annotated/) | `code` | Every navigation call — back and reset included — carries `@navigates:` naming the screen it leads to, or `@no-nav: <reason>` |
 | [`nav-matches-spec`](/docs/gates/nav-matches-spec/) | `spec` | A screen's Out table and its code's `@navigates:` flags name the same screens |
@@ -222,6 +223,7 @@ Every gate below is generated from the catalog in the code. `anchors init` seeds
 | [`record-history-kept`](/docs/gates/record-history-kept/) | `adr` `decision` `requirement` `principle` `premise` | No record is erased from its file: it is revised or superseded |
 | [`record-shape`](/docs/gates/record-shape/) | `adr` `decision` `requirement` `principle` `premise` | Every record has a status the vocabulary knows, and a superseded one names its successor |
 | [`relationship-honored`](/docs/gates/relationship-honored/) | `spec` | Code in one container depends on another only along a declared relationship |
+| [`runbook-for-failure`](/docs/gates/runbook-for-failure/) | `spec` | Every failure a spec declares has a runbook that names it, when the project keeps runbooks |
 | [`schema-bound`](/docs/gates/schema-bound/) | `code` `test` | Every object the code marks as a schema of the contract binds, between @schema and @schema-end, the properties the contract has, as many as it declares |
 | [`twins-agree`](/docs/gates/twins-agree/) | `contract` `schema` `architecture` `design` | Every item another artifact holds as a twin of the contract's — a GraphQL type, a table — has the same fields as its namesake |
 | [`used-by-declared`](/docs/gates/used-by-declared/) | `code` `test` | Every symbol another file imports carries `@used-by:` with exactly the codes of who imports it |

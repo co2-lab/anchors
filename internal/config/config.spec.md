@@ -170,6 +170,7 @@ patterns a spec governs.
 | `CNFGO-B84` | A layer declares a severity (`severity:`, the levels of a gate's) that caps what its gates' verdicts do on its files: it lowers, never raises (GTENG-B42). (`Layer.CapAction`) |
 | `CNFGO-B85` | A record layer declares the regular expression of its codes (`code_pattern:`) and the project's words for a status, each mapped to its canonical name (`statuses:`). (DCRCD) |
 | `CNFGO-B86` | The project says which source of its architecture rules (`architecture_mode:` — `config`, the default, `spec`, `dsl`, `none`). (ARGTR, C4CNC) |
+| `CNFGO-B87` | `notify:` routes events — by name, or by family (`monitor.*`) — to a channel, through the webhook whose URL the environment variable it names holds (NTFYO). (`NotifyRoute`, `NotifyRoute.Takes`, `NotifyEvents`) |
 
 ## Invariants
 
@@ -210,6 +211,7 @@ Most failures of the load are the refusals stated as behaviours; the rows below 
 | `CNFGO-E16` | A layer's severity has its levels out of order — a lesser level stronger than a graver one. | The configuration does not load, naming the layer's severity. | A cap stronger where the verdict is milder would read as a mistake nobody meant. |
 | `CNFGO-E17` | A layer's `code_pattern` is no regular expression. | The configuration does not load, naming the layer's pattern. | A pattern that cannot match makes every record of the layer invisible. |
 | `CNFGO-E18` | `architecture_mode` is another word. | The configuration does not load, naming the modes. | A mode nobody can honour would leave the architecture with no source confronted. |
+| `CNFGO-E19` | A notify route takes no event or one Anchors does not produce, or its `webhook_env` is no variable's name — a URL written in its place included. | The configuration does not load, naming the route. | The URL is a secret, and the file is versioned. |
 
 ## Open Decisions
 

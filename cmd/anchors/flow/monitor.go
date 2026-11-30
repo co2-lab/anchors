@@ -25,6 +25,7 @@ import (
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/gitmeta"
 	"github.com/co2-lab/anchors/internal/mapx"
+	"github.com/co2-lab/anchors/internal/notify"
 	"github.com/co2-lab/anchors/internal/progress"
 	"github.com/co2-lab/anchors/internal/runs"
 	"github.com/spf13/cobra"
@@ -84,6 +85,14 @@ Timing comes from the defaults, then the "monitor:" block of anchors.yaml, then 
 			set, err := runs.Configure(cfg)
 			if err != nil {
 				return err
+			}
+			if cfg != nil && len(cfg.Notify) > 0 {
+				routes := cfg.Notify
+				set.OnEvent = func(e runs.Event) {
+					for _, p := range notify.Send(routes, "monitor."+e.Kind, e.Line) {
+						fmt.Fprintln(os.Stderr, p)
+					}
+				}
 			}
 			for _, f := range []struct {
 				val string
@@ -194,6 +203,9 @@ func runMonitor(w io.Writer, root string, set runs.Settings, untilDone, once boo
 				continue
 			}
 			fmt.Fprintln(w, e.Line)
+			if set.OnEvent != nil {
+				set.OnEvent(e)
+			}
 		}
 		recs := append([]runs.Run(nil), snap.Records...)
 		recs = append(recs, writes...)

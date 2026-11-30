@@ -2210,3 +2210,23 @@ func TestArchitectureMode(t *testing.T) {
 		}
 	})
 }
+
+func TestNotifyRoutes(t *testing.T) {
+	t.Run("CNFGO-B87: notify routes events — by name or family — to a channel, through the webhook whose URL a variable holds", func(t *testing.T) {
+		c, err := load(t, "version: 8\nnotify:\n  - { events: [monitor.*, release], channel: ops, webhook_env: OPS_HOOK }\n")
+		if err != nil || len(c.Notify) != 1 || !c.Notify[0].Takes("monitor.died") || !c.Notify[0].Takes("release") || c.Notify[0].Takes("stage.failed") {
+			t.Errorf("%v %+v", err, c)
+		}
+	})
+	t.Run("CNFGO-E19: A route with no event, an event Anchors does not produce, or a URL where the variable's name goes refuses the configuration", func(t *testing.T) {
+		for body, says := range map[string]string{
+			"notify:\n  - { events: [], webhook_env: X }\n":                            "at least one event",
+			"notify:\n  - { events: [deploy.done], webhook_env: X }\n":                 "no event Anchors produces",
+			"notify:\n  - { events: [release], webhook_env: \"https://chat/hook\" }\n": "never the URL itself",
+		} {
+			if _, err := load(t, "version: 8\n"+body); err == nil || !strings.Contains(err.Error(), says) {
+				t.Errorf("%q: %v", body, err)
+			}
+		}
+	})
+}

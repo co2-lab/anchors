@@ -29,6 +29,7 @@ import (
 	"github.com/co2-lab/anchors/internal/health"
 	"github.com/co2-lab/anchors/internal/issue"
 	"github.com/co2-lab/anchors/internal/mapx"
+	"github.com/co2-lab/anchors/internal/notify"
 	"github.com/co2-lab/anchors/internal/progress"
 	"github.com/co2-lab/anchors/internal/queue"
 	"github.com/co2-lab/anchors/internal/scan"
@@ -406,6 +407,13 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 			}
 
 			if !profile.Passed {
+				// A protected branch barred in CI is said where the project listens
+				// (`notify:`, NTFYO).
+				if os.Getenv("GITHUB_ACTIONS") == "true" && cfg.BranchFlow != nil && cfg.BranchFlow.IsProtected(RunBranch(absRoot)) {
+					for _, p := range notify.Send(cfg.Notify, "gates.blocked", i18n.T("notify.gates_blocked", RunBranch(absRoot), scope)) {
+						fmt.Fprintln(os.Stderr, p)
+					}
+				}
 				// Closed here, before the exit code goes back to main: the mirror must
 				// keep the end of the report exactly when it matters most — a failure.
 				espelho.Close()
