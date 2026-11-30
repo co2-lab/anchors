@@ -31,6 +31,7 @@
   "check.legend.pending": "pending — had something to confront and could not measure it",
   "check.legend.skip": "indeterminate — the gate had nothing to confront",
   "check.legend.frozen": "frozen — kept as it is by decision until someone thaws it (`anchors freeze show`)",
+  "map.items_unread": "⚠ %s: its items could not be read — %s",
   "map.built": "map built: %d nodes, %d edges",
   "map.moved": "· %d file(s) git moved keep their evidence at their new path (as any file's, by their content)",
   "map.written_to": "  written to %s",

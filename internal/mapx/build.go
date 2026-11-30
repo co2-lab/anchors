@@ -61,6 +61,8 @@ func Build(files []scan.File, cfg *config.Config, updatedAt map[string]string) *
 			SharedCode:    f.SharedCode,
 			Needs:         f.Needs,
 			OutRows:       f.OutRows,
+			Items:         f.Items,
+			ItemsError:    f.ItemsError,
 			Resources:     resourcesOf(f),
 		})
 		g.Nodes[len(g.Nodes)-1].setEvidence(f.Rev, f.Evidence)
@@ -79,6 +81,7 @@ func Build(files []scan.File, cfg *config.Config, updatedAt map[string]string) *
 	unitLayerTags(g, files)
 	g.Edges = append(g.Edges, composesEdges(files)...)
 	g.Edges = append(g.Edges, readsFromEdges(files)...)
+	g.Edges = append(g.Edges, itemEdges(g)...)
 	applyFreezes(g, files, ancoraDeDerivado, cfg)
 
 	sortGraph(g)
@@ -1148,4 +1151,29 @@ func flagEdges(files []scan.File, cfg *config.Config) []Edge {
 		}
 	}
 	return edges
+}
+
+// itemEdges ties each spec to the artifacts whose items carry its code (ARITR): a change to
+// the spec reaches the contract, the table, the component that answers for it, and a change
+// to the artifact is confronted with the spec.
+func itemEdges(g *Graph) []Edge {
+	specs := map[string]string{}
+	for _, n := range g.Nodes {
+		if n.Kind == KindSpec && n.Code != "" {
+			specs[n.Code] = n.ID
+		}
+	}
+	var out []Edge
+	for _, n := range g.Nodes {
+		seen := map[string]bool{}
+		for _, it := range n.Items {
+			spec, ok := specs[it.Code]
+			if !ok || seen[spec] {
+				continue
+			}
+			seen[spec] = true
+			out = append(out, Edge{From: spec, To: n.ID, Type: EdgeReferences})
+		}
+	}
+	return out
 }

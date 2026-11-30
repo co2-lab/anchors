@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CNFGO
-  updated_at: 2026-11-16
+  updated_at: 2026-11-30
   layer: config
 -->
 # Config — loads the project's anchors.yaml, refuses what it cannot honour, and answers every setting with its default
@@ -165,6 +165,7 @@ patterns a spec governs.
 | Effect | Description |
 | --- | --- |
 | `CNFGO-B40` | When the derived files declare `patterns`, those patterns become the code patterns, the other derived files are kept, and `patterns` never becomes a derived file of its own; without it the declared files are used as they are (`PadroesDe`). |
+| `CNFGO-B82` | A layer declares where its artifacts hold their items (`items:` — kind, `select`, and the fields of name, code and version) and the converter that reads a format that is not YAML or JSON (`converter:`); a layer's kind may name an artifact's: `contract`, `schema`, `architecture`, `design`, `adr`, `decision`, `requirement`, `principle`. (`ItemSelector`) |
 
 ## Invariants
 
@@ -200,6 +201,7 @@ Most failures of the load are the refusals stated as behaviours; the rows below 
 | `CNFGO-E11` | The configuration file exists and is not valid YAML. | The load fails naming the line, says the file exists and is fixed at that line — never recreated with `anchors init` —, and, when that line or the one before holds a single quote, that a quote inside a single-quoted string is written twice; only a missing file is advised to run `anchors init`. (`InitHint`) | Recreating a file that only needed a fix replaces the configuration written by hand. |
 | `CNFGO-E12` | A `frozen_paths` entry with no freeze, no paths, or a glob that is empty or does not compile. | The configuration is refused, naming the entry and what is missing. | A folder frozen by nothing, or by a glob that matches nothing, keeps quiet a part no decision covers. |
 | `CNFGO-E13` | A `legacy` whose `before` or `until` is no date, whose `until` does not come after its `before`, that names no severity, or whose severity is stronger than the gate's at any level; a `cache` with no inputs or a glob that is none. | The configuration is refused, naming the gate and the field. | A legacy that answered stronger than the gate would bar the old code harder than the new, and a cache with no inputs would replay a verdict over files the tool never read. |
+| `CNFGO-E14` | A layer's item has no kind or no path (`select`). | The configuration does not load, naming the layer and the item. | An item with no path finds nothing, and one with no kind names nothing it found. |
 
 ## Open Decisions
 

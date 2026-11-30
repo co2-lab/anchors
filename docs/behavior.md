@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:a808d19511902d3c — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:1f488f2fb4ad513b — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -3451,6 +3451,10 @@ is what the test proves.
 - [The awaiting level blocks on a blocking gate and informs on an informative one, unless declared](layers/config.md#cnfgo-b80--the-awaiting-level-blocks-on-a-blocking-gate-and-informs-on-an-informative-one-unless-declared) `CNFGO-B80`
 
 - [coverage_directives replace the common tools' directives, and an invalid one fails the load](layers/config.md#cnfgo-b81--coverage-directives-replace-the-common-tools-directives-and-an-invalid-one-fails-the-load) `CNFGO-B81`
+
+- [A layer declares where its artifacts hold their items, and the converter that reads a format that is not YAML or JSON](layers/config.md#cnfgo-b82--a-layer-declares-where-its-artifacts-hold-their-items-and-the-converter-that-reads-a-format-that-is-not-yaml-or-json) `CNFGO-B82`
+
+- [An item with no kind or no path refuses the configuration](layers/config.md#cnfgo-e14--an-item-with-no-kind-or-no-path-refuses-the-configuration) `CNFGO-E14`
 
 - [The declared containers come back as written, and a missing config has none](layers/config.md#cntnr-b01--the-declared-containers-come-back-as-written-and-a-missing-config-has-none) `CNTNR-B01`
 
@@ -8202,6 +8206,8 @@ is what the test proves.
 
 - [A reader is tied to every writer of its data](layers/mapa.md#grblg-b33--a-reader-is-tied-to-every-writer-of-its-data) `GRBLG-B33`
 
+- [An artifact's node carries its items, and each spec whose code an item carries references the artifact, once](layers/mapa.md#grblg-b34--an-artifacts-node-carries-its-items-and-each-spec-whose-code-an-item-carries-references-the-artifact-once) `GRBLG-B34`
+
 - [A test that was never ingested has no verdict](layers/mapa.md#evfra-b01--a-test-that-was-never-ingested-has-no-verdict) `EVFRA-B01`
 
 - [The test's own change expires its evidence](layers/mapa.md#evfra-b02--the-tests-own-change-expires-its-evidence) `EVFRA-B02`
@@ -8633,6 +8639,12 @@ is what the test proves.
 - [No declaration re-enables the machinery directories](layers/scan.md#scigs-i01--no-declaration-re-enables-the-machinery-directories) `SCIGS-I01`
 
 - [A nested gitignore does not change what the scan sees](layers/scan.md#scigs-x01--a-nested-gitignore-does-not-change-what-the-scan-sees) `SCIGS-X01`
+
+- [The layer's selectors find the artifact's items, each named, with its code, version and a revision of its own content](layers/scan.md#aritr-b01--the-layers-selectors-find-the-artifacts-items-each-named-with-its-code-version-and-a-revision-of-its-own-content) `ARITR-B01`
+
+- [A layer's converter turns the file into JSON, read on stdin with the path as $1, and what it printed is kept for the same content](layers/scan.md#aritr-b02--a-layers-converter-turns-the-file-into-json-read-on-stdin-with-the-path-as-1-and-what-it-printed-is-kept-for-the-same-content) `ARITR-B02`
+
+- [A converter that fails, or a content that is not YAML or JSON, gives no items and says why](layers/scan.md#aritr-e01--a-converter-that-fails-or-a-content-that-is-not-yaml-or-json-gives-no-items-and-says-why) `ARITR-E01`
 
 - [Only the progress suffix marks a progress file](layers/scan.md#prflp-b01--only-the-progress-suffix-marks-a-progress-file) `PRFLP-B01`
 

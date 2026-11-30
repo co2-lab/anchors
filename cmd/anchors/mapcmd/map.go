@@ -209,6 +209,13 @@ map's edges by co-location (file names) and by scenario code
 			}
 
 			fmt.Println(i18n.T("map.built", len(g.Nodes), len(g.Edges)))
+			// An artifact whose items could not be read — a converter that failed, a file
+			// that is not YAML — is said here: its items stay out of the map until it reads.
+			for _, n := range g.Nodes {
+				if n.ItemsError != "" {
+					fmt.Println(i18n.T("map.items_unread", n.ID, n.ItemsError))
+				}
+			}
 			fmt.Println(i18n.T("map.written_to", outPath))
 			printEdgeSummary(g)
 			if len(moved) > 0 {

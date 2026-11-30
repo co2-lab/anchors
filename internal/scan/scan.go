@@ -138,6 +138,10 @@ type File struct {
 	// triggers it, with a revision of the row alone: a flow that asserts a navigation is
 	// stale when its row changes, and not when the rest of the spec does.
 	OutRows map[string]string
+	// Items are what an artifact holds, by `<kind>:<name>`, as its layer's selectors find
+	// them (ARITR); ItemsError says why they could not be read.
+	Items      map[string]Item
+	ItemsError string
 	// Evidence are the revisions the file's proofs are measured against: its content without
 	// what proves nothing (see EvidenceOf).
 	Evidence Evidence
@@ -409,6 +413,7 @@ func fileOf(root, rel, layer, kind string, content []byte, cfg *config.Config) F
 	if kind == "spec" {
 		f.OutRows = extractOutRows(content)
 	}
+	f.Items, f.ItemsError = itemsOf(root, rel, content, cfg.Layers[layer])
 	f.Evidence = EvidenceOf(kind, rel, content, cfg)
 	f.CaptureCodes = captureCodes(rel, content, cs)
 	f.Doubles = doublesOf(kind, rel, content, cfg)

@@ -2131,3 +2131,22 @@ func TestCoverageDirectives(t *testing.T) {
 		t.Errorf("an invalid pattern fails the load naming it, got %v", err)
 	}
 }
+
+func TestLayerItems(t *testing.T) {
+	t.Run("CNFGO-B82: A layer declares where its artifacts hold their items, and the converter that reads a format that is not YAML or JSON", func(t *testing.T) {
+		c, err := load(t, "version: 8\nlayers:\n  data:\n    kind: schema\n    pattern: \"db/*.dbml\"\n    converter: \"dbml2json\"\n    items:\n      - { kind: table, select: \"tables.*\", name: name, code: note }\n")
+		if err != nil {
+			t.Fatal(err)
+		}
+		l := c.Layers["data"]
+		if l.Converter != "dbml2json" || len(l.Items) != 1 || l.Items[0].Select != "tables.*" || l.Items[0].Code != "note" {
+			t.Errorf("%+v", l)
+		}
+	})
+	t.Run("CNFGO-E14: An item with no kind or no path refuses the configuration", func(t *testing.T) {
+		_, err := load(t, "version: 8\nlayers:\n  data:\n    kind: schema\n    pattern: \"db/*.dbml\"\n    items:\n      - { kind: table }\n")
+		if err == nil || !strings.Contains(err.Error(), "layers.data.items[0]") {
+			t.Errorf("%v", err)
+		}
+	})
+}

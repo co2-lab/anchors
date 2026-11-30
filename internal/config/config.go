@@ -1701,11 +1701,17 @@ type Layer struct {
 	Fallible bool `yaml:"fallible,omitempty"`
 	// MayBeEmpty: the layer has no file on purpose most of the time — plans under review
 	// that are moved on once decided — and the doctor does not report it empty.
-	MayBeEmpty bool     `yaml:"may_be_empty,omitempty"`
-	Kind       string   `yaml:"kind"`                          // spec|feature|test|code|doc|guide|plan
-	Tags       []string `yaml:"tags,omitempty"`                // rótulos p/ governs (ex.: frontend, mobile)
-	Regime     string   `yaml:"regime,omitempty"`              // comportamental|declarativo|misto
-	Exclude    []string `yaml:"exclude,omitempty" path:"glob"` // globs a excluir (derivados que casam o glob amplo)
+	MayBeEmpty bool   `yaml:"may_be_empty,omitempty"`
+	Kind       string `yaml:"kind"` // spec|feature|test|code|doc|guide|plan, or an artifact's: contract|schema|architecture|design|adr|decision|requirement|principle
+	// Items say where, in a file of the layer read as YAML or JSON — or in the JSON its
+	// Converter prints —, the things it holds are: an operation, a schema, a table (ARITR).
+	Items []ItemSelector `yaml:"items,omitempty"`
+	// Converter is the command that turns a file of the layer whose format is neither YAML nor
+	// JSON into JSON: it reads the content on stdin, the path as `$1`, and prints the JSON.
+	Converter string   `yaml:"converter,omitempty"`
+	Tags      []string `yaml:"tags,omitempty"`                // rótulos p/ governs (ex.: frontend, mobile)
+	Regime    string   `yaml:"regime,omitempty"`              // comportamental|declarativo|misto
+	Exclude   []string `yaml:"exclude,omitempty" path:"glob"` // globs a excluir (derivados que casam o glob amplo)
 	// Support: globs, among the files of this layer, of files that SUPPORT the tests
 	// without being tests — sub-flows other flows call, suite aggregators, helper files.
 	// They stay in the map (a change to a helper still reaches every test that uses it),
@@ -2273,6 +2279,9 @@ func Load(path string) (*Config, error) {
 		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
 	}
 	if err := validatePushReview(c.PushReview); err != nil {
+		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
+	}
+	if err := c.validateItems(); err != nil {
 		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
 	}
 	if err := c.validateBranchOverrides(); err != nil {
@@ -3738,4 +3747,33 @@ func (c *Config) CoverageDirectivesOrDefault() []string {
 		return DefaultCoverageDirectives
 	}
 	return c.CoverageDirectives
+}
+
+// ItemSelector says where a layer's artifacts hold their items: the kind of item, the path of
+// keys to it (`components.schemas.*`, `*` for every key or element), and the fields of the
+// item that give its name (`$key` for the last key on the path), its code and its version.
+type ItemSelector struct {
+	Kind    string `yaml:"kind"`
+	Select  string `yaml:"select"`
+	Name    string `yaml:"name,omitempty"`
+	Code    string `yaml:"code,omitempty"`
+	Version string `yaml:"version,omitempty"`
+}
+
+// validateItems refuses a selector with no kind or no path: it would find nothing, or name
+// nothing it found.
+func (c *Config) validateItems() error {
+	names := make([]string, 0, len(c.Layers))
+	for name := range c.Layers {
+		names = append(names, name)
+	}
+	sort.Strings(names)
+	for _, name := range names {
+		for i, s := range c.Layers[name].Items {
+			if strings.TrimSpace(s.Kind) == "" || strings.TrimSpace(s.Select) == "" {
+				return fmt.Errorf("layers.%s.items[%d]: an item needs its kind and the path to it (select:)", name, i)
+			}
+		}
+	}
+	return nil
 }

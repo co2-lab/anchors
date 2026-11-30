@@ -31,6 +31,7 @@
   "check.legend.pending": "pendência — tinha o que confrontar e não conseguiu medir",
   "check.legend.skip": "indeterminado — o gate não teve o que confrontar",
   "check.legend.frozen": "congelado — mantido como está por decisão até alguém descongelar (`anchors freeze show`)",
+  "map.items_unread": "⚠ %s: os itens não puderam ser lidos — %s",
   "map.built": "mapa construído: %d nós, %d arestas",
   "map.moved": "· %d arquivo(s) movido(s) pelo git mantêm a evidência no caminho novo (como qualquer arquivo, pelo conteúdo)",
   "map.written_to": "  escrito em %s",

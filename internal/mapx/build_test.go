@@ -1145,3 +1145,32 @@ func TestBuild_readsFromTiesAReaderToEachWriter(t *testing.T) {
 		t.Errorf("reads-from edges: %v", got)
 	}
 }
+
+func TestBuild_itemsTieTheArtifactToItsSpecs(t *testing.T) {
+	t.Run("GRBLG-B34: An artifact's node carries its items, and each spec whose code an item carries references the artifact, once", func(t *testing.T) {})
+	files := []scan.File{
+		{Path: "specs/credits.spec.md", Layer: "spec", Kind: "spec", Rev: "s", HeaderCode: "CRDTS"},
+		{Path: "api.openapi.yaml", Layer: "contract", Kind: "contract", Rev: "c", Items: map[string]scan.Item{
+			"operation:getCredits": {Code: "CRDTS", Version: "1.1.0", Rev: "o1"},
+			"schema:Credits":       {Code: "CRDTS", Version: "1.0.0", Rev: "s1"},
+			"schema:Orphan":        {Rev: "x1"},
+		}},
+		{Path: "db/a.dbml", Layer: "data", Kind: "schema", Rev: "d", ItemsError: "converter failed"},
+	}
+	g := Build(files, testCfg(), nil)
+	if n := nodeByID(g, "api.openapi.yaml"); len(n.Items) != 3 || n.Items["schema:Credits"].Version != "1.0.0" {
+		t.Errorf("the items are the node's: %+v", n.Items)
+	}
+	if n := nodeByID(g, "db/a.dbml"); n.ItemsError != "converter failed" {
+		t.Errorf("why they could not be read: %+v", *n)
+	}
+	var refs []Edge
+	for _, e := range g.Edges {
+		if e.Type == EdgeReferences {
+			refs = append(refs, e)
+		}
+	}
+	if len(refs) != 1 || refs[0].From != "specs/credits.spec.md" || refs[0].To != "api.openapi.yaml" {
+		t.Errorf("one reference from the spec to the artifact: %+v", refs)
+	}
+}

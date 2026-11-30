@@ -231,3 +231,9 @@ Feature: GraphBuild — projecting the declared structure onto the scanned files
     Given two files writing one data, a file reading it and another, and a file that writes and reads the same data
     When the map is built
     Then the reader has a reads-from edge to each writer, carrying the data, and none for the data nobody writes, nor to itself
+
+  @GRBLG-B34 @unit-level
+  Scenario: An artifact's node carries its items, and each spec whose code an item carries references the artifact, once
+    Given a spec CRDTS, a contract with an operation and a schema of CRDTS and a schema of none, and a data model whose items could not be read
+    When the map is built
+    Then the contract's node carries its three items, the data model's why, and one reference goes from the spec to the contract

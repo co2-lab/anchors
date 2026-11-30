@@ -10,6 +10,8 @@
 // tipo; o mapa diz QUAL arquivo depende de qual, com versão e carimbo por aresta.
 package mapx
 
+import "github.com/co2-lab/anchors/internal/scan"
+
 // Kind é o tipo de um nó — os valores literais canônicos de CONCEPT §3.
 type Kind string
 
@@ -261,6 +263,10 @@ type Node struct {
 	// OutRows: a screen spec's navigation rows, by rule, each with a revision of the row
 	// alone (scan.File.OutRows).
 	OutRows map[string]string `yaml:"out_rows,omitempty"`
+	// Items are what an artifact holds — an operation, a schema, a table —, each with its
+	// code, version and revision (scan.File.Items); ItemsError says why they could not be read.
+	Items      map[string]scan.Item `yaml:"items,omitempty"`
+	ItemsError string               `yaml:"items_error,omitempty"`
 	// Frozen is the freeze that covers the whole node — its own header's, its unit's spec's,
 	// its doctrine document's —, by code or, with no doctrine, by reason
 	// (frozen.go).
