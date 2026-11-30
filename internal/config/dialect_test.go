@@ -827,15 +827,15 @@ func TestImportResolve_scopedAliases(t *testing.T) {
 	r := &ImportResolve{
 		Aliases: map[string]string{"@/": "apps/mobile/", "@backend/": "packages/backend/"},
 		Scoped: []ScopedAliases{
-			{Files: "apps/landing-page/**", Aliases: map[string]string{"@/": "apps/landing-page/src/"}},
+			{Files: "apps/site/**", Aliases: map[string]string{"@/": "apps/site/src/"}},
 			{Files: "apps/**", Aliases: map[string]string{"@/": "never/"}},
 		},
 	}
 	if got := r.AliasesFor("apps/mobile/src/x.ts"); got["@/"] != "never/" {
 		t.Errorf("a scoped entry matching the importer wins over the global: %v", got)
 	}
-	got := r.AliasesFor("apps/landing-page/src/a/b.test.tsx")
-	if got["@/"] != "apps/landing-page/src/" || got["@backend/"] != "packages/backend/" {
+	got := r.AliasesFor("apps/site/src/a/b.test.tsx")
+	if got["@/"] != "apps/site/src/" || got["@backend/"] != "packages/backend/" {
 		t.Errorf("the first matching entry wins, the global ones kept: %v", got)
 	}
 	if got := r.AliasesFor("packages/backend/x.ts"); got["@/"] != "apps/mobile/" {

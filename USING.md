@@ -171,7 +171,7 @@ gates:
     marker_prefix: data-purge-rule  # o prefixo das marcações
     marker_count: 2                 # quantas ocorrências cada regra precisa ter
     marker_scopes:                  # e ONDE elas têm de estar (uma por escopo)
-      - apps/landing-page/**
+      - apps/site/**
       - packages/backend/**
 ```
 

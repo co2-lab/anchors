@@ -700,7 +700,7 @@ func TestMockStamped_writerAndGateResolveAlike(t *testing.T) {
 	t.Run("MCSTM-B23: The stamp the writer wrote covers an aliased module and a directory's index", func(t *testing.T) {})
 	test := "jest.mock('@app/shared/seal/seal', () => ({ renderSealSvg: jest.fn() }))\n" +
 		"jest.mock('@backend/functions/run-audits/evaluators')\n"
-	testID := "apps/landing/src/Seal.test.tsx"
+	testID := "apps/landing/src/Badge.test.tsx"
 	root, g := stampProject(t, map[string]string{
 		"packages/shared/src/seal/seal.ts":                          "export function renderSealSvg(o) {\n  return ''\n}\n",
 		"packages/backend/functions/run-audits/evaluators/index.ts": "export function evaluate() {\n  return 1\n}\n",

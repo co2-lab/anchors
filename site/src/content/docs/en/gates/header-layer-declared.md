@@ -20,7 +20,7 @@ The header's `layer:` decides which templates derive the unit's siblings and whe
 documentation files it. A layer the Estrutura does not have is read as nothing: the unit falls back
 to the default templates, lands in a page of its own, and shows up — if at all — as a layer
 outside every container on the architecture page. In the reference app a section declared
-`layer: landing-component` for months while the Estrutura only had `landing-feature`, and it
+`layer: site-component` for months while the Estrutura only had `site-feature`, and it
 surfaced by chance.
 
 ## Declaring it

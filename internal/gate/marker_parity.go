@@ -46,7 +46,7 @@ import (
 //	    marker_prefix: data-purge-rule  # o prefixo das marcações no código
 //	    marker_count: 2                 # quantas ocorrências CADA regra precisa ter
 //	    marker_scopes:                  # e ONDE elas têm de estar (uma por escopo)
-//	      - apps/landing-page/**
+//	      - apps/site/**
 //	      - packages/backend/**
 //
 // E no código, dos dois lados:

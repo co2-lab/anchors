@@ -107,10 +107,10 @@ func TestOrphanLayers_agreeWithContainerOfLayer(t *testing.T) {
 func TestOrphanLayers_onlyWhatRunsCode(t *testing.T) {
 	t.Run("CNTNR-B07: A layer that runs no code is never an orphan", func(t *testing.T) {})
 	c := &Config{Layers: map[string]Layer{
-		"spec": {Kind: "spec"}, "e2e": {Kind: "test"}, "Landing-Component": {Kind: "code"}, "misc": {},
+		"spec": {Kind: "spec"}, "e2e": {Kind: "test"}, "Site-Component": {Kind: "code"}, "misc": {},
 	}}
-	got := c.OrphanLayers([]string{"spec", "E2E", "landing-component", "misc", "unknown"})
-	if want := []string{"landing-component", "misc", "unknown"}; !reflect.DeepEqual(got, want) {
+	got := c.OrphanLayers([]string{"spec", "E2E", "site-component", "misc", "unknown"})
+	if want := []string{"site-component", "misc", "unknown"}; !reflect.DeepEqual(got, want) {
 		t.Errorf("OrphanLayers = %v, want %v", got, want)
 	}
 	var none *Config

@@ -597,7 +597,7 @@ func TestPathMatches(t *testing.T) {
 // workspaces. Measured in the reference app: the landing's coverage landed on mobile's SectionLabel.
 func monorepoGraph() *Graph {
 	return &Graph{Nodes: []Node{
-		{ID: "apps/landing-page/src/atoms/Label.tsx", Kind: KindCode, Rev: "r1"},
+		{ID: "apps/site/src/atoms/Label.tsx", Kind: KindCode, Rev: "r1"},
 		{ID: "apps/mobile/src/atoms/Label.tsx", Kind: KindCode, Rev: "r1"},
 		{ID: "apps/mobile/src/atoms/Only.tsx", Kind: KindCode, Rev: "r1"},
 	}}
@@ -608,11 +608,11 @@ func TestResolveReportPathsTieBrokenByTheReportFolder(t *testing.T) {
 	g := monorepoGraph()
 	got, amb := g.ResolveReportPaths(KindCode,
 		[]string{"src/atoms/Label.tsx", "src/atoms/Only.tsx", "src/nothing.ts"},
-		"apps/landing-page/test-output/coverage/lcov.info")
+		"apps/site/test-output/coverage/lcov.info")
 	if len(amb) != 0 {
 		t.Fatalf("the report folder decides; nothing should stay ambiguous: %v", amb)
 	}
-	if got["src/atoms/Label.tsx"] != "apps/landing-page/src/atoms/Label.tsx" {
+	if got["src/atoms/Label.tsx"] != "apps/site/src/atoms/Label.tsx" {
 		t.Errorf("Label should go to the landing, went to %q", got["src/atoms/Label.tsx"])
 	}
 	if got["src/atoms/Only.tsx"] != "apps/mobile/src/atoms/Only.tsx" {

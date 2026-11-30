@@ -1119,7 +1119,7 @@ func hasPathSuffix(full, suffix string) bool {
 //
 // Tie-break: the node sharing the longest directory prefix with the report ITSELF
 // (`reportRel`, relative to the root). The `unit.xml` under
-// `apps/landing-page/test-output/` belongs to the landing. If it still ties, the path is
+// `apps/site/test-output/` belongs to the landing. If it still ties, the path is
 // left with NO owner and comes back in `ambiguous`: assigning it to one of the two on a
 // guess would assert a proof nobody measured.
 func (g *Graph) ResolveReportPaths(kind Kind, paths []string, reportRel string) (resolved map[string]string, ambiguous []string) {

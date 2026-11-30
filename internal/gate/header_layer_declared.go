@@ -20,8 +20,8 @@ import (
 // documentation files it. A layer the Estrutura does not have is read as nothing: the unit
 // falls back to the default templates, lands in a page of its own, and shows up — if at
 // all — as a layer "outside every container" on the architecture page. In the reference
-// app a section declared `layer: landing-component` for months; the Estrutura only had
-// `landing-feature`, and it surfaced by chance.
+// app a section declared `layer: site-component` for months; the Estrutura only had
+// `site-feature`, and it surfaced by chance.
 //
 // A placeholder (`layer: TODO`) is left to `placeholder-filled`: one defect, one gate.
 func checkHeaderLayerDeclared(content string, n mapx.Node, _ string, _ *mapx.Graph, cfg *config.Config) (Verdict, string) {

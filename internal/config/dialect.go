@@ -974,7 +974,7 @@ type ImportResolve struct {
 	// beside it, `..x` one directory up.
 	Separator string `yaml:"separator,omitempty"`
 	// Scoped are aliases that hold only for the importers a glob matches — each workspace's
-	// own `paths`, `@/` meaning `apps/mobile/` in one app and `apps/landing-page/src/` in
+	// own `paths`, `@/` meaning `apps/mobile/` in one app and `apps/site/src/` in
 	// another. An importer's scoped aliases win over Aliases for the same prefix.
 	Scoped []ScopedAliases `yaml:"scoped,omitempty"`
 }

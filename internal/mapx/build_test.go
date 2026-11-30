@@ -461,27 +461,27 @@ func TestBuild_codeOverrideReplacesTheTemplates(t *testing.T) {
 	}
 }
 
-// A directory with brackets (a Next.js route `app/selo/[slug]/`) is a literal path, not a
+// A directory with brackets (a Next.js route `app/badge/[slug]/`) is a literal path, not a
 // character class: the spec there finds its code, feature and test. Unescaped, `[slug]` matched
 // one letter and `unit-complete` reported code and feature missing (reported from the reference app,
 // 2026-09-25).
 func TestBuild_colocationInABracketDirectory(t *testing.T) {
 	t.Run("GRBLG-B12: A bracketed directory is literal and a template wildcard expands", func(t *testing.T) {})
-	d := "apps/landing-page/src/app/selo/[slug]"
+	d := "apps/site/src/app/badge/[slug]"
 	files := []scan.File{
-		{Path: d + "/SeloClient.tsx", Layer: "screen", Kind: "code", Rev: "a"},
-		{Path: d + "/SeloClient.spec.md", Layer: "spec", Kind: "spec", Rev: "b", Codes: []string{"SELOC-A01"}},
-		{Path: d + "/SeloClient.feature", Layer: "feature", Kind: "feature", Rev: "c", Codes: []string{"SELOC-A01"}},
-		{Path: d + "/SeloClient.test.tsx", Layer: "test", Kind: "test", Rev: "d", Codes: []string{"SELOC-A01"}},
+		{Path: d + "/BadgeClient.tsx", Layer: "screen", Kind: "code", Rev: "a"},
+		{Path: d + "/BadgeClient.spec.md", Layer: "spec", Kind: "spec", Rev: "b", Codes: []string{"BDGCL-A01"}},
+		{Path: d + "/BadgeClient.feature", Layer: "feature", Kind: "feature", Rev: "c", Codes: []string{"BDGCL-A01"}},
+		{Path: d + "/BadgeClient.test.tsx", Layer: "test", Kind: "test", Rev: "d", Codes: []string{"BDGCL-A01"}},
 	}
 	g := Build(files, testCfg(), nil)
 	for _, c := range []struct {
 		from, to string
 		typ      EdgeType
 	}{
-		{d + "/SeloClient.spec.md", d + "/SeloClient.tsx", EdgeSpecifies},
-		{d + "/SeloClient.spec.md", d + "/SeloClient.feature", EdgeCoveredBy},
-		{d + "/SeloClient.feature", d + "/SeloClient.test.tsx", EdgeTestedBy},
+		{d + "/BadgeClient.spec.md", d + "/BadgeClient.tsx", EdgeSpecifies},
+		{d + "/BadgeClient.spec.md", d + "/BadgeClient.feature", EdgeCoveredBy},
+		{d + "/BadgeClient.feature", d + "/BadgeClient.test.tsx", EdgeTestedBy},
 	} {
 		if !hasEdge(g, c.from, c.to, c.typ) {
 			t.Errorf("missing co-location edge in a bracket directory: %s →%s→ %s", c.from, c.typ, c.to)
@@ -492,10 +492,10 @@ func TestBuild_colocationInABracketDirectory(t *testing.T) {
 func TestGlobEscape(t *testing.T) {
 	t.Run("GRBLG-B12: A bracketed directory is literal and a template wildcard expands", func(t *testing.T) {})
 	for in, want := range map[string]string{
-		"app/selo/[slug]": `app/selo/\[slug\]`,
-		"a*b?c":           `a\*b\?c`,
-		`x\y`:             `x\\y`,
-		"plain/dir":       "plain/dir",
+		"app/badge/[slug]": `app/badge/\[slug\]`,
+		"a*b?c":            `a\*b\?c`,
+		`x\y`:              `x\\y`,
+		"plain/dir":        "plain/dir",
 	} {
 		if got := globEscape(in); got != want {
 			t.Errorf("globEscape(%q) = %q, want %q", in, got, want)

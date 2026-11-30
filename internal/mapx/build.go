@@ -982,7 +982,7 @@ func expandePadrao(padrao string, byPath map[string]scan.File) []string {
 // globEscape makes a REAL path segment literal inside a template before it becomes a
 // pattern. The template's own wildcards (`packages/*/tsconfig.json`) are the author's; the
 // directory and name of the anchor are data. Unescaped, a Next.js route directory
-// `app/selo/[slug]/` turned `[slug]` into a character class that matches one letter, so
+// `app/badge/[slug]/` turned `[slug]` into a character class that matches one letter, so
 // the spec there found neither its code nor its feature and `unit-complete` reported
 // both missing (reported from the reference app, 2026-09-25).
 func globEscape(s string) string {

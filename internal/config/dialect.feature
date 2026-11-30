@@ -2,7 +2,7 @@
 # @anchors
 #   code: DLFTA
 #   ref: DLCTI
-#   updated_at: 2026-11-19
+#   updated_at: 2026-11-30
 #   layer: feature
 
 @DLCTI
@@ -227,9 +227,9 @@ Feature: Dialect — the lexicon of the project's language, between an agnostic 
 
   @DLCTI-B33 @unit-level
   Scenario: Aliases scoped to the importers a glob matches
-    Given `@/` declared for apps/mobile/, and scoped to apps/landing-page/src/ for apps/landing-page/**
+    Given `@/` declared for apps/mobile/, and scoped to apps/site/src/ for apps/site/**
     When the aliases of an importer in each app are asked for
-    Then the mobile importer reads apps/mobile/ and the landing importer apps/landing-page/src/, the other aliases kept
+    Then the mobile importer reads apps/mobile/ and the landing importer apps/site/src/, the other aliases kept
     And a scoped entry with no glob or no aliases refuses the config
 
   @DLCTI-B34 @unit-level

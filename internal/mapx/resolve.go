@@ -125,7 +125,7 @@ func (m *Modules) Candidates(spec, from string, d config.Dialect) []string {
 	}
 	// An alias the project declares maps the head (`@/` → `apps/mobile/`). When the file it
 	// gives is not in the map, the tail is matched alone: the same alias names another
-	// workspace's files too (`@/lib/x` in `apps/landing-page/src/`), and those are still the
+	// workspace's files too (`@/lib/x` in `apps/site/src/`), and those are still the
 	// project's modules.
 	var tail string
 	aliases := d.ImportResolve.AliasesFor(from)

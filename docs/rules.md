@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:49c8a5636595ae92 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:099f1779d9b1e294 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules

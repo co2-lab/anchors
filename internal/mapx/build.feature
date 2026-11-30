@@ -2,7 +2,7 @@
 # @anchors
 #   code: BLFTA
 #   ref: GRBLG
-#   updated_at: 2026-11-10
+#   updated_at: 2026-11-30
 #   layer: feature
 
 @GRBLG
@@ -77,9 +77,9 @@ Feature: GraphBuild — projecting the declared structure onto the scanned files
 
   @GRBLG-B12 @unit-level
   Scenario: A bracketed directory is literal and a template wildcard expands
-    Given a SeloClient unit inside the directory app/selo/[slug], and a spec whose template expands to two tsconfig.json files
+    Given a BadgeClient unit inside the directory app/badge/[slug], and a spec whose template expands to two tsconfig.json files
     When the graph is built
-    Then the SeloClient unit is linked, and the spec specifies both tsconfig.json files
+    Then the BadgeClient unit is linked, and the spec specifies both tsconfig.json files
 
   @GRBLG-B13 @unit-level
   Scenario: A shared own code links spec and test across directories only
