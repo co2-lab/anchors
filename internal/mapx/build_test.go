@@ -1198,3 +1198,24 @@ func TestBuild_annotationsReferenceTheContract(t *testing.T) {
 		t.Errorf("each file references the contract once: %d", refs)
 	}
 }
+
+func TestBuild_citationsReferenceTheRecords(t *testing.T) {
+	t.Run("GRBLG-B36: A file's records are its node's, and a file that cites a record references the file that declares it, once", func(t *testing.T) {})
+	files := []scan.File{
+		{Path: "docs/decisions.md", Layer: "decisions", Kind: "decision", Rev: "d", Records: []scan.Record{{Code: "D-14", Status: "accepted"}, {Code: "D-15"}}},
+		{Path: "src/consumer.ts", Layer: "screen", Kind: "code", Rev: "c", RecordCites: []string{"D-14", "D-15"}},
+	}
+	g := Build(files, testCfg(), nil)
+	if n := nodeByID(g, "docs/decisions.md"); len(n.Records) != 2 {
+		t.Errorf("the records are the node's: %+v", *n)
+	}
+	refs := 0
+	for _, e := range g.Edges {
+		if e.Type == EdgeReferences && e.From == "src/consumer.ts" && e.To == "docs/decisions.md" {
+			refs++
+		}
+	}
+	if refs != 1 {
+		t.Errorf("one reference to the records' file: %d", refs)
+	}
+}

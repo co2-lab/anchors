@@ -65,6 +65,8 @@ func Build(files []scan.File, cfg *config.Config, updatedAt map[string]string) *
 			ItemsError:    f.ItemsError,
 			ContractUses:  f.ContractUses,
 			Architecture:  f.Architecture,
+			Records:       f.Records,
+			RecordCites:   f.RecordCites,
 			Resources:     resourcesOf(f),
 		})
 		g.Nodes[len(g.Nodes)-1].setEvidence(f.Rev, f.Evidence)
@@ -1184,10 +1186,17 @@ func itemEdges(g *Graph) []Edge {
 		for key := range n.Items {
 			holder[key] = n.ID
 		}
+		for _, r := range n.Records {
+			holder["record:"+r.Code] = n.ID
+		}
 	}
 	for _, n := range g.Nodes {
 		seen := map[string]bool{}
-		for _, use := range n.ContractUses {
+		uses := append([]string{}, n.ContractUses...)
+		for _, c := range n.RecordCites {
+			uses = append(uses, "record:"+c)
+		}
+		for _, use := range uses {
 			key := use
 			if id, ok := strings.CutPrefix(use, "client:"); ok {
 				id, _, _ = strings.Cut(id, "@")

@@ -599,3 +599,15 @@ Feature: Config — loads the project's anchors.yaml, refuses what it cannot hon
     Given a layer whose fail informs and whose pending blocks
     When the configuration is loaded
     Then it does not load, naming the layer's severity
+
+  @CNFGO-B85 @unit-level
+  Scenario: A record layer declares the pattern of its codes and the project's words for a status
+    Given a decisions layer with code_pattern D-number and aceita meaning accepted
+    When the configuration is loaded
+    Then the layer carries both
+
+  @CNFGO-E17 @unit-level
+  Scenario: A code pattern that is no regular expression refuses the configuration
+    Given a decisions layer whose code_pattern leaves a group open
+    When the configuration is loaded
+    Then it does not load, naming the layer's pattern

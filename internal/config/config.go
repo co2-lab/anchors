@@ -1719,9 +1719,15 @@ type Layer struct {
 	// Severity caps, on the layer's files, what each level of every gate's verdict does — the
 	// adoption of a layer new to the project: it lowers, and never raises.
 	Severity *Severity `yaml:"severity,omitempty"`
-	Tags     []string  `yaml:"tags,omitempty"`                // rótulos p/ governs (ex.: frontend, mobile)
-	Regime   string    `yaml:"regime,omitempty"`              // comportamental|declarativo|misto
-	Exclude  []string  `yaml:"exclude,omitempty" path:"glob"` // globs a excluir (derivados que casam o glob amplo)
+	// CodePattern is the regular expression of the codes the layer's records carry — the
+	// project's own scheme (`ADR-\d{4}`, `D-\d+`) —, which makes its files records (DCRCD).
+	CodePattern string `yaml:"code_pattern,omitempty"`
+	// Statuses are the project's words for a record's status, each mapped to its canonical name
+	// (`aceita: accepted`).
+	Statuses map[string]string `yaml:"statuses,omitempty"`
+	Tags     []string          `yaml:"tags,omitempty"`                // rótulos p/ governs (ex.: frontend, mobile)
+	Regime   string            `yaml:"regime,omitempty"`              // comportamental|declarativo|misto
+	Exclude  []string          `yaml:"exclude,omitempty" path:"glob"` // globs a excluir (derivados que casam o glob amplo)
 	// Support: globs, among the files of this layer, of files that SUPPORT the tests
 	// without being tests — sub-flows other flows call, suite aggregators, helper files.
 	// They stay in the map (a change to a helper still reaches every test that uses it),
@@ -3796,6 +3802,11 @@ func (c *Config) validateItems() error {
 			}
 		default:
 			return fmt.Errorf("layers.%s.mode: %q — write spec, contract, code or none", name, l.Mode)
+		}
+		if p := strings.TrimSpace(l.CodePattern); p != "" {
+			if _, err := regexp.Compile(p); err != nil {
+				return fmt.Errorf("layers.%s.code_pattern: %v", name, err)
+			}
 		}
 		if l.Severity != nil {
 			probe := Gate{Name: "layers." + name + ".severity", Blocking: Bool(true), Severity: l.Severity}

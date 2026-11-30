@@ -177,6 +177,9 @@ func refsOf(v any) []string {
 		out = append(out, r)
 	}
 	sort.Strings(out)
+	if len(out) == 0 {
+		return nil
+	}
 	return out
 }
 
@@ -193,6 +196,9 @@ func listOf(v any, name string) []string {
 	out := make([]string, 0, len(l))
 	for _, e := range l {
 		out = append(out, fmt.Sprint(e))
+	}
+	if len(out) == 0 {
+		return nil
 	}
 	return out
 }
@@ -217,6 +223,9 @@ func keysOf(v any, name string) []string {
 		out = append(out, k)
 	}
 	sort.Strings(out)
+	if len(out) == 0 {
+		return nil
+	}
 	return out
 }
 

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:d87ad0bfbe5520e2 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:2f6f936b7b416cf8 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -3470,6 +3470,10 @@ is what the test proves.
 
 - [A layer severity whose levels are out of order refuses the configuration](layers/config.md#cnfgo-e16--a-layer-severity-whose-levels-are-out-of-order-refuses-the-configuration) `CNFGO-E16`
 
+- [A record layer declares the pattern of its codes and the project's words for a status](layers/config.md#cnfgo-b85--a-record-layer-declares-the-pattern-of-its-codes-and-the-projects-words-for-a-status) `CNFGO-B85`
+
+- [A code pattern that is no regular expression refuses the configuration](layers/config.md#cnfgo-e17--a-code-pattern-that-is-no-regular-expression-refuses-the-configuration) `CNFGO-E17`
+
 - [The declared containers come back as written, and a missing config has none](layers/config.md#cntnr-b01--the-declared-containers-come-back-as-written-and-a-missing-config-has-none) `CNTNR-B01`
 
 - [The internal containers are the declared ones without the external, in declared order](layers/config.md#cntnr-b02--the-internal-containers-are-the-declared-ones-without-the-external-in-declared-order) `CNTNR-B02`
@@ -5705,6 +5709,14 @@ is what the test proves.
 - [A file with no recording is skipped](layers/gate.md#rccrs--recordingcurrent--a-recorded-response-is-of-the-system-the-project-speaks-to-today) `RCCRS-B03`
 
 - [A mark that cannot be placed fails](layers/gate.md#rccrs--recordingcurrent--a-recorded-response-is-of-the-system-the-project-speaks-to-today) `RCCRS-E01`
+
+- [Records in shape, each code once, each citation of a standing record, and each accepted decision realised or a process one pass](layers/gate.md#rcgtr--record-gates--the-decisions-confronted-with-one-another-and-with-what-cites-them) `RCGTR-B01`
+
+- [A record file that keeps every record it had at the base passes](layers/gate.md#rcgtr--record-gates--the-decisions-confronted-with-one-another-and-with-what-cites-them) `RCGTR-B02`
+
+- [Records out of shape, codes twice, citations of missing or superseded records fail; an accepted decision nothing realises is pending](layers/gate.md#rcgtr--record-gates--the-decisions-confronted-with-one-another-and-with-what-cites-them) `RCGTR-E01`
+
+- [A record the file had at the base and no longer has fails naming it](layers/gate.md#rcgtr--record-gates--the-decisions-confronted-with-one-another-and-with-what-cites-them) `RCGTR-E02`
 
 - [A reference that does not match the sibling spec fails](layers/gate.md#rfrsr--refresolves--the-reference-points-at-the-spec-that-really-describes-the-unit) `RFRSR-B01`
 
@@ -8280,6 +8292,8 @@ is what the test proves.
 
 - [A file's contract uses are its node's, and the file references the artifact that holds each item it uses, once](layers/mapa.md#grblg-b35--a-files-contract-uses-are-its-nodes-and-the-file-references-the-artifact-that-holds-each-item-it-uses-once) `GRBLG-B35`
 
+- [A file's records are its node's, and a file that cites a record references the file that declares it, once](layers/mapa.md#grblg-b36--a-files-records-are-its-nodes-and-a-file-that-cites-a-record-references-the-file-that-declares-it-once) `GRBLG-B36`
+
 - [A test that was never ingested has no verdict](layers/mapa.md#evfra-b01--a-test-that-was-never-ingested-has-no-verdict) `EVFRA-B01`
 
 - [The test's own change expires its evidence](layers/mapa.md#evfra-b02--the-tests-own-change-expires-its-evidence) `EVFRA-B02`
@@ -8749,6 +8763,12 @@ is what the test proves.
 - [An item whose text differs between the sides is kept twice](layers/scan.md#prflp-x01--an-item-whose-text-differs-between-the-sides-is-kept-twice) `PRFLP-X01`
 
 - [The project's progress file stays out of the map](layers/scan.md#prflp-b08--the-projects-progress-file-stays-out-of-the-map) `PRFLP-B08`
+
+- [A log's rows whose first cell is a code are records, with the status in the project's words, the successor of a superseded one and why one is realised by no code](layers/scan.md#dcrcd-b01--a-logs-rows-whose-first-cell-is-a-code-are-records-with-the-status-in-the-projects-words-the-successor-of-a-superseded-one-and-why-one-is-realised-by-no-code) `DCRCD-B01`
+
+- [A document whose title names a code is one record, its status and successor read from its text](layers/scan.md#dcrcd-b02--a-document-whose-title-names-a-code-is-one-record-its-status-and-successor-read-from-its-text) `DCRCD-B02`
+
+- [The record codes a file names are its citations; a record file's own codes are not](layers/scan.md#dcrcd-b03--the-record-codes-a-file-names-are-its-citations-a-record-files-own-codes-are-not) `DCRCD-B03`
 
 - [A nested region closes before the outer one](layers/scan.md#srrgs-b01--a-nested-region-closes-before-the-outer-one) `SRRGS-B01`
 

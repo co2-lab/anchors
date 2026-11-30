@@ -168,6 +168,7 @@ patterns a spec governs.
 | `CNFGO-B82` | A layer declares where its artifacts hold their items (`items:` — kind, `select`, the fields of name, code and version, the map of its fields, and the list of the versions it serves) and the converter that reads a format that is not YAML or JSON (`converter:`); a layer's kind may name an artifact's: `contract`, `schema`, `architecture`, `design`, `adr`, `decision`, `requirement`, `principle`. (`ItemSelector`) |
 | `CNFGO-B83` | A contract layer says which side rules it (`mode:` — `spec`, `contract`, `code`, `none`) and, in `code` mode, the command that prints it from the code (`generate:`); an item selector may name the contract's kind its items are twins of (`twin:`). (CNMDC) |
 | `CNFGO-B84` | A layer declares a severity (`severity:`, the levels of a gate's) that caps what its gates' verdicts do on its files: it lowers, never raises (GTENG-B42). (`Layer.CapAction`) |
+| `CNFGO-B85` | A record layer declares the regular expression of its codes (`code_pattern:`) and the project's words for a status, each mapped to its canonical name (`statuses:`). (DCRCD) |
 
 ## Invariants
 
@@ -206,6 +207,7 @@ Most failures of the load are the refusals stated as behaviours; the rows below 
 | `CNFGO-E14` | A layer's item has no kind or no path (`select`). | The configuration does not load, naming the layer and the item. | An item with no path finds nothing, and one with no kind names nothing it found. |
 | `CNFGO-E15` | A layer's `mode` is not `spec`, `contract`, `code` or `none`, or is `code` with no `generate` command. | The configuration does not load, naming the layer. | A mode nobody can honour would leave the contract with no side confronted. |
 | `CNFGO-E16` | A layer's severity has its levels out of order — a lesser level stronger than a graver one. | The configuration does not load, naming the layer's severity. | A cap stronger where the verdict is milder would read as a mistake nobody meant. |
+| `CNFGO-E17` | A layer's `code_pattern` is no regular expression. | The configuration does not load, naming the layer's pattern. | A pattern that cannot match makes every record of the layer invisible. |
 
 ## Open Decisions
 

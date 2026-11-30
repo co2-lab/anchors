@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:2845394eccbb7951 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:a790cc33ff9e02c1 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 104 units and 1529 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 105 units and 1533 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APISP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -3448,6 +3448,31 @@ recorded again.
 - **RCCRS-B03** — A file with no recording is skipped.
 
 - **RCCRS-E01** — A mark that does not say the system, the version and a date, or that names a system `external_systems:` does not declare.
+
+
+## RCGTR — Record gates — the decisions confronted with one another and with what cites them
+
+The records of the project's decisions (DCRCD) are confronted with one another and with the files
+that cite them:
+
+- `record-code-unique`: each code declared once.
+- `record-shape`: each record has a status the vocabulary knows, and a superseded one its successor.
+- `record-cited-exists`: each record a file cites is declared.
+- `record-cited-superseded`: no file cites a superseded record — it cites the successor; a record's
+  own file may cite the one it supersedes.
+- `record-history-kept`: no record a file had at the base — HEAD for a commit, the merge base in CI
+  — is gone: a decision is revised or superseded, never erased.
+- `decision-realised`: each accepted ADR or decision is cited by a file that is no record, or says
+  it is a process one with the no-code mark and its reason; one nothing realises is pending.
+
+
+- **RCGTR-B01** — Records in shape, each code declared once, each citation of a declared and standing record, and each accepted decision realised by a citing file or a process one pass. (`checkRecordCodeUnique`, `checkRecordShape`, `checkRecordCitedExists`, `checkRecordCitedSuperseded`, `checkDecisionRealised`)
+
+- **RCGTR-B02** — A record file that keeps every record it had at the base passes, a record revised, superseded or added included. (`checkRecordHistoryKept`)
+
+- **RCGTR-E01** — A code declared twice, a record with no status or one the vocabulary lacks, a superseded one with no successor, a citation of a record no file declares or of a superseded one; an accepted decision nothing realises is pending.
+
+- **RCGTR-E02** — A record the file had at the base and no longer has.
 
 
 ## RFRSR — RefResolves — the reference points at the spec that REALLY describes the unit

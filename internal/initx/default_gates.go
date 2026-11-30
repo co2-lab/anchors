@@ -1114,6 +1114,19 @@ func catalogChecks(chosen map[string]bool, projetoNovo bool) []config.Gate {
 		Measures: "every HTTP relationship names operations the contract has"})
 	add("code", config.Gate{Name: "data-ownership", On: []string{"spec"},
 		Measures: "every store an architecture spec names is owned by one container"})
+	// The records of the project's decisions (DCRCD) and the files that cite them.
+	add("code", config.Gate{Name: "record-code-unique", On: []string{"adr", "decision", "requirement", "principle", "premise"},
+		Measures: "no two records share a code"})
+	add("code", config.Gate{Name: "record-shape", On: []string{"adr", "decision", "requirement", "principle", "premise"},
+		Measures: "every record has a status the vocabulary knows, and a superseded one names its successor"})
+	add("code", config.Gate{Name: "record-cited-exists", On: []string{"spec", "code", "test", "doc", "adr", "decision"},
+		Measures: "every record a file cites is declared"})
+	add("code", config.Gate{Name: "record-cited-superseded", On: []string{"spec", "code", "test", "doc"},
+		Measures: "no file cites a superseded record instead of its successor"})
+	add("code", config.Gate{Name: "record-history-kept", On: []string{"adr", "decision", "requirement", "principle", "premise"},
+		Measures: "no record is erased from its file: it is revised or superseded"})
+	add("code", config.Gate{Name: "decision-realised", On: []string{"adr", "decision"},
+		Measures: "every accepted decision is cited where it is carried out, or says @no-code: why"})
 	add("code", config.Gate{Name: "api-contracts-resolve", On: []string{"code"}, Tags: []string{"interface"},
 		Measures: "every contract an API unit's body and responses cite is a spec with a Domain, and no response leaves its contract unsaid"})
 	add("code", config.Gate{Name: "api-errors-declared", On: []string{"code"}, Tags: []string{"interface"},

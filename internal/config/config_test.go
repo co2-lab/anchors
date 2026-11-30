@@ -2183,3 +2183,17 @@ func TestLayerSeverity(t *testing.T) {
 		}
 	})
 }
+
+func TestLayerRecords(t *testing.T) {
+	t.Run("CNFGO-B85: A record layer declares the pattern of its codes and the project's words for a status", func(t *testing.T) {
+		c, err := load(t, "version: 8\nlayers:\n  decisions:\n    kind: decision\n    pattern: \"docs/decisions.md\"\n    code_pattern: 'D-\\d+'\n    statuses: { aceita: accepted }\n")
+		if err != nil || c.Layers["decisions"].CodePattern != `D-\d+` || c.Layers["decisions"].Statuses["aceita"] != "accepted" {
+			t.Errorf("%v %+v", err, c)
+		}
+	})
+	t.Run("CNFGO-E17: A code pattern that is no regular expression refuses the configuration", func(t *testing.T) {
+		if _, err := load(t, "version: 8\nlayers:\n  decisions:\n    kind: decision\n    pattern: \"d.md\"\n    code_pattern: 'D-(\\d+'\n"); err == nil || !strings.Contains(err.Error(), "layers.decisions.code_pattern") {
+			t.Errorf("%v", err)
+		}
+	})
+}

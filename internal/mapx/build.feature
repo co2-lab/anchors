@@ -243,3 +243,9 @@ Feature: GraphBuild — projecting the declared structure onto the scanned files
     Given a contract with an operation and a schema, a handler using both, and a client using a call and the schema
     When the map is built
     Then the client's node carries its uses, and each file references the contract once
+
+  @GRBLG-B36 @unit-level
+  Scenario: A file's records are its node's, and a file that cites a record references the file that declares it, once
+    Given a decisions log with D-14 and D-15, and code citing both
+    When the map is built
+    Then the log's node carries its records, and one reference goes from the code to the log

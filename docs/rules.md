@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:566af799872316c6 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:006a81165300b1fa — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -3744,6 +3744,8 @@ in `layers/`.
 
 - [CNFGO-B84 — A layer declares a severity (`severity:`, the levels of a gate's) that caps what its gates' verdicts do on its files: it lowers, never raises (GTENG-B42). (`Layer.CapAction`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
+- [CNFGO-B85 — A record layer declares the regular expression of its codes (`code_pattern:`) and the project's words for a status, each mapped to its canonical name (`statuses:`). (DCRCD)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+
 - [CNFGO-I01 — What the configuration writer saves, the loader reads back with the same layers and gates (`Save`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-I02 — Refusing unknown keys never refuses a known one: a file that uses only declared keys loads complete.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
@@ -3785,6 +3787,8 @@ in `layers/`.
 - [CNFGO-E15 — A layer's `mode` is not `spec`, `contract`, `code` or `none`, or is `code` with no `generate` command.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-E16 — A layer's severity has its levels out of order — a lesser level stronger than a graver one.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+
+- [CNFGO-E17 — A layer's `code_pattern` is no regular expression.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 ### [CNTNR — Containers — what runs separately, and which layers run inside each](layers/config.md#cntnr--containers--what-runs-separately-and-which-layers-run-inside-each)
 
@@ -6293,6 +6297,16 @@ in `layers/`.
 - [RCCRS-B03 — A file with no recording is skipped.](layers/gate.md#rccrs--recordingcurrent--a-recorded-response-is-of-the-system-the-project-speaks-to-today)
 
 - [RCCRS-E01 — A mark that does not say the system, the version and a date, or that names a system `external_systems:` does not declare.](layers/gate.md#rccrs--recordingcurrent--a-recorded-response-is-of-the-system-the-project-speaks-to-today)
+
+### [RCGTR — Record gates — the decisions confronted with one another and with what cites them](layers/gate.md#rcgtr--record-gates--the-decisions-confronted-with-one-another-and-with-what-cites-them)
+
+- [RCGTR-B01 — Records in shape, each code declared once, each citation of a declared and standing record, and each accepted decision realised by a citing file or a process one pass. (`checkRecordCodeUnique`, `checkRecordShape`, `checkRecordCitedExists`, `checkRecordCitedSuperseded`, `checkDecisionRealised`)](layers/gate.md#rcgtr--record-gates--the-decisions-confronted-with-one-another-and-with-what-cites-them)
+
+- [RCGTR-B02 — A record file that keeps every record it had at the base passes, a record revised, superseded or added included. (`checkRecordHistoryKept`)](layers/gate.md#rcgtr--record-gates--the-decisions-confronted-with-one-another-and-with-what-cites-them)
+
+- [RCGTR-E01 — A code declared twice, a record with no status or one the vocabulary lacks, a superseded one with no successor, a citation of a record no file declares or of a superseded one; an accepted decision nothing realises is pending.](layers/gate.md#rcgtr--record-gates--the-decisions-confronted-with-one-another-and-with-what-cites-them)
+
+- [RCGTR-E02 — A record the file had at the base and no longer has.](layers/gate.md#rcgtr--record-gates--the-decisions-confronted-with-one-another-and-with-what-cites-them)
 
 ### [RFRSR — RefResolves — the reference points at the spec that REALLY describes the unit](layers/gate.md#rfrsr--refresolves--the-reference-points-at-the-spec-that-really-describes-the-unit)
 
@@ -9100,6 +9114,8 @@ in `layers/`.
 
 - [GRBLG-B35 — A file's contract uses (CNMRC) are its node's, and the file references, once, each artifact that holds an item it uses. (`itemEdges`)](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
 
+- [GRBLG-B36 — A file's records (DCRCD) are its node's, and a file that cites a record references, once, the file that declares it. (`itemEdges`)](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
+
 - [GRBLG-B23 — Filling signals from another map gives each node that has none the signal that map holds for the same file at the same revision, with its declarations of kept evidence; a node that has a signal keeps it, and a file at another revision gets nothing. (`FillSignals`)](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
 
 - [GRBLG-I01 — The same files and configuration always build the same graph, whatever order the files arrive in.](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
@@ -9627,6 +9643,14 @@ in `layers/`.
 - [PRFLP-I02 — A merge never unticks: an item ticked on our side is ticked in the result whatever their side says.](layers/scan.md#prflp--progressfile--a-plans-progress-companion-how-it-is-named-and-how-two-sides-of-it-merge)
 
 - [PRFLP-X01 — An item's identity is its text after the checkbox; an item whose text differs between the sides is two items, and both are kept.](layers/scan.md#prflp--progressfile--a-plans-progress-companion-how-it-is-named-and-how-two-sides-of-it-merge)
+
+### [DCRCD — Decision records — the decisions the code depends on, in the project's own codes](layers/scan.md#dcrcd--decision-records--the-decisions-the-code-depends-on-in-the-projects-own-codes)
+
+- [DCRCD-B01 — A log's rows whose first cell is a code are records, each with its kind, line, status — in the project's words, a synonym starting the cell —, the successor of a superseded one and why one is realised by no code, from its no-code mark. (`extractRecords`, `statusOf`)](layers/scan.md#dcrcd--decision-records--the-decisions-the-code-depends-on-in-the-projects-own-codes)
+
+- [DCRCD-B02 — A document whose title or header names a code is one record, its status and successor read from its text; a layer with no code pattern has no records. (`extractRecords`, `ExtractRecords`)](layers/scan.md#dcrcd--decision-records--the-decisions-the-code-depends-on-in-the-projects-own-codes)
+
+- [DCRCD-B03 — The record codes a file names, by every record layer's pattern, are its citations, sorted and once each; a record file's own codes are not citations of it. (`recordCites`)](layers/scan.md#dcrcd--decision-records--the-decisions-the-code-depends-on-in-the-projects-own-codes)
 
 ### [SRRGS — SourceRegion — the declared interval of a rule code in source, and the composition of test scripts](layers/scan.md#srrgs--sourceregion--the-declared-interval-of-a-rule-code-in-source-and-the-composition-of-test-scripts)
 

@@ -206,6 +206,7 @@ Cada gate abaixo é gerado do catálogo no código. O `anchors init` semeia os q
 | [`contract-version-bumped`](/pt/docs/gates/contract-version-bumped/) | `contract` | Every change of a contract's operation or schema since the base carries its jump: a minor or a major for its payload, a patch for its handler alone |
 | [`cross-unit-citation`](/pt/docs/gates/cross-unit-citation/) | `spec` | The spec cites no rule of another unit — a shared rule lives in the product |
 | [`data-ownership`](/pt/docs/gates/data-ownership/) | `spec` | Every store an architecture spec names is owned by one container |
+| [`decision-realised`](/pt/docs/gates/decision-realised/) | `adr` `decision` | Every accepted decision is cited where it is carried out, or says @no-code: why |
 | [`dep-declared`](/pt/docs/gates/dep-declared/) | `code` `test` | Every import of a governed file carries `@dep:` with the code of the file it uses, or `@no-dep: <reason>` |
 | [`dep-honored`](/pt/docs/gates/dep-honored/) | `code` `test` | Every `@dep:` flag names the code of the file its import resolves to |
 | [`layer-in-container`](/pt/docs/gates/layer-in-container/) | `spec` | Every code layer is held by exactly one container of the architecture specs |
@@ -214,6 +215,11 @@ Cada gate abaixo é gerado do catálogo no código. O `anchors init` semeia os q
 | [`nav-reachable`](/pt/docs/gates/nav-reachable/) | `spec` | Every screen is reachable from the app's entry routes (`navigation.entry`) |
 | [`nav-symmetric`](/pt/docs/gates/nav-symmetric/) | `spec` | A screen's Out leads to another exactly when that one's In comes from it |
 | [`operation-implemented`](/pt/docs/gates/operation-implemented/) | `code` `contract` | Every operation of the contract has one handler marked @operationId, and every @operationId names an operation of the contract |
+| [`record-cited-exists`](/pt/docs/gates/record-cited-exists/) | `spec` `code` `test` `doc` `adr` `decision` | Every record a file cites is declared |
+| [`record-cited-superseded`](/pt/docs/gates/record-cited-superseded/) | `spec` `code` `test` `doc` | No file cites a superseded record instead of its successor |
+| [`record-code-unique`](/pt/docs/gates/record-code-unique/) | `adr` `decision` `requirement` `principle` `premise` | No two records share a code |
+| [`record-history-kept`](/pt/docs/gates/record-history-kept/) | `adr` `decision` `requirement` `principle` `premise` | No record is erased from its file: it is revised or superseded |
+| [`record-shape`](/pt/docs/gates/record-shape/) | `adr` `decision` `requirement` `principle` `premise` | Every record has a status the vocabulary knows, and a superseded one names its successor |
 | [`relationship-honored`](/pt/docs/gates/relationship-honored/) | `spec` | Code in one container depends on another only along a declared relationship |
 | [`schema-bound`](/pt/docs/gates/schema-bound/) | `code` `test` | Every object the code marks as a schema of the contract binds, between @schema and @schema-end, the properties the contract has, as many as it declares |
 | [`twins-agree`](/pt/docs/gates/twins-agree/) | `contract` `schema` `architecture` `design` | Every item another artifact holds as a twin of the contract's — a GraphQL type, a table — has the same fields as its namesake |

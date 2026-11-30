@@ -148,6 +148,10 @@ type File struct {
 	ContractUses  []string
 	// Architecture is what an architecture spec declares (ARSPR); nil for any other file.
 	Architecture *Architecture
+	// Records are the records a file of a record layer declares, and RecordCites the record
+	// codes a file names (DCRCD).
+	Records     []Record
+	RecordCites []string
 	// Evidence are the revisions the file's proofs are measured against: its content without
 	// what proves nothing (see EvidenceOf).
 	Evidence Evidence
@@ -425,6 +429,8 @@ func fileOf(root, rel, layer, kind string, content []byte, cfg *config.Config) F
 	if kind == "spec" {
 		f.Architecture = extractArchitecture(content, cs, cfg)
 	}
+	f.Records = extractRecords(content, cfg.Layers[layer])
+	f.RecordCites = recordCites(content, f.Records, cfg)
 	f.Evidence = EvidenceOf(kind, rel, content, cfg)
 	f.CaptureCodes = captureCodes(rel, content, cs)
 	f.Doubles = doublesOf(kind, rel, content, cfg)

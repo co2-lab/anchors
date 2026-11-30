@@ -678,6 +678,10 @@
         "slug": "docs/gates/data-ownership"
       },
       {
+        "label": "decision-realised",
+        "slug": "docs/gates/decision-realised"
+      },
+      {
         "label": "dep-declared",
         "slug": "docs/gates/dep-declared"
       },
@@ -708,6 +712,26 @@
       {
         "label": "operation-implemented",
         "slug": "docs/gates/operation-implemented"
+      },
+      {
+        "label": "record-cited-exists",
+        "slug": "docs/gates/record-cited-exists"
+      },
+      {
+        "label": "record-cited-superseded",
+        "slug": "docs/gates/record-cited-superseded"
+      },
+      {
+        "label": "record-code-unique",
+        "slug": "docs/gates/record-code-unique"
+      },
+      {
+        "label": "record-history-kept",
+        "slug": "docs/gates/record-history-kept"
+      },
+      {
+        "label": "record-shape",
+        "slug": "docs/gates/record-shape"
       },
       {
         "label": "relationship-honored",

@@ -274,6 +274,10 @@ type Node struct {
 	// Architecture is what an architecture spec declares (ARSPR): its C4 level and element, the
 	// row of its parent it details, and its containers, components and relationships.
 	Architecture *scan.Architecture `yaml:"architecture,omitempty"`
+	// Records are the records the file declares — ADRs, decisions, requirements —, and
+	// RecordCites the record codes it names (DCRCD).
+	Records     []scan.Record `yaml:"records,omitempty"`
+	RecordCites []string      `yaml:"record_cites,omitempty,flow"`
 	// Frozen is the freeze that covers the whole node — its own header's, its unit's spec's,
 	// its doctrine document's —, by code or, with no doctrine, by reason
 	// (frozen.go).
