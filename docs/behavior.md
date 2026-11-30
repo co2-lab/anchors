@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:7c8b1b40a7dd24f1 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:3d97e06e1ee7516c — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -4009,6 +4009,16 @@ is what the test proves.
 - [A code file with no spec beside it leaves without a verdict](layers/gate.md#cttst--contracttested--an-api-unit-is-proven-against-the-projects-openapi-document) `CTTST-E01`
 
 - [A test that cannot be read is read by its path](layers/gate.md#cttst--contracttested--an-api-unit-is-proven-against-the-projects-openapi-document) `CTTST-E02`
+
+- [A payload change carries a minor or a major, and a version bumped with no change passes](layers/gate.md#cnvrc--contract-version--every-change-of-the-contract-carries-its-jump-and-every-client-its-version) `CNVRC-B01`
+
+- [A handler whose evidence changed with no jump of its operation needs a patch; a comment alone does not](layers/gate.md#cnvrc--contract-version--every-change-of-the-contract-carries-its-jump-and-every-client-its-version) `CNVRC-B02`
+
+- [A call at the operation's version, or at one the contract still serves, passes](layers/gate.md#cnvrc--contract-version--every-change-of-the-contract-carries-its-jump-and-every-client-its-version) `CNVRC-B03`
+
+- [A call at a version the contract neither has nor serves diverges, naming it and the contract's](layers/gate.md#cnvrc--contract-version--every-change-of-the-contract-carries-its-jump-and-every-client-its-version) `CNVRC-B04`
+
+- [A payload change with no jump or a patch, an operation whose carried schema changed, and a version going down fail naming each](layers/gate.md#cnvrc--contract-version--every-change-of-the-contract-carries-its-jump-and-every-client-its-version) `CNVRC-E01`
 
 - [Confronting an artifact that is not a spec skips](layers/gate.md#cnhnc--counthonored--a-numerical-assertion-written-in-a-spec-must-match-reality-in-code) `CNHNC-B01`
 

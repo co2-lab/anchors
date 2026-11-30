@@ -198,6 +198,8 @@ Cada gate abaixo é gerado do catálogo no código. O `anchors init` semeia os q
 
 | Gate | Confronta | O que mede |
 | --- | --- | --- |
+| [`client-version-current`](/pt/docs/gates/client-version-current/) | `code` `test` | Every call that consumes an operation declares the operation's version, or one the contract still serves |
+| [`contract-version-bumped`](/pt/docs/gates/contract-version-bumped/) | `contract` | Every change of a contract's operation or schema since the base carries its jump: a minor or a major for its payload, a patch for its handler alone |
 | [`cross-unit-citation`](/pt/docs/gates/cross-unit-citation/) | `spec` | The spec cites no rule of another unit — a shared rule lives in the product |
 | [`dep-declared`](/pt/docs/gates/dep-declared/) | `code` `test` | Every import of a governed file carries `@dep:` with the code of the file it uses, or `@no-dep: <reason>` |
 | [`dep-honored`](/pt/docs/gates/dep-honored/) | `code` `test` | Every `@dep:` flag names the code of the file its import resolves to |

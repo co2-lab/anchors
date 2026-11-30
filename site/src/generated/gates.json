@@ -646,6 +646,14 @@
     "collapsed": true,
     "items": [
       {
+        "label": "client-version-current",
+        "slug": "docs/gates/client-version-current"
+      },
+      {
+        "label": "contract-version-bumped",
+        "slug": "docs/gates/contract-version-bumped"
+      },
+      {
         "label": "cross-unit-citation",
         "slug": "docs/gates/cross-unit-citation"
       },

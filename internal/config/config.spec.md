@@ -165,7 +165,7 @@ patterns a spec governs.
 | Effect | Description |
 | --- | --- |
 | `CNFGO-B40` | When the derived files declare `patterns`, those patterns become the code patterns, the other derived files are kept, and `patterns` never becomes a derived file of its own; without it the declared files are used as they are (`PadroesDe`). |
-| `CNFGO-B82` | A layer declares where its artifacts hold their items (`items:` — kind, `select`, the fields of name, code and version, and the map of its fields) and the converter that reads a format that is not YAML or JSON (`converter:`); a layer's kind may name an artifact's: `contract`, `schema`, `architecture`, `design`, `adr`, `decision`, `requirement`, `principle`. (`ItemSelector`) |
+| `CNFGO-B82` | A layer declares where its artifacts hold their items (`items:` — kind, `select`, the fields of name, code and version, the map of its fields, and the list of the versions it serves) and the converter that reads a format that is not YAML or JSON (`converter:`); a layer's kind may name an artifact's: `contract`, `schema`, `architecture`, `design`, `adr`, `decision`, `requirement`, `principle`. (`ItemSelector`) |
 
 ## Invariants
 

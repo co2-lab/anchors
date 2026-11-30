@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:dae32639c340f524 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:01642193eebf0845 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -3730,7 +3730,7 @@ in `layers/`.
 
 - [CNFGO-B40 — When the derived files declare `patterns`, those patterns become the code patterns, the other derived files are kept, and `patterns` never becomes a derived file of its own; without it the declared files are used as they are (`PadroesDe`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
-- [CNFGO-B82 — A layer declares where its artifacts hold their items (`items:` — kind, `select`, the fields of name, code and version, and the map of its fields) and the converter that reads a format that is not YAML or JSON (`converter:`); a layer's kind may name an artifact's: `contract`, `schema`, `architecture`, `design`, `adr`, `decision`, `requirement`, `principle`. (`ItemSelector`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+- [CNFGO-B82 — A layer declares where its artifacts hold their items (`items:` — kind, `select`, the fields of name, code and version, the map of its fields, and the list of the versions it serves) and the converter that reads a format that is not YAML or JSON (`converter:`); a layer's kind may name an artifact's: `contract`, `schema`, `architecture`, `design`, `adr`, `decision`, `requirement`, `principle`. (`ItemSelector`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-I01 — What the configuration writer saves, the loader reads back with the same layers and gates (`Save`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
@@ -4387,6 +4387,18 @@ in `layers/`.
 - [CTTST-E01 — The spec beside the code file cannot be read, or there is none.](layers/gate.md#cttst--contracttested--an-api-unit-is-proven-against-the-projects-openapi-document)
 
 - [CTTST-E02 — The feature or a test file cannot be read.](layers/gate.md#cttst--contracttested--an-api-unit-is-proven-against-the-projects-openapi-document)
+
+### [CNVRC — Contract version — every change of the contract carries its jump, and every client its version](layers/gate.md#cnvrc--contract-version--every-change-of-the-contract-carries-its-jump-and-every-client-its-version)
+
+- [CNVRC-B01 — A payload change — the item's own, or a schema it carries — that jumps a minor or a major passes, and so does a jump with no change. (`checkContractVersionBumped`, `versionJump`)](layers/gate.md#cnvrc--contract-version--every-change-of-the-contract-carries-its-jump-and-every-client-its-version)
+
+- [CNVRC-B02 — An operation whose handler's evidence changed since the base, its payload the same, needs at least a patch; a handler whose change is a comment does not. (`handlerMoved`)](layers/gate.md#cnvrc--contract-version--every-change-of-the-contract-carries-its-jump-and-every-client-its-version)
+
+- [CNVRC-B03 — A call at the operation's version, or at one the contract still serves, passes; the served one is said beside the current. (`checkClientVersionCurrent`)](layers/gate.md#cnvrc--contract-version--every-change-of-the-contract-carries-its-jump-and-every-client-its-version)
+
+- [CNVRC-B04 — A call at a version the contract neither has nor serves diverges, naming it and the contract's: the client is behind. (`checkClientVersionCurrent`)](layers/gate.md#cnvrc--contract-version--every-change-of-the-contract-carries-its-jump-and-every-client-its-version)
+
+- [CNVRC-E01 — A payload change with no jump or a patch — the item's own, or of a schema an operation carries —, or a version that goes down.](layers/gate.md#cnvrc--contract-version--every-change-of-the-contract-carries-its-jump-and-every-client-its-version)
 
 ### [CNHNC — CountHonored — a numerical assertion written in a spec must match reality in code](layers/gate.md#cnhnc--counthonored--a-numerical-assertion-written-in-a-spec-must-match-reality-in-code)
 
@@ -9518,7 +9530,7 @@ in `layers/`.
 
 ### [ARITR — Artifact items — the things another tool's file holds, each with its code, version and revision](layers/scan.md#aritr--artifact-items--the-things-another-tools-file-holds-each-with-its-code-version-and-revision)
 
-- [ARITR-B01 — The layer's selectors find the artifact's items, each named by its `name` field or, with none, by its key, keyed `<kind>:<name>`, with its code and version, its fields — the keys of the map `fields` names, sorted —, and a revision of its own content in a canonical form: an item's revision moves with its content alone. (`itemsOf`, `selectPath`, `keysOf`)](layers/scan.md#aritr--artifact-items--the-things-another-tools-file-holds-each-with-its-code-version-and-revision)
+- [ARITR-B01 — The layer's selectors find the artifact's items, each named by its `name` field or, with none, by its key, keyed `<kind>:<name>`, with its code and version, its fields — the keys of the map `fields` names, sorted —, a revision of its own content in a canonical form, the revision of its payload — the content without its code, version, the versions it serves and every `x-anchors-` field —, the names its `$ref`s point to, and the versions its `serves` list names: an item's revision moves with its content alone, and its payload's not with a version bump. (`itemsOf`, `selectPath`, `keysOf`, `withoutMeta`, `refsOf`, `listOf`, `ItemsOf`)](layers/scan.md#aritr--artifact-items--the-things-another-tools-file-holds-each-with-its-code-version-and-revision)
 
 - [ARITR-B02 — A layer's converter receives the file's content on stdin and its path as `$1`, and what it prints is read as JSON; what it printed is kept under `.anchors/cache/converter/`, by the converter and the content, so the same file is not converted twice. (`convert`)](layers/scan.md#aritr--artifact-items--the-things-another-tools-file-holds-each-with-its-code-version-and-revision)
 

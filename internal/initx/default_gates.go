@@ -1089,6 +1089,10 @@ func catalogChecks(chosen map[string]bool, projetoNovo bool) []config.Gate {
 		Measures: "every object the code marks as a schema of the contract binds, between @schema and @schema-end, the properties the contract has, as many as it declares"})
 	add("code", config.Gate{Name: "operation-implemented", On: []string{"code", "contract"},
 		Measures: "every operation of the contract has one handler marked @operationId, and every @operationId names an operation of the contract"})
+	add("code", config.Gate{Name: "contract-version-bumped", On: []string{"contract"},
+		Measures: "every change of a contract's operation or schema since the base carries its jump: a minor or a major for its payload, a patch for its handler alone"})
+	add("code", config.Gate{Name: "client-version-current", On: []string{"code", "test"},
+		Measures: "every call that consumes an operation declares the operation's version, or one the contract still serves"})
 	add("code", config.Gate{Name: "api-contracts-resolve", On: []string{"code"}, Tags: []string{"interface"},
 		Measures: "every contract an API unit's body and responses cite is a spec with a Domain, and no response leaves its contract unsaid"})
 	add("code", config.Gate{Name: "api-errors-declared", On: []string{"code"}, Tags: []string{"interface"},

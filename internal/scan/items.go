@@ -34,6 +34,14 @@ type Item struct {
 	Rev     string `yaml:"rev"`
 	// Fields are the keys of the item's map its selector names (`fields: properties`), sorted.
 	Fields []string `yaml:"fields,omitempty,flow"`
+	// Payload is the revision of the item's content without its code, its version and the
+	// `x-anchors-` fields: what a client of it sees. A bump of its version moves Rev, not this.
+	Payload string `yaml:"payload,omitempty"`
+	// Refs are the items it points to (`$ref: '#/components/schemas/Credits'` → `Credits`),
+	// sorted: an operation's payload changes with the schemas it carries.
+	Refs []string `yaml:"refs,omitempty,flow"`
+	// Serves are the older versions it still answers (the selector's `serves:` field).
+	Serves []string `yaml:"serves,omitempty,flow"`
 }
 
 // itemsOf reads the items a layer's selectors find in a file, keyed `<kind>:<name>`, or why
@@ -69,7 +77,9 @@ func itemsOf(root, rel string, content []byte, l config.Layer) (map[string]Item,
 			code, _ := field(m.value, s.Code)
 			version, _ := field(m.value, s.Version)
 			canon, _ := yaml.Marshal(m.value)
-			items[s.Kind+":"+name] = Item{Code: code, Version: version, Rev: shortHash(canon), Fields: keysOf(m.value, s.Fields)}
+			payload, _ := yaml.Marshal(withoutMeta(m.value, s))
+			items[s.Kind+":"+name] = Item{Code: code, Version: version, Rev: shortHash(canon), Fields: keysOf(m.value, s.Fields),
+				Payload: shortHash(payload), Refs: refsOf(m.value), Serves: listOf(m.value, s.Serves)}
 		}
 	}
 	return items, ""
@@ -114,6 +124,80 @@ func selectPath(v any, path []string, key string) []match {
 		}
 	}
 	return out
+}
+
+// withoutMeta is the item's content without its code, its version, the older versions it
+// serves and every `x-anchors-` field, at any depth.
+func withoutMeta(v any, s config.ItemSelector) any {
+	switch t := v.(type) {
+	case map[string]any:
+		out := make(map[string]any, len(t))
+		for k, e := range t {
+			if strings.HasPrefix(k, "x-anchors-") || k == s.Code || k == s.Version || k == s.Serves {
+				continue
+			}
+			out[k] = withoutMeta(e, s)
+		}
+		return out
+	case []any:
+		out := make([]any, len(t))
+		for i, e := range t {
+			out[i] = withoutMeta(e, s)
+		}
+		return out
+	}
+	return v
+}
+
+// refsOf are the names the item's `$ref`s point to — the last segment of each —, sorted and
+// once each.
+func refsOf(v any) []string {
+	seen := map[string]bool{}
+	var walk func(any)
+	walk = func(v any) {
+		switch t := v.(type) {
+		case map[string]any:
+			if r, ok := t["$ref"].(string); ok {
+				seen[r[strings.LastIndex(r, "/")+1:]] = true
+			}
+			for _, e := range t {
+				walk(e)
+			}
+		case []any:
+			for _, e := range t {
+				walk(e)
+			}
+		}
+	}
+	walk(v)
+	out := make([]string, 0, len(seen))
+	for r := range seen {
+		out = append(out, r)
+	}
+	sort.Strings(out)
+	return out
+}
+
+// listOf is a list field of the item, as text; none when it has no such list.
+func listOf(v any, name string) []string {
+	m, ok := v.(map[string]any)
+	if !ok || name == "" {
+		return nil
+	}
+	l, ok := m[name].([]any)
+	if !ok {
+		return nil
+	}
+	out := make([]string, 0, len(l))
+	for _, e := range l {
+		out = append(out, fmt.Sprint(e))
+	}
+	return out
+}
+
+// ItemsOf is itemsOf, for the gates that read an artifact at another revision.
+func ItemsOf(root, rel string, content []byte, l config.Layer) (map[string]Item, string) {
+	return itemsOf(root, rel, content, l)
 }
 
 // keysOf are the keys of a map field of the item, sorted; none when it has no such map.

@@ -45,6 +45,10 @@ func TestItemsOf_selectors(t *testing.T) {
 	if op.Code != "CRDTS" || op.Version != "1.1.0" || sc.Code != "CRDTS" || sc.Version != "1.0.0" || op.Rev == "" || sc.Rev == op.Rev {
 		t.Errorf("named by its field or its key, with code, version and revision: %+v %+v", op, sc)
 	}
+	bumped, _ := itemsOf(t.TempDir(), "api.openapi.yaml", []byte(strings.Replace(contract, "x-anchors-version: 1.0.0", "x-anchors-version: 2.0.0", 1)), contractLayer)
+	if bumped["schema:Credits"].Payload != sc.Payload || bumped["schema:Credits"].Rev == sc.Rev || sc.Payload == "" {
+		t.Errorf("a version bump moves the revision, not the payload: %+v %+v", sc, bumped["schema:Credits"])
+	}
 	if strings.Join(sc.Fields, ",") != "balance" || op.Fields != nil {
 		t.Errorf("the schema's fields are the keys of its properties: %+v", sc)
 	}

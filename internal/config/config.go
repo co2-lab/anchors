@@ -3761,6 +3761,8 @@ type ItemSelector struct {
 	Version string `yaml:"version,omitempty"`
 	// Fields is the item's map whose keys are its fields — a schema's `properties`.
 	Fields string `yaml:"fields,omitempty"`
+	// Serves is the item's list of the older versions it still answers (`x-anchors-serves`).
+	Serves string `yaml:"serves,omitempty"`
 }
 
 // validateItems refuses a selector with no kind or no path: it would find nothing, or name

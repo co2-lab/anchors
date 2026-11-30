@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:b1a72ca713be7fcd — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:c55842f4f250af1d — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 100 units and 1511 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 101 units and 1516 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APISP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -439,6 +439,34 @@ spec beside it; a spec with no `Endpoint` section is no API unit.
 - **CTTST-E01** — The spec beside the code file cannot be read, or there is none.
 
 - **CTTST-E02** — The feature or a test file cannot be read.
+
+
+## CNVRC — Contract version — every change of the contract carries its jump, and every client its version
+
+The contract versions each operation and each schema on its own (`x-anchors-version`), with a
+rule stricter than semver and simpler:
+
+- **patch**: the handler changed and the payload did not;
+- **minor**: any change of the payload — a field added or removed, a name, a type, a format;
+- **major**: the payload reformulated; always allowed, as the author judges.
+
+An operation's payload changes with the schemas it carries (`$ref`). `contract-version-bumped`
+confronts the contract with itself at the base — HEAD for a commit, the merge base of the pull
+request's base in CI — and asks each change its jump. `client-version-current` confronts each call
+that declares the version it accepts (`@operationId: id@1.1.0`) with the operation's: compatibility
+is equality, and a version the contract lists among those it still serves (`x-anchors-serves`)
+passes, said.
+
+
+- **CNVRC-B01** — A payload change — the item's own, or a schema it carries — that jumps a minor or a major passes, and so does a jump with no change. (`checkContractVersionBumped`, `versionJump`)
+
+- **CNVRC-B02** — An operation whose handler's evidence changed since the base, its payload the same, needs at least a patch; a handler whose change is a comment does not. (`handlerMoved`)
+
+- **CNVRC-B03** — A call at the operation's version, or at one the contract still serves, passes; the served one is said beside the current. (`checkClientVersionCurrent`)
+
+- **CNVRC-B04** — A call at a version the contract neither has nor serves diverges, naming it and the contract's: the client is behind. (`checkClientVersionCurrent`)
+
+- **CNVRC-E01** — A payload change with no jump or a patch — the item's own, or of a schema an operation carries —, or a version that goes down.
 
 
 ## CNHNC — CountHonored — a numerical assertion written in a spec must match reality in code
