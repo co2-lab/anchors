@@ -208,7 +208,7 @@ nodes:
       kept_lines: 5-529
     - id: USING.md
       kind: doc
-      rev: 2f4d8df3e6a8
+      rev: a802720ba71f
       updated_at: "2026-11-30"
       code: USDCS
       file_code: USDCS
@@ -216,9 +216,9 @@ nodes:
       code_declared: true
       tags:
         - doc
-      evidence_rev: c6efeef59703
-      line_rev: 1e9faff8940b
-      kept_lines: 5-233
+      evidence_rev: e094105d8484
+      line_rev: 78a9a736f14c
+      kept_lines: 5-278
     - id: WORKFLOW.md
       kind: guide
       rev: d6161350d957

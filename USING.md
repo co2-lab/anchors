@@ -204,6 +204,51 @@ Declare **um gate por assunto**: `data-purge-parity`, `pricing-parity`,
 `consent-parity`. Cada um com o seu prefixo e o seu `id`, porque é pelo `id` que o
 relatório os distingue e que uma dispensa atinge um sem derrubar os outros.
 
+### Contratos (OpenAPI, GraphQL, banco)
+
+O contrato é uma camada cujo arquivo o Anchors lê como YAML/JSON — ou pelo JSON que um
+`converter` imprime — e cujos itens (operações, schemas, tabelas) ganham código, versão e
+revisão próprios. O código se liga a ele por anotações em comentário, com os nomes do OpenAPI;
+o Anchors não lê sintaxe de linguagem nenhuma.
+
+```yaml
+layers:
+  api-contract:
+    kind: contract
+    pattern: "contracts/*.openapi.yaml"
+    headless: true
+    mode: contract                       # spec | contract | code (com generate:) | none
+    items:
+      - { kind: operation, select: "paths.*.*", name: operationId, code: x-anchors-code,
+          version: x-anchors-version, serves: x-anchors-serves }
+      - { kind: schema, select: "components.schemas.*", name: $key, code: x-anchors-code,
+          version: x-anchors-version, fields: properties }
+  graphql:
+    kind: contract
+    pattern: "amplify/schema.graphql"
+    headless: true
+    converter: "node scripts/graphql-to-json.mjs"   # o SDL no stdin, JSON no stdout
+    items:
+      - { kind: type, select: "types.*", name: name, fields: fields, twin: schema }
+```
+
+```ts
+// @schema: OrgCredits properties=2
+export interface OrgCredits {
+  orgId: string        // @property: orgId
+  balance: number      // @property: balance
+}
+// @schema-end: OrgCredits
+
+// @operationId: getOrgCredits            ← o handler
+// @operationId: getOrgCredits@1.1.0      ← a chamada do cliente, na versão que aceita
+```
+
+Os gates: `schema-bound`, `operation-implemented`, `contract-version-bumped` (patch = só o
+handler; minor = qualquer mudança de payload; major = reformulação), `client-version-current`,
+`version-tested`, `contract-generated`, `twins-agree`, `workflow-of-scenario`. Para adotar aos
+poucos, a camada aceita `severity: { fail: inform }`.
+
 ## 5. O ciclo de trabalho
 
 ```
