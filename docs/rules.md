@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:4bd82f4c4e5abb83 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:94b57fccd90466cd — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2530,7 +2530,7 @@ in `layers/`.
 
 ### [OPRGP — OpsRegister — the operation commands reach the CLI through one registration point](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point)
 
-- [OPRGP-B01 — The root receives the seventeen operation commands: board, branch, changelog, code, commit-msg, docs, freeze, generated-paths, init, install-hooks, migrate, new, pipeline, settings, suggest, synthesize and thaw.](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point)
+- [OPRGP-B01 — The root receives the operation commands: board, branch, changelog, code, commit-msg, docs, freeze, generated-paths, init, install-hooks, load, migrate, new, pipeline, remote, settings, suggest, synthesize, thaw and version.](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point)
 
 - [OPRGP-I01 — Each operation command is registered exactly once.](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point)
 
@@ -2551,6 +2551,14 @@ in `layers/`.
 - [RLSTA-E02 — GitHub does not write the tag or the Release, answers a ref that cannot be read or neither a release nor a 404, or `gh` is not in the PATH.](layers/comando.md#rlsta--releasetag--the-tag-and-the-github-release-a-stage-that-releases-writes)
 
 - [RLSTA-E03 — A tag of the product its scheme cannot read.](layers/comando.md#rlsta--releasetag--the-tag-and-the-github-release-a-stage-that-releases-writes)
+
+### [RMCMR — Remote — run a project's command on another machine you keep, and bring its reports back](layers/comando.md#rmcmr--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back)
+
+- [RMCMR-B01 — `remote list` says each machine, its role, its ssh destination and the first line of its `anchors --version`, or that it is unreachable. (`newRemoteListCmd`)](layers/comando.md#rmcmr--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back)
+
+- [RMCMR-B02 — `remote run` brings back the declared reports the run changed, each with the ingest command and flag that fits it — `--junit`, `--lcov`, `--mutation` — at the commit sent; a run that ends non-zero fails the command, naming the exit. (`newRemoteRunCmd`, `declaredReports`, `ingestFlag`)](layers/comando.md#rmcmr--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back)
+
+- [RMCMR-E01 — The machine named is not declared.](layers/comando.md#rmcmr--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back)
 
 ### [STCMS — SettingsCommand — one agent's local decisions, declared with a date and kept out of the project's configuration](layers/comando.md#stcms--settingscommand--one-agents-local-decisions-declared-with-a-date-and-kept-out-of-the-projects-configuration)
 
@@ -8593,6 +8601,16 @@ in `layers/`.
 - [RCRWR-I01 — A text without the old code comes back unchanged with zero replacements, so rewriting a second time after a rewrite changes nothing.](layers/infra.md#rcrwr--recoderewrite--renaming-an-identity-code-inside-a-text-on-every-surface-where-it-appears)
 
 - [RCRWR-X01 — Never rewrites a longer code that contains the old one, nor a word that merely ends or starts with it.](layers/infra.md#rcrwr--recoderewrite--renaming-an-identity-code-inside-a-text-on-every-surface-where-it-appears)
+
+### [RMRNR — Remote runs — a project's run on another machine the user keeps, its reports brought back](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back)
+
+- [RMRNR-B01 — A run sends HEAD to the machine's workspace, runs the command there detached with the machine's session, follows its output until it ends, returns its exit code, and brings back each report whose content the run changed, the machine's workspace path rewritten to the leader's root, with the commit sent. (`Run`)](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back)
+
+- [RMRNR-B02 — The user's machines are read from their file — none when it does not exist —, a machine is found by name, and a workspace's `{project}` is the project's folder name. (`Load`, `Find`, `Machine.Workspace`, `File`)](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back)
+
+- [RMRNR-E01 — The machine's Anchors is another version, or its workspace has changes of its own.](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back)
+
+- [RMRNR-E02 — A machine has no name, ssh destination or path, a name is declared twice, or a field is unknown.](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back)
 
 ### [MNTRS — RunMonitor — reading the project's runs tick by tick: what started, stalled, died, ended, and what runs](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
 

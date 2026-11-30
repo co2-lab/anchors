@@ -51,6 +51,7 @@ Commands of the same family — what tells each apart:
 | [`anchors compliance`](/docs/cli/commands/compliance/) | The state of each regulatory duty: how many nodes subject, how many comply |
 | [`anchors governs`](/docs/cli/commands/governs/) | Show who each guide governs (and how many) — sizes the audit per guide |
 | [`anchors load`](/docs/cli/commands/load/) | Show what the machine lends its runs, the runs holding it and the runs waiting (`load:`) |
+| [`anchors remote`](/docs/cli/commands/remote/) | Run a project's command on another machine you keep, and bring its reports back |
 
 <!-- cli-reference:end -->
 

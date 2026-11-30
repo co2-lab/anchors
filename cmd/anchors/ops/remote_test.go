@@ -1,0 +1,101 @@
+// @anchors
+//   code: RCTRM
+//   ref: RMCMR
+
+package ops
+
+import (
+	"bytes"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"runtime"
+	"strings"
+	"testing"
+
+	"github.com/co2-lab/anchors/cmd/anchors/common"
+	"github.com/co2-lab/anchors/internal/remote"
+)
+
+type folderMachine struct{ home, bin string }
+
+func (f folderMachine) Run(script string) (string, error) {
+	c := exec.Command("sh", "-c", script)
+	c.Dir = f.home
+	c.Env = append(os.Environ(), "HOME="+f.home, "PATH="+f.bin+string(os.PathListSeparator)+os.Getenv("PATH"))
+	out, err := c.CombinedOutput()
+	return string(out), err
+}
+
+func (f folderMachine) at(p string) string {
+	if filepath.IsAbs(p) {
+		return p
+	}
+	return filepath.Join(f.home, p)
+}
+
+func (f folderMachine) Put(from, to string) error { return copyTo(from, f.at(to)) }
+func (f folderMachine) Get(from, to string) error { return copyTo(f.at(from), to) }
+
+func copyTo(from, to string) error {
+	b, err := os.ReadFile(from)
+	if err != nil {
+		return err
+	}
+	if err := os.MkdirAll(filepath.Dir(to), 0o755); err != nil {
+		return err
+	}
+	return os.WriteFile(to, b, 0o644)
+}
+
+func TestRemoteCmd(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("the auxiliary machines are Unix hosts (L4a)")
+	}
+	root := t.TempDir()
+	yaml := "version: 8\ntests:\n  - layer: unit\n    run: \"true\"\n    junit: reports/junit.xml\n    lcov: reports/lcov.info\n"
+	if err := os.WriteFile(filepath.Join(root, "anchors.yaml"), []byte(yaml), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	gitIn(t, root, "init", "-q")
+	gitIn(t, root, "add", ".")
+	gitIn(t, root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "base")
+	f := folderMachine{home: t.TempDir(), bin: t.TempDir()}
+	fake := "#!/bin/sh\nif [ \"$1\" = --version ]; then echo \"anchors version " + common.Version + " (commit x)\"; exit 0; fi\nmkdir -p reports\necho \"<testsuite file=\\\"$PWD/a.test.ts\\\"/>\" > reports/junit.xml\n"
+	if err := os.WriteFile(filepath.Join(f.bin, "anchors"), []byte(fake), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	machines := filepath.Join(t.TempDir(), "machines.yaml")
+	if err := os.WriteFile(machines, []byte("machines:\n  - { name: ec2, ssh: u@h, path: \"~/w/{project}\", role: tests }\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("ANCHORS_MACHINES", machines)
+	old := transportFor
+	transportFor = func(remote.Machine) remote.Transport { return f }
+	t.Cleanup(func() { transportFor = old })
+	run := func(args ...string) (string, error) {
+		cmd := newRemoteCmd()
+		var out bytes.Buffer
+		cmd.SetOut(&out)
+		cmd.SetErr(&out)
+		cmd.SetArgs(args)
+		err := cmd.Execute()
+		return out.String(), err
+	}
+	t.Run("RMCMR-B01: remote list says each machine, its role, and its Anchors version", func(t *testing.T) {
+		if out, err := run("list"); err != nil || !strings.Contains(out, "ec2") || !strings.Contains(out, "tests") || !strings.Contains(out, common.Version) {
+			t.Errorf("%v\n%s", err, out)
+		}
+	})
+	t.Run("RMCMR-B02: remote run brings back the declared reports the run changed, each with the command that ingests it at the commit sent", func(t *testing.T) {
+		out, err := run("run", "ec2", "--root", root, "--", "test", "unit")
+		if err != nil || !strings.Contains(out, "reports/junit.xml → .anchors/remote/") || !strings.Contains(out, "anchors ingest --junit .anchors/remote/") || !strings.Contains(out, "--ran-at ") || strings.Contains(out, "lcov.info →") {
+			t.Errorf("%v\n%s", err, out)
+		}
+	})
+	t.Run("RMCMR-E01: A machine not declared is refused naming the declared ones", func(t *testing.T) {
+		if _, err := run("run", "gone", "--root", root, "--", "test"); err == nil || !strings.Contains(err.Error(), "it has: ec2") {
+			t.Errorf("%v", err)
+		}
+	})
+}

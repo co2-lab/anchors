@@ -1,0 +1,35 @@
+<!-- @anchors
+  code: RMCMR
+  updated_at: 2026-11-30
+  layer: comando
+-->
+# Remote — run a project's command on another machine you keep, and bring its reports back
+
+> **Code**: `RMCMR`
+
+## Overview
+
+`anchors remote list` says each machine the user declares (RMRNR), its role, and whether it answers
+with its Anchors version. `anchors remote run <machine> -- <anchors args>` sends HEAD there, runs
+the command, and brings back the reports the project's suites declare (`tests:` and `mutation:` —
+junit, lcov, report) that the run changed, each with the command that ingests it placed at the
+commit sent (`anchors ingest … --ran-at <sha>`, NGSTI-B24).
+
+## Domain
+
+| Input | Accepts | Outside the domain | Who guarantees |
+| --- | --- | --- | --- |
+| the machine | a name the user's file declares | another | this unit: refuses, naming the declared (`RMCMR-E01`) |
+
+## Effects
+
+| Effect | Description |
+| --- | --- |
+| `RMCMR-B01` | `remote list` says each machine, its role, its ssh destination and the first line of its `anchors --version`, or that it is unreachable. (`newRemoteListCmd`) |
+| `RMCMR-B02` | `remote run` brings back the declared reports the run changed, each with the ingest command and flag that fits it — `--junit`, `--lcov`, `--mutation` — at the commit sent; a run that ends non-zero fails the command, naming the exit. (`newRemoteRunCmd`, `declaredReports`, `ingestFlag`) |
+
+## Errors
+
+| Code | Condition | Result | Why |
+| --- | --- | --- | --- |
+| `RMCMR-E01` | The machine named is not declared. | The command fails naming the declared machines. | A run sent nowhere is a run nobody measured. |

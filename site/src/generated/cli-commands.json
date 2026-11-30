@@ -188,6 +188,10 @@
     "slug": "docs/cli/commands/recode"
   },
   {
+    "label": "anchors remote",
+    "slug": "docs/cli/commands/remote"
+  },
+  {
     "label": "anchors renumber",
     "slug": "docs/cli/commands/renumber"
   },

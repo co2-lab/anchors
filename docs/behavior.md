@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:9dd18c1995e78c3b — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:06722b0193cb6a1c — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -2292,7 +2292,7 @@ is what the test proves.
 
 - [A stage whose when: the merge leaves out is skipped, and one it touches is confronted](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed) `PCSPA-B09`
 
-- [The root receives the seventeen operation commands](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point) `OPRGP-B01`
+- [The root receives the operation commands](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point) `OPRGP-B01`
 
 - [Each operation command is registered exactly once](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point) `OPRGP-I01`
 
@@ -2311,6 +2311,12 @@ is what the test proves.
 - [A stage on a branch that labels its tag releases the next prerelease GitHub does not hold, and a rerun the one already on its sha](layers/comando.md#rlsta--releasetag--the-tag-and-the-github-release-a-stage-that-releases-writes) `RLSTA-B03`
 
 - [A changelog longer than GitHub keeps is cut at the last whole line that fits, saying how many lines were left out](layers/comando.md#rlsta--releasetag--the-tag-and-the-github-release-a-stage-that-releases-writes) `RLSTA-B04`
+
+- [remote list says each machine, its role, and its Anchors version](layers/comando.md#rmcmr--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back) `RMCMR-B01`
+
+- [remote run brings back the declared reports the run changed, each with the command that ingests it at the commit sent](layers/comando.md#rmcmr--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back) `RMCMR-B02`
+
+- [A machine not declared is refused naming the declared ones](layers/comando.md#rmcmr--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back) `RMCMR-E01`
 
 - [A decision without a date is refused](layers/comando.md#stcms--settingscommand--one-agents-local-decisions-declared-with-a-date-and-kept-out-of-the-projects-configuration) `STCMS-B01`
 
@@ -7801,6 +7807,14 @@ is what the test proves.
 - [A code is rewritten only where it is cited as a code, and the bare words left are listed](layers/infra.md#rcrwr--recoderewrite--renaming-an-identity-code-inside-a-text-on-every-surface-where-it-appears) `RCRWR-B09`
 
 - [A code inside an identifier with an underscore is not a mention](layers/infra.md#rcrwr--recoderewrite--renaming-an-identity-code-inside-a-text-on-every-surface-where-it-appears) `RCRWR-B10`
+
+- [A run sends HEAD, runs the command there detached with the machine's session, and brings back the reports it changed with the paths rewritten](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back) `RMRNR-B01`
+
+- [The user's machines are read from their file, none when it does not exist, and each workspace names the project](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back) `RMRNR-B02`
+
+- [A machine with another Anchors version, or a workspace with changes of its own, is refused before anything runs](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back) `RMRNR-E01`
+
+- [A machine with no name, ssh or path, one declared twice, or an unknown field refuses the file](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back) `RMRNR-E02`
 
 - [A runner under the project that no record accounts for is a run found running](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs) `MNTRS-B01`
 
