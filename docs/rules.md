@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:5b7c773b10e0c914 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:1de370fc6d3c8e33 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -3744,7 +3744,7 @@ in `layers/`.
 
 - [CNFGO-B82 — A layer declares where its artifacts hold their items (`items:` — kind, `select`, the fields of name, code and version, the map of its fields, and the list of the versions it serves) and the converter that reads a format that is not YAML or JSON (`converter:`); a layer's kind may name an artifact's: `contract`, `schema`, `architecture`, `design`, `adr`, `decision`, `requirement`, `principle`. (`ItemSelector`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
-- [CNFGO-B83 — A contract layer says which side rules it (`mode:` — `spec`, `contract`, `code`, `none`) and, in `code` mode, the command that prints it from the code (`generate:`); an item selector may name the contract's kind its items are twins of (`twin:`). (CNMDC)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+- [CNFGO-B83 — A contract layer says which side rules it (`mode:` — `spec`, `contract`, `code`, `none`, and for a data model `dbml` or `migrations`) and, in the generated modes, the command that prints what the file must hold (`generate:`); an item selector may name the contract's kind its items are twins of (`twin:`). (CNMDC)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-B84 — A layer declares a severity (`severity:`, the levels of a gate's) that caps what its gates' verdicts do on its files: it lowers, never raises (GTENG-B42). (`Layer.CapAction`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
@@ -3794,7 +3794,7 @@ in `layers/`.
 
 - [CNFGO-E14 — A layer's item has no kind or no path (`select`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
-- [CNFGO-E15 — A layer's `mode` is not `spec`, `contract`, `code` or `none`, or is `code` with no `generate` command.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+- [CNFGO-E15 — A layer's `mode` is none of `spec`, `contract`, `code`, `none`, `dbml`, `migrations`, or is a generated one (`code`, `dbml`, `migrations`) with no `generate` command.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-E16 — A layer's severity has its levels out of order — a lesser level stronger than a graver one.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
@@ -4376,9 +4376,13 @@ in `layers/`.
 
 - [CNMDC-B02 — A twin whose fields are its namesake's passes; a twin with no namesake in the map diverges, naming it; a file with no twin is skipped. (`checkTwinsAgree`)](layers/gate.md#cnmdc--contract-modes--which-side-of-a-contract-rules-and-its-twins-in-other-artifacts)
 
+- [CNMDC-B03 — A data model whose every table names a spec of the map passes, and in `migrations` or `dbml` mode its file is confronted with what its `generate` command prints, as a contract in `code` mode is. (`checkTableSpecified`, `checkContractGenerated`)](layers/gate.md#cnmdc--contract-modes--which-side-of-a-contract-rules-and-its-twins-in-other-artifacts)
+
 - [CNMDC-E01 — A `code`-mode contract differs from what its command prints, or the command fails.](layers/gate.md#cnmdc--contract-modes--which-side-of-a-contract-rules-and-its-twins-in-other-artifacts)
 
 - [CNMDC-E02 — A twin lacks a field its namesake has, or has one it lacks.](layers/gate.md#cnmdc--contract-modes--which-side-of-a-contract-rules-and-its-twins-in-other-artifacts)
+
+- [CNMDC-E03 — A table names no spec of the map, or none at all.](layers/gate.md#cnmdc--contract-modes--which-side-of-a-contract-rules-and-its-twins-in-other-artifacts)
 
 ### [CNPRC — Contract proof — every promised version tested, every API workflow a declared scenario](layers/gate.md#cnprc--contract-proof--every-promised-version-tested-every-api-workflow-a-declared-scenario)
 

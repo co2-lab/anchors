@@ -31,3 +31,15 @@ Feature: Contract modes
     Given a GraphQL type Credits with amount and orgId
     When it is confronted with the schema's balance and orgId
     Then it fails naming balance missing and amount extra
+
+  @CNMDC-B03 @unit-level
+  Scenario: A data model whose every table names a spec passes, and its file is confronted with what its command prints
+    Given a DBML whose table credits names CRDTS, and a command printing the same schema
+    When the model is confronted, and its file in migrations and in dbml mode
+    Then each passes
+
+  @CNMDC-E03 @unit-level
+  Scenario: A table naming no spec of the map fails naming it
+    Given tables naming GHOST and naming nothing
+    When the model is confronted
+    Then it fails naming both

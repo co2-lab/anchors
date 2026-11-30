@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:1b4b2bb449857df3 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:54a54dd733abae79 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 107 units and 1541 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 107 units and 1543 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APISP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -369,6 +369,13 @@ the project declares prints it from the code (`generate:`, the file as `$1`), an
 committed —, or `none` — nothing generates anything, and every end is confronted with the others.
 `contract-generated` confronts a `code`-mode contract with what its command prints today.
 
+A data model (a layer of kind `schema`, DBML read through its `converter`, its tables as items)
+is the same comparison either way: in `migrations` mode the `generate` command prints the schema the
+migrations produce and the DBML is its committed view; in `dbml` mode the DBML rules and the same
+command confronts the migrations with it. `table-specified` asks every table to name the spec of
+the model it stores; a table twin of a contract schema (`twin: schema`) agrees with it by
+`twins-agree`.
+
 One thing is often described twice: a GraphQL type and the contract's schema of the same name, a
 table and the schema stored in it. Another layer's selector says its items are twins of the
 contract's of a kind (`twin: schema`, ARITR); `twins-agree` confronts each twin's fields with its
@@ -379,9 +386,13 @@ namesake's, by name, read from both files — the types are the contract tests'.
 
 - **CNMDC-B02** — A twin whose fields are its namesake's passes; a twin with no namesake in the map diverges, naming it; a file with no twin is skipped. (`checkTwinsAgree`)
 
+- **CNMDC-B03** — A data model whose every table names a spec of the map passes, and in `migrations` or `dbml` mode its file is confronted with what its `generate` command prints, as a contract in `code` mode is. (`checkTableSpecified`, `checkContractGenerated`)
+
 - **CNMDC-E01** — A `code`-mode contract differs from what its command prints, or the command fails.
 
 - **CNMDC-E02** — A twin lacks a field its namesake has, or has one it lacks.
+
+- **CNMDC-E03** — A table names no spec of the map, or none at all.
 
 
 ## CNPRC — Contract proof — every promised version tested, every API workflow a declared scenario

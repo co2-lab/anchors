@@ -762,6 +762,10 @@
         "slug": "docs/gates/states-designed"
       },
       {
+        "label": "table-specified",
+        "slug": "docs/gates/table-specified"
+      },
+      {
         "label": "token-defined",
         "slug": "docs/gates/token-defined"
       },

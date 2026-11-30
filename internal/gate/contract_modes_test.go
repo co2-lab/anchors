@@ -71,3 +71,29 @@ func TestTwinsAgree(t *testing.T) {
 		}
 	})
 }
+
+func TestDataModel(t *testing.T) {
+	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "credits.spec.md", Kind: mapx.KindSpec, Code: "CRDTS"}}}
+	model := mapx.Node{ID: "db/app.dbml", Kind: "schema", Items: map[string]scan.Item{"table:credits": {Code: "CRDTS"}}}
+	t.Run("CNMDC-B03: A data model whose every table names a spec passes, and its file is confronted with what its command prints in migrations or dbml mode", func(t *testing.T) {
+		if v, msg := checkTableSpecified("", model, "", g, nil); v != Pass {
+			t.Errorf("%s %s", v, msg)
+		}
+		root := t.TempDir()
+		if err := os.WriteFile(filepath.Join(root, "dump.dbml"), []byte("Table credits {}\n"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		for _, mode := range []string{"migrations", "dbml"} {
+			cfg := &config.Config{Layers: map[string]config.Layer{"data": {Kind: "schema", Mode: mode, Generate: "cat dump.dbml"}}}
+			if v, msg := checkContractGenerated("Table credits {}\n", mapx.Node{ID: "db/app.dbml", Layer: "data"}, root, nil, cfg); v != Pass {
+				t.Errorf("%s: %s %s", mode, v, msg)
+			}
+		}
+	})
+	t.Run("CNMDC-E03: A table naming no spec of the map fails naming it", func(t *testing.T) {
+		bad := mapx.Node{ID: "db/app.dbml", Kind: "schema", Items: map[string]scan.Item{"table:ghost": {Code: "GHOST"}, "table:loose": {}}}
+		if v, msg := checkTableSpecified("", bad, "", g, nil); v != Fail || !strings.Contains(msg, "ghost (GHOST)") || !strings.Contains(msg, "loose ()") {
+			t.Errorf("%s %s", v, msg)
+		}
+	})
+}

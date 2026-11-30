@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:4fd6184c0e57fc00 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:4bea6d5cae29f265 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -3999,6 +3999,10 @@ is what the test proves.
 - [A contract that differs from what its command prints fails; a command that fails is pending](layers/gate.md#cnmdc--contract-modes--which-side-of-a-contract-rules-and-its-twins-in-other-artifacts) `CNMDC-E01`
 
 - [A twin missing a field of its namesake, or carrying one it lacks, fails naming both](layers/gate.md#cnmdc--contract-modes--which-side-of-a-contract-rules-and-its-twins-in-other-artifacts) `CNMDC-E02`
+
+- [A data model whose every table names a spec passes, and its file is confronted with what its command prints](layers/gate.md#cnmdc--contract-modes--which-side-of-a-contract-rules-and-its-twins-in-other-artifacts) `CNMDC-B03`
+
+- [A table naming no spec of the map fails naming it](layers/gate.md#cnmdc--contract-modes--which-side-of-a-contract-rules-and-its-twins-in-other-artifacts) `CNMDC-E03`
 
 - [Every version an operation promises has a test that calls it at that version](layers/gate.md#cnprc--contract-proof--every-promised-version-tested-every-api-workflow-a-declared-scenario) `CNPRC-B01`
 

@@ -203,7 +203,7 @@ Every gate below is generated from the catalog in the code. `anchors init` seeds
 | [`client-version-current`](/docs/gates/client-version-current/) | `code` `test` | Every call that consumes an operation declares the operation's version, or one the contract still serves |
 | [`component-specified`](/docs/gates/component-specified/) | `spec` | Every component of an architecture spec names a spec of the map |
 | [`containers-agree`](/docs/gates/containers-agree/) | `spec` | In architecture_mode none or dsl, the architecture specs and the other source agree on the containers and, with containers:, on their layers |
-| [`contract-generated`](/docs/gates/contract-generated/) | `contract` | A contract the code rules (mode code) is the file its generate command prints |
+| [`contract-generated`](/docs/gates/contract-generated/) | `contract` `schema` | An artifact another source rules (mode code, migrations or dbml) is the file its generate command prints |
 | [`contract-version-bumped`](/docs/gates/contract-version-bumped/) | `contract` | Every change of a contract's operation or schema since the base carries its jump: a minor or a major for its payload, a patch for its handler alone |
 | [`cross-unit-citation`](/docs/gates/cross-unit-citation/) | `spec` | The spec cites no rule of another unit — a shared rule lives in the product |
 | [`data-ownership`](/docs/gates/data-ownership/) | `spec` | Every store an architecture spec names is owned by one container |
@@ -227,6 +227,7 @@ Every gate below is generated from the catalog in the code. `anchors init` seeds
 | [`runbook-for-failure`](/docs/gates/runbook-for-failure/) | `spec` | Every failure a spec declares has a runbook that names it, when the project keeps runbooks |
 | [`schema-bound`](/docs/gates/schema-bound/) | `code` `test` | Every object the code marks as a schema of the contract binds, between @schema and @schema-end, the properties the contract has, as many as it declares |
 | [`states-designed`](/docs/gates/states-designed/) | `spec` | Every state a spec registers has its frame in the design (<CODE>-<state>) |
+| [`table-specified`](/docs/gates/table-specified/) | `schema` | Every table of a data model names the spec of the model it stores |
 | [`token-defined`](/docs/gates/token-defined/) | `code` | Every design token the code uses, by the design layer's token_pattern, exists in the tokens |
 | [`twins-agree`](/docs/gates/twins-agree/) | `contract` `schema` `architecture` `design` | Every item another artifact holds as a twin of the contract's — a GraphQL type, a table — has the same fields as its namesake |
 | [`used-by-declared`](/docs/gates/used-by-declared/) | `code` `test` | Every symbol another file imports carries `@used-by:` with exactly the codes of who imports it |

@@ -15,17 +15,20 @@ import (
 	"github.com/co2-lab/anchors/internal/shell"
 )
 
-// contract-generated: a contract the code rules is the one its command prints.
+// contract-generated: an artifact another source rules is the one its command prints.
 //
 // In `code` mode the project's command prints the contract from the code (`generate:`, the file
 // as `$1`), and the file is committed: what the clients read is reviewed in the diff. A file that
-// differs from what the command prints today is a contract the code no longer has.
+// differs from what the command prints today is a contract the code no longer has. A data model
+// is the same comparison either way: in `migrations` mode the command prints the schema the
+// migrations produce and the DBML is its committed view; in `dbml` mode the DBML rules and the
+// same command confronts the migrations with it.
 func checkContractGenerated(content string, n mapx.Node, root string, _ *mapx.Graph, cfg *config.Config) (Verdict, string) {
 	var l config.Layer
 	if cfg != nil {
 		l = cfg.Layers[n.Layer]
 	}
-	if l.Mode != "code" {
+	if l.Mode != "code" && l.Mode != "dbml" && l.Mode != "migrations" {
 		mode := l.Mode
 		if mode == "" {
 			mode = "contract"
@@ -47,6 +50,37 @@ func checkContractGenerated(content string, n mapx.Node, root string, _ *mapx.Gr
 		return Fail, i18n.T("gate.contract_generated.differs", n.ID, l.Generate)
 	}
 	return Pass, i18n.T("gate.contract_generated.ok", l.Generate)
+}
+
+// table-specified: every table of a data model names a spec.
+//
+// A table's code (its note or setting, read through the layer's selector) is the spec of the
+// model it stores; the twin of its schema in the contract is twins-agree's.
+func checkTableSpecified(_ string, n mapx.Node, _ string, g *mapx.Graph, _ *config.Config) (Verdict, string) {
+	var tables []string
+	for key := range n.Items {
+		if strings.HasPrefix(key, "table:") {
+			tables = append(tables, key)
+		}
+	}
+	if len(tables) == 0 {
+		return Skip, i18n.T("gate.table_specified.skip_none")
+	}
+	if g == nil {
+		return pendingNoMap()
+	}
+	sort.Strings(tables)
+	var unspecified []string
+	for _, key := range tables {
+		code := n.Items[key].Code
+		if code == "" || specByCode(g, code) == nil {
+			unspecified = append(unspecified, strings.TrimPrefix(key, "table:")+" ("+code+")")
+		}
+	}
+	if len(unspecified) > 0 {
+		return Fail, i18n.T("gate.table_specified.unspecified", strings.Join(unspecified, ", "))
+	}
+	return Pass, i18n.T("gate.table_specified.ok", len(tables))
 }
 
 // twins-agree: an item another artifact holds as a twin of a contract's agrees with it.

@@ -2160,7 +2160,7 @@ func TestLayerContractMode(t *testing.T) {
 	})
 	t.Run("CNFGO-E15: An unknown mode, or code mode with no generate command, refuses the configuration", func(t *testing.T) {
 		for body, says := range map[string]string{
-			"    mode: derived\n": "write spec, contract, code or none",
+			"    mode: derived\n": "write spec, contract, code, none, or, for a data model, dbml or migrations",
 			"    mode: code\n":    "generate:",
 		} {
 			if _, err := load(t, "version: 8\nlayers:\n  api:\n    kind: contract\n    pattern: \"*.openapi.yaml\"\n"+body); err == nil || !strings.Contains(err.Error(), says) {

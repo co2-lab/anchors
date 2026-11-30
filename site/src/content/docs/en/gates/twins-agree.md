@@ -22,6 +22,13 @@ the project declares prints it from the code (`generate:`, the file as `$1`), an
 committed —, or `none` — nothing generates anything, and every end is confronted with the others.
 `contract-generated` confronts a `code`-mode contract with what its command prints today.
 
+A data model (a layer of kind `schema`, DBML read through its `converter`, its tables as items)
+is the same comparison either way: in `migrations` mode the `generate` command prints the schema the
+migrations produce and the DBML is its committed view; in `dbml` mode the DBML rules and the same
+command confronts the migrations with it. `table-specified` asks every table to name the spec of
+the model it stores; a table twin of a contract schema (`twin: schema`) agrees with it by
+`twins-agree`.
+
 One thing is often described twice: a GraphQL type and the contract's schema of the same name, a
 table and the schema stored in it. Another layer's selector says its items are twins of the
 contract's of a kind (`twin: schema`, ARITR); `twins-agree` confronts each twin's fields with its

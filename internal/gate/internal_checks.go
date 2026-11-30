@@ -104,6 +104,7 @@ var checkersWithGraph = map[string]func(content string, n mapx.Node, root string
 	"client-version-current":          checkClientVersionCurrent,
 	"contract-generated":              checkContractGenerated,
 	"twins-agree":                     checkTwinsAgree,
+	"table-specified":                 checkTableSpecified,
 	"version-tested":                  checkVersionTested,
 	"workflow-of-scenario":            checkWorkflowOfScenario,
 	"architecture-tree":               checkArchitectureTree,

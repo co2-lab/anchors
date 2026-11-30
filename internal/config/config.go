@@ -3819,12 +3819,12 @@ func (c *Config) validateItems() error {
 		l := c.Layers[name]
 		switch l.Mode {
 		case "", "spec", "contract", "none":
-		case "code":
+		case "code", "dbml", "migrations":
 			if strings.TrimSpace(l.Generate) == "" {
-				return fmt.Errorf("layers.%s: mode code needs the command that prints the contract from the code (generate:)", name)
+				return fmt.Errorf("layers.%s: mode %s needs the command that prints what the file must hold (generate:)", name, l.Mode)
 			}
 		default:
-			return fmt.Errorf("layers.%s.mode: %q — write spec, contract, code or none", name, l.Mode)
+			return fmt.Errorf("layers.%s.mode: %q — write spec, contract, code, none, or, for a data model, dbml or migrations", name, l.Mode)
 		}
 		for field, p := range map[string]string{"code_pattern": l.CodePattern, "token_pattern": l.TokenPattern} {
 			if p = strings.TrimSpace(p); p != "" {
