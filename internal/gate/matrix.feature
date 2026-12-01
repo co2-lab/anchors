@@ -49,3 +49,33 @@ Feature: Matrix gates
     Given a guide with no vetoes section
     When it is confronted
     Then it fails naming vetoes
+
+  @MTGTM-B05 @unit-level
+  Scenario: A winner that hangs on one weight is seen
+    Given a radar whose winner moves with equal weights and without its decisive criterion
+    When matrix-fragile confronts it
+    Then it diverges naming who wins each time, and a radar whose winner holds passes
+
+  @MTGTM-B06 @unit-level
+  Scenario: An accepted decision reweighed keeps its history
+    Given an accepted ADR committed, then reweighed with a revision row
+    When matrix-history confronts it
+    Then it passes saying the revision's date, and a proposed decision is free
+
+  @MTGTM-E04 @unit-level
+  Scenario: An accepted decision reweighed in place fails
+    Given an accepted ADR committed, then reweighed with no revision row
+    When matrix-history confronts it
+    Then it fails saying no revision row says when and why
+
+  @MTGTM-E05 @unit-level
+  Scenario: A radar's chart is the one its data computes
+    Given a radar naming its svg, first missing, then written from its data
+    When radar-rendered confronts it
+    Then the first fails naming the chart, the second passes
+
+  @MTGTM-B07 @unit-level
+  Scenario: matrix-honours-guide judges the radar against the method guide
+    Given the catalog Anchors seeds
+    When its matrix-honours-guide is read
+    Then it is a non-blocking judgment whose question reads the radar against the method guide, the default method carried in it

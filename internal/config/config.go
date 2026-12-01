@@ -2317,6 +2317,7 @@ func Load(path string) (*Config, error) {
 	default:
 		return nil, fmt.Errorf("%s: architecture_mode %q — write config, spec, dsl or none", filepath.Base(path), c.ArchitectureMode)
 	}
+	c.moduleGuides()
 	if err := c.validateModules(); err != nil {
 		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
 	}
@@ -3935,7 +3936,8 @@ type Module struct {
 var ModuleGates = map[string][]string{
 	"architecture": {
 		"record-code-unique", "record-shape", "record-cited-exists", "record-cited-superseded", "record-history-kept",
-		"decision-realised", "matrix-floor", "matrix-guide-shape", "radar-rendered",
+		"decision-realised", "matrix-floor", "matrix-guide-shape", "radar-rendered", "matrix-fragile",
+		"matrix-history", "matrix-honours-guide",
 		"architecture-tree", "layer-in-container", "relationship-honored", "component-specified",
 		"api-on-relationship", "data-ownership", "containers-agree",
 	},
@@ -3967,4 +3969,17 @@ func (c *Config) validateModules() error {
 		}
 	}
 	return nil
+}
+
+// moduleGuides gives a module's judgment gates the module's method guide, when the gate names
+// none: the judge reads the guide the project declared.
+func (c *Config) moduleGuides() {
+	for i, g := range c.Gates {
+		if !g.IsJudgment() || g.Guide != "" {
+			continue
+		}
+		if m, ok := ModuleOf(g.Name); ok && c.Modules[m].Method != "" {
+			c.Gates[i].Guide = c.Modules[m].Method
+		}
+	}
 }

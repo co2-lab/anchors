@@ -214,7 +214,10 @@ Every gate below is generated from the catalog in the code. `anchors init` seeds
 | [`inventory-specified`](/docs/gates/inventory-specified/) | `design` | Every component of the design inventory names a spec of the map |
 | [`layer-in-container`](/docs/gates/layer-in-container/) | `spec` | Every code layer is held by exactly one container of the architecture specs |
 | [`matrix-floor`](/docs/gates/matrix-floor/) | `adr` | An ADR's radar compares at least 3 criteria and 2 options, weights every criterion, scores every option inside the scale with evidence, and chooses the winner or explains why not |
+| [`matrix-fragile`](/docs/gates/matrix-fragile/) | `adr` | An ADR's winner holds with every criterion weighed the same and without its decisive criterion — informative: a winner that hangs on one weight is to be seen |
 | [`matrix-guide-shape`](/docs/gates/matrix-guide-shape/) | `guide` `doc` | A module's method guide keeps its scale, criteria, weights and vetoes |
+| [`matrix-history`](/docs/gates/matrix-history/) | `adr` | An accepted decision whose weights or scores changed since the base carries a new revision row, with its date and why |
+| [`matrix-honours-guide`](/docs/gates/matrix-honours-guide/) | `adr` | This ADR compares options in a radar block: criteria with weights, options with a score and its evidence per criterion, vetoes |
 | [`nav-annotated`](/docs/gates/nav-annotated/) | `code` | Every navigation call — back and reset included — carries `@navigates:` naming the screen it leads to, or `@no-nav: <reason>` |
 | [`nav-matches-spec`](/docs/gates/nav-matches-spec/) | `spec` | A screen's Out table and its code's `@navigates:` flags name the same screens |
 | [`nav-reachable`](/docs/gates/nav-reachable/) | `spec` | Every screen is reachable from the app's entry routes (`navigation.entry`) |

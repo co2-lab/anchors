@@ -127,6 +127,8 @@ var checkersWithGraph = map[string]func(content string, n mapx.Node, root string
 	"decision-realised":               checkDecisionRealised,
 	"matrix-floor":                    checkMatrixFloor,
 	"radar-rendered":                  checkRadarRendered,
+	"matrix-fragile":                  checkMatrixFragile,
+	"matrix-history":                  checkMatrixHistory,
 	"matrix-guide-shape":              checkMatrixGuideShape,
 	"presentation-exhaustive":         checkPresentationExhaustive,
 	"presentation-conflict":           checkPresentationConflict,

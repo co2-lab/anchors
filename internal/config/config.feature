@@ -653,3 +653,9 @@ Feature: Config — loads the project's anchors.yaml, refuses what it cannot hon
     Given a module risk, and the architecture module with levels out of order
     When each is loaded
     Then neither loads, naming why
+
+  @CNFGO-B90 @unit-level
+  Scenario: A module's judgment gate reads the module's method guide
+    Given the architecture module with its method guide, and its matrix-honours-guide naming no guide
+    When the configuration loads
+    Then the gate's guide is the module's method, and a gate of no module keeps none

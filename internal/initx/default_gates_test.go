@@ -336,6 +336,8 @@ func TestJudgmentGateOnAPieceCarriesTheTBDInstruction(t *testing.T) {
 		"no-test-proof-real": "asks about the proof of a permanent waiver (@no-test), " +
 			"not about a missing piece",
 		"guidance-honored": "asks about a guidance file of the project, not about a piece of a unit",
+		"matrix-honours-guide": "asks about an ADR's radar against the method guide, not about a piece " +
+			"of a unit that may be still to be written",
 	}
 
 	// EVERY artifact: gates are conditional on the choice, and a subset would leave out

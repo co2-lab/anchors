@@ -25,3 +25,15 @@ Feature: Decision matrix
     Given a block that is not YAML, and one with a winner field
     When each is read
     Then each says why
+
+  @DCMTD-B03 @unit-level
+  Scenario: The winner with equal weights and without the decisive criterion
+    Given a radar whose winner leans on a business criterion of weight 4
+    When its winner is computed with equal weights and without that criterion
+    Then another option wins each time, and a weight changed changes what the radar weighs
+
+  @DCMTD-B04 @unit-level
+  Scenario: The chart of a radar
+    Given a radar of three criteria, three options and one of them vetoed
+    When its chart is drawn in Portuguese
+    Then each axis says its weight, two options are drawn, the chosen is said with its mean in a comma, and the vetoed is named under the legend

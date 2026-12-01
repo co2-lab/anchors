@@ -1150,6 +1150,20 @@ func catalogChecks(chosen map[string]bool, projetoNovo bool) []config.Gate {
 		Measures: "the radar table an ADR shows is the one its data computes"})
 	add("code", config.Gate{Name: "matrix-guide-shape", On: []string{"guide", "doc"},
 		Measures: "a module's method guide keeps its scale, criteria, weights and vetoes"})
+	add("code", config.Gate{Name: "matrix-fragile", On: []string{"adr"},
+		Measures: "an ADR's winner holds with every criterion weighed the same and without its decisive criterion — informative: a winner that hangs on one weight is to be seen"})
+	add("code", config.Gate{Name: "matrix-honours-guide", On: []string{"adr"},
+		Blocking: config.Bool(false), Measures: config.MeasuresJudgment,
+		Ask: "This ADR compares options in a radar block: criteria with weights, options with a score " +
+			"and its evidence per criterion, vetoes. Read it against the method guide (the module's " +
+			"`method:`; with none, Anchors' default: a score is 1 plus the yes answers to the criterion's " +
+			"questions; a weight is 4 for the criterion that aligns with the business, 3 when the decision " +
+			"directly touches a constraint through it, 2 relevant, 1 secondary; a veto eliminates). Answer: " +
+			"does every weight follow the guide's rules, does every criterion come from the guide's catalog " +
+			"or say why not, and does every evidence answer the questions its score counts? Fail it naming " +
+			"each weight, criterion or evidence that contradicts the guide; pass it when they all follow it."})
+	add("code", config.Gate{Name: "matrix-history", On: []string{"adr"},
+		Measures: "an accepted decision whose weights or scores changed since the base carries a new revision row, with its date and why"})
 	add("code", config.Gate{Name: "api-contracts-resolve", On: []string{"code"}, Tags: []string{"interface"},
 		Measures: "every contract an API unit's body and responses cite is a spec with a Domain, and no response leaves its contract unsaid"})
 	add("code", config.Gate{Name: "api-errors-declared", On: []string{"code"}, Tags: []string{"interface"},

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:2fc6e6a567d49742 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:8ad74eb782744680 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -2304,6 +2304,10 @@ is what the test proves.
 
 - [A map that cannot be read fails the command](layers/comando.md#rdcmr--radar--write-each-adrs-radar-table-from-its-data) `RDCMR-E01`
 
+- [radar writes the chart a radar names](layers/comando.md#rdcmr--radar--write-each-adrs-radar-table-from-its-data) `RDCMR-B02`
+
+- [--recalc says the decisions to revisit and writes nothing](layers/comando.md#rdcmr--radar--write-each-adrs-radar-table-from-its-data) `RDCMR-B03`
+
 - [The root receives the operation commands](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point) `OPRGP-B01`
 
 - [Each operation command is registered exactly once](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point) `OPRGP-I01`
@@ -3505,6 +3509,8 @@ is what the test proves.
 - [The project adopts a conformance module, with its method guide and the severity that caps its gates](layers/config.md#cnfgo-b89--the-project-adopts-a-conformance-module-with-its-method-guide-and-the-severity-that-caps-its-gates) `CNFGO-B89`
 
 - [A module Anchors does not have, or a severity out of order, refuses the configuration](layers/config.md#cnfgo-e20--a-module-anchors-does-not-have-or-a-severity-out-of-order-refuses-the-configuration) `CNFGO-E20`
+
+- [A module's judgment gate reads the module's method guide](layers/config.md#cnfgo-b90--a-modules-judgment-gate-reads-the-modules-method-guide) `CNFGO-B90`
 
 - [The declared containers come back as written, and a missing config has none](layers/config.md#cntnr-b01--the-declared-containers-come-back-as-written-and-a-missing-config-has-none) `CNTNR-B01`
 
@@ -5089,6 +5095,16 @@ is what the test proves.
 - [No markers, or a table other than the one the data computes, fails](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity) `MTGTM-E02`
 
 - [A guide missing one of its sections fails naming it](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity) `MTGTM-E03`
+
+- [A winner that hangs on one weight is seen](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity) `MTGTM-B05`
+
+- [An accepted decision reweighed keeps its history](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity) `MTGTM-B06`
+
+- [An accepted decision reweighed in place fails](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity) `MTGTM-E04`
+
+- [A radar's chart is the one its data computes](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity) `MTGTM-E05`
+
+- [matrix-honours-guide judges the radar against the method guide](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity) `MTGTM-B07`
 
 - [A generated stamp passes the gate, and a change to its snippet fails it](layers/gate.md#mkstp--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one) `MKSTP-B01`
 
@@ -8851,6 +8867,10 @@ is what the test proves.
 - [The derived table is written between the ADR's markers](layers/scan.md#dcmtd-b02--the-derived-table-is-written-between-the-adrs-markers) `DCMTD-B02`
 
 - [A radar block that does not read, or has a field it lacks, is said](layers/scan.md#dcmtd-e01--a-radar-block-that-does-not-read-or-has-a-field-it-lacks-is-said) `DCMTD-E01`
+
+- [The winner with equal weights and without the decisive criterion](layers/scan.md#dcmtd-b03--the-winner-with-equal-weights-and-without-the-decisive-criterion) `DCMTD-B03`
+
+- [The chart of a radar](layers/scan.md#dcmtd-b04--the-chart-of-a-radar) `DCMTD-B04`
 
 - [A log's rows whose first cell is a code are records, with the status in the project's words, the successor of a superseded one and why one is realised by no code](layers/scan.md#dcrcd-b01--a-logs-rows-whose-first-cell-is-a-code-are-records-with-the-status-in-the-projects-words-the-successor-of-a-superseded-one-and-why-one-is-realised-by-no-code) `DCRCD-B01`
 

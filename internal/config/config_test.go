@@ -2253,6 +2253,12 @@ func TestModules(t *testing.T) {
 			t.Errorf("the module of a gate: %s %v", m, ok)
 		}
 	})
+	t.Run("CNFGO-B90: A module's judgment gate that names no guide reads the module's method guide", func(t *testing.T) {
+		c, err := load(t, "version: 8\nmodules:\n  architecture: { method: docs/radar.md }\ngates:\n  - name: matrix-honours-guide\n    on: [adr]\n    measures: judgment\n    ask: does it follow the guide?\n  - name: other\n    on: [adr]\n    measures: judgment\n    ask: x\n")
+		if err != nil || c.Gates[0].Guide != "docs/radar.md" || c.Gates[1].Guide != "" {
+			t.Errorf("%v %+v", err, c.Gates)
+		}
+	})
 	t.Run("CNFGO-E20: A module Anchors does not have, or a severity out of order, refuses the configuration", func(t *testing.T) {
 		for body, says := range map[string]string{
 			"modules:\n  risk: {}\n": "no module of that name",

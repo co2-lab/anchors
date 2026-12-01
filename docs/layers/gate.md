@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:6800973c8f221126 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:157727977025fd58 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 108 units and 1550 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 108 units and 1555 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APISP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -2285,17 +2285,27 @@ own severity (`modules.<name>.severity`).
 
 - **MTGTM-B01** — A radar on the floor — enough criteria and options, every weight, every score in the scale with evidence, the winner chosen or the choice explained by an adjustment with a reason — passes; an ADR with no radar is skipped. (`checkMatrixFloor`, `adjusted`)
 
-- **MTGTM-B02** — The table between the ADR's markers being the one the radar's data computes passes. (`checkRadarRendered`)
+- **MTGTM-B02** — The table between the ADR's markers being the one the radar's data computes passes, and so does the chart a radar names with `svg:` being the one it computes. (`checkRadarRendered`, `RadarSVGPath`, `ADRCode`)
 
 - **MTGTM-B03** — A module's method guide with headings for its scale, criteria, weights and vetoes, in English or Portuguese, passes; a file that is no module's guide is skipped. (`checkMatrixGuideShape`)
 
 - **MTGTM-B04** — A module's severity caps what its gates' verdicts do, as a layer's caps its files; a gate of no module is left as it is. (`capByLayer`, `config.ModuleOf`)
+
+- **MTGTM-B05** — `matrix-fragile`, informative: a winner that moves with every criterion weighed the same, or without the decisive criterion, diverges naming who wins then; a winner that holds passes. (`checkMatrixFragile`)
+
+- **MTGTM-B06** — `matrix-history`: an accepted decision whose weights or scores changed since the base — HEAD for a commit, the merge base in CI — carries a new revision row with its date and why; unchanged, new, or not accepted, it passes or is free. (`checkMatrixHistory`)
+
+- **MTGTM-B07** — `matrix-honours-guide`, a judgment: the judge reads the ADR's radar against the module's method guide — the guide the module declares, or the default method the question carries — and fails each weight, criterion or evidence that contradicts it.
 
 - **MTGTM-E01** — Fewer than three criteria or two options, a criterion with no weight, a score out of the scale or with no evidence, no choice, a vetoed choice, or a choice other than the winner with no adjustment.
 
 - **MTGTM-E02** — No markers for the table, or a table other than the one the data computes.
 
 - **MTGTM-E03** — The guide lacks one of its four sections.
+
+- **MTGTM-E04** — An accepted decision reweighed or rescored with no new revision row, or a row with no date or no why.
+
+- **MTGTM-E05** — A radar names an svg whose chart is missing or other than the one its data computes.
 
 
 ## MKSTP — MockStampGenerator — writes the missing `@contract` stamps, and never rewrites one

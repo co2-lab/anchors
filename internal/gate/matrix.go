@@ -5,10 +5,12 @@
 package gate
 
 import (
+	"path"
 	"path/filepath"
 	"strings"
 
 	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/gitmeta"
 	"github.com/co2-lab/anchors/internal/i18n"
 	"github.com/co2-lab/anchors/internal/mapx"
 	"github.com/co2-lab/anchors/internal/scan"
@@ -85,8 +87,8 @@ func adjusted(r *scan.Radar, option string) bool {
 	return false
 }
 
-// radar-rendered: the table a reader sees is the one the radar's data computes.
-func checkRadarRendered(content string, _ mapx.Node, _ string, _ *mapx.Graph, _ *config.Config) (Verdict, string) {
+// radar-rendered: the table and the chart a reader sees are the ones the radar's data computes.
+func checkRadarRendered(content string, n mapx.Node, root string, _ *mapx.Graph, _ *config.Config) (Verdict, string) {
 	r, why := scan.ExtractRadar([]byte(content))
 	if why != "" || r == nil {
 		return Skip, i18n.T("gate.matrix.skip_none")
@@ -95,10 +97,89 @@ func checkRadarRendered(content string, _ mapx.Node, _ string, _ *mapx.Graph, _ 
 	if !ok {
 		return Fail, i18n.T("gate.matrix.no_markers")
 	}
-	if strings.TrimSpace(table) != strings.TrimSpace(r.Table()) {
+	labels := scan.Labels()
+	if strings.TrimSpace(table) != strings.TrimSpace(r.Table(labels)) {
 		return Fail, i18n.T("gate.matrix.stale_table")
 	}
+	if r.SVG != "" {
+		path := RadarSVGPath(n.ID, r.SVG)
+		code := ADRCode(n)
+		drawn, err := ReadFile(root, path)
+		if err != nil || string(drawn) != r.SVGChart(code, scan.ADRTitle([]byte(content), code), labels) {
+			return Fail, i18n.T("gate.matrix.stale_svg", path)
+		}
+	}
 	return Pass, i18n.T("gate.matrix.rendered")
+}
+
+// RadarSVGPath is where an ADR's chart is, its svg field read from the ADR's folder.
+func RadarSVGPath(adr, svg string) string {
+	return path.Clean(path.Join(path.Dir(adr), svg))
+}
+
+// ADRCode is the code of the ADR a node holds — its record's —, else its file's name.
+func ADRCode(n mapx.Node) string {
+	if len(n.Records) > 0 {
+		return n.Records[0].Code
+	}
+	return strings.TrimSuffix(path.Base(n.ID), path.Ext(n.ID))
+}
+
+// matrix-fragile: the winner holds with every criterion weighed the same, and without the
+// decisive criterion. Informative: a decision whose winner hangs on one weight is to be seen,
+// not refused.
+func checkMatrixFragile(content string, _ mapx.Node, _ string, _ *mapx.Graph, _ *config.Config) (Verdict, string) {
+	r, why := scan.ExtractRadar([]byte(content))
+	if why != "" || r == nil {
+		return Skip, i18n.T("gate.matrix.skip_none")
+	}
+	winner := r.Winner()
+	var moves []string
+	if eq := r.EqualWinner(); eq != winner {
+		moves = append(moves, i18n.T("gate.matrix.fragile_equal", eq))
+	}
+	if r.Decisive != "" {
+		if without := r.WinnerWithout(r.Decisive); without != "" && without != winner {
+			moves = append(moves, i18n.T("gate.matrix.fragile_without", r.Decisive, without))
+		}
+	}
+	if len(moves) > 0 {
+		return Diverge, i18n.T("gate.matrix.fragile", winner, strings.Join(moves, "; "))
+	}
+	return Pass, i18n.T("gate.matrix.robust", winner)
+}
+
+// matrix-history: an accepted decision whose weights or scores changed since the base carries
+// a new revision row, with its date and why — history is not rewritten.
+func checkMatrixHistory(content string, n mapx.Node, root string, _ *mapx.Graph, _ *config.Config) (Verdict, string) {
+	r, why := scan.ExtractRadar([]byte(content))
+	if why != "" || r == nil {
+		return Skip, i18n.T("gate.matrix.skip_none")
+	}
+	accepted := false
+	for _, rec := range n.Records {
+		accepted = accepted || rec.Status == "accepted"
+	}
+	if !accepted {
+		return Skip, i18n.T("gate.matrix.skip_not_accepted")
+	}
+	base := contractBase(root)
+	before, ok := gitmeta.AtCommit(root, base, n.ID)
+	if !ok {
+		return Skip, i18n.T("gate.matrix.skip_new", base)
+	}
+	old, _ := scan.ExtractRadar(before)
+	if old == nil || old.Weighed() == r.Weighed() {
+		return Pass, i18n.T("gate.matrix.history_kept")
+	}
+	if len(r.Revisions) <= len(old.Revisions) {
+		return Fail, i18n.T("gate.matrix.no_revision", base)
+	}
+	last := r.Revisions[len(r.Revisions)-1]
+	if strings.TrimSpace(last.Date) == "" || strings.TrimSpace(last.Why) == "" {
+		return Fail, i18n.T("gate.matrix.revision_incomplete")
+	}
+	return Pass, i18n.T("gate.matrix.revised", last.Date)
 }
 
 // guideSections are the sections a method guide keeps, each by its names.

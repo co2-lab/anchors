@@ -42,7 +42,9 @@ choice — and written between the ADR's `<!-- radar:start -->` / `<!-- radar:en
 | Effect | Description |
 | --- | --- |
 | `DCMTD-B01` | An ADR's radar block is read; each option's weighted mean is the weights times its scores over the weights, and the winner is the best mean among the options no criterion vetoes, the first by name on a tie; an ADR with no block has no radar. (`ExtractRadar`, `Radar.Mean`, `Radar.Winner`) |
-| `DCMTD-B02` | The derived table lists each criterion's weight and each option's score, each option's weighted mean with its veto, and the winner and the choice; it is written between the ADR's markers, and read back from them. (`Radar.Table`, `WithRadarTable`, `RenderedRadar`) |
+| `DCMTD-B02` | The derived table lists each criterion's weight and each option's score — the criterion that vetoes an option says so —, the chosen option in bold, and each option's weighted mean, an option vetoed said eliminated, in the words of the project's lang (`Labels`, `RadarLabels`); it is written between the ADR's markers, and read back from them. (`Radar.Table`, `WithRadarTable`, `RenderedRadar`) |
+| `DCMTD-B03` | The winner is also computed with every criterion weighed the same and without a criterion — the radar's `decisive:` one —, and what the radar weighs and scores is read as one value, to confront two revisions of it; a revision row (`revisions:`) says when and why weights or scores changed. (`Radar.EqualWinner`, `Radar.WinnerWithout`, `Radar.Weighed`, `RadarRevision`) |
+| `DCMTD-B04` | The chart (`svg:`, relative to the ADR's folder) draws an axis per criterion with its weight, a ring per score of the scale, a polygon per option no criterion vetoes, a legend with each one's weighted mean and the chosen said, and the options vetoed named under it; its title is the ADR's first heading without its code. (`Radar.SVGChart`, `ADRTitle`) |
 
 ## Errors
 

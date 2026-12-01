@@ -710,8 +710,20 @@
         "slug": "docs/gates/matrix-floor"
       },
       {
+        "label": "matrix-fragile",
+        "slug": "docs/gates/matrix-fragile"
+      },
+      {
         "label": "matrix-guide-shape",
         "slug": "docs/gates/matrix-guide-shape"
+      },
+      {
+        "label": "matrix-history",
+        "slug": "docs/gates/matrix-history"
+      },
+      {
+        "label": "matrix-honours-guide",
+        "slug": "docs/gates/matrix-honours-guide"
       },
       {
         "label": "nav-annotated",
