@@ -1193,6 +1193,13 @@ func catalogChecks(chosen map[string]bool, projetoNovo bool) []config.Gate {
 		Measures: "every threat whose control is implemented or tested is cited by the code or a test that carries it"})
 	add("code", config.Gate{Name: "vulnerability-deadline", On: []string{"vulnerability"},
 		Measures: "no open vulnerability is past the deadline its severity gives: a critical or high one fails, another is pending"})
+	add("code", config.Gate{Name: "data-class-honoured", On: []string{"data-class"},
+		Blocking: config.Bool(false), Measures: config.MeasuresJudgment,
+		Ask: "This file classifies the project's data: each row names a datum, its class and where it may " +
+			"be exposed. For each datum of a secret or confidential class, read the code that handles it and " +
+			"answer: does it reach a log, an event, a message or a response the row does not allow? Fail it " +
+			"naming each datum and the file and line where it leaks; pass it when every one stays where its " +
+			"row allows."})
 	add("code", config.Gate{Name: "api-contracts-resolve", On: []string{"code"}, Tags: []string{"interface"},
 		Measures: "every contract an API unit's body and responses cite is a spec with a Domain, and no response leaves its contract unsaid"})
 	add("code", config.Gate{Name: "api-errors-declared", On: []string{"code"}, Tags: []string{"interface"},

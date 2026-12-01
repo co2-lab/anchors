@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:56a06661a6bcda2f — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:933eff315526a630 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -6625,6 +6625,8 @@ in `layers/`.
 - [RSKGT-B05 — Each threat whose control is implemented or tested, cited by a file of code or a test, passes. (`checkThreatControlled`)](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
 
 - [RSKGT-B06 — An open vulnerability is due the days its canonical severity's deadline gives after it was found — its `found` column, else the commit that first wrote its code into the file —; none past due passes, and a severity with no deadline is not asked. (`checkVulnerabilityDeadline`, `severityOf`, `foundAt`)](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
+
+- [RSKGT-B07 — `data-class-honoured` is a judgment on the data-class layers whose question reads each datum of a secret or confidential class against the code that handles it: a log, an event, a message or a response its row does not allow fails naming where.](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
 
 - [RSKGT-E01 — A risk's exposure is not its probability times its impact, or one of the three is neither a number nor a word of the scale.](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
 

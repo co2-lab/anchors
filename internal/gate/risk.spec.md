@@ -40,6 +40,8 @@ layers:
   accepts it.
 - `threat-controlled`: each threat whose control is implemented or tested is cited by the code or
   a test that carries it.
+- `data-class-honoured`: a judgment; the judge reads each secret or confidential datum of the
+  data-class table against the code, for a log or an event its row does not allow.
 - `vulnerability-deadline`: no open vulnerability is past the deadline its severity gives, counted
   from its `found` column or from the commit that first wrote its code.
 
@@ -60,6 +62,7 @@ layers:
 | `RSKGT-B04` | Each accepted risk or vulnerability whose row cites an accepted ADR or decision passes. (`checkRiskAcceptedDecided`) |
 | `RSKGT-B05` | Each threat whose control is implemented or tested, cited by a file of code or a test, passes. (`checkThreatControlled`) |
 | `RSKGT-B06` | An open vulnerability is due the days its canonical severity's deadline gives after it was found — its `found` column, else the commit that first wrote its code into the file —; none past due passes, and a severity with no deadline is not asked. (`checkVulnerabilityDeadline`, `severityOf`, `foundAt`) |
+| `RSKGT-B07` | `data-class-honoured` is a judgment on the data-class layers whose question reads each datum of a secret or confidential class against the code that handles it: a log, an event, a message or a response its row does not allow fails naming where. |
 
 ## Errors
 

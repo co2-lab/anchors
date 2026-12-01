@@ -34,6 +34,7 @@ const ptToCanonical: Record<string, string> = {
 	'conceitos/julgamento-ia': 'concepts/ai-judgment',
 	'conceitos/maturidade-e-saude': 'concepts/maturity-and-health',
 	'conceitos/modulo-de-arquitetura': 'concepts/architecture-module',
+	'conceitos/modulo-de-risco': 'concepts/risk-module',
 	'cli/instalacao': 'cli/installation',
 	'cli/comandos': 'cli/commands',
 	'cli/comandos/check': 'cli/commands/check',

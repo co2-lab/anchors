@@ -317,6 +317,17 @@ manda revisitar), `trigger-judged` (julgamento) e `decision-parameter` (o valor 
 do registro e o da linha marcada: ajustar o número e esquecer o registro diverge). Um ADR que
 governa uma camada (`governs`) é conferido pelo julgamento que já existe para guias.
 
+### Módulo de risco
+
+Riscos, ameaças e vulnerabilidades são registros em tabelas no formato do projeto. A camada diz o
+cabeçalho de cada campo (`columns:`) e, conforme o tipo, a escala em palavras (`scale:`), a
+exposição a partir da qual um risco aberto precisa de resposta (`respond_at:`), os papéis que
+podem ser donos (`owners:`), as severidades (`severities:`) e o prazo de cada uma em dias
+(`deadlines: { critical: 7d, high: 30d }`). Os gates: `risk-exposure-computed`, `risk-owned`,
+`risk-responded`, `risk-accepted-decided`, `threat-controlled`, `vulnerability-deadline` e
+`data-class-honoured` (julgamento sobre a tabela de classes de dado, `kind: data-class`).
+`anchors module show risk` imprime o bloco que adota o módulo.
+
 ## 5. O ciclo de trabalho
 
 ```

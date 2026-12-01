@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/initx"
 	"github.com/co2-lab/anchors/internal/mapx"
 	"github.com/co2-lab/anchors/internal/scan"
 )
@@ -176,4 +177,17 @@ func TestVulnerabilityDeadline(t *testing.T) {
 			t.Errorf("no date to count from: %s %s", v, d)
 		}
 	})
+}
+
+func TestDataClassHonouredIsAJudgment(t *testing.T) {
+	t.Run("RSKGT-B07: data-class-honoured is a judgment on the data-class layers asking whether classified data leaks", func(t *testing.T) {})
+	for _, g := range initx.DefaultGates(map[string]bool{"code": true}, false) {
+		if g.Name == "data-class-honoured" {
+			if !g.IsJudgment() || g.IsBlocking() || g.On[0] != "data-class" || !strings.Contains(g.Ask, "log") || !strings.Contains(g.Ask, "event") {
+				t.Errorf("%+v", g)
+			}
+			return
+		}
+	}
+	t.Error("data-class-honoured is not in the catalog")
 }

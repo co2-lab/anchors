@@ -47,6 +47,8 @@ layers:
   accepts it.
 - `threat-controlled`: each threat whose control is implemented or tested is cited by the code or
   a test that carries it.
+- `data-class-honoured`: a judgment; the judge reads each secret or confidential datum of the
+  data-class table against the code, for a log or an event its row does not allow.
 - `vulnerability-deadline`: no open vulnerability is past the deadline its severity gives, counted
   from its `found` column or from the commit that first wrote its code.
 

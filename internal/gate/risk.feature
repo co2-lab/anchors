@@ -79,3 +79,9 @@ Feature: Risk gates
     Given V-07 high found 40 days ago, then only V-09 medium found 100 days ago
     When vulnerability-deadline confronts the vulnerabilities
     Then the first fails naming V-07 and its due date, the second is pending
+
+  @RSKGT-B07 @unit-level
+  Scenario: data-class-honoured asks whether classified data leaks
+    Given the catalog of gates
+    When data-class-honoured is read
+    Then it is a judgment on data-class layers that does not block, asking about logs and events

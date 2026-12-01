@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:677bc506628c7112 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:e48d9cc239df9e74 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 110 units and 1576 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 110 units and 1577 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APISP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -3952,6 +3952,8 @@ layers:
   accepts it.
 - `threat-controlled`: each threat whose control is implemented or tested is cited by the code or
   a test that carries it.
+- `data-class-honoured`: a judgment; the judge reads each secret or confidential datum of the
+  data-class table against the code, for a log or an event its row does not allow.
 - `vulnerability-deadline`: no open vulnerability is past the deadline its severity gives, counted
   from its `found` column or from the commit that first wrote its code.
 
@@ -3967,6 +3969,8 @@ layers:
 - **RSKGT-B05** — Each threat whose control is implemented or tested, cited by a file of code or a test, passes. (`checkThreatControlled`)
 
 - **RSKGT-B06** — An open vulnerability is due the days its canonical severity's deadline gives after it was found — its `found` column, else the commit that first wrote its code into the file —; none past due passes, and a severity with no deadline is not asked. (`checkVulnerabilityDeadline`, `severityOf`, `foundAt`)
+
+- **RSKGT-B07** — `data-class-honoured` is a judgment on the data-class layers whose question reads each datum of a secret or confidential class against the code that handles it: a log, an event, a message or a response its row does not allow fails naming where.
 
 - **RSKGT-E01** — A risk's exposure is not its probability times its impact, or one of the three is neither a number nor a word of the scale.
 

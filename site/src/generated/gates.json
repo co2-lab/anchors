@@ -678,6 +678,10 @@
         "slug": "docs/gates/cross-unit-citation"
       },
       {
+        "label": "data-class-honoured",
+        "slug": "docs/gates/data-class-honoured"
+      },
+      {
         "label": "data-ownership",
         "slug": "docs/gates/data-ownership"
       },

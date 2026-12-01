@@ -206,6 +206,7 @@ Every gate below is generated from the catalog in the code. `anchors init` seeds
 | [`contract-generated`](/docs/gates/contract-generated/) | `contract` `schema` | An artifact another source rules (mode code, migrations or dbml) is the file its generate command prints |
 | [`contract-version-bumped`](/docs/gates/contract-version-bumped/) | `contract` | Every change of a contract's operation or schema since the base carries its jump: a minor or a major for its payload, a patch for its handler alone |
 | [`cross-unit-citation`](/docs/gates/cross-unit-citation/) | `spec` | The spec cites no rule of another unit — a shared rule lives in the product |
+| [`data-class-honoured`](/docs/gates/data-class-honoured/) | `data-class` | This file classifies the project's data: each row names a datum, its class and where it may be exposed |
 | [`data-ownership`](/docs/gates/data-ownership/) | `spec` | Every store an architecture spec names is owned by one container |
 | [`decision-parameter`](/docs/gates/decision-parameter/) | `code` | Every value the code marks with @param is the value its decision record says, and the one the marked line holds |
 | [`decision-realised`](/docs/gates/decision-realised/) | `adr` `decision` | Every accepted decision is cited where it is carried out, or says @no-code: why |

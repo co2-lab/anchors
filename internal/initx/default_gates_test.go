@@ -340,6 +340,8 @@ func TestJudgmentGateOnAPieceCarriesTheTBDInstruction(t *testing.T) {
 			"that may be still to be written",
 		"matrix-honours-guide": "asks about an ADR's radar against the method guide, not about a piece " +
 			"of a unit that may be still to be written",
+		"data-class-honoured": "asks whether classified data leaks into logs or events, not about a piece " +
+			"of a unit that may be still to be written",
 	}
 
 	// EVERY artifact: gates are conditional on the choice, and a subset would leave out

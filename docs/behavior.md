@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:17f06cc9066aaf95 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:00deb19af024aa04 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -6021,6 +6021,8 @@ is what the test proves.
 - [An open vulnerability inside its deadline passes](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines) `RSKGT-B06`
 
 - [A vulnerability past its deadline fails when severe, and is pending otherwise](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines) `RSKGT-E06`
+
+- [data-class-honoured asks whether classified data leaks](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines) `RSKGT-B07`
 
 - [An artifact that is not a screen leaves without a verdict, and says why](layers/gate.md#rtdcl--routedeclared--a-screen-declares-how-one-arrives-and-names-its-neighbours) `RTDCL-B01`
 

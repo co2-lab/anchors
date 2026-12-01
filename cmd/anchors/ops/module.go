@@ -96,7 +96,7 @@ func newModuleShowCmd() *cobra.Command {
 // moduleKinds say, by module, the kinds of record layer its gates read and what each declares.
 var moduleKinds = map[string]string{
 	"architecture": "kind adr, decision, requirement, principle or premise, with the pattern of their codes (code_pattern)",
-	"risk":         "kind risk, threat or vulnerability, with the pattern of their codes (code_pattern) and the header of each field\n(columns:); a risk layer its scale, respond_at and owners, a vulnerability layer its severities and deadlines",
+	"risk":         "kind risk, threat, vulnerability or data-class, with the pattern of their codes (code_pattern) and the header of each field\n(columns:); a risk layer its scale, respond_at and owners, a vulnerability layer its severities and deadlines",
 }
 
 // printModule says the module's gates, its method in effect, and the block that adopts it.

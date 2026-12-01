@@ -4005,7 +4005,7 @@ var ModuleGates = map[string][]string{
 	},
 	"risk": {
 		"risk-exposure-computed", "risk-owned", "risk-responded", "risk-accepted-decided",
-		"threat-controlled", "vulnerability-deadline",
+		"threat-controlled", "vulnerability-deadline", "data-class-honoured",
 	},
 }
 
