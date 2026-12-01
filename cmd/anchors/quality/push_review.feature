@@ -61,3 +61,9 @@ Feature: PushReview — the review of what a push sends, recorded by whoever pus
     Given two tests with stale proofs, and a push reaching one of them
     When the push is confronted
     Then it is refused for the one it reaches, and says one more test has a stale proof beyond it
+
+  @PRCMS-B12 @unit-level
+  Scenario: The refusal says each failing gate's own way through
+    Given a gate whose rule reads an artifact waiver, the two coverage gates, and a measurement gate that reads none
+    When each one's way through is said
+    Then every one names `no_signal:`, only the first names its artifact waiver, and only the coverage gates name their floor

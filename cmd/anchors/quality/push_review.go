@@ -12,6 +12,8 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -452,8 +454,12 @@ func gatesOverPush(root string, cfg *config.Config, p pushRange, files []string)
 		return nil
 	}
 	messages := pushMessages(root, p.revs)
-	var failed []string
+	var failed, ways []string
 	staleHere := map[string]bool{}
+	byName := map[string]config.Gate{}
+	for _, gc := range gates {
+		byName[gc.Name] = gc
+	}
 	for _, r := range gate.RunWithWaiver(gates, nodes, root, g, cfg, false, gate.Waiver{}) {
 		if r.Verdict == gate.Pass || r.Verdict == gate.Skip || r.Verdict == gate.Judge || !r.Blocks() {
 			continue
@@ -469,12 +475,16 @@ func gatesOverPush(root string, cfg *config.Config, p pushRange, files []string)
 			line += " " + i18n.T("push_review.waived_in", c)
 		}
 		failed = append(failed, line)
+		if w := wayOut(byName[r.Gate]); !slices.Contains(ways, w) {
+			ways = append(ways, w)
+		}
 	}
 	if len(failed) == 0 {
 		return nil
 	}
 	sort.Strings(failed)
-	out := []string{i18n.T("push_review.gates_failed", len(failed), bulletList(failed))}
+	sort.Strings(ways)
+	out := []string{i18n.T("push_review.gates_failed", len(failed), bulletList(failed), bulletList(ways))}
 	// The push confronts what it reaches; a stale proof beyond it shows up on a later push. Said
 	// here, the whole list is one command away (reported from a project: each push revealed
 	// another batch of stale flows).
@@ -484,6 +494,28 @@ func gatesOverPush(root string, cfg *config.Config, p pushRange, files []string)
 		}
 	}
 	return out
+}
+
+// noWaiverRE finds the artifact waiver a gate's rule reads, as its catalog line names it.
+var noWaiverRE = regexp.MustCompile("@no-[a-z-]+")
+
+// wayOut says how a failing gate is let through on purpose, as that gate reads it: `no_signal:`
+// on the gate serves every one, the artifact waiver only a gate whose rule reads one, and a floor
+// of its own only the coverage gates. Said for every gate alike, `@no-*` sent a project to a
+// waiver the measurement gates never read (reported from a project).
+func wayOut(g config.Gate) string {
+	var ways []string
+	if m := noWaiverRE.FindString(g.Measures); m != "" {
+		ways = append(ways, i18n.T("push_review.way_artifact", m))
+	}
+	switch g.Name {
+	case "line-coverage":
+		ways = append(ways, i18n.T("push_review.way_floor", "coverage_floors"))
+	case "branch-coverage":
+		ways = append(ways, i18n.T("push_review.way_floor", "min_percent"))
+	}
+	ways = append(ways, i18n.T("push_review.way_no_signal"))
+	return g.Name + " — " + strings.Join(ways, i18n.T("push_review.way_or"))
 }
 
 // staleBeyond counts the map's tests whose proof is stale and that the push did not confront.

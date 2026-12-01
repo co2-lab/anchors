@@ -11,6 +11,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/mapx"
 )
 
@@ -269,5 +270,28 @@ func TestPushReviewVerify_saysTheStaleProofsBeyondThePush(t *testing.T) {
 	_, err := runQ(t, newPushReviewVerifyCmd(), "--root", root, "--range", base+"..HEAD")
 	if err == nil || !strings.Contains(err.Error(), "evidence-fresh @ a.test.ts") || strings.Contains(err.Error(), "evidence-fresh @ b.test.ts") || !strings.Contains(err.Error(), "and 1 more test(s) of the map") {
 		t.Errorf("%v", err)
+	}
+}
+
+func TestPushReview_wayOutSaysEachGatesOwnWayThrough(t *testing.T) {
+	t.Run("PRCMS-B12: The refusal says each failing gate's own way through", func(t *testing.T) {})
+	englishOutput(t)
+	dep := wayOut(config.Gate{Name: "dep-declared", Measures: "every import carries `@dep:`, or `@no-dep: <reason>`"})
+	mut := wayOut(config.Gate{Name: "mutation-score", Measures: "the mutation score of the file meets its floor"})
+	line := wayOut(config.Gate{Name: "line-coverage"})
+	branch := wayOut(config.Gate{Name: "branch-coverage"})
+	for _, w := range []string{dep, mut, line, branch} {
+		if !strings.Contains(w, "no_signal:") {
+			t.Errorf("every gate takes no_signal: %q", w)
+		}
+	}
+	if !strings.Contains(dep, "`@no-dep: <reason>`") {
+		t.Errorf("a gate whose rule reads a waiver names it: %q", dep)
+	}
+	if strings.Contains(mut, "@no-") || strings.Contains(mut, "floor") {
+		t.Errorf("a measurement gate reading no waiver names none: %q", mut)
+	}
+	if !strings.Contains(line, "coverage_floors:") || !strings.Contains(branch, "min_percent:") {
+		t.Errorf("the coverage gates name their own floor: %q / %q", line, branch)
 	}
 }
