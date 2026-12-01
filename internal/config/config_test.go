@@ -2196,6 +2196,15 @@ func TestLayerRecords(t *testing.T) {
 			t.Errorf("%v", err)
 		}
 	})
+	t.Run("CNFGO-B91: A record layer says which of its codes are measured and which a scenario accepts", func(t *testing.T) {
+		c, err := load(t, "version: 8\nlayers:\n  req:\n    kind: requirement\n    pattern: \"r.md\"\n    code_pattern: 'R[N]?F-\\d+'\n    measured: 'RNF-\\d+'\n    accepted: 'RF-\\d+'\n")
+		if err != nil || c.Layers["req"].Measured != `RNF-\d+` || c.Layers["req"].Accepted != `RF-\d+` {
+			t.Errorf("%v %+v", err, c)
+		}
+		if _, err := load(t, "version: 8\nlayers:\n  req:\n    kind: requirement\n    pattern: \"r.md\"\n    measured: 'RNF-(\\d+'\n"); err == nil || !strings.Contains(err.Error(), "layers.req.measured") {
+			t.Errorf("a measured pattern that is none: %v", err)
+		}
+	})
 }
 
 func TestArchitectureMode(t *testing.T) {

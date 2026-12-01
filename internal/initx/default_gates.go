@@ -1162,6 +1162,22 @@ func catalogChecks(chosen map[string]bool, projetoNovo bool) []config.Gate {
 			"does every weight follow the guide's rules, does every criterion come from the guide's catalog " +
 			"or say why not, and does every evidence answer the questions its score counts? Fail it naming " +
 			"each weight, criterion or evidence that contradicts the guide; pass it when they all follow it."})
+	// Measures, triggers and decision parameters (MSGTR).
+	add("code", config.Gate{Name: "requirement-evidenced", On: []string{"requirement"},
+		Measures: "every requirement the layer says is measured carries an @measure, and its report is there, newer than the last change of what realises it, and meets its target"})
+	add("code", config.Gate{Name: "requirement-accepted", On: []string{"requirement"},
+		Measures: "every requirement the layer says is accepted by a scenario is cited by a feature of the map"})
+	add("code", config.Gate{Name: "trigger-fired", On: []string{"adr", "decision", "requirement"},
+		Measures: "no measurable @trigger of a record holds — one that holds sends the record to be revisited"})
+	add("code", config.Gate{Name: "decision-parameter", On: []string{"code"},
+		Measures: "every value the code marks with @param is the value its decision record says, and the one the marked line holds"})
+	add("code", config.Gate{Name: "trigger-judged", On: []string{"adr", "decision"},
+		Blocking: config.Bool(false), Measures: config.MeasuresJudgment,
+		Ask: "Each record of this file may say when it is to be revisited — its revisit trigger, in prose, " +
+			"or an `@trigger: <CODE> judged` mark. For each judged trigger, read the condition and the project " +
+			"as it is now, and answer: does the condition hold, so the decision is to be revisited? Fail it " +
+			"naming each record whose trigger holds and what shows it; pass it when none holds. A trigger " +
+			"marked `never` is not asked."})
 	add("code", config.Gate{Name: "matrix-history", On: []string{"adr"},
 		Measures: "an accepted decision whose weights or scores changed since the base carries a new revision row, with its date and why"})
 	add("code", config.Gate{Name: "api-contracts-resolve", On: []string{"code"}, Tags: []string{"interface"},

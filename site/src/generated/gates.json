@@ -682,6 +682,10 @@
         "slug": "docs/gates/data-ownership"
       },
       {
+        "label": "decision-parameter",
+        "slug": "docs/gates/decision-parameter"
+      },
+      {
         "label": "decision-realised",
         "slug": "docs/gates/decision-realised"
       },
@@ -774,6 +778,14 @@
         "slug": "docs/gates/relationship-honored"
       },
       {
+        "label": "requirement-accepted",
+        "slug": "docs/gates/requirement-accepted"
+      },
+      {
+        "label": "requirement-evidenced",
+        "slug": "docs/gates/requirement-evidenced"
+      },
+      {
         "label": "runbook-for-failure",
         "slug": "docs/gates/runbook-for-failure"
       },
@@ -792,6 +804,14 @@
       {
         "label": "token-defined",
         "slug": "docs/gates/token-defined"
+      },
+      {
+        "label": "trigger-fired",
+        "slug": "docs/gates/trigger-fired"
+      },
+      {
+        "label": "trigger-judged",
+        "slug": "docs/gates/trigger-judged"
       },
       {
         "label": "twins-agree",

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:8ad74eb782744680 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:cc0d7810567895a7 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -3512,6 +3512,8 @@ is what the test proves.
 
 - [A module's judgment gate reads the module's method guide](layers/config.md#cnfgo-b90--a-modules-judgment-gate-reads-the-modules-method-guide) `CNFGO-B90`
 
+- [A record layer says which codes are measured and which a scenario accepts](layers/config.md#cnfgo-b91--a-record-layer-says-which-codes-are-measured-and-which-a-scenario-accepts) `CNFGO-B91`
+
 - [The declared containers come back as written, and a missing config has none](layers/config.md#cntnr-b01--the-declared-containers-come-back-as-written-and-a-missing-config-has-none) `CNTNR-B01`
 
 - [The internal containers are the declared ones without the external, in declared order](layers/config.md#cntnr-b02--the-internal-containers-are-the-declared-ones-without-the-external-in-declared-order) `CNTNR-B02`
@@ -5105,6 +5107,22 @@ is what the test proves.
 - [A radar's chart is the one its data computes](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity) `MTGTM-E05`
 
 - [matrix-honours-guide judges the radar against the method guide](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity) `MTGTM-B07`
+
+- [A fresh report that meets the target evidences the requirement](layers/gate.md#msgtr--measure-gates--requirements-evidenced-and-accepted-triggers-decision-values) `MSGTR-B01`
+
+- [A missing, stale or short measure is said](layers/gate.md#msgtr--measure-gates--requirements-evidenced-and-accepted-triggers-decision-values) `MSGTR-E01`
+
+- [A functional requirement is cited by a feature](layers/gate.md#msgtr--measure-gates--requirements-evidenced-and-accepted-triggers-decision-values) `MSGTR-B02`
+
+- [A trigger that holds sends its decision to be revisited](layers/gate.md#msgtr--measure-gates--requirements-evidenced-and-accepted-triggers-decision-values) `MSGTR-B03`
+
+- [A trigger over a field the report lacks fails](layers/gate.md#msgtr--measure-gates--requirements-evidenced-and-accepted-triggers-decision-values) `MSGTR-E02`
+
+- [A decision's value is the record's and the code's](layers/gate.md#msgtr--measure-gates--requirements-evidenced-and-accepted-triggers-decision-values) `MSGTR-B04`
+
+- [A tuned constant diverges](layers/gate.md#msgtr--measure-gates--requirements-evidenced-and-accepted-triggers-decision-values) `MSGTR-E03`
+
+- [trigger-judged asks the judge about each judged trigger](layers/gate.md#msgtr--measure-gates--requirements-evidenced-and-accepted-triggers-decision-values) `MSGTR-B05`
 
 - [A generated stamp passes the gate, and a change to its snippet fails it](layers/gate.md#mkstp--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one) `MKSTP-B01`
 
@@ -8839,6 +8857,14 @@ is what the test proves.
 - [A converter that fails, or a content that is not YAML or JSON, gives no items and says why](layers/scan.md#aritr-e01--a-converter-that-fails-or-a-content-that-is-not-yaml-or-json-gives-no-items-and-says-why) `ARITR-E01`
 
 - [A selector of every depth finds each map holding the leaf key, named by its path](layers/scan.md#aritr-b03--a-selector-of-every-depth-finds-each-map-holding-the-leaf-key-named-by-its-path) `ARITR-B03`
+
+- [A measure and the forms of a trigger are read](layers/scan.md#msurs-b01--a-measure-and-the-forms-of-a-trigger-are-read) `MSURS-B01`
+
+- [The value comes from the report and meets the target](layers/scan.md#msurs-b02--the-value-comes-from-the-report-and-meets-the-target) `MSURS-B02`
+
+- [A decision's value is marked in the code](layers/scan.md#msurs-b03--a-decisions-value-is-marked-in-the-code) `MSURS-B03`
+
+- [An annotation that does not read says its problem](layers/scan.md#msurs-e01--an-annotation-that-does-not-read-says-its-problem) `MSURS-E01`
 
 - [Only the progress suffix marks a progress file](layers/scan.md#prflp-b01--only-the-progress-suffix-marks-a-progress-file) `PRFLP-B01`
 

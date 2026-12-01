@@ -1737,6 +1737,11 @@ type Layer struct {
 	// Statuses are the project's words for a record's status, each mapped to its canonical name
 	// (`aceita: accepted`).
 	Statuses map[string]string `yaml:"statuses,omitempty"`
+	// Measured is the regular expression of the record codes that must carry a measure
+	// (`@measure:`) — the non-functional requirements; Accepted of those a feature scenario must
+	// cite — the functional ones (MSURS).
+	Measured string `yaml:"measured,omitempty"`
+	Accepted string `yaml:"accepted,omitempty"`
 	// TokenPattern is the regular expression a use of one of the layer's design tokens matches
 	// in the code, its first group the token's path (DSGTD).
 	TokenPattern string   `yaml:"token_pattern,omitempty"`
@@ -3833,7 +3838,7 @@ func (c *Config) validateItems() error {
 		default:
 			return fmt.Errorf("layers.%s.mode: %q — write spec, contract, code, none, or, for a data model, dbml or migrations", name, l.Mode)
 		}
-		for field, p := range map[string]string{"code_pattern": l.CodePattern, "token_pattern": l.TokenPattern} {
+		for field, p := range map[string]string{"code_pattern": l.CodePattern, "token_pattern": l.TokenPattern, "measured": l.Measured, "accepted": l.Accepted} {
 			if p = strings.TrimSpace(p); p != "" {
 				if _, err := regexp.Compile(p); err != nil {
 					return fmt.Errorf("layers.%s.%s: %v", name, field, err)
@@ -3937,7 +3942,8 @@ var ModuleGates = map[string][]string{
 	"architecture": {
 		"record-code-unique", "record-shape", "record-cited-exists", "record-cited-superseded", "record-history-kept",
 		"decision-realised", "matrix-floor", "matrix-guide-shape", "radar-rendered", "matrix-fragile",
-		"matrix-history", "matrix-honours-guide",
+		"matrix-history", "matrix-honours-guide", "requirement-evidenced", "requirement-accepted",
+		"trigger-fired", "trigger-judged", "decision-parameter",
 		"architecture-tree", "layer-in-container", "relationship-honored", "component-specified",
 		"api-on-relationship", "data-ownership", "containers-agree",
 	},

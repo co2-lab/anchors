@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:157727977025fd58 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:67db89d41660f240 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 108 units and 1555 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 109 units and 1563 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APISP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -2306,6 +2306,40 @@ own severity (`modules.<name>.severity`).
 - **MTGTM-E04** — An accepted decision reweighed or rescored with no new revision row, or a row with no date or no why.
 
 - **MTGTM-E05** — A radar names an svg whose chart is missing or other than the one its data computes.
+
+
+## MSGTR — Measure gates — requirements evidenced and accepted, triggers, decision values
+
+The measures, triggers and decision values of the records (MSURS) are confronted with their
+reports, their scenarios and the code:
+
+- `requirement-evidenced`: each record the layer's `measured:` pattern matches carries a measure,
+  and each measure's report is there, newer than the last change of the files that realise the
+  record, and meets its target.
+- `requirement-accepted`: each record the layer's `accepted:` pattern matches is cited by a feature
+  of the map.
+- `trigger-fired`: a measurable trigger whose condition holds sends its record to be revisited.
+- `trigger-judged`: a judgment; the judge reads each judged trigger against the project.
+- `decision-parameter`: each value the code marks with `@param` is the value its record says, and
+  the one the marked line, or the next, holds — tuning the number and forgetting the record is the
+  drift it catches, with no judge.
+
+
+- **MSGTR-B01** — A measure whose report is there, newer than the last commit of the files citing its record — the report's own commit when it is tracked, else when it was written —, and meeting its target passes. (`checkRequirementEvidenced`, `confrontMeasure`)
+
+- **MSGTR-B02** — Every record the layer says is accepted by a scenario is cited by a feature of the map, or the gate is pending naming it. (`checkRequirementAccepted`)
+
+- **MSGTR-B03** — A measurable trigger whose condition holds is pending, its record to revisit; none holding passes; judged and never triggers are not measured, and a file with none is skipped. (`checkTriggerFired`)
+
+- **MSGTR-B04** — A value the code marks is the record's — its row, or its whole document — and the one the marked line, its mark left out, or the next line with something on it holds. (`checkDecisionParameter`)
+
+- **MSGTR-B05** — `trigger-judged` is a judgment on the ADRs and decisions whose question reads each judged trigger against the project, a `never` one not asked.
+
+- **MSGTR-E01** — A measured record with no measure, or a report missing or older than what realises the record; a report that misses the target.
+
+- **MSGTR-E02** — A trigger that does not read, or a report without its field.
+
+- **MSGTR-E03** — A marked value the record does not say, or the marked line and the next do not hold; a mark naming a record no map declares.
 
 
 ## MKSTP — MockStampGenerator — writes the missing `@contract` stamps, and never rewrites one

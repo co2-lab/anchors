@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:4c1d99e430d8c250 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:c9cc91c1691f2193 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -3778,6 +3778,8 @@ in `layers/`.
 
 - [CNFGO-B90 — A module's judgment gate that names no guide reads the module's method guide: the judge reads the method the project declared. (`moduleGuides`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
+- [CNFGO-B91 — A record layer says which of its codes must carry a measure (`measured:`) and which a feature scenario must cite (`accepted:`), each a regular expression of codes (MSGTR).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+
 - [CNFGO-I01 — What the configuration writer saves, the loader reads back with the same layers and gates (`Save`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-I02 — Refusing unknown keys never refuses a known one: a file that uses only declared keys loads complete.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
@@ -3820,7 +3822,7 @@ in `layers/`.
 
 - [CNFGO-E16 — A layer's severity has its levels out of order — a lesser level stronger than a graver one.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
-- [CNFGO-E17 — A layer's `code_pattern` or `token_pattern` is no regular expression.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+- [CNFGO-E17 — A layer's `code_pattern`, `token_pattern`, `measured` or `accepted` is no regular expression.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-E18 — `architecture_mode` is another word.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
@@ -5627,6 +5629,24 @@ in `layers/`.
 - [MTGTM-E04 — An accepted decision reweighed or rescored with no new revision row, or a row with no date or no why.](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity)
 
 - [MTGTM-E05 — A radar names an svg whose chart is missing or other than the one its data computes.](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity)
+
+### [MSGTR — Measure gates — requirements evidenced and accepted, triggers, decision values](layers/gate.md#msgtr--measure-gates--requirements-evidenced-and-accepted-triggers-decision-values)
+
+- [MSGTR-B01 — A measure whose report is there, newer than the last commit of the files citing its record — the report's own commit when it is tracked, else when it was written —, and meeting its target passes. (`checkRequirementEvidenced`, `confrontMeasure`)](layers/gate.md#msgtr--measure-gates--requirements-evidenced-and-accepted-triggers-decision-values)
+
+- [MSGTR-B02 — Every record the layer says is accepted by a scenario is cited by a feature of the map, or the gate is pending naming it. (`checkRequirementAccepted`)](layers/gate.md#msgtr--measure-gates--requirements-evidenced-and-accepted-triggers-decision-values)
+
+- [MSGTR-B03 — A measurable trigger whose condition holds is pending, its record to revisit; none holding passes; judged and never triggers are not measured, and a file with none is skipped. (`checkTriggerFired`)](layers/gate.md#msgtr--measure-gates--requirements-evidenced-and-accepted-triggers-decision-values)
+
+- [MSGTR-B04 — A value the code marks is the record's — its row, or its whole document — and the one the marked line, its mark left out, or the next line with something on it holds. (`checkDecisionParameter`)](layers/gate.md#msgtr--measure-gates--requirements-evidenced-and-accepted-triggers-decision-values)
+
+- [MSGTR-B05 — `trigger-judged` is a judgment on the ADRs and decisions whose question reads each judged trigger against the project, a `never` one not asked.](layers/gate.md#msgtr--measure-gates--requirements-evidenced-and-accepted-triggers-decision-values)
+
+- [MSGTR-E01 — A measured record with no measure, or a report missing or older than what realises the record; a report that misses the target.](layers/gate.md#msgtr--measure-gates--requirements-evidenced-and-accepted-triggers-decision-values)
+
+- [MSGTR-E02 — A trigger that does not read, or a report without its field.](layers/gate.md#msgtr--measure-gates--requirements-evidenced-and-accepted-triggers-decision-values)
+
+- [MSGTR-E03 — A marked value the record does not say, or the marked line and the next do not hold; a mark naming a record no map declares.](layers/gate.md#msgtr--measure-gates--requirements-evidenced-and-accepted-triggers-decision-values)
 
 ### [MKSTP — MockStampGenerator — writes the missing `@contract` stamps, and never rewrites one](layers/gate.md#mkstp--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
 
@@ -9725,6 +9745,16 @@ in `layers/`.
 - [ARITR-B03 — A selector of every depth (`select: "**"`) finds each map holding its leaf key — a design token's `$value` —, named by its path of keys joined by dots, in sorted order. (`leaves`)](layers/scan.md#aritr--artifact-items--the-things-another-tools-file-holds-each-with-its-code-version-and-revision)
 
 - [ARITR-E01 — The converter fails, or the content is not YAML or JSON.](layers/scan.md#aritr--artifact-items--the-things-another-tools-file-holds-each-with-its-code-version-and-revision)
+
+### [MSURS — Measures, triggers and decision values — what a record is measured by, and where its value lives](layers/scan.md#msurs--measures-triggers-and-decision-values--what-a-record-is-measured-by-and-where-its-value-lives)
+
+- [MSURS-B01 — A measure and a trigger read their record, report, field or pattern, comparison and line; a judged and a never trigger read as such; a quoted value keeps its spaces. (`ExtractMeasures`, `Measure`)](layers/scan.md#msurs--measures-triggers-and-decision-values--what-a-record-is-measured-by-and-where-its-value-lives)
+
+- [MSURS-B02 — The value is read from the report by its dotted path — keys and indexes, a number or a numeric string — or by the first group of its pattern, a decimal comma read as a point, and confronted with the target. (`Measure.Value`, `Measure.Holds`)](layers/scan.md#msurs--measures-triggers-and-decision-values--what-a-record-is-measured-by-and-where-its-value-lives)
+
+- [MSURS-B03 — A decision's value the code marks is read with its line, and a value is found in a text only as a whole token. (`ExtractParams`, `Param`, `HasValue`)](layers/scan.md#msurs--measures-triggers-and-decision-values--what-a-record-is-measured-by-and-where-its-value-lives)
+
+- [MSURS-E01 — An annotation with no report, both or neither of field and pattern, no comparison, a target that is no number, or a pattern with no group; a report that is not JSON, lacks the field, or holds no number there.](layers/scan.md#msurs--measures-triggers-and-decision-values--what-a-record-is-measured-by-and-where-its-value-lives)
 
 ### [PRFLP — ProgressFile — a plan's progress companion: how it is named, and how two sides of it merge](layers/scan.md#prflp--progressfile--a-plans-progress-companion-how-it-is-named-and-how-two-sides-of-it-merge)
 

@@ -207,6 +207,7 @@ Cada gate abaixo é gerado do catálogo no código. O `anchors init` semeia os q
 | [`contract-version-bumped`](/pt/docs/gates/contract-version-bumped/) | `contract` | Every change of a contract's operation or schema since the base carries its jump: a minor or a major for its payload, a patch for its handler alone |
 | [`cross-unit-citation`](/pt/docs/gates/cross-unit-citation/) | `spec` | The spec cites no rule of another unit — a shared rule lives in the product |
 | [`data-ownership`](/pt/docs/gates/data-ownership/) | `spec` | Every store an architecture spec names is owned by one container |
+| [`decision-parameter`](/pt/docs/gates/decision-parameter/) | `code` | Every value the code marks with @param is the value its decision record says, and the one the marked line holds |
 | [`decision-realised`](/pt/docs/gates/decision-realised/) | `adr` `decision` | Every accepted decision is cited where it is carried out, or says @no-code: why |
 | [`dep-declared`](/pt/docs/gates/dep-declared/) | `code` `test` | Every import of a governed file carries `@dep:` with the code of the file it uses, or `@no-dep: <reason>` |
 | [`dep-honored`](/pt/docs/gates/dep-honored/) | `code` `test` | Every `@dep:` flag names the code of the file its import resolves to |
@@ -230,11 +231,15 @@ Cada gate abaixo é gerado do catálogo no código. O `anchors init` semeia os q
 | [`record-history-kept`](/pt/docs/gates/record-history-kept/) | `adr` `decision` `requirement` `principle` `premise` | No record is erased from its file: it is revised or superseded |
 | [`record-shape`](/pt/docs/gates/record-shape/) | `adr` `decision` `requirement` `principle` `premise` | Every record has a status the vocabulary knows, and a superseded one names its successor |
 | [`relationship-honored`](/pt/docs/gates/relationship-honored/) | `spec` | Code in one container depends on another only along a declared relationship |
+| [`requirement-accepted`](/pt/docs/gates/requirement-accepted/) | `requirement` | Every requirement the layer says is accepted by a scenario is cited by a feature of the map |
+| [`requirement-evidenced`](/pt/docs/gates/requirement-evidenced/) | `requirement` | Every requirement the layer says is measured carries an @measure, and its report is there, newer than the last change of what realises it, and meets its target |
 | [`runbook-for-failure`](/pt/docs/gates/runbook-for-failure/) | `spec` | Every failure a spec declares has a runbook that names it, when the project keeps runbooks |
 | [`schema-bound`](/pt/docs/gates/schema-bound/) | `code` `test` | Every object the code marks as a schema of the contract binds, between @schema and @schema-end, the properties the contract has, as many as it declares |
 | [`states-designed`](/pt/docs/gates/states-designed/) | `spec` | Every state a spec registers has its frame in the design (<CODE>-<state>) |
 | [`table-specified`](/pt/docs/gates/table-specified/) | `schema` | Every table of a data model names the spec of the model it stores |
 | [`token-defined`](/pt/docs/gates/token-defined/) | `code` | Every design token the code uses, by the design layer's token_pattern, exists in the tokens |
+| [`trigger-fired`](/pt/docs/gates/trigger-fired/) | `adr` `decision` `requirement` | No measurable @trigger of a record holds — one that holds sends the record to be revisited |
+| [`trigger-judged`](/pt/docs/gates/trigger-judged/) | `adr` `decision` | Each record of this file may say when it is to be revisited — its revisit trigger, in prose, or an `@trigger: <CODE> judged` mark |
 | [`twins-agree`](/pt/docs/gates/twins-agree/) | `contract` `schema` `architecture` `design` | Every item another artifact holds as a twin of the contract's — a GraphQL type, a table — has the same fields as its namesake |
 | [`used-by-declared`](/pt/docs/gates/used-by-declared/) | `code` `test` | Every symbol another file imports carries `@used-by:` with exactly the codes of who imports it |
 | [`version-tested`](/pt/docs/gates/version-tested/) | `contract` | Every version an operation promises — its own and those it still serves — has a test marked @operationId: <id>@<version> |

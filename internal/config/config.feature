@@ -659,3 +659,9 @@ Feature: Config — loads the project's anchors.yaml, refuses what it cannot hon
     Given the architecture module with its method guide, and its matrix-honours-guide naming no guide
     When the configuration loads
     Then the gate's guide is the module's method, and a gate of no module keeps none
+
+  @CNFGO-B91 @unit-level
+  Scenario: A record layer says which codes are measured and which a scenario accepts
+    Given a requirements layer whose RNF codes are measured and RF codes accepted
+    When the configuration loads
+    Then the layer keeps both patterns, and a measured pattern that is no expression is refused

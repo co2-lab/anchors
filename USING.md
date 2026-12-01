@@ -287,6 +287,36 @@ O código cita a decisão que realiza escrevendo o código dela (`// D-14: lote 
 `record-shape`, `record-cited-exists`, `record-cited-superseded`, `record-history-kept`,
 `decision-realised`.
 
+Uma decisão comparada por critérios guarda a matriz no próprio ADR, num bloco ` ```radar `
+(escala, critérios com peso, opções com nota e evidência, veto, escolha, ajustes, `decisive:`,
+`svg:` e `revisions:`). `anchors radar` escreve a tabela entre `<!-- radar:start -->` e
+`<!-- radar:end -->` e o gráfico em `svg:`, nas palavras do `lang` do projeto; `anchors radar
+--recalc` diz, sem escrever nada, quais decisões tiveram o vencedor mudado e quem as cita. Os
+gates: `matrix-floor`, `radar-rendered`, `matrix-fragile`, `matrix-history`,
+`matrix-honours-guide` (julgamento contra o guia de método do módulo) e `matrix-guide-shape`.
+
+Um registro diz como é medido e quando é revisitado, e o código marca onde mora o valor que uma
+decisão fixou — sempre por anotação com o código do registro:
+
+```markdown
+| RNF-02 | 50 req/s | <!-- @measure: RNF-02 report=load/k6.json field=metrics.http_reqs.values.rate >= 50 --> |
+| D-18 | Espera de 1 a 60 s | <!-- @trigger: D-18 report=load/lag.json field=lag_seconds > 60 --> |
+| ADR-0003 | … | <!-- @trigger: ADR-0003 judged --> |
+```
+
+```go
+// @param: D-14=100
+const batchSize = 100
+```
+
+A camada de requisitos diz quais códigos precisam de medida e quais um cenário aceita:
+`measured: 'RNF-\d+'`, `accepted: 'RF-\d+'`. Os gates: `requirement-evidenced` (relatório
+presente, mais novo que a última mudança de quem cita o requisito, e dentro da meta),
+`requirement-accepted` (uma feature cita o RF), `trigger-fired` (o gatilho mensurável que vale
+manda revisitar), `trigger-judged` (julgamento) e `decision-parameter` (o valor do `@param` é o
+do registro e o da linha marcada: ajustar o número e esquecer o registro diverge). Um ADR que
+governa uma camada (`governs`) é conferido pelo julgamento que já existe para guias.
+
 ## 5. O ciclo de trabalho
 
 ```
