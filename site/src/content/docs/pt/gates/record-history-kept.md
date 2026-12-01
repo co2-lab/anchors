@@ -10,7 +10,7 @@ No record is erased from its file: it is revised or superseded.
 | Propriedade | Valor |
 | --- | --- |
 | Verificação | `record-history-kept` |
-| Confronta | `adr` `decision` `requirement` `principle` `premise` |
+| Confronta | `adr` `decision` `requirement` `principle` `premise` `risk` `threat` `vulnerability` |
 | Bloqueante por padrão — projeto novo | sim |
 | Bloqueante por padrão — projeto existente | não — informa |
 
@@ -19,7 +19,7 @@ No record is erased from its file: it is revised or superseded.
 ```yaml
 gates:
   - name: record-history-kept
-    on: [adr, decision, requirement, principle, premise]
+    on: [adr, decision, requirement, principle, premise, risk, threat, vulnerability]
     check: record-history-kept
 ```
 

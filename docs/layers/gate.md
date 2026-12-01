@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:875700b75af88f66 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:677bc506628c7112 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 109 units and 1564 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 110 units and 1576 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APISP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -3917,6 +3917,68 @@ reasoning decides which citations move: only those on a line the branch added.
 - **RVRNR-I02** — The rewrite is one pass: a chain of renames (`R0003→R0004`, `R0004→R0005`) never cascades.
 
 - **RVRNR-X01** — Does not rewrite a revision cited without its unit code.
+
+
+## RSKGT — Risk gates — risks, threats and vulnerabilities confronted with their numbers, owners, decisions, code and deadlines
+
+The risk module confronts a project's records of risk with what they say and with the rest of the
+project. Its records are rows of tables in the project's own shape: each layer names the header
+of each field it has (`columns:`), and the gates read the cell under it (DCRCD).
+
+```yaml
+layers:
+  risks:
+    kind: risk
+    pattern: "docs/risks.md"
+    code_pattern: 'R\d{2}'
+    columns: { probability: "Prob.", impact: Impact, exposure: Exposure, response: Response, owner: Owner }
+    respond_at: 6
+    owners: [SRE, Architect]
+  vulnerabilities:
+    kind: vulnerability
+    pattern: "docs/vulnerabilities.md"
+    code_pattern: 'V-\d{2}'
+    columns: { severity: Severity, status: Status }
+    severities: { crítica: critical, alta: high }
+    deadlines: { critical: 7d, high: 30d, medium: 90d }
+```
+
+- `risk-exposure-computed`: each risk's exposure is its probability times its impact, each a
+  number or a word of the layer's `scale:`.
+- `risk-owned`: each risk names its owner, one of the roles the layer's `owners:` declares.
+- `risk-responded`: each open risk at or above `respond_at:` names its response — a record that
+  exists, or a file it links to.
+- `risk-accepted-decided`: each accepted risk or vulnerability cites the accepted decision that
+  accepts it.
+- `threat-controlled`: each threat whose control is implemented or tested is cited by the code or
+  a test that carries it.
+- `vulnerability-deadline`: no open vulnerability is past the deadline its severity gives, counted
+  from its `found` column or from the commit that first wrote its code.
+
+
+- **RSKGT-B01** — Each risk whose exposure is its probability times its impact, each read as a number or a word of the layer's scale, passes; a layer that names no probability, impact or exposure column is skipped. (`checkRiskExposureComputed`, `riskNumber`)
+
+- **RSKGT-B02** — Each risk naming an owner among the layer's `owners:` passes; with no `owners:`, every risk naming one is pending, the roles left to declare. (`checkRiskOwned`)
+
+- **RSKGT-B03** — Each open risk — so written, or with no status — at or above `respond_at:` whose response names a record of the map, or links to a file that exists, passes; a risk below it, or closed, is not asked. (`checkRiskResponded`, `responseNamed`)
+
+- **RSKGT-B04** — Each accepted risk or vulnerability whose row cites an accepted ADR or decision passes. (`checkRiskAcceptedDecided`)
+
+- **RSKGT-B05** — Each threat whose control is implemented or tested, cited by a file of code or a test, passes. (`checkThreatControlled`)
+
+- **RSKGT-B06** — An open vulnerability is due the days its canonical severity's deadline gives after it was found — its `found` column, else the commit that first wrote its code into the file —; none past due passes, and a severity with no deadline is not asked. (`checkVulnerabilityDeadline`, `severityOf`, `foundAt`)
+
+- **RSKGT-E01** — A risk's exposure is not its probability times its impact, or one of the three is neither a number nor a word of the scale.
+
+- **RSKGT-E02** — A risk names no owner, or one the layer's `owners:` does not declare.
+
+- **RSKGT-E03** — An open risk at or above `respond_at:` whose response names no record that exists and links to no file.
+
+- **RSKGT-E04** — An accepted risk or vulnerability whose row cites no accepted decision.
+
+- **RSKGT-E05** — A threat whose control is said implemented or tested, cited by no code nor test.
+
+- **RSKGT-E06** — An open vulnerability past its deadline; one with no date to count from.
 
 
 ## RTDCL — RouteDeclared — a screen declares how one arrives, and names its neighbours

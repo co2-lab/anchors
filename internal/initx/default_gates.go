@@ -1119,15 +1119,15 @@ func catalogChecks(chosen map[string]bool, projetoNovo bool) []config.Gate {
 	add("code", config.Gate{Name: "data-ownership", On: []string{"spec"},
 		Measures: "every store an architecture spec names is owned by one container"})
 	// The records of the project's decisions (DCRCD) and the files that cite them.
-	add("code", config.Gate{Name: "record-code-unique", On: []string{"adr", "decision", "requirement", "principle", "premise"},
+	add("code", config.Gate{Name: "record-code-unique", On: []string{"adr", "decision", "requirement", "principle", "premise", "risk", "threat", "vulnerability"},
 		Measures: "no two records share a code"})
-	add("code", config.Gate{Name: "record-shape", On: []string{"adr", "decision", "requirement", "principle", "premise"},
+	add("code", config.Gate{Name: "record-shape", On: []string{"adr", "decision", "requirement", "principle", "premise", "risk", "threat", "vulnerability"},
 		Measures: "every record has a status the vocabulary knows, and a superseded one names its successor"})
-	add("code", config.Gate{Name: "record-cited-exists", On: []string{"spec", "code", "test", "doc", "adr", "decision"},
+	add("code", config.Gate{Name: "record-cited-exists", On: []string{"spec", "code", "test", "doc", "adr", "decision", "risk", "vulnerability"},
 		Measures: "every record a file cites is declared"})
 	add("code", config.Gate{Name: "record-cited-superseded", On: []string{"spec", "code", "test", "doc"},
 		Measures: "no file cites a superseded record instead of its successor"})
-	add("code", config.Gate{Name: "record-history-kept", On: []string{"adr", "decision", "requirement", "principle", "premise"},
+	add("code", config.Gate{Name: "record-history-kept", On: []string{"adr", "decision", "requirement", "principle", "premise", "risk", "threat", "vulnerability"},
 		Measures: "no record is erased from its file: it is revised or superseded"})
 	add("code", config.Gate{Name: "decision-realised", On: []string{"adr", "decision"},
 		Measures: "every accepted decision is cited where it is carried out, or says @no-code: why"})
@@ -1180,6 +1180,19 @@ func catalogChecks(chosen map[string]bool, projetoNovo bool) []config.Gate {
 			"marked `never` is not asked."})
 	add("code", config.Gate{Name: "matrix-history", On: []string{"adr"},
 		Measures: "an accepted decision whose weights or scores changed since the base carries a new revision row, with its date and why"})
+	// The risk module (RSKGT): risks, threats and vulnerabilities, read by the layer's columns.
+	add("code", config.Gate{Name: "risk-exposure-computed", On: []string{"risk"},
+		Measures: "every risk's exposure is its probability times its impact, numbers or words of the layer's scale"})
+	add("code", config.Gate{Name: "risk-owned", On: []string{"risk"},
+		Measures: "every risk names its owner, one of the roles the layer's owners: declares"})
+	add("code", config.Gate{Name: "risk-responded", On: []string{"risk"},
+		Measures: "every open risk at or above the layer's respond_at names its response: a record that exists or a file it links to"})
+	add("code", config.Gate{Name: "risk-accepted-decided", On: []string{"risk", "vulnerability"},
+		Measures: "every accepted risk or vulnerability cites the accepted decision that accepts it"})
+	add("code", config.Gate{Name: "threat-controlled", On: []string{"threat"},
+		Measures: "every threat whose control is implemented or tested is cited by the code or a test that carries it"})
+	add("code", config.Gate{Name: "vulnerability-deadline", On: []string{"vulnerability"},
+		Measures: "no open vulnerability is past the deadline its severity gives: a critical or high one fails, another is pending"})
 	add("code", config.Gate{Name: "api-contracts-resolve", On: []string{"code"}, Tags: []string{"interface"},
 		Measures: "every contract an API unit's body and responses cite is a spec with a Domain, and no response leaves its contract unsaid"})
 	add("code", config.Gate{Name: "api-errors-declared", On: []string{"code"}, Tags: []string{"interface"},

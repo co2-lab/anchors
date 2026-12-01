@@ -10,7 +10,7 @@ No record is erased from its file: it is revised or superseded.
 | Property | Value |
 | --- | --- |
 | Checker | `record-history-kept` |
-| Confronts | `adr` `decision` `requirement` `principle` `premise` |
+| Confronts | `adr` `decision` `requirement` `principle` `premise` `risk` `threat` `vulnerability` |
 | Blocking by default — new project | yes |
 | Blocking by default — existing project | no — informs |
 
@@ -34,7 +34,7 @@ that cite them:
 ```yaml
 gates:
   - name: record-history-kept
-    on: [adr, decision, requirement, principle, premise]
+    on: [adr, decision, requirement, principle, premise, risk, threat, vulnerability]
     check: record-history-kept
 ```
 

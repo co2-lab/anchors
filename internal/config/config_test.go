@@ -2207,6 +2207,30 @@ func TestLayerRecords(t *testing.T) {
 	})
 }
 
+func TestRiskLayers(t *testing.T) {
+	t.Run("CNFGO-B92: A risk layer says its columns, scale, threshold, owners, severities and deadlines", func(t *testing.T) {
+		c, err := load(t, "version: 8\nlayers:\n  risks:\n    kind: risk\n    pattern: \"r.md\"\n    code_pattern: 'R\\d{2}'\n    columns: { probability: \"Prob.\" }\n    scale: { baixa: 1 }\n    respond_at: 6\n    owners: [SRE]\n  vulns:\n    kind: vulnerability\n    pattern: \"v.md\"\n    severities: { alta: high }\n    deadlines: { high: 30d }\n")
+		if err != nil {
+			t.Fatal(err)
+		}
+		r, v := c.Layers["risks"], c.Layers["vulns"]
+		if r.Columns["probability"] != "Prob." || r.Scale["baixa"] != 1 || r.RespondAt == nil || *r.RespondAt != 6 || r.Owners[0] != "SRE" || v.Severities["alta"] != "high" || v.Deadlines["high"] != "30d" {
+			t.Errorf("%+v %+v", r, v)
+		}
+		if d, ok := DeadlineDays("30d"); !ok || d != 30 {
+			t.Errorf("30d is %d days", d)
+		}
+	})
+	t.Run("CNFGO-E18: A severity or a deadline nobody can count is refused", func(t *testing.T) {
+		if _, err := load(t, "version: 8\nlayers:\n  vulns:\n    kind: vulnerability\n    pattern: \"v.md\"\n    severities: { alta: severe }\n"); err == nil || !strings.Contains(err.Error(), "layers.vulns.severities") {
+			t.Errorf("%v", err)
+		}
+		if _, err := load(t, "version: 8\nlayers:\n  vulns:\n    kind: vulnerability\n    pattern: \"v.md\"\n    deadlines: { high: a month }\n"); err == nil || !strings.Contains(err.Error(), "layers.vulns.deadlines") {
+			t.Errorf("%v", err)
+		}
+	})
+}
+
 func TestArchitectureMode(t *testing.T) {
 	t.Run("CNFGO-B86: The project says which source of its architecture rules: config, spec, dsl or none", func(t *testing.T) {
 		if c, err := load(t, "version: 8\narchitecture_mode: spec\n"); err != nil || c.ArchitectureMode != "spec" {
@@ -2274,7 +2298,7 @@ func TestModules(t *testing.T) {
 	})
 	t.Run("CNFGO-E20: A module Anchors does not have, or a severity out of order, refuses the configuration", func(t *testing.T) {
 		for body, says := range map[string]string{
-			"modules:\n  risk: {}\n": "no module of that name",
+			"modules:\n  cost: {}\n": "no module of that name",
 			"modules:\n  architecture: { severity: { fail: inform, pending: block } }\n": "modules.architecture.severity",
 		} {
 			if _, err := load(t, "version: 8\n"+body); err == nil || !strings.Contains(err.Error(), says) {

@@ -430,6 +430,7 @@ func fileOf(root, rel, layer, kind string, content []byte, cfg *config.Config) F
 		f.Architecture = extractArchitecture(content, cs, cfg)
 	}
 	f.Records = extractRecords(content, cfg.Layers[layer])
+	rowCites(content, f.Records, cfg)
 	f.RecordCites = recordCites(content, f.Records, cfg)
 	f.Evidence = EvidenceOf(kind, rel, content, cfg)
 	f.CaptureCodes = captureCodes(rel, content, cs)

@@ -10,7 +10,7 @@ Every record has a status the vocabulary knows, and a superseded one names its s
 | Propriedade | Valor |
 | --- | --- |
 | Verificação | `record-shape` |
-| Confronta | `adr` `decision` `requirement` `principle` `premise` |
+| Confronta | `adr` `decision` `requirement` `principle` `premise` `risk` `threat` `vulnerability` |
 | Bloqueante por padrão — projeto novo | sim |
 | Bloqueante por padrão — projeto existente | não — informa |
 
@@ -19,7 +19,7 @@ Every record has a status the vocabulary knows, and a superseded one names its s
 ```yaml
 gates:
   - name: record-shape
-    on: [adr, decision, requirement, principle, premise]
+    on: [adr, decision, requirement, principle, premise, risk, threat, vulnerability]
     check: record-shape
 ```
 

@@ -45,4 +45,28 @@ func TestExtractRecords(t *testing.T) {
 			t.Errorf("the record's own code is not a citation: %v", c)
 		}
 	})
+	t.Run("DCRCD-B04: A layer that names its columns reads each field under its header, its status from its column, and the row's citations", func(t *testing.T) {
+		risks := config.Layer{Kind: "risk", CodePattern: `R\d{2}`, Statuses: map[string]string{"aberto": "open"},
+			Columns: map[string]string{"probability": "Prob.", "impact": "Impacto", "exposure": "Exposição", "owner": "Dono", "status": "Situação"}}
+		decisions := config.Layer{Kind: "decision", CodePattern: `D-\d+`}
+		text := "| ID | Risco | **Prob.** | Impacto | Exposição | Resposta | Dono | Situação |\n|---|---|---:|---:|---:|---|---|---|\n| R01 | accepted risk | 2 | 3 | 6 | aceito pela D-03 | SRE | aberto |\n"
+		rs := extractRecords([]byte(text), risks)
+		if len(rs) != 1 || rs[0].Fields["probability"] != "2" || rs[0].Fields["exposure"] != "6" || rs[0].Fields["owner"] != "SRE" || rs[0].Status != "open" {
+			t.Fatalf("%+v", rs)
+		}
+		rowCites([]byte(text), rs, &config.Config{Layers: map[string]config.Layer{"risks": risks, "decisions": decisions}})
+		if strings.Join(rs[0].Cites, ",") != "D-03" {
+			t.Errorf("the row's citations: %v", rs[0].Cites)
+		}
+	})
+	t.Run("DCRCD-B05: Each kind of record has its own canonical statuses", func(t *testing.T) {
+		vulns := config.Layer{Kind: "vulnerability", CodePattern: `V-\d{2}`, Statuses: map[string]string{"corrigida": "fixed", "aberta": "open"}}
+		rs := extractRecords([]byte("| V-01 | x | Corrigida |\n| V-02 | y | Aberta |\n"), vulns)
+		if len(rs) != 2 || rs[0].Status != "fixed" || rs[1].Status != "open" {
+			t.Errorf("%+v", rs)
+		}
+		if strings.Join(StatusesOf("risk"), ",") != "open,mitigated,accepted,closed" || StatusesOf("decision")[0] != "proposed" {
+			t.Errorf("%v %v", StatusesOf("risk"), StatusesOf("decision"))
+		}
+	})
 }

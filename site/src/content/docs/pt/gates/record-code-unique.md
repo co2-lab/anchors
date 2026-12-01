@@ -10,7 +10,7 @@ No two records share a code.
 | Propriedade | Valor |
 | --- | --- |
 | Verificação | `record-code-unique` |
-| Confronta | `adr` `decision` `requirement` `principle` `premise` |
+| Confronta | `adr` `decision` `requirement` `principle` `premise` `risk` `threat` `vulnerability` |
 | Bloqueante por padrão — projeto novo | sim |
 | Bloqueante por padrão — projeto existente | não — informa |
 
@@ -19,7 +19,7 @@ No two records share a code.
 ```yaml
 gates:
   - name: record-code-unique
-    on: [adr, decision, requirement, principle, premise]
+    on: [adr, decision, requirement, principle, premise, risk, threat, vulnerability]
     check: record-code-unique
 ```
 

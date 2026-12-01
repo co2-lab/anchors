@@ -49,7 +49,7 @@ func TestModuleCmd(t *testing.T) {
 		}
 	})
 	t.Run("MDCMR-E01: A module Anchors does not have fails naming the ones it has", func(t *testing.T) {
-		if _, err := runModule(t, "show", "risk", "--root", t.TempDir()); err == nil || !strings.Contains(err.Error(), "Anchors has: architecture") {
+		if _, err := runModule(t, "show", "cost", "--root", t.TempDir()); err == nil || !strings.Contains(err.Error(), "Anchors has: architecture, risk") {
 			t.Errorf("%v", err)
 		}
 	})

@@ -10,7 +10,7 @@ Every record a file cites is declared.
 | Propriedade | Valor |
 | --- | --- |
 | Verificação | `record-cited-exists` |
-| Confronta | `spec` `code` `test` `doc` `adr` `decision` |
+| Confronta | `spec` `code` `test` `doc` `adr` `decision` `risk` `vulnerability` |
 | Bloqueante por padrão — projeto novo | sim |
 | Bloqueante por padrão — projeto existente | não — informa |
 
@@ -19,7 +19,7 @@ Every record a file cites is declared.
 ```yaml
 gates:
   - name: record-cited-exists
-    on: [spec, code, test, doc, adr, decision]
+    on: [spec, code, test, doc, adr, decision, risk, vulnerability]
     check: record-cited-exists
 ```
 

@@ -10,7 +10,7 @@ No two records share a code.
 | Property | Value |
 | --- | --- |
 | Checker | `record-code-unique` |
-| Confronts | `adr` `decision` `requirement` `principle` `premise` |
+| Confronts | `adr` `decision` `requirement` `principle` `premise` `risk` `threat` `vulnerability` |
 | Blocking by default — new project | yes |
 | Blocking by default — existing project | no — informs |
 
@@ -34,7 +34,7 @@ that cite them:
 ```yaml
 gates:
   - name: record-code-unique
-    on: [adr, decision, requirement, principle, premise]
+    on: [adr, decision, requirement, principle, premise, risk, threat, vulnerability]
     check: record-code-unique
 ```
 

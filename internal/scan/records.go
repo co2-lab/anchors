@@ -31,6 +31,10 @@ type Record struct {
 	// NoCode is why the record is realised by no code — a process decision (`@no-code: why`).
 	NoCode string `yaml:"no_code,omitempty"`
 	Line   int    `yaml:"line"`
+	// Fields are the cells of a row under the headers its layer's `columns:` name, by field.
+	Fields map[string]string `yaml:"fields,omitempty"`
+	// Cites are the record codes the row names, other than its own, when its layer reads columns.
+	Cites []string `yaml:"cites,omitempty"`
 }
 
 var (
@@ -39,7 +43,30 @@ var (
 	noCodeRE       = regexp.MustCompile(`@no-code:\s*(\S[^|\n]*)`)
 )
 
-var canonicalStatus = map[string]bool{"proposed": true, "accepted": true, "superseded": true, "rejected": true, "deprecated": true}
+// StatusesOf are the canonical statuses of a kind of record: a decision is proposed, accepted,
+// superseded…; a risk is open, mitigated, accepted or closed; a threat's control is planned,
+// implemented, tested or accepted; a vulnerability is open, fixed or accepted (RSKGT).
+func StatusesOf(kind string) []string {
+	switch kind {
+	case "risk":
+		return []string{"open", "mitigated", "accepted", "closed"}
+	case "threat":
+		return []string{"planned", "implemented", "tested", "accepted"}
+	case "vulnerability":
+		return []string{"open", "fixed", "accepted"}
+	}
+	return []string{"proposed", "accepted", "superseded", "rejected", "deprecated"}
+}
+
+// isCanonical says whether a status is one of the kind's canonical names.
+func isCanonical(status, kind string) bool {
+	for _, c := range StatusesOf(kind) {
+		if c == status {
+			return true
+		}
+	}
+	return false
+}
 
 // statusOf is a status written in the project's words, in its canonical name: the layer's
 // synonyms first, then the canonical names themselves.
@@ -53,7 +80,7 @@ func statusOf(raw string, l config.Layer) string {
 			return canonical
 		}
 	}
-	for _, c := range []string{"proposed", "accepted", "superseded", "rejected", "deprecated"} {
+	for _, c := range StatusesOf(l.Kind) {
 		if strings.HasPrefix(s, c) {
 			return c
 		}
@@ -72,22 +99,39 @@ func extractRecords(content []byte, l config.Layer) []Record {
 	text := string(content)
 	lines := strings.Split(text, "\n")
 	var out []Record
+	var header []string
 	for i, line := range lines {
 		trim := strings.TrimSpace(line)
 		if !strings.HasPrefix(trim, "|") {
 			continue
 		}
 		cells := strings.Split(strings.Trim(trim, "|"), "|")
+		if i+1 < len(lines) && tableSeparatorRE.MatchString(strings.TrimSpace(lines[i+1])) {
+			header = header[:0]
+			for _, c := range cells {
+				header = append(header, headerName(c))
+			}
+			continue
+		}
 		first := stripInlineCode(strings.TrimSpace(cells[0]))
 		m := codeRE.FindStringSubmatch(first)
 		if len(m) < 2 || strings.TrimSpace(first) != m[1] {
 			continue
 		}
 		r := Record{Code: m[1], Kind: l.Kind, Line: i + 1}
-		for _, c := range cells[1:] {
-			if st := statusOf(c, l); canonicalStatus[st] {
-				r.Status = st
-				break
+		if len(l.Columns) > 0 {
+			// The layer names its columns: each field is the cell under its header, and the status
+			// is the one its column holds, never a word met in another cell.
+			r.Fields = fieldsOf(cells, header, l.Columns)
+			if st := r.Fields["status"]; st != "" {
+				r.Status = statusOf(st, l)
+			}
+		} else {
+			for _, c := range cells[1:] {
+				if st := statusOf(c, l); isCanonical(st, l.Kind) {
+					r.Status = st
+					break
+				}
 			}
 		}
 		if s := supersededRE.FindStringSubmatch(trim); len(s) > 1 {
@@ -124,6 +168,47 @@ func extractRecords(content []byte, l config.Layer) []Record {
 		return []Record{r}
 	}
 	return nil
+}
+
+var tableSeparatorRE = regexp.MustCompile(`^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?$`)
+
+// headerName is a header cell as the layer's columns name it: without emphasis, code marks and
+// case.
+func headerName(cell string) string {
+	return strings.ToLower(strings.Trim(strings.TrimSpace(cell), "*_` "))
+}
+
+// fieldsOf are the row's cells under the headers the layer's columns name, by field.
+func fieldsOf(cells, header []string, columns map[string]string) map[string]string {
+	out := map[string]string{}
+	for field, head := range columns {
+		want := headerName(head)
+		for i, h := range header {
+			if h == want && i < len(cells) {
+				if v := strings.TrimSpace(cells[i]); v != "" {
+					out[field] = v
+				}
+				break
+			}
+		}
+	}
+	if len(out) == 0 {
+		return nil
+	}
+	return out
+}
+
+// rowCites are, for each record a layer reads by columns, the record codes its row names other
+// than its own: the decision that accepts a risk, the runbook that answers it.
+func rowCites(content []byte, records []Record, cfg *config.Config) {
+	lines := strings.Split(string(content), "\n")
+	for i := range records {
+		r := &records[i]
+		if r.Fields == nil || r.Line < 1 || r.Line > len(lines) {
+			continue
+		}
+		r.Cites = recordCites([]byte(lines[r.Line-1]), []Record{*r}, cfg)
+	}
 }
 
 // codeREs are the record patterns compiled, by pattern.
@@ -173,3 +258,7 @@ func recordCites(content []byte, own []Record, cfg *config.Config) []string {
 	}
 	return out
 }
+
+// CitesIn are the record codes a text names, by the patterns of the project's record layers:
+// a cell of a row, read by a gate.
+func CitesIn(text string, cfg *config.Config) []string { return recordCites([]byte(text), nil, cfg) }

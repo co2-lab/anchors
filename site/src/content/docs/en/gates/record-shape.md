@@ -10,7 +10,7 @@ Every record has a status the vocabulary knows, and a superseded one names its s
 | Property | Value |
 | --- | --- |
 | Checker | `record-shape` |
-| Confronts | `adr` `decision` `requirement` `principle` `premise` |
+| Confronts | `adr` `decision` `requirement` `principle` `premise` `risk` `threat` `vulnerability` |
 | Blocking by default — new project | yes |
 | Blocking by default — existing project | no — informs |
 
@@ -34,7 +34,7 @@ that cite them:
 ```yaml
 gates:
   - name: record-shape
-    on: [adr, decision, requirement, principle, premise]
+    on: [adr, decision, requirement, principle, premise, risk, threat, vulnerability]
     check: record-shape
 ```
 

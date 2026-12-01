@@ -2,7 +2,7 @@
 # @anchors
 #   code: MDFRC
 #   ref: MDCMR
-#   updated_at: 2026-11-30
+#   updated_at: 2026-12-01
 #   layer: feature
 
 @MDCMR
@@ -21,5 +21,5 @@ Feature: Module
 
   @MDCMR-E01 @unit-level
   Scenario: A module Anchors does not have
-    When module show risk runs
+    When module show cost runs
     Then it fails naming the modules Anchors has

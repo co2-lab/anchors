@@ -1742,6 +1742,23 @@ type Layer struct {
 	// cite — the functional ones (MSURS).
 	Measured string `yaml:"measured,omitempty"`
 	Accepted string `yaml:"accepted,omitempty"`
+	// Columns are the headers a record table writes each field under, by field — `status`,
+	// `probability`, `impact`, `exposure`, `response`, `owner`, `severity`, `found`… —, in the
+	// project's words (`probability: "Prob."`): Anchors proposes no table shape (RSKGT).
+	Columns map[string]string `yaml:"columns,omitempty"`
+	// Scale is the number of each word a record writes for a probability, an impact or an
+	// exposure (`baixa: 1`), for a project that grades in words.
+	Scale map[string]float64 `yaml:"scale,omitempty"`
+	// RespondAt is the exposure from which an open risk must name its response.
+	RespondAt *float64 `yaml:"respond_at,omitempty"`
+	// Owners are the roles a risk may name as its owner.
+	Owners []string `yaml:"owners,omitempty"`
+	// Severities are the project's words for a severity, each mapped to its canonical name
+	// (`crítica: critical`), as Statuses are for a status.
+	Severities map[string]string `yaml:"severities,omitempty"`
+	// Deadlines are how long an open vulnerability may stay open, by canonical severity
+	// (`critical: 7d`), counted from its `found` column or from the commit that wrote it.
+	Deadlines map[string]string `yaml:"deadlines,omitempty"`
 	// TokenPattern is the regular expression a use of one of the layer's design tokens matches
 	// in the code, its first group the token's path (DSGTD).
 	TokenPattern string   `yaml:"token_pattern,omitempty"`
@@ -3845,6 +3862,9 @@ func (c *Config) validateItems() error {
 				}
 			}
 		}
+		if err := l.checkRiskFields(name); err != nil {
+			return err
+		}
 		if l.Severity != nil {
 			probe := Gate{Name: "layers." + name + ".severity", Blocking: Bool(true), Severity: l.Severity}
 			if err := probe.checkSeverity(); err != nil {
@@ -3930,6 +3950,42 @@ func validateNotify(routes []NotifyRoute) error {
 	return nil
 }
 
+// SeverityNames are the canonical severities a vulnerability layer maps its words to.
+var SeverityNames = []string{"critical", "high", "medium", "low"}
+
+// DeadlineDays is a deadline written as days (`7d`), and whether it is one.
+func DeadlineDays(s string) (int, bool) {
+	s = strings.TrimSpace(s)
+	if !strings.HasSuffix(s, "d") {
+		return 0, false
+	}
+	n, err := strconv.Atoi(strings.TrimSuffix(s, "d"))
+	return n, err == nil && n > 0
+}
+
+// checkRiskFields refuses a severity mapped to a name that is not canonical, and a deadline that
+// is not a number of days of a canonical severity (CNFGO-E18).
+func (l Layer) checkRiskFields(name string) error {
+	canonical := map[string]bool{}
+	for _, s := range SeverityNames {
+		canonical[s] = true
+	}
+	for word, sev := range l.Severities {
+		if !canonical[sev] {
+			return fmt.Errorf("layers.%s.severities.%s: %q — map it to critical, high, medium or low", name, word, sev)
+		}
+	}
+	for sev, d := range l.Deadlines {
+		if !canonical[sev] {
+			return fmt.Errorf("layers.%s.deadlines.%s: key by critical, high, medium or low", name, sev)
+		}
+		if _, ok := DeadlineDays(d); !ok {
+			return fmt.Errorf("layers.%s.deadlines.%s: %q — write a number of days, like 30d", name, sev, d)
+		}
+	}
+	return nil
+}
+
 // Module is a conformance module the project adopts: the method guide its judged gates read
 // (`method:`, a path in the project), and the severity that caps what its gates' verdicts do.
 type Module struct {
@@ -3946,6 +4002,10 @@ var ModuleGates = map[string][]string{
 		"trigger-fired", "trigger-judged", "decision-parameter",
 		"architecture-tree", "layer-in-container", "relationship-honored", "component-specified",
 		"api-on-relationship", "data-ownership", "containers-agree",
+	},
+	"risk": {
+		"risk-exposure-computed", "risk-owned", "risk-responded", "risk-accepted-decided",
+		"threat-controlled", "vulnerability-deadline",
 	},
 }
 
@@ -3965,7 +4025,7 @@ func ModuleOf(gate string) (string, bool) {
 func (c *Config) validateModules() error {
 	for name, m := range c.Modules {
 		if _, ok := ModuleGates[name]; !ok {
-			return fmt.Errorf("modules.%s: no module of that name (architecture)", name)
+			return fmt.Errorf("modules.%s: no module of that name (architecture, risk)", name)
 		}
 		if m.Severity != nil {
 			probe := Gate{Name: "modules." + name + ".severity", Blocking: Bool(true), Severity: m.Severity}

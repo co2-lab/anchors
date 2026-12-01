@@ -786,6 +786,22 @@
         "slug": "docs/gates/requirement-evidenced"
       },
       {
+        "label": "risk-accepted-decided",
+        "slug": "docs/gates/risk-accepted-decided"
+      },
+      {
+        "label": "risk-exposure-computed",
+        "slug": "docs/gates/risk-exposure-computed"
+      },
+      {
+        "label": "risk-owned",
+        "slug": "docs/gates/risk-owned"
+      },
+      {
+        "label": "risk-responded",
+        "slug": "docs/gates/risk-responded"
+      },
+      {
         "label": "runbook-for-failure",
         "slug": "docs/gates/runbook-for-failure"
       },
@@ -800,6 +816,10 @@
       {
         "label": "table-specified",
         "slug": "docs/gates/table-specified"
+      },
+      {
+        "label": "threat-controlled",
+        "slug": "docs/gates/threat-controlled"
       },
       {
         "label": "token-defined",
@@ -824,6 +844,10 @@
       {
         "label": "version-tested",
         "slug": "docs/gates/version-tested"
+      },
+      {
+        "label": "vulnerability-deadline",
+        "slug": "docs/gates/vulnerability-deadline"
       },
       {
         "label": "workflow-of-scenario",

@@ -93,6 +93,12 @@ func newModuleShowCmd() *cobra.Command {
 	return cmd
 }
 
+// moduleKinds say, by module, the kinds of record layer its gates read and what each declares.
+var moduleKinds = map[string]string{
+	"architecture": "kind adr, decision, requirement, principle or premise, with the pattern of their codes (code_pattern)",
+	"risk":         "kind risk, threat or vulnerability, with the pattern of their codes (code_pattern) and the header of each field\n(columns:); a risk layer its scale, respond_at and owners, a vulnerability layer its severities and deadlines",
+}
+
 // printModule says the module's gates, its method in effect, and the block that adopts it.
 func printModule(out io.Writer, name string, gates []string, cfg *config.Config) {
 	catalog := map[string]config.Gate{}
@@ -139,6 +145,5 @@ func printModule(out io.Writer, name string, gates []string, cfg *config.Config)
 			}
 		}
 	}
-	fmt.Fprintln(out, "\nThe record layers are yours to declare — kind adr, decision, requirement, principle or premise, with")
-	fmt.Fprintln(out, "the pattern of their codes (code_pattern). Remove the severity once the gates are green, to bar.")
+	fmt.Fprintf(out, "\nThe record layers are yours to declare — %s.\nRemove the severity once the gates are green, to bar.\n", moduleKinds[name])
 }

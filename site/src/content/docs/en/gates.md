@@ -225,24 +225,30 @@ Every gate below is generated from the catalog in the code. `anchors init` seeds
 | [`nav-symmetric`](/docs/gates/nav-symmetric/) | `spec` | A screen's Out leads to another exactly when that one's In comes from it |
 | [`operation-implemented`](/docs/gates/operation-implemented/) | `code` `contract` | Every operation of the contract has one handler marked @operationId, and every @operationId names an operation of the contract |
 | [`radar-rendered`](/docs/gates/radar-rendered/) | `adr` | The radar table an ADR shows is the one its data computes |
-| [`record-cited-exists`](/docs/gates/record-cited-exists/) | `spec` `code` `test` `doc` `adr` `decision` | Every record a file cites is declared |
+| [`record-cited-exists`](/docs/gates/record-cited-exists/) | `spec` `code` `test` `doc` `adr` `decision` `risk` `vulnerability` | Every record a file cites is declared |
 | [`record-cited-superseded`](/docs/gates/record-cited-superseded/) | `spec` `code` `test` `doc` | No file cites a superseded record instead of its successor |
-| [`record-code-unique`](/docs/gates/record-code-unique/) | `adr` `decision` `requirement` `principle` `premise` | No two records share a code |
-| [`record-history-kept`](/docs/gates/record-history-kept/) | `adr` `decision` `requirement` `principle` `premise` | No record is erased from its file: it is revised or superseded |
-| [`record-shape`](/docs/gates/record-shape/) | `adr` `decision` `requirement` `principle` `premise` | Every record has a status the vocabulary knows, and a superseded one names its successor |
+| [`record-code-unique`](/docs/gates/record-code-unique/) | `adr` `decision` `requirement` `principle` `premise` `risk` `threat` `vulnerability` | No two records share a code |
+| [`record-history-kept`](/docs/gates/record-history-kept/) | `adr` `decision` `requirement` `principle` `premise` `risk` `threat` `vulnerability` | No record is erased from its file: it is revised or superseded |
+| [`record-shape`](/docs/gates/record-shape/) | `adr` `decision` `requirement` `principle` `premise` `risk` `threat` `vulnerability` | Every record has a status the vocabulary knows, and a superseded one names its successor |
 | [`relationship-honored`](/docs/gates/relationship-honored/) | `spec` | Code in one container depends on another only along a declared relationship |
 | [`requirement-accepted`](/docs/gates/requirement-accepted/) | `requirement` | Every requirement the layer says is accepted by a scenario is cited by a feature of the map |
 | [`requirement-evidenced`](/docs/gates/requirement-evidenced/) | `requirement` | Every requirement the layer says is measured carries an @measure, and its report is there, newer than the last change of what realises it, and meets its target |
+| [`risk-accepted-decided`](/docs/gates/risk-accepted-decided/) | `risk` `vulnerability` | Every accepted risk or vulnerability cites the accepted decision that accepts it |
+| [`risk-exposure-computed`](/docs/gates/risk-exposure-computed/) | `risk` | Every risk's exposure is its probability times its impact, numbers or words of the layer's scale |
+| [`risk-owned`](/docs/gates/risk-owned/) | `risk` | Every risk names its owner, one of the roles the layer's owners: declares |
+| [`risk-responded`](/docs/gates/risk-responded/) | `risk` | Every open risk at or above the layer's respond_at names its response: a record that exists or a file it links to |
 | [`runbook-for-failure`](/docs/gates/runbook-for-failure/) | `spec` | Every failure a spec declares has a runbook that names it, when the project keeps runbooks |
 | [`schema-bound`](/docs/gates/schema-bound/) | `code` `test` | Every object the code marks as a schema of the contract binds, between @schema and @schema-end, the properties the contract has, as many as it declares |
 | [`states-designed`](/docs/gates/states-designed/) | `spec` | Every state a spec registers has its frame in the design (<CODE>-<state>) |
 | [`table-specified`](/docs/gates/table-specified/) | `schema` | Every table of a data model names the spec of the model it stores |
+| [`threat-controlled`](/docs/gates/threat-controlled/) | `threat` | Every threat whose control is implemented or tested is cited by the code or a test that carries it |
 | [`token-defined`](/docs/gates/token-defined/) | `code` | Every design token the code uses, by the design layer's token_pattern, exists in the tokens |
 | [`trigger-fired`](/docs/gates/trigger-fired/) | `adr` `decision` `requirement` | No measurable @trigger of a record holds — one that holds sends the record to be revisited |
 | [`trigger-judged`](/docs/gates/trigger-judged/) | `adr` `decision` | Each record of this file may say when it is to be revisited — its revisit trigger, in prose, or an `@trigger: <CODE> judged` mark |
 | [`twins-agree`](/docs/gates/twins-agree/) | `contract` `schema` `architecture` `design` | Every item another artifact holds as a twin of the contract's — a GraphQL type, a table — has the same fields as its namesake |
 | [`used-by-declared`](/docs/gates/used-by-declared/) | `code` `test` | Every symbol another file imports carries `@used-by:` with exactly the codes of who imports it |
 | [`version-tested`](/docs/gates/version-tested/) | `contract` | Every version an operation promises — its own and those it still serves — has a test marked @operationId: <id>@<version> |
+| [`vulnerability-deadline`](/docs/gates/vulnerability-deadline/) | `vulnerability` | No open vulnerability is past the deadline its severity gives: a critical or high one fails, another is pending |
 | [`workflow-of-scenario`](/docs/gates/workflow-of-scenario/) | `contract` | Every API workflow tagged with a scenario proves a scenario a spec declares |
 
 <!-- gate-reference:end -->

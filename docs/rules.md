@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:4b67aba9e9074885 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:56a06661a6bcda2f — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -3790,6 +3790,8 @@ in `layers/`.
 
 - [CNFGO-B91 — A record layer says which of its codes must carry a measure (`measured:`) and which a feature scenario must cite (`accepted:`), each a regular expression of codes (MSGTR).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
+- [CNFGO-B92 — A record layer of the risk module says, in the project's words, the header of each field (`columns:`), the number of each word of its scale (`scale:`), the exposure from which an open risk must respond (`respond_at:`), the roles that may own a risk (`owners:`), its severities' canonical names (`severities:`) and each canonical severity's deadline in days (`deadlines:`) (RSKGT). (`DeadlineDays`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+
 - [CNFGO-I01 — What the configuration writer saves, the loader reads back with the same layers and gates (`Save`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-I02 — Refusing unknown keys never refuses a known one: a file that uses only declared keys loads complete.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
@@ -3834,7 +3836,7 @@ in `layers/`.
 
 - [CNFGO-E17 — A layer's `code_pattern`, `token_pattern`, `measured` or `accepted` is no regular expression.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
-- [CNFGO-E18 — `architecture_mode` is another word.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+- [CNFGO-E18 — A layer maps a severity to a name that is not critical, high, medium or low, or keys a deadline by one, or writes a deadline that is not a number of days (`30d`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-E19 — A notify route takes no event or one Anchors does not produce, or its `webhook_env` is no variable's name — a URL written in its place included.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
@@ -6609,6 +6611,32 @@ in `layers/`.
 - [RVRNR-I02 — The rewrite is one pass: a chain of renames (`R0003→R0004`, `R0004→R0005`) never cascades.](layers/gate.md#rvrnr--revisionrenumber--the-revisions-a-branch-added-move-to-a-free-number-when-the-base-took-theirs)
 
 - [RVRNR-X01 — Does not rewrite a revision cited without its unit code.](layers/gate.md#rvrnr--revisionrenumber--the-revisions-a-branch-added-move-to-a-free-number-when-the-base-took-theirs)
+
+### [RSKGT — Risk gates — risks, threats and vulnerabilities confronted with their numbers, owners, decisions, code and deadlines](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
+
+- [RSKGT-B01 — Each risk whose exposure is its probability times its impact, each read as a number or a word of the layer's scale, passes; a layer that names no probability, impact or exposure column is skipped. (`checkRiskExposureComputed`, `riskNumber`)](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
+
+- [RSKGT-B02 — Each risk naming an owner among the layer's `owners:` passes; with no `owners:`, every risk naming one is pending, the roles left to declare. (`checkRiskOwned`)](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
+
+- [RSKGT-B03 — Each open risk — so written, or with no status — at or above `respond_at:` whose response names a record of the map, or links to a file that exists, passes; a risk below it, or closed, is not asked. (`checkRiskResponded`, `responseNamed`)](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
+
+- [RSKGT-B04 — Each accepted risk or vulnerability whose row cites an accepted ADR or decision passes. (`checkRiskAcceptedDecided`)](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
+
+- [RSKGT-B05 — Each threat whose control is implemented or tested, cited by a file of code or a test, passes. (`checkThreatControlled`)](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
+
+- [RSKGT-B06 — An open vulnerability is due the days its canonical severity's deadline gives after it was found — its `found` column, else the commit that first wrote its code into the file —; none past due passes, and a severity with no deadline is not asked. (`checkVulnerabilityDeadline`, `severityOf`, `foundAt`)](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
+
+- [RSKGT-E01 — A risk's exposure is not its probability times its impact, or one of the three is neither a number nor a word of the scale.](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
+
+- [RSKGT-E02 — A risk names no owner, or one the layer's `owners:` does not declare.](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
+
+- [RSKGT-E03 — An open risk at or above `respond_at:` whose response names no record that exists and links to no file.](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
+
+- [RSKGT-E04 — An accepted risk or vulnerability whose row cites no accepted decision.](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
+
+- [RSKGT-E05 — A threat whose control is said implemented or tested, cited by no code nor test.](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
+
+- [RSKGT-E06 — An open vulnerability past its deadline; one with no date to count from.](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
 
 ### [RTDCL — RouteDeclared — a screen declares how one arrives, and names its neighbours](layers/gate.md#rtdcl--routedeclared--a-screen-declares-how-one-arrives-and-names-its-neighbours)
 
@@ -9810,7 +9838,11 @@ in `layers/`.
 
 - [DCRCD-B02 — A document whose title or header names a code is one record, its status and successor read from its text; a layer with no code pattern has no records. (`extractRecords`, `ExtractRecords`)](layers/scan.md#dcrcd--decision-records--the-decisions-the-code-depends-on-in-the-projects-own-codes)
 
-- [DCRCD-B03 — The record codes a file names, by every record layer's pattern, are its citations, sorted and once each; a record file's own codes are not citations of it. (`recordCites`)](layers/scan.md#dcrcd--decision-records--the-decisions-the-code-depends-on-in-the-projects-own-codes)
+- [DCRCD-B03 — The record codes a file names, by every record layer's pattern, are its citations, sorted and once each; a record file's own codes are not citations of it; a gate reads a cell's citations the same way. (`recordCites`, `CitesIn`)](layers/scan.md#dcrcd--decision-records--the-decisions-the-code-depends-on-in-the-projects-own-codes)
+
+- [DCRCD-B04 — A layer that names its columns (`columns:`) reads each field of a row from the cell under the header it names — without emphasis, code marks and case —, its status from its status column alone, and the record codes the row names other than its own as the record's citations. (`fieldsOf`, `rowCites`)](layers/scan.md#dcrcd--decision-records--the-decisions-the-code-depends-on-in-the-projects-own-codes)
+
+- [DCRCD-B05 — Each kind of record has its own canonical statuses: a risk is open, mitigated, accepted or closed; a threat's control planned, implemented, tested or accepted; a vulnerability open, fixed or accepted; the rest proposed, accepted, superseded, rejected or deprecated. (`StatusesOf`)](layers/scan.md#dcrcd--decision-records--the-decisions-the-code-depends-on-in-the-projects-own-codes)
 
 ### [SRRGS — SourceRegion — the declared interval of a rule code in source, and the composition of test scripts](layers/scan.md#srrgs--sourceregion--the-declared-interval-of-a-rule-code-in-source-and-the-composition-of-test-scripts)
 

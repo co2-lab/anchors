@@ -5,6 +5,7 @@
 package gate
 
 import (
+	"slices"
 	"strings"
 
 	"github.com/co2-lab/anchors/internal/config"
@@ -18,8 +19,6 @@ import (
 // files that cite them: each code declared once, each record with a status the vocabulary
 // knows, each citation of a record that exists and is not superseded, no record erased from
 // its log, and each accepted decision realised by something — or saying it is a process one.
-
-var canonicalStatuses = map[string]bool{"proposed": true, "accepted": true, "superseded": true, "rejected": true, "deprecated": true}
 
 // record-code-unique: no two records share a code.
 func checkRecordCodeUnique(_ string, n mapx.Node, _ string, g *mapx.Graph, _ *config.Config) (Verdict, string) {
@@ -56,9 +55,11 @@ func checkRecordShape(_ string, n mapx.Node, _ string, _ *mapx.Graph, _ *config.
 	var problems []string
 	for _, r := range n.Records {
 		switch {
+		case r.Status == "" && (r.Kind == "risk" || r.Kind == "vulnerability"):
+			// A risk or a vulnerability with no status is open.
 		case r.Status == "":
 			problems = append(problems, i18n.T("gate.records.no_status", r.Code, r.Line))
-		case !canonicalStatuses[r.Status]:
+		case !slices.Contains(scan.StatusesOf(r.Kind), r.Status):
 			problems = append(problems, i18n.T("gate.records.unknown_status", r.Code, r.Status))
 		case r.Status == "superseded" && r.Successor == "":
 			problems = append(problems, i18n.T("gate.records.no_successor", r.Code))

@@ -2,7 +2,7 @@
 # @anchors
 #   code: CNFTC
 #   ref: CNFGO
-#   updated_at: 2026-11-30
+#   updated_at: 2026-12-01
 #   layer: feature
 
 @CNFGO
@@ -650,7 +650,7 @@ Feature: Config — loads the project's anchors.yaml, refuses what it cannot hon
 
   @CNFGO-E20 @unit-level
   Scenario: A module Anchors does not have, or a severity out of order, refuses the configuration
-    Given a module risk, and the architecture module with levels out of order
+    Given a module cost, and the architecture module with levels out of order
     When each is loaded
     Then neither loads, naming why
 
@@ -665,3 +665,15 @@ Feature: Config — loads the project's anchors.yaml, refuses what it cannot hon
     Given a requirements layer whose RNF codes are measured and RF codes accepted
     When the configuration loads
     Then the layer keeps both patterns, and a measured pattern that is no expression is refused
+
+  @CNFGO-B92 @unit-level
+  Scenario: A risk layer says its columns, scale, threshold, owners, severities and deadlines
+    Given a risks layer and a vulnerabilities layer written in the project's words
+    When the configuration loads
+    Then each keeps what it declares
+
+  @CNFGO-E18 @unit-level
+  Scenario: A severity or a deadline nobody can count is refused
+    Given a severity mapped to "severe", then a deadline of "a month"
+    When the configuration loads
+    Then neither loads, naming the layer's field

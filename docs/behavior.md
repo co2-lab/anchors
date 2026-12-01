@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:ab0e4e0151144182 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:17f06cc9066aaf95 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -3522,6 +3522,10 @@ is what the test proves.
 
 - [A record layer says which codes are measured and which a scenario accepts](layers/config.md#cnfgo-b91--a-record-layer-says-which-codes-are-measured-and-which-a-scenario-accepts) `CNFGO-B91`
 
+- [A risk layer says its columns, scale, threshold, owners, severities and deadlines](layers/config.md#cnfgo-b92--a-risk-layer-says-its-columns-scale-threshold-owners-severities-and-deadlines) `CNFGO-B92`
+
+- [A severity or a deadline nobody can count is refused](layers/config.md#cnfgo-e18--a-severity-or-a-deadline-nobody-can-count-is-refused) `CNFGO-E18`
+
 - [The declared containers come back as written, and a missing config has none](layers/config.md#cntnr-b01--the-declared-containers-come-back-as-written-and-a-missing-config-has-none) `CNTNR-B01`
 
 - [The internal containers are the declared ones without the external, in declared order](layers/config.md#cntnr-b02--the-internal-containers-are-the-declared-ones-without-the-external-in-declared-order) `CNTNR-B02`
@@ -5993,6 +5997,30 @@ is what the test proves.
 - [Rewriting is one pass, and a chain of renames never cascades](layers/gate.md#rvrnr--revisionrenumber--the-revisions-a-branch-added-move-to-a-free-number-when-the-base-took-theirs) `RVRNR-I02`
 
 - [Does not rewrite a revision cited without its unit code](layers/gate.md#rvrnr--revisionrenumber--the-revisions-a-branch-added-move-to-a-free-number-when-the-base-took-theirs) `RVRNR-X01`
+
+- [A risk's exposure is its probability times its impact](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines) `RSKGT-B01`
+
+- [An exposure that is not the product, or a number that does not read, fails](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines) `RSKGT-E01`
+
+- [Each risk is owned by a declared role](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines) `RSKGT-B02`
+
+- [A risk with no owner, or an undeclared one, fails](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines) `RSKGT-E02`
+
+- [An open risk at the threshold names its response](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines) `RSKGT-B03`
+
+- [An open risk at the threshold whose response is prose alone fails](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines) `RSKGT-E03`
+
+- [An accepted risk cites the accepted decision that accepts it](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines) `RSKGT-B04`
+
+- [An accepted risk with no accepted decision fails](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines) `RSKGT-E04`
+
+- [A threat whose control is implemented is cited by the code](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines) `RSKGT-B05`
+
+- [A threat said implemented that no code cites diverges](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines) `RSKGT-E05`
+
+- [An open vulnerability inside its deadline passes](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines) `RSKGT-B06`
+
+- [A vulnerability past its deadline fails when severe, and is pending otherwise](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines) `RSKGT-E06`
 
 - [An artifact that is not a screen leaves without a verdict, and says why](layers/gate.md#rtdcl--routedeclared--a-screen-declares-how-one-arrives-and-names-its-neighbours) `RTDCL-B01`
 
@@ -8913,6 +8941,10 @@ is what the test proves.
 - [A document whose title names a code is one record, its status and successor read from its text](layers/scan.md#dcrcd-b02--a-document-whose-title-names-a-code-is-one-record-its-status-and-successor-read-from-its-text) `DCRCD-B02`
 
 - [The record codes a file names are its citations; a record file's own codes are not](layers/scan.md#dcrcd-b03--the-record-codes-a-file-names-are-its-citations-a-record-files-own-codes-are-not) `DCRCD-B03`
+
+- [A layer that names its columns reads each field under its header](layers/scan.md#dcrcd-b04--a-layer-that-names-its-columns-reads-each-field-under-its-header) `DCRCD-B04`
+
+- [Each kind of record has its own canonical statuses](layers/scan.md#dcrcd-b05--each-kind-of-record-has-its-own-canonical-statuses) `DCRCD-B05`
 
 - [A nested region closes before the outer one](layers/scan.md#srrgs-b01--a-nested-region-closes-before-the-outer-one) `SRRGS-B01`
 

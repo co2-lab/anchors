@@ -1,6 +1,6 @@
 <!-- @anchors
   code: DCRCD
-  updated_at: 2026-11-30
+  updated_at: 2026-12-01
   layer: scan
 -->
 # Decision records — the decisions the code depends on, in the project's own codes
@@ -40,7 +40,9 @@ is cited — that is how the code says what decision it realises.
 | --- | --- |
 | `DCRCD-B01` | A log's rows whose first cell is a code are records, each with its kind, line, status — in the project's words, a synonym starting the cell —, the successor of a superseded one and why one is realised by no code, from its no-code mark. (`extractRecords`, `statusOf`) |
 | `DCRCD-B02` | A document whose title or header names a code is one record, its status and successor read from its text; a layer with no code pattern has no records. (`extractRecords`, `ExtractRecords`) |
-| `DCRCD-B03` | The record codes a file names, by every record layer's pattern, are its citations, sorted and once each; a record file's own codes are not citations of it. (`recordCites`) |
+| `DCRCD-B03` | The record codes a file names, by every record layer's pattern, are its citations, sorted and once each; a record file's own codes are not citations of it; a gate reads a cell's citations the same way. (`recordCites`, `CitesIn`) |
+| `DCRCD-B04` | A layer that names its columns (`columns:`) reads each field of a row from the cell under the header it names — without emphasis, code marks and case —, its status from its status column alone, and the record codes the row names other than its own as the record's citations. (`fieldsOf`, `rowCites`) |
+| `DCRCD-B05` | Each kind of record has its own canonical statuses: a risk is open, mitigated, accepted or closed; a threat's control planned, implemented, tested or accepted; a vulnerability open, fixed or accepted; the rest proposed, accepted, superseded, rejected or deprecated. (`StatusesOf`) |
 
 ## Errors
 
