@@ -27,6 +27,7 @@ commit sent (`anchors ingest … --ran-at <sha>`, NGSTI-B24).
 | --- | --- |
 | `RMCMR-B01` | `remote list` says each machine, its role, its ssh destination and the first line of its `anchors --version`, or that it is unreachable. (`newRemoteListCmd`) |
 | `RMCMR-B02` | `remote run` brings back the declared reports the run changed, each with the ingest command and flag that fits it — `--junit`, `--lcov`, `--mutation` — at the commit sent; a run that ends non-zero fails the command, naming the exit. (`newRemoteRunCmd`, `declaredReports`, `ingestFlag`) |
+| `RMCMR-B03` | `remote run` says what the run left there — the commits it made and where `--bring` fetched them, what it left uncommitted, the files it changed in files mode and where `--bring-files` copied them —; `--role` places the run on the machine of that role with the most CPUs free, `--sync` brings a files-mode workspace in step. (`printArrival`) |
 
 ## Errors
 

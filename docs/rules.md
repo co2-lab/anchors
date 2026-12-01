@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:b46a86ac771e7ada — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:ba6c708ede6f12bf — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2370,6 +2370,8 @@ in `layers/`.
 
 - [LDCMS-B01 — The command shows the capacity and what is in use, each run holding the machine — project, task, level, cost, for how long, pid — and each run waiting, oldest first, marking those that waited past their limit; an idle machine shows a dash for each. (`printLoad`)](layers/comando.md#ldcms--loadcommand--what-the-machine-lends-its-runs-and-who-holds-it)
 
+- [LDCMS-B02 — With `--json` the capacity and what the runs hold — CPU and memory, used, running and waiting — are printed as JSON: what another machine's Anchors reads to place a run there (RMRNR). (`printLoadJSON`)](layers/comando.md#ldcms--loadcommand--what-the-machine-lends-its-runs-and-who-holds-it)
+
 ### [MGCMM — MigrateCommand — the command the format error promises, bringing the map and the config up to this binary's format](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
 
 - [MGCMM-B01 — One run brings both the map and the config to the binary's current format, each reported as migrated from its old format.](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
@@ -2569,6 +2571,8 @@ in `layers/`.
 - [RMCMR-B01 — `remote list` says each machine, its role, its ssh destination and the first line of its `anchors --version`, or that it is unreachable. (`newRemoteListCmd`)](layers/comando.md#rmcmr--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back)
 
 - [RMCMR-B02 — `remote run` brings back the declared reports the run changed, each with the ingest command and flag that fits it — `--junit`, `--lcov`, `--mutation` — at the commit sent; a run that ends non-zero fails the command, naming the exit. (`newRemoteRunCmd`, `declaredReports`, `ingestFlag`)](layers/comando.md#rmcmr--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back)
+
+- [RMCMR-B03 — `remote run` says what the run left there — the commits it made and where `--bring` fetched them, what it left uncommitted, the files it changed in files mode and where `--bring-files` copied them —; `--role` places the run on the machine of that role with the most CPUs free, `--sync` brings a files-mode workspace in step. (`printArrival`)](layers/comando.md#rmcmr--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back)
 
 - [RMCMR-E01 — The machine named is not declared.](layers/comando.md#rmcmr--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back)
 
@@ -8708,9 +8712,19 @@ in `layers/`.
 
 - [RMRNR-B03 — What the run printed between the last read of its output and its end is printed once the end is seen: a run that ends between two reads loses none of its output. (`Run`)](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back)
 
+- [RMRNR-B04 — In git mode the run's commits beyond what was sent and what it left uncommitted are said, in the `Arrival`; with `Bring` its commits come back as a bundle fetched under `refs/remotes/<machine>/<id>` — nothing is merged into the leader's branch. (`arriveGit`)](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back)
+
+- [RMRNR-B05 — In files mode (`Mode: files`) the workspace is a plain copy confronted with the leader's tracked files by hash: a difference refuses the run, naming the files, unless `Sync` sends the leader's version of each; the tracked files the run changed are said, and those `BringOut` names are copied under `.anchors/remote/<id>/files/` — the leader's tree is left as it was. (`departFiles`, `arriveFiles`)](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back)
+
+- [RMRNR-B06 — A connection dropped while the run goes on is said and tried again; once reached the run is followed to its end, and past the limit it is left to go on there, its output's folder named. (`follow`)](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back)
+
+- [RMRNR-B07 — `Choose` places a run on the machine of a role with the most CPUs free, as its own load queue says (`anchors load --json`, read by `Free` into a `MachineLoad`); an unreachable machine is left out and said, and no reachable machine of the role is refused.](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back)
+
+- [RMRNR-B08 — The script travels to the machine as base64 decoded and run by `sh` — through WSL on a machine whose `Shell` is `wsl` —, and files travel through the same connection, so no shell between, a login shell or Windows', reads it. (`SSH.Exec`, `For`, `remoteCommand`)](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back)
+
 - [RMRNR-E01 — The machine's Anchors is another version, or its workspace has changes of its own.](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back)
 
-- [RMRNR-E02 — A machine has no name, ssh destination or path, a name is declared twice, or a field is unknown.](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back)
+- [RMRNR-E02 — A machine has no name, ssh destination or path, a name is declared twice, a field is unknown, or its shell or mode is not one Anchors knows.](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back)
 
 ### [MNTRS — RunMonitor — reading the project's runs tick by tick: what started, stalled, died, ended, and what runs](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
 

@@ -5,6 +5,7 @@
 package ops
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"path/filepath"
@@ -19,7 +20,8 @@ import (
 // and project on the machine.
 
 func newLoadCmd() *cobra.Command {
-	return &cobra.Command{
+	var asJSON bool
+	cmd := &cobra.Command{
 		Use:   "load",
 		Short: "Show what the machine lends its runs, the runs holding it and the runs waiting (`load:`)",
 		Long: `The heavy runs of a project that declares ` + "`load:`" + ` — its test and mutation suites, its
@@ -38,10 +40,15 @@ The commit hook jumps the queue, and CI skips it unless ` + "`load.ci`" + ` asks
 			if err != nil {
 				return err
 			}
+			if asJSON {
+				return printLoadJSON(cmd.OutOrStdout(), st, load.MachineCapacity())
+			}
 			printLoad(cmd.OutOrStdout(), load.Sorted(st), load.MachineCapacity(), time.Now())
 			return nil
 		},
 	}
+	cmd.Flags().BoolVar(&asJSON, "json", false, "print the capacity and what the runs hold as JSON — what another machine reads to place a run here")
+	return cmd
 }
 
 func printLoad(w io.Writer, st load.State, capacity load.Capacity, now time.Time) {
@@ -75,4 +82,14 @@ func printLoad(w io.Writer, st load.State, capacity load.Capacity, now time.Time
 		fmt.Fprintf(w, "%s   %s %s (%s: %.0f CPU, %s), for %s, pid %d%s\n", label,
 			filepath.Base(l.Project), l.Task, l.Level, l.Cost.CPU, load.Size(l.Cost.Memory), waited.Round(time.Second), l.PID, past)
 	}
+}
+
+// printLoadJSON is the capacity and what the runs hold, as JSON: what another machine's Anchors
+// reads to place a run here (RMRNR).
+func printLoadJSON(w io.Writer, st load.State, capacity load.Capacity) error {
+	used := load.Used(st)
+	return json.NewEncoder(w).Encode(map[string]any{
+		"cpu": capacity.CPU, "memory": capacity.Memory, "used_cpu": used.CPU, "used_memory": used.Memory,
+		"running": len(st.Leases), "waiting": len(st.Waiters),
+	})
 }

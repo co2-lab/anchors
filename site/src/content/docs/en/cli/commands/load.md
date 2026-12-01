@@ -23,8 +23,14 @@ The commit hook jumps the queue, and CI skips it unless `load.ci` asks for it.
 ## Usage
 
 ```bash
-anchors load
+anchors load [flags]
 ```
+
+## Flags
+
+| Flag | Default | What it does |
+| --- | --- | --- |
+| `--json` |  | print the capacity and what the runs hold as JSON — what another machine reads to place a run here |
 
 ## Project health — family
 

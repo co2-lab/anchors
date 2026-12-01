@@ -6,6 +6,7 @@ package ops
 
 import (
 	"bytes"
+	"encoding/json"
 	"os"
 	"strings"
 	"testing"
@@ -40,4 +41,17 @@ func TestLoadCmd(t *testing.T) {
 			t.Errorf("an idle machine: %s", empty.String())
 		}
 	})
+}
+
+func TestLoadJSON(t *testing.T) {
+	t.Run("LDCMS-B02: With --json the capacity and what the runs hold are printed as JSON, what another machine reads to place a run", func(t *testing.T) {})
+	st := load.State{Leases: []load.Lease{{Cost: load.Cost{CPU: 3}}}, Waiters: []load.Lease{{}}}
+	var b bytes.Buffer
+	if err := printLoadJSON(&b, st, load.Capacity{CPU: 8}); err != nil {
+		t.Fatal(err)
+	}
+	var got map[string]float64
+	if err := json.Unmarshal(b.Bytes(), &got); err != nil || got["cpu"] != 8 || got["used_cpu"] != 3 || got["running"] != 1 || got["waiting"] != 1 {
+		t.Errorf("%v %s", err, b.String())
+	}
 }

@@ -25,3 +25,9 @@ Feature: Remote command
     Given the same machines file
     When a run is sent to gone
     Then it is refused naming ec2
+
+  @RMCMR-B03 @unit-level
+  Scenario: remote run says what the run left there
+    Given a run that committed a fix and left a file, and a files-mode run that changed a file brought back
+    When the arrival is printed
+    Then the commit, the file left, the changed file and where it was copied are said

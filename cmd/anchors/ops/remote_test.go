@@ -6,6 +6,7 @@ package ops
 
 import (
 	"bytes"
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -19,33 +20,12 @@ import (
 
 type folderMachine struct{ home, bin string }
 
-func (f folderMachine) Run(script string) (string, error) {
+func (f folderMachine) Exec(script string, stdin io.Reader) ([]byte, error) {
 	c := exec.Command("sh", "-c", script)
 	c.Dir = f.home
 	c.Env = append(os.Environ(), "HOME="+f.home, "PATH="+f.bin+string(os.PathListSeparator)+os.Getenv("PATH"))
-	out, err := c.CombinedOutput()
-	return string(out), err
-}
-
-func (f folderMachine) at(p string) string {
-	if filepath.IsAbs(p) {
-		return p
-	}
-	return filepath.Join(f.home, p)
-}
-
-func (f folderMachine) Put(from, to string) error { return copyTo(from, f.at(to)) }
-func (f folderMachine) Get(from, to string) error { return copyTo(f.at(from), to) }
-
-func copyTo(from, to string) error {
-	b, err := os.ReadFile(from)
-	if err != nil {
-		return err
-	}
-	if err := os.MkdirAll(filepath.Dir(to), 0o755); err != nil {
-		return err
-	}
-	return os.WriteFile(to, b, 0o644)
+	c.Stdin = stdin
+	return c.Output()
 }
 
 func TestRemoteCmd(t *testing.T) {
@@ -98,4 +78,18 @@ func TestRemoteCmd(t *testing.T) {
 			t.Errorf("%v", err)
 		}
 	})
+}
+
+func TestPrintArrival(t *testing.T) {
+	t.Run("RMCMR-B03: remote run says what the run left there — its commits and where they were fetched, what it left uncommitted, the files it changed and where they were copied", func(t *testing.T) {})
+	var b bytes.Buffer
+	printArrival(&b, remote.Machine{Name: "ec2"}, "/p", remote.Arrival{Commits: []string{"abc fix"}, Uncommitted: []string{"?? left.txt"}})
+	if !strings.Contains(b.String(), "the run committed there:\n    abc fix") || !strings.Contains(b.String(), "bring them back with --bring") || !strings.Contains(b.String(), "?? left.txt") {
+		t.Errorf("%s", b.String())
+	}
+	b.Reset()
+	printArrival(&b, remote.Machine{Name: "box"}, "/p", remote.Arrival{Changed: []string{"a.txt"}, FilesDir: "/p/.anchors/remote/x/files"})
+	if !strings.Contains(b.String(), "a.txt") || !strings.Contains(b.String(), "copied back under .anchors/remote/x/files") {
+		t.Errorf("%s", b.String())
+	}
 }

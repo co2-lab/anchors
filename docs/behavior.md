@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:75c19bc64802b38f — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:2fc6e6a567d49742 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -2152,6 +2152,8 @@ is what the test proves.
 
 - [anchors load shows the capacity, what is in use, the runs holding the machine and the runs waiting, and which waited past their limit](layers/comando.md#ldcms--loadcommand--what-the-machine-lends-its-runs-and-who-holds-it) `LDCMS-B01`
 
+- [The load as JSON, for another machine to read](layers/comando.md#ldcms--loadcommand--what-the-machine-lends-its-runs-and-who-holds-it) `LDCMS-B02`
+
 - [Both the map and the config reach the current format](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format) `MGCMM-B01`
 
 - [A missing file is reported and the other still migrates](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format) `MGCMM-B02`
@@ -2327,6 +2329,8 @@ is what the test proves.
 - [remote run brings back the declared reports the run changed, each with the command that ingests it at the commit sent](layers/comando.md#rmcmr--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back) `RMCMR-B02`
 
 - [A machine not declared is refused naming the declared ones](layers/comando.md#rmcmr--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back) `RMCMR-E01`
+
+- [remote run says what the run left there](layers/comando.md#rmcmr--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back) `RMCMR-B03`
 
 - [A decision without a date is refused](layers/comando.md#stcms--settingscommand--one-agents-local-decisions-declared-with-a-date-and-kept-out-of-the-projects-configuration) `STCMS-B01`
 
@@ -7903,6 +7907,16 @@ is what the test proves.
 - [A machine with no name, ssh or path, one declared twice, or an unknown field refuses the file](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back) `RMRNR-E02`
 
 - [What the run printed between the last read and its end is still printed](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back) `RMRNR-B03`
+
+- [In git mode the run's commits are said and fetched back under a remote ref](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back) `RMRNR-B04`
+
+- [In files mode a differing workspace refuses the run until it is synced](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back) `RMRNR-B05`
+
+- [A dropped connection is said and tried again](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back) `RMRNR-B06`
+
+- [A run is placed on the machine of its role with the most CPUs free](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back) `RMRNR-B07`
+
+- [The script travels as base64, through WSL on a wsl machine](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back) `RMRNR-B08`
 
 - [A runner under the project that no record accounts for is a run found running](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs) `MNTRS-B01`
 

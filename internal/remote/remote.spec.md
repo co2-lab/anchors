@@ -45,10 +45,15 @@ leader's.
 | `RMRNR-B01` | A run sends HEAD to the machine's workspace, runs the command there detached with the machine's session, follows its output until it ends, returns its exit code, and brings back each report whose content the run changed, the machine's workspace path rewritten to the leader's root, with the commit sent. (`Run`) |
 | `RMRNR-B02` | The user's machines are read from their file — none when it does not exist —, a machine is found by name, and a workspace's `{project}` is the project's folder name. (`Load`, `Find`, `Machine.Workspace`, `File`) |
 | `RMRNR-B03` | What the run printed between the last read of its output and its end is printed once the end is seen: a run that ends between two reads loses none of its output. (`Run`) |
+| `RMRNR-B04` | In git mode the run's commits beyond what was sent and what it left uncommitted are said, in the `Arrival`; with `Bring` its commits come back as a bundle fetched under `refs/remotes/<machine>/<id>` — nothing is merged into the leader's branch. (`arriveGit`) |
+| `RMRNR-B05` | In files mode (`Mode: files`) the workspace is a plain copy confronted with the leader's tracked files by hash: a difference refuses the run, naming the files, unless `Sync` sends the leader's version of each; the tracked files the run changed are said, and those `BringOut` names are copied under `.anchors/remote/<id>/files/` — the leader's tree is left as it was. (`departFiles`, `arriveFiles`) |
+| `RMRNR-B06` | A connection dropped while the run goes on is said and tried again; once reached the run is followed to its end, and past the limit it is left to go on there, its output's folder named. (`follow`) |
+| `RMRNR-B07` | `Choose` places a run on the machine of a role with the most CPUs free, as its own load queue says (`anchors load --json`, read by `Free` into a `MachineLoad`); an unreachable machine is left out and said, and no reachable machine of the role is refused. |
+| `RMRNR-B08` | The script travels to the machine as base64 decoded and run by `sh` — through WSL on a machine whose `Shell` is `wsl` —, and files travel through the same connection, so no shell between, a login shell or Windows', reads it. (`SSH.Exec`, `For`, `remoteCommand`) |
 
 ## Errors
 
 | Code | Condition | Result | Why |
 | --- | --- | --- | --- |
 | `RMRNR-E01` | The machine's Anchors is another version, or its workspace has changes of its own. | The run is refused before anything runs, naming the version or the files. | Another version writes the map another way; a dirty workspace would be measured with the run. |
-| `RMRNR-E02` | A machine has no name, ssh destination or path, a name is declared twice, or a field is unknown. | The file does not load, naming the problem. | A machine nobody can reach, or two of one name, would send a run to the wrong place. |
+| `RMRNR-E02` | A machine has no name, ssh destination or path, a name is declared twice, a field is unknown, or its shell or mode is not one Anchors knows. | The file does not load, naming the problem. | A machine nobody can reach, or two of one name, would send a run to the wrong place. |

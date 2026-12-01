@@ -6,6 +6,7 @@ package ops
 
 import (
 	"fmt"
+	"io"
 	"os/exec"
 	"path/filepath"
 	"sort"
@@ -22,7 +23,7 @@ import (
 // step, against the machines the user declares (RMRNR).
 
 // transportFor reaches a machine; a variable so the tests reach a folder instead.
-var transportFor = func(m remote.Machine) remote.Transport { return remote.SSH{Dest: m.SSH} }
+var transportFor = func(m remote.Machine) remote.Transport { return remote.For(m) }
 
 func newRemoteCmd() *cobra.Command {
 	cmd := &cobra.Command{
@@ -66,8 +67,8 @@ func newRemoteListCmd() *cobra.Command {
 			}
 			for _, m := range machines {
 				state := "unreachable"
-				if out, err := transportFor(m).Run("anchors --version"); err == nil {
-					state = strings.TrimSpace(strings.SplitN(out, "\n", 2)[0])
+				if out, err := transportFor(m).Exec("anchors --version", nil); err == nil {
+					state = strings.TrimSpace(strings.SplitN(string(out), "\n", 2)[0])
 				}
 				fmt.Fprintf(cmd.OutOrStdout(), "%-16s %-10s %-28s %s\n", m.Name, m.Role, m.SSH, state)
 			}
@@ -77,11 +78,23 @@ func newRemoteListCmd() *cobra.Command {
 }
 
 func newRemoteRunCmd() *cobra.Command {
-	var root string
+	var root, role string
+	var sync, bring bool
+	var bringFiles []string
 	cmd := &cobra.Command{
-		Use:   "run <machine> -- <anchors args>",
+		Use:   "run [<machine>] -- <anchors args>",
 		Short: "Send HEAD to a machine, run an anchors command there, and bring its reports back",
-		Args:  cobra.MinimumNArgs(2),
+		Long: `Sends HEAD to the machine (or, with --role, to the machine of that role with the most CPUs free,
+as its own load queue says), runs the anchors command there detached, follows its output — a
+dropped connection is said and tried again, the run going on there —, and brings back the reports
+the project declares that the run changed, with the command that ingests each at the commit sent.
+
+Then it says what else the run left there: the commits it made and what it left uncommitted (git
+mode), or the tracked files it changed (files mode). --bring fetches the commits back under
+refs/remotes/<machine>/<id>, or, in files mode, copies the changed files --bring-files names under
+.anchors/remote/<id>/files/: nothing is written into this tree. In files mode a workspace that
+differs from this one refuses the run, unless --sync sends this tree's version of each file.`,
+		Args: cobra.MinimumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			absRoot, err := config.AbsRoot(root)
 			if err != nil {
@@ -95,23 +108,36 @@ func newRemoteRunCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			m, err := remote.Find(machines, args[0])
-			if err != nil {
-				return err
+			out := cmd.OutOrStdout()
+			var m remote.Machine
+			command := args
+			if role != "" {
+				if m, err = remote.Choose(machines, role, transportFor, out); err != nil {
+					return err
+				}
+				fmt.Fprintf(out, "→ %s\n", m.Name)
+			} else {
+				if m, err = remote.Find(machines, args[0]); err != nil {
+					return err
+				}
+				command = args[1:]
+			}
+			if len(command) == 0 {
+				return fmt.Errorf("name the anchors command to run there, after --")
 			}
 			branch, _ := exec.Command("git", "-C", absRoot, "symbolic-ref", "--short", "-q", "HEAD").Output()
 			req := remote.Request{
 				Root: absRoot, Project: filepath.Base(absRoot), Branch: strings.TrimSpace(string(branch)),
-				Version: common.Version, Args: args[1:], Reports: declaredReports(cfg), Out: cmd.OutOrStdout(),
+				Version: common.Version, Args: command, Reports: declaredReports(cfg), Out: out,
+				Sync: sync, Bring: bring || len(bringFiles) > 0, BringOut: bringFiles,
 			}
 			if req.Branch == "" {
 				req.Branch = "detached"
 			}
-			exit, brought, err := remote.Run(m, transportFor(m), req)
+			exit, brought, arrival, err := remote.Run(m, transportFor(m), req)
 			if err != nil {
 				return err
 			}
-			out := cmd.OutOrStdout()
 			fmt.Fprintf(out, "%s: ended with %d\n", m.Name, exit)
 			for _, b := range brought {
 				fmt.Fprintf(out, "  %s → %s\n    anchors ingest %s %s --ran-at %s\n", b.Report, rel(absRoot, b.Local), ingestFlag(cfg, b.Report), rel(absRoot, b.Local), b.SHA)
@@ -119,14 +145,41 @@ func newRemoteRunCmd() *cobra.Command {
 			if len(brought) == 0 {
 				fmt.Fprintln(out, "  no declared report changed there")
 			}
+			printArrival(out, m, absRoot, arrival)
 			if exit != 0 {
-				return fmt.Errorf("%s: %s ended with %d", m.Name, strings.Join(args[1:], " "), exit)
+				return fmt.Errorf("%s: %s ended with %d", m.Name, strings.Join(command, " "), exit)
 			}
 			return nil
 		},
 	}
 	cmd.Flags().StringVar(&root, "root", ".", "project root")
+	cmd.Flags().StringVar(&role, "role", "", "run on the machine of this role with the most CPUs free, instead of naming one")
+	cmd.Flags().BoolVar(&sync, "sync", false, "files mode: send this tree's version of each file the workspace differs in")
+	cmd.Flags().BoolVar(&bring, "bring", false, "git mode: fetch the commits the run made back under refs/remotes/<machine>/<id>")
+	cmd.Flags().StringSliceVar(&bringFiles, "bring-files", nil, "files mode: copy back the changed files these globs name, under .anchors/remote/<id>/files/")
 	return cmd
+}
+
+// printArrival says what the run left on the machine beyond its reports, and where what was
+// brought back is.
+func printArrival(out io.Writer, m remote.Machine, root string, a remote.Arrival) {
+	if len(a.Commits) > 0 {
+		fmt.Fprintf(out, "  the run committed there:\n    %s\n", strings.Join(a.Commits, "\n    "))
+		if a.FetchedRef != "" {
+			fmt.Fprintf(out, "  fetched under %s — merge or cherry-pick what you take\n", a.FetchedRef)
+		} else {
+			fmt.Fprintln(out, "  bring them back with --bring")
+		}
+	}
+	if len(a.Uncommitted) > 0 {
+		fmt.Fprintf(out, "  left uncommitted there:\n    %s\n", strings.Join(a.Uncommitted, "\n    "))
+	}
+	if len(a.Changed) > 0 {
+		fmt.Fprintf(out, "  the run changed there:\n    %s\n", strings.Join(a.Changed, "\n    "))
+		if a.FilesDir != "" {
+			fmt.Fprintf(out, "  copied back under %s\n", rel(root, a.FilesDir))
+		}
+	}
 }
 
 // declaredReports are the reports the project's suites write, once each, sorted.

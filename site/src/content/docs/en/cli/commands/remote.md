@@ -49,17 +49,34 @@ anchors remote list
 
 Send HEAD to a machine, run an anchors command there, and bring its reports back.
 
+```text
+Sends HEAD to the machine (or, with --role, to the machine of that role with the most CPUs free,
+as its own load queue says), runs the anchors command there detached, follows its output — a
+dropped connection is said and tried again, the run going on there —, and brings back the reports
+the project declares that the run changed, with the command that ingests each at the commit sent.
+
+Then it says what else the run left there: the commits it made and what it left uncommitted (git
+mode), or the tracked files it changed (files mode). --bring fetches the commits back under
+refs/remotes/<machine>/<id>, or, in files mode, copies the changed files --bring-files names under
+.anchors/remote/<id>/files/: nothing is written into this tree. In files mode a workspace that
+differs from this one refuses the run, unless --sync sends this tree's version of each file.
+```
+
 #### Usage
 
 ```bash
-anchors remote run <machine> -- <anchors args> [flags]
+anchors remote run [<machine>] -- <anchors args> [flags]
 ```
 
 #### Flags
 
 | Flag | Default | What it does |
 | --- | --- | --- |
+| `--bring` |  | git mode: fetch the commits the run made back under refs/remotes/<machine>/<id> |
+| `--bring-files` |  | files mode: copy back the changed files these globs name, under .anchors/remote/<id>/files/ |
+| `--role` |  | run on the machine of this role with the most CPUs free, instead of naming one |
 | `--root` | `.` | project root |
+| `--sync` |  | files mode: send this tree's version of each file the workspace differs in |
 
 ## Project health — family
 

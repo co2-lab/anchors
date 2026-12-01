@@ -37,3 +37,33 @@ Feature: Remote runs
     Given a machine whose first read of the output comes back empty, once the run has ended
     When a run is sent
     Then its output is printed all the same
+
+  @RMRNR-B04 @unit-level
+  Scenario: In git mode the run's commits are said and fetched back under a remote ref
+    Given a machine whose run commits a fix and leaves a file uncommitted
+    When the run is sent with bring
+    Then its commit and the file left are said, and the commit is fetched under refs/remotes/ec2/<id>
+
+  @RMRNR-B05 @unit-level
+  Scenario: In files mode a differing workspace refuses the run until it is synced
+    Given a plain workspace without the leader's files
+    When the run is sent without sync, then with sync and bring
+    Then the first is refused naming the file, and the second says the file the run changed and copies it back aside
+
+  @RMRNR-B06 @unit-level
+  Scenario: A dropped connection is said and tried again
+    Given a machine whose connection drops twice while the run goes on
+    When the run is sent
+    Then the drop and the reach again are said, and the run's exit is returned
+
+  @RMRNR-B07 @unit-level
+  Scenario: A run is placed on the machine of its role with the most CPUs free
+    Given three mutation machines, one with 2 CPUs free, one with 4 and one unreachable
+    When a mutation machine is chosen
+    Then the one with 4 is chosen and the unreachable one is said
+
+  @RMRNR-B08 @unit-level
+  Scenario: The script travels as base64, through WSL on a wsl machine
+    Given a script with quotes and a home path
+    When the ssh line is built for a Unix and a wsl machine
+    Then each decodes the base64 and runs it by sh, the second through wsl
