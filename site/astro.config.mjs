@@ -66,6 +66,7 @@ export default defineConfig({
 						{ label: 'Feature Flags', translations: { 'pt-BR': 'Feature Flags', pt: 'Feature Flags' }, slug: 'docs/concepts/feature-flags' },
 						{ label: 'AI Judgment', translations: { 'pt-BR': 'Julgamento por IA', pt: 'Julgamento por IA' }, slug: 'docs/concepts/ai-judgment' },
 						{ label: 'Maturity & Health', translations: { 'pt-BR': 'Maturidade e Saúde', pt: 'Maturidade e Saúde' }, slug: 'docs/concepts/maturity-and-health' },
+						{ label: 'Architecture Module', translations: { 'pt-BR': 'Módulo de Arquitetura', pt: 'Módulo de Arquitetura' }, slug: 'docs/concepts/architecture-module' },
 					],
 				},
 				{

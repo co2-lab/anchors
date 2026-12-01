@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:c9cc91c1691f2193 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:692b4d1150ec41c0 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2424,6 +2424,14 @@ in `layers/`.
 
 - [MGCMM-E02 — Crossing format 7, a project file, the config or the map cannot be written](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
 
+### [MDCMR — Module — the conformance modules, their gates, and the block that adopts one](layers/comando.md#mdcmr--module--the-conformance-modules-their-gates-and-the-block-that-adopts-one)
+
+- [MDCMR-B01 — `module list` says each module Anchors has, with how many gates it holds. (`newModuleListCmd`)](layers/comando.md#mdcmr--module--the-conformance-modules-their-gates-and-the-block-that-adopts-one)
+
+- [MDCMR-B02 — `module show` says each gate of the module — what it measures, the kinds it reads, a judgment said, the ones the project declares marked —, the method guide its judgments read and whose it is, and the block that adopts it: the module with `severity: { fail: inform, pending: inform }` and, by name, the gates the project does not declare yet. (`newModuleShowCmd`, `printModule`)](layers/comando.md#mdcmr--module--the-conformance-modules-their-gates-and-the-block-that-adopts-one)
+
+- [MDCMR-E01 — The module named is not one Anchors has.](layers/comando.md#mdcmr--module--the-conformance-modules-their-gates-and-the-block-that-adopts-one)
+
 ### [NWARN — NewArtifact — a new artifact is born beside its unit, with a resolved identity and the sections of the project's ruler](layers/comando.md#nwarn--newartifact--a-new-artifact-is-born-beside-its-unit-with-a-resolved-identity-and-the-sections-of-the-projects-ruler)
 
 - [NWARN-B01 — An unknown kind is refused.](layers/comando.md#nwarn--newartifact--a-new-artifact-is-born-beside-its-unit-with-a-resolved-identity-and-the-sections-of-the-projects-ruler)
@@ -3776,7 +3784,7 @@ in `layers/`.
 
 - [CNFGO-B89 — The project adopts a conformance module (`modules:` — `architecture`), with the method guide its judged gates read (`method:`) and the severity that caps its gates; each gate's module is known. (MTGTM, `Module`, `ModuleOf`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
-- [CNFGO-B90 — A module's judgment gate that names no guide reads the module's method guide: the judge reads the method the project declared. (`moduleGuides`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+- [CNFGO-B90 — A module's judgment gate that names no guide reads the module's method guide: the judge reads the method the project declared, else the default guide Anchors ships for the module, by URL. (`moduleGuides`, `MethodOf`, `DefaultMethods`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-B91 — A record layer says which of its codes must carry a measure (`measured:`) and which a feature scenario must cite (`accepted:`), each a regular expression of codes (MSGTR).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
@@ -5619,6 +5627,8 @@ in `layers/`.
 - [MTGTM-B06 — `matrix-history`: an accepted decision whose weights or scores changed since the base — HEAD for a commit, the merge base in CI — carries a new revision row with its date and why; unchanged, new, or not accepted, it passes or is free. (`checkMatrixHistory`)](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity)
 
 - [MTGTM-B07 — `matrix-honours-guide`, a judgment: the judge reads the ADR's radar against the module's method guide — the guide the module declares, or the default method the question carries — and fails each weight, criterion or evidence that contradicts it.](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity)
+
+- [MTGTM-B08 — The method guide Anchors ships for the architecture module (`modules/architecture/RADAR_GUIDE.md`, read by URL when the project declares none) keeps its scale, criteria, weights and vetoes.](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity)
 
 - [MTGTM-E01 — Fewer than three criteria or two options, a criterion with no weight, a score out of the scale or with no evidence, no choice, a vetoed choice, or a choice other than the winner with no adjustment.](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity)
 

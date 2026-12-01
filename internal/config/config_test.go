@@ -2262,10 +2262,14 @@ func TestModules(t *testing.T) {
 			t.Errorf("the module of a gate: %s %v", m, ok)
 		}
 	})
-	t.Run("CNFGO-B90: A module's judgment gate that names no guide reads the module's method guide", func(t *testing.T) {
+	t.Run("CNFGO-B90: A module's judgment gate that names no guide reads the module's method guide, else the one Anchors ships", func(t *testing.T) {
 		c, err := load(t, "version: 8\nmodules:\n  architecture: { method: docs/radar.md }\ngates:\n  - name: matrix-honours-guide\n    on: [adr]\n    measures: judgment\n    ask: does it follow the guide?\n  - name: other\n    on: [adr]\n    measures: judgment\n    ask: x\n")
 		if err != nil || c.Gates[0].Guide != "docs/radar.md" || c.Gates[1].Guide != "" {
 			t.Errorf("%v %+v", err, c.Gates)
+		}
+		d, err := load(t, "version: 8\ngates:\n  - name: matrix-honours-guide\n    on: [adr]\n    measures: judgment\n    ask: does it follow the guide?\n")
+		if err != nil || d.Gates[0].Guide != DefaultMethods["architecture"] || !strings.HasSuffix(d.Gates[0].Guide, "modules/architecture/RADAR_GUIDE.md") {
+			t.Errorf("no method declared, the guide Anchors ships: %v %+v", err, d.Gates)
 		}
 	})
 	t.Run("CNFGO-E20: A module Anchors does not have, or a severity out of order, refuses the configuration", func(t *testing.T) {

@@ -33,6 +33,7 @@ const ptToCanonical: Record<string, string> = {
 	'conceitos/feature-flags': 'concepts/feature-flags',
 	'conceitos/julgamento-ia': 'concepts/ai-judgment',
 	'conceitos/maturidade-e-saude': 'concepts/maturity-and-health',
+	'conceitos/modulo-de-arquitetura': 'concepts/architecture-module',
 	'cli/instalacao': 'cli/installation',
 	'cli/comandos': 'cli/commands',
 	'cli/comandos/check': 'cli/commands/check',

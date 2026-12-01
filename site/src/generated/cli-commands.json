@@ -144,6 +144,10 @@
     "slug": "docs/cli/commands/migrate"
   },
   {
+    "label": "anchors module",
+    "slug": "docs/cli/commands/module"
+  },
+  {
     "label": "anchors monitor",
     "slug": "docs/cli/commands/monitor"
   },

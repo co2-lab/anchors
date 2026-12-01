@@ -3977,15 +3977,31 @@ func (c *Config) validateModules() error {
 	return nil
 }
 
+// DefaultMethods are the method guides Anchors ships for its modules, read by URL when the
+// project declares none: the default guide of a module is published with Anchors, and a project
+// replaces it by declaring its own `method:`.
+var DefaultMethods = map[string]string{
+	"architecture": "https://raw.githubusercontent.com/co2-lab/anchors/main/modules/architecture/RADAR_GUIDE.md",
+}
+
+// MethodOf is the method guide a module's judgments read: the project's, else the one Anchors
+// ships.
+func (c *Config) MethodOf(module string) string {
+	if m := c.Modules[module].Method; m != "" {
+		return m
+	}
+	return DefaultMethods[module]
+}
+
 // moduleGuides gives a module's judgment gates the module's method guide, when the gate names
-// none: the judge reads the guide the project declared.
+// none: the judge reads the guide the project declared, else the one Anchors ships.
 func (c *Config) moduleGuides() {
 	for i, g := range c.Gates {
 		if !g.IsJudgment() || g.Guide != "" {
 			continue
 		}
-		if m, ok := ModuleOf(g.Name); ok && c.Modules[m].Method != "" {
-			c.Gates[i].Guide = c.Modules[m].Method
+		if m, ok := ModuleOf(g.Name); ok && c.MethodOf(m) != "" {
+			c.Gates[i].Guide = c.MethodOf(m)
 		}
 	}
 }

@@ -79,3 +79,9 @@ Feature: Matrix gates
     Given the catalog Anchors seeds
     When its matrix-honours-guide is read
     Then it is a non-blocking judgment whose question reads the radar against the method guide, the default method carried in it
+
+  @MTGTM-B08 @unit-level
+  Scenario: The guide Anchors ships keeps its shape
+    Given the architecture module's default method guide
+    When matrix-guide-shape confronts it as the module's guide
+    Then it passes, and the default URL names that file

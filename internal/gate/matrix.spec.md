@@ -36,6 +36,7 @@ own severity (`modules.<name>.severity`).
 | `MTGTM-B05` | `matrix-fragile`, informative: a winner that moves with every criterion weighed the same, or without the decisive criterion, diverges naming who wins then; a winner that holds passes. (`checkMatrixFragile`) |
 | `MTGTM-B06` | `matrix-history`: an accepted decision whose weights or scores changed since the base — HEAD for a commit, the merge base in CI — carries a new revision row with its date and why; unchanged, new, or not accepted, it passes or is free. (`checkMatrixHistory`) |
 | `MTGTM-B07` | `matrix-honours-guide`, a judgment: the judge reads the ADR's radar against the module's method guide — the guide the module declares, or the default method the question carries — and fails each weight, criterion or evidence that contradicts it. |
+| `MTGTM-B08` | The method guide Anchors ships for the architecture module (`modules/architecture/RADAR_GUIDE.md`, read by URL when the project declares none) keeps its scale, criteria, weights and vetoes. |
 
 ## Errors
 

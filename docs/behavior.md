@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:cc0d7810567895a7 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:560fef2359d0801b — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -2201,6 +2201,12 @@ is what the test proves.
 - [The per-plan progress files are moved into anchors.progress.md](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format) `MGCMM-B19`
 
 - [Crossing format 8 writes the families' examples before the file codes](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format) `MGCMM-B20`
+
+- [The modules Anchors has](layers/comando.md#mdcmr--module--the-conformance-modules-their-gates-and-the-block-that-adopts-one) `MDCMR-B01`
+
+- [The block that adopts a module](layers/comando.md#mdcmr--module--the-conformance-modules-their-gates-and-the-block-that-adopts-one) `MDCMR-B02`
+
+- [A module Anchors does not have](layers/comando.md#mdcmr--module--the-conformance-modules-their-gates-and-the-block-that-adopts-one) `MDCMR-E01`
 
 - [An unknown kind is refused](layers/comando.md#nwarn--newartifact--a-new-artifact-is-born-beside-its-unit-with-a-resolved-identity-and-the-sections-of-the-projects-ruler) `NWARN-B01`
 
@@ -5107,6 +5113,8 @@ is what the test proves.
 - [A radar's chart is the one its data computes](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity) `MTGTM-E05`
 
 - [matrix-honours-guide judges the radar against the method guide](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity) `MTGTM-B07`
+
+- [The guide Anchors ships keeps its shape](layers/gate.md#mtgtm--matrix-gates--the-radars-floor-its-table-the-method-guides-shape-the-modules-severity) `MTGTM-B08`
 
 - [A fresh report that meets the target evidences the requirement](layers/gate.md#msgtr--measure-gates--requirements-evidenced-and-accepted-triggers-decision-values) `MSGTR-B01`
 

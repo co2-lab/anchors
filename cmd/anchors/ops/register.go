@@ -29,4 +29,5 @@ func Register(root *cobra.Command) {
 	root.AddCommand(newLoadCmd())
 	root.AddCommand(newRemoteCmd())
 	root.AddCommand(newRadarCmd())
+	root.AddCommand(newModuleCmd())
 }

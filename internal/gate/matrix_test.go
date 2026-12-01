@@ -201,3 +201,19 @@ func TestMatrixHonoursGuideIsAJudgment(t *testing.T) {
 	}
 	t.Error("matrix-honours-guide is not in the catalog")
 }
+
+func TestShippedGuideKeepsItsShape(t *testing.T) {
+	t.Run("MTGTM-B08: The method guide Anchors ships for the architecture module keeps its scale, criteria, weights and vetoes", func(t *testing.T) {})
+	b, err := os.ReadFile(filepath.Join("..", "..", "modules", "architecture", "RADAR_GUIDE.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	n := mapx.Node{ID: "modules/architecture/RADAR_GUIDE.md"}
+	cfg := &config.Config{Modules: map[string]config.Module{"architecture": {Method: n.ID}}}
+	if v, msg := checkMatrixGuideShape(string(b), n, "", nil, cfg); v != Pass {
+		t.Errorf("%s %s", v, msg)
+	}
+	if !strings.HasSuffix(config.DefaultMethods["architecture"], "/"+n.ID) {
+		t.Errorf("the URL names the file shipped: %s", config.DefaultMethods["architecture"])
+	}
+}

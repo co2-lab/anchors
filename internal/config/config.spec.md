@@ -173,7 +173,7 @@ patterns a spec governs.
 | `CNFGO-B87` | `notify:` routes events — by name, or by family (`monitor.*`) — to a channel, through the webhook whose URL the environment variable it names holds (NTFYO). (`NotifyRoute`, `NotifyRoute.Takes`, `NotifyEvents`) |
 | `CNFGO-B88` | A design layer declares the regular expression of a use of its tokens in the code (`token_pattern:`, its first group the token's path), and an item selector may find its items at every depth (`select: "**"` with `leaf:`). (DSGTD, ARITR) |
 | `CNFGO-B89` | The project adopts a conformance module (`modules:` — `architecture`), with the method guide its judged gates read (`method:`) and the severity that caps its gates; each gate's module is known. (MTGTM, `Module`, `ModuleOf`) |
-| `CNFGO-B90` | A module's judgment gate that names no guide reads the module's method guide: the judge reads the method the project declared. (`moduleGuides`) |
+| `CNFGO-B90` | A module's judgment gate that names no guide reads the module's method guide: the judge reads the method the project declared, else the default guide Anchors ships for the module, by URL. (`moduleGuides`, `MethodOf`, `DefaultMethods`) |
 | `CNFGO-B91` | A record layer says which of its codes must carry a measure (`measured:`) and which a feature scenario must cite (`accepted:`), each a regular expression of codes (MSGTR). |
 
 ## Invariants

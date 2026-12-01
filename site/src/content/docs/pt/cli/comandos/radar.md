@@ -48,5 +48,6 @@ Comandos da mesma família — o que distingue cada um:
 | [`anchors load`](/pt/docs/cli/commands/load/) | Show what the machine lends its runs, the runs holding it and the runs waiting (`load:`) |
 | [`anchors remote`](/pt/docs/cli/commands/remote/) | Run a project's command on another machine you keep, and bring its reports back |
 | **`anchors radar`** | Write each ADR's radar table and chart from its data, or recompute every radar and say the winners that moved |
+| [`anchors module`](/pt/docs/cli/commands/module/) | Say the conformance modules, the gates each holds, and the block that adopts one |
 
 <!-- cli-reference:end -->
