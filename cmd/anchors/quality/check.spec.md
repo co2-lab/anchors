@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CGPCH
-  updated_at: 2026-11-30
+  updated_at: 2026-12-02
   layer: comando
 -->
 # CheckGatePipeline — confronts the map's nodes against the declared gates, records the verdicts and reports the profile
@@ -61,6 +61,9 @@ timing-metrics flag's own spec; what the measurement shows is stated here.
 | `CGPCH-B05` | A changed file is not governed when it matches no layer, or when it lies under a directory the scan ignores, such as the issues folder that holds the Anchors record. |
 | `CGPCH-B06` | In a batch of changed files, the not-governed ones are dropped and the rest confronted; when every file is not governed, the answer is not-governed, naming the first file and counting the others. |
 | `CGPCH-B67` | A plan's progress companion is not governed, while the plan beside it stays governed. |
+| `CGPCH-B106` | With `--base auto`, the files are those the branch changed since it left its base: the bases the `branch_flow` sends the branch to (BFSBR-B04), taken from origin, else as is; of several, the one it left — the fewest commits since the merge base —, said with the others. The branch is `--head`, else `$GITHUB_HEAD_REF`, `$GITHUB_REF_NAME`, the branch checked out. The files are the merge base's diff to HEAD, deletions left out; a change is measured from the merge base, and the waivers are those the branch's commits wrote, unless `--commit-msg` names a message. (`scopeFromBase`) |
+| `CGPCH-B107` | `--base auto` in a pull request takes the base it names (`$GITHUB_BASE_REF`); a ref given to `--base` is taken as is, else from origin. Nothing changed since the base is said, and nothing is judged. |
+| `CGPCH-B108` | A branch the flow sends nowhere is judged by its last commit, with a warning that names the branch and asks for `--base <branch>`. |
 
 ### Gate selection — which gates are charged
 
@@ -221,6 +224,7 @@ timing-metrics flag's own spec; what the measurement shows is stated here.
 | `CGPCH-E07` | A changed path exists neither on disk nor in the map. | Error asking to check the path. | A typo must not become "not governed" and let the hook continue in silence. |
 | `CGPCH-E08` | A judgment gate's guide is a URL that answers nothing (PTRFS-E01). | Error naming the gate and the URLs tried, before any gate runs. | A judgment pointed at no ruler would be answered from nothing. |
 | `CGPCH-E09` | An argument after the flags names no file of the project — from the root or from where the command runs. | Error before anything runs, naming the arguments. | A file asked for and dropped would be judged by nobody, and the check would read green over files it never read (measured on a project: 1 of 1728). |
+| `CGPCH-E10` | `--base` beside `--changed`, `--all`, `--index` or files after the flags; or a base the clone has neither as given nor under origin, or with no commit in common with HEAD. | Error before any gate runs; the second names the ref and asks for the history (`fetch-depth: 0`). | Two scopes would judge neither, and a shallow clone measured from nothing would read green. |
 
 ## Open Decisions
 

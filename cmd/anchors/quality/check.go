@@ -5,6 +5,7 @@
 package quality
 
 import (
+	"cmp"
 	"errors"
 	"fmt"
 	"io/fs"
@@ -42,6 +43,7 @@ func newCheckCmd() *cobra.Command {
 	var all, noRecord, recordIssues, fix, deterministic, skipSlow, onlyIssues, showDrift, showSkips, showTiming, fromIndex, sequential, noCache bool
 	var skipRegras string
 	var msgPath string
+	var baseFlag, headFlag, baseMsgs string
 	cmd := &cobra.Command{
 		Use:   "check",
 		Short: "Run the quality gates (the pipeline)",
@@ -50,6 +52,12 @@ and reports the verdict profile (QUALITY §5-§6).
 
 By default it is INCREMENTAL: it runs over the impact path of a changed file
 (--changed <file>). With --all, it sweeps every node (expensive; the full picture).
+
+--base <ref|auto> judges what the branch changed since it left its base: the same
+slice in a pull request, a push, a run fired by hand and the local hook. With auto,
+the base is the one the pull request names, else the one the branch_flow sends the
+branch to (of several, the one it left: the fewest commits since the merge base).
+The base is read from origin, so a CI checkout needs the history (fetch-depth: 0).
 
 Each gate that fails generates an issue; a blocking gate that fails bars
 promotion. Informative gates enter the profile but do not bar (maturation, §7).
@@ -72,6 +80,24 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 			cfg, err := config.Load(filepath.Join(absRoot, config.DefaultFile))
 			if err != nil {
 				return fmt.Errorf("load config: %w", err)
+			}
+			// `--base`: the files are those the branch changed since it left its base, the
+			// same slice in a pull request, a push, a run fired by hand and the local hook.
+			var baseCommit string
+			if baseFlag != "" {
+				if all || len(changed) > 0 || fromIndex {
+					return errors.New(i18n.T("check.base_exclusive"))
+				}
+				bs, err := scopeFromBase(absRoot, cfg.BranchFlow, baseFlag, headFlag)
+				if err != nil {
+					return err
+				}
+				fmt.Fprintln(os.Stderr, bs.said)
+				if len(bs.files) == 0 {
+					fmt.Println(i18n.T("check.base_nothing", bs.ref))
+					return nil
+				}
+				changed, baseCommit, baseMsgs = bs.files, bs.commit, bs.messages
 			}
 			// A judgment gate's guide read from a URL that answers nothing fails the check
 			// here, before any gate runs, rather than pointing the reviewer nowhere.
@@ -163,6 +189,11 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 					dispensa = dispensa.Merge(daMsg)
 					erros = append(erros, errosMsg...)
 				}
+			} else if baseMsgs != "" {
+				// Under `--base` the waivers are those the branch's commits wrote.
+				daMsg, errosMsg := gate.WaiverFromMessage(baseMsgs)
+				dispensa = dispensa.Merge(daMsg)
+				erros = append(erros, errosMsg...)
 			}
 			if len(erros) > 0 {
 				return fmt.Errorf("invalid --skip-rule:\n  %s\n\nThe reason is mandatory: a "+
@@ -226,7 +257,7 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 			// A change is measured from HEAD: one that left a file's evidence as it was
 			// confronts its dependents, and climbs no further.
 			if !all {
-				defer setScopeBase("HEAD")()
+				defer setScopeBase(cmp.Or(baseCommit, "HEAD"))()
 			}
 			nodes, scope, err := selectNodes(g, cfg, all, changed, absRoot)
 			if err != nil {
@@ -426,6 +457,8 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 	cmd.Flags().StringVar(&mapPath, "map", "", "path to the map")
 	cmd.Flags().BoolVar(&fromIndex, "index", false, "the gates read the files as the git index has them — what the commit records (the pre-commit mode)")
 	cmd.Flags().StringSliceVar(&changed, "changed", nil, "changed file(s) — repeatable, comma-separated, or listed after the flags; the gates run ONCE over the union of the impact paths")
+	cmd.Flags().StringVar(&baseFlag, "base", "", "judge what the branch changed since it left this base (a ref), or `auto`: the base the pull request names, else the one the branch_flow sends the branch to")
+	cmd.Flags().StringVar(&headFlag, "head", "", "with --base auto: the branch being judged (default $GITHUB_HEAD_REF, $GITHUB_REF_NAME, the branch checked out)")
 	cmd.Flags().BoolVar(&all, "all", false, "scan every node (the full picture; expensive)")
 	cmd.Flags().BoolVar(&noRecord, "no-record", false, "report only: neither stamps the map nor opens issues")
 	cmd.Flags().BoolVar(&recordIssues, "record-issues", false, "github mode: open/close board issues from a local run too (by default only CI does); manual mode: write the issues to issues/ (by default none is written)")
@@ -2423,4 +2456,108 @@ func evidenceHeld(g *mapx.Graph, cfg *config.Config, root, target string) bool {
 	}
 	kind := string(n.Kind)
 	return scan.EvidenceOf(kind, target, now, cfg).Rev == scan.EvidenceOf(kind, target, before, cfg).Rev
+}
+
+// baseScope is what `--base` hands the check: the files the branch changed since it left its
+// base, the merge base they are measured from, and what its commits wrote.
+type baseScope struct {
+	ref, commit, said, messages string
+	files                       []string
+}
+
+// scopeFromBase resolves `--base`. A ref is taken as given, else from origin. `auto` takes the
+// base a pull request names ($GITHUB_BASE_REF); else the bases the branch_flow sends the
+// branch to, from origin — and of several, the one the branch left: the fewest commits since
+// the merge base. A branch the flow sends nowhere is judged by its last commit, and said.
+func scopeFromBase(root string, flow *config.BranchFlow, base, head string) (baseScope, error) {
+	var refs []string
+	switch {
+	case base != "auto":
+		refs = []string{base}
+	case strings.TrimSpace(os.Getenv("GITHUB_BASE_REF")) != "":
+		refs = []string{strings.TrimSpace(os.Getenv("GITHUB_BASE_REF"))}
+	default:
+		head = cmp.Or(head, strings.TrimSpace(os.Getenv("GITHUB_HEAD_REF")), strings.TrimSpace(os.Getenv("GITHUB_REF_NAME")), gitOut(root, "branch", "--show-current"))
+		refs = flow.BasesOf(head)
+		if len(refs) == 0 {
+			parent := gitOut(root, "rev-parse", "--verify", "-q", "HEAD~1")
+			if parent == "" {
+				return baseScope{}, errors.New(i18n.T("check.base_no_flow_no_parent", head))
+			}
+			bs, err := scopeSince(root, "HEAD~1", parent)
+			bs.said = i18n.T("check.base_no_flow", head) + "\n" + bs.said
+			return bs, err
+		}
+	}
+	var best baseScope
+	bestCount, missing := -1, []string(nil)
+	for _, r := range refs {
+		resolved := resolveBaseRef(root, r, base != "auto")
+		if resolved == "" {
+			missing = append(missing, r)
+			continue
+		}
+		mb := gitOut(root, "merge-base", resolved, "HEAD")
+		if mb == "" {
+			return baseScope{}, errors.New(i18n.T("check.base_no_merge_base", resolved))
+		}
+		n, _ := strconv.Atoi(gitOut(root, "rev-list", "--count", mb+"..HEAD"))
+		if bestCount < 0 || n < bestCount {
+			best, bestCount = baseScope{ref: resolved, commit: mb}, n
+		}
+	}
+	if bestCount < 0 {
+		return baseScope{}, errors.New(i18n.T("check.base_unresolved", strings.Join(missing, ", ")))
+	}
+	bs, err := scopeSince(root, best.ref, best.commit)
+	if len(refs) > 1 {
+		bs.said += "\n" + i18n.T("check.base_chosen", head, strings.Join(refs, ", "), best.ref)
+	}
+	return bs, err
+}
+
+// resolveBaseRef is the ref a base names in this clone: a ref given is taken as is, else from
+// origin; a branch the flow names is taken from origin, else as is. Empty when neither exists.
+func resolveBaseRef(root, ref string, givenFirst bool) string {
+	tries := []string{"origin/" + ref, ref}
+	if givenFirst {
+		tries = []string{ref, "origin/" + ref}
+	}
+	for _, t := range tries {
+		if gitOut(root, "rev-parse", "--verify", "-q", t+"^{commit}") != "" {
+			return t
+		}
+	}
+	return ""
+}
+
+// scopeSince is the scope from a merge base to HEAD: the files changed and not deleted, and the
+// messages of the commits in between.
+func scopeSince(root, ref, mb string) (baseScope, error) {
+	out, err := exec.Command("git", "-C", root, "diff", "--name-only", "--relative", "--diff-filter=d", mb, "HEAD").Output()
+	if err != nil {
+		return baseScope{}, fmt.Errorf("--base: git diff %s HEAD: %w", mb, err)
+	}
+	var files []string
+	for _, f := range strings.Split(strings.TrimSpace(string(out)), "\n") {
+		if f = strings.TrimSpace(f); f != "" {
+			files = append(files, f)
+		}
+	}
+	msgs, _ := exec.Command("git", "-C", root, "log", "--format=%B", mb+"..HEAD").Output()
+	short := mb
+	if len(short) > 12 {
+		short = short[:12]
+	}
+	return baseScope{ref: ref, commit: mb, files: files, messages: string(msgs),
+		said: i18n.T("check.base_scope", ref, short, len(files))}, nil
+}
+
+// gitOut is a git command's output, trimmed; empty when it fails.
+func gitOut(root string, args ...string) string {
+	out, err := exec.Command("git", append([]string{"-C", root}, args...)...).Output()
+	if err != nil {
+		return ""
+	}
+	return strings.TrimSpace(string(out))
 }

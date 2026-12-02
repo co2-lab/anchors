@@ -14,6 +14,12 @@ and reports the verdict profile (QUALITY §5-§6).
 By default it is INCREMENTAL: it runs over the impact path of a changed file
 (--changed <file>). With --all, it sweeps every node (expensive; the full picture).
 
+--base <ref|auto> judges what the branch changed since it left its base: the same
+slice in a pull request, a push, a run fired by hand and the local hook. With auto,
+the base is the one the pull request names, else the one the branch_flow sends the
+branch to (of several, the one it left: the fewest commits since the merge base).
+The base is read from origin, so a CI checkout needs the history (fetch-depth: 0).
+
 Each gate that fails generates an issue; a blocking gate that fails bars
 promotion. Informative gates enter the profile but do not bar (maturation, §7).
 
@@ -34,11 +40,13 @@ anchors check [flags]
 | Flag | Padrão | O que faz |
 | --- | --- | --- |
 | `--all` |  | scan every node (the full picture; expensive) |
+| `--base` |  | judge what the branch changed since it left this base (a ref), or `auto`: the base the pull request names, else the one the branch_flow sends the branch to |
 | `--category` |  | enforces only the gates of this nature (types\|style\|traceability…) |
 | `--changed` |  | changed file(s) — repeatable, comma-separated, or listed after the flags; the gates run ONCE over the union of the impact paths |
 | `--commit-msg` |  | path to the commit message file, from which to read the `[skip-<gate>@<CODE>: reason]` markers |
 | `--deterministic` |  | runs only the computable gates (skips the AI-judgment ones) — the pre-commit mode |
 | `--fix` |  | self-healer: applies the automatic repairs (e.g. fixes updated_at) before confronting |
+| `--head` |  | with --base auto: the branch being judged (default $GITHUB_HEAD_REF, $GITHUB_REF_NAME, the branch checked out) |
 | `--index` |  | the gates read the files as the git index has them — what the commit records (the pre-commit mode) |
 | `--map` |  | path to the map |
 | `--no-cache` |  | runs every project tool, even one whose gate keeps its verdict over the same inputs (`cache:`) |

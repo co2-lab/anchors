@@ -1,6 +1,6 @@
 <!-- @anchors
   code: BFSBR
-  updated_at: 2026-11-06
+  updated_at: 2026-12-02
   layer: config
 -->
 # BranchFlow — which branch merges into which, and which branches take no commit
@@ -42,6 +42,7 @@ commands that confront a merge or a commit read this unit (`anchors branch`).
 | `BFSBR-B01` | A merge of a head into a base is allowed when the base's entry names a pattern the head matches; refused, the base's heads are named. The entry naming the base exactly wins over a pattern that matches it. (`MergeAllowed`) |
 | `BFSBR-B02` | A base no entry names takes any head, unless it is protected: a protected branch takes only what an entry allows. With no `branch_flow:`, nothing is guarded. |
 | `BFSBR-B03` | A branch pattern is a glob whose `*` does not cross `/` — `hotfix/*` names `hotfix/login`, not `hotfix/a/b` —, or a regular expression after `re:`, matched whole. (`BranchMatches`) |
+| `BFSBR-B04` | The bases a head merges into are the bases the flow names by their own name whose entry takes the head, sorted; a base written as a pattern names no one branch and is left out, as is the head itself. (`BasesOf`) |
 
 ## Errors
 

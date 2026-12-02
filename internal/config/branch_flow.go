@@ -68,6 +68,34 @@ func (f *BranchFlow) MergeAllowed(head, base string) (bool, []string) {
 	return false, heads
 }
 
+// BasesOf are the branches a head merges into: each base the flow names by its own name —
+// not a pattern, which names no one branch — whose entry takes the head, sorted.
+func (f *BranchFlow) BasesOf(head string) []string {
+	if f == nil || head == "" {
+		return nil
+	}
+	var bases []string
+	for base, heads := range f.Merges {
+		if strings.HasPrefix(base, "re:") || strings.ContainsAny(base, "*?[\\") || base == head {
+			continue
+		}
+		if slicesContainsMatch(heads, head) {
+			bases = append(bases, base)
+		}
+	}
+	sort.Strings(bases)
+	return bases
+}
+
+func slicesContainsMatch(patterns []string, branch string) bool {
+	for _, p := range patterns {
+		if BranchMatches(p, branch) {
+			return true
+		}
+	}
+	return false
+}
+
 // IsProtected says whether the branch takes no commit of its own.
 func (f *BranchFlow) IsProtected(branch string) bool {
 	if f == nil || branch == "" {

@@ -341,6 +341,12 @@ Cada passo produz o artefato que o próximo confronta. O `anchors watch` enfilei
 próximo passo a cada arquivo salvo; `anchors next` puxa da fila e `anchors done` fecha.
 Com `workflow.mode: github`, a fila são as issues do repositório (ver `WORKFLOW.md`).
 
+Para confrontar tudo o que o ramo mudou desde que saiu da base, rode `anchors check --base auto`.
+A base é a que o pull request nomeia, ou senão a que o `branch_flow:` dá ao ramo; se forem várias, vale a
+de onde o ramo saiu, que é a com menos commits desde o merge base. A CI, o hook e um disparo
+avulso medem assim o mesmo recorte. A base é lida de `origin/`, e por isso o checkout da CI precisa do
+histórico (`fetch-depth: 0`).
+
 ## 6. Quando algo não bate
 
 | sintoma | o que é |

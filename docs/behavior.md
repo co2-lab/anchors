@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:00deb19af024aa04 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:87aa5acf29758a39 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -2748,6 +2748,14 @@ is what the test proves.
 
 - [A folder after the flags names the governed files it holds](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) ``
 
+- [--base auto takes the base the branch left](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) ``
+
+- [--base auto takes the base the pull request names](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) ``
+
+- [A branch the flow sends nowhere is judged by its last commit](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) ``
+
+- [--base with another scope, or a base the clone lacks, is refused](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-E10`
+
 - [The scenarios of one spec are listed as proven or not](layers/comando.md#cvcmc--coveragecommand--answers-the-confidence-questions-from-the-ingested-signals-by-scenario-by-line-of-the-diff-and-the-delta) `CVCMC-B01`
 
 - [A code another unit owns, cited in prose, is not a declared scenario](layers/comando.md#cvcmc--coveragecommand--answers-the-confidence-questions-from-the-ingested-signals-by-scenario-by-line-of-the-diff-and-the-delta) `CVCMC-B02`
@@ -3277,6 +3285,8 @@ is what the test proves.
 - [A base no entry names takes any head, unless it is protected](layers/config.md#bfsbr-b02--a-base-no-entry-names-takes-any-head-unless-it-is-protected) `BFSBR-B02`
 
 - [A branch pattern is a glob whose * does not cross /, or a regular expression after re:](layers/config.md#bfsbr-b03--a-branch-pattern-is-a-glob-whose--does-not-cross--or-a-regular-expression-after-re) `BFSBR-B03`
+
+- [The bases a head merges into are the named bases whose entry takes it](layers/config.md#bfsbr-b04--the-bases-a-head-merges-into-are-the-named-bases-whose-entry-takes-it) `BFSBR-B04`
 
 - [A branch pattern that is neither a glob nor a regular expression refuses the configuration](layers/config.md#bfsbr-e01--a-branch-pattern-that-is-neither-a-glob-nor-a-regular-expression-refuses-the-configuration) `BFSBR-E01`
 

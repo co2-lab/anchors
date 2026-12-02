@@ -83,7 +83,9 @@ Não decore — o guia está no binário justamente para não precisar.
 anchors check --changed <arquivo>
 ```
 
-O `check` roda os gates sobre o que você mexeu. Ele tem três desfechos, e
+O `check` roda os gates sobre o que você mexeu. Para julgar tudo o que o seu ramo
+mudou desde que saiu da base, o mesmo recorte que a CI julga, rode
+`anchors check --base auto`: a base vem do `branch_flow:` do `anchors.yaml`. Ele tem três desfechos, e
 distingui-los evita muita frustração:
 
 | símbolo | significa | barra? |

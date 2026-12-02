@@ -3213,3 +3213,89 @@ func TestCheckTakesAFolder(t *testing.T) {
 		t.Errorf("%v\n%s", err, out)
 	}
 }
+
+// baseRepo is a repository where develop stayed at the first commit, production took a.go, and
+// hotfix/x left production and changed b.go and c.go in two commits.
+func baseRepo(t *testing.T) string {
+	t.Helper()
+	englishOutput(t)
+	for _, k := range []string{"GITHUB_BASE_REF", "GITHUB_HEAD_REF", "GITHUB_REF_NAME"} {
+		t.Setenv(k, "")
+	}
+	yaml := "version: 2\nlayers:\n  code:\n    kind: code\n    pattern: \"*.go\"\ngates:\n  - name: present\n    on: [code]\n    run: \"true\"\n" +
+		"branch_flow:\n  merges:\n    review: [develop, \"hotfix/*\"]\n    production: [review, \"hotfix/*\"]\n    develop: [review, production, \"hotfix/*\", \"feat/*\"]\n"
+	files := map[string]string{"a.go": "package a\n", "b.go": "package a\n", "c.go": "package a\n", "d.go": "package a\n"}
+	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "a.go", Kind: mapx.KindCode}, {ID: "b.go", Kind: mapx.KindCode}, {ID: "c.go", Kind: mapx.KindCode}, {ID: "d.go", Kind: mapx.KindCode}}}
+	dir := qProject(t, yaml, files, g)
+	gitIn(t, dir, "init", "-q", "-b", "develop")
+	gitIn(t, dir, "add", ".")
+	gitIn(t, dir, "commit", "-q", "-m", "first")
+	gitIn(t, dir, "checkout", "-q", "-b", "production")
+	writeQ(t, dir, "a.go", "package a\n\nconst A = 1\n")
+	gitIn(t, dir, "commit", "-qam", "production")
+	gitIn(t, dir, "checkout", "-q", "-b", "hotfix/x")
+	writeQ(t, dir, "b.go", "package a\n\nconst B = 1\n")
+	gitIn(t, dir, "commit", "-qam", "fix b")
+	writeQ(t, dir, "c.go", "package a\n\nconst C = 1\n")
+	gitIn(t, dir, "commit", "-qam", "fix c")
+	return dir
+}
+
+func TestCheckBaseAutoTakesTheBaseTheBranchLeft(t *testing.T) {
+	t.Run("CGPCH-B106: --base auto takes the bases the branch_flow sends the branch to, and of several the one it left", func(t *testing.T) {})
+	dir := baseRepo(t)
+	cfg, err := config.Load(filepath.Join(dir, config.DefaultFile))
+	if err != nil {
+		t.Fatal(err)
+	}
+	bs, err := scopeFromBase(dir, cfg.BranchFlow, "auto", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if bs.ref != "production" || strings.Join(bs.files, ",") != "b.go,c.go" || !strings.Contains(bs.said, "production is the one it left") {
+		t.Errorf("hotfix/x left production, not develop (review does not exist): %+v", bs)
+	}
+	if !strings.Contains(bs.messages, "fix b") || strings.Contains(bs.messages, "first") {
+		t.Errorf("the messages are the branch's commits: %q", bs.messages)
+	}
+	out, err := runQ(t, newCheckCmd(), "--root", dir, "--base", "auto", "--no-record")
+	if err != nil || !strings.Contains(out, "--changed (2 files)") {
+		t.Errorf("the check judges the two files the hotfix changed: %v\n%s", err, out)
+	}
+}
+
+func TestCheckBaseNamedByThePullRequestOrGiven(t *testing.T) {
+	t.Run("CGPCH-B107: --base auto takes the base a pull request names, and a ref given is taken as is", func(t *testing.T) {})
+	dir := baseRepo(t)
+	t.Setenv("GITHUB_BASE_REF", "develop")
+	bs, err := scopeFromBase(dir, nil, "auto", "")
+	if err != nil || bs.ref != "develop" || strings.Join(bs.files, ",") != "a.go,b.go,c.go" {
+		t.Errorf("the pull request into develop brings production's commit too: %+v %v", bs, err)
+	}
+	t.Setenv("GITHUB_BASE_REF", "")
+	bs, err = scopeFromBase(dir, nil, "HEAD~1", "")
+	if err != nil || strings.Join(bs.files, ",") != "c.go" {
+		t.Errorf("a ref given: %+v %v", bs, err)
+	}
+}
+
+func TestCheckBaseOffTheFlowJudgesTheLastCommit(t *testing.T) {
+	t.Run("CGPCH-B108: A branch the flow sends nowhere is judged by its last commit, and said", func(t *testing.T) {})
+	dir := baseRepo(t)
+	cfg, _ := config.Load(filepath.Join(dir, config.DefaultFile))
+	bs, err := scopeFromBase(dir, cfg.BranchFlow, "auto", "chore/y")
+	if err != nil || strings.Join(bs.files, ",") != "c.go" || !strings.Contains(bs.said, `"chore/y" merges into no base`) {
+		t.Errorf("%+v %v", bs, err)
+	}
+}
+
+func TestCheckBaseRefusals(t *testing.T) {
+	t.Run("CGPCH-E10: --base with another scope, or a base this clone does not have", func(t *testing.T) {})
+	dir := baseRepo(t)
+	if _, err := runQ(t, newCheckCmd(), "--root", dir, "--base", "auto", "--changed", "a.go", "--no-record"); err == nil || !strings.Contains(err.Error(), "does not go with --changed") {
+		t.Errorf("--base with --changed: %v", err)
+	}
+	if _, err := scopeFromBase(dir, nil, "nowhere", ""); err == nil || !strings.Contains(err.Error(), "fetch-depth: 0") {
+		t.Errorf("a base the clone does not have: %v", err)
+	}
+}

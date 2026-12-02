@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:933eff315526a630 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:fd0e5119fc15c321 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2794,6 +2794,8 @@ in `layers/`.
 
 - [CGPCH-B67 — A plan's progress companion is not governed, while the plan beside it stays governed.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
+- [CGPCH-B10 — 6`](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
 - [CGPCH-B07 — Only the gates of the requested phase and category are charged; when none is left, the check says so and runs nothing.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-B89 — A check with no phase leaves out a gate declared for `manual` alone (CNFGO-B20): it runs, and a judgment gate queues its questions, only under `--phase manual`.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
@@ -2815,8 +2817,6 @@ in `layers/`.
 - [CGPCH-B98 — In a scan that is not the full one, the warning names only a gate no node of the MAP reaches by its kinds and tags: a gate with no target in the cut — one whose `requires` asks a mark no changed file carries — reaches nodes of the map, and is not said to have nothing to measure. (`warnGatesWithoutTarget`, `gate.MatchesShape`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-B99 — The pieces of a changed file's unit are named by its unit's layer — the one a spec's header declares —, so a `derived.overrides` of that layer brings the pieces it puts elsewhere; `deliver` and `watch` look for a unit's pieces by the same layer.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
-
-- [CGPCH-B10 — 0`](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-B92 — A gate the project declares counts as declared in the catalog line and the governance tips even when this run leaves it out — `when: [manual]`, `skip_on`, another phase.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
@@ -3001,6 +3001,8 @@ in `layers/`.
 - [CGPCH-E08 — A judgment gate's guide is a URL that answers nothing (PTRFS-E01).](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-E09 — An argument after the flags names no file of the project — from the root or from where the command runs.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
+- [CGPCH-E10 — `--base` beside `--changed`, `--all`, `--index` or files after the flags; or a base the clone has neither as given nor under origin, or with no commit in common with HEAD.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 ### [CVCMC — CoverageCommand — answers the confidence questions from the ingested signals: by scenario, by line, of the diff and the delta](layers/comando.md#cvcmc--coveragecommand--answers-the-confidence-questions-from-the-ingested-signals-by-scenario-by-line-of-the-diff-and-the-delta)
 
@@ -3573,6 +3575,8 @@ in `layers/`.
 - [BFSBR-B02 — A base no entry names takes any head, unless it is protected: a protected branch takes only what an entry allows. With no `branch_flow:`, nothing is guarded.](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit)
 
 - [BFSBR-B03 — A branch pattern is a glob whose `*` does not cross `/` — `hotfix/*` names `hotfix/login`, not `hotfix/a/b` —, or a regular expression after `re:`, matched whole. (`BranchMatches`)](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit)
+
+- [BFSBR-B04 — The bases a head merges into are the bases the flow names by their own name whose entry takes the head, sorted; a base written as a pattern names no one branch and is left out, as is the head itself. (`BasesOf`)](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit)
 
 - [BFSBR-E01 — A pattern of `merges` or `protected` is neither a glob nor a regular expression.](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit)
 

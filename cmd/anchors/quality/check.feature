@@ -2,7 +2,7 @@
 # @anchors
 #   code: CHFTA
 #   ref: CGPCH
-#   updated_at: 2026-11-30
+#   updated_at: 2026-12-02
 #   layer: feature
 
 @CGPCH
@@ -719,3 +719,28 @@ Feature: CheckGatePipeline — confronts the map's nodes against the declared ga
     Given a map with src/a.go, src/b.go and other/c.go
     When the check is given the folder src
     Then it confronts two files
+
+  @CGPCH-B106 @unit-level
+  Scenario: --base auto takes the base the branch left
+    Given develop at the first commit, production one commit ahead, and hotfix/x off production with two commits
+    And a flow where review, production and develop all take hotfix/*
+    When the check runs with "--base auto" on hotfix/x
+    Then it takes production, says it is the one the branch left, and judges the two files the hotfix changed
+
+  @CGPCH-B107 @unit-level
+  Scenario: --base auto takes the base the pull request names
+    Given the same repository, in a pull request into develop
+    When the base is resolved with "--base auto", and then with "--base HEAD~1"
+    Then the first brings production's file too, and the second only the last commit's
+
+  @CGPCH-B108 @unit-level
+  Scenario: A branch the flow sends nowhere is judged by its last commit
+    Given the same repository
+    When the base of chore/y is resolved with "--base auto"
+    Then only the last commit's file is judged, and the warning names chore/y
+
+  @CGPCH-E10 @unit-level
+  Scenario: --base with another scope, or a base the clone lacks, is refused
+    Given the same repository
+    When the check runs with "--base auto --changed a.go", and the base nowhere is resolved
+    Then both are refused, the second asking for fetch-depth: 0

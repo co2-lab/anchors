@@ -82,7 +82,9 @@ Don't memorize it — the guide lives in the binary precisely so you don't have 
 anchors check --changed <file>
 ```
 
-`check` runs the gates over what you touched. It has three outcomes, and telling
+`check` runs the gates over what you touched. To judge everything your branch
+changed since it left its base, the same slice CI judges, run
+`anchors check --base auto`: the base comes from the `branch_flow:` in `anchors.yaml`. It has three outcomes, and telling
 them apart saves a lot of frustration:
 
 | symbol | means | blocks? |

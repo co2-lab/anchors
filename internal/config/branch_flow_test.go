@@ -101,3 +101,22 @@ func TestBranchFlow_aBadPatternDoesNotLoad(t *testing.T) {
 		t.Errorf("the flow loads: %v %+v", err, c)
 	}
 }
+
+func TestBranchFlow_basesOfAHead(t *testing.T) {
+	t.Run("BFSBR-B04: The bases a head merges into are the named bases whose entry takes it", func(t *testing.T) {})
+	f := &BranchFlow{Merges: map[string][]string{
+		"production": {"hotfix/*", "review"},
+		"develop":    {"feat/*", "hotfix/*"},
+		"review":     {"develop"},
+		"release/*":  {"hotfix/*"},
+	}}
+	for head, want := range map[string]string{"hotfix/login": "develop,production", "develop": "review", "feat/x": "develop", "chore/y": ""} {
+		if got := strings.Join(f.BasesOf(head), ","); got != want {
+			t.Errorf("BasesOf(%q) = %q, want %q", head, got, want)
+		}
+	}
+	var none *BranchFlow
+	if none.BasesOf("feat/x") != nil {
+		t.Error("a nil flow names no base")
+	}
+}
