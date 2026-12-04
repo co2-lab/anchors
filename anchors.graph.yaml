@@ -1,7 +1,7 @@
 # anchors.graph.yaml — o mapa de dependências (gerado por `anchors map build`)
 # Material e versionado. Fonte de verdade do grafo; índices em memória são cache.
 version: 8
-generated_by: v0.2.43
+generated_by: v0.2.45
 config_rev: 3f7dd263105f
 nodes:
     - id: BOOTSTRAP.md
