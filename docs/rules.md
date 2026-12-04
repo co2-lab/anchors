@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:306da58ac29eee1a — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:490bb8787bb7aca4 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2009,6 +2009,14 @@ in `layers/`.
 - [RVCMR-X01 — Offers no `waived`.](layers/comando.md#rvcmr--reviewcommand--record-a-review-with-who-looked-and-what-they-found-or-list-what-is-to-review)
 
 - [RVCMR-E01 — The target is not in the map, the gate declares no `review:`, or no reviewer is given.](layers/comando.md#rvcmr--reviewcommand--record-a-review-with-who-looked-and-what-they-found-or-list-what-is-to-review)
+
+### [BRDJN — BoardJSON — `anchors board --json`, the board in the protocol anchors.board/v1](layers/comando.md#brdjn--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1)
+
+- [BRDJN-B01 — In local or manual mode — or with no mode — the board holds the local queue's tasks and the issue folders' findings, each plan of the map with its title and `needs:`, the phases each plan catalogs with their titles and dependencies, and the weighted progress of the demands the progress file counts, with each demand's own. (`buildBoard`, `plansAndPhases`, `boardProgress`)](layers/comando.md#brdjn--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1)
+
+- [BRDJN-B02 — In github mode the board names the repository and holds its cards, as the GitHub collection reads them, in place of the local queue. (`collectGitHub`)](layers/comando.md#brdjn--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1)
+
+- [BRDJN-E01 — The configuration does not load, the GitHub collection fails, or its answer is not the board it builds.](layers/comando.md#brdjn--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1)
 
 ### [BRSRB — BoardServe — the board page served locally with live state, read from the host only when something changed](layers/comando.md#brsrb--boardserve--the-board-page-served-locally-with-live-state-read-from-the-host-only-when-something-changed)
 
@@ -6024,6 +6032,8 @@ in `layers/`.
 
 - [PHORP-B15 — A phase may depend on a phase another plan of the map catalogues: the order between plans is the roadmap's, so only its existence is confronted, not its position. A plan's `needs:` may name a phase of another plan in place of the whole plan, and phase existence confronts those phases as it does a spec's. (`allPhaseDeps`)](layers/gate.md#phorp--phaseordered--plan-phases-and-phase-dependencies-must-be-ordered-and-consistent)
 
+- [PHORP-B16 — The phases of a plan are listed in the order they appear, each with its code, the title its heading gives after the dash — its dependency left out — and the phases its section depends on, each once. (`PlanPhaseInfos`)](layers/gate.md#phorp--phaseordered--plan-phases-and-phase-dependencies-must-be-ordered-and-consistent)
+
 - [PHORP-I01 — Phase dependencies within a plan must be strictly acyclic and backward-directed; a phase cannot depend on itself or subsequent phases.](layers/gate.md#phorp--phaseordered--plan-phases-and-phase-dependencies-must-be-ordered-and-consistent)
 
 - [PHORP-I02 — Every declared phase or parent reference must resolve to an existing entity in the map, preventing orphaned items that disappear from dependency hierarchies.](layers/gate.md#phorp--phaseordered--plan-phases-and-phase-dependencies-must-be-ordered-and-consistent)
@@ -7605,6 +7615,20 @@ in `layers/`.
 - [VRSTC-E04 — A test of the unit cannot be read.](layers/gate.md#vrstc--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
 
 ## infra
+
+### [BRDPS — BoardProtocol — the project's work in one shape, whatever backend holds it](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it)
+
+- [BRDPS-B01 — A board names its protocol and version (`anchors.board/v1`), carries the JSON-LD context that maps its terms to ForgeFed and Activity Streams, the time it was made and the workflow mode, and starts with empty lists — never null — of plans, phases and tickets; it is written as indented JSON. (`New`, `Context`, `Write`)](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it)
+
+- [BRDPS-B02 — An agent's execution of a ticket is an A2A task state: discarded is `canceled`; resolved, or in the `production` or `done` column, `completed`; waiting for a person, `input-required`; in a column someone works (`in-progress`, `in-review`, `in-test`), `working`; any other, `submitted`. (`ExecutionState`)](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it)
+
+- [BRDPS-B03 — A GitHub card is a ticket `github:#<n>`: its `anchors:` column the state, its owner the assignee and the executing agent, `blocked-by-<n>` a `dependsOn`, `desbloqueia-<n>` a `dependedBy`, each relation mirrored on the other ticket once; its kind is `bug`, `framing`, `decision` (`[decision]`), `plan` (`[plan]`), `finding` (a `[gate] … @ target` title, naming the gate) or `work`. (`FromGitHub`)](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it)
+
+- [BRDPS-B04 — A task of the local queue is a ticket of work `task:<id>`, named by its suggested step and file: pending is `to-do` and submitted, claimed is `in-progress` and worked by whoever claimed it. (`FromTasks`)](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it)
+
+- [BRDPS-B05 — A local issue is a ticket `issue:<path>`: its folder the state (`future`, `to-do`, `in-progress`, `done`), its title the name, its bullets the kind (`decision`, else `finding`), the gate, the target and the date; an open issue a person owns waits for input. (`FromIssues`)](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it)
+
+- [BRDPS-B06 — Two reads of the same state are the same document: tickets ordered by id, plans by path, phases by code. (`Sort`)](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it)
 
 ### [CHRCC — ChangeRecord — the delivery record an agent leaves when it finishes a stage](layers/infra.md#chrcc--changerecord--the-delivery-record-an-agent-leaves-when-it-finishes-a-stage)
 

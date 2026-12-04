@@ -1,0 +1,37 @@
+<!-- @anchors
+  code: BRDJN
+  updated_at: 2026-12-04
+  layer: comando
+-->
+# BoardJSON — `anchors board --json`, the board in the protocol anchors.board/v1
+
+> **Code**: `BRDJN`
+
+## Overview
+
+`anchors board --json` writes the project's board in the protocol `anchors.board/v1` (BRDPS), the
+same document in every `workflow.mode`. The tickets come from the mode's backend: the GitHub
+repository's cards in github mode, read as `anchors board serve` reads them, else the local queue
+and issue folders. The plans and the phases they catalog come from the map, and the progress from
+the progress file. Without `--json` the command shows its help.
+
+## Domain
+
+| Input | Accepts | Outside the domain | Who guarantees |
+| --- | --- | --- | --- |
+| the project | a root with an `anchors.yaml` | none | this unit: refuses (`BRDJN-E01`) |
+| the map | `anchors.graph.yaml` | no map | this unit: no plans and no phases |
+| the progress file | `anchors.progress.md` | none, or one with no demand | this unit: no progress |
+
+## Effects
+
+| Effect | Description |
+| --- | --- |
+| `BRDJN-B01` | In local or manual mode — or with no mode — the board holds the local queue's tasks and the issue folders' findings, each plan of the map with its title and `needs:`, the phases each plan catalogs with their titles and dependencies, and the weighted progress of the demands the progress file counts, with each demand's own. (`buildBoard`, `plansAndPhases`, `boardProgress`) |
+| `BRDJN-B02` | In github mode the board names the repository and holds its cards, as the GitHub collection reads them, in place of the local queue. (`collectGitHub`) |
+
+## Errors
+
+| Code | Condition | Result | Why |
+| --- | --- | --- | --- |
+| `BRDJN-E01` | The configuration does not load, the GitHub collection fails, or its answer is not the board it builds. | An error naming what could not be read. | A board missing its backend's tickets would read as a project with no work. |

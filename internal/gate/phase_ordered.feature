@@ -157,3 +157,9 @@ Feature: PhaseOrdered — plan phases and phase dependencies must be ordered and
     Given DNTDD-W01 depending on FRTOA-W02, and FRTOA-W01 depending on DNTDD-W01
     When the fleet plan is confronted
     Then it fails naming FRTOA-W01 → DNTDD-W01 → FRTOA-W02 → FRTOA-W01
+
+  @PHORP-B16 @unit-level
+  Scenario: The phases of a plan are listed with their titles and dependencies
+    Given a plan with FNDTN-W01 "a árvore" and FNDTN-W02 "a régua", which depends on FNDTN-W01 in its heading and its body
+    When its phases are listed
+    Then they come in order, titled without the dependency, and W02 depends on W01 once

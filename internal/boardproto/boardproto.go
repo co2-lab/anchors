@@ -1,0 +1,376 @@
+// @anchors
+//   code: BRDPR
+//   ref: BRDPS
+
+// Package boardproto is the work-management protocol `anchors.board/v1`: one shape for the
+// project's tickets, plans, phases and progress, whatever backend holds the work — the
+// local queue and issue folders, or a GitHub repository's issues. An orchestrator reads it
+// without knowing which backend is behind it.
+//
+// It invents no vocabulary where an open one exists: a ticket and its relations use the terms
+// of ForgeFed (`Ticket`, `assignedTo`, `isResolved`, `dependsOn`, `dependedBy`) and Activity
+// Streams (`name`, `attributedTo`, `published`, `updated`), and an agent's execution of a
+// ticket uses the task states of A2A. What is Anchors' own — the board column, the kind of
+// work, the unit code, the plan phase, the gate — is prefixed `anchors:`.
+package boardproto
+
+import (
+	"bufio"
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"regexp"
+	"slices"
+	"sort"
+	"strconv"
+	"strings"
+)
+
+// Protocol is the name and version every output carries.
+const Protocol = "anchors.board/v1"
+
+// Context maps the protocol's terms to the vocabularies they come from (JSON-LD), so an
+// adapter to ForgeFed or Activity Streams reads them as they are.
+func Context() map[string]any {
+	return map[string]any{
+		"@vocab":       "https://www.w3.org/ns/activitystreams#",
+		"forge":        "https://forgefed.org/ns#",
+		"anchors":      "https://anchors.co2lab.io/ns/board/v1#",
+		"Ticket":       "forge:Ticket",
+		"assignedTo":   "forge:assignedTo",
+		"isResolved":   "forge:isResolved",
+		"resolved":     "forge:resolved",
+		"dependsOn":    "forge:dependsOn",
+		"dependedBy":   "forge:dependedBy",
+		"attributedTo": "attributedTo",
+	}
+}
+
+// Board is the protocol's document.
+type Board struct {
+	Protocol    string         `json:"protocol"`
+	Context     map[string]any `json:"@context"`
+	GeneratedAt string         `json:"generatedAt"`
+	Mode        string         `json:"mode"`
+	Repo        string         `json:"repo,omitempty"`
+	Plans       []Plan         `json:"plans"`
+	Phases      []Phase        `json:"phases"`
+	Tickets     []Ticket       `json:"tickets"`
+	Progress    *Progress      `json:"progress,omitempty"`
+}
+
+// Plan is a plan of the project.
+type Plan struct {
+	Code  string   `json:"code"`
+	Path  string   `json:"path"`
+	Title string   `json:"title"`
+	Needs []string `json:"needs"`
+}
+
+// Phase is a cataloged phase of a plan, with the phases it depends on.
+type Phase struct {
+	Code      string   `json:"code"`
+	Plan      string   `json:"plan"`
+	Title     string   `json:"title"`
+	DependsOn []string `json:"dependsOn"`
+}
+
+// Execution is an agent's execution of a ticket, in A2A's task states.
+type Execution struct {
+	State string `json:"state"`
+	Agent string `json:"agent,omitempty"`
+}
+
+// The A2A task states a ticket's execution takes.
+const (
+	Submitted     = "submitted"
+	Working       = "working"
+	InputRequired = "input-required"
+	Completed     = "completed"
+	Canceled      = "canceled"
+)
+
+// Ticket is one unit of work, in ForgeFed's terms where they fit.
+type Ticket struct {
+	ID           string    `json:"id"`
+	Type         string    `json:"type"`
+	Name         string    `json:"name"`
+	URL          string    `json:"url,omitempty"`
+	AttributedTo string    `json:"attributedTo,omitempty"`
+	AssignedTo   string    `json:"assignedTo"`
+	IsResolved   bool      `json:"isResolved"`
+	Published    string    `json:"published,omitempty"`
+	Updated      string    `json:"updated,omitempty"`
+	Resolved     string    `json:"resolved,omitempty"`
+	DependsOn    []string  `json:"dependsOn"`
+	DependedBy   []string  `json:"dependedBy"`
+	Execution    Execution `json:"execution"`
+	State        string    `json:"anchors:state"`
+	Kind         string    `json:"anchors:kind"`
+	Code         string    `json:"anchors:code,omitempty"`
+	Target       string    `json:"anchors:target,omitempty"`
+	Gate         string    `json:"anchors:gate,omitempty"`
+	Phase        string    `json:"anchors:phase,omitempty"`
+	Needs        []string  `json:"anchors:needs,omitempty"`
+	Labels       []string  `json:"anchors:labels,omitempty"`
+}
+
+// Progress is the weighted progress of the project's demands.
+type Progress struct {
+	Unit    string   `json:"unit"`
+	Done    float64  `json:"done"`
+	Total   float64  `json:"total"`
+	Percent float64  `json:"percent"`
+	Demands []Demand `json:"demands"`
+}
+
+// Demand is one demand of the progress file.
+type Demand struct {
+	ID      string  `json:"id"`
+	Title   string  `json:"title"`
+	Plan    string  `json:"plan,omitempty"`
+	Done    float64 `json:"done"`
+	Total   float64 `json:"total"`
+	Percent float64 `json:"percent"`
+}
+
+// New is an empty board of the mode.
+func New(mode, now string) *Board {
+	return &Board{Protocol: Protocol, Context: Context(), GeneratedAt: now, Mode: mode,
+		Plans: []Plan{}, Phases: []Phase{}, Tickets: []Ticket{}}
+}
+
+// Sort orders the tickets by id, the plans by path and the phases by code, so two reads of
+// the same state are the same document.
+func (b *Board) Sort() {
+	sort.Slice(b.Tickets, func(i, j int) bool { return b.Tickets[i].ID < b.Tickets[j].ID })
+	sort.Slice(b.Plans, func(i, j int) bool { return b.Plans[i].Path < b.Plans[j].Path })
+	sort.Slice(b.Phases, func(i, j int) bool { return b.Phases[i].Code < b.Phases[j].Code })
+}
+
+// ExecutionState is the A2A state of a ticket in a board column: waiting in a column nobody
+// works (to-do, ready-to-*) is submitted, a column someone works is working, a ticket that
+// waits for a person is input-required, a resolved one completed, a discarded one canceled.
+func ExecutionState(column string, waitsForPerson, resolved, discarded bool) string {
+	switch {
+	case discarded:
+		return Canceled
+	case resolved, column == "production", column == "done":
+		return Completed
+	case waitsForPerson:
+		return InputRequired
+	case column == "in-progress", column == "in-review", column == "in-test":
+		return Working
+	}
+	return Submitted
+}
+
+// GitHubItem is one item of the board the GitHub collection builds (the pipeline's jq).
+type GitHubItem struct {
+	Number    int      `json:"number"`
+	Title     string   `json:"title"`
+	URL       string   `json:"url"`
+	Updated   string   `json:"updated"`
+	Created   string   `json:"created"`
+	Closed    string   `json:"closed"`
+	Author    string   `json:"author"`
+	Labels    []string `json:"labels"`
+	Code      string   `json:"code"`
+	Target    string   `json:"target"`
+	State     string   `json:"state"`
+	Escalated bool     `json:"escalated"`
+	Framing   bool     `json:"framing"`
+	Bug       bool     `json:"bug"`
+	BlockedBy string   `json:"blockedBy"`
+	LinkedTo  string   `json:"linkedTo"`
+	Unblocks  string   `json:"unblocks"`
+	Owner     string   `json:"owner"`
+	Needs     []string `json:"needs"`
+	Parent    string   `json:"parent"`
+}
+
+var gateTitleRE = regexp.MustCompile(`^\[([a-z0-9-]+)\]\s`)
+
+// FromGitHub turns the GitHub collection's items into tickets: the `anchors:` label of the
+// column is the state, `blocked-by-<n>` a dependency, `desbloqueia-<n>` the ticket it unblocks.
+func FromGitHub(items []GitHubItem) []Ticket {
+	id := func(n string) string { return "github:#" + n }
+	byNumber := map[string]int{}
+	out := make([]Ticket, 0, len(items))
+	for _, it := range items {
+		num := itoa(it.Number)
+		column := strings.TrimPrefix(it.State, "anchors:")
+		resolved := it.Closed != ""
+		discarded := contains(it.Labels, "anchors:discarded")
+		t := Ticket{
+			ID: id(num), Type: "Ticket", Name: it.Title, URL: it.URL, AttributedTo: it.Author,
+			AssignedTo: it.Owner, IsResolved: resolved, Published: it.Created, Updated: it.Updated,
+			Resolved: it.Closed, DependsOn: []string{}, DependedBy: []string{},
+			State: column, Kind: githubKind(it), Code: it.Code, Target: it.Target,
+			Phase: it.Parent, Needs: it.Needs, Labels: it.Labels,
+		}
+		if m := gateTitleRE.FindStringSubmatch(it.Title); m != nil && it.Target != "" {
+			t.Gate = m[1]
+		}
+		t.Execution = Execution{State: ExecutionState(column, it.Escalated, resolved, discarded), Agent: it.Owner}
+		if it.BlockedBy != "" {
+			t.DependsOn = append(t.DependsOn, id(it.BlockedBy))
+		}
+		byNumber[num] = len(out)
+		out = append(out, t)
+	}
+	// dependedBy is the other side of each dependency, and of each `desbloqueia-<n>`.
+	for i, it := range items {
+		if it.BlockedBy != "" {
+			if j, ok := byNumber[it.BlockedBy]; ok {
+				out[j].DependedBy = appendOnce(out[j].DependedBy, out[i].ID)
+			}
+		}
+		if it.Unblocks != "" {
+			out[i].DependedBy = appendOnce(out[i].DependedBy, id(it.Unblocks))
+			if j, ok := byNumber[it.Unblocks]; ok {
+				out[j].DependsOn = appendOnce(out[j].DependsOn, out[i].ID)
+			}
+		}
+	}
+	return out
+}
+
+// githubKind is what a GitHub card is: a decision or a framing question waiting for a person,
+// a bug, a gate finding (`[gate] … @ target`), or work.
+func githubKind(it GitHubItem) string {
+	switch {
+	case it.Bug:
+		return "bug"
+	case it.Framing:
+		return "framing"
+	case strings.HasPrefix(it.Title, "[decision]"):
+		return "decision"
+	case strings.HasPrefix(it.Title, "[plan]"):
+		return "plan"
+	case it.Target != "" && gateTitleRE.MatchString(it.Title):
+		return "finding"
+	}
+	return "work"
+}
+
+// Task is a task of the local queue, as the board reads it.
+type Task struct {
+	ID, Changed, Kind, SuggestedNext, State, CreatedAt, ClaimedBy, ClaimedAt string
+}
+
+// FromTasks turns the local queue's tasks into tickets: a pending task waits, a claimed one
+// is worked by whoever claimed it.
+func FromTasks(tasks []Task) []Ticket {
+	out := make([]Ticket, 0, len(tasks))
+	for _, t := range tasks {
+		column := "to-do"
+		if t.State == "claimed" {
+			column = "in-progress"
+		}
+		name := strings.TrimSpace(t.SuggestedNext + " " + t.Changed)
+		out = append(out, Ticket{
+			ID: "task:" + t.ID, Type: "Ticket", Name: name, AssignedTo: t.ClaimedBy,
+			Published: t.CreatedAt, Updated: firstOf(t.ClaimedAt, t.CreatedAt),
+			DependsOn: []string{}, DependedBy: []string{},
+			Execution: Execution{State: ExecutionState(column, false, false, false), Agent: t.ClaimedBy},
+			State:     column, Kind: "work", Target: t.Changed,
+		})
+	}
+	return out
+}
+
+// issueFolders are the local issue folders, each a state of the finding.
+var issueFolders = map[string]string{"future": "future", "todo": "to-do", "doing": "in-progress", "done": "done"}
+
+var issueFieldRE = regexp.MustCompile(`^- \*\*([a-z ()]+):\*\* (.*)$`)
+
+// FromIssues reads the local issue folders under root (`issues/<state>/*.md`) into tickets:
+// the folder is the state, the body's bullets the kind, gate, target and owner. A finding a
+// person owns waits for input.
+func FromIssues(root string) ([]Ticket, error) {
+	var out []Ticket
+	for folder, column := range issueFolders {
+		dir := filepath.Join(root, "issues", folder)
+		entries, err := os.ReadDir(dir)
+		if err != nil {
+			if os.IsNotExist(err) {
+				continue
+			}
+			return nil, err
+		}
+		for _, e := range entries {
+			if e.IsDir() || !strings.HasSuffix(e.Name(), ".md") {
+				continue
+			}
+			rel := filepath.ToSlash(filepath.Join("issues", folder, e.Name()))
+			fields, title := issueFields(filepath.Join(dir, e.Name()))
+			resolved := folder == "done"
+			person := fields["owner"] == "usuario" || fields["owner"] == "user"
+			kind := "finding"
+			if fields["kind"] == "decision" {
+				kind = "decision"
+			}
+			date := fields["detected on"]
+			t := Ticket{
+				ID: "issue:" + rel, Type: "Ticket", Name: title, IsResolved: resolved,
+				Published: date, Updated: date, DependsOn: []string{}, DependedBy: []string{},
+				State: column, Kind: kind, Target: fields["target (ruled)"], Gate: fields["gate"],
+			}
+			t.Execution = Execution{State: ExecutionState(column, person && !resolved, resolved, false)}
+			out = append(out, t)
+		}
+	}
+	return out, nil
+}
+
+// issueFields are the bullets of an issue's header (`- **kind:** violation`) and its title.
+func issueFields(path string) (map[string]string, string) {
+	fields := map[string]string{}
+	title := ""
+	f, err := os.Open(path)
+	if err != nil {
+		return fields, title
+	}
+	defer f.Close()
+	sc := bufio.NewScanner(f)
+	for sc.Scan() {
+		line := sc.Text()
+		if title == "" && strings.HasPrefix(line, "# ") {
+			title = strings.TrimPrefix(line, "# ")
+			continue
+		}
+		if m := issueFieldRE.FindStringSubmatch(line); m != nil {
+			fields[m[1]] = strings.TrimSpace(m[2])
+		}
+		if strings.HasPrefix(line, "## ") {
+			break
+		}
+	}
+	return fields, title
+}
+
+// Write writes the board as indented JSON.
+func (b *Board) Write(w interface{ Write([]byte) (int, error) }) error {
+	enc := json.NewEncoder(w)
+	enc.SetIndent("", "  ")
+	return enc.Encode(b)
+}
+
+func contains(list []string, s string) bool { return slices.Contains(list, s) }
+
+func appendOnce(list []string, s string) []string {
+	if contains(list, s) {
+		return list
+	}
+	return append(list, s)
+}
+
+func firstOf(a, b string) string {
+	if a != "" {
+		return a
+	}
+	return b
+}
+
+func itoa(n int) string { return strconv.Itoa(n) }

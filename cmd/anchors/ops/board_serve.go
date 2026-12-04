@@ -14,6 +14,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/initx"
 	"github.com/itchyny/gojq"
 	"github.com/spf13/cobra"
@@ -44,10 +45,36 @@ import (
 // Sem ele o comando falharia onde a varredura funcionaria — e um board que não sobe é
 // pior que um board com alguns segundos de atraso.
 func newBoardCmd() *cobra.Command {
+	var root string
+	var asJSON bool
 	cmd := &cobra.Command{
 		Use:   "board",
 		Short: "The project board — published by the pipeline, or served live",
+		Long: `The project board.
+
+  anchors board --json     the board in the protocol anchors.board/v1, in any workflow.mode
+  anchors board serve      the GitHub board, served live
+
+--json writes the work as one document whatever backend holds it — the local queue and issue
+folders, or the GitHub repository's issues —: its tickets (ForgeFed terms; an agent's execution
+in A2A's task states), the plans and their phases, and the weighted progress.`,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			if !asJSON {
+				return cmd.Help()
+			}
+			absRoot, err := config.AbsRoot(root)
+			if err != nil {
+				return err
+			}
+			b, err := buildBoard(absRoot, time.Now())
+			if err != nil {
+				return err
+			}
+			return b.Write(os.Stdout)
+		},
 	}
+	cmd.Flags().StringVar(&root, "root", ".", "project root")
+	cmd.Flags().BoolVar(&asJSON, "json", false, "write the board in the protocol anchors.board/v1")
 	cmd.AddCommand(newBoardServeCmd())
 	return cmd
 }

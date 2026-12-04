@@ -7,11 +7,29 @@ description: "The project board — published by the pipeline, or served live"
 
 The project board — published by the pipeline, or served live.
 
+```text
+The project board.
+
+  anchors board --json     the board in the protocol anchors.board/v1, in any workflow.mode
+  anchors board serve      the GitHub board, served live
+
+--json writes the work as one document whatever backend holds it — the local queue and issue
+folders, or the GitHub repository's issues —: its tickets (ForgeFed terms; an agent's execution
+in A2A's task states), the plans and their phases, and the weighted progress.
+```
+
 ## Usage
 
 ```bash
-anchors board
+anchors board [flags]
 ```
+
+## Flags
+
+| Flag | Default | What it does |
+| --- | --- | --- |
+| `--json` |  | write the board in the protocol anchors.board/v1 |
+| `--root` | `.` | project root |
 
 ## Subcommands
 

@@ -6,6 +6,7 @@ package gate
 
 import (
 	"regexp"
+	"slices"
 	"strings"
 
 	"github.com/co2-lab/anchors/internal/config"
@@ -376,4 +377,44 @@ func phaseOccurrences(content string, _ mapx.Node, _ string, _ *mapx.Graph, _ *c
 
 func init() {
 	occurrenceReaders["phase-ordered"] = occurrenceReader{read: phaseOccurrences, verdict: Fail, hint: "gate.duplicates.hint.phase"}
+}
+
+// PhaseInfo is a cataloged phase of a plan: its code, its title and the phases its section
+// says it depends on.
+type PhaseInfo struct {
+	Code      string
+	Title     string
+	DependsOn []string
+}
+
+// PlanPhaseInfos are the cataloged phases of a plan, in the order they appear: each one's code,
+// the title its heading gives after the dash, and the phases its section depends on.
+func PlanPhaseInfos(content string) []PhaseInfo {
+	var out []PhaseInfo
+	seen := map[string]bool{}
+	dependeRE := dependsOnRE()
+	titleRE := regexp.MustCompile(`^\S+\s*[—–-]\s*(.*)$`)
+	for _, sec := range regexp.MustCompile(`(?m)^#{2,4}\s+`).Split(content, -1) {
+		m := phaseRE().FindStringSubmatch("### " + sec)
+		if m == nil || seen[m[1]] {
+			continue
+		}
+		seen[m[1]] = true
+		head, _, _ := strings.Cut(sec, "\n")
+		title := ""
+		if t := titleRE.FindStringSubmatch(strings.TrimSpace(head)); t != nil {
+			title = strings.TrimSpace(t[1])
+			if i := strings.LastIndex(title, "("); i > 0 && dependeRE.MatchString(title[i:]) {
+				title = strings.TrimSpace(title[:i])
+			}
+		}
+		p := PhaseInfo{Code: m[1], Title: title, DependsOn: []string{}}
+		for _, d := range dependeRE.FindAllStringSubmatch(sec, -1) {
+			if !slices.Contains(p.DependsOn, d[1]) {
+				p.DependsOn = append(p.DependsOn, d[1])
+			}
+		}
+		out = append(out, p)
+	}
+	return out
 }

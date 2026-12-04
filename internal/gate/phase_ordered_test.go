@@ -336,3 +336,11 @@ func TestPhaseOrdered_E03_aCycleBetweenPlans(t *testing.T) {
 		t.Errorf("the cycle: %v %s", v, msg)
 	}
 }
+
+func TestPhaseOrdered_B16_phaseInfos(t *testing.T) {
+	t.Run("PHORP-B16: The phases of a plan are listed with their titles and dependencies, each once", func(t *testing.T) {})
+	got := PlanPhaseInfos("## FNDTN-W01 — a árvore\n\ntext\n\n### FNDTN-W02 — a régua (depends on FNDTN-W01)\n\nmore (depende de FNDTN-W01)\n")
+	if len(got) != 2 || got[0].Title != "a árvore" || got[1].Title != "a régua" || strings.Join(got[1].DependsOn, ",") != "FNDTN-W01" || len(got[0].DependsOn) != 0 {
+		t.Errorf("%+v", got)
+	}
+}

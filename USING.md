@@ -347,6 +347,16 @@ de onde o ramo saiu, que é a com menos commits desde o merge base. A CI, o hook
 avulso medem assim o mesmo recorte. A base é lida de `origin/`, e por isso o checkout da CI precisa do
 histórico (`fetch-depth: 0`).
 
+### O board em um formato só
+
+`anchors board --json` escreve o trabalho do projeto no protocolo `anchors.board/v1`, igual em
+qualquer `workflow.mode`. Os tickets vêm da fila local e das pastas de issues, ou dos cards do
+repositório no modo github. Junto vêm os planos do mapa, as fases de cada um com as dependências, e
+o progresso ponderado. Os termos de ticket são os do ForgeFed (`assignedTo`, `isResolved`,
+`dependsOn`), e a execução de um agente usa os estados de tarefa do A2A (`submitted`, `working`,
+`input-required`, `completed`). O que é do Anchors (coluna, tipo, código, fase, gate) leva o prefixo
+`anchors:`.
+
 ## 6. Quando algo não bate
 
 | sintoma | o que é |

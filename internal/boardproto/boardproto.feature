@@ -1,0 +1,45 @@
+# language: en
+# @anchors
+#   code: BRDFT
+#   ref: BRDPS
+#   updated_at: 2026-12-04
+#   layer: feature
+
+@BRDPS
+Feature: BoardProtocol — the project's work in one shape, whatever backend holds it
+
+  @BRDPS-B01 @unit-level
+  Scenario: A board names its protocol and maps its terms
+    Given a new board of the local mode
+    When it is written
+    Then it names anchors.board/v1, maps assignedTo to ForgeFed, and its lists are empty, not null
+
+  @BRDPS-B02 @unit-level
+  Scenario: An agent's execution is an A2A task state
+    Given tickets to do, ready to review, in progress, in review, in test, waiting for a person, in production, resolved and discarded
+    When their execution state is asked
+    Then they are submitted, submitted, working, working, working, input-required, completed, completed and canceled
+
+  @BRDPS-B03 @unit-level
+  Scenario: A GitHub card is a ticket with its relations
+    Given a card in progress with an owner, a decision unblocking a card blocked by it, a resolved gate finding and a discarded bug
+    When the cards are read as tickets
+    Then the first is worked by its owner, the decision waits for input and depends the other way, the finding names its gate, and the bug is canceled
+
+  @BRDPS-B04 @unit-level
+  Scenario: A task of the local queue is a ticket of work
+    Given a pending task and a claimed one
+    When they are read as tickets
+    Then the first is to do and submitted, the second in progress and worked by whoever claimed it
+
+  @BRDPS-B05 @unit-level
+  Scenario: A local issue is a ticket whose folder is its state
+    Given a violation to do, a person's decision in progress and a stale finding done
+    When the issue folders are read
+    Then the violation names its gate and target, the decision waits for input, and the stale finding is resolved
+
+  @BRDPS-B06 @unit-level
+  Scenario: Two reads of the same state are the same document
+    Given tickets, plans and phases out of order
+    When the board is sorted
+    Then tickets are by id, plans by path and phases by code

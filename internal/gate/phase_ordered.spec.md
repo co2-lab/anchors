@@ -65,6 +65,7 @@ This gate confronts three complementary structural ordering contracts:
 | `PHORP-B13` | When an artifact declares a non-existent parent, self-parenting, or a circular parent chain, parent validation fails. |
 | `PHORP-B14` | A phase's dependency is read in any supported language — `depends on`, `depende de` and its contractions, as the catalog lists them — whatever the project's `lang`, so an English plan's order is confronted as a Portuguese one's is. |
 | `PHORP-B15` | A phase may depend on a phase another plan of the map catalogues: the order between plans is the roadmap's, so only its existence is confronted, not its position. A plan's `needs:` may name a phase of another plan in place of the whole plan, and phase existence confronts those phases as it does a spec's. (`allPhaseDeps`) |
+| `PHORP-B16` | The phases of a plan are listed in the order they appear, each with its code, the title its heading gives after the dash — its dependency left out — and the phases its section depends on, each once. (`PlanPhaseInfos`) |
 
 ## Invariants
 

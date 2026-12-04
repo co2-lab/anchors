@@ -1,0 +1,114 @@
+// @anchors
+//   code: BRDJT
+//   ref: BRDJN
+
+package ops
+
+import (
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/co2-lab/anchors/internal/mapx"
+	"github.com/co2-lab/anchors/internal/progress"
+	"github.com/co2-lab/anchors/internal/queue"
+)
+
+// boardProject is a local project with a plan of two phases, one queued task, one finding and
+// a progress demand with one task of two done.
+func boardProject(t *testing.T, yaml string) string {
+	t.Helper()
+	root := t.TempDir()
+	writeFile(t, root, "anchors.yaml", yaml)
+	writeFile(t, root, "plans/01-base.md", "<!-- @anchors\n  code: PLANX\n-->\n# Base plan\n\n## PLANX-W01 — The tree\n\n## PLANX-W02 — The ruler (depends on PLANX-W01)\n")
+	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "plans/01-base.md", Kind: mapx.KindPlan, Code: "PLANX", Needs: []string{"OTHER-W01"}}}}
+	if err := mapx.Save(g, filepath.Join(root, mapx.DefaultPath)); err != nil {
+		t.Fatal(err)
+	}
+	writeFile(t, root, "a.spec.md", "# a\n")
+	if _, err := queue.Enqueue(root, queue.Task{ID: "1-spec-a", Changed: "a.spec.md", Kind: "spec", Origin: "watch", SuggestedNext: "code", CreatedAt: "2026-12-04T10:00:00Z"}); err != nil {
+		t.Fatal(err)
+	}
+	writeFile(t, root, "issues/todo/2026-12-01--violation--dep-honored--a.md", "# VIOLATION: a.ts\n\n- **kind:** violation\n- **target (ruled):** a.ts\n- **gate:** dep-honored\n- **owner:** agente\n- **detected on:** 2026-12-01\n")
+	f := &progress.File{Unit: "points"}
+	d, _ := f.AddDemand("Base", "plans/01-base.md")
+	a, _ := f.AddTask(d, "first", 2, false)
+	_, _ = f.AddTask(d, "second", 2, false)
+	_ = f.Done(a, "w", "2026-12-03")
+	if err := os.WriteFile(progress.Path(root), []byte(progress.Render(f)), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	return root
+}
+
+func TestBoardJSON_local(t *testing.T) {
+	t.Run("BRDJN-B01: In local or manual mode the board holds the queue's tasks and the issue folders' findings, the map's plans and their phases, and the weighted progress", func(t *testing.T) {})
+	root := boardProject(t, "version: 8\nlayers: {}\nworkflow:\n  mode: manual\n")
+	b, err := buildBoard(root, time.Date(2026, 12, 4, 12, 0, 0, 0, time.UTC))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if b.Protocol != "anchors.board/v1" || b.Mode != "manual" || b.GeneratedAt != "2026-12-04T12:00:00Z" {
+		t.Errorf("the envelope: %+v", b)
+	}
+	kinds := map[string]bool{}
+	for _, tk := range b.Tickets {
+		kinds[strings.SplitN(tk.ID, ":", 2)[0]+"/"+tk.Kind] = true
+	}
+	if !kinds["task/work"] || !kinds["issue/finding"] || len(b.Tickets) != 2 {
+		t.Errorf("the task and the finding: %+v", b.Tickets)
+	}
+	if len(b.Plans) != 1 || b.Plans[0].Title != "Base plan" || strings.Join(b.Plans[0].Needs, ",") != "OTHER-W01" {
+		t.Errorf("the plan: %+v", b.Plans)
+	}
+	if len(b.Phases) != 2 || b.Phases[1].Code != "PLANX-W02" || b.Phases[1].Title != "The ruler" || strings.Join(b.Phases[1].DependsOn, ",") != "PLANX-W01" || b.Phases[1].Plan != "plans/01-base.md" {
+		t.Errorf("the phases: %+v", b.Phases)
+	}
+	if b.Progress == nil || b.Progress.Unit != "points" || b.Progress.Done != 2 || b.Progress.Total != 4 || b.Progress.Percent != 50 || len(b.Progress.Demands) != 1 {
+		t.Errorf("the progress: %+v", b.Progress)
+	}
+	if empty, err := buildBoard(boardProjectEmpty(t), time.Now()); err != nil || empty.Mode != "local" || len(empty.Tickets) != 0 || empty.Progress != nil {
+		t.Errorf("a project with no mode, no work and no progress: %+v %v", empty, err)
+	}
+}
+
+func boardProjectEmpty(t *testing.T) string {
+	root := t.TempDir()
+	writeFile(t, root, "anchors.yaml", "version: 8\nlayers: {}\n")
+	return root
+}
+
+func TestBoardJSON_github(t *testing.T) {
+	t.Run("BRDJN-B02: In github mode the board holds the repository's cards, as the GitHub collection reads them", func(t *testing.T) {})
+	root := boardProject(t, "version: 8\nlayers: {}\nworkflow:\n  mode: github\n  repo: o/r\n  labels: [anchors]\n")
+	prev := collectGitHub
+	defer func() { collectGitHub = prev }()
+	asked := ""
+	collectGitHub = func(repo string) ([]byte, error) {
+		asked = repo
+		return []byte(`{"items":[{"number":7,"title":"[ABCDE] x","state":"anchors:in-review","owner":"h/s"}]}`), nil
+	}
+	b, err := buildBoard(root, time.Now())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if asked != "o/r" || b.Repo != "o/r" || len(b.Tickets) != 1 || b.Tickets[0].ID != "github:#7" || b.Tickets[0].Execution.State != "working" {
+		t.Errorf("the repository's cards, not the local queue: %+v", b.Tickets)
+	}
+}
+
+func TestBoardJSON_refusals(t *testing.T) {
+	t.Run("BRDJN-E01: A configuration that does not load, or a GitHub board that cannot be read, is an error", func(t *testing.T) {})
+	if _, err := buildBoard(t.TempDir(), time.Now()); err == nil {
+		t.Error("no anchors.yaml")
+	}
+	root := boardProject(t, "version: 8\nlayers: {}\nworkflow:\n  mode: github\n  repo: o/r\n  labels: [anchors]\n")
+	prev := collectGitHub
+	defer func() { collectGitHub = prev }()
+	collectGitHub = func(string) ([]byte, error) { return []byte("not json"), nil }
+	if _, err := buildBoard(root, time.Now()); err == nil || !strings.Contains(err.Error(), "GitHub board") {
+		t.Errorf("an unreadable board: %v", err)
+	}
+}

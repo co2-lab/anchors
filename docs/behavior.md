@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:2d246aa327255207 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:987e354948a3f533 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1827,6 +1827,12 @@ is what the test proves.
 - [There is no waived](layers/comando.md#rvcmr--reviewcommand--record-a-review-with-who-looked-and-what-they-found-or-list-what-is-to-review) `RVCMR-X01`
 
 - [A wrong target, gate or no reviewer refuses the record](layers/comando.md#rvcmr--reviewcommand--record-a-review-with-who-looked-and-what-they-found-or-list-what-is-to-review) `RVCMR-E01`
+
+- [In local or manual mode the board holds the local work, the plans and the progress](layers/comando.md#brdjn--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1) `BRDJN-B01`
+
+- [In github mode the board holds the repository's cards](layers/comando.md#brdjn--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1) `BRDJN-B02`
+
+- [A configuration that does not load, or a GitHub board that cannot be read, is an error](layers/comando.md#brdjn--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1) `BRDJN-E01`
 
 - [The live payload says it is live and stamps the read time](layers/comando.md#brsrb--boardserve--the-board-page-served-locally-with-live-state-read-from-the-host-only-when-something-changed) `BRSRB-B01`
 
@@ -5496,6 +5502,8 @@ is what the test proves.
 
 - [Phases of different plans depending on one another in a cycle fail](layers/gate.md#phorp--phaseordered--plan-phases-and-phase-dependencies-must-be-ordered-and-consistent) `PHORP-E03`
 
+- [The phases of a plan are listed with their titles and dependencies](layers/gate.md#phorp--phaseordered--plan-phases-and-phase-dependencies-must-be-ordered-and-consistent) `PHORP-B16`
+
 - [The gate passes when every call names a declared stage, every stage is called and recorded, and every workflow calls one or is unguarded](layers/gate.md#pwspp--pipelinewired--the-stages-the-workflows-call-are-the-stages-the-configuration-declares) `PWSPP-B01`
 
 - [A call to an undeclared stage, a stage no workflow calls, a stage asked and never recorded, and a workflow calling none fail the gate](layers/gate.md#pwspp--pipelinewired--the-stages-the-workflows-call-are-the-stages-the-configuration-declares) `PWSPP-B02`
@@ -6915,6 +6923,18 @@ is what the test proves.
 - [A @no-vr exempts the code of its own row, never a code its reason mentions](layers/gate.md#vrstc--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways) `VRSTC-B15`
 
 ## infra
+
+- [A board names its protocol and maps its terms](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it) `BRDPS-B01`
+
+- [An agent's execution is an A2A task state](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it) `BRDPS-B02`
+
+- [A GitHub card is a ticket with its relations](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it) `BRDPS-B03`
+
+- [A task of the local queue is a ticket of work](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it) `BRDPS-B04`
+
+- [A local issue is a ticket whose folder is its state](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it) `BRDPS-B05`
+
+- [Two reads of the same state are the same document](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it) `BRDPS-B06`
 
 - [The key joins the stage and the normalised unit](layers/infra.md#chrcc--changerecord--the-delivery-record-an-agent-leaves-when-it-finishes-a-stage) `CHRCC-B01`
 
