@@ -14,6 +14,7 @@ import (
 
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/mapx"
+	"github.com/co2-lab/anchors/internal/oldlexicon"
 	"github.com/co2-lab/anchors/internal/shell"
 )
 
@@ -381,7 +382,7 @@ func TestSelection_takesTheTestsOfAChangedField(t *testing.T) {
 	git("commit", "-q", "-m", "init")
 	write("pay.spec.md", strings.Replace(spec, "cents", "decimal", 1))
 	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "pay.spec.md", Kind: mapx.KindSpec}, testNode("pay_test.go", 1, 0, true)}}
-	cfg := &config.Config{Dialect: config.FamilyLexicon("go")}
+	cfg := &config.Config{Dialect: oldlexicon.FamilyLexicon("go")}
 	var run []string
 	out := captureStdout(t, func() { run = withImpactedTests(nil, g, cfg, root, "k", config.Suite{Layer: "unit"}) })
 	if !reflect.DeepEqual(run, []string{"pay_test.go"}) || !strings.Contains(out, "a contract field their rules use changed") {

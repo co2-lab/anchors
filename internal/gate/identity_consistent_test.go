@@ -5,6 +5,7 @@
 package gate
 
 import (
+	"github.com/co2-lab/anchors/internal/oldlexicon"
 	"github.com/co2-lab/anchors/internal/testkit"
 	"os"
 	"path/filepath"
@@ -223,7 +224,7 @@ func TestIdentityConsistent_renamedCodeIsAnAlias(t *testing.T) {
 
 // identityCfg declares the ts family's example patterns: the testIDs are read by them.
 func identityCfg() *config.Config {
-	return testkit.WithComments(&config.Config{Dialect: &config.Dialect{TestHandles: config.FamilyTestHandles("ts", "testID")}})
+	return testkit.WithComments(&config.Config{Dialect: &config.Dialect{TestHandles: oldlexicon.FamilyTestHandles("ts", "testID")}})
 }
 
 // The testIDs are what the project's patterns capture — its helpers too —, and without

@@ -5,7 +5,6 @@
 package health
 
 import (
-	"github.com/co2-lab/anchors/internal/testkit"
 	"strings"
 	"testing"
 
@@ -244,123 +243,6 @@ func TestQuickGovernanceHints_leavesAGateThatWouldOnlyWait(t *testing.T) {
 	}
 }
 
-func TestCheckGovernanceOpportunities_FalliblePatternsOfTheFamily(t *testing.T) {
-	t.Run("GVOPG-B09: A family's fallible patterns are suggested to a project that declared none, and declining silences it", func(t *testing.T) {})
-	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "Screen.tsx", Kind: mapx.KindCode}}}
-	has := func(cfg *config.Config) (bool, string) {
-		for _, f := range checkGovernanceOpportunities(g, cfg) {
-			if f.Check == "sugestao-fallible" {
-				return true, f.Detail
-			}
-		}
-		return false, ""
-	}
-	if ok, detail := has(&config.Config{Dialect: &config.Dialect{Family: "ts"}}); !ok || !strings.Contains(detail, "fallible_patterns:") || !strings.Contains(detail, "Query|") {
-		t.Errorf("the ts project that declared none is offered the family's patterns, to copy: %v %s", ok, detail)
-	}
-	if ok, _ := has(&config.Config{Dialect: &config.Dialect{Family: "ts", FalliblePatterns: []config.FalliblePattern{}}}); ok {
-		t.Error("`fallible_patterns: []` declines, and the tip goes quiet")
-	}
-	if ok, _ := has(&config.Config{Dialect: &config.Dialect{Family: "ts", FalliblePatterns: []config.FalliblePattern{{Call: `x\(`}}}}); ok {
-		t.Error("a project with its own patterns is not offered the family's")
-	}
-}
-
-func TestCheckGovernanceOpportunities_TestHandlesOfTheFamily(t *testing.T) {
-	t.Run("GVOPG-B10: A project with a handle gate and no test handle patterns is offered the family's example", func(t *testing.T) {})
-	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "Screen.tsx", Kind: mapx.KindCode}}}
-	has := func(cfg *config.Config) (bool, string) {
-		for _, f := range checkGovernanceOpportunities(g, cfg) {
-			if f.Check == "sugestao-test-handles" {
-				return true, f.Detail
-			}
-		}
-		return false, ""
-	}
-	withGate := func(d *config.Dialect) *config.Config {
-		return &config.Config{Dialect: d, Derived: &config.Derived{TestHandle: "data-testid"},
-			Gates: []config.Gate{{Name: "testid-consistent"}}}
-	}
-	ok, detail := has(withGate(&config.Dialect{Family: "ts"}))
-	if !ok || !strings.Contains(detail, "test_handles:") || !strings.Contains(detail, "data-testid") {
-		t.Fatalf("the project is offered the example for its attribute: %v %s", ok, detail)
-	}
-	// The block reads back as YAML: the patterns' quotes are doubled inside single quotes.
-	block := detail[strings.Index(detail, "test_handles:"):]
-	var back struct {
-		TestHandles config.TestHandles `yaml:"test_handles"`
-	}
-	if err := yaml.Unmarshal([]byte(strings.ReplaceAll(block, "\n    ", "\n")), &back); err != nil || len(back.TestHandles.Exposed) == 0 {
-		t.Errorf("the block reads back: %v %+v", err, back)
-	}
-	if ok, _ := has(withGate(&config.Dialect{Family: "ts", TestHandles: &config.TestHandles{Exposed: config.Patterns{{Re: `(?P<testid>x)`}}}})); ok {
-		t.Error("a project with its own patterns is offered nothing")
-	}
-	if ok, _ := has(&config.Config{Dialect: &config.Dialect{Family: "ts"}}); ok {
-		t.Error("a project with no handle gate is offered nothing")
-	}
-}
-
-func TestCheckGovernanceOpportunities_ChainPatternsOfTheFamily(t *testing.T) {
-	t.Run("GVOPG-B11: A project with a chain gate and no import patterns is offered the family's example", func(t *testing.T) {})
-	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "Screen.tsx", Kind: mapx.KindCode}}}
-	has := func(cfg *config.Config) (bool, string) {
-		for _, f := range checkGovernanceOpportunities(g, cfg) {
-			if f.Check == "sugestao-chain-patterns" {
-				return true, f.Detail
-			}
-		}
-		return false, ""
-	}
-	withGate := func(d *config.Dialect) *config.Config {
-		return &config.Config{Dialect: d, Gates: []config.Gate{{Name: "used-by-declared"}}}
-	}
-	ok, detail := has(withGate(&config.Dialect{Family: "ts"}))
-	if !ok || !strings.Contains(detail, "used-by-declared") || !strings.Contains(detail, "imports:") {
-		t.Fatalf("the ts project is offered the example, naming the gate: %v %s", ok, detail)
-	}
-	block := detail[strings.Index(detail, "\n    ")+len("\n    "):]
-	var back config.Dialect
-	if err := yaml.Unmarshal([]byte(strings.ReplaceAll(block, "\n    ", "\n")), &back); err != nil || len(back.Imports) == 0 || len(back.Declarations) == 0 || back.ImportResolve == nil {
-		t.Errorf("the block reads back: %v %+v", err, back)
-	}
-	if ok, _ := has(withGate(&config.Dialect{Family: "ts", Imports: config.Patterns{{Re: `(?P<path>x)`}}})); ok {
-		t.Error("a project with its own imports is offered nothing")
-	}
-	if ok, _ := has(&config.Config{Dialect: &config.Dialect{Family: "ts"}}); ok {
-		t.Error("a project with no chain gate is offered nothing")
-	}
-}
-
-func TestCheckGovernanceOpportunities_NavigationCallOfTheFamily(t *testing.T) {
-	t.Run("GVOPG-B12: A project with nav-annotated and no navigation call is offered the family's example", func(t *testing.T) {})
-	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "Screen.tsx", Kind: mapx.KindCode}}}
-	has := func(cfg *config.Config) (bool, string) {
-		for _, f := range checkGovernanceOpportunities(g, cfg) {
-			if f.Check == "sugestao-navigation-call" {
-				return true, f.Detail
-			}
-		}
-		return false, ""
-	}
-	gate := []config.Gate{{Name: "nav-annotated"}}
-	ok, detail := has(&config.Config{Dialect: &config.Dialect{Family: "ts"}, Gates: gate})
-	if !ok {
-		t.Fatal("the ts project with nav-annotated is offered the example")
-	}
-	var back config.Dialect
-	block := detail[strings.Index(detail, "\n    ")+len("\n    "):]
-	if err := yaml.Unmarshal([]byte(strings.ReplaceAll(block, "\n    ", "\n")), &back); err != nil || back.NavigationCall != config.FamilyNavigationCall("ts") {
-		t.Errorf("the block reads back: %v %q", err, back.NavigationCall)
-	}
-	if ok, _ := has(&config.Config{Dialect: &config.Dialect{Family: "ts", NavigationCall: `go\((?P<route>\w+)`}, Gates: gate}); ok {
-		t.Error("a project with its own navigation call is offered nothing")
-	}
-	if ok, _ := has(&config.Config{Dialect: &config.Dialect{Family: "ts"}}); ok {
-		t.Error("a project without the gate is offered nothing")
-	}
-}
-
 func TestCheckGovernanceOpportunities_CommentsOfTheFamilies(t *testing.T) {
 	t.Run("GVOPG-B13: Files of the map whose comments are not declared are offered the families' examples", func(t *testing.T) {})
 	g := &mapx.Graph{Nodes: []mapx.Node{
@@ -395,73 +277,31 @@ func TestCheckGovernanceOpportunities_CommentsOfTheFamilies(t *testing.T) {
 	}
 }
 
-func TestCheckGovernanceOpportunities_LexiconOfTheFamily(t *testing.T) {
-	t.Run("GVOPG-B14: A gate presupposing a lexicon field the project left empty is offered the family's example", func(t *testing.T) {})
-	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "a.go", Kind: mapx.KindCode}}}
-	gate := []config.Gate{{Name: "env-declared", Presupposes: []string{"dialect.env_read"}}, {Name: "x", Presupposes: []string{"derived.route_pattern"}}}
-	tip := func(cfg *config.Config) *Finding {
-		for _, f := range checkGovernanceOpportunities(g, goComments(cfg)) {
-			if f.Check == "sugestao-lexicon" {
-				return &f
+func TestCheckGovernanceOpportunities_noLanguagePattern(t *testing.T) {
+	t.Run("GVOPG-B09: No tip offers a language's pattern; the missing field is the doctor's premissa-ausente", func(t *testing.T) {})
+	cfg := &config.Config{
+		Dialect: &config.Dialect{Family: "ts"},
+		Gates: []config.Gate{
+			{Name: "dep-declared", Presupposes: []string{"dialect.imports"}},
+			{Name: "nav-annotated", Presupposes: []string{"dialect.navigation_call"}},
+			{Name: "testid-consistent", Presupposes: []string{"dialect.test_handles.exposed"}},
+		},
+	}
+	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "src/a.ts", Kind: mapx.KindCode}}}
+	for _, f := range checkGovernanceOpportunities(g, cfg) {
+		for _, banned := range []string{"sugestao-lexicon", "sugestao-fallible", "sugestao-test-handles", "sugestao-chain-patterns", "sugestao-navigation-call", "sugestao-dialeto-camada"} {
+			if f.Check == banned {
+				t.Errorf("a language's pattern was offered: %+v", f)
 			}
 		}
-		return nil
 	}
-	f := tip(&config.Config{Dialect: &config.Dialect{Family: "go"}, Gates: gate})
-	if f == nil || !strings.Contains(f.Detail, "`dialect.env_read`") || strings.Contains(f.Detail, "route_pattern") {
-		t.Fatalf("the presupposed dialect field is named, and only it: %+v", f)
-	}
-	var back config.Dialect
-	block := f.Detail[strings.Index(f.Detail, "\n    ")+len("\n    "):]
-	if err := yaml.Unmarshal([]byte(strings.ReplaceAll(block, "\n    ", "\n")), &back); err != nil || back.EnvRead != config.FamilyLexicon("go").EnvRead {
-		t.Errorf("the block reads back with the example: %v %q", err, back.EnvRead)
-	}
-	if f := tip(&config.Config{Dialect: &config.Dialect{Family: "go", EnvRead: `x`}, Gates: gate}); f != nil {
-		t.Errorf("a declared field is offered nothing: %+v", f)
-	}
-	if f := tip(&config.Config{Dialect: &config.Dialect{Family: "cobol"}, Gates: gate}); f != nil {
-		t.Errorf("a family with no example is offered nothing: %+v", f)
-	}
-}
-
-func TestCheckGovernanceOpportunities_perDialect(t *testing.T) {
-	t.Run("GVOPG-B15: In a project of several dialects each dialect is offered its own family's example, named at its place in `dialects:`", func(t *testing.T) {})
-	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "services/api/a.go", Kind: mapx.KindCode, Layer: "api"}, {ID: "apps/web/a.ts", Kind: mapx.KindCode, Layer: "web"}}}
-	cfg := testkit.TwoDialects()
-	cfg.Dialects["go"].EnvRead = ""
-	cfg.Gates = []config.Gate{{Name: "env-declared", Presupposes: []string{"dialect.env_read"}}}
-	var lexicon []Finding
-	for _, f := range checkGovernanceOpportunities(g, cfg) {
-		if f.Check == "sugestao-lexicon" {
-			lexicon = append(lexicon, f)
+	named := map[string]bool{}
+	for _, f := range checkPresupposedFields(cfg) {
+		if f.Check == "premissa-ausente" {
+			named[f.Subject] = true
 		}
 	}
-	if len(lexicon) != 1 || !strings.Contains(lexicon[0].Detail, "`dialects.go.env_read`") || !strings.Contains(lexicon[0].Detail, "`dialects.go:`") || lexicon[0].Subject != "dialects.go.lexicon" {
-		t.Errorf("only the Go dialect misses it, and is told at its place: %+v", lexicon)
-	}
-}
-
-func TestCheckGovernanceOpportunities_aLayerOfAnotherLanguage(t *testing.T) {
-	t.Run("GVOPG-B16: A layer whose files are of a family its dialect's is not is named, with that family's example to declare in `dialects:`", func(t *testing.T) {})
-	g := &mapx.Graph{Nodes: []mapx.Node{
-		{ID: "apps/web/a.ts", Kind: mapx.KindCode, Layer: "code"},
-		{ID: "services/api/a.go", Kind: mapx.KindCode, Layer: "code"},
-		{ID: "services/api/b.go", Kind: mapx.KindCode, Layer: "code"},
-	}}
-	cfg := testkit.WithComments(&config.Config{Dialect: &config.Dialect{Family: "ts"}, Layers: map[string]config.Layer{"code": {Pattern: "**/*.{ts,go}", Kind: "code"}}})
-	var found []Finding
-	for _, f := range checkGovernanceOpportunities(g, cfg) {
-		if f.Check == "sugestao-dialeto-camada" {
-			found = append(found, f)
-		}
-	}
-	if len(found) != 1 || found[0].Subject != "code" || !strings.Contains(found[0].Detail, "2 file(s) of the family `go`") || !strings.Contains(found[0].Detail, "exported_func") {
-		t.Errorf("the TS-read layer holding Go files is named with the Go example: %+v", found)
-	}
-	own := &mapx.Graph{Nodes: []mapx.Node{{ID: "apps/web/a.ts", Kind: mapx.KindCode, Layer: "web"}, {ID: "services/api/a.go", Kind: mapx.KindCode, Layer: "api"}}}
-	for _, f := range checkGovernanceOpportunities(own, testkit.TwoDialects()) {
-		if f.Check == "sugestao-dialeto-camada" {
-			t.Errorf("each layer of its own language: nothing to say, got %+v", f)
-		}
+	if !named["dep-declared"] || !named["nav-annotated"] || !named["testid-consistent"] {
+		t.Errorf("each gate's missing field is named: %v", named)
 	}
 }

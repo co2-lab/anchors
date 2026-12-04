@@ -1,6 +1,6 @@
 <!-- @anchors
   code: GVOPG
-  updated_at: 2026-11-18
+  updated_at: 2026-12-04
   layer: infra
 -->
 # GovernanceOpportunities — the doctor suggests the canonical gates and settings a project has not adopted yet
@@ -41,14 +41,8 @@ items, is the short hint other commands can show without getting in the way.
 | `GVOPG-B06` | A nil map or a nil configuration gives no finding. |
 | `GVOPG-B07` | `QuickGovernanceHints`: The quick hints are the first two opportunities in order, or all of them when there are fewer, leaving out a catalog suggestion whose gate presupposes a field the project has not declared — the doctor still lists it. |
 | `GVOPG-B08` | Every catalog gate that relates to a declared layer and that the project does not declare, beyond the ones above, is an informational `sugestao-gate` on it, saying what it measures, how to declare it, and the field it presupposes when it has one. |
-| `GVOPG-B09` | A project with code, a family that knows fallible patterns and no `dialect.fallible_patterns` declared is offered them, as the block to copy under `dialect:`; one that declined (`fallible_patterns: []`) or declared its own is not. (`fallibleYAML`) |
-| `GVOPG-B10` | A project that declares a handle gate (`testid-consistent`, `testid-queried-exists`, `identity-consistent`) and no `dialect.test_handles` is offered the family's example, for the attribute it declares, as the block to copy under `dialect:`, its quotes escaped for YAML; one that declares the patterns, or no handle gate, is offered nothing. |
-| `GVOPG-B11` | A project that declares a chain gate (`dep-declared`, `dep-honored`, `used-by-declared`) and no `dialect.imports`, of a family with an example, is offered the example — imports, the names they bring, declarations, the type pattern, and the resolution when it declares none — as the block to copy under `dialect:`, naming the gates; one that declares its imports, or no chain gate, is offered nothing. |
-| `GVOPG-B12` | A project that declares `nav-annotated` and no `dialect.navigation_call`, of a family with an example, is offered it as the block to copy under `dialect:`; one that declares its own, or not the gate, is offered nothing. |
+| `GVOPG-B09` | No tip offers a language's pattern: Anchors knows no language beyond how its files comment, so a `dialect` field a declared gate waits for — imports, test handles, navigation, the lexicon, what can fail — is named by the doctor's `premissa-ausente`, never filled from a family's example. |
 | `GVOPG-B13` | A map whose code or test files have no `dialect.comments` entry is offered the families' examples for the extensions they know, as the block to copy under `dialect:`, and the others named alone; Anchors' own formats and a project covering every file are offered nothing. |
-| `GVOPG-B14` | A project whose family has an example of the lexicon, and which declares a gate presupposing a `dialect` field it left empty and the example has, is offered the example of those fields, named, as the block to copy under `dialect:`; a field it declares, or a family with no example, is offered nothing. |
-| `GVOPG-B15` | In a project of several dialects each dialect is compared with its own family's example, and its tips name its fields at its place: `dialects.<name>.<field>`, to adapt under `dialects.<name>:`. |
-| `GVOPG-B16` | A layer of code or tests whose files are of a family its dialect's is not — Go files read by a TS dialect — is named with how many, and with that family's example to declare under `dialects:` and name on the layer. A dialect with no family tells nothing to compare. |
 
 ## Invariants
 

@@ -5,6 +5,7 @@
 package gate
 
 import (
+	"github.com/co2-lab/anchors/internal/oldlexicon"
 	"github.com/co2-lab/anchors/internal/testkit"
 	"regexp"
 	"strings"
@@ -25,7 +26,7 @@ func cfgComContrato() *config.Config {
 // empty (config.FamilyMocks), and the import resolution the tests' specifiers use: `@/` is the
 // root, `@backend/` the backend package.
 func withTSMocks(cfg *config.Config) *config.Config {
-	ex := config.FamilyMocks("ts")
+	ex := oldlexicon.FamilyMocks("ts")
 	if cfg.Derived == nil {
 		cfg.Derived = &config.Derived{}
 	}
@@ -480,7 +481,7 @@ func TestMockTyped_skipReasons(t *testing.T) {
 
 // The ts example says what a double WITH a factory looks like (derived.mock_factory).
 func TestMockFactoryExample(t *testing.T) {
-	factory := regexp.MustCompile(config.FamilyMocks("ts").MockFactory)
+	factory := regexp.MustCompile(oldlexicon.FamilyMocks("ts").MockFactory)
 	cases := []struct {
 		text string
 		want bool

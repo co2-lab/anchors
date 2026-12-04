@@ -2,7 +2,7 @@
 # @anchors
 #   code: NWFTN
 #   ref: NWARN
-#   updated_at: 2026-10-12
+#   updated_at: 2026-12-04
 #   layer: feature
 
 @NWARN
@@ -71,11 +71,11 @@ Feature: NewArtifact — a new artifact is born beside its unit, with a resolved
     And no Portuguese body text leaks into an English artifact
 
   @NWARN-B10 @unit-level
-  Scenario: Features and tests follow the project's declared dialect
-    Given a dialect with Gherkin language pt and family python
+  Scenario: Features follow the project's Gherkin language, and a test body knows no language
+    Given a dialect with Gherkin language pt
     When a feature and a test are rendered
     Then the feature opens with "# language: pt" and uses Funcionalidade
-    And the test holds def test_calc_total( and no describe(
+    And the test asks for a case named with [LGNSP-B01], with no def test_ and no describe(
 
   @NWARN-B11 @unit-level
   Scenario: The unit regime tag comes from the project, or a visible placeholder

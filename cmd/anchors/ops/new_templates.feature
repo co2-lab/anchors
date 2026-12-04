@@ -2,7 +2,7 @@
 # @anchors
 #   code: NTFNW
 #   ref: NWTMN
-#   updated_at: 2026-10-03
+#   updated_at: 2026-12-04
 #   layer: feature
 
 @NWTMN
@@ -41,23 +41,16 @@ Feature: NewTemplates — the catalog of artifact skeletons: which kinds exist, 
     Then each is among the engine's canonical rule letters
 
   @NWTMN-B06 @unit-level
-  Scenario: The test body is idiomatic for each known family
-    Given the unit calcTotal with code XXXXX
-    When the test body is written for python, go, java, kotlin, csharp, rust, ruby, php and ts
-    Then each holds its language's construct, such as "def test_calc_total(" or "func TestCalcTotal(t *testing.T)"
-    And none holds another language's syntax
+  Scenario: The test body is an instruction, in no language's syntax
+    Given a unit ABCDX
+    When its test body is written
+    Then it asks for a case named with [ABCDX-B01], and carries no describe, func Test, def test_, #[test], @Test or [Fact]
 
   @NWTMN-B07 @unit-level
-  Scenario: Every test body carries the scenario code
-    Given the code ABCDX
-    When the test body is written for every family, including an unknown one
-    Then each body carries ABCDX joined to B01 by a dash, in the test's name
-
-  @NWTMN-B08 @unit-level
-  Scenario: An unknown family gets an instruction, not guessed syntax
-    Given the family cobol
-    When the test body is written
-    Then it holds an instruction to the author and neither describe( nor def
+  Scenario: Every test body carries the first scenario code of the unit
+    Given a unit ABCDX
+    When its test body is written
+    Then the body names the unit's first scenario code
 
   @NWTMN-B09 @unit-level
   Scenario: Each spec preset is an ordered set of catalog sections
@@ -73,13 +66,6 @@ Feature: NewTemplates — the catalog of artifact skeletons: which kinds exist, 
     Then every section key starts with doctrine_
     And it emits CRLMT-R01 and no spec rule
     And its header has no layer
-
-  @NWTMN-B11 @unit-level
-  Scenario: A unit name becomes snake_case with one separator and whole acronyms
-    Given the unit names "My-Name", "HTTPServer", "getHTTPCode" and "calc -- total"
-    When they are turned into snake_case
-    Then they are "my_name", "http_server", "get_http_code" and "calc_total"
-    And the Python test body for "HTTPServer" is "def test_http_server("
 
   @NWTMN-B12 @unit-level
   Scenario: The catalog ties rules to what they use

@@ -2,7 +2,7 @@
 # @anchors
 #   code: GVFTA
 #   ref: GVOPG
-#   updated_at: 2026-11-02
+#   updated_at: 2026-12-04
 #   layer: feature
 
 @GVOPG
@@ -70,28 +70,10 @@ Feature: GovernanceOpportunities — the doctor suggests the canonical gates and
     And scenario-letter-declared's suggestion names rule_types
 
   @GVOPG-B09 @unit-level
-  Scenario: A family's fallible patterns are suggested to a project that declared none, and declining silences it
-    Given a ts project with code that declared no fallible patterns, one that declined with an empty list, and one with its own
-    When the governance opportunities are read
-    Then only the first is offered the family's patterns, with the block to copy
-
-  @GVOPG-B10 @unit-level
-  Scenario: A project with a handle gate and no test handle patterns is offered the family's example
-    Given a ts project declaring testid-consistent and the attribute data-testid with no patterns, one with its own patterns, and one with no handle gate
-    When the governance opportunities are read
-    Then only the first is offered the example for data-testid, as YAML that reads back
-
-  @GVOPG-B11 @unit-level
-  Scenario: A project with a chain gate and no import patterns is offered the family's example
-    Given a ts project declaring used-by-declared with no import patterns, one with its own, and one with no chain gate
-    When the governance opportunities are read
-    Then only the first is offered the ts example, naming the gate, as YAML that reads back
-
-  @GVOPG-B12 @unit-level
-  Scenario: A project with nav-annotated and no navigation call is offered the family's example
-    Given a ts project declaring nav-annotated with no navigation call, one with its own, and one without the gate
-    When the governance opportunities are read
-    Then only the first is offered the ts example, as YAML that reads back
+  Scenario: No tip offers a language's pattern
+    Given a TS project declaring dep-declared, nav-annotated and testid-consistent, with no imports, navigation call or test handles
+    When the governance tips are computed
+    Then none offers a pattern for them, and the doctor names each missing field as premissa-ausente
 
   @GVOPG-B13 @unit-level
   Scenario: Files whose comments are not declared are offered the families' examples
@@ -100,20 +82,3 @@ Feature: GovernanceOpportunities — the doctor suggests the canonical gates and
     Then the first names .go, .ts and .zig and offers the Go and TS entries as YAML that reads back
     And the second is offered nothing
 
-  @GVOPG-B14 @unit-level
-  Scenario: A gate presupposing a lexicon field the project left empty is offered the family's example
-    Given a go project declaring env-declared with no env_read, one declaring it, and a cobol one
-    When the governance opportunities are read
-    Then only the first is offered the go env_read, named and as YAML that reads back
-
-  @GVOPG-B15 @unit-level
-  Scenario: Each dialect is offered its own family's example at its place
-    Given a project of a TS and a Go dialect, the Go one declaring no env_read, and a gate presupposing it
-    When the governance tips are read
-    Then only the Go dialect is told, at dialects.go
-
-  @GVOPG-B16 @unit-level
-  Scenario: A layer of another language is named with that family's example
-    Given a layer read by a TS dialect holding two Go files
-    When the governance tips are read
-    Then the layer is named with the two Go files and the Go example

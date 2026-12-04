@@ -477,13 +477,19 @@ func CommentsCovering(files []string) ([]Comments, []string) {
 	return out, exts
 }
 
+// CommentFamilies are the languages whose comments Anchors has an example of: the only thing
+// of a language the binary knows, since it finds its own `@anchors` header by them.
+func CommentFamilies() []string {
+	return []string{"ts", "go", "python", "java", "kotlin", "csharp", "scala", "swift", "rust", "php", "ruby", "ocaml"}
+}
+
 // AllComments are the comment examples of every family, and of the formats beside them (SQL,
 // Lua, Haskell, C, markup): `anchors migrate` writes into a project the ones whose files it
 // has.
 func AllComments() []Comments {
 	out := []Comments{}
 	seen := map[string]bool{}
-	for _, fam := range []string{"ts", "go", "python", "java", "kotlin", "csharp", "scala", "swift", "rust", "php", "ruby", "ocaml"} {
+	for _, fam := range CommentFamilies() {
 		for _, c := range FamilyComments(fam) {
 			if !seen[c.Files] {
 				seen[c.Files] = true

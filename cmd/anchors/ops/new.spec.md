@@ -1,6 +1,6 @@
 <!-- @anchors
   code: NWARN
-  updated_at: 2026-10-16
+  updated_at: 2026-12-04
   layer: comando
 -->
 # NewArtifact — a new artifact is born beside its unit, with a resolved identity and the sections of the project's ruler
@@ -52,7 +52,7 @@ demand of `anchors.progress.md`, one stage per phase.
 | `NWARN-B07` | `--preset` applies only to specs and must name a known preset; it fixes the sections and their order, and a section added with `--with` comes after the preset's. |
 | `NWARN-B08` | A spec whose target lies in a declarative layer is refused, and nothing is written. |
 | `NWARN-B09` | A section title comes from the target layer's titles, then the project's titles, then the rule type of the section's letter, then the project's language (English by default); section bodies follow the language too. |
-| `NWARN-B10` | The feature's language line and keywords follow the project's declared Gherkin language, and the test body follows the project's declared language family. |
+| `NWARN-B10` | The feature's language line and keywords follow the project's declared Gherkin language, and the test body is an instruction carrying the unit's scenario code, in no language's syntax (NWTMN-B06). |
 | `NWARN-B11` | The unit regime tag is the first project tag mapped to the unit regime; with none, a visible placeholder asks for the mapping. |
 | `NWARN-B12` | The artifact is written at `--out`, the output names its identity and the check to run next, and a second `new` onto the same path is refused. |
 | `NWARN-B13` | A plan is born tracked as a demand of `anchors.progress.md`, titled as the plan, with one stage per phase its headers declare; no companion file is written beside it. |

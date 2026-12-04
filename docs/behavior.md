@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:ba452974bdc3a198 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:2d246aa327255207 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -425,6 +425,58 @@ is what the test proves.
 - [A hole in the chain is an error naming the missing format](layers/apoio.md#mscmg--migrationstepchain--one-step-per-format-version-chained-in-order-and-a-hole-in-the-chain-is-an-error) `MSCMG-E01`
 
 - [A target beyond the last step is an error naming the first missing format](layers/apoio.md#mscmg--migrationstepchain--one-step-per-format-version-chained-in-order-and-a-hole-in-the-chain-is-an-error) `MSCMG-E02`
+
+- [Each family has an example of the lexicon, never applied by itself](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language) `OLDLS-B01`
+
+- [The family name is matched ignoring case](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language) `OLDLS-B02`
+
+- [An unknown family has no example, and the known ones are listed in order](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language) `OLDLS-B03`
+
+- [Every family's example carries the two naming conventions](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language) `OLDLS-B04`
+
+- [The set-promise verb is recognised after a provider prefix and never inside a word](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language) `OLDLS-B05`
+
+- [The set-slice convention is a query verb opening the name, followed by a slice word](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language) `OLDLS-B06`
+
+- [Every pattern a family or a naming default brings compiles](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language) `OLDLS-I01`
+
+- [No family brings a collection query, which is the project's to declare](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language) `OLDLS-X01`
+
+- [The Go family recognises both shapes of error handling](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language) `OLDLS-B07`
+
+- [The Go and TS families say how a test is written](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language) `OLDLS-B08`
+
+- [The TS family recognises catch with or without its binding](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language) `OLDLS-B09`
+
+- [The families say what an assertion is, and a project may declare only its own](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language) `OLDLS-B10`
+
+- [The families say how code defines a name](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language) `OLDLS-B11`
+
+- [The Go family sees an error in a field and a sentinel error](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language) `OLDLS-B12`
+
+- [Each family reads environment variables its own way](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language) `OLDLS-B13`
+
+- [A family knows its fallible patterns and does not impose them on a project that declared none](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language) `OLDLS-B14`
+
+- [The OCaml family reads OCaml](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language) `OLDLS-B15`
+
+- [A family's fallible patterns say when a call propagates](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language) `OLDLS-B16`
+
+- [The ts family has an example of the test handle patterns, never applied by itself](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language) `OLDLS-B17`
+
+- [The chain patterns are the dialect's, and a family gives none by itself](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language) `OLDLS-B18`
+
+- [The families have an example of the chain patterns](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language) `OLDLS-B19`
+
+- [The families' examples of the mock shapes and the route pattern](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language) `OLDLS-B20`
+
+- [The exposed patterns read a handle whose head is the caller's](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language) `OLDLS-B21`
+
+- [The generic file names are the project's](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language) `OLDLS-B22`
+
+- [The ts example reads a types-only import written any of three ways](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language) `OLDLS-B23`
+
+- [The ts family has an example of a navigation call](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language) `OLDLS-B24`
 
 - [A path reads the project's file, and a URL the external file](layers/apoio.md#ptrfs--pathref--the-file-a-path-of-anchorsyaml-names-in-the-project-or-at-a-url) `PTRFS-B01`
 
@@ -2228,7 +2280,7 @@ is what the test proves.
 
 - [Section titles and bodies follow the project lexicon, then its language](layers/comando.md#nwarn--newartifact--a-new-artifact-is-born-beside-its-unit-with-a-resolved-identity-and-the-sections-of-the-projects-ruler) `NWARN-B09`
 
-- [Features and tests follow the project's declared dialect](layers/comando.md#nwarn--newartifact--a-new-artifact-is-born-beside-its-unit-with-a-resolved-identity-and-the-sections-of-the-projects-ruler) `NWARN-B10`
+- [Features follow the project's Gherkin language, and a test body knows no language](layers/comando.md#nwarn--newartifact--a-new-artifact-is-born-beside-its-unit-with-a-resolved-identity-and-the-sections-of-the-projects-ruler) `NWARN-B10`
 
 - [The unit regime tag comes from the project, or a visible placeholder](layers/comando.md#nwarn--newartifact--a-new-artifact-is-born-beside-its-unit-with-a-resolved-identity-and-the-sections-of-the-projects-ruler) `NWARN-B11`
 
@@ -2268,17 +2320,13 @@ is what the test proves.
 
 - [Every section realizes only canonical rule letters](layers/comando.md#nwtmn--newtemplates--the-catalog-of-artifact-skeletons-which-kinds-exist-their-headers-their-sections-and-the-presets-that-pick-them) `NWTMN-B05`
 
-- [The test body is idiomatic for each known family](layers/comando.md#nwtmn--newtemplates--the-catalog-of-artifact-skeletons-which-kinds-exist-their-headers-their-sections-and-the-presets-that-pick-them) `NWTMN-B06`
+- [The test body is an instruction, in no language's syntax](layers/comando.md#nwtmn--newtemplates--the-catalog-of-artifact-skeletons-which-kinds-exist-their-headers-their-sections-and-the-presets-that-pick-them) `NWTMN-B06`
 
-- [Every test body carries the scenario code](layers/comando.md#nwtmn--newtemplates--the-catalog-of-artifact-skeletons-which-kinds-exist-their-headers-their-sections-and-the-presets-that-pick-them) `NWTMN-B07`
-
-- [An unknown family gets an instruction, not guessed syntax](layers/comando.md#nwtmn--newtemplates--the-catalog-of-artifact-skeletons-which-kinds-exist-their-headers-their-sections-and-the-presets-that-pick-them) `NWTMN-B08`
+- [Every test body carries the first scenario code of the unit](layers/comando.md#nwtmn--newtemplates--the-catalog-of-artifact-skeletons-which-kinds-exist-their-headers-their-sections-and-the-presets-that-pick-them) `NWTMN-B07`
 
 - [Each spec preset is an ordered set of catalog sections](layers/comando.md#nwtmn--newtemplates--the-catalog-of-artifact-skeletons-which-kinds-exist-their-headers-their-sections-and-the-presets-that-pick-them) `NWTMN-B09`
 
 - [Product doctrine has its own sections and no layer](layers/comando.md#nwtmn--newtemplates--the-catalog-of-artifact-skeletons-which-kinds-exist-their-headers-their-sections-and-the-presets-that-pick-them) `NWTMN-B10`
-
-- [A unit name becomes snake_case with one separator and whole acronyms](layers/comando.md#nwtmn--newtemplates--the-catalog-of-artifact-skeletons-which-kinds-exist-their-headers-their-sections-and-the-presets-that-pick-them) `NWTMN-B11`
 
 - [The catalog ties rules to what they use](layers/comando.md#nwtmn--newtemplates--the-catalog-of-artifact-skeletons-which-kinds-exist-their-headers-their-sections-and-the-presets-that-pick-them) `NWTMN-B12`
 
@@ -3560,14 +3608,6 @@ is what the test proves.
 
 - [A project's dialect is what it declares, and nothing fills it](layers/config.md#dlcti-b01--a-projects-dialect-is-what-it-declares-and-nothing-fills-it) `DLCTI-B01`
 
-- [Each family has an example of the lexicon, never applied by itself](layers/config.md#dlcti-b02--each-family-has-an-example-of-the-lexicon-never-applied-by-itself) `DLCTI-B02`
-
-- [The family name is matched ignoring case](layers/config.md#dlcti-b03--the-family-name-is-matched-ignoring-case) `DLCTI-B03`
-
-- [An unknown family has no example, and the known ones are listed in order](layers/config.md#dlcti-b04--an-unknown-family-has-no-example-and-the-known-ones-are-listed-in-order) `DLCTI-B04`
-
-- [Every family's example carries the two naming conventions](layers/config.md#dlcti-b05--every-familys-example-carries-the-two-naming-conventions) `DLCTI-B05`
-
 - [The Gherkin language defaults to English, is found in any case, and one outside the table keeps its code with English keywords](layers/config.md#dlcti-b06--the-gherkin-language-defaults-to-english-is-found-in-any-case-and-one-outside-the-table-keeps-its-code-with-english-keywords) `DLCTI-B06`
 
 - [Every way to open a scenario, in every language, deduplicated and longest first](layers/config.md#dlcti-b07--every-way-to-open-a-scenario-in-every-language-deduplicated-and-longest-first) `DLCTI-B07`
@@ -3578,63 +3618,21 @@ is what the test proves.
 
 - [The opt-out is read by the YAML field name, ignoring case and spaces](layers/config.md#dlcti-b10--the-opt-out-is-read-by-the-yaml-field-name-ignoring-case-and-spaces) `DLCTI-B10`
 
-- [The set-promise verb is recognised after a provider prefix and never inside a word](layers/config.md#dlcti-b11--the-set-promise-verb-is-recognised-after-a-provider-prefix-and-never-inside-a-word) `DLCTI-B11`
-
-- [The set-slice convention is a query verb opening the name, followed by a slice word](layers/config.md#dlcti-b12--the-set-slice-convention-is-a-query-verb-opening-the-name-followed-by-a-slice-word) `DLCTI-B12`
-
-- [Every pattern a family or a naming default brings compiles](layers/config.md#dlcti-i01--every-pattern-a-family-or-a-naming-default-brings-compiles) `DLCTI-I01`
-
 - [The keywords written for any language are among those every reader recognises](layers/config.md#dlcti-i02--the-keywords-written-for-any-language-are-among-those-every-reader-recognises) `DLCTI-I02`
-
-- [No family brings a collection query, which is the project's to declare](layers/config.md#dlcti-x01--no-family-brings-a-collection-query-which-is-the-projects-to-declare) `DLCTI-X01`
-
-- [The Go family recognises both shapes of error handling](layers/config.md#dlcti-b13--the-go-family-recognises-both-shapes-of-error-handling) `DLCTI-B13`
-
-- [The Go and TS families say how a test is written](layers/config.md#dlcti-b14--the-go-and-ts-families-say-how-a-test-is-written) `DLCTI-B14`
-
-- [The TS family recognises catch with or without its binding](layers/config.md#dlcti-b15--the-ts-family-recognises-catch-with-or-without-its-binding) `DLCTI-B15`
-
-- [The families say what an assertion is, and a project may declare only its own](layers/config.md#dlcti-b16--the-families-say-what-an-assertion-is-and-a-project-may-declare-only-its-own) `DLCTI-B16`
-
-- [The families say how code defines a name](layers/config.md#dlcti-b17--the-families-say-how-code-defines-a-name) `DLCTI-B17`
 
 - [Every examples keyword, in every language, sorted](layers/config.md#dlcti-b18--every-examples-keyword-in-every-language-sorted) `DLCTI-B18`
 
-- [The Go family sees an error in a field and a sentinel error](layers/config.md#dlcti-b19--the-go-family-sees-an-error-in-a-field-and-a-sentinel-error) `DLCTI-B19`
-
-- [Each family reads environment variables its own way](layers/config.md#dlcti-b20--each-family-reads-environment-variables-its-own-way) `DLCTI-B20`
-
 - [The fallible patterns are the project's, and the family's only when the project declares none](layers/config.md#dlcti-b21--the-fallible-patterns-are-the-projects-and-the-familys-only-when-the-project-declares-none) `DLCTI-B21`
-
-- [A family knows its fallible patterns and does not impose them on a project that declared none](layers/config.md#dlcti-b22--a-family-knows-its-fallible-patterns-and-does-not-impose-them-on-a-project-that-declared-none) `DLCTI-B22`
 
 - [import_resolve and navigation_call are read from the dialect](layers/config.md#dlcti-b23--import-resolve-and-navigation-call-are-read-from-the-dialect) `DLCTI-B23`
 
-- [The OCaml family reads OCaml](layers/config.md#dlcti-b24--the-ocaml-family-reads-ocaml) `DLCTI-B24`
-
 - [The import resolution declares imports by name](layers/config.md#dlcti-b25--the-import-resolution-declares-imports-by-name) `DLCTI-B25`
-
-- [A family's fallible patterns say when a call propagates](layers/config.md#dlcti-b26--a-familys-fallible-patterns-say-when-a-call-propagates) `DLCTI-B26`
 
 - [The test handle patterns are read and checked on load](layers/config.md#dlcti-b27--the-test-handle-patterns-are-read-and-checked-on-load) `DLCTI-B27`
 
-- [The ts family has an example of the test handle patterns, never applied by itself](layers/config.md#dlcti-b28--the-ts-family-has-an-example-of-the-test-handle-patterns-never-applied-by-itself) `DLCTI-B28`
-
 - [A dialect pattern runs over the whole content, as an expression or a region](layers/config.md#dlcti-b29--a-dialect-pattern-runs-over-the-whole-content-as-an-expression-or-a-region) `DLCTI-B29`
 
-- [The chain patterns are the dialect's, and a family gives none by itself](layers/config.md#dlcti-b30--the-chain-patterns-are-the-dialects-and-a-family-gives-none-by-itself) `DLCTI-B30`
-
-- [The families have an example of the chain patterns](layers/config.md#dlcti-b31--the-families-have-an-example-of-the-chain-patterns) `DLCTI-B31`
-
-- [The families' examples of the mock shapes and the route pattern](layers/config.md#dlcti-b32--the-families-examples-of-the-mock-shapes-and-the-route-pattern) `DLCTI-B32`
-
 - [Aliases scoped to the importers a glob matches](layers/config.md#dlcti-b33--aliases-scoped-to-the-importers-a-glob-matches) `DLCTI-B33`
-
-- [The exposed patterns read a handle whose head is the caller's](layers/config.md#dlcti-b34--the-exposed-patterns-read-a-handle-whose-head-is-the-callers) `DLCTI-B34`
-
-- [The generic file names are the project's](layers/config.md#dlcti-b35--the-generic-file-names-are-the-projects) `DLCTI-B35`
-
-- [The ts example reads a types-only import written any of three ways](layers/config.md#dlcti-b36--the-ts-example-reads-a-types-only-import-written-any-of-three-ways) `DLCTI-B36`
 
 - [A file is read with its layer's dialect alone](layers/config.md#dlcti-b37--a-file-is-read-with-its-layers-dialect-alone) `DLCTI-B37`
 
@@ -7192,21 +7190,9 @@ is what the test proves.
 
 - [Every applicable undeclared catalog gate is suggested](layers/infra.md#gvopg--governanceopportunities--the-doctor-suggests-the-canonical-gates-and-settings-a-project-has-not-adopted-yet) `GVOPG-B08`
 
-- [A family's fallible patterns are suggested to a project that declared none, and declining silences it](layers/infra.md#gvopg--governanceopportunities--the-doctor-suggests-the-canonical-gates-and-settings-a-project-has-not-adopted-yet) `GVOPG-B09`
-
-- [A project with a handle gate and no test handle patterns is offered the family's example](layers/infra.md#gvopg--governanceopportunities--the-doctor-suggests-the-canonical-gates-and-settings-a-project-has-not-adopted-yet) `GVOPG-B10`
-
-- [A project with a chain gate and no import patterns is offered the family's example](layers/infra.md#gvopg--governanceopportunities--the-doctor-suggests-the-canonical-gates-and-settings-a-project-has-not-adopted-yet) `GVOPG-B11`
-
-- [A project with nav-annotated and no navigation call is offered the family's example](layers/infra.md#gvopg--governanceopportunities--the-doctor-suggests-the-canonical-gates-and-settings-a-project-has-not-adopted-yet) `GVOPG-B12`
+- [No tip offers a language's pattern](layers/infra.md#gvopg--governanceopportunities--the-doctor-suggests-the-canonical-gates-and-settings-a-project-has-not-adopted-yet) `GVOPG-B09`
 
 - [Files whose comments are not declared are offered the families' examples](layers/infra.md#gvopg--governanceopportunities--the-doctor-suggests-the-canonical-gates-and-settings-a-project-has-not-adopted-yet) `GVOPG-B13`
-
-- [A gate presupposing a lexicon field the project left empty is offered the family's example](layers/infra.md#gvopg--governanceopportunities--the-doctor-suggests-the-canonical-gates-and-settings-a-project-has-not-adopted-yet) `GVOPG-B14`
-
-- [Each dialect is offered its own family's example at its place](layers/infra.md#gvopg--governanceopportunities--the-doctor-suggests-the-canonical-gates-and-settings-a-project-has-not-adopted-yet) `GVOPG-B15`
-
-- [A layer of another language is named with that family's example](layers/infra.md#gvopg--governanceopportunities--the-doctor-suggests-the-canonical-gates-and-settings-a-project-has-not-adopted-yet) `GVOPG-B16`
 
 - [The report is sorted by check then subject, and counts the map](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B01`
 
@@ -7269,6 +7255,8 @@ is what the test proves.
 - [A pre-commit with no commit-msg beside it is reported](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B28`
 
 - [A core.hooksPath pointing away from the hooks Anchors installed is reported, naming where it points](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B29`
+
+- [A family a dialect declares is noted as having no effect](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B30`
 
 - [A spec with two open decisions gives one warning carrying the count](layers/infra.md#pndcp--pendingdecisions--the-doctor-lists-the-specs-that-still-hold-open-decisions-the-heaviest-first) `PNDCP-B01`
 
@@ -7346,21 +7334,13 @@ is what the test proves.
 
 - [The colocated test template follows the project's test convention](layers/infra.md#blcnb--buildconfig--builds-the-configuration-that-inference-proposes-as-the-default-for-the-init-questions) `BLCNB-B06`
 
-- [The proposal's dialect is the family inference found](layers/infra.md#blcnb--buildconfig--builds-the-configuration-that-inference-proposes-as-the-default-for-the-init-questions) `BLCNB-B07`
+- [The proposal's dialect is how the inferred family's files comment](layers/infra.md#blcnb--buildconfig--builds-the-configuration-that-inference-proposes-as-the-default-for-the-init-questions) `BLCNB-B07`
 
 - [The test layer's pattern is the project's test convention](layers/infra.md#blcnb--buildconfig--builds-the-configuration-that-inference-proposes-as-the-default-for-the-init-questions) `BLCNB-B08`
 
-- [A new project's dialect carries what its family knows can fail](layers/infra.md#blcnb--buildconfig--builds-the-configuration-that-inference-proposes-as-the-default-for-the-init-questions) `BLCNB-B09`
+- [A new project's dialect carries only how its files comment](layers/infra.md#blcnb--buildconfig--builds-the-configuration-that-inference-proposes-as-the-default-for-the-init-questions) `BLCNB-B13`
 
-- [A new project's dialect carries the family's example of its test handle patterns](layers/infra.md#blcnb--buildconfig--builds-the-configuration-that-inference-proposes-as-the-default-for-the-init-questions) `BLCNB-B10`
-
-- [A new project's dialect carries the family's example of the chain patterns](layers/infra.md#blcnb--buildconfig--builds-the-configuration-that-inference-proposes-as-the-default-for-the-init-questions) `BLCNB-B11`
-
-- [A new project's dialect carries the family's example of a navigation call](layers/infra.md#blcnb--buildconfig--builds-the-configuration-that-inference-proposes-as-the-default-for-the-init-questions) `BLCNB-B12`
-
-- [A new project's dialect carries the family's lexicon and the comments of its files](layers/infra.md#blcnb--buildconfig--builds-the-configuration-that-inference-proposes-as-the-default-for-the-init-questions) `BLCNB-B13`
-
-- [Roots in several languages get a dialect per family](layers/infra.md#blcnb--buildconfig--builds-the-configuration-that-inference-proposes-as-the-default-for-the-init-questions) `BLCNB-B14`
+- [Code roots in several languages are proposed one dialect per family](layers/infra.md#blcnb--buildconfig--builds-the-configuration-that-inference-proposes-as-the-default-for-the-init-questions) `BLCNB-B14`
 
 - [A test layer per family](layers/infra.md#blcnb--buildconfig--builds-the-configuration-that-inference-proposes-as-the-default-for-the-init-questions) `BLCNB-B15`
 

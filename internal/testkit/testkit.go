@@ -14,6 +14,7 @@ import (
 	"testing"
 
 	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/oldlexicon"
 	"github.com/co2-lab/anchors/internal/shell"
 )
 
@@ -202,7 +203,7 @@ func FillFamily(d *config.Dialect) {
 	if d == nil {
 		return
 	}
-	ex := config.FamilyLexicon(d.Family)
+	ex := oldlexicon.FamilyLexicon(d.Family)
 	if ex == nil {
 		return
 	}
@@ -311,7 +312,7 @@ func AnyConfig() *config.Config {
 // Chain is a config whose dialect declares the family's chain patterns and the comments of
 // every family: what a test of a gate that reads imports runs on.
 func Chain(family string) *config.Config {
-	d := config.FamilyChain(family)
+	d := oldlexicon.FamilyChain(family)
 	if d == nil {
 		d = &config.Dialect{}
 	}
@@ -326,7 +327,7 @@ func TwoDialects() *config.Config {
 	dialect := func(fam string) *config.Dialect {
 		d := &config.Dialect{Family: fam, Comments: config.FamilyComments(fam)}
 		FillFamily(d)
-		if ex := config.FamilyChain(fam); ex != nil {
+		if ex := oldlexicon.FamilyChain(fam); ex != nil {
 			d.Imports, d.ImportNames, d.Declarations, d.ImportResolve = ex.Imports, ex.ImportNames, ex.Declarations, ex.ImportResolve
 		}
 		return d

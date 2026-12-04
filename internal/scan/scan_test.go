@@ -16,6 +16,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/co2-lab/anchors/internal/oldlexicon"
 	"github.com/co2-lab/anchors/internal/testkit"
 
 	"github.com/co2-lab/anchors/internal/config"
@@ -1437,7 +1438,7 @@ func TestUsedBy_unicodeIdentifiers(t *testing.T) {
 
 // tsd is the ts family's example of the chain patterns: what a ts project declares.
 func tsd() config.Dialect {
-	d := *config.FamilyChain("ts")
+	d := *oldlexicon.FamilyChain("ts")
 	d.Comments = config.AllComments()
 	return d
 }
@@ -1453,7 +1454,7 @@ func TestUsedBy_defaultFunction(t *testing.T) {
 func TestDoublesOf(t *testing.T) {
 	t.Run("RPSCR-B58: A test file's doubles are what mock_detect captures, outside the comments", func(t *testing.T) {})
 	d := tsd()
-	cfg := &config.Config{Dialect: &d, Derived: &config.Derived{MockDetect: config.FamilyMocks("ts").MockDetect}}
+	cfg := &config.Config{Dialect: &d, Derived: &config.Derived{MockDetect: oldlexicon.FamilyMocks("ts").MockDetect}}
 	src := "jest.mock('../client')\n// jest.mock('./old')\nvi.mock(\"@/store\", () => ({}))\njest.mock('../client')\n"
 	if got := doublesOf("test", "src/a.test.ts", []byte(src), cfg); strings.Join(got, ",") != "../client,@/store" {
 		t.Errorf("each double once, a commented one none: %v", got)

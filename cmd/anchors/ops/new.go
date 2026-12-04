@@ -325,7 +325,7 @@ func renderArtifact(t template, name, id, outPath, root string, chosen map[strin
 		// {TEST_BODY} é resolvido pelo DIALETO: o esqueleto de caso de teste tem sintaxe,
 		// e sintaxe é do projeto (ver testBody em new_templates.go).
 		if strings.Contains(body, "{TEST_BODY}") {
-			body = strings.ReplaceAll(body, "{TEST_BODY}", testBody(artifactDialect(root, outPath, cfg).Family, name, id))
+			body = strings.ReplaceAll(body, "{TEST_BODY}", testBody(id))
 		}
 		// A tag de REGIME é do projeto (`derived.regimes` faz o de-para para o regime
 		// canônico). Cravar `@unit-level` gerava um cenário que o gate de correspondência

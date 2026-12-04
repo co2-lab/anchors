@@ -10,6 +10,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/co2-lab/anchors/internal/oldlexicon"
 	"github.com/co2-lab/anchors/internal/testkit"
 
 	"github.com/co2-lab/anchors/internal/config"
@@ -35,7 +36,7 @@ addResource('manage-metadata')
 		t.Fatal(err)
 	}
 	t.Setenv("ANCHORS_TEST_ROOT", dir)
-	return testkit.WithComments(&config.Config{RouteRegistryGlobs: []string{"nav/**/*.tsx"}, Derived: &config.Derived{RoutePattern: config.FamilyRoutePattern("ts")}})
+	return testkit.WithComments(&config.Config{RouteRegistryGlobs: []string{"nav/**/*.tsx"}, Derived: &config.Derived{RoutePattern: oldlexicon.FamilyRoutePattern("ts")}})
 }
 
 func TestRouteExists_B01_NaoSpecPula(t *testing.T) {
@@ -92,7 +93,7 @@ func TestRouteExists_B05_ZeroRotasEncontradasFicaPendente(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(nav, "Empty.tsx"), []byte("// sem rotas aqui\nconst x = 1;"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	cfg := testkit.WithComments(&config.Config{RouteRegistryGlobs: []string{"nav/**/*.tsx"}, Derived: &config.Derived{RoutePattern: config.FamilyRoutePattern("ts")}})
+	cfg := testkit.WithComments(&config.Config{RouteRegistryGlobs: []string{"nav/**/*.tsx"}, Derived: &config.Derived{RoutePattern: oldlexicon.FamilyRoutePattern("ts")}})
 	v, msg := checkRouteExists("> **Rota**: `Perfil`", mapx.Node{Kind: mapx.KindSpec}, dir, nil, cfg)
 	if v != Pending {
 		t.Fatalf("sem rotas no arquivo de registro deve retornar Pending; veio %v (%s)", v, msg)

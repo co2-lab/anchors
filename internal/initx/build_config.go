@@ -80,27 +80,12 @@ func (p *Proposal) buildConfig() *config.Config {
 		c.Derived.TestHandle = p.TestHandle
 	}
 
-	// The dialect: the family the manifest or the code says, so the gates read this
-	// language's tests, exports and comments from the first check — one per family when the
-	// roots are written in several.
+	// The dialect: how the files of the family the manifest or the code says comment — one
+	// per family when the roots are written in several.
 	if len(families) > 1 {
 		c.Dialects = map[string]*config.Dialect{}
-		// What is about no language — the naming conventions every family's example
-		// carries — is the project's, in `dialect:`: a dialect declaring it does not load
-		// (DLCTI-B40; reported from a project).
-		project := &config.Dialect{}
 		for _, fam := range families {
-			d := p.familyDialect(fam, p.extsOf(fam))
-			if d != nil {
-				if project.SetPromise == "" {
-					project.SetPromise, project.SetSlice = d.SetPromise, d.SetSlice
-				}
-				d.SetPromise, d.SetSlice, d.GherkinLanguage = "", "", ""
-			}
-			c.Dialects[fam] = d
-		}
-		if project.SetPromise != "" || project.SetSlice != "" {
-			c.Dialect = project
+			c.Dialects[fam] = p.familyDialect(fam, p.extsOf(fam))
 		}
 	} else {
 		c.Dialect = p.familyDialect(p.Family, p.CodeExts)
@@ -240,40 +225,13 @@ func (p *Proposal) extsOf(fam string) []string {
 	return out
 }
 
-// familyDialect is the dialect a family's files start with: the family's example of every
-// lexicon field the gates read, and how the files of those extensions comment. Nil when
-// neither the family nor the extensions say anything.
+// familyDialect is the dialect a family's files start with: how the files of those extensions
+// comment, which Anchors needs to find its own header in them. Nothing else of a language is
+// written: the lexicon, the imports, the test handles and what can fail are the project's to
+// declare, and each gate that reads one says which field it waits for. Nil when the
+// extensions say nothing.
 func (p *Proposal) familyDialect(fam string, exts []string) *config.Dialect {
 	var d *config.Dialect
-	if fam != "" {
-		d = &config.Dialect{Family: fam}
-		// The language's lexicon, from the family's example: the gates read only what the
-		// project declares, and a new project starts with it written down.
-		if ex := config.FamilyLexicon(fam); ex != nil {
-			*d = *ex
-			d.Family = fam
-		}
-		// What can fail in this stack, written down from the first day: the failure gates
-		// ask each fetch for its failure and its handling, on a project that has nothing
-		// to unlearn. An existing project is offered them by the governance tips instead.
-		d.FalliblePatterns = config.FamilyFalliblePatterns(fam)
-		// How the handles the inference found are exposed and queried, from the family's
-		// example: the handle gates read only these patterns, and a new project starts
-		// with them written down, to adapt to its own helpers.
-		d.TestHandles = config.FamilyTestHandles(fam, p.TestHandle)
-		// How a navigation call is written, from the family's example: nav-annotated reads
-		// only this pattern.
-		d.NavigationCall = config.FamilyNavigationCall(fam)
-		// How its imports and declarations are written, from the family's example: the chain
-		// gates read only these patterns.
-		if ex := config.FamilyChain(fam); ex != nil {
-			d.Imports, d.ImportNames, d.Declarations = ex.Imports, ex.ImportNames, ex.Declarations
-			d.TypeImportPattern = ex.TypeImportPattern
-			if d.ImportResolve == nil {
-				d.ImportResolve = ex.ImportResolve
-			}
-		}
-	}
 	// How the files comment, from the examples covering the extensions found and the
 	// family's configuration and scripts: a file no entry covers has no header read.
 	files := make([]string, 0, len(exts))

@@ -172,97 +172,6 @@ func TestNewProduct_doesNotInheritTheSpecBody(t *testing.T) {
 // `describe/it` with a `//` comment for every stack — a `.py` with JavaScript inside,
 // invalid syntax, a file that does not run. And it contradicted `anchors init`, which
 // offers 18 stacks.
-func TestTestBodyPerFamily(t *testing.T) {
-	t.Run("NWTMN-B06: The test body is idiomatic for each known family", func(t *testing.T) {})
-	cases := []struct {
-		family string
-		// must contain: the language's idiomatic construct
-		has []string
-		// must not contain: ANOTHER language's syntax
-		hasNot []string
-	}{
-		{"python", []string{"def test_calc_total(", "[XXXXX-B01]"}, []string{"describe(", "=>", "//"}},
-		{"go", []string{"func TestCalcTotal(t *testing.T)", "[XXXXX-B01]"}, []string{"describe(", "=>", "def "}},
-		{"java", []string{"@Test", "void calcTotal()", "[XXXXX-B01]"}, []string{"describe(", "def "}},
-		{"kotlin", []string{"@Test", "[XXXXX-B01]"}, []string{"describe(", "def "}},
-		{"csharp", []string{"[Fact]", "public void CalcTotal()"}, []string{"describe(", "def "}},
-		{"rust", []string{"#[test]", "fn calc_total()"}, []string{"describe(", "def "}},
-		{"ruby", []string{"describe '", "do", "end"}, []string{"=>", "def test_"}},
-		{"php", []string{"public function testCalcTotal(): void"}, []string{"describe(", "def "}},
-		{"ts", []string{"describe(", "it(", "=>"}, []string{"def ", "@Test"}},
-	}
-	for _, c := range cases {
-		t.Run(c.family, func(t *testing.T) {
-			got := testBody(c.family, "calcTotal", "XXXXX")
-			for _, want := range c.has {
-				if !strings.Contains(got, want) {
-					t.Errorf("does not contain %q:\n%s", want, got)
-				}
-			}
-			for _, forbidden := range c.hasNot {
-				if strings.Contains(got, forbidden) {
-					t.Errorf("another language's syntax leaked (%q):\n%s", forbidden, got)
-				}
-			}
-		})
-	}
-}
-
-// The scenario code in the case NAME is what `anchors ingest --junit` crosses with the
-// spec — without it, the scenario-coverage gate never learns the requirement has a green
-// test. It is the UNIVERSAL part of the skeleton and cannot be missing in any family.
-func TestTestBodyAlwaysCarriesTheScenarioCode(t *testing.T) {
-	t.Run("NWTMN-B07: Every test body carries the scenario code", func(t *testing.T) {})
-	for _, f := range []string{"python", "go", "java", "kotlin", "csharp", "rust", "ruby", "php", "ts", "", "elixir-we-do-not-know"} {
-		t.Run("family="+f, func(t *testing.T) {
-			if got := testBody(f, "something", "ABCDX"); !strings.Contains(got, "ABCDX-B01") {
-				t.Fatalf("skeleton without the scenario code — the test is born orphaned of the requirement:\n%s", got)
-			}
-		})
-	}
-}
-
-// A declared family we do not know: better an INSTRUCTION than a syntax guess. Emitting
-// `describe/it` as a "default" is exactly the bias being corrected.
-func TestTestBodyUnknownFamilyDoesNotGuess(t *testing.T) {
-	t.Run("NWTMN-B08: An unknown family gets an instruction, not guessed syntax", func(t *testing.T) {})
-	got := testBody("cobol", "something", "ABCDX")
-	if strings.Contains(got, "describe(") || strings.Contains(got, "def ") {
-		t.Fatalf("guessed a syntax for an unknown family:\n%s", got)
-	}
-	if !strings.Contains(got, "TODO") {
-		t.Fatalf("did not instruct the author:\n%s", got)
-	}
-}
-
-// The snake_case of a unit name names the Python and Rust test functions. It doubled the
-// separator (`My-Name` → `my__name`) and split an acronym letter by letter
-// (`HTTPServer` → `h_t_t_p_server`): a test name nobody would write, and in Python one
-// that a linter flags.
-func TestSnakeCaseOfAUnitName(t *testing.T) {
-	t.Run("NWTMN-B11: A unit name becomes snake_case with one separator and whole acronyms", func(t *testing.T) {})
-	for in, want := range map[string]string{
-		"My-Name":       "my_name",
-		"HTTPServer":    "http_server",
-		"calcTotal":     "calc_total",
-		"CalcTotal":     "calc_total",
-		"parseJSON":     "parse_json",
-		"getHTTPCode":   "get_http_code",
-		"my name.v2":    "my_name_v2",
-		"My_Name":       "my_name",
-		"version2Beta":  "version2_beta",
-		"calc -- total": "calc_total",
-		"-lead":         "lead",
-	} {
-		if got := toSnake(in); got != want {
-			t.Errorf("toSnake(%q) = %q, want %q", in, got, want)
-		}
-	}
-	if body := testBody("python", "HTTPServer", "XXXXX"); !strings.Contains(body, "def test_http_server(") {
-		t.Errorf("the python body must use the snake name:\n%s", body)
-	}
-}
-
 func TestCatalogTiesRulesToWhatTheyUse(t *testing.T) {
 	t.Run("NWTMN-B12: The catalog ties rules to what they use", func(t *testing.T) {})
 	realizes := map[string]string{}
@@ -294,6 +203,20 @@ func TestCatalogTiesRulesToWhatTheyUse(t *testing.T) {
 		"## Rule uses\n\n| Rule | Uses |", "| `PAYMT-B01` |"} {
 		if !strings.Contains(out, w) {
 			t.Errorf("the screen spec lacks %q", w)
+		}
+	}
+}
+
+func TestTestBodyKnowsNoLanguage(t *testing.T) {
+	t.Run("NWTMN-B06: The test body is an instruction, in no language's syntax", func(t *testing.T) {})
+	t.Run("NWTMN-B07: Every test body carries the first scenario code of the unit", func(t *testing.T) {})
+	got := testBody("ABCDX")
+	if !strings.Contains(got, "[ABCDX-B01]") || !strings.Contains(got, "NAME") {
+		t.Errorf("the scenario code goes in the case's name: %q", got)
+	}
+	for _, syntax := range []string{"describe(", "func Test", "def test_", "#[test]", "@Test", "[Fact]"} {
+		if strings.Contains(got, syntax) {
+			t.Errorf("no language's syntax, got %q in %q", syntax, got)
 		}
 	}
 }

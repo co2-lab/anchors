@@ -7,7 +7,6 @@ package ops
 import (
 	"fmt"
 	"strings"
-	"unicode"
 
 	"github.com/co2-lab/anchors/internal/config"
 )
@@ -460,116 +459,13 @@ var testTemplate = template{
 	},
 }
 
-// testBody devolve o esqueleto de caso de teste na família do projeto.
-//
-// O que é do FRAMEWORK e o que é do projeto: a estrutura é universal — um caso nomeado
-// com o SCENARIO-CODE (`[{id}-B01]`), porque é isso que o gate `scenario-coverage` lê do
-// JUnit para saber que aquele requisito tem teste verde. A SINTAXE é do projeto.
-//
-// Emitir `describe/it` para todo mundo criava um `.py` com JavaScript dentro — sintaxe
-// inválida, arquivo que não roda. E contradizia o próprio `anchors init`, que oferece 18
-// stacks (Java, Python, Go, Rust, PHP, Ruby, Elixir, Dart, C++…).
-//
-// O que NÃO se emite: uma escolha de framework de teste. Dentro da família, o esqueleto
-// usa a construção da BIBLIOTECA PADRÃO ou a convenção dominante da linguagem
-// (`func TestX` em Go vale para testify e para o testing puro; `def test_x` em Python
-// vale para pytest e unittest). Onde a linguagem não decide sozinha, o comentário no
-// esqueleto diz o que ajustar.
-func testBody(family, name, id string) string {
-	code := id + "-B01"
-	switch family {
-	case "python":
-		return fmt.Sprintf("\n\ndef test_%s():\n    \"\"\"[%s] TODO\"\"\"\n    # TODO: arrange / act / assert\n    pass\n",
-			toSnake(name), code)
-	case "go":
-		return fmt.Sprintf("\nfunc Test%s(t *testing.T) {\n\t// [%s] TODO\n\t// TODO: arrange / act / assert\n}\n",
-			toPascal(name), code)
-	case "java", "kotlin":
-		return fmt.Sprintf("\n@Test\nvoid %s() {\n    // [%s] TODO\n    // TODO: arrange / act / assert\n}\n",
-			toCamel(name), code)
-	case "csharp":
-		return fmt.Sprintf("\n[Fact]\npublic void %s()\n{\n    // [%s] TODO\n    // TODO: arrange / act / assert\n}\n",
-			toPascal(name), code)
-	case "rust":
-		return fmt.Sprintf("\n#[test]\nfn %s() {\n    // [%s] TODO\n    // TODO: arrange / act / assert\n}\n",
-			toSnake(name), code)
-	case "ruby":
-		return fmt.Sprintf("\ndescribe '%s' do\n  it '[%s] TODO' do\n    # TODO: arrange / act / assert\n  end\nend\n",
-			name, code)
-	case "php":
-		return fmt.Sprintf("\npublic function test%s(): void\n{\n    // [%s] TODO\n    // TODO: arrange / act / assert\n}\n",
-			toPascal(name), code)
-	case "ts", "":
-		return fmt.Sprintf("\ndescribe('%s', () => {\n  it('[%s] TODO', () => {\n    // TODO: arrange / act / assert\n  })\n})\n",
-			name, code)
-	default:
-		// Família declarada que não conhecemos: o esqueleto vira instrução, não um chute
-		// de sintaxe. O que importa é o scenario-code no NOME do caso — é o que o
-		// `anchors ingest --junit` cruza com a spec.
-		return fmt.Sprintf("\nTODO: a test case with `[%s]` in the NAME (it is what binds the "+
-			"test to the spec requirement, through the JUnit that `anchors ingest` consumes).\n", code)
-	}
-}
-
-// toSnake is the snake_case of a unit name, for the Python and Rust test functions.
-//
-// A separator run becomes ONE `_`, and an uppercase letter starts a word only after a
-// lowercase letter or digit, or when it opens a new word after an acronym. It used to
-// write `_` before every capital and for every separator: `My-Name` became `my__name`
-// and `HTTPServer` became `h_t_t_p_server`.
-func toSnake(s string) string {
-	rs := []rune(s)
-	var b strings.Builder
-	sep := false
-	for i, r := range rs {
-		if r == '-' || r == ' ' || r == '.' || r == '_' {
-			sep = true
-			continue
-		}
-		if unicode.IsUpper(r) && i > 0 {
-			prev := rs[i-1]
-			nextLower := i+1 < len(rs) && unicode.IsLower(rs[i+1])
-			if unicode.IsLower(prev) || unicode.IsDigit(prev) || (unicode.IsUpper(prev) && nextLower) {
-				sep = true
-			}
-		}
-		if sep && b.Len() > 0 {
-			b.WriteByte('_')
-		}
-		sep = false
-		b.WriteRune(unicode.ToLower(r))
-	}
-	return b.String()
-}
-
-func toPascal(s string) string {
-	var b strings.Builder
-	up := true
-	for _, r := range s {
-		if r == '_' || r == '-' || r == ' ' || r == '.' {
-			up = true
-			continue
-		}
-		if up && r >= 'a' && r <= 'z' {
-			b.WriteRune(r - 32)
-		} else {
-			b.WriteRune(r)
-		}
-		up = false
-	}
-	return b.String()
-}
-
-func toCamel(s string) string {
-	p := toPascal(s)
-	if p == "" {
-		return p
-	}
-	r := []rune(p)
-	if r[0] >= 'A' && r[0] <= 'Z' {
-		r[0] += 32
-	}
-	return string(r)
+// testBody is the body of a new test: an instruction to write a case whose NAME carries the
+// unit's first scenario code — what binds the test to the spec's rule, through the junit
+// `anchors ingest` reads. Anchors writes no language's test syntax: the project's runner and
+// idiom are its own.
+func testBody(id string) string {
+	return fmt.Sprintf("\nTODO: a test case with `[%s]` in the NAME (it is what binds the "+
+		"test to the spec requirement, through the JUnit that `anchors ingest` consumes).\n", id+"-B01")
 }
 
 // ─── PRESETS ─────────────────────────────────────────────────────────────────────

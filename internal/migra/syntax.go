@@ -14,6 +14,7 @@ import (
 	"gopkg.in/yaml.v3"
 
 	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/oldlexicon"
 )
 
 // FORMAT 8 — what the core knew of a language, written into the project.
@@ -83,9 +84,9 @@ func DeclaredSyntax(cfg *config.Config, files []string) Syntax {
 		add.Comments, s.Manual = commentsFor(files)
 	}
 
-	ex := config.FamilyLexicon(d.Family)
+	ex := oldlexicon.FamilyLexicon(d.Family)
 	if ex == nil {
-		promise, slice := config.NamingExample()
+		promise, slice := oldlexicon.NamingExample()
 		fill(&add.SetPromise, d.SetPromise, promise)
 		fill(&add.SetSlice, d.SetSlice, slice)
 		if d.EnvRead == "" && declares(cfg, "env-declared") {
@@ -134,15 +135,15 @@ func DeclaredSyntax(cfg *config.Config, files []string) Syntax {
 		have = *cfg.Derived
 	}
 	if have.RoutePattern == "" && declares(cfg, "route-exists") {
-		der.RoutePattern = config.FamilyRoutePattern(d.Family)
+		der.RoutePattern = oldlexicon.FamilyRoutePattern(d.Family)
 		if der.RoutePattern == "" {
-			der.RoutePattern = config.FamilyRoutePattern("ts") // the old binary's fallback, whatever the family
+			der.RoutePattern = oldlexicon.FamilyRoutePattern("ts") // the old binary's fallback, whatever the family
 		}
 	}
 	if declares(cfg, "mock-typed") {
-		mocks := config.FamilyMocks(d.Family)
+		mocks := oldlexicon.FamilyMocks(d.Family)
 		if mocks == nil || mocks.MockFactory == "" {
-			mocks = config.FamilyMocks("ts") // the old binary knew Jest's and Vitest's, whatever the family
+			mocks = oldlexicon.FamilyMocks("ts") // the old binary knew Jest's and Vitest's, whatever the family
 		}
 		fill(&der.MockDetect, have.MockDetect, mocks.MockDetect)
 		fill(&der.MockFactory, have.MockFactory, mocks.MockFactory)

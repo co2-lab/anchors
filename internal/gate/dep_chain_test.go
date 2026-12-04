@@ -6,6 +6,7 @@ package gate
 
 import (
 	"fmt"
+	"github.com/co2-lab/anchors/internal/oldlexicon"
 	"github.com/co2-lab/anchors/internal/testkit"
 	"os"
 	"path/filepath"
@@ -344,7 +345,7 @@ func TestDeclarationLine_unicodeName(t *testing.T) {
 // withChain is a dialect of the family holding the family's example of the chain patterns —
 // what a project of that family declares.
 func withChain(family string) *config.Dialect {
-	d := config.FamilyChain(family)
+	d := oldlexicon.FamilyChain(family)
 	d.Family = family
 	if d.ImportResolve == nil {
 		d.ImportResolve = &config.ImportResolve{}

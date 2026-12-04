@@ -94,9 +94,10 @@ func TestBuildConfigTestTemplateByConvention(t *testing.T) {
 }
 
 func TestBuildConfigDialectFamily(t *testing.T) {
-	t.Run("BLCNB-B07: The proposal's dialect is the family inference found", func(t *testing.T) {})
-	if c := (&Proposal{Family: "go"}).buildConfig(); c.Dialect == nil || c.Dialect.Family != "go" {
-		t.Errorf("dialect = %+v, want family go", c.Dialect)
+	t.Run("BLCNB-B07: The proposal's dialect is how the files of the family inference found comment, and no family is written", func(t *testing.T) {})
+	c := (&Proposal{Family: "go"}).buildConfig()
+	if c.Dialect == nil || c.Dialect.Family != "" || len(c.Dialect.Comments) == 0 {
+		t.Errorf("dialect = %+v, want the go files' comments and no family", c.Dialect)
 	}
 	if c := (&Proposal{}).buildConfig(); c.Dialect != nil {
 		t.Errorf("no family proposes no dialect, got %+v", c.Dialect)
@@ -194,58 +195,12 @@ func TestBuildConfigColocationNeverDerivesTheSpec(t *testing.T) {
 	}
 }
 
-func TestBuildConfigSeedsTheFamilysFalliblePatterns(t *testing.T) {
-	t.Run("BLCNB-B09: A new project's dialect carries what its family knows can fail", func(t *testing.T) {})
-	c := (&Proposal{Family: "ts"}).buildConfig()
-	if c.Dialect == nil || len(c.Dialect.FalliblePatterns) == 0 || !reflect.DeepEqual(c.Dialect.FalliblePatterns, config.FamilyFalliblePatterns("ts")) {
-		t.Errorf("the ts project starts with the family's fallible patterns: %+v", c.Dialect)
-	}
-	if c := (&Proposal{}).buildConfig(); c.Dialect != nil {
-		t.Errorf("no family, no dialect: %+v", c.Dialect)
-	}
-}
-
-func TestBuildConfigSeedsTheFamilysTestHandles(t *testing.T) {
-	t.Run("BLCNB-B10: A new project's dialect carries the family's example of its test handle patterns", func(t *testing.T) {})
-	c := (&Proposal{Family: "ts", TestHandle: "testID"}).buildConfig()
-	if c.Dialect == nil || !reflect.DeepEqual(c.Dialect.TestHandles, config.FamilyTestHandles("ts", "testID")) {
-		t.Errorf("the ts project marking with testID starts with the family's example: %+v", c.Dialect)
-	}
-	if c := (&Proposal{Family: "ts"}).buildConfig(); c.Dialect == nil || c.Dialect.TestHandles != nil {
-		t.Errorf("no attribute found, no patterns: %+v", c.Dialect)
-	}
-}
-
-func TestBuildConfigSeedsTheFamilysChain(t *testing.T) {
-	t.Run("BLCNB-B11: A new project's dialect carries the family's example of the chain patterns", func(t *testing.T) {})
-	ex := config.FamilyChain("ts")
-	c := (&Proposal{Family: "ts"}).buildConfig()
-	if c.Dialect == nil || !reflect.DeepEqual(c.Dialect.Imports, ex.Imports) || !reflect.DeepEqual(c.Dialect.ImportNames, ex.ImportNames) ||
-		!reflect.DeepEqual(c.Dialect.Declarations, ex.Declarations) || !reflect.DeepEqual(c.Dialect.ImportResolve, ex.ImportResolve) {
-		t.Errorf("the ts project starts with the example: %+v", c.Dialect)
-	}
-	if c := (&Proposal{Family: "kotlin"}).buildConfig(); c.Dialect == nil || len(c.Dialect.Imports) != 0 {
-		t.Errorf("a family with no example starts with no import patterns: %+v", c.Dialect)
-	}
-}
-
-func TestBuildConfigSeedsTheFamilysNavigationCall(t *testing.T) {
-	t.Run("BLCNB-B12: A new project's dialect carries the family's example of a navigation call", func(t *testing.T) {})
-	if c := (&Proposal{Family: "ts"}).buildConfig(); c.Dialect == nil || c.Dialect.NavigationCall != config.FamilyNavigationCall("ts") {
-		t.Errorf("the ts project starts with the example: %+v", c.Dialect)
-	}
-	if c := (&Proposal{Family: "go"}).buildConfig(); c.Dialect == nil || c.Dialect.NavigationCall != "" {
-		t.Errorf("a family with none starts with none: %+v", c.Dialect)
-	}
-}
-
 func TestBuildConfigSeedsTheFamilysLexiconAndComments(t *testing.T) {
-	t.Run("BLCNB-B13: A new project's dialect carries the family's lexicon and the comments of its files", func(t *testing.T) {})
-	ex := config.FamilyLexicon("go")
+	t.Run("BLCNB-B13: A new project's dialect carries only how its files comment, nothing else of the language", func(t *testing.T) {})
 	c := (&Proposal{Family: "go", CodeExts: []string{".go", ".py"}}).buildConfig()
-	if c.Dialect == nil || c.Dialect.Family != "go" || c.Dialect.ExportedFunc != ex.ExportedFunc ||
-		!reflect.DeepEqual(c.Dialect.Tests, ex.Tests) || c.Dialect.StatementEnd != ex.StatementEnd {
-		t.Fatalf("the go project starts with the family's lexicon: %+v", c.Dialect)
+	if c.Dialect == nil || c.Dialect.ExportedFunc != "" || c.Dialect.Tests != nil || c.Dialect.StatementEnd != "" || len(c.Dialect.Imports) != 0 ||
+		c.Dialect.NavigationCall != "" || c.Dialect.TestHandles != nil || len(c.Dialect.FalliblePatterns) != 0 || c.Dialect.SetPromise != "" {
+		t.Fatalf("the go project starts with no lexicon of the language: %+v", c.Dialect)
 	}
 	var globs []string
 	for _, e := range c.Dialect.Comments {
@@ -260,7 +215,7 @@ func TestBuildConfigSeedsTheFamilysLexiconAndComments(t *testing.T) {
 }
 
 func TestBuildConfig_aDialectPerFamily(t *testing.T) {
-	t.Run("BLCNB-B14: Code roots in several languages are proposed one dialect per family, each code layer naming its own and reading its family's extensions", func(t *testing.T) {})
+	t.Run("BLCNB-B14: Code roots in several languages are proposed one dialect per family, each how its files comment, each code layer naming its own and reading its family's extensions", func(t *testing.T) {})
 	p := &Proposal{
 		CodeDirs: []string{"apps/web", "services/api"}, CodeExts: []string{".ts", ".go"},
 		DirFamily: map[string]string{"apps/web": "ts", "services/api": "go"}, Family: "ts",
@@ -268,11 +223,8 @@ func TestBuildConfig_aDialectPerFamily(t *testing.T) {
 		TestConventions: []TestConvention{{Suffix: ".test.ts", Ext: "ts", Family: "ts"}, {Suffix: "_test.go", Ext: "go", Family: "go"}},
 	}
 	c := p.buildConfig()
-	if len(c.Dialects) != 2 || c.Dialects["go"].Family != "go" || c.Dialects["ts"].ExportedFunc == "" {
-		t.Fatalf("one dialect per family, with its example: %+v", c.Dialects)
-	}
-	if c.Dialect == nil || c.Dialect.SetPromise == "" || c.Dialects["go"].SetPromise != "" || c.Dialects["ts"].SetSlice != "" {
-		t.Errorf("the naming conventions are the project's, in `dialect:`, never a dialect's: %+v", c.Dialect)
+	if len(c.Dialects) != 2 || len(c.Dialects["go"].Comments) == 0 || c.Dialects["ts"].ExportedFunc != "" || c.Dialect != nil {
+		t.Fatalf("one dialect per family, with its comments alone: %+v %+v", c.Dialects, c.Dialect)
 	}
 	for name, l := range c.Layers {
 		want := map[string]string{"web-code": "ts", "api-code": "go"}[name]

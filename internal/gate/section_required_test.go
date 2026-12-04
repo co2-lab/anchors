@@ -10,6 +10,7 @@ import (
 
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/mapx"
+	"github.com/co2-lab/anchors/internal/oldlexicon"
 	"github.com/co2-lab/anchors/internal/testkit"
 )
 
@@ -27,7 +28,7 @@ func sectionCfg() *config.Config {
 			}},
 			"store": {Pattern: "src/stores/*.ts", Kind: "code"},
 		},
-		Dialect: &config.Dialect{TestHandles: config.FamilyTestHandles("ts", "testID")},
+		Dialect: &config.Dialect{TestHandles: oldlexicon.FamilyTestHandles("ts", "testID")},
 	})
 }
 

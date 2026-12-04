@@ -2,7 +2,7 @@
 # @anchors
 #   code: BCFBL
 #   ref: BLCNB
-#   updated_at: 2026-11-02
+#   updated_at: 2026-12-04
 #   layer: feature
 
 @BLCNB
@@ -65,11 +65,10 @@ Feature: BuildConfig — builds the configuration that inference proposes as the
     And with tests of no known convention it is {{dir}}/{{name}}.test.{{ext}}
 
   @BLCNB-B07 @unit-level
-  Scenario: The proposal's dialect is the family inference found
-    Given an inference that found the family go
-    When the proposal is built
-    Then the dialect family is go
-    And an inference with no family proposes no dialect
+  Scenario: The proposal's dialect is how the inferred family's files comment
+    Given a proposal whose inference found the go family, and one with none
+    When the configuration is built
+    Then the first dialect holds the go files' comments and no family, and the second has no dialect
 
   @BLCNB-B08 @unit-level
   Scenario: The test layer's pattern is the project's test convention
@@ -79,42 +78,17 @@ Feature: BuildConfig — builds the configuration that inference proposes as the
     And a Go project with no test yet gets **/*_test.go
     And with no convention and no family it is **/*.test.*
 
-  @BLCNB-B09 @unit-level
-  Scenario: A new project's dialect carries what its family knows can fail
-    Given a proposal for a ts project and one with no family
-    When the config is built
-    Then the ts project's dialect has the family's fallible patterns, and the other has no dialect
-
-  @BLCNB-B10 @unit-level
-  Scenario: A new project's dialect carries the family's example of its test handle patterns
-    Given a proposal for a ts project marking with testID, and one with no attribute found
-    When the config is built
-    Then the first's dialect has the family's example for testID, and the second has none
-
-  @BLCNB-B11 @unit-level
-  Scenario: A new project's dialect carries the family's example of the chain patterns
-    Given a proposal for a ts project and one for a family with no example
-    When the config is built
-    Then the first's dialect has the ts example's imports, names, declarations and resolution, and the second has no import patterns
-
-  @BLCNB-B12 @unit-level
-  Scenario: A new project's dialect carries the family's example of a navigation call
-    Given a proposal for a ts project and one for a go project
-    When the config is built
-    Then the first's navigation call is the ts example, and the second has none
-
   @BLCNB-B13 @unit-level
-  Scenario: A new project's dialect carries the family's lexicon and the comments of its files
-    Given a proposal for a go project with .go and .py code, and one with .rb code and no family
-    When the config is built
-    Then the first has the go lexicon and the comments of Go, Python and the family's scripts
-    And the second has only the Ruby comments
+  Scenario: A new project's dialect carries only how its files comment
+    Given a go project with .go and .py files
+    When the configuration is built
+    Then its dialect holds the comments of .go, .py and the scripts, and no lexicon, imports, test handles, navigation call or fallible patterns
 
   @BLCNB-B14 @unit-level
-  Scenario: Roots in several languages get a dialect per family
-    Given code roots in TS and in Go
-    When the configuration is proposed
-    Then a dialect per family, each code layer naming its own and reading its family's extensions
+  Scenario: Code roots in several languages are proposed one dialect per family
+    Given code roots in ts and go
+    When the configuration is built
+    Then each family has a dialect with its comments alone, and each code layer names its own and reads its family's extensions
 
   @BLCNB-B15 @unit-level
   Scenario: A test layer per family

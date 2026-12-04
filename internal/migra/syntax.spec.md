@@ -1,6 +1,6 @@
 <!-- @anchors
   code: MGSYN
-  updated_at: 2026-11-18
+  updated_at: 2026-12-04
   layer: migra
 -->
 # Declared syntax — what the core knew of a language, written into the project at format 8
@@ -37,7 +37,7 @@ This unit holds two pure parts:
 | Effect | Description |
 | --- | --- |
 | `MGSYN-B01` | With no `dialect.comments`, the entries of the examples whose glob covers one of the files are added, in the examples' order, Anchors' own formats left out; an extension no example covers is named, to be declared by hand. A project that declares comments gets none. (`DeclaredSyntax`) |
-| `MGSYN-B02` | Every lexicon field the project left empty is filled from its family's example (`config.FamilyLexicon`); with no family, only the two naming conventions, which the old binary applied to any project, and `env-declared` with no `env_read` is named. (`DeclaredSyntax`) |
+| `MGSYN-B02` | Every lexicon field the project left empty is filled from its family's example (`oldlexicon.FamilyLexicon`, OLDLS); with no family, only the two naming conventions, which the old binary applied to any project, and `env-declared` with no `env_read` is named. (`DeclaredSyntax`) |
 | `MGSYN-B03` | A project with no `dialect.tests` gets the family's whole; inside its own, only what the old binary filled: the family's way to open a test and its assertion when it declared neither a pattern nor a script, and the shape of a block. A pattern with no `title` group is named. (`DeclaredSyntax`) |
 | `MGSYN-B04` | A project declaring `route-exists` with no `route_pattern` gets the family's, else the ts example the old binary fell back to; one declaring `mock-typed` gets the mock shapes it left empty, the ts example's when its family has none; a test layer of YAML files not yet `headless` becomes so. (`DeclaredSyntax`) |
 | `MGSYN-B05` | The additions are written at the end of their block, indented as its children are; a list of short texts on one line; a one-line flow mapping takes them inline. The rest of the text — comments, order, quoting — is kept, and the result reads back with nothing left to add. The fields added are named a line each. (`WithSyntax`, `Fields`) |

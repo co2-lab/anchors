@@ -5,6 +5,7 @@
 package gate
 
 import (
+	"github.com/co2-lab/anchors/internal/oldlexicon"
 	"github.com/co2-lab/anchors/internal/testkit"
 	"os"
 	"path/filepath"
@@ -20,7 +21,7 @@ import (
 // example patterns for it — without the patterns the inventory gates measure nothing.
 func cfgHandle(attr string) *config.Config {
 	return testkit.WithComments(&config.Config{Derived: &config.Derived{Anchor: "code", TestHandle: attr},
-		Dialect: &config.Dialect{TestHandles: config.FamilyTestHandles("ts", attr)}})
+		Dialect: &config.Dialect{TestHandles: oldlexicon.FamilyTestHandles("ts", attr)}})
 }
 
 // inventoryFixture: a spec linked (specifies) to a unit whose content the test
@@ -72,7 +73,7 @@ func e2eConfig() *config.Config {
 		Anchor: "code", TestHandle: "testID",
 		Surfaces: map[string]string{"e2e": "e2e"},
 		Files:    map[string]config.Padroes{"e2e": {"e2e/{{name}}.yaml"}},
-	}, Dialect: &config.Dialect{TestHandles: config.FamilyTestHandles("ts", "testID")}})
+	}, Dialect: &config.Dialect{TestHandles: oldlexicon.FamilyTestHandles("ts", "testID")}})
 }
 
 // --- when the gate confronts at all ---
@@ -303,7 +304,7 @@ func TestExposedTestIDs_collectsEveryOccurrence(t *testing.T) {
 	t.Run("TICTS-B13: Only the branches of a conditional handle are handles, never its condition", func(t *testing.T) {})
 	src := "<View testID={`row-${id}`} /><Text testID={`cell-${i}`} />\n" +
 		"<Icon testID={on ? 'icon-on' : 'icon-off'} />\n"
-	got := handlesIn(src, "x.tsx", config.FamilyTestHandles("ts", "testID").Exposed)
+	got := handlesIn(src, "x.tsx", oldlexicon.FamilyTestHandles("ts", "testID").Exposed)
 	want := []string{"row-*", "cell-*", "icon-on", "icon-off"}
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("every template and both ternary branches:\n got %v\nwant %v", got, want)
@@ -496,7 +497,7 @@ func TestTestIDHonored_surfaceWithoutFilesInventsNoPath(t *testing.T) {
 	cfg := testkit.WithComments(&config.Config{Derived: &config.Derived{
 		Anchor: "code", TestHandle: "testID",
 		Surfaces: map[string]string{"e2e": "e2e"}, // no files["e2e"]
-	}, Dialect: &config.Dialect{TestHandles: config.FamilyTestHandles("ts", "testID")}})
+	}, Dialect: &config.Dialect{TestHandles: oldlexicon.FamilyTestHandles("ts", "testID")}})
 	if v, msg := checkTestIDCoherent(sectionOK, n, root, g, cfg); v != Pass {
 		t.Errorf("a surface with no declared path must not become an accusation: %v (%s)", v, msg)
 	}
@@ -517,7 +518,7 @@ func TestTestIDContract_e2eSurfaceFromAnOverride(t *testing.T) {
 		Anchor: "code", TestHandle: "testID",
 		Surfaces:  map[string]string{"e2e": "e2e"},
 		Overrides: []config.DerivedOverride{{Files: map[string]config.Padroes{"e2e": {"flows/{{name}}.yaml"}}}},
-	}, Dialect: &config.Dialect{TestHandles: config.FamilyTestHandles("ts", "testID")}})
+	}, Dialect: &config.Dialect{TestHandles: oldlexicon.FamilyTestHandles("ts", "testID")}})
 	v, msg := checkTestIDCoherent(sectionOK, n, root, g, cfg)
 	if v != Fail || !strings.Contains(msg, "queried ✗\n") {
 		t.Errorf("the override's flows are a consumer surface that does not query the id: %v (%s)", v, msg)

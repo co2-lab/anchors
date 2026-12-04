@@ -42,7 +42,7 @@ func checkSiblingGuard(content string, n mapx.Node, root string, g *mapx.Graph, 
 	if d.ExportedFunc == "" {
 		// Pendente, não Pass: sem saber reconhecer uma função, o gate não verificou nada —
 		// e um ✓ aqui seria mentira (QUALITY §7, o terceiro estado).
-		return Pending, i18n.T("gate.sibling_guard.pending_dialect_missing", strings.Join(config.KnownDialectFamilies(), ", "))
+		return Pending, i18n.T("gate.sibling_guard.pending_dialect_missing")
 	}
 	fns := exportedFuncs(content, d)
 	if len(fns) < 3 {

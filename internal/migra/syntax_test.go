@@ -11,6 +11,7 @@ import (
 	"testing"
 
 	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/oldlexicon"
 )
 
 // load reads a configuration text as the project would.
@@ -59,14 +60,14 @@ func TestDeclaredSyntax_lexiconOfTheFamily(t *testing.T) {
 	t.Run("MGSYN-B02: The family's lexicon fills what the project left empty", func(t *testing.T) {})
 	cfg := &config.Config{Dialect: &config.Dialect{Family: "go", Comments: config.FamilyComments("go"), Loop: `\bmine\b`}}
 	s := DeclaredSyntax(cfg, []string{"a.go"})
-	ex := config.FamilyLexicon("go")
+	ex := oldlexicon.FamilyLexicon("go")
 	if s.Dialect == nil || s.Dialect.Loop != "" || s.Dialect.ExportedFunc != ex.ExportedFunc ||
 		s.Dialect.StatementEnd != ex.StatementEnd || len(s.Dialect.HandlePatterns) == 0 || s.Dialect.Tests == nil ||
 		s.Dialect.SetPromise != ex.SetPromise {
 		t.Fatalf("the declared loop is kept and the rest comes from the example, got %+v", s.Dialect)
 	}
 	none := DeclaredSyntax(&config.Config{Dialect: &config.Dialect{Comments: config.FamilyComments("go")}}, nil)
-	promise, slice := config.NamingExample()
+	promise, slice := oldlexicon.NamingExample()
 	if none.Dialect == nil || none.Dialect.SetPromise != promise || none.Dialect.SetSlice != slice || none.Dialect.ExportedFunc != "" {
 		t.Errorf("with no family only the naming conventions, got %+v", none.Dialect)
 	}
@@ -78,7 +79,7 @@ func TestDeclaredSyntax_lexiconOfTheFamily(t *testing.T) {
 
 func TestDeclaredSyntax_insideTheProjectsTests(t *testing.T) {
 	t.Run("MGSYN-B03: Inside the project's own tests only what the old binary filled is added", func(t *testing.T) {})
-	ex := config.FamilyLexicon("ts").Tests
+	ex := oldlexicon.FamilyLexicon("ts").Tests
 	onlyAssertion := &config.Config{Dialect: &config.Dialect{Family: "ts", Tests: &config.TestsSource{Assertion: `\bcheck\(`}}}
 	s := DeclaredSyntax(onlyAssertion, nil)
 	if s.Tests == nil || s.Tests.Pattern != ex.Pattern || s.Tests.Assertion != "" || s.Tests.BlockOpen != ex.BlockOpen || s.Dialect.Tests != nil {
@@ -107,8 +108,8 @@ func TestDeclaredSyntax_shapesOfTheGates(t *testing.T) {
 		},
 	}
 	s := DeclaredSyntax(cfg, nil)
-	mocks := config.FamilyMocks("ts")
-	if s.Derived == nil || s.Derived.RoutePattern != config.FamilyRoutePattern("ts") || s.Derived.MockDetect != "" ||
+	mocks := oldlexicon.FamilyMocks("ts")
+	if s.Derived == nil || s.Derived.RoutePattern != oldlexicon.FamilyRoutePattern("ts") || s.Derived.MockDetect != "" ||
 		s.Derived.MockFactory != mocks.MockFactory || s.Derived.MockTyped != mocks.MockTyped {
 		t.Errorf("the old fallbacks, the declared detection kept, got %+v", s.Derived)
 	}

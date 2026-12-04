@@ -390,8 +390,8 @@ func TestNonInteractive_whatItSeedsPassesItsOwnGates(t *testing.T) {
 	if err != nil {
 		t.Fatalf("the configuration init writes loads: %v", err)
 	}
-	if len(cfg.Dialects) != 2 || cfg.Dialect == nil || cfg.Dialect.SetPromise == "" {
-		t.Errorf("a dialect per family, the naming conventions the project's: %+v %+v", cfg.Dialect, cfg.Dialects)
+	if len(cfg.Dialects) != 2 || len(cfg.Dialects["go"].Comments) == 0 || cfg.Dialects["go"].ExportedFunc != "" {
+		t.Errorf("a dialect per family, with how its files comment and nothing else of the language: %+v", cfg.Dialects)
 	}
 	b, err := os.ReadFile(filepath.Join(root, "guides", "HEADER_GUIDE.md"))
 	if err != nil || !strings.HasPrefix(string(b), "<!-- @anchors\n  code: ") {

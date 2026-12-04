@@ -301,12 +301,12 @@ func (c *Config) DialectPathAt(rel string) string {
 func FamilyOfFile(rel string) string {
 	rel = strings.TrimPrefix(strings.ReplaceAll(rel, `\`, "/"), "./")
 	shared := map[string]int{}
-	for _, fam := range KnownDialectFamilies() {
+	for _, fam := range CommentFamilies() {
 		for _, c := range FamilyComments(fam) {
 			shared[c.Files]++
 		}
 	}
-	for _, fam := range KnownDialectFamilies() {
+	for _, fam := range CommentFamilies() {
 		for _, c := range FamilyComments(fam) {
 			if shared[c.Files] == 1 && c.matches(rel) {
 				return fam

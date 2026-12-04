@@ -5,6 +5,7 @@
 package gate
 
 import (
+	"github.com/co2-lab/anchors/internal/oldlexicon"
 	"github.com/co2-lab/anchors/internal/testkit"
 	"os"
 	"path/filepath"
@@ -51,7 +52,7 @@ func navProject(t *testing.T) (string, *mapx.Graph, *config.Config) {
 			mapx.Node{ID: code, Kind: mapx.KindCode, Code: s.code, FileCode: s.file})
 		g.Edges = append(g.Edges, mapx.Edge{From: spec, To: code, Type: mapx.EdgeSpecifies})
 	}
-	cfg := testkit.WithComments(&config.Config{Dialect: &config.Dialect{Family: "ts", NavigationCall: config.FamilyNavigationCall("ts")}, Navigation: &config.Navigation{Entry: []string{"Home"}}})
+	cfg := testkit.WithComments(&config.Config{Dialect: &config.Dialect{Family: "ts", NavigationCall: oldlexicon.FamilyNavigationCall("ts")}, Navigation: &config.Navigation{Entry: []string{"Home"}}})
 	screensMu.Lock()
 	delete(screensCache, root)
 	screensMu.Unlock()
@@ -245,7 +246,7 @@ func twoApps(t *testing.T) (string, *mapx.Graph, *config.Config) {
 			g.Edges = append(g.Edges, mapx.Edge{From: spec, To: code, Type: mapx.EdgeSpecifies})
 		}
 	}
-	cfg := testkit.WithComments(&config.Config{Dialect: &config.Dialect{Family: "ts", NavigationCall: config.FamilyNavigationCall("ts")}, Navigation: &config.Navigation{Entry: []string{"Home"}}})
+	cfg := testkit.WithComments(&config.Config{Dialect: &config.Dialect{Family: "ts", NavigationCall: oldlexicon.FamilyNavigationCall("ts")}, Navigation: &config.Navigation{Entry: []string{"Home"}}})
 	screensMu.Lock()
 	delete(screensCache, root)
 	screensMu.Unlock()

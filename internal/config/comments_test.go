@@ -112,6 +112,11 @@ func TestFamilyComments(t *testing.T) {
 	if len(AllComments()) < len(FamilyComments("ts")) || FamilyComments("cobol") != nil {
 		t.Error("every family's together, and an unknown family has none")
 	}
+	for _, fam := range CommentFamilies() {
+		if len(FamilyComments(fam)) == 0 {
+			t.Errorf("a listed family has its comments' example: %s", fam)
+		}
+	}
 	if (&Config{Dialect: &Dialect{Family: "go"}}).CommentsFor("main.go") != nil {
 		t.Error("a project that declared none has no syntax for its code")
 	}

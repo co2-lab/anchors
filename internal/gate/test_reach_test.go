@@ -5,6 +5,7 @@
 package gate
 
 import (
+	"github.com/co2-lab/anchors/internal/oldlexicon"
 	"github.com/co2-lab/anchors/internal/testkit"
 	"strings"
 	"testing"
@@ -17,7 +18,7 @@ const payUnit = "export function charge(amount) { return amount }\nexport const 
 
 // reachCfg derives `src/pay.test.ts` from `src/pay.ts`, in the TS family.
 func reachCfg(invocations ...string) *config.Config {
-	d := config.FamilyChain("ts")
+	d := oldlexicon.FamilyChain("ts")
 	d.Family = "ts"
 	return testkit.WithComments(&config.Config{
 		Dialect: d,
@@ -130,7 +131,7 @@ func TestTestReach_theRefsUnit(t *testing.T) {
 	if v != Fail || !strings.Contains(msg, "`ref: REFXX` names fn/create/handler.ts, fn/create/rules.ts") {
 		t.Errorf("reaching none fails naming the ref and the files sorted, got %v: %s", v, msg)
 	}
-	noDef := testkit.WithComments(&config.Config{Dialect: &config.Dialect{Family: "rust", Imports: config.FamilyChain("ts").Imports}})
+	noDef := testkit.WithComments(&config.Config{Dialect: &config.Dialect{Family: "rust", Imports: oldlexicon.FamilyChain("ts").Imports}})
 	if v, _ := refMatch(t, noDef, "// ref: REFXX\nimport { h } from '../fn/create/handler'\n"); v != Pass {
 		t.Errorf("with no definition an import still reaches, got %v", v)
 	}

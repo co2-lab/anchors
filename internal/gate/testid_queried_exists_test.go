@@ -10,6 +10,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/co2-lab/anchors/internal/oldlexicon"
 	"github.com/co2-lab/anchors/internal/testkit"
 
 	"github.com/co2-lab/anchors/internal/config"
@@ -34,7 +35,7 @@ func fixtureConsultado(t *testing.T, codigo, flow string) (string, *config.Confi
 		TestHandle: "testID",
 		Surfaces:   map[string]string{"e2e": "e2e"},
 		Files:      map[string]config.Padroes{"e2e": {"flows"}},
-	}, Dialect: &config.Dialect{TestHandles: config.FamilyTestHandles("ts", "testID")}})
+	}, Dialect: &config.Dialect{TestHandles: oldlexicon.FamilyTestHandles("ts", "testID")}})
 	return root, cfg
 }
 
@@ -401,7 +402,7 @@ func TestQueriedHandles(t *testing.T) {
 		"- tapOn:\n    id: 'abc'\n" + // below the floor
 		"- tapOn:\n    id: '.*-row-x'\n" + // a pattern with no static head
 		"- tapOn:\n    id: 'abcd-list-.*'\n"
-	got := queriedHandles(flow, "flows/f.yaml", config.FamilyTestHandles("ts", "testID").Queried)
+	got := queriedHandles(flow, "flows/f.yaml", oldlexicon.FamilyTestHandles("ts", "testID").Queried)
 	want := []string{"abcd-one", "abcd-two", "ab-c", "abcd-list"}
 	if strings.Join(got, ",") != strings.Join(want, ",") {
 		t.Errorf("got %v, want %v", got, want)
@@ -411,7 +412,7 @@ func TestQueriedHandles(t *testing.T) {
 func TestExposedHandleRecognisers_collectEveryOccurrence(t *testing.T) {
 	src := "const m = { A: ':abcd-one', B: ':abcd-two' }\n" +
 		"testID={`${testID}-row-${i}`} other={`${id}-cell-${j}`}\n"
-	if got := handlesIn(src, "x.tsx", config.FamilyTestHandles("ts", "testID").Mentioned); strings.Join(got, ",") != ":abcd-one,:abcd-two,*-row-*,*-cell-*" {
+	if got := handlesIn(src, "x.tsx", oldlexicon.FamilyTestHandles("ts", "testID").Mentioned); strings.Join(got, ",") != ":abcd-one,:abcd-two,*-row-*,*-cell-*" {
 		t.Errorf("the mentioned patterns find every occurrence = %v", got)
 	}
 }

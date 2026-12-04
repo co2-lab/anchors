@@ -505,7 +505,7 @@ func TestEverySpecSectionHasATranslation(t *testing.T) {
 // A feature speaks the project's Gherkin dialect, and a test is born in its stack's syntax:
 // both come from the project's declared dialect.
 func TestNewFollowsTheProjectDialect(t *testing.T) {
-	t.Run("NWARN-B10: Features and tests follow the project's declared dialect", func(t *testing.T) {})
+	t.Run("NWARN-B10: Features follow the project's declared Gherkin language, and a test body carries the scenario code in no language's syntax", func(t *testing.T) {})
 	cfg := &config.Config{Dialect: &config.Dialect{GherkinLanguage: "pt", Family: "python"}}
 	ch, _ := resolveSections(featureTemplate, nil, nil)
 	feat := renderArtifact(featureTemplate, "Login", "LGNSP", "/x/Login.feature", t.TempDir(), ch, nil, cfg)
@@ -515,8 +515,8 @@ func TestNewFollowsTheProjectDialect(t *testing.T) {
 	}
 	ch, _ = resolveSections(testTemplate, nil, nil)
 	test := renderArtifact(testTemplate, "calcTotal", "LGNSP", "/x/calc_test.py", t.TempDir(), ch, nil, cfg)
-	if !strings.Contains(test, "def test_calc_total(") || strings.Contains(test, "describe(") {
-		t.Errorf("the test does not follow the python family:\n%s", test)
+	if !strings.Contains(test, "[LGNSP-B01]") || strings.Contains(test, "def test_") || strings.Contains(test, "describe(") {
+		t.Errorf("the test is an instruction carrying the scenario code, in no language's syntax:\n%s", test)
 	}
 }
 

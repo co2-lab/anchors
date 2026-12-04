@@ -608,7 +608,6 @@ with a script, whichever fits:
 
 ```yaml
 dialect:
-  family: ts
   tests:
     pattern: '\b(?:it|test)(?:\.only|\.skip)?\s*\('   # the call that opens a test
     # or
@@ -628,9 +627,9 @@ dialect:
   `file` relative to the root, `line` from 1, `title` as written. Anything else — another
   field, another version, a script that fails — is reported by the gates, naming the problem.
 
-Declare one, never both. Without either, the `go` and `ts` families bring a default
-(`t.Run(`; `it`/`test`/`describe` with `.only`, `.skip`, `.each(table)`). With no source at
-all, the gates fall back to finding the code anywhere in the test file.
+Declare one, never both. With neither, the gates fall back to finding the code anywhere in
+the test file. Anchors knows no language: every pattern a gate reads is one the project
+declares, and a gate missing one names the field (`anchors doctor`, `premissa-ausente`).
 
 ---
 
@@ -645,11 +644,9 @@ dialect:
   gherkin_language: en        # what is about no language stays here
 dialects:
   ts:
-    family: ts
     exported_func: '...'
     tests: { pattern: '...' }
   go:
-    family: go
     exported_func: '...'
     tests: { pattern: '...' }
 layers:
@@ -667,8 +664,9 @@ layers:
   does not load: a default would read Go with the TS lexicon and pass it green. Spec, feature
   and doc layers name none.
 - A project of one language keeps its one `dialect:` block, with nothing to change.
-- `anchors doctor` names a layer holding files of a family its dialect's is not, with that
-  family's example; `anchors init` proposes one dialect per family it finds.
+- `anchors init` proposes one dialect per language it finds, with how its files comment —
+  the only thing of a language Anchors knows, to find its own header. The rest of each
+  lexicon is the project's to declare.
 
 ---
 

@@ -773,3 +773,20 @@ func TestCheckHooksPathAway(t *testing.T) {
 		}
 	})
 }
+
+func TestFamilyIgnored(t *testing.T) {
+	t.Run("DCTRO-B30: A family a dialect declares is noted as having no effect, at its place", func(t *testing.T) {})
+	cfg := &config.Config{Dialect: &config.Dialect{Family: "go"}, Dialects: map[string]*config.Dialect{"ts": {Family: "ts"}, "py": {}}}
+	got := map[string]bool{}
+	for _, f := range checkFamilyIgnored(cfg) {
+		if f.Check == "familia-ignorada" && f.Severity == Info {
+			got[f.Subject] = true
+		}
+	}
+	if len(got) != 2 || !got["dialect.family"] || !got["dialects.ts.family"] {
+		t.Errorf("each family declared, and only those: %v", got)
+	}
+	if checkFamilyIgnored(&config.Config{Dialect: &config.Dialect{}}) != nil || checkFamilyIgnored(nil) != nil {
+		t.Error("no family, no note")
+	}
+}

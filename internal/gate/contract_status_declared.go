@@ -128,8 +128,7 @@ func checkContractStatusDeclared(content string, n mapx.Node, root string, g *ma
 				dispensado++
 				continue
 			}
-			return Pending, i18n.T("gate.contract_status.pending_dialect_missing",
-				strings.Join(config.KnownDialectFamilies(), ", "))
+			return Pending, i18n.T("gate.contract_status.pending_dialect_missing")
 		}
 		reStatus := d.Compile(d.HTTPStatus)
 		if reStatus == nil {

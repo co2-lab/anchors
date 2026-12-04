@@ -74,6 +74,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkSkipOnValid(cfg)...)
 	r.Findings = append(r.Findings, checkMissingTools(cfg)...)
 	r.Findings = append(r.Findings, checkPresupposedFields(cfg)...)
+	r.Findings = append(r.Findings, checkFamilyIgnored(cfg)...)
 	r.Findings = append(r.Findings, checkGitMissing(cfg, root)...)
 	r.Findings = append(r.Findings, checkGitHubEnv(cfg, root)...)
 	r.Findings = append(r.Findings, checkPlanNeeds(g)...)
@@ -477,6 +478,26 @@ func checkMissingTools(cfg *config.Config) []Finding {
 			msg += " — " + gt.InstallHint
 		}
 		out = append(out, Finding{"ferramenta-ausente", Warn, gt.Name, msg})
+	}
+	return out
+}
+
+// checkFamilyIgnored names each `family:` a dialect declares: it has no effect, since Anchors
+// knows no language beyond how its files comment, and a reader would take it for a lexicon the
+// gates use.
+func checkFamilyIgnored(cfg *config.Config) []Finding {
+	if cfg == nil {
+		return nil
+	}
+	var out []Finding
+	if cfg.Dialect != nil && strings.TrimSpace(cfg.Dialect.Family) != "" {
+		out = append(out, Finding{"familia-ignorada", Info, "dialect.family", i18n.T("health.family_ignored", "dialect.family")})
+	}
+	for _, name := range cfg.DialectNames() {
+		if d := cfg.Dialects[name]; d != nil && strings.TrimSpace(d.Family) != "" {
+			where := "dialects." + name + ".family"
+			out = append(out, Finding{"familia-ignorada", Info, where, i18n.T("health.family_ignored", where)})
+		}
 	}
 	return out
 }

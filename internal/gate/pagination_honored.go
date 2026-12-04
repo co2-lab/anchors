@@ -75,8 +75,7 @@ func checkPaginationHonored(content string, n mapx.Node, root string, g *mapx.Gr
 		// senão a única saída visível seria conviver com o aviso para sempre, e aviso
 		// permanente é aviso que se aprende a ignorar (levando os outros com ele).
 		return Pending, i18n.T("gate.pagination_honored.pending_dialect_missing",
-			strings.Join(faltando, " / "),
-			strings.Join(config.KnownDialectFamilies(), ", "))
+			strings.Join(faltando, " / "))
 	}
 	// Campo dispensado = o projeto afirmou que não tem. Sem o padrão não há como confrontar,
 	// e o Skip aqui é honesto: diferente do Pending acima, alguém decidiu.

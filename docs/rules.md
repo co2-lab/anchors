@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:95caec44c3d4fe1e — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:306da58ac29eee1a — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -469,6 +469,60 @@ in `layers/`.
 - [MSCMG-E01 — A step inside the requested interval is missing — the next registered step produces a later format.](layers/apoio.md#mscmg--migrationstepchain--one-step-per-format-version-chained-in-order-and-a-hole-in-the-chain-is-an-error)
 
 - [MSCMG-E02 — The target is beyond the last registered step.](layers/apoio.md#mscmg--migrationstepchain--one-step-per-format-version-chained-in-order-and-a-hole-in-the-chain-is-an-error)
+
+### [OLDLS — OldLexicon — what the binary before format 8 knew of each language](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+
+- [OLDLS-B01 — Each family has an example of the lexicon the gates read — with its statement end, signature end, limits and guards —, handed out as a copy and never applied by itself: `anchors init` and `anchors migrate` write it, the doctor offers it (`FamilyLexicon`).](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+
+- [OLDLS-B02 — The family name is matched ignoring case. (`FamilyLexicon`)](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+
+- [OLDLS-B03 — An unknown family has no example; the known families are listed in alphabetical order for the messages that name them (`KnownDialectFamilies`).](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+
+- [OLDLS-B04 — Every family's example carries the two naming conventions (the set-promise and the set-slice verbs, `NamingExample`); a project declares its own, or none.](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+
+- [OLDLS-B05 — The default set-promise convention recognises the verb after a provider prefix (a cloud-provider list call) and never inside another word (allocate, callback, enlistment).](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+
+- [OLDLS-B06 — The default set-slice convention is a query verb opening the name, followed by a slice word (first, recent, top, page…).](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+
+- [OLDLS-B07 — The Go family recognises both shapes of error handling: `if err != nil` and `if err := f(); err != nil`. The second is the commoner, and matching only the first left the handling of most Go code invisible to the failure gates.](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+
+- [OLDLS-B08 — The Go and TS families' examples say how a test is written, its title in a `title` group — Go by `t.Run(`, TS by `it`/`test`/`describe`, also as `.only`, `.skip` or `.each(table)`, the table maybe typed (`.each<Kind>(table)`) —, and a project's own `tests` is read as declared.](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+
+- [OLDLS-B09 — The TS family recognises a `catch` as handling a failure with or without its binding: `catch (e) {` and `catch {`.](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+
+- [OLDLS-B10 — The Go and TS families' examples say what an assertion is (`tests.assertion`). A project's `tests` is read as declared: one declaring only its assertion has no way to open a test, one with its own script no assertion.](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+
+- [OLDLS-B11 — The Go, TS and Python families say how code defines a name (`definition`) — Go's functions, methods and types, TS's functions, classes and constants bound to an arrow function, Python's `def` and `class` — and a project's own is read as declared. A capture group named `owner` is the type a member belongs to, not the name: Go's captures a method's receiver type.](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+
+- [OLDLS-B12 — The Go family also sees an error held in a field and a sentinel error: `if result.Error != nil` and `return ErrNotFound` handle a failure, and `return nil, result.Error` and `return ErrNotFound` propagate it, which records it as `fmt.Errorf` does; `return e.Error()`, which turns the error into text, propagates nothing.](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+
+- [OLDLS-B13 — Each language family's example says how its code reads an environment variable (`env_read`), capturing the name; what is read is the project's own pattern, and with none `EnvReadPattern` is empty.](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+
+- [OLDLS-B14 — A family knows what can fail in its stack and what handles it (`FamilyFalliblePatterns`: React Query, SWR, fetch and axios for `ts`, a type argument taken; HTTP and SQL for `go`; `requests` for `python`; each with the `name` group that says the function a failure cites), and does not impose them: a project that declared no `fallible_patterns` is measured with none until it adopts them.](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+
+- [OLDLS-B15 — The OCaml family reads an exported function as a top-level `let` or `let rec`, an environment read as `Sys.getenv` or `Sys.getenv_opt` with a literal name, and a loop as `for` or `while`; its example of the chain reads a module opened (`open`, `open!`) or qualifying a name, and is never the project's import pattern by itself.](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+
+- [OLDLS-B16 — A family's fallible patterns say, in their `propagates` group, when a call hands its failure to the caller: for `ts` a call `return`ed or an arrow's body, with or without `await`; for `go`'s HTTP and `python`'s `requests`, a call `return`ed. A call kept in a variable propagates nothing.](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+
+- [OLDLS-B17 — The `ts` family has an example of the test handle patterns for the attribute a project marks its elements with — a conditional handle read as a region, every literal of its branches, nested or not, and none of its condition —; another family, or no attribute, has none; and the example is never applied by itself — a project that declared none is measured with none. (`FamilyTestHandles`)](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+
+- [OLDLS-B18 — `dialect.imports` (a `path` group), `import_names` and `declarations` (a `name` or a `default` group) are the patterns the chain gates read, checked on load like any dialect pattern; a family gives none of them, nor its import resolution, by itself. (`Imports`, `ImportNames`, `Declarations`)](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+
+- [OLDLS-B19 — The `ts`, `go`, `python` and `ocaml` families have an example of the chain patterns — `ts`: imports with lists across lines, side effects, `require`/`import()` and a flow's `runFlow:`, the names they bring, the declarations at the top level and export lists, type imports, the extensions; `go`: single imports and import blocks, top-level declarations; `python`: `from … import` and `import`; `ocaml`: modules opened or qualifying a name, resolved by name —; another family has none. (`FamilyChain`)](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+
+- [OLDLS-B20 — The `ts` family has an example of the mock shapes — `mock_detect` for `jest.mock`/`vi.mock`, the contract, a factory passed and a factory typed — and of `route_pattern` — `name="X"`, a stack's param list, `addResource('x')` —; `python` one of `mock_detect` (`patch`); another family none; never applied by themselves. (`FamilyMocks`, `FamilyRoutePattern`)](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+
+- [OLDLS-B21 — `dialect.test_handles.exposed` may capture a `suffix`: the segment a unit adds to a head its caller gives. The `ts` example reads it in a template opening on a value — `${testID}-option-${v}` gives `-option-`, `${prefix}${key}` an empty one. (`FamilyTestHandles`)](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+
+- [OLDLS-B22 — `dialect.generic_basenames` lists the file names that are a role in their folder (`handler`, `index`), compared ignoring case; every family's example carries the usual ones, and none is applied by itself. (`IsGenericBasename`, `ExampleGenericBasenames`)](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+
+- [OLDLS-B23 — The `ts` example's `type_import_pattern` reads an import of types only written any of three ways: `import type {…}`, braces whose every name is a type — `import { type A, type B as C }` —, and `typeof import('…')`, which its imports read as a statement of its own; braces holding one value name, and a `require('…')`, are no types-only import. (`FamilyChain`)](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+
+- [OLDLS-B24 — The `ts` family has an example of a navigation call, its destination in the group `route`; another family has none. (`FamilyNavigationCall`)](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+
+- [OLDLS-I01 — Every pattern a built-in family or a naming default brings compiles. A built-in pattern that did not compile would be read as undeclared, and the gate would approve in silence.](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+
+- [OLDLS-X01 — No family brings a collection query: that pattern is always the project's to declare.](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
 
 ### [PTRFS — PathRef — the file a path of anchors.yaml names, in the project or at a URL](layers/apoio.md#ptrfs--pathref--the-file-a-path-of-anchorsyaml-names-in-the-project-or-at-a-url)
 
@@ -2454,7 +2508,7 @@ in `layers/`.
 
 - [NWARN-B09 — A section title comes from the target layer's titles, then the project's titles, then the rule type of the section's letter, then the project's language (English by default); section bodies follow the language too.](layers/comando.md#nwarn--newartifact--a-new-artifact-is-born-beside-its-unit-with-a-resolved-identity-and-the-sections-of-the-projects-ruler)
 
-- [NWARN-B10 — The feature's language line and keywords follow the project's declared Gherkin language, and the test body follows the project's declared language family.](layers/comando.md#nwarn--newartifact--a-new-artifact-is-born-beside-its-unit-with-a-resolved-identity-and-the-sections-of-the-projects-ruler)
+- [NWARN-B10 — The feature's language line and keywords follow the project's declared Gherkin language, and the test body is an instruction carrying the unit's scenario code, in no language's syntax (NWTMN-B06).](layers/comando.md#nwarn--newartifact--a-new-artifact-is-born-beside-its-unit-with-a-resolved-identity-and-the-sections-of-the-projects-ruler)
 
 - [NWARN-B11 — The unit regime tag is the first project tag mapped to the unit regime; with none, a visible placeholder asks for the mapping.](layers/comando.md#nwarn--newartifact--a-new-artifact-is-born-beside-its-unit-with-a-resolved-identity-and-the-sections-of-the-projects-ruler)
 
@@ -2500,23 +2554,19 @@ in `layers/`.
 
 - [NWTMN-B05 — Every section that realizes a rule letter realizes only letters among the engine's canonical rule letters.](layers/comando.md#nwtmn--newtemplates--the-catalog-of-artifact-skeletons-which-kinds-exist-their-headers-their-sections-and-the-presets-that-pick-them)
 
-- [NWTMN-B06 — The test body is written in the idiom of each known family (a Python test function, a Go test function, a JUnit test, an xUnit fact, a Rust test, an RSpec block, a PHPUnit method, or a describe/it block), with no other language's syntax.](layers/comando.md#nwtmn--newtemplates--the-catalog-of-artifact-skeletons-which-kinds-exist-their-headers-their-sections-and-the-presets-that-pick-them)
+- [NWTMN-B06 — The test body knows no language: it is an instruction to write a case whose name carries the unit's first scenario code, which binds the test to the spec through the junit `anchors ingest` reads; the project's runner and idiom are its own. (`testBody`)](layers/comando.md#nwtmn--newtemplates--the-catalog-of-artifact-skeletons-which-kinds-exist-their-headers-their-sections-and-the-presets-that-pick-them)
 
-- [NWTMN-B07 — Every test body, of every family including an unknown one, carries the first scenario code of the unit.](layers/comando.md#nwtmn--newtemplates--the-catalog-of-artifact-skeletons-which-kinds-exist-their-headers-their-sections-and-the-presets-that-pick-them)
-
-- [NWTMN-B08 — For a family it does not know, the test body is an instruction to write a case with the scenario code in its name, not a guessed syntax.](layers/comando.md#nwtmn--newtemplates--the-catalog-of-artifact-skeletons-which-kinds-exist-their-headers-their-sections-and-the-presets-that-pick-them)
+- [NWTMN-B07 — Every test body carries the first scenario code of the unit.](layers/comando.md#nwtmn--newtemplates--the-catalog-of-artifact-skeletons-which-kinds-exist-their-headers-their-sections-and-the-presets-that-pick-them)
 
 - [NWTMN-B09 — The twelve spec presets (api, backend-logic, component, handler, hook, mobile-logic, repository, schema, screen, service, store, validation) are each an ordered set of catalog sections, opening with the title and closing with the open decisions.](layers/comando.md#nwtmn--newtemplates--the-catalog-of-artifact-skeletons-which-kinds-exist-their-headers-their-sections-and-the-presets-that-pick-them)
 
 - [NWTMN-B10 — Product doctrine has sections of its own, emits `-R` rules, and its header declares no layer.](layers/comando.md#nwtmn--newtemplates--the-catalog-of-artifact-skeletons-which-kinds-exist-their-headers-their-sections-and-the-presets-that-pick-them)
 
-- [NWTMN-B11 — The Python and Rust test functions are named by the snake_case of the unit name: each run of separators (`-`, space, `.`, `_`) becomes one `_`, an uppercase letter starts a new word only after a lowercase letter or a digit or when it opens a word after an acronym, and there is no leading or trailing `_` (`My-Name` → `my_name`, `HTTPServer` → `http_server`).](layers/comando.md#nwtmn--newtemplates--the-catalog-of-artifact-skeletons-which-kinds-exist-their-headers-their-sections-and-the-presets-that-pick-them)
-
 - [NWTMN-B12 — The spec catalog ties rules to what they use: `validations` realizes `V`, `presentation-validations` realizes `P`, and `rule-uses` realizes no letter; each emits a table whose first column is the rule's code and whose second is what it uses; `rule-uses` is in every preset, `validations` in the screen and validation presets, `presentation-validations` in the screen and component ones.](layers/comando.md#nwtmn--newtemplates--the-catalog-of-artifact-skeletons-which-kinds-exist-their-headers-their-sections-and-the-presets-that-pick-them)
 
 - [NWTMN-I01 — REF[NWTMN-B05]: the letters the catalog emits and the letters the engine reads are the same set](layers/comando.md#nwtmn--newtemplates--the-catalog-of-artifact-skeletons-which-kinds-exist-their-headers-their-sections-and-the-presets-that-pick-them)
 
-- [NWTMN-X01 — REF[NWTMN-B08]: the catalog never guesses the syntax of a language it does not know](layers/comando.md#nwtmn--newtemplates--the-catalog-of-artifact-skeletons-which-kinds-exist-their-headers-their-sections-and-the-presets-that-pick-them)
+- [NWTMN-X01 — REF[NWTMN-B06]: the catalog never guesses the syntax of a language](layers/comando.md#nwtmn--newtemplates--the-catalog-of-artifact-skeletons-which-kinds-exist-their-headers-their-sections-and-the-presets-that-pick-them)
 
 ### [PCSPA — Pipeline — ask whether a stage may run, and record that it passed](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
 
@@ -3606,7 +3656,7 @@ in `layers/`.
 
 - [CMMRC-B05 — An entry with no marker, an empty marker, a glob that is no glob, or a `no_line_after` that does not compile refuses the config, naming it; a block is written `[open, close]`. (`Delims`)](layers/config.md#cmmrc--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
 
-- [CMMRC-B06 — Each family has an example of the entries for its stack and the configuration and scripts beside it — `ts` with `//`, `{/* */}` and `/* */`, a template literal across lines and no comment after a JSX tag; `python` with `#` and triple-quoted strings; `ocaml` with `(* *)` and dune's `;` —, and every family's together for migrating a project; none is applied by itself. (`FamilyComments`, `AllComments`)](layers/config.md#cmmrc--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
+- [CMMRC-B06 — Each family has an example of the entries for its stack and the configuration and scripts beside it — `ts` with `//`, `{/* */}` and `/* */`, a template literal across lines and no comment after a JSX tag; `python` with `#` and triple-quoted strings; `ocaml` with `(* *)` and dune's `;` —, and every family's together for migrating a project; none is applied by itself. These comment examples are the only thing of a language the binary knows, since it finds its own header by them; the families that have one are listed (`CommentFamilies`). (`FamilyComments`, `AllComments`)](layers/config.md#cmmrc--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
 
 - [CMMRC-B07 — The entries of the examples that cover a set of files are those of every family whose glob matches one of them, in the examples' order, Anchors' own formats needing none; the extensions no example covers — a file's name when it has none — are given sorted, for `init` and `migrate` to write and name. (`CommentsCovering`)](layers/config.md#cmmrc--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
 
@@ -3874,14 +3924,6 @@ in `layers/`.
 
 - [DLCTI-B01 — A project's dialect is what it declares: no family's lexicon and no naming default fills a field it left empty, a family named alone included (`DialectFor`).](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
 
-- [DLCTI-B02 — Each family has an example of the lexicon the gates read — with its statement end, signature end, limits and guards —, handed out as a copy and never applied by itself: `anchors init` and `anchors migrate` write it, the doctor offers it (`FamilyLexicon`).](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
-
-- [DLCTI-B03 — The family name is matched ignoring case. (`FamilyLexicon`)](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
-
-- [DLCTI-B04 — An unknown family has no example; the known families are listed in alphabetical order for the messages that name them (`KnownDialectFamilies`).](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
-
-- [DLCTI-B05 — Every family's example carries the two naming conventions (the set-promise and the set-slice verbs, `NamingExample`); a project declares its own, or none.](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
-
 - [DLCTI-B06 — The Gherkin language defaults to English and is looked up ignoring case, answering the table's own spelling of the code, so `PT` is `pt` and `zh-cn` is `zh-CN`; a language outside the table keeps its code as declared and gets the English keywords (`GherkinFor`).](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
 
 - [DLCTI-B07 — The recognised ways to open a scenario are those of every language in the table — scenario, outline and synonyms — each once, longest first, so an outline that contains the word for scenario is tried before it (`GherkinScenarioAlternatives`).](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
@@ -3892,45 +3934,17 @@ in `layers/`.
 
 - [DLCTI-B10 — A lexicon field is waived only when the opt-out list names it by its configuration name, ignoring case and spaces; its name in the code does not waive it (`WaivedField`).](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
 
-- [DLCTI-B11 — The default set-promise convention recognises the verb after a provider prefix (a cloud-provider list call) and never inside another word (allocate, callback, enlistment).](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
-
-- [DLCTI-B12 — The default set-slice convention is a query verb opening the name, followed by a slice word (first, recent, top, page…).](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
-
-- [DLCTI-B13 — The Go family recognises both shapes of error handling: `if err != nil` and `if err := f(); err != nil`. The second is the commoner, and matching only the first left the handling of most Go code invisible to the failure gates.](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
-
-- [DLCTI-B20 — Each language family's example says how its code reads an environment variable (`env_read`), capturing the name; what is read is the project's own pattern, and with none `EnvReadPattern` is empty.](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
-
 - [DLCTI-B21 — `fallible_patterns` (`FalliblePatterns`, each a `FalliblePattern` with `call`, `handled` and `window` — `DefaultFallibleWindow` lines when it declares none) are the project's; the family's fill them only when the project declares none.](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
 
-- [DLCTI-B22 — A family knows what can fail in its stack and what handles it (`FamilyFalliblePatterns`: React Query, SWR, fetch and axios for `ts`, a type argument taken; HTTP and SQL for `go`; `requests` for `python`; each with the `name` group that says the function a failure cites), and does not impose them: a project that declared no `fallible_patterns` is measured with none until it adopts them.](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
-
-- [DLCTI-B23 — The dialect declares how an import's path becomes a file (`import_resolve`: `extensions` tried in order, `aliases` of path prefixes, and the `separator` of a path whose directories are not divided by `/` — `ImportResolve`) and what a navigation call looks like (`navigation_call`, its destination in the group `route` — `NavigationCall`); no family gives a navigation call by itself, and the `ts` family has an example of one (`FamilyNavigationCall`).](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
-
-- [DLCTI-B24 — The OCaml family reads an exported function as a top-level `let` or `let rec`, an environment read as `Sys.getenv` or `Sys.getenv_opt` with a literal name, and a loop as `for` or `while`; its example of the chain reads a module opened (`open`, `open!`) or qualifying a name, and is never the project's import pattern by itself.](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
+- [DLCTI-B23 — The dialect declares how an import's path becomes a file (`import_resolve`: `extensions` tried in order, `aliases` of path prefixes, and the `separator` of a path whose directories are not divided by `/` — `ImportResolve`) and what a navigation call looks like (`navigation_call`, its destination in the group `route` — `NavigationCall`); no family gives a navigation call.](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
 
 - [DLCTI-B25 — The import resolution may declare that imports are module names (`by_name`) and how a name becomes a file name (`name_case`: `lower_first`, `lower`, or as written); both are read from `import_resolve`. (`ImportResolve`)](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
 
-- [DLCTI-B26 — A family's fallible patterns say, in their `propagates` group, when a call hands its failure to the caller: for `ts` a call `return`ed or an arrow's body, with or without `await`; for `go`'s HTTP and `python`'s `requests`, a call `return`ed. A call kept in a variable propagates nothing.](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
-
 - [DLCTI-B27 — `dialect.test_handles` declares the patterns the handle gates read — `exposed`, `mentioned`, `queried`; a pattern that does not compile, or captures with none of its list's groups (`testid`, `prefix`, and `suffix` for `exposed` and `mentioned`), refuses the config, naming it. (`TestHandles`)](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
-
-- [DLCTI-B28 — The `ts` family has an example of the test handle patterns for the attribute a project marks its elements with — a conditional handle read as a region, every literal of its branches, nested or not, and none of its condition —; another family, or no attribute, has none; and the example is never applied by itself — a project that declared none is measured with none. (`FamilyTestHandles`)](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
 
 - [DLCTI-B29 — A dialect pattern is a regular expression run over the whole content — a match may span lines, and each capture keeps its offset and its line —, or a region (`within`, its `within` group) with what repeats in it (`each`), every capture of one region sharing its start and read as one of a list; `files` narrows it to the files its glob matches, and it is written as text or as a map. A pattern that does not compile, a region missing its half or its `within` group, a capture with none of its list's groups, or a glob that is no glob refuses the config, naming it. (`Pattern`, `Patterns`)](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
 
-- [DLCTI-B30 — `dialect.imports` (a `path` group), `import_names` and `declarations` (a `name` or a `default` group) are the patterns the chain gates read, checked on load like any dialect pattern; a family gives none of them, nor its import resolution, by itself. (`Imports`, `ImportNames`, `Declarations`)](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
-
-- [DLCTI-B31 — The `ts`, `go`, `python` and `ocaml` families have an example of the chain patterns — `ts`: imports with lists across lines, side effects, `require`/`import()` and a flow's `runFlow:`, the names they bring, the declarations at the top level and export lists, type imports, the extensions; `go`: single imports and import blocks, top-level declarations; `python`: `from … import` and `import`; `ocaml`: modules opened or qualifying a name, resolved by name —; another family has none. (`FamilyChain`)](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
-
-- [DLCTI-B32 — The `ts` family has an example of the mock shapes — `mock_detect` for `jest.mock`/`vi.mock`, the contract, a factory passed and a factory typed — and of `route_pattern` — `name="X"`, a stack's param list, `addResource('x')` —; `python` one of `mock_detect` (`patch`); another family none; never applied by themselves. (`FamilyMocks`, `FamilyRoutePattern`)](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
-
 - [DLCTI-B33 — `import_resolve.scoped` declares aliases for the importers a glob matches — each workspace's own `paths` —: an importer's aliases are the global ones with those of every entry whose glob matches it over them, the first entry winning a prefix two declare; an entry with no glob, a glob that is no glob, or no aliases refuses the config, naming it. (`AliasesFor`, `ScopedAliases`)](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
-
-- [DLCTI-B34 — `dialect.test_handles.exposed` may capture a `suffix`: the segment a unit adds to a head its caller gives. The `ts` example reads it in a template opening on a value — `${testID}-option-${v}` gives `-option-`, `${prefix}${key}` an empty one. (`FamilyTestHandles`)](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
-
-- [DLCTI-B35 — `dialect.generic_basenames` lists the file names that are a role in their folder (`handler`, `index`), compared ignoring case; every family's example carries the usual ones, and none is applied by itself. (`IsGenericBasename`, `ExampleGenericBasenames`)](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
-
-- [DLCTI-B36 — The `ts` example's `type_import_pattern` reads an import of types only written any of three ways: `import type {…}`, braces whose every name is a type — `import { type A, type B as C }` —, and `typeof import('…')`, which its imports read as a statement of its own; braces holding one value name, and a `require('…')`, are no types-only import. (`FamilyChain`)](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
 
 - [DLCTI-B37 — `dialects:` declares a project's lexicons, each once by name, and each layer names in `dialect` the one its files are written in. A file's dialect is its layer's: it is read with that dialect alone, which is what it declares (REF B01) — no field of another dialect fills one it left empty. Its comments are its dialect's. (`DialectAt`, `DialectOfLayer`, `CommentsFor`)](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
 
@@ -3946,25 +3960,11 @@ in `layers/`.
 
 - [DLCTI-B43 — A file's family is the family whose comments' example reads its language (`.go` → `go`); the configuration and scripts every family comments alike tell none. (`FamilyOfFile`)](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
 
-- [DLCTI-B19 — The Go family also sees an error held in a field and a sentinel error: `if result.Error != nil` and `return ErrNotFound` handle a failure, and `return nil, result.Error` and `return ErrNotFound` propagate it, which records it as `fmt.Errorf` does; `return e.Error()`, which turns the error into text, propagates nothing.](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
-
-- [DLCTI-B14 — The Go and TS families' examples say how a test is written, its title in a `title` group — Go by `t.Run(`, TS by `it`/`test`/`describe`, also as `.only`, `.skip` or `.each(table)`, the table maybe typed (`.each<Kind>(table)`) —, and a project's own `tests` is read as declared.](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
-
-- [DLCTI-B15 — The TS family recognises a `catch` as handling a failure with or without its binding: `catch (e) {` and `catch {`.](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
-
-- [DLCTI-B16 — The Go and TS families' examples say what an assertion is (`tests.assertion`). A project's `tests` is read as declared: one declaring only its assertion has no way to open a test, one with its own script no assertion.](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
-
-- [DLCTI-B17 — The Go, TS and Python families say how code defines a name (`definition`) — Go's functions, methods and types, TS's functions, classes and constants bound to an arrow function, Python's `def` and `class` — and a project's own is read as declared. A capture group named `owner` is the type a member belongs to, not the name: Go's captures a method's receiver type.](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
-
 - [DLCTI-B18 — The recognised keywords that open an outline's examples are those of every language in the table, each once, in alphabetical order (`GherkinExamplesAlternatives`).](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
-
-- [DLCTI-I01 — Every pattern a built-in family or a naming default brings compiles. A built-in pattern that did not compile would be read as undeclared, and the gate would approve in silence.](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
 
 - [DLCTI-I02 — The keywords written for any language of the table are among those every reader recognises.](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
 
 - [DLCTI-I03 — A file is read with one dialect: its layer's, the layer being the one the classification gives — of the layers whose patterns match it, the declared `priority`, then the longest pattern, then the name. No reader of code reads a file with another layer's lexicon.](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
-
-- [DLCTI-X01 — No family brings a collection query: that pattern is always the project's to declare.](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
 
 - [DLCTI-X02 — Declaring another dialect changes the reading only of the layers that name it: every other file is read as before.](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
 
@@ -7912,21 +7912,9 @@ in `layers/`.
 
 - [GVOPG-B08 — Every catalog gate that relates to a declared layer and that the project does not declare, beyond the ones above, is an informational `sugestao-gate` on it, saying what it measures, how to declare it, and the field it presupposes when it has one.](layers/infra.md#gvopg--governanceopportunities--the-doctor-suggests-the-canonical-gates-and-settings-a-project-has-not-adopted-yet)
 
-- [GVOPG-B09 — A project with code, a family that knows fallible patterns and no `dialect.fallible_patterns` declared is offered them, as the block to copy under `dialect:`; one that declined (`fallible_patterns: []`) or declared its own is not. (`fallibleYAML`)](layers/infra.md#gvopg--governanceopportunities--the-doctor-suggests-the-canonical-gates-and-settings-a-project-has-not-adopted-yet)
-
-- [GVOPG-B10 — A project that declares a handle gate (`testid-consistent`, `testid-queried-exists`, `identity-consistent`) and no `dialect.test_handles` is offered the family's example, for the attribute it declares, as the block to copy under `dialect:`, its quotes escaped for YAML; one that declares the patterns, or no handle gate, is offered nothing.](layers/infra.md#gvopg--governanceopportunities--the-doctor-suggests-the-canonical-gates-and-settings-a-project-has-not-adopted-yet)
-
-- [GVOPG-B11 — A project that declares a chain gate (`dep-declared`, `dep-honored`, `used-by-declared`) and no `dialect.imports`, of a family with an example, is offered the example — imports, the names they bring, declarations, the type pattern, and the resolution when it declares none — as the block to copy under `dialect:`, naming the gates; one that declares its imports, or no chain gate, is offered nothing.](layers/infra.md#gvopg--governanceopportunities--the-doctor-suggests-the-canonical-gates-and-settings-a-project-has-not-adopted-yet)
-
-- [GVOPG-B12 — A project that declares `nav-annotated` and no `dialect.navigation_call`, of a family with an example, is offered it as the block to copy under `dialect:`; one that declares its own, or not the gate, is offered nothing.](layers/infra.md#gvopg--governanceopportunities--the-doctor-suggests-the-canonical-gates-and-settings-a-project-has-not-adopted-yet)
+- [GVOPG-B09 — No tip offers a language's pattern: Anchors knows no language beyond how its files comment, so a `dialect` field a declared gate waits for — imports, test handles, navigation, the lexicon, what can fail — is named by the doctor's `premissa-ausente`, never filled from a family's example.](layers/infra.md#gvopg--governanceopportunities--the-doctor-suggests-the-canonical-gates-and-settings-a-project-has-not-adopted-yet)
 
 - [GVOPG-B13 — A map whose code or test files have no `dialect.comments` entry is offered the families' examples for the extensions they know, as the block to copy under `dialect:`, and the others named alone; Anchors' own formats and a project covering every file are offered nothing.](layers/infra.md#gvopg--governanceopportunities--the-doctor-suggests-the-canonical-gates-and-settings-a-project-has-not-adopted-yet)
-
-- [GVOPG-B14 — A project whose family has an example of the lexicon, and which declares a gate presupposing a `dialect` field it left empty and the example has, is offered the example of those fields, named, as the block to copy under `dialect:`; a field it declares, or a family with no example, is offered nothing.](layers/infra.md#gvopg--governanceopportunities--the-doctor-suggests-the-canonical-gates-and-settings-a-project-has-not-adopted-yet)
-
-- [GVOPG-B15 — In a project of several dialects each dialect is compared with its own family's example, and its tips name its fields at its place: `dialects.<name>.<field>`, to adapt under `dialects.<name>:`.](layers/infra.md#gvopg--governanceopportunities--the-doctor-suggests-the-canonical-gates-and-settings-a-project-has-not-adopted-yet)
-
-- [GVOPG-B16 — A layer of code or tests whose files are of a family its dialect's is not — Go files read by a TS dialect — is named with how many, and with that family's example to declare under `dialects:` and name on the layer. A dialect with no family tells nothing to compare.](layers/infra.md#gvopg--governanceopportunities--the-doctor-suggests-the-canonical-gates-and-settings-a-project-has-not-adopted-yet)
 
 - [GVOPG-I01 — Every opportunity is informational: this unit never raises a warning.](layers/infra.md#gvopg--governanceopportunities--the-doctor-suggests-the-canonical-gates-and-settings-a-project-has-not-adopted-yet)
 
@@ -7985,6 +7973,8 @@ in `layers/`.
 - [DCTRO-B26 — Tests with no result when a JUnit report WAS ingested — the specs hold scenarios it proved — are the warning that the report reached no test file, saying the report names no file the map knows and how to make it; with no report ingested, the warning is the one to run the ingest.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-B27 — A declared gate whose `presupposes` names a field the project neither declares nor waives in `dialect.opt_out` is a warning `premissa-ausente` on the gate, naming the field and how to declare or waive it.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
+- [DCTRO-B30 — A `family:` a dialect declares — in `dialect:` or in a dialect of `dialects:` — is a note `familia-ignorada` at its place: it has no effect, since Anchors knows no language beyond how its files comment (GVOPG-B09). (`checkFamilyIgnored`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-B28 — A pre-commit Anchors installed with no commit-msg of its own beside it is a warning `hooks-desatualizados`: a waiver in the commit message is never read; the way out is `anchors install-hooks --force`. A repository whose pre-commit is not Anchors', or that has both, or no git, gives nothing. (`checkCommitMsgHook`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
@@ -8082,21 +8072,13 @@ in `layers/`.
 
 - [BLCNB-B06 — The colocated test template is where the project's most followed test convention puts a unit's test beside its code (`{{dir}}/{{name}}_test.go`, `{{dir}}/test_{{name}}.py`); with no convention known it is `{{dir}}/{{name}}.test.{{ext}}`.](layers/infra.md#blcnb--buildconfig--builds-the-configuration-that-inference-proposes-as-the-default-for-the-init-questions)
 
-- [BLCNB-B07 — The proposal's dialect is the language family inference found (INPRN-B11); with no family, no dialect is written.](layers/infra.md#blcnb--buildconfig--builds-the-configuration-that-inference-proposes-as-the-default-for-the-init-questions)
+- [BLCNB-B07 — The proposal's dialect is how the files of the language family inference found (INPRN-B11) comment; the family itself is not written. With no family and no code, no dialect is written.](layers/infra.md#blcnb--buildconfig--builds-the-configuration-that-inference-proposes-as-the-default-for-the-init-questions)
 
 - [BLCNB-B08 — The test layer's pattern (`TestPattern`) is the project's test convention, several written as a set, its family's default with no test yet, and `**/*.test.*` when neither is known.](layers/infra.md#blcnb--buildconfig--builds-the-configuration-that-inference-proposes-as-the-default-for-the-init-questions)
 
-- [BLCNB-B09 — A new project whose family is detected starts with the family's fallible patterns in its dialect (`config.FamilyFalliblePatterns`): the failure gates ask each fetch for its failure and handling from the first day, on a project that has nothing to unlearn.](layers/infra.md#blcnb--buildconfig--builds-the-configuration-that-inference-proposes-as-the-default-for-the-init-questions)
+- [BLCNB-B13 — A new project's dialect carries only how its files comment — the comment examples covering its extensions and its family's configuration and scripts (`config.CommentsCovering`, `config.FamilyComments`) —, which Anchors needs to find its header; nothing else of the language is written, and each gate that reads a lexicon field names it as missing (GVOPG-B09).](layers/infra.md#blcnb--buildconfig--builds-the-configuration-that-inference-proposes-as-the-default-for-the-init-questions)
 
-- [BLCNB-B10 — A new project whose family has an example of the test handle patterns, and whose inference found the attribute it marks its elements with, starts with that example in its dialect (`config.FamilyTestHandles`); a project with no attribute found starts with none.](layers/infra.md#blcnb--buildconfig--builds-the-configuration-that-inference-proposes-as-the-default-for-the-init-questions)
-
-- [BLCNB-B11 — A new project whose family has an example of the chain patterns starts with it in its dialect — imports, import names, declarations, the type pattern, and the resolution (`config.FamilyChain`) —; a family with none starts with none.](layers/infra.md#blcnb--buildconfig--builds-the-configuration-that-inference-proposes-as-the-default-for-the-init-questions)
-
-- [BLCNB-B12 — A new project whose family has an example of a navigation call starts with it as its `navigation_call` (`config.FamilyNavigationCall`); a family with none starts with none.](layers/infra.md#blcnb--buildconfig--builds-the-configuration-that-inference-proposes-as-the-default-for-the-init-questions)
-
-- [BLCNB-B13 — A new project of a family with an example starts with the family's lexicon in its dialect (`config.FamilyLexicon`), and every new project with code starts with the comments of the examples covering its extensions and its family's configuration and scripts (`config.CommentsCovering`, `config.FamilyComments`); with neither, it has no dialect.](layers/infra.md#blcnb--buildconfig--builds-the-configuration-that-inference-proposes-as-the-default-for-the-init-questions)
-
-- [BLCNB-B14 — Code roots in several languages are proposed one dialect per family under `dialects:`, each its family's example; each code layer names its root's family and reads its family's extensions; the naming conventions every family's example carries go in `dialect:`, never in a dialect (DLCTI-B40). One family keeps the one `dialect:` block.](layers/infra.md#blcnb--buildconfig--builds-the-configuration-that-inference-proposes-as-the-default-for-the-init-questions)
+- [BLCNB-B14 — Code roots in several languages are proposed one dialect per family under `dialects:`, each with how its files comment; each code layer names its root's family and reads its family's extensions. One family keeps the one `dialect:` block.](layers/infra.md#blcnb--buildconfig--builds-the-configuration-that-inference-proposes-as-the-default-for-the-init-questions)
 
 - [BLCNB-B15 — In a project of several dialects each family gets its own test layer, `test-<family>`, by the conventions its files follow or its family's default, naming its dialect, and the colocation's test template per family; with no family to split by, the test layer names the main family's dialect.](layers/infra.md#blcnb--buildconfig--builds-the-configuration-that-inference-proposes-as-the-default-for-the-init-questions)
 
@@ -9742,7 +9724,7 @@ in `layers/`.
 
 - [MGSYN-B01 — With no `dialect.comments`, the entries of the examples whose glob covers one of the files are added, in the examples' order, Anchors' own formats left out; an extension no example covers is named, to be declared by hand. A project that declares comments gets none. (`DeclaredSyntax`)](layers/migra.md#mgsyn--declared-syntax--what-the-core-knew-of-a-language-written-into-the-project-at-format-8)
 
-- [MGSYN-B02 — Every lexicon field the project left empty is filled from its family's example (`config.FamilyLexicon`); with no family, only the two naming conventions, which the old binary applied to any project, and `env-declared` with no `env_read` is named. (`DeclaredSyntax`)](layers/migra.md#mgsyn--declared-syntax--what-the-core-knew-of-a-language-written-into-the-project-at-format-8)
+- [MGSYN-B02 — Every lexicon field the project left empty is filled from its family's example (`oldlexicon.FamilyLexicon`, OLDLS); with no family, only the two naming conventions, which the old binary applied to any project, and `env-declared` with no `env_read` is named. (`DeclaredSyntax`)](layers/migra.md#mgsyn--declared-syntax--what-the-core-knew-of-a-language-written-into-the-project-at-format-8)
 
 - [MGSYN-B03 — A project with no `dialect.tests` gets the family's whole; inside its own, only what the old binary filled: the family's way to open a test and its assertion when it declared neither a pattern nor a script, and the shape of a block. A pattern with no `title` group is named. (`DeclaredSyntax`)](layers/migra.md#mgsyn--declared-syntax--what-the-core-knew-of-a-language-written-into-the-project-at-format-8)
 

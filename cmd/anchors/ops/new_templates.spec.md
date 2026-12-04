@@ -1,6 +1,6 @@
 <!-- @anchors
   code: NWTMN
-  updated_at: 2026-10-08
+  updated_at: 2026-12-04
   layer: comando
 -->
 # NewTemplates — the catalog of artifact skeletons: which kinds exist, their headers, their sections and the presets that pick them
@@ -45,12 +45,10 @@ reading order.
 | `NWTMN-B03` | A feature header opens with `# language: <lang>` (English when none is given), then the `ref`, and declares the feature layer. |
 | `NWTMN-B04` | A test header uses the line comment of the output file's extension, holds the `ref`, and declares the test layer. |
 | `NWTMN-B05` | Every section that realizes a rule letter realizes only letters among the engine's canonical rule letters. |
-| `NWTMN-B06` | The test body is written in the idiom of each known family (a Python test function, a Go test function, a JUnit test, an xUnit fact, a Rust test, an RSpec block, a PHPUnit method, or a describe/it block), with no other language's syntax. |
-| `NWTMN-B07` | Every test body, of every family including an unknown one, carries the first scenario code of the unit. |
-| `NWTMN-B08` | For a family it does not know, the test body is an instruction to write a case with the scenario code in its name, not a guessed syntax. |
+| `NWTMN-B06` | The test body knows no language: it is an instruction to write a case whose name carries the unit's first scenario code, which binds the test to the spec through the junit `anchors ingest` reads; the project's runner and idiom are its own. (`testBody`) |
+| `NWTMN-B07` | Every test body carries the first scenario code of the unit. |
 | `NWTMN-B09` | The twelve spec presets (api, backend-logic, component, handler, hook, mobile-logic, repository, schema, screen, service, store, validation) are each an ordered set of catalog sections, opening with the title and closing with the open decisions. |
 | `NWTMN-B10` | Product doctrine has sections of its own, emits `-R` rules, and its header declares no layer. |
-| `NWTMN-B11` | The Python and Rust test functions are named by the snake_case of the unit name: each run of separators (`-`, space, `.`, `_`) becomes one `_`, an uppercase letter starts a new word only after a lowercase letter or a digit or when it opens a word after an acronym, and there is no leading or trailing `_` (`My-Name` → `my_name`, `HTTPServer` → `http_server`). |
 | `NWTMN-B12` | The spec catalog ties rules to what they use: `validations` realizes `V`, `presentation-validations` realizes `P`, and `rule-uses` realizes no letter; each emits a table whose first column is the rule's code and whose second is what it uses; `rule-uses` is in every preset, `validations` in the screen and validation presets, `presentation-validations` in the screen and component ones. |
 
 ## Invariants
@@ -63,11 +61,11 @@ reading order.
 
 | Rule | Boundary | Why |
 | --- | --- | --- |
-| `NWTMN-X01` | REF[NWTMN-B08]: the catalog never guesses the syntax of a language it does not know | — |
+| `NWTMN-X01` | REF[NWTMN-B06]: the catalog never guesses the syntax of a language | — |
 
 ## Errors
 
-none — the catalog is data and pure renderers; an unknown kind is refused by the new command, and an unknown family is a documented instruction (`NWTMN-B08`), not a failure.
+none — the catalog is data and pure renderers; an unknown kind is refused by the new command, and a test body is a documented instruction (`NWTMN-B06`), not a failure.
 
 ## Open Decisions
 

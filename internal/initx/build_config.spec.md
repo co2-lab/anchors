@@ -1,6 +1,6 @@
 <!-- @anchors
   code: BLCNB
-  updated_at: 2026-11-02
+  updated_at: 2026-12-04
   layer: infra
 -->
 # BuildConfig — builds the configuration that inference proposes as the default for the init questions
@@ -48,14 +48,10 @@ breaking a convention the project never promised.
 | `BLCNB-B04` | Colocation is proposed only when inference detected it, anchored on the spec, with a template only for the derivative kinds inference found (feature, test); the spec is never among the templates. |
 | `BLCNB-B05` | The test handle is proposed only when inference found one, with or without colocation; with none found, no default handle is written. |
 | `BLCNB-B06` | The colocated test template is where the project's most followed test convention puts a unit's test beside its code (`{{dir}}/{{name}}_test.go`, `{{dir}}/test_{{name}}.py`); with no convention known it is `{{dir}}/{{name}}.test.{{ext}}`. |
-| `BLCNB-B07` | The proposal's dialect is the language family inference found (INPRN-B11); with no family, no dialect is written. |
+| `BLCNB-B07` | The proposal's dialect is how the files of the language family inference found (INPRN-B11) comment; the family itself is not written. With no family and no code, no dialect is written. |
 | `BLCNB-B08` | The test layer's pattern (`TestPattern`) is the project's test convention, several written as a set, its family's default with no test yet, and `**/*.test.*` when neither is known. |
-| `BLCNB-B09` | A new project whose family is detected starts with the family's fallible patterns in its dialect (`config.FamilyFalliblePatterns`): the failure gates ask each fetch for its failure and handling from the first day, on a project that has nothing to unlearn. |
-| `BLCNB-B10` | A new project whose family has an example of the test handle patterns, and whose inference found the attribute it marks its elements with, starts with that example in its dialect (`config.FamilyTestHandles`); a project with no attribute found starts with none. |
-| `BLCNB-B11` | A new project whose family has an example of the chain patterns starts with it in its dialect — imports, import names, declarations, the type pattern, and the resolution (`config.FamilyChain`) —; a family with none starts with none. |
-| `BLCNB-B12` | A new project whose family has an example of a navigation call starts with it as its `navigation_call` (`config.FamilyNavigationCall`); a family with none starts with none. |
-| `BLCNB-B13` | A new project of a family with an example starts with the family's lexicon in its dialect (`config.FamilyLexicon`), and every new project with code starts with the comments of the examples covering its extensions and its family's configuration and scripts (`config.CommentsCovering`, `config.FamilyComments`); with neither, it has no dialect. |
-| `BLCNB-B14` | Code roots in several languages are proposed one dialect per family under `dialects:`, each its family's example; each code layer names its root's family and reads its family's extensions; the naming conventions every family's example carries go in `dialect:`, never in a dialect (DLCTI-B40). One family keeps the one `dialect:` block. |
+| `BLCNB-B13` | A new project's dialect carries only how its files comment — the comment examples covering its extensions and its family's configuration and scripts (`config.CommentsCovering`, `config.FamilyComments`) —, which Anchors needs to find its header; nothing else of the language is written, and each gate that reads a lexicon field names it as missing (GVOPG-B09). |
+| `BLCNB-B14` | Code roots in several languages are proposed one dialect per family under `dialects:`, each with how its files comment; each code layer names its root's family and reads its family's extensions. One family keeps the one `dialect:` block. |
 | `BLCNB-B15` | In a project of several dialects each family gets its own test layer, `test-<family>`, by the conventions its files follow or its family's default, naming its dialect, and the colocation's test template per family; with no family to split by, the test layer names the main family's dialect. |
 
 ## Invariants

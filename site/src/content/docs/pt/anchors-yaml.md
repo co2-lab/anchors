@@ -614,7 +614,6 @@ fixo ou com um script, o que servir melhor:
 
 ```yaml
 dialect:
-  family: ts
   tests:
     pattern: '\b(?:it|test)(?:\.only|\.skip)?\s*\('   # a chamada que abre um teste
     # ou
@@ -634,9 +633,9 @@ dialect:
   `file` relativo à raiz, `line` a partir de 1, `title` como escrito. Qualquer outra coisa —
   outro campo, outra versão, um script que falha — é acusada pelos gates, nomeando o problema.
 
-Declare um, nunca os dois. Sem nenhum, as famílias `go` e `ts` trazem um default
-(`t.Run(`; `it`/`test`/`describe` com `.only`, `.skip`, `.each(tabela)`). Sem fonte alguma, os
-gates voltam a procurar o código em qualquer ponto do arquivo de teste.
+Declare um, nunca os dois. Sem nenhum, os gates voltam a procurar o código em qualquer ponto
+do arquivo de teste. O Anchors não conhece linguagem: todo padrão que um gate lê é declarado
+pelo projeto, e um gate a que falta um diz o campo (`anchors doctor`, `premissa-ausente`).
 
 ---
 
@@ -652,11 +651,9 @@ dialect:
   gherkin_language: pt        # o que não é de linguagem nenhuma fica aqui
 dialects:
   ts:
-    family: ts
     exported_func: '...'
     tests: { pattern: '...' }
   go:
-    family: go
     exported_func: '...'
     tests: { pattern: '...' }
 layers:
@@ -674,8 +671,9 @@ layers:
   carrega: um padrão leria Go com o léxico de TS e o aprovaria sem ler. Camadas de spec, feature
   e doc não nomeiam nenhum.
 - Um projeto de uma linguagem só mantém o seu bloco `dialect:`, sem nada a mudar.
-- O `anchors doctor` aponta a camada com arquivos de uma família diferente da do seu dialeto,
-  com o exemplo dessa família; o `anchors init` propõe um dialeto por família que encontra.
+- O `anchors init` propõe um dialeto por linguagem que encontra, com o jeito como os arquivos
+  dela comentam — a única coisa de uma linguagem que o Anchors conhece, para achar o próprio
+  cabeçalho. O resto de cada léxico o projeto declara.
 
 ---
 

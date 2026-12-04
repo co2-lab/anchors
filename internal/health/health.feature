@@ -2,7 +2,7 @@
 # @anchors
 #   code: HLFTH
 #   ref: DCTRO
-#   updated_at: 2026-11-19
+#   updated_at: 2026-12-04
 #   layer: feature
 
 @DCTRO
@@ -195,3 +195,9 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     Given a repository with the Anchors pre-commit in .git/hooks, then core.hooksPath set to elsewhere, then Anchors' hooks installed there, then no Anchors hook anywhere
     When the doctor checks the hooks
     Then nothing, then a warning hooks-desviados naming elsewhere and core.hooksPath, then nothing, then nothing
+
+  @DCTRO-B30 @unit-level
+  Scenario: A family a dialect declares is noted as having no effect
+    Given a dialect with family go, and dialects ts with family ts and py with none
+    When the doctor runs
+    Then it notes dialect.family and dialects.ts.family, and nothing for py

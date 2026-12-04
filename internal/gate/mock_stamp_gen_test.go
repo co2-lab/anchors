@@ -5,6 +5,7 @@
 package gate
 
 import (
+	"github.com/co2-lab/anchors/internal/oldlexicon"
 	"github.com/co2-lab/anchors/internal/testkit"
 	"os"
 	"path/filepath"
@@ -19,7 +20,7 @@ func stampCfg() *config.Config {
 	return withTSMocks(testkit.WithComments(&config.Config{Derived: &config.Derived{
 		MockDetect:   `(?:jest|vi)\.mock\(['"]([^'"]+)`,
 		ExportDetect: `^export\s+(?:async\s+)?(?:function|const)\s+(\w+)`,
-	}, Dialect: &config.Dialect{Declarations: config.FamilyChain("ts").Declarations}}))
+	}, Dialect: &config.Dialect{Declarations: oldlexicon.FamilyChain("ts").Declarations}}))
 }
 
 const realHooks = `import { useQuery } from 'react-query'
