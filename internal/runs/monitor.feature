@@ -127,3 +127,9 @@ Feature: RunMonitor — reading the project's runs tick by tick: what started, s
     Given two watchers of one tree saving their state at the same time, and an unnamed one
     When each state is read back and the runs are listed
     Then each watcher reads its own, no write fails, and no state is listed as a run
+
+  @MNTRS-B19 @unit-level
+  Scenario: One read finds a pid-less run's process, and a command's stall
+    Given a sleep running under the project, and a runner declaring its own stall
+    When the run's process is located and the stalls of two commands asked
+    Then the sleep's process is found, a claimed one is not, and the runner's stall wins over the timing's

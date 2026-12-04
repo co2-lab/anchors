@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:6c7df2222a92ce4e — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:fdfe007419880d8e — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1037,6 +1037,20 @@ in `layers/`.
 - [MNCMD-I01 — The agent's hook never blocks the agent: whatever its input, it prints nothing and returns no error.](layers/comando.md#mncmd--monitorcommand--anchors-monitor-anchors-monitor-run-and-the-agents-hook-watching-the-projects-long-processes-and-recording-them)
 
 - [MNCMD-E01 — A timing flag that does not read, or is not positive.](layers/comando.md#mncmd--monitorcommand--anchors-monitor-anchors-monitor-run-and-the-agents-hook-watching-the-projects-long-processes-and-recording-them)
+
+### [MRNJN — MonitorRuns — the long runs going now and those ended lately, in one read](layers/comando.md#mrnjn--monitorruns--the-long-runs-going-now-and-those-ended-lately-in-one-read)
+
+- [MRNJN-B01 — The report names `anchors.runs/v1`, the time and `since`, and lists by start time the runs not ended, those ended within since, and the latest ended run of each kind however old. A run with no end and no live process is listed while the latest of its start and its output's last change is within since. (`runsReport`, `lastSign`, `endedOf`)](layers/comando.md#mrnjn--monitorruns--the-long-runs-going-now-and-those-ended-lately-in-one-read)
+
+- [MRNJN-B02 — Each run says its id, kind (`other` when none), name, command, who wrote it, session, agent, process, start, end, exit, summary, when its output last changed, and the stall its command gets. (`runsReport`)](layers/comando.md#mrnjn--monitorruns--the-long-runs-going-now-and-those-ended-lately-in-one-read)
+
+- [MRNJN-B03 — The state is closed: `ended` for a run with an end recorded (`died` when the monitor read it so); `died` for a process gone with no end; `ended` for a run recorded with no process and none found now; else `running`, or `stalled` when the monitor last read it so — and only a running or stalled run is alive. The outcome of an ended run is `passed` (exit 0), `failed`, `killed` (exit -1, a signal) or `unknown` (no exit). (`runsReport`, `outcomeOf`)](layers/comando.md#mrnjn--monitorruns--the-long-runs-going-now-and-those-ended-lately-in-one-read)
+
+- [MRNJN-B04 — A run recorded with no process is looked for in the process table, as the monitor does, before its state is said; the processes other runs hold are not taken. (`runsReport`, `liveProbe`)](layers/comando.md#mrnjn--monitorruns--the-long-runs-going-now-and-those-ended-lately-in-one-read)
+
+- [MRNJN-B05 — `monitor runs --json` writes the report alone on stdout; without `--json` it lists one line a run, or says none ran in the window. (`newMonitorRunsCmd`, `runsText`)](layers/comando.md#mrnjn--monitorruns--the-long-runs-going-now-and-those-ended-lately-in-one-read)
+
+- [MRNJN-E01 — `--since` is not a duration, or is negative.](layers/comando.md#mrnjn--monitorruns--the-long-runs-going-now-and-those-ended-lately-in-one-read)
 
 ### [NTFCT — Notifications — a message to every agent, read from one file and printed on top of `next`](layers/comando.md#ntfct--notifications--a-message-to-every-agent-read-from-one-file-and-printed-on-top-of-next)
 
@@ -8929,6 +8943,8 @@ in `layers/`.
 - [MNTRS-B17 — The CPUs' use since the last tick is measured from the CPU seconds of every process (`cpu=65%`), never above 100, nothing on the first reading; the machine is overloaded — the heartbeat's `HIGH`, the action level's high load — when the load passes the CPUs and the CPUs are at least 90% busy, or, before the CPUs are measured, on the load alone; a load past twice the CPUs is overload whatever their use, which errs low. (`Overloaded`, `MeasureBusy`, `BusyThreshold`)](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
 
 - [MNTRS-B18 — Each watcher keeps a memory of its own — `monitor.<watcher>.json`, the watcher its `ANCHORS_SESSION`, `monitor.json` with none —, written through a temporary file of its own: two monitors of one tree neither take each other's file nor silence each other's events, and no watcher's state is read as a run. (`LoadState`, `SaveState`)](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
+
+- [MNTRS-B19 — Outside a tick, one read of the process table finds the process of each run recorded with none, as a tick does, skipping the processes other runs hold and Anchors itself; and the stall a run's command gets is its runner's own, else the timing's. (`Locate`, `StallAfter`)](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
 
 - [MNTRS-I01 — Every run that ended is said, and said once: across ticks and re-armed monitors, no ended run is silent and none is repeated.](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
 

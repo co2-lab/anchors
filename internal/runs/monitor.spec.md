@@ -49,6 +49,7 @@ configuration too.
 | `MNTRS-B16` | A subagent's run has no process: it lives until its record ends, moves while its transcript grows, and is stalled only when its transcript stayed quiet for the agent stall time (10m, or `monitor.idle`) with no command of its own alive — while one is, it waits, and the command is the one watched; it ends as `⏹ <name> ended (<time>) — <its last message>`. (`KindAgent`) |
 | `MNTRS-B17` | The CPUs' use since the last tick is measured from the CPU seconds of every process (`cpu=65%`), never above 100, nothing on the first reading; the machine is overloaded — the heartbeat's `HIGH`, the action level's high load — when the load passes the CPUs and the CPUs are at least 90% busy, or, before the CPUs are measured, on the load alone; a load past twice the CPUs is overload whatever their use, which errs low. (`Overloaded`, `MeasureBusy`, `BusyThreshold`) |
 | `MNTRS-B18` | Each watcher keeps a memory of its own — `monitor.<watcher>.json`, the watcher its `ANCHORS_SESSION`, `monitor.json` with none —, written through a temporary file of its own: two monitors of one tree neither take each other's file nor silence each other's events, and no watcher's state is read as a run. (`LoadState`, `SaveState`) |
+| `MNTRS-B19` | Outside a tick, one read of the process table finds the process of each run recorded with none, as a tick does, skipping the processes other runs hold and Anchors itself; and the stall a run's command gets is its runner's own, else the timing's. (`Locate`, `StallAfter`) |
 
 ## Invariants
 

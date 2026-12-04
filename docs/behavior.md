@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:866b63b48e7ac296 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:0a580cc4c808cc56 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -943,6 +943,18 @@ is what the test proves.
 - [The agent's hook never blocks the agent](layers/comando.md#mncmd--monitorcommand--anchors-monitor-anchors-monitor-run-and-the-agents-hook-watching-the-projects-long-processes-and-recording-them) `MNCMD-I01`
 
 - [A timing flag that does not read fails naming it](layers/comando.md#mncmd--monitorcommand--anchors-monitor-anchors-monitor-run-and-the-agents-hook-watching-the-projects-long-processes-and-recording-them) `MNCMD-E01`
+
+- [The report lists what runs, what ended lately and the latest end of each kind](layers/comando.md#mrnjn--monitorruns--the-long-runs-going-now-and-those-ended-lately-in-one-read) `MRNJN-B01`
+
+- [Each run carries its record and the stall its command gets](layers/comando.md#mrnjn--monitorruns--the-long-runs-going-now-and-those-ended-lately-in-one-read) `MRNJN-B02`
+
+- [The state is closed and the outcome normalized](layers/comando.md#mrnjn--monitorruns--the-long-runs-going-now-and-those-ended-lately-in-one-read) `MRNJN-B03`
+
+- [A run recorded with no process is looked for before its state is said](layers/comando.md#mrnjn--monitorruns--the-long-runs-going-now-and-those-ended-lately-in-one-read) `MRNJN-B04`
+
+- [monitor runs --json writes the report alone](layers/comando.md#mrnjn--monitorruns--the-long-runs-going-now-and-those-ended-lately-in-one-read) `MRNJN-B05`
+
+- [A --since that is not a duration is refused](layers/comando.md#mrnjn--monitorruns--the-long-runs-going-now-and-those-ended-lately-in-one-read) `MRNJN-E01`
 
 - [Local mode reads notifications.md at the project root](layers/comando.md#ntfct--notifications--a-message-to-every-agent-read-from-one-file-and-printed-on-top-of-next) `NTFCT-B01`
 
@@ -8111,6 +8123,8 @@ is what the test proves.
 - [The machine is overloaded when the load passes the CPUs and the CPUs are busy](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs) `MNTRS-B17`
 
 - [Each watcher keeps a memory of its own](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs) `MNTRS-B18`
+
+- [One read finds a pid-less run's process, and a command's stall](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs) `MNTRS-B19`
 
 - [A record is written whole and read back as written](layers/infra.md#prcrn--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them) `PRCRN-B01`
 

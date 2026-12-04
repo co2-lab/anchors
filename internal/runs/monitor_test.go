@@ -7,7 +7,10 @@ package runs
 import (
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
+	"regexp"
+	"runtime"
 	"strings"
 	"sync"
 	"testing"
@@ -584,5 +587,43 @@ func TestState_perWatcher(t *testing.T) {
 	}
 	if got := List(dir); len(got) != 0 {
 		t.Errorf("no state is a run: %+v", got)
+	}
+}
+
+func TestLocateAndStallAfter(t *testing.T) {
+	t.Run("MNTRS-B19: One read finds a pid-less run's process, and a command's stall", func(t *testing.T) {})
+	rn := []Runner{{Name: "slow", Match: regexp.MustCompile(`slowtool`), Stall: 9 * time.Minute}}
+	tm := Timing{Stall: 2 * time.Minute}
+	if StallAfter(rn, tm, "slowtool --all") != 9*time.Minute || StallAfter(rn, tm, "other") != 2*time.Minute {
+		t.Error("the runner's stall wins over the timing's")
+	}
+	if len(Locate(t.TempDir(), nil, nil, nil)) != 0 {
+		t.Error("no command, nothing located")
+	}
+	if runtime.GOOS == "windows" {
+		return
+	}
+	root, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	cmd := exec.Command("sleep", "37")
+	cmd.Dir = root
+	if err := cmd.Start(); err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = cmd.Process.Kill(); _ = cmd.Wait() }()
+	var got map[string]int
+	for deadline := time.Now().Add(15 * time.Second); time.Now().Before(deadline); {
+		if got = Locate(root, nil, map[string]string{"r1": "sleep 37"}, nil); got["r1"] == cmd.Process.Pid {
+			break
+		}
+		time.Sleep(200 * time.Millisecond)
+	}
+	if got["r1"] != cmd.Process.Pid {
+		t.Fatalf("the sleep's process is found: %v, want %d", got, cmd.Process.Pid)
+	}
+	if got := Locate(root, nil, map[string]string{"r1": "sleep 37"}, map[int]bool{cmd.Process.Pid: true}); got["r1"] != 0 {
+		t.Errorf("a process another run holds is not located: %v", got)
 	}
 }

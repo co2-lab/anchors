@@ -148,7 +148,7 @@ Timing comes from the defaults, then the "monitor:" block of anchors.yaml, then 
 	cmd.Flags().StringVar(&idle, "idle", "", "how long a task in progress may go without activity from its holder before it is said (default 10m; off)")
 	cmd.Flags().BoolVar(&untilDone, "until-done", false, "exit when the runs it watches have all ended")
 	cmd.Flags().BoolVar(&once, "once", false, "read once, print what changed, and exit")
-	cmd.AddCommand(newMonitorHookCmd(), newRunCmd())
+	cmd.AddCommand(newMonitorHookCmd(), newRunCmd(), newMonitorRunsCmd())
 	return cmd
 }
 

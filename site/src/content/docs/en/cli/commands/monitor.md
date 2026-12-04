@@ -86,6 +86,34 @@ anchors monitor run -- <command> [args...] [flags]
 | `--name` |  | the run's name (default: the program it runs) |
 | `--root` | `.` | project root |
 
+### `anchors monitor runs`
+
+List the long runs going now and those ended lately, in one read.
+
+```text
+Lists the project's long runs recorded in .anchors/runs/ — test suites, mutation runs,
+builds, Anchors' own long commands —: those still going, those ended within --since, and the
+latest ended run of each kind however old. It
+reads once: whether a process is alive comes from the process table now, and a stall is the
+monitor's last reading, so a stall is only said while "anchors monitor" runs.
+
+With --json, writes anchors.runs/v1.
+```
+
+#### Usage
+
+```bash
+anchors monitor runs [flags]
+```
+
+#### Flags
+
+| Flag | Default | What it does |
+| --- | --- | --- |
+| `--json` |  | write the runs as anchors.runs/v1 |
+| `--root` | `.` | project root |
+| `--since` | `1h` | how far back an ended run is still listed |
+
 ## The work queue — family
 
 Commands of the same family — what tells each apart:

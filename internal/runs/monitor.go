@@ -482,6 +482,37 @@ func launchesClaimed(tree Tree, pid int, claimed map[int]bool) bool {
 // what they wrap or watch, and they are never a run of their own.
 var anchorsItself = regexp.MustCompile(`(^|[\s/])anchors (run|monitor|watch)(\s|$)`)
 
+// Locate finds, in one read of the process table, the process of each run recorded with no
+// process (by its id), as the monitor does on a tick; a run whose process is not found is left
+// out. claimed are the processes other runs already hold.
+func Locate(root string, runners []Runner, commands map[string]string, claimed map[int]bool) map[string]int {
+	out := map[string]int{}
+	if len(commands) == 0 {
+		return out
+	}
+	procs, err := ListProcs()
+	if err != nil {
+		return out
+	}
+	tree := NewTree(procs)
+	ids := make([]string, 0, len(commands))
+	for id := range commands {
+		ids = append(ids, id)
+	}
+	sort.Strings(ids)
+	taken := map[int]bool{}
+	for pid := range claimed {
+		taken[pid] = true
+	}
+	for _, id := range ids {
+		if pid := findProcess(tree, root, commands[id], runners, map[int]bool{os.Getpid(): true}, taken); pid > 0 {
+			out[id] = pid
+			taken[pid] = true
+		}
+	}
+	return out
+}
+
 // findProcess is the topmost process under the project, not yet claimed, whose command line
 // runs the program a recorded command names — or the runner its first line is —; 0 when there
 // is none.
@@ -746,6 +777,13 @@ func startedLine(r Run) string {
 		pid = fmt.Sprintf(" (pid %d)", r.PID)
 	}
 	return fmt.Sprintf("▶ %s%s — %s: %s", r.Name, pid, who, Brief(r.Command))
+}
+
+// StallAfter is how long a run of this command may stay quiet before the monitor says it
+// stalled: its runner's own stall, else the timing's.
+func StallAfter(runners []Runner, t Timing, command string) time.Duration {
+	rn, _ := RunnerFor(runners, command)
+	return stallOf(rn, t)
 }
 
 func stallOf(rn Runner, t Timing) time.Duration {
