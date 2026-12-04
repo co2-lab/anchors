@@ -2,7 +2,7 @@
 # @anchors
 #   code: VCFTV
 #   ref: GTVCG
-#   updated_at: 2026-10-11
+#   updated_at: 2026-12-04
 #   layer: feature
 
 @GTVCG
@@ -37,3 +37,9 @@ Feature: GateVocabulary — the list of default gate names, injected into the co
     Given a registered source that counts how often it is asked
     When the default gate names are asked for twice
     Then the source was asked twice
+
+  @GTVCG-B04 @unit-level
+  Scenario: A value is a phase's code when it is a code, a dash, the phase letter and two digits
+    Given FNDTN-W02, DNTDD-W01, plans/02.md, FNDTN-B01, FNDTN-W2 and FNDTN
+    When each is asked whether it is a phase's code
+    Then only the first two are

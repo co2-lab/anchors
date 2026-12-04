@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:b970b5eeb7659183 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:c0f52499d2d3cd6b — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 110 units and 1577 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 110 units and 1579 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APISP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -2892,7 +2892,7 @@ This gate confronts three complementary structural ordering contracts:
 
 - **PHORP-B06** — When a plan defines duplicate phase codes, phase ordering fails through the duplicates mechanism, naming the code and the lines of its headings, with what a phase's code is (`phaseOccurrences`); the rest of the ordering is confronted on the first of them.
 
-- **PHORP-B07** — When a phase declares a dependency on a phase code not catalogued in the plan, phase ordering fails.
+- **PHORP-B07** — When a phase declares a dependency on a phase code no plan of the map catalogues, phase ordering fails.
 
 - **PHORP-B08** — When a phase declares a dependency on itself, phase ordering fails.
 
@@ -2907,6 +2907,8 @@ This gate confronts three complementary structural ordering contracts:
 - **PHORP-B13** — When an artifact declares a non-existent parent, self-parenting, or a circular parent chain, parent validation fails.
 
 - **PHORP-B14** — A phase's dependency is read in any supported language — `depends on`, `depende de` and its contractions, as the catalog lists them — whatever the project's `lang`, so an English plan's order is confronted as a Portuguese one's is.
+
+- **PHORP-B15** — A phase may depend on a phase another plan of the map catalogues: the order between plans is the roadmap's, so only its existence is confronted, not its position. A plan's `needs:` may name a phase of another plan in place of the whole plan, and phase existence confronts those phases as it does a spec's. (`allPhaseDeps`)
 
 - **PHORP-I01** — Phase dependencies within a plan must be strictly acyclic and backward-directed; a phase cannot depend on itself or subsequent phases.
 
@@ -2925,6 +2927,8 @@ This gate confronts three complementary structural ordering contracts:
 - **PHORP-E01** — No map has been built when a spec's `needs:` or an artifact's `parent:` is confronted.
 
 - **PHORP-E02** — A plan the map lists is no longer on disk when the phases it catalogues are collected.
+
+- **PHORP-E03** — Phases of different plans depend on one another in a cycle — through their sections, or through the `needs:` of a plan, read as its first phase's.
 
 
 ## PWSPP — PipelineWired — the stages the workflows call are the stages the configuration declares

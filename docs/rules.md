@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:0b8e4eaa91bec2f8 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:95caec44c3d4fe1e — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -4172,6 +4172,8 @@ in `layers/`.
 
 - [GTVCG-B03 — The letters of the artifacts that are not specs are fixed and English: a plan's phase is `W`, a flow's step `T`, an action's result `O`, and none is a canonical spec letter with another meaning; the phase letter is among the canonical rule letters, since specs cite phases in `needs:` (`PhaseLetter`, `StepLetter`, `OutcomeLetter`). A freeze — a doctrine entry that keeps a part as it is — is `F`, a canonical letter too, since the freeze marks cite it (`FreezeLetter`).](layers/config.md#gtvcg--gatevocabulary--the-list-of-default-gate-names-injected-into-the-configuration-layer)
 
+- [GTVCG-B04 — A value is a phase's code when it is a code of the project's length, a dash, the phase letter and two digits; anything else — a path, a rule's code — is not. (`IsPhaseCode`)](layers/config.md#gtvcg--gatevocabulary--the-list-of-default-gate-names-injected-into-the-configuration-layer)
+
 - [GTVCG-I01 — The answer always comes from the source registered last: registering again replaces the previous source.](layers/config.md#gtvcg--gatevocabulary--the-list-of-default-gate-names-injected-into-the-configuration-layer)
 
 - [GTVCG-X01 — The names are not cached: each question asks the registered source again.](layers/config.md#gtvcg--gatevocabulary--the-list-of-default-gate-names-injected-into-the-configuration-layer)
@@ -6004,7 +6006,7 @@ in `layers/`.
 
 - [PHORP-B06 — When a plan defines duplicate phase codes, phase ordering fails through the duplicates mechanism, naming the code and the lines of its headings, with what a phase's code is (`phaseOccurrences`); the rest of the ordering is confronted on the first of them.](layers/gate.md#phorp--phaseordered--plan-phases-and-phase-dependencies-must-be-ordered-and-consistent)
 
-- [PHORP-B07 — When a phase declares a dependency on a phase code not catalogued in the plan, phase ordering fails.](layers/gate.md#phorp--phaseordered--plan-phases-and-phase-dependencies-must-be-ordered-and-consistent)
+- [PHORP-B07 — When a phase declares a dependency on a phase code no plan of the map catalogues, phase ordering fails.](layers/gate.md#phorp--phaseordered--plan-phases-and-phase-dependencies-must-be-ordered-and-consistent)
 
 - [PHORP-B08 — When a phase declares a dependency on itself, phase ordering fails.](layers/gate.md#phorp--phaseordered--plan-phases-and-phase-dependencies-must-be-ordered-and-consistent)
 
@@ -6019,6 +6021,8 @@ in `layers/`.
 - [PHORP-B13 — When an artifact declares a non-existent parent, self-parenting, or a circular parent chain, parent validation fails.](layers/gate.md#phorp--phaseordered--plan-phases-and-phase-dependencies-must-be-ordered-and-consistent)
 
 - [PHORP-B14 — A phase's dependency is read in any supported language — `depends on`, `depende de` and its contractions, as the catalog lists them — whatever the project's `lang`, so an English plan's order is confronted as a Portuguese one's is.](layers/gate.md#phorp--phaseordered--plan-phases-and-phase-dependencies-must-be-ordered-and-consistent)
+
+- [PHORP-B15 — A phase may depend on a phase another plan of the map catalogues: the order between plans is the roadmap's, so only its existence is confronted, not its position. A plan's `needs:` may name a phase of another plan in place of the whole plan, and phase existence confronts those phases as it does a spec's. (`allPhaseDeps`)](layers/gate.md#phorp--phaseordered--plan-phases-and-phase-dependencies-must-be-ordered-and-consistent)
 
 - [PHORP-I01 — Phase dependencies within a plan must be strictly acyclic and backward-directed; a phase cannot depend on itself or subsequent phases.](layers/gate.md#phorp--phaseordered--plan-phases-and-phase-dependencies-must-be-ordered-and-consistent)
 
@@ -6037,6 +6041,8 @@ in `layers/`.
 - [PHORP-E01 — No map has been built when a spec's `needs:` or an artifact's `parent:` is confronted.](layers/gate.md#phorp--phaseordered--plan-phases-and-phase-dependencies-must-be-ordered-and-consistent)
 
 - [PHORP-E02 — A plan the map lists is no longer on disk when the phases it catalogues are collected.](layers/gate.md#phorp--phaseordered--plan-phases-and-phase-dependencies-must-be-ordered-and-consistent)
+
+- [PHORP-E03 — Phases of different plans depend on one another in a cycle — through their sections, or through the `needs:` of a plan, read as its first phase's.](layers/gate.md#phorp--phaseordered--plan-phases-and-phase-dependencies-must-be-ordered-and-consistent)
 
 ### [PWSPP — PipelineWired — the stages the workflows call are the stages the configuration declares](layers/gate.md#pwspp--pipelinewired--the-stages-the-workflows-call-are-the-stages-the-configuration-declares)
 
@@ -9920,7 +9926,7 @@ in `layers/`.
 
 - [RPSCR-B15 — A file's `parent:` is read only inside its `@anchors` header; a body line starting with `parent:` is not a declaration.](layers/scan.md#rpscr--reposcan--the-repository-read-as-text-which-files-exist-of-which-layer-and-what-each-declares)
 
-- [RPSCR-B16 — A plan's `needs:` lists plan paths, each resolved against the root; a spec's `needs:` keeps only phase codes (`CODE-Fnn`) and drops anything else; other kinds need nothing.](layers/scan.md#rpscr--reposcan--the-repository-read-as-text-which-files-exist-of-which-layer-and-what-each-declares)
+- [RPSCR-B16 — A plan's `needs:` lists plan paths, each resolved against the root, or phase codes of other plans (`CODE-Wnn`), kept as written; a spec's `needs:` keeps only phase codes (`CODE-Fnn`) and drops anything else; other kinds need nothing.](layers/scan.md#rpscr--reposcan--the-repository-read-as-text-which-files-exist-of-which-layer-and-what-each-declares)
 
 - [RPSCR-B17 — Only a plan declares `revises:`, whose paths are resolved like `needs:`; any other kind revises nothing.](layers/scan.md#rpscr--reposcan--the-repository-read-as-text-which-files-exist-of-which-layer-and-what-each-declares)
 

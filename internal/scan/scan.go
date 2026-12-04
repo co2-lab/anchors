@@ -967,6 +967,13 @@ func extractNeeds(content []byte, root, rel string, cs *config.Comments) []strin
 		if p == "" {
 			continue
 		}
+		// A phase of another plan (`DNTDD-W01`): the plan waits for that phase, not for the
+		// whole plan — a roadmap whose plans need only an early phase of the one before was
+		// serialized plan by plan (reported from a project).
+		if phaseCodeRE().MatchString(p) {
+			out = append(out, p)
+			continue
+		}
 		out = append(out, resolveDepPath(root, rel, p))
 	}
 	return out

@@ -4,6 +4,8 @@
 
 package config
 
+import "regexp"
+
 // --- o VOCABULÁRIO em inglês ---
 //
 // Os nomes de gate são IDENTIFICADORES: eles vão para o `anchors.yaml` de cada projeto,
@@ -88,3 +90,8 @@ const (
 	// freezes.
 	FreezeLetter = "F"
 )
+
+// IsPhaseCode says whether a value is the code of a plan phase (`FNDTN-W02`).
+func IsPhaseCode(s string) bool {
+	return regexp.MustCompile(`^[A-Z0-9]` + CodeLengthPattern() + `-` + PhaseLetter + `\d{2}$`).MatchString(s)
+}

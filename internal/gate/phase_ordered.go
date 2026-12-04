@@ -88,6 +88,7 @@ func checkPhaseOrdered(content string, n mapx.Node, root string, g *mapx.Graph, 
 	// The dependency in the phase's own section: `### FNDTN-W02 — … (depends on FNDTN-W01)`.
 	dependeRE := dependsOnRE()
 	var erros []string
+	var outras *phaseGraph
 	secoes := regexp.MustCompile(`(?m)^#{2,4}\s+`).Split(content, -1)
 	for _, sec := range secoes {
 		m := phaseRE().FindStringSubmatch("### " + sec)
@@ -99,7 +100,14 @@ func checkPhaseOrdered(content string, n mapx.Node, root string, g *mapx.Graph, 
 			alvo := d[1]
 			p, existe := pos[alvo]
 			if !existe {
-				erros = append(erros, i18n.T("gate.phase_ordered.err_target_not_in_plan", esta, alvo))
+				// A phase of another plan, found in the map: the order between plans is the
+				// roadmap's, and only a cycle through it is wrong (below).
+				if outras == nil {
+					outras = allPhaseDeps(root, g)
+				}
+				if _, ok := outras.plan[alvo]; !ok {
+					erros = append(erros, i18n.T("gate.phase_ordered.err_target_not_in_plan", esta, alvo))
+				}
 				continue
 			}
 			if alvo == esta {
@@ -111,10 +119,96 @@ func checkPhaseOrdered(content string, n mapx.Node, root string, g *mapx.Graph, 
 			}
 		}
 	}
+	if outras != nil {
+		for _, f := range fases {
+			if ciclo := outras.cycleFrom(f); len(ciclo) > 0 {
+				erros = append(erros, i18n.T("gate.phase_ordered.err_cycle", strings.Join(ciclo, " → ")))
+				break
+			}
+		}
+	}
 	if len(erros) > 0 {
 		return Fail, i18n.T("gate.phase_ordered.fail_inconsistent_order", strings.Join(erros, "; "))
 	}
 	return Pass, ""
+}
+
+// phaseGraph is every cataloged phase of the map's plans: the plan that declares each, and the
+// phases each depends on — in its own section, or, for the first phase of a plan, the phases its
+// plan's `needs:` names.
+type phaseGraph struct {
+	plan map[string]string
+	deps map[string][]string
+}
+
+// allPhaseDeps reads the phases of every plan of the map; with no map, none.
+func allPhaseDeps(root string, g *mapx.Graph) *phaseGraph {
+	pg := &phaseGraph{plan: map[string]string{}, deps: map[string][]string{}}
+	if g == nil {
+		return pg
+	}
+	dependeRE := dependsOnRE()
+	for _, p := range g.Nodes {
+		if p.Kind != mapx.KindPlan {
+			continue
+		}
+		b, err := readFile(root, p.ID)
+		if err != nil {
+			continue
+		}
+		fases := PlanPhases(string(b))
+		for _, f := range fases {
+			if _, ok := pg.plan[f]; !ok {
+				pg.plan[f] = p.ID
+			}
+		}
+		for _, sec := range regexp.MustCompile(`(?m)^#{2,4}\s+`).Split(string(b), -1) {
+			m := phaseRE().FindStringSubmatch("### " + sec)
+			if m == nil {
+				continue
+			}
+			for _, d := range dependeRE.FindAllStringSubmatch(sec, -1) {
+				pg.deps[m[1]] = append(pg.deps[m[1]], d[1])
+			}
+		}
+		if len(fases) > 0 {
+			for _, need := range p.Needs {
+				if config.IsPhaseCode(need) {
+					pg.deps[fases[0]] = append(pg.deps[fases[0]], need)
+				}
+			}
+		}
+	}
+	return pg
+}
+
+// cycleFrom is a cycle of phase dependencies through the phase, from it back to it; none when
+// the phase waits on no cycle.
+func (pg *phaseGraph) cycleFrom(start string) []string {
+	var path []string
+	seen := map[string]bool{}
+	var walk func(string) bool
+	walk = func(f string) bool {
+		path = append(path, f)
+		for _, d := range pg.deps[f] {
+			if d == start {
+				path = append(path, d)
+				return true
+			}
+			if !seen[d] {
+				seen[d] = true
+				if walk(d) {
+					return true
+				}
+			}
+		}
+		path = path[:len(path)-1]
+		return false
+	}
+	if walk(start) {
+		return path
+	}
+	return nil
 }
 
 // checkPhaseExists confronta o `needs:` de uma SPEC contra as fases catalogadas nos planos.
@@ -124,10 +218,20 @@ func checkPhaseOrdered(content string, n mapx.Node, root string, g *mapx.Graph, 
 // fases é uma dependência que nunca fecha — a spec ficaria bloqueada para sempre, e nada
 // diria por quê.
 func checkPhaseExists(content string, n mapx.Node, root string, g *mapx.Graph, cfg *config.Config) (Verdict, string) {
-	if n.Kind != mapx.KindSpec {
+	if n.Kind != mapx.KindSpec && n.Kind != mapx.KindPlan {
 		return Skip, i18n.T("gate.phase_exists.skip_not_spec")
 	}
-	if len(n.Needs) == 0 {
+	needs := n.Needs
+	if n.Kind == mapx.KindPlan {
+		// A plan's `needs:` names plans, or phases of other plans: only these are asked here.
+		needs = nil
+		for _, need := range n.Needs {
+			if config.IsPhaseCode(need) {
+				needs = append(needs, need)
+			}
+		}
+	}
+	if len(needs) == 0 {
 		return Skip, i18n.T("gate.phase_exists.skip_no_needs")
 	}
 	if g == nil {
@@ -148,7 +252,7 @@ func checkPhaseExists(content string, n mapx.Node, root string, g *mapx.Graph, c
 		}
 	}
 	var ausentes []string
-	for _, need := range n.Needs {
+	for _, need := range needs {
 		if _, ok := conhecidas[need]; !ok {
 			ausentes = append(ausentes, need)
 		}

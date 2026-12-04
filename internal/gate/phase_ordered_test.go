@@ -286,3 +286,53 @@ func TestPhaseOrdered_dependencyInAnyLanguage(t *testing.T) {
 		t.Errorf("an English plan in the right order passes, got %v (%s)", v, msg)
 	}
 }
+
+// twoPlans writes the identity plan (DNTDD) and the fleet plan (FRTOA) and returns the map.
+func twoPlans(t *testing.T, identity, fleet string, fleetNeeds []string) (string, *mapx.Graph) {
+	t.Helper()
+	dir := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(dir, "plans"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	for id, body := range map[string]string{"plans/02.md": identity, "plans/03.md": fleet} {
+		if err := os.WriteFile(filepath.Join(dir, id), []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return dir, &mapx.Graph{Nodes: []mapx.Node{
+		{ID: "plans/02.md", Kind: mapx.KindPlan, Code: "DNTDD"},
+		{ID: "plans/03.md", Kind: mapx.KindPlan, Code: "FRTOA", Needs: fleetNeeds},
+	}}
+}
+
+func TestPhaseOrdered_B15_aPhaseOfAnotherPlan(t *testing.T) {
+	t.Run("PHORP-B15: A phase may depend on a phase another plan of the map catalogs, and a plan's needs may name one", func(t *testing.T) {})
+	identity := "### DNTDD-W01 — domain\n\n### DNTDD-W02 — login (depends on DNTDD-W01)\n"
+	fleet := "### FRTOA-W01 — protocol (depends on DNTDD-W01)\n\n### FRTOA-W02 — agents (depends on FRTOA-W01)\n"
+	dir, g := twoPlans(t, identity, fleet, []string{"DNTDD-W01"})
+	plan := g.Nodes[1]
+	if v, msg := checkPhaseOrdered(fleet, plan, dir, g, testkit.WithComments(nil)); v != Pass {
+		t.Errorf("a phase of the identity plan: %v %s", v, msg)
+	}
+	if v, msg := checkPhaseExists("", plan, dir, g, testkit.WithComments(nil)); v != Pass {
+		t.Errorf("the plan's needs names a phase that exists: %v %s", v, msg)
+	}
+	plan.Needs = []string{"DNTDD-W09", "plans/02.md"}
+	if v, msg := checkPhaseExists("", plan, dir, g, testkit.WithComments(nil)); v != Fail || !strings.Contains(msg, "DNTDD-W09") || strings.Contains(msg, "plans/02.md") {
+		t.Errorf("a phase no plan catalogs, beside a plan path: %v %s", v, msg)
+	}
+	if v, _ := checkPhaseOrdered("### FRTOA-W01 — x (depends on DNTDD-W07)\n", g.Nodes[1], dir, g, testkit.WithComments(nil)); v != Fail {
+		t.Errorf("a phase no plan catalogs fails")
+	}
+}
+
+func TestPhaseOrdered_E03_aCycleBetweenPlans(t *testing.T) {
+	t.Run("PHORP-E03: Phases of different plans depending on one another in a cycle fail, naming the cycle", func(t *testing.T) {})
+	identity := "### DNTDD-W01 — domain (depends on FRTOA-W02)\n"
+	fleet := "### FRTOA-W01 — protocol (depends on DNTDD-W01)\n\n### FRTOA-W02 — agents (depends on FRTOA-W01)\n"
+	dir, g := twoPlans(t, identity, fleet, nil)
+	v, msg := checkPhaseOrdered(fleet, g.Nodes[1], dir, g, testkit.WithComments(nil))
+	if v != Fail || !strings.Contains(msg, "FRTOA-W01 → DNTDD-W01 → FRTOA-W02 → FRTOA-W01") {
+		t.Errorf("the cycle: %v %s", v, msg)
+	}
+}

@@ -1,6 +1,6 @@
 <!-- @anchors
   code: RPSCR
-  updated_at: 2026-11-16
+  updated_at: 2026-12-04
   layer: scan
 -->
 # RepoScan — the repository read as text: which files exist, of which layer, and what each declares
@@ -68,7 +68,7 @@ heuristic decided.
 | Effect | Description |
 | --- | --- |
 | `RPSCR-B15` | A file's `parent:` is read only inside its `@anchors` header; a body line starting with `parent:` is not a declaration. |
-| `RPSCR-B16` | A plan's `needs:` lists plan paths, each resolved against the root; a spec's `needs:` keeps only phase codes (`CODE-Fnn`) and drops anything else; other kinds need nothing. |
+| `RPSCR-B16` | A plan's `needs:` lists plan paths, each resolved against the root, or phase codes of other plans (`CODE-Wnn`), kept as written; a spec's `needs:` keeps only phase codes (`CODE-Fnn`) and drops anything else; other kinds need nothing. |
 | `RPSCR-B17` | Only a plan declares `revises:`, whose paths are resolved like `needs:`; any other kind revises nothing. |
 | `RPSCR-B18` | A file that is not a spec declares its dependencies on the header's `dep:` line, a comma-separated list of paths resolved against the root. |
 | `RPSCR-B19` | A YAML test script's dependencies are the scripts it composes, each recorded with the method `runFlow`. |

@@ -89,3 +89,12 @@ func TestArtifactLetters(t *testing.T) {
 		}
 	}
 }
+
+func TestIsPhaseCode(t *testing.T) {
+	t.Run("GTVCG-B04: A value is a phase's code when it is a code, a dash, the phase letter and two digits", func(t *testing.T) {})
+	for v, want := range map[string]bool{"FNDTN-W02": true, "DNTDD-W01": true, "plans/02.md": false, "FNDTN-B01": false, "FNDTN-W2": false, "FNDTN": false} {
+		if got := IsPhaseCode(v); got != want {
+			t.Errorf("IsPhaseCode(%q) = %v, want %v", v, got, want)
+		}
+	}
+}

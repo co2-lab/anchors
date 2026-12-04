@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:4740e48bb2d6101d — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:ba452974bdc3a198 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -3828,6 +3828,8 @@ is what the test proves.
 
 - [The names are not cached: each question asks the registered source again](layers/config.md#gtvcg-x01--the-names-are-not-cached-each-question-asks-the-registered-source-again) `GTVCG-X01`
 
+- [A value is a phase's code when it is a code, a dash, the phase letter and two digits](layers/config.md#gtvcg-b04--a-value-is-a-phases-code-when-it-is-a-code-a-dash-the-phase-letter-and-two-digits) `GTVCG-B04`
+
 ## doct
 
 - [Every declared variable is listed by name, in any language](layers/doct.md#dcenv-b01--every-declared-variable-is-listed-by-name-in-any-language) `DCENV-B01`
@@ -5491,6 +5493,10 @@ is what the test proves.
 - [A plan missing from disk does not unresolve the phases of the other plans](layers/gate.md#phorp--phaseordered--plan-phases-and-phase-dependencies-must-be-ordered-and-consistent) `PHORP-E02`
 
 - [The dependency is read in any supported language](layers/gate.md#phorp--phaseordered--plan-phases-and-phase-dependencies-must-be-ordered-and-consistent) `PHORP-B14`
+
+- [A phase may depend on a phase another plan catalogs, and a plan's needs may name one](layers/gate.md#phorp--phaseordered--plan-phases-and-phase-dependencies-must-be-ordered-and-consistent) `PHORP-B15`
+
+- [Phases of different plans depending on one another in a cycle fail](layers/gate.md#phorp--phaseordered--plan-phases-and-phase-dependencies-must-be-ordered-and-consistent) `PHORP-E03`
 
 - [The gate passes when every call names a declared stage, every stage is called and recorded, and every workflow calls one or is unguarded](layers/gate.md#pwspp--pipelinewired--the-stages-the-workflows-call-are-the-stages-the-configuration-declares) `PWSPP-B01`
 

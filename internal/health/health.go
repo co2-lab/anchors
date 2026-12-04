@@ -603,7 +603,8 @@ func checkPlanNeeds(g *mapx.Graph) []Finding {
 			continue
 		}
 		for _, alvo := range n.Needs {
-			if !planos[alvo] {
+			// A phase of another plan is the phase-exists gate's to confront.
+			if !planos[alvo] && !config.IsPhaseCode(alvo) {
 				out = append(out, Finding{"needs-quebrado", Warn, n.ID,
 					i18n.T("health.needs_broken", alvo)})
 			}

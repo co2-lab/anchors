@@ -521,9 +521,9 @@ func DefaultGates(chosen map[string]bool, projetoNovo bool) []config.Gate {
 	}
 	if chosen["spec"] {
 		gates = append(gates, config.Gate{
-			Name: "phase-exists", ID: "phase-exists", On: []string{"spec"}, Check: "phase-exists",
+			Name: "phase-exists", ID: "phase-exists", On: []string{"spec", "plan"}, Check: "phase-exists",
 			Blocking: config.Bool(projetoNovo),
-			Measures: "the spec's `needs:` points at a phase some plan catalogues",
+			Measures: "the `needs:` of a spec, or the phases a plan's `needs:` names, point at a phase some plan catalogues",
 		})
 	}
 	if chosen["feature"] {

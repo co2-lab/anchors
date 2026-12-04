@@ -502,8 +502,8 @@ func TestNeedsFor_pathsForPlansPhasesForSpecs(t *testing.T) {
 	t.Run("RPSCR-B16: Needs are plan paths for a plan and phase codes for a spec", func(t *testing.T) {})
 	root := t.TempDir()
 	must(t, writeDeep(filepath.Join(root, "plans", "a.md"), "x"))
-	plan := []byte("<!-- @anchors\n  code: PLANX\n  needs: `plans/a.md`, plans/b.md\n-->\n")
-	if got := needsFor("plan", plan, root, "plans/c.md", testkit.AnyComment()); strings.Join(got, ",") != "plans/a.md,plans/b.md" {
+	plan := []byte("<!-- @anchors\n  code: PLANX\n  needs: `plans/a.md`, plans/b.md, DNTDD-W01\n-->\n")
+	if got := needsFor("plan", plan, root, "plans/c.md", testkit.AnyComment()); strings.Join(got, ",") != "plans/a.md,plans/b.md,DNTDD-W01" {
 		t.Errorf("a plan needs plan paths, got %v", got)
 	}
 	spec := []byte("<!-- @anchors\n  code: SPECX\n  needs: FNDTN-W02, plans/a.md, FNDTN-B01\n-->\n")

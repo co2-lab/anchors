@@ -128,7 +128,7 @@ Cada gate abaixo é gerado do catálogo no código. O `anchors init` semeia os q
 
 | Gate | Confronta | O que mede |
 | --- | --- | --- |
-| [`phase-exists`](/pt/docs/gates/phase-exists/) | `spec` | The spec's `needs:` points at a phase some plan catalogues |
+| [`phase-exists`](/pt/docs/gates/phase-exists/) | `spec` `plan` | The `needs:` of a spec, or the phases a plan's `needs:` names, point at a phase some plan catalogues |
 | [`phase-ordered`](/pt/docs/gates/phase-ordered/) | `plan` | The plan's phases do not depend on what comes after them |
 | [`parent-valid`](/pt/docs/gates/parent-valid/) | `spec` `plan` `code` | The declared `parent:` points at something that exists, with no cycle |
 | [`plan-seeds-valid`](/pt/docs/gates/plan-seeds-valid/) | `plan` | The plan only seeds specs in a layer that has specs |

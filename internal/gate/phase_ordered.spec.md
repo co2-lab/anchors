@@ -1,6 +1,6 @@
 <!-- @anchors
   code: PHORP
-  updated_at: 2026-10-08
+  updated_at: 2026-12-04
   layer: gate
 -->
 # PhaseOrdered — plan phases and phase dependencies must be ordered and consistent
@@ -56,7 +56,7 @@ This gate confronts three complementary structural ordering contracts:
 | `PHORP-B04` | When a plan contains phase-like sections without catalogued phase codes, phase ordering returns a divergence. |
 | `PHORP-B05` | When plan phases declare valid backward dependencies on preceding phases, phase ordering passes. |
 | `PHORP-B06` | When a plan defines duplicate phase codes, phase ordering fails through the duplicates mechanism, naming the code and the lines of its headings, with what a phase's code is (`phaseOccurrences`); the rest of the ordering is confronted on the first of them. |
-| `PHORP-B07` | When a phase declares a dependency on a phase code not catalogued in the plan, phase ordering fails. |
+| `PHORP-B07` | When a phase declares a dependency on a phase code no plan of the map catalogues, phase ordering fails. |
 | `PHORP-B08` | When a phase declares a dependency on itself, phase ordering fails. |
 | `PHORP-B09` | When a phase declares a dependency on a future phase defined later in the plan, phase ordering fails. |
 | `PHORP-B10` | When a specification declares phase dependencies that exist in project plans, phase existence passes. |
@@ -64,6 +64,7 @@ This gate confronts three complementary structural ordering contracts:
 | `PHORP-B12` | When an artifact declares an existing artifact code or catalogued phase as parent, parent validation passes. |
 | `PHORP-B13` | When an artifact declares a non-existent parent, self-parenting, or a circular parent chain, parent validation fails. |
 | `PHORP-B14` | A phase's dependency is read in any supported language — `depends on`, `depende de` and its contractions, as the catalog lists them — whatever the project's `lang`, so an English plan's order is confronted as a Portuguese one's is. |
+| `PHORP-B15` | A phase may depend on a phase another plan of the map catalogues: the order between plans is the roadmap's, so only its existence is confronted, not its position. A plan's `needs:` may name a phase of another plan in place of the whole plan, and phase existence confronts those phases as it does a spec's. (`allPhaseDeps`) |
 
 ## Invariants
 
@@ -88,6 +89,7 @@ This gate confronts three complementary structural ordering contracts:
 | --- | --- | --- | --- |
 | `PHORP-E01` | No map has been built when a spec's `needs:` or an artifact's `parent:` is confronted. | Pending ("without map cannot find plans" / "without map cannot find parent"): no reference is judged. | The phases live in the plans and the parents in other artifacts, and only the map lists them: approving would assert a reference nobody resolved, and failing would accuse it of pointing at nothing when nothing was looked at. |
 | `PHORP-E02` | A plan the map lists is no longer on disk when the phases it catalogues are collected. | That plan is passed over and the phases of every other plan still resolve `needs:` and `parent:`; a reference only the missing plan catalogued fails as unknown (`PHORP-B11`, `PHORP-B13`). | The map can be older than the tree (a plan deleted since the last build): a plan that is gone catalogues nothing, and one stale node must not unresolve the phases of the plans that are there. <!-- @resilient: a stale map node is expected between builds, and the next map build removes it --> |
+| `PHORP-E03` | Phases of different plans depend on one another in a cycle — through their sections, or through the `needs:` of a plan, read as its first phase's. | Phase ordering fails naming the cycle, from the plan's phase back to it. | No phase of the cycle could ever start, and the cards would wait with nothing saying why. (`cycleFrom`) |
 
 ## Open Decisions
 

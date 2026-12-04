@@ -2,7 +2,7 @@
 # @anchors
 #   code: POFPH
 #   ref: PHORP
-#   updated_at: 2026-10-03
+#   updated_at: 2026-12-04
 #   layer: feature
 
 @PHORP
@@ -145,3 +145,15 @@ Feature: PhaseOrdered — plan phases and phase dependencies must be ordered and
     Given plans whose second phase depends on a later one, written "depends on", "depende da" and "depende del"
     When each plan is confronted
     Then each fails naming the phase that comes after, and a plan written "depends on" in the right order passes
+
+  @PHORP-B15 @unit-level
+  Scenario: A phase may depend on a phase another plan catalogs, and a plan's needs may name one
+    Given the identity plan with DNTDD-W01 and the fleet plan whose FRTOA-W01 depends on DNTDD-W01, and whose needs names DNTDD-W01
+    When the fleet plan is confronted
+    Then its order passes, its needs passes, and a phase no plan catalogs fails
+
+  @PHORP-E03 @unit-level
+  Scenario: Phases of different plans depending on one another in a cycle fail
+    Given DNTDD-W01 depending on FRTOA-W02, and FRTOA-W01 depending on DNTDD-W01
+    When the fleet plan is confronted
+    Then it fails naming FRTOA-W01 → DNTDD-W01 → FRTOA-W02 → FRTOA-W01
