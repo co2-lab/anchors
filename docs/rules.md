@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:fd0e5119fc15c321 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:65905aa0a50c067d — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -3208,6 +3208,8 @@ in `layers/`.
 
 - [PRCMS-B12 — The refusal says, for each failing gate, how it is let through on purpose as that gate reads it: `no_signal:` on the gate for every one, the artifact waiver its catalog line names only where it has one, and a floor of its own only for `line-coverage` (`coverage_floors:`) and `branch-coverage` (`min_percent:`) — never an artifact waiver a gate does not read. (`wayOut`)](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
 
+- [PRCMS-B13 — With `push_review.dir`, a review is written to a file of its own in the folder, named by the time and the last commit it covers; writing one removes the files whose reviews are all past the retention, and the commit takes the folder, removals too. The hook reads every file of the folder as the pushed tip holds it. Two branches off the same base, each reviewed, merge without conflict. (`writeReview`, `reviewsAt`)](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
+
 - [PRCMS-E01 — No verdict, both verdicts, no `--by`, or a range with no commit that owes a review.](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
 
 ### [QLCMQ — QualityCommands — the quality domain puts its thirteen commands under the root command](layers/comando.md#qlcmq--qualitycommands--the-quality-domain-puts-its-thirteen-commands-under-the-root-command)
@@ -4074,7 +4076,9 @@ in `layers/`.
 
 - [PSRSA-B01 — The section declares whether a push needs a review, whether it needs the judgments, whether it needs the blocking gates to pass, where the reviews are written — `REVIEWS.md` when it names no file — and how many days a review stays; with no retention every review stays, and with neither demand the push confronts nothing. (`PushReview`, `FileOrDefault`, `RetentionDays`, `Enforced`)](layers/config.md#psrsa--pushreview--the-evidence-each-push-carries-a-review-of-its-commits-and-the-judgments-they-reach)
 
-- [PSRSA-E01 — A `retention` that is not a number of days, or a `file` that is absolute or outside the project.](layers/config.md#psrsa--pushreview--the-evidence-each-push-carries-a-review-of-its-commits-and-the-judgments-they-reach)
+- [PSRSA-B02 — `dir:`, in place of `file:`, names a folder where each review is a file of its own, so branches reviewed in parallel never change the same file; the reviews' path is then the folder with a trailing `/`. (`ReviewsPath`)](layers/config.md#psrsa--pushreview--the-evidence-each-push-carries-a-review-of-its-commits-and-the-judgments-they-reach)
+
+- [PSRSA-E01 — A `retention` that is not a number of days; a `file` or `dir` that is absolute, outside the project or the root; or both `file` and `dir`.](layers/config.md#psrsa--pushreview--the-evidence-each-push-carries-a-review-of-its-commits-and-the-judgments-they-reach)
 
 ### [PRRPR — ProjectRootResolution — the project root a command works on](layers/config.md#prrpr--projectrootresolution--the-project-root-a-command-works-on)
 
@@ -8642,9 +8646,11 @@ in `layers/`.
 
 - [PRVLS-B04 — A commit is covered by the newest entry that names it by hash, a short hash included, or by patch id; a commit no entry names is not covered. (`Covering`)](layers/infra.md#prvls--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
 
-- [PRVLS-B05 — A commit that changes only the reviews' file and the map owes no review; one that changes anything else, or nothing, owes one. (`Exempt`)](layers/infra.md#prvls--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
+- [PRVLS-B05 — A commit that changes only the reviews — the file, or files inside the folder when the path ends in `/` — and the map owes no review; one that changes anything else, or nothing, owes one. (`Exempt`)](layers/infra.md#prvls--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
 
 - [PRVLS-B06 — The commits of a range are read oldest first with their patch id and subject, merges left out, and a commit's files as the paths it changes; a commit reworded keeps its patch id. (`Commits`, `Files`)](layers/infra.md#prvls--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
+
+- [PRVLS-B07 — A path ends in `/` names a folder of reviews: every file inside it is a review, and the entries read from its files are ordered newest first, as one file keeps them, so the covering review is still the latest. (`IsReview`, `Newest`)](layers/infra.md#prvls--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
 
 - [PRVLS-E01 — git cannot list the range: a revision it does not know, or no repository.](layers/infra.md#prvls--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
 

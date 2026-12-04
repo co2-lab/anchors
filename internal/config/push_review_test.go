@@ -61,3 +61,19 @@ func TestPushReview_refused(t *testing.T) {
 		t.Errorf("a file outside the project: %v", err)
 	}
 }
+
+func TestPushReview_aFolder(t *testing.T) {
+	t.Run("PSRSA-B02: dir: names a folder that holds one file per review, in place of file:", func(t *testing.T) {})
+	c, err := loadPushReview(t, "  required: true\n  dir: docs/reviews/\n")
+	if err != nil || c.PushReview.ReviewsPath() != "docs/reviews/" {
+		t.Errorf("a folder: %v %v", c, err)
+	}
+	if p := (&PushReview{File: "R.md"}); p.ReviewsPath() != "R.md" {
+		t.Errorf("a file: %q", p.ReviewsPath())
+	}
+	for _, section := range []string{"  dir: reviews\n  file: R.md\n", "  dir: ../reviews\n", "  dir: .\n"} {
+		if _, err := loadPushReview(t, section); err == nil {
+			t.Errorf("%q loads", section)
+		}
+	}
+}

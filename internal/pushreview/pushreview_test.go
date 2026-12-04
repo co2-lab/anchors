@@ -158,3 +158,17 @@ func TestCommits_unreadable(t *testing.T) {
 		t.Error("a commit with no files owes a review")
 	}
 }
+
+func TestReviewsInAFolder(t *testing.T) {
+	t.Run("PRVLS-B07: A folder of reviews exempts every file inside it, and its entries are read newest first", func(t *testing.T) {})
+	if !Exempt([]string{"reviews/a.md", "reviews/b.md", "anchors.graph.yaml"}, "reviews/", "anchors.graph.yaml") {
+		t.Error("files of the folder owe no review")
+	}
+	if Exempt([]string{"reviews/a.md", "reviewsx.md"}, "reviews/", "anchors.graph.yaml") || IsReview("reviews", "reviews/") {
+		t.Error("only files inside the folder are reviews")
+	}
+	old, newer := Entry{At: time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC), Raw: "old"}, Entry{At: time.Date(2026, 2, 1, 0, 0, 0, 0, time.UTC), Raw: "new"}
+	if es := Newest([]Entry{old, newer}); es[0].Raw != "new" {
+		t.Errorf("newest first: %v", es)
+	}
+}

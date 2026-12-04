@@ -295,3 +295,46 @@ func TestPushReview_wayOutSaysEachGatesOwnWayThrough(t *testing.T) {
 		t.Errorf("the coverage gates name their own floor: %q / %q", line, branch)
 	}
 }
+
+func TestPushReview_aFolderOfReviews(t *testing.T) {
+	t.Run("PRCMS-B13: With push_review.dir each review is a file of its own, the hook reads them all, and branches reviewed in parallel merge without conflict", func(t *testing.T) {})
+	englishOutput(t)
+	yaml := "version: 2\nlayers: {}\npush_review:\n  required: true\n  dir: reviews\n  retention: 30d\n"
+	root, base := pushRepo(t, yaml, nil)
+	if err := os.MkdirAll(filepath.Join(root, "reviews"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	writeQ(t, root, "reviews/2026-01-01-000000-aaaaaaaaaaaa.md", "# Push reviews\n\n## 2026-01-01 10:00 UTC · ok · old\n<!-- push-review at=\"2026-01-01T10:00:00Z\" verdict=\"ok\" by=\"human:ana\" -->\n\n- `aaaaaaa` old\n")
+	gitIn(t, root, "add", "reviews")
+	gitIn(t, root, "commit", "-q", "-m", "chore(review): old")
+	gitIn(t, root, "branch", "other", base)
+
+	rng := base + "..HEAD"
+	if _, err := runQ(t, newPushReviewCmd(), "--root", root, "--range", rng, "--ok", "the unit tests", "--by", "agent:claude"); err != nil {
+		t.Fatal(err)
+	}
+	files, _ := filepath.Glob(filepath.Join(root, "reviews", "*.md"))
+	if len(files) != 1 || strings.Contains(files[0], "2026-01-01") {
+		t.Fatalf("one file per review, the one past the retention removed: %v", files)
+	}
+	if _, err := runQ(t, newPushReviewVerifyCmd(), "--root", root, "--range", rng); err != nil {
+		t.Errorf("the hook reads the folder: %v", err)
+	}
+	if st, _ := exec.Command("git", "-C", root, "status", "--porcelain").Output(); len(strings.TrimSpace(string(st))) != 0 {
+		t.Errorf("the review's commit takes the folder, removals too: %s", st)
+	}
+
+	// Another branch off the same base, reviewed on its own, merges with no conflict.
+	main := strings.TrimSpace(func() string {
+		b, _ := exec.Command("git", "-C", root, "branch", "--show-current").Output()
+		return string(b)
+	}())
+	gitIn(t, root, "checkout", "-q", "other")
+	writeQ(t, root, "b.go", "package a\n\nconst y = 2\n")
+	gitIn(t, root, "commit", "-q", "-am", "feat: y")
+	if _, err := runQ(t, newPushReviewCmd(), "--root", root, "--range", base+"..HEAD", "--ok", "the y path", "--by", "agent:claude"); err != nil {
+		t.Fatal(err)
+	}
+	gitIn(t, root, "checkout", "-q", main)
+	gitIn(t, root, "merge", "-q", "--no-edit", "other")
+}

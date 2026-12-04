@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:87aa5acf29758a39 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:6697fc318677ccc6 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -2940,6 +2940,8 @@ is what the test proves.
 
 - [The refusal says each failing gate's own way through](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook) `PRCMS-B12`
 
+- [With push_review.dir each review is a file of its own and parallel branches merge](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook) `PRCMS-B13`
+
 - [The quality domain registers exactly its thirteen commands](layers/comando.md#qlcmq--qualitycommands--the-quality-domain-puts-its-thirteen-commands-under-the-root-command) `QLCMQ-B01`
 
 - [Each quality command is reachable by its name](layers/comando.md#qlcmq--qualitycommands--the-quality-domain-puts-its-thirteen-commands-under-the-root-command) `QLCMQ-B02`
@@ -3733,6 +3735,8 @@ is what the test proves.
 - [An empty list, or a requirement inside a list that does not hold up, refuses the configuration](layers/config.md#pcspp-e04--an-empty-list-or-a-requirement-inside-a-list-that-does-not-hold-up-refuses-the-configuration) `PCSPP-E04`
 
 - [The section declares the review, the judgments, the file and the retention](layers/config.md#psrsa-b01--the-section-declares-the-review-the-judgments-the-file-and-the-retention) `PSRSA-B01`
+
+- [dir: names a folder that holds one file per review, in place of file:](layers/config.md#psrsa-b02--dir-names-a-folder-that-holds-one-file-per-review-in-place-of-file) `PSRSA-B02`
 
 - [A retention or a file that cannot hold refuses the configuration](layers/config.md#psrsa-e01--a-retention-or-a-file-that-cannot-hold-refuses-the-configuration) `PSRSA-E01`
 
@@ -7863,6 +7867,8 @@ is what the test proves.
 - [A range git cannot list fails naming it](layers/infra.md#prvls--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them) `PRVLS-E01`
 
 - [A commit git gives no files or patch id is covered by hash and owes a review](layers/infra.md#prvls--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them) `PRVLS-E02`
+
+- [A folder of reviews exempts every file inside it, and its entries are read newest first](layers/infra.md#prvls--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them) `PRVLS-B07`
 
 - [An enqueued task is born pending](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it) `TSQUT-B01`
 

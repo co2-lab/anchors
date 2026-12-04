@@ -702,6 +702,7 @@ This is the technical changelog; see `anchors guide changelog` for the product o
 push_review:
   required: true          # each pushed commit is covered by a review whose verdict is ok
   file: REVIEWS.md        # where the reviews are written (the default)
+  # dir: reviews/         # or one file per review in this folder, in place of file:
   retention: 30d          # writing a review drops those older; empty keeps them all
   require_judgment: true  # each judgment gate the pushed commits reach has a verdict
   require_gates: true     # the blocking gates pass over what the push sends, no waiver
@@ -713,7 +714,8 @@ sends (`anchors install-hooks --force` brings the hook up to date):
 - **`required`** — whoever pushes reviews the commits it sends (`anchors guide review` is the
   ruler) and records the verdict: `anchors push-review --ok "<what was validated, and how>" --by
   <who>`, or `--fail "<what failed>"`, with `--note` for each observation. The review goes to the
-  top of `file` and is committed alone. A commit no review covers stops the push, and so does one
+  top of `file` and is committed alone. With `dir:` in place of `file:`, each review is a file of
+  its own in that folder, so pull requests reviewed in parallel never conflict over the reviews. A commit no review covers stops the push, and so does one
   whose newest review failed. A review covers a commit by its hash, or by its patch id after a
   rebase; a commit that changes only the reviews' file and the map owes no review.
 - **`require_judgment`** — each judgment gate the pushed commits reach has a verdict

@@ -2,7 +2,7 @@
 # @anchors
 #   code: PRCMF
 #   ref: PRCMS
-#   updated_at: 2026-11-30
+#   updated_at: 2026-12-04
 #   layer: feature
 
 @PRCMS
@@ -67,3 +67,9 @@ Feature: PushReview — the review of what a push sends, recorded by whoever pus
     Given a gate whose rule reads an artifact waiver, the two coverage gates, and a measurement gate that reads none
     When each one's way through is said
     Then every one names `no_signal:`, only the first names its artifact waiver, and only the coverage gates name their floor
+
+  @PRCMS-B13 @unit-level
+  Scenario: With push_review.dir each review is a file of its own and parallel branches merge
+    Given push_review with dir reviews and a retention of 30 days, and a review file from January
+    When a branch is reviewed, and another branch off the same base is reviewed too
+    Then the first review is a file of its own, the old one is removed, the hook reads the folder, and the two branches merge without conflict

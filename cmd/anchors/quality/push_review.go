@@ -44,7 +44,7 @@ func newPushReviewCmd() *cobra.Command {
 		Use:   "push-review",
 		Short: "Record the review of what a push sends; the pre-push hook confronts it",
 		Long: `Records the review of the commits a push sends, in the file ` + "`push_review.file`" + ` names
-(REVIEWS.md by default), and commits it. With ` + "`push_review.required`" + `, the pre-push hook refuses a
+(REVIEWS.md by default), or to a file of its own in the folder ` + "`push_review.dir`" + ` names, and commits it. With ` + "`push_review.required`" + `, the pre-push hook refuses a
 commit no review covers, or whose latest review failed; with ` + "`push_review.require_judgment`" + `, one
 that reaches a judgment gate no verdict answers in the map it pushes.
 
@@ -53,7 +53,7 @@ that reaches a judgment gate no verdict answers in the map it pushes.
   anchors push-review verify            what the pre-push hook runs
 
 The range is what the branch has beyond its upstream (or beyond every remote branch), unless
---range <base>..<tip> says otherwise. Commits that change only the reviews' file and the map
+--range <base>..<tip> says otherwise. Commits that change only the reviews and the map
 owe no review. ` + "`anchors guide review`" + ` is the ruler for the review itself.`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if (ok == "") == (fail == "") {
@@ -74,7 +74,7 @@ owe no review. ` + "`anchors guide review`" + ` is the ruler for the review itse
 			if rangeArg != "" {
 				revs, label = []string{rangeArg}, rangeArg
 			}
-			file := cfg.PushReview.FileOrDefault()
+			file := cfg.PushReview.ReviewsPath()
 			commits, files, err := owedCommits(absRoot, file, revs)
 			if err != nil {
 				return err
@@ -88,14 +88,7 @@ owe no review. ` + "`anchors guide review`" + ` is the ruler for the review itse
 			}
 			judgment := append(answered, suffixAll(pending, ": "+i18n.T("push_review.awaiting"))...)
 			r := pushreview.Review{At: time.Now(), Verdict: verdict, By: by, Range: label, Commits: commits, Text: text, Notes: notes, Judgment: judgment}
-			path := filepath.Join(absRoot, filepath.FromSlash(file))
-			old, _ := os.ReadFile(path)
-			entries := append([]pushreview.Entry{r.Entry()}, pushreview.Parse(string(old))...)
-			entries = pushreview.Keep(entries, cfg.PushReview.RetentionDays(), r.At)
-			if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
-				return err
-			}
-			if err := os.WriteFile(path, []byte(pushreview.Render(entries)), 0o644); err != nil {
+			if err := writeReview(absRoot, file, r, cfg.PushReview.RetentionDays()); err != nil {
 				return err
 			}
 			fmt.Println(i18n.T("push_review.recorded", verdict, len(commits), label, file))
@@ -103,7 +96,7 @@ owe no review. ` + "`anchors guide review`" + ` is the ruler for the review itse
 				return nil
 			}
 			msg := fmt.Sprintf("chore(review): %s %s", verdict, label)
-			if out, err := exec.Command("git", "-C", absRoot, "add", "--", file).CombinedOutput(); err != nil {
+			if out, err := exec.Command("git", "-C", absRoot, "add", "-A", "--", file).CombinedOutput(); err != nil {
 				return fmt.Errorf("git add %s: %v %s", file, err, out)
 			}
 			c := exec.Command("git", "-C", absRoot, "commit", "-q", "-m", msg, "--", file)
@@ -249,7 +242,7 @@ func readPushRefs(in io.Reader) ([]pushRange, error) {
 // file as the tip has it — the file the push sends —, and the judgments the map at the tip
 // leaves unanswered.
 func confrontPush(root string, cfg *config.Config, p pushRange) []string {
-	file := cfg.PushReview.FileOrDefault()
+	file := cfg.PushReview.ReviewsPath()
 	commits, files, err := owedCommits(root, file, p.revs)
 	if err != nil {
 		return []string{err.Error()}
@@ -259,8 +252,7 @@ func confrontPush(root string, cfg *config.Config, p pushRange) []string {
 	}
 	var problems []string
 	if cfg.PushReview.Required {
-		content, _ := gitmeta.AtCommit(root, p.tip, file)
-		entries := pushreview.Parse(string(content))
+		entries := reviewsAt(root, p.tip, file)
 		var missing, failed []string
 		reported := map[string]bool{}
 		for _, c := range commits {
@@ -312,7 +304,7 @@ func owedCommits(root, file string, revs []string) ([]pushreview.Commit, []strin
 		}
 		owed = append(owed, c)
 		for _, f := range fs {
-			if !seen[f] && f != file && f != mapx.DefaultPath {
+			if !seen[f] && !pushreview.IsReview(f, file) && f != mapx.DefaultPath {
 				seen[f] = true
 				files = append(files, f)
 			}
@@ -583,4 +575,66 @@ func firstLine(s string) string {
 		s = s[:157] + "..."
 	}
 	return s
+}
+
+// writeReview writes a review where the reviews live. In a file, at its top, dropping those
+// older than the retention. In a folder (`dir:`), to a file of its own named by the time and the
+// last commit it covers — two branches reviewed in parallel never write the same file —,
+// removing the files whose reviews are all older than the retention.
+func writeReview(root, reviews string, r pushreview.Review, days int) error {
+	if !strings.HasSuffix(reviews, "/") {
+		path := filepath.Join(root, filepath.FromSlash(reviews))
+		old, _ := os.ReadFile(path)
+		entries := append([]pushreview.Entry{r.Entry()}, pushreview.Parse(string(old))...)
+		entries = pushreview.Keep(entries, days, r.At)
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			return err
+		}
+		return os.WriteFile(path, []byte(pushreview.Render(entries)), 0o644)
+	}
+	dir := filepath.Join(root, filepath.FromSlash(reviews))
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return err
+	}
+	if days > 0 {
+		olds, _ := filepath.Glob(filepath.Join(dir, "*.md"))
+		for _, f := range olds {
+			b, err := os.ReadFile(f)
+			if err != nil {
+				continue
+			}
+			if es := pushreview.Parse(string(b)); len(es) > 0 && len(pushreview.Keep(es, days, r.At)) == 0 {
+				_ = os.Remove(f)
+			}
+		}
+	}
+	tip := "none"
+	if n := len(r.Commits); n > 0 {
+		tip = short(r.Commits[n-1].Hash)
+	}
+	name := r.At.UTC().Format("2006-01-02-150405") + "-" + tip + ".md"
+	return os.WriteFile(filepath.Join(dir, name), []byte(pushreview.Render([]pushreview.Entry{r.Entry()})), 0o644)
+}
+
+// reviewsAt are the reviews as a commit holds them, newest first: the file's, or every file's in
+// the folder.
+func reviewsAt(root, tip, reviews string) []pushreview.Entry {
+	if !strings.HasSuffix(reviews, "/") {
+		content, _ := gitmeta.AtCommit(root, tip, reviews)
+		return pushreview.Parse(string(content))
+	}
+	out, err := exec.Command("git", "-C", root, "ls-tree", "-r", "--name-only", tip, "--", reviews).Output()
+	if err != nil {
+		return nil
+	}
+	var entries []pushreview.Entry
+	for _, f := range strings.Split(strings.TrimSpace(string(out)), "\n") {
+		if !strings.HasSuffix(f, ".md") {
+			continue
+		}
+		if content, ok := gitmeta.AtCommit(root, tip, f); ok {
+			entries = append(entries, pushreview.Parse(string(content))...)
+		}
+	}
+	return pushreview.Newest(entries)
 }

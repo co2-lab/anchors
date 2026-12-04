@@ -20,6 +20,9 @@ type PushReview struct {
 	Required bool `yaml:"required,omitempty"`
 	// File is where the reviews are written, relative to the root (default REVIEWS.md).
 	File string `yaml:"file,omitempty" path:"write"`
+	// Dir, in place of File, writes each review to a file of its own in this folder, so pull
+	// requests reviewed in parallel never change the same file.
+	Dir string `yaml:"dir,omitempty" path:"write"`
 	// Retention is how long a review stays in the file, in days (`30d`): writing a review
 	// drops those older. Empty keeps every review.
 	Retention string `yaml:"retention,omitempty"`
@@ -41,6 +44,15 @@ func (p *PushReview) FileOrDefault() string {
 		return path.Clean(strings.TrimSpace(p.File))
 	}
 	return DefaultReviewFile
+}
+
+// ReviewsPath is where the reviews live: the folder with a trailing `/` when `dir:` is
+// declared, else the file.
+func (p *PushReview) ReviewsPath() string {
+	if p != nil && strings.TrimSpace(p.Dir) != "" {
+		return strings.TrimSuffix(path.Clean(strings.ReplaceAll(strings.TrimSpace(p.Dir), "\\", "/")), "/") + "/"
+	}
+	return p.FileOrDefault()
 }
 
 // RetentionDays is Retention in days, 0 when every review is kept.
@@ -66,10 +78,16 @@ func validatePushReview(p *PushReview) error {
 	if r := strings.TrimSpace(p.Retention); r != "" && !maxAgeRE.MatchString(r) {
 		return fmt.Errorf("`push_review.retention` must be a number of days (30d), got %q", p.Retention)
 	}
-	if f := strings.TrimSpace(p.File); f != "" {
+	if strings.TrimSpace(p.File) != "" && strings.TrimSpace(p.Dir) != "" {
+		return fmt.Errorf("`push_review.file` and `push_review.dir` name the same thing: declare one")
+	}
+	for key, f := range map[string]string{"file": strings.TrimSpace(p.File), "dir": strings.TrimSpace(p.Dir)} {
+		if f == "" {
+			continue
+		}
 		clean := path.Clean(strings.ReplaceAll(f, "\\", "/"))
-		if path.IsAbs(clean) || clean == ".." || strings.HasPrefix(clean, "../") || strings.Contains(f, ":") {
-			return fmt.Errorf("`push_review.file` must be a path inside the project, got %q", p.File)
+		if path.IsAbs(clean) || clean == "." || clean == ".." || strings.HasPrefix(clean, "../") || strings.Contains(f, ":") {
+			return fmt.Errorf("`push_review.%s` must be a path inside the project, got %q", key, f)
 		}
 	}
 	return nil

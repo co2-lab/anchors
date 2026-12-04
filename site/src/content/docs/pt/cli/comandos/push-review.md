@@ -9,7 +9,7 @@ Record the review of what a push sends; the pre-push hook confronts it.
 
 ```text
 Records the review of the commits a push sends, in the file `push_review.file` names
-(REVIEWS.md by default), and commits it. With `push_review.required`, the pre-push hook refuses a
+(REVIEWS.md by default), or to a file of its own in the folder `push_review.dir` names, and commits it. With `push_review.required`, the pre-push hook refuses a
 commit no review covers, or whose latest review failed; with `push_review.require_judgment`, one
 that reaches a judgment gate no verdict answers in the map it pushes.
 
@@ -18,7 +18,7 @@ that reaches a judgment gate no verdict answers in the map it pushes.
   anchors push-review verify            what the pre-push hook runs
 
 The range is what the branch has beyond its upstream (or beyond every remote branch), unless
---range <base>..<tip> says otherwise. Commits that change only the reviews' file and the map
+--range <base>..<tip> says otherwise. Commits that change only the reviews and the map
 owe no review. `anchors guide review` is the ruler for the review itself.
 ```
 

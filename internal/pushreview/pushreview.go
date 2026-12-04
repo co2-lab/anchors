@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"os/exec"
 	"regexp"
+	"sort"
 	"strings"
 	"time"
 )
@@ -193,18 +194,35 @@ func sameHash(a, b string) bool {
 	return strings.HasPrefix(b, a)
 }
 
-// Exempt says whether a commit owes no review: it changes nothing but the reviews' file and
-// the map — the evidence of a review, which a review of itself would never end.
-func Exempt(files []string, reviewFile, mapFile string) bool {
+// Exempt says whether a commit owes no review: it changes nothing but the reviews and the map —
+// the evidence of a review, which a review of itself would never end. The reviews are a file,
+// or a folder when the path ends in `/`.
+func Exempt(files []string, reviews, mapFile string) bool {
 	if len(files) == 0 {
 		return false
 	}
 	for _, f := range files {
-		if f != reviewFile && f != mapFile {
+		if f != mapFile && !IsReview(f, reviews) {
 			return false
 		}
 	}
 	return true
+}
+
+// IsReview says whether a path holds reviews: the reviews' file, or a file inside the reviews'
+// folder when the path ends in `/`.
+func IsReview(f, reviews string) bool {
+	if strings.HasSuffix(reviews, "/") {
+		return strings.HasPrefix(f, reviews)
+	}
+	return f == reviews
+}
+
+// Newest orders entries newest first, as one file keeps them: read from a folder of files, the
+// covering review is still the latest. An entry with no date goes last.
+func Newest(entries []Entry) []Entry {
+	sort.SliceStable(entries, func(i, j int) bool { return entries[i].At.After(entries[j].At) })
+	return entries
 }
 
 // Commits are the commits rev-list gives for the arguments (`a..b`, or `b --not --remotes`),

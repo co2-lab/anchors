@@ -2,7 +2,7 @@
 # @anchors
 #   code: PRVLF
 #   ref: PRVLS
-#   updated_at: 2026-11-11
+#   updated_at: 2026-12-04
 #   layer: feature
 
 @PRVLS
@@ -56,3 +56,8 @@ Feature: PushReview — the reviews a push carries, as the repository keeps them
     When their files and patch ids are read
     Then they have no files and no patch id, and with no files they owe a review
 
+  @PRVLS-B07 @unit-level
+  Scenario: A folder of reviews exempts every file inside it, and its entries are read newest first
+    Given the reviews' folder reviews/
+    When a commit changes reviews/a.md, reviews/b.md and the map, and another changes reviews/a.md and reviewsx.md
+    Then the first owes no review and the second does, and two entries are read newest first

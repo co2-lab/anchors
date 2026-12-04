@@ -711,6 +711,7 @@ Este é o changelog técnico; o de produto está em `anchors guide changelog`.
 push_review:
   required: true          # cada commit do push é coberto por um review com veredito ok
   file: REVIEWS.md        # onde os reviews são gravados (o padrão)
+  # dir: reviews/         # ou um arquivo por review nesta pasta, no lugar de file:
   retention: 30d          # gravar um review descarta os mais antigos; vazio guarda todos
   require_judgment: true  # cada gate de julgamento que os commits alcançam tem veredito
   require_gates: true     # os gates bloqueantes passam sobre o que o push envia, sem dispensa
@@ -722,7 +723,8 @@ o push envia (`anchors install-hooks --force` atualiza o hook):
 - **`required`** — quem faz o push revisa os commits que envia (`anchors guide review` é a régua)
   e registra o veredito: `anchors push-review --ok "<o que foi validado, e como>" --by <quem>`, ou
   `--fail "<o que falhou>"`, com `--note` para cada observação. O review entra no topo de `file` e
-  é commitado sozinho. Um commit que nenhum review cobre barra o push, e também um cujo review
+  é commitado sozinho. Com `dir:` no lugar de `file:`, cada review é um arquivo próprio nessa
+  pasta, e PRs revisados em paralelo não conflitam por causa dos reviews. Um commit que nenhum review cobre barra o push, e também um cujo review
   mais recente falhou. Um review cobre o commit pelo hash, ou pelo patch id depois de um rebase;
   um commit que só muda o arquivo de reviews e o mapa não deve review.
 - **`require_judgment`** — cada gate de julgamento que os commits do push alcançam tem veredito

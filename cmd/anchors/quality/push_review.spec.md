@@ -1,6 +1,6 @@
 <!-- @anchors
   code: PRCMS
-  updated_at: 2026-11-30
+  updated_at: 2026-12-04
   layer: comando
 -->
 # PushReview — the review of what a push sends, recorded by whoever pushes and confronted by the pre-push hook
@@ -52,6 +52,7 @@ map owes no review, so the review's own commit, and the map's judgments, push wi
 | `PRCMS-B10` | Each ref a push sends is confronted as the override of its destination branch says (BROVB) — the remote ref git hands the hook, else the run's branch —, saying the override it took: a push to a feature branch and one to develop ask what each branch asks. A project whose `push_review` asks nothing still confronts a branch whose override asks something. (`readPushRefs`, `RunBranch`) |
 | `PRCMS-B11` | When the gates over a push meet stale proofs, the refusal also says how many more tests of the map have a stale proof beyond what the push reaches, and that `anchors check --all --no-record` lists every one at once: a push confronts what it reaches, and the rest showed up push after push. (`staleBeyond`) |
 | `PRCMS-B12` | The refusal says, for each failing gate, how it is let through on purpose as that gate reads it: `no_signal:` on the gate for every one, the artifact waiver its catalog line names only where it has one, and a floor of its own only for `line-coverage` (`coverage_floors:`) and `branch-coverage` (`min_percent:`) — never an artifact waiver a gate does not read. (`wayOut`) |
+| `PRCMS-B13` | With `push_review.dir`, a review is written to a file of its own in the folder, named by the time and the last commit it covers; writing one removes the files whose reviews are all past the retention, and the commit takes the folder, removals too. The hook reads every file of the folder as the pushed tip holds it. Two branches off the same base, each reviewed, merge without conflict. (`writeReview`, `reviewsAt`) |
 
 ## Errors
 
