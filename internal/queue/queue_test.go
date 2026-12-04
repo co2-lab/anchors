@@ -631,3 +631,26 @@ func TestClaimPreferring(t *testing.T) {
 		t.Fatalf("a preference the filter leaves is not taken: %+v %v", got, err)
 	}
 }
+
+func TestRelease(t *testing.T) {
+	t.Run("TSQUT-B18: The holder hands a claimed task back; others are refused", func(t *testing.T) {})
+	root := t.TempDir()
+	withTarget(t, root, "A.spec.md")
+	_, _ = Enqueue(root, task("1-spec-a", "A.spec.md", "spec", "implement"))
+	if _, err := Claim(root, "w1", "2026-12-04T00:00:00Z"); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Release(root, "1-spec-a", "w2"); err == nil {
+		t.Error("another worker's task")
+	}
+	got, err := Release(root, "1-spec-a", "w1")
+	if err != nil || got.State != Pending || got.ClaimedBy != "" {
+		t.Fatalf("released: %+v %v", got, err)
+	}
+	if _, err := Release(root, "1-spec-a", "w1"); err == nil {
+		t.Error("a task not claimed")
+	}
+	if _, err := Release(root, "nope", ""); err == nil {
+		t.Error("an unknown id")
+	}
+}

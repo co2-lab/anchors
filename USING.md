@@ -367,6 +367,13 @@ o progresso ponderado. Os termos de ticket são os do ForgeFed (`assignedTo`, `i
 `input-required`, `completed`). O que é do Anchors (coluna, tipo, código, fase, gate) leva o prefixo
 `anchors:`.
 
+As ações respondem no mesmo protocolo com `--json`: `anchors next --json` (o claim: o ticket
+entregue, ou nenhum, e se a preferência foi atendida), `anchors release <tarefa|#card> --reason …
+--json` (devolve o trabalho que o agente tem: na fila local a tarefa volta a pendente; no github o
+card recebe o `anchors-owner: (liberado)`) e `anchors deliver … --json` (onde a entrega foi
+registrada). O texto para quem lê vai para o stderr.
+
+
 ## 6. Quando algo não bate
 
 | sintoma | o que é |

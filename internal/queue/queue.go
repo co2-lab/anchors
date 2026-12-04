@@ -469,6 +469,39 @@ func reclaim(root string, force bool) (int, error) {
 	return n, nil
 }
 
+// Release hands a claimed task back to the queue: it becomes pending, of no one, for whoever
+// claims next. Only its holder releases it — a worker given, and another holds it, is refused.
+// A task that is not claimed is an error naming it.
+func Release(root, id, worker string) (*Task, error) {
+	tasks, err := List(root)
+	if err != nil {
+		return nil, err
+	}
+	for _, t := range tasks {
+		if t.ID != id {
+			continue
+		}
+		if t.State != Claimed {
+			return nil, fmt.Errorf("%s", i18n.T("queue.release.not_claimed", id))
+		}
+		if worker != "" && t.ClaimedBy != "" && t.ClaimedBy != worker {
+			return nil, fmt.Errorf("%s", i18n.T("queue.release.not_yours", id, t.ClaimedBy))
+		}
+		d := dirFor(root)
+		to := filepath.Join(d, fileName(Pending, t.ID))
+		if err := os.Rename(filepath.Join(d, fileName(Claimed, t.ID)), to); err != nil {
+			return nil, err
+		}
+		t.State, t.ClaimedBy, t.ClaimedAt = Pending, "", ""
+		data, _ := yaml.Marshal(t)
+		if err := os.WriteFile(to, data, 0o644); err != nil {
+			return nil, err
+		}
+		return &t, nil
+	}
+	return nil, fmt.Errorf("%s", i18n.T("queue.release.unknown", id))
+}
+
 // PendingCount conta as tasks ainda não concluídas (pending + claimed).
 func PendingCount(root string) (int, error) {
 	tasks, err := List(root)

@@ -146,3 +146,9 @@ Feature: TaskQueue — the file-backed queue between "something changed" and "so
     Given three pending tasks, the third asked for, and the second asked for but frozen
     When a worker claims with the preference, and then with the frozen one preferred
     Then the first claim takes the third task, and the second takes the first in order
+
+  @TSQUT-B18 @unit-level
+  Scenario: The holder hands a claimed task back
+    Given a task claimed by w1
+    When w2 releases it, w1 releases it, and it is released again, and an unknown id is released
+    Then w2 is refused, w1 leaves it pending and of no one, and the other two are refused

@@ -39,6 +39,7 @@ anchors next [flags]
 
 | Flag | Padrão | O que faz |
 | --- | --- | --- |
+| `--json` |  | write the claim's answer in the protocol anchors.board/v1 (the ticket claimed, or none, and whether the preference was honored); the text goes to stderr |
 | `--prefer` |  | the work you would rather take: a card (#12) or a unit code (ABCDE) in github mode, a task id or the file it changed in the local queue. The pipeline (or the queue) still decides: it hands this one when it may be taken, else the next by its own order |
 | `--root` | `.` | project root |
 | `--worker` |  | worker identifier (default: pid@host) |
@@ -55,6 +56,7 @@ Comandos da mesma família — o que distingue cada um:
 | [`anchors done`](/pt/docs/cli/commands/done/) | Close claimed task(s) (moves to the .anchors/done/ history) |
 | [`anchors drop`](/pt/docs/cli/commands/drop/) | Discard a task from the queue without completing it (removes; does not archive) |
 | [`anchors reclaim`](/pt/docs/cli/commands/reclaim/) | Return to the queue the tasks stuck in claimed (dead worker) |
+| [`anchors release`](/pt/docs/cli/commands/release/) | Hand back the work you hold, for whoever claims next |
 | [`anchors deliver`](/pt/docs/cli/commands/deliver/) | Record the delivery of a stage — the review trigger |
 | [`anchors decided`](/pt/docs/cli/commands/decided/) | Release the card `escalate --for-user` stopped, once the decision is made |
 | [`anchors discard`](/pt/docs/cli/commands/discard/) | Take off the board the card that no longer makes sense, without deleting it |

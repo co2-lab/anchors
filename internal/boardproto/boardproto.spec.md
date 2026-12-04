@@ -39,6 +39,7 @@ work, the unit code, the plan phase, the gate — carries the `anchors:` prefix.
 | `BRDPS-B04` | A task of the local queue is a ticket of work `task:<id>`, named by its suggested step and file: pending is `to-do` and submitted, claimed is `in-progress` and worked by whoever claimed it. (`FromTasks`) |
 | `BRDPS-B05` | A local issue is a ticket `issue:<path>`: its folder the state (`future`, `to-do`, `in-progress`, `done`), its title the name, its bullets the kind (`decision`, else `finding`), the gate, the target and the date; an open issue a person owns waits for input. (`FromIssues`) |
 | `BRDPS-B06` | Two reads of the same state are the same document: tickets ordered by id, plans by path, phases by code. (`Sort`) |
+| `BRDPS-B07` | An action's answer names the protocol, the action and the mode, the ticket it acted on — or none —, the preference asked with whether it was honored, where a delivery was recorded, and what the backend said; it is written as indented JSON. (`Action`, `NewAction`, `Preference`) |
 
 ## Errors
 

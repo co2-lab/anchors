@@ -9,10 +9,12 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"strconv"
 	"strings"
 
 	"github.com/co2-lab/anchors/cmd/anchors/common"
 	"github.com/co2-lab/anchors/internal/board"
+	"github.com/co2-lab/anchors/internal/boardproto"
 	"github.com/co2-lab/anchors/internal/doct"
 	"github.com/co2-lab/anchors/internal/mapx"
 	"github.com/co2-lab/anchors/internal/scan"
@@ -90,6 +92,7 @@ committing. To take work, use 'anchors next' (ideally in a worker/subagent).`,
 
 func newNextCmd() *cobra.Command {
 	var root, worker, prefer string
+	var asJSON bool
 	cmd := &cobra.Command{
 		Use:   "next",
 		Short: "Pull and claim the next item from the queue (the worker calls this)",
@@ -119,6 +122,19 @@ act on it before the card.`,
 			}
 			if worker == "" {
 				worker = defaultWorkerID()
+			}
+			// --json: the claim's answer in the protocol anchors.board/v1 on stdout; what a
+			// person reads goes to stderr.
+			var act *boardproto.Action
+			if asJSON {
+				out := os.Stdout
+				os.Stdout = os.Stderr
+				defer func() {
+					os.Stdout = out
+					if act != nil {
+						_ = act.Write(out)
+					}
+				}()
 			}
 
 			// NO MODO GITHUB A FILA É O BOARD, e não `.anchors/tasks/`.
@@ -153,7 +169,12 @@ act on it before the card.`,
 				branch := cfg.Workflow.IntegrationBranchOrDefault()
 				raw, readErr := notificationsFromBranch(cfg.Workflow.Repo, branch)
 				printNotifications(raw, cfg.Workflow.Repo+"@"+branch, readErr)
-				return nextFromBoard(absRoot, cfg, agentID(), prefer)
+				card, err := nextFromBoard(absRoot, cfg, agentID(), prefer)
+				if err != nil {
+					return err
+				}
+				act = claimAction(config.ModeGitHub, prefer, ticketOfCard(card, agentID()), card != nil && preferredCard(prefer, card))
+				return nil
 			}
 
 			printNotifications(notificationsLocal(absRoot), "project root", nil)
@@ -189,13 +210,21 @@ act on it before the card.`,
 					}
 				}
 			}
+			mode := config.ModeLocal
+			if cfg.Workflow != nil && cfg.Workflow.Mode != "" {
+				mode = cfg.Workflow.Mode
+			}
 			if t == nil {
+				act = claimAction(mode, prefer, nil, false)
 				fmt.Println("empty queue — nothing to do")
 				if n := len(waiting); n > 0 {
 					fmt.Printf("  %d task(s) of frozen parts wait in the queue for the thaw — `anchors freeze show` lists the freezes\n", n)
 				}
 				return nil
 			}
+			tk := boardproto.FromTasks([]boardproto.Task{{ID: t.ID, Changed: t.Changed, Kind: t.Kind, SuggestedNext: t.SuggestedNext,
+				State: string(t.State), CreatedAt: t.CreatedAt, ClaimedBy: t.ClaimedBy, ClaimedAt: t.ClaimedAt}})[0]
+			act = claimAction(mode, prefer, &tk, prefer != "" && preferredTask(prefer)(*t))
 			fmt.Printf("task claimed: %s\n\n", t.ID)
 			fmt.Printf("  changed:    %s (%s)\n", t.Changed, t.Kind)
 			fmt.Printf("  origin:     %s\n", t.Origin)
@@ -218,8 +247,42 @@ act on it before the card.`,
 	}
 	cmd.Flags().StringVar(&root, "root", ".", "project root")
 	cmd.Flags().StringVar(&worker, "worker", "", "worker identifier (default: pid@host)")
+	cmd.Flags().BoolVar(&asJSON, "json", false, "write the claim's answer in the protocol anchors.board/v1 (the ticket claimed, or none, and whether the preference was honored); the text goes to stderr")
 	cmd.Flags().StringVar(&prefer, "prefer", "", "the work you would rather take: a card (#12) or a unit code (ABCDE) in github mode, a task id or the file it changed in the local queue. The pipeline (or the queue) still decides: it hands this one when it may be taken, else the next by its own order")
 	return cmd
+}
+
+// claimAction is the answer of a claim: the ticket handed, or none, and the preference asked.
+func claimAction(mode, prefer string, tk *boardproto.Ticket, honored bool) *boardproto.Action {
+	a := boardproto.NewAction("claim", mode)
+	a.Ticket = tk
+	if strings.TrimSpace(prefer) != "" {
+		a.Preference = &boardproto.Preference{Asked: prefer, Honored: honored}
+	}
+	if tk == nil {
+		a.Message = "nothing to claim"
+	}
+	return a
+}
+
+// ticketOfCard is a GitHub card as a ticket of the protocol, held by the agent.
+func ticketOfCard(card *board.Card, agent string) *boardproto.Ticket {
+	if card == nil {
+		return nil
+	}
+	code := ""
+	if m := regexp.MustCompile(`^\[([^\]]+)\]`).FindStringSubmatch(card.Title); m != nil {
+		code = m[1]
+	}
+	tk := boardproto.FromGitHub([]boardproto.GitHubItem{{Number: card.Number, Title: card.Title, Labels: card.Labels,
+		State: card.State, Owner: agent, Code: code}})[0]
+	return &tk
+}
+
+// preferredCard says whether the card is the one asked for: its number or its unit code.
+func preferredCard(prefer string, card *board.Card) bool {
+	p := strings.TrimPrefix(strings.TrimSpace(prefer), "#")
+	return p != "" && (p == strconv.Itoa(card.Number) || strings.HasPrefix(card.Title, "["+p+"]"))
 }
 
 // preferredTask says whether a task is the one asked for: its id, or the file it changed.
@@ -638,9 +701,9 @@ func seedTally(root string, t queue.Task) string {
 // Imprimir a cadeia não conserta o título: ele já está certo. Serve para quem chega ao card
 // sem o contexto do fluxo, e é o que faz o próximo passo ser um comando em vez de uma
 // dedução — medido, o agente que leu só o título não seguiu para nenhuma das quatro etapas.
-func nextFromBoard(root string, cfg *config.Config, agent, prefer string) error {
+func nextFromBoard(root string, cfg *config.Config, agent, prefer string) (*board.Card, error) {
 	if cfg.Workflow.Repo == "" {
-		return fmt.Errorf("workflow.repo is empty: in github mode it is REQUIRED — " +
+		return nil, fmt.Errorf("workflow.repo is empty: in github mode it is REQUIRED — " +
 			"inferring it from the remote would make Anchors write to another repository when someone " +
 			"works on a fork, and a write in the wrong place is not undone with a revert")
 	}
@@ -657,7 +720,7 @@ func nextFromBoard(root string, cfg *config.Config, agent, prefer string) error 
 	// de novo: perguntar a cada sessão é como se ensina alguém a responder sem ler.
 	local, err := ensureLocalDecision(root)
 	if err != nil {
-		return err
+		return nil, err
 	}
 
 	cli := board.Client{
@@ -672,7 +735,7 @@ func nextFromBoard(root string, cfg *config.Config, agent, prefer string) error 
 	// órfão, com a posse registrada e ninguém trabalhando nele.
 	card, err := cli.Mine(agent)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	if card != nil {
 		fmt.Printf("resuming your card — FINISH it before taking another\n")
@@ -690,10 +753,10 @@ func nextFromBoard(root string, cfg *config.Config, agent, prefer string) error 
 			board.DefaultClaimTimeout)
 		out, err := cli.AskAndWait(agent, board.ClaimWait{})
 		if err != nil {
-			return err
+			return nil, err
 		}
 		if out.Card == nil {
-			return reportClaimWithoutCard(out)
+			return nil, reportClaimWithoutCard(out)
 		}
 		card = out.Card
 		fmt.Println()
@@ -703,7 +766,7 @@ func nextFromBoard(root string, cfg *config.Config, agent, prefer string) error 
 	fmt.Printf("  state:    %s\n", strings.TrimPrefix(card.State, "anchors:"))
 	fmt.Printf("  owner:    %s\n\n", agent)
 	printBoardWork(root, card, agent)
-	return nil
+	return card, nil
 }
 
 // reportClaimWithoutCard says why the wait ended without a card, and what to do next.

@@ -43,3 +43,9 @@ Feature: BoardProtocol — the project's work in one shape, whatever backend hol
     Given tickets, plans and phases out of order
     When the board is sorted
     Then tickets are by id, plans by path and phases by code
+
+  @BRDPS-B07 @unit-level
+  Scenario: An action's answer names the protocol, the action and its ticket
+    Given a claim in local mode with no ticket, a preference asked, and a delivery record
+    When the answer is written
+    Then it names anchors.board/v1, the action and the mode, a null ticket, the preference, the record and the message

@@ -37,7 +37,7 @@ Each change takes the file's lock, so agents working at once lose nothing.
 ## Uso
 
 ```bash
-anchors progress
+anchors progress [flags]
 ```
 
 ## Flags
@@ -55,7 +55,7 @@ Add a demand, a stage or a task.
 #### Uso
 
 ```bash
-anchors progress add
+anchors progress add [flags]
 ```
 
 ### `anchors progress cancel`
@@ -97,7 +97,7 @@ Remove a stage left with no task.
 #### Uso
 
 ```bash
-anchors progress drop <stage>
+anchors progress drop <stage> [flags]
 ```
 
 ### `anchors progress move`
@@ -107,7 +107,7 @@ Take a task to another stage of its demand; its id and history stay.
 #### Uso
 
 ```bash
-anchors progress move <task> <demand|stage>
+anchors progress move <task> <demand|stage> [flags]
 ```
 
 ### `anchors progress rename`
@@ -117,7 +117,7 @@ Give a demand, a stage or a task a new title; its id and history stay.
 #### Uso
 
 ```bash
-anchors progress rename <demand|stage|task> <title>
+anchors progress rename <demand|stage|task> <title> [flags]
 ```
 
 ### `anchors progress reopen`
@@ -127,7 +127,7 @@ Put a task back to do.
 #### Uso
 
 ```bash
-anchors progress reopen <task>
+anchors progress reopen <task> [flags]
 ```
 
 ### `anchors progress replan`
@@ -212,7 +212,7 @@ Set a task's weight.
 #### Uso
 
 ```bash
-anchors progress weigh <task> <weight>
+anchors progress weigh <task> <weight> [flags]
 ```
 
 ## A fila de trabalho — família
@@ -227,6 +227,7 @@ Comandos da mesma família — o que distingue cada um:
 | [`anchors done`](/pt/docs/cli/commands/done/) | Close claimed task(s) (moves to the .anchors/done/ history) |
 | [`anchors drop`](/pt/docs/cli/commands/drop/) | Discard a task from the queue without completing it (removes; does not archive) |
 | [`anchors reclaim`](/pt/docs/cli/commands/reclaim/) | Return to the queue the tasks stuck in claimed (dead worker) |
+| [`anchors release`](/pt/docs/cli/commands/release/) | Hand back the work you hold, for whoever claims next |
 | [`anchors deliver`](/pt/docs/cli/commands/deliver/) | Record the delivery of a stage — the review trigger |
 | [`anchors decided`](/pt/docs/cli/commands/decided/) | Release the card `escalate --for-user` stopped, once the decision is made |
 | [`anchors discard`](/pt/docs/cli/commands/discard/) | Take off the board the card that no longer makes sense, without deleting it |

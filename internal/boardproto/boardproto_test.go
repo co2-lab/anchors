@@ -143,3 +143,19 @@ func TestSortIsStable(t *testing.T) {
 		t.Errorf("sorted: %+v %+v %+v", b.Tickets, b.Plans, b.Phases)
 	}
 }
+
+func TestActionAnswer(t *testing.T) {
+	t.Run("BRDPS-B07: An action's answer names the protocol, the action, the mode and its ticket", func(t *testing.T) {})
+	a := NewAction("claim", "local")
+	a.Preference = &Preference{Asked: "x", Honored: false}
+	a.Record, a.Message = "changes/x.md", "nothing to claim"
+	var sb strings.Builder
+	if err := a.Write(&sb); err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{`"protocol": "anchors.board/v1"`, `"action": "claim"`, `"mode": "local"`, `"ticket": null`, `"asked": "x"`, `"record": "changes/x.md"`, `"message": "nothing to claim"`} {
+		if !strings.Contains(sb.String(), want) {
+			t.Errorf("the answer lacks %s:\n%s", want, sb.String())
+		}
+	}
+}

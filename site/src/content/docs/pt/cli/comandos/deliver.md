@@ -48,6 +48,7 @@ anchors deliver [flags]
 | `--decision` |  | choice the ruler did not decide (repeatable) |
 | `--file` |  | file touched (repeatable) |
 | `--intent` |  | REQUIRED — what you claim to have done |
+| `--json` |  | write the delivery's answer in the protocol anchors.board/v1 (where it was recorded, and the card in github mode); the text goes to stderr |
 | `--root` | `.` | project root |
 | `--stage` |  | REQUIRED — stage delivered: spec\|code\|feature\|test\|plan |
 | `--uncovered` |  | what you know is not proven (repeatable) |
@@ -65,6 +66,7 @@ Comandos da mesma família — o que distingue cada um:
 | [`anchors done`](/pt/docs/cli/commands/done/) | Close claimed task(s) (moves to the .anchors/done/ history) |
 | [`anchors drop`](/pt/docs/cli/commands/drop/) | Discard a task from the queue without completing it (removes; does not archive) |
 | [`anchors reclaim`](/pt/docs/cli/commands/reclaim/) | Return to the queue the tasks stuck in claimed (dead worker) |
+| [`anchors release`](/pt/docs/cli/commands/release/) | Hand back the work you hold, for whoever claims next |
 | **`anchors deliver`** | Record the delivery of a stage — the review trigger |
 | [`anchors decided`](/pt/docs/cli/commands/decided/) | Release the card `escalate --for-user` stopped, once the decision is made |
 | [`anchors discard`](/pt/docs/cli/commands/discard/) | Take off the board the card that no longer makes sense, without deleting it |

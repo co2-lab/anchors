@@ -16,6 +16,7 @@ func Register(root *cobra.Command) {
 	root.AddCommand(newNextCmd())
 	root.AddCommand(newDoneCmd())
 	root.AddCommand(newDropCmd())
+	root.AddCommand(newReleaseCmd())
 	root.AddCommand(newEscalateCmd())
 	root.AddCommand(newReportBugCmd())
 	root.AddCommand(newDecidedCmd())

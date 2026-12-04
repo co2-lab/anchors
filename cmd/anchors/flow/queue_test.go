@@ -333,7 +333,7 @@ func TestNextFromBoard_needsTheRepo(t *testing.T) {
 	t.Run("WRQUW-X02: The board is not claimed without a repository", func(t *testing.T) {})
 	cfg := cfgGitHub()
 	cfg.Workflow.Repo = ""
-	if err := nextFromBoard(t.TempDir(), cfg, "h/a", ""); err == nil || !strings.Contains(err.Error(), "workflow.repo is empty") {
+	if _, err := nextFromBoard(t.TempDir(), cfg, "h/a", ""); err == nil || !strings.Contains(err.Error(), "workflow.repo is empty") {
 		t.Errorf("got %v", err)
 	}
 }

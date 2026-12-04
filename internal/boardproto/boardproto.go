@@ -374,3 +374,34 @@ func firstOf(a, b string) string {
 }
 
 func itoa(n int) string { return strconv.Itoa(n) }
+
+// Action is the answer of an action on the board — claim, release, deliver —: what was asked,
+// the ticket it acted on, or none, and what the backend said.
+type Action struct {
+	Protocol   string      `json:"protocol"`
+	Action     string      `json:"action"`
+	Mode       string      `json:"mode"`
+	Ticket     *Ticket     `json:"ticket"`
+	Preference *Preference `json:"preference,omitempty"`
+	// Record is where a delivery was recorded: the record file, or the card it was posted on.
+	Record  string `json:"record,omitempty"`
+	Message string `json:"message,omitempty"`
+}
+
+// Preference is the ticket an agent asked for, and whether the backend handed it.
+type Preference struct {
+	Asked   string `json:"asked"`
+	Honored bool   `json:"honored"`
+}
+
+// NewAction is the answer of an action in a mode, with no ticket yet.
+func NewAction(action, mode string) *Action {
+	return &Action{Protocol: Protocol, Action: action, Mode: mode}
+}
+
+// Write writes the action's answer as indented JSON.
+func (a *Action) Write(w interface{ Write([]byte) (int, error) }) error {
+	enc := json.NewEncoder(w)
+	enc.SetIndent("", "  ")
+	return enc.Encode(a)
+}

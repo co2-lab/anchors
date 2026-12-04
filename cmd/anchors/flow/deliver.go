@@ -13,6 +13,7 @@ import (
 
 	"github.com/co2-lab/anchors/cmd/anchors/common"
 	"github.com/co2-lab/anchors/internal/board"
+	"github.com/co2-lab/anchors/internal/boardproto"
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/mapx"
 	"github.com/co2-lab/anchors/internal/scan"
@@ -36,6 +37,7 @@ func newDeliverCmd() *cobra.Command {
 	var root, stage, unit, intent, agent, date string
 	var files, decisions, uncovered []string
 	var card int
+	var asJSON bool
 
 	cmd := &cobra.Command{
 		Use:   "deliver",
@@ -78,6 +80,19 @@ After this, the watcher queues the review task.`,
 			absRoot, err := config.AbsRoot(root)
 			if err != nil {
 				return err
+			}
+			// --json: the delivery's answer in the protocol anchors.board/v1 on stdout; what a
+			// person reads goes to stderr.
+			var act *boardproto.Action
+			if asJSON {
+				out := os.Stdout
+				os.Stdout = os.Stderr
+				defer func() {
+					os.Stdout = out
+					if act != nil {
+						_ = act.Write(out)
+					}
+				}()
 			}
 			if date == "" {
 				return fmt.Errorf("provide --date YYYY-MM-DD (Anchors does not read the clock: " +
@@ -167,12 +182,18 @@ After this, the watcher queues the review task.`,
 					"  it has no local code and no card. A change to it belongs to Anchors (`anchors doctor --fix`\n"+
 					"  replaces the file whole); to make it this project's, remove its `%s` line.\n",
 					c.Unit, scan.UpstreamMarker)
+				act = boardproto.NewAction("deliver", config.ModeGitHub)
+				act.Message = "nothing to record: " + c.Unit + " is an Anchors-seeded pipeline, owned upstream"
 				return nil
 			}
 			if cfg != nil && cfg.GitHubMode() {
-				if err := deliverToBoard(absRoot, cfg, c, card); err != nil {
+				got, err := deliverToBoard(absRoot, cfg, c, card)
+				if err != nil {
 					return err
 				}
+				act = boardproto.NewAction("deliver", config.ModeGitHub)
+				act.Ticket = ticketOfCard(got, "")
+				act.Record = fmt.Sprintf("github:#%d", got.Number)
 			} else {
 				p, err := change.Save(absRoot, c)
 				if err != nil {
@@ -180,7 +201,14 @@ After this, the watcher queues the review task.`,
 				}
 				rel, _ := filepath.Rel(absRoot, p)
 				fmt.Printf("✓ delivery recorded: %s\n", filepath.ToSlash(rel))
+				mode := config.ModeLocal
+				if cfg != nil && cfg.Workflow != nil && cfg.Workflow.Mode != "" {
+					mode = cfg.Workflow.Mode
+				}
+				act = boardproto.NewAction("deliver", mode)
+				act.Record = filepath.ToSlash(rel)
 			}
+			act.Message = "delivery of " + c.Unit + " (" + c.Stage + ") recorded"
 
 			// O REVIEW é a etapa que fecha o ciclo, e a que mais some. Medido: um agente
 			// registrou 7 entregas corretamente e o review nunca aconteceu — ele não tinha
@@ -215,6 +243,7 @@ After this, the watcher queues the review task.`,
 		},
 	}
 	cmd.Flags().StringVar(&root, "root", ".", "project root")
+	cmd.Flags().BoolVar(&asJSON, "json", false, "write the delivery's answer in the protocol anchors.board/v1 (where it was recorded, and the card in github mode); the text goes to stderr")
 	cmd.Flags().StringVar(&stage, "stage", "", "REQUIRED — stage delivered: spec|code|feature|test|plan")
 	cmd.Flags().StringVar(&unit, "unit", "", "REQUIRED — the file that identifies the unit of purpose")
 	cmd.Flags().StringSliceVar(&files, "file", nil, "file touched (repeatable)")
@@ -305,38 +334,38 @@ func upstreamUnit(root, unit string) bool {
 // were measured in the reference app: a PLAN card (`[plano] …`) has no `[CODE]` in its title, and a
 // change to generated files only (`docs/`, the map) has no unit in the map. Agents fell
 // back to writing the record by hand, outside the format the reviewer reads.
-func deliverToBoard(root string, cfg *config.Config, c change.Change, cardNumber int) error {
+func deliverToBoard(root string, cfg *config.Config, c change.Change, cardNumber int) (*board.Card, error) {
 	cli := board.Client{Repo: cfg.Workflow.Repo, Labels: cfg.Workflow.Labels}
 	if cardNumber > 0 {
 		card, err := cli.FindOpenByNumber(cardNumber)
 		if err != nil {
-			return err
+			return nil, err
 		}
 		if err := cli.Comment(card.Number, c.Render()); err != nil {
-			return err
+			return nil, err
 		}
 		fmt.Printf("✓ delivery recorded on issue #%d — %s\n", card.Number, card.Title)
-		return nil
+		return card, nil
 	}
 	codigo := codeOfUnit(root, c.Unit)
 	if codigo == "" {
-		return fmt.Errorf("could not find the CODE of unit `%s` in the map.\n"+
+		return nil, fmt.Errorf("could not find the CODE of unit `%s` in the map.\n"+
 			"  In `github` mode the delivery record goes to the ISSUE, and it is the code that\n"+
 			"  identifies it. Run `anchors map build` and check whether the unit is there —\n"+
 			"  or name the card with `--card <n>`", c.Unit)
 	}
 	card, err := cli.FindByCode(codigo)
 	if err != nil {
-		return fmt.Errorf("%w.\n"+
+		return nil, fmt.Errorf("%w.\n"+
 			"  In `github` mode the delivery is recorded on the card issue, and it must\n"+
 			"  exist and be OPEN. If the card was already closed, reopen it — or record the\n"+
 			"  delivery on the card that covers this work with `--card <n>`", err)
 	}
 	if err := cli.Comment(card.Number, c.Render()); err != nil {
-		return err
+		return nil, err
 	}
 	fmt.Printf("✓ delivery recorded on issue #%d — %s\n", card.Number, card.Title)
-	return nil
+	return card, nil
 }
 
 // codeOfUnit devolve o código da unidade a que um arquivo pertence.

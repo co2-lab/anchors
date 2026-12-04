@@ -61,6 +61,7 @@ returning it later only costs waiting, and forcing is explicit.
 | `TSQUT-B15` | A task whose target is an absolute path is checked at that path, so it is kept while the file exists. |
 | `TSQUT-B16` | A claim may pass over the pending tasks a filter names: they stay pending, and the first other pending task is claimed. (`ClaimSkipping`) |
 | `TSQUT-B17` | A claim may try first the pending tasks a preference names — the task an agent asked for —, then the others in their order; the preference never takes a task the filter leaves, nor one another worker holds. (`ClaimPreferring`) |
+| `TSQUT-B18` | A claimed task is handed back by its holder: it becomes pending, of no one; another worker's task, a task not claimed, and an unknown id are refused, each naming why. (`Release`) |
 
 ## Invariants
 

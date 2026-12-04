@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:6c86dc89457fb1a5 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:e62f87eb77b13f0f — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1076,11 +1076,21 @@ is what the test proves.
 
 - [next --prefer claims the task asked for when it can](layers/comando.md#wrquw--workqueue--list-pull-close-and-discard-the-work-from-the-local-queue-or-from-the-board) `WRQUW-B23`
 
-- [The root holds exactly the nineteen flow commands after registration](layers/comando.md#flrgf--flowregister--attach-the-flow-domains-commands-to-the-root-command-once-each) `FLRGF-B01`
+- [The root holds exactly the twenty flow commands after registration](layers/comando.md#flrgf--flowregister--attach-the-flow-domains-commands-to-the-root-command-once-each) `FLRGF-B01`
 
 - [The watcher's controls live under watch](layers/comando.md#flrgf--flowregister--attach-the-flow-domains-commands-to-the-root-command-once-each) `FLRGF-B02`
 
 - [No flow command is attached twice](layers/comando.md#flrgf--flowregister--attach-the-flow-domains-commands-to-the-root-command-once-each) `FLRGF-I01`
+
+- [In the local queue the holder releases the task it names](layers/comando.md#rlsac--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1) `RLSAC-B01`
+
+- [In github mode the agent releases the card it holds](layers/comando.md#rlsac--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1) `RLSAC-B02`
+
+- [next --json answers the claim](layers/comando.md#rlsac--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1) `RLSAC-B03`
+
+- [deliver --json answers where the delivery was recorded](layers/comando.md#rlsac--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1) `RLSAC-B04`
+
+- [release with no reason is refused](layers/comando.md#rlsac--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1) `RLSAC-E01`
 
 - [The report has the bug form's sections](layers/comando.md#rpbug--reportbug--report-a-bug-in-anchors-itself-where-it-is-fixed-for-every-project) `RPBUG-B01`
 
@@ -6940,6 +6950,8 @@ is what the test proves.
 
 - [Two reads of the same state are the same document](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it) `BRDPS-B06`
 
+- [An action's answer names the protocol, the action and its ticket](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it) `BRDPS-B07`
+
 - [The key joins the stage and the normalised unit](layers/infra.md#chrcc--changerecord--the-delivery-record-an-agent-leaves-when-it-finishes-a-stage) `CHRCC-B01`
 
 - [A pending record lives in the changes folder under its key](layers/infra.md#chrcc--changerecord--the-delivery-record-an-agent-leaves-when-it-finishes-a-stage) `CHRCC-B02`
@@ -7929,6 +7941,8 @@ is what the test proves.
 - [A claim passes over the tasks a filter names](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it) `TSQUT-B16`
 
 - [A claim tries first the task an agent asked for](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it) `TSQUT-B17`
+
+- [The holder hands a claimed task back](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it) `TSQUT-B18`
 
 - [The lower convention derives the lower-case prefix](layers/infra.md#rcdlr--recodedialect--the-projects-own-surfaces-of-a-code-testid-prefixes-and-file-names) `RCDLR-B01`
 

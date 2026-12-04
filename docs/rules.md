@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:53b7af58976b49cf — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:68e0132516e9b0bc — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1182,11 +1182,23 @@ in `layers/`.
 
 ### [FLRGF — FlowRegister — attach the flow domain's commands to the root command, once each](layers/comando.md#flrgf--flowregister--attach-the-flow-domains-commands-to-the-root-command-once-each)
 
-- [FLRGF-B01 — After registration the root holds exactly the nineteen flow commands: backfill-labels, decided, deliver, discard, done, drop, escalate, merge-progress, monitor, next, pr-body, progress, queue, reclaim, report-bug, task-status, unblock, watch and work.](layers/comando.md#flrgf--flowregister--attach-the-flow-domains-commands-to-the-root-command-once-each)
+- [FLRGF-B01 — After registration the root holds exactly the twenty flow commands: backfill-labels, decided, deliver, discard, done, drop, escalate, merge-progress, monitor, next, pr-body, progress, queue, reclaim, release, report-bug, task-status, unblock, watch and work.](layers/comando.md#flrgf--flowregister--attach-the-flow-domains-commands-to-the-root-command-once-each)
 
 - [FLRGF-B02 — The watcher's control commands (start, run, status, stop, pause, resume, logs) arrive under `watch`, not at the root.](layers/comando.md#flrgf--flowregister--attach-the-flow-domains-commands-to-the-root-command-once-each)
 
 - [FLRGF-I01 — Each flow command is attached to the root exactly once.](layers/comando.md#flrgf--flowregister--attach-the-flow-domains-commands-to-the-root-command-once-each)
+
+### [RLSAC — ReleaseAndActions — the board's actions answered in the protocol anchors.board/v1](layers/comando.md#rlsac--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1)
+
+- [RLSAC-B01 — In the local queue `release` turns the task its holder names back to pending, of no one; a task another worker holds, or one not claimed, is refused. (`releaseTask`)](layers/comando.md#rlsac--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1)
+
+- [RLSAC-B02 — In github mode `release` writes `anchors-owner: (liberado) — <reason>` on the card this agent holds, and answers it free; a number other than the card held, or no card held, is refused. (`releaseCard`)](layers/comando.md#rlsac--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1)
+
+- [RLSAC-B03 — `next --json` answers the claim: the ticket claimed — the local task, or the GitHub card held by the agent — or none, and the preference asked with whether it was honored. (`claimAction`, `ticketOfCard`, `preferredCard`)](layers/comando.md#rlsac--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1)
+
+- [RLSAC-B04 — `deliver --json` answers the delivery: where it was recorded — the record file, or the card it was posted on, with its ticket —, and the unit and stage.](layers/comando.md#rlsac--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1)
+
+- [RLSAC-E01 — `release` with no reason, or in the local queue with no task named.](layers/comando.md#rlsac--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1)
 
 ### [RPBUG — ReportBug — report a bug in Anchors itself, where it is fixed for every project](layers/comando.md#rpbug--reportbug--report-a-bug-in-anchors-itself-where-it-is-fixed-for-every-project)
 
@@ -7634,6 +7646,8 @@ in `layers/`.
 
 - [BRDPS-B06 — Two reads of the same state are the same document: tickets ordered by id, plans by path, phases by code. (`Sort`)](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it)
 
+- [BRDPS-B07 — An action's answer names the protocol, the action and the mode, the ticket it acted on — or none —, the preference asked with whether it was honored, where a delivery was recorded, and what the backend said; it is written as indented JSON. (`Action`, `NewAction`, `Preference`)](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it)
+
 ### [CHRCC — ChangeRecord — the delivery record an agent leaves when it finishes a stage](layers/infra.md#chrcc--changerecord--the-delivery-record-an-agent-leaves-when-it-finishes-a-stage)
 
 - [CHRCC-B01 — The key of a record is its stage, two hyphens, its unit with the extension dropped and every `/`, `\`, space and `.` turned into a hyphen (leading and trailing hyphens trimmed), a hyphen, and the first 8 hex digits of the SHA-256 of the unit with `\` written as `/`.](layers/infra.md#chrcc--changerecord--the-delivery-record-an-agent-leaves-when-it-finishes-a-stage)
@@ -8711,6 +8725,8 @@ in `layers/`.
 - [TSQUT-B16 — A claim may pass over the pending tasks a filter names: they stay pending, and the first other pending task is claimed. (`ClaimSkipping`)](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it)
 
 - [TSQUT-B17 — A claim may try first the pending tasks a preference names — the task an agent asked for —, then the others in their order; the preference never takes a task the filter leaves, nor one another worker holds. (`ClaimPreferring`)](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it)
+
+- [TSQUT-B18 — A claimed task is handed back by its holder: it becomes pending, of no one; another worker's task, a task not claimed, and an unknown id are refused, each naming why. (`Release`)](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it)
 
 - [TSQUT-I01 — A task is never claimed twice, however many workers claim at once.](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it)
 
