@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:5ab4474dd897b963 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:932524be7ae6749b — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -2993,6 +2993,12 @@ is what the test proves.
 - [A file edited in the tree with comments alone keeps on disk its revisions and its measurement](layers/comando.md#mpsyn--mapsyncforcommit--the-commit-carries-the-map-a-build-of-the-commit-makes) `MPSYN-B10`
 
 - [A plan the commit moves takes its demand along, and the progress file is staged when nothing else of it is unstaged](layers/comando.md#mpsyn--mapsyncforcommit--the-commit-carries-the-map-a-build-of-the-commit-makes) `MPSYN-B11`
+
+- [A check's report holds the counts and the findings](layers/comando.md#msrjn--measurejson--what-check-and-doctor-found-as-versioned-contracts) `MSRJN-B01`
+
+- [The doctor's report holds the map's size and the findings](layers/comando.md#msrjn--measurejson--what-check-and-doctor-found-as-versioned-contracts) `MSRJN-B02`
+
+- [check --json and doctor --json write the report alone on stdout](layers/comando.md#msrjn--measurejson--what-check-and-doctor-found-as-versioned-contracts) `MSRJN-B03`
 
 - [A review is written to the reviews' file and committed alone](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook) `PRCMS-B01`
 

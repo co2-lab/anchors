@@ -48,6 +48,7 @@ anchors check [flags]
 | `--fix` |  | self-healer: applies the automatic repairs (e.g. fixes updated_at) before confronting |
 | `--head` |  | with --base auto: the branch being judged (default $GITHUB_HEAD_REF, $GITHUB_REF_NAME, the branch checked out) |
 | `--index` |  | the gates read the files as the git index has them — what the commit records (the pre-commit mode) |
+| `--json` |  | write the result in the contract anchors.check/v1 (the scope, whether the blocking gates passed, each gate's counts and every finding); the table goes to stderr |
 | `--map` |  | path to the map |
 | `--no-cache` |  | runs every project tool, even one whose gate keeps its verdict over the same inputs (`cache:`) |
 | `--no-record` |  | report only: neither stamps the map nor opens issues |

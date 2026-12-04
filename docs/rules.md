@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:b5f18afddb9f7508 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:1a15fa35007cfe30 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -3261,6 +3261,14 @@ in `layers/`.
 - [MPSYN-B04 — A map git does not track, or no map, is left alone and nothing is staged.](layers/comando.md#mpsyn--mapsyncforcommit--the-commit-carries-the-map-a-build-of-the-commit-makes)
 
 - [MPSYN-E01 — The index cannot be read or the map cannot be written or staged.](layers/comando.md#mpsyn--mapsyncforcommit--the-commit-carries-the-map-a-build-of-the-commit-makes)
+
+### [MSRJN — MeasureJSON — what check and doctor found, as versioned contracts](layers/comando.md#msrjn--measurejson--what-check-and-doctor-found-as-versioned-contracts)
+
+- [MSRJN-B01 — A check's report names `anchors.check/v1`, the time, the scope and whether the blocking gates passed; each gate's verdicts by level, ordered by name; and every verdict that is neither a pass nor indeterminate — its gate, rule, target, verdict, whether it blocks, the waiver that matched and the detail —, ordered by gate and target. (`checkReport`, `verdictName`)](layers/comando.md#msrjn--measurejson--what-check-and-doctor-found-as-versioned-contracts)
+
+- [MSRJN-B02 — The doctor's report names `anchors.doctor/v1`, the time, the map's nodes, edges and layers, and every finding with its check, severity, subject and detail; no finding is an empty list. (`doctorReport`)](layers/comando.md#msrjn--measurejson--what-check-and-doctor-found-as-versioned-contracts)
+
+- [MSRJN-B03 — `check --json` and `doctor --json` write their report on stdout, and the table, the notes and what a repair says go to stderr. (`writeJSON`)](layers/comando.md#msrjn--measurejson--what-check-and-doctor-found-as-versioned-contracts)
 
 ### [PRCMS — PushReview — the review of what a push sends, recorded by whoever pushes and confronted by the pre-push hook](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
 

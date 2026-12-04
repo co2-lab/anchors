@@ -263,7 +263,6 @@ governs:
 # declaracao, os gates que leem codigo ficam INDETERMINADOS e dizem que ficaram, em vez
 # de aprovar o que nao conferiram.
 dialect:
-  family: go
   # What asserts in a test here: the testing package's failures, and the helpers that fail
   # the test for it. How a test opens and where its block ends came from the Go family's
   # example, written by `anchors migrate` (format 8): nothing is read that is not declared.

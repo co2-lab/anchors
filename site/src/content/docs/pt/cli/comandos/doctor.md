@@ -35,6 +35,7 @@ anchors doctor [flags]
 | --- | --- | --- |
 | `--check-pipelines` |  | exits with 1 if any Anchors pipeline is out of date (so CI can self-verify) |
 | `--fix` |  | creates what is missing in the `github` mode environment (pipelines, labels, branch protection). IDEMPOTENT: in an already set-up repository it changes nothing, and it is safe to always run |
+| `--json` |  | write the diagnosis in the contract anchors.doctor/v1 (the map's size and every finding) |
 | `--map` |  | path to the map |
 | `--root` | `.` | project root |
 

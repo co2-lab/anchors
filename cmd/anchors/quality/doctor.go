@@ -7,12 +7,13 @@ package quality
 import (
 	"context"
 	"fmt"
-	"github.com/co2-lab/anchors/internal/i18n"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
 	"time"
+
+	"github.com/co2-lab/anchors/internal/i18n"
 
 	"github.com/co2-lab/anchors/cmd/anchors/common"
 	"github.com/co2-lab/anchors/internal/change"
@@ -27,6 +28,7 @@ func newDoctorCmd() *cobra.Command {
 	var root, mapPath string
 	var corrigir bool
 	var soPipelines bool
+	var asJSON bool
 	cmd := &cobra.Command{
 		Use: "doctor",
 
@@ -76,7 +78,20 @@ change.`,
 			}
 
 			rep := health.Diagnose(g, cfg, absRoot)
-			printReport(rep)
+			if asJSON {
+				// --json: the diagnosis in the contract anchors.doctor/v1 on stdout; what a
+				// repair says goes to stderr.
+				if err := writeJSON(os.Stdout, doctorReport(rep, time.Now())); err != nil {
+					return err
+				}
+				if corrigir {
+					out := os.Stdout
+					os.Stdout = os.Stderr
+					defer func() { os.Stdout = out }()
+				}
+			} else {
+				printReport(rep)
+			}
 			if corrigir {
 				return repairEnvironment(absRoot, cfg)
 			}
@@ -96,6 +111,7 @@ change.`,
 	cmd.Flags().BoolVar(&corrigir, "fix", false,
 		"creates what is missing in the `github` mode environment (pipelines, labels, branch protection). "+
 			"IDEMPOTENT: in an already set-up repository it changes nothing, and it is safe to always run")
+	cmd.Flags().BoolVar(&asJSON, "json", false, "write the diagnosis in the contract anchors.doctor/v1 (the map's size and every finding)")
 	cmd.Flags().BoolVar(&soPipelines, "check-pipelines", false,
 		"exits with 1 if any Anchors pipeline is out of date (so CI can self-verify)")
 	return cmd

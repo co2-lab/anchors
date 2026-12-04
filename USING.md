@@ -347,6 +347,14 @@ de onde o ramo saiu, que é a com menos commits desde o merge base. A CI, o hook
 avulso medem assim o mesmo recorte. A base é lida de `origin/`, e por isso o checkout da CI precisa do
 histórico (`fetch-depth: 0`).
 
+### Medições em JSON
+
+`anchors check --json` e `anchors doctor --json` escrevem o resultado num documento versionado
+(`anchors.check/v1`, `anchors.doctor/v1`), no mesmo envelope do board: nome e versão do contrato e a
+hora. O check traz o escopo, se os gates bloqueantes passaram, as contagens de cada gate e cada
+veredito que não é passe; o doctor, o tamanho do mapa e cada achado com a severidade. O texto vai para
+o stderr, e o código de saída do check continua 1 quando um gate bloqueante falha.
+
 ### Pedir uma atividade
 
 `anchors next --prefer <card>` diz qual trabalho o agente prefere: no modo github, o número do card

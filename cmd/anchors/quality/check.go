@@ -44,6 +44,7 @@ func newCheckCmd() *cobra.Command {
 	var skipRegras string
 	var msgPath string
 	var baseFlag, headFlag, baseMsgs string
+	var asJSON bool
 	cmd := &cobra.Command{
 		Use:   "check",
 		Short: "Run the quality gates (the pipeline)",
@@ -70,6 +71,19 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 			absRoot, err := config.AbsRoot(root)
 			if err != nil {
 				return err
+			}
+			// --json: the result in the contract anchors.check/v1 on stdout; the table and
+			// every note a person reads go to stderr.
+			var report *CheckReport
+			if asJSON {
+				out := os.Stdout
+				os.Stdout = os.Stderr
+				defer func() {
+					os.Stdout = out
+					if report != nil {
+						_ = writeJSON(out, report)
+					}
+				}()
 			}
 			// The files after the flags join `--changed` (`--changed a b c`).
 			extra, err := positionalFiles(absRoot, "check", args)
@@ -315,6 +329,10 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 			gate.SetNoToolCache(noCache)
 			results := gate.RunWithWaiver(cfg.Gates, nodes, absRoot, g, cfg, all, dispensa)
 			profile := gate.Aggregate(results)
+			if asJSON {
+				r := checkReport(profile, scope, time.Now())
+				report = &r
+			}
 			printProfile(profile, onlyIssues, showDrift, showSkips)
 			printIdleWaivers(dispensa, results, cfg.Gates)
 			reportTiming(showTiming, profile)
@@ -457,6 +475,7 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 	cmd.Flags().StringVar(&mapPath, "map", "", "path to the map")
 	cmd.Flags().BoolVar(&fromIndex, "index", false, "the gates read the files as the git index has them — what the commit records (the pre-commit mode)")
 	cmd.Flags().StringSliceVar(&changed, "changed", nil, "changed file(s) — repeatable, comma-separated, or listed after the flags; the gates run ONCE over the union of the impact paths")
+	cmd.Flags().BoolVar(&asJSON, "json", false, "write the result in the contract anchors.check/v1 (the scope, whether the blocking gates passed, each gate's counts and every finding); the table goes to stderr")
 	cmd.Flags().StringVar(&baseFlag, "base", "", "judge what the branch changed since it left this base (a ref), or `auto`: the base the pull request names, else the one the branch_flow sends the branch to")
 	cmd.Flags().StringVar(&headFlag, "head", "", "with --base auto: the branch being judged (default $GITHUB_HEAD_REF, $GITHUB_REF_NAME, the branch checked out)")
 	cmd.Flags().BoolVar(&all, "all", false, "scan every node (the full picture; expensive)")
