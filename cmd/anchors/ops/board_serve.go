@@ -14,6 +14,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/co2-lab/anchors/internal/boardproto"
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/initx"
 	"github.com/itchyny/gojq"
@@ -45,7 +46,7 @@ import (
 // Sem ele o comando falharia onde a varredura funcionaria — e um board que não sobe é
 // pior que um board com alguns segundos de atraso.
 func newBoardCmd() *cobra.Command {
-	var root string
+	var root, from string
 	var asJSON bool
 	cmd := &cobra.Command{
 		Use:   "board",
@@ -66,7 +67,7 @@ in A2A's task states), the plans and their phases, and the weighted progress.`,
 			if err != nil {
 				return err
 			}
-			b, err := buildBoard(absRoot, time.Now())
+			b, err := buildBoardFrom(absRoot, from, time.Now())
 			if err != nil {
 				return err
 			}
@@ -75,6 +76,7 @@ in A2A's task states), the plans and their phases, and the weighted progress.`,
 	}
 	cmd.Flags().StringVar(&root, "root", ".", "project root")
 	cmd.Flags().BoolVar(&asJSON, "json", false, "write the board in the protocol anchors.board/v1")
+	cmd.Flags().StringVar(&from, "from", "", "github mode: read the cards from a board.json the collection already wrote (the pipeline's), instead of collecting them again")
 	cmd.AddCommand(newBoardServeCmd())
 	return cmd
 }
@@ -139,6 +141,8 @@ re-read. It serves to keep the board from overloading the API when a lot happens
 				w.Header().Set("Cache-Control", "no-store")
 				w.Write(dados)
 			})
+			// The same live read, in the protocol anchors.board/v1 (BRDJN-B04).
+			mux.HandleFunc("/board.v1.json", boardV1Handler(".", f.leia))
 			mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 				w.Header().Set("Content-Type", "text/html; charset=utf-8")
 				w.Write([]byte(html))
@@ -480,4 +484,24 @@ func runBoardJQ(expr, input string, coment any) ([]byte, error) {
 		return nil, e
 	}
 	return json.Marshal(v)
+}
+
+// boardV1Handler serves the live read in the protocol anchors.board/v1: the cards read is
+// converted with the plans, phases and progress of the project at root. A read that fails is
+// the error, given to the client.
+func boardV1Handler(root string, read func() ([]byte, error)) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		dados, err := read()
+		var b *boardproto.Board
+		if err == nil {
+			b, err = buildBoardWith(root, func(string) ([]byte, error) { return dados, nil }, time.Now())
+		}
+		if err != nil {
+			http.Error(w, fmt.Sprintf(`{"error":%q}`, err.Error()), http.StatusBadGateway)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		w.Header().Set("Cache-Control", "no-store")
+		_ = b.Write(w)
+	}
 }

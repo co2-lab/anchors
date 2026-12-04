@@ -76,6 +76,7 @@ card back to its author, and at the merge says on the card when the work landed 
 | `FLWRF-B21` | A rejected verdict sends the card back to to-do, owned again by the owner before the reviewer; an approved verdict leaves the card for the merge. |
 | `FLWRF-B22` | When the assigned reviewer's verdict is `approved` and findings are still open under the card (labeled `anchors:under-<card>`, or the old `anchors:sob-<card>`), the PR checks comment on the PR naming each, once per head commit, and do not change the review status: the approval stands, and the findings are seen. |
 | `FLWRF-B23` | The claim pipeline takes the agent's preference as an optional input (`prefer`: a card number or a unit code): it moves that card to the head of the candidates only when it is among the available ones, before the scan that checks every candidate, and says whether the preference was honored or which card the board's order gave instead; the agent's own card still wins. |
+| `FLWRF-B24` | The board pipeline publishes, beside the page's `board.json`, the same board in the protocol `anchors.board/v1` (`board.v1.json`), built by `anchors board --json --from` the board it already collected — no other read of the API —; a failure warns and leaves the page as it was. |
 
 ## Invariants
 

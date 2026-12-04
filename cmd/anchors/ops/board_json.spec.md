@@ -29,6 +29,8 @@ the progress file. Without `--json` the command shows its help.
 | --- | --- |
 | `BRDJN-B01` | In local or manual mode — or with no mode — the board holds the local queue's tasks and the issue folders' findings, each plan of the map with its title and `needs:`, the phases each plan catalogs with their titles and dependencies, and the weighted progress of the demands the progress file counts, with each demand's own. (`buildBoard`, `plansAndPhases`, `boardProgress`) |
 | `BRDJN-B02` | In github mode the board names the repository and holds its cards, as the GitHub collection reads them, in place of the local queue. (`collectGitHub`) |
+| `BRDJN-B03` | With `--from <board.json>`, github mode reads the cards of a board the collection already wrote — the pipeline's — and collects nothing. (`buildBoardFrom`, `buildBoardWith`) |
+| `BRDJN-B04` | `anchors board serve` serves the same live read in the protocol at `/board.v1.json`, with the project's plans, phases and progress; a read that fails is the error, given to the client. (`boardV1Handler`) |
 
 ## Errors
 

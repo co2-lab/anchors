@@ -28,6 +28,22 @@ var collectGitHub = coletaCompleta
 // workflow's backend — the GitHub repository's cards in github mode, else the local queue and
 // issue folders —, the plans and phases of the map, and the weighted progress.
 func buildBoard(root string, now time.Time) (*boardproto.Board, error) {
+	return buildBoardFrom(root, "", now)
+}
+
+// buildBoardFrom is buildBoard reading, in github mode, the cards of a board the collection
+// already wrote (`from`, the pipeline's board.json) instead of collecting them again.
+func buildBoardFrom(root, from string, now time.Time) (*boardproto.Board, error) {
+	source := collectGitHub
+	if from != "" {
+		source = func(string) ([]byte, error) { return os.ReadFile(from) }
+	}
+	return buildBoardWith(root, source, now)
+}
+
+// buildBoardWith is the board with the GitHub cards read from source — a collection, a file,
+// or the live read `board serve` already holds.
+func buildBoardWith(root string, source func(repo string) ([]byte, error), now time.Time) (*boardproto.Board, error) {
 	cfg, err := config.Load(filepath.Join(root, config.DefaultFile))
 	if err != nil {
 		return nil, fmt.Errorf("load config: %w", err)
@@ -39,7 +55,7 @@ func buildBoard(root string, now time.Time) (*boardproto.Board, error) {
 	b := boardproto.New(mode, now.UTC().Format(time.RFC3339))
 	if cfg.GitHubMode() {
 		b.Repo = cfg.Workflow.Repo
-		raw, err := collectGitHub(cfg.Workflow.Repo)
+		raw, err := source(cfg.Workflow.Repo)
 		if err != nil {
 			return nil, err
 		}

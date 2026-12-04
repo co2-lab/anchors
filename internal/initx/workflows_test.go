@@ -4193,3 +4193,17 @@ func TestClaimTakesTheAgentsPreference(t *testing.T) {
 		t.Error("the preference reorders the candidates before the scan that checks each one")
 	}
 }
+
+func TestBoardPublishesTheProtocol(t *testing.T) {
+	t.Run("FLWRF-B24: The board pipeline publishes the board in the protocol anchors.board/v1 beside the page's board.json, from what it already collected, and a failure leaves the page as it was", func(t *testing.T) {})
+	b, err := fs.ReadFile(workflowsFS, "workflows/anchors-board.yml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := string(b)
+	for _, want := range []string{"anchors board --json --from _board/board.json > _board/board.v1.json", "::warning::", `[ -f _board/board.v1.json ] && cp _board/board.v1.json "$SUBPASTA/"`} {
+		if !strings.Contains(s, want) {
+			t.Errorf("the board pipeline lacks %q", want)
+		}
+	}
+}

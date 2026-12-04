@@ -28,6 +28,7 @@ anchors board [flags]
 
 | Flag | Padrão | O que faz |
 | --- | --- | --- |
+| `--from` |  | github mode: read the cards from a board.json the collection already wrote (the pipeline's), instead of collecting them again |
 | `--json` |  | write the board in the protocol anchors.board/v1 |
 | `--root` | `.` | project root |
 

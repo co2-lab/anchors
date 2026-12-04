@@ -459,6 +459,13 @@ jobs:
           mv _board/dados.json _board/board.json
           echo "$(jq '.items | length' _board/board.json) card(s) no board"
 
+          # O MESMO BOARD NO PROTOCOLO `anchors.board/v1`, para quem o consome de fora (um
+          # orquestrador): os cards já coletados, os planos e as fases do mapa, o progresso.
+          # Lido do board.json acima — nenhuma coleta a mais na API. Se falhar, o board da
+          # página continua: o protocolo é um arquivo a mais, não uma dependência dela.
+          anchors board --json --from _board/board.json > _board/board.v1.json \
+            || { echo "::warning::anchors board --json falhou — board.v1.json não publicado"; rm -f _board/board.v1.json; }
+
       - name: Montar a página
         run: cp .github/anchors-board.html _board/index.html
 
@@ -499,6 +506,7 @@ jobs:
           rm -rf "$SUBPASTA"
           mkdir -p "$SUBPASTA"
           cp _board/board.json _board/index.html "$SUBPASTA/"
+          [ -f _board/board.v1.json ] && cp _board/board.v1.json "$SUBPASTA/"
           # `.nojekyll` porque o Jekyll ignora pastas iniciadas por `_` e reescreve o que
           # não entende. O board é HTML puro e não quer processamento nenhum.
           touch .nojekyll

@@ -207,3 +207,9 @@ Feature: FlowWorkflows — declare the pipelines of the work flow, find what is 
     Given the seeded claim pipeline
     When its input and its scan are read
     Then it takes prefer, moves the card ahead only when it is available, before the scan, and says whether it was honored
+
+  @FLWRF-B24 @unit-level
+  Scenario: The board pipeline publishes the protocol beside the page
+    Given the seeded board pipeline
+    When its steps are read
+    Then it writes board.v1.json from the collected board.json, warns on failure, and publishes it beside the page

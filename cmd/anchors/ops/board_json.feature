@@ -25,3 +25,15 @@ Feature: BoardJSON — anchors board --json, the board in the protocol anchors.b
     Given a project with no anchors.yaml, and a github project whose collection answers no JSON
     When the board is built
     Then each is an error, the second naming the GitHub board
+
+  @BRDJN-B03 @unit-level
+  Scenario: --from reads the board the collection already wrote
+    Given a github project and the pipeline's board.json with one card
+    When the board is built from that file
+    Then it holds the card with its phase and needs, and nothing is collected
+
+  @BRDJN-B04 @unit-level
+  Scenario: board serve serves the protocol beside the page
+    Given a live read with one card, and one that fails
+    When /board.v1.json is asked
+    Then the first answers the board in the protocol, and the second the error

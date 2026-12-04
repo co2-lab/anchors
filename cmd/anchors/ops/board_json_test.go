@@ -5,6 +5,8 @@
 package ops
 
 import (
+	"errors"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
@@ -110,5 +112,37 @@ func TestBoardJSON_refusals(t *testing.T) {
 	collectGitHub = func(string) ([]byte, error) { return []byte("not json"), nil }
 	if _, err := buildBoard(root, time.Now()); err == nil || !strings.Contains(err.Error(), "GitHub board") {
 		t.Errorf("an unreadable board: %v", err)
+	}
+}
+
+func TestBoardJSON_fromTheCollectedBoard(t *testing.T) {
+	t.Run("BRDJN-B03: --from reads the cards of a board.json the collection already wrote, collecting nothing", func(t *testing.T) {})
+	root := boardProject(t, "version: 8\nlayers: {}\nworkflow:\n  mode: github\n  repo: o/r\n  labels: [anchors]\n")
+	writeFile(t, root, "_board/board.json", `{"takenAt":"t","repo":"o/r","items":[{"number":3,"title":"[ABCDE] x","state":"anchors:to-do","needs":["PLANX-W01"],"parent":"PLANX-W02"}]}`)
+	prev := collectGitHub
+	defer func() { collectGitHub = prev }()
+	collectGitHub = func(string) ([]byte, error) { t.Error("no collection when --from is given"); return nil, nil }
+	b, err := buildBoardFrom(root, filepath.Join(root, "_board/board.json"), time.Now())
+	if err != nil || len(b.Tickets) != 1 || b.Tickets[0].Phase != "PLANX-W02" || strings.Join(b.Tickets[0].Needs, ",") != "PLANX-W01" || len(b.Phases) != 2 {
+		t.Errorf("the collected cards, with the map's phases: %v %+v", err, b)
+	}
+}
+
+func TestBoardServe_protocol(t *testing.T) {
+	t.Run("BRDJN-B04: board serve serves the live read in the protocol at /board.v1.json, and a failed read as the error", func(t *testing.T) {})
+	root := boardProject(t, "version: 8\nlayers: {}\nworkflow:\n  mode: github\n  repo: o/r\n  labels: [anchors]\n")
+	h := boardV1Handler(root, func() ([]byte, error) {
+		return []byte(`{"items":[{"number":9,"title":"t","state":"anchors:in-test"}]}`), nil
+	})
+	rec := httptest.NewRecorder()
+	h(rec, httptest.NewRequest("GET", "/board.v1.json", nil))
+	if rec.Code != 200 || !strings.Contains(rec.Body.String(), `"protocol": "anchors.board/v1"`) || !strings.Contains(rec.Body.String(), `"github:#9"`) {
+		t.Errorf("served: %d %s", rec.Code, rec.Body.String())
+	}
+	bad := boardV1Handler(root, func() ([]byte, error) { return nil, errors.New("rate limited") })
+	rec = httptest.NewRecorder()
+	bad(rec, httptest.NewRequest("GET", "/board.v1.json", nil))
+	if rec.Code != 502 || !strings.Contains(rec.Body.String(), "rate limited") {
+		t.Errorf("a failed read: %d %s", rec.Code, rec.Body.String())
 	}
 }

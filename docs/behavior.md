@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:e62f87eb77b13f0f — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:5ab4474dd897b963 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1847,6 +1847,10 @@ is what the test proves.
 - [In github mode the board holds the repository's cards](layers/comando.md#brdjn--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1) `BRDJN-B02`
 
 - [A configuration that does not load, or a GitHub board that cannot be read, is an error](layers/comando.md#brdjn--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1) `BRDJN-E01`
+
+- [--from reads the board the collection already wrote](layers/comando.md#brdjn--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1) `BRDJN-B03`
+
+- [board serve serves the protocol beside the page](layers/comando.md#brdjn--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1) `BRDJN-B04`
 
 - [The live payload says it is live and stamps the read time](layers/comando.md#brsrb--boardserve--the-board-page-served-locally-with-live-state-read-from-the-host-only-when-something-changed) `BRSRB-B01`
 
@@ -7747,6 +7751,8 @@ is what the test proves.
 - [An approval with findings still open under the card is told](layers/infra.md#flwrf--flowworkflows--declare-the-pipelines-of-the-work-flow-find-what-is-missing-or-broken-and-seed-them-without-taking-over-what-the-team-owns) `FLWRF-B22`
 
 - [The claim pipeline takes the agent's preference](layers/infra.md#flwrf--flowworkflows--declare-the-pipelines-of-the-work-flow-find-what-is-missing-or-broken-and-seed-them-without-taking-over-what-the-team-owns) `FLWRF-B23`
+
+- [The board pipeline publishes the protocol beside the page](layers/infra.md#flwrf--flowworkflows--declare-the-pipelines-of-the-work-flow-find-what-is-missing-or-broken-and-seed-them-without-taking-over-what-the-team-owns) `FLWRF-B24`
 
 - [A card whose marker only starts with the key is not the issue's](layers/infra.md#ghigt--githubissues--the-issue-lifecycle-on-the-repositorys-cards-when-the-project-works-on-github) `GHIGT-B01`
 

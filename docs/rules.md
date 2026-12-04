@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:68e0132516e9b0bc — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:b5f18afddb9f7508 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2031,6 +2031,10 @@ in `layers/`.
 - [BRDJN-B01 — In local or manual mode — or with no mode — the board holds the local queue's tasks and the issue folders' findings, each plan of the map with its title and `needs:`, the phases each plan catalogs with their titles and dependencies, and the weighted progress of the demands the progress file counts, with each demand's own. (`buildBoard`, `plansAndPhases`, `boardProgress`)](layers/comando.md#brdjn--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1)
 
 - [BRDJN-B02 — In github mode the board names the repository and holds its cards, as the GitHub collection reads them, in place of the local queue. (`collectGitHub`)](layers/comando.md#brdjn--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1)
+
+- [BRDJN-B03 — With `--from <board.json>`, github mode reads the cards of a board the collection already wrote — the pipeline's — and collects nothing. (`buildBoardFrom`, `buildBoardWith`)](layers/comando.md#brdjn--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1)
+
+- [BRDJN-B04 — `anchors board serve` serves the same live read in the protocol at `/board.v1.json`, with the project's plans, phases and progress; a read that fails is the error, given to the client. (`boardV1Handler`)](layers/comando.md#brdjn--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1)
 
 - [BRDJN-E01 — The configuration does not load, the GitHub collection fails, or its answer is not the board it builds.](layers/comando.md#brdjn--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1)
 
@@ -8515,6 +8519,8 @@ in `layers/`.
 - [FLWRF-B22 — When the assigned reviewer's verdict is `approved` and findings are still open under the card (labeled `anchors:under-<card>`, or the old `anchors:sob-<card>`), the PR checks comment on the PR naming each, once per head commit, and do not change the review status: the approval stands, and the findings are seen.](layers/infra.md#flwrf--flowworkflows--declare-the-pipelines-of-the-work-flow-find-what-is-missing-or-broken-and-seed-them-without-taking-over-what-the-team-owns)
 
 - [FLWRF-B23 — The claim pipeline takes the agent's preference as an optional input (`prefer`: a card number or a unit code): it moves that card to the head of the candidates only when it is among the available ones, before the scan that checks every candidate, and says whether the preference was honored or which card the board's order gave instead; the agent's own card still wins.](layers/infra.md#flwrf--flowworkflows--declare-the-pipelines-of-the-work-flow-find-what-is-missing-or-broken-and-seed-them-without-taking-over-what-the-team-owns)
+
+- [FLWRF-B24 — The board pipeline publishes, beside the page's `board.json`, the same board in the protocol `anchors.board/v1` (`board.v1.json`), built by `anchors board --json --from` the board it already collected — no other read of the API —; a failure warns and leaves the page as it was.](layers/infra.md#flwrf--flowworkflows--declare-the-pipelines-of-the-work-flow-find-what-is-missing-or-broken-and-seed-them-without-taking-over-what-the-team-owns)
 
 - [FLWRF-I01 — What seeding writes is never outdated for the same configuration, whatever the integration branch.](layers/infra.md#flwrf--flowworkflows--declare-the-pipelines-of-the-work-flow-find-what-is-missing-or-broken-and-seed-them-without-taking-over-what-the-team-owns)
 
