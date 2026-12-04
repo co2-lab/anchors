@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:0ad0f047e66886ce — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:dc8734aaa5cd1542 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -5661,6 +5661,8 @@ is what the test proves.
 - [Seeded specifications matching no declared layer in a real directory fail](layers/gate.md#psvpl--planseedsvalid--specifications-seeded-in-a-plan-must-target-valid-governed-layers) `PSVPL-B10`
 
 - [Multiple seed defects across declarative and undeclared layers are aggregated](layers/gate.md#psvpl--planseedsvalid--specifications-seeded-in-a-plan-must-target-valid-governed-layers) `PSVPL-B11`
+
+- [Seeded specifications with no code target owe no code layer](layers/gate.md#psvpl--planseedsvalid--specifications-seeded-in-a-plan-must-target-valid-governed-layers) `PSVPL-B12`
 
 - [Plan seed validation applies exclusively to plan artifacts](layers/gate.md#psvpl--planseedsvalid--specifications-seeded-in-a-plan-must-target-valid-governed-layers) `PSVPL-I01`
 

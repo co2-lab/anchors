@@ -2,7 +2,7 @@
 # @anchors
 #   code: PSVFP
 #   ref: PSVPL
-#   updated_at: 2026-10-03
+#   updated_at: 2026-12-04
 #   layer: feature
 
 @PSVPL
@@ -74,6 +74,12 @@ Feature: PlanSeedsValid — specifications seeded in a plan must target valid go
     Given a plan seeding specifications in both declarative layers and undeclared layers
     When the gate confronts it
     Then it returns Fail, reporting both categories sorted and combined
+
+  @PSVPL-B12 @unit-level
+  Scenario: Seeded specifications with no code target owe no code layer
+    Given a plan seeding an existing architecture spec and an existing spec waived with @no-code
+    When the gate confronts it
+    Then it returns Pass, while the same spec without the declaration, or outside every layer, still fails
 
   @PSVPL-I01 @unit-level
   Scenario: Plan seed validation applies exclusively to plan artifacts

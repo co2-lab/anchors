@@ -115,7 +115,7 @@ func checkPlanSeedsValid(content string, n mapx.Node, root string, g *mapx.Graph
 			// é abreviação em prosa, não semeadura. Só acusamos o que começa numa RAIZ
 			// REAL do repositório — aí o caminho é uma promessa concreta, e não casar
 			// nenhuma camada é erro de verdade (typo ou camada a declarar).
-			if strings.Contains(s, "/") && rootDirExists(root, s) {
+			if strings.Contains(s, "/") && rootDirExists(root, s) && !targetlessSpec(root, s, cfg) {
 				semCamada = append(semCamada, s)
 			}
 			continue
@@ -159,4 +159,24 @@ func rootDirExists(root, rel string) bool {
 	}
 	fi, err := os.Stat(filepath.Join(root, first))
 	return err == nil && fi.IsDir()
+}
+
+// seedC4LevelRE — the `c4-level` key of an architecture spec's header.
+var seedC4LevelRE = regexp.MustCompile(`(?m)^\s*(?://|#|<!--)?\s*c4-level:\s*\S+`)
+
+// targetlessSpec says a seeded spec has no code target by its own declaration, so no
+// code layer is owed for it: an architecture spec (`c4-level` in its header) draws a
+// system, not a file, and a spec with `@no-code: why` is realised by configuration or
+// process. Both are only known once the file exists, and the .spec.md itself must still
+// sit in a declared layer — a spec outside every layer is still a wrong path.
+func targetlessSpec(root, rel string, cfg *config.Config) bool {
+	content, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(rel)))
+	if err != nil {
+		return false
+	}
+	if lay, _ := scan.Classify(rel, cfg); lay == "" {
+		return false
+	}
+	header := scan.AnchorsHeader(content, cfg.CommentsFor(rel))
+	return seedC4LevelRE.Match(header) || unitWaiver(noCodeRE, string(content))
 }

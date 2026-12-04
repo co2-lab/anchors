@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:ce708225132c0f8b — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:56bd2dbc58f714f5 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -6233,6 +6233,8 @@ in `layers/`.
 - [PSVPL-B10 — When a seeded specification path in a real repository directory matches no declared layer, the gate fails.](layers/gate.md#psvpl--planseedsvalid--specifications-seeded-in-a-plan-must-target-valid-governed-layers)
 
 - [PSVPL-B11 — Multiple seed defects across declarative and undeclared layers are sorted and aggregated in the failure verdict.](layers/gate.md#psvpl--planseedsvalid--specifications-seeded-in-a-plan-must-target-valid-governed-layers)
+
+- [PSVPL-B12 — A seeded specification that exists, sits in a declared layer and declares no code target — a `c4-level` in its header or `@no-code: why` — owes no code layer and is not charged as undeclared.](layers/gate.md#psvpl--planseedsvalid--specifications-seeded-in-a-plan-must-target-valid-governed-layers)
 
 - [PSVPL-I01 — Only plan artifacts are evaluated; all other artifact kinds skip confrontation.](layers/gate.md#psvpl--planseedsvalid--specifications-seeded-in-a-plan-must-target-valid-governed-layers)
 

@@ -208,3 +208,38 @@ func TestPlanSeedsValid_doctrineOnlyPlanIsNotSwallowedByGuard(t *testing.T) {
 		t.Errorf("esperava Fail, veio %v — o guarda de seeds vazias engoliu o plano", v)
 	}
 }
+
+func TestPlanSeeds_B12_SpecSemAlvoDeCodigoNaoCobraCamada(t *testing.T) {
+	t.Run("PSVPL-B12: Seeded specifications with no code target owe no code layer", func(t *testing.T) {})
+	root := t.TempDir()
+	write := func(rel, body string) {
+		p := filepath.Join(root, filepath.FromSlash(rel))
+		if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(p, []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("docs/architecture/system.spec.md", "<!-- @anchors\n  code: SYSAR\n  c4-level: 1-2\n-->\n# System\n")
+	write("deploy/pipeline.spec.md", "<!-- @anchors\n  code: PIPEL\n-->\n# Pipeline\n\n@no-code: the implementation is CI configuration\n")
+	write("deploy/plain.spec.md", "<!-- @anchors\n  code: PLAIN\n-->\n# Plain\n")
+	cfg := planCfg()
+	cfg.Layers["spec"] = config.Layer{Pattern: "{docs,deploy}/**/*.spec.md", Kind: "spec"}
+
+	c := "- `docs/architecture/system.spec.md`\n- `deploy/pipeline.spec.md`\n"
+	if v, msg := checkPlanSeedsValid(c, planNode(), root, nil, cfg); v != Pass {
+		t.Fatalf("spec de arquitetura e spec @no-code nao devem cobrar camada de codigo, veio %v: %s", v, msg)
+	}
+
+	// Without the declaration, the same kind of path is still charged.
+	if v, msg := checkPlanSeedsValid("- `deploy/plain.spec.md`\n", planNode(), root, nil, cfg); v != Fail || !strings.Contains(msg, "deploy/plain.spec.md") {
+		t.Fatalf("spec sem declaracao tem de seguir reprovando, veio %v: %s", v, msg)
+	}
+
+	// With the declaration but outside every layer, the path is still wrong.
+	write("outside/arch.spec.md", "<!-- @anchors\n  code: OUTAR\n  c4-level: 1\n-->\n")
+	if v, msg := checkPlanSeedsValid("- `outside/arch.spec.md`\n", planNode(), root, nil, cfg); v != Fail {
+		t.Fatalf("spec fora de toda camada tem de reprovar mesmo com c4-level, veio %v: %s", v, msg)
+	}
+}

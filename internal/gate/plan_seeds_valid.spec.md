@@ -1,6 +1,6 @@
 <!-- @anchors
   code: PSVPL
-  updated_at: 2026-10-08
+  updated_at: 2026-12-04
   layer: gate
 -->
 # PlanSeedsValid — specifications seeded in a plan must target valid governed layers
@@ -66,6 +66,7 @@ references rather than actionable seeds.
 | `PSVPL-B09` | When a seeded specification targets a declarative layer, the gate fails citing the declarative layer. |
 | `PSVPL-B10` | When a seeded specification path in a real repository directory matches no declared layer, the gate fails. |
 | `PSVPL-B11` | Multiple seed defects across declarative and undeclared layers are sorted and aggregated in the failure verdict. |
+| `PSVPL-B12` | A seeded specification that exists, sits in a declared layer and declares no code target — a `c4-level` in its header or `@no-code: why` — owes no code layer and is not charged as undeclared. |
 
 ## Invariants
 
