@@ -347,6 +347,16 @@ de onde o ramo saiu, que é a com menos commits desde o merge base. A CI, o hook
 avulso medem assim o mesmo recorte. A base é lida de `origin/`, e por isso o checkout da CI precisa do
 histórico (`fetch-depth: 0`).
 
+### Pedir uma atividade
+
+`anchors next --prefer <card>` diz qual trabalho o agente prefere: no modo github, o número do card
+(`#12`) ou o código da unidade; na fila local, o id da tarefa ou o arquivo dela. Quem decide continua
+sendo o pipeline de claim (ou a fila): ele entrega o card pedido quando pode ser entregue — livre, sem
+bloqueio, sem esperar uma pessoa, com o `needs:` cumprido — e, se não puder, o próximo pela ordem de
+sempre, dizendo por quê. O card que o agente já tem continua vindo antes. Um pipeline semeado antes
+desta versão não aceita a preferência: o `next` pede sem ela e avisa; `anchors doctor --fix` o
+atualiza.
+
 ### O board em um formato só
 
 `anchors board --json` escreve o trabalho do projeto no protocolo `anchors.board/v1`, igual em

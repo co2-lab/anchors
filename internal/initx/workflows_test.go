@@ -4176,3 +4176,20 @@ func TestPRChecksTellsAnApprovalWithOpenFindings(t *testing.T) {
 		t.Errorf("nothing open, nothing said:\n%s", calls)
 	}
 }
+
+func TestClaimTakesTheAgentsPreference(t *testing.T) {
+	t.Run("FLWRF-B23: The claim pipeline takes the agent's preference as an input, moves the card ahead only when it is available, and says whether it was honored", func(t *testing.T) {})
+	b, err := fs.ReadFile(workflowsFS, "workflows/anchors-claim.yml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := string(b)
+	for _, want := range []string{"      prefer:\n", "PREFER: ${{ inputs.prefer }}", `grep -qx "$preferido" /tmp/disponiveis.txt`, "preferência atendida", "não pôde ser entregue"} {
+		if !strings.Contains(s, want) {
+			t.Errorf("the claim pipeline lacks %q", want)
+		}
+	}
+	if strings.Index(s, "/tmp/disponiveis.ord") > strings.Index(s, `while read -r n; do`+"\n            [ -n \"$n\" ] || continue\n\n            # ESPERA") {
+		t.Error("the preference reorders the candidates before the scan that checks each one")
+	}
+}

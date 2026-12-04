@@ -2,7 +2,7 @@
 # @anchors
 #   code: QUFTQ
 #   ref: WRQUW
-#   updated_at: 2026-10-20
+#   updated_at: 2026-12-04
 #   layer: feature
 
 @WRQUW
@@ -179,3 +179,9 @@ Feature: WorkQueue — list, pull, close and discard the work, from the local qu
     Given a queued task on a file the map says is frozen, and one on a file inside a frozen folder of anchors.yaml
     When the next task is claimed, and then again with a live task queued
     Then the queue is said empty with two tasks waiting for the thaw, both stay pending, and the live task is the one claimed
+
+  @WRQUW-B23 @unit-level
+  Scenario: next --prefer claims the task asked for when it can
+    Given two pending tasks
+    When one worker prefers the second, and another worker prefers that same one
+    Then the first claims it and is told it was honored, and the second claims the other and is told the queue chose

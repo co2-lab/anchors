@@ -39,6 +39,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"os"
 	"os/exec"
 	"strconv"
 	"strings"
@@ -90,6 +91,9 @@ type Client struct {
 	// rodando obtém uma resposta, e ela pode não ser a do dono do projeto. O escalonamento
 	// existe justamente para levar a pergunta a quem decide.
 	UserIssues bool
+	// Prefer is the card this agent would rather take (`12`, `#12` or a unit code): the claim
+	// pipeline hands it when it may be taken, else the next by its own order.
+	Prefer string
 
 	// run replaces `gh` in tests. Nil means the real `gh` (see `runGH`).
 	run func(args ...string) ([]byte, error)
@@ -323,8 +327,22 @@ func emCurso(c Card) bool {
 // chega a existir.
 //
 // Por isso o `anchors-owner` é escrito SÓ pelo pipeline, e este cliente lê.
+//
+// THE AGENT MAY ASK FOR A CARD (`Prefer`): the pipeline still decides, and hands it only when
+// it may be taken — free, not blocked, not waiting for a person, its needs met —, else the next
+// by its own order. A pipeline seeded before the preference existed refuses the input; the ask
+// is then sent without it, and said.
 func (c Client) Ask(agent string) error {
-	_, err := c.gh("workflow", "run", ClaimWorkflow, "-f", "agent="+agent)
+	args := []string{"workflow", "run", ClaimWorkflow, "-f", "agent=" + agent}
+	if p := strings.TrimSpace(c.Prefer); p != "" {
+		if _, err := c.gh(append(args, "-f", "prefer="+p)...); err == nil {
+			return nil
+		} else if !strings.Contains(err.Error(), "prefer") {
+			return fmt.Errorf("could not ask the pipeline for work: %w", err)
+		}
+		fmt.Fprintf(os.Stderr, "⚠ the claim pipeline does not take a preference yet — asking without %q; `anchors doctor --fix` brings it up to date\n", p)
+	}
+	_, err := c.gh(args...)
 	if err != nil {
 		return fmt.Errorf("could not ask the pipeline for work: %w\n"+
 			"  (the claim is serialized by `concurrency` — that is what keeps two agents\n"+

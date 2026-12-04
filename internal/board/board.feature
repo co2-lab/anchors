@@ -2,7 +2,7 @@
 # @anchors
 #   code: BRFTB
 #   ref: BRCRB
-#   updated_at: 2026-10-03
+#   updated_at: 2026-12-04
 #   layer: feature
 
 @BRCRB
@@ -97,3 +97,9 @@ Feature: BoardCards — reading the repository's board, where the work queue liv
     Given the comment body "   "
     When it is posted on issue 1
     Then it is refused
+
+  @BRCRB-B09 @unit-level
+  Scenario: An agent may ask for a card, and the pipeline still decides
+    Given an agent that prefers card #12, a pipeline that takes the preference, and one seeded before it
+    When work is asked for
+    Then the first dispatch carries prefer=12, and the second is sent again without it

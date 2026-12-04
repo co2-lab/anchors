@@ -333,7 +333,7 @@ func TestNextFromBoard_needsTheRepo(t *testing.T) {
 	t.Run("WRQUW-X02: The board is not claimed without a repository", func(t *testing.T) {})
 	cfg := cfgGitHub()
 	cfg.Workflow.Repo = ""
-	if err := nextFromBoard(t.TempDir(), cfg, "h/a"); err == nil || !strings.Contains(err.Error(), "workflow.repo is empty") {
+	if err := nextFromBoard(t.TempDir(), cfg, "h/a", ""); err == nil || !strings.Contains(err.Error(), "workflow.repo is empty") {
 		t.Errorf("got %v", err)
 	}
 }
@@ -726,5 +726,20 @@ func TestSeedFromPlans_leavesFrozenOut(t *testing.T) {
 	}
 	if n, _ := seedFromPlans(build(t, "", "<!-- @anchors\n  code: XPLAN\n  frozen: later\n-->\n")); n != 0 {
 		t.Errorf("a frozen plan seeds nothing: %d", n)
+	}
+}
+
+func TestNextCmd_localHonoursThePreference(t *testing.T) {
+	t.Run("WRQUW-B23: next --prefer claims the task asked for when it is pending, and says when it could not", func(t *testing.T) {})
+	root := queueProject(t)
+	enqueue(t, root, queue.Task{ID: "a-code", Changed: "src/a.ts", Kind: "code", Origin: "watch", SuggestedNext: "feature"})
+	enqueue(t, root, queue.Task{ID: "b-code", Changed: "src/b.ts", Kind: "code", Origin: "watch", SuggestedNext: "feature"})
+	out, err := runFlowCmd(t, newNextCmd(), "--root", root, "--worker", "w1", "--prefer", "src/b.ts")
+	if err != nil || !strings.Contains(out, "task claimed: b-code") || !strings.Contains(out, "was honored") {
+		t.Errorf("the asked task: %v\n%s", err, out)
+	}
+	out, err = runFlowCmd(t, newNextCmd(), "--root", root, "--worker", "w2", "--prefer", "b-code")
+	if err != nil || !strings.Contains(out, "task claimed: a-code") || !strings.Contains(out, "the queue chose") {
+		t.Errorf("a task another worker holds is not taken; the queue chooses: %v\n%s", err, out)
 	}
 }

@@ -30,6 +30,11 @@ on:
         description: "identidade do agente: <maquina>/<sessao>"
         required: true
         type: string
+      prefer:
+        description: "o card que o agente prefere (#12 ou o código da unidade) — o pipeline ainda decide"
+        required: false
+        type: string
+        default: ""
 
 # A serialização é o mecanismo inteiro. Sem isto, duas execuções atribuiriam o mesmo card
 # a dois agentes — exatamente o que este pipeline existe para impedir.
@@ -60,6 +65,7 @@ jobs:
           # repositório pelo git local — `GH_REPO` é o que o diz.
           GH_REPO: ${{ github.repository }}
           AGENT: ${{ inputs.agent }}
+          PREFER: ${{ inputs.prefer }}
           LABEL: anchors
         run: |
           set -euo pipefail
@@ -212,6 +218,31 @@ jobs:
           # Entre os disponíveis, o LIVRE é o que ninguém tem E cujas dependências
           # fecharam. A ordem de /tmp/disponiveis.txt é a prioridade (review antes de
           # implementação).
+          # A PREFERÊNCIA DO AGENTE: ele pode pedir um card, e quem decide continua sendo
+          # este pipeline. O card pedido só sobe para o topo da lista: passa pelas MESMAS
+          # verificações de qualquer outro (bloqueio, PR aberto, `needs`, revisão do próprio
+          # trabalho) e, se não puder ser entregue, a varredura segue pela ordem de sempre.
+          # Aceita o número (`12`, `#12`) ou o código da unidade (`ABCDE`), que é o `[CÓDIGO]`
+          # do título.
+          preferido=""
+          if [ -n "${PREFER:-}" ]; then
+            p="${PREFER#\#}"
+            if printf '%s' "$p" | grep -qE '^[0-9]+$'; then
+              preferido="$p"
+            else
+              preferido=$(gh issue list --state open --label "$LABEL" --search "\"[$p]\" in:title" \
+                --json number,title --jq "[.[] | select(.title | startswith(\"[$p]\"))] | .[0].number // empty" 2>/dev/null || true)
+            fi
+            if [ -n "$preferido" ] && grep -qx "$preferido" /tmp/disponiveis.txt; then
+              { echo "$preferido"; grep -vx "$preferido" /tmp/disponiveis.txt; } > /tmp/disponiveis.ord
+              mv /tmp/disponiveis.ord /tmp/disponiveis.txt
+              echo "· preferência de $AGENT: #$preferido vai primeiro"
+            else
+              echo "· preferência de $AGENT ($PREFER) não está entre os cards disponíveis — segue a ordem do board"
+              preferido=""
+            fi
+          fi
+
           livre=""
           # Quem soltou o card antes desta atribuição. Preenchido só quando a varredura
           # acha um card `(liberado)`; alimenta o aviso de papel acumulado.
@@ -484,6 +515,13 @@ jobs:
           if [ -z "$livre" ]; then
             echo "nenhum card livre"
             exit 0
+          fi
+          if [ -n "$preferido" ]; then
+            if [ "$livre" = "$preferido" ]; then
+              echo "· preferência atendida: #$livre"
+            else
+              echo "· preferência #$preferido não pôde ser entregue — atribuído #$livre pela ordem do board"
+            fi
           fi
 
           # A atribuição. O comentário é a posse; o assignee fica para a pessoa, no uso

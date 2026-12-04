@@ -5,6 +5,7 @@
 package board
 
 import (
+	"errors"
 	"strconv"
 	"strings"
 	"testing"
@@ -274,5 +275,34 @@ func TestComment_refusesAnEmptyBody(t *testing.T) {
 	c := Client{Repo: "x/y"}
 	if err := c.Comment(1, "   "); err == nil {
 		t.Error("an empty body passed — a blank comment records nothing")
+	}
+}
+
+func TestAsk_carriesTheAgentsPreference(t *testing.T) {
+	t.Run("BRCRB-B09: An agent may ask for a card; a pipeline that refuses the input is asked again without it", func(t *testing.T) {})
+	rec := &recorder{}
+	c := Client{Repo: "o/r", Labels: []string{"anchors"}, Prefer: "#12", run: rec.run}
+	if err := c.Ask("maq/1"); err != nil {
+		t.Fatal(err)
+	}
+	if got := strings.Join(rec.calls[0], " "); got != "workflow run "+ClaimWorkflow+" -f agent=maq/1 -f prefer=#12 --repo o/r" || len(rec.calls) != 1 {
+		t.Errorf("the dispatch carries the preference: %q", got)
+	}
+	var calls [][]string
+	old := Client{Repo: "o/r", Labels: []string{"anchors"}, Prefer: "ABCDE", run: func(args ...string) ([]byte, error) {
+		calls = append(calls, args)
+		if strings.Contains(strings.Join(args, " "), "prefer=") {
+			return nil, errors.New(`could not create workflow dispatch event: HTTP 422: Unexpected inputs provided: ["prefer"]`)
+		}
+		return nil, nil
+	}}
+	if err := old.Ask("maq/1"); err != nil || len(calls) != 2 || strings.Contains(strings.Join(calls[1], " "), "prefer") {
+		t.Errorf("an old pipeline is asked again without the preference: %v %v", err, calls)
+	}
+	broken := Client{Repo: "o/r", Labels: []string{"anchors"}, Prefer: "12", run: func(args ...string) ([]byte, error) {
+		return nil, errors.New("HTTP 401: Bad credentials")
+	}}
+	if err := broken.Ask("maq/1"); err == nil {
+		t.Error("another failure is the error")
 	}
 }

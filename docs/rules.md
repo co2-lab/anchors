@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:490bb8787bb7aca4 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:53b7af58976b49cf — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -27,6 +27,8 @@ in `layers/`.
 - [BRCRB-B07 — Board queries through `gh api` never carry `--repo`; every other `gh` call names the repository.](layers/apoio.md#brcrb--boardcards--reading-the-repositorys-board-where-the-work-queue-lives-in-github-mode)
 
 - [BRCRB-B08 — Asking for work dispatches the claim pipeline with the agent as its input.](layers/apoio.md#brcrb--boardcards--reading-the-repositorys-board-where-the-work-queue-lives-in-github-mode)
+
+- [BRCRB-B09 — An agent may ask for a card (`Prefer`): the claim pipeline is dispatched with it as `prefer`, and still decides — it hands that card when it may be taken, else the next by its own order. A pipeline that refuses the input is asked again without it, and the agent is told to bring it up to date; any other failure is the error. (`Ask`)](layers/apoio.md#brcrb--boardcards--reading-the-repositorys-board-where-the-work-queue-lives-in-github-mode)
 
 - [BRCRB-E01 — The configured labels are empty.](layers/apoio.md#brcrb--boardcards--reading-the-repositorys-board-where-the-work-queue-lives-in-github-mode)
 
@@ -1167,6 +1169,8 @@ in `layers/`.
 - [WRQUW-B21 — A card whose target a freeze covers — whole, or some rules of its unit — is handed out with the warning that names the freeze and its reason and says not to change it without an order from a person: in github mode the claim runs in the pipeline, which reads no map. A task holding only some frozen rules of its unit is handed out with the same warning.](layers/comando.md#wrquw--workqueue--list-pull-close-and-discard-the-work-from-the-local-queue-or-from-the-board)
 
 - [WRQUW-B22 — `next` does not claim a queued task whose changed file a freeze covers whole — in the map, or by a frozen folder of anchors.yaml —: it stays pending, waiting for the thaw, and the next task is claimed instead; with no other, the queue is said empty, counting the tasks of frozen parts that wait. The cold start does not seed a frozen plan, and a spec a plan seeds inside a frozen folder is not missing. (`frozenTasks`, `queue.ClaimSkipping`)](layers/comando.md#wrquw--workqueue--list-pull-close-and-discard-the-work-from-the-local-queue-or-from-the-board)
+
+- [WRQUW-B23 — `next --prefer` names the work the agent would rather take — a card or a unit code in github mode, passed to the claim pipeline, which still decides (BRCRB-B09); a task id or the file it changed in the local queue, claimed first when it is pending and not frozen (TSQUT-B17). It says whether the preference was honored or the queue chose. (`preferredTask`)](layers/comando.md#wrquw--workqueue--list-pull-close-and-discard-the-work-from-the-local-queue-or-from-the-board)
 
 - [WRQUW-I01 — A cold start seeds at most one plan, however many still have work.](layers/comando.md#wrquw--workqueue--list-pull-close-and-discard-the-work-from-the-local-queue-or-from-the-board)
 
@@ -8496,6 +8500,8 @@ in `layers/`.
 
 - [FLWRF-B22 — When the assigned reviewer's verdict is `approved` and findings are still open under the card (labeled `anchors:under-<card>`, or the old `anchors:sob-<card>`), the PR checks comment on the PR naming each, once per head commit, and do not change the review status: the approval stands, and the findings are seen.](layers/infra.md#flwrf--flowworkflows--declare-the-pipelines-of-the-work-flow-find-what-is-missing-or-broken-and-seed-them-without-taking-over-what-the-team-owns)
 
+- [FLWRF-B23 — The claim pipeline takes the agent's preference as an optional input (`prefer`: a card number or a unit code): it moves that card to the head of the candidates only when it is among the available ones, before the scan that checks every candidate, and says whether the preference was honored or which card the board's order gave instead; the agent's own card still wins.](layers/infra.md#flwrf--flowworkflows--declare-the-pipelines-of-the-work-flow-find-what-is-missing-or-broken-and-seed-them-without-taking-over-what-the-team-owns)
+
 - [FLWRF-I01 — What seeding writes is never outdated for the same configuration, whatever the integration branch.](layers/infra.md#flwrf--flowworkflows--declare-the-pipelines-of-the-work-flow-find-what-is-missing-or-broken-and-seed-them-without-taking-over-what-the-team-owns)
 
 - [FLWRF-I02 — The verdict line the review job parses is the one the review guide teaches.](layers/infra.md#flwrf--flowworkflows--declare-the-pipelines-of-the-work-flow-find-what-is-missing-or-broken-and-seed-them-without-taking-over-what-the-team-owns)
@@ -8703,6 +8709,8 @@ in `layers/`.
 - [TSQUT-B15 — A task whose target is an absolute path is checked at that path, so it is kept while the file exists.](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it)
 
 - [TSQUT-B16 — A claim may pass over the pending tasks a filter names: they stay pending, and the first other pending task is claimed. (`ClaimSkipping`)](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it)
+
+- [TSQUT-B17 — A claim may try first the pending tasks a preference names — the task an agent asked for —, then the others in their order; the preference never takes a task the filter leaves, nor one another worker holds. (`ClaimPreferring`)](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it)
 
 - [TSQUT-I01 — A task is never claimed twice, however many workers claim at once.](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it)
 

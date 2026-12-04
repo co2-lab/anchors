@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:987e354948a3f533 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:6c86dc89457fb1a5 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -39,6 +39,8 @@ is what the test proves.
 - [A closed card or a non-Anchors issue is refused by number](layers/apoio.md#brcrb--boardcards--reading-the-repositorys-board-where-the-work-queue-lives-in-github-mode) `BRCRB-E06`
 
 - [An empty comment is refused](layers/apoio.md#brcrb--boardcards--reading-the-repositorys-board-where-the-work-queue-lives-in-github-mode) `BRCRB-E07`
+
+- [An agent may ask for a card, and the pipeline still decides](layers/apoio.md#brcrb--boardcards--reading-the-repositorys-board-where-the-work-queue-lives-in-github-mode) `BRCRB-B09`
 
 - [Another agent's pending run does not count](layers/apoio.md#clwtc--claimwait--asking-the-claim-pipeline-for-a-card-and-waiting-bounded-for-the-answer) `CLWTC-B01`
 
@@ -1071,6 +1073,8 @@ is what the test proves.
 - [A card on a frozen target carries the warning](layers/comando.md#wrquw--workqueue--list-pull-close-and-discard-the-work-from-the-local-queue-or-from-the-board) `WRQUW-B21`
 
 - [The task of a frozen part waits in the queue](layers/comando.md#wrquw--workqueue--list-pull-close-and-discard-the-work-from-the-local-queue-or-from-the-board) `WRQUW-B22`
+
+- [next --prefer claims the task asked for when it can](layers/comando.md#wrquw--workqueue--list-pull-close-and-discard-the-work-from-the-local-queue-or-from-the-board) `WRQUW-B23`
 
 - [The root holds exactly the nineteen flow commands after registration](layers/comando.md#flrgf--flowregister--attach-the-flow-domains-commands-to-the-root-command-once-each) `FLRGF-B01`
 
@@ -7730,6 +7734,8 @@ is what the test proves.
 
 - [An approval with findings still open under the card is told](layers/infra.md#flwrf--flowworkflows--declare-the-pipelines-of-the-work-flow-find-what-is-missing-or-broken-and-seed-them-without-taking-over-what-the-team-owns) `FLWRF-B22`
 
+- [The claim pipeline takes the agent's preference](layers/infra.md#flwrf--flowworkflows--declare-the-pipelines-of-the-work-flow-find-what-is-missing-or-broken-and-seed-them-without-taking-over-what-the-team-owns) `FLWRF-B23`
+
 - [A card whose marker only starts with the key is not the issue's](layers/infra.md#ghigt--githubissues--the-issue-lifecycle-on-the-repositorys-cards-when-the-project-works-on-github) `GHIGT-B01`
 
 - [The title names the gate, the kind and the target](layers/infra.md#ghigt--githubissues--the-issue-lifecycle-on-the-repositorys-cards-when-the-project-works-on-github) `GHIGT-B02`
@@ -7921,6 +7927,8 @@ is what the test proves.
 - [Enqueuing an ID a live task already holds for another target is refused](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it) `TSQUT-E04`
 
 - [A claim passes over the tasks a filter names](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it) `TSQUT-B16`
+
+- [A claim tries first the task an agent asked for](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it) `TSQUT-B17`
 
 - [The lower convention derives the lower-case prefix](layers/infra.md#rcdlr--recodedialect--the-projects-own-surfaces-of-a-code-testid-prefixes-and-file-names) `RCDLR-B01`
 

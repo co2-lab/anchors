@@ -321,10 +321,20 @@ func Claim(root, worker, now string) (*Task, error) {
 // ClaimSkipping is Claim passing over the pending tasks skip says to leave: they stay pending,
 // for whoever may take them later — the work of a frozen part waits there for the thaw.
 func ClaimSkipping(root, worker, now string, skip func(Task) bool) (*Task, error) {
+	return ClaimPreferring(root, worker, now, skip, nil)
+}
+
+// ClaimPreferring is ClaimSkipping trying first the pending tasks prefer names — the task an
+// agent asked for —, then the others in their order. The preference never takes a task skip
+// leaves, nor one another worker holds: it only moves the asked one ahead.
+func ClaimPreferring(root, worker, now string, skip, prefer func(Task) bool) (*Task, error) {
 	d := dirFor(root)
 	tasks, err := List(root)
 	if err != nil {
 		return nil, err
+	}
+	if prefer != nil {
+		sort.SliceStable(tasks, func(i, j int) bool { return prefer(tasks[i]) && !prefer(tasks[j]) })
 	}
 	for _, t := range tasks {
 		if t.State != Pending || (skip != nil && skip(t)) {

@@ -611,3 +611,23 @@ func TestClaimSkipping(t *testing.T) {
 		}
 	}
 }
+
+func TestClaimPreferring(t *testing.T) {
+	t.Run("TSQUT-B17: A claim tries first the task an agent asked for, never one the filter leaves", func(t *testing.T) {})
+	root := t.TempDir()
+	for _, f := range []string{"A.spec.md", "B.spec.md", "C.spec.md"} {
+		withTarget(t, root, f)
+	}
+	_, _ = Enqueue(root, task("1-spec-a", "A.spec.md", "spec", "implement"))
+	_, _ = Enqueue(root, task("2-spec-b", "B.spec.md", "spec", "implement"))
+	_, _ = Enqueue(root, task("3-spec-c", "C.spec.md", "spec", "implement"))
+	got, err := ClaimPreferring(root, "w", "2026-12-04T00:00:00Z", nil, func(t Task) bool { return t.Changed == "C.spec.md" })
+	if err != nil || got == nil || got.ID != "3-spec-c" {
+		t.Fatalf("the asked task is claimed first: %+v %v", got, err)
+	}
+	frozen := func(t Task) bool { return t.ID == "2-spec-b" }
+	got, err = ClaimPreferring(root, "w", "2026-12-04T00:00:00Z", frozen, frozen)
+	if err != nil || got == nil || got.ID != "1-spec-a" {
+		t.Fatalf("a preference the filter leaves is not taken: %+v %v", got, err)
+	}
+}

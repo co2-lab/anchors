@@ -1,6 +1,6 @@
 <!-- @anchors
   code: BRCRB
-  updated_at: 2026-10-08
+  updated_at: 2026-12-04
   layer: apoio
 -->
 # BoardCards — reading the repository's board, where the work queue lives in github mode
@@ -48,6 +48,7 @@ commenting, so a unit's card is found by the code in its title only, and an ambi
 | `BRCRB-B06` | A card named by number is returned when it is open and carries every configured label. |
 | `BRCRB-B07` | Board queries through `gh api` never carry `--repo`; every other `gh` call names the repository. |
 | `BRCRB-B08` | Asking for work dispatches the claim pipeline with the agent as its input. |
+| `BRCRB-B09` | An agent may ask for a card (`Prefer`): the claim pipeline is dispatched with it as `prefer`, and still decides — it hands that card when it may be taken, else the next by its own order. A pipeline that refuses the input is asked again without it, and the agent is told to bring it up to date; any other failure is the error. (`Ask`) |
 
 ## Errors
 

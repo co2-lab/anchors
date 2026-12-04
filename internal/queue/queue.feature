@@ -2,7 +2,7 @@
 # @anchors
 #   code: QUFTA
 #   ref: TSQUT
-#   updated_at: 2026-10-20
+#   updated_at: 2026-12-04
 #   layer: feature
 
 @TSQUT
@@ -140,3 +140,9 @@ Feature: TaskQueue — the file-backed queue between "something changed" and "so
     Given two pending tasks, the first named by the filter
     When a task is claimed with the filter
     Then the second is claimed and the first stays pending
+
+  @TSQUT-B17 @unit-level
+  Scenario: A claim tries first the task an agent asked for
+    Given three pending tasks, the third asked for, and the second asked for but frozen
+    When a worker claims with the preference, and then with the frozen one preferred
+    Then the first claim takes the third task, and the second takes the first in order

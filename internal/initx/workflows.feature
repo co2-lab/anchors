@@ -2,7 +2,7 @@
 # @anchors
 #   code: WRFTA
 #   ref: FLWRF
-#   updated_at: 2026-10-11
+#   updated_at: 2026-12-04
 #   layer: feature
 
 @FLWRF
@@ -202,3 +202,8 @@ Feature: FlowWorkflows — declare the pipelines of the work flow, find what is 
     When the review step runs, then again on the same head commit, and with no finding open
     Then the PR gets one comment naming the finding, the status is success, the second run adds none, and with nothing open nothing is said
 
+  @FLWRF-B23 @unit-level
+  Scenario: The claim pipeline takes the agent's preference
+    Given the seeded claim pipeline
+    When its input and its scan are read
+    Then it takes prefer, moves the card ahead only when it is available, before the scan, and says whether it was honored

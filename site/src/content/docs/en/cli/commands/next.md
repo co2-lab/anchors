@@ -39,6 +39,7 @@ anchors next [flags]
 
 | Flag | Default | What it does |
 | --- | --- | --- |
+| `--prefer` |  | the work you would rather take: a card (#12) or a unit code (ABCDE) in github mode, a task id or the file it changed in the local queue. The pipeline (or the queue) still decides: it hands this one when it may be taken, else the next by its own order |
 | `--root` | `.` | project root |
 | `--worker` |  | worker identifier (default: pid@host) |
 
