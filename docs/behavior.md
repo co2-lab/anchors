@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:dc8734aaa5cd1542 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:866b63b48e7ac296 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1904,6 +1904,14 @@ is what the test proves.
 
 - [A stage that confronts the head with no head commit given refuses the check](layers/comando.md#bcsbr--branch--confront-merges-and-commits-with-the-projects-branch-flow) `BCSBR-E04`
 
+- [The flow's report holds the flow as declared](layers/comando.md#brjss--branchjson--the-branch-flow-and-a-pairs-verdict-as-versioned-contracts) `BRJSS-B01`
+
+- [Each known branch is placed in the flow](layers/comando.md#brjss--branchjson--the-branch-flow-and-a-pairs-verdict-as-versioned-contracts) `BRJSS-B02`
+
+- [A pair's verdict names the rule and the label](layers/comando.md#brjss--branchjson--the-branch-flow-and-a-pairs-verdict-as-versioned-contracts) `BRJSS-B03`
+
+- [branch check --json answers a refused pair with exit 0](layers/comando.md#brjss--branchjson--the-branch-flow-and-a-pairs-verdict-as-versioned-contracts) `BRJSS-B04`
+
 - [The latest release by default](layers/comando.md#clgcm--anchors-changelog--the-technical-changelog-printed-or-written) `CLGCM-B01`
 
 - [From a tag, or every release](layers/comando.md#clgcm--anchors-changelog--the-technical-changelog-printed-or-written) `CLGCM-B02`
@@ -3375,6 +3383,10 @@ is what the test proves.
 - [A branch pattern is a glob whose * does not cross /, or a regular expression after re:](layers/config.md#bfsbr-b03--a-branch-pattern-is-a-glob-whose--does-not-cross--or-a-regular-expression-after-re) `BFSBR-B03`
 
 - [The bases a head merges into are the named bases whose entry takes it](layers/config.md#bfsbr-b04--the-bases-a-head-merges-into-are-the-named-bases-whose-entry-takes-it) `BFSBR-B04`
+
+- [A merge's label is the first transition matching it](layers/config.md#bfsbr-b05--a-merges-label-is-the-first-transition-matching-it) `BFSBR-B05`
+
+- [The entry ruling a base and the entries taking a head](layers/config.md#bfsbr-b06--the-entry-ruling-a-base-and-the-entries-taking-a-head) `BFSBR-B06`
 
 - [A branch pattern that is neither a glob nor a regular expression refuses the configuration](layers/config.md#bfsbr-e01--a-branch-pattern-that-is-neither-a-glob-nor-a-regular-expression-refuses-the-configuration) `BFSBR-E01`
 

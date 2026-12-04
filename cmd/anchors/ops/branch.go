@@ -12,6 +12,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/spf13/cobra"
@@ -40,13 +41,14 @@ func newBranchCmd() *cobra.Command {
   anchors branch check --push --ref production --sha <sha>
                                                         a push: the merged pull request that made it
   anchors branch guard                                   the hooks: no commit on a protected branch
+  anchors branch flow [--json]                           the flow, and the branches the copy knows in it
 
 In a CI, check reads its sides from the environment: GITHUB_EVENT_NAME, GITHUB_HEAD_REF and
 GITHUB_BASE_REF for a pull request, GITHUB_REF_NAME and GITHUB_SHA for a push. A push asks
 GitHub, with the gh CLI (GH_TOKEN), for the merged pull request whose merge commit is the
 sha.`,
 	}
-	cmd.AddCommand(newBranchCheckCmd(), newBranchGuardCmd())
+	cmd.AddCommand(newBranchCheckCmd(), newBranchGuardCmd(), newBranchFlowCmd())
 	return cmd
 }
 
@@ -116,7 +118,7 @@ func readPulls(root, path, sha string) ([]pullRequest, error) {
 
 func newBranchCheckCmd() *cobra.Command {
 	var root, head, base, ref, sha, headSHA string
-	var push bool
+	var push, asJSON bool
 	cmd := &cobra.Command{
 		Use:   "check",
 		Short: "Refuse a pull request, or a push, the branch flow does not allow",
@@ -126,7 +128,11 @@ does not meet what the stages of the base ask of its version and of the branches
 request's changes leave out is skipped. The head commit comes from --head-sha, or the event's
 pull_request.head.sha.
 
-On a push, refuses a push to a guarded branch that is not the merge of an allowed pull request.`,
+On a push, refuses a push to a guarded branch that is not the merge of an allowed pull request.
+
+With --json, writes the flow's verdict on the pair (anchors.branchcheck/v1) and exits 0 whether
+the pair is allowed or not: the verdict is in the document. It confronts the flow only, not the
+stages, and does not take --push.`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			absRoot, err := config.AbsRoot(root)
 			if err != nil {
@@ -135,6 +141,16 @@ On a push, refuses a push to a guarded branch that is not the merge of an allowe
 			cfg, err := config.Load(filepath.Join(absRoot, config.DefaultFile))
 			if err != nil {
 				return fmt.Errorf("load config: %w", err)
+			}
+			if asJSON {
+				if push {
+					return errors.New("--json confronts a pull request's pair: it does not take --push")
+				}
+				h, b := or(head, os.Getenv("GITHUB_HEAD_REF")), or(base, os.Getenv("GITHUB_BASE_REF"))
+				if h == "" || b == "" {
+					return errors.New("name the pull request's sides: --head and --base, or $GITHUB_HEAD_REF and $GITHUB_BASE_REF")
+				}
+				return writeBranchJSON(cmd.OutOrStdout(), branchCheckReport(cfg.BranchFlow, h, b, time.Now()))
 			}
 			if !push && head == "" && base == "" {
 				push = os.Getenv("GITHUB_EVENT_NAME") == "push"
@@ -162,6 +178,7 @@ On a push, refuses a push to a guarded branch that is not the merge of an allowe
 	cmd.Flags().BoolVar(&push, "push", false, "confront a push instead of a pull request (default when $GITHUB_EVENT_NAME is push)")
 	cmd.Flags().StringVar(&ref, "ref", "", "the pushed branch (default $GITHUB_REF_NAME)")
 	cmd.Flags().StringVar(&sha, "sha", "", "the pushed commit (default $GITHUB_SHA)")
+	cmd.Flags().BoolVar(&asJSON, "json", false, "write the flow's verdict on the pair as anchors.branchcheck/v1")
 	cmd.Flags().StringVar(&headSHA, "head-sha", "", "the pull request's head commit, which the stages of the base confront (default: the event's pull_request.head.sha)")
 	return cmd
 }

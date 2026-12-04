@@ -22,6 +22,70 @@ type BranchFlow struct {
 	Merges map[string][]string `yaml:"merges,omitempty"`
 	// Protected are the branches that take no commit of their own, only merges.
 	Protected []string `yaml:"protected,omitempty"`
+	// Transitions label the merges from one branch into another in the project's own words —
+	// a promotion, a back-merge, a hotfix, work. Anchors gives a label no meaning: it repeats
+	// it to whoever reads the flow (`anchors branch flow --json`, `branch check --json`), which
+	// turns it into the pull request's label.
+	Transitions []BranchTransition `yaml:"transitions,omitempty"`
+}
+
+// BranchTransition labels the merges of a `from` (head) pattern into a `to` (base) pattern.
+type BranchTransition struct {
+	From  string `yaml:"from"`
+	To    string `yaml:"to"`
+	Label string `yaml:"label"`
+}
+
+// TransitionOf is the label of a merge of head into base: the first entry of `transitions`,
+// in the order written, whose from matches head and whose to matches base; "" when none does.
+func (f *BranchFlow) TransitionOf(head, base string) string {
+	if f == nil {
+		return ""
+	}
+	for _, t := range f.Transitions {
+		if BranchMatches(t.From, head) && BranchMatches(t.To, base) {
+			return t.Label
+		}
+	}
+	return ""
+}
+
+// EntryOf is the `merges` entry that rules base: the key naming it exactly, else the first
+// pattern key, in sorted order, that matches it; found is false when none does.
+func (f *BranchFlow) EntryOf(base string) (key string, heads []string, found bool) {
+	if f == nil {
+		return "", nil, false
+	}
+	if heads, ok := f.Merges[base]; ok {
+		return base, heads, true
+	}
+	keys := make([]string, 0, len(f.Merges))
+	for k := range f.Merges {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	for _, k := range keys {
+		if BranchMatches(k, base) {
+			return k, f.Merges[k], true
+		}
+	}
+	return "", nil, false
+}
+
+// EntriesTaking are the `merges` keys whose entry takes head, sorted — patterns included,
+// unlike BasesOf, which names branches.
+func (f *BranchFlow) EntriesTaking(head string) []string {
+	if f == nil || head == "" {
+		return nil
+	}
+	var keys []string
+	for k, heads := range f.Merges {
+		if slicesContainsMatch(heads, head) {
+			keys = append(keys, k)
+		}
+	}
+	sort.Strings(keys)
+	return keys
 }
 
 // BranchMatches says whether a branch name matches a pattern: a glob whose `*` does not
@@ -43,20 +107,8 @@ func (f *BranchFlow) MergeAllowed(head, base string) (bool, []string) {
 	if f == nil {
 		return true, nil
 	}
-	heads, found := f.Merges[base]
-	if !found {
-		keys := make([]string, 0, len(f.Merges))
-		for k := range f.Merges {
-			keys = append(keys, k)
-		}
-		sort.Strings(keys)
-		for _, k := range keys {
-			if BranchMatches(k, base) {
-				heads, found = f.Merges[k], true
-				break
-			}
-		}
-	}
+	// @no-guard: EntryOf guards base, and an empty base is ruled by no entry
+	_, heads, found := f.EntryOf(base)
 	if !found {
 		return !f.IsProtected(base), nil
 	}
@@ -121,6 +173,12 @@ func validateBranchFlow(f *BranchFlow) error {
 		pats = append(pats, heads...)
 	}
 	pats = append(pats, f.Protected...)
+	for i, t := range f.Transitions {
+		if t.From == "" || t.To == "" || strings.TrimSpace(t.Label) == "" {
+			return fmt.Errorf("branch_flow: transitions[%d] needs from, to and label", i)
+		}
+		pats = append(pats, t.From, t.To)
+	}
 	sort.Strings(pats)
 	for _, p := range pats {
 		if err := validBranchPattern(p); err != nil {

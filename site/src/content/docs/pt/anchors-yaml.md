@@ -373,11 +373,25 @@ branch_flow:
     production: [review, "hotfix/*"]
     develop:    [review, production, "hotfix/*"]
   protected: [review, production]   # não recebem commit próprio, só merge
+  transitions:                 # opcional: o rótulo do projeto para um merge
+    - {from: develop, to: review, label: promocao}
+    - {from: production, to: develop, label: retorno}
+    - {from: "hotfix/*", to: production, label: hotfix}
 ```
 
 Uma branch é um glob cujo `*` não cruza `/` (`hotfix/*`), ou uma expressão regular depois de
 `re:`. Uma base que nenhuma entrada nomeia recebe merge de qualquer branch, a menos que seja
 protegida.
+
+`transitions` rotulam o merge de uma branch em outra com as palavras do projeto — promoção,
+retorno, hotfix, trabalho. O Anchors não dá sentido ao rótulo: a primeira transição cujo `from`
+casa a head e cujo `to` casa a base nomeia o merge, e o rótulo sai em `anchors branch flow
+--json` e `anchors branch check --json`, para quem o transforma no rótulo do pull request.
+
+`anchors branch flow` mostra o fluxo e onde cada branch que a cópia conhece fica nele; com
+`--json` escreve `anchors.branchflow/v1`. `anchors branch check --head X --base Y --json`
+escreve o veredito do fluxo sobre o par (`anchors.branchcheck/v1`) e sai com 0 nos dois casos.
+O sentido de um padrão faz parte dos dois contratos.
 
 - **No remoto**, `anchors branch check` num job do evento de pull request recusa um par que o
   fluxo não permite. No evento de push, recusa um push numa branch guardada que não seja o merge

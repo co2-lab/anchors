@@ -1,6 +1,6 @@
 <!-- @anchors
   code: BFSBR
-  updated_at: 2026-12-02
+  updated_at: 2026-12-04
   layer: config
 -->
 # BranchFlow — which branch merges into which, and which branches take no commit
@@ -22,7 +22,15 @@ branch_flow:
     production: [review, "hotfix/*"]
     develop:    [review, production, "hotfix/*"]
   protected: [review, production]
+  transitions:
+    - {from: develop, to: review, label: promotion}
+    - {from: production, to: develop, label: back-merge}
+    - {from: "hotfix/*", to: production, label: hotfix}
 ```
+
+`transitions` label a merge from one branch into another in the project's own words. Anchors gives a
+label no meaning: it repeats it to whoever reads the flow, which may turn it into a pull request's
+label.
 
 A branch is named by a glob whose `*` does not cross `/`, or by a regular expression after `re:`. The
 commands that confront a merge or a commit read this unit (`anchors branch`).
@@ -33,6 +41,7 @@ commands that confront a merge or a commit read this unit (`anchors branch`).
 | --- | --- | --- | --- |
 | `merges` | base pattern → list of head patterns | — | the configuration |
 | `protected` | list of branch patterns | — | the configuration |
+| `transitions` | list of from pattern, to pattern and a label | an entry with a field missing | this unit: refuses the configuration (`BFSBR-E01`) |
 | a pattern | a glob, or `re:` and a regular expression | anything else | this unit: refuses the configuration (`BFSBR-E01`) |
 
 ## Effects
@@ -43,9 +52,11 @@ commands that confront a merge or a commit read this unit (`anchors branch`).
 | `BFSBR-B02` | A base no entry names takes any head, unless it is protected: a protected branch takes only what an entry allows. With no `branch_flow:`, nothing is guarded. |
 | `BFSBR-B03` | A branch pattern is a glob whose `*` does not cross `/` — `hotfix/*` names `hotfix/login`, not `hotfix/a/b` —, or a regular expression after `re:`, matched whole. (`BranchMatches`) |
 | `BFSBR-B04` | The bases a head merges into are the bases the flow names by their own name whose entry takes the head, sorted; a base written as a pattern names no one branch and is left out, as is the head itself. (`BasesOf`) |
+| `BFSBR-B05` | A merge's label is the label of the first transition, in the order written, whose `from` matches the head and whose `to` matches the base; none matching, it has no label. (`TransitionOf`) |
+| `BFSBR-B06` | The entry ruling a base is the one naming it exactly, else the first pattern, sorted, that matches it; the entries taking a head are every key whose heads match it, patterns included, sorted. (`EntryOf`, `EntriesTaking`) |
 
 ## Errors
 
 | Code | Condition | Result | Why |
 | --- | --- | --- | --- |
-| `BFSBR-E01` | A pattern of `merges` or `protected` is neither a glob nor a regular expression. | The configuration does not load, naming `branch_flow` and the pattern. | A pattern matching nothing would leave the flow it guards unguarded. |
+| `BFSBR-E01` | A pattern of `merges`, `protected` or `transitions` is neither a glob nor a regular expression, or a transition lacks `from`, `to` or `label`. | The configuration does not load, naming `branch_flow` and the pattern or the transition. | A pattern matching nothing would leave the flow it guards unguarded. |

@@ -20,6 +20,7 @@ Confronts the branch flow anchors.yaml declares:
   anchors branch check --push --ref production --sha <sha>
                                                         a push: the merged pull request that made it
   anchors branch guard                                   the hooks: no commit on a protected branch
+  anchors branch flow [--json]                           the flow, and the branches the copy knows in it
 
 In a CI, check reads its sides from the environment: GITHUB_EVENT_NAME, GITHUB_HEAD_REF and
 GITHUB_BASE_REF for a pull request, GITHUB_REF_NAME and GITHUB_SHA for a push. A push asks
@@ -47,6 +48,10 @@ request's changes leave out is skipped. The head commit comes from --head-sha, o
 pull_request.head.sha.
 
 On a push, refuses a push to a guarded branch that is not the merge of an allowed pull request.
+
+With --json, writes the flow's verdict on the pair (anchors.branchcheck/v1) and exits 0 whether
+the pair is allowed or not: the verdict is in the document. It confronts the flow only, not the
+stages, and does not take --push.
 ```
 
 #### Usage
@@ -62,10 +67,37 @@ anchors branch check [flags]
 | `--base` |  | the pull request's base branch (default $GITHUB_BASE_REF) |
 | `--head` |  | the pull request's head branch (default $GITHUB_HEAD_REF) |
 | `--head-sha` |  | the pull request's head commit, which the stages of the base confront (default: the event's pull_request.head.sha) |
+| `--json` |  | write the flow's verdict on the pair as anchors.branchcheck/v1 |
 | `--push` |  | confront a push instead of a pull request (default when $GITHUB_EVENT_NAME is push) |
 | `--ref` |  | the pushed branch (default $GITHUB_REF_NAME) |
 | `--root` | `.` | project root |
 | `--sha` |  | the pushed commit (default $GITHUB_SHA) |
+
+### `anchors branch flow`
+
+Show the branch flow, and where each branch the copy knows sits in it.
+
+```text
+Shows the branch flow anchors.yaml declares — merges, protected and transitions — and each
+branch the copy knows, local or remote-tracking, as it is (no fetch): the entry that rules it as
+a base and the heads it takes, the entries that take it as a head and the bases it merges into,
+whether it is protected and whether it is the default branch.
+
+With --json, writes it as anchors.branchflow/v1.
+```
+
+#### Usage
+
+```bash
+anchors branch flow [flags]
+```
+
+#### Flags
+
+| Flag | Default | What it does |
+| --- | --- | --- |
+| `--json` |  | write the flow as anchors.branchflow/v1 |
+| `--root` | `.` | project root |
 
 ### `anchors branch guard`
 

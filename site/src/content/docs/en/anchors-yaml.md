@@ -369,10 +369,25 @@ branch_flow:
     production: [review, "hotfix/*"]
     develop:    [review, production, "hotfix/*"]
   protected: [review, production]   # take no commit of their own, only merges
+  transitions:                 # optional: the project's label for a merge
+    - {from: develop, to: review, label: promotion}
+    - {from: production, to: develop, label: back-merge}
+    - {from: "hotfix/*", to: production, label: hotfix}
 ```
 
 A branch is a glob whose `*` does not cross `/` (`hotfix/*`), or a regular expression after
 `re:`. A base no entry names takes a merge from anywhere, unless it is protected.
+
+`transitions` label a merge from one branch into another in the project's own words — a
+promotion, a back-merge, a hotfix, work. Anchors gives a label no meaning: the first transition
+whose `from` matches the head and whose `to` matches the base names the merge, and the label
+comes out in `anchors branch flow --json` and `anchors branch check --json`, for whoever turns
+it into a pull request's label.
+
+`anchors branch flow` shows the flow and where each branch the copy knows sits in it; with
+`--json` it writes `anchors.branchflow/v1`. `anchors branch check --head X --base Y --json`
+writes the flow's verdict on the pair (`anchors.branchcheck/v1`) and exits 0 either way. The
+meaning of a pattern is part of both contracts.
 
 - **On the remote**, `anchors branch check` in a job on the pull request event refuses a pair the
   flow does not allow. On the push event it refuses a push to a guarded branch that is not the

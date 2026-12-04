@@ -83,7 +83,8 @@ func TestBranchFlow_patterns(t *testing.T) {
 func TestBranchFlow_aBadPatternDoesNotLoad(t *testing.T) {
 	t.Run("BFSBR-E01: A branch pattern that is neither a glob nor a regular expression refuses the configuration", func(t *testing.T) {})
 	dir := t.TempDir()
-	for _, bad := range []string{"  merges:\n    review: [\"re:(\"]\n", "  protected: [\"[\"]\n"} {
+	for _, bad := range []string{"  merges:\n    review: [\"re:(\"]\n", "  protected: [\"[\"]\n",
+		"  transitions:\n    - {from: \"re:(\", to: review, label: x}\n", "  transitions:\n    - {from: develop, to: review}\n"} {
 		p := filepath.Join(dir, "anchors.yaml")
 		if err := os.WriteFile(p, []byte("version: 8\nbranch_flow:\n"+bad), 0o644); err != nil {
 			t.Fatal(err)
@@ -118,5 +119,53 @@ func TestBranchFlow_basesOfAHead(t *testing.T) {
 	var none *BranchFlow
 	if none.BasesOf("feat/x") != nil {
 		t.Error("a nil flow names no base")
+	}
+}
+
+func TestBranchFlow_transitions(t *testing.T) {
+	t.Run("BFSBR-B05: A merge's label is the first transition whose from and to match it", func(t *testing.T) {})
+	f := &BranchFlow{Transitions: []BranchTransition{
+		{From: "hotfix/*", To: "production", Label: "hotfix"},
+		{From: "re:.+", To: "production", Label: "promotion"},
+		{From: "production", To: "develop", Label: "back-merge"},
+	}}
+	cases := map[[2]string]string{
+		{"hotfix/login", "production"}: "hotfix",
+		{"develop", "production"}:      "promotion",
+		{"production", "develop"}:      "back-merge",
+		{"develop", "review"}:          "",
+	}
+	for pair, want := range cases {
+		if got := f.TransitionOf(pair[0], pair[1]); got != want {
+			t.Errorf("%s → %s: %q, want %q", pair[0], pair[1], got, want)
+		}
+	}
+	var none *BranchFlow
+	if none.TransitionOf("a", "b") != "" {
+		t.Error("no flow labels nothing")
+	}
+}
+
+func TestBranchFlow_entries(t *testing.T) {
+	t.Run("BFSBR-B06: The entry ruling a base, and the entries taking a head, patterns included", func(t *testing.T) {})
+	f := &BranchFlow{Merges: map[string][]string{
+		"production": {"develop"},
+		"release/*":  {"develop", "hotfix/*"},
+	}}
+	if k, heads, ok := f.EntryOf("release/1"); !ok || k != "release/*" || len(heads) != 2 {
+		t.Errorf("a pattern entry rules release/1: %q %v %v", k, heads, ok)
+	}
+	if k, _, ok := f.EntryOf("production"); !ok || k != "production" {
+		t.Errorf("the exact entry: %q %v", k, ok)
+	}
+	if _, _, ok := f.EntryOf("main"); ok {
+		t.Error("no entry rules main")
+	}
+	if got := strings.Join(f.EntriesTaking("develop"), ","); got != "production,release/*" {
+		t.Errorf("the entries taking develop: %s", got)
+	}
+	var none *BranchFlow
+	if _, _, ok := none.EntryOf("x"); ok || none.EntriesTaking("x") != nil {
+		t.Error("no flow rules nothing")
 	}
 }

@@ -2,7 +2,7 @@
 # @anchors
 #   code: BFFBR
 #   ref: BFSBR
-#   updated_at: 2026-12-02
+#   updated_at: 2026-12-04
 #   layer: feature
 
 @BFSBR
@@ -31,6 +31,18 @@ Feature: BranchFlow — which branch merges into which, and which branches take 
     Given a flow where production takes hotfix/*, develop takes feat/* and hotfix/*, review takes develop, and release/* takes hotfix/*
     When the bases of hotfix/login, develop, feat/x and chore/y are asked
     Then hotfix/login merges into develop and production, develop into review, feat/x into develop, and chore/y into none
+
+  @BFSBR-B05 @unit-level
+  Scenario: A merge's label is the first transition matching it
+    Given transitions labelling hotfix/* into production, any branch into production, and production into develop
+    When the labels of four pairs are asked
+    Then hotfix/login is a hotfix, develop a promotion, production into develop a back-merge, and develop into review has none
+
+  @BFSBR-B06 @unit-level
+  Scenario: The entry ruling a base and the entries taking a head
+    Given a flow where production and release/* take develop
+    When the entry of release/1, production and main and the entries taking develop are asked
+    Then release/1 is ruled by release/*, production by itself, main by none, and develop is taken by both
 
   @BFSBR-E01 @unit-level
   Scenario: A branch pattern that is neither a glob nor a regular expression refuses the configuration

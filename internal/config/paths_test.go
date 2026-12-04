@@ -117,12 +117,13 @@ func TestPaths_aBadAliasRefusesTheConfiguration(t *testing.T) {
 var pathNamed = regexp.MustCompile(`^(path|paths|pattern|from|guide|template|files|file_patterns|exclude|support|keep|workflows|unguarded|inputs|reports|report|junit|lcov|must_appear_in|route_registry|packs|pack_values|no_signal|coverage_floors)$`)
 
 var notAPath = map[string]string{
-	"TestsSource.pattern": "a regular expression over a test file's lines",
-	"TestLevel.exclude":   "regular expressions over rule codes",
-	"Requirement.from":    "a branch pattern",
-	"Product.pattern":     "a regular expression over a version",
-	"VersionSource.path":  "a path into a JSON or YAML document, not a file",
-	"Next.from":           "a branch name",
+	"TestsSource.pattern":   "a regular expression over a test file's lines",
+	"TestLevel.exclude":     "regular expressions over rule codes",
+	"Requirement.from":      "a branch pattern",
+	"Product.pattern":       "a regular expression over a version",
+	"VersionSource.path":    "a path into a JSON or YAML document, not a file",
+	"Next.from":             "a branch name",
+	"BranchTransition.from": "a branch pattern",
 }
 
 func TestPaths_everyFieldNamedForAPathIsTagged(t *testing.T) {

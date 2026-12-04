@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:56bd2dbc58f714f5 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:6c7df2222a92ce4e — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2094,6 +2094,18 @@ in `layers/`.
 
 - [BCSBR-E04 — A stage of the base confronts the head, and no head commit is given by `--head-sha` or the event.](layers/comando.md#bcsbr--branch--confront-merges-and-commits-with-the-projects-branch-flow)
 
+### [BRJSS — BranchJSON — the branch flow and a pair's verdict, as versioned contracts](layers/comando.md#brjss--branchjson--the-branch-flow-and-a-pairs-verdict-as-versioned-contracts)
+
+- [BRJSS-B01 — The flow's report names `anchors.branchflow/v1`, the time, whether a flow is declared, that nothing was fetched, and the default branch (`origin/HEAD`); every `merges` entry by base, sorted, with its heads, `protected` and `transitions` in the order written, each pattern with its kind, `glob` or `re`. (`branchFlowReport`, `patternOf`)](layers/comando.md#brjss--branchjson--the-branch-flow-and-a-pairs-verdict-as-versioned-contracts)
+
+- [BRJSS-B02 — Each known branch, by name, says whether it is local and the remotes that track it, whether it is the default, the entry that rules it as a base with the heads it takes, the entries that take it as a head, the bases it merges into (BFSBR-B04), and the protected patterns that match it. With no flow, every branch is placed in none. (`branchFlowReport`, `listBranches`)](layers/comando.md#brjss--branchjson--the-branch-flow-and-a-pairs-verdict-as-versioned-contracts)
+
+- [BRJSS-B03 — The pair's verdict names `anchors.branchcheck/v1`, the time, head and base, whether the merge is allowed, the rule — `entry` (the base's entry ruled), `protected` (a protected base no entry rules) or `unguarded` —, the entry and its heads, and the transition's label. (`branchCheckReport`)](layers/comando.md#brjss--branchjson--the-branch-flow-and-a-pairs-verdict-as-versioned-contracts)
+
+- [BRJSS-B04 — `branch check --json` writes the verdict and exits 0 whether the pair is allowed or not; it confronts the flow only, not the stages, and refuses `--push` or a missing side. `branch flow` without `--json` lists the same for a person. (`newBranchFlowCmd`, `branchFlowText`)](layers/comando.md#brjss--branchjson--the-branch-flow-and-a-pairs-verdict-as-versioned-contracts)
+
+- [BRJSS-E01 — REF[BRJSS-B04]: `--json` with `--push`, or with a side missing](layers/comando.md#brjss--branchjson--the-branch-flow-and-a-pairs-verdict-as-versioned-contracts)
+
 ### [CLGCM — anchors changelog — the technical changelog, printed or written](layers/comando.md#clgcm--anchors-changelog--the-technical-changelog-printed-or-written)
 
 - [CLGCM-B01 — With no range flag, only the latest release is printed.](layers/comando.md#clgcm--anchors-changelog--the-technical-changelog-printed-or-written)
@@ -3674,7 +3686,11 @@ in `layers/`.
 
 - [BFSBR-B04 — The bases a head merges into are the bases the flow names by their own name whose entry takes the head, sorted; a base written as a pattern names no one branch and is left out, as is the head itself. (`BasesOf`)](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit)
 
-- [BFSBR-E01 — A pattern of `merges` or `protected` is neither a glob nor a regular expression.](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit)
+- [BFSBR-B05 — A merge's label is the label of the first transition, in the order written, whose `from` matches the head and whose `to` matches the base; none matching, it has no label. (`TransitionOf`)](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit)
+
+- [BFSBR-B06 — The entry ruling a base is the one naming it exactly, else the first pattern, sorted, that matches it; the entries taking a head are every key whose heads match it, patterns included, sorted. (`EntryOf`, `EntriesTaking`)](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit)
+
+- [BFSBR-E01 — A pattern of `merges`, `protected` or `transitions` is neither a glob nor a regular expression, or a transition lacks `from`, `to` or `label`.](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit)
 
 ### [BROVB — Branch overrides — what a branch pattern changes of the push's demands and of the gates](layers/config.md#brovb--branch-overrides--what-a-branch-pattern-changes-of-the-pushs-demands-and-of-the-gates)
 
