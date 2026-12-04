@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:fdfe007419880d8e — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:b455c9e6d65f896f — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1783,6 +1783,10 @@ in `layers/`.
 - [NGSTI-B27 — A report merged from runs of different times, with no `--ran-at`, places each test file by the earliest suite timestamp of its cases and each proven code by the earliest suite that passed it, each confronted with the tree as its own run found it: a test written and run after the report's first suite is not stamped changed after the run. A report of one moment, or one `--ran-at` dates, is placed as a whole. (`suiteRuns`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
 - [NGSTI-B28 — A report's timestamp with a zone is that instant. One with no zone is read in the zone `--report-zone` names (`utc` or `local`); without it, as UTC or as local time, whichever the report file's modification time allows — the latest reading not after it, by a minute's slack, else the earliest —, so a jest junit (UTC with no zone) and a runner writing local time are both placed where they ran. (`reportTime`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
+
+- [NGSTI-B29 — A mutation report's path is cut at `/src/` only when, as written, it names no code node — a runner run from a package folder writing its machine's absolute paths —; a path naming a node, or several, is kept whole, so two packages' files of one name do not collide, and a cut landing on a path already in the report is not made. (`srcFallback`, `matchesAnyNode`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
+
+- [NGSTI-B30 — A JUnit case whose name carries no code is bound to the test the project's lister names the same (`name`, TSTLS-B11) — the whole name, else its last segments after `::`, `.` or `/`; a case naming its file keeps only that file's tests —: the case takes the test's title, so its codes are read, and the test's file when the report gave none. A case matching no test, or two, is left as it came; a lister that fails is warned of and the report is read as it is. (`bindCasesByName`, `sameFile`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
 - [NGSTI-B26 — A partial run's coverage is taken for the files its runner was handed — the impact path `anchors test --changed` gives `{{files}}` — and every other file in its report is left as it was, the count said. The tests related to a file are every test that can reach it, so its measurement is whole; another file was measured by a few of its tests, or reported at 0% unloaded (jest's `collectCoverageFrom`). The budget, selection and retry runs hand their batches the same way. A partial ingestion by hand, with no targets, takes the whole report. (`CoverageTargets`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
@@ -6266,6 +6270,8 @@ in `layers/`.
 
 - [PSVPL-B12 — A seeded specification that exists, sits in a declared layer and declares no code target — a `c4-level` in its header or `@no-code: why` — owes no code layer and is not charged as undeclared.](layers/gate.md#psvpl--planseedsvalid--specifications-seeded-in-a-plan-must-target-valid-governed-layers)
 
+- [PSVPL-B13 — A seeded specification not born yet whose seed line in the plan declares `@no-code: why`, and whose path sits in a declared layer, owes no code layer. Once it exists, its own declaration decides (PSVPL-B12): born without one, it is charged.](layers/gate.md#psvpl--planseedsvalid--specifications-seeded-in-a-plan-must-target-valid-governed-layers)
+
 - [PSVPL-I01 — Only plan artifacts are evaluated; all other artifact kinds skip confrontation.](layers/gate.md#psvpl--planseedsvalid--specifications-seeded-in-a-plan-must-target-valid-governed-layers)
 
 - [PSVPL-I02 — Declarative layers never accept specifications because declarative schema and model files are recognized rather than authored with specifications.](layers/gate.md#psvpl--planseedsvalid--specifications-seeded-in-a-plan-must-target-valid-governed-layers)
@@ -9068,6 +9074,8 @@ in `layers/`.
 
 - [TSTLS-B10 — A pattern scans the test files through the reader given to `ListFrom` — the git index, under `--index` —, and through the tree when none is given. (`ListFrom`)](layers/infra.md#tstls--testlist--the-projects-tests-read-the-way-the-project-says-they-are-written)
 
+- [TSTLS-B11 — The script may say the name the test runner reports each test under (`name`), and the test carries it; a test without `name`, and every test a pattern reads, carries none.](layers/infra.md#tstls--testlist--the-projects-tests-read-the-way-the-project-says-they-are-written)
+
 - [TSTLS-E01 — The source declares both a pattern and a script](layers/infra.md#tstls--testlist--the-projects-tests-read-the-way-the-project-says-they-are-written)
 
 - [TSTLS-E02 — The pattern does not compile](layers/infra.md#tstls--testlist--the-projects-tests-read-the-way-the-project-says-they-are-written)
@@ -9216,7 +9224,7 @@ in `layers/`.
 
 - [MTINM-B11 — A survivor the report marks `static` — it runs only when the module loads — is counted apart (`Static`), neither a survivor nor run: it stays out of the score. A static mutant killed is killed.](layers/infra.md#mtinm--mutationingest--the-mutation-score-per-file-read-from-a-mutation-testing-elements-report)
 
-- [MTINM-B09 — A file's path is normalized: a leading `./` is dropped, and a path containing `/src/` is cut to start at `src/`.](layers/infra.md#mtinm--mutationingest--the-mutation-score-per-file-read-from-a-mutation-testing-elements-report)
+- [MTINM-B09 — A file's path is normalized: a leading `./` is dropped, and the rest is kept as written for the ingest to resolve; the cut of a path at `/src/` (`SrcCut`) is offered apart, for a path that names no node. (`normalizeMutationPath`, `SrcCut`)](layers/infra.md#mtinm--mutationingest--the-mutation-score-per-file-read-from-a-mutation-testing-elements-report)
 
 - [MTINM-I01 — A file where nothing ran is told apart from a proven one: it has no score, and its uncovered or ignored mutants stay counted.](layers/infra.md#mtinm--mutationingest--the-mutation-score-per-file-read-from-a-mutation-testing-elements-report)
 
@@ -9244,7 +9252,7 @@ in `layers/`.
 
 - [GRING-B06 — The thresholds stay zero, which means absent: the engine's default decides.](layers/infra.md#gring--gremlinsingest--the-mutation-score-per-file-read-from-a-gremlins-report)
 
-- [GRING-B07 — A file's path is normalized as in the canonical reading: a leading `./` is dropped, and a path containing `/src/` is cut to start at `src/`.](layers/infra.md#gring--gremlinsingest--the-mutation-score-per-file-read-from-a-gremlins-report)
+- [GRING-B07 — A file's path is normalized as in the canonical reading: a leading `./` is dropped, and the rest is kept as written for the ingest to resolve (MTINM-B09).](layers/infra.md#gring--gremlinsingest--the-mutation-score-per-file-read-from-a-gremlins-report)
 
 - [GRING-B08 — A mutant not covered by any test is counted apart as no-coverage and does not enter the score, and its line is recorded, as in the canonical reading.](layers/infra.md#gring--gremlinsingest--the-mutation-score-per-file-read-from-a-gremlins-report)
 

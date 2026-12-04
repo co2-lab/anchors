@@ -56,6 +56,17 @@ func checkPlanSeedsValid(content string, n mapx.Node, root string, g *mapx.Graph
 	}
 
 	seeds := map[string]bool{}
+	// A seed line that says `@no-code: why` promises a spec with no code target: until the
+	// spec is born, the plan's line is the only place that can say so.
+	planNoCode := map[string]bool{}
+	for _, line := range strings.Split(content, "\n") {
+		if !noCodeRE.MatchString(line) {
+			continue
+		}
+		for _, m := range planSeedRE.FindAllStringSubmatch(line, -1) {
+			planNoCode[m[1]] = true
+		}
+	}
 	for _, m := range planSeedRE.FindAllStringSubmatch(content, -1) {
 		s := m[1]
 		// MOLDES (`_TEMPLATE_*.spec.md`) não são specs semeadas — são o gabarito que a
@@ -115,7 +126,7 @@ func checkPlanSeedsValid(content string, n mapx.Node, root string, g *mapx.Graph
 			// é abreviação em prosa, não semeadura. Só acusamos o que começa numa RAIZ
 			// REAL do repositório — aí o caminho é uma promessa concreta, e não casar
 			// nenhuma camada é erro de verdade (typo ou camada a declarar).
-			if strings.Contains(s, "/") && rootDirExists(root, s) && !targetlessSpec(root, s, cfg) {
+			if strings.Contains(s, "/") && rootDirExists(root, s) && !targetlessSpec(root, s, cfg) && !unbornNoCode(root, s, cfg, planNoCode[s]) {
 				semCamada = append(semCamada, s)
 			}
 			continue
@@ -179,4 +190,18 @@ func targetlessSpec(root, rel string, cfg *config.Config) bool {
 	}
 	header := scan.AnchorsHeader(content, cfg.CommentsFor(rel))
 	return seedC4LevelRE.Match(header) || unitWaiver(noCodeRE, string(content))
+}
+
+// unbornNoCode says a seeded spec not born yet is promised with no code target by its plan
+// line (`@no-code: why`) and sits in a declared layer. Once the spec exists, its own header
+// decides (targetlessSpec): a spec born without the declaration is charged as any other.
+func unbornNoCode(root, rel string, cfg *config.Config, declared bool) bool {
+	if !declared {
+		return false
+	}
+	if _, err := os.Stat(filepath.Join(root, filepath.FromSlash(rel))); err == nil {
+		return false
+	}
+	lay, _ := scan.Classify(rel, cfg)
+	return lay != ""
 }

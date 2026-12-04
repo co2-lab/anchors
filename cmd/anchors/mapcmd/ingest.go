@@ -16,6 +16,8 @@ import (
 
 	"github.com/co2-lab/anchors/cmd/anchors/common"
 	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/gate"
+	"github.com/co2-lab/anchors/internal/testlist"
 
 	"github.com/co2-lab/anchors/internal/logscan"
 	"github.com/co2-lab/anchors/internal/mapx"
@@ -228,6 +230,17 @@ func IngestArtifactsLate(absRoot, mapPath, junit, lcov, mutation, layer, scope, 
 				// A reporter with no `file` attribute (Go's): the file is found from the
 				// case's class and its top-level test name, when exactly one test file of
 				// the project defines it.
+				if projectCfg != nil {
+					tests, declared, lerr := gate.ProjectTests(absRoot, g, projectCfg)
+					switch {
+					case lerr != nil:
+						fmt.Printf("  warning: the tests could not be listed to bind JUnit cases by name: %v\n", lerr)
+					case declared:
+						if n := bindCasesByName(rep, tests); n > 0 {
+							fmt.Printf("junit: %d case(s) bound to their test by the name the lister gives\n", n)
+						}
+					}
+				}
 				fileOf := caseFileResolver(g, projectCfg, absRoot)
 				caseFile := func(c testsig.CaseResult) string {
 					if c.File != "" {
@@ -381,7 +394,7 @@ func IngestArtifactsLate(absRoot, mapPath, junit, lcov, mutation, layer, scope, 
 					}
 					sobreviventes += fm.Survived
 				}
-				byFile = resolveByFile(g, mapx.KindCode, byFile, absRoot, mutation)
+				byFile = resolveByFile(g, mapx.KindCode, srcFallback(g, byFile), absRoot, mutation)
 				semMutante := 0
 				for _, t := range MutationTargets {
 					rel := filepath.ToSlash(t)
@@ -563,6 +576,104 @@ func resolveByFile[T any](g *mapx.Graph, kind mapx.Kind, byFile map[string]T, ab
 		fmt.Println("  make the runner write paths from the repository root (lcov: projectRoot; jest-junit: filePathPrefix).")
 	}
 	return out
+}
+
+// bindCasesByName binds each JUnit case whose name carries no code to the test the lister
+// names the same (`name`): the case takes the test's title, so its codes are read, and the
+// test's file when the report gave none. A runner whose names cannot hold a code — a Rust
+// function — is then read with no rewrite of its report. A case's name matches a test's
+// name whole, else by its last segments after `::`, `.` or `/`; a case naming its file keeps
+// only the tests of that file; a case that matches no test, or two, is left as it came.
+func bindCasesByName(rep *testsig.ExecReport, tests []testlist.Test) int {
+	var named []testlist.Test
+	for _, t := range tests {
+		if t.Name != "" {
+			named = append(named, t)
+		}
+	}
+	if len(named) == 0 {
+		return 0
+	}
+	bound := 0
+	for i := range rep.Cases {
+		c := &rep.Cases[i]
+		if len(testsig.CodesInCase(c.Name)) > 0 {
+			continue
+		}
+		var exact, suffix []testlist.Test
+		for _, t := range named {
+			if c.File != "" && !sameFile(c.File, t.File) {
+				continue
+			}
+			switch {
+			case c.Name == t.Name:
+				exact = append(exact, t)
+			case strings.HasSuffix(c.Name, "::"+t.Name) || strings.HasSuffix(c.Name, "."+t.Name) || strings.HasSuffix(c.Name, "/"+t.Name):
+				suffix = append(suffix, t)
+			}
+		}
+		cands := exact
+		if len(cands) == 0 {
+			cands = suffix
+		}
+		if len(cands) != 1 {
+			continue
+		}
+		c.Name = cands[0].Title
+		if c.File == "" {
+			c.File = cands[0].File
+		}
+		bound++
+	}
+	return bound
+}
+
+// sameFile says whether a report's file and a lister's file are one: equal, or one ends with
+// the other at a folder boundary.
+func sameFile(a, b string) bool {
+	a, b = filepath.ToSlash(a), filepath.ToSlash(b)
+	return a == b || strings.HasSuffix(a, "/"+b) || strings.HasSuffix(b, "/"+a)
+}
+
+// srcFallback cuts at `/src/` only the mutation report's paths that match no code node as
+// written — a runner run from a package folder writing absolute paths of its own machine.
+// A path that names a node, or several, is kept whole: cutting it first made two crates' files
+// of one name collide. A cut that would land on a path already in the report is not made.
+func srcFallback[T any](g *mapx.Graph, byFile map[string]T) map[string]T {
+	out := make(map[string]T, len(byFile))
+	var moved []string
+	for p, v := range byFile {
+		cut := testsig.SrcCut(p)
+		if cut == p || matchesAnyNode(g, mapx.KindCode, p) {
+			out[p] = v
+			continue
+		}
+		moved = append(moved, p)
+	}
+	sort.Strings(moved)
+	for _, p := range moved {
+		cut := testsig.SrcCut(p)
+		if _, taken := out[cut]; taken {
+			out[p] = byFile[p]
+			continue
+		}
+		out[cut] = byFile[p]
+	}
+	return out
+}
+
+// matchesAnyNode says whether a report path names at least one node of the kind.
+func matchesAnyNode(g *mapx.Graph, kind mapx.Kind, p string) bool {
+	resolved, ambiguous := g.ResolveReportPaths(kind, []string{p}, "")
+	if len(ambiguous) > 0 {
+		return true
+	}
+	id, ok := resolved[p]
+	if !ok {
+		return false
+	}
+	n := g.Node(id)
+	return n != nil && n.Kind == kind
 }
 
 // suiteKey is the identity of a suite in the map, and it has to be the same on every

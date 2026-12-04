@@ -639,8 +639,12 @@ dialect:
   {"version": 1, "tests": [{"file": "src/a.test.ts", "line": 12, "title": "ABCDX-B01: …"}]}
   ```
 
-  `file` relative to the root, `line` from 1, `title` as written. Anything else — another
-  field, another version, a script that fails — is reported by the gates, naming the problem.
+  `file` relative to the root, `line` from 1, `title` as written. Optional: `end`, the test's
+  last line, and `name`, the name the test runner reports the test under. With `name`,
+  `anchors ingest` binds a JUnit case of that name to the test and reads the codes from its
+  title, for a runner whose names cannot carry a code (a Rust function). Anything else —
+  another field, another version, a script that fails — is reported by the gates, naming the
+  problem.
 
 Declare one, never both. With neither, the gates fall back to finding the code anywhere in
 the test file. Anchors knows no language: every pattern a gate reads is one the project

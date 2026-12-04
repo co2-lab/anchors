@@ -212,3 +212,11 @@ func TestListFrom_readsThroughTheReader(t *testing.T) {
 		t.Errorf("with no reader the tree's test, got %+v %v", got, err)
 	}
 }
+
+func TestScriptNamesTheRunnerName(t *testing.T) {
+	t.Run("TSTLS-B11: The script may say the name the runner reports a test under", func(t *testing.T) {})
+	got, err := Parse([]byte(`{"version":1,"tests":[{"file":"src/a.rs","line":3,"title":"ABCDX-B01: one","name":"tests::one"},{"file":"src/a.rs","line":9,"title":"two"}]}`))
+	if err != nil || len(got) != 2 || got[0].Name != "tests::one" || got[1].Name != "" {
+		t.Fatalf("the runner name, when given: %v (%v)", got, err)
+	}
+}

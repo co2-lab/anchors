@@ -243,3 +243,26 @@ func TestPlanSeeds_B12_SpecSemAlvoDeCodigoNaoCobraCamada(t *testing.T) {
 		t.Fatalf("spec fora de toda camada tem de reprovar mesmo com c4-level, veio %v: %s", v, msg)
 	}
 }
+
+func TestPlanSeeds_B13_NoCodeNaLinhaDoPlano(t *testing.T) {
+	t.Run("PSVPL-B13: A seed line declaring @no-code waives the code layer until the spec is born", func(t *testing.T) {})
+	root := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(root, "deploy"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	cfg := planCfg()
+	cfg.Layers["spec"] = config.Layer{Pattern: "deploy/**/*.spec.md", Kind: "spec"}
+	c := "- `deploy/infra.spec.md` — nasce. @no-code: OpenTofu configuration\n"
+	if v, msg := checkPlanSeedsValid(c, planNode(), root, nil, cfg); v != Pass {
+		t.Fatalf("a seed line with @no-code owes no code layer while unborn, got %v: %s", v, msg)
+	}
+	if v, _ := checkPlanSeedsValid("- `deploy/infra.spec.md` — nasce.\n", planNode(), root, nil, cfg); v != Fail {
+		t.Errorf("without the declaration it is still charged, got %v", v)
+	}
+	if err := os.WriteFile(filepath.Join(root, "deploy", "infra.spec.md"), []byte("<!-- @anchors\n  code: INFRA\n-->\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if v, _ := checkPlanSeedsValid(c, planNode(), root, nil, cfg); v != Fail {
+		t.Errorf("born without the declaration, its own header decides and it is charged, got %v", v)
+	}
+}

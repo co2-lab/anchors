@@ -2,7 +2,7 @@
 # @anchors
 #   code: MTFTM
 #   ref: MTINM
-#   updated_at: 2026-11-15
+#   updated_at: 2026-12-04
 #   layer: feature
 
 @MTINM
@@ -61,7 +61,7 @@ Feature: MutationIngest — the mutation score per file, read from a Mutation Te
   Scenario: File paths are normalized to the map's form
     Given files named "./lib/a.ts" and "/home/ci/app/src/b.ts"
     When the report is read
-    Then they are keyed "lib/a.ts" and "src/b.ts"
+    Then they are keyed "lib/a.ts" and "/home/ci/app/src/b.ts", and the src cut of the second is "src/b.ts"
 
   @MTINM-I01 @unit-level
   Scenario: A file where nothing ran has no score and keeps the ignored count

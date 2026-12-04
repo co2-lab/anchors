@@ -1,6 +1,6 @@
 <!-- @anchors
   code: MTINM
-  updated_at: 2026-11-15
+  updated_at: 2026-12-04
   layer: infra
 -->
 # MutationIngest — the mutation score per file, read from a Mutation Testing Elements report
@@ -40,7 +40,7 @@ project to declare them twice.
 | `MTINM-B08` | The low and high thresholds are read from the report when it carries them. |
 | `MTINM-B10` | A report in the format — it carries its schema version — with no file is a run that had nothing to mutate: it is read as a report of no file, not refused. |
 | `MTINM-B11` | A survivor the report marks `static` — it runs only when the module loads — is counted apart (`Static`), neither a survivor nor run: it stays out of the score. A static mutant killed is killed. |
-| `MTINM-B09` | A file's path is normalized: a leading `./` is dropped, and a path containing `/src/` is cut to start at `src/`. |
+| `MTINM-B09` | A file's path is normalized: a leading `./` is dropped, and the rest is kept as written for the ingest to resolve; the cut of a path at `/src/` (`SrcCut`) is offered apart, for a path that names no node. (`normalizeMutationPath`, `SrcCut`) |
 
 ## Domain
 

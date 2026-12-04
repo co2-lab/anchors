@@ -1,6 +1,6 @@
 <!-- @anchors
   code: GRING
-  updated_at: 2026-10-08
+  updated_at: 2026-12-04
   layer: infra
 -->
 # GremlinsIngest — the mutation score per file, read from a gremlins report
@@ -30,7 +30,7 @@ not in the report.
 | `GRING-B04` | A mutant that was not viable, was only runnable or was skipped, or has a status the unit does not know, stays out of the score. |
 | `GRING-B05` | The status is matched ignoring case and spaces. |
 | `GRING-B06` | The thresholds stay zero, which means absent: the engine's default decides. |
-| `GRING-B07` | A file's path is normalized as in the canonical reading: a leading `./` is dropped, and a path containing `/src/` is cut to start at `src/`. |
+| `GRING-B07` | A file's path is normalized as in the canonical reading: a leading `./` is dropped, and the rest is kept as written for the ingest to resolve (MTINM-B09). |
 | `GRING-B08` | A mutant not covered by any test is counted apart as no-coverage and does not enter the score, and its line is recorded, as in the canonical reading. |
 | `GRING-B09` | A file where no mutant ran scores 100, as in the canonical reading; its no-coverage count stays recorded. |
 

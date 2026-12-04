@@ -81,6 +81,12 @@ Feature: PlanSeedsValid — specifications seeded in a plan must target valid go
     When the gate confronts it
     Then it returns Pass, while the same spec without the declaration, or outside every layer, still fails
 
+  @PSVPL-B13 @unit-level
+  Scenario: A seed line declaring @no-code waives the code layer until the spec is born
+    Given a plan seeding a spec not born yet with @no-code on its line, and another without it
+    When the gate confronts it, and again once the first spec is born without the declaration
+    Then the declared one passes and the other fails, and the born one without the declaration fails
+
   @PSVPL-I01 @unit-level
   Scenario: Plan seed validation applies exclusively to plan artifacts
     Given code, feature, test, or specification artifacts confronted by the gate

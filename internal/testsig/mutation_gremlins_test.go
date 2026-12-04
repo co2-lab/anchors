@@ -144,7 +144,7 @@ func TestGremlinsStatusesAndPaths(t *testing.T) {
 	t.Run("GRING-B07: File paths are normalized as in the canonical reading", func(t *testing.T) {
 		rep := mustRead(t, `{"files":[{"file_name":"./cmd/a.go","mutations":[{"status":"KILLED","line":1}]},
 			{"file_name":"/home/ci/svc/src/b.go","mutations":[{"status":"KILLED","line":1}]}]}`)
-		for _, k := range []string{"cmd/a.go", "src/b.go"} {
+		for _, k := range []string{"cmd/a.go", "/home/ci/svc/src/b.go"} {
 			if _, ok := rep.Files[k]; !ok {
 				t.Errorf("want %s, got %v", k, keys(rep))
 			}

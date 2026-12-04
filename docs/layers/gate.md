@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:d0c6e7c853135ffa — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:5b876dcb136c145c — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 110 units and 1581 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 110 units and 1582 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APISP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -3194,6 +3194,8 @@ references rather than actionable seeds.
 - **PSVPL-B11** — Multiple seed defects across declarative and undeclared layers are sorted and aggregated in the failure verdict.
 
 - **PSVPL-B12** — A seeded specification that exists, sits in a declared layer and declares no code target — a `c4-level` in its header or `@no-code: why` — owes no code layer and is not charged as undeclared.
+
+- **PSVPL-B13** — A seeded specification not born yet whose seed line in the plan declares `@no-code: why`, and whose path sits in a declared layer, owes no code layer. Once it exists, its own declaration decides (PSVPL-B12): born without one, it is charged.
 
 - **PSVPL-I01** — Only plan artifacts are evaluated; all other artifact kinds skip confrontation.
 

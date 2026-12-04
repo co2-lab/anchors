@@ -237,3 +237,15 @@ Feature: Ingest — binds the test and log signals the project produced to the n
     Given a jest junit and a junit in local time, each with no zone, written a minute after their run, at -03:00 and at +01:00
     When each timestamp is read
     Then each run is placed where it ran, a timestamp with a zone keeps it, and --report-zone utc or local reads one copied long after its run
+
+  @NGSTI-B29 @unit-level
+  Scenario: A mutation path is cut at src/ only when it names no node
+    Given code nodes crates/a/src/lib.rs, crates/b/src/lib.rs and apps/web/src/b.ts
+    When a mutation report names both crates' lib.rs, and /home/ci/app/src/b.ts
+    Then each crate keeps its own path, and the absolute path is cut to src/b.ts and lands on the web node
+
+  @NGSTI-B30 @unit-level
+  Scenario: A JUnit case is bound to its test by the name the lister gives
+    Given a lister naming tests::envelope in two crates' files and tests::other once, and cases with and without a file
+    When the cases are bound
+    Then a case naming its file takes that file's title, an exact name wins, an ambiguous one and a case already carrying a code are left as they came

@@ -7,6 +7,7 @@ package mapcmd
 import (
 	"github.com/co2-lab/anchors/internal/oldlexicon"
 	"github.com/co2-lab/anchors/internal/shell"
+	"github.com/co2-lab/anchors/internal/testlist"
 	"io"
 	"os"
 	"os/exec"
@@ -904,5 +905,70 @@ func TestReportTimeWithNoZone(t *testing.T) {
 	}
 	if err := (LateRun{Zone: "brt"}).checkZone(); err == nil {
 		t.Error("a zone that is neither utc nor local is refused")
+	}
+}
+
+func TestSrcFallback(t *testing.T) {
+	t.Run("NGSTI-B29: A mutation path is cut at src/ only when it names no node", func(t *testing.T) {})
+	g := &mapx.Graph{Nodes: []mapx.Node{
+		{ID: "crates/a/src/lib.rs", Kind: mapx.KindCode},
+		{ID: "crates/b/src/lib.rs", Kind: mapx.KindCode},
+		{ID: "apps/web/src/b.ts", Kind: mapx.KindCode},
+	}}
+	in := map[string]int{"crates/a/src/lib.rs": 1, "crates/b/src/lib.rs": 2, "/home/ci/app/src/b.ts": 3, "src/b.ts": 4, "/x/src/b.ts": 5}
+	out := srcFallback(g, in)
+	if out["crates/a/src/lib.rs"] != 1 || out["crates/b/src/lib.rs"] != 2 {
+		t.Errorf("each crate keeps its own path: %v", out)
+	}
+	if out["src/b.ts"] != 4 || out["/home/ci/app/src/b.ts"] != 3 || out["/x/src/b.ts"] != 5 {
+		t.Errorf("a cut landing on a path already in the report is not made: %v", out)
+	}
+	delete(in, "src/b.ts")
+	delete(in, "/x/src/b.ts")
+	out = srcFallback(g, in)
+	if out["src/b.ts"] != 3 || len(out) != 3 {
+		t.Errorf("the absolute path naming no node is cut: %v", out)
+	}
+	if resolved := resolveByFile(g, mapx.KindCode, out, "/r", "/r/reports/mutation.json"); resolved["apps/web/src/b.ts"] != 3 {
+		t.Errorf("the cut lands on the web node: %v", resolved)
+	}
+}
+
+func TestBindCasesByName(t *testing.T) {
+	t.Run("NGSTI-B30: A JUnit case is bound to its test by the name the lister gives", func(t *testing.T) {})
+	tests := []testlist.Test{
+		{File: "crates/a/src/lib.rs", Line: 3, Title: "ABCDX-B01: a envelope", Name: "tests::envelope"},
+		{File: "crates/b/src/lib.rs", Line: 3, Title: "ABCDX-B02: b envelope", Name: "tests::envelope"},
+		{File: "crates/b/src/lib.rs", Line: 9, Title: "ABCDX-B03: other", Name: "other"},
+		{File: "crates/b/src/lib.rs", Line: 12, Title: "no name"},
+	}
+	rep := &testsig.ExecReport{Cases: []testsig.CaseResult{
+		{Name: "tests::envelope", File: "crates/b/src/lib.rs"},
+		{Name: "tests::envelope"},
+		{Name: "b::tests::other"},
+		{Name: "ABCDX-B09: already coded"},
+		{Name: "unknown"},
+	}}
+	if n := bindCasesByName(rep, tests); n != 2 {
+		t.Errorf("bound %d, want 2", n)
+	}
+	c := rep.Cases
+	if c[0].Name != "ABCDX-B02: b envelope" {
+		t.Errorf("the case naming its file takes that file's title: %+v", c[0])
+	}
+	if c[1].Name != "tests::envelope" || c[1].File != "" {
+		t.Errorf("two tests of the name, no file: left as it came: %+v", c[1])
+	}
+	if c[2].Name != "ABCDX-B03: other" || c[2].File != "crates/b/src/lib.rs" {
+		t.Errorf("a name by its last segment takes the title and the file: %+v", c[2])
+	}
+	if c[3].Name != "ABCDX-B09: already coded" || c[4].Name != "unknown" {
+		t.Errorf("a coded case and an unknown one are left alone: %+v", c[3:])
+	}
+	if bindCasesByName(rep, []testlist.Test{{File: "x", Title: "t"}}) != 0 {
+		t.Error("a lister with no names binds nothing")
+	}
+	if !sameFile("/ci/crates/a/src/lib.rs", "crates/a/src/lib.rs") || sameFile("crates/a/src/lib.rs", "crates/b/src/lib.rs") {
+		t.Error("files are one when equal or one ends with the other")
 	}
 }

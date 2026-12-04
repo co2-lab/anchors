@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:0a580cc4c808cc56 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:26a70d2fa1dbaeb9 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1647,6 +1647,10 @@ is what the test proves.
 - [A partial run's coverage is taken for the files of its impact path only, the others left as they were](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B26`
 
 - [A report timestamp with no zone is read as the report file's time allows](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B28`
+
+- [A mutation path is cut at src/ only when it names no node](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B29`
+
+- [A JUnit case is bound to its test by the name the lister gives](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B30`
 
 - [The legacy spelling of the waiver is a waiver all the way to the stamp](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate) `JDGUE-B01`
 
@@ -5688,6 +5692,8 @@ is what the test proves.
 
 - [Seeded specifications with no code target owe no code layer](layers/gate.md#psvpl--planseedsvalid--specifications-seeded-in-a-plan-must-target-valid-governed-layers) `PSVPL-B12`
 
+- [A seed line declaring @no-code waives the code layer until the spec is born](layers/gate.md#psvpl--planseedsvalid--specifications-seeded-in-a-plan-must-target-valid-governed-layers) `PSVPL-B13`
+
 - [Plan seed validation applies exclusively to plan artifacts](layers/gate.md#psvpl--planseedsvalid--specifications-seeded-in-a-plan-must-target-valid-governed-layers) `PSVPL-I01`
 
 - [Declarative layers reject specification seeding](layers/gate.md#psvpl--planseedsvalid--specifications-seeded-in-a-plan-must-target-valid-governed-layers) `PSVPL-I02`
@@ -8241,6 +8247,8 @@ is what the test proves.
 - [The script may say where a test ends](layers/infra.md#tstls--testlist--the-projects-tests-read-the-way-the-project-says-they-are-written) `TSTLS-B09`
 
 - [A pattern scans the files through the reader given](layers/infra.md#tstls--testlist--the-projects-tests-read-the-way-the-project-says-they-are-written) `TSTLS-B10`
+
+- [The script may say the name the runner reports a test under](layers/infra.md#tstls--testlist--the-projects-tests-read-the-way-the-project-says-they-are-written) `TSTLS-B11`
 
 - [A rule code of each canonical letter is recognized in a test name](layers/infra.md#rcgrl--rulecodegrammar--the-grammar-that-recognizes-a-scenario-code-in-a-tests-name-in-the-projects-vocabulary) `RCGRL-B01`
 

@@ -644,7 +644,10 @@ dialect:
   {"version": 1, "tests": [{"file": "src/a.test.ts", "line": 12, "title": "ABCDX-B01: …"}]}
   ```
 
-  `file` relativo à raiz, `line` a partir de 1, `title` como escrito. Qualquer outra coisa —
+  `file` relativo à raiz, `line` a partir de 1, `title` como escrito. Opcionais: `end`, a
+  última linha do teste, e `name`, o nome com que o runner reporta o teste. Com `name`, o
+  `anchors ingest` liga um caso do JUnit com esse nome ao teste e lê os códigos do título dele,
+  para um runner cujos nomes não podem levar o código (uma função Rust). Qualquer outra coisa —
   outro campo, outra versão, um script que falha — é acusada pelos gates, nomeando o problema.
 
 Declare um, nunca os dois. Sem nenhum, os gates voltam a procurar o código em qualquer ponto

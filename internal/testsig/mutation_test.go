@@ -329,8 +329,11 @@ func TestParseMutationThresholdsPathsAndMissing(t *testing.T) {
 		if _, ok := rep.Files["lib/a.ts"]; !ok {
 			t.Errorf("want lib/a.ts, got %v", keys(rep))
 		}
-		if _, ok := rep.Files["src/b.ts"]; !ok {
-			t.Errorf("want src/b.ts, got %v", keys(rep))
+		if _, ok := rep.Files["/home/ci/app/src/b.ts"]; !ok {
+			t.Errorf("the rest of the path is kept, want /home/ci/app/src/b.ts, got %v", keys(rep))
+		}
+		if SrcCut("/home/ci/app/src/b.ts") != "src/b.ts" || SrcCut("lib/a.ts") != "lib/a.ts" {
+			t.Error("the src cut starts at src/, and leaves a path without it alone")
 		}
 	})
 	t.Run("MTINM-E04: A missing report returns the read error", func(t *testing.T) {

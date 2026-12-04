@@ -230,11 +230,18 @@ func parseMTE(b []byte) (*MutationReport, error) {
 	return rep, nil
 }
 
-// normalizeMutationPath deixa o caminho no formato do mapa (relativo, sem prefixo de
-// diretório de execução). Ferramentas diferentes emitem caminhos diferentes — absoluto,
-// relativo à raiz do pacote, ou com `./`.
+// normalizeMutationPath drops a leading `./`. The rest of the path is kept as the tool wrote
+// it: the ingest resolves it against the map (exact, absolute or by suffix), and only a
+// path that names no node is cut at `/src/` there (MutationSrcFallback). Cutting here made
+// every crate of a Cargo workspace collide — `crates/a/src/lib.rs` and `crates/b/src/lib.rs`
+// both read `src/lib.rs`.
 func normalizeMutationPath(p string) string {
-	p = strings.TrimPrefix(p, "./")
+	return strings.TrimPrefix(p, "./")
+}
+
+// SrcCut is a path cut to start at its first `/src/` segment: `/home/ci/app/src/b.ts`
+// reads `src/b.ts`; a path with no `/src/` is returned as it is.
+func SrcCut(p string) string {
 	if i := strings.Index(p, "/src/"); i >= 0 {
 		return p[i+1:]
 	}

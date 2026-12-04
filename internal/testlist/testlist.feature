@@ -2,7 +2,7 @@
 # @anchors
 #   code: TSFTT
 #   ref: TSTLS
-#   updated_at: 2026-10-16
+#   updated_at: 2026-12-04
 #   layer: feature
 
 @TSTLS
@@ -91,3 +91,9 @@ Feature: TestList — the project's tests, read the way the project says they ar
     Given a test file whose tree and whose reader hold different tests
     When its tests are listed with the reader, and without one
     Then the reader's tests are listed with it, and the tree's without
+
+  @TSTLS-B11 @unit-level
+  Scenario: The script may say the name the runner reports a test under
+    Given a script's output with one test naming its runner name and one without
+    When it is read
+    Then the first carries its name and the second none

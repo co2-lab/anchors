@@ -16,11 +16,14 @@
 //
 // The script's contract, version 1, is a JSON object and nothing else:
 //
-//	{"version": 1, "tests": [{"file": "src/a.test.ts", "line": 12, "end": 30, "title": "…"}]}
+//	{"version": 1, "tests": [{"file": "src/a.test.ts", "line": 12, "end": 30, "title": "…", "name": "…"}]}
 //
 // `file` is relative to the project root, `line` counts from one, `title` is the test's
 // title as written. `end`, optional, is the test's last line: the script knows where a
-// test ends, the reading of a pattern only estimates it. Any other field, a missing one,
+// test ends, the reading of a pattern only estimates it. `name`, optional, is the name the
+// test runner reports the test under — a Rust function's path, where the title cannot be
+// the name —: the ingestion binds a JUnit case of that name to this test and reads the
+// codes from its title. Any other field, a missing one,
 // or another version is outside the contract and refused, naming what is wrong.
 package testlist
 
@@ -48,6 +51,8 @@ type Test struct {
 	// End is the test's last line, when the source knows it; zero when it does not.
 	End   int    `json:"end,omitempty"`
 	Title string `json:"title"`
+	// Name is the name the runner reports the test under, when the script knows it.
+	Name string `json:"name,omitempty"`
 }
 
 // Source is how the project says its tests are written: a pattern or a script, never both.

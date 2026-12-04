@@ -2,7 +2,7 @@
 # @anchors
 #   code: MGFMT
 #   ref: GRING
-#   updated_at: 2026-10-03
+#   updated_at: 2026-12-04
 #   layer: feature
 
 @GRING
@@ -49,7 +49,7 @@ Feature: GremlinsIngest — the mutation score per file, read from a gremlins re
   Scenario: File paths are normalized as in the canonical reading
     Given files named "./cmd/a.go" and "/home/ci/svc/src/b.go"
     When the report is read
-    Then they are keyed "cmd/a.go" and "src/b.go"
+    Then they are keyed "cmd/a.go" and "/home/ci/svc/src/b.go"
 
   @GRING-I01 @unit-level
   Scenario: The score is killed over killed plus survived

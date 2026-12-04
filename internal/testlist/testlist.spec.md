@@ -1,6 +1,6 @@
 <!-- @anchors
   code: TSTLS
-  updated_at: 2026-10-16
+  updated_at: 2026-12-04
   layer: infra
 -->
 # TestList — the project's tests, read the way the project says they are written
@@ -46,6 +46,7 @@ to the project root, `line` counted from one, `title` as written.
 | `TSTLS-B08` | A source that declares neither a pattern nor a script lists no test and raises no error. |
 | `TSTLS-B09` | The script may say where each test ends (`end`, its last line), and the test carries it; a test without `end`, and every test a pattern reads, carries zero — the end is not known. |
 | `TSTLS-B10` | A pattern scans the test files through the reader given to `ListFrom` — the git index, under `--index` —, and through the tree when none is given. (`ListFrom`) |
+| `TSTLS-B11` | The script may say the name the test runner reports each test under (`name`), and the test carries it; a test without `name`, and every test a pattern reads, carries none. |
 
 ## Errors
 

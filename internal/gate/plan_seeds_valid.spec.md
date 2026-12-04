@@ -67,6 +67,7 @@ references rather than actionable seeds.
 | `PSVPL-B10` | When a seeded specification path in a real repository directory matches no declared layer, the gate fails. |
 | `PSVPL-B11` | Multiple seed defects across declarative and undeclared layers are sorted and aggregated in the failure verdict. |
 | `PSVPL-B12` | A seeded specification that exists, sits in a declared layer and declares no code target — a `c4-level` in its header or `@no-code: why` — owes no code layer and is not charged as undeclared. |
+| `PSVPL-B13` | A seeded specification not born yet whose seed line in the plan declares `@no-code: why`, and whose path sits in a declared layer, owes no code layer. Once it exists, its own declaration decides (PSVPL-B12): born without one, it is charged. |
 
 ## Invariants
 
