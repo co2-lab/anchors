@@ -34,6 +34,11 @@ type LateRun struct {
 	RanAt     string
 	Aliases   []string
 	AliasFile string
+	// Zone is how a report's timestamp with no zone is read: `utc`, `local`, or empty to read
+	// it as the report file's modification time says.
+	Zone string
+	// written is when the report file was last modified: a run's report is written as it ends.
+	written time.Time
 }
 
 // codeAlias renames one code: a unit's (`PHA1`, and every scenario of it) or a scenario's.
@@ -136,7 +141,7 @@ func (l LateRun) runTime(root, report string, rep *testsig.ExecReport) (time.Tim
 		return t, sha, nil
 	}
 	if rep != nil && rep.RanAt != "" {
-		if t, ok := parseRanAt(rep.RanAt); ok {
+		if t, ok := l.reportTime(rep.RanAt); ok {
 			sha, _ := gitmeta.CommitAt(root, t)
 			return t, sha, nil
 		}
@@ -158,6 +163,53 @@ func parseRanAt(s string) (time.Time, bool) {
 	return time.Time{}, false
 }
 
+// reportTime reads a timestamp a report wrote. One with a zone is that instant. One without is
+// read in the zone `--report-zone` names; else, as UTC or as local time, whichever the report
+// file's modification time allows: the report is written as the run ends, so the run is the
+// latest reading not after it, and with neither before it, the earliest. Runners differ — the
+// jest junit writes UTC with no zone, others the local time —, and read always as local time
+// a jest run was placed hours off: before a fix committed just ahead of it, or after an edit
+// made since (reported from a project, in -03:00 and +01:00).
+func (l LateRun) reportTime(ts string) (time.Time, bool) {
+	ts = strings.TrimSpace(ts)
+	for _, f := range []string{time.RFC3339Nano, "2006-01-02T15:04:05Z07:00", "2006-01-02T15:04:05.999999999Z0700", "2006-01-02T15:04:05Z0700"} {
+		if t, err := time.Parse(f, ts); err == nil {
+			return t, true
+		}
+	}
+	local, okL := parseRanAt(ts)
+	if !okL {
+		return time.Time{}, false
+	}
+	utc := time.Date(local.Year(), local.Month(), local.Day(), local.Hour(), local.Minute(), local.Second(), local.Nanosecond(), time.UTC)
+	switch strings.ToLower(l.Zone) {
+	case "utc":
+		return utc, true
+	case "local":
+		return local, true
+	}
+	if l.written.IsZero() || utc.Equal(local) {
+		return local, true
+	}
+	early, late := local, utc
+	if early.After(late) {
+		early, late = late, early
+	}
+	if !late.After(l.written.Add(time.Minute)) {
+		return late, true
+	}
+	return early, true
+}
+
+// checkZone refuses a `--report-zone` that is neither utc nor local.
+func (l LateRun) checkZone() error {
+	switch strings.ToLower(l.Zone) {
+	case "", "utc", "local":
+		return nil
+	}
+	return fmt.Errorf("--report-zone %q is neither utc nor local", l.Zone)
+}
+
 // suiteRuns places, in a report merged from runs of different times, each test file and each
 // proven code by the run of its own suites (mapx.RunAsOf.ByFile, ByCode): dated all by the
 // earliest suite, a later run's new tests read as changed after it. `--ran-at` dates the
@@ -172,7 +224,7 @@ func (l LateRun) suiteRuns(root string, g *mapx.Graph, cfg *config.Config, rep *
 			return r
 		}
 		var r *mapx.RunAsOf
-		if t, ok := parseRanAt(ts); ok {
+		if t, ok := l.reportTime(ts); ok {
 			sha, _ := gitmeta.CommitAt(root, t)
 			r = &mapx.RunAsOf{Unchanged: unchangedSince(root, g, cfg, t, sha, aliases), RanAt: t.Format(time.RFC3339), Remapped: aliasNames(aliases)}
 		}

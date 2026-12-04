@@ -861,3 +861,47 @@ func TestIngest_aPartialRunsCoverageSpeaksForItsTargets(t *testing.T) {
 		}
 	})
 }
+
+func TestReportTimeWithNoZone(t *testing.T) {
+	t.Run("NGSTI-B28: A report timestamp with no zone is read as UTC or local time, whichever the report file's modification time allows, or as --report-zone says", func(t *testing.T) {})
+	prev := time.Local
+	defer func() { time.Local = prev }()
+	z := func(t *testing.T, ts string) time.Time {
+		t.Helper()
+		v, err := time.Parse(time.RFC3339, ts)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return v
+	}
+	for _, c := range []struct {
+		name, offset, ts, written, want string
+	}{
+		{"jest (UTC) at -03:00", "-03:00", "2026-12-04T15:00:00", "2026-12-04T12:01:00-03:00", "2026-12-04T15:00:00Z"},
+		{"jest (UTC) at +01:00", "+01:00", "2026-12-04T10:00:00", "2026-12-04T11:01:00+01:00", "2026-12-04T10:00:00Z"},
+		{"local time at -03:00", "-03:00", "2026-12-04T12:00:00", "2026-12-04T12:01:00-03:00", "2026-12-04T15:00:00Z"},
+		{"local time at +01:00", "+01:00", "2026-12-04T11:00:00", "2026-12-04T11:01:00+01:00", "2026-12-04T10:00:00Z"},
+		{"a zone of its own", "-03:00", "2026-12-04T15:00:00Z", "2026-12-04T23:00:00-03:00", "2026-12-04T15:00:00Z"},
+	} {
+		off := z(t, "2026-01-01T00:00:00"+c.offset)
+		_, secs := off.Zone()
+		time.Local = time.FixedZone("x", secs)
+		got, ok := LateRun{written: z(t, c.written)}.reportTime(c.ts)
+		if !ok || !got.Equal(z(t, c.want)) {
+			t.Errorf("%s: %v, want %s", c.name, got.UTC(), c.want)
+		}
+	}
+	time.Local = time.FixedZone("x", -3*3600)
+	// A report copied long after its run says nothing by its file's time: --report-zone does.
+	l := LateRun{Zone: "utc", written: z(t, "2026-12-05T09:00:00-03:00")}
+	if got, _ := l.reportTime("2026-12-04T15:00:00"); !got.Equal(z(t, "2026-12-04T15:00:00Z")) {
+		t.Errorf("--report-zone utc: %v", got.UTC())
+	}
+	l.Zone = "local"
+	if got, _ := l.reportTime("2026-12-04T12:00:00"); !got.Equal(z(t, "2026-12-04T15:00:00Z")) {
+		t.Errorf("--report-zone local: %v", got.UTC())
+	}
+	if err := (LateRun{Zone: "brt"}).checkZone(); err == nil {
+		t.Error("a zone that is neither utc nor local is refused")
+	}
+}

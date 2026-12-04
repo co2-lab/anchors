@@ -2,7 +2,7 @@
 # @anchors
 #   code: INFTN
 #   ref: NGSTI
-#   updated_at: 2026-11-28
+#   updated_at: 2026-12-04
 #   layer: feature
 
 @NGSTI
@@ -231,3 +231,9 @@ Feature: Ingest — binds the test and log signals the project produced to the n
     Given login.ts and other.ts both measured whole, then a partial run handed login.ts whose report has login.ts at half and other.ts at 0%
     When the partial report is ingested with its targets, and again by hand with none
     Then login.ts takes half, other.ts keeps its whole measurement and the run says it left one file, and by hand other.ts takes 0%
+
+  @NGSTI-B28 @unit-level
+  Scenario: A report timestamp with no zone is read as the report file's time allows
+    Given a jest junit and a junit in local time, each with no zone, written a minute after their run, at -03:00 and at +01:00
+    When each timestamp is read
+    Then each run is placed where it ran, a timestamp with a zone keeps it, and --report-zone utc or local reads one copied long after its run

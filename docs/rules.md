@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:65905aa0a50c067d — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:0b8e4eaa91bec2f8 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1692,6 +1692,8 @@ in `layers/`.
 
 - [NGSTI-B27 — A report merged from runs of different times, with no `--ran-at`, places each test file by the earliest suite timestamp of its cases and each proven code by the earliest suite that passed it, each confronted with the tree as its own run found it: a test written and run after the report's first suite is not stamped changed after the run. A report of one moment, or one `--ran-at` dates, is placed as a whole. (`suiteRuns`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
+- [NGSTI-B28 — A report's timestamp with a zone is that instant. One with no zone is read in the zone `--report-zone` names (`utc` or `local`); without it, as UTC or as local time, whichever the report file's modification time allows — the latest reading not after it, by a minute's slack, else the earliest —, so a jest junit (UTC with no zone) and a runner writing local time are both placed where they ran. (`reportTime`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
+
 - [NGSTI-B26 — A partial run's coverage is taken for the files its runner was handed — the impact path `anchors test --changed` gives `{{files}}` — and every other file in its report is left as it was, the count said. The tests related to a file are every test that can reach it, so its measurement is whole; another file was measured by a few of its tests, or reported at 0% unloaded (jest's `collectCoverageFrom`). The budget, selection and retry runs hand their batches the same way. A partial ingestion by hand, with no targets, takes the whole report. (`CoverageTargets`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
 - [NGSTI-B19 — A JUnit case with no `file` finds its test file from its class and name: the class names a test folder of the map by path suffix (segments split by `/`, or by `.` when it has none, dropped from the front until one exists; the root's folder when none does), and the case's file is the one test file there whose dialect `definition` defines the case's top-level test, the name before `/`; no folder, no file, or two files give the case no file. (`caseFileResolver`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
@@ -1714,7 +1716,7 @@ in `layers/`.
 
 - [NGSTI-E06 — One `--suite` given with several `--junit` reports.](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
-- [NGSTI-E07 — An alias that is not OLD=NEW with two different codes, a code renamed twice, a `--ran-at` that is neither a time nor a commit, or `--alias`/`--ran-at` on the run `anchors test` just made.](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
+- [NGSTI-E07 — An alias that is not OLD=NEW with two different codes, a code renamed twice, a `--ran-at` that is neither a time nor a commit, a `--report-zone` that is neither `utc` nor `local`, or `--alias`/`--ran-at` on the run `anchors test` just made.](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
 ### [JDGUE — Judge — records an AI's verdict on a judgment gate with the same bookkeeping as a deterministic gate](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate)
 

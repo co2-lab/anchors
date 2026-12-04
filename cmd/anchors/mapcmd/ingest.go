@@ -118,6 +118,7 @@ Run 'anchors coverage' afterwards to see the spec requirements with no green tes
 	cmd.Flags().StringVar(&root, "root", ".", "project root")
 	cmd.Flags().StringVar(&mapPath, "map", "", "path to the map")
 	cmd.Flags().StringVar(&late.RanAt, "ran-at", "", "when the run happened — a time (2026-10-10T14:30:00) or the commit it measured; default: the report's timestamp, else its file's modification time. Each file a proof stands on is stamped as that run found it")
+	cmd.Flags().StringVar(&late.Zone, "report-zone", "", "how a report timestamp with no zone is read: utc (the jest junit) or local; default: whichever the report file's modification time allows")
 	cmd.Flags().StringArrayVar(&late.Aliases, "alias", nil, "a code renamed since the run, OLD=NEW (a unit's — PHA1=PHA1P — or a scenario's), repeatable: the report and the files are read with the new code")
 	cmd.Flags().StringVar(&late.AliasFile, "alias-file", "", "a file of aliases, one OLD=NEW per line")
 	cmd.Flags().StringArrayVar(&junits, "junit", nil, "JUnit XML file (execution result); repeat it for several suites, each ingested as its own")
@@ -144,6 +145,9 @@ func IngestArtifacts(absRoot, mapPath, junit, lcov, mutation, layer, scope, suit
 func IngestArtifactsLate(absRoot, mapPath, junit, lcov, mutation, layer, scope, suite string, partial bool, late LateRun) error {
 	aliases, err := late.aliases()
 	if err != nil {
+		return err
+	}
+	if err := late.checkZone(); err != nil {
 		return err
 	}
 	if ViaAnchorsTest && (len(aliases) > 0 || late.RanAt != "") {
@@ -234,6 +238,9 @@ func IngestArtifactsLate(absRoot, mapPath, junit, lcov, mutation, layer, scope, 
 				// A manual ingestion is stamped with what its run measured, not with the
 				// tree it finds.
 				if !ViaAnchorsTest {
+					if fi, err := os.Stat(junit); err == nil {
+						late.written = fi.ModTime()
+					}
 					at, sha, err := late.runTime(absRoot, junit, rep)
 					if err != nil {
 						return err
