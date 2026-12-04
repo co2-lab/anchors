@@ -306,3 +306,37 @@ func TestAsk_carriesTheAgentsPreference(t *testing.T) {
 		t.Error("another failure is the error")
 	}
 }
+
+func TestAsk_strict(t *testing.T) {
+	t.Run("BRCRB-B10: A strict ask dispatches the preference with strict=true, and a pipeline that cannot take it is an error, never a plain claim", func(t *testing.T) {})
+	rec := &recorder{}
+	c := Client{Repo: "o/r", Labels: []string{"anchors"}, Prefer: "12", Strict: true, run: rec.run}
+	if err := c.Ask("maq/1"); err != nil {
+		t.Fatal(err)
+	}
+	if got := strings.Join(rec.calls[0], " "); got != "workflow run "+ClaimWorkflow+" -f agent=maq/1 -f prefer=12 -f strict=true --repo o/r" {
+		t.Errorf("the strict dispatch: %q", got)
+	}
+	var calls int
+	old := Client{Repo: "o/r", Labels: []string{"anchors"}, Prefer: "12", Strict: true, run: func(args ...string) ([]byte, error) {
+		calls++
+		return nil, errors.New(`HTTP 422: Unexpected inputs provided: ["strict"]`)
+	}}
+	if err := old.Ask("maq/1"); err == nil || !strings.Contains(err.Error(), "strict ask") || calls != 1 {
+		t.Errorf("an old pipeline: %v after %d call(s)", err, calls)
+	}
+}
+
+func TestRefusalIn(t *testing.T) {
+	t.Run("BRCRB-B11: A strict claim's refusal is read from its run log, with the asked card's own reason when the scan gave one", func(t *testing.T) {})
+	log := "claim\tstep\t· pedido estrito de h/s: só #12\nclaim\tstep\t· #12 está BLOQUEADO pelo #7 — pulando\nclaim\tstep\tanchors-claim-refused: #12 não pode ser entregue agora — o motivo está na linha do #12 acima\n"
+	if got := RefusalIn(log); !strings.Contains(got, "#12 não pode ser entregue") || !strings.Contains(got, "#12 está BLOQUEADO pelo #7") {
+		t.Errorf("%q", got)
+	}
+	if got := RefusalIn("x\tanchors-claim-refused: ABCDE não está entre os cards disponíveis\n"); got != "ABCDE não está entre os cards disponíveis" {
+		t.Errorf("%q", got)
+	}
+	if RefusalIn("card #3 atribuído a h/s") != "" {
+		t.Error("a run that did not refuse")
+	}
+}

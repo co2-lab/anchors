@@ -91,7 +91,7 @@ committing. To take work, use 'anchors next' (ideally in a worker/subagent).`,
 }
 
 func newNextCmd() *cobra.Command {
-	var root, worker, prefer string
+	var root, worker, prefer, only string
 	var asJSON bool
 	cmd := &cobra.Command{
 		Use:   "next",
@@ -122,6 +122,13 @@ act on it before the card.`,
 			}
 			if worker == "" {
 				worker = defaultWorkerID()
+			}
+			strict := false
+			if strings.TrimSpace(only) != "" {
+				if strings.TrimSpace(prefer) != "" {
+					return fmt.Errorf("--only and --prefer ask two ways: --only takes that work or none, --prefer takes it or the next")
+				}
+				prefer, strict = only, true
 			}
 			// --json: the claim's answer in the protocol anchors.board/v1 on stdout; what a
 			// person reads goes to stderr.
@@ -169,11 +176,12 @@ act on it before the card.`,
 				branch := cfg.Workflow.IntegrationBranchOrDefault()
 				raw, readErr := notificationsFromBranch(cfg.Workflow.Repo, branch)
 				printNotifications(raw, cfg.Workflow.Repo+"@"+branch, readErr)
-				card, err := nextFromBoard(absRoot, cfg, agentID(), prefer)
+				card, refusal, err := nextFromBoard(absRoot, cfg, agentID(), prefer, strict)
 				if err != nil {
 					return err
 				}
 				act = claimAction(config.ModeGitHub, prefer, ticketOfCard(card, agentID()), card != nil && preferredCard(prefer, card))
+				act.Refusal = refusal
 				return nil
 			}
 
@@ -181,9 +189,26 @@ act on it before the card.`,
 			// The work of a frozen part is not handed out: it waits in the queue for the
 			// thaw (FRUNF-D08).
 			frozen, waiting := frozenTasks(absRoot, cfg)
-			t, err := queue.ClaimPreferring(absRoot, worker, nowStamp(), frozen, preferredTask(prefer))
+			skip := frozen
+			if strict {
+				// --only: that task or none — every other pending task is left as it is.
+				asked := preferredTask(prefer)
+				skip = func(t queue.Task) bool { return !asked(t) || (frozen != nil && frozen(t)) }
+			}
+			t, err := queue.ClaimPreferring(absRoot, worker, nowStamp(), skip, preferredTask(prefer))
 			if err != nil {
 				return err
+			}
+			if strict && t == nil {
+				reason := localRefusal(absRoot, prefer, frozen)
+				fmt.Printf("refused: %s — nothing was claimed\n", reason)
+				mode := config.ModeLocal
+				if cfg.Workflow != nil && cfg.Workflow.Mode != "" {
+					mode = cfg.Workflow.Mode
+				}
+				act = claimAction(mode, prefer, nil, false)
+				act.Refusal = reason
+				return nil
 			}
 			if prefer != "" {
 				if t != nil && preferredTask(prefer)(*t) {
@@ -248,6 +273,7 @@ act on it before the card.`,
 	cmd.Flags().StringVar(&root, "root", ".", "project root")
 	cmd.Flags().StringVar(&worker, "worker", "", "worker identifier (default: pid@host)")
 	cmd.Flags().BoolVar(&asJSON, "json", false, "write the claim's answer in the protocol anchors.board/v1 (the ticket claimed, or none, and whether the preference was honored); the text goes to stderr")
+	cmd.Flags().StringVar(&only, "only", "", "the work you take, or none: like --prefer, but when it cannot be handed nothing else is claimed, and the answer says why (strict claim)")
 	cmd.Flags().StringVar(&prefer, "prefer", "", "the work you would rather take: a card (#12) or a unit code (ABCDE) in github mode, a task id or the file it changed in the local queue. The pipeline (or the queue) still decides: it hands this one when it may be taken, else the next by its own order")
 	return cmd
 }
@@ -283,6 +309,24 @@ func ticketOfCard(card *board.Card, agent string) *boardproto.Ticket {
 func preferredCard(prefer string, card *board.Card) bool {
 	p := strings.TrimPrefix(strings.TrimSpace(prefer), "#")
 	return p != "" && (p == strconv.Itoa(card.Number) || strings.HasPrefix(card.Title, "["+p+"]"))
+}
+
+// localRefusal is why the task asked for strictly could not be claimed from the local queue.
+func localRefusal(root, asked string, frozen func(queue.Task) bool) string {
+	tasks, _ := queue.List(root)
+	match := preferredTask(asked)
+	for _, t := range tasks {
+		if !match(t) {
+			continue
+		}
+		switch {
+		case t.State == queue.Claimed:
+			return fmt.Sprintf("the task %s is held by %s", t.ID, t.ClaimedBy)
+		case frozen != nil && frozen(t):
+			return fmt.Sprintf("the task %s is of a frozen part — it waits for the thaw", t.ID)
+		}
+	}
+	return fmt.Sprintf("no pending task %s in the queue", asked)
 }
 
 // preferredTask says whether a task is the one asked for: its id, or the file it changed.
@@ -701,9 +745,9 @@ func seedTally(root string, t queue.Task) string {
 // Imprimir a cadeia não conserta o título: ele já está certo. Serve para quem chega ao card
 // sem o contexto do fluxo, e é o que faz o próximo passo ser um comando em vez de uma
 // dedução — medido, o agente que leu só o título não seguiu para nenhuma das quatro etapas.
-func nextFromBoard(root string, cfg *config.Config, agent, prefer string) (*board.Card, error) {
+func nextFromBoard(root string, cfg *config.Config, agent, prefer string, strict bool) (*board.Card, string, error) {
 	if cfg.Workflow.Repo == "" {
-		return nil, fmt.Errorf("workflow.repo is empty: in github mode it is REQUIRED — " +
+		return nil, "", fmt.Errorf("workflow.repo is empty: in github mode it is REQUIRED — " +
 			"inferring it from the remote would make Anchors write to another repository when someone " +
 			"works on a fork, and a write in the wrong place is not undone with a revert")
 	}
@@ -720,12 +764,12 @@ func nextFromBoard(root string, cfg *config.Config, agent, prefer string) (*boar
 	// de novo: perguntar a cada sessão é como se ensina alguém a responder sem ler.
 	local, err := ensureLocalDecision(root)
 	if err != nil {
-		return nil, err
+		return nil, "", err
 	}
 
 	cli := board.Client{
 		Repo: cfg.Workflow.Repo, Labels: cfg.Workflow.Labels,
-		UserIssues: local.HandlesUserIssues(), Prefer: prefer,
+		UserIssues: local.HandlesUserIssues(), Prefer: prefer, Strict: strict,
 	}
 
 	// PRIMEIRO o que já é meu: se este agente tem card, não há nada a pedir.
@@ -735,7 +779,13 @@ func nextFromBoard(root string, cfg *config.Config, agent, prefer string) (*boar
 	// órfão, com a posse registrada e ninguém trabalhando nele.
 	card, err := cli.Mine(agent)
 	if err != nil {
-		return nil, err
+		return nil, "", err
+	}
+	if card != nil && strict && !preferredCard(prefer, card) {
+		// --only with another card in hand: the agent asked for that one alone.
+		reason := fmt.Sprintf("you hold #%d — finish it or release it (anchors release) before asking for %s", card.Number, prefer)
+		fmt.Printf("refused: %s — nothing was claimed\n", reason)
+		return nil, reason, nil
 	}
 	if card != nil {
 		fmt.Printf("resuming your card — FINISH it before taking another\n")
@@ -753,10 +803,16 @@ func nextFromBoard(root string, cfg *config.Config, agent, prefer string) (*boar
 			board.DefaultClaimTimeout)
 		out, err := cli.AskAndWait(agent, board.ClaimWait{})
 		if err != nil {
-			return nil, err
+			return nil, "", err
 		}
 		if out.Card == nil {
-			return nil, reportClaimWithoutCard(out)
+			if strict && out.Run != nil {
+				if reason := cli.ClaimRefusal(out.Run.ID); reason != "" {
+					fmt.Printf("refused: %s — nothing was claimed\n", reason)
+					return nil, reason, nil
+				}
+			}
+			return nil, "", reportClaimWithoutCard(out)
 		}
 		card = out.Card
 		fmt.Println()
@@ -766,7 +822,7 @@ func nextFromBoard(root string, cfg *config.Config, agent, prefer string) (*boar
 	fmt.Printf("  state:    %s\n", strings.TrimPrefix(card.State, "anchors:"))
 	fmt.Printf("  owner:    %s\n\n", agent)
 	printBoardWork(root, card, agent)
-	return card, nil
+	return card, "", nil
 }
 
 // reportClaimWithoutCard says why the wait ended without a card, and what to do next.

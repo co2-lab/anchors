@@ -49,6 +49,8 @@ commenting, so a unit's card is found by the code in its title only, and an ambi
 | `BRCRB-B07` | Board queries through `gh api` never carry `--repo`; every other `gh` call names the repository. |
 | `BRCRB-B08` | Asking for work dispatches the claim pipeline with the agent as its input. |
 | `BRCRB-B09` | An agent may ask for a card (`Prefer`): the claim pipeline is dispatched with it as `prefer`, and still decides — it hands that card when it may be taken, else the next by its own order. A pipeline that refuses the input is asked again without it, and the agent is told to bring it up to date; any other failure is the error. (`Ask`) |
+| `BRCRB-B10` | A strict ask (`Strict`) dispatches the preference with `strict=true`; a pipeline that refuses the input is an error telling the agent to update it — never a plain claim, which would hand another card. (`Ask`) |
+| `BRCRB-B11` | A strict claim's refusal is read from its run's log: the text after `anchors-claim-refused:`, joined with the asked card's own line from the scan when it gave one; a run that did not refuse gives none. (`ClaimRefusal`, `RefusalIn`, `RefusedMarker`) |
 
 ## Errors
 

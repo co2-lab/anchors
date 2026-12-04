@@ -213,3 +213,9 @@ Feature: FlowWorkflows — declare the pipelines of the work flow, find what is 
     Given the seeded board pipeline
     When its steps are read
     Then it writes board.v1.json from the collected board.json, warns on failure, and publishes it beside the page
+
+  @FLWRF-B25 @unit-level
+  Scenario: The claim pipeline takes a strict ask
+    Given the seeded claim pipeline
+    When its strict path is read
+    Then the asked card is the only candidate, and each refusal is written before the plain "no free card"

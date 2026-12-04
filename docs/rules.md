@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:1a15fa35007cfe30 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:ce708225132c0f8b — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -29,6 +29,10 @@ in `layers/`.
 - [BRCRB-B08 — Asking for work dispatches the claim pipeline with the agent as its input.](layers/apoio.md#brcrb--boardcards--reading-the-repositorys-board-where-the-work-queue-lives-in-github-mode)
 
 - [BRCRB-B09 — An agent may ask for a card (`Prefer`): the claim pipeline is dispatched with it as `prefer`, and still decides — it hands that card when it may be taken, else the next by its own order. A pipeline that refuses the input is asked again without it, and the agent is told to bring it up to date; any other failure is the error. (`Ask`)](layers/apoio.md#brcrb--boardcards--reading-the-repositorys-board-where-the-work-queue-lives-in-github-mode)
+
+- [BRCRB-B10 — A strict ask (`Strict`) dispatches the preference with `strict=true`; a pipeline that refuses the input is an error telling the agent to update it — never a plain claim, which would hand another card. (`Ask`)](layers/apoio.md#brcrb--boardcards--reading-the-repositorys-board-where-the-work-queue-lives-in-github-mode)
+
+- [BRCRB-B11 — A strict claim's refusal is read from its run's log: the text after `anchors-claim-refused:`, joined with the asked card's own line from the scan when it gave one; a run that did not refuse gives none. (`ClaimRefusal`, `RefusalIn`, `RefusedMarker`)](layers/apoio.md#brcrb--boardcards--reading-the-repositorys-board-where-the-work-queue-lives-in-github-mode)
 
 - [BRCRB-E01 — The configured labels are empty.](layers/apoio.md#brcrb--boardcards--reading-the-repositorys-board-where-the-work-queue-lives-in-github-mode)
 
@@ -1197,6 +1201,8 @@ in `layers/`.
 - [RLSAC-B03 — `next --json` answers the claim: the ticket claimed — the local task, or the GitHub card held by the agent — or none, and the preference asked with whether it was honored. (`claimAction`, `ticketOfCard`, `preferredCard`)](layers/comando.md#rlsac--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1)
 
 - [RLSAC-B04 — `deliver --json` answers the delivery: where it was recorded — the record file, or the card it was posted on, with its ticket —, and the unit and stage.](layers/comando.md#rlsac--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1)
+
+- [RLSAC-B05 — `next --only <work>` claims that work or nothing: in the local queue every other pending task is left as it is, and when the asked one cannot be claimed the answer's `refusal` says why — held by another worker, of a frozen part, or not in the queue —; in github mode the claim is asked strictly (BRCRB-B10), an agent holding another card is refused before asking, and the reason is read from the run (BRCRB-B11). `--only` and `--prefer` together are refused. (`localRefusal`)](layers/comando.md#rlsac--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1)
 
 - [RLSAC-E01 — `release` with no reason, or in the local queue with no task named.](layers/comando.md#rlsac--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1)
 
@@ -8529,6 +8535,8 @@ in `layers/`.
 - [FLWRF-B23 — The claim pipeline takes the agent's preference as an optional input (`prefer`: a card number or a unit code): it moves that card to the head of the candidates only when it is among the available ones, before the scan that checks every candidate, and says whether the preference was honored or which card the board's order gave instead; the agent's own card still wins.](layers/infra.md#flwrf--flowworkflows--declare-the-pipelines-of-the-work-flow-find-what-is-missing-or-broken-and-seed-them-without-taking-over-what-the-team-owns)
 
 - [FLWRF-B24 — The board pipeline publishes, beside the page's `board.json`, the same board in the protocol `anchors.board/v1` (`board.v1.json`), built by `anchors board --json --from` the board it already collected — no other read of the API —; a failure warns and leaves the page as it was.](layers/infra.md#flwrf--flowworkflows--declare-the-pipelines-of-the-work-flow-find-what-is-missing-or-broken-and-seed-them-without-taking-over-what-the-team-owns)
+
+- [FLWRF-B25 — With `strict`, the claim pipeline takes the asked card as the only candidate, still checked as any other; it refuses — writing `anchors-claim-refused:` and why — when the card is not available, when the agent holds another card, or when the scan could not hand it, and assigns no other in its place.](layers/infra.md#flwrf--flowworkflows--declare-the-pipelines-of-the-work-flow-find-what-is-missing-or-broken-and-seed-them-without-taking-over-what-the-team-owns)
 
 - [FLWRF-I01 — What seeding writes is never outdated for the same configuration, whatever the integration branch.](layers/infra.md#flwrf--flowworkflows--declare-the-pipelines-of-the-work-flow-find-what-is-missing-or-broken-and-seed-them-without-taking-over-what-the-team-owns)
 

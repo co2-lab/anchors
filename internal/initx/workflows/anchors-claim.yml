@@ -35,6 +35,11 @@ on:
         required: false
         type: string
         default: ""
+      strict:
+        description: "com prefer: só aquele card — se não puder ser entregue, recusa sem atribuir outro"
+        required: false
+        type: string
+        default: "false"
 
 # A serialização é o mecanismo inteiro. Sem isto, duas execuções atribuiriam o mesmo card
 # a dois agentes — exatamente o que este pipeline existe para impedir.
@@ -66,6 +71,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
           AGENT: ${{ inputs.agent }}
           PREFER: ${{ inputs.prefer }}
+          STRICT: ${{ inputs.strict }}
           LABEL: anchors
         run: |
           set -euo pipefail
@@ -234,9 +240,19 @@ jobs:
                 --json number,title --jq "[.[] | select(.title | startswith(\"[$p]\"))] | .[0].number // empty" 2>/dev/null || true)
             fi
             if [ -n "$preferido" ] && grep -qx "$preferido" /tmp/disponiveis.txt; then
-              { echo "$preferido"; grep -vx "$preferido" /tmp/disponiveis.txt; } > /tmp/disponiveis.ord
-              mv /tmp/disponiveis.ord /tmp/disponiveis.txt
-              echo "· preferência de $AGENT: #$preferido vai primeiro"
+              if [ "${STRICT:-false}" = "true" ]; then
+                # ESTRITO: só este card é candidato. Ele passa pelas mesmas verificações, e se
+                # não puder ser entregue o claim recusa — nunca atribui outro no lugar.
+                echo "$preferido" > /tmp/disponiveis.txt
+                echo "· pedido estrito de $AGENT: só #$preferido"
+              else
+                { echo "$preferido"; grep -vx "$preferido" /tmp/disponiveis.txt; } > /tmp/disponiveis.ord
+                mv /tmp/disponiveis.ord /tmp/disponiveis.txt
+                echo "· preferência de $AGENT: #$preferido vai primeiro"
+              fi
+            elif [ "${STRICT:-false}" = "true" ]; then
+              echo "anchors-claim-refused: $PREFER não está entre os cards disponíveis (fechado, sem a label de fila, ou em estado que não se pega)"
+              exit 0
             else
               echo "· preferência de $AGENT ($PREFER) não está entre os cards disponíveis — segue a ordem do board"
               preferido=""
@@ -507,11 +523,20 @@ jobs:
           # O próprio card vence o que a varredura achou: ele foi procurado primeiro e só
           # não interrompeu o fluxo para que a mensagem final saiba distinguir "retomei o
           # meu" de "peguei um novo".
+          # ESTRITO com outro card na mão: o agente pediu só aquele, e o que ele tem não é.
+          if [ "${STRICT:-false}" = "true" ] && [ -n "$preferido" ] && [ -n "$meu" ] && [ "$meu" != "$preferido" ]; then
+            echo "anchors-claim-refused: $AGENT já tem o #$meu — termine ou solte-o (anchors release) antes de pedir o #$preferido"
+            exit 0
+          fi
           retomado=""
           if [ -n "$meu" ]; then
             livre="$meu"; retomado="sim"
           fi
 
+          if [ -z "$livre" ] && [ "${STRICT:-false}" = "true" ] && [ -n "$preferido" ]; then
+            echo "anchors-claim-refused: #$preferido não pode ser entregue agora — o motivo está na linha do #$preferido acima"
+            exit 0
+          fi
           if [ -z "$livre" ]; then
             echo "nenhum card livre"
             exit 0

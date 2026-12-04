@@ -103,3 +103,15 @@ Feature: BoardCards — reading the repository's board, where the work queue liv
     Given an agent that prefers card #12, a pipeline that takes the preference, and one seeded before it
     When work is asked for
     Then the first dispatch carries prefer=12, and the second is sent again without it
+
+  @BRCRB-B10 @unit-level
+  Scenario: A strict ask never becomes a plain claim
+    Given an agent asking strictly for card 12, and a pipeline seeded before strict asks
+    When work is asked for
+    Then the dispatch carries prefer=12 and strict=true, and the old pipeline is an error after one call
+
+  @BRCRB-B11 @unit-level
+  Scenario: A strict claim's refusal is read from its log
+    Given a log refusing #12 after the scan said it is blocked, a log refusing a code not available, and a log that assigned a card
+    When the refusal is read
+    Then the first gives the refusal and the blocked line, the second its reason, and the third none

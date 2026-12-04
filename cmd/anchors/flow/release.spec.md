@@ -35,6 +35,7 @@ the ownership comment the pipelines already write (`anchors-owner: (liberado) �
 | `RLSAC-B02` | In github mode `release` writes `anchors-owner: (liberado) — <reason>` on the card this agent holds, and answers it free; a number other than the card held, or no card held, is refused. (`releaseCard`) |
 | `RLSAC-B03` | `next --json` answers the claim: the ticket claimed — the local task, or the GitHub card held by the agent — or none, and the preference asked with whether it was honored. (`claimAction`, `ticketOfCard`, `preferredCard`) |
 | `RLSAC-B04` | `deliver --json` answers the delivery: where it was recorded — the record file, or the card it was posted on, with its ticket —, and the unit and stage. |
+| `RLSAC-B05` | `next --only <work>` claims that work or nothing: in the local queue every other pending task is left as it is, and when the asked one cannot be claimed the answer's `refusal` says why — held by another worker, of a frozen part, or not in the queue —; in github mode the claim is asked strictly (BRCRB-B10), an agent holding another card is refused before asking, and the reason is read from the run (BRCRB-B11). `--only` and `--prefer` together are refused. (`localRefusal`) |
 
 ## Errors
 

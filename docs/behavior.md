@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:932524be7ae6749b — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:0ad0f047e66886ce — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -41,6 +41,10 @@ is what the test proves.
 - [An empty comment is refused](layers/apoio.md#brcrb--boardcards--reading-the-repositorys-board-where-the-work-queue-lives-in-github-mode) `BRCRB-E07`
 
 - [An agent may ask for a card, and the pipeline still decides](layers/apoio.md#brcrb--boardcards--reading-the-repositorys-board-where-the-work-queue-lives-in-github-mode) `BRCRB-B09`
+
+- [A strict ask never becomes a plain claim](layers/apoio.md#brcrb--boardcards--reading-the-repositorys-board-where-the-work-queue-lives-in-github-mode) `BRCRB-B10`
+
+- [A strict claim's refusal is read from its log](layers/apoio.md#brcrb--boardcards--reading-the-repositorys-board-where-the-work-queue-lives-in-github-mode) `BRCRB-B11`
 
 - [Another agent's pending run does not count](layers/apoio.md#clwtc--claimwait--asking-the-claim-pipeline-for-a-card-and-waiting-bounded-for-the-answer) `CLWTC-B01`
 
@@ -1091,6 +1095,8 @@ is what the test proves.
 - [deliver --json answers where the delivery was recorded](layers/comando.md#rlsac--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1) `RLSAC-B04`
 
 - [release with no reason is refused](layers/comando.md#rlsac--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1) `RLSAC-E01`
+
+- [next --only claims the work asked for or nothing](layers/comando.md#rlsac--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1) `RLSAC-B05`
 
 - [The report has the bug form's sections](layers/comando.md#rpbug--reportbug--report-a-bug-in-anchors-itself-where-it-is-fixed-for-every-project) `RPBUG-B01`
 
@@ -7759,6 +7765,8 @@ is what the test proves.
 - [The claim pipeline takes the agent's preference](layers/infra.md#flwrf--flowworkflows--declare-the-pipelines-of-the-work-flow-find-what-is-missing-or-broken-and-seed-them-without-taking-over-what-the-team-owns) `FLWRF-B23`
 
 - [The board pipeline publishes the protocol beside the page](layers/infra.md#flwrf--flowworkflows--declare-the-pipelines-of-the-work-flow-find-what-is-missing-or-broken-and-seed-them-without-taking-over-what-the-team-owns) `FLWRF-B24`
+
+- [The claim pipeline takes a strict ask](layers/infra.md#flwrf--flowworkflows--declare-the-pipelines-of-the-work-flow-find-what-is-missing-or-broken-and-seed-them-without-taking-over-what-the-team-owns) `FLWRF-B25`
 
 - [A card whose marker only starts with the key is not the issue's](layers/infra.md#ghigt--githubissues--the-issue-lifecycle-on-the-repositorys-cards-when-the-project-works-on-github) `GHIGT-B01`
 

@@ -40,6 +40,7 @@ anchors next [flags]
 | Flag | Padrão | O que faz |
 | --- | --- | --- |
 | `--json` |  | write the claim's answer in the protocol anchors.board/v1 (the ticket claimed, or none, and whether the preference was honored); the text goes to stderr |
+| `--only` |  | the work you take, or none: like --prefer, but when it cannot be handed nothing else is claimed, and the answer says why (strict claim) |
 | `--prefer` |  | the work you would rather take: a card (#12) or a unit code (ABCDE) in github mode, a task id or the file it changed in the local queue. The pipeline (or the queue) still decides: it hands this one when it may be taken, else the next by its own order |
 | `--root` | `.` | project root |
 | `--worker` |  | worker identifier (default: pid@host) |

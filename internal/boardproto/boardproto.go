@@ -383,6 +383,9 @@ type Action struct {
 	Mode       string      `json:"mode"`
 	Ticket     *Ticket     `json:"ticket"`
 	Preference *Preference `json:"preference,omitempty"`
+	// Refusal is why a strict claim handed nothing: the asked ticket could not be taken, and no
+	// other was taken in its place.
+	Refusal string `json:"refusal,omitempty"`
 	// Record is where a delivery was recorded: the record file, or the card it was posted on.
 	Record  string `json:"record,omitempty"`
 	Message string `json:"message,omitempty"`

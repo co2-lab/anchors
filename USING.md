@@ -365,6 +365,10 @@ sempre, dizendo por quê. O card que o agente já tem continua vindo antes. Um p
 desta versão não aceita a preferência: o `next` pede sem ela e avisa; `anchors doctor --fix` o
 atualiza.
 
+Para pedir só aquela atividade, `anchors next --only <card>`: ela é entregue ou o pedido é recusado,
+sem reservar outra no lugar, e o JSON traz o motivo em `refusal` (outro agente tem, está bloqueada,
+não está disponível, ou o agente já tem outro card).
+
 ### O board em um formato só
 
 `anchors board --json` escreve o trabalho do projeto no protocolo `anchors.board/v1`, igual em

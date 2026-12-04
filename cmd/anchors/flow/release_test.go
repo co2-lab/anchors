@@ -134,3 +134,31 @@ func TestDeliverCmd_json(t *testing.T) {
 		t.Errorf("the delivery: %v %+v\n%s", err, a, out)
 	}
 }
+
+func TestNextCmd_only(t *testing.T) {
+	t.Run("RLSAC-B05: next --only claims the task asked for or nothing, and the answer says why it refused", func(t *testing.T) {})
+	root := queueProject(t)
+	enqueue(t, root, queue.Task{ID: "a-code", Changed: "src/a.ts", Kind: "code", Origin: "watch", SuggestedNext: "feature"})
+	enqueue(t, root, queue.Task{ID: "b-code", Changed: "src/b.ts", Kind: "code", Origin: "watch", SuggestedNext: "feature"})
+	out, err := runFlowCmd(t, newNextCmd(), "--root", root, "--worker", "w1", "--only", "b-code", "--json")
+	if err != nil || !strings.Contains(out, `"id": "task:b-code"`) {
+		t.Errorf("the task asked for: %v\n%s", err, out)
+	}
+	out, err = runFlowCmd(t, newNextCmd(), "--root", root, "--worker", "w2", "--only", "b-code", "--json")
+	if err != nil || !strings.Contains(out, `"ticket": null`) || !strings.Contains(out, `"refusal": "the task b-code is held by w1"`) {
+		t.Errorf("held by another: refused, nothing claimed: %v\n%s", err, out)
+	}
+	tasks, _ := queue.List(root)
+	for _, tk := range tasks {
+		if tk.ID == "a-code" && tk.State != queue.Pending {
+			t.Errorf("no other task is claimed in its place: %+v", tk)
+		}
+	}
+	out, _ = runFlowCmd(t, newNextCmd(), "--root", root, "--worker", "w2", "--only", "zzz", "--json")
+	if !strings.Contains(out, `"refusal": "no pending task zzz in the queue"`) {
+		t.Errorf("an unknown task:\n%s", out)
+	}
+	if _, err := runFlowCmd(t, newNextCmd(), "--root", root, "--only", "a", "--prefer", "b"); err == nil {
+		t.Error("--only and --prefer together are refused")
+	}
+}

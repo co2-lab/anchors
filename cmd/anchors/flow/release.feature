@@ -37,3 +37,9 @@ Feature: ReleaseAndActions — the board's actions answered in the protocol anch
     Given a claimed task
     When it is released with no reason
     Then it is refused naming --reason
+
+  @RLSAC-B05 @unit-level
+  Scenario: next --only claims the work asked for or nothing
+    Given two pending tasks
+    When w1 asks only for the second, w2 asks only for it too, and then only for a task that does not exist
+    Then w1 gets it, w2 is refused naming w1 with the first task still pending, and the unknown task is refused

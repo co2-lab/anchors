@@ -41,6 +41,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"regexp"
 	"strconv"
 	"strings"
 )
@@ -94,6 +95,9 @@ type Client struct {
 	// Prefer is the card this agent would rather take (`12`, `#12` or a unit code): the claim
 	// pipeline hands it when it may be taken, else the next by its own order.
 	Prefer string
+	// Strict asks for the preferred card alone: the pipeline hands it or refuses, and never
+	// hands another in its place.
+	Strict bool
 
 	// run replaces `gh` in tests. Nil means the real `gh` (see `runGH`).
 	run func(args ...string) ([]byte, error)
@@ -334,6 +338,17 @@ func emCurso(c Card) bool {
 // is then sent without it, and said.
 func (c Client) Ask(agent string) error {
 	args := []string{"workflow", "run", ClaimWorkflow, "-f", "agent=" + agent}
+	if p := strings.TrimSpace(c.Prefer); p != "" && c.Strict {
+		// A strict ask a pipeline cannot take is an error, never a plain claim: a plain claim
+		// would hand another card, which is what the strict ask exists to prevent.
+		if _, err := c.gh(append(args, "-f", "prefer="+p, "-f", "strict=true")...); err != nil {
+			if strings.Contains(err.Error(), "strict") || strings.Contains(err.Error(), "prefer") {
+				return fmt.Errorf("the claim pipeline does not take a strict ask yet — `anchors doctor --fix` brings it up to date: %w", err)
+			}
+			return fmt.Errorf("could not ask the pipeline for work: %w", err)
+		}
+		return nil
+	}
 	if p := strings.TrimSpace(c.Prefer); p != "" {
 		if _, err := c.gh(append(args, "-f", "prefer="+p)...); err == nil {
 			return nil
@@ -349,6 +364,45 @@ func (c Client) Ask(agent string) error {
 			"   from taking the same card, and why the CLI asks instead of claiming)", err)
 	}
 	return nil
+}
+
+// RefusedMarker opens the line a strict claim writes when it refuses: the reason follows.
+const RefusedMarker = "anchors-claim-refused:"
+
+// ClaimRefusal is why a strict claim run refused, read from its log: the reason after the
+// marker; "" when the run did not refuse.
+func (c Client) ClaimRefusal(runID int64) string {
+	out, err := c.gh("run", "view", strconv.FormatInt(runID, 10), "--log")
+	if err != nil {
+		return ""
+	}
+	return RefusalIn(string(out))
+}
+
+// RefusalIn is the reason a claim log gives for a refusal: the text after the marker, with the
+// line of the asked card that said why when there is one.
+func RefusalIn(log string) string {
+	lines := strings.Split(log, "\n")
+	for i := len(lines) - 1; i >= 0; i-- {
+		_, after, ok := strings.Cut(lines[i], RefusedMarker)
+		if !ok {
+			continue
+		}
+		reason := strings.TrimSpace(after)
+		// The scan said why the asked card could not be handed, on its own line before.
+		if m := regexp.MustCompile(`#(\d+) não pode ser entregue`).FindStringSubmatch(reason); m != nil {
+			for j := i - 1; j >= 0; j-- {
+				if k := strings.Index(lines[j], "· #"+m[1]+" "); k >= 0 && !strings.Contains(lines[j], "pedido estrito") {
+					return reason + " — " + strings.TrimSpace(lines[j][k+len("· "):])
+				}
+				if k := strings.Index(lines[j], "· #"+m[1]+":"); k >= 0 {
+					return reason + " — " + strings.TrimSpace(lines[j][k+len("· "):])
+				}
+			}
+		}
+		return reason
+	}
+	return ""
 }
 
 // ClaimWorkflow é o pipeline que atribui trabalho. O nome vem do `initx`, que o semeia.

@@ -4207,3 +4207,21 @@ func TestBoardPublishesTheProtocol(t *testing.T) {
 		}
 	}
 }
+
+func TestClaimTakesAStrictAsk(t *testing.T) {
+	t.Run("FLWRF-B25: With strict, the claim pipeline takes the asked card alone, and refuses — naming why — without handing another", func(t *testing.T) {})
+	b, err := fs.ReadFile(workflowsFS, "workflows/anchors-claim.yml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := string(b)
+	for _, want := range []string{"      strict:\n", "STRICT: ${{ inputs.strict }}", `echo "$preferido" > /tmp/disponiveis.txt`,
+		"anchors-claim-refused: $PREFER não está entre os cards disponíveis", "anchors-claim-refused: $AGENT já tem o #$meu", "anchors-claim-refused: #$preferido não pode ser entregue"} {
+		if !strings.Contains(s, want) {
+			t.Errorf("the claim pipeline lacks %q", want)
+		}
+	}
+	if strings.Index(s, "anchors-claim-refused: #$preferido") > strings.Index(s, `echo "nenhum card livre"`) {
+		t.Error("the strict refusal comes before the plain 'no free card'")
+	}
+}
