@@ -221,6 +221,7 @@ Every gate below is generated from the catalog in the code. `anchors init` seeds
 | [`matrix-guide-shape`](/docs/gates/matrix-guide-shape/) | `guide` `doc` | A module's method guide keeps its scale, criteria, weights and vetoes |
 | [`matrix-history`](/docs/gates/matrix-history/) | `adr` | An accepted decision whose weights or scores changed since the base carries a new revision row, with its date and why |
 | [`matrix-honours-guide`](/docs/gates/matrix-honours-guide/) | `adr` | This ADR compares options in a radar block: criteria with weights, options with a score and its evidence per criterion, vetoes |
+| [`mutants-concluded`](/docs/gates/mutants-concluded/) | `code` | Every surviving mutant carries a conclusion: killed by a test, `@equivalent: <why>`, or `@spec-gap: <issue>` waiting for the spec |
 | [`nav-annotated`](/docs/gates/nav-annotated/) | `code` | Every navigation call — back and reset included — carries `@navigates:` naming the screen it leads to, or `@no-nav: <reason>` |
 | [`nav-matches-spec`](/docs/gates/nav-matches-spec/) | `spec` | A screen's Out table and its code's `@navigates:` flags name the same screens |
 | [`nav-reachable`](/docs/gates/nav-reachable/) | `spec` | Every screen is reachable from the app's entry routes (`navigation.entry`) |

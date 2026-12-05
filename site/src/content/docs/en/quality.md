@@ -280,6 +280,18 @@ versioned anchor and not scattered code.
 
 ---
 
+### When a mutant survives
+
+A surviving mutant is a change to the code the tests did not notice, and it is one of
+three things: a missing test, a mutation with no observable effect, or a behaviour no
+rule decided. [`mutants-concluded`](/docs/gates/mutants-concluded/) asks each survivor its
+answer, on its line: a test that kills it (citing the rule of the line), `@equivalent:
+<why>`, or `@spec-gap: <issue>` after `anchors escalate` — the survivor then waits for the
+spec, and when the rule is written the usual cascade asks the scenario, the test and the
+code. A test written for a behaviour no rule decided pins what nobody chose; that is the
+case the gate keeps from closing silently. `anchors guide test` teaches the answers and how
+to audit survivors killed before the gate existed.
+
 ## 5. The quality pipeline
 
 The **quality pipeline** is the orchestration of the set of gates over a

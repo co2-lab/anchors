@@ -738,6 +738,10 @@
         "slug": "docs/gates/matrix-honours-guide"
       },
       {
+        "label": "mutants-concluded",
+        "slug": "docs/gates/mutants-concluded"
+      },
+      {
         "label": "nav-annotated",
         "slug": "docs/gates/nav-annotated"
       },

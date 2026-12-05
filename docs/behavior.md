@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:456aca29c0546755 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:df4a82a75136e513 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1431,6 +1431,8 @@ is what the test proves.
 - [The spec guide teaches how codes are written and what each side of an interaction says](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B34`
 
 - [The header guide teaches the generator's code, @code-chosen and code fix](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B35`
+
+- [The test guide teaches what a surviving mutant takes, and how to audit the past](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B36`
 
 - [The spec guide explains the sections a layer calls for](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B31`
 
@@ -8748,6 +8750,8 @@ is what the test proves.
 
 - [The static survivors of a file are kept on its signal and its scope](layers/mapa.md#sgina-b35--the-static-survivors-of-a-file-are-kept-on-its-signal-and-its-scope) `SGINA-B35`
 
+- [The lines where a mutant survived are recorded](layers/mapa.md#sgina-b37--the-lines-where-a-mutant-survived-are-recorded) `SGINA-B37`
+
 - [The lock is a file beside the map with its owner](layers/mapa.md#mplck-b01--the-lock-is-a-file-beside-the-map-with-its-owner) `MPLCK-B01`
 
 - [A second writer waits for the first](layers/mapa.md#mplck-b02--a-second-writer-waits-for-the-first) `MPLCK-B02`
@@ -9299,4 +9303,18 @@ is what the test proves.
 - [What no rule can fix is given no code, with what a person decides](layers/spec.md#cdcnc-b11--what-no-rule-can-fix-is-given-no-code-with-what-a-person-decides) `CDCNC-B11`
 
 - [RewriteSubCodes rewrites only the tokens it is given](layers/spec.md#cdcnc-b12--rewritesubcodes-rewrites-only-the-tokens-it-is-given) `CDCNC-B12`
+
+- [A survivor with no conclusion fails, naming its lines and the ways out](layers/spec.md#mtcnm-b01--a-survivor-with-no-conclusion-fails-naming-its-lines-and-the-ways-out) `MTCNM-B01`
+
+- [A survivor marked equivalent is concluded](layers/spec.md#mtcnm-b02--a-survivor-marked-equivalent-is-concluded) `MTCNM-B02`
+
+- [A survivor marked as a spec gap waits for the spec](layers/spec.md#mtcnm-b03--a-survivor-marked-as-a-spec-gap-waits-for-the-spec) `MTCNM-B03`
+
+- [A mark with no reason concludes nothing](layers/spec.md#mtcnm-b04--a-mark-with-no-reason-concludes-nothing) `MTCNM-B04`
+
+- [A file with no survivor passes](layers/spec.md#mtcnm-b05--a-file-with-no-survivor-passes) `MTCNM-B05`
+
+- [What has no current run leaves without a verdict](layers/spec.md#mtcnm-b06--what-has-no-current-run-leaves-without-a-verdict) `MTCNM-B06`
+
+- [The catalog holds the gate, informative, waiting for an ingested signal](layers/spec.md#mtcnm-b07--the-catalog-holds-the-gate-informative-waiting-for-an-ingested-signal) `MTCNM-B07`
 

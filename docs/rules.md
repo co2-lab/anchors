@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:41c4aeed4e50afbb — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:0f13d6f0dc10bfd5 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1553,6 +1553,8 @@ in `layers/`.
 - [GVGDG-B34 — `anchors guide spec` teaches how codes are written — the unit's code the generator's, `@code-chosen: <why>` for one chosen by hand, a rule `CODE-<letter><number>` with two digits up to 99 and three from 100, a scenario's `#NN`, a revision's `R0001`, rules defined only under the unit's own code, and `anchors code fix` — and what each side of an interaction says: each failure of an import answered, combinations decided by `@variants` or a journey, shared data under a product rule, a cache's `present, gone`, a surviving mutant that no rule decided going back to a rule.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B35 — `anchors guide header` teaches that a file's code is the generator's, that `@code-chosen: <why>` keeps one chosen by hand, and that `anchors code fix` lists and renames the others.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+
+- [GVGDG-B36 — `anchors guide test` teaches the three answers a surviving mutant takes — a test citing the rule of its line, `@equivalent: <why>`, `@spec-gap: <issue>` after `anchors escalate` — and the audit of the past: the map's history of survivors, the tests of each drop, whether a rule changed with them, and the judgment recorded by `anchors review` or escalated.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B21 — The spec guide ties every validation of a visual unit to a State Flow transition (or `@no-state: <reason>`) and every error to the message it shows (or `@no-message: <reason>`), and the test and feature guides ask a visual-regression capture of every message as of every state.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
@@ -9618,6 +9620,8 @@ in `layers/`.
 
 - [SGINA-B36 — A run placed with runs of its own (`ByFile`, `ByCode`) stamps a test node — its file, its closure, its signal's time — by the run its report path names, and a spec by the earliest run among those that proved its codes; a file or a code with none is stamped by the report's run. (`runOfFile`, `runOfCodes`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
 
+- [SGINA-B37 — A mutation ingestion records the lines where a mutant survived, as ranges, read back as the same lines; a signal carried from HEAD carries them too. (`SurvivedLines`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
+
 - [SGINA-B33 — Each ingestion drops, from a spec's proof, the scenarios whose rule the spec no longer declares — from every suite, the ones this ingestion did not run included —, a suite left with none leaves with its revision, and what the spec proves and the revision it was proven at are recomputed: a suite nobody runs again keeps no spec stale through a scenario the spec renamed or removed. (`dropUndeclared`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
 
 - [SGINA-B34 — A suite that measured an earlier revision holds the union back only for what it alone proves: when every code it proves is proven again by a suite at the current revision, the node reads fresh; a code it alone proves keeps the node stale. (`unionRev`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
@@ -10235,4 +10239,20 @@ in `layers/`.
 - [CDCNC-B11 — `PlanCodeFixes` gives no code, saying what a person decides, to: a number past 999 or three letters; a token whose rule the spec defines while it defines the code it stands for too — renaming would merge two rules —; a rule defined under another unit's code; a unit's code held as the own code of a file that refs it; an own code the generator finds no free code for.](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
 
 - [CDCNC-B12 — `RewriteSubCodes` rewrites, in a text, only the tokens it is given, each as its code, and says how many. (`RewriteSubCodes`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
+
+### [MTCNM — MutantsConcluded — every surviving mutant carries its answer](layers/spec.md#mtcnm--mutantsconcluded--every-surviving-mutant-carries-its-answer)
+
+- [MTCNM-B01 — A survivor with no conclusion on its line or the line above fails, naming how many and their lines, with the three ways out. (`checkMutantsConcluded`)](layers/spec.md#mtcnm--mutantsconcluded--every-surviving-mutant-carries-its-answer)
+
+- [MTCNM-B02 — A survivor marked `@equivalent: <why>` is concluded.](layers/spec.md#mtcnm--mutantsconcluded--every-surviving-mutant-carries-its-answer)
+
+- [MTCNM-B03 — A survivor marked `@spec-gap: <issue>` waits for the spec (⏸), naming its lines, when no survivor is left open; one left open fails first.](layers/spec.md#mtcnm--mutantsconcluded--every-surviving-mutant-carries-its-answer)
+
+- [MTCNM-B04 — A mark with no reason concludes nothing, and the failure says so, naming its lines.](layers/spec.md#mtcnm--mutantsconcluded--every-surviving-mutant-carries-its-answer)
+
+- [MTCNM-B05 — A file with no survivor passes.](layers/spec.md#mtcnm--mutantsconcluded--every-surviving-mutant-carries-its-answer)
+
+- [MTCNM-B06 — A node that is not code, a file with no mutation run ingested, and a run of another revision leave without a verdict, saying why.](layers/spec.md#mtcnm--mutantsconcluded--every-surviving-mutant-carries-its-answer)
+
+- [MTCNM-B07 — The catalog holds the gate for code, informative and among the gates that wait for an ingested signal.](layers/spec.md#mtcnm--mutantsconcluded--every-surviving-mutant-carries-its-answer)
 

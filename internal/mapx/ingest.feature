@@ -2,7 +2,7 @@
 # @anchors
 #   code: INFTD
 #   ref: SGINA
-#   updated_at: 2026-11-28
+#   updated_at: 2026-12-05
 #   layer: feature
 
 @SGINA
@@ -242,3 +242,9 @@ Feature: SignalIngestion — hanging the runner's results on the map's nodes
     Given a mutation report of a file with 6 killed mutants and 3 static survivors
     When it is ingested for the isolated scope
     Then the signal and the isolated scope keep the 3 static survivors
+
+  @SGINA-B37 @unit-level
+  Scenario: The lines where a mutant survived are recorded
+    Given a mutation report with survivors on three lines
+    When it is ingested, and its signal is adopted by a new one
+    Then the node reads the same lines back, and so does the adopting signal

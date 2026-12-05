@@ -14,7 +14,7 @@ import "github.com/co2-lab/anchors/internal/config"
 // estiver rodando no CI.
 var dependOnIngestedSignal = map[string]bool{
 	"tests-green": true, "line-coverage": true, "coverage-delta": true, "branch-coverage": true,
-	"mutation-score": true, "scenario-coverage": true, "sbom-generated": true,
+	"mutation-score": true, "mutants-concluded": true, "scenario-coverage": true, "sbom-generated": true,
 	"dependency-vulnerable": true, "no-duplication": true,
 	"license-compatible": true, "circular": true, "deadcode": true, "spellcheck": true,
 }
@@ -629,6 +629,10 @@ func DefaultGates(chosen map[string]bool, projetoNovo bool) []config.Gate {
 			config.Gate{
 				Name: "mutation-score", ID: "mutation-score", On: []string{"code"}, Check: "mutation-score",
 				Blocking: config.Bool(false), Measures: "the test PROVES the line: killed mutants >= threshold (from the ingested mutation report)",
+			},
+			config.Gate{
+				Name: "mutants-concluded", ID: "mutants-concluded", On: []string{"code"}, Check: "mutants-concluded",
+				Blocking: config.Bool(false), Measures: "every surviving mutant carries a conclusion: killed by a test, `@equivalent: <why>`, or `@spec-gap: <issue>` waiting for the spec",
 			},
 		)
 		// pagination-honored é da mesma família: pega o que NENHUM teste pega, porque o

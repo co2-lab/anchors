@@ -239,6 +239,12 @@ Feature: GovernanceGuides — the guides an agent reads to operate Anchors, and 
     When it is printed
     Then it says code-conforms bars any code but the generator's, how @code-chosen keeps one chosen by hand, and anchors code fix --dry
 
+  @GVGDG-B36 @unit-level
+  Scenario: The test guide teaches what a surviving mutant takes, and how to audit the past
+    Given the test guide
+    When it is printed
+    Then it teaches the three answers — a test citing the rule, @equivalent, @spec-gap after anchors escalate — and the audit of survivors killed before the gate
+
   @GVGDG-B31 @unit-level
   Scenario: The spec guide explains the sections a layer calls for
     Given the spec guide

@@ -390,7 +390,7 @@ func IngestArtifactsLate(absRoot, mapPath, junit, lcov, mutation, layer, scope, 
 					byFile[file] = mapx.FileMutation{
 						Killed: fm.Killed, Survived: fm.Survived,
 						NoCoverage: fm.NoCoverage, Ignored: fm.Ignored, TimedOut: fm.TimedOut, Static: fm.Static, Score: fm.Score,
-						NoCoverageAt: fm.NoCoverageAt,
+						NoCoverageAt: fm.NoCoverageAt, SurvivedAt: fm.SurvivedAt,
 					}
 					sobreviventes += fm.Survived
 				}

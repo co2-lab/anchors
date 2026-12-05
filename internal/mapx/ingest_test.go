@@ -1039,3 +1039,20 @@ func TestIngestMutation_keepsTheStaticSurvivors(t *testing.T) {
 		t.Errorf("the static survivors are kept: %+v", s)
 	}
 }
+
+func TestIngestMutation_survivedLines(t *testing.T) {
+	t.Run("SGINA-B37: The lines where a mutant survived are recorded", func(t *testing.T) {})
+	g := &Graph{Nodes: []Node{{ID: "a.ts", Kind: KindCode, Rev: "r1"}}}
+	g.IngestMutation(map[string]FileMutation{"a.ts": {Killed: 1, Survived: 3, SurvivedAt: []int{12, 7, 8}}}, "t")
+	if got := g.Nodes[0].Signal.SurvivedLines(); !reflect.DeepEqual(got, []int{7, 8, 12}) {
+		t.Errorf("want 7 8 12, got %v", got)
+	}
+	fresh := &TestSignal{}
+	if !fresh.AdoptMissingMutation(g.Nodes[0].Signal) || !reflect.DeepEqual(fresh.SurvivedLines(), []int{7, 8, 12}) {
+		t.Errorf("an adopted signal carries the survivors' lines: %v", fresh.SurvivedLines())
+	}
+	var none *TestSignal
+	if none.SurvivedLines() != nil {
+		t.Error("no signal, no line")
+	}
+}

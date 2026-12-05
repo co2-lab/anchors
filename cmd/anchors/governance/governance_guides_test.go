@@ -831,3 +831,15 @@ func TestGuides_teachTheCodesAndTheBorder(t *testing.T) {
 		}
 	})
 }
+
+func TestTestGuide_survivingMutants(t *testing.T) {
+	t.Run("GVGDG-B36: The test guide teaches what a surviving mutant takes, and how to audit the past", func(t *testing.T) {
+		g := guideOut(t, "test")
+		for _, want := range []string{"mutants-concluded", "@equivalent: <why>", "@spec-gap: <issue>", "anchors escalate",
+			"git log -p -- anchors.graph.yaml", "rule_revs", "anchors review"} {
+			if !strings.Contains(g, want) {
+				t.Errorf("the test guide lacks %q", want)
+			}
+		}
+	})
+}

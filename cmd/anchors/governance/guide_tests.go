@@ -114,6 +114,38 @@ claim "N/N green" without that caveat. "What could pass here passed" is an hones
 sentence; "all green" when half of it did not even run is a lie that costs dearly
 later. (The project's golden rule holds: absence of proof is not proof of absence.)
 
+## When a mutant survives: three answers, and only one is a test
+
+A surviving mutant is a change to the code the tests did not notice. It is one of three
+things, and the ` + "`mutants-concluded`" + ` gate asks each survivor its answer, on its line or the
+comment line right above it:
+
+- A TEST IS MISSING — the rule of that line decides the behaviour, and no test proves it.
+  Write the test, its title citing the rule; the next run no longer reports the mutant.
+- THE MUTATION CHANGES NOTHING OBSERVABLE — ` + "`@equivalent: <why>`" + `.
+- NO RULE DECIDES WHAT THE LINE DOES — the code chose, and nobody else did. A test here
+  would pin that choice as if it were decided. The spec is to change: open
+  ` + "`anchors escalate`" + `, and mark the line ` + "`@spec-gap: <issue>`" + `; the survivor waits (⏸). When the
+  rule is written, remove the mark: the cascade asks the scenario, the test and the code.
+
+Before writing the test, ask: does the rule the test will cite decide what the test asserts?
+If you cannot point at the sentence that decides it, it is the third case.
+
+### The past: survivors already killed by a test
+
+The map keeps each file's survivors per commit (` + "`mutants_survived`" + ` in anchors.graph.yaml,
+and their lines in ` + "`survived_at`" + ` from v0.2.57 on). To audit what was closed before the gate
+existed:
+
+1. Walk the map's history (` + "`git log -p -- anchors.graph.yaml`" + `) and find each file whose
+   survivors dropped.
+2. In the commits of the drop, read the tests that entered or changed, and whether a rule
+   of the unit changed with them (the spec's ` + "`rule_revs`" + `). If the project kept its old
+   mutation reports, their lines lead straight to the rule's region.
+3. For each test that killed survivors with no rule changing, judge: does the rule it cites
+   decide what it asserts? Yes — record it: ` + "`anchors review`" + ` with the verdict. No — it is a
+   gap: ` + "`anchors escalate`" + `, and the rule is written as in the third case above.
+
 ## Visual regression (screens and components)
 
 Every visual unit — a screen, a component — is strongly recommended to have a VISUAL

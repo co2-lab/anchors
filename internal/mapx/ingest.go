@@ -848,7 +848,7 @@ func (s *TestSignal) AdoptMissingMutation(from *TestSignal) bool {
 		return false
 	}
 	s.MutantsKilled, s.MutantsSurvived, s.MutationScore = from.MutantsKilled, from.MutantsSurvived, from.MutationScore
-	s.MutantsNoCoverage, s.NoCoverageAt = from.MutantsNoCoverage, from.NoCoverageAt
+	s.MutantsNoCoverage, s.NoCoverageAt, s.SurvivedAt = from.MutantsNoCoverage, from.NoCoverageAt, from.SurvivedAt
 	s.MutantsIgnored, s.MutantsTimedOut, s.MutantsStatic = from.MutantsIgnored, from.MutantsTimedOut, from.MutantsStatic
 	s.MutationLow, s.MutationHigh = from.MutationLow, from.MutationHigh
 	s.MutationByScope = cloneScopes(from.MutationByScope)
@@ -937,6 +937,7 @@ func (g *Graph) IngestMutationScoped(byFile map[string]FileMutation, scope, now 
 			n.Signal.MutationScore = mu.Score
 			n.Signal.MutationLow, n.Signal.MutationHigh = low, high
 			n.Signal.NoCoverageAt = encodeRanges(mu.NoCoverageAt)
+			n.Signal.SurvivedAt = encodeRanges(mu.SurvivedAt)
 			if scope != "" {
 				if n.Signal.MutationByScope == nil {
 					n.Signal.MutationByScope = map[string]MutationScope{}
@@ -975,6 +976,8 @@ type FileMutation struct {
 	Score  float64
 	// NoCoverageAt: the lines of the mutants no test ran.
 	NoCoverageAt []int
+	// SurvivedAt: the lines where a mutant survived.
+	SurvivedAt []int
 }
 
 // FileCov é a cobertura de um arquivo (desacopla o mapx do pacote testsig).
@@ -1229,6 +1232,14 @@ func (g *Graph) RefreshRevs(files []scan.File) (changed int) {
 		g.Nodes[i].setEvidence(evs[k].Rev, evs[k].Evidence)
 	}
 	return len(idx)
+}
+
+// SurvivedLines are the lines where a mutant survived, as the signal keeps them.
+func (s *TestSignal) SurvivedLines() []int {
+	if s == nil {
+		return nil
+	}
+	return decodeRanges(s.SurvivedAt)
 }
 
 // NoCoverageLines are the lines of the mutants no test ran, as the signal keeps them.

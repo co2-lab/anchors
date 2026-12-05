@@ -255,6 +255,19 @@ versionada e não código espalhado.
 
 ---
 
+### Quando um mutante sobrevive
+
+Um mutante sobrevivente é uma mudança no código que os testes não perceberam, e ele é uma
+de três coisas: um teste que falta, uma mutação sem efeito observável, ou um comportamento
+que nenhuma regra decidiu. O [`mutants-concluded`](/pt/docs/gates/mutants-concluded/) pede
+a resposta de cada sobrevivente, na linha dele: um teste que o mate (citando a regra da
+linha), `@equivalent: <por quê>`, ou `@spec-gap: <issue>` depois de `anchors escalate` — o
+sobrevivente então espera a spec, e quando a regra é escrita a cascata de sempre cobra o
+cenário, o teste e o código. Um teste escrito para um comportamento que nenhuma regra
+decidiu crava o que ninguém escolheu; é esse o caso que o gate não deixa fechar em
+silêncio. O `anchors guide test` ensina as respostas e como auditar os sobreviventes
+mortos antes de o gate existir.
+
 ## 5. O pipeline de qualidade
 
 O **pipeline de qualidade** é a orquestração do conjunto de gates sobre um alvo.
