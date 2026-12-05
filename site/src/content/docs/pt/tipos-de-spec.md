@@ -271,10 +271,12 @@ decidido é visível, nunca suposto.
   uma dimensão como as outras.
 - **O estado compartilhado tem uma regra acima dos dois.** Quando unidades de módulos
   diferentes gravam o mesmo dado, a regra que as concilia mora no produto, e cada uma a
-  realiza (`@realizes`) — como uma regra citada por duas specs (`cross-unit-citation`).
+  realiza (`@realizes`) — como uma regra citada por duas specs (`cross-unit-citation`). A
+  regra nomeia o dado na sua linha, `@data: <dado>` (gate `shared-write-decided`).
 - **Quem mostra de um cache declara o que faz quando o item já sumiu.** A leitura de um
   dado que outra unidade grava, guardada em cache, tem na sua regra o caso do item que
-  sumiu entre a leitura e a ação.
+  sumiu entre a leitura e a ação: o cabeçalho do código diz `caches: <dado>`, e a regra
+  que age sobre ele nomeia o dado com `@variants: present, gone` (gate `cache-gone-decided`).
 - **O que a mutação revela volta para a spec.** Um mutante que sobrevive é um teste que
   falta, uma mudança sem efeito, ou um comportamento que nenhuma regra decidiu. No
   terceiro caso, um teste novo não fecha a lacuna: ela volta para a spec, e a cascata

@@ -861,3 +861,14 @@ func TestJourneyGuide(t *testing.T) {
 		}
 	})
 }
+
+func TestGuides_sharedState(t *testing.T) {
+	t.Run("GVGDG-B38: The header and product guides teach the copy and the shared data", func(t *testing.T) {
+		if h := guideOut(t, "header"); !strings.Contains(h, "caches: Invoice") || !strings.Contains(h, "cache-gone-decided") {
+			t.Error("the header guide teaches caches")
+		}
+		if p := guideOut(t, "product"); !strings.Contains(p, "@data: OrgSeat") || !strings.Contains(p, "shared-write-decided") {
+			t.Error("the product guide teaches @data")
+		}
+	})
+}

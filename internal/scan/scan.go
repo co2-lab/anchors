@@ -821,7 +821,15 @@ var headerParentRE = regexp.MustCompile(`(?m)` + config.HeaderLinePrefix + `pare
 var (
 	headerWritesRE = regexp.MustCompile(`(?m)` + config.HeaderLinePrefix + `writes:\s*(.+)$`)
 	headerReadsRE  = regexp.MustCompile(`(?m)` + config.HeaderLinePrefix + `reads:\s*(.+)$`)
+	headerCachesRE = regexp.MustCompile(`(?m)` + config.HeaderLinePrefix + `caches:\s*(.+)$`)
 )
+
+// HeaderCaches is what a file's header says it keeps a copy of (`caches: Invoice`): data
+// another unit may change or remove while the copy is shown, so the rule acting on it says
+// what happens when the item is already gone (`cache-gone-decided`).
+func HeaderCaches(content []byte, cs *config.Comments) []string {
+	return headerList(headerCachesRE, content, cs)
+}
 
 // HeaderData is what a file's header says it writes and reads (`writes:`, `reads:`).
 func HeaderData(content []byte, cs *config.Comments) (writes, reads []string) {

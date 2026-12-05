@@ -1,6 +1,6 @@
 <!-- @anchors
   code: RPSCR
-  updated_at: 2026-12-04
+  updated_at: 2026-12-05
   layer: scan
 -->
 # RepoScan — the repository read as text: which files exist, of which layer, and what each declares
@@ -135,6 +135,7 @@ heuristic decided.
 | `RPSCR-B61` | A comment inside a line of code leaves the file's evidence revision and its line revision as if never written: it goes out with the blank before it when a blank, a closer or the end of the line follows, and with the blank after it when an opener precedes it — `load(a /* X */)` reads as `load(a)`. (`EvidenceOf`, `CodeOf`) |
 | `RPSCR-B62` | The commit reader reads a file as a commit holds it — what a push sends: an edit not committed reads as committed, a file the commit does not hold is absent, a file the tree holds as the commit does is read from the tree; a revision git does not know is refused. (`CommitReader`) |
 | `RPSCR-B63` | Outside specs, the evidence lists the numbers of the lines its revision reads, in order (`Kept`), and the hash of the comments that match one of the project's coverage directives, in order — empty when none (`Directives`). (`EvidenceOf`) |
+| `RPSCR-B64` | A header's `caches:` is the data the file keeps a copy of, a comma-separated list of names out of their backticks, as `writes:` and `reads:` are read. (`HeaderCaches`) |
 | `RPSCR-B38` | `RuleDefinitionRE` matches a line that defines a rule in any of the three forms — a heading, a table row whose first cell is the code, a bold bullet — and captures the code; a code cited in prose is not a definition. |
 
 ## Invariants

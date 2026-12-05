@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:931ea1f763a13575 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:eb16ef461be7255b — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1435,6 +1435,8 @@ is what the test proves.
 - [The test guide teaches what a surviving mutant takes, and how to audit the past](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B36`
 
 - [The journey guide teaches how a journey is written and what its gates ask](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B37`
+
+- [The header and product guides teach the copy and the shared data](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B38`
 
 - [The spec guide explains the sections a layer calls for](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B31`
 
@@ -9244,6 +9246,8 @@ is what the test proves.
 
 - [The evidence lists the lines it reads and the coverage directives](layers/scan.md#rpscr-b63--the-evidence-lists-the-lines-it-reads-and-the-coverage-directives) `RPSCR-B63`
 
+- [A header's caches is the data the file keeps a copy of](layers/scan.md#rpscr-b64--a-headers-caches-is-the-data-the-file-keeps-a-copy-of) `RPSCR-B64`
+
 - [Only a marked workflow is owned upstream](layers/scan.md#upowp-b01--only-a-marked-workflow-is-owned-upstream) `UPOWP-B01`
 
 - [A Windows path under the workflow directory is recognised](layers/scan.md#upowp-b02--a-windows-path-under-the-workflow-directory-is-recognised) `UPOWP-B02`
@@ -9365,4 +9369,16 @@ is what the test proves.
 - [What has no current run leaves without a verdict](layers/spec.md#mtcnm-b06--what-has-no-current-run-leaves-without-a-verdict) `MTCNM-B06`
 
 - [The catalog holds the gate, informative, waiting for an ingested signal](layers/spec.md#mtcnm-b07--the-catalog-holds-the-gate-informative-waiting-for-an-ingested-signal) `MTCNM-B07`
+
+- [Data written by two units with no product rule fails](layers/spec.md#shsts-b01--data-written-by-two-units-with-no-product-rule-fails) `SHSTS-B01`
+
+- [A ruled data the unit does not realize fails](layers/spec.md#shsts-b02--a-ruled-data-the-unit-does-not-realize-fails) `SHSTS-B02`
+
+- [What only one unit writes passes, and what is out of scope has no verdict](layers/spec.md#shsts-b03--what-only-one-unit-writes-passes-and-what-is-out-of-scope-has-no-verdict) `SHSTS-B03`
+
+- [A copy with no rule for the item already gone fails](layers/spec.md#shsts-b04--a-copy-with-no-rule-for-the-item-already-gone-fails) `SHSTS-B04`
+
+- [A copy decided passes, and what is out of scope has no verdict](layers/spec.md#shsts-b05--a-copy-decided-passes-and-what-is-out-of-scope-has-no-verdict) `SHSTS-B05`
+
+- [The catalog holds both gates, informative](layers/spec.md#shsts-b06--the-catalog-holds-both-gates-informative) `SHSTS-B06`
 

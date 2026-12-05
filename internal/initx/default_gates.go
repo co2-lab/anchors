@@ -276,6 +276,16 @@ func DefaultGates(chosen map[string]bool, projetoNovo bool) []config.Gate {
 	}
 	if chosen["spec"] {
 		gates = append(gates, config.Gate{
+			Name: "shared-write-decided", ID: "shared-write-decided", On: []string{"code"},
+			Check: "shared-write-decided", Blocking: config.Bool(false),
+			Measures: "a data units of the project write together answers to a product rule naming it (`@data:`), and each writing unit realizes it",
+		})
+		gates = append(gates, config.Gate{
+			Name: "cache-gone-decided", ID: "cache-gone-decided", On: []string{"spec"},
+			Check: "cache-gone-decided", Blocking: config.Bool(false),
+			Measures: "for each data the unit's code keeps a copy of (`caches:`), a rule says what happens when the item is already gone (`@variants: present, gone`)",
+		})
+		gates = append(gates, config.Gate{
 			Name: "journey-decided", ID: "journey-decided", On: []string{"product"},
 			Check: "journey-decided", Blocking: config.Bool(false),
 			Measures: "every pair of values of a journey's dimensions, and every combination of its critical ones, is decided by existing rules or said to be impossible",

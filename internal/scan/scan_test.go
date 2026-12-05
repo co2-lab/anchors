@@ -1559,3 +1559,14 @@ func TestEvidence_keptLinesAndDirectives(t *testing.T) {
 		t.Errorf("a project's own directives replace the defaults, got %q", own.Directives)
 	}
 }
+
+func TestHeaderCaches(t *testing.T) {
+	t.Run("RPSCR-B64: A header's caches is the data the file keeps a copy of", func(t *testing.T) {})
+	src := []byte("// @anchors\n//   code: ALRTX\n//   caches: Invoice, `Seat`\n\npackage x\n")
+	if got := HeaderCaches(src, testkit.Comments("x.ts")); strings.Join(got, "|") != "Invoice|Seat" {
+		t.Errorf("caches %v", got)
+	}
+	if got := HeaderCaches([]byte("package x\n"), testkit.Comments("x.ts")); got != nil {
+		t.Errorf("no header, no data: %v", got)
+	}
+}

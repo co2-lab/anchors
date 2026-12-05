@@ -85,6 +85,8 @@ var checkersWithGraph = map[string]func(content string, n mapx.Node, root string
 	"failure-outcomes-answered":       checkFailureOutcomesAnswered,
 	"journey-decided":                 checkJourneyDecided,
 	"journey-proven":                  checkJourneyProven,
+	"shared-write-decided":            checkSharedWriteDecided,
+	"cache-gone-decided":              checkCacheGoneDecided,
 	"scenario-asserts":                checkScenarioAsserts,
 	"domain-declared":                 checkDomainDeclared,
 	"rule-uses-declared":              checkRuleUsesDeclared,

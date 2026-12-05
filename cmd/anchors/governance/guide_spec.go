@@ -259,9 +259,11 @@ what is left breaks where two units meet. Write the border, so nothing there is 
   when they cross units, the combinations belong to a journey that points each one at the
   rule deciding it — or says why it cannot happen (` + "`anchors guide journey`" + `).
 - Data written by units of different modules answers to a product rule each of them
-  realizes (` + "`@realizes`" + `), below.
-- A rule that shows data from a cache says what happens when the item is already gone:
-  ` + "`@variants: present, gone`" + `.
+  realizes (` + "`@realizes`" + `), below; the rule names the data, ` + "`@data: <data>`" + `
+  (gate ` + "`shared-write-decided`" + `).
+- A rule that shows data from a cache — the code's header says ` + "`caches: <data>`" + ` — names the
+  data and says what happens when the item is already gone: ` + "`@variants: present, gone`" + `
+  (gate ` + "`cache-gone-decided`" + `).
 - A mutant that survives may be a behaviour no rule decided. Then the fix starts here, in a
   rule, not in a test that pins what nobody chose.
 

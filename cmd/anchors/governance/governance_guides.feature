@@ -252,6 +252,12 @@ Feature: GovernanceGuides — the guides an agent reads to operate Anchors, and 
     Then the journey guide teaches the section, the dimensions, the critical mark, the J rows, the impossible row, both gates and anchors journey plan
     And the product and spec guides point at it
 
+  @GVGDG-B38 @unit-level
+  Scenario: The header and product guides teach the copy and the shared data
+    Given the header and product guides
+    When they are printed
+    Then the header guide teaches caches with cache-gone-decided, and the product guide @data with shared-write-decided
+
   @GVGDG-B31 @unit-level
   Scenario: The spec guide explains the sections a layer calls for
     Given the spec guide

@@ -291,10 +291,13 @@ border without an owner: each interaction has a side that **declares** and one t
   is read is a dimension like any other.
 - **Shared state has a rule above both.** When units of different modules write the same
   data, the rule reconciling them lives in the product, and each realizes it
-  (`@realizes`) — like a rule two specs cite (`cross-unit-citation`).
+  (`@realizes`) — like a rule two specs cite (`cross-unit-citation`). The rule names the
+  data on its line, `@data: <data>` (gate `shared-write-decided`).
 - **Whoever shows data from a cache says what happens when the item is already gone.**
   Reading data another unit writes, kept in a cache, has in its rule the case of the item
-  that vanished between the read and the action.
+  that vanished between the read and the action: the code's header says `caches: <data>`,
+  and the rule acting on it names the data with `@variants: present, gone` (gate
+  `cache-gone-decided`).
 - **What mutation reveals goes back to the spec.** A surviving mutant is a missing test, a
   change with no effect, or a behaviour no rule decided. In the third case, a new test does
   not close the gap: it goes back to the spec, and the usual cascade (rule → scenario →

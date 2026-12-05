@@ -110,6 +110,18 @@ the RULES that cut across units. A slice may have doctrine, doctrine may span sl
 neither implies the other. The reasons are written down in the vertical-grouping doctrine
 (` + "`VRGRV`" + `).
 
+## Shared data: the rule above the units that write it
+
+When units of different modules write the same data (their headers say ` + "`writes: OrgSeat`" + `),
+each is right on its own and nothing says how their writes meet. The rule that reconciles
+them lives here, and names the data on its line:
+
+    ### SEATS-R02 — an accepted seat replaces the family plan it covers   @data: OrgSeat
+
+Each writing unit realizes it (` + "`@realizes SEATS-R02`" + ` on the rule of its spec that concretises
+it); ` + "`shared-write-decided`" + ` names the data written together with no rule, and the writing
+unit that does not realize it.
+
 ## Journeys: the combinations no single unit decides
 
 When an outcome depends on the state of several actors and on where one comes in, the

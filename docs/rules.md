@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:0653be3ac489f408 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:72d71bab3806831e — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1557,6 +1557,8 @@ in `layers/`.
 - [GVGDG-B36 — `anchors guide test` teaches the three answers a surviving mutant takes — a test citing the rule of its line, `@equivalent: <why>`, `@spec-gap: <issue>` after `anchors escalate` — and the audit of the past: the map's history of survivors, the tests of each drop, whether a rule changed with them, and the judgment recorded by `anchors review` or escalated.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B37 — `anchors guide journey` teaches where a journey lives (a section of the product doctrine), how its entries, dimensions — `@critical` among them — and rows `<CODE>-J<NN>` are written, what an impossible row decides, what `journey-decided` and `journey-proven` ask, and `anchors journey plan`; `anchors guide product` and `anchors guide spec` point at it.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+
+- [GVGDG-B38 — `anchors guide header` teaches `caches:` beside `writes:` and `reads:`, and `anchors guide product` teaches the shared-data rule — the data named on the rule's line with `@data:`, each writing unit realizing it —, each naming the gate that asks it.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B21 — The spec guide ties every validation of a visual unit to a State Flow transition (or `@no-state: <reason>`) and every error to the message it shows (or `@no-message: <reason>`), and the test and feature guides ask a visual-regression capture of every message as of every state.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
@@ -10160,6 +10162,8 @@ in `layers/`.
 
 - [RPSCR-B63 — Outside specs, the evidence lists the numbers of the lines its revision reads, in order (`Kept`), and the hash of the comments that match one of the project's coverage directives, in order — empty when none (`Directives`). (`EvidenceOf`)](layers/scan.md#rpscr--reposcan--the-repository-read-as-text-which-files-exist-of-which-layer-and-what-each-declares)
 
+- [RPSCR-B64 — A header's `caches:` is the data the file keeps a copy of, a comma-separated list of names out of their backticks, as `writes:` and `reads:` are read. (`HeaderCaches`)](layers/scan.md#rpscr--reposcan--the-repository-read-as-text-which-files-exist-of-which-layer-and-what-each-declares)
+
 - [RPSCR-B38 — `RuleDefinitionRE` matches a line that defines a rule in any of the three forms — a heading, a table row whose first cell is the code, a bold bullet — and captures the code; a code cited in prose is not a definition.](layers/scan.md#rpscr--reposcan--the-repository-read-as-text-which-files-exist-of-which-layer-and-what-each-declares)
 
 - [RPSCR-I01 — The classification of a path is the same on every run with the same configuration.](layers/scan.md#rpscr--reposcan--the-repository-read-as-text-which-files-exist-of-which-layer-and-what-each-declares)
@@ -10309,4 +10313,18 @@ in `layers/`.
 - [MTCNM-B06 — A node that is not code, a file with no mutation run ingested, and a run of another revision leave without a verdict, saying why.](layers/spec.md#mtcnm--mutantsconcluded--every-surviving-mutant-carries-its-answer)
 
 - [MTCNM-B07 — The catalog holds the gate for code, informative and among the gates that wait for an ingested signal.](layers/spec.md#mtcnm--mutantsconcluded--every-surviving-mutant-carries-its-answer)
+
+### [SHSTS — SharedState — what two units write answers to a rule above both, and a copy says what happens when the item is gone](layers/spec.md#shsts--sharedstate--what-two-units-write-answers-to-a-rule-above-both-and-a-copy-says-what-happens-when-the-item-is-gone)
+
+- [SHSTS-B01 — A data a code file writes that another unit writes too, with no product rule naming it with `@data:`, fails, naming the data and the other units. (`checkSharedWriteDecided`)](layers/spec.md#shsts--sharedstate--what-two-units-write-answers-to-a-rule-above-both-and-a-copy-says-what-happens-when-the-item-is-gone)
+
+- [SHSTS-B02 — A data written together whose rules the file's unit does not realize — no line of its spec carries `@realizes` and the rule — fails, naming the data, the other units and the rules. (`realizesRule`)](layers/spec.md#shsts--sharedstate--what-two-units-write-answers-to-a-rule-above-both-and-a-copy-says-what-happens-when-the-item-is-gone)
+
+- [SHSTS-B03 — A data only the file's unit writes, or one ruled and realized, passes; a file writing nothing, one of no unit, and a node that is not code leave without a verdict; with no map the gate is pending.](layers/spec.md#shsts--sharedstate--what-two-units-write-answers-to-a-rule-above-both-and-a-copy-says-what-happens-when-the-item-is-gone)
+
+- [SHSTS-B04 — A data the spec's code keeps a copy of with no rule naming it and `@variants:` including `gone` fails, naming the data. (`checkCacheGoneDecided`)](layers/spec.md#shsts--sharedstate--what-two-units-write-answers-to-a-rule-above-both-and-a-copy-says-what-happens-when-the-item-is-gone)
+
+- [SHSTS-B05 — A copy decided by such a rule passes; a spec whose code caches nothing, and a node that is not a spec, leave without a verdict; with no map the gate is pending.](layers/spec.md#shsts--sharedstate--what-two-units-write-answers-to-a-rule-above-both-and-a-copy-says-what-happens-when-the-item-is-gone)
+
+- [SHSTS-B06 — The catalog holds both gates, informative: `shared-write-decided` for code, `cache-gone-decided` for specs.](layers/spec.md#shsts--sharedstate--what-two-units-write-answers-to-a-rule-above-both-and-a-copy-says-what-happens-when-the-item-is-gone)
 

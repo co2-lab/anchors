@@ -240,10 +240,15 @@ nav' prints the screens' edges.
 A PERSISTED DATA ties files no import does: the writer of a record and its reader. The header
 says it, with names the project chooses:
 - 'writes: AuditItem, NotificationLog' — the data this file persists;
-- 'reads: AuditItem' — the data it consumes.
+- 'reads: AuditItem' — the data it consumes;
+- 'caches: Invoice' — the data it keeps a copy of, shown or acted on after another unit may
+  have removed it: the rule acting on it says what happens when the item is already gone
+  ('cache-gone-decided', 'anchors guide spec').
 The map ties each reader to every writer of its data, and a reader's test proof then holds the
 writer: a change to the writer's shape asks the reader's tests again ('evidence-fresh'). A
-name no header writes ties nothing, and the gate over the reads names it.
+name no header writes ties nothing, and the gate over the reads names it. A data units of
+different modules write together answers to a product rule naming it ('@data:',
+'shared-write-decided', 'anchors guide product').
 
 ## Header rules
 

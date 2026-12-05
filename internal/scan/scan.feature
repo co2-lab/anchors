@@ -2,7 +2,7 @@
 # @anchors
 #   code: SCFTC
 #   ref: RPSCR
-#   updated_at: 2026-11-16
+#   updated_at: 2026-12-05
 #   layer: feature
 
 @RPSCR
@@ -426,3 +426,9 @@ Feature: RepoScan — the repository read as text: which files exist, of which l
     Given a code file with a header, a comment line and an "istanbul ignore next" comment
     When its evidence is read
     Then it lists the numbers of the code lines in order, and a directive hash that changes when the directive does
+
+  @RPSCR-B64 @unit-level
+  Scenario: A header's caches is the data the file keeps a copy of
+    Given a header with "caches: Invoice, `Seat`", and a file with no header
+    When its caches are read
+    Then the first keeps Invoice and Seat, and the second nothing
