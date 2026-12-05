@@ -56,6 +56,32 @@ O Anchors conecta as duas pontas no [Grafo de Dependências](/pt/docs/concepts/g
 
 ---
 
+## Jornadas: as combinações que nenhuma unidade decide sozinha
+
+Quando um desfecho depende do estado de vários atores e de por onde se entra, cada unidade
+pode estar certa sozinha sem que ninguém tenha decidido a combinação. A doutrina a declara
+como uma jornada — uma seção que lista as dimensões e decide cada combinação:
+
+```markdown
+## Journey: aceite de convite
+
+Entries: link-do-email, cadastro, login
+Dimensions:
+- conta: nenhuma, provisoria, confirmada
+- assento: individual, familia @critical
+
+| Code | When | Decided by |
+| --- | --- | --- |
+| `INVTJ-J01` | conta=confirmada, assento=familia | `SEATS-B04` |
+| `INVTJ-J02` | entry=login, conta=nenhuma | impossible: o login pede uma conta |
+```
+
+O [`journey-decided`](/pt/docs/gates/journey-decided/) exige que todo par de valores de duas
+dimensões, e toda combinação das marcadas `@critical`, caia numa linha decidida: por regras
+que existem, ou `impossible: <por quê>`. O [`journey-proven`](/pt/docs/gates/journey-proven/)
+exige um cenário com o código de cada linha decidida. O `anchors journey plan <doutrina>`
+propõe as linhas que faltam, e o `anchors guide journey` ensina a escrever uma.
+
 ## 3. Os Gates que Protegem a Doutrina
 
 O Anchors fornece quatro [gates](/pt/docs/concepts/gates-e-vereditos/) especializados para governar a doutrina:

@@ -276,6 +276,16 @@ func DefaultGates(chosen map[string]bool, projetoNovo bool) []config.Gate {
 	}
 	if chosen["spec"] {
 		gates = append(gates, config.Gate{
+			Name: "journey-decided", ID: "journey-decided", On: []string{"product"},
+			Check: "journey-decided", Blocking: config.Bool(false),
+			Measures: "every pair of values of a journey's dimensions, and every combination of its critical ones, is decided by existing rules or said to be impossible",
+		})
+		gates = append(gates, config.Gate{
+			Name: "journey-proven", ID: "journey-proven", On: []string{"product"},
+			Check: "journey-proven", Blocking: config.Bool(false),
+			Measures: "every decided combination of a journey has a scenario tagged with its code",
+		})
+		gates = append(gates, config.Gate{
 			Name: "doctrine-realized", ID: "doctrine-realized", On: []string{"product"},
 			Check: "doctrine-realized", Blocking: config.Bool(false),
 			Measures: "every product rule is realised by some spec",

@@ -269,7 +269,7 @@ decidido é visível, nunca suposto.
 - **Uma jornada decide as combinações.** Quando o desfecho depende do estado de vários
   atores e de por onde se entra, a combinação é uma dimensão, não um acaso: a jornada
   declara as dimensões e cada combinação aponta a regra, de qualquer unidade, que a
-  decide — ou diz por que é impossível. É o `@variants` de uma regra, com várias
+  decide — ou diz por que é impossível (`anchors guide journey`). É o `@variants` de uma regra, com várias
   dimensões e atravessando unidades; o ambiente em que um dado nasce e o em que é lido é
   uma dimensão como as outras.
 - **O estado compartilhado tem uma regra acima dos dois.** Quando unidades de módulos

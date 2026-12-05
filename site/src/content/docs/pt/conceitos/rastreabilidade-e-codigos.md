@@ -27,7 +27,7 @@ Toda unidade recebe um código curto, e cada regra, cenário e revisão dela é 
 ```
 
 - **O código da unidade** tem o comprimento que o projeto declara (`code_lengths`, 5 por padrão) e é o que o gerador dá para o nome da unidade: `anchors code <nome>`. Um código escolhido à mão diz o porquê no cabeçalho, `@code-chosen: <por quê>`.
-- **A letra** é a categoria da regra, do vocabulário que o projeto declara (`rule_types`); sem ele, as letras canônicas são `S R V A X B N M D E I Q W G P F`. O gate [`rule-types`](/pt/docs/gates/rule-types/) recusa uma letra fora dele.
+- **A letra** é a categoria da regra, do vocabulário que o projeto declara (`rule_types`); sem ele, as letras canônicas são `S R V A X B N M D E I Q W G P F J`. O gate [`rule-types`](/pt/docs/gates/rule-types/) recusa uma letra fora dele.
 - **O número** tem dois dígitos até 99 e três a partir de 100: `LGNOI-B01` … `LGNOI-B999`. `LGNOI-B1` e `LGNOI-B001` não são códigos, e nenhum gate os leria.
 - **Um cenário** de uma regra é `LGNOI-B01`, ou `LGNOI-B01#02` quando a regra tem vários. **Uma revisão** é `LGNOI-R0001`.
 - Além das regras, uma unidade tem códigos de outras formas: estados de dados (`LGNOI-DS-empty`) e regressão visual (`LGNOI-VR`).

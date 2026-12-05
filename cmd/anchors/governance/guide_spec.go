@@ -257,7 +257,7 @@ what is left breaks where two units meet. Write the border, so nothing there is 
 - A behaviour that depends on the state of several actors and on where one comes in is a
   combination to decide, not an accident: name the variants on the rule (` + "`@variants:`" + `), and
   when they cross units, the combinations belong to a journey that points each one at the
-  rule deciding it — or says why it cannot happen.
+  rule deciding it — or says why it cannot happen (` + "`anchors guide journey`" + `).
 - Data written by units of different modules answers to a product rule each of them
   realizes (` + "`@realizes`" + `), below.
 - A rule that shows data from a cache says what happens when the item is already gone:

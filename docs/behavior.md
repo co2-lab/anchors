@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:8f19663472dfa760 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:931ea1f763a13575 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1433,6 +1433,8 @@ is what the test proves.
 - [The header guide teaches the generator's code, @code-chosen and code fix](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B35`
 
 - [The test guide teaches what a surviving mutant takes, and how to audit the past](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B36`
+
+- [The journey guide teaches how a journey is written and what its gates ask](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B37`
 
 - [The spec guide explains the sections a layer calls for](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B31`
 
@@ -9280,6 +9282,14 @@ is what the test proves.
 
 - [With no map the command says to build it](layers/spec.md#cdfxc-e01--with-no-map-the-command-says-to-build-it) `CDFXC-E01`
 
+- [Open combinations are proposed as rows to decide](layers/spec.md#jrplj-b01--open-combinations-are-proposed-as-rows-to-decide) `JRPLJ-B01`
+
+- [A journey with nothing open says so](layers/spec.md#jrplj-b02--a-journey-with-nothing-open-says-so) `JRPLJ-B02`
+
+- [A document with no journey says so](layers/spec.md#jrplj-b03--a-document-with-no-journey-says-so) `JRPLJ-B03`
+
+- [A doctrine that cannot be read fails](layers/spec.md#jrplj-e01--a-doctrine-that-cannot-be-read-fails) `JRPLJ-E01`
+
 - [An own code the generator gives for one of the file's names passes, and any other fails naming what it gives](layers/spec.md#cdcnc-b01--an-own-code-the-generator-gives-for-one-of-the-files-names-passes-and-any-other-fails-naming-what-it-gives) `CDCNC-B01`
 
 - [A renamed file keeps the code it was born with](layers/spec.md#cdcnc-b02--a-renamed-file-keeps-the-code-it-was-born-with) `CDCNC-B02`
@@ -9321,6 +9331,26 @@ is what the test proves.
 - [An answer is no cross-unit citation](layers/spec.md#flotf-b08--an-answer-is-no-cross-unit-citation) `FLOTF-B08`
 
 - [The catalog holds the gate for specs, informative](layers/spec.md#flotf-b09--the-catalog-holds-the-gate-for-specs-informative) `FLOTF-B09`
+
+- [A journey's section is read into dimensions and rows](layers/spec.md#jrnyo-b01--a-journeys-section-is-read-into-dimensions-and-rows) `JRNYO-B01`
+
+- [The required combinations are the pairs, and the critical dimensions whole](layers/spec.md#jrnyo-b02--the-required-combinations-are-the-pairs-and-the-critical-dimensions-whole) `JRNYO-B02`
+
+- [A decided row holds what it leaves free, an impossible one only what it fixes](layers/spec.md#jrnyo-b03--a-decided-row-holds-what-it-leaves-free-an-impossible-one-only-what-it-fixes) `JRNYO-B03`
+
+- [Open combinations fail, named](layers/spec.md#jrnyo-b04--open-combinations-fail-named) `JRNYO-B04`
+
+- [An undecided row, an undeclared value and a missing rule fail](layers/spec.md#jrnyo-b05--an-undecided-row-an-undeclared-value-and-a-missing-rule-fail) `JRNYO-B05`
+
+- [A decided row asks a scenario tagged with its code](layers/spec.md#jrnyo-b06--a-decided-row-asks-a-scenario-tagged-with-its-code) `JRNYO-B06`
+
+- [No journey, no verdict; no map, pending](layers/spec.md#jrnyo-b07--no-journey-no-verdict-no-map-pending) `JRNYO-B07`
+
+- [The plan's rows leave nothing open, and avoid what is impossible](layers/spec.md#jrnyo-b08--the-plans-rows-leave-nothing-open-and-avoid-what-is-impossible) `JRNYO-B08`
+
+- [A journey's rows realize no doctrine and use no field](layers/spec.md#jrnyo-b09--a-journeys-rows-realize-no-doctrine-and-use-no-field) `JRNYO-B09`
+
+- [The catalog holds both gates for product doctrines](layers/spec.md#jrnyo-b10--the-catalog-holds-both-gates-for-product-doctrines) `JRNYO-B10`
 
 - [A survivor with no conclusion fails, naming its lines and the ways out](layers/spec.md#mtcnm-b01--a-survivor-with-no-conclusion-fails-naming-its-lines-and-the-ways-out) `MTCNM-B01`
 

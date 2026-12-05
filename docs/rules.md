@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:83e8a11b33468447 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:0653be3ac489f408 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1496,7 +1496,7 @@ in `layers/`.
 
 - [GVGDG-B01 — `anchors guide` with no subcommand prints the operating playbook.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
-- [GVGDG-B02 — `anchors guide` has its subcommands — changelog, code, feature, flag, flow, gates, guidance, guide, header, monitor, navigation, plan, product, project, report-bug, review, spec, test, work — each with a short description, each printing its own guide.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+- [GVGDG-B02 — `anchors guide` has its subcommands — changelog, code, feature, flag, flow, gates, guidance, guide, header, journey, monitor, navigation, plan, product, project, report-bug, review, spec, test, work — each with a short description, each printing its own guide.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B03 — `guide review` and `guide work` print their guide followed by the autonomy section of the root given by `--root`; a root that is not a project still prints, with the section for no role declared.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
@@ -1555,6 +1555,8 @@ in `layers/`.
 - [GVGDG-B35 — `anchors guide header` teaches that a file's code is the generator's, that `@code-chosen: <why>` keeps one chosen by hand, and that `anchors code fix` lists and renames the others.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B36 — `anchors guide test` teaches the three answers a surviving mutant takes — a test citing the rule of its line, `@equivalent: <why>`, `@spec-gap: <issue>` after `anchors escalate` — and the audit of the past: the map's history of survivors, the tests of each drop, whether a rule changed with them, and the judgment recorded by `anchors review` or escalated.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+
+- [GVGDG-B37 — `anchors guide journey` teaches where a journey lives (a section of the product doctrine), how its entries, dimensions — `@critical` among them — and rows `<CODE>-J<NN>` are written, what an impossible row decides, what `journey-decided` and `journey-proven` ask, and `anchors journey plan`; `anchors guide product` and `anchors guide spec` point at it.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B21 — The spec guide ties every validation of a visual unit to a State Flow transition (or `@no-state: <reason>`) and every error to the message it shows (or `@no-message: <reason>`), and the test and feature guides ask a visual-regression capture of every message as of every state.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
@@ -2680,7 +2682,7 @@ in `layers/`.
 
 ### [OPRGP — OpsRegister — the operation commands reach the CLI through one registration point](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point)
 
-- [OPRGP-B01 — The root receives the operation commands: board, branch, changelog, code, commit-msg, docs, freeze, generated-paths, init, install-hooks, load, migrate, new, pipeline, radar, remote, settings, suggest, synthesize, thaw and version.](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point)
+- [OPRGP-B01 — The root receives the operation commands: board, branch, changelog, code, commit-msg, docs, freeze, generated-paths, init, install-hooks, journey, load, migrate, module, new, pipeline, radar, remote, settings, suggest, synthesize, thaw and version.](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point)
 
 - [OPRGP-I01 — Each operation command is registered exactly once.](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point)
 
@@ -3908,7 +3910,7 @@ in `layers/`.
 
 - [CNFGO-B30 — The placeholder words are the declared ones, trimmed and without blanks, or the templates' single default marker word when none remain (`Placeholders`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
-- [CNFGO-B31 — The rule letters are the declared rule types' letters, upper-cased, one character each, without repeats, in declaration order; with none valid they are the canonical `SRVAXBNMDEIQWGPF` (`RuleLetters`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+- [CNFGO-B31 — The rule letters are the declared rule types' letters, upper-cased, one character each, without repeats, in declaration order; with none valid they are the canonical `SRVAXBNMDEIQWGPFJ` — `J` a journey's combination (`RuleLetters`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-B32 — A scenario tag maps to every letter whose rule type declares it, ignoring case and surrounding spaces; a tag no rule type declares is reported as unknown (`TagLetters`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
@@ -4916,7 +4918,7 @@ in `layers/`.
 
 - [DCTRN-B12 — When every unrealized rule is deferred with `@TBD` on its own line, the doctrine awaits its owner's decision (`awaiting`, ⏸), naming them; declared, it informs and never bars.](layers/gate.md#dctrn--doctrine--the-vertical-axis-product-doctrine-exists-is-realized-and-is-never-copied)
 
-- [DCTRN-B13 — An open question (`-Q`) is not a rule, and is never charged for a realizer.](layers/gate.md#dctrn--doctrine--the-vertical-axis-product-doctrine-exists-is-realized-and-is-never-copied)
+- [DCTRN-B13 — An open question (`-Q`) is not a rule, and is never charged for a realizer; nor is a journey's combination (`-J`), which the rules it names decide (`JRNYO-B09`).](layers/gate.md#dctrn--doctrine--the-vertical-axis-product-doctrine-exists-is-realized-and-is-never-copied)
 
 - [DCTRN-B14 — An artifact that is not a spec is skipped.](layers/gate.md#dctrn--doctrine--the-vertical-axis-product-doctrine-exists-is-realized-and-is-never-copied)
 
@@ -4956,7 +4958,7 @@ in `layers/`.
 
 - [DCTRN-B32 — A catalogued rule and a `@realizes` citation are read at the code lengths the project declares (`code_lengths`), not a fixed range: with a declared length of 7, a 7-character rule and citation are read.](layers/gate.md#dctrn--doctrine--the-vertical-axis-product-doctrine-exists-is-realized-and-is-never-copied)
 
-- [DCTRN-B33 — Each rule is charged once, at its first line — a Rule uses row naming it does not repeat it —, and only a rule to realize is charged: an open question (`Q`), a plan phase and a flag scenario (`G`) realize no doctrine, the letters `rule-uses-declared` leaves out.](layers/gate.md#dctrn--doctrine--the-vertical-axis-product-doctrine-exists-is-realized-and-is-never-copied)
+- [DCTRN-B33 — Each rule is charged once, at its first line — a Rule uses row naming it does not repeat it —, and only a rule to realize is charged: an open question (`Q`), a journey's combination (`J`), a plan phase and a flag scenario (`G`) realize no doctrine, the letters `rule-uses-declared` leaves out.](layers/gate.md#dctrn--doctrine--the-vertical-axis-product-doctrine-exists-is-realized-and-is-never-copied)
 
 - [DCTRN-B34 — When the rules of both sides together are fewer than four, the rules of the map's other specs and doctrines join the corpus of the similarity weights; the pair compared stays the spec's rule against the doctrine rule it realizes. (`projectRuleTexts`)](layers/gate.md#dctrn--doctrine--the-vertical-axis-product-doctrine-exists-is-realized-and-is-never-copied)
 
@@ -10214,6 +10216,16 @@ in `layers/`.
 
 - [CDFXC-E01 — No map built](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
 
+### [JRPLJ — JourneyPlan — `anchors journey plan`: the rows that decide what a journey leaves open](layers/spec.md#jrplj--journeyplan--anchors-journey-plan-the-rows-that-decide-what-a-journey-leaves-open)
+
+- [JRPLJ-B01 — For each journey with open combinations, the command prints how many are open and the rows that decide them, numbered after the doctrine's last `-J` and carrying the doctrine's code, each fixing every dimension, the last column left to decide. (`journeyPlanText`)](layers/spec.md#jrplj--journeyplan--anchors-journey-plan-the-rows-that-decide-what-a-journey-leaves-open)
+
+- [JRPLJ-B02 — A journey with nothing open says every combination is decided.](layers/spec.md#jrplj--journeyplan--anchors-journey-plan-the-rows-that-decide-what-a-journey-leaves-open)
+
+- [JRPLJ-B03 — A document with no journey says so, pointing at `anchors guide journey`.](layers/spec.md#jrplj--journeyplan--anchors-journey-plan-the-rows-that-decide-what-a-journey-leaves-open)
+
+- [JRPLJ-E01 — The doctrine cannot be read](layers/spec.md#jrplj--journeyplan--anchors-journey-plan-the-rows-that-decide-what-a-journey-leaves-open)
+
 ### [CDCNC — CodeConforms — every code is one Anchors' rules give](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
 
 - [CDCNC-B01 — A file's own code that is the code the generator gives for one of its names — its name and type, its unit's name, its folder when its name is a role in it, a markdown file's title —, at a length the project declares and with its layer's module prefix, or that code with one letter after the prefix changed, as a collision is resolved, passes; any other fails, naming the code and the codes the generator gives, and the two ways out. (`ownCodeOff`, `code.Derivable`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
@@ -10259,6 +10271,28 @@ in `layers/`.
 - [FLOTF-B08 — A line answering with `@answers:` is no citation for `cross-unit-citation`.](layers/spec.md#flotf--failureoutcomes--each-failure-a-provider-declares-is-answered-by-who-imports-it)
 
 - [FLOTF-B09 — The catalog holds the gate for specs, informative.](layers/spec.md#flotf--failureoutcomes--each-failure-a-provider-declares-is-answered-by-who-imports-it)
+
+### [JRNYO — Journey — the combinations no single unit decides, each decided by a rule](layers/spec.md#jrnyo--journey--the-combinations-no-single-unit-decides-each-decided-by-a-rule)
+
+- [JRNYO-B01 — A journey's entries are a dimension named `entry`; each dimension line gives its name and values, and `@critical` marks it; a row gives its code, what it fixes and what decides it — rule codes, or `impossible: <why>`. (`ParseJourneys`)](layers/spec.md#jrnyo--journey--the-combinations-no-single-unit-decides-each-decided-by-a-rule)
+
+- [JRNYO-B02 — The required combinations are every pair of values of two dimensions, every value when the journey has one dimension, and every combination of the critical dimensions when more than two are critical. (`Required`)](layers/spec.md#jrnyo--journey--the-combinations-no-single-unit-decides-each-decided-by-a-rule)
+
+- [JRNYO-B03 — A row decided by rules holds every value it fixes and every value of a dimension it leaves free; an impossible row holds only what it fixes. (`Uncovered`)](layers/spec.md#jrnyo--journey--the-combinations-no-single-unit-decides-each-decided-by-a-rule)
+
+- [JRNYO-B04 — `journey-decided` fails naming the combinations no decided row holds, up to eight with how many more, and the way to write the rows. (`checkJourneyDecided`)](layers/spec.md#jrnyo--journey--the-combinations-no-single-unit-decides-each-decided-by-a-rule)
+
+- [JRNYO-B05 — `journey-decided` fails naming a row decided by nothing, a row fixing a dimension or a value the journey does not declare, and the rules a row names that no spec defines; a journey with no dimension fails saying so.](layers/spec.md#jrnyo--journey--the-combinations-no-single-unit-decides-each-decided-by-a-rule)
+
+- [JRNYO-B06 — `journey-proven` fails naming each row decided by rules that no feature scenario carries as a tag; an impossible row asks no scenario. (`checkJourneyProven`)](layers/spec.md#jrnyo--journey--the-combinations-no-single-unit-decides-each-decided-by-a-rule)
+
+- [JRNYO-B07 — A document with no journey leaves both gates without a verdict; with no map they are pending.](layers/spec.md#jrnyo--journey--the-combinations-no-single-unit-decides-each-decided-by-a-rule)
+
+- [JRNYO-B08 — `PlanJourney` proposes rows that, decided, leave nothing open; each fixes every dimension, and none falls in a combination an impossible row fixes. (`PlanJourney`)](layers/spec.md#jrnyo--journey--the-combinations-no-single-unit-decides-each-decided-by-a-rule)
+
+- [JRNYO-B09 — A journey's rows (`-J`) realize no doctrine and use no field: `doctrine-realized`, `spec-realizes-doctrine` and `rule-uses-declared` leave them out. (`isJourneyCode`)](layers/spec.md#jrnyo--journey--the-combinations-no-single-unit-decides-each-decided-by-a-rule)
+
+- [JRNYO-B10 — The catalog holds both gates for product doctrines, informative.](layers/spec.md#jrnyo--journey--the-combinations-no-single-unit-decides-each-decided-by-a-rule)
 
 ### [MTCNM — MutantsConcluded — every surviving mutant carries its answer](layers/spec.md#mtcnm--mutantsconcluded--every-surviving-mutant-carries-its-answer)
 

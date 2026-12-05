@@ -286,7 +286,7 @@ border without an owner: each interaction has a side that **declares** and one t
 - **A journey decides the combinations.** When the outcome depends on the state of several
   actors and on where one comes in, the combination is a dimension, not an accident: the
   journey declares the dimensions, and each combination points at the rule, of any unit,
-  that decides it — or says why it cannot happen. It is a rule's `@variants`, with several
+  that decides it — or says why it cannot happen (`anchors guide journey`). It is a rule's `@variants`, with several
   dimensions and crossing units; the environment where a datum is born and the one where it
   is read is a dimension like any other.
 - **Shared state has a rule above both.** When units of different modules write the same

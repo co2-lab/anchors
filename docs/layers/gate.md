@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:f62e99538ff66b44 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:5e850aeb1d7d4ec4 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
@@ -1050,7 +1050,7 @@ rule to realize.
 
 - **DCTRN-B12** — When every unrealized rule is deferred with `@TBD` on its own line, the doctrine awaits its owner's decision (`awaiting`, ⏸), naming them; declared, it informs and never bars.
 
-- **DCTRN-B13** — An open question (`-Q`) is not a rule, and is never charged for a realizer.
+- **DCTRN-B13** — An open question (`-Q`) is not a rule, and is never charged for a realizer; nor is a journey's combination (`-J`), which the rules it names decide (`JRNYO-B09`).
 
 - **DCTRN-B14** — An artifact that is not a spec is skipped.
 
@@ -1090,7 +1090,7 @@ rule to realize.
 
 - **DCTRN-B32** — A catalogued rule and a `@realizes` citation are read at the code lengths the project declares (`code_lengths`), not a fixed range: with a declared length of 7, a 7-character rule and citation are read.
 
-- **DCTRN-B33** — Each rule is charged once, at its first line — a Rule uses row naming it does not repeat it —, and only a rule to realize is charged: an open question (`Q`), a plan phase and a flag scenario (`G`) realize no doctrine, the letters `rule-uses-declared` leaves out.
+- **DCTRN-B33** — Each rule is charged once, at its first line — a Rule uses row naming it does not repeat it —, and only a rule to realize is charged: an open question (`Q`), a journey's combination (`J`), a plan phase and a flag scenario (`G`) realize no doctrine, the letters `rule-uses-declared` leaves out.
 
 - **DCTRN-B34** — When the rules of both sides together are fewer than four, the rules of the map's other specs and doctrines join the corpus of the similarity weights; the pair compared stays the spec's rule against the doctrine rule it realizes. (`projectRuleTexts`)
 

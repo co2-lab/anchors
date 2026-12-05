@@ -1,6 +1,6 @@
 <!-- @anchors
   code: DCTRN
-  updated_at: 2026-11-15
+  updated_at: 2026-12-05
   layer: gate
 -->
 # Doctrine — the vertical axis: product doctrine exists, is realized, and is never copied
@@ -73,7 +73,7 @@ rule to realize.
 | `DCTRN-B10` | A doctrine whose every rule has an incoming realizes edge naming it passes. |
 | `DCTRN-B11` | A doctrine with unrealized rules fails, naming only the unrealized ones. |
 | `DCTRN-B12` | When every unrealized rule is deferred with `@TBD` on its own line, the doctrine awaits its owner's decision (`awaiting`, ⏸), naming them; declared, it informs and never bars. |
-| `DCTRN-B13` | An open question (`-Q`) is not a rule, and is never charged for a realizer. |
+| `DCTRN-B13` | An open question (`-Q`) is not a rule, and is never charged for a realizer; nor is a journey's combination (`-J`), which the rules it names decide (`JRNYO-B09`). |
 
 ### spec-doctrine-exists
 
@@ -108,7 +108,7 @@ rule to realize.
 | `DCTRN-B30` | A blank line ends the rule a tag belongs to: a `@realizes` after a blank line declares nothing for the rule above. |
 | `DCTRN-B31` | The demanding layer is resolved from the target the spec describes: the layers of the code its specifies edges reach, or, before that code exists, the layer the target's path would have. |
 | `DCTRN-B32` | A catalogued rule and a `@realizes` citation are read at the code lengths the project declares (`code_lengths`), not a fixed range: with a declared length of 7, a 7-character rule and citation are read. |
-| `DCTRN-B33` | Each rule is charged once, at its first line — a Rule uses row naming it does not repeat it —, and only a rule to realize is charged: an open question (`Q`), a plan phase and a flag scenario (`G`) realize no doctrine, the letters `rule-uses-declared` leaves out. |
+| `DCTRN-B33` | Each rule is charged once, at its first line — a Rule uses row naming it does not repeat it —, and only a rule to realize is charged: an open question (`Q`), a journey's combination (`J`), a plan phase and a flag scenario (`G`) realize no doctrine, the letters `rule-uses-declared` leaves out. |
 | `DCTRN-B34` | When the rules of both sides together are fewer than four, the rules of the map's other specs and doctrines join the corpus of the similarity weights; the pair compared stays the spec's rule against the doctrine rule it realizes. (`projectRuleTexts`) |
 
 ## Invariants

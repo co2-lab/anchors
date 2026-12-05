@@ -1,6 +1,6 @@
 <!-- @anchors
   code: OPRGP
-  updated_at: 2026-11-30
+  updated_at: 2026-12-05
   layer: comando
 -->
 # OpsRegister — the operation commands reach the CLI through one registration point
@@ -29,7 +29,7 @@ is an `unknown command` for whoever follows the instruction.
 
 | Effect | Description |
 | --- | --- |
-| `OPRGP-B01` | The root receives the operation commands: board, branch, changelog, code, commit-msg, docs, freeze, generated-paths, init, install-hooks, load, migrate, new, pipeline, radar, remote, settings, suggest, synthesize, thaw and version. |
+| `OPRGP-B01` | The root receives the operation commands: board, branch, changelog, code, commit-msg, docs, freeze, generated-paths, init, install-hooks, journey, load, migrate, module, new, pipeline, radar, remote, settings, suggest, synthesize, thaw and version. |
 
 ## Invariants
 

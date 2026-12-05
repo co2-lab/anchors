@@ -110,6 +110,14 @@ the RULES that cut across units. A slice may have doctrine, doctrine may span sl
 neither implies the other. The reasons are written down in the vertical-grouping doctrine
 (` + "`VRGRV`" + `).
 
+## Journeys: the combinations no single unit decides
+
+When an outcome depends on the state of several actors and on where one comes in, the
+doctrine declares a journey — its dimensions, and each combination decided by the rules
+that decide it, or said to be impossible. Its rows carry the letter ` + "`J`" + ` and realize nothing
+by themselves: the rules they name do. ` + "`anchors guide journey`" + ` explains how to write one,
+and ` + "`anchors journey plan <doctrine>`" + ` proposes the rows that are open.
+
 ## Freezes: what is kept as it is, recorded here
 
 A FREEZE keeps a part of the project as it is, by decision, until someone thaws it — and the

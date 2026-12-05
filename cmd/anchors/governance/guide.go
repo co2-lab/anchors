@@ -304,6 +304,7 @@ Subcommands print the guides for the specific rulers:
   anchors guide guide    how to write a guide (the ruler of a ruler)
   anchors guide header   the header block of every file (cross-cutting, mandatory)
   anchors guide navigation  an app's navigation (the screen's In and Out, the flag on each call)
+  anchors guide journey  the combinations no single unit decides (dimensions, each decided by a rule)
   anchors guide monitor     waiting on a long process: watch 'anchors monitor' and react to each line
   anchors guide gates [gate]  the gates: what each one measures, whether it bars here, the ways out
   anchors guide work     how to work a card (the order, and a finding that is not its own)
@@ -339,6 +340,7 @@ Subcommands print the guides for the specific rulers:
 		newGuideSubCmd("guide", "how to write a guide (the ruler of a ruler)", guideGuide),
 		newGuideSubCmd("header", "the header block of every file (cross-cutting, mandatory)", headerGuide),
 		newGuideSubCmd("navigation", "an app's navigation: the screen's In and Out, the flag on each call", navigationGuide),
+		newGuideSubCmd("journey", "the combinations no single unit decides: dimensions, each combination decided by a rule", journeyGuide),
 		newGuideSubCmd("monitor", "waiting on a long process: watch `anchors monitor` and react to each line", monitorGuide),
 		newGuideGatesCmd(),
 		newGuideSubCmd("changelog", "the technical changelog, and the product one an agent makes from it", changelogGuide),

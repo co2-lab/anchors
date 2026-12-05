@@ -38,6 +38,7 @@ var guideTitles = map[string]string{
 	"guide":      "# Guide guide",
 	"header":     "# Header guide",
 	"navigation": "# Navigation guide",
+	"journey":    "# Journey guide",
 	"monitor":    "# Monitor guide",
 	"changelog":  "# Changelog guide",
 	"plan":       "# Plan guide",
@@ -839,6 +840,23 @@ func TestTestGuide_survivingMutants(t *testing.T) {
 			"git log -p -- anchors.graph.yaml", "rule_revs", "anchors review"} {
 			if !strings.Contains(g, want) {
 				t.Errorf("the test guide lacks %q", want)
+			}
+		}
+	})
+}
+
+func TestJourneyGuide(t *testing.T) {
+	t.Run("GVGDG-B37: The journey guide teaches how a journey is written and what its gates ask", func(t *testing.T) {
+		g := guideOut(t, "journey")
+		for _, want := range []string{"## Journey:", "Entries:", "Dimensions:", "@critical", "-J01", "impossible: <why>",
+			"decides only the values it fixes", "journey-decided", "journey-proven", "anchors journey plan"} {
+			if !strings.Contains(g, want) {
+				t.Errorf("the journey guide lacks %q", want)
+			}
+		}
+		for _, other := range []string{"product", "spec"} {
+			if !strings.Contains(guideOut(t, other), "anchors guide journey") {
+				t.Errorf("the %s guide does not point at the journey guide", other)
 			}
 		}
 	})

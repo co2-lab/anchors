@@ -245,6 +245,13 @@ Feature: GovernanceGuides — the guides an agent reads to operate Anchors, and 
     When it is printed
     Then it teaches the three answers — a test citing the rule, @equivalent, @spec-gap after anchors escalate — and the audit of survivors killed before the gate
 
+  @GVGDG-B37 @unit-level
+  Scenario: The journey guide teaches how a journey is written and what its gates ask
+    Given the journey, product and spec guides
+    When they are printed
+    Then the journey guide teaches the section, the dimensions, the critical mark, the J rows, the impossible row, both gates and anchors journey plan
+    And the product and spec guides point at it
+
   @GVGDG-B31 @unit-level
   Scenario: The spec guide explains the sections a layer calls for
     Given the spec guide

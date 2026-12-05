@@ -45,6 +45,32 @@ If a spec modifies financial values but does not declare how it realizes `FIN-DO
 
 ---
 
+## Journeys: the combinations no single unit decides
+
+When an outcome depends on the state of several actors and on where one comes in, each unit
+can be right on its own while nobody decided the combination. The doctrine declares it as a
+journey — a section listing the dimensions and deciding each combination:
+
+```markdown
+## Journey: invite acceptance
+
+Entries: email-link, signup, login
+Dimensions:
+- account: none, provisional, confirmed
+- seat: individual, family @critical
+
+| Code | When | Decided by |
+| --- | --- | --- |
+| `INVTJ-J01` | account=confirmed, seat=family | `SEATS-B04` |
+| `INVTJ-J02` | entry=login, account=none | impossible: login asks an account |
+```
+
+[`journey-decided`](/docs/gates/journey-decided/) asks every pair of values of two dimensions,
+and every combination of the `@critical` ones, to fall in a decided row: decided by existing
+rules, or `impossible: <why>`. [`journey-proven`](/docs/gates/journey-proven/) asks a scenario
+tagged with each decided row's code. `anchors journey plan <doctrine>` proposes the rows still
+open, and `anchors guide journey` explains how to write one.
+
 ## 3. Key Doctrine Gates
 
 - [`spec-doctrine-exists`](/docs/gates/spec-doctrine-exists/): Verifies that all declared doctrine files exist and are valid.
