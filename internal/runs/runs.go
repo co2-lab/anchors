@@ -1,6 +1,6 @@
 // @anchors
-//   code: RNRCR
-//   ref: PRCRN
+//   code: RNINR
+//   ref: RNSUX
 
 // Package runs keeps the record of the project's long processes — test suites, mutation runs,
 // builds, the commit hook — and reads them from the operating system, so a monitor can say

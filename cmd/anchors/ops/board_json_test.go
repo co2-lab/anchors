@@ -1,6 +1,6 @@
 // @anchors
-//   code: BRDJT
-//   ref: BRDJN
+//   code: BJTBR
+//   ref: BRJSB
 
 package ops
 
@@ -46,7 +46,7 @@ func boardProject(t *testing.T, yaml string) string {
 }
 
 func TestBoardJSON_local(t *testing.T) {
-	t.Run("BRDJN-B01: In local or manual mode the board holds the queue's tasks and the issue folders' findings, the map's plans and their phases, and the weighted progress", func(t *testing.T) {})
+	t.Run("BRJSB-B01: In local or manual mode the board holds the queue's tasks and the issue folders' findings, the map's plans and their phases, and the weighted progress", func(t *testing.T) {})
 	root := boardProject(t, "version: 8\nlayers: {}\nworkflow:\n  mode: manual\n")
 	b, err := buildBoard(root, time.Date(2026, 12, 4, 12, 0, 0, 0, time.UTC))
 	if err != nil {
@@ -83,7 +83,7 @@ func boardProjectEmpty(t *testing.T) string {
 }
 
 func TestBoardJSON_github(t *testing.T) {
-	t.Run("BRDJN-B02: In github mode the board holds the repository's cards, as the GitHub collection reads them", func(t *testing.T) {})
+	t.Run("BRJSB-B02: In github mode the board holds the repository's cards, as the GitHub collection reads them", func(t *testing.T) {})
 	root := boardProject(t, "version: 8\nlayers: {}\nworkflow:\n  mode: github\n  repo: o/r\n  labels: [anchors]\n")
 	prev := collectGitHub
 	defer func() { collectGitHub = prev }()
@@ -102,7 +102,7 @@ func TestBoardJSON_github(t *testing.T) {
 }
 
 func TestBoardJSON_refusals(t *testing.T) {
-	t.Run("BRDJN-E01: A configuration that does not load, or a GitHub board that cannot be read, is an error", func(t *testing.T) {})
+	t.Run("BRJSB-E01: A configuration that does not load, or a GitHub board that cannot be read, is an error", func(t *testing.T) {})
 	if _, err := buildBoard(t.TempDir(), time.Now()); err == nil {
 		t.Error("no anchors.yaml")
 	}
@@ -116,7 +116,7 @@ func TestBoardJSON_refusals(t *testing.T) {
 }
 
 func TestBoardJSON_fromTheCollectedBoard(t *testing.T) {
-	t.Run("BRDJN-B03: --from reads the cards of a board.json the collection already wrote, collecting nothing", func(t *testing.T) {})
+	t.Run("BRJSB-B03: --from reads the cards of a board.json the collection already wrote, collecting nothing", func(t *testing.T) {})
 	root := boardProject(t, "version: 8\nlayers: {}\nworkflow:\n  mode: github\n  repo: o/r\n  labels: [anchors]\n")
 	writeFile(t, root, "_board/board.json", `{"takenAt":"t","repo":"o/r","items":[{"number":3,"title":"[ABCDE] x","state":"anchors:to-do","needs":["PLANX-W01"],"parent":"PLANX-W02"}]}`)
 	prev := collectGitHub
@@ -129,7 +129,7 @@ func TestBoardJSON_fromTheCollectedBoard(t *testing.T) {
 }
 
 func TestBoardServe_protocol(t *testing.T) {
-	t.Run("BRDJN-B04: board serve serves the live read in the protocol at /board.v1.json, and a failed read as the error", func(t *testing.T) {})
+	t.Run("BRJSB-B04: board serve serves the live read in the protocol at /board.v1.json, and a failed read as the error", func(t *testing.T) {})
 	root := boardProject(t, "version: 8\nlayers: {}\nworkflow:\n  mode: github\n  repo: o/r\n  labels: [anchors]\n")
 	h := boardV1Handler(root, func() ([]byte, error) {
 		return []byte(`{"items":[{"number":9,"title":"t","state":"anchors:in-test"}]}`), nil

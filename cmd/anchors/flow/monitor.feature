@@ -1,6 +1,6 @@
 # language: en
 # @anchors
-#   code: MNCFT
+#   code: MNFTA
 #   ref: MNCMD
 #   layer: feature
 

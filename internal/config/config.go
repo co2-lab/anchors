@@ -1757,12 +1757,12 @@ type Layer struct {
 	Statuses map[string]string `yaml:"statuses,omitempty"`
 	// Measured is the regular expression of the record codes that must carry a measure
 	// (`@measure:`) — the non-functional requirements; Accepted of those a feature scenario must
-	// cite — the functional ones (MSURS).
+	// cite — the functional ones (MSRSE).
 	Measured string `yaml:"measured,omitempty"`
 	Accepted string `yaml:"accepted,omitempty"`
 	// Columns are the headers a record table writes each field under, by field — `status`,
 	// `probability`, `impact`, `exposure`, `response`, `owner`, `severity`, `found`… —, in the
-	// project's words (`probability: "Prob."`): Anchors proposes no table shape (RSKGT).
+	// project's words (`probability: "Prob."`): Anchors proposes no table shape (RSKIX).
 	Columns map[string]string `yaml:"columns,omitempty"`
 	// Scale is the number of each word a record writes for a probability, an impact or an
 	// exposure (`baixa: 1`), for a project that grades in words.

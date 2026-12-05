@@ -1,11 +1,11 @@
 <!-- @anchors
-  code: TBYSA
-  updated_at: 2026-11-18
+  code: TSBYT
+  updated_at: 2026-12-05
   layer: config
 -->
 # TestBypass — how the code skips an effect while a test runs, and the suites that run it
 
-> **Code**: `TBYSA`
+> **Code**: `TSBYT`
 
 ## Overview
 
@@ -29,16 +29,16 @@ test_bypass:
 
 | Input | Accepts | Outside the domain | Who guarantees |
 | --- | --- | --- | --- |
-| the declaration | one or more `patterns`, each a regular expression, and one or more `proven_by` layers | no pattern, an empty or invalid one, no layer | this unit: refuses the configuration (`TBYSA-E01`) |
+| the declaration | one or more `patterns`, each a regular expression, and one or more `proven_by` layers | no pattern, an empty or invalid one, no layer | this unit: refuses the configuration (`TSBYT-E01`) |
 
 ## Effects
 
 | Effect | Description |
 | --- | --- |
-| `TBYSA-B01` | The project declares the patterns of its bypasses and the suite layers that run the skipped path. (`TestBypass`, `PatternREs`) |
+| `TSBYT-B01` | The project declares the patterns of its bypasses and the suite layers that run the skipped path. (`TestBypass`, `PatternREs`) |
 
 ## Errors
 
 | Code | Condition | Result | Why |
 | --- | --- | --- | --- |
-| `TBYSA-E01` | No pattern, an empty or invalid pattern, or no `proven_by` layer. | The configuration does not load, naming the field. | A pattern that does not compile recognises no bypass, and no layer would ask a proof nothing can give. |
+| `TSBYT-E01` | No pattern, an empty or invalid pattern, or no `proven_by` layer. | The configuration does not load, naming the field. | A pattern that does not compile recognises no bypass, and no layer would ask a proof nothing can give. |

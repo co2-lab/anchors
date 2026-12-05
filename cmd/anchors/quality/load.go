@@ -1,6 +1,6 @@
 // @anchors
-//   code: LDQRV
-//   ref: LDQRS
+//   code: LDCMA
+//   ref: LDOAX
 
 package quality
 

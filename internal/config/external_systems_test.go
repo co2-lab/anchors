@@ -1,6 +1,6 @@
 // @anchors
-//   code: EXSTA
-//   ref: EXSSA
+//   code: ESTXT
+//   ref: EXSYX
 
 package config
 
@@ -21,7 +21,7 @@ func loadSystems(t *testing.T, systems string) (*Config, error) {
 }
 
 func TestExternalSystems_declared(t *testing.T) {
-	t.Run("EXSSA-B01: A system declares its calls, the layers that reach it, its version and a recording's age", func(t *testing.T) {})
+	t.Run("EXSYX-B01: A system declares its calls, the layers that reach it, its version and a recording's age", func(t *testing.T) {})
 	c, err := loadSystems(t, "  - name: stripe\n    calls: 'stripe\\.charges\\.create\\('\n    proven_by: [live, contract]\n    version: 2025-09-30.dahlia\n    max_age: 90d\n")
 	if err != nil {
 		t.Fatal(err)
@@ -34,7 +34,7 @@ func TestExternalSystems_declared(t *testing.T) {
 }
 
 func TestExternalSystems_refused(t *testing.T) {
-	t.Run("EXSSA-E01: A system that cannot hold refuses the configuration", func(t *testing.T) {})
+	t.Run("EXSYX-E01: A system that cannot hold refuses the configuration", func(t *testing.T) {})
 	for want, systems := range map[string]string{
 		"has no name":           "  - calls: x\n    proven_by: [live]\n",
 		"declared twice":        "  - name: a\n    calls: x\n    proven_by: [live]\n  - name: a\n    calls: y\n    proven_by: [live]\n",

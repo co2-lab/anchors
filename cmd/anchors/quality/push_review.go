@@ -1,6 +1,6 @@
 // @anchors
-//   code: PRCMD
-//   ref: PRCMS
+//   code: PRCPS
+//   ref: PSRVP
 
 package quality
 

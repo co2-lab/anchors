@@ -1,6 +1,6 @@
 // @anchors
 //   code: PRTSD
-//   ref: PRJTS
+//   ref: PRTSP
 
 package gate
 
@@ -20,7 +20,7 @@ import (
 )
 
 func TestProjectTests_SourceResolution(t *testing.T) {
-	t.Run("PRJTS-B01: The project's own source wins over its family's, and neither declares nothing", func(t *testing.T) {})
+	t.Run("PRTSP-B01: The project's own source wins over its family's, and neither declares nothing", func(t *testing.T) {})
 	ts := testsSource(testkit.WithComments(&config.Config{Dialect: &config.Dialect{Family: "ts"}}), "a_test.ts")
 	if ts.Pattern == "" || ts.Script != "" {
 		t.Errorf("a ts project reads through its family's pattern, got %+v", ts)
@@ -41,7 +41,7 @@ func TestProjectTests_SourceResolution(t *testing.T) {
 }
 
 func TestProjectTests_OnlyTheMapsTestFiles(t *testing.T) {
-	t.Run("PRJTS-B02: A pattern reads only the map's test files", func(t *testing.T) {})
+	t.Run("PRTSP-B02: A pattern reads only the map's test files", func(t *testing.T) {})
 	resetProjectTestsCache()
 	t.Cleanup(resetProjectTestsCache)
 	root := t.TempDir()
@@ -58,7 +58,7 @@ func TestProjectTests_OnlyTheMapsTestFiles(t *testing.T) {
 }
 
 func TestProjectTests_OncePerScan(t *testing.T) {
-	t.Run("PRJTS-B03: The tests are read once per scan", func(t *testing.T) {})
+	t.Run("PRTSP-B03: The tests are read once per scan", func(t *testing.T) {})
 	resetProjectTestsCache()
 	t.Cleanup(resetProjectTestsCache)
 	root := t.TempDir()
@@ -81,7 +81,7 @@ func TestProjectTests_OncePerScan(t *testing.T) {
 }
 
 func TestProjectTests_TestsInFileOrder(t *testing.T) {
-	t.Run("PRJTS-B04: The tests of a set of files come in file order then line", func(t *testing.T) {})
+	t.Run("PRTSP-B04: The tests of a set of files come in file order then line", func(t *testing.T) {})
 	all := []testlist.Test{
 		{File: "a", Line: 9, Title: "a9"}, {File: "c", Line: 1, Title: "c1"},
 		{File: "b", Line: 5, Title: "b5"}, {File: "a", Line: 2, Title: "a2"}, {File: "b", Line: 1, Title: "b1"},
@@ -96,7 +96,7 @@ func TestProjectTests_TestsInFileOrder(t *testing.T) {
 }
 
 func TestProjectTests_ErrorIsReturned(t *testing.T) {
-	t.Run("PRJTS-B05: A source error is returned with the declaration", func(t *testing.T) {})
+	t.Run("PRTSP-B05: A source error is returned with the declaration", func(t *testing.T) {})
 	resetProjectTestsCache()
 	t.Cleanup(resetProjectTestsCache)
 	cfg := testkit.WithComments(&config.Config{Dialect: &config.Dialect{Tests: &config.TestsSource{Script: "exit 4"}}})
@@ -112,7 +112,7 @@ func TestProjectTests_ErrorIsReturned(t *testing.T) {
 }
 
 func TestProjectTests_SupportIsNotATest(t *testing.T) {
-	t.Run("PRJTS-B06: Support files are not read as tests", func(t *testing.T) {})
+	t.Run("PRTSP-B06: Support files are not read as tests", func(t *testing.T) {})
 	resetProjectTestsCache()
 	t.Cleanup(resetProjectTestsCache)
 	root := t.TempDir()
@@ -135,7 +135,7 @@ func TestProjectTests_SupportIsNotATest(t *testing.T) {
 }
 
 func TestProjectTests_underIndexListsTheCommit(t *testing.T) {
-	t.Run("PRJTS-B07: Under --index the tests are listed from the commit", func(t *testing.T) {})
+	t.Run("PRTSP-B07: Under --index the tests are listed from the commit", func(t *testing.T) {})
 	_, root := indexedRepo(t)
 	staged := "t.Run(\"staged\", f)\n"
 	writeFile(t, root, "a_test.go", staged)
@@ -203,7 +203,7 @@ func indexedRepo(t *testing.T) (top, root string) {
 }
 
 func TestProjectTests_offered(t *testing.T) {
-	t.Run("PRJTS-B08: The project's tests are offered to the commands", func(t *testing.T) {})
+	t.Run("PRTSP-B08: The project's tests are offered to the commands", func(t *testing.T) {})
 	resetProjectTestsCache()
 	t.Cleanup(resetProjectTestsCache)
 	root := t.TempDir()
@@ -218,7 +218,7 @@ func TestProjectTests_offered(t *testing.T) {
 }
 
 func TestProjectTests_eachFileByItsDialect(t *testing.T) {
-	t.Run("PRJTS-B09: In a project of several dialects each test file is read by its own dialect's source, and the tests found are united", func(t *testing.T) {})
+	t.Run("PRTSP-B09: In a project of several dialects each test file is read by its own dialect's source, and the tests found are united", func(t *testing.T) {})
 	resetProjectTestsCache()
 	t.Cleanup(resetProjectTestsCache)
 	root := t.TempDir()

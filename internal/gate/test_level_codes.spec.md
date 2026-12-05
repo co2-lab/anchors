@@ -1,11 +1,11 @@
 <!-- @anchors
-  code: TLVCD
-  updated_at: 2026-10-08
+  code: TLCTS
+  updated_at: 2026-12-05
   layer: gate
 -->
 # TestLevelCodes — each scenario references only codes its test level accepts
 
-> **Code**: `TLVCD`
+> **Code**: `TLCTS`
 
 ## Overview
 
@@ -46,15 +46,15 @@ is nothing to confront, `Fail` naming each refused code with its level.
 
 | Effect | Description |
 | --- | --- |
-| `TLVCD-B01` | A node that is not a feature leaves with `Skip`. |
-| `TLVCD-B02` | A project that declares no filter per level leaves with `Skip`: every level accepts every code. |
-| `TLVCD-B03` | A feature with no scenario tagged with a level that declares a filter leaves with `Skip`. |
-| `TLVCD-B04` | A level that declares `allow` accepts only the codes that match one of its patterns; any other code of its scenarios fails. |
-| `TLVCD-B05` | A level that declares `exclude` refuses the codes that match one of its patterns, even when `allow` accepts them. |
-| `TLVCD-B06` | Every code of the scenario is confronted, not only the first, and without the `#NN` scenario suffix. |
-| `TLVCD-B07` | The failure names each refused code with the level that refused it, sorted. |
-| `TLVCD-B08` | When every confronted code is accepted, the gate passes. |
-| `TLVCD-B09` | The levels are read from every gate entry that runs this check; two entries declaring the same level add their lists together, and a `levels` on an entry of another check is not read. |
+| `TLCTS-B01` | A node that is not a feature leaves with `Skip`. |
+| `TLCTS-B02` | A project that declares no filter per level leaves with `Skip`: every level accepts every code. |
+| `TLCTS-B03` | A feature with no scenario tagged with a level that declares a filter leaves with `Skip`. |
+| `TLCTS-B04` | A level that declares `allow` accepts only the codes that match one of its patterns; any other code of its scenarios fails. |
+| `TLCTS-B05` | A level that declares `exclude` refuses the codes that match one of its patterns, even when `allow` accepts them. |
+| `TLCTS-B06` | Every code of the scenario is confronted, not only the first, and without the `#NN` scenario suffix. |
+| `TLCTS-B07` | The failure names each refused code with the level that refused it, sorted. |
+| `TLCTS-B08` | When every confronted code is accepted, the gate passes. |
+| `TLCTS-B09` | The levels are read from every gate entry that runs this check; two entries declaring the same level add their lists together, and a `levels` on an entry of another check is not read. |
 
 ## Errors
 

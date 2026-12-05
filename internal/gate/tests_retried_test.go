@@ -1,6 +1,6 @@
 // @anchors
-//   code: RTTRT
-//   ref: RTSRT
+//   code: TRTTA
+//   ref: TSRTA
 
 package gate
 
@@ -35,7 +35,7 @@ func retriedProject(t *testing.T) string {
 }
 
 func TestTestsRetried_none(t *testing.T) {
-	t.Run("RTSRT-B01: A test file with no retry passes", func(t *testing.T) {})
+	t.Run("TSRTA-B01: A test file with no retry passes", func(t *testing.T) {})
 	root := retriedProject(t)
 	if v, d := checkTestsRetried("tests-retried", mapx.Node{ID: "c.test.ts", Kind: mapx.KindTest}, root, nil, testkit.WithComments(nil)); v != Pass {
 		t.Errorf("no retry of this file: %v %s", v, d)
@@ -43,7 +43,7 @@ func TestTestsRetried_none(t *testing.T) {
 }
 
 func TestTestsRetried_listed(t *testing.T) {
-	t.Run("RTSRT-B02: A test file with tests passed on retry is listed", func(t *testing.T) {})
+	t.Run("TSRTA-B02: A test file with tests passed on retry is listed", func(t *testing.T) {})
 	root := retriedProject(t)
 	v, d := checkTestsRetried("tests-retried", mapx.Node{ID: "a.test.ts", Kind: mapx.KindTest}, root, nil, testkit.WithComments(nil))
 	if v != Fail || !strings.Contains(d, "IPSBI-V06#01 — 1 time(s), last under load 31.0/10") ||

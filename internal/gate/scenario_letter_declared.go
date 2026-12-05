@@ -1,6 +1,6 @@
 // @anchors
 //   code: SLDGS
-//   ref: SCLTR
+//   ref: SLDSC
 
 package gate
 

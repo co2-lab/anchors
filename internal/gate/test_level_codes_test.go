@@ -1,6 +1,6 @@
 // @anchors
 //   code: TLCTT
-//   ref: TLVCD
+//   ref: TLCTS
 
 package gate
 
@@ -29,7 +29,7 @@ func levelCfg() *config.Config {
 }
 
 func TestTestLevelCodes_NotFeatureSkips(t *testing.T) {
-	t.Run("TLVCD-B01: A node that is not a feature is skipped", func(t *testing.T) {})
+	t.Run("TLCTS-B01: A node that is not a feature is skipped", func(t *testing.T) {})
 	f := "Feature: X\n\n  @SMCSX-B04 @vr-level\n  Scenario: a\n"
 	if v, _ := checkTestLevelCodes(f, mapx.Node{Kind: mapx.KindCode, ID: "S.go"}, "", nil, levelCfg()); v != Skip {
 		t.Fatalf("a non-feature must be skipped, got %v", v)
@@ -37,7 +37,7 @@ func TestTestLevelCodes_NotFeatureSkips(t *testing.T) {
 }
 
 func TestTestLevelCodes_NothingDeclaredSkips(t *testing.T) {
-	t.Run("TLVCD-B02: A project with no filter per level is skipped", func(t *testing.T) {})
+	t.Run("TLCTS-B02: A project with no filter per level is skipped", func(t *testing.T) {})
 	f := "Feature: X\n\n  @SMCSX-B04 @vr-level\n  Scenario: a\n"
 	for _, cfg := range []*config.Config{nil, {}, levelsCfg(nil), {Gates: []config.Gate{{Name: "other", Check: "vr-baseline", Levels: map[string]config.TestLevel{"vr-level": {Allow: []string{`-VR$`}}}}}}} {
 		if v, msg := checkTestLevelCodes(f, levelFeatureNode, "", nil, cfg); v != Skip {
@@ -47,7 +47,7 @@ func TestTestLevelCodes_NothingDeclaredSkips(t *testing.T) {
 }
 
 func TestTestLevelCodes_NoFilteredLevelSkips(t *testing.T) {
-	t.Run("TLVCD-B03: A feature with no filtered level is skipped", func(t *testing.T) {})
+	t.Run("TLCTS-B03: A feature with no filtered level is skipped", func(t *testing.T) {})
 	f := "Feature: X\n\n  @SMCSX-VR @integration-level\n  Scenario: a\n"
 	if v, msg := checkTestLevelCodes(f, levelFeatureNode, "", nil, levelCfg()); v != Skip {
 		t.Fatalf("a level without a filter accepts everything, got %v (%s)", v, msg)
@@ -55,7 +55,7 @@ func TestTestLevelCodes_NoFilteredLevelSkips(t *testing.T) {
 }
 
 func TestTestLevelCodes_AllowAcceptsOnlyMatches(t *testing.T) {
-	t.Run("TLVCD-B04: A level with allow accepts only matching codes", func(t *testing.T) {})
+	t.Run("TLCTS-B04: A level with allow accepts only matching codes", func(t *testing.T) {})
 	f := "Feature: X\n\n  @SMCSX-B04 @vr-level\n  Scenario: a\n"
 	v, msg := checkTestLevelCodes(f, levelFeatureNode, "", nil, levelCfg())
 	if v != Fail || !strings.Contains(msg, "SMCSX-B04 (@vr-level)") {
@@ -64,7 +64,7 @@ func TestTestLevelCodes_AllowAcceptsOnlyMatches(t *testing.T) {
 }
 
 func TestTestLevelCodes_ExcludeRefusesEvenWhenAllowed(t *testing.T) {
-	t.Run("TLVCD-B05: A level with exclude refuses matching codes even when allowed", func(t *testing.T) {})
+	t.Run("TLCTS-B05: A level with exclude refuses matching codes even when allowed", func(t *testing.T) {})
 	f := "Feature: X\n\n  @SMCSX-VR @unit-level\n  Scenario: a\n"
 	v, msg := checkTestLevelCodes(f, levelFeatureNode, "", nil, levelCfg())
 	if v != Fail || !strings.Contains(msg, "SMCSX-VR (@unit-level)") {
@@ -79,7 +79,7 @@ func TestTestLevelCodes_ExcludeRefusesEvenWhenAllowed(t *testing.T) {
 }
 
 func TestTestLevelCodes_EveryCodeWithoutSuffix(t *testing.T) {
-	t.Run("TLVCD-B06: Every code of the scenario is confronted without its suffix", func(t *testing.T) {})
+	t.Run("TLCTS-B06: Every code of the scenario is confronted without its suffix", func(t *testing.T) {})
 	f := "Feature: X\n\n  @SMCSX-VR#02 @SMCSX-B04 @vr-level\n  Scenario: a\n"
 	v, msg := checkTestLevelCodes(f, levelFeatureNode, "", nil, levelCfg())
 	if v != Fail || !strings.Contains(msg, "SMCSX-B04") || strings.Contains(msg, "SMCSX-VR") {
@@ -88,7 +88,7 @@ func TestTestLevelCodes_EveryCodeWithoutSuffix(t *testing.T) {
 }
 
 func TestTestLevelCodes_MessageSortedWithLevels(t *testing.T) {
-	t.Run("TLVCD-B07: The failure names each refused code with its level, sorted", func(t *testing.T) {})
+	t.Run("TLCTS-B07: The failure names each refused code with its level, sorted", func(t *testing.T) {})
 	f := "Feature: X\n\n  @ZZZZX-VR @unit-level\n  Scenario: a\n\n  @AAAAX-B01 @vr-level\n  Scenario: b\n"
 	v, msg := checkTestLevelCodes(f, levelFeatureNode, "", nil, levelCfg())
 	a, z := strings.Index(msg, "AAAAX-B01 (@vr-level)"), strings.Index(msg, "ZZZZX-VR (@unit-level)")
@@ -98,7 +98,7 @@ func TestTestLevelCodes_MessageSortedWithLevels(t *testing.T) {
 }
 
 func TestTestLevelCodes_EntriesAddUp(t *testing.T) {
-	t.Run("TLVCD-B09: Levels come from the gate's own entries, and two entries add their lists", func(t *testing.T) {})
+	t.Run("TLCTS-B09: Levels come from the gate's own entries, and two entries add their lists", func(t *testing.T) {})
 	cfg := testkit.WithComments(&config.Config{Gates: []config.Gate{
 		{Name: "a", Check: "test-level-codes", Levels: map[string]config.TestLevel{"unit-level": {Exclude: []string{`-VR$`}}}},
 		{Name: "b", Check: "test-level-codes", Levels: map[string]config.TestLevel{"unit-level": {Exclude: []string{`-B99$`}}}},
@@ -122,7 +122,7 @@ func TestTestLevelCodes_EntriesAddUp(t *testing.T) {
 }
 
 func TestTestLevelCodes_AcceptedPass(t *testing.T) {
-	t.Run("TLVCD-B08: Accepted codes pass", func(t *testing.T) {})
+	t.Run("TLCTS-B08: Accepted codes pass", func(t *testing.T) {})
 	f := "Feature: X\n\n  @SMCSX-VR @vr-level\n  Scenario: a\n\n  @SMCSX-B04 @unit-level\n  Scenario: b\n"
 	if v, msg := checkTestLevelCodes(f, levelFeatureNode, "", nil, levelCfg()); v != Pass {
 		t.Fatalf("accepted codes must pass, got %v (%s)", v, msg)

@@ -1,6 +1,6 @@
 // @anchors
 //   code: DPTSD
-//   ref: DUPLC
+//   ref: DPLCA
 
 package gate
 
@@ -65,7 +65,7 @@ func clonesReport(first string, pct string) string {
 func dupNode(id string) mapx.Node { return mapx.Node{ID: id, Kind: mapx.KindCode} }
 
 func TestDuplication_FileInNoClonePasses(t *testing.T) {
-	t.Run("DUPLC-B01: A file in no clone passes", func(t *testing.T) {})
+	t.Run("DPLCA-B01: A file in no clone passes", func(t *testing.T) {})
 	root := t.TempDir()
 	fakeJscpd(t, root, clonesReport("pkg/a.go", "3.5"), 0)
 	if v, msg := checkDuplication("", dupNode("pkg/d.go"), root, &mapx.Graph{}, testkit.WithComments(nil)); v != Pass {
@@ -74,7 +74,7 @@ func TestDuplication_FileInNoClonePasses(t *testing.T) {
 }
 
 func TestDuplication_BothSidesFailNamingTheOther(t *testing.T) {
-	t.Run("DUPLC-B02: A file in a clone fails naming the other side, from either side", func(t *testing.T) {})
+	t.Run("DPLCA-B02: A file in a clone fails naming the other side, from either side", func(t *testing.T) {})
 	root := t.TempDir()
 	fakeJscpd(t, root, clonesReport("pkg/a.go", "3.5"), 0)
 	g := &mapx.Graph{}
@@ -89,7 +89,7 @@ func TestDuplication_BothSidesFailNamingTheOther(t *testing.T) {
 }
 
 func TestDuplication_SameFileNamesOnlyRanges(t *testing.T) {
-	t.Run("DUPLC-B03: A clone inside one file names only the line ranges", func(t *testing.T) {})
+	t.Run("DPLCA-B03: A clone inside one file names only the line ranges", func(t *testing.T) {})
 	root := t.TempDir()
 	fakeJscpd(t, root, clonesReport("pkg/a.go", "3.5"), 0)
 	v, msg := checkDuplication("", dupNode("pkg/c.go"), root, &mapx.Graph{}, testkit.WithComments(nil))
@@ -99,7 +99,7 @@ func TestDuplication_SameFileNamesOnlyRanges(t *testing.T) {
 }
 
 func TestDuplication_ThresholdTolerates(t *testing.T) {
-	t.Run("DUPLC-B04: Clones within the declared threshold are reported, over it they fail", func(t *testing.T) {})
+	t.Run("DPLCA-B04: Clones within the declared threshold are reported, over it they fail", func(t *testing.T) {})
 	root := t.TempDir()
 	if err := os.WriteFile(filepath.Join(root, ".jscpd.json"), []byte(`{"minLines": 20, "threshold": 3.5}`), 0o644); err != nil {
 		t.Fatal(err)
@@ -116,7 +116,7 @@ func TestDuplication_ThresholdTolerates(t *testing.T) {
 }
 
 func TestDuplication_NoThresholdAnyCloneFails(t *testing.T) {
-	t.Run("DUPLC-B05: Without a declared threshold any clone fails whatever the exit code", func(t *testing.T) {})
+	t.Run("DPLCA-B05: Without a declared threshold any clone fails whatever the exit code", func(t *testing.T) {})
 	for _, cfg := range []string{"", `{"minLines": 20}`, `not json`} {
 		root := t.TempDir()
 		if cfg != "" {
@@ -132,7 +132,7 @@ func TestDuplication_NoThresholdAnyCloneFails(t *testing.T) {
 }
 
 func TestDuplication_OneRunPerScan(t *testing.T) {
-	t.Run("DUPLC-B06: jscpd runs once per scan", func(t *testing.T) {})
+	t.Run("DPLCA-B06: jscpd runs once per scan", func(t *testing.T) {})
 	root := t.TempDir()
 	fakeJscpd(t, root, clonesReport("pkg/a.go", "3.5"), 0)
 	g := &mapx.Graph{}
@@ -148,7 +148,7 @@ func TestDuplication_OneRunPerScan(t *testing.T) {
 }
 
 func TestDuplication_AbsolutePathsAreRelativeToRoot(t *testing.T) {
-	t.Run("DUPLC-B07: An absolute path in the report is read relative to the root", func(t *testing.T) {})
+	t.Run("DPLCA-B07: An absolute path in the report is read relative to the root", func(t *testing.T) {})
 	root := t.TempDir()
 	fakeJscpd(t, root, clonesReport(filepath.Join(root, "pkg", "a.go"), "3.5"), 0)
 	v, msg := checkDuplication("", dupNode("pkg/a.go"), root, &mapx.Graph{}, testkit.WithComments(nil))
@@ -162,7 +162,7 @@ func TestDuplication_AbsolutePathsAreRelativeToRoot(t *testing.T) {
 }
 
 func TestDuplication_NoReportIsPending(t *testing.T) {
-	t.Run("DUPLC-E01: No report leaves the check Pending naming why", func(t *testing.T) {})
+	t.Run("DPLCA-E01: No report leaves the check Pending naming why", func(t *testing.T) {})
 	root := t.TempDir()
 	fakeJscpd(t, root, "", 1)
 	v, msg := checkDuplication("", dupNode("pkg/a.go"), root, &mapx.Graph{}, testkit.WithComments(nil))
@@ -177,7 +177,7 @@ func TestDuplication_NoReportIsPending(t *testing.T) {
 }
 
 func TestDuplication_pinnedRelease(t *testing.T) {
-	t.Run("DUPLC-B08: The gate runs a pinned jscpd release", func(t *testing.T) {})
+	t.Run("DPLCA-B08: The gate runs a pinned jscpd release", func(t *testing.T) {})
 	cmd := duplicationCommand(t.TempDir(), t.TempDir())
 	if !regexp.MustCompile(`^jscpd@\d+\.\d+\.\d+$`).MatchString(cmd.Args[2]) {
 		t.Errorf("the package carries an exact version, got %v", cmd.Args)

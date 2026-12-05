@@ -1,6 +1,6 @@
 // @anchors
-//   code: PRCMT
-//   ref: PRCMS
+//   code: PRTPS
+//   ref: PSRVP
 
 package quality
 
@@ -64,8 +64,8 @@ func lastSubject(t *testing.T, root string) string {
 }
 
 func TestPushReview_records(t *testing.T) {
-	t.Run("PRCMS-B01: A review is written to the reviews' file and committed alone", func(t *testing.T) {})
-	t.Run("PRCMS-B07: Writing a review drops the reviews older than the retention", func(t *testing.T) {})
+	t.Run("PSRVP-B01: A review is written to the reviews' file and committed alone", func(t *testing.T) {})
+	t.Run("PSRVP-B07: Writing a review drops the reviews older than the retention", func(t *testing.T) {})
 	englishOutput(t)
 	root, base := pushRepo(t, pushReviewYAML, nil)
 	writeQ(t, root, "REVIEWS.md", "# Push reviews\n\n## 2026-01-01 10:00 UTC · ok · old\n<!-- push-review at=\"2026-01-01T10:00:00Z\" verdict=\"ok\" by=\"human:ana\" -->\n\n- `aaaaaaa` old\n")
@@ -96,7 +96,7 @@ func TestPushReview_records(t *testing.T) {
 }
 
 func TestPushReview_refusesWithoutVerdictOrAuthor(t *testing.T) {
-	t.Run("PRCMS-E01: A review with no verdict, two verdicts or no author is refused", func(t *testing.T) {})
+	t.Run("PSRVP-E01: A review with no verdict, two verdicts or no author is refused", func(t *testing.T) {})
 	englishOutput(t)
 	root, base := pushRepo(t, pushReviewYAML, nil)
 	for _, args := range [][]string{
@@ -114,9 +114,9 @@ func TestPushReview_refusesWithoutVerdictOrAuthor(t *testing.T) {
 }
 
 func TestPushReviewVerify_asksAnOkReview(t *testing.T) {
-	t.Run("PRCMS-B02: A push whose commits no review covers is refused, naming them", func(t *testing.T) {})
-	t.Run("PRCMS-B03: A push whose latest review failed is refused with that review", func(t *testing.T) {})
-	t.Run("PRCMS-B04: A push covered by an ok review, and the review's own commit, go through", func(t *testing.T) {})
+	t.Run("PSRVP-B02: A push whose commits no review covers is refused, naming them", func(t *testing.T) {})
+	t.Run("PSRVP-B03: A push whose latest review failed is refused with that review", func(t *testing.T) {})
+	t.Run("PSRVP-B04: A push covered by an ok review, and the review's own commit, go through", func(t *testing.T) {})
 	englishOutput(t)
 	root, base := pushRepo(t, pushReviewYAML, nil)
 	rng := base + "..HEAD"
@@ -140,7 +140,7 @@ func TestPushReviewVerify_asksAnOkReview(t *testing.T) {
 }
 
 func TestPushReviewVerify_readsTheHookRefs(t *testing.T) {
-	t.Run("PRCMS-B05: The refs git hands the hook say what the push sends; a new branch sends what no remote has, a deletion nothing", func(t *testing.T) {})
+	t.Run("PSRVP-B05: The refs git hands the hook say what the push sends; a new branch sends what no remote has, a deletion nothing", func(t *testing.T) {})
 	englishOutput(t)
 	root, base := pushRepo(t, pushReviewYAML, nil)
 	head := pushHead(t, root)
@@ -162,7 +162,7 @@ func TestPushReviewVerify_readsTheHookRefs(t *testing.T) {
 }
 
 func TestPushReviewVerify_offWithoutTheSection(t *testing.T) {
-	t.Run("PRCMS-B06: Without push_review, the push confronts nothing", func(t *testing.T) {})
+	t.Run("PSRVP-B06: Without push_review, the push confronts nothing", func(t *testing.T) {})
 	root, base := pushRepo(t, "version: 2\nlayers: {}\n", nil)
 	if _, err := runQ(t, newPushReviewVerifyCmd(), "--root", root, "--range", base+"..HEAD"); err != nil {
 		t.Errorf("a project that asks nothing: %v", err)
@@ -170,7 +170,7 @@ func TestPushReviewVerify_offWithoutTheSection(t *testing.T) {
 }
 
 func TestPushReview_judgments(t *testing.T) {
-	t.Run("PRCMS-B08: A push that reaches a judgment gate no verdict answers in the pushed map is refused; an ok review is not recorded over it", func(t *testing.T) {})
+	t.Run("PSRVP-B08: A push that reaches a judgment gate no verdict answers in the pushed map is refused; an ok review is not recorded over it", func(t *testing.T) {})
 	englishOutput(t)
 	yaml := "version: 2\nlayers: {}\ngates:\n  - name: j\n    on: [code]\n    measures: judgment\npush_review:\n  require_judgment: true\n"
 	root, base := pushRepo(t, yaml, checkGraph())
@@ -197,7 +197,7 @@ func TestPushReview_judgments(t *testing.T) {
 }
 
 func TestPushReviewVerify_gatesWithoutWaivers(t *testing.T) {
-	t.Run("PRCMS-B09: With require_gates, a blocking gate failing over what the push sends refuses it, whatever a commit message waived, read as the pushed tip holds the files", func(t *testing.T) {})
+	t.Run("PSRVP-B09: With require_gates, a blocking gate failing over what the push sends refuses it, whatever a commit message waived, read as the pushed tip holds the files", func(t *testing.T) {})
 	englishOutput(t)
 	yaml := "version: 2\nlayers:\n  code:\n    kind: code\n    pattern: \"*.go\"\ngates:\n  - name: no-forbidden\n    on: [code]\n    blocking: true\n    run: \"! grep -q FORBIDDEN \\\"$1\\\"\"\npush_review:\n  require_gates: true\n"
 	root, base := pushRepo(t, yaml, checkGraph())
@@ -220,7 +220,7 @@ func TestPushReviewVerify_gatesWithoutWaivers(t *testing.T) {
 }
 
 func TestPushReviewVerify_eachRefByItsBranch(t *testing.T) {
-	t.Run("PRCMS-B10: Each ref a push sends is confronted as the override of its destination branch says", func(t *testing.T) {})
+	t.Run("PSRVP-B10: Each ref a push sends is confronted as the override of its destination branch says", func(t *testing.T) {})
 	englishOutput(t)
 	t.Setenv("ANCHORS_BRANCH", "")
 	t.Setenv("GITHUB_BASE_REF", "")
@@ -246,7 +246,7 @@ func TestPushReviewVerify_eachRefByItsBranch(t *testing.T) {
 }
 
 func TestPushReviewVerify_saysTheStaleProofsBeyondThePush(t *testing.T) {
-	t.Run("PRCMS-B11: When the push meets stale proofs, it says how many more tests of the map have one beyond what it reaches, and how to list them all", func(t *testing.T) {})
+	t.Run("PSRVP-B11: When the push meets stale proofs, it says how many more tests of the map have one beyond what it reaches, and how to list them all", func(t *testing.T) {})
 	englishOutput(t)
 	t.Setenv("ANCHORS_BRANCH", "")
 	t.Setenv("GITHUB_BASE_REF", "")
@@ -274,7 +274,7 @@ func TestPushReviewVerify_saysTheStaleProofsBeyondThePush(t *testing.T) {
 }
 
 func TestPushReview_wayOutSaysEachGatesOwnWayThrough(t *testing.T) {
-	t.Run("PRCMS-B12: The refusal says each failing gate's own way through", func(t *testing.T) {})
+	t.Run("PSRVP-B12: The refusal says each failing gate's own way through", func(t *testing.T) {})
 	englishOutput(t)
 	dep := wayOut(config.Gate{Name: "dep-declared", Measures: "every import carries `@dep:`, or `@no-dep: <reason>`"})
 	mut := wayOut(config.Gate{Name: "mutation-score", Measures: "the mutation score of the file meets its floor"})
@@ -297,7 +297,7 @@ func TestPushReview_wayOutSaysEachGatesOwnWayThrough(t *testing.T) {
 }
 
 func TestPushReview_aFolderOfReviews(t *testing.T) {
-	t.Run("PRCMS-B13: With push_review.dir each review is a file of its own, the hook reads them all, and branches reviewed in parallel merge without conflict", func(t *testing.T) {})
+	t.Run("PSRVP-B13: With push_review.dir each review is a file of its own, the hook reads them all, and branches reviewed in parallel merge without conflict", func(t *testing.T) {})
 	englishOutput(t)
 	yaml := "version: 2\nlayers: {}\npush_review:\n  required: true\n  dir: reviews\n  retention: 30d\n"
 	root, base := pushRepo(t, yaml, nil)

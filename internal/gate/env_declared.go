@@ -1,6 +1,6 @@
 // @anchors
 //   code: EDGNV
-//   ref: ENVDC
+//   ref: ENDCN
 
 package gate
 

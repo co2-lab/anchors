@@ -1,5 +1,5 @@
 // @anchors
-//   code: BRDTS
+//   code: BRTSC
 //   ref: BRDPS
 
 package boardproto

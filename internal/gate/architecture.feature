@@ -1,8 +1,8 @@
 # language: en
 # @anchors
-#   code: AGFRC
+#   code: ARFTA
 #   ref: ARGTR
-#   updated_at: 2026-11-30
+#   updated_at: 2026-12-05
 #   layer: feature
 
 @ARGTR

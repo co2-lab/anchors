@@ -1,6 +1,6 @@
 <!-- @anchors
   code: PCSPP
-  updated_at: 2026-11-28
+  updated_at: 2026-12-05
   layer: config
 -->
 # Pipeline — the stages a workflow asks about, what each requires, and what validates it
@@ -68,7 +68,7 @@ a stage reached by two paths asks each path its own requirements.
 
 `when: { changed: [<glob>, …] }` makes the stage apply only to a merge that changes one of those
 files, from the project root: on a branch several products ship from, a stage of one product does
-not ask a merge of another for a new version (PCSPA-B09, BCSBR-B06).
+not ask a merge of another for a new version (PPLNI-B09, BRNCH-B06).
 
 ```yaml
     site-release:
@@ -79,7 +79,7 @@ not ask a merge of another for a new version (PCSPA-B09, BCSBR-B06).
 ```
 
 `release: <product>` makes the stage write that product's tag
-when it passes (RLSTA). `workflows:`
+when it passes (RLTGR). `workflows:`
 are the globs `pipeline-wired` reads, GitHub's by default; `unguarded:` names the workflows that call
 no stage, each with its reason.
 

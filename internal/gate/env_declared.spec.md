@@ -1,11 +1,11 @@
 <!-- @anchors
-  code: ENVDC
-  updated_at: 2026-11-16
+  code: ENDCN
+  updated_at: 2026-12-05
   layer: gate
 -->
 # EnvDeclared — the environment variables a unit reads are the ones its spec declares
 
-> **Code**: `ENVDC`
+> **Code**: `ENDCN`
 
 ## Overview
 
@@ -33,17 +33,17 @@ read by a computed name is out of reach of the text.
 
 | Effect | Description |
 | --- | --- |
-| `ENVDC-B01` | A node that is not a spec, and a spec with no variable declared whose code reads none, leave without a verdict. |
-| `ENVDC-B02` | Each variable the code reads and the spec does not declare is named. |
-| `ENVDC-B03` | Each variable the spec declares and the code does not read is named — unless it is declared deprecated (`yes`, or `yes: use X`). |
-| `ENVDC-B04` | A read inside a comment is no read. |
-| `ENVDC-B05` | With no `dialect.env_read` declared the gate is pending, naming the field: how code reads a variable is the language's, and the core knows none. |
-| `ENVDC-B06` | Each code file the spec specifies is read with its own dialect's `env_read`; a file whose dialect declares none leaves the gate pending, naming the field at that dialect (`dialects.<name>.env_read`). |
-| `ENVDC-B07` | A variable the spec declares and its own code does not read is read when a code file the unit depends on reads it — reached from the specified files through `depends-on`, transitively: a shared helper's read is the unit's deploy contract. A variable read only by a dependency is not asked of the spec. (`readByDependencies`) |
-| `ENVDC-B08` | When the code the spec specifies is of a layer the gate entry's `follow_dependencies` lists, a variable the code it depends on reads — `depends-on`, transitively, past no import of types — is asked of the spec as if its own code read it. A variable that matches one of the entry's `provided` globs is asked of no spec. Without `follow_dependencies` nothing changes. (`followsDependencies`, `isProvided`) |
+| `ENDCN-B01` | A node that is not a spec, and a spec with no variable declared whose code reads none, leave without a verdict. |
+| `ENDCN-B02` | Each variable the code reads and the spec does not declare is named. |
+| `ENDCN-B03` | Each variable the spec declares and the code does not read is named — unless it is declared deprecated (`yes`, or `yes: use X`). |
+| `ENDCN-B04` | A read inside a comment is no read. |
+| `ENDCN-B05` | With no `dialect.env_read` declared the gate is pending, naming the field: how code reads a variable is the language's, and the core knows none. |
+| `ENDCN-B06` | Each code file the spec specifies is read with its own dialect's `env_read`; a file whose dialect declares none leaves the gate pending, naming the field at that dialect (`dialects.<name>.env_read`). |
+| `ENDCN-B07` | A variable the spec declares and its own code does not read is read when a code file the unit depends on reads it — reached from the specified files through `depends-on`, transitively: a shared helper's read is the unit's deploy contract. A variable read only by a dependency is not asked of the spec. (`readByDependencies`) |
+| `ENDCN-B08` | When the code the spec specifies is of a layer the gate entry's `follow_dependencies` lists, a variable the code it depends on reads — `depends-on`, transitively, past no import of types — is asked of the spec as if its own code read it. A variable that matches one of the entry's `provided` globs is asked of no spec. Without `follow_dependencies` nothing changes. (`followsDependencies`, `isProvided`) |
 
 ## Errors
 
 | Code | Condition | Result | Why |
 | --- | --- | --- | --- |
-| `ENVDC-E01` | A specified code file cannot be read. | It is left out of what is read. | A file that cannot be read reads no variable; the declaration then stands alone and is confronted as such. |
+| `ENDCN-E01` | A specified code file cannot be read. | It is left out of what is read. | A file that cannot be read reads no variable; the declaration then stands alone and is confronted as such. |

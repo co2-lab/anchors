@@ -1,5 +1,5 @@
 // @anchors
-//   code: LDQUT
+//   code: LDTSC
 //   ref: LDQUS
 
 package load

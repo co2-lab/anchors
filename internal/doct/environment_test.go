@@ -1,6 +1,6 @@
 // @anchors
 //   code: ENTSN
-//   ref: DCENV
+//   ref: NVRNM
 
 package doct
 
@@ -36,9 +36,9 @@ const envSpecPT = `<!-- @anchors
 `
 
 func TestEnvVars_listsEveryDeclaredVariable(t *testing.T) {
-	t.Run("DCENV-B01: Every declared variable is listed by name, in any language", func(t *testing.T) {})
-	t.Run("DCENV-B02: A variable two units read is listed once, with both", func(t *testing.T) {})
-	t.Run("DCENV-E01: A placeholder row is no variable", func(t *testing.T) {})
+	t.Run("NVRNM-B01: Every declared variable is listed by name, in any language", func(t *testing.T) {})
+	t.Run("NVRNM-B02: A variable two units read is listed once, with both", func(t *testing.T) {})
+	t.Run("NVRNM-E01: A placeholder row is no variable", func(t *testing.T) {})
 	root, g := projetoDeTeste(t, map[string]string{"pay/pay.spec.md": envSpecEN, "log/logger.spec.md": envSpecPT})
 	c, err := New(root, g)
 	if err != nil {
@@ -61,7 +61,7 @@ func TestEnvVars_listsEveryDeclaredVariable(t *testing.T) {
 }
 
 func TestScaffoldEnvironment_thePageIsSeededAndCompiled(t *testing.T) {
-	t.Run("DCENV-B03: The environment page is seeded and compiled", func(t *testing.T) {})
+	t.Run("NVRNM-B03: The environment page is seeded and compiled", func(t *testing.T) {})
 	root, g := projetoDeTeste(t, map[string]string{"pay/pay.spec.md": envSpecEN, "log/logger.spec.md": envSpecPT})
 	c, err := New(root, g)
 	if err != nil {

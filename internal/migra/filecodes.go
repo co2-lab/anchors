@@ -1,6 +1,6 @@
 // @anchors
 //   code: FLAPF
-//   ref: MGFCD
+//   ref: FLCDS
 
 package migra
 

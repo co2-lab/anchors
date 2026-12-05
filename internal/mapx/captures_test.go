@@ -1,6 +1,6 @@
 // @anchors
 //   code: CPTSC
-//   ref: VRCPT
+//   ref: CPTRS
 
 package mapx
 
@@ -41,8 +41,8 @@ func capturesFrom(edges []Edge, from string) []string {
 }
 
 func TestCaptureEdges_aVRTestCapturesItsUnit(t *testing.T) {
-	t.Run("VRCPT-B01: A VR test captures its unit's code file and images", func(t *testing.T) {})
-	t.Run("VRCPT-B02: What captures nothing gets no edge", func(t *testing.T) {})
+	t.Run("CPTRS-B01: A VR test captures its unit's code file and images", func(t *testing.T) {})
+	t.Run("CPTRS-B02: What captures nothing gets no edge", func(t *testing.T) {})
 	edges := captureEdges(captureFiles())
 	for test, want := range map[string]string{
 		".maestro/BUTTN-VR-S01.yaml": "ui/Button.BUTTN-VR-S01.png,ui/Button.tsx",
@@ -73,7 +73,7 @@ func captureGraph() *Graph {
 }
 
 func TestEvidenceClosure_aCaptureIsOneLevel(t *testing.T) {
-	t.Run("VRCPT-B03: The closure of a capture is one level", func(t *testing.T) {})
+	t.Run("CPTRS-B03: The closure of a capture is one level", func(t *testing.T) {})
 	closure := captureGraph().EvidenceClosure(".maestro/BUTTN-VR-S01.yaml")
 	if _, ok := closure["ui/Button.tsx"]; !ok {
 		t.Errorf("the screen is in the closure: %v", closure)
@@ -87,14 +87,14 @@ func TestEvidenceClosure_aCaptureIsOneLevel(t *testing.T) {
 }
 
 func TestScan_aVRCodeIsReadWithItsState(t *testing.T) {
-	t.Run("VRCPT-B04: A VR code is read whole with its state", func(t *testing.T) {})
+	t.Run("CPTRS-B04: A VR code is read whole with its state", func(t *testing.T) {})
 	if got := scan.ScenarioCodeRE().FindString("expect(page).toHaveScreenshot('BUTTN-VR-S01')"); got != "BUTTN-VR-S01" {
 		t.Errorf("scanned %q", got)
 	}
 }
 
 func TestCapture_screenChangeStalesComponentChangeDoesNot(t *testing.T) {
-	t.Run("VRCPT-I01: The screen's change stales its capture, a component's does not", func(t *testing.T) {})
+	t.Run("CPTRS-I01: The screen's change stales its capture, a component's does not", func(t *testing.T) {})
 	g := captureGraph()
 	flow := g.node(".maestro/BUTTN-VR-S01.yaml")
 	flow.Signal = &TestSignal{AtRev: flow.Rev, ClosureRev: g.EvidenceClosure(flow.ID)}
@@ -109,7 +109,7 @@ func TestCapture_screenChangeStalesComponentChangeDoesNot(t *testing.T) {
 }
 
 func TestCaptureEdges_aContractTestCapturesItsAPI(t *testing.T) {
-	t.Run("VRCPT-B05: A contract test captures its API unit, its spec and the OpenAPI document", func(t *testing.T) {})
+	t.Run("CPTRS-B05: A contract test captures its API unit, its spec and the OpenAPI document", func(t *testing.T) {})
 	files := []scan.File{
 		{Path: "api/generate.spec.md", Kind: "spec", HeaderCode: "GENAP"},
 		{Path: "api/generate.go", Kind: "code"},
@@ -147,7 +147,7 @@ func chainGraph() *Graph {
 }
 
 func TestCaptureClosure_reachesUncapturedDependencies(t *testing.T) {
-	t.Run("VRCPT-B06: A capture's closure reaches the uncaptured dependencies, and stops at a captured one", func(t *testing.T) {})
+	t.Run("CPTRS-B06: A capture's closure reaches the uncaptured dependencies, and stops at a captured one", func(t *testing.T) {})
 	c := chainGraph().EvidenceClosure("flows/ARENA-VR-S01.yaml")
 	for _, want := range []string{"ui/Arena.tsx", "hooks/useMatches.ts", "stores/league.ts"} {
 		if _, ok := c[want]; !ok {
@@ -160,7 +160,7 @@ func TestCaptureClosure_reachesUncapturedDependencies(t *testing.T) {
 }
 
 func TestComposesEdges(t *testing.T) {
-	t.Run("VRCPT-B07: Parts Used names become composes edges", func(t *testing.T) {})
+	t.Run("CPTRS-B07: Parts Used names become composes edges", func(t *testing.T) {})
 	files := []scan.File{
 		{Path: "ui/Arena.spec.md", Kind: "spec", Composes: []string{"Sheet", "Missing"}},
 		{Path: "ui/Sheet.tsx", Kind: "code"},
@@ -172,7 +172,7 @@ func TestComposesEdges(t *testing.T) {
 }
 
 func TestCapturesReaching(t *testing.T) {
-	t.Run("VRCPT-B08: The captures a changed file reaches", func(t *testing.T) {})
+	t.Run("CPTRS-B08: The captures a changed file reaches", func(t *testing.T) {})
 	g := chainGraph()
 	if got := strings.Join(g.CapturesReaching([]string{"stores/league.ts"}), ","); got != "flows/ARENA-VR-S01.yaml" {
 		t.Errorf("the store reaches the screen's capture: %s", got)
@@ -195,7 +195,7 @@ func flaggedApp() *Graph {
 }
 
 func TestFlaggedChain_feedsTheCaptureAndTheImpact(t *testing.T) {
-	t.Run("VRCPT-B09: A dependency the code's flags declare reaches the capture's closure and the impact of a change, transitively", func(t *testing.T) {})
+	t.Run("CPTRS-B09: A dependency the code's flags declare reaches the capture's closure and the impact of a change, transitively", func(t *testing.T) {})
 	g := flaggedApp()
 	c := g.EvidenceClosure("flows/ARENA-VR-S01.yaml")
 	for _, want := range []string{"ui/Arena.tsx", "hooks/useMatches.ts", "stores/league.ts"} {
@@ -218,7 +218,7 @@ func TestFlaggedChain_feedsTheCaptureAndTheImpact(t *testing.T) {
 }
 
 func TestCaptureEdges_whatTheTestComparesAgainst(t *testing.T) {
-	t.Run("VRCPT-B10: A test captures the states it names, and no code a comment mentions", func(t *testing.T) {})
+	t.Run("CPTRS-B10: A test captures the states it names, and no code a comment mentions", func(t *testing.T) {})
 	files := append(captureFiles(),
 		scan.File{Path: ".maestro/BUTTN-VR.yaml", Kind: "test"},
 		scan.File{Path: ".maestro/ALRTS-VR.yaml", Kind: "test", CaptureCodes: nil},
@@ -238,7 +238,7 @@ func TestCaptureEdges_whatTheTestComparesAgainst(t *testing.T) {
 }
 
 func TestEvidenceStaleFor_anotherTestsBaseline(t *testing.T) {
-	t.Run("VRCPT-B10: A test captures the states it names, and no code a comment mentions", func(t *testing.T) {})
+	t.Run("CPTRS-B10: A test captures the states it names, and no code a comment mentions", func(t *testing.T) {})
 	g := Build(captureFiles(), &config.Config{}, nil)
 	flow := g.node(".maestro/BUTTN-VR-S01.yaml")
 	// Stamped when the flow captured every Button image.

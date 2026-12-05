@@ -1,11 +1,11 @@
 <!-- @anchors
-  code: OPGTP
-  updated_at: 2026-11-30
+  code: PRTNS
+  updated_at: 2026-12-05
   layer: gate
 -->
 # Operations — runbooks for the declared failures, incidents closed by a rule
 
-> **Code**: `OPGTP`
+> **Code**: `PRTNS`
 
 ## Overview
 
@@ -28,12 +28,12 @@ sections are the project's, required as for any layer (`requires_sections`).
 
 | Effect | Description |
 | --- | --- |
-| `OPGTP-B01` | A spec whose declared failures a runbook names passes; a project with no runbook, or a spec that declares no failure, is skipped. (`checkRunbookForFailure`) |
-| `OPGTP-B02` | An incident that names a rule of a spec that exists is closed, naming the rules. (`checkIncidentClosed`) |
+| `PRTNS-B01` | A spec whose declared failures a runbook names passes; a project with no runbook, or a spec that declares no failure, is skipped. (`checkRunbookForFailure`) |
+| `PRTNS-B02` | An incident that names a rule of a spec that exists is closed, naming the rules. (`checkIncidentClosed`) |
 
 ## Errors
 
 | Code | Condition | Result | Why |
 | --- | --- | --- | --- |
-| `OPGTP-E01` | A declared failure no runbook names. | The gate fails, naming it. | A failure the team chose to answer by hand, with no runbook, is answered by whoever remembers. |
-| `OPGTP-E02` | An incident names no rule of a spec that exists. | The gate fails. | An incident that changed no rule is one that can happen again. |
+| `PRTNS-E01` | A declared failure no runbook names. | The gate fails, naming it. | A failure the team chose to answer by hand, with no runbook, is answered by whoever remembers. |
+| `PRTNS-E02` | An incident names no rule of a spec that exists. | The gate fails. | An incident that changed no rule is one that can happen again. |

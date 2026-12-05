@@ -1,5 +1,5 @@
 // @anchors
-//   code: PFCPR
+//   code: PRINP
 //   ref: DMLDD
 
 // Package progress keeps the project's progress file, anchors.progress.md: its demands, their

@@ -1,6 +1,6 @@
 // @anchors
-//   code: BCTBA
-//   ref: BCSBR
+//   code: BRTSA
+//   ref: BRNCH
 
 package ops
 
@@ -26,8 +26,8 @@ func flowOf() *config.BranchFlow {
 }
 
 func TestBranchCheck_aPullRequestByItsPair(t *testing.T) {
-	t.Run("BCSBR-B01: A pull request is allowed when the flow allows its head into its base, and refused naming what the base takes", func(t *testing.T) {})
-	t.Run("BCSBR-E01: A check with a side missing fails naming what is missing", func(t *testing.T) {})
+	t.Run("BRNCH-B01: A pull request is allowed when the flow allows its head into its base, and refused naming what the base takes", func(t *testing.T) {})
+	t.Run("BRNCH-E01: A check with a side missing fails naming what is missing", func(t *testing.T) {})
 	if msg, err := checkMerge(flowOf(), "develop", "review"); err != nil || !strings.Contains(msg, "develop → review") {
 		t.Errorf("develop → review is allowed: %q %v", msg, err)
 	}
@@ -58,8 +58,8 @@ func pr(number int, head, base, merge string) pullRequest {
 }
 
 func TestBranchCheck_aPushByThePullRequestThatMadeIt(t *testing.T) {
-	t.Run("BCSBR-B02: A push to a guarded branch is allowed only as the merge of a pull request the flow allows", func(t *testing.T) {})
-	t.Run("BCSBR-E02: A push that cannot be confronted fails", func(t *testing.T) {})
+	t.Run("BRNCH-B02: A push to a guarded branch is allowed only as the merge of a pull request the flow allows", func(t *testing.T) {})
+	t.Run("BRNCH-E02: A push that cannot be confronted fails", func(t *testing.T) {})
 	const sha = "abcdef0123456789"
 	pulls(t, pr(7, "review", "production", sha))
 	if msg, err := checkPush("", flowOf(), "production", sha); err != nil || !strings.Contains(msg, "#7, review → production") {
@@ -87,7 +87,7 @@ func TestBranchCheck_aPushByThePullRequestThatMadeIt(t *testing.T) {
 }
 
 func TestBranchGuard_noCommitOnAProtectedBranch(t *testing.T) {
-	t.Run("BCSBR-B03: A commit on a protected branch is refused; another branch, or a detached HEAD, commits", func(t *testing.T) {})
+	t.Run("BRNCH-B03: A commit on a protected branch is refused; another branch, or a detached HEAD, commits", func(t *testing.T) {})
 	if err := guardCommit(flowOf(), "production"); err == nil || !strings.Contains(err.Error(), "production is protected") {
 		t.Errorf("a commit on production is refused: %v", err)
 	}
@@ -122,7 +122,7 @@ func runBranch(t *testing.T, root string, args ...string) (string, error) {
 }
 
 func TestBranchCmd_readsTheCIsEnvironment(t *testing.T) {
-	t.Run("BCSBR-B01: A pull request is allowed when the flow allows its head into its base, and refused naming what the base takes", func(t *testing.T) {})
+	t.Run("BRNCH-B01: A pull request is allowed when the flow allows its head into its base, and refused naming what the base takes", func(t *testing.T) {})
 	root := branchProject(t, "  merges:\n    production: [review]\n  protected: [production]\n")
 	t.Setenv("GITHUB_EVENT_NAME", "pull_request")
 	t.Setenv("GITHUB_HEAD_REF", "review")
@@ -143,7 +143,7 @@ func TestBranchCmd_readsTheCIsEnvironment(t *testing.T) {
 }
 
 func TestBranchCmd_aConfigurationThatDoesNotLoad(t *testing.T) {
-	t.Run("BCSBR-E03: A configuration that does not load fails the check and the guard", func(t *testing.T) {})
+	t.Run("BRNCH-E03: A configuration that does not load fails the check and the guard", func(t *testing.T) {})
 	root := branchProject(t, "  protected: [\"[\"]\n")
 	for _, args := range [][]string{{"check", "--head", "a", "--base", "b"}, {"guard"}} {
 		if _, err := runBranch(t, root, args...); err == nil || !strings.Contains(err.Error(), "branch_flow") {
@@ -153,7 +153,7 @@ func TestBranchCmd_aConfigurationThatDoesNotLoad(t *testing.T) {
 }
 
 func TestBranchCmd_guardReadsTheCurrentBranch(t *testing.T) {
-	t.Run("BCSBR-B03: A commit on a protected branch is refused; another branch, or a detached HEAD, commits", func(t *testing.T) {})
+	t.Run("BRNCH-B03: A commit on a protected branch is refused; another branch, or a detached HEAD, commits", func(t *testing.T) {})
 	root := branchProject(t, "  protected: [production]\n")
 	if out, err := runGit(root, "init", "-q", "-b", "production"); err != nil {
 		t.Skipf("git init: %v %s", err, out)
@@ -173,7 +173,7 @@ func TestBranchCmd_guardReadsTheCurrentBranch(t *testing.T) {
 // and it can lag or never come: measured on a project, a pull request merged between 502s answered its
 // merge commit, and `commits/{sha}/pulls` returned [] past fifteen minutes.
 func TestBranchCheck_thePullRequestFoundWhenGitHubDoesNotAssociateIt(t *testing.T) {
-	t.Run("BCSBR-B04: A merge GitHub does not associate with its commit is found among the closed pull requests", func(t *testing.T) {})
+	t.Run("BRNCH-B04: A merge GitHub does not associate with its commit is found among the closed pull requests", func(t *testing.T) {})
 	merged := pr(7, "review", "production", "3c1b7fcbe17a")
 	other := pr(6, "develop", "review", "aaaa")
 	asked := []string{}
@@ -212,7 +212,7 @@ func TestBranchCheck_theStagesOfTheBase(t *testing.T) {
 	gitIn(t, root, "push", "-q", "origin", "production")
 	gitIn(t, root, "checkout", "-q", "-b", "develop", "review")
 	var head string
-	t.Run("BCSBR-B05: A pull request's head meets what the stages of its base ask of the version and of the branches it contains, same_as_passed left to the stage", func(t *testing.T) {
+	t.Run("BRNCH-B05: A pull request's head meets what the stages of its base ask of the version and of the branches it contains, same_as_passed left to the stage", func(t *testing.T) {
 		head = commitFiles(t, root, "chore: 1.0.1", appVersion("1.0.1"))
 		out, err := runBranch(t, root, "check", "--head", "develop", "--base", "review", "--head-sha", head)
 		if err == nil || !strings.Contains(err.Error(), "review-release: contains: production") || !strings.Contains(err.Error(), "review-release: version: fresh, listed") {
@@ -232,7 +232,7 @@ func TestBranchCheck_theStagesOfTheBase(t *testing.T) {
 			t.Errorf("same_as_passed is the stage's, and no head commit is needed for it: %v\n%s", err, out)
 		}
 	})
-	t.Run("BCSBR-E04: A stage that confronts the head with no head commit given refuses the check", func(t *testing.T) {
+	t.Run("BRNCH-E04: A stage that confronts the head with no head commit given refuses the check", func(t *testing.T) {
 		if _, err := runBranch(t, root, "check", "--head", "develop", "--base", "review"); err == nil || !strings.Contains(err.Error(), "--head-sha") {
 			t.Errorf("a head commit is asked for when a stage confronts it: %v", err)
 		}
@@ -248,7 +248,7 @@ func TestBranchCheck_theStagesOfTheBase(t *testing.T) {
 }
 
 func TestBranchCheck_aStageTheChangesLeaveOut(t *testing.T) {
-	t.Run("BCSBR-B06: A stage of the base whose when: the pull request's changes leave out is skipped, and confronted when they touch it", func(t *testing.T) {})
+	t.Run("BRNCH-B06: A stage of the base whose when: the pull request's changes leave out is skipped, and confronted when they touch it", func(t *testing.T) {})
 	root := releasedRepo(t)
 	t.Setenv("GITHUB_EVENT_PATH", "")
 	gitIn(t, root, "checkout", "-q", "production")

@@ -1,6 +1,6 @@
 // @anchors
 //   code: HLDGH
-//   ref: HDLYD
+//   ref: HLDHD
 
 package gate
 

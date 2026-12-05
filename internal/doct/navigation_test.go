@@ -1,6 +1,6 @@
 // @anchors
 //   code: NVTSN
-//   ref: DCNAV
+//   ref: NVGTN
 
 package doct
 
@@ -49,8 +49,8 @@ func navApp(t *testing.T) *Compiler {
 }
 
 func TestNavigation_theMapOfTheApp(t *testing.T) {
-	t.Run("DCNAV-B01: navigation lists the screen specs and the edges the code's flags declare, each end taken to its screen", func(t *testing.T) {})
-	t.Run("DCNAV-B02: An entry is marked, and a screen no entry reaches is marked unreached; with no entry, none is", func(t *testing.T) {})
+	t.Run("NVGTN-B01: navigation lists the screen specs and the edges the code's flags declare, each end taken to its screen", func(t *testing.T) {})
+	t.Run("NVGTN-B02: An entry is marked, and a screen no entry reaches is marked unreached; with no entry, none is", func(t *testing.T) {})
 	c := navApp(t)
 	m := c.fnNavigation()
 	var names []string
@@ -85,7 +85,7 @@ func TestNavigation_theMapOfTheApp(t *testing.T) {
 }
 
 func TestNavigation_thePagesAreSeededAndCompiled(t *testing.T) {
-	t.Run("DCNAV-B03: ScaffoldNavigation and ScaffoldDependencies are seeded when the app has screens and dependency flags, and compile into the pages", func(t *testing.T) {})
+	t.Run("NVGTN-B03: ScaffoldNavigation and ScaffoldDependencies are seeded when the app has screens and dependency flags, and compile into the pages", func(t *testing.T) {})
 	c := navApp(t)
 	c.Graph.Edges = append(c.Graph.Edges, mapx.Edge{From: "s/HomeScreen.tsx", To: "s/GoalDetailScreen.tsx", Type: mapx.EdgeDependsOn, Origin: mapx.OriginDeclared, Method: "GoalCard, default"})
 	written, _, err := c.InitScaffolds(false)
@@ -116,7 +116,7 @@ func TestNavigation_thePagesAreSeededAndCompiled(t *testing.T) {
 }
 
 func TestNavigation_aComponentNavigatesForItsScreens(t *testing.T) {
-	t.Run("DCNAV-B04: A navigation flagged in a component is drawn from every screen that renders it along the dependency chain", func(t *testing.T) {})
+	t.Run("NVGTN-B04: A navigation flagged in a component is drawn from every screen that renders it along the dependency chain", func(t *testing.T) {})
 	c := navApp(t)
 	c.Graph.Nodes = append(c.Graph.Nodes, mapx.Node{ID: "s/Card.tsx", Kind: mapx.KindCode, FileCode: "CARDC"})
 	c.Graph.Edges = append(c.Graph.Edges,

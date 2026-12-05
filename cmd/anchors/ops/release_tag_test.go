@@ -1,6 +1,6 @@
 // @anchors
-//   code: RLSTC
-//   ref: RLSTA
+//   code: RTTRA
+//   ref: RLTGR
 
 package ops
 
@@ -63,7 +63,7 @@ func releasingRepo(t *testing.T) (string, string) {
 }
 
 func TestRelease_writesTheTag(t *testing.T) {
-	t.Run("RLSTA-B01: A stage that releases writes, when it passes, its product's tag on the sha and the tag's Release with the changelog since the release before", func(t *testing.T) {
+	t.Run("RLTGR-B01: A stage that releases writes, when it passes, its product's tag on the sha and the tag's Release with the changelog since the release before", func(t *testing.T) {
 		root, sha := releasingRepo(t)
 		f := fakeForge(t)
 		gh := stubReleaseAPI(t)
@@ -82,7 +82,7 @@ func TestRelease_writesTheTag(t *testing.T) {
 			t.Errorf("recorded: %v", f.statuses)
 		}
 	})
-	t.Run("RLSTA-B02: A tag already on the sha is a rerun: only a missing Release is written", func(t *testing.T) {
+	t.Run("RLTGR-B02: A tag already on the sha is a rerun: only a missing Release is written", func(t *testing.T) {
 		root, sha := releasingRepo(t)
 		fakeForge(t)
 		gh := stubReleaseAPI(t)
@@ -99,7 +99,7 @@ func TestRelease_writesTheTag(t *testing.T) {
 }
 
 func TestRelease_refused(t *testing.T) {
-	t.Run("RLSTA-E01: A tag on another sha, a version the sha cannot give, or GitHub not answering fails the record, recorded as failure", func(t *testing.T) {
+	t.Run("RLTGR-E01: A tag on another sha, a version the sha cannot give, or GitHub not answering fails the record, recorded as failure", func(t *testing.T) {
 		root, sha := releasingRepo(t)
 		f := fakeForge(t)
 		gh := stubReleaseAPI(t)
@@ -125,7 +125,7 @@ func TestRelease_refused(t *testing.T) {
 }
 
 func TestRelease_GitHubFails(t *testing.T) {
-	t.Run("RLSTA-E02: A tag or a Release GitHub does not write, a ref it answers unread, a release it does not say, or no gh, fail the record naming the step", func(t *testing.T) {
+	t.Run("RLTGR-E02: A tag or a Release GitHub does not write, a ref it answers unread, a release it does not say, or no gh, fail the record naming the step", func(t *testing.T) {
 		root, sha := releasingRepo(t)
 		fakeForge(t)
 		gh := stubReleaseAPI(t)
@@ -151,7 +151,7 @@ func TestRelease_GitHubFails(t *testing.T) {
 			t.Errorf("no gh: %v", err)
 		}
 	})
-	t.Run("RLSTA-E03: A tag of the product the scheme cannot read stops the release body", func(t *testing.T) {
+	t.Run("RLTGR-E03: A tag of the product the scheme cannot read stops the release body", func(t *testing.T) {
 		root, sha := releasingRepo(t)
 		gitIn(t, root, "tag", "app-vnext")
 		fakeForge(t)
@@ -166,7 +166,7 @@ func TestRelease_GitHubFails(t *testing.T) {
 var stubbed = releaseAPI
 
 func TestRelease_label(t *testing.T) {
-	t.Run("RLSTA-B03: A stage on a branch that labels its tag releases the next prerelease GitHub does not hold, and a rerun the one already on its sha", func(t *testing.T) {
+	t.Run("RLTGR-B03: A stage on a branch that labels its tag releases the next prerelease GitHub does not hold, and a rerun the one already on its sha", func(t *testing.T) {
 		root, sha := releasingRepo(t)
 		cfg := readFile(t, root, "anchors.yaml")
 		cfg = strings.Replace(cfg, "      \"maint/*\":\n        next: manual\n", "      \"maint/*\":\n        next: manual\n      production:\n        label: { name: rc }\n", 1)
@@ -191,7 +191,7 @@ func TestRelease_label(t *testing.T) {
 // Reported from a project: its first tagged release followed no tag, the changelog was the
 // whole history, and GitHub refused a body past 125000 characters.
 func TestRelease_bodyPastGitHubsLimit(t *testing.T) {
-	t.Run("RLSTA-B04: A changelog longer than GitHub keeps is cut at the last whole line that fits, saying how many lines were left out", func(t *testing.T) {
+	t.Run("RLTGR-B04: A changelog longer than GitHub keeps is cut at the last whole line that fits, saying how many lines were left out", func(t *testing.T) {
 		root, _ := releasingRepo(t)
 		for i := 0; i < 30; i++ {
 			commitFiles(t, root, "fix: crash number "+strconv.Itoa(i), nil)
@@ -210,7 +210,7 @@ func TestRelease_bodyPastGitHubsLimit(t *testing.T) {
 			t.Errorf("cut to the limit, saying so (%d characters):\n%s", utf8.RuneCountInString(body), body)
 		}
 	})
-	t.Run("RLSTA-B04: A body within the limit is kept whole", func(t *testing.T) {
+	t.Run("RLTGR-B04: A body within the limit is kept whole", func(t *testing.T) {
 		if got := fitRelease("## 1\n- a\n", 100); got != "## 1\n- a\n" {
 			t.Errorf("%q", got)
 		}

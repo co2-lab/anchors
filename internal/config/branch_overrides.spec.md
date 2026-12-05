@@ -1,6 +1,6 @@
 <!-- @anchors
   code: BROVB
-  updated_at: 2026-11-28
+  updated_at: 2026-12-05
   layer: config
 -->
 # Branch overrides — what a branch pattern changes of the push's demands and of the gates
@@ -24,7 +24,7 @@ branch_overrides:
 ```
 
 A pattern is read as `branch_flow:` reads one (BFSBR): a glob, or `re:` and a regular
-expression. A run takes the override of the branch it confronts (CGPCH-B103, PRCMS-B10) — the
+expression. A run takes the override of the branch it confronts (CGPCH-B103, PSRVP-B10) — the
 pull request's base in CI, where the work lands, so a feature branch's loosened gates never
 confront what reaches develop. A protected branch takes no override: what only merges reach
 is confronted whole. A gate the override turns non-blocking without a `severity` drops the one
@@ -37,7 +37,7 @@ the gates the file declares.
 | --- | --- | --- | --- |
 | a pattern | a glob or `re:` and a regular expression, matching no protected branch | a pattern that is none, one matching a branch of `branch_flow.protected` | this unit: refuses the configuration (`BROVB-E01`) |
 | `only_gates`, `gates` | the names of gates the project declares; under `gates`, the fields a gate has, `name` apart | another name, another field, `name` | this unit: refuses the configuration (`BROVB-E01`) |
-| `push_review` | the fields of `push_review:` (PSRSA) | another field, a value PSRSA refuses | this unit: refuses the configuration (`BROVB-E01`) |
+| `push_review` | the fields of `push_review:` (PSRVA) | another field, a value PSRVA refuses | this unit: refuses the configuration (`BROVB-E01`) |
 | the branch | what the run names (`ApplyBranch`) | none | the caller: no override is taken |
 
 ## Effects

@@ -1,11 +1,11 @@
 <!-- @anchors
-  code: SNGTU
-  updated_at: 2026-10-08
+  code: STPUS
+  updated_at: 2026-12-05
   layer: gate
 -->
 # SingleTestPerUnit — a unit has one test file per test layer
 
-> **Code**: `SNGTU`
+> **Code**: `STPUS`
 
 ## Overview
 
@@ -29,9 +29,9 @@ assumes a language or a layout. A split the project means is declared in one of 
 
 | Effect | Description |
 | --- | --- |
-| `SNGTU-B01` | A unit tested by more than one file in the same test layer fails, naming the layer and the files; files in different layers are not a split. |
-| `SNGTU-B02` | A `@split-test: <why>` in any of the files of a layer declares the split, and the unit passes for that layer. |
-| `SNGTU-B03` | A node that is not code, and a unit no test file tests, are skipped; without a map the gate is pending. |
+| `STPUS-B01` | A unit tested by more than one file in the same test layer fails, naming the layer and the files; files in different layers are not a split. |
+| `STPUS-B02` | A `@split-test: <why>` in any of the files of a layer declares the split, and the unit passes for that layer. |
+| `STPUS-B03` | A node that is not code, and a unit no test file tests, are skipped; without a map the gate is pending. |
 
 ## Errors
 

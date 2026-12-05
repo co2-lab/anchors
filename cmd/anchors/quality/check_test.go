@@ -2402,13 +2402,13 @@ func profileWithTime() gate.Profile {
 	}
 }
 
-// TIMNG-G01 — the value is `off`: check prints only the verdicts, and measures NO time.
+// TMMTT-G01 — the value is `off`: check prints only the verdicts, and measures NO time.
 //
 // The proof is the absence: with the flag off neither the timing header nor the target
 // list may print. A test that only checked "nothing broke" would pass with the whole
 // table on screen.
 func TestTimingG01_offPrintsNoTiming(t *testing.T) {
-	t.Run("TIMNG-G01: with the flag off, check prints no timing at all", func(t *testing.T) {})
+	t.Run("TMMTT-G01: with the flag off, check prints no timing at all", func(t *testing.T) {})
 	// It confronts the VARIABLE the command reads, not a literal: `if off := false` would
 	// be a tautology — it would pass with `printTiming` called unconditionally in
 	// production, which is exactly the regression this scenario exists to catch.
@@ -2428,14 +2428,14 @@ func TestTimingG01_offPrintsNoTiming(t *testing.T) {
 	}
 }
 
-// TIMNG-G02 — the value is `on`: check also prints time per gate, and the slowest
+// TMMTT-G02 — the value is `on`: check also prints time per gate, and the slowest
 // targets.
 //
 // Both blocks are charged, not just one: the per-gate header and the target list answer
 // different questions ("which gate costs" and "which file costs"), and it was the second
 // that pointed at `fnSize` reading ~43,000 files.
 func TestTimingG02_onPrintsTimePerGateAndTargets(t *testing.T) {
-	t.Run("TIMNG-G02: with the flag on, check prints time per gate and the slowest targets", func(t *testing.T) {})
+	t.Run("TMMTT-G02: with the flag on, check prints time per gate and the slowest targets", func(t *testing.T) {})
 	cmd := newCheckCmd()
 	if err := cmd.Flags().Parse([]string{"--timing"}); err != nil {
 		t.Fatal(err)
@@ -2464,14 +2464,14 @@ func TestTimingG02_onPrintsTimePerGateAndTargets(t *testing.T) {
 	}
 }
 
-// TIMNG-G03 — the value is ABSENT: the same as `off`. Measuring is opt-in, never a
+// TMMTT-G03 — the value is ABSENT: the same as `off`. Measuring is opt-in, never a
 // default cost.
 //
 // It is the scenario `flag-scenarios-complete` charges and the one nobody writes. It
 // matters here for a concrete reason: an inverted default would raise no error at all — it
 // would just spend everyone's time, forever, in silence.
 func TestTimingG03_absentMeansTheDefaultWhichIsOff(t *testing.T) {
-	t.Run("TIMNG-G03: with the flag absent, the declared default holds — measuring is opt-in", func(t *testing.T) {})
+	t.Run("TMMTT-G03: with the flag absent, the declared default holds — measuring is opt-in", func(t *testing.T) {})
 	// The absence of the VALUE is the absence of the flag on the command line. Parsing an
 	// argv without `--timing` leaves the flag in the state the scenario describes — and it
 	// is that state, not a literal, that the call site reads.

@@ -1,11 +1,11 @@
 <!-- @anchors
-  code: HDLYD
-  updated_at: 2026-11-30
+  code: HLDHD
+  updated_at: 2026-12-05
   layer: gate
 -->
 # HeaderLayerDeclared — the layer a header declares is one the Estrutura has
 
-> **Code**: `HDLYD`
+> **Code**: `HLDHD`
 
 ## Overview
 
@@ -27,9 +27,9 @@ surfaced by chance.
 
 | Effect | Description |
 | --- | --- |
-| `HDLYD-B01` | A header layer the Estrutura declares passes; one it does not fails, naming the layer and the declared layers in order. Only the `@anchors` header is read: a `layer:` line in the body is not a declaration. |
-| `HDLYD-B02` | A header layer that differs from a declared one only in case fails naming both: the lookup is exact, so the unit is read as unknown. |
-| `HDLYD-B03` | A file whose header declares no layer, a placeholder layer (`TODO…`), and a project with no layers are skipped. |
+| `HLDHD-B01` | A header layer the Estrutura declares passes; one it does not fails, naming the layer and the declared layers in order. Only the `@anchors` header is read: a `layer:` line in the body is not a declaration. |
+| `HLDHD-B02` | A header layer that differs from a declared one only in case fails naming both: the lookup is exact, so the unit is read as unknown. |
+| `HLDHD-B03` | A file whose header declares no layer, a placeholder layer (`TODO…`), and a project with no layers are skipped. |
 
 ## Errors
 

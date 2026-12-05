@@ -1,6 +1,6 @@
 <!-- @anchors
   code: MSGTR
-  updated_at: 2026-11-30
+  updated_at: 2026-12-05
   layer: gate
 -->
 # Measure gates — requirements evidenced and accepted, triggers, decision values
@@ -9,7 +9,7 @@
 
 ## Overview
 
-The measures, triggers and decision values of the records (MSURS) are confronted with their
+The measures, triggers and decision values of the records (MSRSE) are confronted with their
 reports, their scenarios and the code:
 
 - `requirement-evidenced`: each record the layer's `measured:` pattern matches carries a measure,

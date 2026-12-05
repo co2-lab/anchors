@@ -1,8 +1,8 @@
 # language: en
 # @anchors
-#   code: BRJFT
+#   code: BJFBA
 #   ref: BRJSS
-#   updated_at: 2026-12-04
+#   updated_at: 2026-12-05
 #   layer: feature
 
 @BRJSS

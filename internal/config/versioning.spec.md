@@ -1,6 +1,6 @@
 <!-- @anchors
   code: VRSNN
-  updated_at: 2026-11-19
+  updated_at: 2026-12-05
   layer: config
 -->
 # Versioning — the products a project versions, where each writes its version, and how each branch moves it
@@ -82,7 +82,7 @@ the project's. A project with no `versioning:` block sees no change.
 | `VRSNN-B13` | `promote` names the branch whose version it takes (`from:`), and `script` the command that decides (`run:`). |
 | `VRSNN-B14` | A branch rule's `label` makes its versions prereleases, the labelled version going into the tag alone unless `in` says `source` or `both`; a source may name an `updater`, and the product an `after_bump`. (`LabelFor`, `InOrDefault`) |
 | `VRSNN-B15` | An updater source is read by running `<updater> get <file>` and rewritten by `<updater> set <file> <version>` in the project's root, both over a copy of the file's content, so a file read at a commit is read the same way. (`runUpdater`) |
-| `VRSNN-B16` | `apply` says how a computed version enters the repository, `release_pr` when the product writes none (VAPLA). (`ApplyOrDefault`) |
+| `VRSNN-B16` | `apply` says how a computed version enters the repository, `release_pr` when the product writes none (VRAPV). (`ApplyOrDefault`) |
 | `VRSNN-B17` | A listing's `skip` names keys of its map that are not versions — a `default` entry the project's code falls back to — and they are left out; a requirement's listing read from `released:`'s file takes its `skip` too. Keys are skipped only by name: a key the scheme cannot read is otherwise an error, since a version mistyped would be skipped unseen. |
 
 ## Errors

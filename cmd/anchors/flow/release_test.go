@@ -1,6 +1,6 @@
 // @anchors
-//   code: RLSTS
-//   ref: RLSAC
+//   code: RLTSC
+//   ref: RLSEA
 
 package flow
 
@@ -15,7 +15,7 @@ import (
 )
 
 func TestRelease_local(t *testing.T) {
-	t.Run("RLSAC-B01: In the local queue the task its holder names becomes pending again, of no one", func(t *testing.T) {})
+	t.Run("RLSEA-B01: In the local queue the task its holder names becomes pending again, of no one", func(t *testing.T) {})
 	root := queueProject(t)
 	enqueue(t, root, queue.Task{ID: "a-code", Changed: "src/a.ts", Kind: "code", Origin: "watch", SuggestedNext: "feature"})
 	if _, err := runFlowCmd(t, newNextCmd(), "--root", root, "--worker", "w1"); err != nil {
@@ -49,7 +49,7 @@ func TestRelease_local(t *testing.T) {
 }
 
 func TestRelease_needsAReason(t *testing.T) {
-	t.Run("RLSAC-E01: release with no reason, or no task named in the local queue, is refused", func(t *testing.T) {})
+	t.Run("RLSEA-E01: release with no reason, or no task named in the local queue, is refused", func(t *testing.T) {})
 	root := queueProject(t)
 	if _, err := runFlowCmd(t, newReleaseCmd(), "--root", root, "a-code"); err == nil || !strings.Contains(err.Error(), "--reason") {
 		t.Errorf("the reason is required: %v", err)
@@ -71,7 +71,7 @@ func (f *fakeBoard) Comment(n int, body string) error {
 }
 
 func TestRelease_github(t *testing.T) {
-	t.Run("RLSAC-B02: In github mode the card the agent holds is released by the ownership comment; another number, or no card, is refused", func(t *testing.T) {})
+	t.Run("RLSEA-B02: In github mode the card the agent holds is released by the ownership comment; another number, or no card, is refused", func(t *testing.T) {})
 	t.Setenv("ANCHORS_SESSION", "s1")
 	cfg := &config.Config{Workflow: &config.Workflow{Mode: config.ModeGitHub, Repo: "o/r", Labels: []string{"anchors"}}}
 	fb := &fakeBoard{mine: &board.Card{Number: 12, Title: "[ABCDE] x", State: "anchors:in-progress"}}
@@ -92,7 +92,7 @@ func TestRelease_github(t *testing.T) {
 }
 
 func TestNextCmd_json(t *testing.T) {
-	t.Run("RLSAC-B03: next --json answers the claim in the protocol: the ticket claimed, or none, and whether the preference was honored", func(t *testing.T) {})
+	t.Run("RLSEA-B03: next --json answers the claim in the protocol: the ticket claimed, or none, and whether the preference was honored", func(t *testing.T) {})
 	root := queueProject(t)
 	enqueue(t, root, queue.Task{ID: "a-code", Changed: "src/a.ts", Kind: "code", Origin: "watch", SuggestedNext: "feature"})
 	out, err := runFlowCmd(t, newNextCmd(), "--root", root, "--worker", "w1", "--prefer", "a-code", "--json")
@@ -117,7 +117,7 @@ func TestNextCmd_json(t *testing.T) {
 }
 
 func TestDeliverCmd_json(t *testing.T) {
-	t.Run("RLSAC-B04: deliver --json answers the delivery in the protocol: where it was recorded", func(t *testing.T) {})
+	t.Run("RLSEA-B04: deliver --json answers the delivery in the protocol: where it was recorded", func(t *testing.T) {})
 	root := t.TempDir()
 	writeFile(t, root, "anchors.yaml", deliverLocalYAML)
 	writeFile(t, root, "anchors.graph.yaml", deliverMap)
@@ -136,7 +136,7 @@ func TestDeliverCmd_json(t *testing.T) {
 }
 
 func TestNextCmd_only(t *testing.T) {
-	t.Run("RLSAC-B05: next --only claims the task asked for or nothing, and the answer says why it refused", func(t *testing.T) {})
+	t.Run("RLSEA-B05: next --only claims the task asked for or nothing, and the answer says why it refused", func(t *testing.T) {})
 	root := queueProject(t)
 	enqueue(t, root, queue.Task{ID: "a-code", Changed: "src/a.ts", Kind: "code", Origin: "watch", SuggestedNext: "feature"})
 	enqueue(t, root, queue.Task{ID: "b-code", Changed: "src/b.ts", Kind: "code", Origin: "watch", SuggestedNext: "feature"})

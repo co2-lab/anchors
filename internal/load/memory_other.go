@@ -1,5 +1,5 @@
 // @anchors
-//   code: LDMOV
+//   code: MOAMM
 //   ref: LDQUS
 
 //go:build !darwin && !linux && !windows

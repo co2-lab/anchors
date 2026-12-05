@@ -1,6 +1,6 @@
 // @anchors
 //   code: SNGTS
-//   ref: SNGTU
+//   ref: STPUS
 
 package gate
 

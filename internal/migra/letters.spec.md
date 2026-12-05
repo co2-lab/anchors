@@ -1,11 +1,11 @@
 <!-- @anchors
-  code: MGLTR
-  updated_at: 2026-10-08
+  code: LTTRS
+  updated_at: 2026-12-05
   layer: apoio
 -->
 # CodeLetters — rewriting the letter of the codes of one kind of unit
 
-> **Code**: `MGLTR`
+> **Code**: `LTTRS`
 
 ## Overview
 
@@ -31,11 +31,11 @@ permission and stays, and a plan's revision block `-R0001` has four digits and i
 
 | Effect | Description |
 | --- | --- |
-| `MGLTR-B01` | The letter renames of the steps between two formats are gathered in order; outside that interval none are (`LetterRenamesBetween`). |
-| `MGLTR-B02` | A code whose unit is of a renamed kind and whose letter is that kind's old one is rewritten to the new letter, keeping its unit and number (`RewriteCodeLetters`). |
-| `MGLTR-B03` | Every other code is left as it is: a unit of another kind or of no known kind, another letter of the same unit, and a code with more than two digits. |
-| `MGLTR-B04` | The rewrite reports, per code, how many times it was replaced, and the report is listed in a stable order (`SortedCounts`). |
-| `MGLTR-B05` | Rewriting a text already rewritten changes nothing. |
+| `LTTRS-B01` | The letter renames of the steps between two formats are gathered in order; outside that interval none are (`LetterRenamesBetween`). |
+| `LTTRS-B02` | A code whose unit is of a renamed kind and whose letter is that kind's old one is rewritten to the new letter, keeping its unit and number (`RewriteCodeLetters`). |
+| `LTTRS-B03` | Every other code is left as it is: a unit of another kind or of no known kind, another letter of the same unit, and a code with more than two digits. |
+| `LTTRS-B04` | The rewrite reports, per code, how many times it was replaced, and the report is listed in a stable order (`SortedCounts`). |
+| `LTTRS-B05` | Rewriting a text already rewritten changes nothing. |
 
 ## Errors
 

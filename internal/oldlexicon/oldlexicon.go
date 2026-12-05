@@ -1,6 +1,6 @@
 // @anchors
-//   code: OLDLX
-//   ref: OLDLS
+//   code: OLAPL
+//   ref: LDLXC
 
 // Package oldlexicon is what the binary before format 8 knew of each language: the lexicon
 // it filled every empty dialect field from, the chain patterns, the test handles, the shapes

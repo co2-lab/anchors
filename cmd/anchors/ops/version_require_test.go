@@ -1,6 +1,6 @@
 // @anchors
-//   code: VRQRC
-//   ref: VRQRA
+//   code: VRTVR
+//   ref: VRRQV
 
 package ops
 
@@ -120,7 +120,7 @@ func holdsSays(t *testing.T, label string, ok bool, why string, wantOK bool, say
 }
 
 func TestVersionRequirement_fresh(t *testing.T) {
-	t.Run("VRQRA-B01: fresh holds for a version above every release — the tags and what released: lists — and refuses one released or below", func(t *testing.T) {
+	t.Run("VRRQV-B01: fresh holds for a version above every release — the tags and what released: lists — and refuses one released or below", func(t *testing.T) {
 		root := releasedRepo(t)
 		fresh := &config.VersionRequirement{Fresh: true}
 		sha := commitFiles(t, root, "fix: a crash", nil)
@@ -137,7 +137,7 @@ func TestVersionRequirement_fresh(t *testing.T) {
 		ok, why = versionHolds(root, configOf(t, root), fresh, "review", below, nil)
 		holdsSays(t, "below", ok, why, false, "0.9.0 is below 1.0.0")
 	})
-	t.Run("VRQRA-B07: The version is read at the sha, not in the working tree", func(t *testing.T) {
+	t.Run("VRRQV-B07: The version is read at the sha, not in the working tree", func(t *testing.T) {
 		root := releasedRepo(t)
 		sha := commitFiles(t, root, "chore: 1.1.0", appVersion("1.1.0"))
 		if err := os.WriteFile(filepath.Join(root, "app/version.json"), []byte(`{"version": "1.0.0"}`), 0o644); err != nil {
@@ -149,7 +149,7 @@ func TestVersionRequirement_fresh(t *testing.T) {
 }
 
 func TestVersionRequirement_listed(t *testing.T) {
-	t.Run("VRQRA-B02: listed holds when the file at the sha has an entry for the version matching where, and names the listing when it has not", func(t *testing.T) {
+	t.Run("VRRQV-B02: listed holds when the file at the sha has an entry for the version matching where, and names the listing when it has not", func(t *testing.T) {
 		root := releasedRepo(t)
 		review := &config.VersionRequirement{Listed: &config.Listing{Where: map[string]string{"target": "review"}}}
 		sha := commitFiles(t, root, "chore: 1.0.1", appVersion("1.0.1"))
@@ -166,7 +166,7 @@ func TestVersionRequirement_listed(t *testing.T) {
 }
 
 func TestVersionRequirement_sameAsPassed(t *testing.T) {
-	t.Run("VRQRA-B03: same_as_passed holds when the sha carries the version the commit that passed the stage carried", func(t *testing.T) {
+	t.Run("VRRQV-B03: same_as_passed holds when the sha carries the version the commit that passed the stage carried", func(t *testing.T) {
 		root := releasedRepo(t)
 		passedWith := commitFiles(t, root, "chore: 1.0.1", appVersion("1.0.1"))
 		same := commitFiles(t, root, "docs: a note", nil)
@@ -186,7 +186,7 @@ func TestVersionRequirement_sameAsPassed(t *testing.T) {
 }
 
 func TestVersionRequirement_expected(t *testing.T) {
-	t.Run("VRQRA-B04: expected holds when the version is the one the branch's strategy computes; manual asks it be fresh, none refuses", func(t *testing.T) {
+	t.Run("VRRQV-B04: expected holds when the version is the one the branch's strategy computes; manual asks it be fresh, none refuses", func(t *testing.T) {
 		root := releasedRepo(t)
 		req := &config.VersionRequirement{Expected: true}
 		commitFiles(t, root, "feat: a new screen", nil)
@@ -204,7 +204,7 @@ func TestVersionRequirement_expected(t *testing.T) {
 		ok, why = versionHolds(root, configOf(t, root), req, "maint/1", kept, nil)
 		holdsSays(t, "manual, released", ok, why, false, "1.0.0 is released")
 	})
-	t.Run("VRQRA-B05: A branch's range bounds the version whatever is asked: from_base keeps the release the branch was cut from", func(t *testing.T) {
+	t.Run("VRRQV-B05: A branch's range bounds the version whatever is asked: from_base keeps the release the branch was cut from", func(t *testing.T) {
 		root := releasedRepo(t)
 		gitIn(t, root, "checkout", "-q", "-b", "hotfix/login", "production")
 		req := &config.VersionRequirement{Expected: true}
@@ -218,7 +218,7 @@ func TestVersionRequirement_expected(t *testing.T) {
 }
 
 func TestContainsRequirement(t *testing.T) {
-	t.Run("VRQRA-B06: contains holds when the head of the branch on the remote is an ancestor of the sha, and names the commits missing when it is not", func(t *testing.T) {
+	t.Run("VRRQV-B06: contains holds when the head of the branch on the remote is an ancestor of the sha, and names the commits missing when it is not", func(t *testing.T) {
 		root := releasedRepo(t)
 		gitIn(t, root, "checkout", "-q", "production")
 		commitFiles(t, root, "fix: a crash on production", nil)
@@ -231,7 +231,7 @@ func TestContainsRequirement(t *testing.T) {
 		ok, why = containsHolds(root, "production", headOf(t, root))
 		holdsSays(t, "back", ok, why, true, "origin/production (")
 	})
-	t.Run("VRQRA-E01: A branch the remote does not have, or a version the sha cannot give, fails the requirement naming it", func(t *testing.T) {
+	t.Run("VRRQV-E01: A branch the remote does not have, or a version the sha cannot give, fails the requirement naming it", func(t *testing.T) {
 		root := releasedRepo(t)
 		ok, why := containsHolds(root, "nope", headOf(t, root))
 		holdsSays(t, "no branch", ok, why, false, "no origin/nope")
@@ -242,7 +242,7 @@ func TestContainsRequirement(t *testing.T) {
 }
 
 func TestVersionRequirement_label(t *testing.T) {
-	t.Run("VRQRA-B08: expected takes a prerelease of the computed version on a branch whose label goes into the sources", func(t *testing.T) {
+	t.Run("VRRQV-B08: expected takes a prerelease of the computed version on a branch whose label goes into the sources", func(t *testing.T) {
 		root := releasedRepo(t)
 		cfg := strings.Replace(releasedProject, "      \"maint/*\":\n        next: manual\n", "      \"maint/*\":\n        next: manual\n      review:\n        label: { name: rc, in: both }\n", 1)
 		commitFiles(t, root, "feat: a screen", map[string]string{"anchors.yaml": cfg})
@@ -256,7 +256,7 @@ func TestVersionRequirement_label(t *testing.T) {
 }
 
 func TestVersionRequirement_listingSkip(t *testing.T) {
-	t.Run("VRQRA-B09: A key of released: that is not a version stops fresh pointing to skip:, and skipped it is no release", func(t *testing.T) {
+	t.Run("VRRQV-B09: A key of released: that is not a version stops fresh pointing to skip:, and skipped it is no release", func(t *testing.T) {
 		root := releasedRepo(t)
 		policy := `{"versions": {"default": {"target": "production"}, "1.0.0": {"target": "production"}, "1.0.1": {"target": "review"}}}`
 		sha := commitFiles(t, root, "chore: 1.0.1", map[string]string{"app/version.json": `{"version": "1.0.1"}`, "policy.json": policy})

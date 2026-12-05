@@ -1,6 +1,6 @@
 // @anchors
 //   code: THAGT
-//   ref: THSAS
+//   ref: THATS
 
 package gate
 

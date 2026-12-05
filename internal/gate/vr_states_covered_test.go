@@ -1,6 +1,6 @@
 // @anchors
 //   code: VSCTV
-//   ref: VRSTC
+//   ref: VSCVR
 
 package gate
 
@@ -65,8 +65,8 @@ var vrChecks = map[string]func(string, mapx.Node, string, *mapx.Graph, *config.C
 }
 
 func TestVR_nothingToConfront(t *testing.T) {
-	t.Run("VRSTC-B01: Nothing to confront leaves every gate without a verdict", func(t *testing.T) {})
-	t.Run("VRSTC-E01: A code file with no spec beside it leaves without a verdict", func(t *testing.T) {})
+	t.Run("VSCVR-B01: Nothing to confront leaves every gate without a verdict", func(t *testing.T) {})
+	t.Run("VSCVR-E01: A code file with no spec beside it leaves without a verdict", func(t *testing.T) {})
 	root, g := vrFixture(t, map[string]string{"ui/Other.spec.md": "# Other\n### BUTTN-S01\n"})
 	for name, check := range vrChecks {
 		if v, _ := check("", mapx.Node{ID: "ui/Button.spec.md", Kind: mapx.KindSpec}, root, g, nil); v != Skip {
@@ -82,8 +82,8 @@ func TestVR_nothingToConfront(t *testing.T) {
 }
 
 func TestVR_everyStateHasAScenario(t *testing.T) {
-	t.Run("VRSTC-B02: Every state needs a VR scenario", func(t *testing.T) {})
-	t.Run("VRSTC-E02: A unit with no feature has no VR scenario", func(t *testing.T) {})
+	t.Run("VSCVR-B02: Every state needs a VR scenario", func(t *testing.T) {})
+	t.Run("VSCVR-E02: A unit with no feature has no VR scenario", func(t *testing.T) {})
 	root, g := vrFixture(t, map[string]string{"ui/Button.feature": featureVRStates("S01")})
 	if v, d := checkVRStatesCovered("", buttonCode, root, g, testkit.WithComments(nil)); v != Fail || !strings.Contains(d, "BUTTN-S02") ||
 		strings.Contains(d, "BUTTN-S01") || !strings.Contains(d, "@vr-level") {
@@ -100,9 +100,9 @@ func TestVR_everyStateHasAScenario(t *testing.T) {
 }
 
 func TestVR_everyScenarioHasATestAndAnImage(t *testing.T) {
-	t.Run("VRSTC-B03: Every VR scenario needs a VR test", func(t *testing.T) {})
-	t.Run("VRSTC-B04: Every VR scenario needs its baseline image, in any image format", func(t *testing.T) {})
-	t.Run("VRSTC-E03: A baseline that cannot be found counts as none", func(t *testing.T) {})
+	t.Run("VSCVR-B03: Every VR scenario needs a VR test", func(t *testing.T) {})
+	t.Run("VSCVR-B04: Every VR scenario needs its baseline image, in any image format", func(t *testing.T) {})
+	t.Run("VSCVR-E03: A baseline that cannot be found counts as none", func(t *testing.T) {})
 	root, g := vrFixture(t, map[string]string{"ui/Button.feature": featureVRStates("S01", "S02"),
 		"ui/Button.vr.test.ts": "toHaveScreenshot('BUTTN-VR-S01')", "ui/Button.BUTTN-VR-S01.svg": "<svg/>"}, "ui/Button.vr.test.ts")
 	v, d := checkVRScenariosTested("", buttonCode, root, g, testkit.WithComments(nil))
@@ -122,8 +122,8 @@ func TestVR_everyScenarioHasATestAndAnImage(t *testing.T) {
 }
 
 func TestVR_everyScenarioIsOfAState(t *testing.T) {
-	t.Run("VRSTC-B05: A VR scenario of a state the spec does not register", func(t *testing.T) {})
-	t.Run("VRSTC-B06: A VR scenario of no state", func(t *testing.T) {})
+	t.Run("VSCVR-B05: A VR scenario of a state the spec does not register", func(t *testing.T) {})
+	t.Run("VSCVR-B06: A VR scenario of no state", func(t *testing.T) {})
 	root, g := vrFixture(t, map[string]string{"ui/Button.feature": featureVRStates("S01", "S03") +
 		"\n  @BUTTN-VR @vr-level\n  Scenario: every state\n    Given x\n"})
 	v, d := checkVRScenariosOfStates("", buttonCode, root, g, testkit.WithComments(nil))
@@ -137,7 +137,7 @@ func TestVR_everyScenarioIsOfAState(t *testing.T) {
 }
 
 func TestVR_everyTestIsOfAScenario(t *testing.T) {
-	t.Run("VRSTC-B07: A VR test of a scenario the feature does not declare", func(t *testing.T) {})
+	t.Run("VSCVR-B07: A VR test of a scenario the feature does not declare", func(t *testing.T) {})
 	root, g := vrFixture(t, map[string]string{"ui/Button.feature": featureVRStates("S01"),
 		"ui/Button.vr.test.ts": "BUTTN-VR-S01 BUTTN-VR-S03"}, "ui/Button.vr.test.ts")
 	if v, d := checkVRTestsOfScenarios("", buttonCode, root, g, testkit.WithComments(nil)); v != Fail || !strings.Contains(d, "BUTTN-VR-S03 (ui/Button.vr.test.ts)") ||
@@ -151,9 +151,9 @@ func TestVR_everyTestIsOfAScenario(t *testing.T) {
 }
 
 func TestVR_readingTheUnit(t *testing.T) {
-	t.Run("VRSTC-B08: A VR scenario carries the regime tag and the state's code, in either form", func(t *testing.T) {})
-	t.Run("VRSTC-B09: Which tests are of the unit", func(t *testing.T) {})
-	t.Run("VRSTC-E04: A test that cannot be read is read by its path", func(t *testing.T) {})
+	t.Run("VSCVR-B08: A VR scenario carries the regime tag and the state's code, in either form", func(t *testing.T) {})
+	t.Run("VSCVR-B09: Which tests are of the unit", func(t *testing.T) {})
+	t.Run("VSCVR-E04: A test that cannot be read is read by its path", func(t *testing.T) {})
 	feature := "Feature: Button\n  @BUTTN-S01 @vr-level\n  Scenario: a\n  @BUTTN-VR-S02 @vr-level\n  Scenario: b\n  @BUTTN-S01 @unit-level\n  Scenario: c\n"
 	root, g := vrFixture(t, map[string]string{"ui/Button.feature": feature,
 		".maestro/screens/Button/capture.yaml": "takeScreenshot: BUTTN-VR-S01",
@@ -174,7 +174,7 @@ func TestVR_readingTheUnit(t *testing.T) {
 }
 
 func TestVR_oneStateNeverAnswersForAnother(t *testing.T) {
-	t.Run("VRSTC-I01: One state never answers for another", func(t *testing.T) {})
+	t.Run("VSCVR-I01: One state never answers for another", func(t *testing.T) {})
 	root, g := vrFixture(t, map[string]string{"ui/Button.feature": featureVRStates("S01"),
 		"ui/Button.vr.test.ts": "BUTTN-VR-S01", "ui/Button.BUTTN-VR-S01.png": "x"}, "ui/Button.vr.test.ts")
 	for name, check := range vrChecks {
@@ -189,7 +189,7 @@ func TestVR_oneStateNeverAnswersForAnother(t *testing.T) {
 }
 
 func TestVR_stateLetter(t *testing.T) {
-	t.Run("VRSTC-B10: The State letter comes from the project's rule types", func(t *testing.T) {})
+	t.Run("VSCVR-B10: The State letter comes from the project's rule types", func(t *testing.T) {})
 	if l := stateLetter(nil); l != "S" {
 		t.Errorf("default = %q", l)
 	}
@@ -200,7 +200,7 @@ func TestVR_stateLetter(t *testing.T) {
 }
 
 func TestVRBaseline_otherImageFormats(t *testing.T) {
-	t.Run("VRSTC-B11: vr-baseline accepts other image formats", func(t *testing.T) {})
+	t.Run("VSCVR-B11: vr-baseline accepts other image formats", func(t *testing.T) {})
 	root := t.TempDir()
 	must(t, os.MkdirAll(filepath.Join(root, "tela"), 0o755))
 	must(t, os.WriteFile(filepath.Join(root, "tela", "T.TCDTX-VR-loaded.jpg"), []byte("jpg"), 0o644))
@@ -210,7 +210,7 @@ func TestVRBaseline_otherImageFormats(t *testing.T) {
 }
 
 func TestVR_aStateIsExemptedWithAReason(t *testing.T) {
-	t.Run("VRSTC-B12: A state with no visual value is exempted with @no-vr and a reason", func(t *testing.T) {})
+	t.Run("VSCVR-B12: A state with no visual value is exempted with @no-vr and a reason", func(t *testing.T) {})
 	spec := "<!-- @anchors\n  code: BUTTN\n-->\n# Button\n\n| State | Name | Note |\n| --- | --- | --- |\n" +
 		"| BUTTN-S01 | Enabled | |\n| BUTTN-S02 | Loading | @no-vr: transient, the spinner has its own capture |\n\n" +
 		"### BUTTN-S03: Pressed @no-vr\n"
@@ -226,7 +226,7 @@ func TestVR_aStateIsExemptedWithAReason(t *testing.T) {
 }
 
 func TestVR_aReasonCitingAnotherStateExemptsOnlyItsOwn(t *testing.T) {
-	t.Run("VRSTC-B15: A @no-vr exempts the code of its own row, never a code its reason mentions", func(t *testing.T) {})
+	t.Run("VSCVR-B15: A @no-vr exempts the code of its own row, never a code its reason mentions", func(t *testing.T) {})
 	spec := "<!-- @anchors\n  code: BUTTN\n-->\n# Button\n\n| State | Name | Note |\n| --- | --- | --- |\n" +
 		"| BUTTN-S01 | Enabled | |\n| BUTTN-S02 | Loading | @no-vr: same frame as BUTTN-S01; only the text changes |\n\n" +
 		"### BUTTN-S03: Pressed @no-vr: looks like BUTTN-S01\n"
@@ -240,8 +240,8 @@ func TestVR_aReasonCitingAnotherStateExemptsOnlyItsOwn(t *testing.T) {
 }
 
 func TestVR_messagesAndRegisteredStates(t *testing.T) {
-	t.Run("VRSTC-B13: Every message is captured like a state", func(t *testing.T) {})
-	t.Run("VRSTC-B14: The states registered are those of the States section", func(t *testing.T) {})
+	t.Run("VSCVR-B13: Every message is captured like a state", func(t *testing.T) {})
+	t.Run("VSCVR-B14: The states registered are those of the States section", func(t *testing.T) {})
 	withMessage := specVR + "\n## User Messages\n| Rule | Condition | Message |\n| --- | --- | --- |\n| `BUTTN-M01` | refused | \"Try again\" |\n"
 	root, g := vrFixture(t, map[string]string{"ui/Button.spec.md": withMessage, "ui/Button.feature": featureVRStates("S01", "S02")})
 	if v, d := checkVRStatesCovered("", buttonCode, root, g, testkit.WithComments(nil)); v != Fail || !strings.Contains(d, "BUTTN-M01") || strings.Contains(d, "BUTTN-S0") {

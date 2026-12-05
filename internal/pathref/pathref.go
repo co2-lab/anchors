@@ -1,5 +1,5 @@
 // @anchors
-//   code: PTRFC
+//   code: PTAPP
 //   ref: PTRFS
 
 // Package pathref reads the file a path of anchors.yaml names: a file of the project, or an

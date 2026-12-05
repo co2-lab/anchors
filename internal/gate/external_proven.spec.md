@@ -1,6 +1,6 @@
 <!-- @anchors
   code: EXPRS
-  updated_at: 2026-11-18
+  updated_at: 2026-12-05
   layer: gate
 -->
 # ExternalProven — a file that calls a real system is proven by a test that reached it
@@ -16,7 +16,7 @@ condition outside the key schema, an owner field the API refused —, each green
 The unit tests were right about the unit; no gate asked whether any proof of the file ever met
 the real system.
 
-The project declares its real systems (`external_systems:`, EXSSA): how a call to each is
+The project declares its real systems (`external_systems:`, EXSYX): how a call to each is
 recognised, and the suite layers that reach it. A code file that calls one asks a test of its
 own — derived beside it by the project's templates, importing it, or testing the feature that
 covers its spec — that passed in one of those layers. A file whose calls stay behind a flag, or
@@ -26,7 +26,7 @@ that only a CI may run against the system, waives it with `@no-external-proof: <
 
 | Input | Accepts | Outside the domain | Who guarantees |
 | --- | --- | --- | --- |
-| the systems | `external_systems:` | — | the configuration (EXSSA) |
+| the systems | `external_systems:` | — | the configuration (EXSYX) |
 | the file's tests | derived beside it (`derived`), reaching it by an edge, or testing the feature of its spec | — | the map |
 | a test's proof | its ingested signal, by suite layer | — | the ingestion |
 

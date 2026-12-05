@@ -1,6 +1,6 @@
 // @anchors
-//   code: OLDTS
-//   ref: OLDLS
+//   code: OLTSL
+//   ref: LDLXC
 
 package oldlexicon
 
@@ -18,7 +18,7 @@ import (
 )
 
 func TestFamilyLexicon_isAnExample(t *testing.T) {
-	t.Run("OLDLS-B01: Each family has an example of the lexicon, never applied by itself", func(t *testing.T) {})
+	t.Run("LDLXC-B01: Each family has an example of the lexicon, never applied by itself", func(t *testing.T) {})
 	ex := FamilyLexicon("go")
 	base := dialectFamilies["go"]
 	if ex == nil || ex.ExportedFunc != base.ExportedFunc || ex.Cursor != base.Cursor || ex.ParamName != base.ParamName ||
@@ -34,14 +34,14 @@ func TestFamilyLexicon_isAnExample(t *testing.T) {
 }
 
 func TestFamilyLexicon_ignoresCase(t *testing.T) {
-	t.Run("OLDLS-B02: The family name is matched ignoring case", func(t *testing.T) {})
+	t.Run("LDLXC-B02: The family name is matched ignoring case", func(t *testing.T) {})
 	if ex := FamilyLexicon("TS"); ex == nil || ex.ExportedFunc != dialectFamilies["ts"].ExportedFunc {
 		t.Errorf("family TS must resolve to ts, got %+v", ex)
 	}
 }
 
 func TestFamilyLexicon_unknownFamilyHasNone(t *testing.T) {
-	t.Run("OLDLS-B03: An unknown family has no example, and the known ones are listed in order", func(t *testing.T) {})
+	t.Run("LDLXC-B03: An unknown family has no example, and the known ones are listed in order", func(t *testing.T) {})
 	if ex := FamilyLexicon("cobol"); ex != nil {
 		t.Errorf("an unknown family has no example, got %+v", ex)
 	}
@@ -57,7 +57,7 @@ func TestFamilyLexicon_unknownFamilyHasNone(t *testing.T) {
 }
 
 func TestFamilyLexicon_namingConventions(t *testing.T) {
-	t.Run("OLDLS-B04: Every family's example carries the two naming conventions", func(t *testing.T) {})
+	t.Run("LDLXC-B04: Every family's example carries the two naming conventions", func(t *testing.T) {})
 	for _, fam := range KnownDialectFamilies() {
 		if ex := FamilyLexicon(fam); ex.SetPromise != defaultSetPromise || ex.SetSlice != defaultSetSlice {
 			t.Errorf("%s: the example names the set conventions, got %q / %q", fam, ex.SetPromise, ex.SetSlice)
@@ -69,7 +69,7 @@ func TestFamilyLexicon_namingConventions(t *testing.T) {
 }
 
 func TestDialectFamilies_everyPatternCompiles(t *testing.T) {
-	t.Run("OLDLS-I01: Every pattern a family or a naming default brings compiles", func(t *testing.T) {})
+	t.Run("LDLXC-I01: Every pattern a family or a naming default brings compiles", func(t *testing.T) {})
 	for _, fam := range KnownDialectFamilies() {
 		d := example(fam)
 		pats := []string{d.ExportedFunc, d.ParamName, d.Loop, d.Cursor, d.CollectionQuery, d.HTTPStatus, d.HTTPStatusDynamic, d.SetPromise, d.SetSlice}
@@ -84,7 +84,7 @@ func TestDialectFamilies_everyPatternCompiles(t *testing.T) {
 }
 
 func TestDialectFamilies_noVendorQuery(t *testing.T) {
-	t.Run("OLDLS-X01: No family brings a collection query, which is the project's to declare", func(t *testing.T) {})
+	t.Run("LDLXC-X01: No family brings a collection query, which is the project's to declare", func(t *testing.T) {})
 	for _, fam := range KnownDialectFamilies() {
 		if q := example(fam).CollectionQuery; q != "" {
 			t.Errorf("family %s brings collection_query %q", fam, q)
@@ -95,7 +95,7 @@ func TestDialectFamilies_noVendorQuery(t *testing.T) {
 // The Go family recognises both shapes of error handling, the plain check and the one with
 // an init statement.
 func TestFalliblePatterns_familyKnowsThemAndDoesNotImposeThem(t *testing.T) {
-	t.Run("OLDLS-B14: A family knows its fallible patterns and does not impose them on a project that declared none", func(t *testing.T) {})
+	t.Run("LDLXC-B14: A family knows its fallible patterns and does not impose them on a project that declared none", func(t *testing.T) {})
 	found := false
 	for _, p := range FamilyFalliblePatterns("TS") {
 		if strings.Contains(p.Call, "Query") {
@@ -143,7 +143,7 @@ func TestFalliblePatterns_familyKnowsThemAndDoesNotImposeThem(t *testing.T) {
 }
 
 func TestFalliblePatterns_familySaysWhatPropagates(t *testing.T) {
-	t.Run("OLDLS-B16: A family's fallible patterns say when a call propagates", func(t *testing.T) {})
+	t.Run("LDLXC-B16: A family's fallible patterns say when a call propagates", func(t *testing.T) {})
 	propagates := func(fam, text string) bool {
 		for _, p := range FamilyFalliblePatterns(fam) {
 			re := regexp.MustCompile(p.Call)
@@ -173,7 +173,7 @@ func TestFalliblePatterns_familySaysWhatPropagates(t *testing.T) {
 }
 
 func TestDialectFor_ocaml(t *testing.T) {
-	t.Run("OLDLS-B15: The OCaml family reads OCaml", func(t *testing.T) {})
+	t.Run("LDLXC-B15: The OCaml family reads OCaml", func(t *testing.T) {})
 	d := example("OCaml")
 	src := "open Lexer\nopen! Base.Option\nlet parse x =\n  let local = x in local\nlet rec walk' t = t\nlet home = Sys.getenv_opt \"HOME\"\n"
 	var exported []string
@@ -202,7 +202,7 @@ func TestDialectFor_ocaml(t *testing.T) {
 }
 
 func TestFamilyTestHandles_anExampleNeverApplied(t *testing.T) {
-	t.Run("OLDLS-B17: The ts family has an example of the test handle patterns, never applied by itself", func(t *testing.T) {})
+	t.Run("LDLXC-B17: The ts family has an example of the test handle patterns, never applied by itself", func(t *testing.T) {})
 	ex := FamilyTestHandles("TS", "data-testid")
 	if ex == nil || len(ex.Exposed) == 0 || len(ex.Queried) == 0 || !strings.Contains(ex.Exposed[0].Re, "data-testid") {
 		t.Fatalf("the ts example reads the project's attribute: %+v", ex)
@@ -233,7 +233,7 @@ func TestFamilyTestHandles_anExampleNeverApplied(t *testing.T) {
 }
 
 func TestFamilyChain_examples(t *testing.T) {
-	t.Run("OLDLS-B19: The families have an example of the chain patterns", func(t *testing.T) {})
+	t.Run("LDLXC-B19: The families have an example of the chain patterns", func(t *testing.T) {})
 	paths := func(family, src, rel string) []string {
 		var out []string
 		for _, m := range FamilyChain(family).Imports.FindAll(src, rel) {
@@ -267,7 +267,7 @@ func TestFamilyChain_examples(t *testing.T) {
 }
 
 func TestFamilyMocksAndRoutePattern(t *testing.T) {
-	t.Run("OLDLS-B20: The families' examples of the mock shapes and the route pattern", func(t *testing.T) {})
+	t.Run("LDLXC-B20: The families' examples of the mock shapes and the route pattern", func(t *testing.T) {})
 	ts := FamilyMocks("ts")
 	if ts == nil || !regexp.MustCompile(ts.MockDetect).MatchString(`jest.mock('./x'`) ||
 		!regexp.MustCompile(ts.MockFactory).MatchString(`jest.mock('./x', () => ({}))`) || regexp.MustCompile(ts.MockFactory).MatchString(`jest.mock('./x')`) ||
@@ -289,7 +289,7 @@ func TestFamilyMocksAndRoutePattern(t *testing.T) {
 }
 
 func TestFamilyTestHandles_derivedHead(t *testing.T) {
-	t.Run("OLDLS-B21: The exposed patterns read a handle whose head is the caller's", func(t *testing.T) {})
+	t.Run("LDLXC-B21: The exposed patterns read a handle whose head is the caller's", func(t *testing.T) {})
 	ex := FamilyTestHandles("ts", "testID").Exposed
 	seg := func(src string) (string, bool) {
 		for _, m := range ex.FindAll(src, "x.tsx") {
@@ -316,7 +316,7 @@ func TestFamilyTestHandles_derivedHead(t *testing.T) {
 }
 
 func TestDialect_genericBasenames(t *testing.T) {
-	t.Run("OLDLS-B22: The generic file names are the project's", func(t *testing.T) {})
+	t.Run("LDLXC-B22: The generic file names are the project's", func(t *testing.T) {})
 	d := config.Dialect{GenericBasenames: []string{"handler", "index"}}
 	if !d.IsGenericBasename("Handler") || !d.IsGenericBasename("INDEX") || d.IsGenericBasename("metadata") {
 		t.Error("the declared names, ignoring case")
@@ -330,7 +330,7 @@ func TestDialect_genericBasenames(t *testing.T) {
 }
 
 func TestFamilyChain_typeImportEitherWay(t *testing.T) {
-	t.Run("OLDLS-B23: The ts example reads a types-only import written any of three ways", func(t *testing.T) {})
+	t.Run("LDLXC-B23: The ts example reads a types-only import written any of three ways", func(t *testing.T) {})
 	re := regexp.MustCompile(FamilyChain("ts").TypeImportPattern)
 	for src, want := range map[string]bool{
 		"import type { A } from 'x'":              true,
@@ -363,7 +363,7 @@ func example(family string) config.Dialect {
 }
 
 func TestGoHandlePatternsSeeBothShapes(t *testing.T) {
-	t.Run("OLDLS-B07: The Go family recognises both shapes of error handling", func(t *testing.T) {})
+	t.Run("LDLXC-B07: The Go family recognises both shapes of error handling", func(t *testing.T) {})
 	d := example("go")
 	for _, line := range []string{"if err != nil {", "if err := os.Remove(p); err != nil {"} {
 		found := false
@@ -381,7 +381,7 @@ func TestGoHandlePatternsSeeBothShapes(t *testing.T) {
 // GORM keeps the error in a field and Go code returns sentinel errors; neither carries the
 // word `err`, and a repository that handled and propagated both failed the failure gates.
 func TestGoPatternsSeeFieldAndSentinelErrors(t *testing.T) {
-	t.Run("OLDLS-B12: The Go family sees an error in a field and a sentinel error", func(t *testing.T) {})
+	t.Run("LDLXC-B12: The Go family sees an error in a field and a sentinel error", func(t *testing.T) {})
 	d := example("go")
 	any := func(pats []string, line string) bool {
 		for _, p := range pats {
@@ -407,7 +407,7 @@ func TestGoPatternsSeeFieldAndSentinelErrors(t *testing.T) {
 }
 
 func TestFamiliesSayHowATestIsWritten(t *testing.T) {
-	t.Run("OLDLS-B08: The Go and TS families say how a test is written", func(t *testing.T) {})
+	t.Run("LDLXC-B08: The Go and TS families say how a test is written", func(t *testing.T) {})
 	re := func(family string) *regexp.Regexp {
 		d := example(family)
 		if d.Tests == nil || d.Tests.Pattern == "" {
@@ -447,7 +447,7 @@ func TestFamiliesSayHowATestIsWritten(t *testing.T) {
 }
 
 func TestTSFamilyRecognisesCatchWithoutBinding(t *testing.T) {
-	t.Run("OLDLS-B09: The TS family recognises catch with or without its binding", func(t *testing.T) {})
+	t.Run("LDLXC-B09: The TS family recognises catch with or without its binding", func(t *testing.T) {})
 	d := example("ts")
 	handles := func(src string) bool {
 		for _, p := range d.HandlePatterns {
@@ -470,7 +470,7 @@ func TestTSFamilyRecognisesCatchWithoutBinding(t *testing.T) {
 }
 
 func TestDialectAssertionByFamily(t *testing.T) {
-	t.Run("OLDLS-B10: The families say what an assertion is, and a project may declare only its own", func(t *testing.T) {})
+	t.Run("LDLXC-B10: The families say what an assertion is, and a project may declare only its own", func(t *testing.T) {})
 	goD := example("go")
 	if goD.Tests == nil || !regexp.MustCompile(goD.Tests.Assertion).MatchString(`t.Errorf("x")`) ||
 		regexp.MustCompile(goD.Tests.Assertion).MatchString(`t.Run("x")`) {
@@ -492,7 +492,7 @@ func TestDialectAssertionByFamily(t *testing.T) {
 }
 
 func TestDialectDefinitionByFamily(t *testing.T) {
-	t.Run("OLDLS-B11: The families say how code defines a name", func(t *testing.T) {})
+	t.Run("LDLXC-B11: The families say how code defines a name", func(t *testing.T) {})
 	names := func(family, code string) []string {
 		re := regexp.MustCompile(example(family).Definition)
 		owner := re.SubexpIndex("owner")
@@ -534,7 +534,7 @@ func TestDialectDefinitionByFamily(t *testing.T) {
 }
 
 func TestEnvReadPattern(t *testing.T) {
-	t.Run("OLDLS-B13: Each family reads environment variables its own way", func(t *testing.T) {})
+	t.Run("LDLXC-B13: Each family reads environment variables its own way", func(t *testing.T) {})
 	reads := map[string]string{
 		"go": `os.Getenv("A")`, "ts": `process.env.A`, "python": `os.environ["A"]`, "java": `System.getenv("A")`,
 		"kotlin": `System.getenv("A")`, "rust": `env::var("A")`, "ruby": `ENV["A"]`, "php": `getenv('A')`,
@@ -564,7 +564,7 @@ func TestEnvReadPattern(t *testing.T) {
 }
 
 func TestDialect_chainPatterns(t *testing.T) {
-	t.Run("OLDLS-B18: The chain patterns are the dialect's, and a family gives none by itself", func(t *testing.T) {})
+	t.Run("LDLXC-B18: The chain patterns are the dialect's, and a family gives none by itself", func(t *testing.T) {})
 	c, err := load(t, "version: 8\nlayers: {}\ndialect:\n  imports: ['from (?P<path>\\S+)']\n  import_names: ['import (?P<name>\\w+)']\n  declarations: ['def (?P<name>\\w+)', 'export default(?P<default>)']\n")
 	if err != nil {
 		t.Fatal(err)
@@ -581,7 +581,7 @@ func TestDialect_chainPatterns(t *testing.T) {
 }
 
 func TestDefaultSetPromise(t *testing.T) {
-	t.Run("OLDLS-B05: The set-promise verb is recognised after a provider prefix and never inside a word", func(t *testing.T) {})
+	t.Run("LDLXC-B05: The set-promise verb is recognised after a provider prefix and never inside a word", func(t *testing.T) {})
 	re := config.Dialect{}.Compile(defaultSetPromise)
 	if re == nil {
 		t.Fatal("the default set_promise must compile")
@@ -599,7 +599,7 @@ func TestDefaultSetPromise(t *testing.T) {
 }
 
 func TestDefaultSetSlice(t *testing.T) {
-	t.Run("OLDLS-B06: The set-slice convention is a query verb opening the name, followed by a slice word", func(t *testing.T) {})
+	t.Run("LDLXC-B06: The set-slice convention is a query verb opening the name, followed by a slice word", func(t *testing.T) {})
 	re := config.Dialect{}.Compile(defaultSetSlice)
 	for _, name := range []string{"listRecent", "get_first", "fetchTopItems", "buscarPrimeiros"} {
 		if !re.MatchString(name) {
@@ -624,7 +624,7 @@ func load(t *testing.T, yaml string) (*config.Config, error) {
 }
 
 func TestFamilyNavigationCall(t *testing.T) {
-	t.Run("OLDLS-B24: The ts family has an example of a navigation call, another family none", func(t *testing.T) {})
+	t.Run("LDLXC-B24: The ts family has an example of a navigation call, another family none", func(t *testing.T) {})
 	if !strings.Contains(FamilyNavigationCall("ts"), "(?P<route>") || FamilyNavigationCall("go") != "" {
 		t.Errorf("ts: %q, go: %q", FamilyNavigationCall("ts"), FamilyNavigationCall("go"))
 	}

@@ -1,6 +1,6 @@
 // @anchors
-//   code: PSRTA
-//   ref: PSRSA
+//   code: PRTPA
+//   ref: PSRVA
 
 package config
 
@@ -21,7 +21,7 @@ func loadPushReview(t *testing.T, section string) (*Config, error) {
 }
 
 func TestPushReview_declared(t *testing.T) {
-	t.Run("PSRSA-B01: The section declares the review, the judgments, the file and the retention", func(t *testing.T) {})
+	t.Run("PSRVA-B01: The section declares the review, the judgments, the file and the retention", func(t *testing.T) {})
 	c, err := loadPushReview(t, "  required: true\n  require_judgment: true\n  file: docs/reviews.md\n  retention: 30d\n")
 	if err != nil {
 		t.Fatal(err)
@@ -48,7 +48,7 @@ func TestPushReview_declared(t *testing.T) {
 }
 
 func TestPushReview_refused(t *testing.T) {
-	t.Run("PSRSA-E01: A retention or a file that cannot hold refuses the configuration", func(t *testing.T) {})
+	t.Run("PSRVA-E01: A retention or a file that cannot hold refuses the configuration", func(t *testing.T) {})
 	for want, section := range map[string]string{
 		"push_review.retention": "  retention: 30\n",
 		"push_review.file":      "  file: /tmp/reviews.md\n",
@@ -63,7 +63,7 @@ func TestPushReview_refused(t *testing.T) {
 }
 
 func TestPushReview_aFolder(t *testing.T) {
-	t.Run("PSRSA-B02: dir: names a folder that holds one file per review, in place of file:", func(t *testing.T) {})
+	t.Run("PSRVA-B02: dir: names a folder that holds one file per review, in place of file:", func(t *testing.T) {})
 	c, err := loadPushReview(t, "  required: true\n  dir: docs/reviews/\n")
 	if err != nil || c.PushReview.ReviewsPath() != "docs/reviews/" {
 		t.Errorf("a folder: %v %v", c, err)

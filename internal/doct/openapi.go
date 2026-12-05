@@ -1,6 +1,6 @@
 // @anchors
 //   code: OPAPP
-//   ref: OPNAP
+//   ref: PNPOE
 
 package doct
 

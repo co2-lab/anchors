@@ -1,6 +1,6 @@
 // @anchors
-//   code: PRVLG
-//   ref: PRVLS
+//   code: PSINP
+//   ref: PSHRV
 
 // Package pushreview keeps the reviews a push carries: the file the repository holds, one
 // entry per review, newest first — when, by whom, the verdict, the commits it covers and what

@@ -158,7 +158,7 @@ func TestSpecRealizesDoctrine_declaredPassesAndTbdDefers(t *testing.T) {
 // An OPEN QUESTION (`-Q`) is not a realizable rule, and demanding a realizer for one
 // would ask a spec to concretise the very thing still undecided.
 //
-// Found against the real doctrine: `VGRUP-Q01` records a decision about how the grouping
+// Found against the real doctrine: `VRGRV-Q01` records a decision about how the grouping
 // filter should work, and the gate accused it of having no realizer. The only way to
 // comply would be to answer the question inside a spec — which is where it must NOT be
 // answered. `open-questions-resolved` is the gate that charges a `-Q`, and it charges the

@@ -1,6 +1,6 @@
 // @anchors
 //   code: DHTDP
-//   ref: DEPHN
+//   ref: DPHND
 
 package gate
 
@@ -13,7 +13,7 @@ import (
 )
 
 func TestDependencyHonored_theTableIsGone(t *testing.T) {
-	t.Run("DEPHN-B09: A spec still carrying a Dependencies table diverges, pointing at the migration", func(t *testing.T) {})
+	t.Run("DPHND-B09: A spec still carrying a Dependencies table diverges, pointing at the migration", func(t *testing.T) {})
 	spec := mapx.Node{ID: "pay.spec.md", Kind: mapx.KindSpec}
 	table := "# Pay\n\n## Dependencies\n\n| Code | File | Method |\n| --- | --- | --- |\n| DEP1 | `a.ts` | `x` |\n| `DEP2` | `b.ts` | `y` |\n"
 	v, msg := checkDependencyHonored(table, spec, "", nil, testkit.WithComments(nil))

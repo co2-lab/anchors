@@ -1,11 +1,11 @@
 <!-- @anchors
-  code: LDCFS
-  updated_at: 2026-11-19
+  code: LDOAA
+  updated_at: 2026-12-05
   layer: config
 -->
 # Workload — what each kind of run costs, so heavy runs wait for one another
 
-> **Code**: `LDCFS`
+> **Code**: `LDOAA`
 
 ## Overview
 
@@ -36,18 +36,18 @@ load:
 
 | Input | Accepts | Outside the domain | Who guarantees |
 | --- | --- | --- | --- |
-| `levels` | a name → `cpu` (positive) and `memory` (a number and B, KB, MB, GB or TB) | no CPU, an unreadable size | this unit (`LDCFS-E01`) |
-| `tasks` | `test`, `mutation`, `gate`, each with `default`, `wait_limit`, `scopes` (file pattern → level, in order) | another task, an undeclared level, a pattern that is no glob, another key | this unit and the strict load (`LDCFS-E01`) |
-| `wait_limit` | a duration (`30s`, `5m`, `1h`) | anything else | this unit (`LDCFS-E01`) |
+| `levels` | a name → `cpu` (positive) and `memory` (a number and B, KB, MB, GB or TB) | no CPU, an unreadable size | this unit (`LDOAA-E01`) |
+| `tasks` | `test`, `mutation`, `gate`, each with `default`, `wait_limit`, `scopes` (file pattern → level, in order) | another task, an undeclared level, a pattern that is no glob, another key | this unit and the strict load (`LDOAA-E01`) |
+| `wait_limit` | a duration (`30s`, `5m`, `1h`) | anything else | this unit (`LDOAA-E01`) |
 
 ## Effects
 
 | Effect | Description |
 | --- | --- |
-| `LDCFS-B01` | `load:` declares levels over the defaults (light 1 CPU / 512 MB, medium 2 CPU / 2 GB, heavy 4 CPU / 6 GB); a run of a task takes the level of the first scope one of its files matches, else the task's default, else medium; it may wait the task's limit, else the project's, else 5 minutes; and CI admits through the queue only with `ci: true`. (`LevelCost`, `LevelFor`, `WaitLimitFor`, `ParseBytes`) |
+| `LDOAA-B01` | `load:` declares levels over the defaults (light 1 CPU / 512 MB, medium 2 CPU / 2 GB, heavy 4 CPU / 6 GB); a run of a task takes the level of the first scope one of its files matches, else the task's default, else medium; it may wait the task's limit, else the project's, else 5 minutes; and CI admits through the queue only with `ci: true`. (`LevelCost`, `LevelFor`, `WaitLimitFor`, `ParseBytes`) |
 
 ## Errors
 
 | Code | Condition | Result | Why |
 | --- | --- | --- | --- |
-| `LDCFS-E01` | A level with no CPU or an unreadable memory, a task the queue does not admit, a level no one declares, a scope pattern that is no glob, a duration that is not one, or a key the block does not know. | The configuration does not load, naming the field. | A cost that reads nothing would admit a run the machine cannot hold, or none. |
+| `LDOAA-E01` | A level with no CPU or an unreadable memory, a task the queue does not admit, a level no one declares, a scope pattern that is no glob, a duration that is not one, or a key the block does not know. | The configuration does not load, naming the field. | A cost that reads nothing would admit a run the machine cannot hold, or none. |

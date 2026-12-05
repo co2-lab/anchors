@@ -1,6 +1,6 @@
 // @anchors
-//   code: TMFLT
-//   ref: TFSTM
+//   code: TMINT
+//   ref: TMTIE
 
 package testsig
 

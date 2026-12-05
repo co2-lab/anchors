@@ -1,6 +1,6 @@
 // @anchors
-//   code: TBYTA
-//   ref: TBYSA
+//   code: TBTTS
+//   ref: TSBYT
 
 package config
 
@@ -21,7 +21,7 @@ func loadBypass(t *testing.T, block string) (*Config, error) {
 }
 
 func TestTestBypass_declared(t *testing.T) {
-	t.Run("TBYSA-B01: The project declares its bypasses and the layers that run the skipped path", func(t *testing.T) {})
+	t.Run("TSBYT-B01: The project declares its bypasses and the layers that run the skipped path", func(t *testing.T) {})
 	c, err := loadBypass(t, "  patterns: ['E2E === .true.\\)\\s*return']\n  proven_by: [integration]\n")
 	if err != nil {
 		t.Fatal(err)
@@ -33,7 +33,7 @@ func TestTestBypass_declared(t *testing.T) {
 }
 
 func TestTestBypass_refused(t *testing.T) {
-	t.Run("TBYSA-E01: A bypass declaration that cannot hold refuses the configuration", func(t *testing.T) {})
+	t.Run("TSBYT-E01: A bypass declaration that cannot hold refuses the configuration", func(t *testing.T) {})
 	for want, block := range map[string]string{
 		"patterns` is empty":    "  proven_by: [integration]\n",
 		"no regular expression": "  patterns: ['(']\n  proven_by: [integration]\n",

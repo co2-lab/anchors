@@ -1,11 +1,11 @@
 <!-- @anchors
-  code: VRSTC
-  updated_at: 2026-10-04
+  code: VSCVR
+  updated_at: 2026-12-05
   layer: gate
 -->
 # VRStatesCovered — each state of a visual unit tied to its visual regression, both ways
 
-> **Code**: `VRSTC`
+> **Code**: `VSCVR`
 
 ## Overview
 
@@ -48,33 +48,33 @@ its text. A baseline is `<Unit>.{CODE}-VR-S01[-variant].<ext>` beside the unit.
 
 | Effect | Description |
 | --- | --- |
-| `VRSTC-B01` | A node that is not code, a code file with no spec beside it (a part of the unit) and a spec with no code leave every gate without a verdict. |
-| `VRSTC-B02` | `vr-states-covered` fails naming each state of the spec with no VR scenario and no exemption, and the regime tag to use; with no state it leaves without a verdict. |
-| `VRSTC-B03` | `vr-scenarios-tested` fails naming each VR scenario that no VR test names; with no VR scenario it leaves without a verdict. |
-| `VRSTC-B04` | `vr-scenarios-tested` also fails naming each VR scenario with no image beside the unit, `<Unit>.{CODE}-VR-<state>` with an optional variant, as png, jpg, jpeg, webp, gif or svg, and the name to save it under. |
-| `VRSTC-B05` | `vr-scenarios-of-states` fails naming each VR scenario of a state the spec does not register, and each VR scenario of a state the spec exempts with `@no-vr`. |
-| `VRSTC-B06` | `vr-scenarios-of-states` fails naming each VR scenario that carries no state's code — a scenario capturing the whole unit at once. |
-| `VRSTC-B07` | `vr-tests-of-scenarios` fails naming each VR state a test names with no VR scenario in the feature, and the tests that name it; with no VR test it leaves without a verdict. |
-| `VRSTC-B08` | A VR scenario is a feature line carrying the visual-regime tag; its state is a `{CODE}-<state>` or `{CODE}-VR-<state>` code on that line. |
-| `VRSTC-B09` | A test is of the unit when its path names the unit's code, when it sits beside the unit under the unit's name, or when a folder of its path is named after the unit; an image is never a test. |
-| `VRSTC-B10` | The State letter is the one of the project's rule type whose term or a section starts with "state" or "estado"; without one, `S`. |
-| `VRSTC-B11` | `vr-baseline` accepts the same image formats for a VR scenario's baseline. |
-| `VRSTC-B13` | Every message the spec catalogs (the codes of its User Messages section) is captured like a state: a VR scenario `{CODE}-VR-M01`, a VR test and a baseline image, `@no-vr: <reason>` on its row exempting it — an error shows on the screen as its message, the state is the same. |
-| `VRSTC-B14` | The states a spec registers are the codes in its States section — whose title may carry a note in parentheses — when it has one; a state code cited elsewhere registers nothing. |
-| `VRSTC-B15` | A `@no-vr` exempts the code its line declares — the first cell of a table row, or the code before the marker — and never a code its reason mentions: "same frame as M03" exempts the row's own state, not M03. |
-| `VRSTC-B12` | A state is exempted from visual regression by `@no-vr: <reason>` on a line that declares it — its heading or its row in a states table. An exemption with no reason does not exempt: the state is still asked, and the failure names it as an exemption with no reason. |
+| `VSCVR-B01` | A node that is not code, a code file with no spec beside it (a part of the unit) and a spec with no code leave every gate without a verdict. |
+| `VSCVR-B02` | `vr-states-covered` fails naming each state of the spec with no VR scenario and no exemption, and the regime tag to use; with no state it leaves without a verdict. |
+| `VSCVR-B03` | `vr-scenarios-tested` fails naming each VR scenario that no VR test names; with no VR scenario it leaves without a verdict. |
+| `VSCVR-B04` | `vr-scenarios-tested` also fails naming each VR scenario with no image beside the unit, `<Unit>.{CODE}-VR-<state>` with an optional variant, as png, jpg, jpeg, webp, gif or svg, and the name to save it under. |
+| `VSCVR-B05` | `vr-scenarios-of-states` fails naming each VR scenario of a state the spec does not register, and each VR scenario of a state the spec exempts with `@no-vr`. |
+| `VSCVR-B06` | `vr-scenarios-of-states` fails naming each VR scenario that carries no state's code — a scenario capturing the whole unit at once. |
+| `VSCVR-B07` | `vr-tests-of-scenarios` fails naming each VR state a test names with no VR scenario in the feature, and the tests that name it; with no VR test it leaves without a verdict. |
+| `VSCVR-B08` | A VR scenario is a feature line carrying the visual-regime tag; its state is a `{CODE}-<state>` or `{CODE}-VR-<state>` code on that line. |
+| `VSCVR-B09` | A test is of the unit when its path names the unit's code, when it sits beside the unit under the unit's name, or when a folder of its path is named after the unit; an image is never a test. |
+| `VSCVR-B10` | The State letter is the one of the project's rule type whose term or a section starts with "state" or "estado"; without one, `S`. |
+| `VSCVR-B11` | `vr-baseline` accepts the same image formats for a VR scenario's baseline. |
+| `VSCVR-B13` | Every message the spec catalogs (the codes of its User Messages section) is captured like a state: a VR scenario `{CODE}-VR-M01`, a VR test and a baseline image, `@no-vr: <reason>` on its row exempting it — an error shows on the screen as its message, the state is the same. |
+| `VSCVR-B14` | The states a spec registers are the codes in its States section — whose title may carry a note in parentheses — when it has one; a state code cited elsewhere registers nothing. |
+| `VSCVR-B15` | A `@no-vr` exempts the code its line declares — the first cell of a table row, or the code before the marker — and never a code its reason mentions: "same frame as M03" exempts the row's own state, not M03. |
+| `VSCVR-B12` | A state is exempted from visual regression by `@no-vr: <reason>` on a line that declares it — its heading or its row in a states table. An exemption with no reason does not exempt: the state is still asked, and the failure names it as an exemption with no reason. |
 
 ## Invariants
 
 | Rule | Always holds | How it is proven |
 | --- | --- | --- |
-| `VRSTC-I01` | One state's scenario, test or image never answers for another state. | a unit whose S01 has scenario, test and image and whose S02 has none fails naming S02 alone |
+| `VSCVR-I01` | One state's scenario, test or image never answers for another state. | a unit whose S01 has scenario, test and image and whose S02 has none fails naming S02 alone |
 
 ## Errors
 
 | Code | Condition | Result | Why |
 | --- | --- | --- | --- |
-| `VRSTC-E01` | The spec beside the code file cannot be read, or there is none. | No verdict, saying there is no spec beside the unit's main file. | A part of the unit has no spec; failing it would charge every part of a screen. |
-| `VRSTC-E02` | The unit's feature cannot be read, or there is none. | It declares no VR scenario: every state lacks one. | A missing feature is the same gap as a feature without the scenarios. |
-| `VRSTC-E03` | Looking for a baseline image fails on the file system. | Counted as no image. | Unseen is not found; passing it would approve a state nobody captured. |
-| `VRSTC-E04` | A test of the unit cannot be read. | Only its path is read. | A capture flow named by its code still says what it captures; its text cannot be shown to. |
+| `VSCVR-E01` | The spec beside the code file cannot be read, or there is none. | No verdict, saying there is no spec beside the unit's main file. | A part of the unit has no spec; failing it would charge every part of a screen. |
+| `VSCVR-E02` | The unit's feature cannot be read, or there is none. | It declares no VR scenario: every state lacks one. | A missing feature is the same gap as a feature without the scenarios. |
+| `VSCVR-E03` | Looking for a baseline image fails on the file system. | Counted as no image. | Unseen is not found; passing it would approve a state nobody captured. |
+| `VSCVR-E04` | A test of the unit cannot be read. | Only its path is read. | A capture flow named by its code still says what it captures; its text cannot be shown to. |

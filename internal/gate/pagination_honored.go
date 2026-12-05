@@ -1,6 +1,6 @@
 // @anchors
 //   code: PHGPG
-//   ref: PGNHN
+//   ref: PGHNP
 
 package gate
 

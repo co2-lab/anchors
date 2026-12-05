@@ -1,5 +1,5 @@
 // @anchors
-//   code: GGTGD
+//   code: GDTSG
 //   ref: GDGTG
 
 package gate

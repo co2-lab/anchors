@@ -1,5 +1,5 @@
 // @anchors
-//   code: LDMWV
+//   code: MWAMM
 //   ref: LDQUS
 
 //go:build windows

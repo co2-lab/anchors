@@ -1,6 +1,6 @@
 // @anchors
 //   code: CUCGC
-//   ref: CRUCT
+//   ref: CUCCR
 
 package gate
 

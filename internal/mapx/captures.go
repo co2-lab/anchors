@@ -1,6 +1,6 @@
 // @anchors
 //   code: CPMPC
-//   ref: VRCPT
+//   ref: CPTRS
 
 package mapx
 

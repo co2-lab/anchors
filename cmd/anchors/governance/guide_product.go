@@ -108,7 +108,7 @@ reads it: no gate, no edge.
 The two answer different questions. The tag groups the FILES of a slice; doctrine decides
 the RULES that cut across units. A slice may have doctrine, doctrine may span slices, and
 neither implies the other. The reasons are written down in the vertical-grouping doctrine
-(` + "`VGRUP`" + `).
+(` + "`VRGRV`" + `).
 
 ## Freezes: what is kept as it is, recorded here
 

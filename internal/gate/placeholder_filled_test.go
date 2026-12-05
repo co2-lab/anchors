@@ -1,6 +1,6 @@
 // @anchors
 //   code: PFTPL
-//   ref: PLCFL
+//   ref: PLFLP
 
 package gate
 
@@ -13,7 +13,7 @@ import (
 	"github.com/co2-lab/anchors/internal/mapx"
 )
 
-// PLCFL-B01: A raw skeleton fails confrontation
+// PLFLP-B01: A raw skeleton fails confrontation
 //
 // TestEsqueletoCruEhReprovado guarda o falso verde mais caro medido: uma spec recém-saída
 // do `anchors new`, com `layer: TODO` e todas as regras em TODO, atravessava TODOS os
@@ -22,7 +22,7 @@ import (
 //
 // E o `anchors work spec` prometia, textualmente, "placeholder não preenchido reprova".
 func TestEsqueletoCruEhReprovado(t *testing.T) {
-	t.Run("PLCFL-B01: A raw skeleton fails confrontation", func(t *testing.T) {
+	t.Run("PLFLP-B01: A raw skeleton fails confrontation", func(t *testing.T) {
 		cru := `<!-- @anchors
   code: CRUXX
   layer: TODO
@@ -50,14 +50,14 @@ TODO: o que a unidade faz e para quem.
 	})
 }
 
-// PLCFL-I01: A section written on purpose to list pending work is not accused
+// PLFLP-I01: A section written on purpose to list pending work is not accused
 //
 // O falso positivo que derrubaria o gate: uma seção `## TODOs` é uma lista de pendências
 // que o autor escreveu DE PROPÓSITO. Medido em 77 specs de um projeto real. Confundi-la
 // com "o autor não escreveu nada" acusaria a maioria — e um gate que acusa a maioria é
 // desligado no primeiro dia, levando junto os que funcionam.
 func TestSecaoDeTodosLegitimaNaoEhAcusada(t *testing.T) {
-	t.Run("PLCFL-I01: A section written on purpose to list pending work is not accused", func(t *testing.T) {
+	t.Run("PLFLP-I01: A section written on purpose to list pending work is not accused", func(t *testing.T) {
 		spec := `<!-- @anchors
   code: REALX
   layer: business-logic
@@ -84,7 +84,7 @@ func TestPlaceholderFilled(t *testing.T) {
 	TestEsqueletoCruEhReprovado(t)
 	TestSecaoDeTodosLegitimaNaoEhAcusada(t)
 
-	t.Run("PLCFL-B02: A header field whose value is the marker fails", func(t *testing.T) {
+	t.Run("PLFLP-B02: A header field whose value is the marker fails", func(t *testing.T) {
 		headerMarkerSpec := `<!-- @anchors
   code: PHVAL
   layer: TODO
@@ -107,7 +107,7 @@ func TestPlaceholderFilled(t *testing.T) {
 
 	})
 
-	t.Run("PLCFL-B03: A table cell holding only the marker fails", func(t *testing.T) {
+	t.Run("PLFLP-B03: A table cell holding only the marker fails", func(t *testing.T) {
 		cellMarkerSpec := `<!-- @anchors
   code: PHVAL
   layer: gate
@@ -129,7 +129,7 @@ func TestPlaceholderFilled(t *testing.T) {
 		}
 	})
 
-	t.Run("PLCFL-B04: A title or body line opening with the marker fails", func(t *testing.T) {
+	t.Run("PLFLP-B04: A title or body line opening with the marker fails", func(t *testing.T) {
 		titleMarkerSpec := `<!-- @anchors
   code: PHVAL
   layer: gate
@@ -169,7 +169,7 @@ TODO: what the unit does and for whom.
 		}
 	})
 
-	t.Run("PLCFL-B05: The verdict names what was left behind", func(t *testing.T) {
+	t.Run("PLFLP-B05: The verdict names what was left behind", func(t *testing.T) {
 		multiSpec := `<!-- @anchors
   code: PHVAL
   layer: TODO
@@ -199,7 +199,7 @@ TODO: this is a very long placeholder line designed to verify that truncation at
 		}
 	})
 
-	t.Run("PLCFL-B06: An artifact with every marker replaced passes", func(t *testing.T) {
+	t.Run("PLFLP-B06: An artifact with every marker replaced passes", func(t *testing.T) {
 		cleanSpec := `<!-- @anchors
   code: PHVAL
   layer: gate
@@ -236,7 +236,7 @@ Feature: CleanFeature — every scenario is completed
 		}
 	})
 
-	t.Run("PLCFL-X01: The gate does not judge the quality of replacement text", func(t *testing.T) {
+	t.Run("PLFLP-X01: The gate does not judge the quality of replacement text", func(t *testing.T) {
 		poorQualitySpec := `<!-- @anchors
   code: JUNKX
   layer: gate
@@ -258,14 +258,14 @@ qwerty minimal meaningless text that replaced the template
 		}
 	})
 
-	// PLCFL-X02: the marker itself, in running prose, is NOT the evidence — the POSITION
+	// PLFLP-X02: the marker itself, in running prose, is NOT the evidence — the POSITION
 	// is. This spec uses the real marker the gate knows, deliberately placed outside every
 	// value position: every header field, table cell and rule title is written.
 	//
 	// The earlier version of this test used invented words (WIP, TBD) and passed for the
 	// wrong reason — the gate does not know those words at all, so it proved only that
 	// unknown words are ignored, never the distinction the rule actually claims.
-	t.Run("PLCFL-X02: a marker in running prose is not accused", func(t *testing.T) {
+	t.Run("PLFLP-X02: a marker in running prose is not accused", func(t *testing.T) {
 		proseSpec := `<!-- @anchors
   code: CUSTX
   layer: gate
@@ -299,7 +299,7 @@ The author still has TODO items to weigh here, and says so on purpose.
 }
 
 // The vocabulary is the PROJECT's (`placeholder_markers`), defaulting to the only word the
-// `anchors new` templates write. Decided in PLCFL-Q01.
+// `anchors new` templates write. Decided in PLFLP-Q01.
 func TestPlaceholderVocabulary(t *testing.T) {
 	fixmeSpec := `<!-- @anchors
   code: PHVAL
@@ -308,7 +308,7 @@ func TestPlaceholderVocabulary(t *testing.T) {
 -->
 # Placeholder Value — legitimate purpose
 `
-	t.Run("PLCFL-B07: The marker vocabulary is the project's, and TODO by default", func(t *testing.T) {})
+	t.Run("PLFLP-B07: The marker vocabulary is the project's, and TODO by default", func(t *testing.T) {})
 	// FIXME is no word the templates write: by default it is an ordinary value.
 	if v, msg := checkPlaceholderFilled(fixmeSpec, mapx.Node{Kind: mapx.KindSpec}, "", nil, testkit.WithComments(nil)); v != Pass {
 		t.Errorf("with the default vocabulary FIXME is a value, got %v (%s)", v, msg)

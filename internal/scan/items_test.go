@@ -1,5 +1,5 @@
 // @anchors
-//   code: AITRT
+//   code: ITTST
 //   ref: ARITR
 
 package scan

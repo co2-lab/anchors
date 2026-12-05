@@ -1,6 +1,6 @@
 // @anchors
-//   code: RPWRN
-//   ref: PRCRN
+//   code: PWIPR
+//   ref: RNSUX
 
 //go:build windows
 

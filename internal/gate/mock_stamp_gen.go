@@ -1,6 +1,6 @@
 // @anchors
 //   code: MSGGM
-//   ref: MKSTP
+//   ref: MSGMA
 
 package gate
 

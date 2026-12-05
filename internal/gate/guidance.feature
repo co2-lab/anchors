@@ -1,8 +1,8 @@
 # language: en
 # @anchors
-#   code: GGFGD
+#   code: GDFTG
 #   ref: GDGTG
-#   updated_at: 2026-10-11
+#   updated_at: 2026-12-05
 #   layer: feature
 
 @GDGTG

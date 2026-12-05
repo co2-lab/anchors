@@ -1,6 +1,6 @@
 // @anchors
 //   code: BDTSB
-//   ref: BDGRN
+//   ref: BDGTU
 
 package quality
 
@@ -28,7 +28,7 @@ func timedNode(id string, kind mapx.Kind, bySuite map[string]float64) mapx.Node 
 }
 
 func TestBudgetPlan(t *testing.T) {
-	t.Run("BDGRN-B01: The plan is the timed files fastest first, then the untimed", func(t *testing.T) {})
+	t.Run("BDGTU-B01: The plan is the timed files fastest first, then the untimed", func(t *testing.T) {})
 	g := &mapx.Graph{Nodes: []mapx.Node{
 		timedNode("slow_test.go", mapx.KindTest, map[string]float64{"out/junit.xml": 3}),
 		timedNode("b_test.go", mapx.KindTest, map[string]float64{"out/junit.xml": 1}),
@@ -47,7 +47,7 @@ func TestBudgetPlan(t *testing.T) {
 }
 
 func TestBudgetBatches(t *testing.T) {
-	t.Run("BDGRN-B02: Batches take what fits and then the untimed one by one", func(t *testing.T) {})
+	t.Run("BDGTU-B02: Batches take what fits and then the untimed one by one", func(t *testing.T) {})
 	timed := []timedFile{{"a", 1}, {"b", 2}, {"c", 4}}
 	untimed := []string{"x", "y"}
 	batch, restT, restU := nextBatch(timed, untimed, 3500*time.Millisecond, false)
@@ -74,7 +74,7 @@ func TestBudgetBatches(t *testing.T) {
 }
 
 func TestBudgetDeadlineStopsTheGroup(t *testing.T) {
-	t.Run("BDGRN-B03: A batch still running at the deadline is stopped with its group", func(t *testing.T) {})
+	t.Run("BDGTU-B03: A batch still running at the deadline is stopped with its group", func(t *testing.T) {})
 	dir := t.TempDir()
 	// The child outlives the shell: only a group kill stops it before it writes `late`.
 	start := time.Now()
@@ -185,7 +185,7 @@ func readLog(t *testing.T, dir string) []string {
 }
 
 func TestBudgetRunsFastestFirst(t *testing.T) {
-	t.Run("BDGRN-B04: A budget runs batches fastest first and reports what ran and what was left", func(t *testing.T) {})
+	t.Run("BDGTU-B04: A budget runs batches fastest first and reports what ran and what was left", func(t *testing.T) {})
 	g := &mapx.Graph{Nodes: []mapx.Node{
 		timedNode("slow_test.go", mapx.KindTest, map[string]float64{"out/junit.xml": 2}),
 		timedNode("fast_test.go", mapx.KindTest, map[string]float64{"out/junit.xml": 0.5}),
@@ -231,7 +231,7 @@ printf '{"schemaVersion":"1","thresholds":{"high":80,"low":60},"files":{"%s":{"l
 `
 
 func TestBudgetMutationOneFileAtATime(t *testing.T) {
-	t.Run("BDGRN-B05: A mutation budget runs one file per batch and records its time", func(t *testing.T) {})
+	t.Run("BDGTU-B05: A mutation budget runs one file per batch and records its time", func(t *testing.T) {})
 	g := &mapx.Graph{Nodes: []mapx.Node{timedNode("a.go", mapx.KindCode, nil), timedNode("b.go", mapx.KindCode, nil)}}
 	dir := budgetProject(t, "mutation", "sh mut.sh {{files}}", g)
 	out, err := runQ(t, newMutationCmd(), "--root", dir, "--budget", "60s")
@@ -253,7 +253,7 @@ func TestBudgetMutationOneFileAtATime(t *testing.T) {
 }
 
 func TestBudgetFailedBatchDoesNotStop(t *testing.T) {
-	t.Run("BDGRN-B06: A failed batch does not stop the budget", func(t *testing.T) {})
+	t.Run("BDGTU-B06: A failed batch does not stop the budget", func(t *testing.T) {})
 	g := &mapx.Graph{Nodes: []mapx.Node{timedNode("a_test.go", mapx.KindTest, nil), timedNode("b_test.go", mapx.KindTest, nil)}}
 	dir := budgetProject(t, "tests", "sh run.sh {{files}}; case {{files}} in *a_test.go) exit 1;; esac", g)
 	out, err := runQ(t, newTestCmd(), "--root", dir, "--budget", "60s")
@@ -266,7 +266,7 @@ func TestBudgetFailedBatchDoesNotStop(t *testing.T) {
 }
 
 func TestBudgetRefusesWhatItCannotRun(t *testing.T) {
-	t.Run("BDGRN-B07: What the budget cannot run is refused before anything runs", func(t *testing.T) {})
+	t.Run("BDGTU-B07: What the budget cannot run is refused before anything runs", func(t *testing.T) {})
 	g := &mapx.Graph{Nodes: []mapx.Node{timedNode("a_test.go", mapx.KindTest, nil)}}
 	yaml := suiteLayers + `tests:
   - layer: unit
@@ -297,7 +297,7 @@ func TestBudgetRefusesWhatItCannotRun(t *testing.T) {
 }
 
 func TestBudgetWithoutAMap(t *testing.T) {
-	t.Run("BDGRN-E02: A budget without a map is refused saying to build it", func(t *testing.T) {})
+	t.Run("BDGTU-E02: A budget without a map is refused saying to build it", func(t *testing.T) {})
 	g := &mapx.Graph{Nodes: []mapx.Node{timedNode("a_test.go", mapx.KindTest, nil)}}
 	dir := budgetProject(t, "tests", "sh run.sh {{files}}", g)
 	if err := os.Remove(filepath.Join(dir, mapx.DefaultPath)); err != nil {
@@ -312,7 +312,7 @@ func TestBudgetWithoutAMap(t *testing.T) {
 }
 
 func TestBudgetPlan_SuitePaths(t *testing.T) {
-	t.Run("BDGRN-B08: The plan holds only the suite's own files", func(t *testing.T) {})
+	t.Run("BDGTU-B08: The plan holds only the suite's own files", func(t *testing.T) {})
 	g := &mapx.Graph{Nodes: []mapx.Node{timedNode("apps/mobile/a.test.ts", mapx.KindTest, nil), timedNode("apps/landing/b.test.ts", mapx.KindTest, nil)}}
 	timed, untimed := budgetPlan(g, mapx.KindTest, "k", config.Suite{Paths: []string{"apps/mobile/**"}})
 	if len(timed) != 0 || !reflect.DeepEqual(untimed, []string{"apps/mobile/a.test.ts"}) {
@@ -323,7 +323,7 @@ func TestBudgetPlan_SuitePaths(t *testing.T) {
 // A budget batch runs some test files: the coverage it writes measures every code file in
 // part, and must not replace a whole measurement.
 func TestBudgetLeavesTheCoverageItMeasuresInPart(t *testing.T) {
-	t.Run("BDGRN-B09: A budget batch's coverage is taken for no code file, the whole measurements left as they were", func(t *testing.T) {
+	t.Run("BDGTU-B09: A budget batch's coverage is taken for no code file, the whole measurements left as they were", func(t *testing.T) {
 		g := &mapx.Graph{Nodes: []mapx.Node{
 			timedNode("a_test.go", mapx.KindTest, map[string]float64{"out/junit.xml": 0.5}),
 			{ID: "a.go", Kind: mapx.KindCode, Rev: "r", Signal: &mapx.TestSignal{CoveredLines: 4, TotalLines: 4, LineCoverage: 100, AtRev: "r", CoverageRev: "r"}},

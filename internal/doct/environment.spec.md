@@ -1,11 +1,11 @@
 <!-- @anchors
-  code: DCENV
-  updated_at: 2026-10-03
+  code: NVRNM
+  updated_at: 2026-12-05
   layer: doct
 -->
 # Environment — the project's environment variables page, compiled from its specs
 
-> **Code**: `DCENV`
+> **Code**: `NVRNM`
 
 ## Overview
 
@@ -21,18 +21,18 @@ unit declares the variables it reads in its spec's `Environment Variables` secti
 | Input | Accepts | Outside the domain | Who guarantees |
 | --- | --- | --- | --- |
 | the specs | the specs the compiler loaded | — | the compiler |
-| a variable row | a row of an Environment Variables table, in any language of the catalog | a row with no name, or a `TODO` placeholder | this unit: the row is no variable (`DCENV-E01`) |
+| a variable row | a row of an Environment Variables table, in any language of the catalog | a row with no name, or a `TODO` placeholder | this unit: the row is no variable (`NVRNM-E01`) |
 
 ## Effects
 
 | Effect | Description |
 | --- | --- |
-| `DCENV-B01` | `envVars` lists every variable the specs declare, read under the section's title and columns in any language of the catalog, ordered by name; a `TODO` placeholder is no variable. |
-| `DCENV-B02` | A variable declared by several specs is listed once, with every unit that declares it, and the first description given. |
-| `DCENV-B03` | `ScaffoldEnvironment`: The environment page template, in the project's language, renders one table row per variable with the units that read it; init writes it when a spec declares a variable. |
+| `NVRNM-B01` | `envVars` lists every variable the specs declare, read under the section's title and columns in any language of the catalog, ordered by name; a `TODO` placeholder is no variable. |
+| `NVRNM-B02` | A variable declared by several specs is listed once, with every unit that declares it, and the first description given. |
+| `NVRNM-B03` | `ScaffoldEnvironment`: The environment page template, in the project's language, renders one table row per variable with the units that read it; init writes it when a spec declares a variable. |
 
 ## Errors
 
 | Code | Condition | Result | Why |
 | --- | --- | --- | --- |
-| `DCENV-E01` | A row has no variable name, or carries the template's `TODO` placeholder. | The row is no variable and is left out of the page. | A placeholder listed as a variable tells whoever deploys to set something that does not exist. <!-- @resilient: the row is the template's own text, not a failure anyone needs to read about --> |
+| `NVRNM-E01` | A row has no variable name, or carries the template's `TODO` placeholder. | The row is no variable and is left out of the page. | A placeholder listed as a variable tells whoever deploys to set something that does not exist. <!-- @resilient: the row is the template's own text, not a failure anyone needs to read about --> |

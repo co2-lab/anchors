@@ -1,6 +1,6 @@
 // @anchors
-//   code: TFTTM
-//   ref: TFSTM
+//   code: TMTST
+//   ref: TMTIE
 
 package testsig
 
@@ -39,7 +39,7 @@ func timeoutProject(t *testing.T) string {
 var defaultPattern = regexp.MustCompile(DefaultTimeoutPattern)
 
 func TestTimedOut_message(t *testing.T) {
-	t.Run("TFSTM-B01: A failure past its timeout ran out of time", func(t *testing.T) {})
+	t.Run("TMTIE-B01: A failure past its timeout ran out of time", func(t *testing.T) {})
 	c := CaseResult{Name: "IPSBI-V06#01", File: "apps/mobile/src/components/molecules/ImportStatusBanner.test.tsx", Failed: true, Failure: hookTimeout}
 	if !TimedOut(c, defaultPattern, t.TempDir()) {
 		t.Error("a hook past its timeout ran out of time")
@@ -47,7 +47,7 @@ func TestTimedOut_message(t *testing.T) {
 }
 
 func TestTimedOut_waitLine(t *testing.T) {
-	t.Run("TFSTM-B02: A wait that ran out is told by its line", func(t *testing.T) {})
+	t.Run("TMTIE-B02: A wait that ran out is told by its line", func(t *testing.T) {})
 	root := timeoutProject(t)
 	c := CaseResult{Name: "UIRNU-B01#01", File: "apps/mobile/src/features/ir/hooks/useIRSnapshot.test.ts", Failed: true, Failure: waitForRethrow}
 	if !TimedOut(c, defaultPattern, root) {
@@ -56,7 +56,7 @@ func TestTimedOut_waitLine(t *testing.T) {
 }
 
 func TestTimedOut_assertion(t *testing.T) {
-	t.Run("TFSTM-B03: A failed assertion is not a timeout", func(t *testing.T) {})
+	t.Run("TMTIE-B03: A failed assertion is not a timeout", func(t *testing.T) {})
 	root := timeoutProject(t)
 	file := "apps/mobile/src/features/ir/hooks/useIRSnapshot.test.ts"
 	outside := CaseResult{File: file, Failed: true, Failure: "Error: expect(a).toBe(b)\n    at Object.<anonymous> (" + file + ":4:3)"}
@@ -70,7 +70,7 @@ func TestTimedOut_assertion(t *testing.T) {
 }
 
 func TestTimedOut_unreadableFile(t *testing.T) {
-	t.Run("TFSTM-B05: An unreadable test file counts for nothing", func(t *testing.T) {})
+	t.Run("TMTIE-B05: An unreadable test file counts for nothing", func(t *testing.T) {})
 	c := CaseResult{File: "apps/mobile/src/features/ir/hooks/useIRSnapshot.test.ts", Failed: true, Failure: waitForRethrow}
 	if TimedOut(c, defaultPattern, t.TempDir()) {
 		t.Error("with no file to read, the failure alone decides")
@@ -78,7 +78,7 @@ func TestTimedOut_unreadableFile(t *testing.T) {
 }
 
 func TestRetried(t *testing.T) {
-	t.Run("TFSTM-B04: The tests that passed on a retry are kept", func(t *testing.T) {})
+	t.Run("TMTIE-B04: The tests that passed on a retry are kept", func(t *testing.T) {})
 	root := t.TempDir()
 	if got := LoadRetried(root); len(got) != 0 {
 		t.Errorf("no record, none: %v", got)

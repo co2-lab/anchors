@@ -1,5 +1,5 @@
 // @anchors
-//   code: FGCFR
+//   code: FRGTA
 //   ref: FRGTF
 
 package gate

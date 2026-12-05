@@ -1,10 +1,10 @@
 <!-- @anchors
-  code: RTSRT
+  code: TSRTA
   layer: gate
 -->
 # TestsRetried — a test that passed only on a retry under load stays in sight
 
-> **Code**: `RTSRT`
+> **Code**: `TSRTA`
 
 ## Overview
 
@@ -18,8 +18,8 @@ times, and under what load the last time. A test that needed 3 retries reads as 
 
 | Effect | Description |
 | --- | --- |
-| `RTSRT-B01` | A test file with no test passed on retry in the last 7 days passes. (`checkTestsRetried`) |
-| `RTSRT-B02` | A test file whose tests passed on retry in the last 7 days fails, informing: each test, how many times, the load of the last one; a test retried 3 times or more reads as unstable. A retry older than 7 days, or of another file, does not count. |
+| `TSRTA-B01` | A test file with no test passed on retry in the last 7 days passes. (`checkTestsRetried`) |
+| `TSRTA-B02` | A test file whose tests passed on retry in the last 7 days fails, informing: each test, how many times, the load of the last one; a test retried 3 times or more reads as unstable. A retry older than 7 days, or of another file, does not count. |
 
 ## Domain
 

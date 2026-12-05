@@ -1,6 +1,6 @@
 // @anchors
 //   code: UCTNT
-//   ref: UNTCP
+//   ref: UNCMA
 
 package gate
 
@@ -55,7 +55,7 @@ func raizComProva(t *testing.T, codigo string) string {
 }
 
 func TestUnitComplete_unitWholePassa(t *testing.T) {
-	t.Run("UNTCP-B04: A spec with the three pieces linked passes", func(t *testing.T) {})
+	t.Run("UNCMA-B04: A spec with the three pieces linked passes", func(t *testing.T) {})
 	g := unitGraph(true, true, true)
 	if v, msg := checkUnitComplete("", specNode(), "", g, testkit.WithComments(&config.Config{})); v != Pass {
 		t.Errorf("unidade completa deveria passar: %v (%s)", v, msg)
@@ -63,7 +63,7 @@ func TestUnitComplete_unitWholePassa(t *testing.T) {
 }
 
 func TestUnitComplete_testeAlcancadoEmDoisSaltos(t *testing.T) {
-	t.Run("UNTCP-I01: The test is reached in two hops, through the feature", func(t *testing.T) {})
+	t.Run("UNCMA-I01: The test is reached in two hops, through the feature", func(t *testing.T) {})
 	// A regressão que eu mesmo introduzi: procurar `tested-by` DIRETO na spec acusa
 	// falta de teste em todo projeto, porque a aresta nasce na FEATURE.
 	g := unitGraph(true, true, true)
@@ -85,7 +85,7 @@ func TestUnitComplete_semTesteReprova(t *testing.T) {
 }
 
 func TestUnitComplete_specSozinhaReprovaCitandoAsTresPecas(t *testing.T) {
-	t.Run("UNTCP-B05: A spec missing a piece is failed, and the verdict names which", func(t *testing.T) {})
+	t.Run("UNCMA-B05: A spec missing a piece is failed, and the verdict names which", func(t *testing.T) {})
 	// o caso que motivou o gate: spec sem nada atravessava TODOS os gates.
 	g := unitGraph(false, false, false)
 	v, msg := checkUnitComplete("", specNode(), "", g, testkit.WithComments(&config.Config{}))
@@ -100,7 +100,7 @@ func TestUnitComplete_specSozinhaReprovaCitandoAsTresPecas(t *testing.T) {
 }
 
 func TestUnitComplete_camadaReconhecidaPula(t *testing.T) {
-	t.Run("UNTCP-B02: A recognised layer leaves without a verdict", func(t *testing.T) {})
+	t.Run("UNCMA-B02: A recognised layer leaves without a verdict", func(t *testing.T) {})
 	n := mapx.Node{ID: "x.spec.md", Kind: mapx.KindSpec, Tags: []string{"dao"}, Regime: "declarativo"}
 	g := unitGraph(false, false, false)
 	if v, _ := checkUnitComplete("", n, "", g, testkit.WithComments(&config.Config{})); v != Skip {
@@ -109,7 +109,7 @@ func TestUnitComplete_camadaReconhecidaPula(t *testing.T) {
 }
 
 func TestUnitComplete_optionalUnitEdgesDispensaPeca(t *testing.T) {
-	t.Run("UNTCP-B06: The layer may waive a piece for every spec in it", func(t *testing.T) {})
+	t.Run("UNCMA-B06: The layer may waive a piece for every spec in it", func(t *testing.T) {})
 	// opt-out HONESTO: declarado na Estrutura, não escondido num Skip.
 	cfg := testkit.WithComments(&config.Config{Layers: map[string]config.Layer{
 		"repository": {OptionalUnitEdges: []string{"tested-by"}},
@@ -122,7 +122,7 @@ func TestUnitComplete_optionalUnitEdgesDispensaPeca(t *testing.T) {
 }
 
 func TestUnitComplete_naoSpecPula(t *testing.T) {
-	t.Run("UNTCP-B01: An artifact that is not a spec leaves without a verdict", func(t *testing.T) {})
+	t.Run("UNCMA-B01: An artifact that is not a spec leaves without a verdict", func(t *testing.T) {})
 	n := mapx.Node{ID: "x.ts", Kind: mapx.KindCode}
 	if v, _ := checkUnitComplete("", n, "", unitGraph(false, false, false), testkit.WithComments(&config.Config{})); v != Skip {
 		t.Errorf("a unidade é cobrada da spec, esperava Skip p/ código, got %v", v)
@@ -130,7 +130,7 @@ func TestUnitComplete_naoSpecPula(t *testing.T) {
 }
 
 func TestUnitComplete_noTestDispensaPorUnidade(t *testing.T) {
-	t.Run("UNTCP-B07: The unit may waive a piece in its own spec, with a written reason", func(t *testing.T) {})
+	t.Run("UNCMA-B07: The unit may waive a piece in its own spec, with a written reason", func(t *testing.T) {})
 	// A dispensa por CAMADA isenta em bloco; esta é da UNIDADE e fica escrita nela.
 	// Serve para o caso real: dentro de `services` convivem o gateway de 9 linhas
 	// que só repassa a chamada e o módulo de 150 com regra — isentar os dois junto
@@ -165,7 +165,7 @@ func TestUnitComplete_noFeatureArrastaOTeste(t *testing.T) {
 }
 
 func TestUnitComplete_dispensaNaoApagaOCodigo(t *testing.T) {
-	t.Run("UNTCP-I04: A waiver covers only the piece it declares", func(t *testing.T) {})
+	t.Run("UNCMA-I04: A waiver covers only the piece it declares", func(t *testing.T) {})
 	// O CÓDIGO nunca é dispensável: uma spec sem o arquivo que ela descreve é a
 	// própria situação que este gate existe para pegar.
 	g := unitGraph(false, true, true)
@@ -176,7 +176,7 @@ func TestUnitComplete_dispensaNaoApagaOCodigo(t *testing.T) {
 }
 
 func TestUnitComplete_noTestComCenarioNaFeatureEhContradicao(t *testing.T) {
-	t.Run("UNTCP-I02: Waiving the test while the feature carries a scenario is a contradiction", func(t *testing.T) {})
+	t.Run("UNCMA-I02: Waiving the test while the feature carries a scenario is a contradiction", func(t *testing.T) {})
 	// `@no-test` diz "não há o que provar"; um cenário diz "prova-se assim". As duas
 	// afirmações não convivem — e sem esta checagem a contradição fica MUDA: a
 	// dispensa satisfaz o unit-complete e o feature-test-match só cobra quando há
@@ -217,7 +217,7 @@ func TestUnitComplete_noTestSemCenarioPassa(t *testing.T) {
 // uma promessa vazia. Pior que a ausência — ela passa a impressão de que a prova foi
 // conferida por alguém.
 func TestUnitComplete_noTestComReferenciaOrfaReprova(t *testing.T) {
-	t.Run("UNTCP-I03: Waiving the test demands saying where the proof is, and the place must exist", func(t *testing.T) {})
+	t.Run("UNCMA-I03: Waiving the test demands saying where the proof is, and the place must exist", func(t *testing.T) {})
 	root := raizComProva(t, "AAAAX-B01") // o teste prova B01…
 	g := unitGraph(true, true, false)
 	spec := "@no-test: provado por `AAAAX-B99`\n" // …mas a spec alega B99
@@ -408,7 +408,7 @@ func TestSpecWaivers_noCode(t *testing.T) {
 // grafo não há o que olhar — aprovar aqui seria afirmar o que não se mediu, que é o
 // defeito que este gate existe para fechar, cometido por ele próprio.
 func TestUnitComplete_semMapaEhIndeterminado(t *testing.T) {
-	t.Run("UNTCP-B03: Without a map the verdict is undetermined", func(t *testing.T) {})
+	t.Run("UNCMA-B03: Without a map the verdict is undetermined", func(t *testing.T) {})
 	if v, msg := checkUnitComplete("", specNode(), "", nil, testkit.WithComments(&config.Config{})); v != Pending {
 		t.Errorf("sem mapa o gate tem de ficar indeterminado, não aprovar: %v (%s)", v, msg)
 	}
@@ -418,7 +418,7 @@ func TestUnitComplete_semMapaEhIndeterminado(t *testing.T) {
 // relacionais — e este existe justamente porque eles falham ABERTO quando a peça falta.
 // Fazer os dois aqui duplicaria a régua em dois lugares que divergiriam.
 func TestUnitComplete_naoConfrontaSeAsPecasCasam(t *testing.T) {
-	t.Run("UNTCP-X01: The gate does not confront whether the pieces MATCH one another", func(t *testing.T) {})
+	t.Run("UNCMA-X01: The gate does not confront whether the pieces MATCH one another", func(t *testing.T) {})
 	// As três peças ligadas, e nada afirmado sobre o CONTEÚDO de nenhuma delas.
 	g := unitGraph(true, true, true)
 	if v, msg := checkUnitComplete("", specNode(), "", g, testkit.WithComments(&config.Config{})); v != Pass {
@@ -430,7 +430,7 @@ func TestUnitComplete_naoConfrontaSeAsPecasCasam(t *testing.T) {
 // gate, e é correto: quem confronta o conteúdo é outro gate, e confundir os dois faria
 // este reprovar por um critério que não sabe medir.
 func TestUnitComplete_naoJulgaAQualidadeDasPecas(t *testing.T) {
-	t.Run("UNTCP-X02: The gate does not judge the QUALITY of any piece", func(t *testing.T) {})
+	t.Run("UNCMA-X02: The gate does not judge the QUALITY of any piece", func(t *testing.T) {})
 	g := unitGraph(true, true, true)
 	if v, msg := checkUnitComplete("", specNode(), "", g, testkit.WithComments(&config.Config{})); v != Pass {
 		t.Errorf("o gate julgou a qualidade das peças, e a régua é a existência: %v (%s)", v, msg)
@@ -447,7 +447,7 @@ func TestUnitComplete_naoJulgaAQualidadeDasPecas(t *testing.T) {
 // `@TBD: code,feature,test` came out GREEN, indistinguishable from a complete unit —
 // erasing from the radar exactly the work that remains.
 func TestUnitComplete_tbdIsDebtNotWaiver(t *testing.T) {
-	t.Run("UNTCP-B08: A piece declared TO BE DEVELOPED leaves the verdict undetermined", func(t *testing.T) {})
+	t.Run("UNCMA-B08: A piece declared TO BE DEVELOPED leaves the verdict undetermined", func(t *testing.T) {})
 	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "a.spec.md", Kind: mapx.KindSpec}}}
 	n := mapx.Node{ID: "a.spec.md", Kind: mapx.KindSpec}
 
@@ -471,7 +471,7 @@ func TestUnitComplete_tbdIsDebtNotWaiver(t *testing.T) {
 // A per-rule waiver lives in the rule's TABLE ROW; reading it as the unit's waived code,
 // feature and test for the whole unit (reference app: 293 of 308 unit failures).
 func TestSpecWaivers_tableRowIsTheRulesNotTheUnits(t *testing.T) {
-	t.Run("UNTCP-B09: a per-rule waiver in a table row does not waive the unit", func(t *testing.T) {})
+	t.Run("UNCMA-B09: a per-rule waiver in a table row does not waive the unit", func(t *testing.T) {})
 	spec := "| Rule | What |\n| --- | --- |\n" +
 		"| `CMTC-X01` | NÃO faz aviso de duplicata — @no-code: satisfeita pela AUSÊNCIA |\n" +
 		"| `CMTC-B02` | @no-test: provado pelo tsc |\n"
@@ -490,7 +490,7 @@ func TestSpecWaivers_tableRowIsTheRulesNotTheUnits(t *testing.T) {
 }
 
 func TestUnitComplete_Errors(t *testing.T) {
-	t.Run("UNTCP-E01: A test missing from disk does not orphan a reference another test resolves", func(t *testing.T) {
+	t.Run("UNCMA-E01: A test missing from disk does not orphan a reference another test resolves", func(t *testing.T) {
 		root := raizComProva(t, "AAAAX-B01")
 		if err := os.WriteFile(filepath.Join(root, "x.feature"), []byte("Feature: X\n"), 0o644); err != nil {
 			t.Fatal(err)
@@ -503,7 +503,7 @@ func TestUnitComplete_Errors(t *testing.T) {
 		}
 	})
 
-	t.Run("UNTCP-E02: A feature missing from disk does not hide the scenario of the covered feature", func(t *testing.T) {
+	t.Run("UNCMA-E02: A feature missing from disk does not hide the scenario of the covered feature", func(t *testing.T) {
 		root := raizComProva(t, "AAAAX-B01")
 		if err := os.WriteFile(filepath.Join(root, "x.feature"),
 			[]byte("Feature: X\n\n  Scenario: does something\n    Given a\n    When b\n    Then c\n"), 0o644); err != nil {
@@ -535,7 +535,7 @@ func TestOptionalPieces_resolvesTheLayerOfTheTarget(t *testing.T) {
 		return strings.Join(out, ",")
 	}
 
-	t.Run("UNTCP-B06: The layer may waive a piece as a block, reached by the specifies edge", func(t *testing.T) {
+	t.Run("UNCMA-B06: The layer may waive a piece as a block, reached by the specifies edge", func(t *testing.T) {
 		spec := mapx.Node{ID: "docs/user.spec.md", Kind: mapx.KindSpec}
 		g := &mapx.Graph{
 			Nodes: []mapx.Node{spec,
@@ -557,7 +557,7 @@ func TestOptionalPieces_resolvesTheLayerOfTheTarget(t *testing.T) {
 		}
 	})
 
-	t.Run("UNTCP-B06: Before the code exists, the layer is resolved by the target's path", func(t *testing.T) {
+	t.Run("UNCMA-B06: Before the code exists, the layer is resolved by the target's path", func(t *testing.T) {
 		if got := keys(optionalPieces(mapx.Node{ID: "models/user.spec.md", Kind: mapx.KindSpec}, cfg, nil)); got != "tested-by" {
 			t.Errorf("models/user.ts is a dao: %q", got)
 		}
@@ -572,7 +572,7 @@ func TestOptionalPieces_resolvesTheLayerOfTheTarget(t *testing.T) {
 }
 
 func TestReferenceInBlock_findsTheCodeAmongOtherQuotes(t *testing.T) {
-	t.Run("UNTCP-I03: Waiving the test requires saying where the proof is", func(t *testing.T) {
+	t.Run("UNCMA-I03: Waiving the test requires saying where the proof is", func(t *testing.T) {
 		code, ok := referenceInBlock("@no-test: proven by the `handler` test, scenario `SGHBX-B01`")
 		if !ok || code != "SGHBX-B01" {
 			t.Errorf("the code is found after a quote that is not one: %q %v", code, ok)

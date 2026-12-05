@@ -1,6 +1,6 @@
 // @anchors
 //   code: CIGCN
-//   ref: CTRIM
+//   ref: CNIMC
 
 package gate
 

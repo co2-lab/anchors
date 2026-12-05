@@ -1,6 +1,6 @@
 // @anchors
 //   code: ASTPS
-//   ref: APISP
+//   ref: APSPP
 
 package gate
 
@@ -47,8 +47,8 @@ var apiChecks = map[string]func(string, mapx.Node, string, *mapx.Graph, *config.
 }
 
 func TestAPISpec_noAPIUnit(t *testing.T) {
-	t.Run("APISP-B01: What is no API unit leaves every gate without a verdict", func(t *testing.T) {})
-	t.Run("APISP-E01: A code file with no spec beside it leaves without a verdict", func(t *testing.T) {})
+	t.Run("APSPP-B01: What is no API unit leaves every gate without a verdict", func(t *testing.T) {})
+	t.Run("APSPP-E01: A code file with no spec beside it leaves without a verdict", func(t *testing.T) {})
 	root, g := apiProject(t, map[string]string{"api/model.spec.md": "<!-- @anchors\n  code: MODEL\n-->\n# Model\n"})
 	for name, check := range apiChecks {
 		if v, _ := check("", mapx.Node{ID: "api/model.spec.md", Kind: mapx.KindSpec}, root, g, nil); v != Skip {
@@ -64,7 +64,7 @@ func TestAPISpec_noAPIUnit(t *testing.T) {
 }
 
 func TestAPISpec_contractsResolve(t *testing.T) {
-	t.Run("APISP-B02: Every contract cited resolves to a spec with a Domain", func(t *testing.T) {})
+	t.Run("APSPP-B02: Every contract cited resolves to a spec with a Domain", func(t *testing.T) {})
 	spec := apiHead + "## Request Body\n| Content type | Contract | Required |\n| --- | --- | --- |\n| application/json | `NODOM` | yes |\n\n" +
 		"## Responses\n| Status | When | Content type | Contract |\n| --- | --- | --- | --- |\n" +
 		"| 201 | created | application/json | `GHOST` |\n| 400 | refused | application/json | |\n| 204 | nothing | — | — |\n"
@@ -78,7 +78,7 @@ func TestAPISpec_contractsResolve(t *testing.T) {
 }
 
 func TestAPISpec_errorsDeclared(t *testing.T) {
-	t.Run("APISP-B03: Every error response is complete and under a declared status", func(t *testing.T) {})
+	t.Run("APSPP-B03: Every error response is complete and under a declared status", func(t *testing.T) {})
 	spec := apiHead + "## Responses\n| Status | When | Content type | Contract |\n| --- | --- | --- | --- |\n| 201 | ok | application/json | — |\n| 4xx | refused | application/json | — |\n\n" +
 		"## Error Responses\n| Rule | When | Status | Error code | Message |\n| --- | --- | --- | --- | --- |\n" +
 		"| `QRGEN-E01` | no wallet | 404 | WALLET_NOT_FOUND | \"Wallet not found\" |\n" +
@@ -93,8 +93,8 @@ func TestAPISpec_errorsDeclared(t *testing.T) {
 }
 
 func TestAPISpec_errorCodesHonored(t *testing.T) {
-	t.Run("APISP-B04: Every declared error code is emitted by the unit's code", func(t *testing.T) {})
-	t.Run("APISP-E02: A code file the spec specifies that cannot be read emits nothing", func(t *testing.T) {})
+	t.Run("APSPP-B04: Every declared error code is emitted by the unit's code", func(t *testing.T) {})
+	t.Run("APSPP-E02: A code file the spec specifies that cannot be read emits nothing", func(t *testing.T) {})
 	spec := apiHead + "## Error Responses\n| Rule | When | Status | Error code | Message |\n| --- | --- | --- | --- | --- |\n" +
 		"| `QRGEN-E01` | no wallet | 404 | WALLET_NOT_FOUND | \"Wallet not found\" |\n" +
 		"| `QRGEN-E02` | forbidden | 403 | WALLET_FORBIDDEN | \"Not yours\" |\n" +
@@ -110,7 +110,7 @@ func TestAPISpec_errorCodesHonored(t *testing.T) {
 }
 
 func TestAPISpec_anyLanguage(t *testing.T) {
-	t.Run("APISP-B05: Sections and columns are read in any language", func(t *testing.T) {})
+	t.Run("APSPP-B05: Sections and columns are read in any language", func(t *testing.T) {})
 	spec := apiHead + "## Respostas\n| Status | Quando | Content type | Contrato |\n| --- | --- | --- | --- |\n| 4xx | recusada | application/json | — |\n\n" +
 		"## Respostas de Erro\n| Regra | Quando | Status | Código de erro | Mensagem |\n| --- | --- | --- | --- | --- |\n" +
 		"| `QRGEN-E01` | sem carteira | 404 | WALLET_NOT_FOUND | \"Carteira não encontrada\" |\n"
@@ -121,7 +121,7 @@ func TestAPISpec_anyLanguage(t *testing.T) {
 }
 
 func TestAPISpec_projectSectionTitles(t *testing.T) {
-	t.Run("APISP-B06: A section renamed by the project is found", func(t *testing.T) {})
+	t.Run("APSPP-B06: A section renamed by the project is found", func(t *testing.T) {})
 	SetProjectSectionTitles(testkit.WithComments(&config.Config{Layers: map[string]config.Layer{"api": {SectionTitles: config.SectionTitles{"error-responses": "Recusas da API"}}}}))
 	t.Cleanup(func() { SetProjectSectionTitles(nil) })
 	spec := apiHead + "## Responses\n| Status | When | Content type | Contract |\n| --- | --- | --- | --- |\n| 4xx | refused | application/json | — |\n\n" +

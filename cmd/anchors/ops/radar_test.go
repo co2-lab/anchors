@@ -1,6 +1,6 @@
 // @anchors
-//   code: RCTRD
-//   ref: RDCMR
+//   code: RDTSR
+//   ref: RDRAX
 
 package ops
 
@@ -45,7 +45,7 @@ func TestRadarCmd(t *testing.T) {
 		}
 		return out.String()
 	}
-	t.Run("RDCMR-B01: radar writes each ADR's table from its data between its markers, says the ADR with no markers, and writes nothing twice", func(t *testing.T) {
+	t.Run("RDRAX-B01: radar writes each ADR's table from its data between its markers, says the ADR with no markers, and writes nothing twice", func(t *testing.T) {
 		out := run()
 		b, _ := os.ReadFile(filepath.Join(root, "docs/adr/0003.md"))
 		if !strings.Contains(out, "✓ docs/adr/0003.md: winner X, chosen X") || !strings.Contains(out, "⚠ docs/adr/0004.md: no <!-- radar:start -->") || !strings.Contains(string(b), "| A | 3 | 4 | 2 |") || !strings.Contains(string(b), "| **X** | Y |") {
@@ -58,7 +58,7 @@ func TestRadarCmd(t *testing.T) {
 }
 
 func TestRadarCmd_noMap(t *testing.T) {
-	t.Run("RDCMR-E01: A map that cannot be read fails the command", func(t *testing.T) {})
+	t.Run("RDRAX-E01: A map that cannot be read fails the command", func(t *testing.T) {})
 	root := t.TempDir()
 	cmd := newRadarCmd()
 	cmd.SetOut(&bytes.Buffer{})
@@ -102,14 +102,14 @@ func TestRadarCmd_chartAndRecalc(t *testing.T) {
 		}
 		return out.String()
 	}
-	t.Run("RDCMR-B02: radar writes the chart a radar names with its svg, beside the table", func(t *testing.T) {
+	t.Run("RDRAX-B02: radar writes the chart a radar names with its svg, beside the table", func(t *testing.T) {
 		run()
 		b, err := os.ReadFile(filepath.Join(root, "docs/adr/radar/ADR-0003.svg"))
 		if err != nil || !strings.HasPrefix(string(b), "<svg") || !strings.Contains(string(b), "<title>ADR-0003: ADR-0003</title>") {
 			t.Errorf("%v %s", err, b)
 		}
 	})
-	t.Run("RDCMR-B03: With --recalc it writes nothing, says each radar's winner, choice and sensitivity, and the decisions to revisit with the files that cite them", func(t *testing.T) {
+	t.Run("RDRAX-B03: With --recalc it writes nothing, says each radar's winner, choice and sensitivity, and the decisions to revisit with the files that cite them", func(t *testing.T) {
 		before, _ := os.ReadFile(filepath.Join(root, "docs/adr/0005.md"))
 		out := run("--recalc")
 		after, _ := os.ReadFile(filepath.Join(root, "docs/adr/0005.md"))

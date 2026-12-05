@@ -1,5 +1,5 @@
 // @anchors
-//   code: LDQUV
+//   code: LDAPL
 //   ref: LDQUS
 
 // Package load admits the project's heavy runs by what they cost, against what the machine

@@ -1,6 +1,6 @@
 // @anchors
-//   code: TBYCF
-//   ref: TBYSA
+//   code: TBCTS
+//   ref: TSBYT
 
 package config
 

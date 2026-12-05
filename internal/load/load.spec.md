@@ -1,6 +1,6 @@
 <!-- @anchors
   code: LDQUS
-  updated_at: 2026-11-19
+  updated_at: 2026-12-05
   layer: infra
 -->
 # LoadQueue — the machine's runs admitted by what they cost
@@ -9,7 +9,7 @@
 
 ## Overview
 
-A run states what it costs in CPUs and memory (LDCFS), and starts when that fits in what the
+A run states what it costs in CPUs and memory (LDOAA), and starts when that fits in what the
 machine has free. The leases of every run on the machine — every worktree, every project — live in
 one file (`~/.anchors/load/leases.json`, or `$ANCHORS_LOAD_DIR`), under a lock, so the processes see
 each other. A light run passes while a heavy one holds most of the machine. A run that waited past
@@ -42,5 +42,5 @@ sets it.
 
 ## Errors
 
-none — a queue that cannot be read lets the run start at once, saying so (LDQRS): the queue spaces
+none — a queue that cannot be read lets the run start at once, saying so (LDOAX): the queue spaces
 runs out, it must not stop them.

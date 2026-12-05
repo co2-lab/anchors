@@ -23,7 +23,7 @@ condition outside the key schema, an owner field the API refused —, each green
 The unit tests were right about the unit; no gate asked whether any proof of the file ever met
 the real system.
 
-The project declares its real systems (`external_systems:`, EXSSA): how a call to each is
+The project declares its real systems (`external_systems:`, EXSYX): how a call to each is
 recognised, and the suite layers that reach it. A code file that calls one asks a test of its
 own — derived beside it by the project's templates, importing it, or testing the feature that
 covers its spec — that passed in one of those layers. A file whose calls stay behind a flag, or

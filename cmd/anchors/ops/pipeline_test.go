@@ -1,6 +1,6 @@
 // @anchors
-//   code: PCTPA
-//   ref: PCSPA
+//   code: PPTSP
+//   ref: PPLNI
 
 package ops
 
@@ -94,7 +94,7 @@ func withHead(p pullRequest, sha string) pullRequest {
 }
 
 func TestPipeline_aStageRunsOnItsBranchWhenItsRequirementsHold(t *testing.T) {
-	t.Run("PCSPA-B01: can-run passes a stage on its branch when every requirement holds, naming each, and refuses it otherwise", func(t *testing.T) {})
+	t.Run("PPLNI-B01: can-run passes a stage on its branch when every requirement holds, naming each, and refuses it otherwise", func(t *testing.T) {})
 	root := pipelineProject(t)
 	f := fakeForge(t, pr(4, "develop", "review", "r1"))
 	out, err := runPipeline(t, root, "can-run", "review-release", "--branch", "review", "--sha", "r1")
@@ -116,7 +116,7 @@ func TestPipeline_aStageRunsOnItsBranchWhenItsRequirementsHold(t *testing.T) {
 }
 
 func TestPipeline_productionTakesWhatPassedReview(t *testing.T) {
-	t.Run("PCSPA-B02: passed: asks whether the head the sha was merged from passed that stage; from: whether it came from that head", func(t *testing.T) {})
+	t.Run("PPLNI-B02: passed: asks whether the head the sha was merged from passed that stage; from: whether it came from that head", func(t *testing.T) {})
 	root := pipelineProject(t)
 	f := fakeForge(t, withHead(pr(9, "review", "production", "p1"), "r1"))
 	if out, err := runPipeline(t, root, "can-run", "production-release", "--branch", "production", "--sha", "p1"); err == nil || !strings.Contains(out, "neither this commit nor the head of #9") {
@@ -133,8 +133,8 @@ func TestPipeline_productionTakesWhatPassedReview(t *testing.T) {
 }
 
 func TestPipeline_anUndeclaredStageDoesNotRun(t *testing.T) {
-	t.Run("PCSPA-E01: A stage the configuration does not declare does not run", func(t *testing.T) {})
-	t.Run("PCSPA-E02: A stage with no branch or sha, by flag or environment, does not run", func(t *testing.T) {})
+	t.Run("PPLNI-E01: A stage the configuration does not declare does not run", func(t *testing.T) {})
+	t.Run("PPLNI-E02: A stage with no branch or sha, by flag or environment, does not run", func(t *testing.T) {})
 	root := pipelineProject(t)
 	fakeForge(t)
 	if _, err := runPipeline(t, root, "can-run", "deploy", "--branch", "review", "--sha", "x"); err == nil || !strings.Contains(err.Error(), "no stage of the pipeline") {
@@ -148,7 +148,7 @@ func TestPipeline_anUndeclaredStageDoesNotRun(t *testing.T) {
 }
 
 func TestPipeline_doneRecordsThePass(t *testing.T) {
-	t.Run("PCSPA-B03: record runs verify: and records the stage's outcome on the sha as a commit status", func(t *testing.T) {})
+	t.Run("PPLNI-B03: record runs verify: and records the stage's outcome on the sha as a commit status", func(t *testing.T) {})
 	root := pipelineProject(t)
 	f := fakeForge(t)
 	t.Setenv("GITHUB_REF_NAME", "review")
@@ -163,7 +163,7 @@ func TestPipeline_doneRecordsThePass(t *testing.T) {
 }
 
 func TestPipeline_runRunsTheStage(t *testing.T) {
-	t.Run("PCSPA-B04: run confronts the stage, runs its run: and its verify:, and records the outcome", func(t *testing.T) {})
+	t.Run("PPLNI-B04: run confronts the stage, runs its run: and its verify:, and records the outcome", func(t *testing.T) {})
 	root := pipelineProject(t)
 	f := fakeForge(t)
 	if _, err := runPipeline(t, root, "run", "lint", "--branch", "feat/x", "--sha", "l1"); err != nil || strings.Join(f.ran, ",") != "run-lint,verify-lint" || f.statuses["l1|anchors/pipeline/lint"] != "success" {
@@ -179,7 +179,7 @@ func TestPipeline_runRunsTheStage(t *testing.T) {
 }
 
 func TestPipeline_aStageItCannotConfrontDoesNotRun(t *testing.T) {
-	t.Run("PCSPA-E03: A requirement GitHub cannot answer refuses the stage; a stage with no verify: is not recorded", func(t *testing.T) {})
+	t.Run("PPLNI-E03: A requirement GitHub cannot answer refuses the stage; a stage with no verify: is not recorded", func(t *testing.T) {})
 	root := pipelineProject(t)
 	fakeForge(t)
 	old := pullsOf
@@ -197,7 +197,7 @@ func TestPipeline_aStageItCannotConfrontDoesNotRun(t *testing.T) {
 }
 
 func TestPipeline_aLaterStageOfTheSameShaReadsItsRecord(t *testing.T) {
-	t.Run("PCSPA-B05: passed: holds when the sha itself carries the stage's success, before asking the head it was merged from", func(t *testing.T) {})
+	t.Run("PPLNI-B05: passed: holds when the sha itself carries the stage's success, before asking the head it was merged from", func(t *testing.T) {})
 	root := t.TempDir()
 	yaml := "version: 8\npipeline:\n  stages:\n    production-release:\n      branches: [production]\n      verify: v\n" +
 		"    publish-app-config:\n      branches: [production]\n      requires: [{ passed: production-release }]\n      verify: v\n"
@@ -215,7 +215,7 @@ func TestPipeline_aLaterStageOfTheSameShaReadsItsRecord(t *testing.T) {
 }
 
 func TestPipeline_versionAndContains(t *testing.T) {
-	t.Run("PCSPA-B06: can-run answers version: and contains: on the stage's sha, same_as_passed against the commit that passed the stage", func(t *testing.T) {
+	t.Run("PPLNI-B06: can-run answers version: and contains: on the stage's sha, same_as_passed against the commit that passed the stage", func(t *testing.T) {
 		root := releasedRepo(t)
 		review := commitFiles(t, root, "chore: 1.0.1", map[string]string{"app/version.json": `{"version": "1.0.1"}`,
 			"policy.json": `{"versions": {"1.0.0": {"target": "production"}, "1.0.1": {"target": "review"}}}`})
@@ -239,7 +239,7 @@ func TestPipeline_versionAndContains(t *testing.T) {
 }
 
 func TestPipeline_recordReleases(t *testing.T) {
-	t.Run("PCSPA-B07: record of a stage that releases writes its release once the stage passed, and a release that fails is the stage's failure", func(t *testing.T) {
+	t.Run("PPLNI-B07: record of a stage that releases writes its release once the stage passed, and a release that fails is the stage's failure", func(t *testing.T) {
 		root, sha := releasingRepo(t)
 		f := fakeForge(t)
 		gh := stubReleaseAPI(t)
@@ -260,7 +260,7 @@ func TestPipeline_recordReleases(t *testing.T) {
 }
 
 func TestPipeline_paths(t *testing.T) {
-	t.Run("PCSPA-B08: A list inside any: is a path that holds when all of its requirements do, and a refusal names why each path failed", func(t *testing.T) {
+	t.Run("PPLNI-B08: A list inside any: is a path that holds when all of its requirements do, and a refusal names why each path failed", func(t *testing.T) {
 		root := releasedRepo(t)
 		gitIn(t, root, "checkout", "-q", "production")
 		cfg := strings.Replace(releasedProject, "      requires:\n        - version: { same_as_passed: review-release }\n", `      requires:
@@ -293,7 +293,7 @@ func TestPipeline_paths(t *testing.T) {
 }
 
 func TestPipeline_aStageTheMergeLeavesOut(t *testing.T) {
-	t.Run("PCSPA-B09: A stage whose when: the merge leaves out is skipped — can-run says so and exits clean with applies=false, run and record do nothing; a merge it touches, or changes that cannot be read, confront it", func(t *testing.T) {})
+	t.Run("PPLNI-B09: A stage whose when: the merge leaves out is skipped — can-run says so and exits clean with applies=false, run and record do nothing; a merge it touches, or changes that cannot be read, confront it", func(t *testing.T) {})
 	root := pipelineProject(t)
 	body, _ := os.ReadFile(filepath.Join(root, "anchors.yaml"))
 	withWhen := strings.Replace(string(body), "      verify: verify-prod\n", "      verify: verify-prod\n      when: { changed: [\"apps/site/**\"] }\n", 1)
@@ -335,7 +335,7 @@ func TestPipeline_aStageTheMergeLeavesOut(t *testing.T) {
 }
 
 func TestPipeline_theOutcomeIsSaid(t *testing.T) {
-	t.Run("PCSPA-B10: A stage's outcome, passed or failed, goes where the project routes it", func(t *testing.T) {})
+	t.Run("PPLNI-B10: A stage's outcome, passed or failed, goes where the project routes it", func(t *testing.T) {})
 	var heard []string
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		b, _ := io.ReadAll(r.Body)

@@ -1,6 +1,6 @@
 // @anchors
 //   code: CHTSC
-//   ref: CLGCM
+//   ref: CHNGA
 
 package ops
 
@@ -66,7 +66,7 @@ func changelogRun(t *testing.T, args ...string) (string, string, error) {
 }
 
 func TestChangelog_Latest(t *testing.T) {
-	t.Run("CLGCM-B01: The latest release by default", func(t *testing.T) {})
+	t.Run("CHNGA-B01: The latest release by default", func(t *testing.T) {})
 	root := historyRepo(t, "feat: one", "tag:v0.1.0", "feat: two", "tag:v0.2.0")
 	out, _, err := changelogRun(t, "--root", root)
 	if err != nil || !strings.Contains(out, "## v0.2.0") || strings.Contains(out, "v0.1.0") || !strings.Contains(out, "- two (") {
@@ -75,7 +75,7 @@ func TestChangelog_Latest(t *testing.T) {
 }
 
 func TestChangelog_Range(t *testing.T) {
-	t.Run("CLGCM-B02: From a tag, or every release", func(t *testing.T) {})
+	t.Run("CHNGA-B02: From a tag, or every release", func(t *testing.T) {})
 	root := historyRepo(t, "feat: one", "tag:v0.1.0", "feat: two", "tag:v0.2.0", "fix: three", "tag:v0.3.0")
 	out, _, err := changelogRun(t, "--root", root, "--from", "v0.1.0")
 	if err != nil || strings.Contains(out, "## v0.1.0") || strings.Index(out, "## v0.3.0") > strings.Index(out, "## v0.2.0") || strings.Index(out, "## v0.2.0") < 0 {
@@ -88,7 +88,7 @@ func TestChangelog_Range(t *testing.T) {
 }
 
 func TestChangelog_Unreleased(t *testing.T) {
-	t.Run("CLGCM-B03: What is not released yet", func(t *testing.T) {})
+	t.Run("CHNGA-B03: What is not released yet", func(t *testing.T) {})
 	root := historyRepo(t, "feat: one", "tag:v0.1.0", "feat: next")
 	out, _, err := changelogRun(t, "--root", root, "--unreleased")
 	if err != nil || !strings.HasPrefix(out, "## Unreleased") || !strings.Contains(out, "## v0.1.0") {
@@ -101,7 +101,7 @@ func TestChangelog_Unreleased(t *testing.T) {
 }
 
 func TestChangelog_WriteIncremental(t *testing.T) {
-	t.Run("CLGCM-B04: Writing the incremental file", func(t *testing.T) {})
+	t.Run("CHNGA-B04: Writing the incremental file", func(t *testing.T) {})
 	root := historyRepo(t, "file:anchors.yaml=version: 1\nlang: pt-BR\n", "feat: one", "tag:v0.1.0", "fix: dois", "tag:v0.2.0")
 	out, _, err := changelogRun(t, "--root", root, "--write", "--all")
 	if err != nil || !strings.Contains(out, "wrote CHANGELOG.md") {
@@ -119,7 +119,7 @@ func TestChangelog_WriteIncremental(t *testing.T) {
 }
 
 func TestChangelog_WritePerVersion(t *testing.T) {
-	t.Run("CLGCM-B05: One file per release", func(t *testing.T) {})
+	t.Run("CHNGA-B05: One file per release", func(t *testing.T) {})
 	root := historyRepo(t, "file:anchors.yaml=version: 1\nchangelog:\n  mode: per_version\n  path: releases\n",
 		"file:releases/v0.1.0.md=by hand\n", "file:releases/unreleased.md=old\n",
 		"feat: one", "tag:v0.1.0", "feat: two", "tag:v0.2.0", "fix: three")
@@ -143,7 +143,7 @@ func TestChangelog_WritePerVersion(t *testing.T) {
 }
 
 func TestChangelog_TemplateAndLang(t *testing.T) {
-	t.Run("CLGCM-B06: The project's template and language", func(t *testing.T) {})
+	t.Run("CHNGA-B06: The project's template and language", func(t *testing.T) {})
 	root := historyRepo(t, "file:anchors.yaml=version: 1\nlang: es\nchangelog:\n  template: cl.tmpl\n",
 		"file:cl.tmpl=[{{.Version}}] {{t \"changelog.features\"}}: {{range .Features}}{{.Subject}}{{end}}\n",
 		"feat: uno", "tag:v1")
@@ -158,8 +158,8 @@ func TestChangelog_TemplateAndLang(t *testing.T) {
 }
 
 func TestChangelog_TemplateAtAURL(t *testing.T) {
-	t.Run("CLGCM-B06: The project's template and language", func(t *testing.T) {})
-	t.Run("CLGCM-E02: A template that cannot be read", func(t *testing.T) {})
+	t.Run("CHNGA-B06: The project's template and language", func(t *testing.T) {})
+	t.Run("CHNGA-E02: A template that cannot be read", func(t *testing.T) {})
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/cl.tmpl" {
 			_, _ = w.Write([]byte("<{{.Version}}>\n"))
@@ -179,7 +179,7 @@ func TestChangelog_TemplateAtAURL(t *testing.T) {
 }
 
 func TestChangelog_NoConfig(t *testing.T) {
-	t.Run("CLGCM-B07: No anchors.yaml", func(t *testing.T) {})
+	t.Run("CHNGA-B07: No anchors.yaml", func(t *testing.T) {})
 	root := historyRepo(t, "feat: one", "tag:v1")
 	if _, _, err := changelogRun(t, "--root", root, "--write"); err != nil {
 		t.Fatal(err)
@@ -190,7 +190,7 @@ func TestChangelog_NoConfig(t *testing.T) {
 }
 
 func TestChangelog_NothingToList(t *testing.T) {
-	t.Run("CLGCM-B08: Nothing to list", func(t *testing.T) {})
+	t.Run("CHNGA-B08: Nothing to list", func(t *testing.T) {})
 	out, errOut, err := changelogRun(t, "--root", historyRepo(t, "chore: x", "tag:v1"))
 	if err != nil || out != "" || !strings.Contains(errOut, "nothing to list") {
 		t.Fatalf("nothing printed, the reason on stderr, got %v %q %q", err, out, errOut)
@@ -198,7 +198,7 @@ func TestChangelog_NothingToList(t *testing.T) {
 }
 
 func TestChangelog_UnknownFrom(t *testing.T) {
-	t.Run("CLGCM-E01: An unknown start tag", func(t *testing.T) {})
+	t.Run("CHNGA-E01: An unknown start tag", func(t *testing.T) {})
 	_, _, err := changelogRun(t, "--root", historyRepo(t, "feat: a", "tag:v1"), "--from", "v9")
 	if err == nil || !strings.Contains(err.Error(), `"v9"`) {
 		t.Fatalf("fails naming the tag, got %v", err)
@@ -206,7 +206,7 @@ func TestChangelog_UnknownFrom(t *testing.T) {
 }
 
 func TestChangelog_MissingTemplate(t *testing.T) {
-	t.Run("CLGCM-E02: A template that cannot be read", func(t *testing.T) {})
+	t.Run("CHNGA-E02: A template that cannot be read", func(t *testing.T) {})
 	root := historyRepo(t, "file:anchors.yaml=version: 1\nchangelog:\n  template: nope.tmpl\n", "feat: a", "tag:v1")
 	if _, _, err := changelogRun(t, "--root", root); err == nil || !strings.Contains(err.Error(), "changelog.template") {
 		t.Fatalf("fails naming changelog.template, got %v", err)
@@ -214,7 +214,7 @@ func TestChangelog_MissingTemplate(t *testing.T) {
 }
 
 func TestChangelog_BrokenConfig(t *testing.T) {
-	t.Run("CLGCM-E03: A broken anchors.yaml", func(t *testing.T) {})
+	t.Run("CHNGA-E03: A broken anchors.yaml", func(t *testing.T) {})
 	root := historyRepo(t, "file:anchors.yaml=version: 1\nchangelog:\n  mode: weekly\n", "feat: a", "tag:v1")
 	if _, _, err := changelogRun(t, "--root", root); err == nil || !strings.Contains(err.Error(), "anchors.yaml") {
 		t.Fatalf("fails naming the file, got %v", err)
@@ -243,7 +243,7 @@ versioning:
 `
 
 func TestChangelog_product(t *testing.T) {
-	t.Run("CLGCM-B09: With versioning, the releases lie between the product's tags, ordered by its scheme and headed by the version", func(t *testing.T) {
+	t.Run("CHNGA-B09: With versioning, the releases lie between the product's tags, ordered by its scheme and headed by the version", func(t *testing.T) {
 		root := historyRepo(t, "file:anchors.yaml="+productChangelog, "file:app/version.json={\"version\": \"1.10.0\"}",
 			"feat: nine", "tag:app-v1.9.0", "feat: other product", "tag:api-v5.0.0", "feat: ten", "tag:app-v1.10.0")
 		out, _, err := changelogRun(t, "--root", root, "--branch", "production", "--all")
@@ -260,7 +260,7 @@ func TestChangelog_product(t *testing.T) {
 			t.Errorf("--from takes a version or a tag: %v\n%s", err, out)
 		}
 	})
-	t.Run("CLGCM-B10: A branch that releases lists its releases, another the candidate under the version its strategy computes", func(t *testing.T) {
+	t.Run("CHNGA-B10: A branch that releases lists its releases, another the candidate under the version its strategy computes", func(t *testing.T) {
 		root := historyRepo(t, "file:anchors.yaml="+productChangelog, "file:app/version.json={\"version\": \"1.1.0\"}",
 			"feat: one", "tag:app-v1.0.0", "feat: two")
 		out, _, err := changelogRun(t, "--root", root, "--branch", "review")
@@ -272,7 +272,7 @@ func TestChangelog_product(t *testing.T) {
 			t.Errorf("by default, the first branch that releases: %v\n%s", err, out)
 		}
 	})
-	t.Run("CLGCM-B11: --write writes every output of the product, and only on a branch the changelog is written on", func(t *testing.T) {
+	t.Run("CHNGA-B11: --write writes every output of the product, and only on a branch the changelog is written on", func(t *testing.T) {
 		root := historyRepo(t, "file:anchors.yaml="+productChangelog, "file:app/version.json={\"version\": \"1.0.0\"}",
 			"file:notes.tmpl=Release {{.Version}}\n", "feat: one", "tag:app-v1.0.0")
 		if _, _, err := changelogRun(t, "--root", root, "--branch", "production", "--write"); err != nil {
@@ -288,7 +288,7 @@ func TestChangelog_product(t *testing.T) {
 			t.Errorf("develop: %v", err)
 		}
 	})
-	t.Run("CLGCM-E04: --from that is no tag of the product, or a template of an output that cannot be read, fails naming it", func(t *testing.T) {
+	t.Run("CHNGA-E04: --from that is no tag of the product, or a template of an output that cannot be read, fails naming it", func(t *testing.T) {
 		root := historyRepo(t, "file:anchors.yaml="+productChangelog, "file:app/version.json={\"version\": \"1.0.0\"}", "feat: one", "tag:app-v1.0.0", "tag:v9.0.0")
 		if _, _, err := changelogRun(t, "--root", root, "--branch", "production", "--from", "v9.0.0"); err == nil || !strings.Contains(err.Error(), "no tag of app") {
 			t.Errorf("from: %v", err)
@@ -300,7 +300,7 @@ func TestChangelog_product(t *testing.T) {
 }
 
 func TestChangelog_intents(t *testing.T) {
-	t.Run("CLGCM-B12: An output whose source is intents renders the intents waiting as the candidate, and a release from those archived under released/<version>/", func(t *testing.T) {
+	t.Run("CHNGA-B12: An output whose source is intents renders the intents waiting as the candidate, and a release from those archived under released/<version>/", func(t *testing.T) {
 		cfg := strings.Replace(productChangelog, "        - path: notes\n          mode: per_version\n          template: notes.tmpl\n", "        - path: NOTES.md\n          source: intents\n", 1)
 		cfg = strings.Replace(cfg, "version: 8\n", "version: 8\nchangelog:\n  intents: { types: [feat, fix] }\n", 1)
 		cfg = strings.Replace(cfg, "next: semantic", "next: intents", 1)
@@ -324,7 +324,7 @@ func TestChangelog_intents(t *testing.T) {
 }
 
 func TestChangelog_prereleases(t *testing.T) {
-	t.Run("CLGCM-B13: A prerelease tag splits no release: the release lists what came since the release before", func(t *testing.T) {
+	t.Run("CHNGA-B13: A prerelease tag splits no release: the release lists what came since the release before", func(t *testing.T) {
 		root := historyRepo(t, "file:anchors.yaml="+productChangelog, "file:app/version.json={\"version\": \"1.1.0\"}",
 			"feat: one", "tag:app-v1.0.0", "feat: two", "tag:app-v1.1.0-rc.1", "feat: three", "tag:app-v1.1.0")
 		out, _, err := changelogRun(t, "--root", root, "--branch", "production")

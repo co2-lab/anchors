@@ -1,13 +1,13 @@
 <!-- @anchors
-  code: SCLTR
-  updated_at: 2026-11-18
+  code: SLDSC
+  updated_at: 2026-12-05
   layer: gate
 -->
 # ScenarioLetterDeclared — the letter of a scenario code exists in the vocabulary
 
-> **Code**: `SCLTR`
+> **Code**: `SLDSC`
 
-> **SCLTR-R0001:** with no declared vocabulary the canonical letters apply. The gate used to
+> **SLDSC-R0001:** with no declared vocabulary the canonical letters apply. The gate used to
 > leave without a verdict, and a project on the canonical vocabulary had to copy it into its
 > configuration to have its scenarios confronted, while the spec side already fell back to
 > the canonical letters (RLTYR-B05). Decided by the user (reported from a project).
@@ -51,28 +51,28 @@ work for whoever knows the domain.
 
 | Effect | Description |
 | --- | --- |
-| `SCLTR-B01` | An artifact that is not a feature leaves without a verdict: scenario codes live in features. |
-| `SCLTR-B02` | With no declared vocabulary the letters are the canonical ones (`RuleLetters`), as on the spec side (RLTYR-B05): a canonical letter passes and any other is reported. |
-| `SCLTR-B03` | A feature carrying no scenario code at all leaves without a verdict: there is nothing to judge. |
-| `SCLTR-B04` | Every letter found inside the declared vocabulary passes. |
-| `SCLTR-B05` | A letter outside the vocabulary is reported as a DIVERGENCE, never as a failure — the nature may deserve declaring, and that decision is not the gate's. |
-| `SCLTR-B06` | The verdict NAMES the letters that are outside and the codes that carry them, because that is what the reader needs in order to choose between declaring and remapping. |
-| `SCLTR-B07` | Codes sharing one unknown letter are grouped into a SINGLE line — eight scenarios with the same invented letter are one finding, not eight. |
+| `SLDSC-B01` | An artifact that is not a feature leaves without a verdict: scenario codes live in features. |
+| `SLDSC-B02` | With no declared vocabulary the letters are the canonical ones (`RuleLetters`), as on the spec side (RLTYR-B05): a canonical letter passes and any other is reported. |
+| `SLDSC-B03` | A feature carrying no scenario code at all leaves without a verdict: there is nothing to judge. |
+| `SLDSC-B04` | Every letter found inside the declared vocabulary passes. |
+| `SLDSC-B05` | A letter outside the vocabulary is reported as a DIVERGENCE, never as a failure — the nature may deserve declaring, and that decision is not the gate's. |
+| `SLDSC-B06` | The verdict NAMES the letters that are outside and the codes that carry them, because that is what the reader needs in order to choose between declaring and remapping. |
+| `SLDSC-B07` | Codes sharing one unknown letter are grouped into a SINGLE line — eight scenarios with the same invented letter are one finding, not eight. |
 
 ## Invariants
 
 | Rule | Always holds | How it is proven |
 | --- | --- | --- |
-| `SCLTR-I01` | The scan is over the SHAPE of a code, never over the vocabulary. Reusing the shared scenario parser would make the gate blind to exactly what it exists to find: that parser builds its pattern FROM the declared letters, so a code with an invented letter is precisely what it discards. The vocabulary enters afterwards, when judging each letter found. | confronts a feature whose code carries an undeclared letter and verifies it is seen at all |
-| `SCLTR-I02` | The code-length pattern is read at EVERY call, not frozen once. It comes from the project's Structure, which loads after the package globals — a pattern built once at load time would freeze the default and silently ignore the project's declaration. | confronts a project declaring a non-default code length and verifies its codes are recognised |
-| `SCLTR-I03` | A valid letter is never named in the verdict, even when the same feature carries invented ones. Reporting what is correct alongside what is not would make the reader hunt for the real finding. | confronts a feature mixing valid and invented letters and verifies only the invented ones appear |
+| `SLDSC-I01` | The scan is over the SHAPE of a code, never over the vocabulary. Reusing the shared scenario parser would make the gate blind to exactly what it exists to find: that parser builds its pattern FROM the declared letters, so a code with an invented letter is precisely what it discards. The vocabulary enters afterwards, when judging each letter found. | confronts a feature whose code carries an undeclared letter and verifies it is seen at all |
+| `SLDSC-I02` | The code-length pattern is read at EVERY call, not frozen once. It comes from the project's Structure, which loads after the package globals — a pattern built once at load time would freeze the default and silently ignore the project's declaration. | confronts a project declaring a non-default code length and verifies its codes are recognised |
+| `SLDSC-I03` | A valid letter is never named in the verdict, even when the same feature carries invented ones. Reporting what is correct alongside what is not would make the reader hunt for the real finding. | confronts a feature mixing valid and invented letters and verifies only the invented ones appear |
 
 ## Constraints
 
 | Rule | Boundary | Why |
 | --- | --- | --- |
-| `SCLTR-X01` | Does not decide whether the invented letter should be declared or remapped. | Both repairs are legitimate and the choice depends on whether the nature is genuinely missing from the project — domain knowledge the gate does not have. Choosing for the author would impose one of two valid answers. |
-| `SCLTR-X02` | Does not judge the TAGS accompanying the code, only the letter of the code itself. | The measured pattern shows invented letters travel with tags equally outside the vocabulary, but a tag is free vocabulary by design. Charging it here would turn a precise instrument into a style opinion. |
+| `SLDSC-X01` | Does not decide whether the invented letter should be declared or remapped. | Both repairs are legitimate and the choice depends on whether the nature is genuinely missing from the project — domain knowledge the gate does not have. Choosing for the author would impose one of two valid answers. |
+| `SLDSC-X02` | Does not judge the TAGS accompanying the code, only the letter of the code itself. | The measured pattern shows invented letters travel with tags equally outside the vocabulary, but a tag is free vocabulary by design. Charging it here would turn a precise instrument into a style opinion. |
 
 ## Open Decisions
 

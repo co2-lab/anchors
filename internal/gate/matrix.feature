@@ -1,8 +1,8 @@
 # language: en
 # @anchors
-#   code: MGFMA
+#   code: MTFTA
 #   ref: MTGTM
-#   updated_at: 2026-11-30
+#   updated_at: 2026-12-05
 #   layer: feature
 
 @MTGTM

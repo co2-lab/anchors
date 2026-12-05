@@ -1,5 +1,5 @@
 // @anchors
-//   code: MGTTS
+//   code: MSTSM
 //   ref: MSGTR
 
 package gate

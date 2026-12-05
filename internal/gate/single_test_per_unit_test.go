@@ -1,6 +1,6 @@
 // @anchors
 //   code: SNTSS
-//   ref: SNGTU
+//   ref: STPUS
 
 package gate
 
@@ -28,7 +28,7 @@ func splitGraph(tests map[string]string) *mapx.Graph {
 }
 
 func TestSingleTestPerUnit_aSplitFails(t *testing.T) {
-	t.Run("SNGTU-B01: Two test files of one unit in one layer fail", func(t *testing.T) {})
+	t.Run("STPUS-B01: Two test files of one unit in one layer fail", func(t *testing.T) {})
 	resetTestedUnits()
 	root := t.TempDir()
 	writeFile(t, root, "src/pay.test.ts", "test('a')\n")
@@ -46,7 +46,7 @@ func TestSingleTestPerUnit_aSplitFails(t *testing.T) {
 }
 
 func TestSingleTestPerUnit_aDeclaredSplitPasses(t *testing.T) {
-	t.Run("SNGTU-B02: A declared split passes", func(t *testing.T) {})
+	t.Run("STPUS-B02: A declared split passes", func(t *testing.T) {})
 	resetTestedUnits()
 	root := t.TempDir()
 	writeFile(t, root, "src/pay.test.ts", "test('a')\n")
@@ -58,7 +58,7 @@ func TestSingleTestPerUnit_aDeclaredSplitPasses(t *testing.T) {
 }
 
 func TestSingleTestPerUnit_skips(t *testing.T) {
-	t.Run("SNGTU-B03: Not code, no test, no map", func(t *testing.T) {})
+	t.Run("STPUS-B03: Not code, no test, no map", func(t *testing.T) {})
 	resetTestedUnits()
 	g := splitGraph(nil)
 	if v, _ := checkSingleTestPerUnit("", mapx.Node{ID: "a.spec.md", Kind: mapx.KindSpec}, "", g, splitCfg()); v != Skip {

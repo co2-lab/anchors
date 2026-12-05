@@ -1,5 +1,5 @@
 // @anchors
-//   code: LDMDV
+//   code: MDAMM
 //   ref: LDQUS
 
 //go:build darwin

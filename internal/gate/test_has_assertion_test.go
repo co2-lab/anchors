@@ -1,6 +1,6 @@
 // @anchors
 //   code: THATT
-//   ref: THSAS
+//   ref: THATS
 
 package gate
 
@@ -34,7 +34,7 @@ func runAssertion(t *testing.T, cfg *config.Config, src string) (Verdict, string
 }
 
 func TestTestHasAssertion_aTestWithNoAssertionFails(t *testing.T) {
-	t.Run("THSAS-B01: A test with no assertion fails, named by its line and title", func(t *testing.T) {})
+	t.Run("THATS-B01: A test with no assertion fails, named by its line and title", func(t *testing.T) {})
 	src := "func TestX(t *testing.T) {\n" +
 		"\tt.Run(\"verifies\", func(t *testing.T) {\n\t\tif f() != 1 {\n\t\t\tt.Errorf(\"no\")\n\t\t}\n\t})\n" +
 		"\tt.Run(\"only calls\", func(t *testing.T) {\n\t\tf()\n\t})\n}\n"
@@ -49,7 +49,7 @@ func TestTestHasAssertion_aTestWithNoAssertionFails(t *testing.T) {
 }
 
 func TestTestHasAssertion_theBodyIsTheBlock(t *testing.T) {
-	t.Run("THSAS-B02: The body is the block the test's line opens", func(t *testing.T) {})
+	t.Run("THATS-B02: The body is the block the test's line opens", func(t *testing.T) {})
 	lines := strings.Split("it('a', () => {\n  x()\n  }\n})\nafter()\n", "\n")
 	if got := blockEnd(lines, 0, anyLayout(lines)); got != 3 {
 		t.Errorf("a bracket block ends on its closer at the opener's indentation, got line %d", got)
@@ -95,7 +95,7 @@ func TestTestHasAssertion_theBodyIsTheBlock(t *testing.T) {
 }
 
 func TestTestHasAssertion_literalsAreText(t *testing.T) {
-	t.Run("THSAS-B03: A multi-line literal is text, not layout", func(t *testing.T) {})
+	t.Run("THATS-B03: A multi-line literal is text, not layout", func(t *testing.T) {})
 	src := "func TestX(t *testing.T) {\n\tsrc := `\nfunc f() {\n}\n`\n\tpy := \"\"\"\n}\n\"\"\"\n\tq := \"`\"\n\tt.Errorf(q)\n}\nfunc other() {}\n"
 	lines := strings.Split(src, "\n")
 	if got := blockEnd(lines, 0, anyLayout(lines)); got != 10 {
@@ -108,7 +108,7 @@ func TestTestHasAssertion_literalsAreText(t *testing.T) {
 }
 
 func TestTestHasAssertion_labels(t *testing.T) {
-	t.Run("THSAS-B04: An empty test is a label only when the gate says so", func(t *testing.T) {})
+	t.Run("THATS-B04: An empty test is a label only when the gate says so", func(t *testing.T) {})
 	src := "func TestX(t *testing.T) {\n\tt.Run(\"CODE-B01: labelled\", func(t *testing.T) {})\n\tif f() != 1 {\n\t\tt.Errorf(\"no\")\n\t}\n}\n"
 	if v, msg := runAssertion(t, assertCfg(true, nil), src); v != Pass {
 		t.Errorf("with labels the block around asserts for the label, got %v: %s", v, msg)
@@ -135,7 +135,7 @@ func TestTestHasAssertion_labels(t *testing.T) {
 }
 
 func TestTestHasAssertion_theSourcesEnd(t *testing.T) {
-	t.Run("THSAS-B05: The source's end bounds the body", func(t *testing.T) {})
+	t.Run("THATS-B05: The source's end bounds the body", func(t *testing.T) {})
 	src := "t.Run(\"a\", func(t *testing.T) {\n\tf()\n\tt.Errorf(\"x\")\n})\n"
 	script := `printf '{"version":1,"tests":[{"file":"a_test.go","line":1,"end":2,"title":"a"}]}'`
 	cfg := assertCfg(false, &config.TestsSource{Script: script, Assertion: `\bt\.Errorf\b`})
@@ -150,7 +150,7 @@ func TestTestHasAssertion_theSourcesEnd(t *testing.T) {
 }
 
 func TestTestHasAssertion_skips(t *testing.T) {
-	t.Run("THSAS-B06: Nothing to measure is skipped", func(t *testing.T) {})
+	t.Run("THATS-B06: Nothing to measure is skipped", func(t *testing.T) {})
 	cfg := assertCfg(false, nil)
 	if v, _ := checkTestHasAssertion("", mapx.Node{ID: "a.spec.md", Kind: mapx.KindSpec}, "", nil, cfg); v != Skip {
 		t.Errorf("a spec is skipped, got %v", v)
@@ -171,7 +171,7 @@ func TestTestHasAssertion_skips(t *testing.T) {
 }
 
 func TestTestHasAssertion_unlistableTestsFail(t *testing.T) {
-	t.Run("THSAS-E01: Tests that cannot be listed fail the gate with the reason", func(t *testing.T) {})
+	t.Run("THATS-E01: Tests that cannot be listed fail the gate with the reason", func(t *testing.T) {})
 	cfg := assertCfg(false, &config.TestsSource{Script: "exit 3", Assertion: `x`})
 	if v, msg := runAssertion(t, cfg, "t.Run(\"a\", f)\n"); v != Fail || !strings.Contains(msg, "exit 3") {
 		t.Errorf("a failing script fails the gate naming it, got %v: %s", v, msg)
@@ -183,7 +183,7 @@ func TestTestHasAssertion_unlistableTestsFail(t *testing.T) {
 }
 
 func TestTestHasAssertion_declared(t *testing.T) {
-	t.Run("THSAS-B07: A test that declares it asserts nothing is left out", func(t *testing.T) {})
+	t.Run("THATS-B07: A test that declares it asserts nothing is left out", func(t *testing.T) {})
 	src := "\t// @no-assert: only proves the call does not panic\n\tt.Run(\"above\", func(t *testing.T) {\n\t\tf()\n\t})\n" +
 		"\tt.Run(\"inside\", func(t *testing.T) {\n\t\tf() // @no-assert: smoke run of the fixture\n\t})\n" +
 		"\tt.Run(\"bare\", func(t *testing.T) {\n\t\tf() // @no-assert:\n\t})\n"
@@ -198,7 +198,7 @@ func TestTestHasAssertion_declared(t *testing.T) {
 }
 
 func TestTestHasAssertion_aLineBeyondTheContent(t *testing.T) {
-	t.Run("THSAS-B08: A test at a line the content does not have", func(t *testing.T) {})
+	t.Run("THATS-B08: A test at a line the content does not have", func(t *testing.T) {})
 	lines := []string{"one", "two"}
 	for _, line := range []int{3, 4, 50} {
 		if got := testBody(lines, testlist.Test{Line: line}, false, anyLayout(lines)); got != "" {
@@ -216,7 +216,7 @@ func TestTestHasAssertion_aLineBeyondTheContent(t *testing.T) {
 }
 
 func TestTestHasAssertion_aCloserThatOpensGoesOn(t *testing.T) {
-	t.Run("THSAS-B09: A closer that opens again goes on with the block", func(t *testing.T) {})
+	t.Run("THATS-B09: A closer that opens again goes on with the block", func(t *testing.T) {})
 	src := "it.each([\n  [1, 2],\n  [3, 4],\n])('adds %i', async (a, b) => {\n  expect(a + 1).toBe(b)\n})\nafter()\n"
 	lines := strings.Split(src, "\n")
 	if got := blockEnd(lines, 0, anyLayout(lines)); got != 5 {

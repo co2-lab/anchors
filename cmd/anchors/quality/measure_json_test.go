@@ -1,6 +1,6 @@
 // @anchors
-//   code: MSRTS
-//   ref: MSRJN
+//   code: MJTMS
+//   ref: MSJSM
 
 package quality
 
@@ -16,7 +16,7 @@ import (
 )
 
 func TestCheckReport(t *testing.T) {
-	t.Run("MSRJN-B01: A check's report names its contract, the scope, whether the blocking gates passed, each gate's counts and every verdict that is not a pass", func(t *testing.T) {})
+	t.Run("MSJSM-B01: A check's report names its contract, the scope, whether the blocking gates passed, each gate's counts and every verdict that is not a pass", func(t *testing.T) {})
 	p := gate.Aggregate([]gate.Result{
 		{Gate: "b-gate", Target: "a.go", Verdict: gate.Pass, Blocking: true},
 		{Gate: "b-gate", Target: "b.go", Verdict: gate.Fail, Blocking: true, Detail: "broken"},
@@ -36,7 +36,7 @@ func TestCheckReport(t *testing.T) {
 }
 
 func TestDoctorReport(t *testing.T) {
-	t.Run("MSRJN-B02: The doctor's report names its contract, the map's size and every finding with its severity", func(t *testing.T) {})
+	t.Run("MSJSM-B02: The doctor's report names its contract, the map's size and every finding with its severity", func(t *testing.T) {})
 	d := doctorReport(health.Report{Nodes: 3, Edges: 2, Layers: 1, Findings: []health.Finding{{Check: "aresta-morta", Severity: health.Warn, Subject: "a", Detail: "x"}}}, time.Now())
 	if d.Protocol != "anchors.doctor/v1" || d.Nodes != 3 || len(d.Findings) != 1 || d.Findings[0].Severity != "warn" || d.Findings[0].Check != "aresta-morta" {
 		t.Errorf("%+v", d)
@@ -47,7 +47,7 @@ func TestDoctorReport(t *testing.T) {
 }
 
 func TestCheckAndDoctorJSON(t *testing.T) {
-	t.Run("MSRJN-B03: check --json and doctor --json write their report on stdout, and the text a person reads goes to stderr", func(t *testing.T) {})
+	t.Run("MSJSM-B03: check --json and doctor --json write their report on stdout, and the text a person reads goes to stderr", func(t *testing.T) {})
 	englishOutput(t)
 	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "a.go", Kind: mapx.KindCode}}}
 	dir := qProject(t, "version: 2\nlayers:\n  code:\n    kind: code\n    pattern: \"*.go\"\ngates:\n  - name: present\n    on: [code]\n    run: \"true\"\n", map[string]string{"a.go": "package a\n"}, g)

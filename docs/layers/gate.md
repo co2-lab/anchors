@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:38be453006cace76 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:2b00f900d86d1684 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
@@ -8,7 +8,7 @@
 > This layer has 110 units and 1583 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
-## APISP — APISpec — the coherence of an API spec, and its error codes in the code
+## APSPP — APISpec — the coherence of an API spec, and its error codes in the code
 
 An API spec ties three things the client relies on: which contract each body is, which status each
 refusal answers with, and which error code and message come with it. Three gates ask whether the spec
@@ -26,21 +26,21 @@ API unit's main code file — the layers tagged `interface` — and read the spe
 `Endpoint` section; sections and their columns are read in any language of the catalog.
 
 
-- **APISP-B01** — A node that is not code and a code file whose spec is missing or has no `Endpoint` leave every gate without a verdict.
+- **APSPP-B01** — A node that is not code and a code file whose spec is missing or has no `Endpoint` leave every gate without a verdict.
 
-- **APISP-B02** — `api-contracts-resolve` fails naming each body or response (by status) whose contract is empty or `TODO`, each cited code no spec of the map carries, and each contract whose spec has no Domain table; `—` is a response with no body.
+- **APSPP-B02** — `api-contracts-resolve` fails naming each body or response (by status) whose contract is empty or `TODO`, each cited code no spec of the map carries, and each contract whose spec has no Domain table; `—` is a response with no body.
 
-- **APISP-B03** — `api-errors-declared` fails naming each error response whose status the Responses do not declare — exactly, or by its range (`4xx`) —, and each one without an error code or a message; a spec with no error response leaves without a verdict.
+- **APSPP-B03** — `api-errors-declared` fails naming each error response whose status the Responses do not declare — exactly, or by its range (`4xx`) —, and each one without an error code or a message; a spec with no error response leaves without a verdict.
 
-- **APISP-B04** — `error-codes-honored` fails naming each declared error code that appears in none of the unit's code — the main file and the files its spec specifies, comments removed —, and the files it read.
+- **APSPP-B04** — `error-codes-honored` fails naming each declared error code that appears in none of the unit's code — the main file and the files its spec specifies, comments removed —, and the files it read.
 
-- **APISP-B06** — `SetProjectSectionTitles`: The titles the project's `section_titles` give a catalog section — its own and each layer's — are found as that section too, besides the catalog's translations.
+- **APSPP-B06** — `SetProjectSectionTitles`: The titles the project's `section_titles` give a catalog section — its own and each layer's — are found as that section too, besides the catalog's translations.
 
-- **APISP-B05** — Sections are found under their title in any language of the catalog, and their columns by their header in those languages.
+- **APSPP-B05** — Sections are found under their title in any language of the catalog, and their columns by their header in those languages.
 
-- **APISP-E01** — The spec beside the code file cannot be read, or there is none.
+- **APSPP-E01** — The spec beside the code file cannot be read, or there is none.
 
-- **APISP-E02** — A contract's spec or one of the unit's code files cannot be read.
+- **APSPP-E02** — A contract's spec or one of the unit's code files cannot be read.
 
 
 ## ARGTR — Architecture gates — the architecture specs confronted with one another and with the code
@@ -70,7 +70,7 @@ confront them with one another and with the code:
 - **ARGTR-E03** — A container one source declares and the other does not, or one held with other layers in `none` mode.
 
 
-## BRCOV — BranchCoverage — the tests take the branches the code has
+## BRCVB — BranchCoverage — the tests take the branches the code has
 
 Line coverage says a line ran. A line with a condition runs whichever way the condition goes,
 and the other way can stay untested for good: in the reference app a "red" state was unreachable
@@ -83,15 +83,15 @@ line where the mutation run also found mutants no test ran is reported apart as 
 nothing the tests do reaches it.
 
 
-- **BRCOV-B01** — A file whose share of branches taken is below the floor fails, naming the share, the floor, the branches missed out of the total and their lines in order; at or above the floor it passes. With no `min_percent` the floor is 100: every branch.
+- **BRCVB-B01** — A file whose share of branches taken is below the floor fails, naming the share, the floor, the branches missed out of the total and their lines in order; at or above the floor it passes. With no `min_percent` the floor is 100: every branch.
 
-- **BRCOV-B02** — A branch on a line carrying `@no-branch: <why>`, or on the line after it, is left out of the missed; a waiver with no reason waives nothing.
+- **BRCVB-B02** — A branch on a line carrying `@no-branch: <why>`, or on the line after it, is left out of the missed; a waiver with no reason waives nothing.
 
-- **BRCOV-B03** — A missed branch on a line where the mutation, measured at the node's revision, found a mutant no test ran fails as likely dead, naming the lines — whatever the floor. A mutation measured at another revision says nothing about these lines.
+- **BRCVB-B03** — A missed branch on a line where the mutation, measured at the node's revision, found a mutant no test ran fails as likely dead, naming the lines — whatever the floor. A mutation measured at another revision says nothing about these lines.
 
-- **BRCOV-B04** — A node that is not code is skipped; a node with no coverage, or coverage of another revision, is pending; a coverage with no branch is skipped.
+- **BRCVB-B04** — A node that is not code is skipped; a node with no coverage, or coverage of another revision, is pending; a coverage with no branch is skipped.
 
-- **BRCOV-B05** — A file a coverage report listed with no instrumentable line is skipped, and one a whole run of its suite left out of the report is a divergence, as `line-coverage` reads them. (`coverageAbsence`)
+- **BRCVB-B05** — A file a coverage report listed with no instrumentable line is skipped, and one a whole run of its suite left out of the report is a divergence, as `line-coverage` reads them. (`coverageAbsence`)
 
 
 ## BYPRS — BypassProven — a path the code skips while a test runs is run by a suite that reaches it
@@ -101,7 +101,7 @@ unit tests doubled the write, the end-to-end skipped it, and nothing ran it — 
 the store review broken.
 
 The project declares its bypasses and the suite layers that run the skipped path
-(`test_bypass:`, TBYSA). A code file with a bypass asks a test of its own — derived beside it,
+(`test_bypass:`, TSBYT). A code file with a bypass asks a test of its own — derived beside it,
 importing it, or testing its spec's feature — that passed in one of those layers. A bypass whose
 path is proven elsewhere, or that guards nothing a test must run, waives it with
 `@no-bypass-proof: <reason>` on its line or the line above.
@@ -117,7 +117,7 @@ path is proven elsewhere, or that guards nothing a test must run, waives it with
 ## CHVLA — ChangelogValid — a product's changelog outputs hold what they claim, whoever wrote them
 
 A product's changelog outputs (`versioning.<product>.changelog.outputs`, VRSNN) are generated by
-`anchors changelog --write` (CLGCM), but a file is edited by hand, a template changes, and having
+`anchors changelog --write` (CHNGA), but a file is edited by hand, a template changes, and having
 generated it once proves nothing about what it holds later. This gate confronts what each output
 holds now.
 
@@ -129,7 +129,7 @@ What does not depend on taste holds for every output:
 - the block of a release does not change.
 
 The block of the version the sources hold, not released yet, needs no tag: a release pull request
-writes it before the tag exists. The change intents waiting for a release (INTNA) are confronted
+writes it before the tag exists. The change intents waiting for a release (NTNTS) are confronted
 too.
 
 The rest is the output's `format:`. An output that declares none is held to nothing more.
@@ -335,7 +335,7 @@ This gate operates in distinct territory from neighbouring gates:
 - **CRVCD-E01** — A spec the map carries without its code is no longer on disk, so its header cannot be read when the declared codes are collected.
 
 
-## CTRIM — ContractImpact — a changed field names the rules that use it, and their tests
+## CNIMC — ContractImpact — a changed field names the rules that use it, and their tests
 
 A spec's file revision says the spec changed, not WHAT changed: editing one field made every
 relation of the spec stale, and nothing told which rules read that field. The rule-use sections say
@@ -346,19 +346,19 @@ kept in the map. The same answer feeds the test selection: a test of an affected
 when its own file did not move.
 
 
-- **CTRIM-B01** — A field whose row differs from the spec at HEAD, or that HEAD had and the spec no longer has, is changed; a field only the new version has is not. (`ContractImpacts`, `Impact`)
+- **CNIMC-B01** — A field whose row differs from the spec at HEAD, or that HEAD had and the spec no longer has, is changed; a field only the new version has is not. (`ContractImpacts`, `Impact`)
 
-- **CTRIM-B02** — A changed field names the rules that use it — by name or first segment — in this spec and in the specs that depend on the code it governs, and the test files whose titles cite those rules; a changed field no rule uses names nothing.
+- **CNIMC-B02** — A changed field names the rules that use it — by name or first segment — in this spec and in the specs that depend on the code it governs, and the test files whose titles cite those rules; a changed field no rule uses names nothing.
 
-- **CTRIM-B03** — `contract-impact` is a divergence with each changed field, its rules and its tests; with no impact it passes, and a node that is not a spec is skipped.
+- **CNIMC-B03** — `contract-impact` is a divergence with each changed field, its rules and its tests; with no impact it passes, and a node that is not a spec is skipped.
 
-- **CTRIM-B04** — The test files every impacted rule reaches, across the specs with uncommitted changes, are listed for the test selection, which adds those its suite runs. (`ImpactedTests`)
+- **CNIMC-B04** — The test files every impacted rule reaches, across the specs with uncommitted changes, are listed for the test selection, which adds those its suite runs. (`ImpactedTests`)
 
-- **CTRIM-B05** — The rules a revision added since HEAD names in `Revises:` or `Checked:` are answered: an impact whose rules are all answered is not reported, and one with a rule nobody answered still is. The impact lives only while the change is uncommitted, and the change's own revision is where whoever changed the field says they looked. (`acknowledgedRules`)
+- **CNIMC-B05** — The rules a revision added since HEAD names in `Revises:` or `Checked:` are answered: an impact whose rules are all answered is not reported, and one with a rule nobody answered still is. The impact lives only while the change is uncommitted, and the change's own revision is where whoever changed the field says they looked. (`acknowledgedRules`)
 
-- **CTRIM-B06** — A rule is answered where it lives: by a revision added since the last commit to its own spec — the changed one or a spec that reads its data, every revision of a spec not yet in git counting as added —, naming it by its short or full code; or by one added to the changed spec naming it by its full code. A short code answers only its own spec's rule, never another unit's rule of the same letter and number. (`acknowledgedFullCodes`)
+- **CNIMC-B06** — A rule is answered where it lives: by a revision added since the last commit to its own spec — the changed one or a spec that reads its data, every revision of a spec not yet in git counting as added —, naming it by its short or full code; or by one added to the changed spec naming it by its full code. A short code answers only its own spec's rule, never another unit's rule of the same letter and number. (`acknowledgedFullCodes`)
 
-- **CTRIM-B07** — The units that read this spec's data are found through the code: a file another spec specifies that imports — by its `@dep:` flag — a file this spec governs makes that spec a dependent; a spec still declaring the dependency in a table is one too, until it migrates. (`dependents`)
+- **CNIMC-B07** — The units that read this spec's data are found through the code: a file another spec specifies that imports — by its `@dep:` flag — a file this spec governs makes that spec a dependent; a spec still declaring the dependency in a table is one too, until it migrates. (`dependents`)
 
 
 ## CNMDC — Contract modes — which side of a contract rules, and its twins in other artifacts
@@ -491,7 +491,7 @@ is nothing to confront.
 - **CSDCN-E03** — The project's `dialect.http_status` does not compile as a regular expression.
 
 
-## CTTST — ContractTested — an API unit is proven against the project's OpenAPI document
+## CNTSF — ContractTested — an API unit is proven against the project's OpenAPI document
 
 The project's OpenAPI is compiled from the specs of its API units (`anchors docs build`), so it says
 what the API promises. A contract test is what says the implementation keeps it: each language has
@@ -506,21 +506,21 @@ It runs on the API unit's main code file — the layers the project tags `interf
 spec beside it; a spec with no `Endpoint` section is no API unit.
 
 
-- **CTTST-B01** — A node that is not code, a code file with no spec beside it, and a spec with no `Endpoint` section or no code leave without a verdict.
+- **CNTSF-B01** — A node that is not code, a code file with no spec beside it, and a spec with no `Endpoint` section or no code leave without a verdict.
 
-- **CTTST-B02** — The feature must carry a scenario line with both `@{CODE}-CT` and the contract regime tag; otherwise the failure names both.
+- **CNTSF-B02** — The feature must carry a scenario line with both `@{CODE}-CT` and the contract regime tag; otherwise the failure names both.
 
-- **CTTST-B03** — A test of the unit — its path names the unit's code, it sits beside the unit under its name, or a folder of its path is named after the unit — must name `{CODE}-CT`; otherwise the failure says no test names it.
+- **CNTSF-B03** — A test of the unit — its path names the unit's code, it sits beside the unit under its name, or a folder of its path is named after the unit — must name `{CODE}-CT`; otherwise the failure says no test names it.
 
-- **CTTST-B04** — A test naming `{CODE}-CT` must mention an OpenAPI document; otherwise the failure names the tests that do not load it.
+- **CNTSF-B04** — A test naming `{CODE}-CT` must mention an OpenAPI document; otherwise the failure names the tests that do not load it.
 
-- **CTTST-B05** — The contract regime tag is the one `derived.regimes` maps to a regime naming a contract; without one, `contract-level`.
+- **CNTSF-B05** — The contract regime tag is the one `derived.regimes` maps to a regime naming a contract; without one, `contract-level`.
 
-- **CTTST-B06** — With the scenario and a contract test that loads the document, the gate passes.
+- **CNTSF-B06** — With the scenario and a contract test that loads the document, the gate passes.
 
-- **CTTST-E01** — The spec beside the code file cannot be read, or there is none.
+- **CNTSF-E01** — The spec beside the code file cannot be read, or there is none.
 
-- **CTTST-E02** — The feature or a test file cannot be read.
+- **CNTSF-E02** — The feature or a test file cannot be read.
 
 
 ## CNVRC — Contract version — every change of the contract carries its jump, and every client its version
@@ -628,7 +628,7 @@ to any human reader opening the document.
 - **CNHNC-E03** — A file the glob matches cannot be read while occurrences of a pattern are counted.
 
 
-## CRUCT — CrossUnitCitation — a rule of another unit a spec cites lives in the product
+## CUCCR — CrossUnitCitation — a rule of another unit a spec cites lives in the product
 
 A spec may **reference** another unit — point at its identity, as a screen's Navigation names
 the screen it leads to — and may **cite** another unit's rule by its code. What it cites is
@@ -640,7 +640,7 @@ default. A prose naming another screen without its code is a judgment, asked in 
 guide.
 
 
-- **CRUCT-B01** — A spec citing a rule of another unit's spec that realizes no product rule — no `@realizes` on the rule's line — fails, naming each code and the lines it is cited on; a cited rule that realizes the product passes; the navigation sections and their subsections — a reference —, a line realizing the product, an alias, a revision and a retired rule are no citation, and a spec citing none passes. (`checkCrossUnitCitation`)
+- **CUCCR-B01** — A spec citing a rule of another unit's spec that realizes no product rule — no `@realizes` on the rule's line — fails, naming each code and the lines it is cited on; a cited rule that realizes the product passes; the navigation sections and their subsections — a reference —, a line realizing the product, an alias, a revision and a retired rule are no citation, and a spec citing none passes. (`checkCrossUnitCitation`)
 
 
 ## DCGDP — DependencyChain — every import flagged with the code it uses, and every symbol with who uses it
@@ -701,7 +701,7 @@ the chain. A test takes no part: it is tied to its unit by its `ref:`.
 - **DCGDP-B18** — Who imports a file is read from each importer with its own dialect's `imports`: in a project of several dialects a Go file's text is not read as a TS import.
 
 
-## DEPHN — DependencyHonored — a spec declares no dependency: the code does
+## DPHND — DependencyHonored — a spec declares no dependency: the code does
 
 A spec that still carries a Dependencies table — rows opening with a `DEPn` — declares, in the
 artifact that comes first, what only the code can know. The gate names it as a divergence to
@@ -709,35 +709,35 @@ migrate: `anchors migrate` removes the table and rewrites the `DEPn` a rule cite
 no table passes.
 
 
-- **DEPHN-B01** — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
+- **DPHND-B01** — @retired: DPHND-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
 
-- **DEPHN-B02** — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
+- **DPHND-B02** — @retired: DPHND-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
 
-- **DEPHN-B03** — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
+- **DPHND-B03** — @retired: DPHND-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
 
-- **DEPHN-B04** — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
+- **DPHND-B04** — @retired: DPHND-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
 
-- **DEPHN-B05** — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
+- **DPHND-B05** — @retired: DPHND-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
 
-- **DEPHN-B06** — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
+- **DPHND-B06** — @retired: DPHND-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
 
-- **DEPHN-B07** — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
+- **DPHND-B07** — @retired: DPHND-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
 
-- **DEPHN-B08** — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
+- **DPHND-B08** — @retired: DPHND-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
 
-- **DEPHN-B09** — A spec whose text still has rows opening with a `DEPn` — a Dependencies table — diverges, naming how many rows and pointing at `anchors migrate`; a spec with none passes, and an artifact that is not a spec leaves without a verdict. (`checkDependencyHonored`)
+- **DPHND-B09** — A spec whose text still has rows opening with a `DEPn` — a Dependencies table — diverges, naming how many rows and pointing at `anchors migrate`; a spec with none passes, and an artifact that is not a spec leaves without a verdict. (`checkDependencyHonored`)
 
-- **DEPHN-I01** — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
+- **DPHND-I01** — @retired: DPHND-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
 
-- **DEPHN-I02** — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
+- **DPHND-I02** — @retired: DPHND-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
 
-- **DEPHN-I03** — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
+- **DPHND-I03** — @retired: DPHND-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
 
-- **DEPHN-X01** — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
+- **DPHND-X01** — @retired: DPHND-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
 
-- **DEPHN-X02** — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
+- **DPHND-X02** — @retired: DPHND-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
 
-- **DEPHN-E01** — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
+- **DPHND-E01** — @retired: DPHND-R0001 — the spec declares no dependency any more; the code does, by `@dep:`
 
 
 ## DSGTD — Design gates — the design as files, confronted with the code and the specs
@@ -1146,7 +1146,7 @@ someone on the other side.
 - **DMDCD-E01** — REF[DMDCD-B02]: the one handled path is the absent domain section, and B02 answers it: the spec fails
 
 
-## GTDPG — Duplicates — each gate confronts the repeats of what it declares
+## DPLCT — Duplicates — each gate confronts the repeats of what it declares
 
 A gate that controls a kind of declaration registers an occurrence reader: the key of each
 declaration it controls, with its line. After the gate measures a node, the engine counts the
@@ -1158,16 +1158,16 @@ default; `duplicates: false` on the gate switches it off.
 The first reader is `rule-types`'s: a rule code defined twice in one file; then the spec catalogue's.
 
 
-- **GTDPG-B01** — A key the gate's reader finds more than once in a node turns the verdict into the reader's — a failure, unless the gate measures repeats as a divergence of its own, and never softer than a failure the gate already gave —, naming each repeated key, how many times and the lines, beside the gate's own finding. A node the gate skipped, a gate with no reader, and a gate with `duplicates: false` are left as they were. (`Occurrence`, `HasDuplicateReader`, `confrontDuplicates`)
+- **DPLCT-B01** — A key the gate's reader finds more than once in a node turns the verdict into the reader's — a failure, unless the gate measures repeats as a divergence of its own, and never softer than a failure the gate already gave —, naming each repeated key, how many times and the lines, beside the gate's own finding. A node the gate skipped, a gate with no reader, and a gate with `duplicates: false` are left as they were. (`Occurrence`, `HasDuplicateReader`, `confrontDuplicates`)
 
-- **GTDPG-B02** — `rule-types` counts each rule code a file defines — a heading, the first cell of a table row, a bold or bare bullet —, where it is defined; not inside a section whose rows cite codes (what a rule uses, the open decisions, the navigation, the state flow, the events a unit emits, a change history, what a plan revises) nor its subsections — known by the catalog's titles and by the titles the project declares for them in any layer; not on an alias or a retired line, nor a list item opening with the code in backticks; and a heading with the rows under it that open with its own code once. (`definedRuleOccurrences`)
+- **DPLCT-B02** — `rule-types` counts each rule code a file defines — a heading, the first cell of a table row, a bold or bare bullet —, where it is defined; not inside a section whose rows cite codes (what a rule uses, the open decisions, the navigation, the state flow, the events a unit emits, a change history, what a plan revises) nor its subsections — known by the catalog's titles and by the titles the project declares for them in any layer; not on an alias or a retired line, nor a list item opening with the code in backticks; and a heading with the rows under it that open with its own code once. (`definedRuleOccurrences`)
 
-- **GTDPG-B03** — The spec catalogue's gates count their own declarations, each by the row that declares it: `env-declared` a variable of the environment table, `domain-declared` a Domain entry (case and backticks aside), `open-questions-resolved` an open question's code, answered rows included, `revision-orphans` a revision code opening a line, and `spec-sections` a catalog section — by its catalog title in any language or the title the project gave it — under the same parent heading. (`envOccurrences`, `domainOccurrences`, `openQuestionOccurrences`, `revisionOccurrences`, `sectionOccurrences`)
+- **DPLCT-B03** — The spec catalogue's gates count their own declarations, each by the row that declares it: `env-declared` a variable of the environment table, `domain-declared` a Domain entry (case and backticks aside), `open-questions-resolved` an open question's code, answered rows included, `revision-orphans` a revision code opening a line, and `spec-sections` a catalog section — by its catalog title in any language or the title the project gave it — under the same parent heading. (`envOccurrences`, `domainOccurrences`, `openQuestionOccurrences`, `revisionOccurrences`, `sectionOccurrences`)
 
-- **GTDPG-B04** — The gates of flags, code and features count their own declarations: `flag-scenario-grammar` a flag scenario's code, `used-by-declared` a symbol under two used-by flags, `testid-consistent` a testID in two rows of the spec's inventory (its first cell — a testID cited in another cell, or exposed in two render branches of the code, is no repeat), and `examples-match` an identical row within one Examples table (two outlines sharing a value, each in its own table, are no repeat); `phase-ordered` counts a phase cataloged twice, with a hint of what a phase's code is. A reader may carry a hint, said beside the finding. (`flagScenarioOccurrences`, `usedByOccurrences`, `testIDOccurrences`, `exampleRowOccurrences`, `phaseOccurrences`)
+- **DPLCT-B04** — The gates of flags, code and features count their own declarations: `flag-scenario-grammar` a flag scenario's code, `used-by-declared` a symbol under two used-by flags, `testid-consistent` a testID in two rows of the spec's inventory (its first cell — a testID cited in another cell, or exposed in two render branches of the code, is no repeat), and `examples-match` an identical row within one Examples table (two outlines sharing a value, each in its own table, are no repeat); `phase-ordered` counts a phase cataloged twice, with a hint of what a phase's code is. A reader may carry a hint, said beside the finding. (`flagScenarioOccurrences`, `usedByOccurrences`, `testIDOccurrences`, `exampleRowOccurrences`, `phaseOccurrences`)
 
 
-## DUPLC — Duplication — no code file holds a block copied from somewhere else
+## DPLCA — Duplication — no code file holds a block copied from somewhere else
 
 The native check behind `no-duplication`. It runs jscpd once per scan and reads its JSON report,
 which lists every clone with both files and their lines, instead of reading jscpd's exit code. jscpd
@@ -1185,26 +1185,26 @@ The calibration is the project's `.jscpd.json`, which jscpd reads by itself (`mi
 duplicated lines the project tolerates.
 
 
-- **DUPLC-B01** — A file that takes part in no clone passes.
+- **DPLCA-B01** — A file that takes part in no clone passes.
 
-- **DUPLC-B02** — A file that takes part in a clone fails, naming for each clone its own lines, the other file and that file's lines, whichever side of the clone it is on.
+- **DPLCA-B02** — A file that takes part in a clone fails, naming for each clone its own lines, the other file and that file's lines, whichever side of the clone it is on.
 
-- **DUPLC-B03** — A clone inside a single file is described by its two line ranges alone.
+- **DPLCA-B03** — A clone inside a single file is described by its two line ranges alone.
 
-- **DUPLC-B04** — When `.jscpd.json` declares a `threshold` and the project's duplicated percentage is at or under it, the file's clones are reported as Diverge, not failed; over it they fail.
+- **DPLCA-B04** — When `.jscpd.json` declares a `threshold` and the project's duplicated percentage is at or under it, the file's clones are reported as Diverge, not failed; over it they fail.
 
-- **DUPLC-B05** — Without a declared `threshold`, any clone fails, whatever jscpd's exit code.
+- **DPLCA-B05** — Without a declared `threshold`, any clone fails, whatever jscpd's exit code.
 
-- **DUPLC-B06** — jscpd runs once per scan: the same root and map reuse the report, and a new map runs it again.
+- **DPLCA-B06** — jscpd runs once per scan: the same root and map reuse the report, and a new map runs it again.
 
-- **DUPLC-B07** — An absolute path in the report is read relative to the project root.
+- **DPLCA-B07** — An absolute path in the report is read relative to the project root.
 
-- **DUPLC-B08** — The gate runs a pinned jscpd release, not whatever is newest: a release that cannot run where the project runs does not silently stop the measuring. (`jscpdPackage`, `duplicationCommand`)
+- **DPLCA-B08** — The gate runs a pinned jscpd release, not whatever is newest: a release that cannot run where the project runs does not silently stop the measuring. (`jscpdPackage`, `duplicationCommand`)
 
-- **DUPLC-E01** — jscpd writes no report, or one that is not JSON
+- **DPLCA-E01** — jscpd writes no report, or one that is not JSON
 
 
-## ENVDC — EnvDeclared — the environment variables a unit reads are the ones its spec declares
+## ENDCN — EnvDeclared — the environment variables a unit reads are the ones its spec declares
 
 An environment variable is a contract with whoever deploys. A variable the code reads and no spec names
 is found missing in production; a variable the spec names and the code no longer reads is configured
@@ -1218,23 +1218,23 @@ The code is read with the dialect's `env_read`: the project's own pattern, its l
 read by a computed name is out of reach of the text.
 
 
-- **ENVDC-B01** — A node that is not a spec, and a spec with no variable declared whose code reads none, leave without a verdict.
+- **ENDCN-B01** — A node that is not a spec, and a spec with no variable declared whose code reads none, leave without a verdict.
 
-- **ENVDC-B02** — Each variable the code reads and the spec does not declare is named.
+- **ENDCN-B02** — Each variable the code reads and the spec does not declare is named.
 
-- **ENVDC-B03** — Each variable the spec declares and the code does not read is named — unless it is declared deprecated (`yes`, or `yes: use X`).
+- **ENDCN-B03** — Each variable the spec declares and the code does not read is named — unless it is declared deprecated (`yes`, or `yes: use X`).
 
-- **ENVDC-B04** — A read inside a comment is no read.
+- **ENDCN-B04** — A read inside a comment is no read.
 
-- **ENVDC-B05** — With no `dialect.env_read` declared the gate is pending, naming the field: how code reads a variable is the language's, and the core knows none.
+- **ENDCN-B05** — With no `dialect.env_read` declared the gate is pending, naming the field: how code reads a variable is the language's, and the core knows none.
 
-- **ENVDC-B06** — Each code file the spec specifies is read with its own dialect's `env_read`; a file whose dialect declares none leaves the gate pending, naming the field at that dialect (`dialects.<name>.env_read`).
+- **ENDCN-B06** — Each code file the spec specifies is read with its own dialect's `env_read`; a file whose dialect declares none leaves the gate pending, naming the field at that dialect (`dialects.<name>.env_read`).
 
-- **ENVDC-B07** — A variable the spec declares and its own code does not read is read when a code file the unit depends on reads it — reached from the specified files through `depends-on`, transitively: a shared helper's read is the unit's deploy contract. A variable read only by a dependency is not asked of the spec. (`readByDependencies`)
+- **ENDCN-B07** — A variable the spec declares and its own code does not read is read when a code file the unit depends on reads it — reached from the specified files through `depends-on`, transitively: a shared helper's read is the unit's deploy contract. A variable read only by a dependency is not asked of the spec. (`readByDependencies`)
 
-- **ENVDC-B08** — When the code the spec specifies is of a layer the gate entry's `follow_dependencies` lists, a variable the code it depends on reads — `depends-on`, transitively, past no import of types — is asked of the spec as if its own code read it. A variable that matches one of the entry's `provided` globs is asked of no spec. Without `follow_dependencies` nothing changes. (`followsDependencies`, `isProvided`)
+- **ENDCN-B08** — When the code the spec specifies is of a layer the gate entry's `follow_dependencies` lists, a variable the code it depends on reads — `depends-on`, transitively, past no import of types — is asked of the spec as if its own code read it. A variable that matches one of the entry's `provided` globs is asked of no spec. Without `follow_dependencies` nothing changes. (`followsDependencies`, `isProvided`)
 
-- **ENVDC-E01** — A specified code file cannot be read.
+- **ENDCN-E01** — A specified code file cannot be read.
 
 
 ## EVFRV — EvidenceFresh — the score of this test holds against TODAY's code
@@ -1300,7 +1300,7 @@ choice belongs to whoever knows the product.
 - **EVFRV-E01** — REF[EVFRV-B02]: with no map there is no closure to walk, and B02 answers that the gate stays quiet
 
 
-## EXMCH — ExamplesMatch — every Examples row is a case its tests run
+## EXMTX — ExamplesMatch — every Examples row is a case its tests run
 
 A scenario outline says "for each of these rows"; the parameterised test that proves it runs its
 own table, and nothing kept the two together. In the reference app they drifted apart in eight
@@ -1313,19 +1313,19 @@ reads it. Examples often show what the screen says while the test uses a key: a 
 header carries `(label)`, in any supported language, is display text and is not looked for.
 
 
-- **EXMCH-B01** — A row whose values do not all appear in the tests citing its scenario's code fails, naming the code, the row's line and the missing values; a feature whose rows all appear passes. The tests of every citing test join: a row may be in any of them.
+- **EXMTX-B01** — A row whose values do not all appear in the tests citing its scenario's code fails, naming the code, the row's line and the missing values; a feature whose rows all appear passes. The tests of every citing test join: a row may be in any of them.
 
-- **EXMCH-B02** — A value appears only as a whole token with its case: not glued to a letter, a digit or an underscore on either side. Surrounding quotes or backticks in the cell are not part of the value, and an empty cell asks for nothing. (`tokenIn`)
+- **EXMTX-B02** — A value appears only as a whole token with its case: not glued to a letter, a digit or an underscore on either side. Surrounding quotes or backticks in the cell are not part of the value, and an empty cell asks for nothing. (`tokenIn`)
 
-- **EXMCH-B03** — A column whose header carries `(label)` in any supported language (`(rótulo)`, `(etiqueta)`) is display text and is not looked for. (`isLabelColumn`)
+- **EXMTX-B03** — A column whose header carries `(label)` in any supported language (`(rótulo)`, `(etiqueta)`) is display text and is not looked for. (`isLabelColumn`)
 
-- **EXMCH-B04** — The rows are those under each examples table's header, of the scenario whose coded tag precedes its title, in any Gherkin language; a table ends at the first line that is neither a row, blank nor a comment, a cell past the header's columns is looked for, and a scenario with no code has no rows. (`exampleTables`)
+- **EXMTX-B04** — The rows are those under each examples table's header, of the scenario whose coded tag precedes its title, in any Gherkin language; a table ends at the first line that is neither a row, blank nor a comment, a cell past the header's columns is looked for, and a scenario with no code has no rows. (`exampleTables`)
 
-- **EXMCH-B05** — A test's body is read as `test-has-assertion` reads it: with `labels: true` on this gate an empty test stands for the block around it, and a script's `end` bounds it.
+- **EXMTX-B05** — A test's body is read as `test-has-assertion` reads it: with `labels: true` on this gate an empty test stands for the block around it, and a script's `end` bounds it.
 
-- **EXMCH-B06** — A node that is not a feature, a feature with no coded outline with a row, a project with no tests source, and a feature no test of which cites an outline's code are skipped; an outline no test cites is left to `scenario-coverage`.
+- **EXMTX-B06** — A node that is not a feature, a feature with no coded outline with a row, a project with no tests source, and a feature no test of which cites an outline's code are skipped; an outline no test cites is left to `scenario-coverage`.
 
-- **EXMCH-E01** — The tests cannot be listed (a script that fails, output outside the contract)
+- **EXMTX-E01** — The tests cannot be listed (a script that fails, output outside the contract)
 
 
 ## EXCMX — ExternalCommand — executes external tools via shell passing targets as positional arguments
@@ -1385,7 +1385,7 @@ condition outside the key schema, an owner field the API refused —, each green
 The unit tests were right about the unit; no gate asked whether any proof of the file ever met
 the real system.
 
-The project declares its real systems (`external_systems:`, EXSSA): how a call to each is
+The project declares its real systems (`external_systems:`, EXSYX): how a call to each is
 recognised, and the suite layers that reach it. A code file that calls one asks a test of its
 own — derived beside it by the project's templates, importing it, or testing the feature that
 covers its spec — that passed in one of those layers. A file whose calls stay behind a flag, or
@@ -1902,7 +1902,7 @@ the AI judgment `guidance-honored` asks, against `anchors guide guidance`. Neith
 - **GDGTG-B03** — The header gates leave a headless layer's files: `header-valid` and `header-layer-declared` skip them, and `--fix` writes them no header.
 
 
-## HDLYD — HeaderLayerDeclared — the layer a header declares is one the Estrutura has
+## HLDHD — HeaderLayerDeclared — the layer a header declares is one the Estrutura has
 
 The header's `layer:` decides which templates derive the unit's siblings and where the
 documentation files it. A layer the Estrutura does not have is read as nothing: the unit falls back
@@ -1912,11 +1912,11 @@ outside every container on the architecture page. In the reference app a section
 surfaced by chance.
 
 
-- **HDLYD-B01** — A header layer the Estrutura declares passes; one it does not fails, naming the layer and the declared layers in order. Only the `@anchors` header is read: a `layer:` line in the body is not a declaration.
+- **HLDHD-B01** — A header layer the Estrutura declares passes; one it does not fails, naming the layer and the declared layers in order. Only the `@anchors` header is read: a `layer:` line in the body is not a declaration.
 
-- **HDLYD-B02** — A header layer that differs from a declared one only in case fails naming both: the lookup is exact, so the unit is read as unknown.
+- **HLDHD-B02** — A header layer that differs from a declared one only in case fails naming both: the lookup is exact, so the unit is read as unknown.
 
-- **HDLYD-B03** — A file whose header declares no layer, a placeholder layer (`TODO…`), and a project with no layers are skipped.
+- **HLDHD-B03** — A file whose header declares no layer, a placeholder layer (`TODO…`), and a project with no layers are skipped.
 
 
 ## IDCND — IdentityConsistent — a unit's spec identity must match its exposed testID and visual baseline
@@ -2314,7 +2314,7 @@ own severity (`modules.<name>.severity`).
 
 ## MSGTR — Measure gates — requirements evidenced and accepted, triggers, decision values
 
-The measures, triggers and decision values of the records (MSURS) are confronted with their
+The measures, triggers and decision values of the records (MSRSE) are confronted with their
 reports, their scenarios and the code:
 
 - `requirement-evidenced`: each record the layer's `measured:` pattern matches carries a measure,
@@ -2346,7 +2346,7 @@ reports, their scenarios and the code:
 - **MSGTR-E03** — A marked value the record does not say, or the marked line and the next do not hold; a mark naming a record no map declares.
 
 
-## MKSTP — MockStampGenerator — writes the missing `@contract` stamps, and never rewrites one
+## MSGMA — MockStampGenerator — writes the missing `@contract` stamps, and never rewrites one
 
 A project adopting `mock-stamped` has every double of a governed module unstamped at once.
 Measured in the project that asked for this: 1278 `jest.mock`/`vi.mock` calls, none stamped.
@@ -2364,33 +2364,33 @@ regenerate the stamp to match their own mock, and the stamp would certify itself
 Exposed as `anchors stamp [tests...]`, with `--dry-run`.
 
 
-- **MKSTP-B01** — `GenerateStamps` writes a stamp that passes the gate, and a later change to the stamped snippet fails it.
+- **MSGMA-B01** — `GenerateStamps` writes a stamp that passes the gate, and a later change to the stamped snippet fails it.
 
-- **MKSTP-B02** — A specifier matching several files resolves to the one sharing the longest directory prefix with the test; a tie is skipped and reported, never guessed.
+- **MSGMA-B02** — A specifier matching several files resolves to the one sharing the longest directory prefix with the test; a tie is skipped and reported, never guessed.
 
-- **MKSTP-B03** — Each export of the module (by the project's export pattern) that the double's call names — inside its parentheses, the test's strings and comments blanked as its syntax says; no object literal of a language is read — gets its own stamp, anchored on that export and covering its block — a change to another member does not make it diverge.
+- **MSGMA-B03** — Each export of the module (by the project's export pattern) that the double's call names — inside its parentheses, the test's strings and comments blanked as its syntax says; no object literal of a language is read — gets its own stamp, anchored on that export and covering its block — a change to another member does not make it diverge.
 
-- **MKSTP-B04** — With no export named by the call (an automock, for instance), one stamp covers the whole module — which is what an automock replaces.
+- **MSGMA-B04** — With no export named by the call (an automock, for instance), one stamp covers the whole module — which is what an automock replaces.
 
-- **MKSTP-B05** — A double of a module outside the map (a third-party library) is not stamped.
+- **MSGMA-B05** — A double of a module outside the map (a third-party library) is not stamped.
 
-- **MKSTP-B06** — A whole-module stamp starts after the module's `@anchors` header, so an edit that only rewrites the header (`updated_at:`, which `check --fix` bumps on every edit) does not make it diverge.
+- **MSGMA-B06** — A whole-module stamp starts after the module's `@anchors` header, so an edit that only rewrites the header (`updated_at:`, which `check --fix` bumps on every edit) does not make it diverge.
 
-- **MKSTP-B07** — A key added later to an already-stamped double gets its own stamp when no existing stamp of that module covers its export (same anchor, or a range containing it); the existing stamps are left untouched, and a second run adds nothing.
+- **MSGMA-B07** — A key added later to an already-stamped double gets its own stamp when no existing stamp of that module covers its export (same anchor, or a range containing it); the existing stamps are left untouched, and a second run adds nothing.
 
-- **MKSTP-B08** — A package that shares a project file's basename is not stamped: a bare name of one segment is the project's only as a file at the root, never as a file of that name in some folder.
+- **MSGMA-B08** — A package that shares a project file's basename is not stamped: a bare name of one segment is the project's only as a file at the root, never as a file of that name in some folder.
 
-- **MKSTP-I01** — An existing stamp is never rewritten, even when it diverges.
+- **MSGMA-I01** — An existing stamp is never rewritten, even when it diverges.
 
-- **MKSTP-I02** — A line that occurs more than once in the module never anchors a stamp — the gate refuses an ambiguous anchor.
+- **MSGMA-I02** — A line that occurs more than once in the module never anchors a stamp — the gate refuses an ambiguous anchor.
 
-- **MKSTP-X01** — Does not refresh a divergent stamp.
+- **MSGMA-X01** — Does not refresh a divergent stamp.
 
-- **MKSTP-E01** — The project's `derived.mock_detect` does not compile as a regular expression, or has no capture group.
+- **MSGMA-E01** — The project's `derived.mock_detect` does not compile as a regular expression, or has no capture group.
 
-- **MKSTP-E02** — The project does not declare `derived.mock_detect`.
+- **MSGMA-E02** — The project does not declare `derived.mock_detect`.
 
-- **MKSTP-E03** — The file the map resolves a double to is no longer on disk.
+- **MSGMA-E03** — The file the map resolves a double to is no longer on disk.
 
 
 ## MCSTM — MockStamped — the double carries the mark of the snippet it replaces, and the gate RECOMPUTES it
@@ -2776,7 +2776,7 @@ a code, and the item leaves the section.
 - **OPQSP-E01** — REF[OPQSP-X02]: the one handled path is the absent section, which X02 answers: recorded as a divergence, never failed
 
 
-## OPGTP — Operations — runbooks for the declared failures, incidents closed by a rule
+## PRTNS — Operations — runbooks for the declared failures, incidents closed by a rule
 
 What happens in production comes back to the repository as markdown, in layers of their kind: a
 runbook (`kind: runbook`) for the failures the specs declare, and an incident record
@@ -2788,16 +2788,16 @@ sections are the project's, required as for any layer (`requires_sections`).
 - `incident-closed`: an incident names a rule of a spec that exists.
 
 
-- **OPGTP-B01** — A spec whose declared failures a runbook names passes; a project with no runbook, or a spec that declares no failure, is skipped. (`checkRunbookForFailure`)
+- **PRTNS-B01** — A spec whose declared failures a runbook names passes; a project with no runbook, or a spec that declares no failure, is skipped. (`checkRunbookForFailure`)
 
-- **OPGTP-B02** — An incident that names a rule of a spec that exists is closed, naming the rules. (`checkIncidentClosed`)
+- **PRTNS-B02** — An incident that names a rule of a spec that exists is closed, naming the rules. (`checkIncidentClosed`)
 
-- **OPGTP-E01** — A declared failure no runbook names.
+- **PRTNS-E01** — A declared failure no runbook names.
 
-- **OPGTP-E02** — An incident names no rule of a spec that exists.
+- **PRTNS-E02** — An incident names no rule of a spec that exists.
 
 
-## PGNHN — PaginationHonored — what promises a SET does not return the first page in silence
+## PGHNP — PaginationHonored — what promises a SET does not return the first page in silence
 
 Confronts a function against the promise its name makes: **whoever says "list all" cannot
 deliver the first hundred without warning.**
@@ -2817,39 +2817,39 @@ pattern, and the one that does not paginate is forgetfulness, not decision. With
 weaker, and it only accuses when the name promises a set unambiguously.
 
 
-- **PGNHN-B01** — A function with a limit received from the CALLER passes: the page is deliberate, and whoever asked for it knows there is more.
+- **PGHNP-B01** — A function with a limit received from the CALLER passes: the page is deliberate, and whoever asked for it knows there is more.
 
-- **PGNHN-B02** — A function with a limit HIDDEN in a default value is accused: the name promises the set and the return is a slice.
+- **PGHNP-B02** — A function with a limit HIDDEN in a default value is accused: the name promises the set and the return is a slice.
 
-- **PGNHN-B03** — The NAME bounds the promise: whoever does not promise a set is not charged, because there is no promise to break.
+- **PGHNP-B03** — The NAME bounds the promise: whoever does not promise a set is not charged, because there is no promise to break.
 
-- **PGNHN-B04** — When there are sisters that paginate in the same module, the ASYMMETRY is the proof: the author knew the pattern.
+- **PGHNP-B04** — When there are sisters that paginate in the same module, the ASYMMETRY is the proof: the author knew the pattern.
 
-- **PGNHN-B05** — The waiver is DECLARED and with a written reason, and leaves the report.
+- **PGHNP-B05** — The waiver is DECLARED and with a written reason, and leaves the report.
 
-- **PGNHN-B06** — The verdict OFFERS the way out: rename to what the function does, expose the limit, return the cursor, or waive with a reason.
+- **PGHNP-B06** — The verdict OFFERS the way out: rename to what the function does, expose the limit, return the cursor, or waive with a reason.
 
-- **PGNHN-B07** — Without a declared dialect the verdict is INDETERMINATE, and says so — approving without being able to read the code would be stamping what was not checked.
+- **PGHNP-B07** — Without a declared dialect the verdict is INDETERMINATE, and says so — approving without being able to read the code would be stamping what was not checked.
 
-- **PGNHN-B08** — The waiver above a signature is THAT function's, wherever it stands in the module: the comments right above a declaration belong to it, not to the body before.
+- **PGHNP-B08** — The waiver above a signature is THAT function's, wherever it stands in the module: the comments right above a declaration belong to it, not to the body before.
 
-- **PGNHN-B09** — A function that reads through a helper of the module that drains the cursor paginates, with no mark: the helper is the pagination, written once.
+- **PGHNP-B09** — A function that reads through a helper of the module that drains the cursor paginates, with no mark: the helper is the pagination, written once.
 
-- **PGNHN-I01** — The ruler is AGNOSTIC: the confronted truth — the name promises a set, the return is partial — belongs to no language. What comes from the project is only how function, loop and cursor are recognized.
+- **PGHNP-I01** — The ruler is AGNOSTIC: the confronted truth — the name promises a set, the return is partial — belongs to no language. What comes from the project is only how function, loop and cursor are recognized.
 
-- **PGNHN-I02** — Where the unit does not recognize the construct, it stays silent. Silence is better than an invented accusation — a false positive here trains the team to ignore the gate.
+- **PGHNP-I02** — Where the unit does not recognize the construct, it stays silent. Silence is better than an invented accusation — a false positive here trains the team to ignore the gate.
 
-- **PGNHN-I03** — A cursor without a loop does not count as pagination: returning the cursor and not walking it leaves the consumer with the same slice, only with the appearance of completeness.
+- **PGHNP-I03** — A cursor without a loop does not count as pagination: returning the cursor and not walking it leaves the consumer with the same slice, only with the appearance of completeness.
 
-- **PGNHN-I05** — A comment is no code: a loop or a cursor a comment mentions drains nothing, and a query it mentions queries nothing.
+- **PGHNP-I05** — A comment is no code: a loop or a cursor a comment mentions drains nothing, and a query it mentions queries nothing.
 
-- **PGNHN-I04** — A provider prefix in the name does not hide the promise: what the name says counts, wherever it comes from.
+- **PGHNP-I04** — A provider prefix in the name does not hide the promise: what the name says counts, wherever it comes from.
 
-- **PGNHN-X01** — Does not invent a cursor where the provider offers none.
+- **PGHNP-X01** — Does not invent a cursor where the provider offers none.
 
-- **PGNHN-X02** — Does not measure PERFORMANCE nor page size.
+- **PGHNP-X02** — Does not measure PERFORMANCE nor page size.
 
-- **PGNHN-E01** — REF[PGNHN-B07]: an undeclared dialect is answered by B07: indeterminate, and it says so
+- **PGHNP-E01** — REF[PGHNP-B07]: an undeclared dialect is answered by B07: indeterminate, and it says so
 
 
 ## PHORP — PhaseOrdered — plan phases and phase dependencies must be ordered and consistent
@@ -2965,7 +2965,7 @@ gates:
 - **PWSPP-B04** — A stage that releases (`release:`), recorded by a workflow that grants no `contents: write` (nor `write-all`), diverges naming the stage and the workflow: the tag would fail only when the release runs. A failure of B02 comes first.
 
 
-## PLCFL — PlaceholderFilled — the skeleton the generator emits must be FILLED IN
+## PLFLP — PlaceholderFilled — the skeleton the generator emits must be FILLED IN
 
 Confronts an artifact against the question no other gate asks: **was this actually
 written, or is it still the frame the generator handed over?**
@@ -2990,27 +2990,27 @@ specs**. Nothing alive carries a generator marker — which confirms both that w
 writes, fills in, and that the gate charges only what was left behind.
 
 
-- **PLCFL-B01** — A raw skeleton is FAILED: the artifact was generated and never written.
+- **PLFLP-B01** — A raw skeleton is FAILED: the artifact was generated and never written.
 
-- **PLCFL-B02** — A header FIELD whose value is the marker fails — it is the gravest shape, because a placeholder is not a layer and the header gate approves it as well-formed.
+- **PLFLP-B02** — A header FIELD whose value is the marker fails — it is the gravest shape, because a placeholder is not a layer and the header gate approves it as well-formed.
 
-- **PLCFL-B03** — A table CELL holding only the marker fails: the rule exists as a code and says nothing.
+- **PLFLP-B03** — A table CELL holding only the marker fails: the rule exists as a code and says nothing.
 
-- **PLCFL-B04** — A TITLE or body line opening with the marker fails.
+- **PLFLP-B04** — A TITLE or body line opening with the marker fails.
 
-- **PLCFL-B05** — The verdict NAMES what was left behind, so the reader does not hunt the file for it.
+- **PLFLP-B05** — The verdict NAMES what was left behind, so the reader does not hunt the file for it.
 
-- **PLCFL-B06** — An artifact with every marker replaced passes — the gate charges the generator's leftovers and nothing else.
+- **PLFLP-B06** — An artifact with every marker replaced passes — the gate charges the generator's leftovers and nothing else.
 
-- **PLCFL-B07** — The marker vocabulary is the project's, declared in `placeholder_markers`; with none declared it is `TODO`, the only word the `anchors new` templates write. A word outside the vocabulary is an ordinary value, and `<…>` is a marker in any vocabulary, because it is a shape and not a word.
+- **PLFLP-B07** — The marker vocabulary is the project's, declared in `placeholder_markers`; with none declared it is `TODO`, the only word the `anchors new` templates write. A word outside the vocabulary is an ordinary value, and `<…>` is a marker in any vocabulary, because it is a shape and not a word.
 
-- **PLCFL-I01** — A section the author wrote ON PURPOSE to list pending work is legitimate and is never accused. Measured: 77 specs of a real project carry one. Confusing "the author listed what is missing" with "the author wrote nothing" would punish the honesty the framework asks for everywhere else.
+- **PLFLP-I01** — A section the author wrote ON PURPOSE to list pending work is legitimate and is never accused. Measured: 77 specs of a real project carry one. Confusing "the author listed what is missing" with "the author wrote nothing" would punish the honesty the framework asks for everywhere else.
 
-- **PLCFL-X01** — Does not judge whether what replaced the marker is GOOD.
+- **PLFLP-X01** — Does not judge whether what replaced the marker is GOOD.
 
-- **PLCFL-X02** — Charges only the marker in a VALUE POSITION — header field, table cell, rule title — and never a marker in running prose.
+- **PLFLP-X02** — Charges only the marker in a VALUE POSITION — header field, table cell, rule title — and never a marker in running prose.
 
-- **PLCFL-Q01** — Should the marker vocabulary come from the project's Structure instead of being fixed in this unit?
+- **PLFLP-Q01** — Should the marker vocabulary come from the project's Structure instead of being fixed in this unit?
 
 
 ## PCJPL — PlanChangeJustified — a modified plan or spec must declare why it changed
@@ -3417,7 +3417,7 @@ is the only way to reach a file that, by design, is not a node.
 - **PRHNP-E01** — `anchors.progress.md` cannot be read — edited by hand, or broken.
 
 
-## PRJTS — ProjectTests — the gates read the project's tests through the source the project declares
+## PRTSP — ProjectTests — the gates read the project's tests through the source the project declares
 
 The gates that read a test's title — `feature-test-match`, `test-traceable`, `scenario-coverage` and
 `flag-covered` — get the project's tests from here. How a test is written belongs to the project's
@@ -3426,25 +3426,25 @@ the `testlist` package), or its dialect family does. The gates used to carry Jes
 syntax themselves, and a project on any other library had no title read at all.
 
 
-- **PRJTS-B01** — The source is the project's own `dialect.tests`, or its family's when it declares none; with neither, nothing is declared and the gates fall back to what they can do without titles.
+- **PRTSP-B01** — The source is the project's own `dialect.tests`, or its family's when it declares none; with neither, nothing is declared and the gates fall back to what they can do without titles.
 
-- **PRJTS-B02** — A pattern reads the map's test files, and only those.
+- **PRTSP-B02** — A pattern reads the map's test files, and only those.
 
-- **PRJTS-B03** — The tests are read once per scan: the same root, map and configuration reuse the reading, and a new map reads again.
+- **PRTSP-B03** — The tests are read once per scan: the same root, map and configuration reuse the reading, and a new map reads again.
 
-- **PRJTS-B04** — The tests of a set of files come in the order the files are given, and in each file in the order of their lines; tests of other files are left out.
+- **PRTSP-B04** — The tests of a set of files come in the order the files are given, and in each file in the order of their lines; tests of other files are left out.
 
-- **PRJTS-B05** — An error of the source is returned with the declaration, never taken for a project without tests.
+- **PRTSP-B05** — An error of the source is returned with the declaration, never taken for a project without tests.
 
-- **PRJTS-B06** — Support files are not read as tests, and are dropped from any list of test paths the gates confront.
+- **PRTSP-B06** — Support files are not read as tests, and are dropped from any list of test paths the gates confront.
 
-- **PRJTS-B07** — Under `--index` a test's line is a line of the content the gates read: a pattern scans the files through the current source, and what a script lists of a file whose tree holds something else than the source is left out. (`projectTests`, `sameAsSource`)
+- **PRTSP-B07** — Under `--index` a test's line is a line of the content the gates read: a pattern scans the files through the current source, and what a script lists of a file whose tree holds something else than the source is left out. (`projectTests`, `sameAsSource`)
 
-- **PRJTS-B08** — The project's tests are offered to the commands as the gates read them, with whether the project declares how its tests are written. (`ProjectTests`)
+- **PRTSP-B08** — The project's tests are offered to the commands as the gates read them, with whether the project declares how its tests are written. (`ProjectTests`)
 
-- **PRJTS-B09** — In a project of several dialects each test file is read by its own dialect's `tests` source — its pattern, or its script given only its files —, and the tests found are united; a file whose dialect declares no source is left unread. With one dialect its source reads every test file, as before.
+- **PRTSP-B09** — In a project of several dialects each test file is read by its own dialect's `tests` source — its pattern, or its script given only its files —, and the tests found are united; a file whose dialect declares no source is left unread. With one dialect its source reads every test file, as before.
 
-- **PRJTS-E01** — REF[PRJTS-B05]: the source fails or answers outside its contract
+- **PRTSP-E01** — REF[PRTSP-B05]: the source fails or answers outside its contract
 
 
 ## PRGTP — PromotableGates — identifies clean informative gates ready for promotion to blocking
@@ -3589,7 +3589,7 @@ defects passed against recordings whose system had moved on — an API version t
 and the double kept answering the old shape.
 
 Each recording says where it came from, on a line of its own: `@recorded: <system> <version>
-<date>`. The project declares, per system (`external_systems:`, EXSSA), the version it speaks and
+<date>`. The project declares, per system (`external_systems:`, EXSYX), the version it speaks and
 how many days a recording lives. A recording of another version, of an undeclared system, or
 whose mark does not say the three, fails; one past its system's age diverges until it is
 recorded again.
@@ -3931,7 +3931,7 @@ reasoning decides which citations move: only those on a line the branch added.
 - **RVRNR-X01** — Does not rewrite a revision cited without its unit code.
 
 
-## RSKGT — Risk gates — risks, threats and vulnerabilities confronted with their numbers, owners, decisions, code and deadlines
+## RSKIX — Risk gates — risks, threats and vulnerabilities confronted with their numbers, owners, decisions, code and deadlines
 
 The risk module confronts a project's records of risk with what they say and with the rest of the
 project. Its records are rows of tables in the project's own shape: each layer names the header
@@ -3970,31 +3970,31 @@ layers:
   from its `found` column or from the commit that first wrote its code.
 
 
-- **RSKGT-B01** — Each risk whose exposure is its probability times its impact, each read as a number or a word of the layer's scale, passes; a layer that names no probability, impact or exposure column is skipped. (`checkRiskExposureComputed`, `riskNumber`)
+- **RSKIX-B01** — Each risk whose exposure is its probability times its impact, each read as a number or a word of the layer's scale, passes; a layer that names no probability, impact or exposure column is skipped. (`checkRiskExposureComputed`, `riskNumber`)
 
-- **RSKGT-B02** — Each risk naming an owner among the layer's `owners:` passes; with no `owners:`, every risk naming one is pending, the roles left to declare. (`checkRiskOwned`)
+- **RSKIX-B02** — Each risk naming an owner among the layer's `owners:` passes; with no `owners:`, every risk naming one is pending, the roles left to declare. (`checkRiskOwned`)
 
-- **RSKGT-B03** — Each open risk — so written, or with no status — at or above `respond_at:` whose response names a record of the map, or links to a file that exists, passes; a risk below it, or closed, is not asked. (`checkRiskResponded`, `responseNamed`)
+- **RSKIX-B03** — Each open risk — so written, or with no status — at or above `respond_at:` whose response names a record of the map, or links to a file that exists, passes; a risk below it, or closed, is not asked. (`checkRiskResponded`, `responseNamed`)
 
-- **RSKGT-B04** — Each accepted risk or vulnerability whose row cites an accepted ADR or decision passes. (`checkRiskAcceptedDecided`)
+- **RSKIX-B04** — Each accepted risk or vulnerability whose row cites an accepted ADR or decision passes. (`checkRiskAcceptedDecided`)
 
-- **RSKGT-B05** — Each threat whose control is implemented or tested, cited by a file of code or a test, passes. (`checkThreatControlled`)
+- **RSKIX-B05** — Each threat whose control is implemented or tested, cited by a file of code or a test, passes. (`checkThreatControlled`)
 
-- **RSKGT-B06** — An open vulnerability is due the days its canonical severity's deadline gives after it was found — its `found` column, else the commit that first wrote its code into the file —; none past due passes, and a severity with no deadline is not asked. (`checkVulnerabilityDeadline`, `severityOf`, `foundAt`)
+- **RSKIX-B06** — An open vulnerability is due the days its canonical severity's deadline gives after it was found — its `found` column, else the commit that first wrote its code into the file —; none past due passes, and a severity with no deadline is not asked. (`checkVulnerabilityDeadline`, `severityOf`, `foundAt`)
 
-- **RSKGT-B07** — `data-class-honoured` is a judgment on the data-class layers whose question reads each datum of a secret or confidential class against the code that handles it: a log, an event, a message or a response its row does not allow fails naming where.
+- **RSKIX-B07** — `data-class-honoured` is a judgment on the data-class layers whose question reads each datum of a secret or confidential class against the code that handles it: a log, an event, a message or a response its row does not allow fails naming where.
 
-- **RSKGT-E01** — A risk's exposure is not its probability times its impact, or one of the three is neither a number nor a word of the scale.
+- **RSKIX-E01** — A risk's exposure is not its probability times its impact, or one of the three is neither a number nor a word of the scale.
 
-- **RSKGT-E02** — A risk names no owner, or one the layer's `owners:` does not declare.
+- **RSKIX-E02** — A risk names no owner, or one the layer's `owners:` does not declare.
 
-- **RSKGT-E03** — An open risk at or above `respond_at:` whose response names no record that exists and links to no file.
+- **RSKIX-E03** — An open risk at or above `respond_at:` whose response names no record that exists and links to no file.
 
-- **RSKGT-E04** — An accepted risk or vulnerability whose row cites no accepted decision.
+- **RSKIX-E04** — An accepted risk or vulnerability whose row cites no accepted decision.
 
-- **RSKGT-E05** — A threat whose control is said implemented or tested, cited by no code nor test.
+- **RSKIX-E05** — A threat whose control is said implemented or tested, cited by no code nor test.
 
-- **RSKGT-E06** — An open vulnerability past its deadline; one with no date to count from.
+- **RSKIX-E06** — An open vulnerability past its deadline; one with no date to count from.
 
 
 ## RTDCL — RouteDeclared — a screen declares how one arrives, and names its neighbours
@@ -4446,7 +4446,7 @@ sees what is left.
 - **SCIDS-X04** — Does not renumber the scenarios, even knowing the fix.
 
 
-## SCLTR — ScenarioLetterDeclared — the letter of a scenario code exists in the vocabulary
+## SLDSC — ScenarioLetterDeclared — the letter of a scenario code exists in the vocabulary
 
 Confronts a scenario code against the project's own vocabulary: **does the letter it
 carries mean anything?**
@@ -4471,29 +4471,29 @@ used without registration is information; deciding between adopting it and remap
 work for whoever knows the domain.
 
 
-- **SCLTR-B01** — An artifact that is not a feature leaves without a verdict: scenario codes live in features.
+- **SLDSC-B01** — An artifact that is not a feature leaves without a verdict: scenario codes live in features.
 
-- **SCLTR-B02** — With no declared vocabulary the letters are the canonical ones (`RuleLetters`), as on the spec side (RLTYR-B05): a canonical letter passes and any other is reported.
+- **SLDSC-B02** — With no declared vocabulary the letters are the canonical ones (`RuleLetters`), as on the spec side (RLTYR-B05): a canonical letter passes and any other is reported.
 
-- **SCLTR-B03** — A feature carrying no scenario code at all leaves without a verdict: there is nothing to judge.
+- **SLDSC-B03** — A feature carrying no scenario code at all leaves without a verdict: there is nothing to judge.
 
-- **SCLTR-B04** — Every letter found inside the declared vocabulary passes.
+- **SLDSC-B04** — Every letter found inside the declared vocabulary passes.
 
-- **SCLTR-B05** — A letter outside the vocabulary is reported as a DIVERGENCE, never as a failure — the nature may deserve declaring, and that decision is not the gate's.
+- **SLDSC-B05** — A letter outside the vocabulary is reported as a DIVERGENCE, never as a failure — the nature may deserve declaring, and that decision is not the gate's.
 
-- **SCLTR-B06** — The verdict NAMES the letters that are outside and the codes that carry them, because that is what the reader needs in order to choose between declaring and remapping.
+- **SLDSC-B06** — The verdict NAMES the letters that are outside and the codes that carry them, because that is what the reader needs in order to choose between declaring and remapping.
 
-- **SCLTR-B07** — Codes sharing one unknown letter are grouped into a SINGLE line — eight scenarios with the same invented letter are one finding, not eight.
+- **SLDSC-B07** — Codes sharing one unknown letter are grouped into a SINGLE line — eight scenarios with the same invented letter are one finding, not eight.
 
-- **SCLTR-I01** — The scan is over the SHAPE of a code, never over the vocabulary. Reusing the shared scenario parser would make the gate blind to exactly what it exists to find: that parser builds its pattern FROM the declared letters, so a code with an invented letter is precisely what it discards. The vocabulary enters afterwards, when judging each letter found.
+- **SLDSC-I01** — The scan is over the SHAPE of a code, never over the vocabulary. Reusing the shared scenario parser would make the gate blind to exactly what it exists to find: that parser builds its pattern FROM the declared letters, so a code with an invented letter is precisely what it discards. The vocabulary enters afterwards, when judging each letter found.
 
-- **SCLTR-I02** — The code-length pattern is read at EVERY call, not frozen once. It comes from the project's Structure, which loads after the package globals — a pattern built once at load time would freeze the default and silently ignore the project's declaration.
+- **SLDSC-I02** — The code-length pattern is read at EVERY call, not frozen once. It comes from the project's Structure, which loads after the package globals — a pattern built once at load time would freeze the default and silently ignore the project's declaration.
 
-- **SCLTR-I03** — A valid letter is never named in the verdict, even when the same feature carries invented ones. Reporting what is correct alongside what is not would make the reader hunt for the real finding.
+- **SLDSC-I03** — A valid letter is never named in the verdict, even when the same feature carries invented ones. Reporting what is correct alongside what is not would make the reader hunt for the real finding.
 
-- **SCLTR-X01** — Does not decide whether the invented letter should be declared or remapped.
+- **SLDSC-X01** — Does not decide whether the invented letter should be declared or remapped.
 
-- **SCLTR-X02** — Does not judge the TAGS accompanying the code, only the letter of the code itself.
+- **SLDSC-X02** — Does not judge the TAGS accompanying the code, only the letter of the code itself.
 
 
 ## STASC — ScenarioTypeAligned — scenario classification tags must match the code nature letter
@@ -4681,7 +4681,7 @@ ignored defends nothing.
 - **SBGRD-E01** — REF[SBGRD-B02]: an undeclared exported-function pattern is answered by B02: undetermined, and it says so
 
 
-## SNGTU — SingleTestPerUnit — a unit has one test file per test layer
+## STPUS — SingleTestPerUnit — a unit has one test file per test layer
 
 Two files testing one unit in one layer split what the unit is proven by, and each looks complete
 on its own: in the reference app a hook had `useIapNative.test.ts` and `useIapNative.test.tsx`, and
@@ -4693,11 +4693,11 @@ assumes a language or a layout. A split the project means is declared in one of 
 `@split-test: <why>`.
 
 
-- **SNGTU-B01** — A unit tested by more than one file in the same test layer fails, naming the layer and the files; files in different layers are not a split.
+- **STPUS-B01** — A unit tested by more than one file in the same test layer fails, naming the layer and the files; files in different layers are not a split.
 
-- **SNGTU-B02** — A `@split-test: <why>` in any of the files of a layer declares the split, and the unit passes for that layer.
+- **STPUS-B02** — A `@split-test: <why>` in any of the files of a layer declares the split, and the unit passes for that layer.
 
-- **SNGTU-B03** — A node that is not code, and a unit no test file tests, are skipped; without a map the gate is pending.
+- **STPUS-B03** — A node that is not code, and a unit no test file tests, are skipped; without a map the gate is pending.
 
 
 ## SFMSP — SpecFeatureMatch — every requirement the spec DEFINES has at least one scenario
@@ -4779,7 +4779,7 @@ observable by scenario — and leaves the trace that it was a decision, not forg
 - **SFMSP-E02** — A feature the map links to the spec is no longer on disk.
 
 
-## VTRST — StateTransitions — every change of a visual unit is proven through what the screen shows
+## STTRS — StateTransitions — every change of a visual unit is proven through what the screen shows
 
 A validation changes the screen: the form refuses, a field turns red, a button disables, the flow
 takes another path. Each of those is a state, and the states are already proven by their visual
@@ -4798,19 +4798,19 @@ They run, like the visual-regression gates, on a visual unit's main code file an
 it; sections and columns are read in any language of the catalog.
 
 
-- **VTRST-B01** — A node that is not code, a code file with no spec beside it and a spec with no code leave both gates without a verdict.
+- **STTRS-B01** — A node that is not code, a code file with no spec beside it and a spec with no code leave both gates without a verdict.
 
-- **VTRST-B02** — `validation-transitions` fails naming each validation — of `Validations` and of `Presentation validations` — that no State Flow row names as its trigger; a spec with no validation leaves without a verdict.
+- **STTRS-B02** — `validation-transitions` fails naming each validation — of `Validations` and of `Presentation validations` — that no State Flow row names as its trigger; a spec with no validation leaves without a verdict.
 
-- **VTRST-B03** — A transition counts only when its From and To are states the spec registers; one from or to an unknown state is named with both ends.
+- **STTRS-B03** — A transition counts only when its From and To are states the spec registers; one from or to an unknown state is named with both ends.
 
-- **VTRST-B04** — A validation whose row says `@no-state: <reason>` is not asked; one that says `@no-state` with no reason is still asked, and named as an exemption with no reason.
+- **STTRS-B04** — A validation whose row says `@no-state: <reason>` is not asked; one that says `@no-state` with no reason is still asked, and named as an exemption with no reason.
 
-- **VTRST-B06** — A section is found at any heading level — `### Validações` nested under `## Rules` — and ends at the next heading of its level or above.
+- **STTRS-B06** — A section is found at any heading level — `### Validações` nested under `## Rules` — and ends at the next heading of its level or above.
 
-- **VTRST-B05** — `error-message-declared` fails naming each error that cites no message code of the unit, and each that cites codes the Messages section does not catalog; `@no-message: <reason>` on its row exempts it; a spec with no error leaves without a verdict.
+- **STTRS-B05** — `error-message-declared` fails naming each error that cites no message code of the unit, and each that cites codes the Messages section does not catalog; `@no-message: <reason>` on its row exempts it; a spec with no error leaves without a verdict.
 
-- **VTRST-E01** — The spec beside the code file cannot be read, or there is none.
+- **STTRS-E01** — The spec beside the code file cannot be read, or there is none.
 
 
 ## STRQS — StatesRequired — every spec of a layer registers the states the project requires of it
@@ -4870,7 +4870,7 @@ name of a dependency the project does not use is cited on purpose, and says so w
 - **SYMXS-E02** — No map is built.
 
 
-## THSAS — TestHasAssertion — every test asserts something in its body
+## THATS — TestHasAssertion — every test asserts something in its body
 
 A test that asserts nothing passes whatever the code does. It carries the scenario's code, its
 title matches the scenario, the scenario counts as proved — and the body calls the code and checks
@@ -4882,28 +4882,28 @@ Where a test's body ends is the language's too: a tests script that knows it say
 otherwise the body is read by its layout, which every language keeps whatever its syntax.
 
 
-- **THSAS-B01** — A test whose body holds no assertion fails, each named by its line and title; a file whose tests all assert passes.
+- **THATS-B01** — A test whose body holds no assertion fails, each named by its line and title; a file whose tests all assert passes.
 
-- **THSAS-B02** — A test's body is the block its line opens: a line ending in a bracket or `do` closes on the first later line back at its indentation that starts with a closer; any other line that opens a block ends it before the first later line back at its indentation; a line whose next line is not deeper is a block by itself. (`blockEnd`)
+- **THATS-B02** — A test's body is the block its line opens: a line ending in a bracket or `do` closes on the first later line back at its indentation that starts with a closer; any other line that opens a block ends it before the first later line back at its indentation; a line whose next line is not deeper is a block by itself. (`blockEnd`)
 
-- **THSAS-B03** — A line that starts inside a multi-line literal — opened by a backtick or a triple quote — is text, and never ends a block; a backtick quoted alone is a character, not a delimiter.
+- **THATS-B03** — A line that starts inside a multi-line literal — opened by a backtick or a triple quote — is text, and never ends a block; a backtick quoted alone is a character, not a delimiter.
 
-- **THSAS-B04** — With `labels: true` on the gate, a test opened and closed on its own line with an empty block is a label for the block around it, and that block is what must assert; without it, the empty test is a test with no assertion.
+- **THATS-B04** — With `labels: true` on the gate, a test opened and closed on its own line with an empty block is a label for the block around it, and that block is what must assert; without it, the empty test is a test with no assertion.
 
-- **THSAS-B05** — When the tests source says where a test ends (`end`), its body runs from its line to that one.
+- **THATS-B05** — When the tests source says where a test ends (`end`), its body runs from its line to that one.
 
-- **THSAS-B06** — A node that is not a test or is a support file, a project with no tests source or no assertion, and a file where the source lists no test are skipped.
+- **THATS-B06** — A node that is not a test or is a support file, a project with no tests source or no assertion, and a file where the source lists no test are skipped.
 
-- **THSAS-B07** — A test that carries `@no-assert: <why>` in its body or on the line above it is left out; a waiver with no reason waives nothing.
+- **THATS-B07** — A test that carries `@no-assert: <why>` in its body or on the line above it is left out; a waiver with no reason waives nothing.
 
-- **THSAS-B08** — A test listed at a line the content does not have is read as an empty body, never past the content's end. (`checkTestHasAssertion`, `testBody`)
+- **THATS-B08** — A test listed at a line the content does not have is read as an empty body, never past the content's end. (`checkTestHasAssertion`, `testBody`)
 
-- **THSAS-B09** — A line back at the opener's indentation that starts with a closer and ends opening a block — the table of an `it.each([` closing into the test's body, a `} else {` — goes on with the block; only a closer that opens nothing ends it. (`blockEnd`)
+- **THATS-B09** — A line back at the opener's indentation that starts with a closer and ends opening a block — the table of an `it.each([` closing into the test's body, a `} else {` — goes on with the block; only a closer that opens nothing ends it. (`blockEnd`)
 
-- **THSAS-E01** — The tests cannot be listed (a script that fails, output outside the contract), or the assertion does not compile
+- **THATS-E01** — The tests cannot be listed (a script that fails, output outside the contract), or the assertion does not compile
 
 
-## TLVCD — TestLevelCodes — each scenario references only codes its test level accepts
+## TLCTS — TestLevelCodes — each scenario references only codes its test level accepts
 
 A feature scenario is tagged with its test level (`@unit-level`, `@vr-level`, or the project's own
 names) and references rules of the spec by code. The project declares, per level, which codes it
@@ -4918,23 +4918,23 @@ under the integration level. With the visual level allowing only `-VR$` and the 
 excluding it, both show up here.
 
 
-- **TLVCD-B01** — A node that is not a feature leaves with `Skip`.
+- **TLCTS-B01** — A node that is not a feature leaves with `Skip`.
 
-- **TLVCD-B02** — A project that declares no filter per level leaves with `Skip`: every level accepts every code.
+- **TLCTS-B02** — A project that declares no filter per level leaves with `Skip`: every level accepts every code.
 
-- **TLVCD-B03** — A feature with no scenario tagged with a level that declares a filter leaves with `Skip`.
+- **TLCTS-B03** — A feature with no scenario tagged with a level that declares a filter leaves with `Skip`.
 
-- **TLVCD-B04** — A level that declares `allow` accepts only the codes that match one of its patterns; any other code of its scenarios fails.
+- **TLCTS-B04** — A level that declares `allow` accepts only the codes that match one of its patterns; any other code of its scenarios fails.
 
-- **TLVCD-B05** — A level that declares `exclude` refuses the codes that match one of its patterns, even when `allow` accepts them.
+- **TLCTS-B05** — A level that declares `exclude` refuses the codes that match one of its patterns, even when `allow` accepts them.
 
-- **TLVCD-B06** — Every code of the scenario is confronted, not only the first, and without the `#NN` scenario suffix.
+- **TLCTS-B06** — Every code of the scenario is confronted, not only the first, and without the `#NN` scenario suffix.
 
-- **TLVCD-B07** — The failure names each refused code with the level that refused it, sorted.
+- **TLCTS-B07** — The failure names each refused code with the level that refused it, sorted.
 
-- **TLVCD-B08** — When every confronted code is accepted, the gate passes.
+- **TLCTS-B08** — When every confronted code is accepted, the gate passes.
 
-- **TLVCD-B09** — The levels are read from every gate entry that runs this check; two entries declaring the same level add their lists together, and a `levels` on an entry of another check is not read.
+- **TLCTS-B09** — The levels are read from every gate entry that runs this check; two entries declaring the same level add their lists together, and a `levels` on an entry of another check is not read.
 
 
 ## TSRCH — TestReach — a test reaches the unit it says it tests
@@ -5233,7 +5233,7 @@ governs spec-level declaration.
 - **TQETS-E02** — A flow of the E2E surface, or a code file of the map, cannot be read.
 
 
-## RTSRT — TestsRetried — a test that passed only on a retry under load stays in sight
+## TSRTA — TestsRetried — a test that passed only on a retry under load stays in sight
 
 A suite with `retry_on_load:` runs once more a test that ran out of time while the machine was
 loaded, and the run passes when the retry does. The retry lets the
@@ -5242,9 +5242,9 @@ over a test file, it lists the tests that passed only on a retry in the last 7 d
 times, and under what load the last time. A test that needed 3 retries reads as unstable.
 
 
-- **RTSRT-B01** — A test file with no test passed on retry in the last 7 days passes. (`checkTestsRetried`)
+- **TSRTA-B01** — A test file with no test passed on retry in the last 7 days passes. (`checkTestsRetried`)
 
-- **RTSRT-B02** — A test file whose tests passed on retry in the last 7 days fails, informing: each test, how many times, the load of the last one; a test retried 3 times or more reads as unstable. A retry older than 7 days, or of another file, does not count.
+- **TSRTA-B02** — A test file whose tests passed on retry in the last 7 days fails, informing: each test, how many times, the load of the last one; a test retried 3 times or more reads as unstable. A retry older than 7 days, or of another file, does not count.
 
 
 ## TRDCT — TriggerDeclared — cited compliance triggers and obligations must exist in the declared vocabulary
@@ -5330,7 +5330,7 @@ rather than approving unverified vocabulary or penalizing projects without compl
 - **TRDCT-E02** — A pack the project declares cannot be loaded.
 
 
-## UNTCP — UnitComplete — the pieces that realize a spec EXIST
+## UNCMA — UnitComplete — the pieces that realize a spec EXIST
 
 Confronts a spec of a GOVERNED layer against the simplest question of the unit: **do the pieces
 that realize it exist?** The code it specifies, the feature that covers it, and the test
@@ -5346,39 +5346,39 @@ This gate closes the hole from the positive side. Instead of asking "do the piec
 requires that they exist —, it asks "do the pieces exist?".
 
 
-- **UNTCP-B01** — An artifact that is not a spec leaves without a verdict: only the spec has a unit to demand.
+- **UNCMA-B01** — An artifact that is not a spec leaves without a verdict: only the spec has a unit to demand.
 
-- **UNTCP-B02** — A RECOGNIZED layer (declarative regime) leaves without a verdict: it has neither spec nor unit by definition.
+- **UNCMA-B02** — A RECOGNIZED layer (declarative regime) leaves without a verdict: it has neither spec nor unit by definition.
 
-- **UNTCP-B03** — Without a map the verdict is UNDETERMINED. Approving without being able to look would be asserting what was not measured.
+- **UNCMA-B03** — Without a map the verdict is UNDETERMINED. Approving without being able to look would be asserting what was not measured.
 
-- **UNTCP-B04** — A spec with the three pieces linked passes.
+- **UNCMA-B04** — A spec with the three pieces linked passes.
 
-- **UNTCP-B05** — A spec missing some piece fails, and the verdict NAMES which ones are missing and where each one is born.
+- **UNCMA-B05** — A spec missing some piece fails, and the verdict NAMES which ones are missing and where each one is born.
 
-- **UNTCP-B06** — The layer may waive a piece as a block, declared in the Structure.
+- **UNCMA-B06** — The layer may waive a piece as a block, declared in the Structure.
 
-- **UNTCP-B07** — The unit may waive a piece in the spec itself, with a written reason — it is the granularity the per-layer waiver does not reach. @realizes SAIDA-R01
+- **UNCMA-B07** — The unit may waive a piece in the spec itself, with a written reason — it is the granularity the per-layer waiver does not reach. @realizes DWODC-R01
 
-- **UNTCP-B08** — A piece declared TO BE DEVELOPED (`@TBD`) leaves the verdict a declared DIVERGENCE, never approved: it is DEBT, and it stays visible until someone writes it. Measured before the fix: `@TBD` shared a bucket with the permanent waiver, and a spec declaring three unwritten pieces came out green — the honest declaration erased the pending work from the radar. @realizes SAIDA-R02 @realizes SAIDA-R03
+- **UNCMA-B08** — A piece declared TO BE DEVELOPED (`@TBD`) leaves the verdict a declared DIVERGENCE, never approved: it is DEBT, and it stays visible until someone writes it. Measured before the fix: `@TBD` shared a bucket with the permanent waiver, and a spec declaring three unwritten pieces came out green — the honest declaration erased the pending work from the radar. @realizes DWODC-R02 @realizes DWODC-R03
 
-- **UNTCP-B09** — A waiver written on a line that DEFINES a rule — its table row, its heading (`### CODE-S01: …`) or its bullet — is that rule's, not the unit's: only a marker on a line of its own waives a piece of the unit. Measured before the fix: the reference app had 308 unit failures, 293 of them per-rule `@no-code:` in table rows read as a unit waiver of code, feature and test.
+- **UNCMA-B09** — A waiver written on a line that DEFINES a rule — its table row, its heading (`### CODE-S01: …`) or its bullet — is that rule's, not the unit's: only a marker on a line of its own waives a piece of the unit. Measured before the fix: the reference app had 308 unit failures, 293 of them per-rule `@no-code:` in table rows read as a unit waiver of code, feature and test.
 
-- **UNTCP-I01** — The test is reached in TWO hops — spec → feature → test —, because the one that points at the test is the feature. Checking the test directly on the spec would accuse the whole project of missing tests.
+- **UNCMA-I01** — The test is reached in TWO hops — spec → feature → test —, because the one that points at the test is the feature. Checking the test directly on the spec would accuse the whole project of missing tests.
 
-- **UNTCP-I02** — Waiving the test and writing a scenario in the feature is a CONTRADICTION, and fails. The two assertions do not coexist: either the scenario is real and someone must prove it, or it should not exist.
+- **UNCMA-I02** — Waiving the test and writing a scenario in the feature is a CONTRADICTION, and fails. The two assertions do not coexist: either the scenario is real and someone must prove it, or it should not exist.
 
-- **UNTCP-I03** — Waiving the test requires saying WHERE the proof is, and the place has to exist. An orphaned reference fails.
+- **UNCMA-I03** — Waiving the test requires saying WHERE the proof is, and the place has to exist. An orphaned reference fails.
 
-- **UNTCP-I04** — The waiver holds only for the declared piece. Waiving one never waives the others.
+- **UNCMA-I04** — The waiver holds only for the declared piece. Waiving one never waives the others.
 
-- **UNTCP-X01** — Does not confront whether the pieces MATCH one another — only whether they exist.
+- **UNCMA-X01** — Does not confront whether the pieces MATCH one another — only whether they exist.
 
-- **UNTCP-X02** — Does not judge the QUALITY of any piece.
+- **UNCMA-X02** — Does not judge the QUALITY of any piece.
 
-- **UNTCP-E01** — A test the map lists is no longer on disk while the gate looks for the test that the `@no-test` reference points at.
+- **UNCMA-E01** — A test the map lists is no longer on disk while the gate looks for the test that the `@no-test` reference points at.
 
-- **UNTCP-E02** — A feature the spec is `covered-by` is no longer on disk while the gate counts the scenarios that would contradict `@no-test`.
+- **UNCMA-E02** — A feature the spec is `covered-by` is no longer on disk while the gate counts the scenarios that would contradict `@no-test`.
 
 
 ## VLANV — ValueAnchored — a replicated key is declared where it is used, and every copy carries the same value
@@ -5537,7 +5537,7 @@ Verifies that visual regression scenarios declared in feature files have corresp
 - **VRBSV-X02** — Does not fail commits based on git commit dates of baseline images.
 
 
-## VRSTC — VRStatesCovered — each state of a visual unit tied to its visual regression, both ways
+## VSCVR — VRStatesCovered — each state of a visual unit tied to its visual regression, both ways
 
 A state is what a screen or a component looks like under a condition, and a visual capture is what
 keeps it looking so. An agent setting up a project with screens wrote specs with states, features and
@@ -5565,45 +5565,45 @@ the state it captures (`@{CODE}-S01` or `@{CODE}-VR-S01`). A VR test names `{COD
 its text. A baseline is `<Unit>.{CODE}-VR-S01[-variant].<ext>` beside the unit.
 
 
-- **VRSTC-B01** — A node that is not code, a code file with no spec beside it (a part of the unit) and a spec with no code leave every gate without a verdict.
+- **VSCVR-B01** — A node that is not code, a code file with no spec beside it (a part of the unit) and a spec with no code leave every gate without a verdict.
 
-- **VRSTC-B02** — `vr-states-covered` fails naming each state of the spec with no VR scenario and no exemption, and the regime tag to use; with no state it leaves without a verdict.
+- **VSCVR-B02** — `vr-states-covered` fails naming each state of the spec with no VR scenario and no exemption, and the regime tag to use; with no state it leaves without a verdict.
 
-- **VRSTC-B03** — `vr-scenarios-tested` fails naming each VR scenario that no VR test names; with no VR scenario it leaves without a verdict.
+- **VSCVR-B03** — `vr-scenarios-tested` fails naming each VR scenario that no VR test names; with no VR scenario it leaves without a verdict.
 
-- **VRSTC-B04** — `vr-scenarios-tested` also fails naming each VR scenario with no image beside the unit, `<Unit>.{CODE}-VR-<state>` with an optional variant, as png, jpg, jpeg, webp, gif or svg, and the name to save it under.
+- **VSCVR-B04** — `vr-scenarios-tested` also fails naming each VR scenario with no image beside the unit, `<Unit>.{CODE}-VR-<state>` with an optional variant, as png, jpg, jpeg, webp, gif or svg, and the name to save it under.
 
-- **VRSTC-B05** — `vr-scenarios-of-states` fails naming each VR scenario of a state the spec does not register, and each VR scenario of a state the spec exempts with `@no-vr`.
+- **VSCVR-B05** — `vr-scenarios-of-states` fails naming each VR scenario of a state the spec does not register, and each VR scenario of a state the spec exempts with `@no-vr`.
 
-- **VRSTC-B06** — `vr-scenarios-of-states` fails naming each VR scenario that carries no state's code — a scenario capturing the whole unit at once.
+- **VSCVR-B06** — `vr-scenarios-of-states` fails naming each VR scenario that carries no state's code — a scenario capturing the whole unit at once.
 
-- **VRSTC-B07** — `vr-tests-of-scenarios` fails naming each VR state a test names with no VR scenario in the feature, and the tests that name it; with no VR test it leaves without a verdict.
+- **VSCVR-B07** — `vr-tests-of-scenarios` fails naming each VR state a test names with no VR scenario in the feature, and the tests that name it; with no VR test it leaves without a verdict.
 
-- **VRSTC-B08** — A VR scenario is a feature line carrying the visual-regime tag; its state is a `{CODE}-<state>` or `{CODE}-VR-<state>` code on that line.
+- **VSCVR-B08** — A VR scenario is a feature line carrying the visual-regime tag; its state is a `{CODE}-<state>` or `{CODE}-VR-<state>` code on that line.
 
-- **VRSTC-B09** — A test is of the unit when its path names the unit's code, when it sits beside the unit under the unit's name, or when a folder of its path is named after the unit; an image is never a test.
+- **VSCVR-B09** — A test is of the unit when its path names the unit's code, when it sits beside the unit under the unit's name, or when a folder of its path is named after the unit; an image is never a test.
 
-- **VRSTC-B10** — The State letter is the one of the project's rule type whose term or a section starts with "state" or "estado"; without one, `S`.
+- **VSCVR-B10** — The State letter is the one of the project's rule type whose term or a section starts with "state" or "estado"; without one, `S`.
 
-- **VRSTC-B11** — `vr-baseline` accepts the same image formats for a VR scenario's baseline.
+- **VSCVR-B11** — `vr-baseline` accepts the same image formats for a VR scenario's baseline.
 
-- **VRSTC-B13** — Every message the spec catalogs (the codes of its User Messages section) is captured like a state: a VR scenario `{CODE}-VR-M01`, a VR test and a baseline image, `@no-vr: <reason>` on its row exempting it — an error shows on the screen as its message, the state is the same.
+- **VSCVR-B13** — Every message the spec catalogs (the codes of its User Messages section) is captured like a state: a VR scenario `{CODE}-VR-M01`, a VR test and a baseline image, `@no-vr: <reason>` on its row exempting it — an error shows on the screen as its message, the state is the same.
 
-- **VRSTC-B14** — The states a spec registers are the codes in its States section — whose title may carry a note in parentheses — when it has one; a state code cited elsewhere registers nothing.
+- **VSCVR-B14** — The states a spec registers are the codes in its States section — whose title may carry a note in parentheses — when it has one; a state code cited elsewhere registers nothing.
 
-- **VRSTC-B15** — A `@no-vr` exempts the code its line declares — the first cell of a table row, or the code before the marker — and never a code its reason mentions: "same frame as M03" exempts the row's own state, not M03.
+- **VSCVR-B15** — A `@no-vr` exempts the code its line declares — the first cell of a table row, or the code before the marker — and never a code its reason mentions: "same frame as M03" exempts the row's own state, not M03.
 
-- **VRSTC-B12** — A state is exempted from visual regression by `@no-vr: <reason>` on a line that declares it — its heading or its row in a states table. An exemption with no reason does not exempt: the state is still asked, and the failure names it as an exemption with no reason.
+- **VSCVR-B12** — A state is exempted from visual regression by `@no-vr: <reason>` on a line that declares it — its heading or its row in a states table. An exemption with no reason does not exempt: the state is still asked, and the failure names it as an exemption with no reason.
 
-- **VRSTC-I01** — One state's scenario, test or image never answers for another state.
+- **VSCVR-I01** — One state's scenario, test or image never answers for another state.
 
-- **VRSTC-E01** — The spec beside the code file cannot be read, or there is none.
+- **VSCVR-E01** — The spec beside the code file cannot be read, or there is none.
 
-- **VRSTC-E02** — The unit's feature cannot be read, or there is none.
+- **VSCVR-E02** — The unit's feature cannot be read, or there is none.
 
-- **VRSTC-E03** — Looking for a baseline image fails on the file system.
+- **VSCVR-E03** — Looking for a baseline image fails on the file system.
 
-- **VRSTC-E04** — A test of the unit cannot be read.
+- **VSCVR-E04** — A test of the unit cannot be read.
 
 
 

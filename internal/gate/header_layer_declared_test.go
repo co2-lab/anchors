@@ -1,6 +1,6 @@
 // @anchors
 //   code: HLDTH
-//   ref: HDLYD
+//   ref: HLDHD
 
 package gate
 
@@ -22,7 +22,7 @@ func header(layer string) string {
 }
 
 func TestHeaderLayerDeclared_unknownLayer(t *testing.T) {
-	t.Run("HDLYD-B01: A layer the Estrutura does not have fails", func(t *testing.T) {})
+	t.Run("HLDHD-B01: A layer the Estrutura does not have fails", func(t *testing.T) {})
 	n := mapx.Node{ID: "NR01Section.tsx", Kind: mapx.KindCode}
 	if v, msg := checkHeaderLayerDeclared(header("site-feature"), n, "", nil, layersCfg()); v != Pass {
 		t.Errorf("a declared layer passes, got %v: %s", v, msg)
@@ -38,7 +38,7 @@ func TestHeaderLayerDeclared_unknownLayer(t *testing.T) {
 }
 
 func TestHeaderLayerDeclared_case(t *testing.T) {
-	t.Run("HDLYD-B02: A layer that differs only in case fails naming both", func(t *testing.T) {})
+	t.Run("HLDHD-B02: A layer that differs only in case fails naming both", func(t *testing.T) {})
 	v, msg := checkHeaderLayerDeclared(header("Site-Feature"), mapx.Node{Kind: mapx.KindCode}, "", nil, layersCfg())
 	if v != Fail || !strings.Contains(msg, "`Site-Feature`") || !strings.Contains(msg, "`site-feature`: the case differs") {
 		t.Errorf("a case difference fails naming both, got %v: %s", v, msg)
@@ -46,7 +46,7 @@ func TestHeaderLayerDeclared_case(t *testing.T) {
 }
 
 func TestHeaderLayerDeclared_skips(t *testing.T) {
-	t.Run("HDLYD-B03: Nothing to confront is skipped", func(t *testing.T) {})
+	t.Run("HLDHD-B03: Nothing to confront is skipped", func(t *testing.T) {})
 	n := mapx.Node{Kind: mapx.KindCode}
 	for _, c := range []struct {
 		content string

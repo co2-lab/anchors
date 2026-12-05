@@ -1,11 +1,11 @@
 <!-- @anchors
-  code: RSKGT
-  updated_at: 2026-12-01
+  code: RSKIX
+  updated_at: 2026-12-05
   layer: gate
 -->
 # Risk gates — risks, threats and vulnerabilities confronted with their numbers, owners, decisions, code and deadlines
 
-> **Code**: `RSKGT`
+> **Code**: `RSKIX`
 
 ## Overview
 
@@ -56,21 +56,21 @@ layers:
 
 | Effect | Description |
 | --- | --- |
-| `RSKGT-B01` | Each risk whose exposure is its probability times its impact, each read as a number or a word of the layer's scale, passes; a layer that names no probability, impact or exposure column is skipped. (`checkRiskExposureComputed`, `riskNumber`) |
-| `RSKGT-B02` | Each risk naming an owner among the layer's `owners:` passes; with no `owners:`, every risk naming one is pending, the roles left to declare. (`checkRiskOwned`) |
-| `RSKGT-B03` | Each open risk — so written, or with no status — at or above `respond_at:` whose response names a record of the map, or links to a file that exists, passes; a risk below it, or closed, is not asked. (`checkRiskResponded`, `responseNamed`) |
-| `RSKGT-B04` | Each accepted risk or vulnerability whose row cites an accepted ADR or decision passes. (`checkRiskAcceptedDecided`) |
-| `RSKGT-B05` | Each threat whose control is implemented or tested, cited by a file of code or a test, passes. (`checkThreatControlled`) |
-| `RSKGT-B06` | An open vulnerability is due the days its canonical severity's deadline gives after it was found — its `found` column, else the commit that first wrote its code into the file —; none past due passes, and a severity with no deadline is not asked. (`checkVulnerabilityDeadline`, `severityOf`, `foundAt`) |
-| `RSKGT-B07` | `data-class-honoured` is a judgment on the data-class layers whose question reads each datum of a secret or confidential class against the code that handles it: a log, an event, a message or a response its row does not allow fails naming where. |
+| `RSKIX-B01` | Each risk whose exposure is its probability times its impact, each read as a number or a word of the layer's scale, passes; a layer that names no probability, impact or exposure column is skipped. (`checkRiskExposureComputed`, `riskNumber`) |
+| `RSKIX-B02` | Each risk naming an owner among the layer's `owners:` passes; with no `owners:`, every risk naming one is pending, the roles left to declare. (`checkRiskOwned`) |
+| `RSKIX-B03` | Each open risk — so written, or with no status — at or above `respond_at:` whose response names a record of the map, or links to a file that exists, passes; a risk below it, or closed, is not asked. (`checkRiskResponded`, `responseNamed`) |
+| `RSKIX-B04` | Each accepted risk or vulnerability whose row cites an accepted ADR or decision passes. (`checkRiskAcceptedDecided`) |
+| `RSKIX-B05` | Each threat whose control is implemented or tested, cited by a file of code or a test, passes. (`checkThreatControlled`) |
+| `RSKIX-B06` | An open vulnerability is due the days its canonical severity's deadline gives after it was found — its `found` column, else the commit that first wrote its code into the file —; none past due passes, and a severity with no deadline is not asked. (`checkVulnerabilityDeadline`, `severityOf`, `foundAt`) |
+| `RSKIX-B07` | `data-class-honoured` is a judgment on the data-class layers whose question reads each datum of a secret or confidential class against the code that handles it: a log, an event, a message or a response its row does not allow fails naming where. |
 
 ## Errors
 
 | Code | Condition | Result | Why |
 | --- | --- | --- | --- |
-| `RSKGT-E01` | A risk's exposure is not its probability times its impact, or one of the three is neither a number nor a word of the scale. | Fails naming each risk, with the product. | An exposure computed by hand drifts when one number is revised. |
-| `RSKGT-E02` | A risk names no owner, or one the layer's `owners:` does not declare. | Fails naming each. | A risk nobody owns is answered by nobody. |
-| `RSKGT-E03` | An open risk at or above `respond_at:` whose response names no record that exists and links to no file. | Fails naming each and the threshold. | A response in prose alone cannot be followed nor confronted. |
-| `RSKGT-E04` | An accepted risk or vulnerability whose row cites no accepted decision. | Fails naming each. | A risk accepted without a decision was accepted by nobody. |
-| `RSKGT-E05` | A threat whose control is said implemented or tested, cited by no code nor test. | Diverges naming each. | A control said done that no code carries may not be done. |
-| `RSKGT-E06` | An open vulnerability past its deadline; one with no date to count from. | A critical or high one fails naming each and its due date; another past due, or one with no date, is pending. | A deadline nobody confronts is no deadline. |
+| `RSKIX-E01` | A risk's exposure is not its probability times its impact, or one of the three is neither a number nor a word of the scale. | Fails naming each risk, with the product. | An exposure computed by hand drifts when one number is revised. |
+| `RSKIX-E02` | A risk names no owner, or one the layer's `owners:` does not declare. | Fails naming each. | A risk nobody owns is answered by nobody. |
+| `RSKIX-E03` | An open risk at or above `respond_at:` whose response names no record that exists and links to no file. | Fails naming each and the threshold. | A response in prose alone cannot be followed nor confronted. |
+| `RSKIX-E04` | An accepted risk or vulnerability whose row cites no accepted decision. | Fails naming each. | A risk accepted without a decision was accepted by nobody. |
+| `RSKIX-E05` | A threat whose control is said implemented or tested, cited by no code nor test. | Diverges naming each. | A control said done that no code carries may not be done. |
+| `RSKIX-E06` | An open vulnerability past its deadline; one with no date to count from. | A critical or high one fails naming each and its due date; another past due, or one with no date, is pending. | A deadline nobody confronts is no deadline. |

@@ -1,6 +1,6 @@
 // @anchors
 //   code: CMCNC
-//   ref: CMMRC
+//   ref: CMMNT
 
 // Package config carrega os defaults embutidos e a config do projeto.
 package config

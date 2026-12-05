@@ -1,6 +1,6 @@
 // @anchors
 //   code: SYNTX
-//   ref: MGSYN
+//   ref: SYNTA
 
 package migra
 

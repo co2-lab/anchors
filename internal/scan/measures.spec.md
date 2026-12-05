@@ -1,11 +1,11 @@
 <!-- @anchors
-  code: MSURS
-  updated_at: 2026-11-30
+  code: MSRSE
+  updated_at: 2026-12-05
   layer: scan
 -->
 # Measures, triggers and decision values — what a record is measured by, and where its value lives
 
-> **Code**: `MSURS`
+> **Code**: `MSRSE`
 
 ## Overview
 
@@ -37,12 +37,12 @@ marks the line, or the line above it, that holds a value a decision fixed.
 
 | Effect | Description |
 | --- | --- |
-| `MSURS-B01` | A measure and a trigger read their record, report, field or pattern, comparison and line; a judged and a never trigger read as such; a quoted value keeps its spaces. (`ExtractMeasures`, `Measure`) |
-| `MSURS-B02` | The value is read from the report by its dotted path — keys and indexes, a number or a numeric string — or by the first group of its pattern, a decimal comma read as a point, and confronted with the target. (`Measure.Value`, `Measure.Holds`) |
-| `MSURS-B03` | A decision's value the code marks is read with its line, and a value is found in a text only as a whole token. (`ExtractParams`, `Param`, `HasValue`) |
+| `MSRSE-B01` | A measure and a trigger read their record, report, field or pattern, comparison and line; a judged and a never trigger read as such; a quoted value keeps its spaces. (`ExtractMeasures`, `Measure`) |
+| `MSRSE-B02` | The value is read from the report by its dotted path — keys and indexes, a number or a numeric string — or by the first group of its pattern, a decimal comma read as a point, and confronted with the target. (`Measure.Value`, `Measure.Holds`) |
+| `MSRSE-B03` | A decision's value the code marks is read with its line, and a value is found in a text only as a whole token. (`ExtractParams`, `Param`, `HasValue`) |
 
 ## Errors
 
 | Code | Condition | Result | Why |
 | --- | --- | --- | --- |
-| `MSURS-E01` | An annotation with no report, both or neither of field and pattern, no comparison, a target that is no number, or a pattern with no group; a report that is not JSON, lacks the field, or holds no number there. | The annotation reads with its problem; the read fails naming it. | A measure that reads half would pass a target nobody checked. |
+| `MSRSE-E01` | An annotation with no report, both or neither of field and pattern, no comparison, a target that is no number, or a pattern with no group; a report that is not JSON, lacks the field, or holds no number there. | The annotation reads with its problem; the read fails naming it. | A measure that reads half would pass a target nobody checked. |

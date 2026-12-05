@@ -1,5 +1,5 @@
 // @anchors
-//   code: LTNGC
+//   code: LTCML
 //   ref: NGSTI
 
 package mapcmd

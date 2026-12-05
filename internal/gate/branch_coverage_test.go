@@ -1,6 +1,6 @@
 // @anchors
 //   code: BCTBR
-//   ref: BRCOV
+//   ref: BRCVB
 
 package gate
 
@@ -27,7 +27,7 @@ func branchCfg(floor *float64) *config.Config {
 func pct(v float64) *float64 { return &v }
 
 func TestBranchCoverage_belowTheFloor(t *testing.T) {
-	t.Run("BRCOV-B01: Below the floor fails naming the lines", func(t *testing.T) {})
+	t.Run("BRCVB-B01: Below the floor fails naming the lines", func(t *testing.T) {})
 	v, msg := checkBranchCoverage("", branchNode(), "", nil, branchCfg(nil))
 	if v != Fail || !strings.Contains(msg, "50.0% of the branches taken, below the floor of 100%") ||
 		!strings.Contains(msg, "2 of 4 never taken, on line(s) 3, 7") || strings.Contains(msg, "dead") {
@@ -47,7 +47,7 @@ func TestBranchCoverage_belowTheFloor(t *testing.T) {
 }
 
 func TestBranchCoverage_waived(t *testing.T) {
-	t.Run("BRCOV-B02: A waived branch is left out", func(t *testing.T) {})
+	t.Run("BRCVB-B02: A waived branch is left out", func(t *testing.T) {})
 	src := "a\n// @no-branch: the fallback only a broken device reaches\nif (x) {\n\n\n\nif (y) { // @no-branch:\n"
 	v, msg := checkBranchCoverage(src, branchNode(), "", nil, branchCfg(nil))
 	if v != Fail || !strings.Contains(msg, "1 of 4 never taken, on line(s) 7.") {
@@ -64,7 +64,7 @@ func TestBranchCoverage_waived(t *testing.T) {
 }
 
 func TestBranchCoverage_likelyDead(t *testing.T) {
-	t.Run("BRCOV-B03: A branch no test reaches is likely dead", func(t *testing.T) {})
+	t.Run("BRCVB-B03: A branch no test reaches is likely dead", func(t *testing.T) {})
 	n := branchNode()
 	n.Signal.MutationAtRev = "r1"
 	n.Signal.NoCoverageAt = "5,7,9"
@@ -83,7 +83,7 @@ func TestBranchCoverage_likelyDead(t *testing.T) {
 }
 
 func TestBranchCoverage_nothingToMeasure(t *testing.T) {
-	t.Run("BRCOV-B04: Nothing to measure is skipped or pending", func(t *testing.T) {})
+	t.Run("BRCVB-B04: Nothing to measure is skipped or pending", func(t *testing.T) {})
 	if v, _ := checkBranchCoverage("", mapx.Node{Kind: mapx.KindSpec}, "", nil, testkit.WithComments(nil)); v != Skip {
 		t.Errorf("a spec is skipped, got %v", v)
 	}
@@ -106,7 +106,7 @@ func TestBranchCoverage_nothingToMeasure(t *testing.T) {
 }
 
 func TestBranchCoverage_nothingToCover(t *testing.T) {
-	t.Run("BRCOV-B05: Branch coverage reads a file with nothing to cover as line coverage does", func(t *testing.T) {})
+	t.Run("BRCVB-B05: Branch coverage reads a file with nothing to cover as line coverage does", func(t *testing.T) {})
 	listed := mapx.Node{Kind: mapx.KindCode, Rev: "r1", Signal: &mapx.TestSignal{CoverageRev: "r1"}}
 	omitted := mapx.Node{Kind: mapx.KindCode, Rev: "r1", Signal: &mapx.TestSignal{CoverageOmitted: "r1"}}
 	if v, _ := checkBranchCoverage("", listed, "", nil, testkit.WithComments(nil)); v != Skip {

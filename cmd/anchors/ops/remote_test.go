@@ -1,6 +1,6 @@
 // @anchors
-//   code: RCTRM
-//   ref: RMCMR
+//   code: RMTSR
+//   ref: RMTEO
 
 package ops
 
@@ -62,18 +62,18 @@ func TestRemoteCmd(t *testing.T) {
 		err := cmd.Execute()
 		return out.String(), err
 	}
-	t.Run("RMCMR-B01: remote list says each machine, its role, and its Anchors version", func(t *testing.T) {
+	t.Run("RMTEO-B01: remote list says each machine, its role, and its Anchors version", func(t *testing.T) {
 		if out, err := run("list"); err != nil || !strings.Contains(out, "ec2") || !strings.Contains(out, "tests") || !strings.Contains(out, common.Version) {
 			t.Errorf("%v\n%s", err, out)
 		}
 	})
-	t.Run("RMCMR-B02: remote run brings back the declared reports the run changed, each with the command that ingests it at the commit sent", func(t *testing.T) {
+	t.Run("RMTEO-B02: remote run brings back the declared reports the run changed, each with the command that ingests it at the commit sent", func(t *testing.T) {
 		out, err := run("run", "ec2", "--root", root, "--", "test", "unit")
 		if err != nil || !strings.Contains(out, "reports/junit.xml → .anchors/remote/") || !strings.Contains(out, "anchors ingest --junit .anchors/remote/") || !strings.Contains(out, "--ran-at ") || strings.Contains(out, "lcov.info →") {
 			t.Errorf("%v\n%s", err, out)
 		}
 	})
-	t.Run("RMCMR-E01: A machine not declared is refused naming the declared ones", func(t *testing.T) {
+	t.Run("RMTEO-E01: A machine not declared is refused naming the declared ones", func(t *testing.T) {
 		if _, err := run("run", "gone", "--root", root, "--", "test"); err == nil || !strings.Contains(err.Error(), "it has: ec2") {
 			t.Errorf("%v", err)
 		}
@@ -81,7 +81,7 @@ func TestRemoteCmd(t *testing.T) {
 }
 
 func TestPrintArrival(t *testing.T) {
-	t.Run("RMCMR-B03: remote run says what the run left there — its commits and where they were fetched, what it left uncommitted, the files it changed and where they were copied", func(t *testing.T) {})
+	t.Run("RMTEO-B03: remote run says what the run left there — its commits and where they were fetched, what it left uncommitted, the files it changed and where they were copied", func(t *testing.T) {})
 	var b bytes.Buffer
 	printArrival(&b, remote.Machine{Name: "ec2"}, "/p", remote.Arrival{Commits: []string{"abc fix"}, Uncommitted: []string{"?? left.txt"}})
 	if !strings.Contains(b.String(), "the run committed there:\n    abc fix") || !strings.Contains(b.String(), "bring them back with --bring") || !strings.Contains(b.String(), "?? left.txt") {

@@ -1,6 +1,6 @@
 // @anchors
 //   code: CMTSA
-//   ref: CMMRC
+//   ref: CMMNT
 
 package config
 
@@ -18,7 +18,7 @@ func withComments(families ...string) *Config {
 }
 
 func TestCommentsFor(t *testing.T) {
-	t.Run("CMMRC-B01: A file's syntax is the first entry that covers it, or Anchors' own for its formats", func(t *testing.T) {})
+	t.Run("CMMNT-B01: A file's syntax is the first entry that covers it, or Anchors' own for its formats", func(t *testing.T) {})
 	c := withComments("ts", "python")
 	for rel, want := range map[string]string{
 		"src/a.tsx": "//", "main.py": "#", "x/a.spec.md": "<!--", "x/a.feature": "#", `win\b.ts`: "//",
@@ -33,7 +33,7 @@ func TestCommentsFor(t *testing.T) {
 }
 
 func TestComments_blank(t *testing.T) {
-	t.Run("CMMRC-B02: Blanking keeps strings and lines, and turns comments into spaces", func(t *testing.T) {})
+	t.Run("CMMNT-B02: Blanking keeps strings and lines, and turns comments into spaces", func(t *testing.T) {})
 	ts := withComments("ts").CommentsFor("a.ts")
 	src := "const a = 'no // comment' // gone\n/* a\n b */ x()\nconst q = \"say \\\" // still\"\nconst t = `line\n// inside`\n"
 	got := ts.Blank(src)
@@ -54,7 +54,7 @@ func TestComments_blank(t *testing.T) {
 }
 
 func TestComments_lines(t *testing.T) {
-	t.Run("CMMRC-B03: Lines that are only a comment, the code of a content, a line cut", func(t *testing.T) {})
+	t.Run("CMMNT-B03: Lines that are only a comment, the code of a content, a line cut", func(t *testing.T) {})
 	ts := withComments("ts").CommentsFor("a.ts")
 	lines := []string{"/*", " * text", " */", "call() // why", ""}
 	only := ts.CommentOnly(lines)
@@ -70,7 +70,7 @@ func TestComments_lines(t *testing.T) {
 }
 
 func TestComments_writer(t *testing.T) {
-	t.Run("CMMRC-B04: The writer's marker and where a comment cannot go", func(t *testing.T) {})
+	t.Run("CMMNT-B04: The writer's marker and where a comment cannot go", func(t *testing.T) {})
 	c := withComments("ts", "ocaml")
 	ts, ml, md := c.CommentsFor("a.tsx"), c.CommentsFor("p.ml"), c.CommentsFor("a.md")
 	if ts.LineMarker() != "//" || ts.CloseFor("//") != "" || ts.TakesLineComment("<View>") || !ts.TakesLineComment("call()") {
@@ -82,7 +82,7 @@ func TestComments_writer(t *testing.T) {
 }
 
 func TestComments_validation(t *testing.T) {
-	t.Run("CMMRC-B05: A malformed entry refuses the config", func(t *testing.T) {})
+	t.Run("CMMNT-B05: A malformed entry refuses the config", func(t *testing.T) {})
 	for entry, says := range map[string]string{
 		"- files: '**/*.x'":                       "declares no marker",
 		"- line: ['']":                            "empty marker",
@@ -98,7 +98,7 @@ func TestComments_validation(t *testing.T) {
 }
 
 func TestFamilyComments(t *testing.T) {
-	t.Run("CMMRC-B06: The families have an example of their comments, never applied by itself", func(t *testing.T) {})
+	t.Run("CMMNT-B06: The families have an example of their comments, never applied by itself", func(t *testing.T) {})
 	c := withComments("ts", "python", "ocaml")
 	if got := c.CommentsFor("a.tsx").Blank("<A>{/* x */}</A>"); got != "<A>         </A>" {
 		t.Errorf("ts reads JSX's comment: %q", got)
@@ -123,7 +123,7 @@ func TestFamilyComments(t *testing.T) {
 }
 
 func TestComments_blankKeepsLines(t *testing.T) {
-	t.Run("CMMRC-I01: Blanking never moves a line", func(t *testing.T) {})
+	t.Run("CMMNT-I01: Blanking never moves a line", func(t *testing.T) {})
 	src := "a // b\n/* c\nd */ e\n\"f // g\"\n`h\ni` # j\n(* k\nl *) m\n<!-- n\no -->\n"
 	for _, cs := range AllComments() {
 		cs := cs
@@ -140,7 +140,7 @@ func TestComments_blankKeepsLines(t *testing.T) {
 }
 
 func TestComments_noneBuiltIn(t *testing.T) {
-	t.Run("CMMRC-X01: No language's comment is built in", func(t *testing.T) {})
+	t.Run("CMMNT-X01: No language's comment is built in", func(t *testing.T) {})
 	var c *Config
 	for _, rel := range []string{"main.go", "a.py", "p.ml"} {
 		if c.CommentsFor(rel) != nil {
@@ -150,7 +150,7 @@ func TestComments_noneBuiltIn(t *testing.T) {
 }
 
 func TestCommentsCovering(t *testing.T) {
-	t.Run("CMMRC-B07: The examples' entries covering a set of files, and the extensions none covers", func(t *testing.T) {})
+	t.Run("CMMNT-B07: The examples' entries covering a set of files, and the extensions none covers", func(t *testing.T) {})
 	got, uncovered := CommentsCovering([]string{"a.go", "./web/b.tsx", "run.sh", "c.zig", "Makefile", "a.spec.md"})
 	var globs []string
 	for _, c := range got {

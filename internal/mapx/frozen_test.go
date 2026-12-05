@@ -1,5 +1,5 @@
 // @anchors
-//   code: FSTFR
+//   code: FRTSC
 //   ref: FRSCF
 
 package mapx

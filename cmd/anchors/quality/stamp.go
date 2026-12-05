@@ -1,6 +1,6 @@
 // @anchors
 //   code: STCMC
-//   ref: CNSTC
+//   ref: STMPB
 
 package quality
 

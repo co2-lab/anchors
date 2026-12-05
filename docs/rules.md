@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:fdbe5b9edaf6ac68 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:15e07941bf26aa9b — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -386,17 +386,17 @@ in `layers/`.
 
 - [LGSCL-E01 — A declared alias or timestamp is not a valid pattern.](layers/apoio.md#lgscl--logscan--finding-the-occurrences-of-declared-failures-in-the-projects-logs)
 
-### [MGLTR — CodeLetters — rewriting the letter of the codes of one kind of unit](layers/apoio.md#mgltr--codeletters--rewriting-the-letter-of-the-codes-of-one-kind-of-unit)
+### [LTTRS — CodeLetters — rewriting the letter of the codes of one kind of unit](layers/apoio.md#lttrs--codeletters--rewriting-the-letter-of-the-codes-of-one-kind-of-unit)
 
-- [MGLTR-B01 — The letter renames of the steps between two formats are gathered in order; outside that interval none are (`LetterRenamesBetween`).](layers/apoio.md#mgltr--codeletters--rewriting-the-letter-of-the-codes-of-one-kind-of-unit)
+- [LTTRS-B01 — The letter renames of the steps between two formats are gathered in order; outside that interval none are (`LetterRenamesBetween`).](layers/apoio.md#lttrs--codeletters--rewriting-the-letter-of-the-codes-of-one-kind-of-unit)
 
-- [MGLTR-B02 — A code whose unit is of a renamed kind and whose letter is that kind's old one is rewritten to the new letter, keeping its unit and number (`RewriteCodeLetters`).](layers/apoio.md#mgltr--codeletters--rewriting-the-letter-of-the-codes-of-one-kind-of-unit)
+- [LTTRS-B02 — A code whose unit is of a renamed kind and whose letter is that kind's old one is rewritten to the new letter, keeping its unit and number (`RewriteCodeLetters`).](layers/apoio.md#lttrs--codeletters--rewriting-the-letter-of-the-codes-of-one-kind-of-unit)
 
-- [MGLTR-B03 — Every other code is left as it is: a unit of another kind or of no known kind, another letter of the same unit, and a code with more than two digits.](layers/apoio.md#mgltr--codeletters--rewriting-the-letter-of-the-codes-of-one-kind-of-unit)
+- [LTTRS-B03 — Every other code is left as it is: a unit of another kind or of no known kind, another letter of the same unit, and a code with more than two digits.](layers/apoio.md#lttrs--codeletters--rewriting-the-letter-of-the-codes-of-one-kind-of-unit)
 
-- [MGLTR-B04 — The rewrite reports, per code, how many times it was replaced, and the report is listed in a stable order (`SortedCounts`).](layers/apoio.md#mgltr--codeletters--rewriting-the-letter-of-the-codes-of-one-kind-of-unit)
+- [LTTRS-B04 — The rewrite reports, per code, how many times it was replaced, and the report is listed in a stable order (`SortedCounts`).](layers/apoio.md#lttrs--codeletters--rewriting-the-letter-of-the-codes-of-one-kind-of-unit)
 
-- [MGLTR-B05 — Rewriting a text already rewritten changes nothing.](layers/apoio.md#mgltr--codeletters--rewriting-the-letter-of-the-codes-of-one-kind-of-unit)
+- [LTTRS-B05 — Rewriting a text already rewritten changes nothing.](layers/apoio.md#lttrs--codeletters--rewriting-the-letter-of-the-codes-of-one-kind-of-unit)
 
 ### [MGFLM — MigrateFile — takes one project file from its declared format to the current one, renaming only what is a key](layers/apoio.md#mgflm--migratefile--takes-one-project-file-from-its-declared-format-to-the-current-one-renaming-only-what-is-a-key)
 
@@ -476,59 +476,59 @@ in `layers/`.
 
 - [MSCMG-E02 — The target is beyond the last registered step.](layers/apoio.md#mscmg--migrationstepchain--one-step-per-format-version-chained-in-order-and-a-hole-in-the-chain-is-an-error)
 
-### [OLDLS — OldLexicon — what the binary before format 8 knew of each language](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+### [LDLXC — OldLexicon — what the binary before format 8 knew of each language](layers/apoio.md#ldlxc--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
 
-- [OLDLS-B01 — Each family has an example of the lexicon the gates read — with its statement end, signature end, limits and guards —, handed out as a copy and never applied by itself: `anchors init` and `anchors migrate` write it, the doctor offers it (`FamilyLexicon`).](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+- [LDLXC-B01 — Each family has an example of the lexicon the gates read — with its statement end, signature end, limits and guards —, handed out as a copy and never applied by itself: `anchors init` and `anchors migrate` write it, the doctor offers it (`FamilyLexicon`).](layers/apoio.md#ldlxc--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
 
-- [OLDLS-B02 — The family name is matched ignoring case. (`FamilyLexicon`)](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+- [LDLXC-B02 — The family name is matched ignoring case. (`FamilyLexicon`)](layers/apoio.md#ldlxc--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
 
-- [OLDLS-B03 — An unknown family has no example; the known families are listed in alphabetical order for the messages that name them (`KnownDialectFamilies`).](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+- [LDLXC-B03 — An unknown family has no example; the known families are listed in alphabetical order for the messages that name them (`KnownDialectFamilies`).](layers/apoio.md#ldlxc--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
 
-- [OLDLS-B04 — Every family's example carries the two naming conventions (the set-promise and the set-slice verbs, `NamingExample`); a project declares its own, or none.](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+- [LDLXC-B04 — Every family's example carries the two naming conventions (the set-promise and the set-slice verbs, `NamingExample`); a project declares its own, or none.](layers/apoio.md#ldlxc--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
 
-- [OLDLS-B05 — The default set-promise convention recognises the verb after a provider prefix (a cloud-provider list call) and never inside another word (allocate, callback, enlistment).](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+- [LDLXC-B05 — The default set-promise convention recognises the verb after a provider prefix (a cloud-provider list call) and never inside another word (allocate, callback, enlistment).](layers/apoio.md#ldlxc--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
 
-- [OLDLS-B06 — The default set-slice convention is a query verb opening the name, followed by a slice word (first, recent, top, page…).](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+- [LDLXC-B06 — The default set-slice convention is a query verb opening the name, followed by a slice word (first, recent, top, page…).](layers/apoio.md#ldlxc--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
 
-- [OLDLS-B07 — The Go family recognises both shapes of error handling: `if err != nil` and `if err := f(); err != nil`. The second is the commoner, and matching only the first left the handling of most Go code invisible to the failure gates.](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+- [LDLXC-B07 — The Go family recognises both shapes of error handling: `if err != nil` and `if err := f(); err != nil`. The second is the commoner, and matching only the first left the handling of most Go code invisible to the failure gates.](layers/apoio.md#ldlxc--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
 
-- [OLDLS-B08 — The Go and TS families' examples say how a test is written, its title in a `title` group — Go by `t.Run(`, TS by `it`/`test`/`describe`, also as `.only`, `.skip` or `.each(table)`, the table maybe typed (`.each<Kind>(table)`) —, and a project's own `tests` is read as declared.](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+- [LDLXC-B08 — The Go and TS families' examples say how a test is written, its title in a `title` group — Go by `t.Run(`, TS by `it`/`test`/`describe`, also as `.only`, `.skip` or `.each(table)`, the table maybe typed (`.each<Kind>(table)`) —, and a project's own `tests` is read as declared.](layers/apoio.md#ldlxc--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
 
-- [OLDLS-B09 — The TS family recognises a `catch` as handling a failure with or without its binding: `catch (e) {` and `catch {`.](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+- [LDLXC-B09 — The TS family recognises a `catch` as handling a failure with or without its binding: `catch (e) {` and `catch {`.](layers/apoio.md#ldlxc--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
 
-- [OLDLS-B10 — The Go and TS families' examples say what an assertion is (`tests.assertion`). A project's `tests` is read as declared: one declaring only its assertion has no way to open a test, one with its own script no assertion.](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+- [LDLXC-B10 — The Go and TS families' examples say what an assertion is (`tests.assertion`). A project's `tests` is read as declared: one declaring only its assertion has no way to open a test, one with its own script no assertion.](layers/apoio.md#ldlxc--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
 
-- [OLDLS-B11 — The Go, TS and Python families say how code defines a name (`definition`) — Go's functions, methods and types, TS's functions, classes and constants bound to an arrow function, Python's `def` and `class` — and a project's own is read as declared. A capture group named `owner` is the type a member belongs to, not the name: Go's captures a method's receiver type.](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+- [LDLXC-B11 — The Go, TS and Python families say how code defines a name (`definition`) — Go's functions, methods and types, TS's functions, classes and constants bound to an arrow function, Python's `def` and `class` — and a project's own is read as declared. A capture group named `owner` is the type a member belongs to, not the name: Go's captures a method's receiver type.](layers/apoio.md#ldlxc--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
 
-- [OLDLS-B12 — The Go family also sees an error held in a field and a sentinel error: `if result.Error != nil` and `return ErrNotFound` handle a failure, and `return nil, result.Error` and `return ErrNotFound` propagate it, which records it as `fmt.Errorf` does; `return e.Error()`, which turns the error into text, propagates nothing.](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+- [LDLXC-B12 — The Go family also sees an error held in a field and a sentinel error: `if result.Error != nil` and `return ErrNotFound` handle a failure, and `return nil, result.Error` and `return ErrNotFound` propagate it, which records it as `fmt.Errorf` does; `return e.Error()`, which turns the error into text, propagates nothing.](layers/apoio.md#ldlxc--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
 
-- [OLDLS-B13 — Each language family's example says how its code reads an environment variable (`env_read`), capturing the name; what is read is the project's own pattern, and with none `EnvReadPattern` is empty.](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+- [LDLXC-B13 — Each language family's example says how its code reads an environment variable (`env_read`), capturing the name; what is read is the project's own pattern, and with none `EnvReadPattern` is empty.](layers/apoio.md#ldlxc--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
 
-- [OLDLS-B14 — A family knows what can fail in its stack and what handles it (`FamilyFalliblePatterns`: React Query, SWR, fetch and axios for `ts`, a type argument taken; HTTP and SQL for `go`; `requests` for `python`; each with the `name` group that says the function a failure cites), and does not impose them: a project that declared no `fallible_patterns` is measured with none until it adopts them.](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+- [LDLXC-B14 — A family knows what can fail in its stack and what handles it (`FamilyFalliblePatterns`: React Query, SWR, fetch and axios for `ts`, a type argument taken; HTTP and SQL for `go`; `requests` for `python`; each with the `name` group that says the function a failure cites), and does not impose them: a project that declared no `fallible_patterns` is measured with none until it adopts them.](layers/apoio.md#ldlxc--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
 
-- [OLDLS-B15 — The OCaml family reads an exported function as a top-level `let` or `let rec`, an environment read as `Sys.getenv` or `Sys.getenv_opt` with a literal name, and a loop as `for` or `while`; its example of the chain reads a module opened (`open`, `open!`) or qualifying a name, and is never the project's import pattern by itself.](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+- [LDLXC-B15 — The OCaml family reads an exported function as a top-level `let` or `let rec`, an environment read as `Sys.getenv` or `Sys.getenv_opt` with a literal name, and a loop as `for` or `while`; its example of the chain reads a module opened (`open`, `open!`) or qualifying a name, and is never the project's import pattern by itself.](layers/apoio.md#ldlxc--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
 
-- [OLDLS-B16 — A family's fallible patterns say, in their `propagates` group, when a call hands its failure to the caller: for `ts` a call `return`ed or an arrow's body, with or without `await`; for `go`'s HTTP and `python`'s `requests`, a call `return`ed. A call kept in a variable propagates nothing.](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+- [LDLXC-B16 — A family's fallible patterns say, in their `propagates` group, when a call hands its failure to the caller: for `ts` a call `return`ed or an arrow's body, with or without `await`; for `go`'s HTTP and `python`'s `requests`, a call `return`ed. A call kept in a variable propagates nothing.](layers/apoio.md#ldlxc--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
 
-- [OLDLS-B17 — The `ts` family has an example of the test handle patterns for the attribute a project marks its elements with — a conditional handle read as a region, every literal of its branches, nested or not, and none of its condition —; another family, or no attribute, has none; and the example is never applied by itself — a project that declared none is measured with none. (`FamilyTestHandles`)](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+- [LDLXC-B17 — The `ts` family has an example of the test handle patterns for the attribute a project marks its elements with — a conditional handle read as a region, every literal of its branches, nested or not, and none of its condition —; another family, or no attribute, has none; and the example is never applied by itself — a project that declared none is measured with none. (`FamilyTestHandles`)](layers/apoio.md#ldlxc--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
 
-- [OLDLS-B18 — `dialect.imports` (a `path` group), `import_names` and `declarations` (a `name` or a `default` group) are the patterns the chain gates read, checked on load like any dialect pattern; a family gives none of them, nor its import resolution, by itself. (`Imports`, `ImportNames`, `Declarations`)](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+- [LDLXC-B18 — `dialect.imports` (a `path` group), `import_names` and `declarations` (a `name` or a `default` group) are the patterns the chain gates read, checked on load like any dialect pattern; a family gives none of them, nor its import resolution, by itself. (`Imports`, `ImportNames`, `Declarations`)](layers/apoio.md#ldlxc--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
 
-- [OLDLS-B19 — The `ts`, `go`, `python` and `ocaml` families have an example of the chain patterns — `ts`: imports with lists across lines, side effects, `require`/`import()` and a flow's `runFlow:`, the names they bring, the declarations at the top level and export lists, type imports, the extensions; `go`: single imports and import blocks, top-level declarations; `python`: `from … import` and `import`; `ocaml`: modules opened or qualifying a name, resolved by name —; another family has none. (`FamilyChain`)](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+- [LDLXC-B19 — The `ts`, `go`, `python` and `ocaml` families have an example of the chain patterns — `ts`: imports with lists across lines, side effects, `require`/`import()` and a flow's `runFlow:`, the names they bring, the declarations at the top level and export lists, type imports, the extensions; `go`: single imports and import blocks, top-level declarations; `python`: `from … import` and `import`; `ocaml`: modules opened or qualifying a name, resolved by name —; another family has none. (`FamilyChain`)](layers/apoio.md#ldlxc--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
 
-- [OLDLS-B20 — The `ts` family has an example of the mock shapes — `mock_detect` for `jest.mock`/`vi.mock`, the contract, a factory passed and a factory typed — and of `route_pattern` — `name="X"`, a stack's param list, `addResource('x')` —; `python` one of `mock_detect` (`patch`); another family none; never applied by themselves. (`FamilyMocks`, `FamilyRoutePattern`)](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+- [LDLXC-B20 — The `ts` family has an example of the mock shapes — `mock_detect` for `jest.mock`/`vi.mock`, the contract, a factory passed and a factory typed — and of `route_pattern` — `name="X"`, a stack's param list, `addResource('x')` —; `python` one of `mock_detect` (`patch`); another family none; never applied by themselves. (`FamilyMocks`, `FamilyRoutePattern`)](layers/apoio.md#ldlxc--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
 
-- [OLDLS-B21 — `dialect.test_handles.exposed` may capture a `suffix`: the segment a unit adds to a head its caller gives. The `ts` example reads it in a template opening on a value — `${testID}-option-${v}` gives `-option-`, `${prefix}${key}` an empty one. (`FamilyTestHandles`)](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+- [LDLXC-B21 — `dialect.test_handles.exposed` may capture a `suffix`: the segment a unit adds to a head its caller gives. The `ts` example reads it in a template opening on a value — `${testID}-option-${v}` gives `-option-`, `${prefix}${key}` an empty one. (`FamilyTestHandles`)](layers/apoio.md#ldlxc--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
 
-- [OLDLS-B22 — `dialect.generic_basenames` lists the file names that are a role in their folder (`handler`, `index`), compared ignoring case; every family's example carries the usual ones, and none is applied by itself. (`IsGenericBasename`, `ExampleGenericBasenames`)](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+- [LDLXC-B22 — `dialect.generic_basenames` lists the file names that are a role in their folder (`handler`, `index`), compared ignoring case; every family's example carries the usual ones, and none is applied by itself. (`IsGenericBasename`, `ExampleGenericBasenames`)](layers/apoio.md#ldlxc--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
 
-- [OLDLS-B23 — The `ts` example's `type_import_pattern` reads an import of types only written any of three ways: `import type {…}`, braces whose every name is a type — `import { type A, type B as C }` —, and `typeof import('…')`, which its imports read as a statement of its own; braces holding one value name, and a `require('…')`, are no types-only import. (`FamilyChain`)](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+- [LDLXC-B23 — The `ts` example's `type_import_pattern` reads an import of types only written any of three ways: `import type {…}`, braces whose every name is a type — `import { type A, type B as C }` —, and `typeof import('…')`, which its imports read as a statement of its own; braces holding one value name, and a `require('…')`, are no types-only import. (`FamilyChain`)](layers/apoio.md#ldlxc--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
 
-- [OLDLS-B24 — The `ts` family has an example of a navigation call, its destination in the group `route`; another family has none. (`FamilyNavigationCall`)](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+- [LDLXC-B24 — The `ts` family has an example of a navigation call, its destination in the group `route`; another family has none. (`FamilyNavigationCall`)](layers/apoio.md#ldlxc--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
 
-- [OLDLS-I01 — Every pattern a built-in family or a naming default brings compiles. A built-in pattern that did not compile would be read as undeclared, and the gate would approve in silence.](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+- [LDLXC-I01 — Every pattern a built-in family or a naming default brings compiles. A built-in pattern that did not compile would be read as undeclared, and the gate would approve in silence.](layers/apoio.md#ldlxc--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
 
-- [OLDLS-X01 — No family brings a collection query: that pattern is always the project's to declare.](layers/apoio.md#oldls--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
+- [LDLXC-X01 — No family brings a collection query: that pattern is always the project's to declare.](layers/apoio.md#ldlxc--oldlexicon--what-the-binary-before-format-8-knew-of-each-language)
 
 ### [PTRFS — PathRef — the file a path of anchors.yaml names, in the project or at a URL](layers/apoio.md#ptrfs--pathref--the-file-a-path-of-anchorsyaml-names-in-the-project-or-at-a-url)
 
@@ -1038,19 +1038,19 @@ in `layers/`.
 
 - [MNCMD-E01 — A timing flag that does not read, or is not positive.](layers/comando.md#mncmd--monitorcommand--anchors-monitor-anchors-monitor-run-and-the-agents-hook-watching-the-projects-long-processes-and-recording-them)
 
-### [MRNJN — MonitorRuns — the long runs going now and those ended lately, in one read](layers/comando.md#mrnjn--monitorruns--the-long-runs-going-now-and-those-ended-lately-in-one-read)
+### [MNRNM — MonitorRuns — the long runs going now and those ended lately, in one read](layers/comando.md#mnrnm--monitorruns--the-long-runs-going-now-and-those-ended-lately-in-one-read)
 
-- [MRNJN-B01 — The report names `anchors.runs/v1`, the time and `since`, and lists by start time the runs not ended, those ended within since, and the latest ended run of each kind however old. A run with no end and no live process is listed while the latest of its start and its output's last change is within since. (`runsReport`, `lastSign`, `endedOf`)](layers/comando.md#mrnjn--monitorruns--the-long-runs-going-now-and-those-ended-lately-in-one-read)
+- [MNRNM-B01 — The report names `anchors.runs/v1`, the time and `since`, and lists by start time the runs not ended, those ended within since, and the latest ended run of each kind however old. A run with no end and no live process is listed while the latest of its start and its output's last change is within since. (`runsReport`, `lastSign`, `endedOf`)](layers/comando.md#mnrnm--monitorruns--the-long-runs-going-now-and-those-ended-lately-in-one-read)
 
-- [MRNJN-B02 — Each run says its id, kind (`other` when none), name, command, who wrote it, session, agent, process, start, end, exit, summary, when its output last changed, and the stall its command gets. (`runsReport`)](layers/comando.md#mrnjn--monitorruns--the-long-runs-going-now-and-those-ended-lately-in-one-read)
+- [MNRNM-B02 — Each run says its id, kind (`other` when none), name, command, who wrote it, session, agent, process, start, end, exit, summary, when its output last changed, and the stall its command gets. (`runsReport`)](layers/comando.md#mnrnm--monitorruns--the-long-runs-going-now-and-those-ended-lately-in-one-read)
 
-- [MRNJN-B03 — The state is closed: `ended` for a run with an end recorded (`died` when the monitor read it so); `died` for a process gone with no end; `ended` for a run recorded with no process and none found now; else `running`, or `stalled` when the monitor last read it so — and only a running or stalled run is alive. The outcome of an ended run is `passed` (exit 0), `failed`, `killed` (exit -1, a signal) or `unknown` (no exit). (`runsReport`, `outcomeOf`)](layers/comando.md#mrnjn--monitorruns--the-long-runs-going-now-and-those-ended-lately-in-one-read)
+- [MNRNM-B03 — The state is closed: `ended` for a run with an end recorded (`died` when the monitor read it so); `died` for a process gone with no end; `ended` for a run recorded with no process and none found now; else `running`, or `stalled` when the monitor last read it so — and only a running or stalled run is alive. The outcome of an ended run is `passed` (exit 0), `failed`, `killed` (exit -1, a signal) or `unknown` (no exit). (`runsReport`, `outcomeOf`)](layers/comando.md#mnrnm--monitorruns--the-long-runs-going-now-and-those-ended-lately-in-one-read)
 
-- [MRNJN-B04 — A run recorded with no process is looked for in the process table, as the monitor does, before its state is said; the processes other runs hold are not taken. (`runsReport`, `liveProbe`)](layers/comando.md#mrnjn--monitorruns--the-long-runs-going-now-and-those-ended-lately-in-one-read)
+- [MNRNM-B04 — A run recorded with no process is looked for in the process table, as the monitor does, before its state is said; the processes other runs hold are not taken. (`runsReport`, `liveProbe`)](layers/comando.md#mnrnm--monitorruns--the-long-runs-going-now-and-those-ended-lately-in-one-read)
 
-- [MRNJN-B05 — `monitor runs --json` writes the report alone on stdout; without `--json` it lists one line a run, or says none ran in the window. (`newMonitorRunsCmd`, `runsText`)](layers/comando.md#mrnjn--monitorruns--the-long-runs-going-now-and-those-ended-lately-in-one-read)
+- [MNRNM-B05 — `monitor runs --json` writes the report alone on stdout; without `--json` it lists one line a run, or says none ran in the window. (`newMonitorRunsCmd`, `runsText`)](layers/comando.md#mnrnm--monitorruns--the-long-runs-going-now-and-those-ended-lately-in-one-read)
 
-- [MRNJN-E01 — `--since` is not a duration, or is negative.](layers/comando.md#mrnjn--monitorruns--the-long-runs-going-now-and-those-ended-lately-in-one-read)
+- [MNRNM-E01 — `--since` is not a duration, or is negative.](layers/comando.md#mnrnm--monitorruns--the-long-runs-going-now-and-those-ended-lately-in-one-read)
 
 ### [NTFCT — Notifications — a message to every agent, read from one file and printed on top of `next`](layers/comando.md#ntfct--notifications--a-message-to-every-agent-read-from-one-file-and-printed-on-top-of-next)
 
@@ -1206,43 +1206,43 @@ in `layers/`.
 
 - [FLRGF-I01 — Each flow command is attached to the root exactly once.](layers/comando.md#flrgf--flowregister--attach-the-flow-domains-commands-to-the-root-command-once-each)
 
-### [RLSAC — ReleaseAndActions — the board's actions answered in the protocol anchors.board/v1](layers/comando.md#rlsac--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1)
+### [RLSEA — ReleaseAndActions — the board's actions answered in the protocol anchors.board/v1](layers/comando.md#rlsea--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1)
 
-- [RLSAC-B01 — In the local queue `release` turns the task its holder names back to pending, of no one; a task another worker holds, or one not claimed, is refused. (`releaseTask`)](layers/comando.md#rlsac--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1)
+- [RLSEA-B01 — In the local queue `release` turns the task its holder names back to pending, of no one; a task another worker holds, or one not claimed, is refused. (`releaseTask`)](layers/comando.md#rlsea--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1)
 
-- [RLSAC-B02 — In github mode `release` writes `anchors-owner: (liberado) — <reason>` on the card this agent holds, and answers it free; a number other than the card held, or no card held, is refused. (`releaseCard`)](layers/comando.md#rlsac--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1)
+- [RLSEA-B02 — In github mode `release` writes `anchors-owner: (liberado) — <reason>` on the card this agent holds, and answers it free; a number other than the card held, or no card held, is refused. (`releaseCard`)](layers/comando.md#rlsea--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1)
 
-- [RLSAC-B03 — `next --json` answers the claim: the ticket claimed — the local task, or the GitHub card held by the agent — or none, and the preference asked with whether it was honored. (`claimAction`, `ticketOfCard`, `preferredCard`)](layers/comando.md#rlsac--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1)
+- [RLSEA-B03 — `next --json` answers the claim: the ticket claimed — the local task, or the GitHub card held by the agent — or none, and the preference asked with whether it was honored. (`claimAction`, `ticketOfCard`, `preferredCard`)](layers/comando.md#rlsea--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1)
 
-- [RLSAC-B04 — `deliver --json` answers the delivery: where it was recorded — the record file, or the card it was posted on, with its ticket —, and the unit and stage.](layers/comando.md#rlsac--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1)
+- [RLSEA-B04 — `deliver --json` answers the delivery: where it was recorded — the record file, or the card it was posted on, with its ticket —, and the unit and stage.](layers/comando.md#rlsea--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1)
 
-- [RLSAC-B05 — `next --only <work>` claims that work or nothing: in the local queue every other pending task is left as it is, and when the asked one cannot be claimed the answer's `refusal` says why — held by another worker, of a frozen part, or not in the queue —; in github mode the claim is asked strictly (BRCRB-B10), an agent holding another card is refused before asking, and the reason is read from the run (BRCRB-B11). `--only` and `--prefer` together are refused. (`localRefusal`)](layers/comando.md#rlsac--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1)
+- [RLSEA-B05 — `next --only <work>` claims that work or nothing: in the local queue every other pending task is left as it is, and when the asked one cannot be claimed the answer's `refusal` says why — held by another worker, of a frozen part, or not in the queue —; in github mode the claim is asked strictly (BRCRB-B10), an agent holding another card is refused before asking, and the reason is read from the run (BRCRB-B11). `--only` and `--prefer` together are refused. (`localRefusal`)](layers/comando.md#rlsea--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1)
 
-- [RLSAC-E01 — `release` with no reason, or in the local queue with no task named.](layers/comando.md#rlsac--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1)
+- [RLSEA-E01 — `release` with no reason, or in the local queue with no task named.](layers/comando.md#rlsea--releaseandactions--the-boards-actions-answered-in-the-protocol-anchorsboardv1)
 
-### [RPBUG — ReportBug — report a bug in Anchors itself, where it is fixed for every project](layers/comando.md#rpbug--reportbug--report-a-bug-in-anchors-itself-where-it-is-fixed-for-every-project)
+### [RPBGR — ReportBug — report a bug in Anchors itself, where it is fixed for every project](layers/comando.md#rpbgr--reportbug--report-a-bug-in-anchors-itself-where-it-is-fixed-for-every-project)
 
-- [RPBUG-B01 — The title is `[bug] ` and the first line of what happened; the body has the sections `What happened`, `What should happen` (only when given), `Minimal case` (only when given, in a shell block), `Version` and `Platform`, and says it was reported by `anchors report-bug`.](layers/comando.md#rpbug--reportbug--report-a-bug-in-anchors-itself-where-it-is-fixed-for-every-project)
+- [RPBGR-B01 — The title is `[bug] ` and the first line of what happened; the body has the sections `What happened`, `What should happen` (only when given), `Minimal case` (only when given, in a shell block), `Version` and `Platform`, and says it was reported by `anchors report-bug`.](layers/comando.md#rpbgr--reportbug--report-a-bug-in-anchors-itself-where-it-is-fixed-for-every-project)
 
-- [RPBUG-B02 — When an OPEN issue at co2-lab/anchors has the same title, ignoring case, it receives a comment saying it was seen again with the release and the platform, no issue is created, and the output says "already reported to Anchors" with its address.](layers/comando.md#rpbug--reportbug--report-a-bug-in-anchors-itself-where-it-is-fixed-for-every-project)
+- [RPBGR-B02 — When an OPEN issue at co2-lab/anchors has the same title, ignoring case, it receives a comment saying it was seen again with the release and the platform, no issue is created, and the output says "already reported to Anchors" with its address.](layers/comando.md#rpbgr--reportbug--report-a-bug-in-anchors-itself-where-it-is-fixed-for-every-project)
 
-- [RPBUG-B03 — Otherwise an issue is created at co2-lab/anchors with the title, the body and the `bug` label, and the output says "reported to Anchors" with its address.](layers/comando.md#rpbug--reportbug--report-a-bug-in-anchors-itself-where-it-is-fixed-for-every-project)
+- [RPBGR-B03 — Otherwise an issue is created at co2-lab/anchors with the title, the body and the `bug` label, and the output says "reported to Anchors" with its address.](layers/comando.md#rpbgr--reportbug--report-a-bug-in-anchors-itself-where-it-is-fixed-for-every-project)
 
-- [RPBUG-B04 — `--dry-run` prints the title and the body and sends nothing.](layers/comando.md#rpbug--reportbug--report-a-bug-in-anchors-itself-where-it-is-fixed-for-every-project)
+- [RPBGR-B04 — `--dry-run` prints the title and the body and sends nothing.](layers/comando.md#rpbgr--reportbug--report-a-bug-in-anchors-itself-where-it-is-fixed-for-every-project)
 
-- [RPBUG-B05 — `--repro` puts the file's content, or standard input's with `-`, in the minimal case.](layers/comando.md#rpbug--reportbug--report-a-bug-in-anchors-itself-where-it-is-fixed-for-every-project)
+- [RPBGR-B05 — `--repro` puts the file's content, or standard input's with `-`, in the minimal case.](layers/comando.md#rpbgr--reportbug--report-a-bug-in-anchors-itself-where-it-is-fixed-for-every-project)
 
-- [RPBUG-B06 — It works in a directory with no `anchors.yaml`.](layers/comando.md#rpbug--reportbug--report-a-bug-in-anchors-itself-where-it-is-fixed-for-every-project)
+- [RPBGR-B06 — It works in a directory with no `anchors.yaml`.](layers/comando.md#rpbgr--reportbug--report-a-bug-in-anchors-itself-where-it-is-fixed-for-every-project)
 
-- [RPBUG-B07 — `escalate --upstream` whose reason names the project does not report it: a warning names what was found and points to `anchors report-bug`.](layers/comando.md#rpbug--reportbug--report-a-bug-in-anchors-itself-where-it-is-fixed-for-every-project)
+- [RPBGR-B07 — `escalate --upstream` whose reason names the project does not report it: a warning names what was found and points to `anchors report-bug`.](layers/comando.md#rpbgr--reportbug--report-a-bug-in-anchors-itself-where-it-is-fixed-for-every-project)
 
-- [RPBUG-X01 — A report whose title or body carries the project's absolute path, the user's home folder, the project's `workflow.repo` or the repository of its `origin` remote (other than co2-lab/anchors) is refused, naming what was found, and nothing is sent.](layers/comando.md#rpbug--reportbug--report-a-bug-in-anchors-itself-where-it-is-fixed-for-every-project)
+- [RPBGR-X01 — A report whose title or body carries the project's absolute path, the user's home folder, the project's `workflow.repo` or the repository of its `origin` remote (other than co2-lab/anchors) is refused, naming what was found, and nothing is sent.](layers/comando.md#rpbgr--reportbug--report-a-bug-in-anchors-itself-where-it-is-fixed-for-every-project)
 
-- [RPBUG-E01 — `--expected` is missing.](layers/comando.md#rpbug--reportbug--report-a-bug-in-anchors-itself-where-it-is-fixed-for-every-project)
+- [RPBGR-E01 — `--expected` is missing.](layers/comando.md#rpbgr--reportbug--report-a-bug-in-anchors-itself-where-it-is-fixed-for-every-project)
 
-- [RPBUG-E02 — The platform refuses to create the issue.](layers/comando.md#rpbug--reportbug--report-a-bug-in-anchors-itself-where-it-is-fixed-for-every-project)
+- [RPBGR-E02 — The platform refuses to create the issue.](layers/comando.md#rpbgr--reportbug--report-a-bug-in-anchors-itself-where-it-is-fixed-for-every-project)
 
-- [RPBUG-E03 — The `--repro` file cannot be read.](layers/comando.md#rpbug--reportbug--report-a-bug-in-anchors-itself-where-it-is-fixed-for-every-project)
+- [RPBGR-E03 — The `--repro` file cannot be read.](layers/comando.md#rpbgr--reportbug--report-a-bug-in-anchors-itself-where-it-is-fixed-for-every-project)
 
 ### [TSSTT — TaskStatus — discover what the machine knows about the task at hand, so the agent's report does not have to](layers/comando.md#tsstt--taskstatus--discover-what-the-machine-knows-about-the-task-at-hand-so-the-agents-report-does-not-have-to)
 
@@ -2052,17 +2052,17 @@ in `layers/`.
 
 - [RVCMR-E01 — The target is not in the map, the gate declares no `review:`, or no reviewer is given.](layers/comando.md#rvcmr--reviewcommand--record-a-review-with-who-looked-and-what-they-found-or-list-what-is-to-review)
 
-### [BRDJN — BoardJSON — `anchors board --json`, the board in the protocol anchors.board/v1](layers/comando.md#brdjn--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1)
+### [BRJSB — BoardJSON — `anchors board --json`, the board in the protocol anchors.board/v1](layers/comando.md#brjsb--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1)
 
-- [BRDJN-B01 — In local or manual mode — or with no mode — the board holds the local queue's tasks and the issue folders' findings, each plan of the map with its title and `needs:`, the phases each plan catalogs with their titles and dependencies, and the weighted progress of the demands the progress file counts, with each demand's own. (`buildBoard`, `plansAndPhases`, `boardProgress`)](layers/comando.md#brdjn--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1)
+- [BRJSB-B01 — In local or manual mode — or with no mode — the board holds the local queue's tasks and the issue folders' findings, each plan of the map with its title and `needs:`, the phases each plan catalogs with their titles and dependencies, and the weighted progress of the demands the progress file counts, with each demand's own. (`buildBoard`, `plansAndPhases`, `boardProgress`)](layers/comando.md#brjsb--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1)
 
-- [BRDJN-B02 — In github mode the board names the repository and holds its cards, as the GitHub collection reads them, in place of the local queue. (`collectGitHub`)](layers/comando.md#brdjn--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1)
+- [BRJSB-B02 — In github mode the board names the repository and holds its cards, as the GitHub collection reads them, in place of the local queue. (`collectGitHub`)](layers/comando.md#brjsb--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1)
 
-- [BRDJN-B03 — With `--from <board.json>`, github mode reads the cards of a board the collection already wrote — the pipeline's — and collects nothing. (`buildBoardFrom`, `buildBoardWith`)](layers/comando.md#brdjn--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1)
+- [BRJSB-B03 — With `--from <board.json>`, github mode reads the cards of a board the collection already wrote — the pipeline's — and collects nothing. (`buildBoardFrom`, `buildBoardWith`)](layers/comando.md#brjsb--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1)
 
-- [BRDJN-B04 — `anchors board serve` serves the same live read in the protocol at `/board.v1.json`, with the project's plans, phases and progress; a read that fails is the error, given to the client. (`boardV1Handler`)](layers/comando.md#brdjn--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1)
+- [BRJSB-B04 — `anchors board serve` serves the same live read in the protocol at `/board.v1.json`, with the project's plans, phases and progress; a read that fails is the error, given to the client. (`boardV1Handler`)](layers/comando.md#brjsb--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1)
 
-- [BRDJN-E01 — The configuration does not load, the GitHub collection fails, or its answer is not the board it builds.](layers/comando.md#brdjn--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1)
+- [BRJSB-E01 — The configuration does not load, the GitHub collection fails, or its answer is not the board it builds.](layers/comando.md#brjsb--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1)
 
 ### [BRSRB — BoardServe — the board page served locally with live state, read from the host only when something changed](layers/comando.md#brsrb--boardserve--the-board-page-served-locally-with-live-state-read-from-the-host-only-when-something-changed)
 
@@ -2092,27 +2092,27 @@ in `layers/`.
 
 - [BRSRB-E03 — No `--repo` is given and the repository cannot be discovered from the clone.](layers/comando.md#brsrb--boardserve--the-board-page-served-locally-with-live-state-read-from-the-host-only-when-something-changed)
 
-### [BCSBR — Branch — confront merges and commits with the project's branch flow](layers/comando.md#bcsbr--branch--confront-merges-and-commits-with-the-projects-branch-flow)
+### [BRNCH — Branch — confront merges and commits with the project's branch flow](layers/comando.md#brnch--branch--confront-merges-and-commits-with-the-projects-branch-flow)
 
-- [BCSBR-B01 — `branch check` with a pull request's sides passes when the flow allows its head into its base, and fails naming the pair and the heads the base takes. (`checkMerge`)](layers/comando.md#bcsbr--branch--confront-merges-and-commits-with-the-projects-branch-flow)
+- [BRNCH-B01 — `branch check` with a pull request's sides passes when the flow allows its head into its base, and fails naming the pair and the heads the base takes. (`checkMerge`)](layers/comando.md#brnch--branch--confront-merges-and-commits-with-the-projects-branch-flow)
 
-- [BCSBR-B02 — `branch check` on a push passes for a branch the flow does not guard, and for a guarded one only when a merged pull request into that branch, whose merge commit is the pushed sha, comes from a head the flow allows; otherwise it fails, naming the refused pull requests or that none made the push. A push it cannot confront — no `gh`, no answer — fails. (`checkPush`)](layers/comando.md#bcsbr--branch--confront-merges-and-commits-with-the-projects-branch-flow)
+- [BRNCH-B02 — `branch check` on a push passes for a branch the flow does not guard, and for a guarded one only when a merged pull request into that branch, whose merge commit is the pushed sha, comes from a head the flow allows; otherwise it fails, naming the refused pull requests or that none made the push. A push it cannot confront — no `gh`, no answer — fails. (`checkPush`)](layers/comando.md#brnch--branch--confront-merges-and-commits-with-the-projects-branch-flow)
 
-- [BCSBR-B03 — `branch guard` fails on a branch the flow protects, naming the heads it takes; on another branch, or a detached HEAD, it passes. (`guardCommit`)](layers/comando.md#bcsbr--branch--confront-merges-and-commits-with-the-projects-branch-flow)
+- [BRNCH-B03 — `branch guard` fails on a branch the flow protects, naming the heads it takes; on another branch, or a detached HEAD, it passes. (`guardCommit`)](layers/comando.md#brnch--branch--confront-merges-and-commits-with-the-projects-branch-flow)
 
-- [BCSBR-B04 — The merged pull request of a commit is the one GitHub associates with it; when none of those was merged as that commit, the recently closed pull requests are read for the one whose merge commit it is — the association is an index GitHub fills apart from the merge, and it can lag or never come. (`pullsOf`)](layers/comando.md#bcsbr--branch--confront-merges-and-commits-with-the-projects-branch-flow)
+- [BRNCH-B04 — The merged pull request of a commit is the one GitHub associates with it; when none of those was merged as that commit, the recently closed pull requests are read for the one whose merge commit it is — the association is an index GitHub fills apart from the merge, and it can lag or never come. (`pullsOf`)](layers/comando.md#brnch--branch--confront-merges-and-commits-with-the-projects-branch-flow)
 
-- [BCSBR-B05 — `branch check` on an allowed pull request answers the `version:` and `contains:` requirements of every stage that runs on its base, on the head commit and for the base branch (VRQRA), one line each; a requirement that does not hold fails the check naming the stage. `same_as_passed` is left to the stage, and the other requirements are about the merge, which has not happened. (`checkStages`)](layers/comando.md#bcsbr--branch--confront-merges-and-commits-with-the-projects-branch-flow)
+- [BRNCH-B05 — `branch check` on an allowed pull request answers the `version:` and `contains:` requirements of every stage that runs on its base, on the head commit and for the base branch (VRRQV), one line each; a requirement that does not hold fails the check naming the stage. `same_as_passed` is left to the stage, and the other requirements are about the merge, which has not happened. (`checkStages`)](layers/comando.md#brnch--branch--confront-merges-and-commits-with-the-projects-branch-flow)
 
-- [BCSBR-B06 — A stage of the base with `when:` (PCSPP-B05) is confronted with the files the pull request changed since it left the base — `origin/<base>` fetched, from their merge base to the head commit —: when none matches its globs, the stage is skipped, saying so, and none of its requirements is answered; when one matches, it is answered as any other. Changes that cannot be read leave the stage confronted, with a warning naming why. (`checkStages`, `pullChanges`)](layers/comando.md#bcsbr--branch--confront-merges-and-commits-with-the-projects-branch-flow)
+- [BRNCH-B06 — A stage of the base with `when:` (PCSPP-B05) is confronted with the files the pull request changed since it left the base — `origin/<base>` fetched, from their merge base to the head commit —: when none matches its globs, the stage is skipped, saying so, and none of its requirements is answered; when one matches, it is answered as any other. Changes that cannot be read leave the stage confronted, with a warning naming why. (`checkStages`, `pullChanges`)](layers/comando.md#brnch--branch--confront-merges-and-commits-with-the-projects-branch-flow)
 
-- [BCSBR-E01 — A pull request's head or base, or a push's branch or sha, is given neither by flag nor by the CI's environment.](layers/comando.md#bcsbr--branch--confront-merges-and-commits-with-the-projects-branch-flow)
+- [BRNCH-E01 — A pull request's head or base, or a push's branch or sha, is given neither by flag nor by the CI's environment.](layers/comando.md#brnch--branch--confront-merges-and-commits-with-the-projects-branch-flow)
 
-- [BCSBR-E02 — A push cannot be confronted: `gh` is not in the PATH, GitHub does not answer, or its answer is not read.](layers/comando.md#bcsbr--branch--confront-merges-and-commits-with-the-projects-branch-flow)
+- [BRNCH-E02 — A push cannot be confronted: `gh` is not in the PATH, GitHub does not answer, or its answer is not read.](layers/comando.md#brnch--branch--confront-merges-and-commits-with-the-projects-branch-flow)
 
-- [BCSBR-E03 — The configuration does not load.](layers/comando.md#bcsbr--branch--confront-merges-and-commits-with-the-projects-branch-flow)
+- [BRNCH-E03 — The configuration does not load.](layers/comando.md#brnch--branch--confront-merges-and-commits-with-the-projects-branch-flow)
 
-- [BCSBR-E04 — A stage of the base confronts the head, and no head commit is given by `--head-sha` or the event.](layers/comando.md#bcsbr--branch--confront-merges-and-commits-with-the-projects-branch-flow)
+- [BRNCH-E04 — A stage of the base confronts the head, and no head commit is given by `--head-sha` or the event.](layers/comando.md#brnch--branch--confront-merges-and-commits-with-the-projects-branch-flow)
 
 ### [BRJSS — BranchJSON — the branch flow and a pair's verdict, as versioned contracts](layers/comando.md#brjss--branchjson--the-branch-flow-and-a-pairs-verdict-as-versioned-contracts)
 
@@ -2126,41 +2126,41 @@ in `layers/`.
 
 - [BRJSS-E01 — REF[BRJSS-B04]: `--json` with `--push`, or with a side missing](layers/comando.md#brjss--branchjson--the-branch-flow-and-a-pairs-verdict-as-versioned-contracts)
 
-### [CLGCM — anchors changelog — the technical changelog, printed or written](layers/comando.md#clgcm--anchors-changelog--the-technical-changelog-printed-or-written)
+### [CHNGA — anchors changelog — the technical changelog, printed or written](layers/comando.md#chnga--anchors-changelog--the-technical-changelog-printed-or-written)
 
-- [CLGCM-B01 — With no range flag, only the latest release is printed.](layers/comando.md#clgcm--anchors-changelog--the-technical-changelog-printed-or-written)
+- [CHNGA-B01 — With no range flag, only the latest release is printed.](layers/comando.md#chnga--anchors-changelog--the-technical-changelog-printed-or-written)
 
-- [CLGCM-B02 — `--from` prints every release after that tag, and `--all` every release, newest first.](layers/comando.md#clgcm--anchors-changelog--the-technical-changelog-printed-or-written)
+- [CHNGA-B02 — `--from` prints every release after that tag, and `--all` every release, newest first.](layers/comando.md#chnga--anchors-changelog--the-technical-changelog-printed-or-written)
 
-- [CLGCM-B03 — `--unreleased` adds what came after the last tag on top; a history with no tag is printed as unreleased without the flag.](layers/comando.md#clgcm--anchors-changelog--the-technical-changelog-printed-or-written)
+- [CHNGA-B03 — `--unreleased` adds what came after the last tag on top; a history with no tag is printed as unreleased without the flag.](layers/comando.md#chnga--anchors-changelog--the-technical-changelog-printed-or-written)
 
-- [CLGCM-B04 — `--write` in incremental mode writes the path the block names (`CHANGELOG.md` by default), titled in the project's language, and a second run reports the file already holds every release and leaves it as it was.](layers/comando.md#clgcm--anchors-changelog--the-technical-changelog-printed-or-written)
+- [CHNGA-B04 — `--write` in incremental mode writes the path the block names (`CHANGELOG.md` by default), titled in the project's language, and a second run reports the file already holds every release and leaves it as it was.](layers/comando.md#chnga--anchors-changelog--the-technical-changelog-printed-or-written)
 
-- [CLGCM-B05 — `--write` in `per_version` mode writes one file per release into the directory; a release's file that exists is not rewritten, the unreleased one is.](layers/comando.md#clgcm--anchors-changelog--the-technical-changelog-printed-or-written)
+- [CHNGA-B05 — `--write` in `per_version` mode writes one file per release into the directory; a release's file that exists is not rewritten, the unreleased one is.](layers/comando.md#chnga--anchors-changelog--the-technical-changelog-printed-or-written)
 
-- [CLGCM-B06 — `changelog.template` replaces the built-in template — a file of the project, or one read from a URL through PTRFS —, and the headings of the built-in one follow the project's `lang`.](layers/comando.md#clgcm--anchors-changelog--the-technical-changelog-printed-or-written)
+- [CHNGA-B06 — `changelog.template` replaces the built-in template — a file of the project, or one read from a URL through PTRFS —, and the headings of the built-in one follow the project's `lang`.](layers/comando.md#chnga--anchors-changelog--the-technical-changelog-printed-or-written)
 
-- [CLGCM-B07 — A project with no `anchors.yaml` gets the defaults.](layers/comando.md#clgcm--anchors-changelog--the-technical-changelog-printed-or-written)
+- [CHNGA-B07 — A project with no `anchors.yaml` gets the defaults.](layers/comando.md#chnga--anchors-changelog--the-technical-changelog-printed-or-written)
 
-- [CLGCM-B08 — A range with nothing to list prints nothing, and says so on the error stream.](layers/comando.md#clgcm--anchors-changelog--the-technical-changelog-printed-or-written)
+- [CHNGA-B08 — A range with nothing to list prints nothing, and says so on the error stream.](layers/comando.md#chnga--anchors-changelog--the-technical-changelog-printed-or-written)
 
-- [CLGCM-B09 — With `versioning:`, the releases are those between the product's tags, newest by its scheme first, each headed by the version its tag records; another product's tags do not split them, and `--from` takes a version or a tag. (`productReleases`)](layers/comando.md#clgcm--anchors-changelog--the-technical-changelog-printed-or-written)
+- [CHNGA-B09 — With `versioning:`, the releases are those between the product's tags, newest by its scheme first, each headed by the version its tag records; another product's tags do not split them, and `--from` takes a version or a tag. (`productReleases`)](layers/comando.md#chnga--anchors-changelog--the-technical-changelog-printed-or-written)
 
-- [CLGCM-B10 — A branch that releases lists its releases; another lists only the candidate, headed by the version its strategy computes. With no `--branch`, the first branch that releases is read.](layers/comando.md#clgcm--anchors-changelog--the-technical-changelog-printed-or-written)
+- [CHNGA-B10 — A branch that releases lists its releases; another lists only the candidate, headed by the version its strategy computes. With no `--branch`, the first branch that releases is read.](layers/comando.md#chnga--anchors-changelog--the-technical-changelog-printed-or-written)
 
-- [CLGCM-B11 — `--write` writes every output of the product with its path, mode and template, and refuses on a branch the changelog is not written on. (`renderBlocks`)](layers/comando.md#clgcm--anchors-changelog--the-technical-changelog-printed-or-written)
+- [CHNGA-B11 — `--write` writes every output of the product with its path, mode and template, and refuses on a branch the changelog is not written on. (`renderBlocks`)](layers/comando.md#chnga--anchors-changelog--the-technical-changelog-printed-or-written)
 
-- [CLGCM-B12 — An output whose `source` is `intents` renders what is not released yet from the intents waiting, under the candidate, and a release from the intents archived under `released/<version>/`; a release whose intents were deleted renders nothing, its block being the one the file holds. The commits' outputs read no intent. (`renderIntentBlocks`, `typeHeading`)](layers/comando.md#clgcm--anchors-changelog--the-technical-changelog-printed-or-written)
+- [CHNGA-B12 — An output whose `source` is `intents` renders what is not released yet from the intents waiting, under the candidate, and a release from the intents archived under `released/<version>/`; a release whose intents were deleted renders nothing, its block being the one the file holds. The commits' outputs read no intent. (`renderIntentBlocks`, `typeHeading`)](layers/comando.md#chnga--anchors-changelog--the-technical-changelog-printed-or-written)
 
-- [CLGCM-B13 — A prerelease tag splits no release: the release lists everything since the release before it.](layers/comando.md#clgcm--anchors-changelog--the-technical-changelog-printed-or-written)
+- [CHNGA-B13 — A prerelease tag splits no release: the release lists everything since the release before it.](layers/comando.md#chnga--anchors-changelog--the-technical-changelog-printed-or-written)
 
-- [CLGCM-E01 — `--from` names no tag reachable from `--to`.](layers/comando.md#clgcm--anchors-changelog--the-technical-changelog-printed-or-written)
+- [CHNGA-E01 — `--from` names no tag reachable from `--to`.](layers/comando.md#chnga--anchors-changelog--the-technical-changelog-printed-or-written)
 
-- [CLGCM-E02 — `changelog.template` names a file that cannot be read, or a URL that answers nothing (PTRFS-E01).](layers/comando.md#clgcm--anchors-changelog--the-technical-changelog-printed-or-written)
+- [CHNGA-E02 — `changelog.template` names a file that cannot be read, or a URL that answers nothing (PTRFS-E01).](layers/comando.md#chnga--anchors-changelog--the-technical-changelog-printed-or-written)
 
-- [CLGCM-E03 — `anchors.yaml` exists and does not load.](layers/comando.md#clgcm--anchors-changelog--the-technical-changelog-printed-or-written)
+- [CHNGA-E03 — `anchors.yaml` exists and does not load.](layers/comando.md#chnga--anchors-changelog--the-technical-changelog-printed-or-written)
 
-- [CLGCM-E04 — `--from` names no tag of the product, or an output's template cannot be read.](layers/comando.md#clgcm--anchors-changelog--the-technical-changelog-printed-or-written)
+- [CHNGA-E04 — `--from` names no tag of the product, or an output's template cannot be read.](layers/comando.md#chnga--anchors-changelog--the-technical-changelog-printed-or-written)
 
 ### [CDCMC — CodeCommand — a new unit gets an identity code that no other unit in the map already owns, and the codes in use are listed from the map](layers/comando.md#cdcmc--codecommand--a-new-unit-gets-an-identity-code-that-no-other-unit-in-the-map-already-owns-and-the-codes-in-use-are-listed-from-the-map)
 
@@ -2532,7 +2532,7 @@ in `layers/`.
 
 - [MGCMM-B19 — Every run also moves the per-plan `-progress.md` files left into `anchors.progress.md` — each plan a demand, its phases stages, its items tasks weighing 1 as estimates — and deletes them, saying for each what it became; a dry run says it and writes nothing. No format step: it runs while one is left.](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
 
-- [MGCMM-B20 — When the project crosses format 8, the examples of what the old binary read by itself are written into its anchors.yaml where it declared nothing (MGSYN), each field named, and what no example can say printed as `! by hand` — a binary file, a NUL in its first 8000 bytes, needing no comments —; this runs before the file codes, which write a header in each file's comments — read, under `--dry-run`, as the examples would make them. A configuration that does not load with the examples is not written.](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
+- [MGCMM-B20 — When the project crosses format 8, the examples of what the old binary read by itself are written into its anchors.yaml where it declared nothing (SYNTA), each field named, and what no example can say printed as `! by hand` — a binary file, a NUL in its first 8000 bytes, needing no comments —; this runs before the file codes, which write a header in each file's comments — read, under `--dry-run`, as the examples would make them. A configuration that does not load with the examples is not written.](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
 
 - [MGCMM-B06 — After a real migration the command tells the user to commit it.](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
 
@@ -2546,13 +2546,13 @@ in `layers/`.
 
 - [MGCMM-E02 — Crossing format 7, a project file, the config or the map cannot be written](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
 
-### [MDCMR — Module — the conformance modules, their gates, and the block that adopts one](layers/comando.md#mdcmr--module--the-conformance-modules-their-gates-and-the-block-that-adopts-one)
+### [MDLOU — Module — the conformance modules, their gates, and the block that adopts one](layers/comando.md#mdlou--module--the-conformance-modules-their-gates-and-the-block-that-adopts-one)
 
-- [MDCMR-B01 — `module list` says each module Anchors has, with how many gates it holds. (`newModuleListCmd`)](layers/comando.md#mdcmr--module--the-conformance-modules-their-gates-and-the-block-that-adopts-one)
+- [MDLOU-B01 — `module list` says each module Anchors has, with how many gates it holds. (`newModuleListCmd`)](layers/comando.md#mdlou--module--the-conformance-modules-their-gates-and-the-block-that-adopts-one)
 
-- [MDCMR-B02 — `module show` says each gate of the module — what it measures, the kinds it reads, a judgment said, the ones the project declares marked —, the method guide its judgments read and whose it is, and the block that adopts it: the module with `severity: { fail: inform, pending: inform }` and, by name, the gates the project does not declare yet. (`newModuleShowCmd`, `printModule`)](layers/comando.md#mdcmr--module--the-conformance-modules-their-gates-and-the-block-that-adopts-one)
+- [MDLOU-B02 — `module show` says each gate of the module — what it measures, the kinds it reads, a judgment said, the ones the project declares marked —, the method guide its judgments read and whose it is, and the block that adopts it: the module with `severity: { fail: inform, pending: inform }` and, by name, the gates the project does not declare yet. (`newModuleShowCmd`, `printModule`)](layers/comando.md#mdlou--module--the-conformance-modules-their-gates-and-the-block-that-adopts-one)
 
-- [MDCMR-E01 — The module named is not one Anchors has.](layers/comando.md#mdcmr--module--the-conformance-modules-their-gates-and-the-block-that-adopts-one)
+- [MDLOU-E01 — The module named is not one Anchors has.](layers/comando.md#mdlou--module--the-conformance-modules-their-gates-and-the-block-that-adopts-one)
 
 ### [NWARN — NewArtifact — a new artifact is born beside its unit, with a resolved identity and the sections of the project's ruler](layers/comando.md#nwarn--newartifact--a-new-artifact-is-born-beside-its-unit-with-a-resolved-identity-and-the-sections-of-the-projects-ruler)
 
@@ -2634,43 +2634,43 @@ in `layers/`.
 
 - [NWTMN-X01 — REF[NWTMN-B06]: the catalog never guesses the syntax of a language](layers/comando.md#nwtmn--newtemplates--the-catalog-of-artifact-skeletons-which-kinds-exist-their-headers-their-sections-and-the-presets-that-pick-them)
 
-### [PCSPA — Pipeline — ask whether a stage may run, and record that it passed](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
+### [PPLNI — Pipeline — ask whether a stage may run, and record that it passed](layers/comando.md#pplni--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
 
-- [PCSPA-B01 — `can-run` passes a stage on a branch its `branches` match when every requirement holds, writing one line per requirement with why; on another branch it fails naming the stage's branches, and with a requirement that does not hold it fails naming it. `flow` holds for a branch the flow does not guard, or for the merge of a pull request the flow allows; `gates:` holds when the phase's gates pass. (`canRun`)](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
+- [PPLNI-B01 — `can-run` passes a stage on a branch its `branches` match when every requirement holds, writing one line per requirement with why; on another branch it fails naming the stage's branches, and with a requirement that does not hold it fails naming it. `flow` holds for a branch the flow does not guard, or for the merge of a pull request the flow allows; `gates:` holds when the phase's gates pass. (`canRun`)](layers/comando.md#pplni--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
 
-- [PCSPA-B02 — `passed: <stage>` holds when the sha, or else the head of the merged pull request that made it, carries the status `anchors/pipeline/<stage>` as success; `from: <pattern>` holds when that pull request's head matches; `any:` holds when one of its requirements does.](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
+- [PPLNI-B02 — `passed: <stage>` holds when the sha, or else the head of the merged pull request that made it, carries the status `anchors/pipeline/<stage>` as success; `from: <pattern>` holds when that pull request's head matches; `any:` holds when one of its requirements does.](layers/comando.md#pplni--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
 
-- [PCSPA-B03 — `record` — alias `done` — runs the stage's `verify:` and records the outcome on the sha as the commit status `anchors/pipeline/<stage>`: success when it passed; failure, and the command fails, when it did not. (`finish`)](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
+- [PPLNI-B03 — `record` — alias `done` — runs the stage's `verify:` and records the outcome on the sha as the commit status `anchors/pipeline/<stage>`: success when it passed; failure, and the command fails, when it did not. (`finish`)](layers/comando.md#pplni--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
 
-- [PCSPA-B04 — `run` confronts the stage as `can-run` does, runs its `run:`, then its `verify:`, and records the outcome; a `run:` that fails stops before `verify:` and records failure.](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
+- [PPLNI-B04 — `run` confronts the stage as `can-run` does, runs its `run:`, then its `verify:`, and records the outcome; a `run:` that fails stops before `verify:` and records failure.](layers/comando.md#pplni--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
 
-- [PCSPA-B05 — `passed:` reads the sha itself before the head it was merged from: a stage recorded on the same sha — the production release before the version pointer flips — satisfies a later stage of that branch.](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
+- [PPLNI-B05 — `passed:` reads the sha itself before the head it was merged from: a stage recorded on the same sha — the production release before the version pointer flips — satisfies a later stage of that branch.](layers/comando.md#pplni--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
 
-- [PCSPA-B06 — `version:` and `contains:` are answered on the stage's sha, for the branch the stage runs on (VRQRA); `same_as_passed:` against the commit that passed the stage, found as `passed:` finds it. (`passedBy`)](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
+- [PPLNI-B06 — `version:` and `contains:` are answered on the stage's sha, for the branch the stage runs on (VRRQV); `same_as_passed:` against the commit that passed the stage, found as `passed:` finds it. (`passedBy`)](layers/comando.md#pplni--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
 
-- [PCSPA-B07 — `record` and `run` of a stage that releases write its release (RLSTA) once the stage passed, before the record; a release that fails is recorded as the stage's failure.](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
+- [PPLNI-B07 — `record` and `run` of a stage that releases write its release (RLTGR) once the stage passed, before the record; a release that fails is recorded as the stage's failure.](layers/comando.md#pplni--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
 
-- [PCSPA-B08 — A list of requirements holds when every one of them does, saying why each held; the first that does not hold refuses the list, naming it. Inside an `any:`, a refusal names why each path failed.](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
+- [PPLNI-B08 — A list of requirements holds when every one of them does, saying why each held; the first that does not hold refuses the list, naming it. Inside an `any:`, a refusal names why each path failed.](layers/comando.md#pplni--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
 
-- [PCSPA-B09 — A stage with `when:` is confronted with the files its merge changed against the first parent: when none matches, `can-run` passes it as skipped — confronting no requirement — and `run` and `record` run nothing and record nothing, no status and no tag; when one matches, the stage is confronted as any other. With `$GITHUB_OUTPUT` set, `can-run` appends `applies=false` or `applies=true`. Changes that cannot be read leave the stage confronted, with a warning naming why. (`stageSkipped`, `mergeChanges`)](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
+- [PPLNI-B09 — A stage with `when:` is confronted with the files its merge changed against the first parent: when none matches, `can-run` passes it as skipped — confronting no requirement — and `run` and `record` run nothing and record nothing, no status and no tag; when one matches, the stage is confronted as any other. With `$GITHUB_OUTPUT` set, `can-run` appends `applies=false` or `applies=true`. Changes that cannot be read leave the stage confronted, with a warning naming why. (`stageSkipped`, `mergeChanges`)](layers/comando.md#pplni--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
 
-- [PCSPA-B10 — Once recorded, a stage's outcome — passed, or failed naming the step — goes where `notify:` routes `stage.passed` and `stage.failed`, and a release written goes where it routes `release` (NTFYO). (`finish`)](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
+- [PPLNI-B10 — Once recorded, a stage's outcome — passed, or failed naming the step — goes where `notify:` routes `stage.passed` and `stage.failed`, and a release written goes where it routes `release` (NTFYO). (`finish`)](layers/comando.md#pplni--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
 
-- [PCSPA-E01 — The stage is not declared in `pipeline.stages`.](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
+- [PPLNI-E01 — The stage is not declared in `pipeline.stages`.](layers/comando.md#pplni--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
 
-- [PCSPA-E02 — No branch or sha is given, by flag or environment.](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
+- [PPLNI-E02 — No branch or sha is given, by flag or environment.](layers/comando.md#pplni--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
 
-- [PCSPA-E03 — GitHub cannot be asked — no `gh`, no answer —, or `record` names a stage with no `verify:`.](layers/comando.md#pcspa--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
+- [PPLNI-E03 — GitHub cannot be asked — no `gh`, no answer —, or `record` names a stage with no `verify:`.](layers/comando.md#pplni--pipeline--ask-whether-a-stage-may-run-and-record-that-it-passed)
 
-### [RDCMR — Radar — write each ADR's radar table from its data](layers/comando.md#rdcmr--radar--write-each-adrs-radar-table-from-its-data)
+### [RDRAX — Radar — write each ADR's radar table from its data](layers/comando.md#rdrax--radar--write-each-adrs-radar-table-from-its-data)
 
-- [RDCMR-B01 — Each ADR of the map that holds a radar gets its table written between its markers, saying its winner and choice; an ADR with no markers, or a block that does not read, is said and left; a table already the one the data computes is not written again. (`newRadarCmd`)](layers/comando.md#rdcmr--radar--write-each-adrs-radar-table-from-its-data)
+- [RDRAX-B01 — Each ADR of the map that holds a radar gets its table written between its markers, saying its winner and choice; an ADR with no markers, or a block that does not read, is said and left; a table already the one the data computes is not written again. (`newRadarCmd`)](layers/comando.md#rdrax--radar--write-each-adrs-radar-table-from-its-data)
 
-- [RDCMR-B02 — A radar that names an `svg:` gets its chart written there, beside its table, in the project's lang. (`newRadarCmd`)](layers/comando.md#rdcmr--radar--write-each-adrs-radar-table-from-its-data)
+- [RDRAX-B02 — A radar that names an `svg:` gets its chart written there, beside its table, in the project's lang. (`newRadarCmd`)](layers/comando.md#rdrax--radar--write-each-adrs-radar-table-from-its-data)
 
-- [RDCMR-B03 — With `--recalc` nothing is written: each radar says its choice, whether its computed winner keeps it or moves, the winner with equal weights and without its decisive criterion; a decision whose winner moved is a decision to revisit, said with the files that cite its code — reported, never applied. (`recalcRadars`)](layers/comando.md#rdcmr--radar--write-each-adrs-radar-table-from-its-data)
+- [RDRAX-B03 — With `--recalc` nothing is written: each radar says its choice, whether its computed winner keeps it or moves, the winner with equal weights and without its decisive criterion; a decision whose winner moved is a decision to revisit, said with the files that cite its code — reported, never applied. (`recalcRadars`)](layers/comando.md#rdrax--radar--write-each-adrs-radar-table-from-its-data)
 
-- [RDCMR-E01 — The root, the map, or an ADR of it cannot be read, or an ADR cannot be written.](layers/comando.md#rdcmr--radar--write-each-adrs-radar-table-from-its-data)
+- [RDRAX-E01 — The root, the map, or an ADR of it cannot be read, or an ADR cannot be written.](layers/comando.md#rdrax--radar--write-each-adrs-radar-table-from-its-data)
 
 ### [OPRGP — OpsRegister — the operation commands reach the CLI through one registration point](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point)
 
@@ -2680,31 +2680,31 @@ in `layers/`.
 
 - [OPRGP-X01 — The registration adds commands and nothing else: no flag, no hook, no behaviour of the root.](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point)
 
-### [RLSTA — ReleaseTag — the tag and the GitHub Release a stage that releases writes](layers/comando.md#rlsta--releasetag--the-tag-and-the-github-release-a-stage-that-releases-writes)
+### [RLTGR — ReleaseTag — the tag and the GitHub Release a stage that releases writes](layers/comando.md#rltgr--releasetag--the-tag-and-the-github-release-a-stage-that-releases-writes)
 
-- [RLSTA-B01 — When the stage passed, the tag is written on its sha, then the Release of the tag, named after it, whose body is the changelog of the commits since the product's highest release reachable from the sha, the one being written aside. (`releaseOf`, `releaseBody`, `previousRelease`)](layers/comando.md#rlsta--releasetag--the-tag-and-the-github-release-a-stage-that-releases-writes)
+- [RLTGR-B01 — When the stage passed, the tag is written on its sha, then the Release of the tag, named after it, whose body is the changelog of the commits since the product's highest release reachable from the sha, the one being written aside. (`releaseOf`, `releaseBody`, `previousRelease`)](layers/comando.md#rltgr--releasetag--the-tag-and-the-github-release-a-stage-that-releases-writes)
 
-- [RLSTA-B02 — A tag already on the sha is a rerun: nothing is written when its Release exists, and only the Release when it does not.](layers/comando.md#rlsta--releasetag--the-tag-and-the-github-release-a-stage-that-releases-writes)
+- [RLTGR-B02 — A tag already on the sha is a rerun: nothing is written when its Release exists, and only the Release when it does not.](layers/comando.md#rltgr--releasetag--the-tag-and-the-github-release-a-stage-that-releases-writes)
 
-- [RLSTA-B03 — On a branch whose label goes into the tag alone, the release is the next prerelease of the version above those GitHub holds, and a rerun releases the one a tag already records on its sha. (`labelledOnRemote`)](layers/comando.md#rlsta--releasetag--the-tag-and-the-github-release-a-stage-that-releases-writes)
+- [RLTGR-B03 — On a branch whose label goes into the tag alone, the release is the next prerelease of the version above those GitHub holds, and a rerun releases the one a tag already records on its sha. (`labelledOnRemote`)](layers/comando.md#rltgr--releasetag--the-tag-and-the-github-release-a-stage-that-releases-writes)
 
-- [RLSTA-B04 — A changelog longer than the body GitHub keeps on a Release, 125000 characters, is cut at the last whole line that fits, and a last line says how many lines were left out: a project's first tagged release, which follows no tag, has the whole history for a changelog. (`fitRelease`)](layers/comando.md#rlsta--releasetag--the-tag-and-the-github-release-a-stage-that-releases-writes)
+- [RLTGR-B04 — A changelog longer than the body GitHub keeps on a Release, 125000 characters, is cut at the last whole line that fits, and a last line says how many lines were left out: a project's first tagged release, which follows no tag, has the whole history for a changelog. (`fitRelease`)](layers/comando.md#rltgr--releasetag--the-tag-and-the-github-release-a-stage-that-releases-writes)
 
-- [RLSTA-E01 — The tag is already on another sha; the sha gives no version; GitHub answers neither the ref nor a 404.](layers/comando.md#rlsta--releasetag--the-tag-and-the-github-release-a-stage-that-releases-writes)
+- [RLTGR-E01 — The tag is already on another sha; the sha gives no version; GitHub answers neither the ref nor a 404.](layers/comando.md#rltgr--releasetag--the-tag-and-the-github-release-a-stage-that-releases-writes)
 
-- [RLSTA-E02 — GitHub does not write the tag or the Release, answers a ref that cannot be read or neither a release nor a 404, or `gh` is not in the PATH.](layers/comando.md#rlsta--releasetag--the-tag-and-the-github-release-a-stage-that-releases-writes)
+- [RLTGR-E02 — GitHub does not write the tag or the Release, answers a ref that cannot be read or neither a release nor a 404, or `gh` is not in the PATH.](layers/comando.md#rltgr--releasetag--the-tag-and-the-github-release-a-stage-that-releases-writes)
 
-- [RLSTA-E03 — A tag of the product its scheme cannot read.](layers/comando.md#rlsta--releasetag--the-tag-and-the-github-release-a-stage-that-releases-writes)
+- [RLTGR-E03 — A tag of the product its scheme cannot read.](layers/comando.md#rltgr--releasetag--the-tag-and-the-github-release-a-stage-that-releases-writes)
 
-### [RMCMR — Remote — run a project's command on another machine you keep, and bring its reports back](layers/comando.md#rmcmr--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back)
+### [RMTEO — Remote — run a project's command on another machine you keep, and bring its reports back](layers/comando.md#rmteo--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back)
 
-- [RMCMR-B01 — `remote list` says each machine, its role, its ssh destination and the first line of its `anchors --version`, or that it is unreachable. (`newRemoteListCmd`)](layers/comando.md#rmcmr--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back)
+- [RMTEO-B01 — `remote list` says each machine, its role, its ssh destination and the first line of its `anchors --version`, or that it is unreachable. (`newRemoteListCmd`)](layers/comando.md#rmteo--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back)
 
-- [RMCMR-B02 — `remote run` brings back the declared reports the run changed, each with the ingest command and flag that fits it — `--junit`, `--lcov`, `--mutation` — at the commit sent; a run that ends non-zero fails the command, naming the exit. (`newRemoteRunCmd`, `declaredReports`, `ingestFlag`)](layers/comando.md#rmcmr--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back)
+- [RMTEO-B02 — `remote run` brings back the declared reports the run changed, each with the ingest command and flag that fits it — `--junit`, `--lcov`, `--mutation` — at the commit sent; a run that ends non-zero fails the command, naming the exit. (`newRemoteRunCmd`, `declaredReports`, `ingestFlag`)](layers/comando.md#rmteo--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back)
 
-- [RMCMR-B03 — `remote run` says what the run left there — the commits it made and where `--bring` fetched them, what it left uncommitted, the files it changed in files mode and where `--bring-files` copied them —; `--role` places the run on the machine of that role with the most CPUs free, `--sync` brings a files-mode workspace in step. (`printArrival`)](layers/comando.md#rmcmr--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back)
+- [RMTEO-B03 — `remote run` says what the run left there — the commits it made and where `--bring` fetched them, what it left uncommitted, the files it changed in files mode and where `--bring-files` copied them —; `--role` places the run on the machine of that role with the most CPUs free, `--sync` brings a files-mode workspace in step. (`printArrival`)](layers/comando.md#rmteo--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back)
 
-- [RMCMR-E01 — The machine named is not declared.](layers/comando.md#rmcmr--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back)
+- [RMTEO-E01 — The machine named is not declared.](layers/comando.md#rmteo--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back)
 
 ### [STCMS — SettingsCommand — one agent's local decisions, declared with a date and kept out of the project's configuration](layers/comando.md#stcms--settingscommand--one-agents-local-decisions-declared-with-a-date-and-kept-out-of-the-projects-configuration)
 
@@ -2814,43 +2814,43 @@ in `layers/`.
 
 - [VRSNI-E04 — `bump` to a version the scheme cannot read, below what the sources hold, not above the latest release, on a product with no source, or on a branch that never versions.](layers/comando.md#vrsni--versioncommand--a-products-version-its-latest-release-and-the-next-version-its-branch-asks-for)
 
-### [VAPLA — VersionApply — the version the branch asks for, brought into the repository](layers/comando.md#vapla--versionapply--the-version-the-branch-asks-for-brought-into-the-repository)
+### [VRAPV — VersionApply — the version the branch asks for, brought into the repository](layers/comando.md#vrapv--versionapply--the-version-the-branch-asks-for-brought-into-the-repository)
 
-- [VAPLA-B01 — `release_pr` commits `chore(release): <product> <version>` on `anchors/release/<product>`, cut from the branch. The commit holds the version in every source, the release's block in every output, rendered from the commits since the latest release or from the product's intents, and the intents consumed. The command pushes the commit, opens its pull request into the branch, titled `release <product> <version>` with the first block as its body, and leaves the checkout on the branch. (`applyReleasePR`, `writeRelease`, `pendingIntentBlock`, `consumeIntents`)](layers/comando.md#vapla--versionapply--the-version-the-branch-asks-for-brought-into-the-repository)
+- [VRAPV-B01 — `release_pr` commits `chore(release): <product> <version>` on `anchors/release/<product>`, cut from the branch. The commit holds the version in every source, the release's block in every output, rendered from the commits since the latest release or from the product's intents, and the intents consumed. The command pushes the commit, opens its pull request into the branch, titled `release <product> <version>` with the first block as its body, and leaves the checkout on the branch. (`applyReleasePR`, `writeRelease`, `pendingIntentBlock`, `consumeIntents`)](layers/comando.md#vrapv--versionapply--the-version-the-branch-asks-for-brought-into-the-repository)
 
-- [VAPLA-B02 — A rerun rewrites the release over the branch's new head and updates the open pull request. Once the branch carries the release, there is nothing to propose: nothing is pushed or opened.](layers/comando.md#vapla--versionapply--the-version-the-branch-asks-for-brought-into-the-repository)
+- [VRAPV-B02 — A rerun rewrites the release over the branch's new head and updates the open pull request. Once the branch carries the release, there is nothing to propose: nothing is pushed or opened.](layers/comando.md#vrapv--versionapply--the-version-the-branch-asks-for-brought-into-the-repository)
 
-- [VAPLA-B03 — With nothing to release since the latest release, nothing is opened.](layers/comando.md#vapla--versionapply--the-version-the-branch-asks-for-brought-into-the-repository)
+- [VRAPV-B03 — With nothing to release since the latest release, nothing is opened.](layers/comando.md#vrapv--versionapply--the-version-the-branch-asks-for-brought-into-the-repository)
 
-- [VAPLA-B04 — `commit` passes when the sources hold the version the branch asks for, and fails naming both and pointing to `anchors version bump`.](layers/comando.md#vapla--versionapply--the-version-the-branch-asks-for-brought-into-the-repository)
+- [VRAPV-B04 — `commit` passes when the sources hold the version the branch asks for, and fails naming both and pointing to `anchors version bump`.](layers/comando.md#vrapv--versionapply--the-version-the-branch-asks-for-brought-into-the-repository)
 
-- [VAPLA-B05 — `build` writes the version into the workspace's sources (the labelled one when the label goes into the sources) and commits nothing. It prints `version=` and `tag=` (the labelled tag when the label goes into the tag) and appends them to `$GITHUB_OUTPUT` when set. (`applyBuild`)](layers/comando.md#vapla--versionapply--the-version-the-branch-asks-for-brought-into-the-repository)
+- [VRAPV-B05 — `build` writes the version into the workspace's sources (the labelled one when the label goes into the sources) and commits nothing. It prints `version=` and `tag=` (the labelled tag when the label goes into the tag) and appends them to `$GITHUB_OUTPUT` when set. (`applyBuild`)](layers/comando.md#vrapv--versionapply--the-version-the-branch-asks-for-brought-into-the-repository)
 
-- [VAPLA-B06 — A `per_version` output gets the release's file, named by `format.file`, in place of `unreleased.md`. Intents consumed by `delete` are removed, and by `archive` moved under `released/<version>/`.](layers/comando.md#vapla--versionapply--the-version-the-branch-asks-for-brought-into-the-repository)
+- [VRAPV-B06 — A `per_version` output gets the release's file, named by `format.file`, in place of `unreleased.md`. Intents consumed by `delete` are removed, and by `archive` moved under `released/<version>/`.](layers/comando.md#vrapv--versionapply--the-version-the-branch-asks-for-brought-into-the-repository)
 
-- [VAPLA-E01 — `release_pr` of a product with no source, a branch that never versions, or `gh` that cannot be run.](layers/comando.md#vapla--versionapply--the-version-the-branch-asks-for-brought-into-the-repository)
+- [VRAPV-E01 — `release_pr` of a product with no source, a branch that never versions, or `gh` that cannot be run.](layers/comando.md#vrapv--versionapply--the-version-the-branch-asks-for-brought-into-the-repository)
 
-### [VRQRA — VersionRequirement — what a stage asks of the version its sha carries, and of the fixes it contains](layers/comando.md#vrqra--versionrequirement--what-a-stage-asks-of-the-version-its-sha-carries-and-of-the-fixes-it-contains)
+### [VRRQV — VersionRequirement — what a stage asks of the version its sha carries, and of the fixes it contains](layers/comando.md#vrrqv--versionrequirement--what-a-stage-asks-of-the-version-its-sha-carries-and-of-the-fixes-it-contains)
 
-- [VRQRA-B01 — `fresh` holds when the version is above the highest release, among the product's tags and the versions `released:` lists at the sha, and says which release; it fails for a version released — naming the tag or the listing — and for one below, asking for a greater version. (`isFresh`)](layers/comando.md#vrqra--versionrequirement--what-a-stage-asks-of-the-version-its-sha-carries-and-of-the-fixes-it-contains)
+- [VRRQV-B01 — `fresh` holds when the version is above the highest release, among the product's tags and the versions `released:` lists at the sha, and says which release; it fails for a version released — naming the tag or the listing — and for one below, asking for a greater version. (`isFresh`)](layers/comando.md#vrrqv--versionrequirement--what-a-stage-asks-of-the-version-its-sha-carries-and-of-the-fixes-it-contains)
 
-- [VRQRA-B02 — `listed` holds when the listing at the sha — its own file, or `released:`'s file and map — has the version with every field of `where`; it fails naming the version and the listing.](layers/comando.md#vrqra--versionrequirement--what-a-stage-asks-of-the-version-its-sha-carries-and-of-the-fixes-it-contains)
+- [VRRQV-B02 — `listed` holds when the listing at the sha — its own file, or `released:`'s file and map — has the version with every field of `where`; it fails naming the version and the listing.](layers/comando.md#vrrqv--versionrequirement--what-a-stage-asks-of-the-version-its-sha-carries-and-of-the-fixes-it-contains)
 
-- [VRQRA-B03 — `same_as_passed` holds when the version at the sha is the one the sources held at the commit that passed the stage, and fails naming both versions and that commit; when no commit passed the stage it fails with the reason. (`versionAt`)](layers/comando.md#vrqra--versionrequirement--what-a-stage-asks-of-the-version-its-sha-carries-and-of-the-fixes-it-contains)
+- [VRRQV-B03 — `same_as_passed` holds when the version at the sha is the one the sources held at the commit that passed the stage, and fails naming both versions and that commit; when no commit passed the stage it fails with the reason. (`versionAt`)](layers/comando.md#vrrqv--versionrequirement--what-a-stage-asks-of-the-version-its-sha-carries-and-of-the-fixes-it-contains)
 
-- [VRQRA-B04 — `expected` holds when the version is the one the branch's strategy computes, and fails naming the branch, the strategy, the version asked with its reason and the one the source holds; `manual` holds when `fresh` does, `none` fails saying the branch never versions. (`versionHolds`)](layers/comando.md#vrqra--versionrequirement--what-a-stage-asks-of-the-version-its-sha-carries-and-of-the-fixes-it-contains)
+- [VRRQV-B04 — `expected` holds when the version is the one the branch's strategy computes, and fails naming the branch, the strategy, the version asked with its reason and the one the source holds; `manual` holds when `fresh` does, `none` fails saying the branch never versions. (`versionHolds`)](layers/comando.md#vrrqv--versionrequirement--what-a-stage-asks-of-the-version-its-sha-carries-and-of-the-fixes-it-contains)
 
-- [VRQRA-B05 — A branch with a range fails any `version:` requirement for a version outside it, naming the bound and the rule; `from_base` reads the latest release reachable from the sha.](layers/comando.md#vrqra--versionrequirement--what-a-stage-asks-of-the-version-its-sha-carries-and-of-the-fixes-it-contains)
+- [VRRQV-B05 — A branch with a range fails any `version:` requirement for a version outside it, naming the bound and the rule; `from_base` reads the latest release reachable from the sha.](layers/comando.md#vrrqv--versionrequirement--what-a-stage-asks-of-the-version-its-sha-carries-and-of-the-fixes-it-contains)
 
-- [VRQRA-B06 — `contains` fetches the branch from `origin` and holds when its head is an ancestor of the sha; it fails naming how many of its commits the sha lacks and the first five. (`containsHolds`)](layers/comando.md#vrqra--versionrequirement--what-a-stage-asks-of-the-version-its-sha-carries-and-of-the-fixes-it-contains)
+- [VRRQV-B06 — `contains` fetches the branch from `origin` and holds when its head is an ancestor of the sha; it fails naming how many of its commits the sha lacks and the first five. (`containsHolds`)](layers/comando.md#vrrqv--versionrequirement--what-a-stage-asks-of-the-version-its-sha-carries-and-of-the-fixes-it-contains)
 
-- [VRQRA-B07 — The version, the listings and the release reachable are read at the sha: a working tree that holds another version changes nothing. (`readAt`, `stateAt`)](layers/comando.md#vrqra--versionrequirement--what-a-stage-asks-of-the-version-its-sha-carries-and-of-the-fixes-it-contains)
+- [VRRQV-B07 — The version, the listings and the release reachable are read at the sha: a working tree that holds another version changes nothing. (`readAt`, `stateAt`)](layers/comando.md#vrrqv--versionrequirement--what-a-stage-asks-of-the-version-its-sha-carries-and-of-the-fixes-it-contains)
 
-- [VRQRA-B08 — On a branch whose label goes into the sources, `expected` holds for a prerelease of the version the strategy computes.](layers/comando.md#vrqra--versionrequirement--what-a-stage-asks-of-the-version-its-sha-carries-and-of-the-fixes-it-contains)
+- [VRRQV-B08 — On a branch whose label goes into the sources, `expected` holds for a prerelease of the version the strategy computes.](layers/comando.md#vrrqv--versionrequirement--what-a-stage-asks-of-the-version-its-sha-carries-and-of-the-fixes-it-contains)
 
-- [VRQRA-B09 — A key of `released:` the scheme cannot read stops `fresh` naming it and pointing to the listing's `skip:`; skipped, it is no release, and the listing still finds the version.](layers/comando.md#vrqra--versionrequirement--what-a-stage-asks-of-the-version-its-sha-carries-and-of-the-fixes-it-contains)
+- [VRRQV-B09 — A key of `released:` the scheme cannot read stops `fresh` naming it and pointing to the listing's `skip:`; skipped, it is no release, and the listing still finds the version.](layers/comando.md#vrrqv--versionrequirement--what-a-stage-asks-of-the-version-its-sha-carries-and-of-the-fixes-it-contains)
 
-- [VRQRA-E01 — `origin` has no such branch, the sources at the sha hold no version or disagree, a listing or a tag cannot be read.](layers/comando.md#vrqra--versionrequirement--what-a-stage-asks-of-the-version-its-sha-carries-and-of-the-fixes-it-contains)
+- [VRRQV-E01 — `origin` has no such branch, the sources at the sha hold no version or disagree, a listing or a tag cannot be read.](layers/comando.md#vrrqv--versionrequirement--what-a-stage-asks-of-the-version-its-sha-carries-and-of-the-fixes-it-contains)
 
 ### [AFTSF — AffectedTests — which tests to run for what changed, by rule and region where the project declares them](layers/comando.md#aftsf--affectedtests--which-tests-to-run-for-what-changed-by-rule-and-region-where-the-project-declares-them)
 
@@ -2870,29 +2870,29 @@ in `layers/`.
 
 - [AFTSF-E01 — A format outside the four.](layers/comando.md#aftsf--affectedtests--which-tests-to-run-for-what-changed-by-rule-and-region-where-the-project-declares-them)
 
-### [BDGRN — BudgetRun — run a suite's files fastest first until a time budget is spent](layers/comando.md#bdgrn--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent)
+### [BDGTU — BudgetRun — run a suite's files fastest first until a time budget is spent](layers/comando.md#bdgtu--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent)
 
-- [BDGRN-B01 — The plan is the suite's timed files, fastest first with ties by path, then the files no suite has timed, by path; a file only other suites timed, a support file, and a file of another kind are left out.](layers/comando.md#bdgrn--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent)
+- [BDGTU-B01 — The plan is the suite's timed files, fastest first with ties by path, then the files no suite has timed, by path; a file only other suites timed, a support file, and a file of another kind are left out.](layers/comando.md#bdgtu--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent)
 
-- [BDGRN-B02 — A batch takes, from the front of the plan, the timed files whose times fit in what remains; when even the fastest does not fit, nothing more runs. After the timed files, the untimed ones run one per batch.](layers/comando.md#bdgrn--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent)
+- [BDGTU-B02 — A batch takes, from the front of the plan, the timed files whose times fit in what remains; when even the fastest does not fit, nothing more runs. After the timed files, the untimed ones run one per batch.](layers/comando.md#bdgtu--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent)
 
-- [BDGRN-B03 — A batch still running at the deadline is stopped with its whole process group — first a TERM, so a tool that works in place can restore the source, then a KILL of whatever is left after a grace of 10 seconds — and nothing of it is ingested. On Windows, which has no TERM to trap, the process is killed at once.](layers/comando.md#bdgrn--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent)
+- [BDGTU-B03 — A batch still running at the deadline is stopped with its whole process group — first a TERM, so a tool that works in place can restore the source, then a KILL of whatever is left after a grace of 10 seconds — and nothing of it is ingested. On Windows, which has no TERM to trap, the process is killed at once.](layers/comando.md#bdgtu--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent)
 
-- [BDGRN-B04 — Each batch runs through `run_changed:` with its files and is ingested as a partial run; the end reports how many files ran, how many were left, and whether the deadline cut a batch.](layers/comando.md#bdgrn--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent)
+- [BDGTU-B04 — Each batch runs through `run_changed:` with its files and is ingested as a partial run; the end reports how many files ran, how many were left, and whether the deadline cut a batch.](layers/comando.md#bdgtu--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent)
 
-- [BDGRN-B05 — A mutation budget runs one file per batch, and records in the map, under the suite, how long that file's run took.](layers/comando.md#bdgrn--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent)
+- [BDGTU-B05 — A mutation budget runs one file per batch, and records in the map, under the suite, how long that file's run took.](layers/comando.md#bdgtu--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent)
 
-- [BDGRN-B06 — A batch that fails does not stop the budget: the next batches run, and the command fails at the end naming the suites with a failed batch.](layers/comando.md#bdgrn--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent)
+- [BDGTU-B06 — A batch that fails does not stop the budget: the next batches run, and the command fails at the end naming the suites with a failed batch.](layers/comando.md#bdgtu--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent)
 
-- [BDGRN-B07 — A suite with no `run_changed:` or no report, or a budget together with `--changed`, is refused before anything runs.](layers/comando.md#bdgrn--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent)
+- [BDGTU-B07 — A suite with no `run_changed:` or no report, or a budget together with `--changed`, is refused before anything runs.](layers/comando.md#bdgtu--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent)
 
-- [BDGRN-B08 — The plan holds only the files the suite's `paths:` cover.](layers/comando.md#bdgrn--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent)
+- [BDGTU-B08 — The plan holds only the files the suite's `paths:` cover.](layers/comando.md#bdgtu--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent)
 
-- [BDGRN-B09 — A budget batch's coverage is taken for no code file: a batch runs some test files, and measures every code file in part. The whole measurements are left as they were, and the run says how many. The same holds for the tests a run repeats under load; a selection's batch takes the coverage of the code files it names, whose related tests all ran. (NGSTI-B26)](layers/comando.md#bdgrn--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent)
+- [BDGTU-B09 — A budget batch's coverage is taken for no code file: a batch runs some test files, and measures every code file in part. The whole measurements are left as they were, and the run says how many. The same holds for the tests a run repeats under load; a selection's batch takes the coverage of the code files it names, whose related tests all ran. (NGSTI-B26)](layers/comando.md#bdgtu--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent)
 
-- [BDGRN-E01 — REF[BDGRN-B07]: a suite the budget cannot run in batches](layers/comando.md#bdgrn--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent)
+- [BDGTU-E01 — REF[BDGTU-B07]: a suite the budget cannot run in batches](layers/comando.md#bdgtu--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent)
 
-- [BDGRN-E02 — The map cannot be loaded](layers/comando.md#bdgrn--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent)
+- [BDGTU-E02 — The map cannot be loaded](layers/comando.md#bdgtu--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent)
 
 ### [CGPCH — CheckGatePipeline — confronts the map's nodes against the declared gates, records the verdicts and reports the profile](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
@@ -3206,49 +3206,49 @@ in `layers/`.
 
 - [DCSYN-E01 — The index cannot be read, a template does not compile, or a page cannot be written or staged.](layers/comando.md#dcsyn--docssyncforcommit--the-commit-carries-the-pages-its-specs-produce)
 
-### [HLDCH — DoctorCommand — the global health x-ray, and the repair of the github-mode environment](layers/comando.md#hldch--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
+### [DCTRA — DoctorCommand — the global health x-ray, and the repair of the github-mode environment](layers/comando.md#dctra--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
 
-- [HLDCH-B01 — Prints a header with the number of nodes, edges and layers, then the findings grouped by the check that raised them, each group with its count, then a summary of attention points and findings and the note that nothing was blocked.](layers/comando.md#hldch--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
+- [DCTRA-B01 — Prints a header with the number of nodes, edges and layers, then the findings grouped by the check that raised them, each group with its count, then a summary of attention points and findings and the note that nothing was blocked.](layers/comando.md#dctra--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
 
-- [HLDCH-B02 — A group is marked as a warning when any of its findings is a warning, even when an informational one came first; each warning finding is marked on its own line.](layers/comando.md#hldch--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
+- [DCTRA-B02 — A group is marked as a warning when any of its findings is a warning, even when an informational one came first; each warning finding is marked on its own line.](layers/comando.md#dctra--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
 
-- [HLDCH-B03 — With no finding, it prints that no systemic loose end was found.](layers/comando.md#hldch--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
+- [DCTRA-B03 — With no finding, it prints that no systemic loose end was found.](layers/comando.md#dctra--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
 
-- [HLDCH-B04 — The fix outside the github mode says there is nothing to do and seeds nothing.](layers/comando.md#hldch--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
+- [DCTRA-B04 — The fix outside the github mode says there is nothing to do and seeds nothing.](layers/comando.md#dctra--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
 
-- [HLDCH-B05 — The fix in github mode seeds the missing workflow pipelines and names them.](layers/comando.md#hldch--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
+- [DCTRA-B05 — The fix in github mode seeds the missing workflow pipelines and names them.](layers/comando.md#dctra--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
 
-- [HLDCH-B06 — The fix protects each declared branch by sending the protection body to the API, reporting a branch that does not exist yet and going on to the next.](layers/comando.md#hldch--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
+- [DCTRA-B06 — The fix protects each declared branch by sending the protection body to the API, reporting a branch that does not exist yet and going on to the next.](layers/comando.md#dctra--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
 
-- [HLDCH-B07 — The fix disables the approval requirement when the protection cannot be bypassed by the current account, and says so.](layers/comando.md#hldch--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
+- [DCTRA-B07 — The fix disables the approval requirement when the protection cannot be bypassed by the current account, and says so.](layers/comando.md#dctra--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
 
-- [HLDCH-B08 — The fix ensures the state labels in the repository, the project's own label among them, and closes saying the board is optional.](layers/comando.md#hldch--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
+- [DCTRA-B08 — The fix ensures the state labels in the repository, the project's own label among them, and closes saying the board is optional.](layers/comando.md#dctra--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
 
-- [HLDCH-B09 — The protection body carries every field the API requires, with the pull-request review object holding the number of approvals passed.](layers/comando.md#hldch--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
+- [DCTRA-B09 — The protection body carries every field the API requires, with the pull-request review object holding the number of approvals passed.](layers/comando.md#dctra--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
 
-- [HLDCH-B10 — The pipelines check in local mode says there is no workflow pipeline to check.](layers/comando.md#hldch--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
+- [DCTRA-B10 — The pipelines check in local mode says there is no workflow pipeline to check.](layers/comando.md#dctra--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
 
-- [HLDCH-B11 — The pipelines check names each missing or outdated pipeline and, by default, warns and lets CI continue; when every pipeline is current it says so.](layers/comando.md#hldch--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
+- [DCTRA-B11 — The pipelines check names each missing or outdated pipeline and, by default, warns and lets CI continue; when every pipeline is current it says so.](layers/comando.md#dctra--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
 
-- [HLDCH-B12 — The pipelines check fails, counting the missing and outdated pipelines, when the project declared that a stale pipeline blocks.](layers/comando.md#hldch--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
+- [DCTRA-B12 — The pipelines check fails, counting the missing and outdated pipelines, when the project declared that a stale pipeline blocks.](layers/comando.md#dctra--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
 
-- [HLDCH-B13 — The pipelines check reads the project the root flag names, not the working directory's.](layers/comando.md#hldch--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
+- [DCTRA-B13 — The pipelines check reads the project the root flag names, not the working directory's.](layers/comando.md#dctra--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
 
-- [HLDCH-I01 — The diagnosis never fails the command, whatever it finds.](layers/comando.md#hldch--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
+- [DCTRA-I01 — The diagnosis never fails the command, whatever it finds.](layers/comando.md#dctra--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
 
-- [HLDCH-I02 — The fix is idempotent: a second run on a repository it already set up reports the pipelines up to date and creates none.](layers/comando.md#hldch--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
+- [DCTRA-I02 — The fix is idempotent: a second run on a repository it already set up reports the pipelines up to date and creates none.](layers/comando.md#dctra--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
 
-- [HLDCH-X01 — The fix never creates the board; it only says the board is optional.](layers/comando.md#hldch--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
+- [DCTRA-X01 — The fix never creates the board; it only says the board is optional.](layers/comando.md#dctra--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
 
-- [HLDCH-X02 — The fix warns about a local task queue and delivery records found in github mode and never deletes them.](layers/comando.md#hldch--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
+- [DCTRA-X02 — The fix warns about a local task queue and delivery records found in github mode and never deletes them.](layers/comando.md#dctra--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
 
-- [HLDCH-E01 — The project has no configuration.](layers/comando.md#hldch--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
+- [DCTRA-E01 — The project has no configuration.](layers/comando.md#dctra--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
 
-- [HLDCH-E02 — The map does not exist or cannot be read.](layers/comando.md#hldch--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
+- [DCTRA-E02 — The map does not exist or cannot be read.](layers/comando.md#dctra--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
 
-- [HLDCH-E03 — The fix runs in github mode and `gh` is not installed.](layers/comando.md#hldch--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
+- [DCTRA-E03 — The fix runs in github mode and `gh` is not installed.](layers/comando.md#dctra--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
 
-- [HLDCH-E04 — The fix runs in github mode and `gh` is installed but not authenticated.](layers/comando.md#hldch--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
+- [DCTRA-E04 — The fix runs in github mode and `gh` is installed but not authenticated.](layers/comando.md#dctra--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
 
 ### [KPEVD — KeepEvidence — a change that proves nothing new keeps the files' evidence](layers/comando.md#kpevd--keepevidence--a-change-that-proves-nothing-new-keeps-the-files-evidence)
 
@@ -3272,9 +3272,9 @@ in `layers/`.
 
 - [KPEVD-E01 — The reason is missing or blank, a file is not in the map or cannot be read, or there is no map](layers/comando.md#kpevd--keepevidence--a-change-that-proves-nothing-new-keeps-the-files-evidence)
 
-### [LDQRS — SuiteLoad — a suite's run waits for the load queue, and the commit hook jumps it](layers/comando.md#ldqrs--suiteload--a-suites-run-waits-for-the-load-queue-and-the-commit-hook-jumps-it)
+### [LDOAX — SuiteLoad — a suite's run waits for the load queue, and the commit hook jumps it](layers/comando.md#ldoax--suiteload--a-suites-run-waits-for-the-load-queue-and-the-commit-hook-jumps-it)
 
-- [LDQRS-B01 — A suite's run holds a lease at the level its files' scope costs — a whole run placed by its workspace, files outside every scope at the task's default — from before the run until after its ingestion; with no `load:`, with the queue off (the commit hook), or with a queue that cannot be read, the run starts at once. (`admitRun`, `skipLoadQueue`)](layers/comando.md#ldqrs--suiteload--a-suites-run-waits-for-the-load-queue-and-the-commit-hook-jumps-it)
+- [LDOAX-B01 — A suite's run holds a lease at the level its files' scope costs — a whole run placed by its workspace, files outside every scope at the task's default — from before the run until after its ingestion; with no `load:`, with the queue off (the commit hook), or with a queue that cannot be read, the run starts at once. (`admitRun`, `skipLoadQueue`)](layers/comando.md#ldoax--suiteload--a-suites-run-waits-for-the-load-queue-and-the-commit-hook-jumps-it)
 
 ### [LCBCL — LocalBacklog — what is still open locally after a full check, said in two lines](layers/comando.md#lcbcl--localbacklog--what-is-still-open-locally-after-a-full-check-said-in-two-lines)
 
@@ -3318,43 +3318,43 @@ in `layers/`.
 
 - [MPSYN-E01 — The index cannot be read or the map cannot be written or staged.](layers/comando.md#mpsyn--mapsyncforcommit--the-commit-carries-the-map-a-build-of-the-commit-makes)
 
-### [MSRJN — MeasureJSON — what check and doctor found, as versioned contracts](layers/comando.md#msrjn--measurejson--what-check-and-doctor-found-as-versioned-contracts)
+### [MSJSM — MeasureJSON — what check and doctor found, as versioned contracts](layers/comando.md#msjsm--measurejson--what-check-and-doctor-found-as-versioned-contracts)
 
-- [MSRJN-B01 — A check's report names `anchors.check/v1`, the time, the scope and whether the blocking gates passed; each gate's verdicts by level, ordered by name; and every verdict that is neither a pass nor indeterminate — its gate, rule, target, verdict, whether it blocks, the waiver that matched and the detail —, ordered by gate and target. (`checkReport`, `verdictName`)](layers/comando.md#msrjn--measurejson--what-check-and-doctor-found-as-versioned-contracts)
+- [MSJSM-B01 — A check's report names `anchors.check/v1`, the time, the scope and whether the blocking gates passed; each gate's verdicts by level, ordered by name; and every verdict that is neither a pass nor indeterminate — its gate, rule, target, verdict, whether it blocks, the waiver that matched and the detail —, ordered by gate and target. (`checkReport`, `verdictName`)](layers/comando.md#msjsm--measurejson--what-check-and-doctor-found-as-versioned-contracts)
 
-- [MSRJN-B02 — The doctor's report names `anchors.doctor/v1`, the time, the map's nodes, edges and layers, and every finding with its check, severity, subject and detail; no finding is an empty list. (`doctorReport`)](layers/comando.md#msrjn--measurejson--what-check-and-doctor-found-as-versioned-contracts)
+- [MSJSM-B02 — The doctor's report names `anchors.doctor/v1`, the time, the map's nodes, edges and layers, and every finding with its check, severity, subject and detail; no finding is an empty list. (`doctorReport`)](layers/comando.md#msjsm--measurejson--what-check-and-doctor-found-as-versioned-contracts)
 
-- [MSRJN-B03 — `check --json` and `doctor --json` write their report on stdout, and the table, the notes and what a repair says go to stderr. (`writeJSON`)](layers/comando.md#msrjn--measurejson--what-check-and-doctor-found-as-versioned-contracts)
+- [MSJSM-B03 — `check --json` and `doctor --json` write their report on stdout, and the table, the notes and what a repair says go to stderr. (`writeJSON`)](layers/comando.md#msjsm--measurejson--what-check-and-doctor-found-as-versioned-contracts)
 
-### [PRCMS — PushReview — the review of what a push sends, recorded by whoever pushes and confronted by the pre-push hook](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
+### [PSRVP — PushReview — the review of what a push sends, recorded by whoever pushes and confronted by the pre-push hook](layers/comando.md#psrvp--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
 
-- [PRCMS-B01 — A review is written at the top of the reviews' file with its verdict, author, range, commits, the judgment gates' answers, its text and notes, and committed alone as `chore(review): <verdict> <range>`; whatever else is staged or changed stays out. `--no-commit` writes without committing.](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
+- [PSRVP-B01 — A review is written at the top of the reviews' file with its verdict, author, range, commits, the judgment gates' answers, its text and notes, and committed alone as `chore(review): <verdict> <range>`; whatever else is staged or changed stays out. `--no-commit` writes without committing.](layers/comando.md#psrvp--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
 
-- [PRCMS-B02 — With `push_review.required`, a push whose commits no review covers — in the reviews' file as the pushed tip has it — is refused, naming each commit and how to record the review.](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
+- [PSRVP-B02 — With `push_review.required`, a push whose commits no review covers — in the reviews' file as the pushed tip has it — is refused, naming each commit and how to record the review.](layers/comando.md#psrvp--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
 
-- [PRCMS-B03 — A push whose commits' newest review failed is refused, showing that review.](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
+- [PSRVP-B03 — A push whose commits' newest review failed is refused, showing that review.](layers/comando.md#psrvp--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
 
-- [PRCMS-B04 — A push whose commits an ok review covers goes through; a commit that changes only the reviews' file and the map owes none.](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
+- [PSRVP-B04 — A push whose commits an ok review covers goes through; a commit that changes only the reviews' file and the map owes none.](layers/comando.md#psrvp--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
 
-- [PRCMS-B05 — The refs git hands the pre-push hook say what each ref sends: the commits after the remote's tip, or, for a new branch, those no remote branch has; a deletion sends nothing. With no input, the range is what the branch has beyond its upstream.](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
+- [PSRVP-B05 — The refs git hands the pre-push hook say what each ref sends: the commits after the remote's tip, or, for a new branch, those no remote branch has; a deletion sends nothing. With no input, the range is what the branch has beyond its upstream.](layers/comando.md#psrvp--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
 
-- [PRCMS-B06 — Without `push_review`, or with neither demand, the push confronts nothing.](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
+- [PSRVP-B06 — Without `push_review`, or with neither demand, the push confronts nothing.](layers/comando.md#psrvp--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
 
-- [PRCMS-B07 — Writing a review drops those older than `push_review.retention`.](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
+- [PSRVP-B07 — Writing a review drops those older than `push_review.retention`.](layers/comando.md#psrvp--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
 
-- [PRCMS-B08 — With `push_review.require_judgment`, a push whose changed files reach a judgment gate with no verdict in the map the pushed tip holds is refused, naming each gate and target, and so is an ok review recorded over them; a verdict in a map the push does not send answers nothing.](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
+- [PSRVP-B08 — With `push_review.require_judgment`, a push whose changed files reach a judgment gate with no verdict in the map the pushed tip holds is refused, naming each gate and target, and so is an ok review recorded over them; a verdict in a map the push does not send answers nothing.](layers/comando.md#psrvp--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
 
-- [PRCMS-B09 — With `push_review.require_gates`, the blocking gates a commit or a push charges — judgment left to `require_judgment` — run over what the pushed files reach, every file read as the pushed tip holds it, with no waiver a commit message declared; each failure refuses the push naming the gate, the target and the pushed commit whose message waived it, and an edit not committed is not what the push sends. (`gatesOverPush`)](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
+- [PSRVP-B09 — With `push_review.require_gates`, the blocking gates a commit or a push charges — judgment left to `require_judgment` — run over what the pushed files reach, every file read as the pushed tip holds it, with no waiver a commit message declared; each failure refuses the push naming the gate, the target and the pushed commit whose message waived it, and an edit not committed is not what the push sends. (`gatesOverPush`)](layers/comando.md#psrvp--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
 
-- [PRCMS-B10 — Each ref a push sends is confronted as the override of its destination branch says (BROVB) — the remote ref git hands the hook, else the run's branch —, saying the override it took: a push to a feature branch and one to develop ask what each branch asks. A project whose `push_review` asks nothing still confronts a branch whose override asks something. (`readPushRefs`, `RunBranch`)](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
+- [PSRVP-B10 — Each ref a push sends is confronted as the override of its destination branch says (BROVB) — the remote ref git hands the hook, else the run's branch —, saying the override it took: a push to a feature branch and one to develop ask what each branch asks. A project whose `push_review` asks nothing still confronts a branch whose override asks something. (`readPushRefs`, `RunBranch`)](layers/comando.md#psrvp--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
 
-- [PRCMS-B11 — When the gates over a push meet stale proofs, the refusal also says how many more tests of the map have a stale proof beyond what the push reaches, and that `anchors check --all --no-record` lists every one at once: a push confronts what it reaches, and the rest showed up push after push. (`staleBeyond`)](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
+- [PSRVP-B11 — When the gates over a push meet stale proofs, the refusal also says how many more tests of the map have a stale proof beyond what the push reaches, and that `anchors check --all --no-record` lists every one at once: a push confronts what it reaches, and the rest showed up push after push. (`staleBeyond`)](layers/comando.md#psrvp--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
 
-- [PRCMS-B12 — The refusal says, for each failing gate, how it is let through on purpose as that gate reads it: `no_signal:` on the gate for every one, the artifact waiver its catalog line names only where it has one, and a floor of its own only for `line-coverage` (`coverage_floors:`) and `branch-coverage` (`min_percent:`) — never an artifact waiver a gate does not read. (`wayOut`)](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
+- [PSRVP-B12 — The refusal says, for each failing gate, how it is let through on purpose as that gate reads it: `no_signal:` on the gate for every one, the artifact waiver its catalog line names only where it has one, and a floor of its own only for `line-coverage` (`coverage_floors:`) and `branch-coverage` (`min_percent:`) — never an artifact waiver a gate does not read. (`wayOut`)](layers/comando.md#psrvp--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
 
-- [PRCMS-B13 — With `push_review.dir`, a review is written to a file of its own in the folder, named by the time and the last commit it covers; writing one removes the files whose reviews are all past the retention, and the commit takes the folder, removals too. The hook reads every file of the folder as the pushed tip holds it. Two branches off the same base, each reviewed, merge without conflict. (`writeReview`, `reviewsAt`)](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
+- [PSRVP-B13 — With `push_review.dir`, a review is written to a file of its own in the folder, named by the time and the last commit it covers; writing one removes the files whose reviews are all past the retention, and the commit takes the folder, removals too. The hook reads every file of the folder as the pushed tip holds it. Two branches off the same base, each reviewed, merge without conflict. (`writeReview`, `reviewsAt`)](layers/comando.md#psrvp--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
 
-- [PRCMS-E01 — No verdict, both verdicts, no `--by`, or a range with no commit that owes a review.](layers/comando.md#prcms--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
+- [PSRVP-E01 — No verdict, both verdicts, no `--by`, or a range with no commit that owes a review.](layers/comando.md#psrvp--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
 
 ### [QLCMQ — QualityCommands — the quality domain puts its thirteen commands under the root command](layers/comando.md#qlcmq--qualitycommands--the-quality-domain-puts-its-thirteen-commands-under-the-root-command)
 
@@ -3466,39 +3466,39 @@ in `layers/`.
 
 - [STEDS-E01 — The map does not exist or cannot be read.](layers/comando.md#steds--staleedges--lists-the-confrontation-debt-expired-test-evidence-and-stale-edges)
 
-### [CNSTC — StampCommand — writes the missing contract stamps on test doubles, and refreshes them after a change](layers/comando.md#cnstc--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
+### [STMPB — StampCommand — writes the missing contract stamps on test doubles, and refreshes them after a change](layers/comando.md#stmpb--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
 
-- [CNSTC-B01 — With no test named, every test of the map is considered, in sorted order; a test with nothing to stamp is not listed.](layers/comando.md#cnstc--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
+- [STMPB-B01 — With no test named, every test of the map is considered, in sorted order; a test with nothing to stamp is not listed.](layers/comando.md#stmpb--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
 
-- [CNSTC-B02 — Writes the missing stamp above each double and lists, under the test, each stamp written and each double left unstamped with its reason, closing with the totals of stamps, files and doubles left unstamped.](layers/comando.md#cnstc--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
+- [STMPB-B02 — Writes the missing stamp above each double and lists, under the test, each stamp written and each double left unstamped with its reason, closing with the totals of stamps, files and doubles left unstamped.](layers/comando.md#stmpb--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
 
-- [CNSTC-B03 — The dry run says what it would write and leaves every file as it was.](layers/comando.md#cnstc--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
+- [STMPB-B03 — The dry run says what it would write and leaves every file as it was.](layers/comando.md#stmpb--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
 
-- [CNSTC-B04 — The refresh lists each double stamped against the previous version of the file (test and line, member, old and new hash, and the block's lines that left and came since the last commit), updates their stamps and closes telling the user to adjust each double in the same commit.](layers/comando.md#cnstc--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
+- [STMPB-B04 — The refresh lists each double stamped against the previous version of the file (test and line, member, old and new hash, and the block's lines that left and came since the last commit), updates their stamps and closes telling the user to adjust each double in the same commit.](layers/comando.md#stmpb--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
 
-- [CNSTC-B05 — The refresh of a file no double is stamped against says so and writes nothing.](layers/comando.md#cnstc--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
+- [STMPB-B05 — The refresh of a file no double is stamped against says so and writes nothing.](layers/comando.md#stmpb--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
 
-- [CNSTC-B06 — When the stamped block has no version in the last commit, the refresh says there is nothing to compare instead of a diff.](layers/comando.md#cnstc--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
+- [STMPB-B06 — When the stamped block has no version in the last commit, the refresh says there is nothing to compare instead of a diff.](layers/comando.md#stmpb--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
 
-- [CNSTC-B07 — The refresh in dry run lists the doubles and says nothing was written, leaving the stamps as they were.](layers/comando.md#cnstc--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
+- [STMPB-B07 — The refresh in dry run lists the doubles and says nothing was written, leaving the stamps as they were.](layers/comando.md#stmpb--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
 
-- [CNSTC-B08 — The block diff lists the lines of the old block missing from the new one, marked as left, then the lines of the new block missing from the old one, marked as came, counting repeated lines.](layers/comando.md#cnstc--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
+- [STMPB-B08 — The block diff lists the lines of the old block missing from the new one, marked as left, then the lines of the new block missing from the old one, marked as came, counting repeated lines.](layers/comando.md#stmpb--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
 
-- [CNSTC-B09 — Handed a test file that holds stamps instead of a module, the refresh names the modules its stamps point at and the command to refresh them, and changes nothing.](layers/comando.md#cnstc--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
+- [STMPB-B09 — Handed a test file that holds stamps instead of a module, the refresh names the modules its stamps point at and the command to refresh them, and changes nothing.](layers/comando.md#stmpb--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
 
-- [CNSTC-B10 — The refresh takes every file given after it — `--refresh a b c` refreshes the three —, not only the first.](layers/comando.md#cnstc--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
+- [STMPB-B10 — The refresh takes every file given after it — `--refresh a b c` refreshes the three —, not only the first.](layers/comando.md#stmpb--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
 
-- [CNSTC-I01 — Stamping is idempotent: a second run over the same tests writes nothing.](layers/comando.md#cnstc--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
+- [STMPB-I01 — Stamping is idempotent: a second run over the same tests writes nothing.](layers/comando.md#stmpb--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
 
-- [CNSTC-X01 — The plain form never rewrites an existing stamp, even one whose hash diverges from the module.](layers/comando.md#cnstc--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
+- [STMPB-X01 — The plain form never rewrites an existing stamp, even one whose hash diverges from the module.](layers/comando.md#stmpb--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
 
-- [CNSTC-E01 — The project has no configuration.](layers/comando.md#cnstc--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
+- [STMPB-E01 — The project has no configuration.](layers/comando.md#stmpb--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
 
-- [CNSTC-E02 — The map does not exist or cannot be read.](layers/comando.md#cnstc--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
+- [STMPB-E02 — The map does not exist or cannot be read.](layers/comando.md#stmpb--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
 
-- [CNSTC-E03 — During a refresh, the member a stamp names no longer exists in the changed file.](layers/comando.md#cnstc--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
+- [STMPB-E03 — During a refresh, the member a stamp names no longer exists in the changed file.](layers/comando.md#stmpb--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
 
-- [CNSTC-E04 — A test to stamp cannot be read.](layers/comando.md#cnstc--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
+- [STMPB-E04 — A test to stamp cannot be read.](layers/comando.md#stmpb--stampcommand--writes-the-missing-contract-stamps-on-test-doubles-and-refreshes-them-after-a-change)
 
 ### [PRSTP — ProjectStatus — where the project stands in the cycle, and the one next step](layers/comando.md#prstp--projectstatus--where-the-project-stands-in-the-cycle-and-the-one-next-step)
 
@@ -3740,25 +3740,25 @@ in `layers/`.
 
 - [BROVB-E02 — Two patterns match the branch of the run.](layers/config.md#brovb--branch-overrides--what-a-branch-pattern-changes-of-the-pushs-demands-and-of-the-gates)
 
-### [CMMRC — Comments — how the project's files write a comment, declared in the dialect](layers/config.md#cmmrc--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
+### [CMMNT — Comments — how the project's files write a comment, declared in the dialect](layers/config.md#cmmnt--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
 
-- [CMMRC-B01 — A file's syntax is Anchors' own for its formats — Markdown (``), Gherkin (`#`) —, else the first entry whose glob matches it, a glob written `**/x` reading files at the root too; a file nothing covers has none. (`CommentsFor`)](layers/config.md#cmmrc--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
+- [CMMNT-B01 — A file's syntax is Anchors' own for its formats — Markdown (``), Gherkin (`#`) —, else the first entry whose glob matches it, a glob written `**/x` reading files at the root too; a file nothing covers has none. (`CommentsFor`)](layers/config.md#cmmnt--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
 
-- [CMMRC-B02 — Blanking a content turns every comment — a line marker to the end of its line, a block from its opener to its closer, across lines — into spaces, keeping each line and offset; a marker inside a string is text, a string ends at its delimiter or, unless the delimiter spans lines, at the end of its line, and a backslash escapes in a one-character string. No syntax blanks nothing. (`Blank`)](layers/config.md#cmmrc--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
+- [CMMNT-B02 — Blanking a content turns every comment — a line marker to the end of its line, a block from its opener to its closer, across lines — into spaces, keeping each line and offset; a marker inside a string is text, a string ends at its delimiter or, unless the delimiter spans lines, at the end of its line, and a backslash escapes in a one-character string. No syntax blanks nothing. (`Blank`)](layers/config.md#cmmnt--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
 
-- [CMMRC-B03 — A line is only a comment when it is not blank and blanks entirely, a block's inner lines included; the code of a content is its lines blanked, trimmed on the right, the lines that were only a comment dropped; a line cut is the line without its comment. (`CommentOnly`, `Code`, `CutLine`)](layers/config.md#cmmrc--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
+- [CMMNT-B03 — A line is only a comment when it is not blank and blanks entirely, a block's inner lines included; the code of a content is its lines blanked, trimmed on the right, the lines that were only a comment dropped; a line cut is the line without its comment. (`CommentOnly`, `Code`, `CutLine`)](layers/config.md#cmmnt--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
 
-- [CMMRC-B04 — The writer's marker is the first line marker, else the first block's opener, closed with its closer after a space; a line the entry's `no_line_after` matches takes no comment at its end. (`LineMarker`, `CloseFor`, `TakesLineComment`)](layers/config.md#cmmrc--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
+- [CMMNT-B04 — The writer's marker is the first line marker, else the first block's opener, closed with its closer after a space; a line the entry's `no_line_after` matches takes no comment at its end. (`LineMarker`, `CloseFor`, `TakesLineComment`)](layers/config.md#cmmnt--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
 
-- [CMMRC-B05 — An entry with no marker, an empty marker, a glob that is no glob, or a `no_line_after` that does not compile refuses the config, naming it; a block is written `[open, close]`. (`Delims`)](layers/config.md#cmmrc--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
+- [CMMNT-B05 — An entry with no marker, an empty marker, a glob that is no glob, or a `no_line_after` that does not compile refuses the config, naming it; a block is written `[open, close]`. (`Delims`)](layers/config.md#cmmnt--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
 
-- [CMMRC-B06 — Each family has an example of the entries for its stack and the configuration and scripts beside it — `ts` with `//`, `{/* */}` and `/* */`, a template literal across lines and no comment after a JSX tag; `python` with `#` and triple-quoted strings; `ocaml` with `(* *)` and dune's `;` —, and every family's together for migrating a project; none is applied by itself. These comment examples are the only thing of a language the binary knows, since it finds its own header by them; the families that have one are listed (`CommentFamilies`). (`FamilyComments`, `AllComments`)](layers/config.md#cmmrc--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
+- [CMMNT-B06 — Each family has an example of the entries for its stack and the configuration and scripts beside it — `ts` with `//`, `{/* */}` and `/* */`, a template literal across lines and no comment after a JSX tag; `python` with `#` and triple-quoted strings; `ocaml` with `(* *)` and dune's `;` —, and every family's together for migrating a project; none is applied by itself. These comment examples are the only thing of a language the binary knows, since it finds its own header by them; the families that have one are listed (`CommentFamilies`). (`FamilyComments`, `AllComments`)](layers/config.md#cmmnt--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
 
-- [CMMRC-B07 — The entries of the examples that cover a set of files are those of every family whose glob matches one of them, in the examples' order, Anchors' own formats needing none; the extensions no example covers — a file's name when it has none — are given sorted, for `init` and `migrate` to write and name. (`CommentsCovering`)](layers/config.md#cmmrc--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
+- [CMMNT-B07 — The entries of the examples that cover a set of files are those of every family whose glob matches one of them, in the examples' order, Anchors' own formats needing none; the extensions no example covers — a file's name when it has none — are given sorted, for `init` and `migrate` to write and name. (`CommentsCovering`)](layers/config.md#cmmnt--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
 
-- [CMMRC-I01 — Blanking never changes a content's length nor the place of a line break: an offset or a line number read on the blanked content is the original's.](layers/config.md#cmmrc--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
+- [CMMNT-I01 — Blanking never changes a content's length nor the place of a line break: an offset or a line number read on the blanked content is the original's.](layers/config.md#cmmnt--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
 
-- [CMMRC-X01 — No language's comment is built in.](layers/config.md#cmmrc--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
+- [CMMNT-X01 — No language's comment is built in.](layers/config.md#cmmnt--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
 
 ### [CNFGO — Config — loads the project's anchors.yaml, refuses what it cannot honour, and answers every setting with its default](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
@@ -3944,7 +3944,7 @@ in `layers/`.
 
 - [CNFGO-B91 — A record layer says which of its codes must carry a measure (`measured:`) and which a feature scenario must cite (`accepted:`), each a regular expression of codes (MSGTR).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
-- [CNFGO-B92 — A record layer of the risk module says, in the project's words, the header of each field (`columns:`), the number of each word of its scale (`scale:`), the exposure from which an open risk must respond (`respond_at:`), the roles that may own a risk (`owners:`), its severities' canonical names (`severities:`) and each canonical severity's deadline in days (`deadlines:`) (RSKGT). (`DeadlineDays`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+- [CNFGO-B92 — A record layer of the risk module says, in the project's words, the header of each field (`columns:`), the number of each word of its scale (`scale:`), the exposure from which an open risk must respond (`respond_at:`), the roles that may own a risk (`owners:`), its severities' canonical names (`severities:`) and each canonical severity's deadline in days (`deadlines:`) (RSKIX). (`DeadlineDays`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-B93 — An implicit gate (`ImplicitGates`) runs in every project without being declared, from the catalog's entry, and is never written by `Save`; declared, it runs once, as declared, inheriting what the declaration leaves out. (`applyImplicitGates`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
@@ -4092,17 +4092,17 @@ in `layers/`.
 
 - [DCRQA-X01 — A trigger is matched whole, never as part of a longer or shorter name.](layers/config.md#dcrqa--docsrequired--which-aggregate-documentation-a-change-of-a-unit-obliges-to-touch)
 
-### [EXSSA — ExternalSystems — the real systems the code talks to, and the suites that reach them](layers/config.md#exssa--externalsystems--the-real-systems-the-code-talks-to-and-the-suites-that-reach-them)
+### [EXSYX — ExternalSystems — the real systems the code talks to, and the suites that reach them](layers/config.md#exsyx--externalsystems--the-real-systems-the-code-talks-to-and-the-suites-that-reach-them)
 
-- [EXSSA-B01 — Each system declares its name, the pattern of a call to it, the suite layers that reach it, the API version the project speaks, and the days a recording lives. (`ExternalSystem`, `CallsRE`, `MaxAgeDays`)](layers/config.md#exssa--externalsystems--the-real-systems-the-code-talks-to-and-the-suites-that-reach-them)
+- [EXSYX-B01 — Each system declares its name, the pattern of a call to it, the suite layers that reach it, the API version the project speaks, and the days a recording lives. (`ExternalSystem`, `CallsRE`, `MaxAgeDays`)](layers/config.md#exsyx--externalsystems--the-real-systems-the-code-talks-to-and-the-suites-that-reach-them)
 
-- [EXSSA-E01 — A system with no name or a repeated one, an empty or invalid `calls`, no `proven_by`, or a `max_age` that is not a number of days.](layers/config.md#exssa--externalsystems--the-real-systems-the-code-talks-to-and-the-suites-that-reach-them)
+- [EXSYX-E01 — A system with no name or a repeated one, an empty or invalid `calls`, no `proven_by`, or a `max_age` that is not a number of days.](layers/config.md#exsyx--externalsystems--the-real-systems-the-code-talks-to-and-the-suites-that-reach-them)
 
-### [LDCFS — Workload — what each kind of run costs, so heavy runs wait for one another](layers/config.md#ldcfs--workload--what-each-kind-of-run-costs-so-heavy-runs-wait-for-one-another)
+### [LDOAA — Workload — what each kind of run costs, so heavy runs wait for one another](layers/config.md#ldoaa--workload--what-each-kind-of-run-costs-so-heavy-runs-wait-for-one-another)
 
-- [LDCFS-B01 — `load:` declares levels over the defaults (light 1 CPU / 512 MB, medium 2 CPU / 2 GB, heavy 4 CPU / 6 GB); a run of a task takes the level of the first scope one of its files matches, else the task's default, else medium; it may wait the task's limit, else the project's, else 5 minutes; and CI admits through the queue only with `ci: true`. (`LevelCost`, `LevelFor`, `WaitLimitFor`, `ParseBytes`)](layers/config.md#ldcfs--workload--what-each-kind-of-run-costs-so-heavy-runs-wait-for-one-another)
+- [LDOAA-B01 — `load:` declares levels over the defaults (light 1 CPU / 512 MB, medium 2 CPU / 2 GB, heavy 4 CPU / 6 GB); a run of a task takes the level of the first scope one of its files matches, else the task's default, else medium; it may wait the task's limit, else the project's, else 5 minutes; and CI admits through the queue only with `ci: true`. (`LevelCost`, `LevelFor`, `WaitLimitFor`, `ParseBytes`)](layers/config.md#ldoaa--workload--what-each-kind-of-run-costs-so-heavy-runs-wait-for-one-another)
 
-- [LDCFS-E01 — A level with no CPU or an unreadable memory, a task the queue does not admit, a level no one declares, a scope pattern that is no glob, a duration that is not one, or a key the block does not know.](layers/config.md#ldcfs--workload--what-each-kind-of-run-costs-so-heavy-runs-wait-for-one-another)
+- [LDOAA-E01 — A level with no CPU or an unreadable memory, a task the queue does not admit, a level no one declares, a scope pattern that is no glob, a duration that is not one, or a key the block does not know.](layers/config.md#ldoaa--workload--what-each-kind-of-run-costs-so-heavy-runs-wait-for-one-another)
 
 ### [MNVRM — MinVersion — whether the running binary meets the minimum version the project declares](layers/config.md#mnvrm--minversion--whether-the-running-binary-meets-the-minimum-version-the-project-declares)
 
@@ -4176,13 +4176,13 @@ in `layers/`.
 
 - [PCSPP-E05 — `when:` names no file (`changed:` empty or absent), a pattern that is no glob, or a key it does not know.](layers/config.md#pcspp--pipeline--the-stages-a-workflow-asks-about-what-each-requires-and-what-validates-it)
 
-### [PSRSA — PushReview — the evidence each push carries: a review of its commits and the judgments they reach](layers/config.md#psrsa--pushreview--the-evidence-each-push-carries-a-review-of-its-commits-and-the-judgments-they-reach)
+### [PSRVA — PushReview — the evidence each push carries: a review of its commits and the judgments they reach](layers/config.md#psrva--pushreview--the-evidence-each-push-carries-a-review-of-its-commits-and-the-judgments-they-reach)
 
-- [PSRSA-B01 — The section declares whether a push needs a review, whether it needs the judgments, whether it needs the blocking gates to pass, where the reviews are written — `REVIEWS.md` when it names no file — and how many days a review stays; with no retention every review stays, and with neither demand the push confronts nothing. (`PushReview`, `FileOrDefault`, `RetentionDays`, `Enforced`)](layers/config.md#psrsa--pushreview--the-evidence-each-push-carries-a-review-of-its-commits-and-the-judgments-they-reach)
+- [PSRVA-B01 — The section declares whether a push needs a review, whether it needs the judgments, whether it needs the blocking gates to pass, where the reviews are written — `REVIEWS.md` when it names no file — and how many days a review stays; with no retention every review stays, and with neither demand the push confronts nothing. (`PushReview`, `FileOrDefault`, `RetentionDays`, `Enforced`)](layers/config.md#psrva--pushreview--the-evidence-each-push-carries-a-review-of-its-commits-and-the-judgments-they-reach)
 
-- [PSRSA-B02 — `dir:`, in place of `file:`, names a folder where each review is a file of its own, so branches reviewed in parallel never change the same file; the reviews' path is then the folder with a trailing `/`. (`ReviewsPath`)](layers/config.md#psrsa--pushreview--the-evidence-each-push-carries-a-review-of-its-commits-and-the-judgments-they-reach)
+- [PSRVA-B02 — `dir:`, in place of `file:`, names a folder where each review is a file of its own, so branches reviewed in parallel never change the same file; the reviews' path is then the folder with a trailing `/`. (`ReviewsPath`)](layers/config.md#psrva--pushreview--the-evidence-each-push-carries-a-review-of-its-commits-and-the-judgments-they-reach)
 
-- [PSRSA-E01 — A `retention` that is not a number of days; a `file` or `dir` that is absolute, outside the project or the root; or both `file` and `dir`.](layers/config.md#psrsa--pushreview--the-evidence-each-push-carries-a-review-of-its-commits-and-the-judgments-they-reach)
+- [PSRVA-E01 — A `retention` that is not a number of days; a `file` or `dir` that is absolute, outside the project or the root; or both `file` and `dir`.](layers/config.md#psrva--pushreview--the-evidence-each-push-carries-a-review-of-its-commits-and-the-judgments-they-reach)
 
 ### [PRRPR — ProjectRootResolution — the project root a command works on](layers/config.md#prrpr--projectrootresolution--the-project-root-a-command-works-on)
 
@@ -4198,11 +4198,11 @@ in `layers/`.
 
 - [PRRPR-X01 — An explicit root is made absolute and never walked above, even when a directory above it holds a project.](layers/config.md#prrpr--projectrootresolution--the-project-root-a-command-works-on)
 
-### [TBYSA — TestBypass — how the code skips an effect while a test runs, and the suites that run it](layers/config.md#tbysa--testbypass--how-the-code-skips-an-effect-while-a-test-runs-and-the-suites-that-run-it)
+### [TSBYT — TestBypass — how the code skips an effect while a test runs, and the suites that run it](layers/config.md#tsbyt--testbypass--how-the-code-skips-an-effect-while-a-test-runs-and-the-suites-that-run-it)
 
-- [TBYSA-B01 — The project declares the patterns of its bypasses and the suite layers that run the skipped path. (`TestBypass`, `PatternREs`)](layers/config.md#tbysa--testbypass--how-the-code-skips-an-effect-while-a-test-runs-and-the-suites-that-run-it)
+- [TSBYT-B01 — The project declares the patterns of its bypasses and the suite layers that run the skipped path. (`TestBypass`, `PatternREs`)](layers/config.md#tsbyt--testbypass--how-the-code-skips-an-effect-while-a-test-runs-and-the-suites-that-run-it)
 
-- [TBYSA-E01 — No pattern, an empty or invalid pattern, or no `proven_by` layer.](layers/config.md#tbysa--testbypass--how-the-code-skips-an-effect-while-a-test-runs-and-the-suites-that-run-it)
+- [TSBYT-E01 — No pattern, an empty or invalid pattern, or no `proven_by` layer.](layers/config.md#tsbyt--testbypass--how-the-code-skips-an-effect-while-a-test-runs-and-the-suites-that-run-it)
 
 ### [VRSNN — Versioning — the products a project versions, where each writes its version, and how each branch moves it](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it)
 
@@ -4236,7 +4236,7 @@ in `layers/`.
 
 - [VRSNN-B15 — An updater source is read by running `<updater> get <file>` and rewritten by `<updater> set <file> <version>` in the project's root, both over a copy of the file's content, so a file read at a commit is read the same way. (`runUpdater`)](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it)
 
-- [VRSNN-B16 — `apply` says how a computed version enters the repository, `release_pr` when the product writes none (VAPLA). (`ApplyOrDefault`)](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it)
+- [VRSNN-B16 — `apply` says how a computed version enters the repository, `release_pr` when the product writes none (VRAPV). (`ApplyOrDefault`)](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it)
 
 - [VRSNN-B17 — A listing's `skip` names keys of its map that are not versions — a `default` entry the project's code falls back to — and they are left out; a requirement's listing read from `released:`'s file takes its `skip` too. Keys are skipped only by name: a key the scheme cannot read is otherwise an error, since a version mistyped would be skipped unseen.](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it)
 
@@ -4282,69 +4282,69 @@ in `layers/`.
 
 ## doct
 
-### [DCENV — Environment — the project's environment variables page, compiled from its specs](layers/doct.md#dcenv--environment--the-projects-environment-variables-page-compiled-from-its-specs)
+### [NVRNM — Environment — the project's environment variables page, compiled from its specs](layers/doct.md#nvrnm--environment--the-projects-environment-variables-page-compiled-from-its-specs)
 
-- [DCENV-B01 — `envVars` lists every variable the specs declare, read under the section's title and columns in any language of the catalog, ordered by name; a `TODO` placeholder is no variable.](layers/doct.md#dcenv--environment--the-projects-environment-variables-page-compiled-from-its-specs)
+- [NVRNM-B01 — `envVars` lists every variable the specs declare, read under the section's title and columns in any language of the catalog, ordered by name; a `TODO` placeholder is no variable.](layers/doct.md#nvrnm--environment--the-projects-environment-variables-page-compiled-from-its-specs)
 
-- [DCENV-B02 — A variable declared by several specs is listed once, with every unit that declares it, and the first description given.](layers/doct.md#dcenv--environment--the-projects-environment-variables-page-compiled-from-its-specs)
+- [NVRNM-B02 — A variable declared by several specs is listed once, with every unit that declares it, and the first description given.](layers/doct.md#nvrnm--environment--the-projects-environment-variables-page-compiled-from-its-specs)
 
-- [DCENV-B03 — `ScaffoldEnvironment`: The environment page template, in the project's language, renders one table row per variable with the units that read it; init writes it when a spec declares a variable.](layers/doct.md#dcenv--environment--the-projects-environment-variables-page-compiled-from-its-specs)
+- [NVRNM-B03 — `ScaffoldEnvironment`: The environment page template, in the project's language, renders one table row per variable with the units that read it; init writes it when a spec declares a variable.](layers/doct.md#nvrnm--environment--the-projects-environment-variables-page-compiled-from-its-specs)
 
-- [DCENV-E01 — A row has no variable name, or carries the template's `TODO` placeholder.](layers/doct.md#dcenv--environment--the-projects-environment-variables-page-compiled-from-its-specs)
+- [NVRNM-E01 — A row has no variable name, or carries the template's `TODO` placeholder.](layers/doct.md#nvrnm--environment--the-projects-environment-variables-page-compiled-from-its-specs)
 
-### [DCNAV — Navigation — the app's navigation map and the code's dependency chain, compiled into pages](layers/doct.md#dcnav--navigation--the-apps-navigation-map-and-the-codes-dependency-chain-compiled-into-pages)
+### [NVGTN — Navigation — the app's navigation map and the code's dependency chain, compiled into pages](layers/doct.md#nvgtn--navigation--the-apps-navigation-map-and-the-codes-dependency-chain-compiled-into-pages)
 
-- [DCNAV-B01 — `navigation` lists the screen specs by name and every edge the code's navigation flags declare, each end taken to its screen — the spec itself, which a flag names by its code, or the spec that specifies the file —, with the rule that triggers it; a screen leading to itself is no edge. (`NavMap`, `NavScreen`, `NavEdge`, `fnNavigation`)](layers/doct.md#dcnav--navigation--the-apps-navigation-map-and-the-codes-dependency-chain-compiled-into-pages)
+- [NVGTN-B01 — `navigation` lists the screen specs by name and every edge the code's navigation flags declare, each end taken to its screen — the spec itself, which a flag names by its code, or the spec that specifies the file —, with the rule that triggers it; a screen leading to itself is no edge. (`NavMap`, `NavScreen`, `NavEdge`, `fnNavigation`)](layers/doct.md#nvgtn--navigation--the-apps-navigation-map-and-the-codes-dependency-chain-compiled-into-pages)
 
-- [DCNAV-B02 — A screen an entry names is marked as an entry, and a screen no entry reaches along the edges is marked unreached; with no entry declared, none is. The flowchart draws an entry as a stadium, an unreached screen dashed, each edge labelled with its rule. (`Mermaid`)](layers/doct.md#dcnav--navigation--the-apps-navigation-map-and-the-codes-dependency-chain-compiled-into-pages)
+- [NVGTN-B02 — A screen an entry names is marked as an entry, and a screen no entry reaches along the edges is marked unreached; with no entry declared, none is. The flowchart draws an entry as a stadium, an unreached screen dashed, each edge labelled with its rule. (`Mermaid`)](layers/doct.md#nvgtn--navigation--the-apps-navigation-map-and-the-codes-dependency-chain-compiled-into-pages)
 
-- [DCNAV-B03 — `ScaffoldNavigation` and `ScaffoldDependencies`: the pages' templates, in the project's language, are seeded when a spec is a screen and when a code file declares a dependency, and compile into one row per screen with where it leads, and one row per file of the chain with what it uses and who uses it. (`DepFile`, `DepLink`, `fnDependencies`)](layers/doct.md#dcnav--navigation--the-apps-navigation-map-and-the-codes-dependency-chain-compiled-into-pages)
+- [NVGTN-B03 — `ScaffoldNavigation` and `ScaffoldDependencies`: the pages' templates, in the project's language, are seeded when a spec is a screen and when a code file declares a dependency, and compile into one row per screen with where it leads, and one row per file of the chain with what it uses and who uses it. (`DepFile`, `DepLink`, `fnDependencies`)](layers/doct.md#nvgtn--navigation--the-apps-navigation-map-and-the-codes-dependency-chain-compiled-into-pages)
 
-- [DCNAV-B04 — A navigation flagged in a component is drawn from every screen that renders it along the dependency chain, transitively and not past another screen's file, and counts for what the entries reach.](layers/doct.md#dcnav--navigation--the-apps-navigation-map-and-the-codes-dependency-chain-compiled-into-pages)
+- [NVGTN-B04 — A navigation flagged in a component is drawn from every screen that renders it along the dependency chain, transitively and not past another screen's file, and counts for what the entries reach.](layers/doct.md#nvgtn--navigation--the-apps-navigation-map-and-the-codes-dependency-chain-compiled-into-pages)
 
-### [OPNAP — OpenAPI — the project's API document, compiled from the specs of its API units](layers/doct.md#opnap--openapi--the-projects-api-document-compiled-from-the-specs-of-its-api-units)
+### [PNPOE — OpenAPI — the project's API document, compiled from the specs of its API units](layers/doct.md#pnpoe--openapi--the-projects-api-document-compiled-from-the-specs-of-its-api-units)
 
-- [OPNAP-B01 — Each Endpoint row of a spec is an operation under its path and method, with the operation name, the spec's title as summary and its overview as description, `deprecated` when the row says so, and the spec's parameters, body, responses (a range `4xx` as `4XX`), the error codes and messages of `Error Responses` under each one's status, its security schemes and its limits.](layers/doct.md#opnap--openapi--the-projects-api-document-compiled-from-the-specs-of-its-api-units)
+- [PNPOE-B01 — Each Endpoint row of a spec is an operation under its path and method, with the operation name, the spec's title as summary and its overview as description, `deprecated` when the row says so, and the spec's parameters, body, responses (a range `4xx` as `4XX`), the error codes and messages of `Error Responses` under each one's status, its security schemes and its limits.](layers/doct.md#pnpoe--openapi--the-projects-api-document-compiled-from-the-specs-of-its-api-units)
 
-- [OPNAP-B02 — A contract cited by the body or a response is a shared schema named after the contract's spec file, built from its Domain — one property per input, the type from `Type`, the required ones from `Required`, what it accepts as the description —, whatever language the section and its columns are written in.](layers/doct.md#opnap--openapi--the-projects-api-document-compiled-from-the-specs-of-its-api-units)
+- [PNPOE-B02 — A contract cited by the body or a response is a shared schema named after the contract's spec file, built from its Domain — one property per input, the type from `Type`, the required ones from `Required`, what it accepts as the description —, whatever language the section and its columns are written in.](layers/doct.md#pnpoe--openapi--the-projects-api-document-compiled-from-the-specs-of-its-api-units)
 
-- [OPNAP-B03 — The document's keys come in OpenAPI's order and are indented by two spaces; a response with no contract has no content.](layers/doct.md#opnap--openapi--the-projects-api-document-compiled-from-the-specs-of-its-api-units)
+- [PNPOE-B03 — The document's keys come in OpenAPI's order and are indented by two spaces; a response with no contract has no content.](layers/doct.md#pnpoe--openapi--the-projects-api-document-compiled-from-the-specs-of-its-api-units)
 
-- [OPNAP-B04 — The compiled YAML opens with the generated marker as a `#` comment, and is valid YAML.](layers/doct.md#opnap--openapi--the-projects-api-document-compiled-from-the-specs-of-its-api-units)
+- [PNPOE-B04 — The compiled YAML opens with the generated marker as a `#` comment, and is valid YAML.](layers/doct.md#pnpoe--openapi--the-projects-api-document-compiled-from-the-specs-of-its-api-units)
 
-- [OPNAP-B05 — A compiled YAML is recognised as generated — overwritten, never skipped — and goes stale when a spec it reads changes.](layers/doct.md#opnap--openapi--the-projects-api-document-compiled-from-the-specs-of-its-api-units)
+- [PNPOE-B05 — A compiled YAML is recognised as generated — overwritten, never skipped — and goes stale when a spec it reads changes.](layers/doct.md#pnpoe--openapi--the-projects-api-document-compiled-from-the-specs-of-its-api-units)
 
-- [OPNAP-B06 — A Type cell citing a contract's code in backticks — alone, `array of` it, or it with `[]` — is a `$ref` to that contract's schema (in `items` for an array), the field keeping what it accepts as its description; the contract is a shared schema, cited by a field alone or not.](layers/doct.md#opnap--openapi--the-projects-api-document-compiled-from-the-specs-of-its-api-units)
+- [PNPOE-B06 — A Type cell citing a contract's code in backticks — alone, `array of` it, or it with `[]` — is a `$ref` to that contract's schema (in `items` for an array), the field keeping what it accepts as its description; the contract is a shared schema, cited by a field alone or not.](layers/doct.md#pnpoe--openapi--the-projects-api-document-compiled-from-the-specs-of-its-api-units)
 
-- [OPNAP-B07 — A contract citing itself, or a contract citing it back, is a reference like any other, and the document compiles.](layers/doct.md#opnap--openapi--the-projects-api-document-compiled-from-the-specs-of-its-api-units)
+- [PNPOE-B07 — A contract citing itself, or a contract citing it back, is a reference like any other, and the document compiles.](layers/doct.md#pnpoe--openapi--the-projects-api-document-compiled-from-the-specs-of-its-api-units)
 
-- [OPNAP-B08 — The rows of an operation's Security table are one security requirement: every scheme they name is required together, each with its scopes — not one alternative per row.](layers/doct.md#opnap--openapi--the-projects-api-document-compiled-from-the-specs-of-its-api-units)
+- [PNPOE-B08 — The rows of an operation's Security table are one security requirement: every scheme they name is required together, each with its scopes — not one alternative per row.](layers/doct.md#pnpoe--openapi--the-projects-api-document-compiled-from-the-specs-of-its-api-units)
 
-- [OPNAP-E01 — A Contract cell cites no spec's code, or a code no spec of the project has.](layers/doct.md#opnap--openapi--the-projects-api-document-compiled-from-the-specs-of-its-api-units)
+- [PNPOE-E01 — A Contract cell cites no spec's code, or a code no spec of the project has.](layers/doct.md#pnpoe--openapi--the-projects-api-document-compiled-from-the-specs-of-its-api-units)
 
-- [OPNAP-E02 — An Endpoint row has no method or no path.](layers/doct.md#opnap--openapi--the-projects-api-document-compiled-from-the-specs-of-its-api-units)
+- [PNPOE-E02 — An Endpoint row has no method or no path.](layers/doct.md#pnpoe--openapi--the-projects-api-document-compiled-from-the-specs-of-its-api-units)
 
-- [OPNAP-E03 — A Type cell cites a code in backticks no spec of the project has.](layers/doct.md#opnap--openapi--the-projects-api-document-compiled-from-the-specs-of-its-api-units)
+- [PNPOE-E03 — A Type cell cites a code in backticks no spec of the project has.](layers/doct.md#pnpoe--openapi--the-projects-api-document-compiled-from-the-specs-of-its-api-units)
 
 ## gate
 
-### [APISP — APISpec — the coherence of an API spec, and its error codes in the code](layers/gate.md#apisp--apispec--the-coherence-of-an-api-spec-and-its-error-codes-in-the-code)
+### [APSPP — APISpec — the coherence of an API spec, and its error codes in the code](layers/gate.md#apspp--apispec--the-coherence-of-an-api-spec-and-its-error-codes-in-the-code)
 
-- [APISP-B01 — A node that is not code and a code file whose spec is missing or has no `Endpoint` leave every gate without a verdict.](layers/gate.md#apisp--apispec--the-coherence-of-an-api-spec-and-its-error-codes-in-the-code)
+- [APSPP-B01 — A node that is not code and a code file whose spec is missing or has no `Endpoint` leave every gate without a verdict.](layers/gate.md#apspp--apispec--the-coherence-of-an-api-spec-and-its-error-codes-in-the-code)
 
-- [APISP-B02 — `api-contracts-resolve` fails naming each body or response (by status) whose contract is empty or `TODO`, each cited code no spec of the map carries, and each contract whose spec has no Domain table; `—` is a response with no body.](layers/gate.md#apisp--apispec--the-coherence-of-an-api-spec-and-its-error-codes-in-the-code)
+- [APSPP-B02 — `api-contracts-resolve` fails naming each body or response (by status) whose contract is empty or `TODO`, each cited code no spec of the map carries, and each contract whose spec has no Domain table; `—` is a response with no body.](layers/gate.md#apspp--apispec--the-coherence-of-an-api-spec-and-its-error-codes-in-the-code)
 
-- [APISP-B03 — `api-errors-declared` fails naming each error response whose status the Responses do not declare — exactly, or by its range (`4xx`) —, and each one without an error code or a message; a spec with no error response leaves without a verdict.](layers/gate.md#apisp--apispec--the-coherence-of-an-api-spec-and-its-error-codes-in-the-code)
+- [APSPP-B03 — `api-errors-declared` fails naming each error response whose status the Responses do not declare — exactly, or by its range (`4xx`) —, and each one without an error code or a message; a spec with no error response leaves without a verdict.](layers/gate.md#apspp--apispec--the-coherence-of-an-api-spec-and-its-error-codes-in-the-code)
 
-- [APISP-B04 — `error-codes-honored` fails naming each declared error code that appears in none of the unit's code — the main file and the files its spec specifies, comments removed —, and the files it read.](layers/gate.md#apisp--apispec--the-coherence-of-an-api-spec-and-its-error-codes-in-the-code)
+- [APSPP-B04 — `error-codes-honored` fails naming each declared error code that appears in none of the unit's code — the main file and the files its spec specifies, comments removed —, and the files it read.](layers/gate.md#apspp--apispec--the-coherence-of-an-api-spec-and-its-error-codes-in-the-code)
 
-- [APISP-B06 — `SetProjectSectionTitles`: The titles the project's `section_titles` give a catalog section — its own and each layer's — are found as that section too, besides the catalog's translations.](layers/gate.md#apisp--apispec--the-coherence-of-an-api-spec-and-its-error-codes-in-the-code)
+- [APSPP-B06 — `SetProjectSectionTitles`: The titles the project's `section_titles` give a catalog section — its own and each layer's — are found as that section too, besides the catalog's translations.](layers/gate.md#apspp--apispec--the-coherence-of-an-api-spec-and-its-error-codes-in-the-code)
 
-- [APISP-B05 — Sections are found under their title in any language of the catalog, and their columns by their header in those languages.](layers/gate.md#apisp--apispec--the-coherence-of-an-api-spec-and-its-error-codes-in-the-code)
+- [APSPP-B05 — Sections are found under their title in any language of the catalog, and their columns by their header in those languages.](layers/gate.md#apspp--apispec--the-coherence-of-an-api-spec-and-its-error-codes-in-the-code)
 
-- [APISP-E01 — The spec beside the code file cannot be read, or there is none.](layers/gate.md#apisp--apispec--the-coherence-of-an-api-spec-and-its-error-codes-in-the-code)
+- [APSPP-E01 — The spec beside the code file cannot be read, or there is none.](layers/gate.md#apspp--apispec--the-coherence-of-an-api-spec-and-its-error-codes-in-the-code)
 
-- [APISP-E02 — A contract's spec or one of the unit's code files cannot be read.](layers/gate.md#apisp--apispec--the-coherence-of-an-api-spec-and-its-error-codes-in-the-code)
+- [APSPP-E02 — A contract's spec or one of the unit's code files cannot be read.](layers/gate.md#apspp--apispec--the-coherence-of-an-api-spec-and-its-error-codes-in-the-code)
 
 ### [ARGTR — Architecture gates — the architecture specs confronted with one another and with the code](layers/gate.md#argtr--architecture-gates--the-architecture-specs-confronted-with-one-another-and-with-the-code)
 
@@ -4360,17 +4360,17 @@ in `layers/`.
 
 - [ARGTR-E03 — A container one source declares and the other does not, or one held with other layers in `none` mode.](layers/gate.md#argtr--architecture-gates--the-architecture-specs-confronted-with-one-another-and-with-the-code)
 
-### [BRCOV — BranchCoverage — the tests take the branches the code has](layers/gate.md#brcov--branchcoverage--the-tests-take-the-branches-the-code-has)
+### [BRCVB — BranchCoverage — the tests take the branches the code has](layers/gate.md#brcvb--branchcoverage--the-tests-take-the-branches-the-code-has)
 
-- [BRCOV-B01 — A file whose share of branches taken is below the floor fails, naming the share, the floor, the branches missed out of the total and their lines in order; at or above the floor it passes. With no `min_percent` the floor is 100: every branch.](layers/gate.md#brcov--branchcoverage--the-tests-take-the-branches-the-code-has)
+- [BRCVB-B01 — A file whose share of branches taken is below the floor fails, naming the share, the floor, the branches missed out of the total and their lines in order; at or above the floor it passes. With no `min_percent` the floor is 100: every branch.](layers/gate.md#brcvb--branchcoverage--the-tests-take-the-branches-the-code-has)
 
-- [BRCOV-B02 — A branch on a line carrying `@no-branch: <why>`, or on the line after it, is left out of the missed; a waiver with no reason waives nothing.](layers/gate.md#brcov--branchcoverage--the-tests-take-the-branches-the-code-has)
+- [BRCVB-B02 — A branch on a line carrying `@no-branch: <why>`, or on the line after it, is left out of the missed; a waiver with no reason waives nothing.](layers/gate.md#brcvb--branchcoverage--the-tests-take-the-branches-the-code-has)
 
-- [BRCOV-B03 — A missed branch on a line where the mutation, measured at the node's revision, found a mutant no test ran fails as likely dead, naming the lines — whatever the floor. A mutation measured at another revision says nothing about these lines.](layers/gate.md#brcov--branchcoverage--the-tests-take-the-branches-the-code-has)
+- [BRCVB-B03 — A missed branch on a line where the mutation, measured at the node's revision, found a mutant no test ran fails as likely dead, naming the lines — whatever the floor. A mutation measured at another revision says nothing about these lines.](layers/gate.md#brcvb--branchcoverage--the-tests-take-the-branches-the-code-has)
 
-- [BRCOV-B04 — A node that is not code is skipped; a node with no coverage, or coverage of another revision, is pending; a coverage with no branch is skipped.](layers/gate.md#brcov--branchcoverage--the-tests-take-the-branches-the-code-has)
+- [BRCVB-B04 — A node that is not code is skipped; a node with no coverage, or coverage of another revision, is pending; a coverage with no branch is skipped.](layers/gate.md#brcvb--branchcoverage--the-tests-take-the-branches-the-code-has)
 
-- [BRCOV-B05 — A file a coverage report listed with no instrumentable line is skipped, and one a whole run of its suite left out of the report is a divergence, as `line-coverage` reads them. (`coverageAbsence`)](layers/gate.md#brcov--branchcoverage--the-tests-take-the-branches-the-code-has)
+- [BRCVB-B05 — A file a coverage report listed with no instrumentable line is skipped, and one a whole run of its suite left out of the report is a divergence, as `line-coverage` reads them. (`coverageAbsence`)](layers/gate.md#brcvb--branchcoverage--the-tests-take-the-branches-the-code-has)
 
 ### [BYPRS — BypassProven — a path the code skips while a test runs is run by a suite that reaches it](layers/gate.md#byprs--bypassproven--a-path-the-code-skips-while-a-test-runs-is-run-by-a-suite-that-reaches-it)
 
@@ -4506,21 +4506,21 @@ in `layers/`.
 
 - [CRVCD-E01 — A spec the map carries without its code is no longer on disk, so its header cannot be read when the declared codes are collected.](layers/gate.md#crvcd--codereferencevalid--cross-referenced-requirement-codes-must-resolve-to-existing-units)
 
-### [CTRIM — ContractImpact — a changed field names the rules that use it, and their tests](layers/gate.md#ctrim--contractimpact--a-changed-field-names-the-rules-that-use-it-and-their-tests)
+### [CNIMC — ContractImpact — a changed field names the rules that use it, and their tests](layers/gate.md#cnimc--contractimpact--a-changed-field-names-the-rules-that-use-it-and-their-tests)
 
-- [CTRIM-B01 — A field whose row differs from the spec at HEAD, or that HEAD had and the spec no longer has, is changed; a field only the new version has is not. (`ContractImpacts`, `Impact`)](layers/gate.md#ctrim--contractimpact--a-changed-field-names-the-rules-that-use-it-and-their-tests)
+- [CNIMC-B01 — A field whose row differs from the spec at HEAD, or that HEAD had and the spec no longer has, is changed; a field only the new version has is not. (`ContractImpacts`, `Impact`)](layers/gate.md#cnimc--contractimpact--a-changed-field-names-the-rules-that-use-it-and-their-tests)
 
-- [CTRIM-B02 — A changed field names the rules that use it — by name or first segment — in this spec and in the specs that depend on the code it governs, and the test files whose titles cite those rules; a changed field no rule uses names nothing.](layers/gate.md#ctrim--contractimpact--a-changed-field-names-the-rules-that-use-it-and-their-tests)
+- [CNIMC-B02 — A changed field names the rules that use it — by name or first segment — in this spec and in the specs that depend on the code it governs, and the test files whose titles cite those rules; a changed field no rule uses names nothing.](layers/gate.md#cnimc--contractimpact--a-changed-field-names-the-rules-that-use-it-and-their-tests)
 
-- [CTRIM-B03 — `contract-impact` is a divergence with each changed field, its rules and its tests; with no impact it passes, and a node that is not a spec is skipped.](layers/gate.md#ctrim--contractimpact--a-changed-field-names-the-rules-that-use-it-and-their-tests)
+- [CNIMC-B03 — `contract-impact` is a divergence with each changed field, its rules and its tests; with no impact it passes, and a node that is not a spec is skipped.](layers/gate.md#cnimc--contractimpact--a-changed-field-names-the-rules-that-use-it-and-their-tests)
 
-- [CTRIM-B04 — The test files every impacted rule reaches, across the specs with uncommitted changes, are listed for the test selection, which adds those its suite runs. (`ImpactedTests`)](layers/gate.md#ctrim--contractimpact--a-changed-field-names-the-rules-that-use-it-and-their-tests)
+- [CNIMC-B04 — The test files every impacted rule reaches, across the specs with uncommitted changes, are listed for the test selection, which adds those its suite runs. (`ImpactedTests`)](layers/gate.md#cnimc--contractimpact--a-changed-field-names-the-rules-that-use-it-and-their-tests)
 
-- [CTRIM-B05 — The rules a revision added since HEAD names in `Revises:` or `Checked:` are answered: an impact whose rules are all answered is not reported, and one with a rule nobody answered still is. The impact lives only while the change is uncommitted, and the change's own revision is where whoever changed the field says they looked. (`acknowledgedRules`)](layers/gate.md#ctrim--contractimpact--a-changed-field-names-the-rules-that-use-it-and-their-tests)
+- [CNIMC-B05 — The rules a revision added since HEAD names in `Revises:` or `Checked:` are answered: an impact whose rules are all answered is not reported, and one with a rule nobody answered still is. The impact lives only while the change is uncommitted, and the change's own revision is where whoever changed the field says they looked. (`acknowledgedRules`)](layers/gate.md#cnimc--contractimpact--a-changed-field-names-the-rules-that-use-it-and-their-tests)
 
-- [CTRIM-B06 — A rule is answered where it lives: by a revision added since the last commit to its own spec — the changed one or a spec that reads its data, every revision of a spec not yet in git counting as added —, naming it by its short or full code; or by one added to the changed spec naming it by its full code. A short code answers only its own spec's rule, never another unit's rule of the same letter and number. (`acknowledgedFullCodes`)](layers/gate.md#ctrim--contractimpact--a-changed-field-names-the-rules-that-use-it-and-their-tests)
+- [CNIMC-B06 — A rule is answered where it lives: by a revision added since the last commit to its own spec — the changed one or a spec that reads its data, every revision of a spec not yet in git counting as added —, naming it by its short or full code; or by one added to the changed spec naming it by its full code. A short code answers only its own spec's rule, never another unit's rule of the same letter and number. (`acknowledgedFullCodes`)](layers/gate.md#cnimc--contractimpact--a-changed-field-names-the-rules-that-use-it-and-their-tests)
 
-- [CTRIM-B07 — The units that read this spec's data are found through the code: a file another spec specifies that imports — by its `@dep:` flag — a file this spec governs makes that spec a dependent; a spec still declaring the dependency in a table is one too, until it migrates. (`dependents`)](layers/gate.md#ctrim--contractimpact--a-changed-field-names-the-rules-that-use-it-and-their-tests)
+- [CNIMC-B07 — The units that read this spec's data are found through the code: a file another spec specifies that imports — by its `@dep:` flag — a file this spec governs makes that spec a dependent; a spec still declaring the dependency in a table is one too, until it migrates. (`dependents`)](layers/gate.md#cnimc--contractimpact--a-changed-field-names-the-rules-that-use-it-and-their-tests)
 
 ### [CNMDC — Contract modes — which side of a contract rules, and its twins in other artifacts](layers/gate.md#cnmdc--contract-modes--which-side-of-a-contract-rules-and-its-twins-in-other-artifacts)
 
@@ -4594,23 +4594,23 @@ in `layers/`.
 
 - [CSDCN-E03 — The project's `dialect.http_status` does not compile as a regular expression.](layers/gate.md#csdcn--contractstatusdeclared--the-output-contract-lists-the-status-codes-the-code-really-returns-and-only-those)
 
-### [CTTST — ContractTested — an API unit is proven against the project's OpenAPI document](layers/gate.md#cttst--contracttested--an-api-unit-is-proven-against-the-projects-openapi-document)
+### [CNTSF — ContractTested — an API unit is proven against the project's OpenAPI document](layers/gate.md#cntsf--contracttested--an-api-unit-is-proven-against-the-projects-openapi-document)
 
-- [CTTST-B01 — A node that is not code, a code file with no spec beside it, and a spec with no `Endpoint` section or no code leave without a verdict.](layers/gate.md#cttst--contracttested--an-api-unit-is-proven-against-the-projects-openapi-document)
+- [CNTSF-B01 — A node that is not code, a code file with no spec beside it, and a spec with no `Endpoint` section or no code leave without a verdict.](layers/gate.md#cntsf--contracttested--an-api-unit-is-proven-against-the-projects-openapi-document)
 
-- [CTTST-B02 — The feature must carry a scenario line with both `@{CODE}-CT` and the contract regime tag; otherwise the failure names both.](layers/gate.md#cttst--contracttested--an-api-unit-is-proven-against-the-projects-openapi-document)
+- [CNTSF-B02 — The feature must carry a scenario line with both `@{CODE}-CT` and the contract regime tag; otherwise the failure names both.](layers/gate.md#cntsf--contracttested--an-api-unit-is-proven-against-the-projects-openapi-document)
 
-- [CTTST-B03 — A test of the unit — its path names the unit's code, it sits beside the unit under its name, or a folder of its path is named after the unit — must name `{CODE}-CT`; otherwise the failure says no test names it.](layers/gate.md#cttst--contracttested--an-api-unit-is-proven-against-the-projects-openapi-document)
+- [CNTSF-B03 — A test of the unit — its path names the unit's code, it sits beside the unit under its name, or a folder of its path is named after the unit — must name `{CODE}-CT`; otherwise the failure says no test names it.](layers/gate.md#cntsf--contracttested--an-api-unit-is-proven-against-the-projects-openapi-document)
 
-- [CTTST-B04 — A test naming `{CODE}-CT` must mention an OpenAPI document; otherwise the failure names the tests that do not load it.](layers/gate.md#cttst--contracttested--an-api-unit-is-proven-against-the-projects-openapi-document)
+- [CNTSF-B04 — A test naming `{CODE}-CT` must mention an OpenAPI document; otherwise the failure names the tests that do not load it.](layers/gate.md#cntsf--contracttested--an-api-unit-is-proven-against-the-projects-openapi-document)
 
-- [CTTST-B05 — The contract regime tag is the one `derived.regimes` maps to a regime naming a contract; without one, `contract-level`.](layers/gate.md#cttst--contracttested--an-api-unit-is-proven-against-the-projects-openapi-document)
+- [CNTSF-B05 — The contract regime tag is the one `derived.regimes` maps to a regime naming a contract; without one, `contract-level`.](layers/gate.md#cntsf--contracttested--an-api-unit-is-proven-against-the-projects-openapi-document)
 
-- [CTTST-B06 — With the scenario and a contract test that loads the document, the gate passes.](layers/gate.md#cttst--contracttested--an-api-unit-is-proven-against-the-projects-openapi-document)
+- [CNTSF-B06 — With the scenario and a contract test that loads the document, the gate passes.](layers/gate.md#cntsf--contracttested--an-api-unit-is-proven-against-the-projects-openapi-document)
 
-- [CTTST-E01 — The spec beside the code file cannot be read, or there is none.](layers/gate.md#cttst--contracttested--an-api-unit-is-proven-against-the-projects-openapi-document)
+- [CNTSF-E01 — The spec beside the code file cannot be read, or there is none.](layers/gate.md#cntsf--contracttested--an-api-unit-is-proven-against-the-projects-openapi-document)
 
-- [CTTST-E02 — The feature or a test file cannot be read.](layers/gate.md#cttst--contracttested--an-api-unit-is-proven-against-the-projects-openapi-document)
+- [CNTSF-E02 — The feature or a test file cannot be read.](layers/gate.md#cntsf--contracttested--an-api-unit-is-proven-against-the-projects-openapi-document)
 
 ### [CNVRC — Contract version — every change of the contract carries its jump, and every client its version](layers/gate.md#cnvrc--contract-version--every-change-of-the-contract-carries-its-jump-and-every-client-its-version)
 
@@ -4672,9 +4672,9 @@ in `layers/`.
 
 - [CNHNC-E03 — A file the glob matches cannot be read while occurrences of a pattern are counted.](layers/gate.md#cnhnc--counthonored--a-numerical-assertion-written-in-a-spec-must-match-reality-in-code)
 
-### [CRUCT — CrossUnitCitation — a rule of another unit a spec cites lives in the product](layers/gate.md#cruct--crossunitcitation--a-rule-of-another-unit-a-spec-cites-lives-in-the-product)
+### [CUCCR — CrossUnitCitation — a rule of another unit a spec cites lives in the product](layers/gate.md#cuccr--crossunitcitation--a-rule-of-another-unit-a-spec-cites-lives-in-the-product)
 
-- [CRUCT-B01 — A spec citing a rule of another unit's spec that realizes no product rule — no `@realizes` on the rule's line — fails, naming each code and the lines it is cited on; a cited rule that realizes the product passes; the navigation sections and their subsections — a reference —, a line realizing the product, an alias, a revision and a retired rule are no citation, and a spec citing none passes. (`checkCrossUnitCitation`)](layers/gate.md#cruct--crossunitcitation--a-rule-of-another-unit-a-spec-cites-lives-in-the-product)
+- [CUCCR-B01 — A spec citing a rule of another unit's spec that realizes no product rule — no `@realizes` on the rule's line — fails, naming each code and the lines it is cited on; a cited rule that realizes the product passes; the navigation sections and their subsections — a reference —, a line realizing the product, an alias, a revision and a retired rule are no citation, and a spec citing none passes. (`checkCrossUnitCitation`)](layers/gate.md#cuccr--crossunitcitation--a-rule-of-another-unit-a-spec-cites-lives-in-the-product)
 
 ### [DCGDP — DependencyChain — every import flagged with the code it uses, and every symbol with who uses it](layers/gate.md#dcgdp--dependencychain--every-import-flagged-with-the-code-it-uses-and-every-symbol-with-who-uses-it)
 
@@ -4714,37 +4714,37 @@ in `layers/`.
 
 - [DCGDP-B18 — Who imports a file is read from each importer with its own dialect's `imports`: in a project of several dialects a Go file's text is not read as a TS import.](layers/gate.md#dcgdp--dependencychain--every-import-flagged-with-the-code-it-uses-and-every-symbol-with-who-uses-it)
 
-### [DEPHN — DependencyHonored — a spec declares no dependency: the code does](layers/gate.md#dephn--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
+### [DPHND — DependencyHonored — a spec declares no dependency: the code does](layers/gate.md#dphnd--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
 
-- [DEPHN-B01 — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dephn--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
+- [DPHND-B01 — @retired: DPHND-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dphnd--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
 
-- [DEPHN-B02 — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dephn--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
+- [DPHND-B02 — @retired: DPHND-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dphnd--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
 
-- [DEPHN-B03 — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dephn--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
+- [DPHND-B03 — @retired: DPHND-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dphnd--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
 
-- [DEPHN-B04 — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dephn--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
+- [DPHND-B04 — @retired: DPHND-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dphnd--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
 
-- [DEPHN-B05 — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dephn--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
+- [DPHND-B05 — @retired: DPHND-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dphnd--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
 
-- [DEPHN-B06 — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dephn--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
+- [DPHND-B06 — @retired: DPHND-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dphnd--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
 
-- [DEPHN-B07 — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dephn--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
+- [DPHND-B07 — @retired: DPHND-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dphnd--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
 
-- [DEPHN-B08 — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dephn--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
+- [DPHND-B08 — @retired: DPHND-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dphnd--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
 
-- [DEPHN-B09 — A spec whose text still has rows opening with a `DEPn` — a Dependencies table — diverges, naming how many rows and pointing at `anchors migrate`; a spec with none passes, and an artifact that is not a spec leaves without a verdict. (`checkDependencyHonored`)](layers/gate.md#dephn--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
+- [DPHND-B09 — A spec whose text still has rows opening with a `DEPn` — a Dependencies table — diverges, naming how many rows and pointing at `anchors migrate`; a spec with none passes, and an artifact that is not a spec leaves without a verdict. (`checkDependencyHonored`)](layers/gate.md#dphnd--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
 
-- [DEPHN-I01 — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dephn--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
+- [DPHND-I01 — @retired: DPHND-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dphnd--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
 
-- [DEPHN-I02 — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dephn--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
+- [DPHND-I02 — @retired: DPHND-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dphnd--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
 
-- [DEPHN-I03 — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dephn--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
+- [DPHND-I03 — @retired: DPHND-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dphnd--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
 
-- [DEPHN-X01 — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dephn--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
+- [DPHND-X01 — @retired: DPHND-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dphnd--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
 
-- [DEPHN-X02 — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dephn--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
+- [DPHND-X02 — @retired: DPHND-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dphnd--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
 
-- [DEPHN-E01 — @retired: DEPHN-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dephn--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
+- [DPHND-E01 — @retired: DPHND-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dphnd--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
 
 ### [DSGTD — Design gates — the design as files, confronted with the code and the specs](layers/gate.md#dsgtd--design-gates--the-design-as-files-confronted-with-the-code-and-the-specs)
 
@@ -4990,55 +4990,55 @@ in `layers/`.
 
 - [DMDCD-E01 — REF[DMDCD-B02]: the one handled path is the absent domain section, and B02 answers it: the spec fails](layers/gate.md#dmdcd--domaindeclared--the-spec-declares-what-the-unit-accepts-and-who-blocks-the-invalid)
 
-### [GTDPG — Duplicates — each gate confronts the repeats of what it declares](layers/gate.md#gtdpg--duplicates--each-gate-confronts-the-repeats-of-what-it-declares)
+### [DPLCT — Duplicates — each gate confronts the repeats of what it declares](layers/gate.md#dplct--duplicates--each-gate-confronts-the-repeats-of-what-it-declares)
 
-- [GTDPG-B01 — A key the gate's reader finds more than once in a node turns the verdict into the reader's — a failure, unless the gate measures repeats as a divergence of its own, and never softer than a failure the gate already gave —, naming each repeated key, how many times and the lines, beside the gate's own finding. A node the gate skipped, a gate with no reader, and a gate with `duplicates: false` are left as they were. (`Occurrence`, `HasDuplicateReader`, `confrontDuplicates`)](layers/gate.md#gtdpg--duplicates--each-gate-confronts-the-repeats-of-what-it-declares)
+- [DPLCT-B01 — A key the gate's reader finds more than once in a node turns the verdict into the reader's — a failure, unless the gate measures repeats as a divergence of its own, and never softer than a failure the gate already gave —, naming each repeated key, how many times and the lines, beside the gate's own finding. A node the gate skipped, a gate with no reader, and a gate with `duplicates: false` are left as they were. (`Occurrence`, `HasDuplicateReader`, `confrontDuplicates`)](layers/gate.md#dplct--duplicates--each-gate-confronts-the-repeats-of-what-it-declares)
 
-- [GTDPG-B02 — `rule-types` counts each rule code a file defines — a heading, the first cell of a table row, a bold or bare bullet —, where it is defined; not inside a section whose rows cite codes (what a rule uses, the open decisions, the navigation, the state flow, the events a unit emits, a change history, what a plan revises) nor its subsections — known by the catalog's titles and by the titles the project declares for them in any layer; not on an alias or a retired line, nor a list item opening with the code in backticks; and a heading with the rows under it that open with its own code once. (`definedRuleOccurrences`)](layers/gate.md#gtdpg--duplicates--each-gate-confronts-the-repeats-of-what-it-declares)
+- [DPLCT-B02 — `rule-types` counts each rule code a file defines — a heading, the first cell of a table row, a bold or bare bullet —, where it is defined; not inside a section whose rows cite codes (what a rule uses, the open decisions, the navigation, the state flow, the events a unit emits, a change history, what a plan revises) nor its subsections — known by the catalog's titles and by the titles the project declares for them in any layer; not on an alias or a retired line, nor a list item opening with the code in backticks; and a heading with the rows under it that open with its own code once. (`definedRuleOccurrences`)](layers/gate.md#dplct--duplicates--each-gate-confronts-the-repeats-of-what-it-declares)
 
-- [GTDPG-B03 — The spec catalogue's gates count their own declarations, each by the row that declares it: `env-declared` a variable of the environment table, `domain-declared` a Domain entry (case and backticks aside), `open-questions-resolved` an open question's code, answered rows included, `revision-orphans` a revision code opening a line, and `spec-sections` a catalog section — by its catalog title in any language or the title the project gave it — under the same parent heading. (`envOccurrences`, `domainOccurrences`, `openQuestionOccurrences`, `revisionOccurrences`, `sectionOccurrences`)](layers/gate.md#gtdpg--duplicates--each-gate-confronts-the-repeats-of-what-it-declares)
+- [DPLCT-B03 — The spec catalogue's gates count their own declarations, each by the row that declares it: `env-declared` a variable of the environment table, `domain-declared` a Domain entry (case and backticks aside), `open-questions-resolved` an open question's code, answered rows included, `revision-orphans` a revision code opening a line, and `spec-sections` a catalog section — by its catalog title in any language or the title the project gave it — under the same parent heading. (`envOccurrences`, `domainOccurrences`, `openQuestionOccurrences`, `revisionOccurrences`, `sectionOccurrences`)](layers/gate.md#dplct--duplicates--each-gate-confronts-the-repeats-of-what-it-declares)
 
-- [GTDPG-B04 — The gates of flags, code and features count their own declarations: `flag-scenario-grammar` a flag scenario's code, `used-by-declared` a symbol under two used-by flags, `testid-consistent` a testID in two rows of the spec's inventory (its first cell — a testID cited in another cell, or exposed in two render branches of the code, is no repeat), and `examples-match` an identical row within one Examples table (two outlines sharing a value, each in its own table, are no repeat); `phase-ordered` counts a phase cataloged twice, with a hint of what a phase's code is. A reader may carry a hint, said beside the finding. (`flagScenarioOccurrences`, `usedByOccurrences`, `testIDOccurrences`, `exampleRowOccurrences`, `phaseOccurrences`)](layers/gate.md#gtdpg--duplicates--each-gate-confronts-the-repeats-of-what-it-declares)
+- [DPLCT-B04 — The gates of flags, code and features count their own declarations: `flag-scenario-grammar` a flag scenario's code, `used-by-declared` a symbol under two used-by flags, `testid-consistent` a testID in two rows of the spec's inventory (its first cell — a testID cited in another cell, or exposed in two render branches of the code, is no repeat), and `examples-match` an identical row within one Examples table (two outlines sharing a value, each in its own table, are no repeat); `phase-ordered` counts a phase cataloged twice, with a hint of what a phase's code is. A reader may carry a hint, said beside the finding. (`flagScenarioOccurrences`, `usedByOccurrences`, `testIDOccurrences`, `exampleRowOccurrences`, `phaseOccurrences`)](layers/gate.md#dplct--duplicates--each-gate-confronts-the-repeats-of-what-it-declares)
 
-### [DUPLC — Duplication — no code file holds a block copied from somewhere else](layers/gate.md#duplc--duplication--no-code-file-holds-a-block-copied-from-somewhere-else)
+### [DPLCA — Duplication — no code file holds a block copied from somewhere else](layers/gate.md#dplca--duplication--no-code-file-holds-a-block-copied-from-somewhere-else)
 
-- [DUPLC-B01 — A file that takes part in no clone passes.](layers/gate.md#duplc--duplication--no-code-file-holds-a-block-copied-from-somewhere-else)
+- [DPLCA-B01 — A file that takes part in no clone passes.](layers/gate.md#dplca--duplication--no-code-file-holds-a-block-copied-from-somewhere-else)
 
-- [DUPLC-B02 — A file that takes part in a clone fails, naming for each clone its own lines, the other file and that file's lines, whichever side of the clone it is on.](layers/gate.md#duplc--duplication--no-code-file-holds-a-block-copied-from-somewhere-else)
+- [DPLCA-B02 — A file that takes part in a clone fails, naming for each clone its own lines, the other file and that file's lines, whichever side of the clone it is on.](layers/gate.md#dplca--duplication--no-code-file-holds-a-block-copied-from-somewhere-else)
 
-- [DUPLC-B03 — A clone inside a single file is described by its two line ranges alone.](layers/gate.md#duplc--duplication--no-code-file-holds-a-block-copied-from-somewhere-else)
+- [DPLCA-B03 — A clone inside a single file is described by its two line ranges alone.](layers/gate.md#dplca--duplication--no-code-file-holds-a-block-copied-from-somewhere-else)
 
-- [DUPLC-B04 — When `.jscpd.json` declares a `threshold` and the project's duplicated percentage is at or under it, the file's clones are reported as Diverge, not failed; over it they fail.](layers/gate.md#duplc--duplication--no-code-file-holds-a-block-copied-from-somewhere-else)
+- [DPLCA-B04 — When `.jscpd.json` declares a `threshold` and the project's duplicated percentage is at or under it, the file's clones are reported as Diverge, not failed; over it they fail.](layers/gate.md#dplca--duplication--no-code-file-holds-a-block-copied-from-somewhere-else)
 
-- [DUPLC-B05 — Without a declared `threshold`, any clone fails, whatever jscpd's exit code.](layers/gate.md#duplc--duplication--no-code-file-holds-a-block-copied-from-somewhere-else)
+- [DPLCA-B05 — Without a declared `threshold`, any clone fails, whatever jscpd's exit code.](layers/gate.md#dplca--duplication--no-code-file-holds-a-block-copied-from-somewhere-else)
 
-- [DUPLC-B06 — jscpd runs once per scan: the same root and map reuse the report, and a new map runs it again.](layers/gate.md#duplc--duplication--no-code-file-holds-a-block-copied-from-somewhere-else)
+- [DPLCA-B06 — jscpd runs once per scan: the same root and map reuse the report, and a new map runs it again.](layers/gate.md#dplca--duplication--no-code-file-holds-a-block-copied-from-somewhere-else)
 
-- [DUPLC-B07 — An absolute path in the report is read relative to the project root.](layers/gate.md#duplc--duplication--no-code-file-holds-a-block-copied-from-somewhere-else)
+- [DPLCA-B07 — An absolute path in the report is read relative to the project root.](layers/gate.md#dplca--duplication--no-code-file-holds-a-block-copied-from-somewhere-else)
 
-- [DUPLC-B08 — The gate runs a pinned jscpd release, not whatever is newest: a release that cannot run where the project runs does not silently stop the measuring. (`jscpdPackage`, `duplicationCommand`)](layers/gate.md#duplc--duplication--no-code-file-holds-a-block-copied-from-somewhere-else)
+- [DPLCA-B08 — The gate runs a pinned jscpd release, not whatever is newest: a release that cannot run where the project runs does not silently stop the measuring. (`jscpdPackage`, `duplicationCommand`)](layers/gate.md#dplca--duplication--no-code-file-holds-a-block-copied-from-somewhere-else)
 
-- [DUPLC-E01 — jscpd writes no report, or one that is not JSON](layers/gate.md#duplc--duplication--no-code-file-holds-a-block-copied-from-somewhere-else)
+- [DPLCA-E01 — jscpd writes no report, or one that is not JSON](layers/gate.md#dplca--duplication--no-code-file-holds-a-block-copied-from-somewhere-else)
 
-### [ENVDC — EnvDeclared — the environment variables a unit reads are the ones its spec declares](layers/gate.md#envdc--envdeclared--the-environment-variables-a-unit-reads-are-the-ones-its-spec-declares)
+### [ENDCN — EnvDeclared — the environment variables a unit reads are the ones its spec declares](layers/gate.md#endcn--envdeclared--the-environment-variables-a-unit-reads-are-the-ones-its-spec-declares)
 
-- [ENVDC-B01 — A node that is not a spec, and a spec with no variable declared whose code reads none, leave without a verdict.](layers/gate.md#envdc--envdeclared--the-environment-variables-a-unit-reads-are-the-ones-its-spec-declares)
+- [ENDCN-B01 — A node that is not a spec, and a spec with no variable declared whose code reads none, leave without a verdict.](layers/gate.md#endcn--envdeclared--the-environment-variables-a-unit-reads-are-the-ones-its-spec-declares)
 
-- [ENVDC-B02 — Each variable the code reads and the spec does not declare is named.](layers/gate.md#envdc--envdeclared--the-environment-variables-a-unit-reads-are-the-ones-its-spec-declares)
+- [ENDCN-B02 — Each variable the code reads and the spec does not declare is named.](layers/gate.md#endcn--envdeclared--the-environment-variables-a-unit-reads-are-the-ones-its-spec-declares)
 
-- [ENVDC-B03 — Each variable the spec declares and the code does not read is named — unless it is declared deprecated (`yes`, or `yes: use X`).](layers/gate.md#envdc--envdeclared--the-environment-variables-a-unit-reads-are-the-ones-its-spec-declares)
+- [ENDCN-B03 — Each variable the spec declares and the code does not read is named — unless it is declared deprecated (`yes`, or `yes: use X`).](layers/gate.md#endcn--envdeclared--the-environment-variables-a-unit-reads-are-the-ones-its-spec-declares)
 
-- [ENVDC-B04 — A read inside a comment is no read.](layers/gate.md#envdc--envdeclared--the-environment-variables-a-unit-reads-are-the-ones-its-spec-declares)
+- [ENDCN-B04 — A read inside a comment is no read.](layers/gate.md#endcn--envdeclared--the-environment-variables-a-unit-reads-are-the-ones-its-spec-declares)
 
-- [ENVDC-B05 — With no `dialect.env_read` declared the gate is pending, naming the field: how code reads a variable is the language's, and the core knows none.](layers/gate.md#envdc--envdeclared--the-environment-variables-a-unit-reads-are-the-ones-its-spec-declares)
+- [ENDCN-B05 — With no `dialect.env_read` declared the gate is pending, naming the field: how code reads a variable is the language's, and the core knows none.](layers/gate.md#endcn--envdeclared--the-environment-variables-a-unit-reads-are-the-ones-its-spec-declares)
 
-- [ENVDC-B06 — Each code file the spec specifies is read with its own dialect's `env_read`; a file whose dialect declares none leaves the gate pending, naming the field at that dialect (`dialects.<name>.env_read`).](layers/gate.md#envdc--envdeclared--the-environment-variables-a-unit-reads-are-the-ones-its-spec-declares)
+- [ENDCN-B06 — Each code file the spec specifies is read with its own dialect's `env_read`; a file whose dialect declares none leaves the gate pending, naming the field at that dialect (`dialects.<name>.env_read`).](layers/gate.md#endcn--envdeclared--the-environment-variables-a-unit-reads-are-the-ones-its-spec-declares)
 
-- [ENVDC-B07 — A variable the spec declares and its own code does not read is read when a code file the unit depends on reads it — reached from the specified files through `depends-on`, transitively: a shared helper's read is the unit's deploy contract. A variable read only by a dependency is not asked of the spec. (`readByDependencies`)](layers/gate.md#envdc--envdeclared--the-environment-variables-a-unit-reads-are-the-ones-its-spec-declares)
+- [ENDCN-B07 — A variable the spec declares and its own code does not read is read when a code file the unit depends on reads it — reached from the specified files through `depends-on`, transitively: a shared helper's read is the unit's deploy contract. A variable read only by a dependency is not asked of the spec. (`readByDependencies`)](layers/gate.md#endcn--envdeclared--the-environment-variables-a-unit-reads-are-the-ones-its-spec-declares)
 
-- [ENVDC-B08 — When the code the spec specifies is of a layer the gate entry's `follow_dependencies` lists, a variable the code it depends on reads — `depends-on`, transitively, past no import of types — is asked of the spec as if its own code read it. A variable that matches one of the entry's `provided` globs is asked of no spec. Without `follow_dependencies` nothing changes. (`followsDependencies`, `isProvided`)](layers/gate.md#envdc--envdeclared--the-environment-variables-a-unit-reads-are-the-ones-its-spec-declares)
+- [ENDCN-B08 — When the code the spec specifies is of a layer the gate entry's `follow_dependencies` lists, a variable the code it depends on reads — `depends-on`, transitively, past no import of types — is asked of the spec as if its own code read it. A variable that matches one of the entry's `provided` globs is asked of no spec. Without `follow_dependencies` nothing changes. (`followsDependencies`, `isProvided`)](layers/gate.md#endcn--envdeclared--the-environment-variables-a-unit-reads-are-the-ones-its-spec-declares)
 
-- [ENVDC-E01 — A specified code file cannot be read.](layers/gate.md#envdc--envdeclared--the-environment-variables-a-unit-reads-are-the-ones-its-spec-declares)
+- [ENDCN-E01 — A specified code file cannot be read.](layers/gate.md#endcn--envdeclared--the-environment-variables-a-unit-reads-are-the-ones-its-spec-declares)
 
 ### [EVFRV — EvidenceFresh — the score of this test holds against TODAY's code](layers/gate.md#evfrv--evidencefresh--the-score-of-this-test-holds-against-todays-code)
 
@@ -5080,21 +5080,21 @@ in `layers/`.
 
 - [EVFRV-E01 — REF[EVFRV-B02]: with no map there is no closure to walk, and B02 answers that the gate stays quiet](layers/gate.md#evfrv--evidencefresh--the-score-of-this-test-holds-against-todays-code)
 
-### [EXMCH — ExamplesMatch — every Examples row is a case its tests run](layers/gate.md#exmch--examplesmatch--every-examples-row-is-a-case-its-tests-run)
+### [EXMTX — ExamplesMatch — every Examples row is a case its tests run](layers/gate.md#exmtx--examplesmatch--every-examples-row-is-a-case-its-tests-run)
 
-- [EXMCH-B01 — A row whose values do not all appear in the tests citing its scenario's code fails, naming the code, the row's line and the missing values; a feature whose rows all appear passes. The tests of every citing test join: a row may be in any of them.](layers/gate.md#exmch--examplesmatch--every-examples-row-is-a-case-its-tests-run)
+- [EXMTX-B01 — A row whose values do not all appear in the tests citing its scenario's code fails, naming the code, the row's line and the missing values; a feature whose rows all appear passes. The tests of every citing test join: a row may be in any of them.](layers/gate.md#exmtx--examplesmatch--every-examples-row-is-a-case-its-tests-run)
 
-- [EXMCH-B02 — A value appears only as a whole token with its case: not glued to a letter, a digit or an underscore on either side. Surrounding quotes or backticks in the cell are not part of the value, and an empty cell asks for nothing. (`tokenIn`)](layers/gate.md#exmch--examplesmatch--every-examples-row-is-a-case-its-tests-run)
+- [EXMTX-B02 — A value appears only as a whole token with its case: not glued to a letter, a digit or an underscore on either side. Surrounding quotes or backticks in the cell are not part of the value, and an empty cell asks for nothing. (`tokenIn`)](layers/gate.md#exmtx--examplesmatch--every-examples-row-is-a-case-its-tests-run)
 
-- [EXMCH-B03 — A column whose header carries `(label)` in any supported language (`(rótulo)`, `(etiqueta)`) is display text and is not looked for. (`isLabelColumn`)](layers/gate.md#exmch--examplesmatch--every-examples-row-is-a-case-its-tests-run)
+- [EXMTX-B03 — A column whose header carries `(label)` in any supported language (`(rótulo)`, `(etiqueta)`) is display text and is not looked for. (`isLabelColumn`)](layers/gate.md#exmtx--examplesmatch--every-examples-row-is-a-case-its-tests-run)
 
-- [EXMCH-B04 — The rows are those under each examples table's header, of the scenario whose coded tag precedes its title, in any Gherkin language; a table ends at the first line that is neither a row, blank nor a comment, a cell past the header's columns is looked for, and a scenario with no code has no rows. (`exampleTables`)](layers/gate.md#exmch--examplesmatch--every-examples-row-is-a-case-its-tests-run)
+- [EXMTX-B04 — The rows are those under each examples table's header, of the scenario whose coded tag precedes its title, in any Gherkin language; a table ends at the first line that is neither a row, blank nor a comment, a cell past the header's columns is looked for, and a scenario with no code has no rows. (`exampleTables`)](layers/gate.md#exmtx--examplesmatch--every-examples-row-is-a-case-its-tests-run)
 
-- [EXMCH-B05 — A test's body is read as `test-has-assertion` reads it: with `labels: true` on this gate an empty test stands for the block around it, and a script's `end` bounds it.](layers/gate.md#exmch--examplesmatch--every-examples-row-is-a-case-its-tests-run)
+- [EXMTX-B05 — A test's body is read as `test-has-assertion` reads it: with `labels: true` on this gate an empty test stands for the block around it, and a script's `end` bounds it.](layers/gate.md#exmtx--examplesmatch--every-examples-row-is-a-case-its-tests-run)
 
-- [EXMCH-B06 — A node that is not a feature, a feature with no coded outline with a row, a project with no tests source, and a feature no test of which cites an outline's code are skipped; an outline no test cites is left to `scenario-coverage`.](layers/gate.md#exmch--examplesmatch--every-examples-row-is-a-case-its-tests-run)
+- [EXMTX-B06 — A node that is not a feature, a feature with no coded outline with a row, a project with no tests source, and a feature no test of which cites an outline's code are skipped; an outline no test cites is left to `scenario-coverage`.](layers/gate.md#exmtx--examplesmatch--every-examples-row-is-a-case-its-tests-run)
 
-- [EXMCH-E01 — The tests cannot be listed (a script that fails, output outside the contract)](layers/gate.md#exmch--examplesmatch--every-examples-row-is-a-case-its-tests-run)
+- [EXMTX-E01 — The tests cannot be listed (a script that fails, output outside the contract)](layers/gate.md#exmtx--examplesmatch--every-examples-row-is-a-case-its-tests-run)
 
 ### [EXCMX — ExternalCommand — executes external tools via shell passing targets as positional arguments](layers/gate.md#excmx--externalcommand--executes-external-tools-via-shell-passing-targets-as-positional-arguments)
 
@@ -5498,13 +5498,13 @@ in `layers/`.
 
 - [GDGTG-B03 — The header gates leave a headless layer's files: `header-valid` and `header-layer-declared` skip them, and `--fix` writes them no header.](layers/gate.md#gdgtg--guidance-gates--the-working-agreement-is-one-file-and-the-others-point-to-it)
 
-### [HDLYD — HeaderLayerDeclared — the layer a header declares is one the Estrutura has](layers/gate.md#hdlyd--headerlayerdeclared--the-layer-a-header-declares-is-one-the-estrutura-has)
+### [HLDHD — HeaderLayerDeclared — the layer a header declares is one the Estrutura has](layers/gate.md#hldhd--headerlayerdeclared--the-layer-a-header-declares-is-one-the-estrutura-has)
 
-- [HDLYD-B01 — A header layer the Estrutura declares passes; one it does not fails, naming the layer and the declared layers in order. Only the `@anchors` header is read: a `layer:` line in the body is not a declaration.](layers/gate.md#hdlyd--headerlayerdeclared--the-layer-a-header-declares-is-one-the-estrutura-has)
+- [HLDHD-B01 — A header layer the Estrutura declares passes; one it does not fails, naming the layer and the declared layers in order. Only the `@anchors` header is read: a `layer:` line in the body is not a declaration.](layers/gate.md#hldhd--headerlayerdeclared--the-layer-a-header-declares-is-one-the-estrutura-has)
 
-- [HDLYD-B02 — A header layer that differs from a declared one only in case fails naming both: the lookup is exact, so the unit is read as unknown.](layers/gate.md#hdlyd--headerlayerdeclared--the-layer-a-header-declares-is-one-the-estrutura-has)
+- [HLDHD-B02 — A header layer that differs from a declared one only in case fails naming both: the lookup is exact, so the unit is read as unknown.](layers/gate.md#hldhd--headerlayerdeclared--the-layer-a-header-declares-is-one-the-estrutura-has)
 
-- [HDLYD-B03 — A file whose header declares no layer, a placeholder layer (`TODO…`), and a project with no layers are skipped.](layers/gate.md#hdlyd--headerlayerdeclared--the-layer-a-header-declares-is-one-the-estrutura-has)
+- [HLDHD-B03 — A file whose header declares no layer, a placeholder layer (`TODO…`), and a project with no layers are skipped.](layers/gate.md#hldhd--headerlayerdeclared--the-layer-a-header-declares-is-one-the-estrutura-has)
 
 ### [IDCND — IdentityConsistent — a unit's spec identity must match its exposed testID and visual baseline](layers/gate.md#idcnd--identityconsistent--a-units-spec-identity-must-match-its-exposed-testid-and-visual-baseline)
 
@@ -5778,35 +5778,35 @@ in `layers/`.
 
 - [MSGTR-E03 — A marked value the record does not say, or the marked line and the next do not hold; a mark naming a record no map declares.](layers/gate.md#msgtr--measure-gates--requirements-evidenced-and-accepted-triggers-decision-values)
 
-### [MKSTP — MockStampGenerator — writes the missing `@contract` stamps, and never rewrites one](layers/gate.md#mkstp--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
+### [MSGMA — MockStampGenerator — writes the missing `@contract` stamps, and never rewrites one](layers/gate.md#msgma--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
 
-- [MKSTP-B01 — `GenerateStamps` writes a stamp that passes the gate, and a later change to the stamped snippet fails it.](layers/gate.md#mkstp--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
+- [MSGMA-B01 — `GenerateStamps` writes a stamp that passes the gate, and a later change to the stamped snippet fails it.](layers/gate.md#msgma--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
 
-- [MKSTP-B02 — A specifier matching several files resolves to the one sharing the longest directory prefix with the test; a tie is skipped and reported, never guessed.](layers/gate.md#mkstp--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
+- [MSGMA-B02 — A specifier matching several files resolves to the one sharing the longest directory prefix with the test; a tie is skipped and reported, never guessed.](layers/gate.md#msgma--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
 
-- [MKSTP-B03 — Each export of the module (by the project's export pattern) that the double's call names — inside its parentheses, the test's strings and comments blanked as its syntax says; no object literal of a language is read — gets its own stamp, anchored on that export and covering its block — a change to another member does not make it diverge.](layers/gate.md#mkstp--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
+- [MSGMA-B03 — Each export of the module (by the project's export pattern) that the double's call names — inside its parentheses, the test's strings and comments blanked as its syntax says; no object literal of a language is read — gets its own stamp, anchored on that export and covering its block — a change to another member does not make it diverge.](layers/gate.md#msgma--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
 
-- [MKSTP-B04 — With no export named by the call (an automock, for instance), one stamp covers the whole module — which is what an automock replaces.](layers/gate.md#mkstp--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
+- [MSGMA-B04 — With no export named by the call (an automock, for instance), one stamp covers the whole module — which is what an automock replaces.](layers/gate.md#msgma--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
 
-- [MKSTP-B05 — A double of a module outside the map (a third-party library) is not stamped.](layers/gate.md#mkstp--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
+- [MSGMA-B05 — A double of a module outside the map (a third-party library) is not stamped.](layers/gate.md#msgma--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
 
-- [MKSTP-B06 — A whole-module stamp starts after the module's `@anchors` header, so an edit that only rewrites the header (`updated_at:`, which `check --fix` bumps on every edit) does not make it diverge.](layers/gate.md#mkstp--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
+- [MSGMA-B06 — A whole-module stamp starts after the module's `@anchors` header, so an edit that only rewrites the header (`updated_at:`, which `check --fix` bumps on every edit) does not make it diverge.](layers/gate.md#msgma--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
 
-- [MKSTP-B07 — A key added later to an already-stamped double gets its own stamp when no existing stamp of that module covers its export (same anchor, or a range containing it); the existing stamps are left untouched, and a second run adds nothing.](layers/gate.md#mkstp--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
+- [MSGMA-B07 — A key added later to an already-stamped double gets its own stamp when no existing stamp of that module covers its export (same anchor, or a range containing it); the existing stamps are left untouched, and a second run adds nothing.](layers/gate.md#msgma--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
 
-- [MKSTP-B08 — A package that shares a project file's basename is not stamped: a bare name of one segment is the project's only as a file at the root, never as a file of that name in some folder.](layers/gate.md#mkstp--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
+- [MSGMA-B08 — A package that shares a project file's basename is not stamped: a bare name of one segment is the project's only as a file at the root, never as a file of that name in some folder.](layers/gate.md#msgma--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
 
-- [MKSTP-I01 — An existing stamp is never rewritten, even when it diverges.](layers/gate.md#mkstp--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
+- [MSGMA-I01 — An existing stamp is never rewritten, even when it diverges.](layers/gate.md#msgma--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
 
-- [MKSTP-I02 — A line that occurs more than once in the module never anchors a stamp — the gate refuses an ambiguous anchor.](layers/gate.md#mkstp--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
+- [MSGMA-I02 — A line that occurs more than once in the module never anchors a stamp — the gate refuses an ambiguous anchor.](layers/gate.md#msgma--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
 
-- [MKSTP-X01 — Does not refresh a divergent stamp.](layers/gate.md#mkstp--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
+- [MSGMA-X01 — Does not refresh a divergent stamp.](layers/gate.md#msgma--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
 
-- [MKSTP-E01 — The project's `derived.mock_detect` does not compile as a regular expression, or has no capture group.](layers/gate.md#mkstp--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
+- [MSGMA-E01 — The project's `derived.mock_detect` does not compile as a regular expression, or has no capture group.](layers/gate.md#msgma--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
 
-- [MKSTP-E02 — The project does not declare `derived.mock_detect`.](layers/gate.md#mkstp--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
+- [MSGMA-E02 — The project does not declare `derived.mock_detect`.](layers/gate.md#msgma--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
 
-- [MKSTP-E03 — The file the map resolves a double to is no longer on disk.](layers/gate.md#mkstp--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
+- [MSGMA-E03 — The file the map resolves a double to is no longer on disk.](layers/gate.md#msgma--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
 
 ### [MCSTM — MockStamped — the double carries the mark of the snippet it replaces, and the gate RECOMPUTES it](layers/gate.md#mcstm--mockstamped--the-double-carries-the-mark-of-the-snippet-it-replaces-and-the-gate-recomputes-it)
 
@@ -6050,51 +6050,51 @@ in `layers/`.
 
 - [OPQSP-E01 — REF[OPQSP-X02]: the one handled path is the absent section, which X02 answers: recorded as a divergence, never failed](layers/gate.md#opqsp--openquestions--a-spec-with-an-open-question-is-not-ready-to-implement)
 
-### [OPGTP — Operations — runbooks for the declared failures, incidents closed by a rule](layers/gate.md#opgtp--operations--runbooks-for-the-declared-failures-incidents-closed-by-a-rule)
+### [PRTNS — Operations — runbooks for the declared failures, incidents closed by a rule](layers/gate.md#prtns--operations--runbooks-for-the-declared-failures-incidents-closed-by-a-rule)
 
-- [OPGTP-B01 — A spec whose declared failures a runbook names passes; a project with no runbook, or a spec that declares no failure, is skipped. (`checkRunbookForFailure`)](layers/gate.md#opgtp--operations--runbooks-for-the-declared-failures-incidents-closed-by-a-rule)
+- [PRTNS-B01 — A spec whose declared failures a runbook names passes; a project with no runbook, or a spec that declares no failure, is skipped. (`checkRunbookForFailure`)](layers/gate.md#prtns--operations--runbooks-for-the-declared-failures-incidents-closed-by-a-rule)
 
-- [OPGTP-B02 — An incident that names a rule of a spec that exists is closed, naming the rules. (`checkIncidentClosed`)](layers/gate.md#opgtp--operations--runbooks-for-the-declared-failures-incidents-closed-by-a-rule)
+- [PRTNS-B02 — An incident that names a rule of a spec that exists is closed, naming the rules. (`checkIncidentClosed`)](layers/gate.md#prtns--operations--runbooks-for-the-declared-failures-incidents-closed-by-a-rule)
 
-- [OPGTP-E01 — A declared failure no runbook names.](layers/gate.md#opgtp--operations--runbooks-for-the-declared-failures-incidents-closed-by-a-rule)
+- [PRTNS-E01 — A declared failure no runbook names.](layers/gate.md#prtns--operations--runbooks-for-the-declared-failures-incidents-closed-by-a-rule)
 
-- [OPGTP-E02 — An incident names no rule of a spec that exists.](layers/gate.md#opgtp--operations--runbooks-for-the-declared-failures-incidents-closed-by-a-rule)
+- [PRTNS-E02 — An incident names no rule of a spec that exists.](layers/gate.md#prtns--operations--runbooks-for-the-declared-failures-incidents-closed-by-a-rule)
 
-### [PGNHN — PaginationHonored — what promises a SET does not return the first page in silence](layers/gate.md#pgnhn--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
+### [PGHNP — PaginationHonored — what promises a SET does not return the first page in silence](layers/gate.md#pghnp--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
 
-- [PGNHN-B01 — A function with a limit received from the CALLER passes: the page is deliberate, and whoever asked for it knows there is more.](layers/gate.md#pgnhn--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
+- [PGHNP-B01 — A function with a limit received from the CALLER passes: the page is deliberate, and whoever asked for it knows there is more.](layers/gate.md#pghnp--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
 
-- [PGNHN-B02 — A function with a limit HIDDEN in a default value is accused: the name promises the set and the return is a slice.](layers/gate.md#pgnhn--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
+- [PGHNP-B02 — A function with a limit HIDDEN in a default value is accused: the name promises the set and the return is a slice.](layers/gate.md#pghnp--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
 
-- [PGNHN-B03 — The NAME bounds the promise: whoever does not promise a set is not charged, because there is no promise to break.](layers/gate.md#pgnhn--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
+- [PGHNP-B03 — The NAME bounds the promise: whoever does not promise a set is not charged, because there is no promise to break.](layers/gate.md#pghnp--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
 
-- [PGNHN-B04 — When there are sisters that paginate in the same module, the ASYMMETRY is the proof: the author knew the pattern.](layers/gate.md#pgnhn--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
+- [PGHNP-B04 — When there are sisters that paginate in the same module, the ASYMMETRY is the proof: the author knew the pattern.](layers/gate.md#pghnp--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
 
-- [PGNHN-B05 — The waiver is DECLARED and with a written reason, and leaves the report.](layers/gate.md#pgnhn--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
+- [PGHNP-B05 — The waiver is DECLARED and with a written reason, and leaves the report.](layers/gate.md#pghnp--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
 
-- [PGNHN-B06 — The verdict OFFERS the way out: rename to what the function does, expose the limit, return the cursor, or waive with a reason.](layers/gate.md#pgnhn--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
+- [PGHNP-B06 — The verdict OFFERS the way out: rename to what the function does, expose the limit, return the cursor, or waive with a reason.](layers/gate.md#pghnp--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
 
-- [PGNHN-B07 — Without a declared dialect the verdict is INDETERMINATE, and says so — approving without being able to read the code would be stamping what was not checked.](layers/gate.md#pgnhn--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
+- [PGHNP-B07 — Without a declared dialect the verdict is INDETERMINATE, and says so — approving without being able to read the code would be stamping what was not checked.](layers/gate.md#pghnp--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
 
-- [PGNHN-B08 — The waiver above a signature is THAT function's, wherever it stands in the module: the comments right above a declaration belong to it, not to the body before.](layers/gate.md#pgnhn--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
+- [PGHNP-B08 — The waiver above a signature is THAT function's, wherever it stands in the module: the comments right above a declaration belong to it, not to the body before.](layers/gate.md#pghnp--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
 
-- [PGNHN-B09 — A function that reads through a helper of the module that drains the cursor paginates, with no mark: the helper is the pagination, written once.](layers/gate.md#pgnhn--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
+- [PGHNP-B09 — A function that reads through a helper of the module that drains the cursor paginates, with no mark: the helper is the pagination, written once.](layers/gate.md#pghnp--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
 
-- [PGNHN-I01 — The ruler is AGNOSTIC: the confronted truth — the name promises a set, the return is partial — belongs to no language. What comes from the project is only how function, loop and cursor are recognized.](layers/gate.md#pgnhn--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
+- [PGHNP-I01 — The ruler is AGNOSTIC: the confronted truth — the name promises a set, the return is partial — belongs to no language. What comes from the project is only how function, loop and cursor are recognized.](layers/gate.md#pghnp--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
 
-- [PGNHN-I02 — Where the unit does not recognize the construct, it stays silent. Silence is better than an invented accusation — a false positive here trains the team to ignore the gate.](layers/gate.md#pgnhn--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
+- [PGHNP-I02 — Where the unit does not recognize the construct, it stays silent. Silence is better than an invented accusation — a false positive here trains the team to ignore the gate.](layers/gate.md#pghnp--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
 
-- [PGNHN-I03 — A cursor without a loop does not count as pagination: returning the cursor and not walking it leaves the consumer with the same slice, only with the appearance of completeness.](layers/gate.md#pgnhn--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
+- [PGHNP-I03 — A cursor without a loop does not count as pagination: returning the cursor and not walking it leaves the consumer with the same slice, only with the appearance of completeness.](layers/gate.md#pghnp--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
 
-- [PGNHN-I05 — A comment is no code: a loop or a cursor a comment mentions drains nothing, and a query it mentions queries nothing.](layers/gate.md#pgnhn--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
+- [PGHNP-I05 — A comment is no code: a loop or a cursor a comment mentions drains nothing, and a query it mentions queries nothing.](layers/gate.md#pghnp--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
 
-- [PGNHN-I04 — A provider prefix in the name does not hide the promise: what the name says counts, wherever it comes from.](layers/gate.md#pgnhn--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
+- [PGHNP-I04 — A provider prefix in the name does not hide the promise: what the name says counts, wherever it comes from.](layers/gate.md#pghnp--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
 
-- [PGNHN-X01 — Does not invent a cursor where the provider offers none.](layers/gate.md#pgnhn--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
+- [PGHNP-X01 — Does not invent a cursor where the provider offers none.](layers/gate.md#pghnp--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
 
-- [PGNHN-X02 — Does not measure PERFORMANCE nor page size.](layers/gate.md#pgnhn--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
+- [PGHNP-X02 — Does not measure PERFORMANCE nor page size.](layers/gate.md#pghnp--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
 
-- [PGNHN-E01 — REF[PGNHN-B07]: an undeclared dialect is answered by B07: indeterminate, and it says so](layers/gate.md#pgnhn--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
+- [PGHNP-E01 — REF[PGHNP-B07]: an undeclared dialect is answered by B07: indeterminate, and it says so](layers/gate.md#pghnp--paginationhonored--what-promises-a-set-does-not-return-the-first-page-in-silence)
 
 ### [PHORP — PhaseOrdered — plan phases and phase dependencies must be ordered and consistent](layers/gate.md#phorp--phaseordered--plan-phases-and-phase-dependencies-must-be-ordered-and-consistent)
 
@@ -6160,29 +6160,29 @@ in `layers/`.
 
 - [PWSPP-B04 — A stage that releases (`release:`), recorded by a workflow that grants no `contents: write` (nor `write-all`), diverges naming the stage and the workflow: the tag would fail only when the release runs. A failure of B02 comes first.](layers/gate.md#pwspp--pipelinewired--the-stages-the-workflows-call-are-the-stages-the-configuration-declares)
 
-### [PLCFL — PlaceholderFilled — the skeleton the generator emits must be FILLED IN](layers/gate.md#plcfl--placeholderfilled--the-skeleton-the-generator-emits-must-be-filled-in)
+### [PLFLP — PlaceholderFilled — the skeleton the generator emits must be FILLED IN](layers/gate.md#plflp--placeholderfilled--the-skeleton-the-generator-emits-must-be-filled-in)
 
-- [PLCFL-B01 — A raw skeleton is FAILED: the artifact was generated and never written.](layers/gate.md#plcfl--placeholderfilled--the-skeleton-the-generator-emits-must-be-filled-in)
+- [PLFLP-B01 — A raw skeleton is FAILED: the artifact was generated and never written.](layers/gate.md#plflp--placeholderfilled--the-skeleton-the-generator-emits-must-be-filled-in)
 
-- [PLCFL-B02 — A header FIELD whose value is the marker fails — it is the gravest shape, because a placeholder is not a layer and the header gate approves it as well-formed.](layers/gate.md#plcfl--placeholderfilled--the-skeleton-the-generator-emits-must-be-filled-in)
+- [PLFLP-B02 — A header FIELD whose value is the marker fails — it is the gravest shape, because a placeholder is not a layer and the header gate approves it as well-formed.](layers/gate.md#plflp--placeholderfilled--the-skeleton-the-generator-emits-must-be-filled-in)
 
-- [PLCFL-B03 — A table CELL holding only the marker fails: the rule exists as a code and says nothing.](layers/gate.md#plcfl--placeholderfilled--the-skeleton-the-generator-emits-must-be-filled-in)
+- [PLFLP-B03 — A table CELL holding only the marker fails: the rule exists as a code and says nothing.](layers/gate.md#plflp--placeholderfilled--the-skeleton-the-generator-emits-must-be-filled-in)
 
-- [PLCFL-B04 — A TITLE or body line opening with the marker fails.](layers/gate.md#plcfl--placeholderfilled--the-skeleton-the-generator-emits-must-be-filled-in)
+- [PLFLP-B04 — A TITLE or body line opening with the marker fails.](layers/gate.md#plflp--placeholderfilled--the-skeleton-the-generator-emits-must-be-filled-in)
 
-- [PLCFL-B05 — The verdict NAMES what was left behind, so the reader does not hunt the file for it.](layers/gate.md#plcfl--placeholderfilled--the-skeleton-the-generator-emits-must-be-filled-in)
+- [PLFLP-B05 — The verdict NAMES what was left behind, so the reader does not hunt the file for it.](layers/gate.md#plflp--placeholderfilled--the-skeleton-the-generator-emits-must-be-filled-in)
 
-- [PLCFL-B06 — An artifact with every marker replaced passes — the gate charges the generator's leftovers and nothing else.](layers/gate.md#plcfl--placeholderfilled--the-skeleton-the-generator-emits-must-be-filled-in)
+- [PLFLP-B06 — An artifact with every marker replaced passes — the gate charges the generator's leftovers and nothing else.](layers/gate.md#plflp--placeholderfilled--the-skeleton-the-generator-emits-must-be-filled-in)
 
-- [PLCFL-B07 — The marker vocabulary is the project's, declared in `placeholder_markers`; with none declared it is `TODO`, the only word the `anchors new` templates write. A word outside the vocabulary is an ordinary value, and `<…>` is a marker in any vocabulary, because it is a shape and not a word.](layers/gate.md#plcfl--placeholderfilled--the-skeleton-the-generator-emits-must-be-filled-in)
+- [PLFLP-B07 — The marker vocabulary is the project's, declared in `placeholder_markers`; with none declared it is `TODO`, the only word the `anchors new` templates write. A word outside the vocabulary is an ordinary value, and `<…>` is a marker in any vocabulary, because it is a shape and not a word.](layers/gate.md#plflp--placeholderfilled--the-skeleton-the-generator-emits-must-be-filled-in)
 
-- [PLCFL-I01 — A section the author wrote ON PURPOSE to list pending work is legitimate and is never accused. Measured: 77 specs of a real project carry one. Confusing "the author listed what is missing" with "the author wrote nothing" would punish the honesty the framework asks for everywhere else.](layers/gate.md#plcfl--placeholderfilled--the-skeleton-the-generator-emits-must-be-filled-in)
+- [PLFLP-I01 — A section the author wrote ON PURPOSE to list pending work is legitimate and is never accused. Measured: 77 specs of a real project carry one. Confusing "the author listed what is missing" with "the author wrote nothing" would punish the honesty the framework asks for everywhere else.](layers/gate.md#plflp--placeholderfilled--the-skeleton-the-generator-emits-must-be-filled-in)
 
-- [PLCFL-X01 — Does not judge whether what replaced the marker is GOOD.](layers/gate.md#plcfl--placeholderfilled--the-skeleton-the-generator-emits-must-be-filled-in)
+- [PLFLP-X01 — Does not judge whether what replaced the marker is GOOD.](layers/gate.md#plflp--placeholderfilled--the-skeleton-the-generator-emits-must-be-filled-in)
 
-- [PLCFL-X02 — Charges only the marker in a VALUE POSITION — header field, table cell, rule title — and never a marker in running prose.](layers/gate.md#plcfl--placeholderfilled--the-skeleton-the-generator-emits-must-be-filled-in)
+- [PLFLP-X02 — Charges only the marker in a VALUE POSITION — header field, table cell, rule title — and never a marker in running prose.](layers/gate.md#plflp--placeholderfilled--the-skeleton-the-generator-emits-must-be-filled-in)
 
-- [PLCFL-Q01 — Should the marker vocabulary come from the project's Structure instead of being fixed in this unit?](layers/gate.md#plcfl--placeholderfilled--the-skeleton-the-generator-emits-must-be-filled-in)
+- [PLFLP-Q01 — Should the marker vocabulary come from the project's Structure instead of being fixed in this unit?](layers/gate.md#plflp--placeholderfilled--the-skeleton-the-generator-emits-must-be-filled-in)
 
 ### [PCJPL — PlanChangeJustified — a modified plan or spec must declare why it changed](layers/gate.md#pcjpl--planchangejustified--a-modified-plan-or-spec-must-declare-why-it-changed)
 
@@ -6432,27 +6432,27 @@ in `layers/`.
 
 - [PRHNP-E01 — `anchors.progress.md` cannot be read — edited by hand, or broken.](layers/gate.md#prhnp--progresshonest--the-progress-file-tells-the-truth-about-the-disk)
 
-### [PRJTS — ProjectTests — the gates read the project's tests through the source the project declares](layers/gate.md#prjts--projecttests--the-gates-read-the-projects-tests-through-the-source-the-project-declares)
+### [PRTSP — ProjectTests — the gates read the project's tests through the source the project declares](layers/gate.md#prtsp--projecttests--the-gates-read-the-projects-tests-through-the-source-the-project-declares)
 
-- [PRJTS-B01 — The source is the project's own `dialect.tests`, or its family's when it declares none; with neither, nothing is declared and the gates fall back to what they can do without titles.](layers/gate.md#prjts--projecttests--the-gates-read-the-projects-tests-through-the-source-the-project-declares)
+- [PRTSP-B01 — The source is the project's own `dialect.tests`, or its family's when it declares none; with neither, nothing is declared and the gates fall back to what they can do without titles.](layers/gate.md#prtsp--projecttests--the-gates-read-the-projects-tests-through-the-source-the-project-declares)
 
-- [PRJTS-B02 — A pattern reads the map's test files, and only those.](layers/gate.md#prjts--projecttests--the-gates-read-the-projects-tests-through-the-source-the-project-declares)
+- [PRTSP-B02 — A pattern reads the map's test files, and only those.](layers/gate.md#prtsp--projecttests--the-gates-read-the-projects-tests-through-the-source-the-project-declares)
 
-- [PRJTS-B03 — The tests are read once per scan: the same root, map and configuration reuse the reading, and a new map reads again.](layers/gate.md#prjts--projecttests--the-gates-read-the-projects-tests-through-the-source-the-project-declares)
+- [PRTSP-B03 — The tests are read once per scan: the same root, map and configuration reuse the reading, and a new map reads again.](layers/gate.md#prtsp--projecttests--the-gates-read-the-projects-tests-through-the-source-the-project-declares)
 
-- [PRJTS-B04 — The tests of a set of files come in the order the files are given, and in each file in the order of their lines; tests of other files are left out.](layers/gate.md#prjts--projecttests--the-gates-read-the-projects-tests-through-the-source-the-project-declares)
+- [PRTSP-B04 — The tests of a set of files come in the order the files are given, and in each file in the order of their lines; tests of other files are left out.](layers/gate.md#prtsp--projecttests--the-gates-read-the-projects-tests-through-the-source-the-project-declares)
 
-- [PRJTS-B05 — An error of the source is returned with the declaration, never taken for a project without tests.](layers/gate.md#prjts--projecttests--the-gates-read-the-projects-tests-through-the-source-the-project-declares)
+- [PRTSP-B05 — An error of the source is returned with the declaration, never taken for a project without tests.](layers/gate.md#prtsp--projecttests--the-gates-read-the-projects-tests-through-the-source-the-project-declares)
 
-- [PRJTS-B06 — Support files are not read as tests, and are dropped from any list of test paths the gates confront.](layers/gate.md#prjts--projecttests--the-gates-read-the-projects-tests-through-the-source-the-project-declares)
+- [PRTSP-B06 — Support files are not read as tests, and are dropped from any list of test paths the gates confront.](layers/gate.md#prtsp--projecttests--the-gates-read-the-projects-tests-through-the-source-the-project-declares)
 
-- [PRJTS-B07 — Under `--index` a test's line is a line of the content the gates read: a pattern scans the files through the current source, and what a script lists of a file whose tree holds something else than the source is left out. (`projectTests`, `sameAsSource`)](layers/gate.md#prjts--projecttests--the-gates-read-the-projects-tests-through-the-source-the-project-declares)
+- [PRTSP-B07 — Under `--index` a test's line is a line of the content the gates read: a pattern scans the files through the current source, and what a script lists of a file whose tree holds something else than the source is left out. (`projectTests`, `sameAsSource`)](layers/gate.md#prtsp--projecttests--the-gates-read-the-projects-tests-through-the-source-the-project-declares)
 
-- [PRJTS-B08 — The project's tests are offered to the commands as the gates read them, with whether the project declares how its tests are written. (`ProjectTests`)](layers/gate.md#prjts--projecttests--the-gates-read-the-projects-tests-through-the-source-the-project-declares)
+- [PRTSP-B08 — The project's tests are offered to the commands as the gates read them, with whether the project declares how its tests are written. (`ProjectTests`)](layers/gate.md#prtsp--projecttests--the-gates-read-the-projects-tests-through-the-source-the-project-declares)
 
-- [PRJTS-B09 — In a project of several dialects each test file is read by its own dialect's `tests` source — its pattern, or its script given only its files —, and the tests found are united; a file whose dialect declares no source is left unread. With one dialect its source reads every test file, as before.](layers/gate.md#prjts--projecttests--the-gates-read-the-projects-tests-through-the-source-the-project-declares)
+- [PRTSP-B09 — In a project of several dialects each test file is read by its own dialect's `tests` source — its pattern, or its script given only its files —, and the tests found are united; a file whose dialect declares no source is left unread. With one dialect its source reads every test file, as before.](layers/gate.md#prtsp--projecttests--the-gates-read-the-projects-tests-through-the-source-the-project-declares)
 
-- [PRJTS-E01 — REF[PRJTS-B05]: the source fails or answers outside its contract](layers/gate.md#prjts--projecttests--the-gates-read-the-projects-tests-through-the-source-the-project-declares)
+- [PRTSP-E01 — REF[PRTSP-B05]: the source fails or answers outside its contract](layers/gate.md#prtsp--projecttests--the-gates-read-the-projects-tests-through-the-source-the-project-declares)
 
 ### [PRGTP — PromotableGates — identifies clean informative gates ready for promotion to blocking](layers/gate.md#prgtp--promotablegates--identifies-clean-informative-gates-ready-for-promotion-to-blocking)
 
@@ -6738,33 +6738,33 @@ in `layers/`.
 
 - [RVRNR-X01 — Does not rewrite a revision cited without its unit code.](layers/gate.md#rvrnr--revisionrenumber--the-revisions-a-branch-added-move-to-a-free-number-when-the-base-took-theirs)
 
-### [RSKGT — Risk gates — risks, threats and vulnerabilities confronted with their numbers, owners, decisions, code and deadlines](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
+### [RSKIX — Risk gates — risks, threats and vulnerabilities confronted with their numbers, owners, decisions, code and deadlines](layers/gate.md#rskix--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
 
-- [RSKGT-B01 — Each risk whose exposure is its probability times its impact, each read as a number or a word of the layer's scale, passes; a layer that names no probability, impact or exposure column is skipped. (`checkRiskExposureComputed`, `riskNumber`)](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
+- [RSKIX-B01 — Each risk whose exposure is its probability times its impact, each read as a number or a word of the layer's scale, passes; a layer that names no probability, impact or exposure column is skipped. (`checkRiskExposureComputed`, `riskNumber`)](layers/gate.md#rskix--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
 
-- [RSKGT-B02 — Each risk naming an owner among the layer's `owners:` passes; with no `owners:`, every risk naming one is pending, the roles left to declare. (`checkRiskOwned`)](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
+- [RSKIX-B02 — Each risk naming an owner among the layer's `owners:` passes; with no `owners:`, every risk naming one is pending, the roles left to declare. (`checkRiskOwned`)](layers/gate.md#rskix--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
 
-- [RSKGT-B03 — Each open risk — so written, or with no status — at or above `respond_at:` whose response names a record of the map, or links to a file that exists, passes; a risk below it, or closed, is not asked. (`checkRiskResponded`, `responseNamed`)](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
+- [RSKIX-B03 — Each open risk — so written, or with no status — at or above `respond_at:` whose response names a record of the map, or links to a file that exists, passes; a risk below it, or closed, is not asked. (`checkRiskResponded`, `responseNamed`)](layers/gate.md#rskix--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
 
-- [RSKGT-B04 — Each accepted risk or vulnerability whose row cites an accepted ADR or decision passes. (`checkRiskAcceptedDecided`)](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
+- [RSKIX-B04 — Each accepted risk or vulnerability whose row cites an accepted ADR or decision passes. (`checkRiskAcceptedDecided`)](layers/gate.md#rskix--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
 
-- [RSKGT-B05 — Each threat whose control is implemented or tested, cited by a file of code or a test, passes. (`checkThreatControlled`)](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
+- [RSKIX-B05 — Each threat whose control is implemented or tested, cited by a file of code or a test, passes. (`checkThreatControlled`)](layers/gate.md#rskix--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
 
-- [RSKGT-B06 — An open vulnerability is due the days its canonical severity's deadline gives after it was found — its `found` column, else the commit that first wrote its code into the file —; none past due passes, and a severity with no deadline is not asked. (`checkVulnerabilityDeadline`, `severityOf`, `foundAt`)](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
+- [RSKIX-B06 — An open vulnerability is due the days its canonical severity's deadline gives after it was found — its `found` column, else the commit that first wrote its code into the file —; none past due passes, and a severity with no deadline is not asked. (`checkVulnerabilityDeadline`, `severityOf`, `foundAt`)](layers/gate.md#rskix--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
 
-- [RSKGT-B07 — `data-class-honoured` is a judgment on the data-class layers whose question reads each datum of a secret or confidential class against the code that handles it: a log, an event, a message or a response its row does not allow fails naming where.](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
+- [RSKIX-B07 — `data-class-honoured` is a judgment on the data-class layers whose question reads each datum of a secret or confidential class against the code that handles it: a log, an event, a message or a response its row does not allow fails naming where.](layers/gate.md#rskix--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
 
-- [RSKGT-E01 — A risk's exposure is not its probability times its impact, or one of the three is neither a number nor a word of the scale.](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
+- [RSKIX-E01 — A risk's exposure is not its probability times its impact, or one of the three is neither a number nor a word of the scale.](layers/gate.md#rskix--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
 
-- [RSKGT-E02 — A risk names no owner, or one the layer's `owners:` does not declare.](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
+- [RSKIX-E02 — A risk names no owner, or one the layer's `owners:` does not declare.](layers/gate.md#rskix--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
 
-- [RSKGT-E03 — An open risk at or above `respond_at:` whose response names no record that exists and links to no file.](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
+- [RSKIX-E03 — An open risk at or above `respond_at:` whose response names no record that exists and links to no file.](layers/gate.md#rskix--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
 
-- [RSKGT-E04 — An accepted risk or vulnerability whose row cites no accepted decision.](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
+- [RSKIX-E04 — An accepted risk or vulnerability whose row cites no accepted decision.](layers/gate.md#rskix--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
 
-- [RSKGT-E05 — A threat whose control is said implemented or tested, cited by no code nor test.](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
+- [RSKIX-E05 — A threat whose control is said implemented or tested, cited by no code nor test.](layers/gate.md#rskix--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
 
-- [RSKGT-E06 — An open vulnerability past its deadline; one with no date to count from.](layers/gate.md#rskgt--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
+- [RSKIX-E06 — An open vulnerability past its deadline; one with no date to count from.](layers/gate.md#rskix--risk-gates--risks-threats-and-vulnerabilities-confronted-with-their-numbers-owners-decisions-code-and-deadlines)
 
 ### [RTDCL — RouteDeclared — a screen declares how one arrives, and names its neighbours](layers/gate.md#rtdcl--routedeclared--a-screen-declares-how-one-arrives-and-names-its-neighbours)
 
@@ -7038,31 +7038,31 @@ in `layers/`.
 
 - [SCIDS-X04 — Does not renumber the scenarios, even knowing the fix.](layers/gate.md#scids--scenarioidentity--two-scenarios-of-the-same-feature-cannot-share-one-code)
 
-### [SCLTR — ScenarioLetterDeclared — the letter of a scenario code exists in the vocabulary](layers/gate.md#scltr--scenarioletterdeclared--the-letter-of-a-scenario-code-exists-in-the-vocabulary)
+### [SLDSC — ScenarioLetterDeclared — the letter of a scenario code exists in the vocabulary](layers/gate.md#sldsc--scenarioletterdeclared--the-letter-of-a-scenario-code-exists-in-the-vocabulary)
 
-- [SCLTR-B01 — An artifact that is not a feature leaves without a verdict: scenario codes live in features.](layers/gate.md#scltr--scenarioletterdeclared--the-letter-of-a-scenario-code-exists-in-the-vocabulary)
+- [SLDSC-B01 — An artifact that is not a feature leaves without a verdict: scenario codes live in features.](layers/gate.md#sldsc--scenarioletterdeclared--the-letter-of-a-scenario-code-exists-in-the-vocabulary)
 
-- [SCLTR-B02 — With no declared vocabulary the letters are the canonical ones (`RuleLetters`), as on the spec side (RLTYR-B05): a canonical letter passes and any other is reported.](layers/gate.md#scltr--scenarioletterdeclared--the-letter-of-a-scenario-code-exists-in-the-vocabulary)
+- [SLDSC-B02 — With no declared vocabulary the letters are the canonical ones (`RuleLetters`), as on the spec side (RLTYR-B05): a canonical letter passes and any other is reported.](layers/gate.md#sldsc--scenarioletterdeclared--the-letter-of-a-scenario-code-exists-in-the-vocabulary)
 
-- [SCLTR-B03 — A feature carrying no scenario code at all leaves without a verdict: there is nothing to judge.](layers/gate.md#scltr--scenarioletterdeclared--the-letter-of-a-scenario-code-exists-in-the-vocabulary)
+- [SLDSC-B03 — A feature carrying no scenario code at all leaves without a verdict: there is nothing to judge.](layers/gate.md#sldsc--scenarioletterdeclared--the-letter-of-a-scenario-code-exists-in-the-vocabulary)
 
-- [SCLTR-B04 — Every letter found inside the declared vocabulary passes.](layers/gate.md#scltr--scenarioletterdeclared--the-letter-of-a-scenario-code-exists-in-the-vocabulary)
+- [SLDSC-B04 — Every letter found inside the declared vocabulary passes.](layers/gate.md#sldsc--scenarioletterdeclared--the-letter-of-a-scenario-code-exists-in-the-vocabulary)
 
-- [SCLTR-B05 — A letter outside the vocabulary is reported as a DIVERGENCE, never as a failure — the nature may deserve declaring, and that decision is not the gate's.](layers/gate.md#scltr--scenarioletterdeclared--the-letter-of-a-scenario-code-exists-in-the-vocabulary)
+- [SLDSC-B05 — A letter outside the vocabulary is reported as a DIVERGENCE, never as a failure — the nature may deserve declaring, and that decision is not the gate's.](layers/gate.md#sldsc--scenarioletterdeclared--the-letter-of-a-scenario-code-exists-in-the-vocabulary)
 
-- [SCLTR-B06 — The verdict NAMES the letters that are outside and the codes that carry them, because that is what the reader needs in order to choose between declaring and remapping.](layers/gate.md#scltr--scenarioletterdeclared--the-letter-of-a-scenario-code-exists-in-the-vocabulary)
+- [SLDSC-B06 — The verdict NAMES the letters that are outside and the codes that carry them, because that is what the reader needs in order to choose between declaring and remapping.](layers/gate.md#sldsc--scenarioletterdeclared--the-letter-of-a-scenario-code-exists-in-the-vocabulary)
 
-- [SCLTR-B07 — Codes sharing one unknown letter are grouped into a SINGLE line — eight scenarios with the same invented letter are one finding, not eight.](layers/gate.md#scltr--scenarioletterdeclared--the-letter-of-a-scenario-code-exists-in-the-vocabulary)
+- [SLDSC-B07 — Codes sharing one unknown letter are grouped into a SINGLE line — eight scenarios with the same invented letter are one finding, not eight.](layers/gate.md#sldsc--scenarioletterdeclared--the-letter-of-a-scenario-code-exists-in-the-vocabulary)
 
-- [SCLTR-I01 — The scan is over the SHAPE of a code, never over the vocabulary. Reusing the shared scenario parser would make the gate blind to exactly what it exists to find: that parser builds its pattern FROM the declared letters, so a code with an invented letter is precisely what it discards. The vocabulary enters afterwards, when judging each letter found.](layers/gate.md#scltr--scenarioletterdeclared--the-letter-of-a-scenario-code-exists-in-the-vocabulary)
+- [SLDSC-I01 — The scan is over the SHAPE of a code, never over the vocabulary. Reusing the shared scenario parser would make the gate blind to exactly what it exists to find: that parser builds its pattern FROM the declared letters, so a code with an invented letter is precisely what it discards. The vocabulary enters afterwards, when judging each letter found.](layers/gate.md#sldsc--scenarioletterdeclared--the-letter-of-a-scenario-code-exists-in-the-vocabulary)
 
-- [SCLTR-I02 — The code-length pattern is read at EVERY call, not frozen once. It comes from the project's Structure, which loads after the package globals — a pattern built once at load time would freeze the default and silently ignore the project's declaration.](layers/gate.md#scltr--scenarioletterdeclared--the-letter-of-a-scenario-code-exists-in-the-vocabulary)
+- [SLDSC-I02 — The code-length pattern is read at EVERY call, not frozen once. It comes from the project's Structure, which loads after the package globals — a pattern built once at load time would freeze the default and silently ignore the project's declaration.](layers/gate.md#sldsc--scenarioletterdeclared--the-letter-of-a-scenario-code-exists-in-the-vocabulary)
 
-- [SCLTR-I03 — A valid letter is never named in the verdict, even when the same feature carries invented ones. Reporting what is correct alongside what is not would make the reader hunt for the real finding.](layers/gate.md#scltr--scenarioletterdeclared--the-letter-of-a-scenario-code-exists-in-the-vocabulary)
+- [SLDSC-I03 — A valid letter is never named in the verdict, even when the same feature carries invented ones. Reporting what is correct alongside what is not would make the reader hunt for the real finding.](layers/gate.md#sldsc--scenarioletterdeclared--the-letter-of-a-scenario-code-exists-in-the-vocabulary)
 
-- [SCLTR-X01 — Does not decide whether the invented letter should be declared or remapped.](layers/gate.md#scltr--scenarioletterdeclared--the-letter-of-a-scenario-code-exists-in-the-vocabulary)
+- [SLDSC-X01 — Does not decide whether the invented letter should be declared or remapped.](layers/gate.md#sldsc--scenarioletterdeclared--the-letter-of-a-scenario-code-exists-in-the-vocabulary)
 
-- [SCLTR-X02 — Does not judge the TAGS accompanying the code, only the letter of the code itself.](layers/gate.md#scltr--scenarioletterdeclared--the-letter-of-a-scenario-code-exists-in-the-vocabulary)
+- [SLDSC-X02 — Does not judge the TAGS accompanying the code, only the letter of the code itself.](layers/gate.md#sldsc--scenarioletterdeclared--the-letter-of-a-scenario-code-exists-in-the-vocabulary)
 
 ### [STASC — ScenarioTypeAligned — scenario classification tags must match the code nature letter](layers/gate.md#stasc--scenariotypealigned--scenario-classification-tags-must-match-the-code-nature-letter)
 
@@ -7162,13 +7162,13 @@ in `layers/`.
 
 - [SBGRD-E01 — REF[SBGRD-B02]: an undeclared exported-function pattern is answered by B02: undetermined, and it says so](layers/gate.md#sbgrd--siblingguard--sibling-functions-treat-the-same-parameter-consistently)
 
-### [SNGTU — SingleTestPerUnit — a unit has one test file per test layer](layers/gate.md#sngtu--singletestperunit--a-unit-has-one-test-file-per-test-layer)
+### [STPUS — SingleTestPerUnit — a unit has one test file per test layer](layers/gate.md#stpus--singletestperunit--a-unit-has-one-test-file-per-test-layer)
 
-- [SNGTU-B01 — A unit tested by more than one file in the same test layer fails, naming the layer and the files; files in different layers are not a split.](layers/gate.md#sngtu--singletestperunit--a-unit-has-one-test-file-per-test-layer)
+- [STPUS-B01 — A unit tested by more than one file in the same test layer fails, naming the layer and the files; files in different layers are not a split.](layers/gate.md#stpus--singletestperunit--a-unit-has-one-test-file-per-test-layer)
 
-- [SNGTU-B02 — A `@split-test: <why>` in any of the files of a layer declares the split, and the unit passes for that layer.](layers/gate.md#sngtu--singletestperunit--a-unit-has-one-test-file-per-test-layer)
+- [STPUS-B02 — A `@split-test: <why>` in any of the files of a layer declares the split, and the unit passes for that layer.](layers/gate.md#stpus--singletestperunit--a-unit-has-one-test-file-per-test-layer)
 
-- [SNGTU-B03 — A node that is not code, and a unit no test file tests, are skipped; without a map the gate is pending.](layers/gate.md#sngtu--singletestperunit--a-unit-has-one-test-file-per-test-layer)
+- [STPUS-B03 — A node that is not code, and a unit no test file tests, are skipped; without a map the gate is pending.](layers/gate.md#stpus--singletestperunit--a-unit-has-one-test-file-per-test-layer)
 
 ### [SFMSP — SpecFeatureMatch — every requirement the spec DEFINES has at least one scenario](layers/gate.md#sfmsp--specfeaturematch--every-requirement-the-spec-defines-has-at-least-one-scenario)
 
@@ -7224,21 +7224,21 @@ in `layers/`.
 
 - [SFMSP-E02 — A feature the map links to the spec is no longer on disk.](layers/gate.md#sfmsp--specfeaturematch--every-requirement-the-spec-defines-has-at-least-one-scenario)
 
-### [VTRST — StateTransitions — every change of a visual unit is proven through what the screen shows](layers/gate.md#vtrst--statetransitions--every-change-of-a-visual-unit-is-proven-through-what-the-screen-shows)
+### [STTRS — StateTransitions — every change of a visual unit is proven through what the screen shows](layers/gate.md#sttrs--statetransitions--every-change-of-a-visual-unit-is-proven-through-what-the-screen-shows)
 
-- [VTRST-B01 — A node that is not code, a code file with no spec beside it and a spec with no code leave both gates without a verdict.](layers/gate.md#vtrst--statetransitions--every-change-of-a-visual-unit-is-proven-through-what-the-screen-shows)
+- [STTRS-B01 — A node that is not code, a code file with no spec beside it and a spec with no code leave both gates without a verdict.](layers/gate.md#sttrs--statetransitions--every-change-of-a-visual-unit-is-proven-through-what-the-screen-shows)
 
-- [VTRST-B02 — `validation-transitions` fails naming each validation — of `Validations` and of `Presentation validations` — that no State Flow row names as its trigger; a spec with no validation leaves without a verdict.](layers/gate.md#vtrst--statetransitions--every-change-of-a-visual-unit-is-proven-through-what-the-screen-shows)
+- [STTRS-B02 — `validation-transitions` fails naming each validation — of `Validations` and of `Presentation validations` — that no State Flow row names as its trigger; a spec with no validation leaves without a verdict.](layers/gate.md#sttrs--statetransitions--every-change-of-a-visual-unit-is-proven-through-what-the-screen-shows)
 
-- [VTRST-B03 — A transition counts only when its From and To are states the spec registers; one from or to an unknown state is named with both ends.](layers/gate.md#vtrst--statetransitions--every-change-of-a-visual-unit-is-proven-through-what-the-screen-shows)
+- [STTRS-B03 — A transition counts only when its From and To are states the spec registers; one from or to an unknown state is named with both ends.](layers/gate.md#sttrs--statetransitions--every-change-of-a-visual-unit-is-proven-through-what-the-screen-shows)
 
-- [VTRST-B04 — A validation whose row says `@no-state: <reason>` is not asked; one that says `@no-state` with no reason is still asked, and named as an exemption with no reason.](layers/gate.md#vtrst--statetransitions--every-change-of-a-visual-unit-is-proven-through-what-the-screen-shows)
+- [STTRS-B04 — A validation whose row says `@no-state: <reason>` is not asked; one that says `@no-state` with no reason is still asked, and named as an exemption with no reason.](layers/gate.md#sttrs--statetransitions--every-change-of-a-visual-unit-is-proven-through-what-the-screen-shows)
 
-- [VTRST-B06 — A section is found at any heading level — `### Validações` nested under `## Rules` — and ends at the next heading of its level or above.](layers/gate.md#vtrst--statetransitions--every-change-of-a-visual-unit-is-proven-through-what-the-screen-shows)
+- [STTRS-B06 — A section is found at any heading level — `### Validações` nested under `## Rules` — and ends at the next heading of its level or above.](layers/gate.md#sttrs--statetransitions--every-change-of-a-visual-unit-is-proven-through-what-the-screen-shows)
 
-- [VTRST-B05 — `error-message-declared` fails naming each error that cites no message code of the unit, and each that cites codes the Messages section does not catalog; `@no-message: <reason>` on its row exempts it; a spec with no error leaves without a verdict.](layers/gate.md#vtrst--statetransitions--every-change-of-a-visual-unit-is-proven-through-what-the-screen-shows)
+- [STTRS-B05 — `error-message-declared` fails naming each error that cites no message code of the unit, and each that cites codes the Messages section does not catalog; `@no-message: <reason>` on its row exempts it; a spec with no error leaves without a verdict.](layers/gate.md#sttrs--statetransitions--every-change-of-a-visual-unit-is-proven-through-what-the-screen-shows)
 
-- [VTRST-E01 — The spec beside the code file cannot be read, or there is none.](layers/gate.md#vtrst--statetransitions--every-change-of-a-visual-unit-is-proven-through-what-the-screen-shows)
+- [STTRS-E01 — The spec beside the code file cannot be read, or there is none.](layers/gate.md#sttrs--statetransitions--every-change-of-a-visual-unit-is-proven-through-what-the-screen-shows)
 
 ### [STRQS — StatesRequired — every spec of a layer registers the states the project requires of it](layers/gate.md#strqs--statesrequired--every-spec-of-a-layer-registers-the-states-the-project-requires-of-it)
 
@@ -7264,47 +7264,47 @@ in `layers/`.
 
 - [SYMXS-E02 — No map is built.](layers/gate.md#symxs--symbolexists--a-name-marked-as-a-symbol-is-in-the-projects-code)
 
-### [THSAS — TestHasAssertion — every test asserts something in its body](layers/gate.md#thsas--testhasassertion--every-test-asserts-something-in-its-body)
+### [THATS — TestHasAssertion — every test asserts something in its body](layers/gate.md#thats--testhasassertion--every-test-asserts-something-in-its-body)
 
-- [THSAS-B01 — A test whose body holds no assertion fails, each named by its line and title; a file whose tests all assert passes.](layers/gate.md#thsas--testhasassertion--every-test-asserts-something-in-its-body)
+- [THATS-B01 — A test whose body holds no assertion fails, each named by its line and title; a file whose tests all assert passes.](layers/gate.md#thats--testhasassertion--every-test-asserts-something-in-its-body)
 
-- [THSAS-B02 — A test's body is the block its line opens: a line ending in a bracket or `do` closes on the first later line back at its indentation that starts with a closer; any other line that opens a block ends it before the first later line back at its indentation; a line whose next line is not deeper is a block by itself. (`blockEnd`)](layers/gate.md#thsas--testhasassertion--every-test-asserts-something-in-its-body)
+- [THATS-B02 — A test's body is the block its line opens: a line ending in a bracket or `do` closes on the first later line back at its indentation that starts with a closer; any other line that opens a block ends it before the first later line back at its indentation; a line whose next line is not deeper is a block by itself. (`blockEnd`)](layers/gate.md#thats--testhasassertion--every-test-asserts-something-in-its-body)
 
-- [THSAS-B03 — A line that starts inside a multi-line literal — opened by a backtick or a triple quote — is text, and never ends a block; a backtick quoted alone is a character, not a delimiter.](layers/gate.md#thsas--testhasassertion--every-test-asserts-something-in-its-body)
+- [THATS-B03 — A line that starts inside a multi-line literal — opened by a backtick or a triple quote — is text, and never ends a block; a backtick quoted alone is a character, not a delimiter.](layers/gate.md#thats--testhasassertion--every-test-asserts-something-in-its-body)
 
-- [THSAS-B04 — With `labels: true` on the gate, a test opened and closed on its own line with an empty block is a label for the block around it, and that block is what must assert; without it, the empty test is a test with no assertion.](layers/gate.md#thsas--testhasassertion--every-test-asserts-something-in-its-body)
+- [THATS-B04 — With `labels: true` on the gate, a test opened and closed on its own line with an empty block is a label for the block around it, and that block is what must assert; without it, the empty test is a test with no assertion.](layers/gate.md#thats--testhasassertion--every-test-asserts-something-in-its-body)
 
-- [THSAS-B05 — When the tests source says where a test ends (`end`), its body runs from its line to that one.](layers/gate.md#thsas--testhasassertion--every-test-asserts-something-in-its-body)
+- [THATS-B05 — When the tests source says where a test ends (`end`), its body runs from its line to that one.](layers/gate.md#thats--testhasassertion--every-test-asserts-something-in-its-body)
 
-- [THSAS-B06 — A node that is not a test or is a support file, a project with no tests source or no assertion, and a file where the source lists no test are skipped.](layers/gate.md#thsas--testhasassertion--every-test-asserts-something-in-its-body)
+- [THATS-B06 — A node that is not a test or is a support file, a project with no tests source or no assertion, and a file where the source lists no test are skipped.](layers/gate.md#thats--testhasassertion--every-test-asserts-something-in-its-body)
 
-- [THSAS-B07 — A test that carries `@no-assert: <why>` in its body or on the line above it is left out; a waiver with no reason waives nothing.](layers/gate.md#thsas--testhasassertion--every-test-asserts-something-in-its-body)
+- [THATS-B07 — A test that carries `@no-assert: <why>` in its body or on the line above it is left out; a waiver with no reason waives nothing.](layers/gate.md#thats--testhasassertion--every-test-asserts-something-in-its-body)
 
-- [THSAS-B08 — A test listed at a line the content does not have is read as an empty body, never past the content's end. (`checkTestHasAssertion`, `testBody`)](layers/gate.md#thsas--testhasassertion--every-test-asserts-something-in-its-body)
+- [THATS-B08 — A test listed at a line the content does not have is read as an empty body, never past the content's end. (`checkTestHasAssertion`, `testBody`)](layers/gate.md#thats--testhasassertion--every-test-asserts-something-in-its-body)
 
-- [THSAS-B09 — A line back at the opener's indentation that starts with a closer and ends opening a block — the table of an `it.each([` closing into the test's body, a `} else {` — goes on with the block; only a closer that opens nothing ends it. (`blockEnd`)](layers/gate.md#thsas--testhasassertion--every-test-asserts-something-in-its-body)
+- [THATS-B09 — A line back at the opener's indentation that starts with a closer and ends opening a block — the table of an `it.each([` closing into the test's body, a `} else {` — goes on with the block; only a closer that opens nothing ends it. (`blockEnd`)](layers/gate.md#thats--testhasassertion--every-test-asserts-something-in-its-body)
 
-- [THSAS-E01 — The tests cannot be listed (a script that fails, output outside the contract), or the assertion does not compile](layers/gate.md#thsas--testhasassertion--every-test-asserts-something-in-its-body)
+- [THATS-E01 — The tests cannot be listed (a script that fails, output outside the contract), or the assertion does not compile](layers/gate.md#thats--testhasassertion--every-test-asserts-something-in-its-body)
 
-### [TLVCD — TestLevelCodes — each scenario references only codes its test level accepts](layers/gate.md#tlvcd--testlevelcodes--each-scenario-references-only-codes-its-test-level-accepts)
+### [TLCTS — TestLevelCodes — each scenario references only codes its test level accepts](layers/gate.md#tlcts--testlevelcodes--each-scenario-references-only-codes-its-test-level-accepts)
 
-- [TLVCD-B01 — A node that is not a feature leaves with `Skip`.](layers/gate.md#tlvcd--testlevelcodes--each-scenario-references-only-codes-its-test-level-accepts)
+- [TLCTS-B01 — A node that is not a feature leaves with `Skip`.](layers/gate.md#tlcts--testlevelcodes--each-scenario-references-only-codes-its-test-level-accepts)
 
-- [TLVCD-B02 — A project that declares no filter per level leaves with `Skip`: every level accepts every code.](layers/gate.md#tlvcd--testlevelcodes--each-scenario-references-only-codes-its-test-level-accepts)
+- [TLCTS-B02 — A project that declares no filter per level leaves with `Skip`: every level accepts every code.](layers/gate.md#tlcts--testlevelcodes--each-scenario-references-only-codes-its-test-level-accepts)
 
-- [TLVCD-B03 — A feature with no scenario tagged with a level that declares a filter leaves with `Skip`.](layers/gate.md#tlvcd--testlevelcodes--each-scenario-references-only-codes-its-test-level-accepts)
+- [TLCTS-B03 — A feature with no scenario tagged with a level that declares a filter leaves with `Skip`.](layers/gate.md#tlcts--testlevelcodes--each-scenario-references-only-codes-its-test-level-accepts)
 
-- [TLVCD-B04 — A level that declares `allow` accepts only the codes that match one of its patterns; any other code of its scenarios fails.](layers/gate.md#tlvcd--testlevelcodes--each-scenario-references-only-codes-its-test-level-accepts)
+- [TLCTS-B04 — A level that declares `allow` accepts only the codes that match one of its patterns; any other code of its scenarios fails.](layers/gate.md#tlcts--testlevelcodes--each-scenario-references-only-codes-its-test-level-accepts)
 
-- [TLVCD-B05 — A level that declares `exclude` refuses the codes that match one of its patterns, even when `allow` accepts them.](layers/gate.md#tlvcd--testlevelcodes--each-scenario-references-only-codes-its-test-level-accepts)
+- [TLCTS-B05 — A level that declares `exclude` refuses the codes that match one of its patterns, even when `allow` accepts them.](layers/gate.md#tlcts--testlevelcodes--each-scenario-references-only-codes-its-test-level-accepts)
 
-- [TLVCD-B06 — Every code of the scenario is confronted, not only the first, and without the `#NN` scenario suffix.](layers/gate.md#tlvcd--testlevelcodes--each-scenario-references-only-codes-its-test-level-accepts)
+- [TLCTS-B06 — Every code of the scenario is confronted, not only the first, and without the `#NN` scenario suffix.](layers/gate.md#tlcts--testlevelcodes--each-scenario-references-only-codes-its-test-level-accepts)
 
-- [TLVCD-B07 — The failure names each refused code with the level that refused it, sorted.](layers/gate.md#tlvcd--testlevelcodes--each-scenario-references-only-codes-its-test-level-accepts)
+- [TLCTS-B07 — The failure names each refused code with the level that refused it, sorted.](layers/gate.md#tlcts--testlevelcodes--each-scenario-references-only-codes-its-test-level-accepts)
 
-- [TLVCD-B08 — When every confronted code is accepted, the gate passes.](layers/gate.md#tlvcd--testlevelcodes--each-scenario-references-only-codes-its-test-level-accepts)
+- [TLCTS-B08 — When every confronted code is accepted, the gate passes.](layers/gate.md#tlcts--testlevelcodes--each-scenario-references-only-codes-its-test-level-accepts)
 
-- [TLVCD-B09 — The levels are read from every gate entry that runs this check; two entries declaring the same level add their lists together, and a `levels` on an entry of another check is not read.](layers/gate.md#tlvcd--testlevelcodes--each-scenario-references-only-codes-its-test-level-accepts)
+- [TLCTS-B09 — The levels are read from every gate entry that runs this check; two entries declaring the same level add their lists together, and a `levels` on an entry of another check is not read.](layers/gate.md#tlcts--testlevelcodes--each-scenario-references-only-codes-its-test-level-accepts)
 
 ### [TSRCH — TestReach — a test reaches the unit it says it tests](layers/gate.md#tsrch--testreach--a-test-reaches-the-unit-it-says-it-tests)
 
@@ -7496,11 +7496,11 @@ in `layers/`.
 
 - [TQETS-E02 — A flow of the E2E surface, or a code file of the map, cannot be read.](layers/gate.md#tqets--testidqueriedexists--every-handle-queried-by-an-e2e-flow-must-exist-in-code)
 
-### [RTSRT — TestsRetried — a test that passed only on a retry under load stays in sight](layers/gate.md#rtsrt--testsretried--a-test-that-passed-only-on-a-retry-under-load-stays-in-sight)
+### [TSRTA — TestsRetried — a test that passed only on a retry under load stays in sight](layers/gate.md#tsrta--testsretried--a-test-that-passed-only-on-a-retry-under-load-stays-in-sight)
 
-- [RTSRT-B01 — A test file with no test passed on retry in the last 7 days passes. (`checkTestsRetried`)](layers/gate.md#rtsrt--testsretried--a-test-that-passed-only-on-a-retry-under-load-stays-in-sight)
+- [TSRTA-B01 — A test file with no test passed on retry in the last 7 days passes. (`checkTestsRetried`)](layers/gate.md#tsrta--testsretried--a-test-that-passed-only-on-a-retry-under-load-stays-in-sight)
 
-- [RTSRT-B02 — A test file whose tests passed on retry in the last 7 days fails, informing: each test, how many times, the load of the last one; a test retried 3 times or more reads as unstable. A retry older than 7 days, or of another file, does not count.](layers/gate.md#rtsrt--testsretried--a-test-that-passed-only-on-a-retry-under-load-stays-in-sight)
+- [TSRTA-B02 — A test file whose tests passed on retry in the last 7 days fails, informing: each test, how many times, the load of the last one; a test retried 3 times or more reads as unstable. A retry older than 7 days, or of another file, does not count.](layers/gate.md#tsrta--testsretried--a-test-that-passed-only-on-a-retry-under-load-stays-in-sight)
 
 ### [TRDCT — TriggerDeclared — cited compliance triggers and obligations must exist in the declared vocabulary](layers/gate.md#trdct--triggerdeclared--cited-compliance-triggers-and-obligations-must-exist-in-the-declared-vocabulary)
 
@@ -7550,41 +7550,41 @@ in `layers/`.
 
 - [TRDCT-E02 — A pack the project declares cannot be loaded.](layers/gate.md#trdct--triggerdeclared--cited-compliance-triggers-and-obligations-must-exist-in-the-declared-vocabulary)
 
-### [UNTCP — UnitComplete — the pieces that realize a spec EXIST](layers/gate.md#untcp--unitcomplete--the-pieces-that-realize-a-spec-exist)
+### [UNCMA — UnitComplete — the pieces that realize a spec EXIST](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist)
 
-- [UNTCP-B01 — An artifact that is not a spec leaves without a verdict: only the spec has a unit to demand.](layers/gate.md#untcp--unitcomplete--the-pieces-that-realize-a-spec-exist)
+- [UNCMA-B01 — An artifact that is not a spec leaves without a verdict: only the spec has a unit to demand.](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist)
 
-- [UNTCP-B02 — A RECOGNIZED layer (declarative regime) leaves without a verdict: it has neither spec nor unit by definition.](layers/gate.md#untcp--unitcomplete--the-pieces-that-realize-a-spec-exist)
+- [UNCMA-B02 — A RECOGNIZED layer (declarative regime) leaves without a verdict: it has neither spec nor unit by definition.](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist)
 
-- [UNTCP-B03 — Without a map the verdict is UNDETERMINED. Approving without being able to look would be asserting what was not measured.](layers/gate.md#untcp--unitcomplete--the-pieces-that-realize-a-spec-exist)
+- [UNCMA-B03 — Without a map the verdict is UNDETERMINED. Approving without being able to look would be asserting what was not measured.](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist)
 
-- [UNTCP-B04 — A spec with the three pieces linked passes.](layers/gate.md#untcp--unitcomplete--the-pieces-that-realize-a-spec-exist)
+- [UNCMA-B04 — A spec with the three pieces linked passes.](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist)
 
-- [UNTCP-B05 — A spec missing some piece fails, and the verdict NAMES which ones are missing and where each one is born.](layers/gate.md#untcp--unitcomplete--the-pieces-that-realize-a-spec-exist)
+- [UNCMA-B05 — A spec missing some piece fails, and the verdict NAMES which ones are missing and where each one is born.](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist)
 
-- [UNTCP-B06 — The layer may waive a piece as a block, declared in the Structure.](layers/gate.md#untcp--unitcomplete--the-pieces-that-realize-a-spec-exist)
+- [UNCMA-B06 — The layer may waive a piece as a block, declared in the Structure.](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist)
 
-- [UNTCP-B07 — The unit may waive a piece in the spec itself, with a written reason — it is the granularity the per-layer waiver does not reach. @realizes SAIDA-R01](layers/gate.md#untcp--unitcomplete--the-pieces-that-realize-a-spec-exist)
+- [UNCMA-B07 — The unit may waive a piece in the spec itself, with a written reason — it is the granularity the per-layer waiver does not reach. @realizes DWODC-R01](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist)
 
-- [UNTCP-B08 — A piece declared TO BE DEVELOPED (`@TBD`) leaves the verdict a declared DIVERGENCE, never approved: it is DEBT, and it stays visible until someone writes it. Measured before the fix: `@TBD` shared a bucket with the permanent waiver, and a spec declaring three unwritten pieces came out green — the honest declaration erased the pending work from the radar. @realizes SAIDA-R02 @realizes SAIDA-R03](layers/gate.md#untcp--unitcomplete--the-pieces-that-realize-a-spec-exist)
+- [UNCMA-B08 — A piece declared TO BE DEVELOPED (`@TBD`) leaves the verdict a declared DIVERGENCE, never approved: it is DEBT, and it stays visible until someone writes it. Measured before the fix: `@TBD` shared a bucket with the permanent waiver, and a spec declaring three unwritten pieces came out green — the honest declaration erased the pending work from the radar. @realizes DWODC-R02 @realizes DWODC-R03](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist)
 
-- [UNTCP-B09 — A waiver written on a line that DEFINES a rule — its table row, its heading (`### CODE-S01: …`) or its bullet — is that rule's, not the unit's: only a marker on a line of its own waives a piece of the unit. Measured before the fix: the reference app had 308 unit failures, 293 of them per-rule `@no-code:` in table rows read as a unit waiver of code, feature and test.](layers/gate.md#untcp--unitcomplete--the-pieces-that-realize-a-spec-exist)
+- [UNCMA-B09 — A waiver written on a line that DEFINES a rule — its table row, its heading (`### CODE-S01: …`) or its bullet — is that rule's, not the unit's: only a marker on a line of its own waives a piece of the unit. Measured before the fix: the reference app had 308 unit failures, 293 of them per-rule `@no-code:` in table rows read as a unit waiver of code, feature and test.](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist)
 
-- [UNTCP-I01 — The test is reached in TWO hops — spec → feature → test —, because the one that points at the test is the feature. Checking the test directly on the spec would accuse the whole project of missing tests.](layers/gate.md#untcp--unitcomplete--the-pieces-that-realize-a-spec-exist)
+- [UNCMA-I01 — The test is reached in TWO hops — spec → feature → test —, because the one that points at the test is the feature. Checking the test directly on the spec would accuse the whole project of missing tests.](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist)
 
-- [UNTCP-I02 — Waiving the test and writing a scenario in the feature is a CONTRADICTION, and fails. The two assertions do not coexist: either the scenario is real and someone must prove it, or it should not exist.](layers/gate.md#untcp--unitcomplete--the-pieces-that-realize-a-spec-exist)
+- [UNCMA-I02 — Waiving the test and writing a scenario in the feature is a CONTRADICTION, and fails. The two assertions do not coexist: either the scenario is real and someone must prove it, or it should not exist.](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist)
 
-- [UNTCP-I03 — Waiving the test requires saying WHERE the proof is, and the place has to exist. An orphaned reference fails.](layers/gate.md#untcp--unitcomplete--the-pieces-that-realize-a-spec-exist)
+- [UNCMA-I03 — Waiving the test requires saying WHERE the proof is, and the place has to exist. An orphaned reference fails.](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist)
 
-- [UNTCP-I04 — The waiver holds only for the declared piece. Waiving one never waives the others.](layers/gate.md#untcp--unitcomplete--the-pieces-that-realize-a-spec-exist)
+- [UNCMA-I04 — The waiver holds only for the declared piece. Waiving one never waives the others.](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist)
 
-- [UNTCP-X01 — Does not confront whether the pieces MATCH one another — only whether they exist.](layers/gate.md#untcp--unitcomplete--the-pieces-that-realize-a-spec-exist)
+- [UNCMA-X01 — Does not confront whether the pieces MATCH one another — only whether they exist.](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist)
 
-- [UNTCP-X02 — Does not judge the QUALITY of any piece.](layers/gate.md#untcp--unitcomplete--the-pieces-that-realize-a-spec-exist)
+- [UNCMA-X02 — Does not judge the QUALITY of any piece.](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist)
 
-- [UNTCP-E01 — A test the map lists is no longer on disk while the gate looks for the test that the `@no-test` reference points at.](layers/gate.md#untcp--unitcomplete--the-pieces-that-realize-a-spec-exist)
+- [UNCMA-E01 — A test the map lists is no longer on disk while the gate looks for the test that the `@no-test` reference points at.](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist)
 
-- [UNTCP-E02 — A feature the spec is `covered-by` is no longer on disk while the gate counts the scenarios that would contradict `@no-test`.](layers/gate.md#untcp--unitcomplete--the-pieces-that-realize-a-spec-exist)
+- [UNCMA-E02 — A feature the spec is `covered-by` is no longer on disk while the gate counts the scenarios that would contradict `@no-test`.](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist)
 
 ### [VLANV — ValueAnchored — a replicated key is declared where it is used, and every copy carries the same value](layers/gate.md#vlanv--valueanchored--a-replicated-key-is-declared-where-it-is-used-and-every-copy-carries-the-same-value)
 
@@ -7672,47 +7672,47 @@ in `layers/`.
 
 - [VRBSV-X02 — Does not fail commits based on git commit dates of baseline images.](layers/gate.md#vrbsv--vrbaseline--ensures-visual-regression-scenarios-have-captured-reference-baseline-images)
 
-### [VRSTC — VRStatesCovered — each state of a visual unit tied to its visual regression, both ways](layers/gate.md#vrstc--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
+### [VSCVR — VRStatesCovered — each state of a visual unit tied to its visual regression, both ways](layers/gate.md#vscvr--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
 
-- [VRSTC-B01 — A node that is not code, a code file with no spec beside it (a part of the unit) and a spec with no code leave every gate without a verdict.](layers/gate.md#vrstc--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
+- [VSCVR-B01 — A node that is not code, a code file with no spec beside it (a part of the unit) and a spec with no code leave every gate without a verdict.](layers/gate.md#vscvr--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
 
-- [VRSTC-B02 — `vr-states-covered` fails naming each state of the spec with no VR scenario and no exemption, and the regime tag to use; with no state it leaves without a verdict.](layers/gate.md#vrstc--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
+- [VSCVR-B02 — `vr-states-covered` fails naming each state of the spec with no VR scenario and no exemption, and the regime tag to use; with no state it leaves without a verdict.](layers/gate.md#vscvr--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
 
-- [VRSTC-B03 — `vr-scenarios-tested` fails naming each VR scenario that no VR test names; with no VR scenario it leaves without a verdict.](layers/gate.md#vrstc--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
+- [VSCVR-B03 — `vr-scenarios-tested` fails naming each VR scenario that no VR test names; with no VR scenario it leaves without a verdict.](layers/gate.md#vscvr--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
 
-- [VRSTC-B04 — `vr-scenarios-tested` also fails naming each VR scenario with no image beside the unit, `<Unit>.{CODE}-VR-<state>` with an optional variant, as png, jpg, jpeg, webp, gif or svg, and the name to save it under.](layers/gate.md#vrstc--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
+- [VSCVR-B04 — `vr-scenarios-tested` also fails naming each VR scenario with no image beside the unit, `<Unit>.{CODE}-VR-<state>` with an optional variant, as png, jpg, jpeg, webp, gif or svg, and the name to save it under.](layers/gate.md#vscvr--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
 
-- [VRSTC-B05 — `vr-scenarios-of-states` fails naming each VR scenario of a state the spec does not register, and each VR scenario of a state the spec exempts with `@no-vr`.](layers/gate.md#vrstc--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
+- [VSCVR-B05 — `vr-scenarios-of-states` fails naming each VR scenario of a state the spec does not register, and each VR scenario of a state the spec exempts with `@no-vr`.](layers/gate.md#vscvr--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
 
-- [VRSTC-B06 — `vr-scenarios-of-states` fails naming each VR scenario that carries no state's code — a scenario capturing the whole unit at once.](layers/gate.md#vrstc--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
+- [VSCVR-B06 — `vr-scenarios-of-states` fails naming each VR scenario that carries no state's code — a scenario capturing the whole unit at once.](layers/gate.md#vscvr--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
 
-- [VRSTC-B07 — `vr-tests-of-scenarios` fails naming each VR state a test names with no VR scenario in the feature, and the tests that name it; with no VR test it leaves without a verdict.](layers/gate.md#vrstc--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
+- [VSCVR-B07 — `vr-tests-of-scenarios` fails naming each VR state a test names with no VR scenario in the feature, and the tests that name it; with no VR test it leaves without a verdict.](layers/gate.md#vscvr--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
 
-- [VRSTC-B08 — A VR scenario is a feature line carrying the visual-regime tag; its state is a `{CODE}-<state>` or `{CODE}-VR-<state>` code on that line.](layers/gate.md#vrstc--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
+- [VSCVR-B08 — A VR scenario is a feature line carrying the visual-regime tag; its state is a `{CODE}-<state>` or `{CODE}-VR-<state>` code on that line.](layers/gate.md#vscvr--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
 
-- [VRSTC-B09 — A test is of the unit when its path names the unit's code, when it sits beside the unit under the unit's name, or when a folder of its path is named after the unit; an image is never a test.](layers/gate.md#vrstc--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
+- [VSCVR-B09 — A test is of the unit when its path names the unit's code, when it sits beside the unit under the unit's name, or when a folder of its path is named after the unit; an image is never a test.](layers/gate.md#vscvr--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
 
-- [VRSTC-B10 — The State letter is the one of the project's rule type whose term or a section starts with "state" or "estado"; without one, `S`.](layers/gate.md#vrstc--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
+- [VSCVR-B10 — The State letter is the one of the project's rule type whose term or a section starts with "state" or "estado"; without one, `S`.](layers/gate.md#vscvr--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
 
-- [VRSTC-B11 — `vr-baseline` accepts the same image formats for a VR scenario's baseline.](layers/gate.md#vrstc--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
+- [VSCVR-B11 — `vr-baseline` accepts the same image formats for a VR scenario's baseline.](layers/gate.md#vscvr--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
 
-- [VRSTC-B13 — Every message the spec catalogs (the codes of its User Messages section) is captured like a state: a VR scenario `{CODE}-VR-M01`, a VR test and a baseline image, `@no-vr: <reason>` on its row exempting it — an error shows on the screen as its message, the state is the same.](layers/gate.md#vrstc--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
+- [VSCVR-B13 — Every message the spec catalogs (the codes of its User Messages section) is captured like a state: a VR scenario `{CODE}-VR-M01`, a VR test and a baseline image, `@no-vr: <reason>` on its row exempting it — an error shows on the screen as its message, the state is the same.](layers/gate.md#vscvr--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
 
-- [VRSTC-B14 — The states a spec registers are the codes in its States section — whose title may carry a note in parentheses — when it has one; a state code cited elsewhere registers nothing.](layers/gate.md#vrstc--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
+- [VSCVR-B14 — The states a spec registers are the codes in its States section — whose title may carry a note in parentheses — when it has one; a state code cited elsewhere registers nothing.](layers/gate.md#vscvr--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
 
-- [VRSTC-B15 — A `@no-vr` exempts the code its line declares — the first cell of a table row, or the code before the marker — and never a code its reason mentions: "same frame as M03" exempts the row's own state, not M03.](layers/gate.md#vrstc--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
+- [VSCVR-B15 — A `@no-vr` exempts the code its line declares — the first cell of a table row, or the code before the marker — and never a code its reason mentions: "same frame as M03" exempts the row's own state, not M03.](layers/gate.md#vscvr--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
 
-- [VRSTC-B12 — A state is exempted from visual regression by `@no-vr: <reason>` on a line that declares it — its heading or its row in a states table. An exemption with no reason does not exempt: the state is still asked, and the failure names it as an exemption with no reason.](layers/gate.md#vrstc--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
+- [VSCVR-B12 — A state is exempted from visual regression by `@no-vr: <reason>` on a line that declares it — its heading or its row in a states table. An exemption with no reason does not exempt: the state is still asked, and the failure names it as an exemption with no reason.](layers/gate.md#vscvr--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
 
-- [VRSTC-I01 — One state's scenario, test or image never answers for another state.](layers/gate.md#vrstc--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
+- [VSCVR-I01 — One state's scenario, test or image never answers for another state.](layers/gate.md#vscvr--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
 
-- [VRSTC-E01 — The spec beside the code file cannot be read, or there is none.](layers/gate.md#vrstc--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
+- [VSCVR-E01 — The spec beside the code file cannot be read, or there is none.](layers/gate.md#vscvr--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
 
-- [VRSTC-E02 — The unit's feature cannot be read, or there is none.](layers/gate.md#vrstc--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
+- [VSCVR-E02 — The unit's feature cannot be read, or there is none.](layers/gate.md#vscvr--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
 
-- [VRSTC-E03 — Looking for a baseline image fails on the file system.](layers/gate.md#vrstc--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
+- [VSCVR-E03 — Looking for a baseline image fails on the file system.](layers/gate.md#vscvr--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
 
-- [VRSTC-E04 — A test of the unit cannot be read.](layers/gate.md#vrstc--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
+- [VSCVR-E04 — A test of the unit cannot be read.](layers/gate.md#vscvr--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways)
 
 ## infra
 
@@ -7804,15 +7804,15 @@ in `layers/`.
 
 - [CHNGL-E02 — A git command fails (not a repository, an unknown ref).](layers/infra.md#chngl--changelog--the-releases-of-a-project-read-from-its-commits)
 
-### [INTNA — Intents — the change intents, read from their files and rendered as a release](layers/infra.md#intna--intents--the-change-intents-read-from-their-files-and-rendered-as-a-release)
+### [NTNTS — Intents — the change intents, read from their files and rendered as a release](layers/infra.md#ntnts--intents--the-change-intents-read-from-their-files-and-rendered-as-a-release)
 
-- [INTNA-B01 — An intent reads its product, bump and type from the front matter, and its text after it, trimmed; CRLF reads as LF. (`ParseIntent`)](layers/infra.md#intna--intents--the-change-intents-read-from-their-files-and-rendered-as-a-release)
+- [NTNTS-B01 — An intent reads its product, bump and type from the front matter, and its text after it, trimmed; CRLF reads as LF. (`ParseIntent`)](layers/infra.md#ntnts--intents--the-change-intents-read-from-their-files-and-rendered-as-a-release)
 
-- [INTNA-B02 — A directory's intents are read sorted by file name; a file that does not parse is an error of its own and the others are still read; a directory that does not exist holds none. (`ReadIntents`)](layers/infra.md#intna--intents--the-change-intents-read-from-their-files-and-rendered-as-a-release)
+- [NTNTS-B02 — A directory's intents are read sorted by file name; a file that does not parse is an error of its own and the others are still read; a directory that does not exist holds none. (`ReadIntents`)](layers/infra.md#ntnts--intents--the-change-intents-read-from-their-files-and-rendered-as-a-release)
 
-- [INTNA-B03 — Intents are grouped by type, the declared types first in their order, another type after them, and empty types left out; the built-in template writes the release's heading — version and date, or the candidate and "unreleased" — and one section per type, its heading translated (`changelog.type.<type>`). A template that does not parse is an error. (`GroupIntents`, `RenderIntents`)](layers/infra.md#intna--intents--the-change-intents-read-from-their-files-and-rendered-as-a-release)
+- [NTNTS-B03 — Intents are grouped by type, the declared types first in their order, another type after them, and empty types left out; the built-in template writes the release's heading — version and date, or the candidate and "unreleased" — and one section per type, its heading translated (`changelog.type.<type>`). A template that does not parse is an error. (`GroupIntents`, `RenderIntents`)](layers/infra.md#ntnts--intents--the-change-intents-read-from-their-files-and-rendered-as-a-release)
 
-- [INTNA-E01 — An intent with no front matter, one not closed by `---`, a key it does not know, or YAML that does not parse.](layers/infra.md#intna--intents--the-change-intents-read-from-their-files-and-rendered-as-a-release)
+- [NTNTS-E01 — An intent with no front matter, one not closed by `---`, a key it does not know, or YAML that does not parse.](layers/infra.md#ntnts--intents--the-change-intents-read-from-their-files-and-rendered-as-a-release)
 
 ### [CHLGC — CheckLog — the check's output mirrored to a file, so it can be reread without re-running](layers/infra.md#chlgc--checklog--the-checks-output-mirrored-to-a-file-so-it-can-be-reread-without-re-running)
 
@@ -8112,7 +8112,7 @@ in `layers/`.
 
 - [DCTRO-B28 — A pre-commit Anchors installed with no commit-msg of its own beside it is a warning `hooks-desatualizados`: a waiver in the commit message is never read; the way out is `anchors install-hooks --force`. A repository whose pre-commit is not Anchors', or that has both, or no git, gives nothing. (`checkCommitMsgHook`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
-- [DCTRO-B29 — A `core.hooksPath` left in the configuration that points to a folder with no Anchors pre-commit, while the repository's own hooks folder holds the ones Anchors installed, is a warning `hooks-desviados` naming where it points: every commit skips the gates on the machine. The ways out are unsetting it or installing the hooks there. Hooks where git runs them, Anchors' hooks installed where it points, no Anchors hook anywhere, or no git give nothing. A one-off `git -c core.hooksPath=…` leaves nothing to read: the CI confronts that commit. (`checkHooksPathAway`) @realizes SAIDA-R07](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+- [DCTRO-B29 — A `core.hooksPath` left in the configuration that points to a folder with no Anchors pre-commit, while the repository's own hooks folder holds the ones Anchors installed, is a warning `hooks-desviados` naming where it points: every commit skips the gates on the machine. The ways out are unsetting it or installing the hooks there. Hooks where git runs them, Anchors' hooks installed where it points, no Anchors hook anywhere, or no git give nothing. A one-off `git -c core.hooksPath=…` leaves nothing to read: the CI confronts that commit. (`checkHooksPathAway`) @realizes DWODC-R07](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-B25 — Code with no mutation signal is an informational `sinal-ausente`; code where only some files have it is an informational `sinal-ausente` on the partial mutation, carrying how many of how many.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
@@ -8766,25 +8766,25 @@ in `layers/`.
 
 - [DMLDD-E02 — A title or reason that is empty, spans lines or holds ` · `; a weight that is not positive; an id that does not exist.](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
-### [PRVLS — PushReview — the reviews a push carries, as the repository keeps them](layers/infra.md#prvls--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
+### [PSHRV — PushReview — the reviews a push carries, as the repository keeps them](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
 
-- [PRVLS-B01 — A review is written as an entry: a heading with its date, verdict and range, the machine line with its date, verdict and author, the commits with hash, patch id and subject, the judgment gates' answers, what was validated — or what failed — and the notes. (`Review.Entry`)](layers/infra.md#prvls--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
+- [PSHRV-B01 — A review is written as an entry: a heading with its date, verdict and range, the machine line with its date, verdict and author, the commits with hash, patch id and subject, the judgment gates' answers, what was validated — or what failed — and the notes. (`Review.Entry`)](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
 
-- [PRVLS-B02 — The file is read back into its entries, in its order, each with its date, verdict, author and commits and its text as written; a section with no machine line is no review. Written again, the file holds its header and the same entries. (`Parse`, `Render`)](layers/infra.md#prvls--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
+- [PSHRV-B02 — The file is read back into its entries, in its order, each with its date, verdict, author and commits and its text as written; a section with no machine line is no review. Written again, the file holds its header and the same entries. (`Parse`, `Render`)](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
 
-- [PRVLS-B03 — Writing a review drops the entries older than the retention; with no retention, or with a date nobody can read, an entry stays. (`Keep`)](layers/infra.md#prvls--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
+- [PSHRV-B03 — Writing a review drops the entries older than the retention; with no retention, or with a date nobody can read, an entry stays. (`Keep`)](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
 
-- [PRVLS-B04 — A commit is covered by the newest entry that names it by hash, a short hash included, or by patch id; a commit no entry names is not covered. (`Covering`)](layers/infra.md#prvls--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
+- [PSHRV-B04 — A commit is covered by the newest entry that names it by hash, a short hash included, or by patch id; a commit no entry names is not covered. (`Covering`)](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
 
-- [PRVLS-B05 — A commit that changes only the reviews — the file, or files inside the folder when the path ends in `/` — and the map owes no review; one that changes anything else, or nothing, owes one. (`Exempt`)](layers/infra.md#prvls--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
+- [PSHRV-B05 — A commit that changes only the reviews — the file, or files inside the folder when the path ends in `/` — and the map owes no review; one that changes anything else, or nothing, owes one. (`Exempt`)](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
 
-- [PRVLS-B06 — The commits of a range are read oldest first with their patch id and subject, merges left out, and a commit's files as the paths it changes; a commit reworded keeps its patch id. (`Commits`, `Files`)](layers/infra.md#prvls--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
+- [PSHRV-B06 — The commits of a range are read oldest first with their patch id and subject, merges left out, and a commit's files as the paths it changes; a commit reworded keeps its patch id. (`Commits`, `Files`)](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
 
-- [PRVLS-B07 — A path ends in `/` names a folder of reviews: every file inside it is a review, and the entries read from its files are ordered newest first, as one file keeps them, so the covering review is still the latest. (`IsReview`, `Newest`)](layers/infra.md#prvls--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
+- [PSHRV-B07 — A path ends in `/` names a folder of reviews: every file inside it is a review, and the entries read from its files are ordered newest first, as one file keeps them, so the covering review is still the latest. (`IsReview`, `Newest`)](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
 
-- [PRVLS-E01 — git cannot list the range: a revision it does not know, or no repository.](layers/infra.md#prvls--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
+- [PSHRV-E01 — git cannot list the range: a revision it does not know, or no repository.](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
 
-- [PRVLS-E02 — git gives a commit no files or no patch id: an empty commit, or git failing on it.](layers/infra.md#prvls--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
+- [PSHRV-E02 — git gives a commit no files or no patch id: an empty commit, or git failing on it.](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
 
 ### [TSQUT — TaskQueue — the file-backed queue between "something changed" and "someone works on it"](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it)
 
@@ -8992,41 +8992,41 @@ in `layers/`.
 
 - [MNTRS-E01 — A `monitor:` value that does not read — a duration that is not positive, a pattern that does not compile.](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
 
-### [PRCRN — ProcessRuns — the record of the project's long processes, and the operating system's view of them](layers/infra.md#prcrn--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
+### [RNSUX — ProcessRuns — the record of the project's long processes, and the operating system's view of them](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
 
-- [PRCRN-B01 — A record is written whole under `.anchors/runs/<id>.json`, by an id made of when the run started and its process, and read back as written; the records list oldest first, skipping any file that does not read as a record and the monitor's own state. (`Save`, `Load`, `List`, `NewID`)](layers/infra.md#prcrn--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
+- [RNSUX-B01 — A record is written whole under `.anchors/runs/<id>.json`, by an id made of when the run started and its process, and read back as written; the records list oldest first, skipping any file that does not read as a record and the monitor's own state. (`Save`, `Load`, `List`, `NewID`)](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
 
-- [PRCRN-B02 — Finishing a run records when it ended, its exit code when known and its summary; a run still running or stalled becomes finished with an exit, and ended without one. (`Finish`)](layers/infra.md#prcrn--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
+- [RNSUX-B02 — Finishing a run records when it ended, its exit code when known and its summary; a run still running or stalled becomes finished with an exit, and ended without one. (`Finish`)](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
 
-- [PRCRN-B03 — Pruning keeps every run still going and, of the ended ones, the latest `keep` that ended within the maximum age; it removes the rest and says how many. (`Prune`)](layers/infra.md#prcrn--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
+- [RNSUX-B03 — Pruning keeps every run still going and, of the ended ones, the latest `keep` that ended within the maximum age; it removes the rest and says how many. (`Prune`)](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
 
-- [PRCRN-B04 — The CPU time `ps` prints — `[dd-][hh:]mm:ss[.ss]` — reads as seconds; each `ps` line gives its process, parent, CPU time and the command line with its own spacing; and `lsof`'s working-directory listing gives each process its folder. (`parseCPUTime`, `parsePS`, `parseLsofCwd`)](layers/infra.md#prcrn--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
+- [RNSUX-B04 — The CPU time `ps` prints — `[dd-][hh:]mm:ss[.ss]` — reads as seconds; each `ps` line gives its process, parent, CPU time and the command line with its own spacing; and `lsof`'s working-directory listing gives each process its folder. (`parseCPUTime`, `parsePS`, `parseLsofCwd`)](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
 
-- [PRCRN-B05 — A process belongs to the project when its working directory is the root or under it — not a sibling folder that shares its prefix —, or, with no working directory, when its command line names the root. (`InProject`)](layers/infra.md#prcrn--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
+- [RNSUX-B05 — A process belongs to the project when its working directory is the root or under it — not a sibling folder that shares its prefix —, or, with no working directory, when its command line names the root. (`InProject`)](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
 
-- [PRCRN-B06 — The process tree gives each process's descendants at any depth, its ancestors nearest first, and the CPU time of a process with everything under it. (`NewTree`, `Descendants`, `Ancestors`, `TreeCPU`)](layers/infra.md#prcrn--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
+- [RNSUX-B06 — The process tree gives each process's descendants at any depth, its ancestors nearest first, and the CPU time of a process with everything under it. (`NewTree`, `Descendants`, `Ancestors`, `TreeCPU`)](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
 
-- [PRCRN-B07 — Listing the system's processes includes the process asking. (`ListProcs`)](layers/infra.md#prcrn--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
+- [RNSUX-B07 — Listing the system's processes includes the process asking. (`ListProcs`)](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
 
-- [PRCRN-B08 — The system says, of a process, its working directory — none on Windows, which gives it to no other process —, whether it is alive — never for a process id below one —, and the one-minute load average where it has one. (`Cwds`, `Alive`, `LoadAverage`)](layers/infra.md#prcrn--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
+- [RNSUX-B08 — The system says, of a process, its working directory — none on Windows, which gives it to no other process —, whether it is alive — never for a process id below one —, and the one-minute load average where it has one. (`Cwds`, `Alive`, `LoadAverage`)](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
 
-- [PRCRN-B09 — A session marked active keeps the latest moment it was marked; reading them gives each session's last mark; a session with no name marks nothing. (`MarkSeen`, `LastSeen`)](layers/infra.md#prcrn--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
+- [RNSUX-B09 — A session marked active keeps the latest moment it was marked; reading them gives each session's last mark; a session with no name marks nothing. (`MarkSeen`, `LastSeen`)](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
 
-- [PRCRN-I01 — A reader never sees half a record: a record is written to a temporary file and renamed.](layers/infra.md#prcrn--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
+- [RNSUX-I01 — A reader never sees half a record: a record is written to a temporary file and renamed.](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
 
-- [PRCRN-E01 — Finishing a run that has no record.](layers/infra.md#prcrn--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
+- [RNSUX-E01 — Finishing a run that has no record.](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
 
-### [PSXSH — Shell — the POSIX shell that runs a project's commands](layers/infra.md#psxsh--shell--the-posix-shell-that-runs-a-projects-commands)
+### [SHLLE — Shell — the POSIX shell that runs a project's commands](layers/infra.md#shlle--shell--the-posix-shell-that-runs-a-projects-commands)
 
-- [PSXSH-B01 — The shell is the `sh` found on PATH, on every system. (`Path`)](layers/infra.md#psxsh--shell--the-posix-shell-that-runs-a-projects-commands)
+- [SHLLE-B01 — The shell is the `sh` found on PATH, on every system. (`Path`)](layers/infra.md#shlle--shell--the-posix-shell-that-runs-a-projects-commands)
 
-- [PSXSH-B02 — On Windows with no `sh` on PATH, the shell is the one beside the installed git: `bin\sh.exe` or `usr\bin\sh.exe` under the root three levels above `git --exec-path`.](layers/infra.md#psxsh--shell--the-posix-shell-that-runs-a-projects-commands)
+- [SHLLE-B02 — On Windows with no `sh` on PATH, the shell is the one beside the installed git: `bin\sh.exe` or `usr\bin\sh.exe` under the root three levels above `git --exec-path`.](layers/infra.md#shlle--shell--the-posix-shell-that-runs-a-projects-commands)
 
-- [PSXSH-B03 — A command is `sh -c <script>` with the arguments after it as `$0 $1…`. (`Command`)](layers/infra.md#psxsh--shell--the-posix-shell-that-runs-a-projects-commands)
+- [SHLLE-B03 — A command is `sh -c <script>` with the arguments after it as `$0 $1…`. (`Command`)](layers/infra.md#shlle--shell--the-posix-shell-that-runs-a-projects-commands)
 
-- [PSXSH-B04 — A command runs without the variables git exports to a hook that tie it to the repository being committed (`GIT_DIR`, `GIT_WORK_TREE`, `GIT_INDEX_FILE` and their kin): a test suite the hook runs that uses git in a directory of its own acts on that directory, never on the repository; every other variable passes. (`WithoutRepoEnv`)](layers/infra.md#psxsh--shell--the-posix-shell-that-runs-a-projects-commands)
+- [SHLLE-B04 — A command runs without the variables git exports to a hook that tie it to the repository being committed (`GIT_DIR`, `GIT_WORK_TREE`, `GIT_INDEX_FILE` and their kin): a test suite the hook runs that uses git in a directory of its own acts on that directory, never on the repository; every other variable passes. (`WithoutRepoEnv`)](layers/infra.md#shlle--shell--the-posix-shell-that-runs-a-projects-commands)
 
-- [PSXSH-E01 — No shell on PATH, and on Windows none beside git either](layers/infra.md#psxsh--shell--the-posix-shell-that-runs-a-projects-commands)
+- [SHLLE-E01 — No shell on PATH, and on Windows none beside git either](layers/infra.md#shlle--shell--the-posix-shell-that-runs-a-projects-commands)
 
 ### [TXSMT — TextSimilarity — how close two texts that should be equal are, weighted by what each word discriminates](layers/infra.md#txsmt--textsimilarity--how-close-two-texts-that-should-be-equal-are-weighted-by-what-each-word-discriminates)
 
@@ -9302,17 +9302,17 @@ in `layers/`.
 
 - [GRING-E02 — The report has no file.](layers/infra.md#gring--gremlinsingest--the-mutation-score-per-file-read-from-a-gremlins-report)
 
-### [TFSTM — TimeoutFailure — telling a test that ran out of time from one that failed its assertion](layers/infra.md#tfstm--timeoutfailure--telling-a-test-that-ran-out-of-time-from-one-that-failed-its-assertion)
+### [TMTIE — TimeoutFailure — telling a test that ran out of time from one that failed its assertion](layers/infra.md#tmtie--timeoutfailure--telling-a-test-that-ran-out-of-time-from-one-that-failed-its-assertion)
 
-- [TFSTM-B01 — A failed case whose failure matches the pattern — a test or a hook past its timeout — ran out of time. (`TimedOut`, `DefaultTimeoutPattern`)](layers/infra.md#tfstm--timeoutfailure--telling-a-test-that-ran-out-of-time-from-one-that-failed-its-assertion)
+- [TMTIE-B01 — A failed case whose failure matches the pattern — a test or a hook past its timeout — ran out of time. (`TimedOut`, `DefaultTimeoutPattern`)](layers/infra.md#tmtie--timeoutfailure--telling-a-test-that-ran-out-of-time-from-one-that-failed-its-assertion)
 
-- [TFSTM-B02 — A failed case whose failure does not say it, but whose stack points at a line of its own test file that matches the pattern — a wait — ran out of time.](layers/infra.md#tfstm--timeoutfailure--telling-a-test-that-ran-out-of-time-from-one-that-failed-its-assertion)
+- [TMTIE-B02 — A failed case whose failure does not say it, but whose stack points at a line of its own test file that matches the pattern — a wait — ran out of time.](layers/infra.md#tmtie--timeoutfailure--telling-a-test-that-ran-out-of-time-from-one-that-failed-its-assertion)
 
-- [TFSTM-B03 — A failed case whose failure and pointed lines match nothing failed its assertion; a line of another file the stack points at does not count; a case that passed did not run out of time.](layers/infra.md#tfstm--timeoutfailure--telling-a-test-that-ran-out-of-time-from-one-that-failed-its-assertion)
+- [TMTIE-B03 — A failed case whose failure and pointed lines match nothing failed its assertion; a line of another file the stack points at does not count; a case that passed did not run out of time.](layers/infra.md#tmtie--timeoutfailure--telling-a-test-that-ran-out-of-time-from-one-that-failed-its-assertion)
 
-- [TFSTM-B05 — A test file the stack points at that cannot be read counts for nothing: the case is told by its failure alone — a missing file never turns a failure into a retry.](layers/infra.md#tfstm--timeoutfailure--telling-a-test-that-ran-out-of-time-from-one-that-failed-its-assertion)
+- [TMTIE-B05 — A test file the stack points at that cannot be read counts for nothing: the case is told by its failure alone — a missing file never turns a failure into a retry.](layers/infra.md#tmtie--timeoutfailure--telling-a-test-that-ran-out-of-time-from-one-that-failed-its-assertion)
 
-- [TFSTM-B04 — The tests that passed only on a retry are kept, each with when and under what load; added entries join the earlier ones, the latest 500 kept; a missing or unreadable record is empty. (`Retried`, `AddRetried`, `LoadRetried`, `RetriedFile`)](layers/infra.md#tfstm--timeoutfailure--telling-a-test-that-ran-out-of-time-from-one-that-failed-its-assertion)
+- [TMTIE-B04 — The tests that passed only on a retry are kept, each with when and under what load; added entries join the earlier ones, the latest 500 kept; a missing or unreadable record is empty. (`Retried`, `AddRetried`, `LoadRetried`, `RetriedFile`)](layers/infra.md#tmtie--timeoutfailure--telling-a-test-that-ran-out-of-time-from-one-that-failed-its-assertion)
 
 ### [VRSNE — Version — a product's version read, ordered and moved, and the next one decided](layers/infra.md#vrsne--version--a-products-version-read-ordered-and-moved-and-the-next-one-decided)
 
@@ -9528,27 +9528,27 @@ in `layers/`.
 
 - [IMANM-X01 — The analysis does not modify the graph.](layers/mapa.md#imanm--impactanalysis--what-changing-one-file-propagates-to-and-what-it-must-be-confronted-against)
 
-### [GRINC — IncrementalMap — new files enter the map without the tree being read](layers/mapa.md#grinc--incrementalmap--new-files-enter-the-map-without-the-tree-being-read)
+### [NCRMN — IncrementalMap — new files enter the map without the tree being read](layers/mapa.md#ncrmn--incrementalmap--new-files-enter-the-map-without-the-tree-being-read)
 
-- [GRINC-B01 — New files enter the map with the same nodes and edges the full build gives them, reading only them and their unit — never a file outside it. (`AddFiles`)](layers/mapa.md#grinc--incrementalmap--new-files-enter-the-map-without-the-tree-being-read)
+- [NCRMN-B01 — New files enter the map with the same nodes and edges the full build gives them, reading only them and their unit — never a file outside it. (`AddFiles`)](layers/mapa.md#ncrmn--incrementalmap--new-files-enter-the-map-without-the-tree-being-read)
 
-- [GRINC-B02 — The derivation links inside the re-read unit are replaced by what the derivation says now, removals included: a new feature takes the place of the spec→test link of a unit that had none.](layers/mapa.md#grinc--incrementalmap--new-files-enter-the-map-without-the-tree-being-read)
+- [NCRMN-B02 — The derivation links inside the re-read unit are replaced by what the derivation says now, removals included: a new feature takes the place of the spec→test link of a unit that had none.](layers/mapa.md#ncrmn--incrementalmap--new-files-enter-the-map-without-the-tree-being-read)
 
-- [GRINC-B03 — A new anchor gives its declared code to its derived siblings that declare none.](layers/mapa.md#grinc--incrementalmap--new-files-enter-the-map-without-the-tree-being-read)
+- [NCRMN-B03 — A new anchor gives its declared code to its derived siblings that declare none.](layers/mapa.md#ncrmn--incrementalmap--new-files-enter-the-map-without-the-tree-being-read)
 
-- [GRINC-B04 — What the new file declares — its seeds, needs, dependencies, realizes — reaches the existing files it names.](layers/mapa.md#grinc--incrementalmap--new-files-enter-the-map-without-the-tree-being-read)
+- [NCRMN-B04 — What the new file declares — its seeds, needs, dependencies, realizes — reaches the existing files it names.](layers/mapa.md#ncrmn--incrementalmap--new-files-enter-the-map-without-the-tree-being-read)
 
-- [GRINC-B05 — A path the map already has is not read; a path the reader does not give (ignored, in no layer, missing) adds nothing.](layers/mapa.md#grinc--incrementalmap--new-files-enter-the-map-without-the-tree-being-read)
+- [NCRMN-B05 — A path the map already has is not read; a path the reader does not give (ignored, in no layer, missing) adds nothing.](layers/mapa.md#ncrmn--incrementalmap--new-files-enter-the-map-without-the-tree-being-read)
 
-- [GRINC-B07 — The anchors that may own a new file — beside it, or whose name the new file carries — are read, so an override their header layer chooses decides the new file's links as in the full build.](layers/mapa.md#grinc--incrementalmap--new-files-enter-the-map-without-the-tree-being-read)
+- [NCRMN-B07 — The anchors that may own a new file — beside it, or whose name the new file carries — are read, so an override their header layer chooses decides the new file's links as in the full build.](layers/mapa.md#ncrmn--incrementalmap--new-files-enter-the-map-without-the-tree-being-read)
 
-- [GRINC-B06 — On disk, the addition runs under the map's lock and the map is re-read first; with no map, nothing is written; the tree's missing governed files can be added by listing its paths, without reading the others. (`AddFilesAt`, `AddMissingAt`, `Reader`)](layers/mapa.md#grinc--incrementalmap--new-files-enter-the-map-without-the-tree-being-read)
+- [NCRMN-B06 — On disk, the addition runs under the map's lock and the map is re-read first; with no map, nothing is written; the tree's missing governed files can be added by listing its paths, without reading the others. (`AddFilesAt`, `AddMissingAt`, `Reader`)](layers/mapa.md#ncrmn--incrementalmap--new-files-enter-the-map-without-the-tree-being-read)
 
-- [GRINC-B08 — A partial build keeps, on the files it does not read again, their artifact items and why they could not be read, their contract uses and their architecture, as a full build has them. (`standIns`)](layers/mapa.md#grinc--incrementalmap--new-files-enter-the-map-without-the-tree-being-read)
+- [NCRMN-B08 — A partial build keeps, on the files it does not read again, their artifact items and why they could not be read, their contract uses and their architecture, as a full build has them. (`standIns`)](layers/mapa.md#ncrmn--incrementalmap--new-files-enter-the-map-without-the-tree-being-read)
 
-- [GRINC-X01 — A relation an EXISTING file declares toward the new one — a dependency row, a plan's seed, an `@realizes`, a scenario code cited in a test of another directory — waits for the next `map build`.](layers/mapa.md#grinc--incrementalmap--new-files-enter-the-map-without-the-tree-being-read)
+- [NCRMN-X01 — A relation an EXISTING file declares toward the new one — a dependency row, a plan's seed, an `@realizes`, a scenario code cited in a test of another directory — waits for the next `map build`.](layers/mapa.md#ncrmn--incrementalmap--new-files-enter-the-map-without-the-tree-being-read)
 
-- [GRINC-E01 — The reader fails.](layers/mapa.md#grinc--incrementalmap--new-files-enter-the-map-without-the-tree-being-read)
+- [NCRMN-E01 — The reader fails.](layers/mapa.md#ncrmn--incrementalmap--new-files-enter-the-map-without-the-tree-being-read)
 
 ### [SGINA — SignalIngestion — hanging the runner's results on the map's nodes: executions, proven rules, coverage and mutation](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
 
@@ -9810,29 +9810,29 @@ in `layers/`.
 
 ## mapx
 
-### [VRCPT — Captures — a visual-regression test is tied to the unit it captures](layers/mapx.md#vrcpt--captures--a-visual-regression-test-is-tied-to-the-unit-it-captures)
+### [CPTRS — Captures — a visual-regression test is tied to the unit it captures](layers/mapx.md#cptrs--captures--a-visual-regression-test-is-tied-to-the-unit-it-captures)
 
-- [VRCPT-B01 — A test whose path, or text outside its comment lines, names `{CODE}-VR` gets a `captures` edge to the main code file of the unit that declares `{CODE}`, and one to each baseline image of the states it names — every image when it names the code with no state.](layers/mapx.md#vrcpt--captures--a-visual-regression-test-is-tied-to-the-unit-it-captures)
+- [CPTRS-B01 — A test whose path, or text outside its comment lines, names `{CODE}-VR` gets a `captures` edge to the main code file of the unit that declares `{CODE}`, and one to each baseline image of the states it names — every image when it names the code with no state.](layers/mapx.md#cptrs--captures--a-visual-regression-test-is-tied-to-the-unit-it-captures)
 
-- [VRCPT-B02 — A test naming no VR code, an image, and a VR code no spec declares get no `captures` edge.](layers/mapx.md#vrcpt--captures--a-visual-regression-test-is-tied-to-the-unit-it-captures)
+- [CPTRS-B02 — A test naming no VR code, an image, and a VR code no spec declares get no `captures` edge.](layers/mapx.md#cptrs--captures--a-visual-regression-test-is-tied-to-the-unit-it-captures)
 
-- [VRCPT-B03 — The evidence closure of a VR test holds the unit's code file and images, and does not descend past them: a component the screen depends on is not in it.](layers/mapx.md#vrcpt--captures--a-visual-regression-test-is-tied-to-the-unit-it-captures)
+- [CPTRS-B03 — The evidence closure of a VR test holds the unit's code file and images, and does not descend past them: a component the screen depends on is not in it.](layers/mapx.md#cptrs--captures--a-visual-regression-test-is-tied-to-the-unit-it-captures)
 
-- [VRCPT-B06 — A capture's closure also holds what its unit depends on that no test captures — the `depends-on` of the spec that specifies the unit's code and of the code file itself (its header's `dep:`), transitively through the files reached — and stops at any file a test captures: a hook or a store is in it, a component with its own capture is not.](layers/mapx.md#vrcpt--captures--a-visual-regression-test-is-tied-to-the-unit-it-captures)
+- [CPTRS-B06 — A capture's closure also holds what its unit depends on that no test captures — the `depends-on` of the spec that specifies the unit's code and of the code file itself (its header's `dep:`), transitively through the files reached — and stops at any file a test captures: a hook or a store is in it, a component with its own capture is not.](layers/mapx.md#cptrs--captures--a-visual-regression-test-is-tied-to-the-unit-it-captures)
 
-- [VRCPT-B07 — A spec's Parts Used names become `composes` edges to the code file of that name (its file name without extension); a name no code file carries ties nothing. They carry no change down.](layers/mapx.md#vrcpt--captures--a-visual-regression-test-is-tied-to-the-unit-it-captures)
+- [CPTRS-B07 — A spec's Parts Used names become `composes` edges to the code file of that name (its file name without extension); a name no code file carries ties nothing. They carry no change down.](layers/mapx.md#cptrs--captures--a-visual-regression-test-is-tied-to-the-unit-it-captures)
 
-- [VRCPT-B08 — `CapturesReaching` are the capture tests whose closure holds one of the given files: a hook a captured screen depends on reaches the screen's captures; a component with its own capture reaches only its own.](layers/mapx.md#vrcpt--captures--a-visual-regression-test-is-tied-to-the-unit-it-captures)
+- [CPTRS-B08 — `CapturesReaching` are the capture tests whose closure holds one of the given files: a hook a captured screen depends on reaches the screen's captures; a component with its own capture reaches only its own.](layers/mapx.md#cptrs--captures--a-visual-regression-test-is-tied-to-the-unit-it-captures)
 
-- [VRCPT-B09 — A dependency the code's flags declare — the dependency flag on each import line, one file to the next — reaches a capture's closure and the impact of a change like one a spec declares, transitively: a change to a store a hook imports stales the capture of the screen that imports the hook, and the impact of that change climbs to the hook and the screen. (`EvidenceStaleFor`, `AnalyzeImpact`)](layers/mapx.md#vrcpt--captures--a-visual-regression-test-is-tied-to-the-unit-it-captures)
+- [CPTRS-B09 — A dependency the code's flags declare — the dependency flag on each import line, one file to the next — reaches a capture's closure and the impact of a change like one a spec declares, transitively: a change to a store a hook imports stales the capture of the screen that imports the hook, and the impact of that change climbs to the hook and the screen. (`EvidenceStaleFor`, `AnalyzeImpact`)](layers/mapx.md#cptrs--captures--a-visual-regression-test-is-tied-to-the-unit-it-captures)
 
-- [VRCPT-B05 — A contract test — its path or text names `{CODE}-CT` — gets a `captures` edge to the API unit's code file, to its spec (the OpenAPI is compiled from it) and to every OpenAPI document of the project (a file named `*openapi*.yaml`, `.yml` or `.json`), one level like a capture.](layers/mapx.md#vrcpt--captures--a-visual-regression-test-is-tied-to-the-unit-it-captures)
+- [CPTRS-B05 — A contract test — its path or text names `{CODE}-CT` — gets a `captures` edge to the API unit's code file, to its spec (the OpenAPI is compiled from it) and to every OpenAPI document of the project (a file named `*openapi*.yaml`, `.yml` or `.json`), one level like a capture.](layers/mapx.md#cptrs--captures--a-visual-regression-test-is-tied-to-the-unit-it-captures)
 
-- [VRCPT-B10 — A code only a comment line mentions captures nothing, and a test of one state (`-S02`) is tied to that state's images alone: what a capture test compares against is what its proof depends on; a proof stamped when it captured another test's baseline is not staled by it. (`captureEdges`, `imagesOfStates`, `CaptureCodesIn`, `EvidenceStaleFor`)](layers/mapx.md#vrcpt--captures--a-visual-regression-test-is-tied-to-the-unit-it-captures)
+- [CPTRS-B10 — A code only a comment line mentions captures nothing, and a test of one state (`-S02`) is tied to that state's images alone: what a capture test compares against is what its proof depends on; a proof stamped when it captured another test's baseline is not staled by it. (`captureEdges`, `imagesOfStates`, `CaptureCodesIn`, `EvidenceStaleFor`)](layers/mapx.md#cptrs--captures--a-visual-regression-test-is-tied-to-the-unit-it-captures)
 
-- [VRCPT-B04 — A visual-regression code is read whole with its state — `BUTTN-VR-S01` — by the scan and by the test-signal reader, as the gates read it.](layers/mapx.md#vrcpt--captures--a-visual-regression-test-is-tied-to-the-unit-it-captures)
+- [CPTRS-B04 — A visual-regression code is read whole with its state — `BUTTN-VR-S01` — by the scan and by the test-signal reader, as the gates read it.](layers/mapx.md#cptrs--captures--a-visual-regression-test-is-tied-to-the-unit-it-captures)
 
-- [VRCPT-I01 — A change to the captured unit's code file or to one of its images stales the capture's evidence; a change to a component it uses does not.](layers/mapx.md#vrcpt--captures--a-visual-regression-test-is-tied-to-the-unit-it-captures)
+- [CPTRS-I01 — A change to the captured unit's code file or to one of its images stales the capture's evidence; a change to a component it uses does not.](layers/mapx.md#cptrs--captures--a-visual-regression-test-is-tied-to-the-unit-it-captures)
 
 ### [FRSCF — Frozen scope — the map carries each freeze to everything it covers](layers/mapx.md#frscf--frozen-scope--the-map-carries-each-freeze-to-everything-it-covers)
 
@@ -9850,43 +9850,43 @@ in `layers/`.
 
 ## migra
 
-### [MGFCD — FileCodes — every file a code of its own, of five characters](layers/migra.md#mgfcd--filecodes--every-file-a-code-of-its-own-of-five-characters)
+### [FLCDS — FileCodes — every file a code of its own, of five characters](layers/migra.md#flcds--filecodes--every-file-a-code-of-its-own-of-five-characters)
 
-- [MGFCD-B01 — `WidenedCode`: A four-character code becomes a five-character one that keeps it as the prefix and adds a letter of the unit's name; a taken code is never returned.](layers/migra.md#mgfcd--filecodes--every-file-a-code-of-its-own-of-five-characters)
+- [FLCDS-B01 — `WidenedCode`: A four-character code becomes a five-character one that keeps it as the prefix and adds a letter of the unit's name; a taken code is never returned.](layers/migra.md#flcds--filecodes--every-file-a-code-of-its-own-of-five-characters)
 
-- [MGFCD-B02 — `FileCodeName`: A file's code is generated from its name without the artifact suffixes (`.spec.md`, `.feature`, `.test`, `_test`) and extension, and its layer — or its kind when it has no layer —, so the files of one unit differ.](layers/migra.md#mgfcd--filecodes--every-file-a-code-of-its-own-of-five-characters)
+- [FLCDS-B02 — `FileCodeName`: A file's code is generated from its name without the artifact suffixes (`.spec.md`, `.feature`, `.test`, `_test`) and extension, and its layer — or its kind when it has no layer —, so the files of one unit differ.](layers/migra.md#flcds--filecodes--every-file-a-code-of-its-own-of-five-characters)
 
-- [MGFCD-B03 — `FileCode`: The file's code has five characters and is not one of the taken codes.](layers/migra.md#mgfcd--filecodes--every-file-a-code-of-its-own-of-five-characters)
+- [FLCDS-B03 — `FileCode`: The file's code has five characters and is not one of the taken codes.](layers/migra.md#flcds--filecodes--every-file-a-code-of-its-own-of-five-characters)
 
-- [MGFCD-B04 — `CanCarryCode`: A file can carry the line when it is text and its extension has a comment syntax — a Gherkin `.feature` included, which comments with `#` —; a binary, a JSON or an unknown type cannot.](layers/migra.md#mgfcd--filecodes--every-file-a-code-of-its-own-of-five-characters)
+- [FLCDS-B04 — `CanCarryCode`: A file can carry the line when it is text and its extension has a comment syntax — a Gherkin `.feature` included, which comments with `#` —; a binary, a JSON or an unknown type cannot.](layers/migra.md#flcds--filecodes--every-file-a-code-of-its-own-of-five-characters)
 
-- [MGFCD-B05 — `WithHeaderCode`: The `code:` line goes right below the `@anchors` opener of an existing header, in the file's comment syntax; a file with no header gets one at the top, after a shebang when there is one.](layers/migra.md#mgfcd--filecodes--every-file-a-code-of-its-own-of-five-characters)
+- [FLCDS-B05 — `WithHeaderCode`: The `code:` line goes right below the `@anchors` opener of an existing header, in the file's comment syntax; a file with no header gets one at the top, after a shebang when there is one.](layers/migra.md#flcds--filecodes--every-file-a-code-of-its-own-of-five-characters)
 
-- [MGFCD-B06 — `AsRefWithOwnCode`: A header whose `code:` is its unit's has that line turned into `code: <own>` followed by `ref: <unit>`, in the header's own syntax; a file with no header, or with no such line, is returned as it was.](layers/migra.md#mgfcd--filecodes--every-file-a-code-of-its-own-of-five-characters)
+- [FLCDS-B06 — `AsRefWithOwnCode`: A header whose `code:` is its unit's has that line turned into `code: <own>` followed by `ref: <unit>`, in the header's own syntax; a file with no header, or with no such line, is returned as it was.](layers/migra.md#flcds--filecodes--every-file-a-code-of-its-own-of-five-characters)
 
-- [MGFCD-B07 — `Renames`: The codes recorded in `anchors.renames.yaml` (`RenamesFile`) are read old → current, a code renamed twice resolving to the last one; a missing file is no rename.](layers/migra.md#mgfcd--filecodes--every-file-a-code-of-its-own-of-five-characters)
+- [FLCDS-B07 — `Renames`: The codes recorded in `anchors.renames.yaml` (`RenamesFile`) are read old → current, a code renamed twice resolving to the last one; a missing file is no rename.](layers/migra.md#flcds--filecodes--every-file-a-code-of-its-own-of-five-characters)
 
-- [MGFCD-B08 — `WithHeaderDate`: The `updated_at` of the `@anchors` header is set to the day given; one outside the header, or a header without it, is left as it was.](layers/migra.md#mgfcd--filecodes--every-file-a-code-of-its-own-of-five-characters)
+- [FLCDS-B08 — `WithHeaderDate`: The `updated_at` of the `@anchors` header is set to the day given; one outside the header, or a header without it, is left as it was.](layers/migra.md#flcds--filecodes--every-file-a-code-of-its-own-of-five-characters)
 
-### [MGSYN — Declared syntax — what the core knew of a language, written into the project at format 8](layers/migra.md#mgsyn--declared-syntax--what-the-core-knew-of-a-language-written-into-the-project-at-format-8)
+### [SYNTA — Declared syntax — what the core knew of a language, written into the project at format 8](layers/migra.md#synta--declared-syntax--what-the-core-knew-of-a-language-written-into-the-project-at-format-8)
 
-- [MGSYN-B01 — With no `dialect.comments`, the entries of the examples whose glob covers one of the files are added, in the examples' order, Anchors' own formats left out; an extension no example covers is named, to be declared by hand. A project that declares comments gets none. (`DeclaredSyntax`)](layers/migra.md#mgsyn--declared-syntax--what-the-core-knew-of-a-language-written-into-the-project-at-format-8)
+- [SYNTA-B01 — With no `dialect.comments`, the entries of the examples whose glob covers one of the files are added, in the examples' order, Anchors' own formats left out; an extension no example covers is named, to be declared by hand. A project that declares comments gets none. (`DeclaredSyntax`)](layers/migra.md#synta--declared-syntax--what-the-core-knew-of-a-language-written-into-the-project-at-format-8)
 
-- [MGSYN-B02 — Every lexicon field the project left empty is filled from its family's example (`oldlexicon.FamilyLexicon`, OLDLS); with no family, only the two naming conventions, which the old binary applied to any project, and `env-declared` with no `env_read` is named. (`DeclaredSyntax`)](layers/migra.md#mgsyn--declared-syntax--what-the-core-knew-of-a-language-written-into-the-project-at-format-8)
+- [SYNTA-B02 — Every lexicon field the project left empty is filled from its family's example (`oldlexicon.FamilyLexicon`, LDLXC); with no family, only the two naming conventions, which the old binary applied to any project, and `env-declared` with no `env_read` is named. (`DeclaredSyntax`)](layers/migra.md#synta--declared-syntax--what-the-core-knew-of-a-language-written-into-the-project-at-format-8)
 
-- [MGSYN-B03 — A project with no `dialect.tests` gets the family's whole; inside its own, only what the old binary filled: the family's way to open a test and its assertion when it declared neither a pattern nor a script, and the shape of a block. A pattern with no `title` group is named. (`DeclaredSyntax`)](layers/migra.md#mgsyn--declared-syntax--what-the-core-knew-of-a-language-written-into-the-project-at-format-8)
+- [SYNTA-B03 — A project with no `dialect.tests` gets the family's whole; inside its own, only what the old binary filled: the family's way to open a test and its assertion when it declared neither a pattern nor a script, and the shape of a block. A pattern with no `title` group is named. (`DeclaredSyntax`)](layers/migra.md#synta--declared-syntax--what-the-core-knew-of-a-language-written-into-the-project-at-format-8)
 
-- [MGSYN-B04 — A project declaring `route-exists` with no `route_pattern` gets the family's, else the ts example the old binary fell back to; one declaring `mock-typed` gets the mock shapes it left empty, the ts example's when its family has none; a test layer of YAML files not yet `headless` becomes so. (`DeclaredSyntax`)](layers/migra.md#mgsyn--declared-syntax--what-the-core-knew-of-a-language-written-into-the-project-at-format-8)
+- [SYNTA-B04 — A project declaring `route-exists` with no `route_pattern` gets the family's, else the ts example the old binary fell back to; one declaring `mock-typed` gets the mock shapes it left empty, the ts example's when its family has none; a test layer of YAML files not yet `headless` becomes so. (`DeclaredSyntax`)](layers/migra.md#synta--declared-syntax--what-the-core-knew-of-a-language-written-into-the-project-at-format-8)
 
-- [MGSYN-B05 — The additions are written at the end of their block, indented as its children are; a list of short texts on one line; a one-line flow mapping takes them inline. The rest of the text — comments, order, quoting — is kept, and the result reads back with nothing left to add. The fields added are named a line each. (`WithSyntax`, `Fields`)](layers/migra.md#mgsyn--declared-syntax--what-the-core-knew-of-a-language-written-into-the-project-at-format-8)
+- [SYNTA-B05 — The additions are written at the end of their block, indented as its children are; a list of short texts on one line; a one-line flow mapping takes them inline. The rest of the text — comments, order, quoting — is kept, and the result reads back with nothing left to add. The fields added are named a line each. (`WithSyntax`, `Fields`)](layers/migra.md#synta--declared-syntax--what-the-core-knew-of-a-language-written-into-the-project-at-format-8)
 
-- [MGSYN-B06 — A section the file lacks is written whole: a top-level one at the end, after a blank line. One written in flow style that cannot take the fields is refused, naming it. (`WithSyntax`)](layers/migra.md#mgsyn--declared-syntax--what-the-core-knew-of-a-language-written-into-the-project-at-format-8)
+- [SYNTA-B06 — A section the file lacks is written whole: a top-level one at the end, after a blank line. One written in flow style that cannot take the fields is refused, naming it. (`WithSyntax`)](layers/migra.md#synta--declared-syntax--what-the-core-knew-of-a-language-written-into-the-project-at-format-8)
 
-- [MGSYN-B07 — The example runners (`config.ExampleRunners`) whose command line some suite's `run` is — tests or mutation — are added under `monitor.runners`, after the project's own, one it declares by name left out: the old monitor knew them by itself. (`DeclaredSyntax`, `WithSyntax`)](layers/migra.md#mgsyn--declared-syntax--what-the-core-knew-of-a-language-written-into-the-project-at-format-8)
+- [SYNTA-B07 — The example runners (`config.ExampleRunners`) whose command line some suite's `run` is — tests or mutation — are added under `monitor.runners`, after the project's own, one it declares by name left out: the old monitor knew them by itself. (`DeclaredSyntax`, `WithSyntax`)](layers/migra.md#synta--declared-syntax--what-the-core-knew-of-a-language-written-into-the-project-at-format-8)
 
-- [MGSYN-B08 — A project declaring `dialects:` has nothing added crossing format 8: it was written for a binary that reads only what it declares.](layers/migra.md#mgsyn--declared-syntax--what-the-core-knew-of-a-language-written-into-the-project-at-format-8)
+- [SYNTA-B08 — A project declaring `dialects:` has nothing added crossing format 8: it was written for a binary that reads only what it declares.](layers/migra.md#synta--declared-syntax--what-the-core-knew-of-a-language-written-into-the-project-at-format-8)
 
-- [MGSYN-E01 — REF[MGSYN-B06]: a section in flow style cannot take the fields](layers/migra.md#mgsyn--declared-syntax--what-the-core-knew-of-a-language-written-into-the-project-at-format-8)
+- [SYNTA-E01 — REF[SYNTA-B06]: a section in flow style cannot take the fields](layers/migra.md#synta--declared-syntax--what-the-core-knew-of-a-language-written-into-the-project-at-format-8)
 
 ## scan
 
@@ -9936,15 +9936,15 @@ in `layers/`.
 
 - [ARITR-E01 — The converter fails, or the content is not YAML or JSON.](layers/scan.md#aritr--artifact-items--the-things-another-tools-file-holds-each-with-its-code-version-and-revision)
 
-### [MSURS — Measures, triggers and decision values — what a record is measured by, and where its value lives](layers/scan.md#msurs--measures-triggers-and-decision-values--what-a-record-is-measured-by-and-where-its-value-lives)
+### [MSRSE — Measures, triggers and decision values — what a record is measured by, and where its value lives](layers/scan.md#msrse--measures-triggers-and-decision-values--what-a-record-is-measured-by-and-where-its-value-lives)
 
-- [MSURS-B01 — A measure and a trigger read their record, report, field or pattern, comparison and line; a judged and a never trigger read as such; a quoted value keeps its spaces. (`ExtractMeasures`, `Measure`)](layers/scan.md#msurs--measures-triggers-and-decision-values--what-a-record-is-measured-by-and-where-its-value-lives)
+- [MSRSE-B01 — A measure and a trigger read their record, report, field or pattern, comparison and line; a judged and a never trigger read as such; a quoted value keeps its spaces. (`ExtractMeasures`, `Measure`)](layers/scan.md#msrse--measures-triggers-and-decision-values--what-a-record-is-measured-by-and-where-its-value-lives)
 
-- [MSURS-B02 — The value is read from the report by its dotted path — keys and indexes, a number or a numeric string — or by the first group of its pattern, a decimal comma read as a point, and confronted with the target. (`Measure.Value`, `Measure.Holds`)](layers/scan.md#msurs--measures-triggers-and-decision-values--what-a-record-is-measured-by-and-where-its-value-lives)
+- [MSRSE-B02 — The value is read from the report by its dotted path — keys and indexes, a number or a numeric string — or by the first group of its pattern, a decimal comma read as a point, and confronted with the target. (`Measure.Value`, `Measure.Holds`)](layers/scan.md#msrse--measures-triggers-and-decision-values--what-a-record-is-measured-by-and-where-its-value-lives)
 
-- [MSURS-B03 — A decision's value the code marks is read with its line, and a value is found in a text only as a whole token. (`ExtractParams`, `Param`, `HasValue`)](layers/scan.md#msurs--measures-triggers-and-decision-values--what-a-record-is-measured-by-and-where-its-value-lives)
+- [MSRSE-B03 — A decision's value the code marks is read with its line, and a value is found in a text only as a whole token. (`ExtractParams`, `Param`, `HasValue`)](layers/scan.md#msrse--measures-triggers-and-decision-values--what-a-record-is-measured-by-and-where-its-value-lives)
 
-- [MSURS-E01 — An annotation with no report, both or neither of field and pattern, no comparison, a target that is no number, or a pattern with no group; a report that is not JSON, lacks the field, or holds no number there.](layers/scan.md#msurs--measures-triggers-and-decision-values--what-a-record-is-measured-by-and-where-its-value-lives)
+- [MSRSE-E01 — An annotation with no report, both or neither of field and pattern, no comparison, a target that is no number, or a pattern with no group; a report that is not JSON, lacks the field, or holds no number there.](layers/scan.md#msrse--measures-triggers-and-decision-values--what-a-record-is-measured-by-and-where-its-value-lives)
 
 ### [PRFLP — ProgressFile — a plan's progress companion: how it is named, and how two sides of it merge](layers/scan.md#prflp--progressfile--a-plans-progress-companion-how-it-is-named-and-how-two-sides-of-it-merge)
 

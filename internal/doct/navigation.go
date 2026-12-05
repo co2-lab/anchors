@@ -1,6 +1,6 @@
 // @anchors
 //   code: NVAPN
-//   ref: DCNAV
+//   ref: NVGTN
 
 package doct
 

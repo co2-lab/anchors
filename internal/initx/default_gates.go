@@ -1131,7 +1131,7 @@ func catalogChecks(chosen map[string]bool, projetoNovo bool) []config.Gate {
 		Measures: "no record is erased from its file: it is revised or superseded"})
 	add("code", config.Gate{Name: "decision-realised", On: []string{"adr", "decision"},
 		Measures: "every accepted decision is cited where it is carried out, or says @no-code: why"})
-	// Operations (OPGTP): runbooks and incident records, in markdown layers of their kind.
+	// Operations (PRTNS): runbooks and incident records, in markdown layers of their kind.
 	add("code", config.Gate{Name: "runbook-for-failure", On: []string{"spec"},
 		Measures: "every failure a spec declares has a runbook that names it, when the project keeps runbooks"})
 	add("code", config.Gate{Name: "incident-closed", On: []string{"incident"},
@@ -1180,7 +1180,7 @@ func catalogChecks(chosen map[string]bool, projetoNovo bool) []config.Gate {
 			"marked `never` is not asked."})
 	add("code", config.Gate{Name: "matrix-history", On: []string{"adr"},
 		Measures: "an accepted decision whose weights or scores changed since the base carries a new revision row, with its date and why"})
-	// The risk module (RSKGT): risks, threats and vulnerabilities, read by the layer's columns.
+	// The risk module (RSKIX): risks, threats and vulnerabilities, read by the layer's columns.
 	add("code", config.Gate{Name: "risk-exposure-computed", On: []string{"risk"},
 		Measures: "every risk's exposure is its probability times its impact, numbers or words of the layer's scale"})
 	add("code", config.Gate{Name: "risk-owned", On: []string{"risk"},

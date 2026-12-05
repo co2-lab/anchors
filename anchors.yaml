@@ -384,7 +384,7 @@ derived:
         # declared explicitly; a kind an override leaves out falls back to the default template (GRBLG-B11)
         feature: ["{{dir}}/{{name}}.feature"]
         test: ["{{dir}}/{{name}}_test.go"]
-    - code: BDGRN   # BudgetRun
+    - code: BDGTU   # BudgetRun
       files:
         code:
           - "cmd/anchors/quality/budget.go"

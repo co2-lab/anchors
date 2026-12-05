@@ -1,6 +1,6 @@
 // @anchors
 //   code: STTST
-//   ref: VTRST
+//   ref: STTRS
 
 package gate
 
@@ -27,8 +27,8 @@ func loginUnit(t *testing.T, spec string) string {
 var loginCode = mapx.Node{ID: "ui/Login.tsx", Kind: mapx.KindCode}
 
 func TestStateTransitions_nothingToConfront(t *testing.T) {
-	t.Run("VTRST-B01: What has nothing to confront leaves both gates without a verdict", func(t *testing.T) {})
-	t.Run("VTRST-E01: A code file with no spec beside it leaves without a verdict", func(t *testing.T) {})
+	t.Run("STTRS-B01: What has nothing to confront leaves both gates without a verdict", func(t *testing.T) {})
+	t.Run("STTRS-E01: A code file with no spec beside it leaves without a verdict", func(t *testing.T) {})
 	root := loginUnit(t, "# Login, no code\n")
 	if v, _ := checkValidationTransitions("", mapx.Node{ID: "ui/Login.spec.md", Kind: mapx.KindSpec}, root, nil, testkit.WithComments(nil)); v != Skip {
 		t.Errorf("a spec node: %v", v)
@@ -42,9 +42,9 @@ func TestStateTransitions_nothingToConfront(t *testing.T) {
 }
 
 func TestValidationTransitions(t *testing.T) {
-	t.Run("VTRST-B02: Every validation is the trigger of a transition", func(t *testing.T) {})
-	t.Run("VTRST-B03: A transition from or to an unknown state does not count", func(t *testing.T) {})
-	t.Run("VTRST-B04: A validation exempted with a reason is not asked", func(t *testing.T) {})
+	t.Run("STTRS-B02: Every validation is the trigger of a transition", func(t *testing.T) {})
+	t.Run("STTRS-B03: A transition from or to an unknown state does not count", func(t *testing.T) {})
+	t.Run("STTRS-B04: A validation exempted with a reason is not asked", func(t *testing.T) {})
 	validations := "## Validations\n\n| Rule | Field | Condition | Behavior |\n| --- | --- | --- | --- |\n" +
 		"| `LOGIN-V01` | `email` | invalid | refuses |\n| `LOGIN-V02` | `email` | spaces | trims |\n\n" +
 		"## Presentation validations\n\n| Rule | Prop/State | Condition | Appearance |\n| --- | --- | --- | --- |\n| `LOGIN-P01` | `loading` | true | spinner |\n\n"
@@ -65,7 +65,7 @@ func TestValidationTransitions(t *testing.T) {
 }
 
 func TestErrorMessageDeclared(t *testing.T) {
-	t.Run("VTRST-B05: Every error names the message it shows", func(t *testing.T) {})
+	t.Run("STTRS-B05: Every error names the message it shows", func(t *testing.T) {})
 	spec := loginHead + "## User Messages\n| Rule | Condition | Message |\n| --- | --- | --- |\n| `LOGIN-M01` | refused | \"Wrong password\" |\n\n" +
 		"## Errors / Failures\n| Rule | Condition | Failure |\n| --- | --- | --- |\n" +
 		"| `LOGIN-E01` | wrong password | shows `LOGIN-M01` |\n| `LOGIN-E02` | locked | shows `LOGIN-M09` |\n" +
@@ -78,7 +78,7 @@ func TestErrorMessageDeclared(t *testing.T) {
 }
 
 func TestStateTransitions_nestedSections(t *testing.T) {
-	t.Run("VTRST-B06: Sections nested under another are found", func(t *testing.T) {})
+	t.Run("STTRS-B06: Sections nested under another are found", func(t *testing.T) {})
 	spec := loginHead + "## Rules (Regras de Negócio)\n\n### Validações\n\n| Regra | Campo | Condição | Comportamento |\n| --- | --- | --- | --- |\n" +
 		"| `LOGIN-V01` | `email` | inválido | recusa |\n\n### Erros / Falhas\n\n| Regra | Condição | Falha |\n| --- | --- | --- |\n| `LOGIN-E01` | offline | \"Sem conexão\" |\n\n" +
 		"## Fluxo de Estados\n\n| De | Gatilho | Para |\n| --- | --- | --- |\n| `LOGIN-S02` | `LOGIN-V01` | `LOGIN-S03` |\n"

@@ -1,6 +1,6 @@
 // @anchors
-//   code: RKTTS
-//   ref: RSKGT
+//   code: RSTSR
+//   ref: RSKIX
 
 package gate
 
@@ -43,7 +43,7 @@ func fields(kv ...string) map[string]string {
 
 func TestRiskExposureComputed(t *testing.T) {
 	cfg := riskConfig(config.Layer{Scale: map[string]float64{"Baixa": 1, "alta": 3}})
-	t.Run("RSKGT-B01: A risk's exposure is its probability times its impact, in numbers or words of the scale", func(t *testing.T) {
+	t.Run("RSKIX-B01: A risk's exposure is its probability times its impact, in numbers or words of the scale", func(t *testing.T) {
 		n := riskNode(scan.Record{Code: "R01", Fields: fields("probability", "2", "impact", "3", "exposure", "6")},
 			scan.Record{Code: "R02", Fields: fields("probability", "baixa", "impact", "**Alta**", "exposure", "3")})
 		if v, d := checkRiskExposureComputed("", n, "", nil, cfg); v != Pass {
@@ -53,7 +53,7 @@ func TestRiskExposureComputed(t *testing.T) {
 			t.Errorf("a layer naming no exposure column is skipped: %s", v)
 		}
 	})
-	t.Run("RSKGT-E01: An exposure that is not the product, or a number that does not read, fails", func(t *testing.T) {
+	t.Run("RSKIX-E01: An exposure that is not the product, or a number that does not read, fails", func(t *testing.T) {
 		n := riskNode(scan.Record{Code: "R01", Fields: fields("probability", "2", "impact", "2", "exposure", "5")},
 			scan.Record{Code: "R02", Fields: fields("probability", "often", "impact", "2", "exposure", "4")})
 		v, d := checkRiskExposureComputed("", n, "", nil, cfg)
@@ -64,7 +64,7 @@ func TestRiskExposureComputed(t *testing.T) {
 }
 
 func TestRiskOwned(t *testing.T) {
-	t.Run("RSKGT-B02: Each risk is owned by a declared role; with no roles declared it is pending", func(t *testing.T) {
+	t.Run("RSKIX-B02: Each risk is owned by a declared role; with no roles declared it is pending", func(t *testing.T) {
 		n := riskNode(scan.Record{Code: "R01", Fields: fields("owner", "sre")})
 		if v, d := checkRiskOwned("", n, "", nil, riskConfig(config.Layer{Owners: []string{"SRE"}})); v != Pass {
 			t.Errorf("%s %s", v, d)
@@ -73,7 +73,7 @@ func TestRiskOwned(t *testing.T) {
 			t.Errorf("no roles declared: %s %s", v, d)
 		}
 	})
-	t.Run("RSKGT-E02: A risk with no owner, or an undeclared one, fails", func(t *testing.T) {
+	t.Run("RSKIX-E02: A risk with no owner, or an undeclared one, fails", func(t *testing.T) {
 		n := riskNode(scan.Record{Code: "R01"}, scan.Record{Code: "R02", Fields: fields("owner", "Nobody")})
 		v, d := checkRiskOwned("", n, "", nil, riskConfig(config.Layer{Owners: []string{"SRE"}}))
 		if v != Fail || !strings.Contains(d, "R01") || !strings.Contains(d, "R02 (Nobody)") {
@@ -93,7 +93,7 @@ func TestRiskResponded(t *testing.T) {
 		t.Fatal(err)
 	}
 	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "docs/decisions.md", Records: []scan.Record{{Code: "D-03", Kind: "decision", Status: "accepted"}}}}}
-	t.Run("RSKGT-B03: An open risk at the threshold names its response, a record or a file it links to", func(t *testing.T) {
+	t.Run("RSKIX-B03: An open risk at the threshold names its response, a record or a file it links to", func(t *testing.T) {
 		n := riskNode(scan.Record{Code: "R01", Fields: fields("exposure", "6", "response", "as D-03 says")},
 			scan.Record{Code: "R02", Fields: fields("exposure", "6", "response", "the [runbook](runbooks/dlq.md)")},
 			scan.Record{Code: "R03", Fields: fields("exposure", "4", "response", "prose")},
@@ -102,7 +102,7 @@ func TestRiskResponded(t *testing.T) {
 			t.Errorf("%s %s", v, d)
 		}
 	})
-	t.Run("RSKGT-E03: An open risk at the threshold whose response is prose alone fails", func(t *testing.T) {
+	t.Run("RSKIX-E03: An open risk at the threshold whose response is prose alone fails", func(t *testing.T) {
 		n := riskNode(scan.Record{Code: "R01", Fields: fields("exposure", "9", "response", "the [runbook](runbooks/none.md), see https://x")})
 		if v, d := checkRiskResponded("", n, root, g, cfg); v != Fail || !strings.Contains(d, "R01") {
 			t.Errorf("%s %s", v, d)
@@ -113,13 +113,13 @@ func TestRiskResponded(t *testing.T) {
 func TestRiskAcceptedDecided(t *testing.T) {
 	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "docs/decisions.md", Records: []scan.Record{
 		{Code: "D-03", Kind: "decision", Status: "accepted"}, {Code: "D-04", Kind: "decision", Status: "proposed"}}}}}
-	t.Run("RSKGT-B04: An accepted risk cites the accepted decision that accepts it", func(t *testing.T) {
+	t.Run("RSKIX-B04: An accepted risk cites the accepted decision that accepts it", func(t *testing.T) {
 		n := mapx.Node{ID: "docs/vulns.md", Records: []scan.Record{{Code: "V-17", Kind: "vulnerability", Status: "accepted", Cites: []string{"D-03"}}, {Code: "V-01", Status: "fixed"}}}
 		if v, d := checkRiskAcceptedDecided("", n, "", g, nil); v != Pass {
 			t.Errorf("%s %s", v, d)
 		}
 	})
-	t.Run("RSKGT-E04: An accepted risk with no accepted decision fails", func(t *testing.T) {
+	t.Run("RSKIX-E04: An accepted risk with no accepted decision fails", func(t *testing.T) {
 		n := mapx.Node{ID: "docs/vulns.md", Records: []scan.Record{{Code: "V-17", Status: "accepted"}, {Code: "V-18", Status: "accepted", Cites: []string{"D-04"}}}}
 		if v, d := checkRiskAcceptedDecided("", n, "", g, nil); v != Fail || !strings.Contains(d, "V-17, V-18") {
 			t.Errorf("%s %s", v, d)
@@ -131,13 +131,13 @@ func TestThreatControlled(t *testing.T) {
 	g := &mapx.Graph{Nodes: []mapx.Node{
 		{ID: "src/auth.go", Kind: mapx.KindCode, RecordCites: []string{"T-1"}},
 		{ID: "docs/security.md", Kind: "doc", RecordCites: []string{"T-2"}}}}
-	t.Run("RSKGT-B05: A threat whose control is implemented is cited by the code", func(t *testing.T) {
+	t.Run("RSKIX-B05: A threat whose control is implemented is cited by the code", func(t *testing.T) {
 		n := mapx.Node{ID: "docs/threats.md", Records: []scan.Record{{Code: "T-1", Status: "implemented"}, {Code: "T-3", Status: "planned"}}}
 		if v, d := checkThreatControlled("", n, "", g, nil); v != Pass {
 			t.Errorf("%s %s", v, d)
 		}
 	})
-	t.Run("RSKGT-E05: A threat said implemented that no code cites diverges", func(t *testing.T) {
+	t.Run("RSKIX-E05: A threat said implemented that no code cites diverges", func(t *testing.T) {
 		n := mapx.Node{ID: "docs/threats.md", Records: []scan.Record{{Code: "T-2", Status: "tested"}}}
 		if v, d := checkThreatControlled("", n, "", g, nil); v != Diverge || !strings.Contains(d, "T-2") {
 			t.Errorf("%s %s", v, d)
@@ -155,7 +155,7 @@ func TestVulnerabilityDeadline(t *testing.T) {
 		Severities: map[string]string{"Alta": "high", "média": "medium"},
 		Deadlines:  map[string]string{"high": "30d", "medium": "90d"}}}}
 	node := func(rs ...scan.Record) mapx.Node { return mapx.Node{ID: "docs/vulns.md", Layer: "vulns", Records: rs} }
-	t.Run("RSKGT-B06: An open vulnerability inside its deadline passes", func(t *testing.T) {
+	t.Run("RSKIX-B06: An open vulnerability inside its deadline passes", func(t *testing.T) {
 		n := node(scan.Record{Code: "V-07", Fields: fields("severity", "alta", "found", days(10))},
 			scan.Record{Code: "V-08", Fields: fields("severity", "low", "found", days(400))},
 			scan.Record{Code: "V-01", Status: "fixed", Fields: fields("severity", "alta", "found", days(400))})
@@ -163,7 +163,7 @@ func TestVulnerabilityDeadline(t *testing.T) {
 			t.Errorf("%s %s", v, d)
 		}
 	})
-	t.Run("RSKGT-E06: A vulnerability past its deadline fails when severe, and is pending otherwise or with no date", func(t *testing.T) {
+	t.Run("RSKIX-E06: A vulnerability past its deadline fails when severe, and is pending otherwise or with no date", func(t *testing.T) {
 		n := node(scan.Record{Code: "V-07", Fields: fields("severity", "Alta", "found", days(40))})
 		if v, d := checkVulnerabilityDeadline("", n, t.TempDir(), nil, cfg); v != Fail || !strings.Contains(d, "V-07") || !strings.Contains(d, days(10)) {
 			t.Errorf("%s %s", v, d)
@@ -180,7 +180,7 @@ func TestVulnerabilityDeadline(t *testing.T) {
 }
 
 func TestDataClassHonouredIsAJudgment(t *testing.T) {
-	t.Run("RSKGT-B07: data-class-honoured is a judgment on the data-class layers asking whether classified data leaks", func(t *testing.T) {})
+	t.Run("RSKIX-B07: data-class-honoured is a judgment on the data-class layers asking whether classified data leaks", func(t *testing.T) {})
 	for _, g := range initx.DefaultGates(map[string]bool{"code": true}, false) {
 		if g.Name == "data-class-honoured" {
 			if !g.IsJudgment() || g.IsBlocking() || g.On[0] != "data-class" || !strings.Contains(g.Ask, "log") || !strings.Contains(g.Ask, "event") {

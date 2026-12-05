@@ -1,6 +1,6 @@
 // @anchors
-//   code: MRNTS
-//   ref: MRNJN
+//   code: MRTMN
+//   ref: MNRNM
 
 package flow
 
@@ -63,7 +63,7 @@ func ids(r RunsReport) string {
 }
 
 func TestRunsReport_Window(t *testing.T) {
-	t.Run("MRNJN-B01: The report lists what runs, what ended lately and the latest end of each kind", func(t *testing.T) {})
+	t.Run("MNRNM-B01: The report lists what runs, what ended lately and the latest end of each kind", func(t *testing.T) {})
 	recs := []runs.Run{
 		{ID: "old-test", Kind: "test", Started: ago(72 * time.Hour), Ended: endedAt(71 * time.Hour), Exit: exitOf(0)},
 		{ID: "older-test", Kind: "test", Started: ago(96 * time.Hour), Ended: endedAt(95 * time.Hour), Exit: exitOf(0)},
@@ -82,7 +82,7 @@ func TestRunsReport_Window(t *testing.T) {
 }
 
 func TestRunsReport_Fields(t *testing.T) {
-	t.Run("MRNJN-B02: Each run carries its record and the stall its command gets", func(t *testing.T) {})
+	t.Run("MNRNM-B02: Each run carries its record and the stall its command gets", func(t *testing.T) {})
 	recs := []runs.Run{{ID: "a", Name: "suite", Command: "slowtool run", By: runs.ByAgent, Session: "s1", Agent: "sub",
 		PID: 3, Output: "out.log", Started: ago(time.Minute)}}
 	p, _ := fakeProbe(recs, map[int]bool{3: true}, nil)
@@ -94,7 +94,7 @@ func TestRunsReport_Fields(t *testing.T) {
 }
 
 func TestRunsReport_States(t *testing.T) {
-	t.Run("MRNJN-B03: The state is closed and the outcome normalized", func(t *testing.T) {})
+	t.Run("MNRNM-B03: The state is closed and the outcome normalized", func(t *testing.T) {})
 	recs := []runs.Run{
 		{ID: "pass", Started: ago(9 * time.Minute), Ended: endedAt(time.Minute), Exit: exitOf(0)},
 		{ID: "fail", Started: ago(8 * time.Minute), Ended: endedAt(time.Minute), Exit: exitOf(1)},
@@ -116,7 +116,7 @@ func TestRunsReport_States(t *testing.T) {
 }
 
 func TestRunsReport_Locate(t *testing.T) {
-	t.Run("MRNJN-B04: A run recorded with no process is looked for before its state is said", func(t *testing.T) {})
+	t.Run("MNRNM-B04: A run recorded with no process is looked for before its state is said", func(t *testing.T) {})
 	recs := []runs.Run{
 		{ID: "held", PID: 8, Started: ago(3 * time.Minute)},
 		{ID: "found", Started: ago(2 * time.Minute)},
@@ -136,8 +136,8 @@ func TestRunsReport_Locate(t *testing.T) {
 }
 
 func TestMonitorRunsCommand(t *testing.T) {
-	t.Run("MRNJN-B05: monitor runs --json writes the report alone", func(t *testing.T) {})
-	t.Run("MRNJN-E01: --since that is not a duration is refused", func(t *testing.T) {})
+	t.Run("MNRNM-B05: monitor runs --json writes the report alone", func(t *testing.T) {})
+	t.Run("MNRNM-E01: --since that is not a duration is refused", func(t *testing.T) {})
 	root := t.TempDir()
 	if err := os.WriteFile(filepath.Join(root, "anchors.yaml"), []byte("version: 8\n"), 0o644); err != nil {
 		t.Fatal(err)

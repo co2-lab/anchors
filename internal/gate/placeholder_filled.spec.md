@@ -1,11 +1,11 @@
 <!-- @anchors
-  code: PLCFL
-  updated_at: 2026-10-08
+  code: PLFLP
+  updated_at: 2026-12-05
   layer: gate
 -->
 # PlaceholderFilled — the skeleton the generator emits must be FILLED IN
 
-> **Code**: `PLCFL`
+> **Code**: `PLFLP`
 
 ## Overview
 
@@ -43,29 +43,29 @@ writes, fills in, and that the gate charges only what was left behind.
 
 | Effect | Description |
 | --- | --- |
-| `PLCFL-B01` | A raw skeleton is FAILED: the artifact was generated and never written. |
-| `PLCFL-B02` | A header FIELD whose value is the marker fails — it is the gravest shape, because a placeholder is not a layer and the header gate approves it as well-formed. |
-| `PLCFL-B03` | A table CELL holding only the marker fails: the rule exists as a code and says nothing. |
-| `PLCFL-B04` | A TITLE or body line opening with the marker fails. |
-| `PLCFL-B05` | The verdict NAMES what was left behind, so the reader does not hunt the file for it. |
-| `PLCFL-B06` | An artifact with every marker replaced passes — the gate charges the generator's leftovers and nothing else. |
-| `PLCFL-B07` | The marker vocabulary is the project's, declared in `placeholder_markers`; with none declared it is `TODO`, the only word the `anchors new` templates write. A word outside the vocabulary is an ordinary value, and `<…>` is a marker in any vocabulary, because it is a shape and not a word. |
+| `PLFLP-B01` | A raw skeleton is FAILED: the artifact was generated and never written. |
+| `PLFLP-B02` | A header FIELD whose value is the marker fails — it is the gravest shape, because a placeholder is not a layer and the header gate approves it as well-formed. |
+| `PLFLP-B03` | A table CELL holding only the marker fails: the rule exists as a code and says nothing. |
+| `PLFLP-B04` | A TITLE or body line opening with the marker fails. |
+| `PLFLP-B05` | The verdict NAMES what was left behind, so the reader does not hunt the file for it. |
+| `PLFLP-B06` | An artifact with every marker replaced passes — the gate charges the generator's leftovers and nothing else. |
+| `PLFLP-B07` | The marker vocabulary is the project's, declared in `placeholder_markers`; with none declared it is `TODO`, the only word the `anchors new` templates write. A word outside the vocabulary is an ordinary value, and `<…>` is a marker in any vocabulary, because it is a shape and not a word. |
 
 ## Invariants
 
 | Rule | Always holds | How it is proven |
 | --- | --- | --- |
-| `PLCFL-I01` | A section the author wrote ON PURPOSE to list pending work is legitimate and is never accused. Measured: 77 specs of a real project carry one. Confusing "the author listed what is missing" with "the author wrote nothing" would punish the honesty the framework asks for everywhere else. | confronts a spec carrying a deliberate pending-work section and verifies it is not accused |
+| `PLFLP-I01` | A section the author wrote ON PURPOSE to list pending work is legitimate and is never accused. Measured: 77 specs of a real project carry one. Confusing "the author listed what is missing" with "the author wrote nothing" would punish the honesty the framework asks for everywhere else. | confronts a spec carrying a deliberate pending-work section and verifies it is not accused |
 
 ## Constraints
 
 | Rule | Boundary | Why |
 | --- | --- | --- |
-| `PLCFL-X01` | Does not judge whether what replaced the marker is GOOD. | The ruler is deterministic: the marker is there, or it is not. Whether the sentence that replaced it says something worth saying is judgment, and judgment belongs to another class of gate. |
-| `PLCFL-X02` | Charges only the marker in a VALUE POSITION — header field, table cell, rule title — and never a marker in running prose. | This is the whole distinction that keeps the gate honest. A deliberate pending-work section, a sentence naming what is left to do, a comment carrying a marker: all are the author writing, and the gate that accused them would punish the honesty the framework asks for everywhere else. The position is the evidence, not the word. |
+| `PLFLP-X01` | Does not judge whether what replaced the marker is GOOD. | The ruler is deterministic: the marker is there, or it is not. Whether the sentence that replaced it says something worth saying is judgment, and judgment belongs to another class of gate. |
+| `PLFLP-X02` | Charges only the marker in a VALUE POSITION — header field, table cell, rule title — and never a marker in running prose. | This is the whole distinction that keeps the gate honest. A deliberate pending-work section, a sentence naming what is left to do, a comment carrying a marker: all are the author writing, and the gate that accused them would punish the honesty the framework asks for everywhere else. The position is the evidence, not the word. |
 
 ## Open Decisions
 
 | Code | Question | Who decides | Becomes |
 | --- | --- | --- | --- |
-| `PLCFL-Q01` <!-- @no-scenario: a decided question is history, not behaviour; the rule it became has the scenario --> | Should the marker vocabulary come from the project's Structure instead of being fixed in this unit? | the user | decided: declared in `placeholder_markers`, defaulting to the templates' `TODO` — became `PLCFL-B07` |
+| `PLFLP-Q01` <!-- @no-scenario: a decided question is history, not behaviour; the rule it became has the scenario --> | Should the marker vocabulary come from the project's Structure instead of being fixed in this unit? | the user | decided: declared in `placeholder_markers`, defaulting to the templates' `TODO` — became `PLFLP-B07` |

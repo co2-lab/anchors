@@ -1,5 +1,5 @@
 // @anchors
-//   code: RRCRM
+//   code: RMINR
 //   ref: RMRNR
 
 // Package remote runs a project's heavy runs on another machine the user keeps, and brings

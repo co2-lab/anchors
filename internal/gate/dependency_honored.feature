@@ -1,14 +1,14 @@
 # language: en
 # @anchors
 #   code: DHFDP
-#   ref: DEPHN
-#   updated_at: 2026-10-08
+#   ref: DPHND
+#   updated_at: 2026-12-05
 #   layer: feature
 
-@DEPHN
+@DPHND
 Feature: DependencyHonored — a spec declares no dependency: the code does
 
-  @DEPHN-B09 @unit-level
+  @DPHND-B09 @unit-level
   Scenario: A spec still carrying a Dependencies table diverges, pointing at the migration
     Given a spec with a Dependencies table of two rows, a spec citing a DEPn only in a rule's uses, and a code file
     When dependency-honored runs on each

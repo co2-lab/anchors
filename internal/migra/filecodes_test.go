@@ -1,6 +1,6 @@
 // @anchors
 //   code: FLTSD
-//   ref: MGFCD
+//   ref: FLCDS
 
 package migra
 
@@ -15,7 +15,7 @@ import (
 )
 
 func TestWidenedCode(t *testing.T) {
-	t.Run("MGFCD-B01: A four-character code is widened, keeping it as the prefix", func(t *testing.T) {})
+	t.Run("FLCDS-B01: A four-character code is widened, keeping it as the prefix", func(t *testing.T) {})
 	taken := map[string]bool{"ARNAR": true}
 	got := WidenedCode("ARNA", "ArenaScreen", taken)
 	if len(got) != 5 || !strings.HasPrefix(got, "ARNA") || got == "ARNAR" {
@@ -24,8 +24,8 @@ func TestWidenedCode(t *testing.T) {
 }
 
 func TestFileCodeNameAndCode(t *testing.T) {
-	t.Run("MGFCD-B02: The files of one unit get different code names", func(t *testing.T) {})
-	t.Run("MGFCD-B03: A file's code is new and of five characters", func(t *testing.T) {})
+	t.Run("FLCDS-B02: The files of one unit get different code names", func(t *testing.T) {})
+	t.Run("FLCDS-B03: A file's code is new and of five characters", func(t *testing.T) {})
 	cases := map[string]scan.File{
 		"ArenaScreen screen":  {Path: "ui/ArenaScreen.tsx", Layer: "screen"},
 		"ArenaScreen feature": {Path: "ui/ArenaScreen.feature", Layer: "feature"},
@@ -46,7 +46,7 @@ func TestFileCodeNameAndCode(t *testing.T) {
 }
 
 func TestCanCarryCode(t *testing.T) {
-	t.Run("MGFCD-B04: Only a text file with a comment syntax carries the line", func(t *testing.T) {})
+	t.Run("FLCDS-B04: Only a text file with a comment syntax carries the line", func(t *testing.T) {})
 	if !CanCarryCode([]byte("export const a = 1\n"), testkit.Comments("a.ts")) || CanCarryCode([]byte("{}"), testkit.Comments("a.json")) ||
 		CanCarryCode([]byte("x\x00y"), testkit.Comments("a.ts")) || !CanCarryCode([]byte("Feature: a\n"), testkit.Comments("a.feature")) {
 		t.Error("only text with a comment syntax")
@@ -58,7 +58,7 @@ func TestCanCarryCode(t *testing.T) {
 }
 
 func TestWithHeaderCode(t *testing.T) {
-	t.Run("MGFCD-B05: The line goes below the header's opener, or in a new header", func(t *testing.T) {})
+	t.Run("FLCDS-B05: The line goes below the header's opener, or in a new header", func(t *testing.T) {})
 	ts := WithHeaderCode("// @anchors\n//   ref: ARNA\n\nexport const a = 1\n", "ARSCR", testkit.Comments("ui/a.ts"))
 	if !strings.HasPrefix(ts, "// @anchors\n//   code: ARSCR\n//   ref: ARNA\n") {
 		t.Errorf("ts:\n%s", ts)
@@ -74,7 +74,7 @@ func TestWithHeaderCode(t *testing.T) {
 }
 
 func TestAsRefWithOwnCode(t *testing.T) {
-	t.Run("MGFCD-B06: A header carrying its unit's code turns it into a ref beside a code of its own", func(t *testing.T) {})
+	t.Run("FLCDS-B06: A header carrying its unit's code turns it into a ref beside a code of its own", func(t *testing.T) {})
 	in := "# @anchors\n#   code: LOGIN\n#   updated_at: 2026-01-01\n\nFeature: Login\n"
 	want := "# @anchors\n#   code: LGFTR\n#   ref: LOGIN\n#   updated_at: 2026-01-01\n\nFeature: Login\n"
 	if got := AsRefWithOwnCode(in, "LOGIN", "LGFTR", testkit.AnyComment()); got != want {
@@ -90,7 +90,7 @@ func TestAsRefWithOwnCode(t *testing.T) {
 }
 
 func TestRenames(t *testing.T) {
-	t.Run("MGFCD-B07: The renamed codes are read old to current, a code renamed twice to the last one", func(t *testing.T) {})
+	t.Run("FLCDS-B07: The renamed codes are read old to current, a code renamed twice to the last one", func(t *testing.T) {})
 	root := t.TempDir()
 	if got := Renames(root); len(got) != 0 {
 		t.Errorf("no file, no rename: %v", got)
@@ -106,7 +106,7 @@ func TestRenames(t *testing.T) {
 }
 
 func TestWithHeaderDate(t *testing.T) {
-	t.Run("MGFCD-B08: The header's updated_at is set to the day given, and only in the header", func(t *testing.T) {})
+	t.Run("FLCDS-B08: The header's updated_at is set to the day given, and only in the header", func(t *testing.T) {})
 	in := "// @anchors\n//   code: ARSCR\n//   updated_at: 2026-09-01\n\n// updated_at: 2020-01-01 in the body\n"
 	want := "// @anchors\n//   code: ARSCR\n//   updated_at: 2026-10-04\n\n// updated_at: 2020-01-01 in the body\n"
 	if got := WithHeaderDate(in, "2026-10-04", testkit.AnyComment()); got != want {

@@ -1,6 +1,6 @@
 // @anchors
 //   code: LTAPL
-//   ref: MGLTR
+//   ref: LTTRS
 
 package migra
 

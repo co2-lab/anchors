@@ -572,7 +572,7 @@ func sliceSectionOK(raw, prefixo, nome string) (string, bool) {
 // The rules are read in the three catalogued forms — heading, table row, bold bullet —
 // with the definition the map uses (`scan.RuleDefinitionRE`). A reader of its own saw only
 // headings, and a spec written in tables (Effects, Errors, Invariants) came out of the
-// index with no rule (reported from a project; this repository's PSXSH was one).
+// index with no rule (reported from a project; this repository's SHLLE was one).
 //
 // Only the spec's OWN codes, each at its first definition: a later row naming the code —
 // the Rule uses table — lists what the rule reads, and is not where the rule is said.

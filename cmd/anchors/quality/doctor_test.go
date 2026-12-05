@@ -1,6 +1,6 @@
 // @anchors
 //   code: DCTSB
-//   ref: HLDCH
+//   ref: DCTRA
 
 package quality
 
@@ -24,7 +24,7 @@ import (
 // answered 422 about a required null field. `--fix` printed "could not protect the
 // branches" and the door stayed open — the exact silence the protection exists to close.
 func TestProtectionBodyHasTheRequiredFields(t *testing.T) {
-	t.Run("HLDCH-B09: The protection body carries every required field and the approvals", func(t *testing.T) {})
+	t.Run("DCTRA-B09: The protection body carries every required field and the approvals", func(t *testing.T) {})
 	var body map[string]any
 	if err := json.Unmarshal([]byte(protectionBody(1)), &body); err != nil {
 		t.Fatalf("the body is not valid JSON: %v", err)
@@ -111,8 +111,8 @@ workflow:
 `
 
 func TestDoctorPrintsTheDiagnosisGroupedByCheck(t *testing.T) {
-	t.Run("HLDCH-B01: The diagnosis is printed grouped by the check that found it", func(t *testing.T) {})
-	t.Run("HLDCH-I01: The diagnosis never fails the doctor", func(t *testing.T) {})
+	t.Run("DCTRA-B01: The diagnosis is printed grouped by the check that found it", func(t *testing.T) {})
+	t.Run("DCTRA-I01: The diagnosis never fails the doctor", func(t *testing.T) {})
 	englishOutput(t)
 	g := &mapx.Graph{Nodes: []mapx.Node{
 		{ID: "LONE.md", Kind: mapx.KindGuide},
@@ -138,8 +138,8 @@ func TestDoctorPrintsTheDiagnosisGroupedByCheck(t *testing.T) {
 
 // A group is marked warn when ANY of its findings is warn, even if an info came first.
 func TestPrintReportGroupMarkTakesTheHighestSeverity(t *testing.T) {
-	t.Run("HLDCH-B02: A group with any warning is marked as a warning", func(t *testing.T) {})
-	t.Run("HLDCH-B03: A report with no finding says the ecosystem is sound", func(t *testing.T) {})
+	t.Run("DCTRA-B02: A group with any warning is marked as a warning", func(t *testing.T) {})
+	t.Run("DCTRA-B03: A report with no finding says the ecosystem is sound", func(t *testing.T) {})
 	englishOutput(t)
 	rep := health.Report{Nodes: 3, Edges: 1, Layers: 2, Findings: []health.Finding{
 		{Check: "mixed", Severity: health.Info, Subject: "a", Detail: "note"},
@@ -164,7 +164,7 @@ func TestPrintReportGroupMarkTakesTheHighestSeverity(t *testing.T) {
 }
 
 func TestDoctorFixOutsideGitHubModeDoesNothing(t *testing.T) {
-	t.Run("HLDCH-B04: The fix outside the github mode does nothing", func(t *testing.T) {})
+	t.Run("DCTRA-B04: The fix outside the github mode does nothing", func(t *testing.T) {})
 	englishOutput(t)
 	dir := qProject(t, "version: 2\nlayers: {}\n", nil, &mapx.Graph{})
 
@@ -181,8 +181,8 @@ func TestDoctorFixOutsideGitHubModeDoesNothing(t *testing.T) {
 }
 
 func TestDoctorNeedsConfigAndMap(t *testing.T) {
-	t.Run("HLDCH-E01: The doctor without configuration fails", func(t *testing.T) {})
-	t.Run("HLDCH-E02: The doctor without a map fails", func(t *testing.T) {})
+	t.Run("DCTRA-E01: The doctor without configuration fails", func(t *testing.T) {})
+	t.Run("DCTRA-E02: The doctor without a map fails", func(t *testing.T) {})
 	dir := t.TempDir()
 	if _, err := runQ(t, newDoctorCmd(), "--root", dir); err == nil || !strings.Contains(err.Error(), "load config") {
 		t.Errorf("no anchors.yaml; got %v", err)
@@ -198,13 +198,13 @@ func TestDoctorNeedsConfigAndMap(t *testing.T) {
 // disables the unreachable approval, creates the state labels, and warns about the
 // local queue and delivery files that must not exist in this mode.
 func TestRepairEnvironmentInGitHubMode(t *testing.T) {
-	t.Run("HLDCH-B05: The fix in github mode seeds the workflow pipelines", func(t *testing.T) {})
-	t.Run("HLDCH-B06: The fix protects the declared branches and skips one that does not exist", func(t *testing.T) {})
-	t.Run("HLDCH-B07: The fix disables an approval requirement the author cannot satisfy", func(t *testing.T) {})
-	t.Run("HLDCH-B08: The fix ensures the state labels and says the board is optional", func(t *testing.T) {})
-	t.Run("HLDCH-I02: Running the fix twice changes nothing the second time", func(t *testing.T) {})
-	t.Run("HLDCH-X01: The fix never creates a board", func(t *testing.T) {})
-	t.Run("HLDCH-X02: The orphan local queue and delivery records are warned about and kept", func(t *testing.T) {})
+	t.Run("DCTRA-B05: The fix in github mode seeds the workflow pipelines", func(t *testing.T) {})
+	t.Run("DCTRA-B06: The fix protects the declared branches and skips one that does not exist", func(t *testing.T) {})
+	t.Run("DCTRA-B07: The fix disables an approval requirement the author cannot satisfy", func(t *testing.T) {})
+	t.Run("DCTRA-B08: The fix ensures the state labels and says the board is optional", func(t *testing.T) {})
+	t.Run("DCTRA-I02: Running the fix twice changes nothing the second time", func(t *testing.T) {})
+	t.Run("DCTRA-X01: The fix never creates a board", func(t *testing.T) {})
+	t.Run("DCTRA-X02: The orphan local queue and delivery records are warned about and kept", func(t *testing.T) {})
 	englishOutput(t)
 	log := fakeGH(t, "write")
 	dir := qProject(t, doctorGitHubYAML, map[string]string{
@@ -270,7 +270,7 @@ func TestRepairEnvironmentInGitHubMode(t *testing.T) {
 // Without `gh`, --fix refuses with the instruction, before trying five repairs that
 // would each fail on their own.
 func TestRepairEnvironmentRequiresGH(t *testing.T) {
-	t.Run("HLDCH-E03: The fix without gh refuses before seeding anything", func(t *testing.T) {})
+	t.Run("DCTRA-E03: The fix without gh refuses before seeding anything", func(t *testing.T) {})
 	englishOutput(t)
 	t.Setenv("PATH", t.TempDir())
 	cfg := &config.Config{Workflow: &config.Workflow{Mode: config.ModeGitHub, Repo: "acme/app", Labels: []string{"anchors"}}}
@@ -294,9 +294,9 @@ func TestRepairEnvironmentRequiresGH(t *testing.T) {
 
 // --check-pipelines answers one question from the working directory's project.
 func TestCheckPipelines(t *testing.T) {
-	t.Run("HLDCH-B10: The pipelines check in local mode has nothing to check", func(t *testing.T) {})
-	t.Run("HLDCH-B11: Missing pipelines are named and CI continues by default", func(t *testing.T) {})
-	t.Run("HLDCH-B12: A project that declared stale pipelines as blocking fails the check", func(t *testing.T) {})
+	t.Run("DCTRA-B10: The pipelines check in local mode has nothing to check", func(t *testing.T) {})
+	t.Run("DCTRA-B11: Missing pipelines are named and CI continues by default", func(t *testing.T) {})
+	t.Run("DCTRA-B12: A project that declared stale pipelines as blocking fails the check", func(t *testing.T) {})
 	englishOutput(t)
 	dir := qProject(t, "version: 2\nlayers: {}\n", nil, nil)
 	t.Chdir(dir)
@@ -336,7 +336,7 @@ func TestCheckPipelines(t *testing.T) {
 }
 
 func TestRepairEnvironmentRequiresGHLogin(t *testing.T) {
-	t.Run("HLDCH-E04: The fix with gh not logged in refuses before seeding anything", func(t *testing.T) {})
+	t.Run("DCTRA-E04: The fix with gh not logged in refuses before seeding anything", func(t *testing.T) {})
 	englishOutput(t)
 	bin := t.TempDir()
 	testkit.FakeBin(t, bin, "gh", "#!/bin/sh\necho 'not logged in'\nexit 1\n")
@@ -356,7 +356,7 @@ func TestRepairEnvironmentRequiresGHLogin(t *testing.T) {
 // --check-pipelines honours --root: CI calls it from anywhere, and the answer must be the
 // named project's, not the working directory's.
 func TestCheckPipelinesHonoursRoot(t *testing.T) {
-	t.Run("HLDCH-B13: The pipelines check reads the project named by the root flag", func(t *testing.T) {})
+	t.Run("DCTRA-B13: The pipelines check reads the project named by the root flag", func(t *testing.T) {})
 	englishOutput(t)
 	local := qProject(t, "version: 2\nlayers: {}\n", nil, nil)
 	gh := qProject(t, doctorGitHubYAML, nil, nil)

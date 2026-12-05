@@ -1,5 +1,5 @@
 // @anchors
-//   code: AICRT
+//   code: ITSCT
 //   ref: ARITR
 
 package scan

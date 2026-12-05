@@ -1,6 +1,6 @@
 <!-- @anchors
   code: BYPRS
-  updated_at: 2026-11-18
+  updated_at: 2026-12-05
   layer: gate
 -->
 # BypassProven — a path the code skips while a test runs is run by a suite that reaches it
@@ -14,7 +14,7 @@ unit tests doubled the write, the end-to-end skipped it, and nothing ran it — 
 the store review broken.
 
 The project declares its bypasses and the suite layers that run the skipped path
-(`test_bypass:`, TBYSA). A code file with a bypass asks a test of its own — derived beside it,
+(`test_bypass:`, TSBYT). A code file with a bypass asks a test of its own — derived beside it,
 importing it, or testing its spec's feature — that passed in one of those layers. A bypass whose
 path is proven elsewhere, or that guards nothing a test must run, waives it with
 `@no-bypass-proof: <reason>` on its line or the line above.
@@ -23,7 +23,7 @@ path is proven elsewhere, or that guards nothing a test must run, waives it with
 
 | Input | Accepts | Outside the domain | Who guarantees |
 | --- | --- | --- | --- |
-| the bypasses | `test_bypass:` | — | the configuration (TBYSA) |
+| the bypasses | `test_bypass:` | — | the configuration (TSBYT) |
 | the file's tests and their proofs | the map's tests of the file and their ingested signals, by suite layer | — | the map and the ingestion |
 
 ## Effects

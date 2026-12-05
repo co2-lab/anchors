@@ -1,6 +1,6 @@
 <!-- @anchors
   code: RCCRS
-  updated_at: 2026-11-18
+  updated_at: 2026-12-05
   layer: gate
 -->
 # RecordingCurrent — a recorded response is of the system the project speaks to today
@@ -15,7 +15,7 @@ defects passed against recordings whose system had moved on — an API version t
 and the double kept answering the old shape.
 
 Each recording says where it came from, on a line of its own: `@recorded: <system> <version>
-<date>`. The project declares, per system (`external_systems:`, EXSSA), the version it speaks and
+<date>`. The project declares, per system (`external_systems:`, EXSYX), the version it speaks and
 how many days a recording lives. A recording of another version, of an undeclared system, or
 whose mark does not say the three, fails; one past its system's age diverges until it is
 recorded again.
@@ -25,7 +25,7 @@ recorded again.
 | Input | Accepts | Outside the domain | Who guarantees |
 | --- | --- | --- | --- |
 | a recording's mark | `@recorded:` followed by the system, the version and the date (`2026-10-02`), in any comment | a mark missing any of the three, or a date that is no date | this unit: fails, naming the mark |
-| the systems | `external_systems:` with `version` and `max_age` | — | the configuration (EXSSA) |
+| the systems | `external_systems:` with `version` and `max_age` | — | the configuration (EXSYX) |
 
 ## Effects
 

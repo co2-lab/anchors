@@ -1,6 +1,6 @@
 // @anchors
 //   code: SHTSS
-//   ref: PSXSH
+//   ref: SHLLE
 
 package shell
 
@@ -38,7 +38,7 @@ func fake(t *testing.T, onPath string, execPath string, files ...string) {
 }
 
 func TestPath_onPath(t *testing.T) {
-	t.Run("PSXSH-B01: The sh on PATH is the shell", func(t *testing.T) {})
+	t.Run("SHLLE-B01: The sh on PATH is the shell", func(t *testing.T) {})
 	for _, goos := range []string{"linux", "darwin", "windows"} {
 		fake(t, "/bin/sh", "")
 		if got, err := resolve(goos); err != nil || got != "/bin/sh" {
@@ -48,7 +48,7 @@ func TestPath_onPath(t *testing.T) {
 }
 
 func TestPath_besideGit(t *testing.T) {
-	t.Run("PSXSH-B02: On Windows, the shell beside git", func(t *testing.T) {})
+	t.Run("SHLLE-B02: On Windows, the shell beside git", func(t *testing.T) {})
 	git := filepath.Join("C:", "Git")
 	execPath := filepath.Join(git, "mingw64", "libexec", "git-core")
 	usr := filepath.Join(git, "usr", "bin", "sh.exe")
@@ -68,7 +68,7 @@ func TestPath_besideGit(t *testing.T) {
 }
 
 func TestCommand_runsTheScript(t *testing.T) {
-	t.Run("PSXSH-B03: A command is sh -c with its arguments", func(t *testing.T) {})
+	t.Run("SHLLE-B03: A command is sh -c with its arguments", func(t *testing.T) {})
 	if runtime.GOOS == "windows" {
 		if _, err := Path(); err != nil {
 			t.Skip("no POSIX shell on this Windows machine")
@@ -87,7 +87,7 @@ func TestCommand_runsTheScript(t *testing.T) {
 }
 
 func TestPath_noShell(t *testing.T) {
-	t.Run("PSXSH-E01: No shell is an environment error", func(t *testing.T) {})
+	t.Run("SHLLE-E01: No shell is an environment error", func(t *testing.T) {})
 	fake(t, "", "")
 	for _, goos := range []string{"linux", "windows"} {
 		_, err := resolve(goos)
@@ -111,7 +111,7 @@ func TestPath_noShell(t *testing.T) {
 // On a real Windows, with only git on PATH, the shell is found beside it: the default of
 // Git for Windows, where `sh.exe` is not on PATH.
 func TestPath_realGitOnWindows(t *testing.T) {
-	t.Run("PSXSH-B02: On Windows, the shell beside git", func(t *testing.T) {})
+	t.Run("SHLLE-B02: On Windows, the shell beside git", func(t *testing.T) {})
 	if runtime.GOOS != "windows" {
 		t.Skip("proves Git for Windows' layout")
 	}
@@ -135,7 +135,7 @@ func TestPath_realGitOnWindows(t *testing.T) {
 
 // With nothing on PATH, on any system, the lookup says so as an environment error.
 func TestPath_realEmptyPath(t *testing.T) {
-	t.Run("PSXSH-E01: No shell is an environment error", func(t *testing.T) {})
+	t.Run("SHLLE-E01: No shell is an environment error", func(t *testing.T) {})
 	t.Setenv("PATH", t.TempDir())
 	if _, err := Path(); !errors.Is(err, ErrNoShell) {
 		t.Errorf("an empty PATH has no shell, got %v", err)
@@ -143,7 +143,7 @@ func TestPath_realEmptyPath(t *testing.T) {
 }
 
 func TestCommand_doesNotCarryTheHooksRepository(t *testing.T) {
-	t.Run("PSXSH-B04: A command runs without the variables that tie git to the repository a hook runs in; the rest of the environment passes", func(t *testing.T) {})
+	t.Run("SHLLE-B04: A command runs without the variables that tie git to the repository a hook runs in; the rest of the environment passes", func(t *testing.T) {})
 	env := []string{"PATH=/bin", "GIT_DIR=/repo/.git", "GIT_INDEX_FILE=/repo/.git/index", "GIT_WORK_TREE=/repo",
 		"GIT_AUTHOR_NAME=t", "GIT_CONFIG_GLOBAL=/dev/null", "HOME=/home/x"}
 	got := strings.Join(WithoutRepoEnv(env), " ")

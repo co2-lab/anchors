@@ -22,7 +22,7 @@ defects passed against recordings whose system had moved on — an API version t
 and the double kept answering the old shape.
 
 Each recording says where it came from, on a line of its own: `@recorded: <system> <version>
-<date>`. The project declares, per system (`external_systems:`, EXSSA), the version it speaks and
+<date>`. The project declares, per system (`external_systems:`, EXSYX), the version it speaks and
 how many days a recording lives. A recording of another version, of an undeclared system, or
 whose mark does not say the three, fails; one past its system's age diverges until it is
 recorded again.

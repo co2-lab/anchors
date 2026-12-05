@@ -1,6 +1,6 @@
 // @anchors
 //   code: CNGTC
-//   ref: CTTST
+//   ref: CNTSF
 
 package gate
 

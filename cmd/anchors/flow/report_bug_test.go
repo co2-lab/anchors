@@ -1,6 +1,6 @@
 // @anchors
 //   code: RBTRP
-//   ref: RPBUG
+//   ref: RPBGR
 
 package flow
 
@@ -26,7 +26,7 @@ func runReportBug(t *testing.T, root string, rules []ghRule, stdin string, args 
 }
 
 func TestAnchorsBug_hasTheBugFormSections(t *testing.T) {
-	t.Run("RPBUG-B01: The report has the bug form's sections", func(t *testing.T) {})
+	t.Run("RPBGR-B01: The report has the bug form's sections", func(t *testing.T) {})
 	b := anchorsBug{What: "gate misreads a file\nmore detail", Expected: "it reads it", Repro: "anchors check --all"}
 	if b.title() != "[bug] gate misreads a file" {
 		t.Errorf("title = %q", b.title())
@@ -44,7 +44,7 @@ func TestAnchorsBug_hasTheBugFormSections(t *testing.T) {
 }
 
 func TestReportBug_seenAgainInsteadOfADuplicate(t *testing.T) {
-	t.Run("RPBUG-B02: An open issue with the same title is told it was seen again", func(t *testing.T) {})
+	t.Run("RPBGR-B02: An open issue with the same title is told it was seen again", func(t *testing.T) {})
 	out, err, calls := runReportBug(t, t.TempDir(),
 		[]ghRule{{match: "issue list --repo co2-lab/anchors *", out: "[BUG] Gate misreads a file\t" + upstreamURL}}, "",
 		"gate misreads a file", "--expected", "it reads it")
@@ -60,8 +60,8 @@ func TestReportBug_seenAgainInsteadOfADuplicate(t *testing.T) {
 }
 
 func TestReportBug_createsTheIssueUpstream(t *testing.T) {
-	t.Run("RPBUG-B03: A new bug becomes an issue at co2-lab/anchors", func(t *testing.T) {})
-	t.Run("RPBUG-B06: It works without an anchors.yaml", func(t *testing.T) {})
+	t.Run("RPBGR-B03: A new bug becomes an issue at co2-lab/anchors", func(t *testing.T) {})
+	t.Run("RPBGR-B06: It works without an anchors.yaml", func(t *testing.T) {})
 	out, err, calls := runReportBug(t, t.TempDir(),
 		[]ghRule{{match: "issue create --repo co2-lab/anchors *", out: upstreamURL}}, "",
 		"gate misreads a file", "--expected", "it reads it")
@@ -79,8 +79,8 @@ func TestReportBug_createsTheIssueUpstream(t *testing.T) {
 }
 
 func TestReportBug_dryRunAndTheMinimalCase(t *testing.T) {
-	t.Run("RPBUG-B04: A dry run prints the issue and sends nothing", func(t *testing.T) {})
-	t.Run("RPBUG-B05: The minimal case comes from a file or from standard input", func(t *testing.T) {})
+	t.Run("RPBGR-B04: A dry run prints the issue and sends nothing", func(t *testing.T) {})
+	t.Run("RPBGR-B05: The minimal case comes from a file or from standard input", func(t *testing.T) {})
 	root := t.TempDir()
 	caso := filepath.Join(root, "case.yaml")
 	if err := os.WriteFile(caso, []byte("layers:\n  logic: {pattern: \"src/**\"}"), 0o644); err != nil {
@@ -100,7 +100,7 @@ func TestReportBug_dryRunAndTheMinimalCase(t *testing.T) {
 }
 
 func TestReportBug_refusesWhatNamesTheProject(t *testing.T) {
-	t.Run("RPBUG-X01: A report that names the project is refused", func(t *testing.T) {})
+	t.Run("RPBGR-X01: A report that names the project is refused", func(t *testing.T) {})
 	root := githubProject(t) // workflow.repo: acme/app
 	_, err, calls := runReportBug(t, root, nil, "", "acme/app breaks the gate", "--expected", "y")
 	if err == nil || !strings.Contains(err.Error(), "acme/app") {
@@ -116,7 +116,7 @@ func TestReportBug_refusesWhatNamesTheProject(t *testing.T) {
 }
 
 func TestEscalate_upstreamThatNamesTheProjectIsNotSent(t *testing.T) {
-	t.Run("RPBUG-B07: An escalation whose reason names the project is not sent upstream", func(t *testing.T) {})
+	t.Run("RPBGR-B07: An escalation whose reason names the project is not sent upstream", func(t *testing.T) {})
 	root := localProject(t)
 	calls := scriptedGH(t)
 	cmd := newEscalateCmd()
@@ -132,9 +132,9 @@ func TestEscalate_upstreamThatNamesTheProjectIsNotSent(t *testing.T) {
 }
 
 func TestReportBug_errors(t *testing.T) {
-	t.Run("RPBUG-E01: Without what should happen the report is refused", func(t *testing.T) {})
-	t.Run("RPBUG-E02: A refused report leaves the link to file it", func(t *testing.T) {})
-	t.Run("RPBUG-E03: An unreadable minimal case is refused", func(t *testing.T) {})
+	t.Run("RPBGR-E01: Without what should happen the report is refused", func(t *testing.T) {})
+	t.Run("RPBGR-E02: A refused report leaves the link to file it", func(t *testing.T) {})
+	t.Run("RPBGR-E03: An unreadable minimal case is refused", func(t *testing.T) {})
 	_, err, calls := runReportBug(t, t.TempDir(), nil, "", "x")
 	if err == nil || !strings.Contains(err.Error(), "--expected") || len(callsWith(calls, "issue")) != 0 {
 		t.Errorf("--expected is required and nothing is sent: %v %v", err, calls)

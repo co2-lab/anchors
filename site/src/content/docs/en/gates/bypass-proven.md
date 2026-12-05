@@ -21,7 +21,7 @@ unit tests doubled the write, the end-to-end skipped it, and nothing ran it — 
 the store review broken.
 
 The project declares its bypasses and the suite layers that run the skipped path
-(`test_bypass:`, TBYSA). A code file with a bypass asks a test of its own — derived beside it,
+(`test_bypass:`, TSBYT). A code file with a bypass asks a test of its own — derived beside it,
 importing it, or testing its spec's feature — that passed in one of those layers. A bypass whose
 path is proven elsewhere, or that guards nothing a test must run, waives it with
 `@no-bypass-proof: <reason>` on its line or the line above.

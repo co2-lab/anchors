@@ -1,6 +1,6 @@
 // @anchors
-//   code: VAPLC
-//   ref: VAPLA
+//   code: VATVR
+//   ref: VRAPV
 
 package ops
 
@@ -62,7 +62,7 @@ func currentBranch(t *testing.T, root string) string {
 }
 
 func TestApply_releasePR(t *testing.T) {
-	t.Run("VAPLA-B01: release_pr pushes anchors/release/<product> with the bump, the release's blocks and the intents consumed, and opens its pull request into the branch", func(t *testing.T) {
+	t.Run("VRAPV-B01: release_pr pushes anchors/release/<product> with the bump, the release's blocks and the intents consumed, and opens its pull request into the branch", func(t *testing.T) {
 		root := applyRepo(t, "release_pr")
 		pr := stubPR(t)
 		out, err := applyRun(t, root)
@@ -100,7 +100,7 @@ func TestApply_releasePR(t *testing.T) {
 			t.Errorf("pr: %q", pr.calls)
 		}
 	})
-	t.Run("VAPLA-B02: A rerun updates the open pull request, and once the release is on the branch there is nothing to propose", func(t *testing.T) {
+	t.Run("VRAPV-B02: A rerun updates the open pull request, and once the release is on the branch there is nothing to propose", func(t *testing.T) {
 		root := applyRepo(t, "release_pr")
 		pr := stubPR(t)
 		if _, err := applyRun(t, root); err != nil {
@@ -118,7 +118,7 @@ func TestApply_releasePR(t *testing.T) {
 			t.Errorf("merged: %v\n%s", err, out)
 		}
 	})
-	t.Run("VAPLA-B03: Nothing to release opens nothing", func(t *testing.T) {
+	t.Run("VRAPV-B03: Nothing to release opens nothing", func(t *testing.T) {
 		root := releasedRepo(t)
 		stubPR(t)
 		if out, err := applyRun(t, root); err != nil || !strings.Contains(out, "nothing to release since app-v1.0.0") {
@@ -128,7 +128,7 @@ func TestApply_releasePR(t *testing.T) {
 }
 
 func TestApply_commitAndBuild(t *testing.T) {
-	t.Run("VAPLA-B04: commit confirms the sources hold the version the branch asks for, and refuses otherwise", func(t *testing.T) {
+	t.Run("VRAPV-B04: commit confirms the sources hold the version the branch asks for, and refuses otherwise", func(t *testing.T) {
 		root := applyRepo(t, "commit")
 		if _, err := applyRun(t, root); err == nil || !strings.Contains(err.Error(), "the sources hold 1.0.0 and review asks for 1.1.0") {
 			t.Errorf("not bumped: %v", err)
@@ -138,7 +138,7 @@ func TestApply_commitAndBuild(t *testing.T) {
 			t.Errorf("bumped: %v\n%s", err, out)
 		}
 	})
-	t.Run("VAPLA-B05: build writes the version into the workspace's sources, commits nothing, and prints version and tag, into $GITHUB_OUTPUT too", func(t *testing.T) {
+	t.Run("VRAPV-B05: build writes the version into the workspace's sources, commits nothing, and prints version and tag, into $GITHUB_OUTPUT too", func(t *testing.T) {
 		root := applyRepo(t, "build")
 		ghOut := filepath.Join(t.TempDir(), "out")
 		t.Setenv("GITHUB_OUTPUT", ghOut)
@@ -154,7 +154,7 @@ func TestApply_commitAndBuild(t *testing.T) {
 }
 
 func TestApply_refused(t *testing.T) {
-	t.Run("VAPLA-E01: release_pr of a product with no source, a branch that never versions, or no gh fails naming why", func(t *testing.T) {
+	t.Run("VRAPV-E01: release_pr of a product with no source, a branch that never versions, or no gh fails naming why", func(t *testing.T) {
 		root := applyRepo(t, "release_pr")
 		cfg := readFile(t, root, "anchors.yaml")
 		if _, err := versionRun(t, "--root", root, "--branch", "feat/x", "apply"); err == nil || !strings.Contains(err.Error(), "never versions") {
@@ -184,7 +184,7 @@ func TestApply_refused(t *testing.T) {
 var stubbedPR = prAPI
 
 func TestApply_perVersionAndDelete(t *testing.T) {
-	t.Run("VAPLA-B06: A per_version output gets the release's file, named by format.file, in place of the unreleased one, and intents consumed by delete are gone", func(t *testing.T) {
+	t.Run("VRAPV-B06: A per_version output gets the release's file, named by format.file, in place of the unreleased one, and intents consumed by delete are gone", func(t *testing.T) {
 		root := applyRepo(t, "release_pr")
 		cfg := readFile(t, root, "anchors.yaml")
 		cfg = strings.Replace(cfg, "        - path: CHANGELOG.md\n", "        - { path: notes, mode: per_version, format: { file: \"v{version}.md\" } }\n", 1)

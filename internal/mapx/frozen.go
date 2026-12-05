@@ -1,5 +1,5 @@
 // @anchors
-//   code: FSMFR
+//   code: FRMPA
 //   ref: FRSCF
 
 package mapx

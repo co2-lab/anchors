@@ -1,5 +1,5 @@
 // @anchors
-//   code: CMCCB
+//   code: CMGCN
 //   ref: CNMDC
 
 package gate

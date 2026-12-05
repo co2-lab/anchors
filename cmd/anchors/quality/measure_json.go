@@ -1,6 +1,6 @@
 // @anchors
-//   code: MSRJS
-//   ref: MSRJN
+//   code: MJCMS
+//   ref: MSJSM
 
 package quality
 

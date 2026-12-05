@@ -1,5 +1,5 @@
 // @anchors
-//   code: SYMXC
+//   code: SEGSY
 //   ref: SYMXS
 
 package gate

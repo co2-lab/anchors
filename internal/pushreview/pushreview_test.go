@@ -1,6 +1,6 @@
 // @anchors
-//   code: PRVLT
-//   ref: PRVLS
+//   code: PSTSP
+//   ref: PSHRV
 
 package pushreview
 
@@ -24,7 +24,7 @@ func review(verdict string, hashes ...string) Review {
 }
 
 func TestReview_entry(t *testing.T) {
-	t.Run("PRVLS-B01: A review is written as an entry", func(t *testing.T) {})
+	t.Run("PSHRV-B01: A review is written as an entry", func(t *testing.T) {})
 	r := review(OK, "aaaa1111aaaa1111", "bbbb2222bbbb2222")
 	r.Judgment = []string{"rule-test-coherent @ a.spec.md: ok"}
 	r.Notes = []string{"the flows ran on iOS only"}
@@ -50,7 +50,7 @@ func TestReview_entry(t *testing.T) {
 }
 
 func TestParse_roundTrip(t *testing.T) {
-	t.Run("PRVLS-B02: The file is read back into its entries", func(t *testing.T) {})
+	t.Run("PSHRV-B02: The file is read back into its entries", func(t *testing.T) {})
 	newer, older := review(OK, "bbbb2222bbbb2222").Entry(), review(Fail, "aaaa1111aaaa1111").Entry()
 	content := Render([]Entry{newer, older}) + "\n## Notes by hand\n\nnot a review\n"
 	got := Parse(content)
@@ -65,7 +65,7 @@ func TestParse_roundTrip(t *testing.T) {
 }
 
 func TestKeep_retention(t *testing.T) {
-	t.Run("PRVLS-B03: Writing a review drops the entries older than the retention", func(t *testing.T) {})
+	t.Run("PSHRV-B03: Writing a review drops the entries older than the retention", func(t *testing.T) {})
 	es := []Entry{{At: at, Verdict: OK}, {At: at.AddDate(0, 0, -40), Verdict: OK}, {Verdict: Fail}}
 	got := Keep(es, 30, at)
 	if len(got) != 2 || !got[0].At.Equal(at) || !got[1].At.IsZero() {
@@ -77,7 +77,7 @@ func TestKeep_retention(t *testing.T) {
 }
 
 func TestCovering(t *testing.T) {
-	t.Run("PRVLS-B04: A commit is covered by the newest entry that names it", func(t *testing.T) {})
+	t.Run("PSHRV-B04: A commit is covered by the newest entry that names it", func(t *testing.T) {})
 	es := []Entry{review(OK, "aaaa1111aaaa1111").Entry(), review(Fail, "aaaa1111aaaa1111").Entry()}
 	if e, ok := Covering(es, Commit{Hash: "aaaa1111aaaa1111"}); !ok || e.Verdict != OK {
 		t.Errorf("the newest review covers: %+v %v", e, ok)
@@ -94,7 +94,7 @@ func TestCovering(t *testing.T) {
 }
 
 func TestExempt(t *testing.T) {
-	t.Run("PRVLS-B05: A commit that changes only the evidence owes no review", func(t *testing.T) {})
+	t.Run("PSHRV-B05: A commit that changes only the evidence owes no review", func(t *testing.T) {})
 	if !Exempt([]string{"REVIEWS.md", "anchors.graph.yaml"}, "REVIEWS.md", "anchors.graph.yaml") {
 		t.Error("the evidence alone owes no review")
 	}
@@ -104,7 +104,7 @@ func TestExempt(t *testing.T) {
 }
 
 func TestCommits_range(t *testing.T) {
-	t.Run("PRVLS-B06: The commits of a range are read with their patch id and files", func(t *testing.T) {})
+	t.Run("PSHRV-B06: The commits of a range are read with their patch id and files", func(t *testing.T) {})
 	d := t.TempDir()
 	git := func(args ...string) string {
 		t.Helper()
@@ -139,8 +139,8 @@ func TestCommits_range(t *testing.T) {
 }
 
 func TestCommits_unreadable(t *testing.T) {
-	t.Run("PRVLS-E01: A range git cannot list fails naming it", func(t *testing.T) {})
-	t.Run("PRVLS-E02: A commit git gives no files or patch id is covered by hash and owes a review", func(t *testing.T) {})
+	t.Run("PSHRV-E01: A range git cannot list fails naming it", func(t *testing.T) {})
+	t.Run("PSHRV-E02: A commit git gives no files or patch id is covered by hash and owes a review", func(t *testing.T) {})
 	d := t.TempDir()
 	for _, args := range [][]string{{"init", "-q"}, {"-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", "chore: empty"}} {
 		if out, err := exec.Command("git", append([]string{"-C", d}, args...)...).CombinedOutput(); err != nil {
@@ -160,7 +160,7 @@ func TestCommits_unreadable(t *testing.T) {
 }
 
 func TestReviewsInAFolder(t *testing.T) {
-	t.Run("PRVLS-B07: A folder of reviews exempts every file inside it, and its entries are read newest first", func(t *testing.T) {})
+	t.Run("PSHRV-B07: A folder of reviews exempts every file inside it, and its entries are read newest first", func(t *testing.T) {})
 	if !Exempt([]string{"reviews/a.md", "reviews/b.md", "anchors.graph.yaml"}, "reviews/", "anchors.graph.yaml") {
 		t.Error("files of the folder owe no review")
 	}

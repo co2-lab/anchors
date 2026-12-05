@@ -1,6 +1,6 @@
 // @anchors
 //   code: STTSB
-//   ref: CNSTC
+//   ref: STMPB
 
 package quality
 
@@ -52,10 +52,10 @@ func stampFixture(t *testing.T) (string, string) {
 }
 
 func TestStampWritesTheMissingStamp(t *testing.T) {
-	t.Run("CNSTC-B01: With no test named, every test of the map is considered", func(t *testing.T) {})
-	t.Run("CNSTC-B02: The missing stamp is written above the double and totalled", func(t *testing.T) {})
-	t.Run("CNSTC-I01: Stamping twice writes nothing the second time", func(t *testing.T) {})
-	t.Run("CNSTC-E04: A test of the map that cannot be read is reported and skipped", func(t *testing.T) {})
+	t.Run("STMPB-B01: With no test named, every test of the map is considered", func(t *testing.T) {})
+	t.Run("STMPB-B02: The missing stamp is written above the double and totalled", func(t *testing.T) {})
+	t.Run("STMPB-I01: Stamping twice writes nothing the second time", func(t *testing.T) {})
+	t.Run("STMPB-E04: A test of the map that cannot be read is reported and skipped", func(t *testing.T) {})
 	dir, test := stampFixture(t)
 
 	out, err := runQ(t, newStampCmd(), "--root", dir)
@@ -90,7 +90,7 @@ func TestStampWritesTheMissingStamp(t *testing.T) {
 }
 
 func TestStampDryRunWritesNothing(t *testing.T) {
-	t.Run("CNSTC-B03: The dry run says what it would write and writes nothing", func(t *testing.T) {})
+	t.Run("STMPB-B03: The dry run says what it would write and writes nothing", func(t *testing.T) {})
 	dir, test := stampFixture(t)
 	before := readQ(t, filepath.Join(dir, test))
 
@@ -107,7 +107,7 @@ func TestStampDryRunWritesNothing(t *testing.T) {
 }
 
 func TestStampRefreshWithNothingStamped(t *testing.T) {
-	t.Run("CNSTC-B05: The refresh of a file no double is stamped against says so", func(t *testing.T) {})
+	t.Run("STMPB-B05: The refresh of a file no double is stamped against says so", func(t *testing.T) {})
 	dir, _ := stampFixture(t)
 
 	out, err := runQ(t, newStampCmd(), "--root", dir, "--refresh", "src/hooks/balance.ts")
@@ -120,8 +120,8 @@ func TestStampRefreshWithNothingStamped(t *testing.T) {
 }
 
 func TestStampNeedsConfigAndMap(t *testing.T) {
-	t.Run("CNSTC-E01: The stamp command without configuration fails", func(t *testing.T) {})
-	t.Run("CNSTC-E02: The stamp command without a map points at the map build", func(t *testing.T) {})
+	t.Run("STMPB-E01: The stamp command without configuration fails", func(t *testing.T) {})
+	t.Run("STMPB-E02: The stamp command without a map points at the map build", func(t *testing.T) {})
 	dir := t.TempDir()
 	if _, err := runQ(t, newStampCmd(), "--root", dir); err == nil {
 		t.Error("no anchors.yaml: must fail")
@@ -135,7 +135,7 @@ func TestStampNeedsConfigAndMap(t *testing.T) {
 }
 
 func TestBlockDiffListsLeftAndCame(t *testing.T) {
-	t.Run("CNSTC-B08: The block diff lists what left and what came, counting repeats", func(t *testing.T) {})
+	t.Run("STMPB-B08: The block diff lists what left and what came, counting repeats", func(t *testing.T) {})
 	got := blockDiff("a\nb\nc", "a\nB\nc\nd")
 	want := []string{"- b", "+ B", "+ d"}
 	if strings.Join(got, "|") != strings.Join(want, "|") {
@@ -152,7 +152,7 @@ func TestBlockDiffListsLeftAndCame(t *testing.T) {
 // `anchors stamp --refresh <module>`, end to end in a git repository: the answer names the
 // test, the line and the member, and shows how the stamped block changed from HEAD.
 func TestStampRefresh_listsTheDoublesAndTheChange(t *testing.T) {
-	t.Run("CNSTC-B04: The refresh lists the doubles stamped against the old version with the block change", func(t *testing.T) {})
+	t.Run("STMPB-B04: The refresh lists the doubles stamped against the old version with the block change", func(t *testing.T) {})
 	if _, err := exec.LookPath("git"); err != nil {
 		t.Skip("no git")
 	}
@@ -221,7 +221,7 @@ func refreshFixture(t *testing.T, newMod string) (root, mod, test string, g *map
 }
 
 func TestStampRefreshDryRunOnlyLists(t *testing.T) {
-	t.Run("CNSTC-B07: The refresh in dry-run lists the doubles and writes nothing", func(t *testing.T) {})
+	t.Run("STMPB-B07: The refresh in dry-run lists the doubles and writes nothing", func(t *testing.T) {})
 	root, mod, test, g := refreshFixture(t, "export function useBalance(id) {\n  return fetchBalance(id, 1)\n}\n")
 	before := readQ(t, filepath.Join(root, test))
 	out := captureStdout(t, func() {
@@ -238,7 +238,7 @@ func TestStampRefreshDryRunOnlyLists(t *testing.T) {
 }
 
 func TestStampRefreshWithoutHeadVersion(t *testing.T) {
-	t.Run("CNSTC-B06: A refreshed block with no HEAD version says there is nothing to compare", func(t *testing.T) {})
+	t.Run("STMPB-B06: A refreshed block with no HEAD version says there is nothing to compare", func(t *testing.T) {})
 	root, mod, test, g := refreshFixture(t, "export function useBalance(id) {\n  return fetchBalance(id, 1)\n}\n")
 	before := readQ(t, filepath.Join(root, test))
 	out := captureStdout(t, func() {
@@ -255,7 +255,7 @@ func TestStampRefreshWithoutHeadVersion(t *testing.T) {
 }
 
 func TestStampRefreshAnchorGoneIsNotRefreshed(t *testing.T) {
-	t.Run("CNSTC-E03: A stamp whose anchor is gone is reported and not refreshed", func(t *testing.T) {})
+	t.Run("STMPB-E03: A stamp whose anchor is gone is reported and not refreshed", func(t *testing.T) {})
 	root, mod, test, g := refreshFixture(t, "export function useSaldo(id) {\n  return fetchBalance(id)\n}\n")
 	before := readQ(t, filepath.Join(root, test))
 	out := captureStdout(t, func() {
@@ -272,7 +272,7 @@ func TestStampRefreshAnchorGoneIsNotRefreshed(t *testing.T) {
 }
 
 func TestStampNeverRewritesADivergentStamp(t *testing.T) {
-	t.Run("CNSTC-X01: A divergent stamp is left as it is", func(t *testing.T) {})
+	t.Run("STMPB-X01: A divergent stamp is left as it is", func(t *testing.T) {})
 	dir, test := stampFixture(t)
 	divergent := "// @contract: src/hooks/balance.ts | export function useBalance(id) { | 3 | 00000000\n" +
 		"jest.mock('@/src/hooks/balance', () => ({ useBalance: jest.fn() }))\n"
@@ -292,7 +292,7 @@ func TestStampNeverRewritesADivergentStamp(t *testing.T) {
 }
 
 func TestStampRefreshHandedATest(t *testing.T) {
-	t.Run("CNSTC-B09: The refresh handed a test names the modules to refresh", func(t *testing.T) {})
+	t.Run("STMPB-B09: The refresh handed a test names the modules to refresh", func(t *testing.T) {})
 	root, mod, test, g := refreshFixture(t, "export function useBalance(id) {\n  return 2\n}\n")
 	before, _ := os.ReadFile(filepath.Join(root, test))
 	out := captureStdout(t, func() {
@@ -309,7 +309,7 @@ func TestStampRefreshHandedATest(t *testing.T) {
 }
 
 func TestStampRefreshTakesEveryFileGiven(t *testing.T) {
-	t.Run("CNSTC-B10: The refresh takes every file given after it, not only the first", func(t *testing.T) {})
+	t.Run("STMPB-B10: The refresh takes every file given after it, not only the first", func(t *testing.T) {})
 	dir, _ := stampFixture(t)
 	if err := os.WriteFile(filepath.Join(dir, "src", "other.ts"), []byte("export const other = 1\n"), 0o644); err != nil {
 		t.Fatal(err)

@@ -1,6 +1,6 @@
 // @anchors
-//   code: MSRCS
-//   ref: MSURS
+//   code: MSSCM
+//   ref: MSRSE
 
 package scan
 

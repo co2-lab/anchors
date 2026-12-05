@@ -62,7 +62,7 @@ with ` + "`@code-chosen: <why>`" + ` in its header is no fix.
 
   anchors code fix --dry                       # list, write nothing
   anchors code fix                             # fix everything
-  anchors code fix --only MRNJS,'src/**'       # fix only these codes or paths
+  anchors code fix --only WDGTX,'src/**'       # fix only these codes or paths
   anchors code fix --skip WDGTX-B1000          # fix everything else
 
 --only and --skip take codes (the wrong one as written), paths and path globs; --skip wins.

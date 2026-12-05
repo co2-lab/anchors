@@ -1,6 +1,6 @@
 // @anchors
 //   code: CUCTC
-//   ref: CRUCT
+//   ref: CUCCR
 
 package gate
 
@@ -13,7 +13,7 @@ import (
 )
 
 func TestCrossUnitCitation(t *testing.T) {
-	t.Run("CRUCT-B01: A spec citing a rule of another unit that realizes no product rule fails, naming the code and its lines; a cited rule realizing the product passes, and a navigation's reference, a realized product rule, an alias, a revision and a retired line are no citation", func(t *testing.T) {})
+	t.Run("CUCCR-B01: A spec citing a rule of another unit that realizes no product rule fails, naming the code and its lines; a cited rule realizing the product passes, and a navigation's reference, a realized product rule, an alias, a revision and a retired line are no citation", func(t *testing.T) {})
 	root := t.TempDir()
 	wallet := "<!-- @anchors\n  code: WLLTW\n-->\n# Wallet\n\n| `WLLTW-B03` | computes the balance |\n| `WLLTW-B07` | rounds |\n"
 	writeFile(t, root, "wallet.spec.md", wallet)

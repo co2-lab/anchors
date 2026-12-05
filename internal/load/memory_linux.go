@@ -1,5 +1,5 @@
 // @anchors
-//   code: LDMLV
+//   code: MLAMM
 //   ref: LDQUS
 
 //go:build linux

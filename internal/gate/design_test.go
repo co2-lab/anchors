@@ -1,5 +1,5 @@
 // @anchors
-//   code: DGTDS
+//   code: DSTSA
 //   ref: DSGTD
 
 package gate

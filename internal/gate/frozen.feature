@@ -1,8 +1,8 @@
 # language: en
 # @anchors
-#   code: FGFFR
+#   code: FRFTB
 #   ref: FRGTF
-#   updated_at: 2026-10-20
+#   updated_at: 2026-12-05
 #   layer: feature
 
 @FRGTF

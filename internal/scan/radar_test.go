@@ -1,5 +1,5 @@
 // @anchors
-//   code: DMTDC
+//   code: RDTSA
 //   ref: DCMTD
 
 package scan

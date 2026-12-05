@@ -1,5 +1,5 @@
 // @anchors
-//   code: DMCDC
+//   code: RDSCR
 //   ref: DCMTD
 
 package scan

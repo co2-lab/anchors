@@ -1,5 +1,5 @@
 // @anchors
-//   code: RGCRC
+//   code: RCGTA
 //   ref: RCGTR
 
 package gate

@@ -141,7 +141,7 @@ re-read. It serves to keep the board from overloading the API when a lot happens
 				w.Header().Set("Cache-Control", "no-store")
 				w.Write(dados)
 			})
-			// The same live read, in the protocol anchors.board/v1 (BRDJN-B04).
+			// The same live read, in the protocol anchors.board/v1 (BRJSB-B04).
 			mux.HandleFunc("/board.v1.json", boardV1Handler(".", f.leia))
 			mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 				w.Header().Set("Content-Type", "text/html; charset=utf-8")

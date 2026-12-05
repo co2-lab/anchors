@@ -187,19 +187,19 @@ func TestSection_findsTheSameSectionUnderAnotherLanguage(t *testing.T) {
 func TestRules_readsTheThreeForms(t *testing.T) {
 	t.Run("DTCDC-B12: The rules are read in the three catalogued forms, the spec's own codes at their first definition", func(t *testing.T) {})
 	raw := "# X\n\n## Effects\n\n| Effect | Description |\n| --- | --- |\n" +
-		"| `PSXSH-B01` | a table rule <!-- @no-mark: x --> |\n" +
+		"| `SHLLE-B01` | a table rule <!-- @no-mark: x --> |\n" +
 		"| `OTHER-B01` | another spec's code |\n\n" +
-		"- **PSXSH-B02** — a bullet rule\n\n" +
-		"### PSXSH-B03 — a heading rule\n\nits body\n\n" +
-		"## Rule uses\n\n| Rule | Uses |\n| --- | --- |\n| `PSXSH-B01` | `field` |\n"
-	rs := fnRules(Spec{Code: "PSXSH", raw: raw})
+		"- **SHLLE-B02** — a bullet rule\n\n" +
+		"### SHLLE-B03 — a heading rule\n\nits body\n\n" +
+		"## Rule uses\n\n| Rule | Uses |\n| --- | --- |\n| `SHLLE-B01` | `field` |\n"
+	rs := fnRules(Spec{Code: "SHLLE", raw: raw})
 	if len(rs) != 3 {
 		t.Fatalf("rules = %+v, want B01, B02 and B03 once each", rs)
 	}
 	want := []Rule{
-		{Code: "PSXSH-B01", Titulo: "a table rule"},
-		{Code: "PSXSH-B02", Titulo: "a bullet rule"},
-		{Code: "PSXSH-B03", Titulo: "a heading rule", Corpo: "its body", Heading: true},
+		{Code: "SHLLE-B01", Titulo: "a table rule"},
+		{Code: "SHLLE-B02", Titulo: "a bullet rule"},
+		{Code: "SHLLE-B03", Titulo: "a heading rule", Corpo: "its body", Heading: true},
 	}
 	for i, w := range want {
 		if rs[i] != w {

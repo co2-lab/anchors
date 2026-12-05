@@ -1,11 +1,11 @@
 <!-- @anchors
-  code: EXSSA
-  updated_at: 2026-11-18
+  code: EXSYX
+  updated_at: 2026-12-05
   layer: config
 -->
 # ExternalSystems — the real systems the code talks to, and the suites that reach them
 
-> **Code**: `EXSSA`
+> **Code**: `EXSYX`
 
 ## Overview
 
@@ -38,16 +38,16 @@ external_systems:
 
 | Input | Accepts | Outside the domain | Who guarantees |
 | --- | --- | --- | --- |
-| a system | a unique name, a `calls` regular expression, one or more `proven_by` layers, an optional `version`, an optional `max_age` in days (`90d`) | no name, a repeated name, an empty or invalid `calls`, no `proven_by`, a `max_age` that is not days | this unit: refuses the configuration (`EXSSA-E01`) |
+| a system | a unique name, a `calls` regular expression, one or more `proven_by` layers, an optional `version`, an optional `max_age` in days (`90d`) | no name, a repeated name, an empty or invalid `calls`, no `proven_by`, a `max_age` that is not days | this unit: refuses the configuration (`EXSYX-E01`) |
 
 ## Effects
 
 | Effect | Description |
 | --- | --- |
-| `EXSSA-B01` | Each system declares its name, the pattern of a call to it, the suite layers that reach it, the API version the project speaks, and the days a recording lives. (`ExternalSystem`, `CallsRE`, `MaxAgeDays`) |
+| `EXSYX-B01` | Each system declares its name, the pattern of a call to it, the suite layers that reach it, the API version the project speaks, and the days a recording lives. (`ExternalSystem`, `CallsRE`, `MaxAgeDays`) |
 
 ## Errors
 
 | Code | Condition | Result | Why |
 | --- | --- | --- | --- |
-| `EXSSA-E01` | A system with no name or a repeated one, an empty or invalid `calls`, no `proven_by`, or a `max_age` that is not a number of days. | The configuration does not load, naming the system and the field. | A pattern that does not compile recognises no call, and a system no layer proves would ask a proof nothing can give — both silent. |
+| `EXSYX-E01` | A system with no name or a repeated one, an empty or invalid `calls`, no `proven_by`, or a `max_age` that is not a number of days. | The configuration does not load, naming the system and the field. | A pattern that does not compile recognises no call, and a system no layer proves would ask a proof nothing can give — both silent. |

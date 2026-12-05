@@ -1,6 +1,6 @@
 // @anchors
 //   code: INTSC
-//   ref: GRINC
+//   ref: NCRMN
 
 package mapx
 
@@ -65,7 +65,7 @@ func partialEqualsFull(t *testing.T, all []scan.File, cfg *config.Config, fresh 
 }
 
 func TestAddFiles_newSpecEqualsTheFullBuild(t *testing.T) {
-	t.Run("GRINC-B01: A new file enters with the same nodes and edges the full build gives", func(t *testing.T) {})
+	t.Run("NCRMN-B01: A new file enters with the same nodes and edges the full build gives", func(t *testing.T) {})
 	_, asked := partialEqualsFull(t, testFiles(), testCfg(), "src/Login.spec.md")
 	for _, p := range asked {
 		if p == "guides/SPEC_GUIDE.md" || p == "guides/FRONTEND_GUIDE.md" {
@@ -75,7 +75,7 @@ func TestAddFiles_newSpecEqualsTheFullBuild(t *testing.T) {
 }
 
 func TestAddFiles_newFeatureReplacesTheUnitsLinks(t *testing.T) {
-	t.Run("GRINC-B02: The derivation links inside the unit are replaced, removals included", func(t *testing.T) {})
+	t.Run("NCRMN-B02: The derivation links inside the unit are replaced, removals included", func(t *testing.T) {})
 	g, _ := partialEqualsFull(t, testFiles(), testCfg(), "src/Login.feature")
 	if hasEdge(g, "src/Login.spec.md", "src/Login.test.tsx", EdgeTestedBy) {
 		t.Error("with a feature, the spec→test link of a unit without one is gone")
@@ -85,7 +85,7 @@ func TestAddFiles_newFeatureReplacesTheUnitsLinks(t *testing.T) {
 }
 
 func TestAddFiles_aNewAnchorGivesItsCodeToTheSiblings(t *testing.T) {
-	t.Run("GRINC-B03: A new anchor gives its declared code to its derived siblings", func(t *testing.T) {})
+	t.Run("NCRMN-B03: A new anchor gives its declared code to its derived siblings", func(t *testing.T) {})
 	cfg := testCfg()
 	cfg.Derived.Anchor = "spec"
 	cfg.Derived.Files = map[string]config.Padroes{
@@ -104,7 +104,7 @@ func TestAddFiles_aNewAnchorGivesItsCodeToTheSiblings(t *testing.T) {
 // stand-in anchor takes the default templates. The anchor that may own the new file — beside
 // it, or carrying its name — is read.
 func TestAddFiles_theAnchorsHeaderLayerChoosesTheOverride(t *testing.T) {
-	t.Run("GRINC-B07: The anchor that may own a new file is read, for the override its header chooses", func(t *testing.T) {})
+	t.Run("NCRMN-B07: The anchor that may own a new file is read, for the override its header chooses", func(t *testing.T) {})
 	cfg := &config.Config{
 		Layers: map[string]config.Layer{"spec": {Kind: "spec"}, "screen": {Kind: "code"}, "test": {Kind: "test"}},
 		Derived: &config.Derived{
@@ -134,7 +134,7 @@ func TestAddFiles_theAnchorsHeaderLayerChoosesTheOverride(t *testing.T) {
 }
 
 func TestAddFiles_aNewPlanLinksWhatItDeclares(t *testing.T) {
-	t.Run("GRINC-B04: What the new file declares reaches the existing files", func(t *testing.T) {})
+	t.Run("NCRMN-B04: What the new file declares reaches the existing files", func(t *testing.T) {})
 	files := append(testFiles(), scan.File{Path: "plans/0001.md", Layer: "plan", Kind: "plan", Rev: "p",
 		Seeds: []string{"src/Login.spec.md"}})
 	cfg := testCfg()
@@ -143,7 +143,7 @@ func TestAddFiles_aNewPlanLinksWhatItDeclares(t *testing.T) {
 }
 
 func TestAddFiles_nothingToAdd(t *testing.T) {
-	t.Run("GRINC-B05: A known, ignored or unclassified file adds nothing", func(t *testing.T) {})
+	t.Run("NCRMN-B05: A known, ignored or unclassified file adds nothing", func(t *testing.T) {})
 	g := Build(testFiles(), testCfg(), nil)
 	before := len(g.Nodes)
 	read, asked := readerOf(testFiles())
@@ -158,7 +158,7 @@ func TestAddFiles_nothingToAdd(t *testing.T) {
 // What an EXISTING file declares toward the new one lives in its text, and the map does
 // not keep it: the plan's seed of a spec created later waits for the next `map build`.
 func TestAddFiles_whatAnExistingFileDeclaresWaits(t *testing.T) {
-	t.Run("GRINC-X01: A relation an existing file declares toward the new one waits for the full build", func(t *testing.T) {})
+	t.Run("NCRMN-X01: A relation an existing file declares toward the new one waits for the full build", func(t *testing.T) {})
 	cfg := testCfg()
 	cfg.Layers["plan"] = config.Layer{Kind: "plan"}
 	all := append(testFiles(), scan.File{Path: "plans/0001.md", Layer: "plan", Kind: "plan", Seeds: []string{"src/Login.spec.md"}})
@@ -182,7 +182,7 @@ func TestAddFiles_whatAnExistingFileDeclaresWaits(t *testing.T) {
 }
 
 func TestAddFilesAt_onDisk(t *testing.T) {
-	t.Run("GRINC-B06: On disk the addition runs under the lock, and not without a map", func(t *testing.T) {})
+	t.Run("NCRMN-B06: On disk the addition runs under the lock, and not without a map", func(t *testing.T) {})
 	root := t.TempDir()
 	cfg := &config.Config{Layers: map[string]config.Layer{"spec": {Pattern: "**/*.spec.md", Kind: "spec"}}}
 	must := func(err error) {
@@ -214,7 +214,7 @@ func TestAddFilesAt_onDisk(t *testing.T) {
 }
 
 func TestAddFiles_aReaderThatFails(t *testing.T) {
-	t.Run("GRINC-E01: A reader that fails changes nothing", func(t *testing.T) {})
+	t.Run("NCRMN-E01: A reader that fails changes nothing", func(t *testing.T) {})
 	g := Build(testFiles()[:1], testCfg(), nil)
 	before := fmt.Sprint(g.Nodes, g.Edges)
 	boom := errors.New("boom")
@@ -225,7 +225,7 @@ func TestAddFiles_aReaderThatFails(t *testing.T) {
 }
 
 func TestAddFiles_keepsTheArtifactsOfTheFilesNotRead(t *testing.T) {
-	t.Run("GRINC-B08: A partial build keeps, on the files it does not read again, their items, their contract uses and their architecture", func(t *testing.T) {})
+	t.Run("NCRMN-B08: A partial build keeps, on the files it does not read again, their items, their contract uses and their architecture", func(t *testing.T) {})
 	all := append(testFiles(),
 		scan.File{Path: "api.openapi.yaml", Layer: "contract", Kind: "contract", Rev: "c", Items: map[string]scan.Item{"operation:getCredits": {Rev: "o1"}}},
 		scan.File{Path: "src/handler.ts", Layer: "screen", Kind: "code", Rev: "h", ContractUses: []string{"operation:getCredits"}},

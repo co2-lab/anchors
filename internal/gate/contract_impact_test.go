@@ -1,6 +1,6 @@
 // @anchors
 //   code: CITCN
-//   ref: CTRIM
+//   ref: CNIMC
 
 package gate
 
@@ -66,7 +66,7 @@ func edited(root string, t *testing.T) string {
 }
 
 func TestContractImpact_changedFields(t *testing.T) {
-	t.Run("CTRIM-B01: Changed and removed fields change, added ones do not", func(t *testing.T) {})
+	t.Run("CNIMC-B01: Changed and removed fields change, added ones do not", func(t *testing.T) {})
 	root, g, cfg := impactRepo(t)
 	var fields []string
 	for _, imp := range ContractImpacts(root, "src/pay.spec.md", edited(root, t), g, cfg) {
@@ -78,7 +78,7 @@ func TestContractImpact_changedFields(t *testing.T) {
 }
 
 func TestContractImpact_rulesAndTests(t *testing.T) {
-	t.Run("CTRIM-B02: A changed field names its rules, here and in the dependents, and their tests", func(t *testing.T) {})
+	t.Run("CNIMC-B02: A changed field names its rules, here and in the dependents, and their tests", func(t *testing.T) {})
 	root, g, cfg := impactRepo(t)
 	imps := ContractImpacts(root, "src/pay.spec.md", edited(root, t), g, cfg)
 	if len(imps) == 0 || imps[0].Field != "amount" {
@@ -90,7 +90,7 @@ func TestContractImpact_rulesAndTests(t *testing.T) {
 }
 
 func TestContractImpact_gate(t *testing.T) {
-	t.Run("CTRIM-B03: The gate is divergence with the impact, and passes without", func(t *testing.T) {})
+	t.Run("CNIMC-B03: The gate is divergence with the impact, and passes without", func(t *testing.T) {})
 	root, g, cfg := impactRepo(t)
 	n := mapx.Node{ID: "src/pay.spec.md", Kind: mapx.KindSpec}
 	if v, msg := checkContractImpact(paySpec, n, root, g, cfg); v != Pass {
@@ -109,7 +109,7 @@ func TestContractImpact_gate(t *testing.T) {
 }
 
 func TestContractImpact_impactedTests(t *testing.T) {
-	t.Run("CTRIM-B04: The impacted tests are listed for the selection", func(t *testing.T) {})
+	t.Run("CNIMC-B04: The impacted tests are listed for the selection", func(t *testing.T) {})
 	root, g, cfg := impactRepo(t)
 	if got := ImpactedTests(root, g, cfg); len(got) != 0 {
 		t.Fatalf("nothing changed, nothing impacted; got %v", got)
@@ -121,7 +121,7 @@ func TestContractImpact_impactedTests(t *testing.T) {
 }
 
 func TestContractImpact_answeredByTheChangesRevision(t *testing.T) {
-	t.Run("CTRIM-B05: The rules the change's own revision revises or checks answer the impact", func(t *testing.T) {})
+	t.Run("CNIMC-B05: The rules the change's own revision revises or checks answer the impact", func(t *testing.T) {})
 	root, g, cfg := impactRepo(t)
 	s := edited(root, t)
 	all := ContractImpacts(root, "src/pay.spec.md", s, g, cfg)
@@ -148,7 +148,7 @@ func TestContractImpact_answeredByTheChangesRevision(t *testing.T) {
 }
 
 func TestContractImpact_answeredWhereTheRuleLives(t *testing.T) {
-	t.Run("CTRIM-B06: A rule is answered by a revision added to its own spec — even one not yet in git —, or by the changed spec's naming its full code; a short code answers only its own spec's rule", func(t *testing.T) {})
+	t.Run("CNIMC-B06: A rule is answered by a revision added to its own spec — even one not yet in git —, or by the changed spec's naming its full code; a short code answers only its own spec's rule", func(t *testing.T) {})
 	root, g, cfg := impactRepo(t)
 	s := edited(root, t)
 	// A third spec reads the amount too, and is new: not yet in git.
@@ -191,7 +191,7 @@ func TestContractImpact_answeredWhereTheRuleLives(t *testing.T) {
 }
 
 func TestContractImpact_dependentsThroughTheCode(t *testing.T) {
-	t.Run("CTRIM-B07: The dependent units are found through the code: a file another spec specifies importing a file this spec governs", func(t *testing.T) {})
+	t.Run("CNIMC-B07: The dependent units are found through the code: a file another spec specifies importing a file this spec governs", func(t *testing.T) {})
 	root, g, cfg := impactRepo(t)
 	// No table: the checkout's code imports the pay code, by its @dep flag.
 	g.Nodes = append(g.Nodes, mapx.Node{ID: "src/checkout.go", Kind: mapx.KindCode})

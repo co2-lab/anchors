@@ -1,5 +1,5 @@
 // @anchors
-//   code: DRCDC
+//   code: RCSCR
 //   ref: DCRCD
 
 package scan
@@ -45,7 +45,7 @@ var (
 
 // StatusesOf are the canonical statuses of a kind of record: a decision is proposed, accepted,
 // superseded…; a risk is open, mitigated, accepted or closed; a threat's control is planned,
-// implemented, tested or accepted; a vulnerability is open, fixed or accepted (RSKGT).
+// implemented, tested or accepted; a vulnerability is open, fixed or accepted (RSKIX).
 func StatusesOf(kind string) []string {
 	switch kind {
 	case "risk":

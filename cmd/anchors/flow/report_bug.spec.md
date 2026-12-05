@@ -1,11 +1,11 @@
 <!-- @anchors
-  code: RPBUG
-  updated_at: 2026-10-03
+  code: RPBGR
+  updated_at: 2026-12-05
   layer: comando
 -->
 # ReportBug — report a bug in Anchors itself, where it is fixed for every project
 
-> **Code**: `RPBUG`
+> **Code**: `RPBGR`
 
 ## Overview
 
@@ -32,32 +32,32 @@ instead of a refusal: there the finding is already recorded in the project.
 | Input | Accepts | Outside the domain | Who guarantees |
 | --- | --- | --- | --- |
 | what happened | one or more words: the command or gate, and what it did | nothing | this unit: refused without it |
-| `--expected` | what should have happened | empty | this unit: refused without it (`RPBUG-E01`) |
-| `--repro` | a file path, or `-` for standard input | an unreadable file | this unit: refused (`RPBUG-E03`) |
+| `--expected` | what should have happened | empty | this unit: refused without it (`RPBGR-E01`) |
+| `--repro` | a file path, or `-` for standard input | an unreadable file | this unit: refused (`RPBGR-E03`) |
 | the project | any directory, with or without an `anchors.yaml`, in any mode | — | this unit: the configuration only adds the repository to the marks |
 
 ## Effects
 
 | Effect | Description |
 | --- | --- |
-| `RPBUG-B01` | The title is `[bug] ` and the first line of what happened; the body has the sections `What happened`, `What should happen` (only when given), `Minimal case` (only when given, in a shell block), `Version` and `Platform`, and says it was reported by `anchors report-bug`. |
-| `RPBUG-B02` | When an OPEN issue at co2-lab/anchors has the same title, ignoring case, it receives a comment saying it was seen again with the release and the platform, no issue is created, and the output says "already reported to Anchors" with its address. |
-| `RPBUG-B03` | Otherwise an issue is created at co2-lab/anchors with the title, the body and the `bug` label, and the output says "reported to Anchors" with its address. |
-| `RPBUG-B04` | `--dry-run` prints the title and the body and sends nothing. |
-| `RPBUG-B05` | `--repro` puts the file's content, or standard input's with `-`, in the minimal case. |
-| `RPBUG-B06` | It works in a directory with no `anchors.yaml`. |
-| `RPBUG-B07` | `escalate --upstream` whose reason names the project does not report it: a warning names what was found and points to `anchors report-bug`. |
+| `RPBGR-B01` | The title is `[bug] ` and the first line of what happened; the body has the sections `What happened`, `What should happen` (only when given), `Minimal case` (only when given, in a shell block), `Version` and `Platform`, and says it was reported by `anchors report-bug`. |
+| `RPBGR-B02` | When an OPEN issue at co2-lab/anchors has the same title, ignoring case, it receives a comment saying it was seen again with the release and the platform, no issue is created, and the output says "already reported to Anchors" with its address. |
+| `RPBGR-B03` | Otherwise an issue is created at co2-lab/anchors with the title, the body and the `bug` label, and the output says "reported to Anchors" with its address. |
+| `RPBGR-B04` | `--dry-run` prints the title and the body and sends nothing. |
+| `RPBGR-B05` | `--repro` puts the file's content, or standard input's with `-`, in the minimal case. |
+| `RPBGR-B06` | It works in a directory with no `anchors.yaml`. |
+| `RPBGR-B07` | `escalate --upstream` whose reason names the project does not report it: a warning names what was found and points to `anchors report-bug`. |
 
 ## Constraints
 
 | Rule | Boundary | Why |
 | --- | --- | --- |
-| `RPBUG-X01` | A report whose title or body carries the project's absolute path, the user's home folder, the project's `workflow.repo` or the repository of its `origin` remote (other than co2-lab/anchors) is refused, naming what was found, and nothing is sent. | The repository is public, and the text is written from inside a private project. |
+| `RPBGR-X01` | A report whose title or body carries the project's absolute path, the user's home folder, the project's `workflow.repo` or the repository of its `origin` remote (other than co2-lab/anchors) is refused, naming what was found, and nothing is sent. | The repository is public, and the text is written from inside a private project. |
 
 ## Errors
 
 | Code | Condition | Result | Why |
 | --- | --- | --- | --- |
-| `RPBUG-E01` | `--expected` is missing. | Refused, saying it is required; nothing is sent. | What should have happened is half of a bug report; without it the issue asks the reader to guess. |
-| `RPBUG-E02` | The platform refuses to create the issue. | The output carries the prefilled new-issue link, and the command fails with "could not report to Anchors". | A person can still file it; a success would say it was reported. |
-| `RPBUG-E03` | The `--repro` file cannot be read. | Refused with the read error; nothing is sent. | A report without the case it promised is worse than none sent yet. |
+| `RPBGR-E01` | `--expected` is missing. | Refused, saying it is required; nothing is sent. | What should have happened is half of a bug report; without it the issue asks the reader to guess. |
+| `RPBGR-E02` | The platform refuses to create the issue. | The output carries the prefilled new-issue link, and the command fails with "could not report to Anchors". | A person can still file it; a success would say it was reported. |
+| `RPBGR-E03` | The `--repro` file cannot be read. | Refused with the read error; nothing is sent. | A report without the case it promised is worse than none sent yet. |

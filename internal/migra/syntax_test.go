@@ -1,6 +1,6 @@
 // @anchors
 //   code: SYNTT
-//   ref: MGSYN
+//   ref: SYNTA
 
 package migra
 
@@ -29,7 +29,7 @@ func load(t *testing.T, text string) *config.Config {
 }
 
 func TestDeclaredSyntax_commentsOfTheFiles(t *testing.T) {
-	t.Run("MGSYN-B01: The comments of the examples covering the project's files are added, and an extension none covers is named", func(t *testing.T) {})
+	t.Run("SYNTA-B01: The comments of the examples covering the project's files are added, and an extension none covers is named", func(t *testing.T) {})
 	s := DeclaredSyntax(&config.Config{}, []string{"a.go", "b.ts", "flows/x.yaml", "c.zig", "a.spec.md", "a.feature"})
 	if s.Dialect == nil {
 		t.Fatal("comments are added")
@@ -57,7 +57,7 @@ func TestDeclaredSyntax_commentsOfTheFiles(t *testing.T) {
 }
 
 func TestDeclaredSyntax_lexiconOfTheFamily(t *testing.T) {
-	t.Run("MGSYN-B02: The family's lexicon fills what the project left empty", func(t *testing.T) {})
+	t.Run("SYNTA-B02: The family's lexicon fills what the project left empty", func(t *testing.T) {})
 	cfg := &config.Config{Dialect: &config.Dialect{Family: "go", Comments: config.FamilyComments("go"), Loop: `\bmine\b`}}
 	s := DeclaredSyntax(cfg, []string{"a.go"})
 	ex := oldlexicon.FamilyLexicon("go")
@@ -78,7 +78,7 @@ func TestDeclaredSyntax_lexiconOfTheFamily(t *testing.T) {
 }
 
 func TestDeclaredSyntax_insideTheProjectsTests(t *testing.T) {
-	t.Run("MGSYN-B03: Inside the project's own tests only what the old binary filled is added", func(t *testing.T) {})
+	t.Run("SYNTA-B03: Inside the project's own tests only what the old binary filled is added", func(t *testing.T) {})
 	ex := oldlexicon.FamilyLexicon("ts").Tests
 	onlyAssertion := &config.Config{Dialect: &config.Dialect{Family: "ts", Tests: &config.TestsSource{Assertion: `\bcheck\(`}}}
 	s := DeclaredSyntax(onlyAssertion, nil)
@@ -96,7 +96,7 @@ func TestDeclaredSyntax_insideTheProjectsTests(t *testing.T) {
 }
 
 func TestDeclaredSyntax_shapesOfTheGates(t *testing.T) {
-	t.Run("MGSYN-B04: The route and mock shapes are added for the gates that read them, and a layer of flows becomes headless", func(t *testing.T) {})
+	t.Run("SYNTA-B04: The route and mock shapes are added for the gates that read them, and a layer of flows becomes headless", func(t *testing.T) {})
 	cfg := &config.Config{
 		Dialect: &config.Dialect{Family: "go", Comments: config.FamilyComments("go")},
 		Gates:   []config.Gate{{Name: "route-exists"}, {Name: "mock-typed"}},
@@ -141,7 +141,7 @@ gates:
 `
 
 func TestWithSyntax_writesIntoTheText(t *testing.T) {
-	t.Run("MGSYN-B05: The additions go at the end of each block, the rest of the text kept, and the file reads back", func(t *testing.T) {})
+	t.Run("SYNTA-B05: The additions go at the end of each block, the rest of the text kept, and the file reads back", func(t *testing.T) {})
 	cfg := load(t, projectYAML)
 	s := DeclaredSyntax(cfg, []string{"a.go"})
 	out, err := WithSyntax(projectYAML, s)
@@ -171,7 +171,7 @@ func TestWithSyntax_writesIntoTheText(t *testing.T) {
 }
 
 func TestWithSyntax_sectionsMissingOrInFlow(t *testing.T) {
-	t.Run("MGSYN-B06: A missing section is written whole, and one in flow style that cannot take the fields is refused", func(t *testing.T) {})
+	t.Run("SYNTA-B06: A missing section is written whole, and one in flow style that cannot take the fields is refused", func(t *testing.T) {})
 	text := "version: 8\ngates:\n  - name: route-exists\n"
 	out, err := WithSyntax(text, DeclaredSyntax(load(t, text), []string{"a.go"}))
 	if err != nil {
@@ -187,7 +187,7 @@ func TestWithSyntax_sectionsMissingOrInFlow(t *testing.T) {
 }
 
 func TestDeclaredSyntax_runnersOfTheSuites(t *testing.T) {
-	t.Run("MGSYN-B07: The example runners the project's suites run with are added, under monitor.runners", func(t *testing.T) {})
+	t.Run("SYNTA-B07: The example runners the project's suites run with are added, under monitor.runners", func(t *testing.T) {})
 	text := "version: 8\ntests:\n  - layer: unit\n    run: npx jest --ci\n  - layer: e2e\n    run: maestro test flows/\nmutation:\n  - layer: unit\n    run: npx stryker run\nmonitor:\n  runners:\n    - name: maestro\n      match: 'maestro'\n"
 	cfg := load(t, text)
 	s := DeclaredSyntax(cfg, nil)
@@ -217,7 +217,7 @@ func TestDeclaredSyntax_runnersOfTheSuites(t *testing.T) {
 }
 
 func TestDeclaredSyntax_severalDialectsHaveNothingToKeep(t *testing.T) {
-	t.Run("MGSYN-B08: A project of several dialects, written for a binary that reads only what it declares, has nothing added crossing format 8", func(t *testing.T) {})
+	t.Run("SYNTA-B08: A project of several dialects, written for a binary that reads only what it declares, has nothing added crossing format 8", func(t *testing.T) {})
 	cfg := &config.Config{Dialects: map[string]*config.Dialect{"go": {Family: "go"}, "ts": {Family: "ts"}}}
 	if s := DeclaredSyntax(cfg, []string{"a.go", "b.ts"}); !s.Empty() || len(s.Manual) != 0 {
 		t.Errorf("nothing to add, got %+v", s)

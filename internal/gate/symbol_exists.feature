@@ -1,8 +1,8 @@
 # language: en
 # @anchors
-#   code: SYMXF
+#   code: SEFSY
 #   ref: SYMXS
-#   updated_at: 2026-11-19
+#   updated_at: 2026-12-05
 #   layer: feature
 
 @SYMXS

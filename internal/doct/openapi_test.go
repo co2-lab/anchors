@@ -1,6 +1,6 @@
 // @anchors
 //   code: OPTSP
-//   ref: OPNAP
+//   ref: PNPOE
 
 package doct
 
@@ -106,10 +106,10 @@ func buildOpenAPI(t *testing.T, specs map[string]string) (string, error) {
 }
 
 func TestOpenAPI_anOperationFromAnAPISpec(t *testing.T) {
-	t.Run("OPNAP-B01: Each Endpoint row of a spec is an operation, with its parameters, body, responses, errors, security and limits", func(t *testing.T) {})
-	t.Run("OPNAP-B02: A cited contract is a shared schema built from its Domain, in any language", func(t *testing.T) {})
-	t.Run("OPNAP-B03: The document is written in OpenAPI's order, two spaces deep", func(t *testing.T) {})
-	t.Run("OPNAP-B04: The compiled document carries the generated marker as a YAML comment and is valid YAML", func(t *testing.T) {})
+	t.Run("PNPOE-B01: Each Endpoint row of a spec is an operation, with its parameters, body, responses, errors, security and limits", func(t *testing.T) {})
+	t.Run("PNPOE-B02: A cited contract is a shared schema built from its Domain, in any language", func(t *testing.T) {})
+	t.Run("PNPOE-B03: The document is written in OpenAPI's order, two spaces deep", func(t *testing.T) {})
+	t.Run("PNPOE-B04: The compiled document carries the generated marker as a YAML comment and is valid YAML", func(t *testing.T) {})
 	out, err := buildOpenAPI(t, map[string]string{"src/generateQrCode.spec.md": apiSpec,
 		"src/models/qrBody.spec.md": bodySpec, "src/models/qrCode.spec.md": qrSpec})
 	if err != nil {
@@ -148,8 +148,8 @@ func TestOpenAPI_anOperationFromAnAPISpec(t *testing.T) {
 }
 
 func TestOpenAPI_aContractThatIsNoSpecFailsTheBuild(t *testing.T) {
-	t.Run("OPNAP-E01: A contract cited and not found fails the build, naming it", func(t *testing.T) {})
-	t.Run("OPNAP-E02: An Endpoint row with no path fails the build", func(t *testing.T) {})
+	t.Run("PNPOE-E01: A contract cited and not found fails the build, naming it", func(t *testing.T) {})
+	t.Run("PNPOE-E02: An Endpoint row with no path fails the build", func(t *testing.T) {})
 	_, err := buildOpenAPI(t, map[string]string{"src/generateQrCode.spec.md": apiSpec, "src/models/qrCode.spec.md": qrSpec})
 	if err == nil || !strings.Contains(err.Error(), "QRBDY") {
 		t.Errorf("the missing contract fails the build by name, got %v", err)
@@ -161,7 +161,7 @@ func TestOpenAPI_aContractThatIsNoSpecFailsTheBuild(t *testing.T) {
 }
 
 func TestOpenAPI_aCompiledYAMLIsKeptFresh(t *testing.T) {
-	t.Run("OPNAP-B05: A compiled YAML is recognised as generated and its freshness checked", func(t *testing.T) {})
+	t.Run("PNPOE-B05: A compiled YAML is recognised as generated and its freshness checked", func(t *testing.T) {})
 	root, g := projetoDeTeste(t, map[string]string{"src/generateQrCode.spec.md": apiSpec,
 		"src/models/qrBody.spec.md": bodySpec, "src/models/qrCode.spec.md": qrSpec})
 	escreveTemplate(t, root, "openapi.yaml.tmpl", `{{ openapi "Example API" "1.2.0" }}`)
@@ -224,8 +224,8 @@ func pageAPI() string {
 }
 
 func TestOpenAPI_aFieldOfAnotherContractIsAReference(t *testing.T) {
-	t.Run("OPNAP-B06: A Type cell citing a contract's code is a reference to its schema, and the contract a shared schema", func(t *testing.T) {})
-	t.Run("OPNAP-B07: A contract that cites itself, or one citing it back, is a reference and compiles", func(t *testing.T) {})
+	t.Run("PNPOE-B06: A Type cell citing a contract's code is a reference to its schema, and the contract a shared schema", func(t *testing.T) {})
+	t.Run("PNPOE-B07: A contract that cites itself, or one citing it back, is a reference and compiles", func(t *testing.T) {})
 	out, err := buildOpenAPI(t, map[string]string{"src/generateQrCode.spec.md": pageAPI(),
 		"src/models/qrBody.spec.md": bodySpec, "src/models/qrCode.spec.md": qrSpec,
 		"src/models/chargesPage.spec.md": pageSpec, "src/models/rule.spec.md": ruleSpec})
@@ -261,7 +261,7 @@ func TestOpenAPI_aFieldOfAnotherContractIsAReference(t *testing.T) {
 }
 
 func TestOpenAPI_aFieldCitingNoContractFailsTheBuild(t *testing.T) {
-	t.Run("OPNAP-E03: A Type cell citing a code no spec has fails the build, naming it", func(t *testing.T) {})
+	t.Run("PNPOE-E03: A Type cell citing a code no spec has fails the build, naming it", func(t *testing.T) {})
 	_, err := buildOpenAPI(t, map[string]string{"src/generateQrCode.spec.md": pageAPI(),
 		"src/models/qrBody.spec.md": bodySpec, "src/models/qrCode.spec.md": qrSpec,
 		"src/models/chargesPage.spec.md": pageSpec})
@@ -271,7 +271,7 @@ func TestOpenAPI_aFieldCitingNoContractFailsTheBuild(t *testing.T) {
 }
 
 func TestOpenAPI_theSecurityRowsAreOneRequirement(t *testing.T) {
-	t.Run("OPNAP-B08: The rows of a Security table are one requirement, every scheme together", func(t *testing.T) {})
+	t.Run("PNPOE-B08: The rows of a Security table are one requirement, every scheme together", func(t *testing.T) {})
 	twoSchemes := strings.Replace(apiSpec, "| marketplaceKey | apiKey | header x-api-key | — |",
 		"| marketplaceKey | apiKey | header x-api-key | — |\n| session | http bearer | header Authorization | `read`, `write` |", 1)
 	out, err := buildOpenAPI(t, map[string]string{"src/generateQrCode.spec.md": twoSchemes,

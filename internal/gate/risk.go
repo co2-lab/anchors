@@ -1,6 +1,6 @@
 // @anchors
 //   code: RKGTR
-//   ref: RSKGT
+//   ref: RSKIX
 
 package gate
 

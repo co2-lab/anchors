@@ -16,7 +16,7 @@ No measurable @trigger of a record holds — one that holds sends the record to 
 
 ## How it measures
 
-The measures, triggers and decision values of the records (MSURS) are confronted with their
+The measures, triggers and decision values of the records (MSRSE) are confronted with their
 reports, their scenarios and the code:
 
 - `requirement-evidenced`: each record the layer's `measured:` pattern matches carries a measure,

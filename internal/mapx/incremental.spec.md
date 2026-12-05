@@ -1,11 +1,11 @@
 <!-- @anchors
-  code: GRINC
-  updated_at: 2026-11-30
+  code: NCRMN
+  updated_at: 2026-12-05
   layer: mapa
 -->
 # IncrementalMap — new files enter the map without the tree being read
 
-> **Code**: `GRINC`
+> **Code**: `NCRMN`
 
 ## Overview
 
@@ -33,26 +33,26 @@ the ingestion that follows a run.
 
 | Effect | Description |
 | --- | --- |
-| `GRINC-B01` | New files enter the map with the same nodes and edges the full build gives them, reading only them and their unit — never a file outside it. (`AddFiles`) |
-| `GRINC-B02` | The derivation links inside the re-read unit are replaced by what the derivation says now, removals included: a new feature takes the place of the spec→test link of a unit that had none. |
-| `GRINC-B03` | A new anchor gives its declared code to its derived siblings that declare none. |
-| `GRINC-B04` | What the new file declares — its seeds, needs, dependencies, realizes — reaches the existing files it names. |
-| `GRINC-B05` | A path the map already has is not read; a path the reader does not give (ignored, in no layer, missing) adds nothing. |
-| `GRINC-B07` | The anchors that may own a new file — beside it, or whose name the new file carries — are read, so an override their header layer chooses decides the new file's links as in the full build. |
-| `GRINC-B06` | On disk, the addition runs under the map's lock and the map is re-read first; with no map, nothing is written; the tree's missing governed files can be added by listing its paths, without reading the others. (`AddFilesAt`, `AddMissingAt`, `Reader`) |
-| `GRINC-B08` | A partial build keeps, on the files it does not read again, their artifact items and why they could not be read, their contract uses and their architecture, as a full build has them. (`standIns`) |
+| `NCRMN-B01` | New files enter the map with the same nodes and edges the full build gives them, reading only them and their unit — never a file outside it. (`AddFiles`) |
+| `NCRMN-B02` | The derivation links inside the re-read unit are replaced by what the derivation says now, removals included: a new feature takes the place of the spec→test link of a unit that had none. |
+| `NCRMN-B03` | A new anchor gives its declared code to its derived siblings that declare none. |
+| `NCRMN-B04` | What the new file declares — its seeds, needs, dependencies, realizes — reaches the existing files it names. |
+| `NCRMN-B05` | A path the map already has is not read; a path the reader does not give (ignored, in no layer, missing) adds nothing. |
+| `NCRMN-B07` | The anchors that may own a new file — beside it, or whose name the new file carries — are read, so an override their header layer chooses decides the new file's links as in the full build. |
+| `NCRMN-B06` | On disk, the addition runs under the map's lock and the map is re-read first; with no map, nothing is written; the tree's missing governed files can be added by listing its paths, without reading the others. (`AddFilesAt`, `AddMissingAt`, `Reader`) |
+| `NCRMN-B08` | A partial build keeps, on the files it does not read again, their artifact items and why they could not be read, their contract uses and their architecture, as a full build has them. (`standIns`) |
 
 ## Constraints
 
 | Rule | Boundary | Why |
 | --- | --- | --- |
-| `GRINC-X01` | A relation an EXISTING file declares toward the new one — a dependency row, a plan's seed, an `@realizes`, a scenario code cited in a test of another directory — waits for the next `map build`. | The map does not keep those declarations; finding them means reading the files that make them, which is the tree. The commit hook and the CI still demand the full map. |
+| `NCRMN-X01` | A relation an EXISTING file declares toward the new one — a dependency row, a plan's seed, an `@realizes`, a scenario code cited in a test of another directory — waits for the next `map build`. | The map does not keep those declarations; finding them means reading the files that make them, which is the tree. The commit hook and the CI still demand the full map. |
 
 ## Errors
 
 | Code | Condition | Result | Why |
 | --- | --- | --- | --- |
-| `GRINC-E01` | The reader fails. | The error comes back and the map is not changed. | A half-read unit merged would be a map the full build contradicts. |
+| `NCRMN-E01` | The reader fails. | The error comes back and the map is not changed. | A half-read unit merged would be a map the full build contradicts. |
 
 ## Open Decisions
 

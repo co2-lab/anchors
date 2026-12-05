@@ -1,6 +1,6 @@
 // @anchors
-//   code: LDQRT
-//   ref: LDQRS
+//   code: LDTSA
+//   ref: LDOAX
 
 package quality
 
@@ -14,7 +14,7 @@ import (
 )
 
 func TestAdmitRun(t *testing.T) {
-	t.Run("LDQRS-B01: A suite's run holds a lease at the level its files' scope costs, released after; with no load: or with the queue off it holds none", func(t *testing.T) {
+	t.Run("LDOAX-B01: A suite's run holds a lease at the level its files' scope costs, released after; with no load: or with the queue off it holds none", func(t *testing.T) {
 		t.Setenv("ANCHORS_LOAD_DIR", t.TempDir())
 		t.Setenv("ANCHORS_LOAD", "")
 		t.Setenv("CI", "")

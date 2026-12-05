@@ -1,10 +1,10 @@
 <!-- @anchors
-  code: SAIDA
-  updated_at: 2026-11-19
+  code: DWODC
+  updated_at: 2026-12-05
 -->
 # Declared ways out — how a gate goes quiet, and what the silence means
 
-> **Code**: `SAIDA`
+> **Code**: `DWODC`
 
 ## Overview
 
@@ -23,45 +23,45 @@ which is exactly the divergence the product axis exists to end.
 
 ## Rules
 
-### SAIDA-R01 — the PERMANENT waiver is declared with `@no-<thing>: <reason>`
+### DWODC-R01 — the PERMANENT waiver is declared with `@no-<thing>: <reason>`
 
 Asserts that the requirement will **never** apply to this unit: the code is pure
 configuration, the behaviour is not observable, the proof lives elsewhere. It is a
 decision taken, and the gate passes — `Pass`, for good.
 
-### SAIDA-R02 — debt is declared with `@TBD: <what> — <reason>`
+### DWODC-R02 — debt is declared with `@TBD: <what> — <reason>`
 
 Asserts the piece **does not exist yet**, and that someone will write it. It is pending
 work, not a decision: the gate returns `Pending`, and the finding keeps showing up until
 it is paid.
 
-### SAIDA-R03 — debt NEVER becomes `Pass`
+### DWODC-R03 — debt NEVER becomes `Pass`
 
 Measured in this repository before the fix: `unit-complete` threw `@TBD` into the same
 bucket as `@no-*`, and a spec with `@TBD: code,feature,test` came out **green**,
 indistinguishable from a complete unit. The work that remained disappeared from the radar
 because of the honest declaration of whoever assumed it — the worst possible incentive.
 
-### SAIDA-R04 — a bare marker waives nothing    @TBD: the reason is checked per gate, and no spec catalogues it as its own rule yet
+### DWODC-R04 — a bare marker waives nothing    @TBD: the reason is checked per gate, and no spec catalogues it as its own rule yet
 
 `@no-code` on its own, with no `:` and no written reason, is not a way out: it is the
 silence the gates exist to end. The reason is mandatory in both markers, and it is checked
 by pattern — whoever reads the unit finds there why it is waived, without hunting for the
 decision somewhere else.
 
-### SAIDA-R05 — the way out holds where it is written    @TBD: holds today by construction (each gate reads its own line), and no spec asserts it
+### DWODC-R05 — the way out holds where it is written    @TBD: holds today by construction (each gate reads its own line), and no spec asserts it
 
 A marker on a line waives that line; in the header, the unit. There is no waiver that
 holds for the whole project written in a distant file — the decision stays where whoever
 reads will find it.
 
-### SAIDA-R06 — a marker inside backticks is a MENTION, not a declaration    @TBD: implemented in `unit-complete` and in the doctrine axis, not yet catalogued as a spec rule
+### DWODC-R06 — a marker inside backticks is a MENTION, not a declaration    @TBD: implemented in `unit-complete` and in the doctrine axis, not yet catalogued as a spec rule
 
 A revision explaining the removal of a waiver cites the marker (*"the `@TBD: code` waiver
 is gone"*), and without this distinction the citation **reactivates** the waiver the text
 says has ended. An active marker is never inside backticks.
 
-### SAIDA-R07 — switching the hooks off is not a way out; the CI is the guarantee
+### DWODC-R07 — switching the hooks off is not a way out; the CI is the guarantee
 
 A commit made without the hooks — `--no-verify`, `core.hooksPath` pointed elsewhere, a one-off
 `git -c core.hooksPath=/dev/null` — went in unconfronted, and it waived nothing: it declared
@@ -79,7 +79,7 @@ hooks is left in the repository's configuration.
 
 | Rule | Boundary | Why |
 | --- | --- | --- |
-| `SAIDA-X01` @TBD: a constraint nobody has had to assert yet | No gate infers a way out from the wording of a message. | The way out is a declared field or marker, never a recognised phrase — deducing intent from prose ages at the first rewrite of the message. |
+| `DWODC-X01` @TBD: a constraint nobody has had to assert yet | No gate infers a way out from the wording of a message. | The way out is a declared field or marker, never a recognised phrase — deducing intent from prose ages at the first rewrite of the message. |
 
 ## Open Decisions
 

@@ -1,6 +1,6 @@
 // @anchors
 //   code: STGST
-//   ref: VTRST
+//   ref: STTRS
 
 package gate
 

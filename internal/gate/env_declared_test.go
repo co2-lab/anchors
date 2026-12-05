@@ -1,6 +1,6 @@
 // @anchors
 //   code: EDTNV
-//   ref: ENVDC
+//   ref: ENDCN
 
 package gate
 
@@ -43,7 +43,7 @@ func envRun(t *testing.T, spec string, cfg *config.Config, code map[string]strin
 var goDialect = testkit.WithComments(&config.Config{Dialect: &config.Dialect{Family: "go"}})
 
 func TestEnvDeclared_nothingToConfront(t *testing.T) {
-	t.Run("ENVDC-B01: Nothing declared and nothing read leaves without a verdict", func(t *testing.T) {})
+	t.Run("ENDCN-B01: Nothing declared and nothing read leaves without a verdict", func(t *testing.T) {})
 	if v, _ := envRun(t, "# Pay\n", goDialect, map[string]string{"pay/pay.go": "package pay\n"}); v != Skip {
 		t.Errorf("nothing declared, nothing read: %v", v)
 	}
@@ -53,9 +53,9 @@ func TestEnvDeclared_nothingToConfront(t *testing.T) {
 }
 
 func TestEnvDeclared_bothSides(t *testing.T) {
-	t.Run("ENVDC-B02: A variable read and not declared is named", func(t *testing.T) {})
-	t.Run("ENVDC-B03: A variable declared and not read is named, unless deprecated", func(t *testing.T) {})
-	t.Run("ENVDC-B04: A read in a comment is no read", func(t *testing.T) {})
+	t.Run("ENDCN-B02: A variable read and not declared is named", func(t *testing.T) {})
+	t.Run("ENDCN-B03: A variable declared and not read is named, unless deprecated", func(t *testing.T) {})
+	t.Run("ENDCN-B04: A read in a comment is no read", func(t *testing.T) {})
 	code := "package pay\nimport \"os\"\n// os.Getenv(\"DEBUG\") was here\nvar url = os.Getenv(\"PAYMENTS_URL\")\nvar key, _ = os.LookupEnv(\"API_KEY\")\n"
 	spec := envSpec("| PAYMENTS_URL | string | yes | — | — | no | base URL |",
 		"| OLD_HOST | string | no | — | — | no | the old host |",
@@ -68,7 +68,7 @@ func TestEnvDeclared_bothSides(t *testing.T) {
 }
 
 func TestEnvDeclared_pendingWithoutEnvRead(t *testing.T) {
-	t.Run("ENVDC-B05: With no env_read declared the gate is pending", func(t *testing.T) {})
+	t.Run("ENDCN-B05: With no env_read declared the gate is pending", func(t *testing.T) {})
 	spec := envSpec("| LOG_LEVEL | string | no | info | debug, info | no | how much is logged |")
 	cfg := &config.Config{Dialect: &config.Dialect{Comments: config.FamilyComments("ts")}}
 	if v, d := envRun(t, spec, cfg, map[string]string{"pay/pay.ts": "const level = process.env.LOG_LEVEL ?? 'info'\n"}); v != Pending || !strings.Contains(d, "dialect.env_read") {
@@ -77,7 +77,7 @@ func TestEnvDeclared_pendingWithoutEnvRead(t *testing.T) {
 }
 
 func TestEnvDeclared_anUnreadableFileReadsNothing(t *testing.T) {
-	t.Run("ENVDC-E01: A specified file that cannot be read reads nothing", func(t *testing.T) {})
+	t.Run("ENDCN-E01: A specified file that cannot be read reads nothing", func(t *testing.T) {})
 	spec := envSpec("| PORT | integer | yes | 8080 | — | no | the port |")
 	if v, d := envRun(t, spec, goDialect, nil, "pay/missing.go"); v != Fail || !strings.Contains(d, "does not read: PORT") {
 		t.Errorf("the declaration stands alone: %v %s", v, d)
@@ -85,7 +85,7 @@ func TestEnvDeclared_anUnreadableFileReadsNothing(t *testing.T) {
 }
 
 func TestEnvDeclared_eachFileByItsDialect(t *testing.T) {
-	t.Run("ENVDC-B06: Each code file is read with its own dialect's env_read, and one whose dialect declares none leaves the gate pending naming that dialect", func(t *testing.T) {})
+	t.Run("ENDCN-B06: Each code file is read with its own dialect's env_read, and one whose dialect declares none leaves the gate pending naming that dialect", func(t *testing.T) {})
 	spec := envSpec("| `DB_URL` | string | yes | | | | db |", "| `API_KEY` | string | yes | | | | key |")
 	code := map[string]string{
 		"services/api/pay.go": "package pay\n\nvar u = os.Getenv(\"DB_URL\")\n",
@@ -102,7 +102,7 @@ func TestEnvDeclared_eachFileByItsDialect(t *testing.T) {
 }
 
 func TestEnvDeclared_readByADependency(t *testing.T) {
-	t.Run("ENVDC-B07: A declared variable the unit's dependencies read is read", func(t *testing.T) {})
+	t.Run("ENDCN-B07: A declared variable the unit's dependencies read is read", func(t *testing.T) {})
 	root := t.TempDir()
 	for rel, body := range map[string]string{
 		"pay/pay.go":     "package pay\nvar url = os.Getenv(\"PAYMENTS_URL\")\n",
@@ -137,7 +137,7 @@ func TestEnvDeclared_readByADependency(t *testing.T) {
 }
 
 func TestEnvDeclared_followsTheDependenciesOfALayer(t *testing.T) {
-	t.Run("ENVDC-B08: In the layers the project names, what the unit's dependencies read is asked of its spec, but what the platform provides", func(t *testing.T) {})
+	t.Run("ENDCN-B08: In the layers the project names, what the unit's dependencies read is asked of its spec, but what the platform provides", func(t *testing.T) {})
 	root := t.TempDir()
 	for rel, body := range map[string]string{
 		"pay/pay.go":     "package pay\nvar url = os.Getenv(\"PAYMENTS_URL\")\n",

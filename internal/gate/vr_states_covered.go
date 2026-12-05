@@ -1,6 +1,6 @@
 // @anchors
 //   code: VSCGV
-//   ref: VRSTC
+//   ref: VSCVR
 
 package gate
 

@@ -1,6 +1,6 @@
 // @anchors
-//   code: PRCRT
-//   ref: PRCRN
+//   code: RNTSA
+//   ref: RNSUX
 
 package runs
 
@@ -16,7 +16,7 @@ import (
 var t0 = time.Date(2026, 10, 9, 12, 0, 0, 0, time.UTC)
 
 func TestRecords_writtenWholeAndListed(t *testing.T) {
-	t.Run("PRCRN-B01: A record is written whole and read back as written", func(t *testing.T) {})
+	t.Run("RNSUX-B01: A record is written whole and read back as written", func(t *testing.T) {})
 	root := t.TempDir()
 	a := Run{ID: "b", Name: "jest", Command: "npx jest", By: ByAgent, Started: t0.Add(time.Minute)}
 	b := Run{ID: "a", Name: "go test", Command: "go test ./...", PID: 42, By: ByRun, Started: t0}
@@ -41,7 +41,7 @@ func TestRecords_writtenWholeAndListed(t *testing.T) {
 }
 
 func TestFinish(t *testing.T) {
-	t.Run("PRCRN-B02: Finishing a run records how it ended", func(t *testing.T) {})
+	t.Run("RNSUX-B02: Finishing a run records how it ended", func(t *testing.T) {})
 	root := t.TempDir()
 	for _, id := range []string{"x", "y"} {
 		if err := Save(root, Run{ID: id, Started: t0, State: StateRunning}); err != nil {
@@ -66,7 +66,7 @@ func TestFinish(t *testing.T) {
 }
 
 func TestFinish_noRecord(t *testing.T) {
-	t.Run("PRCRN-E01: Finishing a run that has no record fails", func(t *testing.T) {})
+	t.Run("RNSUX-E01: Finishing a run that has no record fails", func(t *testing.T) {})
 	root := t.TempDir()
 	if err := Finish(root, "ghost", t0, nil, ""); err == nil {
 		t.Error("finishing nothing is an error")
@@ -77,7 +77,7 @@ func TestFinish_noRecord(t *testing.T) {
 }
 
 func TestPrune(t *testing.T) {
-	t.Run("PRCRN-B03: Pruning keeps the runs going and the latest ended ones", func(t *testing.T) {})
+	t.Run("RNSUX-B03: Pruning keeps the runs going and the latest ended ones", func(t *testing.T) {})
 	root := t.TempDir()
 	at := func(d time.Duration) *time.Time { x := t0.Add(d); return &x }
 	_ = Save(root, Run{ID: "live", Started: t0})
@@ -98,7 +98,7 @@ func TestPrune(t *testing.T) {
 }
 
 func TestProcessTable_read(t *testing.T) {
-	t.Run("PRCRN-B04: The process table is read as the system prints it", func(t *testing.T) {})
+	t.Run("RNSUX-B04: The process table is read as the system prints it", func(t *testing.T) {})
 	for in, want := range map[string]float64{"0:01.50": 1.5, "1:02:03": 3723, "2-00:00:01": 172801, "00:00:07": 7, "x": 0} {
 		if got := parseCPUTime(in); got != want {
 			t.Errorf("%q: %v, want %v", in, got, want)
@@ -114,7 +114,7 @@ func TestProcessTable_read(t *testing.T) {
 }
 
 func TestInProject(t *testing.T) {
-	t.Run("PRCRN-B05: A process belongs to the project by its folder or its command line", func(t *testing.T) {})
+	t.Run("RNSUX-B05: A process belongs to the project by its folder or its command line", func(t *testing.T) {})
 	root := filepath.Join(string(filepath.Separator), "work", "proj")
 	cases := []struct {
 		p    Proc
@@ -134,7 +134,7 @@ func TestInProject(t *testing.T) {
 }
 
 func TestTree(t *testing.T) {
-	t.Run("PRCRN-B06: The process tree gives descendants, ancestors and the tree's CPU time", func(t *testing.T) {})
+	t.Run("RNSUX-B06: The process tree gives descendants, ancestors and the tree's CPU time", func(t *testing.T) {})
 	tr := NewTree([]Proc{{PID: 1, PPID: 0, CPU: 1}, {PID: 2, PPID: 1, CPU: 2}, {PID: 3, PPID: 2, CPU: 4}, {PID: 9, PPID: 0}})
 	if d := tr.Descendants(1); !reflect.DeepEqual(d, []int{2, 3}) {
 		t.Errorf("descendants at any depth: %v", d)
@@ -148,7 +148,7 @@ func TestTree(t *testing.T) {
 }
 
 func TestListProcs_includesItself(t *testing.T) {
-	t.Run("PRCRN-B07: Listing the system's processes includes the process asking", func(t *testing.T) {})
+	t.Run("RNSUX-B07: Listing the system's processes includes the process asking", func(t *testing.T) {})
 	procs, err := ListProcs()
 	if err != nil {
 		t.Skipf("no process table here: %v", err)
@@ -162,7 +162,7 @@ func TestListProcs_includesItself(t *testing.T) {
 }
 
 func TestSave_whole(t *testing.T) {
-	t.Run("PRCRN-I01: A reader never sees half a record", func(t *testing.T) {})
+	t.Run("RNSUX-I01: A reader never sees half a record", func(t *testing.T) {})
 	root := t.TempDir()
 	_ = Save(root, Run{ID: "r", Command: "first"})
 	if err := Save(root, Run{ID: "r", Command: "second"}); err != nil {
@@ -177,7 +177,7 @@ func TestSave_whole(t *testing.T) {
 }
 
 func TestSystemReadings(t *testing.T) {
-	t.Run("PRCRN-B08: The system gives a process's folder, whether it lives, and the load", func(t *testing.T) {})
+	t.Run("RNSUX-B08: The system gives a process's folder, whether it lives, and the load", func(t *testing.T) {})
 	cwd, _ := os.Getwd()
 	got := Cwds([]int{os.Getpid()})[os.Getpid()]
 	if runtime.GOOS == "windows" {
@@ -206,7 +206,7 @@ func TestSystemReadings(t *testing.T) {
 }
 
 func TestMarkSeen(t *testing.T) {
-	t.Run("PRCRN-B09: A session's last activity is kept", func(t *testing.T) {})
+	t.Run("RNSUX-B09: A session's last activity is kept", func(t *testing.T) {})
 	dir := t.TempDir()
 	t1, t2 := time.Now().Add(-time.Hour).Round(time.Second), time.Now().Round(time.Second)
 	for _, m := range []struct {

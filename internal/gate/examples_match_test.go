@@ -1,6 +1,6 @@
 // @anchors
 //   code: EMTXM
-//   ref: EXMCH
+//   ref: EXMTX
 
 package gate
 
@@ -49,7 +49,7 @@ func examplesCfg(labels bool, tests *config.TestsSource) *config.Config {
 }
 
 func TestExamplesMatch_aRowTheTestsDoNotRun(t *testing.T) {
-	t.Run("EXMCH-B01: A row the tests do not run fails", func(t *testing.T) {})
+	t.Run("EXMTX-B01: A row the tests do not run fails", func(t *testing.T) {})
 	v, msg := runExamples(t, examplesCfg(false, nil), planOutline, map[string]string{
 		"a.test.ts": "it.each([['allowance', 'monthly']])('PLANX-B01: kind', (p, k) => {\n  expect(kind(p)).toBe(k)\n})\n",
 		"b.test.ts": "it('PLANX-B01: savings', () => {\n  expect(kind('savings')).toBe('yearly')\n})\nit('other', () => { goal() })\n",
@@ -64,7 +64,7 @@ func TestExamplesMatch_aRowTheTestsDoNotRun(t *testing.T) {
 }
 
 func TestExamplesMatch_wholeTokens(t *testing.T) {
-	t.Run("EXMCH-B02: A value is a whole token with its case", func(t *testing.T) {})
+	t.Run("EXMTX-B02: A value is a whole token with its case", func(t *testing.T) {})
 	for _, c := range []struct {
 		text, v string
 		want    bool
@@ -89,7 +89,7 @@ func TestExamplesMatch_wholeTokens(t *testing.T) {
 }
 
 func TestExamplesMatch_labelColumns(t *testing.T) {
-	t.Run("EXMCH-B03: A label column is display text", func(t *testing.T) {})
+	t.Run("EXMTX-B03: A label column is display text", func(t *testing.T) {})
 	feature := "@PLANX-B01\nScenario Outline: x\nExamples:\n| plan (label) | key | tipo (rótulo) | kind |\n| Mesada | allowance | Mensal | monthly |\n"
 	test := "it('PLANX-B01: x', () => { k('allowance', 'monthly') })\n"
 	if v, msg := runExamples(t, examplesCfg(false, nil), feature, map[string]string{"a.test.ts": test}); v != Pass {
@@ -106,7 +106,7 @@ func TestExamplesMatch_labelColumns(t *testing.T) {
 }
 
 func TestExamplesMatch_tables(t *testing.T) {
-	t.Run("EXMCH-B04: The rows are the coded outline's tables", func(t *testing.T) {})
+	t.Run("EXMTX-B04: The rows are the coded outline's tables", func(t *testing.T) {})
 	feature := `# language: pt
 Funcionalidade: planos
 
@@ -145,7 +145,7 @@ Funcionalidade: planos
 }
 
 func TestExamplesMatch_labelledTests(t *testing.T) {
-	t.Run("EXMCH-B05: The test's body is read as the assertion gate reads it", func(t *testing.T) {})
+	t.Run("EXMTX-B05: The test's body is read as the assertion gate reads it", func(t *testing.T) {})
 	feature := "@PLANX-B01\nScenario Outline: x\nExamples:\n| plan |\n| allowance |\n"
 	test := "describe('plans', () => {\n  it('PLANX-B01: kinds', () => {})\n  expect(kind('allowance')).toBe(1)\n})\nit('far', () => { kind('savings') })\n"
 	if v, msg := runExamples(t, examplesCfg(true, nil), feature, map[string]string{"a.test.ts": test}); v != Pass {
@@ -157,7 +157,7 @@ func TestExamplesMatch_labelledTests(t *testing.T) {
 }
 
 func TestExamplesMatch_skips(t *testing.T) {
-	t.Run("EXMCH-B06: Nothing to confront is skipped", func(t *testing.T) {})
+	t.Run("EXMTX-B06: Nothing to confront is skipped", func(t *testing.T) {})
 	cfg := examplesCfg(false, nil)
 	if v, _ := checkExamplesMatch(planOutline, mapx.Node{Kind: mapx.KindSpec}, "", nil, cfg); v != Skip {
 		t.Errorf("a spec is skipped, got %v", v)
@@ -174,7 +174,7 @@ func TestExamplesMatch_skips(t *testing.T) {
 }
 
 func TestExamplesMatch_unlistableTests(t *testing.T) {
-	t.Run("EXMCH-E01: Tests that cannot be listed fail the gate with the reason", func(t *testing.T) {})
+	t.Run("EXMTX-E01: Tests that cannot be listed fail the gate with the reason", func(t *testing.T) {})
 	cfg := examplesCfg(false, &config.TestsSource{Script: "exit 4"})
 	if v, msg := runExamples(t, cfg, planOutline, nil); v != Fail || !strings.Contains(msg, "exit 4") {
 		t.Errorf("a failing script fails naming why, got %v: %s", v, msg)

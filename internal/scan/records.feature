@@ -1,8 +1,8 @@
 # language: en
 # @anchors
-#   code: DRFDA
+#   code: RCFTB
 #   ref: DCRCD
-#   updated_at: 2026-12-01
+#   updated_at: 2026-12-05
 #   layer: feature
 
 @DCRCD

@@ -1,6 +1,6 @@
 // @anchors
-//   code: LDCFT
-//   ref: LDCFS
+//   code: LDTSB
+//   ref: LDOAA
 
 package config
 
@@ -22,7 +22,7 @@ func loadWorkload(t *testing.T, body string) (*Config, error) {
 }
 
 func TestWorkload_loads(t *testing.T) {
-	t.Run("LDCFS-B01: load: declares levels over the defaults, tasks by scope in the order written, wait limits and CI", func(t *testing.T) {
+	t.Run("LDOAA-B01: load: declares levels over the defaults, tasks by scope in the order written, wait limits and CI", func(t *testing.T) {
 		c, err := loadWorkload(t, `  levels:
     heavy: { cpu: 6, memory: 8GB }
     huge: { cpu: 8, memory: 12GB }
@@ -73,7 +73,7 @@ func TestWorkload_loads(t *testing.T) {
 			t.Errorf("1.5GB: %v %v", b, err)
 		}
 	})
-	t.Run("LDCFS-E01: A level with no CPU or an unreadable size, a task the queue does not know, an undeclared level, a bad pattern or duration refuse the configuration", func(t *testing.T) {
+	t.Run("LDOAA-E01: A level with no CPU or an unreadable size, a task the queue does not know, an undeclared level, a bad pattern or duration refuse the configuration", func(t *testing.T) {
 		for body, says := range map[string]string{
 			"  levels: { big: { cpu: 0, memory: 1GB } }\n":      "cpu is a positive number",
 			"  levels: { big: { cpu: 2, memory: lots } }\n":     "a size is a number and a unit",

@@ -1,6 +1,6 @@
 // @anchors
 //   code: LTTSL
-//   ref: MGLTR
+//   ref: LTTRS
 
 package migra
 
@@ -13,7 +13,7 @@ import (
 var format5Kinds = map[string]string{"PLANA": "plan", "FLOWA": "flow", "ACTNA": "action"}
 
 func TestLetterRenamesBetween(t *testing.T) {
-	t.Run("MGLTR-B01: The renames of the steps crossed", func(t *testing.T) {})
+	t.Run("LTTRS-B01: The renames of the steps crossed", func(t *testing.T) {})
 	want := []LetterRename{{"plan", "F", "W"}, {"flow", "P", "T"}, {"flow", "R", "O"}, {"action", "R", "O"}}
 	if got := LetterRenamesBetween(4, 5); !reflect.DeepEqual(got, want) {
 		t.Errorf("from 4 to 5: want %v, got %v", want, got)
@@ -27,7 +27,7 @@ func TestLetterRenamesBetween(t *testing.T) {
 }
 
 func TestRewriteCodeLetters_theThreeKinds(t *testing.T) {
-	t.Run("MGLTR-B02: A phase, a step and a result get their new letters", func(t *testing.T) {})
+	t.Run("LTTRS-B02: A phase, a step and a result get their new letters", func(t *testing.T) {})
 	in := "needs: PLANA-F02\n### FLOWA-P04 — confront\n- `ACTNA-R01` PROMOTABLE → `FLOWA-P06`\n- `FLOWA-R01` a flow fitted as a piece\n"
 	got, _ := RewriteCodeLetters(in, format5Kinds, LetterRenamesBetween(4, 5))
 	want := "needs: PLANA-W02\n### FLOWA-T04 — confront\n- `ACTNA-O01` PROMOTABLE → `FLOWA-T06`\n- `FLOWA-O01` a flow fitted as a piece\n"
@@ -37,7 +37,7 @@ func TestRewriteCodeLetters_theThreeKinds(t *testing.T) {
 }
 
 func TestRewriteCodeLetters_everyOtherCodeStays(t *testing.T) {
-	t.Run("MGLTR-B03: Every other code stays", func(t *testing.T) {})
+	t.Run("LTTRS-B03: Every other code stays", func(t *testing.T) {})
 	in := "LOGIN-R01 permission, PLANA-R0004 revision, OTHER-F01 unknown, PLANA-B01 other letter, FLOWA-F01, PLANA-F012"
 	got, counts := RewriteCodeLetters(in, format5Kinds, LetterRenamesBetween(4, 5))
 	if got != in || len(counts) != 0 {
@@ -46,7 +46,7 @@ func TestRewriteCodeLetters_everyOtherCodeStays(t *testing.T) {
 }
 
 func TestRewriteCodeLetters_reportsWhatItReplaced(t *testing.T) {
-	t.Run("MGLTR-B04: The rewrite says what it replaced", func(t *testing.T) {})
+	t.Run("LTTRS-B04: The rewrite says what it replaced", func(t *testing.T) {})
 	_, counts := RewriteCodeLetters("PLANA-F01 and PLANA-F01; FLOWA-P01", format5Kinds, LetterRenamesBetween(4, 5))
 	keys := SortedCounts(counts)
 	if strings.Join(keys, "|") != "FLOWA-P01 → FLOWA-T01|PLANA-F01 → PLANA-W01" ||
@@ -56,7 +56,7 @@ func TestRewriteCodeLetters_reportsWhatItReplaced(t *testing.T) {
 }
 
 func TestRewriteCodeLetters_isIdempotent(t *testing.T) {
-	t.Run("MGLTR-B05: Rewriting twice changes nothing more", func(t *testing.T) {})
+	t.Run("LTTRS-B05: Rewriting twice changes nothing more", func(t *testing.T) {})
 	once, _ := RewriteCodeLetters("PLANA-F01 FLOWA-P01 ACTNA-R01", format5Kinds, LetterRenamesBetween(4, 5))
 	twice, counts := RewriteCodeLetters(once, format5Kinds, LetterRenamesBetween(4, 5))
 	if twice != once || len(counts) != 0 {

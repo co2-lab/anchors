@@ -1,5 +1,5 @@
 // @anchors
-//   code: PTHCD
+//   code: PTCNA
 //   ref: PTHSA
 
 package config

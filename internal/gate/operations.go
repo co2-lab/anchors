@@ -1,6 +1,6 @@
 // @anchors
-//   code: OGCPR
-//   ref: OPGTP
+//   code: OPGTA
+//   ref: PRTNS
 
 package gate
 

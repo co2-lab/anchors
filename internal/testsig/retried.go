@@ -1,6 +1,6 @@
 // @anchors
-//   code: RTRCR
-//   ref: TFSTM
+//   code: RTINR
+//   ref: TMTIE
 
 package testsig
 

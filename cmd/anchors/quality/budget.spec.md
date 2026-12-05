@@ -1,11 +1,11 @@
 <!-- @anchors
-  code: BDGRN
-  updated_at: 2026-11-19
+  code: BDGTU
+  updated_at: 2026-12-05
   layer: comando
 -->
 # BudgetRun — run a suite's files fastest first until a time budget is spent
 
-> **Code**: `BDGRN`
+> **Code**: `BDGTU`
 
 ## Overview
 
@@ -31,22 +31,22 @@ their run is what times them.
 
 | Effect | Description |
 | --- | --- |
-| `BDGRN-B01` | The plan is the suite's timed files, fastest first with ties by path, then the files no suite has timed, by path; a file only other suites timed, a support file, and a file of another kind are left out. |
-| `BDGRN-B02` | A batch takes, from the front of the plan, the timed files whose times fit in what remains; when even the fastest does not fit, nothing more runs. After the timed files, the untimed ones run one per batch. |
-| `BDGRN-B03` | A batch still running at the deadline is stopped with its whole process group — first a TERM, so a tool that works in place can restore the source, then a KILL of whatever is left after a grace of 10 seconds — and nothing of it is ingested. On Windows, which has no TERM to trap, the process is killed at once. |
-| `BDGRN-B04` | Each batch runs through `run_changed:` with its files and is ingested as a partial run; the end reports how many files ran, how many were left, and whether the deadline cut a batch. |
-| `BDGRN-B05` | A mutation budget runs one file per batch, and records in the map, under the suite, how long that file's run took. |
-| `BDGRN-B06` | A batch that fails does not stop the budget: the next batches run, and the command fails at the end naming the suites with a failed batch. |
-| `BDGRN-B07` | A suite with no `run_changed:` or no report, or a budget together with `--changed`, is refused before anything runs. |
-| `BDGRN-B08` | The plan holds only the files the suite's `paths:` cover. |
-| `BDGRN-B09` | A budget batch's coverage is taken for no code file: a batch runs some test files, and measures every code file in part. The whole measurements are left as they were, and the run says how many. The same holds for the tests a run repeats under load; a selection's batch takes the coverage of the code files it names, whose related tests all ran. (NGSTI-B26) |
+| `BDGTU-B01` | The plan is the suite's timed files, fastest first with ties by path, then the files no suite has timed, by path; a file only other suites timed, a support file, and a file of another kind are left out. |
+| `BDGTU-B02` | A batch takes, from the front of the plan, the timed files whose times fit in what remains; when even the fastest does not fit, nothing more runs. After the timed files, the untimed ones run one per batch. |
+| `BDGTU-B03` | A batch still running at the deadline is stopped with its whole process group — first a TERM, so a tool that works in place can restore the source, then a KILL of whatever is left after a grace of 10 seconds — and nothing of it is ingested. On Windows, which has no TERM to trap, the process is killed at once. |
+| `BDGTU-B04` | Each batch runs through `run_changed:` with its files and is ingested as a partial run; the end reports how many files ran, how many were left, and whether the deadline cut a batch. |
+| `BDGTU-B05` | A mutation budget runs one file per batch, and records in the map, under the suite, how long that file's run took. |
+| `BDGTU-B06` | A batch that fails does not stop the budget: the next batches run, and the command fails at the end naming the suites with a failed batch. |
+| `BDGTU-B07` | A suite with no `run_changed:` or no report, or a budget together with `--changed`, is refused before anything runs. |
+| `BDGTU-B08` | The plan holds only the files the suite's `paths:` cover. |
+| `BDGTU-B09` | A budget batch's coverage is taken for no code file: a batch runs some test files, and measures every code file in part. The whole measurements are left as they were, and the run says how many. The same holds for the tests a run repeats under load; a selection's batch takes the coverage of the code files it names, whose related tests all ran. (NGSTI-B26) |
 
 ## Errors
 
 | Code | Condition | Result | Why |
 | --- | --- | --- | --- |
-| `BDGRN-E01` | REF[BDGRN-B07]: a suite the budget cannot run in batches | — | — |
-| `BDGRN-E02` | The map cannot be loaded | an error saying to build it | Without the recorded times there is no order to follow |
+| `BDGTU-E01` | REF[BDGTU-B07]: a suite the budget cannot run in batches | — | — |
+| `BDGTU-E02` | The map cannot be loaded | an error saying to build it | Without the recorded times there is no order to follow |
 
 ## Open Decisions
 

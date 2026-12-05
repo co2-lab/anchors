@@ -1,6 +1,6 @@
 // @anchors
 //   code: DPTSA
-//   ref: GTDPG
+//   ref: DPLCT
 
 package gate
 
@@ -67,7 +67,7 @@ const dupSpec = `# Pay
 `
 
 func TestDuplicates_ruleTypesCountsDefinitions(t *testing.T) {
-	t.Run("GTDPG-B02: rule-types counts the rule codes a file defines, not those it cites", func(t *testing.T) {})
+	t.Run("DPLCT-B02: rule-types counts the rule codes a file defines, not those it cites", func(t *testing.T) {})
 	// The project names its events section "Eventos / Callbacks", in the component layer.
 	cfg := testkit.WithComments(&config.Config{Layers: map[string]config.Layer{"component": {SectionTitles: config.SectionTitles{"callbacks": "Eventos / Callbacks"}}}})
 	occ := definedRuleOccurrences(dupSpec, mapx.Node{}, "", nil, cfg)
@@ -85,7 +85,7 @@ func TestDuplicates_ruleTypesCountsDefinitions(t *testing.T) {
 }
 
 func TestDuplicates_theVerdict(t *testing.T) {
-	t.Run("GTDPG-B01: A key declared twice turns the gate's verdict into a failure naming the lines, unless switched off or skipped", func(t *testing.T) {})
+	t.Run("DPLCT-B01: A key declared twice turns the gate's verdict into a failure naming the lines, unless switched off or skipped", func(t *testing.T) {})
 	root := t.TempDir()
 	writeFile(t, root, "pay.spec.md", dupSpec)
 	n := mapx.Node{ID: "pay.spec.md", Kind: mapx.KindSpec}
@@ -141,7 +141,7 @@ func keysOf(occ []Occurrence) []string {
 }
 
 func TestDuplicates_theSpecCatalogue(t *testing.T) {
-	t.Run("GTDPG-B03: The spec catalogue's gates count their declarations: an environment variable, a Domain entry, an open question, a revision, a section under one parent", func(t *testing.T) {})
+	t.Run("DPLCT-B03: The spec catalogue's gates count their declarations: an environment variable, a Domain entry, an open question, a revision, a section under one parent", func(t *testing.T) {})
 	n := mapx.Node{ID: "pay.spec.md", Kind: mapx.KindSpec}
 	check := func(name string, occ []Occurrence, want string) {
 		t.Helper()
@@ -163,7 +163,7 @@ func TestDuplicates_theSpecCatalogue(t *testing.T) {
 }
 
 func TestDuplicates_flagsCodeAndFeatures(t *testing.T) {
-	t.Run("GTDPG-B04: A flag scenario code, a symbol under two used-by flags, a testID in two rows of the inventory and an identical Examples row are counted; a testID in prose and a used-by on two symbols are not", func(t *testing.T) {})
+	t.Run("DPLCT-B04: A flag scenario code, a symbol under two used-by flags, a testID in two rows of the inventory and an identical Examples row are counted; a testID in prose and a used-by on two symbols are not", func(t *testing.T) {})
 	n := mapx.Node{ID: "x"}
 	keys := func(occ []Occurrence) string { return strings.Join(keysOf(occ), ",") }
 	usedBy := "// @used-by: AAAAA\n// @used-by: BBBBB\nexport const PALETTE = {}\n\n// @used-by: AAAAA\nexport const OTHER = 1\n"

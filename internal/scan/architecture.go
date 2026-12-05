@@ -1,5 +1,5 @@
 // @anchors
-//   code: ASCRC
+//   code: ARSCR
 //   ref: ARSPR
 
 package scan

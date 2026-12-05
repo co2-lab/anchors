@@ -1,5 +1,5 @@
 // @anchors
-//   code: MGTRS
+//   code: MSGTA
 //   ref: MSGTR
 
 package gate
@@ -20,7 +20,7 @@ import (
 	"github.com/co2-lab/anchors/internal/scan"
 )
 
-// A record's measure (MSURS) is confronted with its report: the report is there, newer than the
+// A record's measure (MSRSE) is confronted with its report: the report is there, newer than the
 // last change of the files that realise the record, and its value meets the target. A trigger
 // that holds sends its record to be revisited. A decision's value the code marks is the value the
 // record says, and the one the marked line holds: tuning the number and forgetting the record is
