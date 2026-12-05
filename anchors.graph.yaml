@@ -1339,25 +1339,16 @@ nodes:
       rest_rev: 557b0c09c125
     - id: cmd/anchors/flow/deliver_confront_test.go
       kind: test
-      rev: f3f7e6c084af
-      updated_at: "2026-11-18"
+      rev: a179a7314966
+      updated_at: "2026-12-05"
       code: DLCND
       file_code: DCTDL
       layer: teste
       tags:
         - test
-      signal:
-        passed: 17
-        by_layer:
-            unit:
-                passed: 17
-        seconds_by_suite:
-            .anchors/junit.xml: 1.33
-        at_rev: f3f7e6c084af
-        ingested_at: "2026-12-05T12:52:19-03:00"
-      evidence_rev: 99cca3c66621
-      line_rev: d203d23e2032
-      kept_lines: 4-15,19-43,45-54,57-77,80-108,113-126,128-131,133-137,139-143,145-191,194-198,201-214,216-234
+      evidence_rev: 0294399ec922
+      line_rev: aa00b98ae40a
+      kept_lines: 4-15,19-43,45-54,57-77,80-108,113-126,128-131,133-137,139-143,145-174,176-192,195-199,202-215,217-235
     - id: cmd/anchors/flow/deliver_test.go
       kind: test
       rev: 1b95690cd87b

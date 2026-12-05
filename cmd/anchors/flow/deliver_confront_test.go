@@ -172,7 +172,8 @@ func TestConfront_neverBlocksTheDelivery(t *testing.T) {
 func TestRedGates_nothingToRunListsNothing(t *testing.T) {
 	t.Run("DLCND-B07: Without gates, map or delivered node no gate is listed", func(t *testing.T) {})
 	noGates := t.TempDir()
-	writeFile(t, noGates, "anchors.yaml", "version: 1\nlayers:\n  logic:\n    pattern: \"src/**/*.ts\"\n    kind: code\n")
+	// No gate at all: the implicit one switched off too.
+	writeFile(t, noGates, "anchors.yaml", "version: 1\nlayers:\n  logic:\n    pattern: \"src/**/*.ts\"\n    kind: code\ngates:\n  - name: code-conforms\n    enabled: false\n")
 	writeFile(t, noGates, "anchors.graph.yaml", deliverMap)
 	if got := redGates(noGates, []string{"src/pricing.ts"}, "src/pricing.ts"); got != nil {
 		t.Errorf("without gates nothing runs: %v", got)
