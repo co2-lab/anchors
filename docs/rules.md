@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:35e5aa2913cc9644 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:94d559a2b721074d — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1562,6 +1562,8 @@ in `layers/`.
 
 - [GVGDG-B39 — `anchors guide measure` teaches the `@measure:` annotation — report, field or pattern, comparison —, a limit's headroom `warn_at=` and `fail_at=` with a budget measured on the artifact as deployed, the triggers and `@param:`, each with the gate that asks it.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
+- [GVGDG-B40 — `anchors guide spec` teaches how a failure that happened is concluded on its line — `@cause: <what> → <CODE>-B07` naming the rule that now decides the case, with the gate that asks it, `@resilient: <why>`, `@observing: <what was ruled out>`.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+
 - [GVGDG-B21 — The spec guide ties every validation of a visual unit to a State Flow transition (or `@no-state: <reason>`) and every error to the message it shows (or `@no-message: <reason>`), and the test and feature guides ask a visual-regression capture of every message as of every state.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B20 — The test guide strongly recommends a contract test for every API unit, validating the API against the OpenAPI compiled from the specs with the language's own tool, named by `{CODE}-CT`, loading the document instead of copying it, and asserting each error response's status, code and message.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
@@ -1675,6 +1677,8 @@ in `layers/`.
 - [FLRSA-B04 — An occurrence whose recorded spec revision differs from the spec's current revision is flagged as measured against an older spec, asking for a new ingestion before concluding.](layers/comando.md#flrsa--failures--the-observed-failures-that-the-spec-has-not-explained-yet)
 
 - [FLRSA-B05 — When nothing is open (and, with the option to show everything, nothing is concluded either), the review prints the none message instead of an empty list.](layers/comando.md#flrsa--failures--the-observed-failures-that-the-spec-has-not-explained-yet)
+
+- [FLRSA-B06 — A failure concluded by a found cause (`@cause:`) is concluded: it leaves the open list, and with all it is listed with its cause.](layers/comando.md#flrsa--failures--the-observed-failures-that-the-spec-has-not-explained-yet)
 
 - [FLRSA-I01 — What the log ingestion binds to a spec is exactly what the review lists for it: a failure that happened and carries no conclusion is never missing from the list.](layers/comando.md#flrsa--failures--the-observed-failures-that-the-spec-has-not-explained-yet)
 
@@ -5211,6 +5215,10 @@ in `layers/`.
 - [FLRAI-B26 — A call whose pattern has no `propagates` group propagates nothing: a `return`ed call is charged like any other.](layers/gate.md#flrai--failure--the-failure-a-spec-declares-must-be-handled-recorded-and-every-handling-declared)
 
 - [FLRAI-B27 — The failure gates read a unit's code with its dialect: a code file's own, and for a spec the one dialect of the code it specifies. A spec whose code is written in several dialects is pending, naming them: a unit's patterns are read over its code as a whole, and one lexicon over another language's files reads nothing and passes them. (`unitDialect`)](layers/gate.md#flrai--failure--the-failure-a-spec-declares-must-be-handled-recorded-and-every-handling-declared)
+
+- [FLRAI-B28 — A failure's line concluded by `@cause: <what was found> → <rules>` carries the cause, read whole to its cell, and the rule and journey codes it names. (`FailureConclusions`)](layers/gate.md#flrai--failure--the-failure-a-spec-declares-must-be-handled-recorded-and-every-handling-declared)
+
+- [FLRAI-B29 — `failure-cause-closed` fails naming each failure concluded by a cause that names no rule, names one no spec defines and no journey has, or names one no feature scenario carries; a spec with no such conclusion leaves without a verdict, and with no map the gate is pending. (`checkFailureCauseClosed`)](layers/gate.md#flrai--failure--the-failure-a-spec-declares-must-be-handled-recorded-and-every-handling-declared)
 
 - [FLRAI-B24 — The name a fallible call is cited by is the `name` group of the pattern that recognises it (`\b(?P<name>fetchData)(?:<[^()]*>)?\(`): the pattern knows its language — a type argument, a template call —, and the core reads no syntax of its own. (`calledName`)](layers/gate.md#flrai--failure--the-failure-a-spec-declares-must-be-handled-recorded-and-every-handling-declared)
 

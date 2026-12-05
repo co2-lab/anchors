@@ -885,3 +885,14 @@ func TestMeasureGuide(t *testing.T) {
 		}
 	})
 }
+
+func TestSpecGuide_failureConclusions(t *testing.T) {
+	t.Run("GVGDG-B40: The spec guide teaches how a failure that happened is concluded", func(t *testing.T) {
+		g := guideOut(t, "spec")
+		for _, want := range []string{"@cause: <what was found> → <CODE>-B07", "failure-cause-closed", "@resilient: <why>", "@observing: <what was ruled out>", "anchors failures"} {
+			if !strings.Contains(g, want) {
+				t.Errorf("the spec guide lacks %q", want)
+			}
+		}
+	})
+}

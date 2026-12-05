@@ -1,6 +1,6 @@
 <!-- @anchors
   code: FLRSA
-  updated_at: 2026-10-08
+  updated_at: 2026-12-05
   layer: comando
 -->
 # Failures — the observed failures that the spec has not explained yet
@@ -36,6 +36,7 @@ about what was not observed.
 | `FLRSA-B03` | With the option to show everything, the failures that carry a conclusion are listed too, each with its resilient reason or what is under observation. Without it they are left out. |
 | `FLRSA-B04` | An occurrence whose recorded spec revision differs from the spec's current revision is flagged as measured against an older spec, asking for a new ingestion before concluding. |
 | `FLRSA-B05` | When nothing is open (and, with the option to show everything, nothing is concluded either), the review prints the none message instead of an empty list. |
+| `FLRSA-B06` | A failure concluded by a found cause (`@cause:`) is concluded: it leaves the open list, and with all it is listed with its cause. |
 
 ## Domain
 

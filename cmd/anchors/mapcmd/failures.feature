@@ -2,7 +2,7 @@
 # @anchors
 #   code: FLFTF
 #   ref: FLRSA
-#   updated_at: 2026-10-03
+#   updated_at: 2026-12-05
 #   layer: feature
 
 @FLRSA
@@ -63,3 +63,9 @@ Feature: Failures — the observed failures that the spec has not explained yet
     Given a map with ingested failures on a login spec whose file was deleted afterwards
     When the failures review runs
     Then none of its failures is listed and the review prints that no failure is under observation
+
+  @FLRSA-B06 @unit-level
+  Scenario: A failure concluded by a found cause leaves the open list
+    Given the open failure concluded by "@cause: the store's pool was too small → LOGIN-B01"
+    When anchors failures runs, then with --all
+    Then it is no longer open, and --all shows its cause

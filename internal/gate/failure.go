@@ -74,6 +74,12 @@ var resilientRE = regexp.MustCompile("(?i)(^|[^`])@resilient[^\\S\\n]*:[^\\S\\n]
 // retry; happens only on accounts in migration`.
 var observingRE = regexp.MustCompile("(?i)(^|[^`])@observing[^\\S\\n]*:[^\\S\\n]*\\S+")
 
+// causeRE is the third conclusion: the cause was found, and the rule that now decides the case
+// is named — `@cause: the null comes from a deleted seat → SEATS-B07`. A cause closes the
+// failure only through a rule that exists and has its scenario (`failure-cause-closed`): the
+// incident becomes a decision, not a note.
+var causeRE = regexp.MustCompile("(?i)(^|[^`])@cause[^\\S\\n]*:[^\\S\\n]*\\S+")
+
 // FailureConclusion is what a spec says about a failure it declared, after seeing it
 // happen.
 //
@@ -86,6 +92,10 @@ type FailureConclusion struct {
 	Rule      string
 	Resilient string
 	Observing string
+	// Cause is what was found to cause the failure (`@cause: <what> → CODE-B07`), and CauseRules
+	// the rules it names — of any unit, or a journey's combination — that now decide the case.
+	Cause      string
+	CauseRules []string
 }
 
 // FailureConclusions reads, per rule, what the spec concluded about each failure.
@@ -101,6 +111,10 @@ func FailureConclusions(content string) map[string]FailureConclusion {
 			}
 			if mm := reasonOf(observingRE, line); mm != "" {
 				c.Observing = mm
+			}
+			if mm := reasonOf(causeRE, line); mm != "" {
+				c.Cause = mm
+				c.CauseRules = causeRuleRE().FindAllString(mm, -1)
 			}
 			out[m[1]] = c
 		}
@@ -762,4 +776,70 @@ func unitDialect(n mapx.Node, g *mapx.Graph, cfg *config.Config) (config.Dialect
 		return cfg.DialectAt(n.ID), "", true
 	}
 	return cfg.DialectAt(at), "", true
+}
+
+// causeRuleRE is a rule a cause names: a rule's code, or a journey's combination.
+func causeRuleRE() *regexp.Regexp {
+	return regexp.MustCompile(`\b[A-Z0-9]` + config.CodeLengthPattern() + `-[A-Z]{1,2}` + config.RuleNumber + `\b`)
+}
+
+// failure-cause-closed: does each failure concluded by a found cause name the rule that now
+// decides the case — one that exists and has its scenario?
+func checkFailureCauseClosed(content string, n mapx.Node, root string, g *mapx.Graph, _ *config.Config) (Verdict, string) {
+	if n.Kind != mapx.KindSpec {
+		return Skip, i18n.T("gate.failure_cause.skip_not_spec")
+	}
+	var causes []FailureConclusion
+	for _, c := range FailureConclusions(content) {
+		if c.Cause != "" {
+			causes = append(causes, c)
+		}
+	}
+	if len(causes) == 0 {
+		return Skip, i18n.T("gate.failure_cause.none")
+	}
+	if g == nil {
+		return pendingNoMap()
+	}
+	sort.Slice(causes, func(i, j int) bool { return causes[i].Rule < causes[j].Rule })
+	rules := definedRules(root, g)
+	tagged := map[string]bool{}
+	tagRE := regexp.MustCompile(`@([A-Z0-9]` + config.CodeLengthPattern() + `-[A-Z]{1,2}` + config.RuleNumber + `)(?:#\d{2})?\b`)
+	for _, x := range g.Nodes {
+		switch x.Kind {
+		case mapx.KindFeature:
+			if b, err := readFile(root, x.ID); err == nil {
+				for _, m := range tagRE.FindAllStringSubmatch(string(b), -1) {
+					tagged[m[1]] = true
+				}
+			}
+		case mapx.KindProduct:
+			if b, err := readFile(root, x.ID); err == nil {
+				for _, j := range ParseJourneys(string(b)) {
+					for _, r := range j.Rows {
+						rules[r.Code] = true
+					}
+				}
+			}
+		}
+	}
+	var findings []string
+	for _, c := range causes {
+		if len(c.CauseRules) == 0 {
+			findings = append(findings, i18n.T("gate.failure_cause.no_rule", c.Rule))
+			continue
+		}
+		for _, r := range c.CauseRules {
+			switch {
+			case !rules[r]:
+				findings = append(findings, i18n.T("gate.failure_cause.rule_missing", c.Rule, r))
+			case !tagged[r]:
+				findings = append(findings, i18n.T("gate.failure_cause.no_scenario", c.Rule, r))
+			}
+		}
+	}
+	if len(findings) == 0 {
+		return Pass, ""
+	}
+	return Fail, strings.Join(findings, "\n") + "\n" + i18n.T("gate.failure_cause.ways_out")
 }

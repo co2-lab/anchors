@@ -281,3 +281,7 @@ decidido é visível, nunca suposto.
   falta, uma mudança sem efeito, ou um comportamento que nenhuma regra decidiu. No
   terceiro caso, um teste novo não fecha a lacuna: ela volta para a spec, e a cascata
   de sempre (regra → cenário → teste → código) leva a decisão adiante.
+- **Um incidente vira regra.** Uma falha que aconteceu em produção é uma combinação que
+  ninguém decidiu. Achada a causa, ela é concluída na linha da falha apontando a regra que
+  agora decide o caso, com seu cenário — `@cause: <o quê> → <CÓDIGO>-B07` (gate
+  `failure-cause-closed`) —, e não com uma nota.

@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:9e198a8386e2e6cf — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:b48bd846d76aacc2 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 110 units and 1584 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 110 units and 1586 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APSPP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -1479,6 +1479,10 @@ not match) closes its failure section with `none — <why>`, and that satisfies 
 - **FLRAI-B26** — A call whose pattern has no `propagates` group propagates nothing: a `return`ed call is charged like any other.
 
 - **FLRAI-B27** — The failure gates read a unit's code with its dialect: a code file's own, and for a spec the one dialect of the code it specifies. A spec whose code is written in several dialects is pending, naming them: a unit's patterns are read over its code as a whole, and one lexicon over another language's files reads nothing and passes them. (`unitDialect`)
+
+- **FLRAI-B28** — A failure's line concluded by `@cause: <what was found> → <rules>` carries the cause, read whole to its cell, and the rule and journey codes it names. (`FailureConclusions`)
+
+- **FLRAI-B29** — `failure-cause-closed` fails naming each failure concluded by a cause that names no rule, names one no spec defines and no journey has, or names one no feature scenario carries; a spec with no such conclusion leaves without a verdict, and with no map the gate is pending. (`checkFailureCauseClosed`)
 
 - **FLRAI-B24** — The name a fallible call is cited by is the `name` group of the pattern that recognises it (`\b(?P<name>fetchData)(?:<[^()]*>)?\(`): the pattern knows its language — a type argument, a template call —, and the core reads no syntax of its own. (`calledName`)
 

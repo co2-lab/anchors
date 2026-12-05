@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:8ed42eb334a40fe9 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:a2e6996aeb43697a — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1444,6 +1444,8 @@ is what the test proves.
 
 - [The review guide teaches the review the push carries](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B32`
 
+- [The spec guide teaches how a failure that happened is concluded](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B40`
+
 - [The board ranks each guide by how many files it governs](layers/comando.md#gvrns--governs--who-each-guide-governs-and-how-many-read-from-the-map) `GVRNS-B01`
 
 - [A map without governance has an empty board](layers/comando.md#gvrns--governs--who-each-guide-governs-and-how-many-read-from-the-map) `GVRNS-B02`
@@ -1527,6 +1529,8 @@ is what the test proves.
 - [Without a map the failures review fails](layers/comando.md#flrsa--failures--the-observed-failures-that-the-spec-has-not-explained-yet) `FLRSA-E01`
 
 - [A spec whose file can no longer be read is skipped by the review](layers/comando.md#flrsa--failures--the-observed-failures-that-the-spec-has-not-explained-yet) `FLRSA-E02`
+
+- [A failure concluded by a found cause leaves the open list](layers/comando.md#flrsa--failures--the-observed-failures-that-the-spec-has-not-explained-yet) `FLRSA-B06`
 
 - [A project with no flow declared is told so and the build is not an error](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map) `FLWOX-B01`
 
@@ -4707,6 +4711,10 @@ is what the test proves.
 - [A pattern with no name group names no function](layers/gate.md#flrai--failure--the-failure-a-spec-declares-must-be-handled-recorded-and-every-handling-declared) `FLRAI-B25`
 
 - [The failure gates read a unit's code with its dialect, and are pending naming them when it is written in several](layers/gate.md#flrai--failure--the-failure-a-spec-declares-must-be-handled-recorded-and-every-handling-declared) `FLRAI-B27`
+
+- [A cause names what was found and the rules that now decide the case](layers/gate.md#flrai--failure--the-failure-a-spec-declares-must-be-handled-recorded-and-every-handling-declared) `FLRAI-B28`
+
+- [A cause closes a failure only through a rule that exists with its scenario](layers/gate.md#flrai--failure--the-failure-a-spec-declares-must-be-handled-recorded-and-every-handling-declared) `FLRAI-B29`
 
 - [Non-feature artifacts skip confrontation](layers/gate.md#ftmft--featuretestmatch--scenarios-in-feature-must-be-implemented-in-test-by-code-and-description) `FTMFT-B01`
 

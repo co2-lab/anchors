@@ -237,6 +237,13 @@ leaves its siblings to arrive one by one.
       | ` + "`CODE-E01`" + ` | REF[CODE-B05]: <why B05 is this failure> |
   The alias needs no scenario — the target's scenario proves it — and it must point at a
   rule this spec defines (not at another alias), with a reason, or ` + "`spec-feature-match`" + ` fails.
+- A failure that HAPPENED (` + "`anchors ingest --logs`" + `, listed by ` + "`anchors failures`" + `) is
+  concluded on its own line, once the log answers it:
+      ` + "`@cause: <what was found> → <CODE>-B07`" + ` — the rule that now decides the case, of any
+        unit or a journey's combination, written where the case belongs, with its scenario
+        (gate ` + "`failure-cause-closed`" + `): an incident becomes a rule, not a note;
+      ` + "`@resilient: <why>`" + ` — the unit absorbs it; ` + "`@observing: <what was ruled out>`" + ` — the
+        cause is still unknown, and what was ruled out is kept.
 - A unit that handles no failure says so. When every match the failure gates find is
   normal flow (a map created on first use, a pattern that did not match), close the
   section with the reason instead of inventing a failure:

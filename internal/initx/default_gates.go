@@ -408,6 +408,11 @@ func DefaultGates(chosen map[string]bool, projetoNovo bool) []config.Gate {
 		// engole a falha sem registrar nada e' o silencio perfeito — ela acontece, nada
 		// sabe, e nenhuma ferramenta a jusante tem o que ler.
 		gates = append(gates, config.Gate{
+			Name: "failure-cause-closed", ID: "failure-cause-closed", On: []string{"spec"},
+			Check: "failure-cause-closed", Blocking: config.Bool(false),
+			Measures: "a failure concluded by a found cause (`@cause:`) names the rule that now decides the case, which exists and has its scenario",
+		})
+		gates = append(gates, config.Gate{
 			Name: "failure-outcomes-answered", ID: "failure-outcomes-answered", On: []string{"spec"},
 			Check: "failure-outcomes-answered", Blocking: config.Bool(false),
 			Measures: "each failure a provider the unit imports declares is answered by the unit's spec: `@answers: PROVR-E03`, or `@answers: PROVR-*: <why>` for a generic handling",

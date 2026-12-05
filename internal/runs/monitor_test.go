@@ -607,23 +607,25 @@ func TestLocateAndStallAfter(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	cmd := exec.Command("sleep", "37")
+	cmd := exec.Command("sleep", "127")
 	cmd.Dir = root
 	if err := cmd.Start(); err != nil {
 		t.Fatal(err)
 	}
 	defer func() { _ = cmd.Process.Kill(); _ = cmd.Wait() }()
+	// Reading each process's directory is slow on a loaded machine — a commit hook runs
+	// every suite at once —, so the wait is long and the reads are spaced.
 	var got map[string]int
-	for deadline := time.Now().Add(15 * time.Second); time.Now().Before(deadline); {
-		if got = Locate(root, nil, map[string]string{"r1": "sleep 37"}, nil); got["r1"] == cmd.Process.Pid {
+	for deadline := time.Now().Add(45 * time.Second); time.Now().Before(deadline); {
+		if got = Locate(root, nil, map[string]string{"r1": "sleep 127"}, nil); got["r1"] == cmd.Process.Pid {
 			break
 		}
-		time.Sleep(200 * time.Millisecond)
+		time.Sleep(time.Second)
 	}
 	if got["r1"] != cmd.Process.Pid {
 		t.Fatalf("the sleep's process is found: %v, want %d", got, cmd.Process.Pid)
 	}
-	if got := Locate(root, nil, map[string]string{"r1": "sleep 37"}, map[int]bool{cmd.Process.Pid: true}); got["r1"] != 0 {
+	if got := Locate(root, nil, map[string]string{"r1": "sleep 127"}, map[int]bool{cmd.Process.Pid: true}); got["r1"] != 0 {
 		t.Errorf("a process another run holds is not located: %v", got)
 	}
 }

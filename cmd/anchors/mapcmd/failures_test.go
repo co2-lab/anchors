@@ -169,3 +169,23 @@ func TestFailures_writesNothing(t *testing.T) {
 		}
 	}
 }
+
+func TestFailures_causeConcludes(t *testing.T) {
+	t.Run("FLRSA-B06: A failure concluded by a found cause leaves the open list", func(t *testing.T) {})
+	root, _ := logsProject(t)
+	spec := filepath.Join(root, "src", "login.spec.md")
+	b, err := os.ReadFile(spec)
+	if err != nil {
+		t.Fatal(err)
+	}
+	concluded := strings.Replace(string(b), "store is down", "store is down @cause: the store's pool was too small → LOGIN-B01", 1)
+	if err := os.WriteFile(spec, []byte(concluded), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if out := runCmd(t, newFailuresCmd(), "--root", root); strings.Contains(out, "LOGIN-E01") {
+		t.Errorf("a failure with a found cause is no longer open:\n%s", out)
+	}
+	if all := runCmd(t, newFailuresCmd(), "--all", "--root", root); !strings.Contains(all, "cause found: the store's pool was too small") {
+		t.Errorf("--all shows the cause:\n%s", all)
+	}
+}

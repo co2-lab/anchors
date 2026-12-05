@@ -2,7 +2,7 @@
 # @anchors
 #   code: FLFTB
 #   ref: FLRAI
-#   updated_at: 2026-11-02
+#   updated_at: 2026-12-05
 #   layer: feature
 
 @FLRAI
@@ -199,3 +199,15 @@ Feature: Failure — the failure a spec declares must be handled, recorded, and 
     Given a project with a TS dialect and a Go dialect, a spec specifying a Go file that handles its errors, and one specifying a Go and a TS file
     When failure-handled, failure-logged and failure-declared confront them
     Then the Go unit passes by the Go dialect, and the unit in two dialects is pending naming both
+
+  @FLRAI-B28 @unit-level
+  Scenario: A cause names what was found and the rules that now decide the case
+    Given a failure concluded by "@cause: a deleted seat → SEATS-B07, INVTJ-J04"
+    When the conclusions are read
+    Then the failure carries the cause whole and the two codes it names
+
+  @FLRAI-B29 @unit-level
+  Scenario: A cause closes a failure only through a rule that exists with its scenario
+    Given failures concluded by causes naming no rule, a rule no spec defines, a rule with no scenario, and a rule with its scenario
+    When failure-cause-closed confronts the spec
+    Then the first three are named and the last is not

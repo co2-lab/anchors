@@ -46,7 +46,8 @@ Once the application runs, the log has the context that answers it.
 
 Three conclusions, and all three are progress:
 
-  cause found    write it beside the rule — the handling can stop being generic
+  cause found    ` + "`@cause: <what> → <the rule that now decides it>`" + ` — the incident
+                 becomes a rule, with its scenario (failure-cause-closed)
   resilient      ` + "`@resilient: <reason>`" + ` — it leaves the radar without leaving the record
   still unknown  ` + "`@observing: <what was ruled out>`" + ` — different from nobody having looked
 
@@ -70,7 +71,7 @@ look starts from what was already ruled out, instead of from zero.`,
 	cmd.Flags().StringVar(&root, "root", ".", "project root")
 	cmd.Flags().StringVar(&mapPath, "map", "", "path to the map")
 	cmd.Flags().BoolVar(&all, "all", false,
-		"also list the failures that already carry a conclusion (resilient or under observation)")
+		"also list the failures that already carry a conclusion (a cause found, resilient, or under observation)")
 	return cmd
 }
 
@@ -102,7 +103,7 @@ func reportFailures(root string, g *mapx.Graph, all bool) error {
 				// failure would assert about what was not observed.
 				Stale: f.Rev != "" && n.Rev != "" && f.Rev != n.Rev,
 			}
-			if o.Conclusion.Resilient != "" || o.Conclusion.Observing != "" {
+			if o.Conclusion.Resilient != "" || o.Conclusion.Observing != "" || o.Conclusion.Cause != "" {
 				concluded = append(concluded, o)
 				continue
 			}
@@ -134,6 +135,9 @@ func reportFailures(root string, g *mapx.Graph, all bool) error {
 			}
 			if o.Conclusion.Observing != "" {
 				fmt.Printf(i18n.T("failure.review.observing")+"\n", o.Conclusion.Observing)
+			}
+			if o.Conclusion.Cause != "" {
+				fmt.Printf(i18n.T("failure.review.cause")+"\n", o.Conclusion.Cause)
 			}
 		}
 	}

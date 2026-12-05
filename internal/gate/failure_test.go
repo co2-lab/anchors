@@ -491,3 +491,34 @@ func TestFailureGates_readTheUnitsDialect(t *testing.T) {
 		}
 	}
 }
+
+func TestFailureCause(t *testing.T) {
+	t.Run("FLRAI-B28: A cause names what was found and the rules that now decide the case", func(t *testing.T) {
+		c := FailureConclusions("| `LOGIN-E01` | the store is down @cause: a deleted seat → SEATS-B07, INVTJ-J04 | next |\n")["LOGIN-E01"]
+		if c.Cause != "a deleted seat → SEATS-B07, INVTJ-J04" || len(c.CauseRules) != 2 || c.CauseRules[0] != "SEATS-B07" || c.CauseRules[1] != "INVTJ-J04" {
+			t.Errorf("%+v", c)
+		}
+	})
+	t.Run("FLRAI-B29: A cause closes a failure only through a rule that exists with its scenario", func(t *testing.T) {
+		root := t.TempDir()
+		writeFile(t, root, "seats.spec.md", "<!-- @anchors\n  code: SEATS\n-->\n# Seats\n\n| `SEATS-B07` | seven |\n| `SEATS-B08` | eight |\n")
+		writeFile(t, root, "seats.feature", "Feature: seats\n\n  @SEATS-B07\n  Scenario: seven\n")
+		g := &mapx.Graph{Nodes: []mapx.Node{{ID: "seats.spec.md", Kind: mapx.KindSpec, Code: "SEATS"}, {ID: "seats.feature", Kind: mapx.KindFeature, Code: "SEATS"}}}
+		spec := "# Login\n\n## Errors\n\n" +
+			"| `LOGIN-E01` | a | @cause: nobody knows why, it just stopped |\n" +
+			"| `LOGIN-E02` | b | @cause: the pool → SEATS-B99 |\n" +
+			"| `LOGIN-E03` | c | @cause: a deleted seat → SEATS-B08 |\n" +
+			"| `LOGIN-E04` | d | @cause: a deleted seat → SEATS-B07 |\n"
+		n := mapx.Node{ID: "login.spec.md", Kind: mapx.KindSpec}
+		v, msg := checkFailureCauseClosed(spec, n, root, g, nil)
+		if v != Fail || !strings.Contains(msg, "`LOGIN-E01`") || !strings.Contains(msg, "`SEATS-B99`") || !strings.Contains(msg, "`SEATS-B08`") || strings.Contains(msg, "LOGIN-E04") {
+			t.Errorf("%v %s", v, msg)
+		}
+		if v, _ := checkFailureCauseClosed("# None\n", n, root, g, nil); v != Skip {
+			t.Errorf("no cause: %v", v)
+		}
+		if v, _ := checkFailureCauseClosed(spec, n, root, nil, nil); v != Pending {
+			t.Errorf("no map: %v", v)
+		}
+	})
+}

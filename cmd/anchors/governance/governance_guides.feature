@@ -275,3 +275,9 @@ Feature: GovernanceGuides — the guides an agent reads to operate Anchors, and 
     Given the review guide
     When it is read
     Then it says to run the judgment gates and commit the map, review with the guide, record with push-review ok or fail saying what and how, and that a failed review stops the push
+
+  @GVGDG-B40 @unit-level
+  Scenario: The spec guide teaches how a failure that happened is concluded
+    Given the spec guide
+    When it is printed
+    Then it teaches @cause naming the rule with failure-cause-closed, @resilient and @observing

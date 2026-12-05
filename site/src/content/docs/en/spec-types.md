@@ -302,3 +302,7 @@ border without an owner: each interaction has a side that **declares** and one t
   change with no effect, or a behaviour no rule decided. In the third case, a new test does
   not close the gap: it goes back to the spec, and the usual cascade (rule → scenario →
   test → code) carries the decision forward.
+- **An incident becomes a rule.** A failure that happened in production is a combination
+  nobody decided. Once its cause is found, it is concluded on the failure's line by pointing
+  at the rule that now decides the case, with its scenario — `@cause: <what> → <CODE>-B07`
+  (gate `failure-cause-closed`) —, not by a note.
