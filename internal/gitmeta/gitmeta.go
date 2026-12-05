@@ -481,3 +481,56 @@ func Renames(root string) map[string]string {
 	}
 	return moves
 }
+
+// pastPaths caches PastPaths per root and HEAD: the history read once serves every file a
+// run confronts.
+var pastPaths sync.Map // root + "\x00" + HEAD → map[string][]string
+
+// PastPaths are, for each path a file has now, the paths it had before — every rename git
+// reads in the history of HEAD, followed back to the first, and the moves since HEAD —,
+// relative to root and newest first. Nil outside git or with no rename.
+func PastPaths(root string) map[string][]string {
+	head, err := exec.Command("git", "-C", root, "rev-parse", "HEAD").Output()
+	if err != nil {
+		return nil // @resilient: no git, or no commit yet: no history to follow
+	}
+	key := root + "\x00" + strings.TrimSpace(string(head))
+	if v, ok := pastPaths.Load(key); ok {
+		return v.(map[string][]string)
+	}
+	prev := map[string]string{} // new path → the path it had just before
+	if out, err := exec.Command("git", "-C", root, "log", "-M", "--diff-filter=R", "--name-status", "--format=", "-z", "--relative", "HEAD").Output(); err == nil {
+		// Newest first: a path renamed twice keeps the latest move into it.
+		entries := strings.Split(string(out), "\x00")
+		for i := 0; i+2 < len(entries); i++ {
+			e := strings.TrimLeft(entries[i], "\n")
+			if !strings.HasPrefix(e, "R") {
+				continue
+			}
+			if _, seen := prev[entries[i+2]]; !seen {
+				prev[entries[i+2]] = entries[i+1]
+			}
+			i += 2
+		}
+	}
+	for from, to := range Renames(root) {
+		prev[to] = from
+	}
+	var out map[string][]string
+	for now := range prev {
+		var chain []string
+		seen := map[string]bool{now: true}
+		for p, ok := prev[now]; ok && !seen[p]; p, ok = prev[p] {
+			seen[p] = true
+			chain = append(chain, p)
+		}
+		if len(chain) > 0 {
+			if out == nil {
+				out = map[string][]string{}
+			}
+			out[now] = chain
+		}
+	}
+	pastPaths.Store(key, out)
+	return out
+}

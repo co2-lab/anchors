@@ -302,6 +302,10 @@ func TestMapShow_worklistIsTopological(t *testing.T) {
 // judgment gate is only pending, and does not count.
 func TestMapShow_worklistPendingListsOnlyFailures(t *testing.T) {
 	t.Run("MPCMM-B10: The pending worklist lists only nodes with a failing gate", func(t *testing.T) {})
+	// The fixture's codes are written by hand: the implicit code-conforms would fail them all.
+	prev := config.ImplicitGates
+	config.ImplicitGates = nil
+	t.Cleanup(func() { config.ImplicitGates = prev })
 	root := fixtureProject(t)
 	out := runCmd(t, newMapCmd(), "show", "--worklist", "--pending", "--root", root)
 

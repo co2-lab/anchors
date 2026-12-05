@@ -1,6 +1,6 @@
 <!-- @anchors
   code: RPRTS
-  updated_at: 2026-10-11
+  updated_at: 2026-12-05
   layer: comando
 -->
 # Reports — markdown perspectives on what Anchors already measures, written into docs
@@ -48,7 +48,7 @@ the helpers they share.
 | `RPRTS-B07` | The tests perspective with nothing ingested says so in each section and claims no failure and no stale signal. |
 | `RPRTS-B08` | The quality perspective gives, per gate, its force and its pass, fail and pending counts, the promotable or barred verdict, the divergences marked as blocking or informative, and the targets awaiting AI judgment. |
 | `RPRTS-B09` | The structure perspective counts nodes by kind, gives the totals, lists the guides with how many nodes each governs, and the identity collisions, the orphans (specs with no implementation) and the missing identities the health validator found. |
-| `RPRTS-B10` | The configuration perspective lists the declared layers, governance rules, gates with their kind and force, the co-location setting, the guides with no governance and the kinds with no gate. |
+| `RPRTS-B10` | The configuration perspective lists the declared layers, governance rules, gates with their kind and force, the implicit gates apart — they run without being declared —, the co-location setting, the guides with no governance and the kinds with no gate. |
 | `RPRTS-B11` | The issues perspective counts issues per state, then lists the open issues waiting on the user, the open agent work and the deferred ones, each list only when not empty, then the live tasks or an empty queue. |
 | `RPRTS-B12` | The inconsistencies perspective lists every health finding grouped by check, the failures of the quality gates, and the total. |
 | `RPRTS-B13` | A finding section takes the findings whose check starts with its name, titles itself with their count, caps the list at 25 saying how many are left, and is absent when there is none. |

@@ -41,6 +41,7 @@ spec, so as not to collide with another unit (which would generate wrong cross p
   anchors code --check SPCR      → says whether SPCR is free or already belongs to someone
   anchors code list              → lists ALL the codes in use, with who uses them
   anchors code list --in apps/mobile     → only those of the workspace
+  anchors code fix --dry         → lists every code that leaves the rules and the code that replaces it
 
 The "code list" reads the identity field of the MAP, it does not search for a pattern in the text: a grep for
 ABCDX-X01 matches a mention in prose, a comment and a file name, and depends on the length of the
@@ -49,7 +50,8 @@ line; the summary goes to stderr, so "anchors code list | ..." pipes without dir
 
 The algorithm (Layer 2 of the SPEC_GUIDE: name compression; Layer 3: collision
 resolution) is agnostic. Module prefixes (Layer 1) are project dialect — if yours
-uses them, choose the code by hand and validate it with --check.`,
+uses them, choose the code by hand, validate it with --check, and say why in its header
+(` + "`@code-chosen: <why>`" + `), or the code-conforms gate reads it as made by hand.`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			absRoot, err := config.AbsRoot(root)
 			if err != nil {
@@ -169,6 +171,7 @@ uses them, choose the code by hand and validate it with --check.`,
 	cmd.Flags().StringVar(&mapPath, "map", "", "path to the map")
 	cmd.Flags().StringVar(&check, "check", "", "validate whether a proposed code is free")
 	cmd.AddCommand(newCodeListCmd())
+	cmd.AddCommand(newCodeFixCmd())
 	return cmd
 }
 

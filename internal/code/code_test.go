@@ -286,3 +286,41 @@ func TestGenerate_accentedNames(t *testing.T) {
 		}
 	}
 }
+
+func TestGenerateAtAndDerivable(t *testing.T) {
+	t.Run("CDGNC-B12: A code is generated at a given length without changing the generated one", func(t *testing.T) {
+		before := Slots
+		if c := GenerateAt("MonitorRuns", "", 4); len(c) != 4 {
+			t.Errorf("four slots: %q", c)
+		}
+		if c := GenerateAt("MonitorRuns", "", 6); len(c) != 6 {
+			t.Errorf("six slots: %q", c)
+		}
+		if Slots != before || GenerateAt("MonitorRuns", "", Slots) != Generate("MonitorRuns") {
+			t.Error("generating at a length must not change the generated one")
+		}
+	})
+	t.Run("CDGNC-B13: A code is derivable from names when the generator gives it, or a collision's variation of it", func(t *testing.T) {
+		gen := GenerateAt("MonitorRuns", "", 5)
+		last := byte('A')
+		if gen[4] == 'A' {
+			last = 'B'
+		}
+		varied := gen[:4] + string(last)
+		for _, c := range []string{gen, varied} {
+			if ok, _ := Derivable(c, []string{"other", "MonitorRuns"}, "", []int{5}); !ok {
+				t.Errorf("%s must be derivable", c)
+			}
+		}
+		pre := GenerateAt("MonitorRuns", "AU", 5)
+		if ok, _ := Derivable(pre, []string{"MonitorRuns"}, "AU", []int{5}); !ok {
+			t.Errorf("the prefixed code %s must be derivable", pre)
+		}
+		if ok, want := Derivable("ZZQQK", []string{"MonitorRuns"}, "", []int{5}); ok || len(want) != 1 || want[0] != gen {
+			t.Errorf("a code by hand is not derivable and returns the generated one: %v %v", ok, want)
+		}
+		if ok, _ := Derivable(GenerateAt("MonitorRuns", "", 4), []string{"MonitorRuns"}, "", []int{5}); ok {
+			t.Error("a code of an undeclared length is derivable from nothing")
+		}
+	})
+}

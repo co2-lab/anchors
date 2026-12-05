@@ -1,0 +1,215 @@
+// @anchors
+//   code: CCTCA
+//   ref: CDCNC
+
+package gate
+
+import (
+	"os"
+	"os/exec"
+	"strings"
+	"testing"
+
+	"github.com/co2-lab/anchors/internal/code"
+	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/mapx"
+	"github.com/co2-lab/anchors/internal/shell"
+	"github.com/co2-lab/anchors/internal/testkit"
+)
+
+func goHeader(own, ref string) string {
+	h := "// @anchors\n//   code: " + own + "\n"
+	if ref != "" {
+		h += "//   ref: " + ref + "\n"
+	}
+	return h + "\npackage src\n"
+}
+
+func TestCodeConforms_ownCode(t *testing.T) {
+	cfg := testkit.WithComments(nil)
+	node := mapx.Node{ID: "src/pay_flow.go", Kind: mapx.KindCode, Layer: "code"}
+	gen := code.Generate("pay_flow code")
+	t.Run("CDCNC-B01: An own code the generator gives for one of the file's names passes, and any other fails naming what it gives", func(t *testing.T) {
+		if v, msg := checkCodeConforms(goHeader(gen, "PYFLW"), node, "", nil, cfg); v != Pass {
+			t.Errorf("the generated code must pass: %v %s", v, msg)
+		}
+		varied := gen[:4] + string(rune('A'+(int(gen[4]-'A')+1)%26))
+		if v, msg := checkCodeConforms(goHeader(varied, "PYFLW"), node, "", nil, cfg); v != Pass {
+			t.Errorf("a collision's variation must pass: %s %v %s", varied, v, msg)
+		}
+		if v, msg := checkCodeConforms(goHeader(code.Generate("pay_flow"), "PYFLW"), node, "", nil, cfg); v != Pass {
+			t.Errorf("the unit's name is a name too: %v %s", v, msg)
+		}
+		v, msg := checkCodeConforms(goHeader("ZZQQK", "PYFLW"), node, "", nil, cfg)
+		if v != Fail || !strings.Contains(msg, "`ZZQQK`") || !strings.Contains(msg, "`"+gen+"`") || !strings.Contains(msg, "@code-chosen") {
+			t.Errorf("a code by hand fails naming the generated one and the ways out: %v %s", v, msg)
+		}
+		spec := "<!-- @anchors\n  code: " + code.Generate("PaymentFlow") + "\n-->\n# PaymentFlow — pays\n"
+		if v, msg := checkCodeConforms(spec, mapx.Node{ID: "src/pay_flow.spec.md", Kind: mapx.KindSpec, Layer: "spec"}, "", nil, cfg); v != Pass {
+			t.Errorf("a markdown file's title is a name: %v %s", v, msg)
+		}
+		prefixed := testkit.WithComments(&config.Config{Layers: map[string]config.Layer{"code": {CodePrefix: "AU"}}})
+		withPrefix := code.GenerateWithPrefix("pay_flow code", "AU")
+		if v, msg := checkCodeConforms(goHeader(withPrefix, "PYFLW"), node, "", nil, prefixed); v != Pass {
+			t.Errorf("a layer's module prefix is the generator's: %s %v %s", withPrefix, v, msg)
+		}
+	})
+	t.Run("CDCNC-B02: A renamed file keeps the code it was born with", func(t *testing.T) {
+		root := t.TempDir()
+		git := func(args ...string) {
+			cmd := exec.Command("git", append([]string{"-C", root, "-c", "user.email=t@t", "-c", "user.name=t"}, args...)...)
+			cmd.Env = shell.WithoutRepoEnv(os.Environ())
+			if out, err := cmd.CombinedOutput(); err != nil {
+				t.Fatalf("git %v: %v %s", args, err, out)
+			}
+		}
+		git("init", "-q")
+		born := code.Generate("ledger code")
+		content := goHeader(born, "LDGRL") + "\n// a body long enough for git to see the same file\nfunc Ledger() int { return 1 }\n"
+		writeFile(t, root, "src/ledger.go", content)
+		git("add", "-A")
+		git("commit", "-qm", "born")
+		git("mv", "src/ledger.go", "src/book.go")
+		git("commit", "-qm", "renamed")
+		n := mapx.Node{ID: "src/book.go", Kind: mapx.KindCode, Layer: "code"}
+		if v, msg := checkCodeConforms(content, n, root, nil, cfg); v != Pass {
+			t.Errorf("the name the file had is a name: %v %s", v, msg)
+		}
+		if v, _ := checkCodeConforms(content, n, "", nil, cfg); v != Fail {
+			t.Error("without the history the code is not the new name's")
+		}
+	})
+	t.Run("CDCNC-B03: @code-chosen with a reason waives the own code, and with none waives nothing", func(t *testing.T) {
+		chosen := "// @anchors\n//   code: ZZQQK\n//   ref: PYFLW\n//   @code-chosen: reads as the product's name\n\npackage src\n"
+		if v, msg := checkCodeConforms(chosen, node, "", nil, cfg); v != Pass {
+			t.Errorf("a code chosen with a reason passes: %v %s", v, msg)
+		}
+		bare := "// @anchors\n//   code: ZZQQK\n//   ref: PYFLW\n//   @code-chosen\n\npackage src\n"
+		if v, msg := checkCodeConforms(bare, node, "", nil, cfg); v != Fail || !strings.Contains(msg, "no reason") {
+			t.Errorf("a bare waiver waives nothing, saying so: %v %s", v, msg)
+		}
+	})
+	t.Run("CDCNC-B04: A code of no declared shape is header-valid's, and a file with no header still has its sub-codes read", func(t *testing.T) {
+		if v, msg := checkCodeConforms(goHeader("foo-1", ""), node, "", nil, cfg); v != Pass {
+			t.Errorf("a malformed own code is not charged twice: %v %s", v, msg)
+		}
+		g := &mapx.Graph{Nodes: []mapx.Node{{ID: "src/pay_flow.spec.md", Kind: mapx.KindSpec, Code: "PYFLW"}}}
+		if v, _ := checkCodeConforms("package src\n// PYFLW-B1\n", node, "", g, cfg); v != Fail {
+			t.Error("a file with no header still has its sub-codes read")
+		}
+	})
+	t.Run("CDCNC-B07: A binary file leaves without a verdict", func(t *testing.T) {
+		if v, _ := checkCodeConforms("\x89PNG\x00\x00", mapx.Node{ID: "a.png"}, "", nil, cfg); v != Skip {
+			t.Errorf("a binary: %v", v)
+		}
+	})
+}
+
+func TestCodeConforms_subCodes(t *testing.T) {
+	cfg := testkit.WithComments(nil)
+	g := &mapx.Graph{Nodes: []mapx.Node{
+		{ID: "src/widget.spec.md", Kind: mapx.KindSpec, Code: "WDGTX"},
+		{ID: "src/other.spec.md", Kind: mapx.KindSpec, Code: "THRXX"},
+	}}
+	feature := mapx.Node{ID: "src/widget.feature", Kind: mapx.KindFeature, Code: "WDGTX"}
+	t.Run("CDCNC-B05: A sub-code of a unit out of the grammar fails, naming it, its line and what leaves", func(t *testing.T) {
+		text := "@WDGTX-B01 @WDGTX-B01#02 @WDGTX-R0001\n@WDGTX-B1\n@WDGTX-B01#2\nwdgtx-B01 WDGTX-b02 WDGTX-B003 WDGTX-ABC01\nSHA-B256 UTF-B8 NOTAU-B1\n"
+		v, msg := checkCodeConforms(text, feature, "", g, cfg)
+		if v != Fail {
+			t.Fatalf("malformed sub-codes must fail: %v", v)
+		}
+		for _, want := range []string{"`WDGTX-B1` (line 2)", "not `1`", "`WDGTX-B01#2` (line 3)", "not `#2`", "`wdgtx-B01` (line 4)", "upper case",
+			"`WDGTX-b02`", "one or two upper-case letters", "`WDGTX-B003`", "`WDGTX-ABC01`"} {
+			if !strings.Contains(msg, want) {
+				t.Errorf("want %q in:\n%s", want, msg)
+			}
+		}
+		for _, not := range []string{"`WDGTX-B01`", "`WDGTX-B01#02`", "`WDGTX-R0001`", "SHA-B256", "UTF-B8", "NOTAU-B1"} {
+			if strings.Contains(msg, not) {
+				t.Errorf("%s is no finding:\n%s", not, msg)
+			}
+		}
+	})
+	t.Run("CDCNC-B06: A spec defining a rule under another unit's code fails, naming it and its own unit", func(t *testing.T) {
+		spec := "<!-- @anchors\n  code: WDGTX\n-->\n# Widget\n\n| `WDGTX-B01` | its own, citing THRXX-B01 |\n| `THRXX-B02` | defined here |\n"
+		v, msg := checkCodeConforms(spec, mapx.Node{ID: "src/widget.spec.md", Kind: mapx.KindSpec, Code: "WDGTX"}, "", g, cfg)
+		if v != Fail || !strings.Contains(msg, "`THRXX-B02` (line 7)") || !strings.Contains(msg, "`WDGTX`") || strings.Contains(msg, "THRXX-B01") {
+			t.Errorf("only the rule defined under another unit is named: %v %s", v, msg)
+		}
+	})
+}
+
+func TestCodeConforms_implicitInCatalog(t *testing.T) {
+	t.Run("CDCNC-B08: The gate runs undeclared, from the catalog", func(t *testing.T) {
+		found := false
+		for _, n := range config.ImplicitGates {
+			found = found || n == "code-conforms"
+		}
+		if !found {
+			t.Error("code-conforms must be an implicit gate")
+		}
+		if _, ok := checkersWithGraph["code-conforms"]; !ok {
+			t.Error("the check must be registered")
+		}
+	})
+}
+
+func TestPlanCodeFixes(t *testing.T) {
+	cfg := testkit.WithComments(nil)
+	root := t.TempDir()
+	widgetSpec := "<!-- @anchors\n  code: PQRST\n-->\n# Widget\n\n| `PQRST-B01` | one |\n| `PQRST-B1` | another |\n| `PQRST-b02` | lower |\n| `PQRST-B100` | past 99 |\n| `THRXX-B02` | foreign |\n"
+	writeFile(t, root, "src/widget.spec.md", widgetSpec)
+	writeFile(t, root, "src/widget.feature", "# @anchors\n#   code: QQQQQ\n#   ref: PQRST\n@PQRST-B01#2\n@PQRST-B1\n")
+	writeFile(t, root, "src/widget.go", "// @anchors\n//   code: PQRST\n//   ref: PQRST\n\npackage src\n")
+	g := &mapx.Graph{Nodes: []mapx.Node{
+		{ID: "src/widget.spec.md", Kind: mapx.KindSpec, Code: "PQRST", FileCode: "PQRST", Layer: "spec"},
+		{ID: "src/widget.feature", Kind: mapx.KindFeature, Code: "PQRST", FileCode: "QQQQQ", Layer: "feature"},
+		{ID: "src/widget.go", Kind: mapx.KindCode, Code: "PQRST", FileCode: "PQRST", Layer: "code"},
+		{ID: "src/other.spec.md", Kind: mapx.KindSpec, Code: "THRXX", FileCode: "THRXX", Layer: "spec"},
+	}}
+	fixes := PlanCodeFixes(root, cfg, g)
+	find := func(path, old string) *CodeFix {
+		for i := range fixes {
+			if fixes[i].Path == path && fixes[i].Old == old {
+				return &fixes[i]
+			}
+		}
+		return nil
+	}
+	t.Run("CDCNC-B09: An own code is given the generator's code for the file now, unique, and an owner's fix is the unit's", func(t *testing.T) {
+		spec := find("src/widget.spec.md", "PQRST")
+		if spec == nil || spec.New != code.Generate("widget") || !spec.Unit {
+			t.Errorf("the spec's code comes from its unit's name and renames the unit: %+v", spec)
+		}
+		f := find("src/widget.feature", "QQQQQ")
+		if f == nil || f.New == "" || f.Unit || spec != nil && f.New == spec.New {
+			t.Errorf("the feature's own code comes from its name and type, unique: %+v", f)
+		}
+	})
+	t.Run("CDCNC-B10: A malformed sub-code is given the code it stands for", func(t *testing.T) {
+		for path, pair := range map[string][2]string{"src/widget.spec.md": {"PQRST-b02", "PQRST-B02"}, "src/widget.feature": {"PQRST-B01#2", "PQRST-B01#02"}} {
+			if f := find(path, pair[0]); f == nil || f.New != pair[1] {
+				t.Errorf("%s: %+v", pair[0], f)
+			}
+		}
+	})
+	t.Run("CDCNC-B11: What no rule can fix is given no code, with what a person decides", func(t *testing.T) {
+		for _, c := range []struct{ path, old, why string }{
+			{"src/widget.spec.md", "PQRST-B100", "two digits"},
+			{"src/widget.spec.md", "PQRST-B1", "merge two rules"},
+			{"src/widget.feature", "PQRST-B1", "merge two rules"},
+			{"src/widget.spec.md", "THRXX-B02", "another unit"},
+			{"src/widget.go", "PQRST", "unit's code"},
+		} {
+			if f := find(c.path, c.old); f == nil || f.New != "" || !strings.Contains(f.Why, c.why) {
+				t.Errorf("%s %s: want no fix saying %q, got %+v", c.path, c.old, c.why, f)
+			}
+		}
+	})
+	t.Run("CDCNC-B12: RewriteSubCodes rewrites only the tokens it is given", func(t *testing.T) {
+		out, n := RewriteSubCodes("@PQRST-B01#2 @PQRST-B1 PQRST-b02", map[string]string{"PQRST-B01#2": "PQRST-B01#02", "PQRST-b02": "PQRST-B02"})
+		if n != 2 || out != "@PQRST-B01#02 @PQRST-B1 PQRST-B02" {
+			t.Errorf("%d %q", n, out)
+		}
+	})
+}

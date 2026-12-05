@@ -1,0 +1,65 @@
+<!-- @anchors
+  code: CDCNC
+  updated_at: 2026-12-05
+  layer: spec
+-->
+# CodeConforms — every code is one Anchors' rules give
+
+> **Code**: `CDCNC`
+
+## Overview
+
+A code is how a file, a rule and a scenario are found, and Anchors gives codes by rules: a
+file's own code is what the generator gives for the file's name (`CDGNC`), and a rule's or a
+scenario's code follows one grammar — `CODE-B01`, `CODE-B01#02`, a revision `CODE-R0001`.
+`header-valid` asks only that a code has the shape of one and that no other file holds it. A
+code written by hand passes both and still is not the generator's, and a sub-code that leaves
+the grammar is worse than odd: no gate reads `WDGTX-B1` as a rule, so no scenario is asked of
+it and no test proves it — measured in this project, nine rules numbered past 99 were read by
+no gate at all.
+
+The gate is **implicit**: it runs in every project without being declared, informative, since
+what it confronts is Anchors' own grammar, the same everywhere (`CNFGO-B93`). A project
+declares it to make it bar or to narrow it, and switches it off with `enabled: false`.
+
+**A code chosen by hand is allowed, and says so.** The generator's spec says a person may pick
+a more readable code; `@code-chosen: <why>` in the header records that decision, and the gate
+then leaves the code alone. With no reason the waiver waives nothing.
+
+**A code is stable when the file is renamed.** The names the code may come from are the file's
+name now and every name git says it had before: a renamed file keeps the code it was born with.
+
+The same reading gives the fixes `anchors code fix` writes (`CDFXC`): each own code the code
+the generator gives the file now, each malformed sub-code the code it stands for — unless that
+cannot be told, or would merge two rules.
+
+## Domain
+
+| Input | Accepts | Outside the domain | Who guarantees |
+| --- | --- | --- | --- |
+| the confronted file | any node of the map, text | a binary file | this unit: it leaves without a verdict |
+| the header | the `@anchors` block at the top, read in the project's comments | a file with no header, or no comments declared | `header-valid`, which charges the absence; this gate then confronts only the sub-codes |
+| the own code | a `code:` of a declared length | a code of no declared shape | `header-valid` (`INCHN-B45`): it is not charged twice |
+| the names | the file's name and type, its unit's name, its folder when the project says its name is a role, a markdown file's title, at every path git says it had | — | this unit, with the project's `code_lengths`, `code_prefix` and `generic_basenames` |
+| the units | the codes the map's specs own, and the file's own unit | — | the map |
+
+## Effects
+
+| Effect | Description |
+| --- | --- |
+| `CDCNC-B01` | A file's own code that is the code the generator gives for one of its names — its name and type, its unit's name, its folder when its name is a role in it, a markdown file's title —, at a length the project declares and with its layer's module prefix, or that code with one letter after the prefix changed, as a collision is resolved, passes; any other fails, naming the code and the codes the generator gives, and the two ways out. (`ownCodeOff`, `code.Derivable`) |
+| `CDCNC-B02` | The names are read at every path git says the file had — renamed in a commit or since HEAD —, so a renamed file keeps the code it was born with. (`gitmeta.PastPaths`) |
+| `CDCNC-B03` | `@code-chosen: <why>` in the header waives the own code; written with no reason it waives nothing, and the failure says the reason is missing. |
+| `CDCNC-B04` | An own code of no declared shape is not confronted by this gate — the shape is `header-valid`'s —, and a file with no header has no own code to confront; its sub-codes still are. |
+| `CDCNC-B05` | A token shaped like a rule's code whose prefix, in any case, is a unit of the map and that leaves the grammar — the prefix or the letters not upper case, more than two letters, a number not of two digits, a suffix not of two — fails, naming the token, its line and what of it leaves; a revision's four digits are its grammar, and a prefix that is no unit is not read. (`malformedSubCodes`) |
+| `CDCNC-B06` | A spec defining a rule — at the start of a line, an item, a heading or a table's first cell — under another unit's code fails, naming the rule, its line and its own unit. (`foreignDefinitions`) |
+| `CDCNC-B07` | A binary file leaves without a verdict. |
+| `CDCNC-B08` | The catalog holds the gate for every governed kind, informative, and `init` does not seed it: it runs undeclared. (`ImplicitCatalog`) |
+| `CDCNC-B09` | `PlanCodeFixes` gives each own code the gate fails the code the generator gives the file now — an owner's, a file whose header refs no unit, from the unit's name, another's from its name and type —, unique against every code of the map and every code the plan gave; it marks an owner's fix as the unit's. (`PlanCodeFixes`) |
+| `CDCNC-B10` | `PlanCodeFixes` gives each malformed sub-code the code it stands for — prefix and letters upper case, number and suffix in two digits. |
+| `CDCNC-B11` | `PlanCodeFixes` gives no code, saying what a person decides, to: a number past 99 or three letters; a token whose rule the spec defines while it defines the code it stands for too — renaming would merge two rules —; a rule defined under another unit's code; a unit's code held as the own code of a file that refs it; an own code the generator finds no free code for. |
+| `CDCNC-B12` | `RewriteSubCodes` rewrites, in a text, only the tokens it is given, each as its code, and says how many. (`RewriteSubCodes`) |
+
+## Errors
+
+none — a file it cannot read as text leaves without a verdict, and a plan over a node it cannot read leaves the node out.

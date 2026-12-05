@@ -2,7 +2,7 @@
 # @anchors
 #   code: CDFTA
 #   ref: CDGNC
-#   updated_at: 2026-11-03
+#   updated_at: 2026-12-05
 #   layer: feature
 
 @CDGNC
@@ -87,3 +87,16 @@ Feature: CodeGenerator — the short, stable identity code suggested for a unit'
     Given the names "Resposta à proposta", "Ação de cobrança" and "Straße"
     When their codes are generated
     Then each is the code of its letters without accents, of letters and digits only
+
+  @CDGNC-B12 @unit-level
+  Scenario: A code is generated at a given length without changing the generated one
+    Given the generator emitting five letters
+    When a code is generated for a name at four and at six slots
+    Then each has that length, and the generator still emits five
+
+  @CDGNC-B13 @unit-level
+  Scenario: A code is derivable from names when the generator gives it, or a collision's variation of it
+    Given a name, the code generated for it, the same with its last letter changed, a prefixed code and a code made by hand
+    When each is confronted with the name at the declared lengths
+    Then the generated code, its variation and the prefixed one are derivable
+    And the one made by hand is not, returning the generated code, and a code of an undeclared length is derivable from nothing

@@ -1,6 +1,6 @@
 <!-- @anchors
   code: DFGTD
-  updated_at: 2026-11-10
+  updated_at: 2026-12-05
   layer: infra
 -->
 # DefaultGates — the gates a project is born with, by artifact and by project age, and the canonical gate catalog
@@ -65,7 +65,7 @@ A judgment gate that asks whether the code or a test realises a rule carries the
 | `DFGTD-B10` | The canonical declaration of a gate is found by name in the catalog of every artifact, including gates seeded only for guides or plans; an unknown name is not found. (`CanonicalGate`) |
 | `DFGTD-B11` | Loading a configuration completes a canonical gate declared by name alone with the catalog's declaration. |
 | `DFGTD-B12` | The gate is of the BLOCKING class: a new project is born with it blocking, and an existing one takes it through the same maturation as every structural gate — informative until the project promotes it. It never depends on an ingested signal, so it can block from day one. |
-| `DFGTD-B13` | Choosing every artifact `anchors init` offers (ARCHR-B01) seeds every gate of the catalog, the code gates included. |
+| `DFGTD-B13` | Choosing every artifact `anchors init` offers (ARCHR-B01) seeds every gate of the catalog, the code gates included — but the implicit gates (`config.ImplicitGates`), which run undeclared and are in the catalog only so a declaration of one inherits what it leaves out. (`ImplicitCatalog`) |
 | `DFGTD-B14` | The gates that run on specs, features and tests — documentation, doctrine, flags, failures, the way back of the unit, the contracted document and the justified change — are seeded without plans; the justified-change gate then runs on specs alone, and the gates that run only on plans are not seeded. |
 | `DFGTD-B15` | The gate names registered for the vocabulary check (`RegisterGateNames`) are the full catalog, in catalog order. |
 | `DFGTD-B16` | Choosing specs seeds `header-valid`, informative, on every kind Anchors governs — spec, feature, code, test, guide, doc, plan, product and flag —: every governed file carries the `@anchors` header. A bare `- name: header-valid` in a configuration inherits that `on:`. |

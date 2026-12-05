@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:26a70d2fa1dbaeb9 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:dea7a548ad6d07e3 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1425,6 +1425,8 @@ is what the test proves.
 - [The plan guide says how to record unplanned work](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B29`
 
 - [The gates guide explains the project's gates](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B30`
+
+- [The gates guide says a gate runs undeclared, or is switched off](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B33`
 
 - [The spec guide explains the sections a layer calls for](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B31`
 
@@ -3632,6 +3634,10 @@ is what the test proves.
 
 - [The project says which source of its architecture rules](layers/config.md#cnfgo-b86--the-project-says-which-source-of-its-architecture-rules) `CNFGO-B86`
 
+- [An implicit gate runs undeclared, and a declaration of it rules](layers/config.md#cnfgo-b93--an-implicit-gate-runs-undeclared-and-a-declaration-of-it-rules) `CNFGO-B93`
+
+- [A gate declared enabled false does not run, no suggestion names it, and saving keeps the declaration](layers/config.md#cnfgo-b94--a-gate-declared-enabled-false-does-not-run-no-suggestion-names-it-and-saving-keeps-the-declaration) `CNFGO-B94`
+
 - [Another architecture mode refuses the configuration](layers/config.md#cnfgo-e18--another-architecture-mode-refuses-the-configuration) `CNFGO-E18`
 
 - [notify routes events by name or family to a channel, through the webhook a variable holds](layers/config.md#cnfgo-b87--notify-routes-events-by-name-or-family-to-a-channel-through-the-webhook-a-variable-holds) `CNFGO-B87`
@@ -5099,6 +5105,8 @@ is what the test proves.
 - [A header in a double-dash comment has its identity](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function) `INCHN-B39`
 
 - [A header without a code of its own fails, and a code another file owns fails naming it](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function) `INCHN-B41`
+
+- [A code or ref that is no identity code fails naming the value and the shape of a code](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function) `INCHN-B45`
 
 - [The header is the block at the top, and a file of no unit is identified by its layer](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function) `INCHN-B40`
 
@@ -7118,6 +7126,10 @@ is what the test proves.
 
 - [An accented name gives a code of letters](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name) `CDGNC-B11`
 
+- [A code is generated at a given length without changing the generated one](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name) `CDGNC-B12`
+
+- [A code is derivable from names when the generator gives it, or a collision's variation of it](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name) `CDGNC-B13`
+
 - [Whether a name is generic is the caller's to say](layers/infra.md#cfpcd--codefrompath--the-most-meaningful-unique-code-for-a-unit-given-its-file-path) `CFPCD-B01`
 
 - [A generic file name takes its code from the parent folder](layers/infra.md#cfpcd--codefrompath--the-most-meaningful-unique-code-for-a-unit-given-its-file-path) `CFPCD-B02`
@@ -7213,6 +7225,8 @@ is what the test proves.
 - [The commit dates are read once per HEAD and kept in the common git folder; a new commit reads them again](layers/infra.md#gtmtg--gitmeta--what-git-knows-about-the-files-last-commit-dates-pending-changes-head-dirty-count) `GTMTG-B11`
 
 - [A run's changes outside the index are listed by one git call: a file staged and changed again is in it, one fully staged is not](layers/infra.md#gtmtg--gitmeta--what-git-knows-about-the-files-last-commit-dates-pending-changes-head-dirty-count) `GTMTG-B12`
+
+- [The paths a file had before are read from the history and the moves since HEAD](layers/infra.md#gtmtg--gitmeta--what-git-knows-about-the-files-last-commit-dates-pending-changes-head-dirty-count) `GTMTG-B19`
 
 - [Only an administrator whose protection spares administrators can bypass it](layers/infra.md#aprcp--approvalreachable--the-doctor-says-when-the-required-approval-can-never-be-given-and-how-to-get-out) `APRCP-B01`
 
@@ -9237,4 +9251,42 @@ is what the test proves.
 - [Only a comment whose first word is @anchors opens the header](layers/scan.md#upowp-b08--only-a-comment-whose-first-word-is-anchors-opens-the-header) `UPOWP-B08`
 
 - [An OCaml or dune header is read](layers/scan.md#upowp-b09--an-ocaml-or-dune-header-is-read) `UPOWP-B09`
+
+## spec
+
+- [--dry lists each wrong code with the code that replaces it, and what no rule fixes apart, writing nothing](layers/spec.md#cdfxc-b01----dry-lists-each-wrong-code-with-the-code-that-replaces-it-and-what-no-rule-fixes-apart-writing-nothing) `CDFXC-B01`
+
+- [Without --dry every fix is written and the map is rebuilt](layers/spec.md#cdfxc-b02--without---dry-every-fix-is-written-and-the-map-is-rebuilt) `CDFXC-B02`
+
+- [--only fixes only what it names and --skip leaves what it names](layers/spec.md#cdfxc-b03----only-fixes-only-what-it-names-and---skip-leaves-what-it-names) `CDFXC-B03`
+
+- [--json writes the report as anchors.codefix/v1](layers/spec.md#cdfxc-b04----json-writes-the-report-as-anchorscodefixv1) `CDFXC-B04`
+
+- [A project whose codes all follow the rules is said so](layers/spec.md#cdfxc-b05--a-project-whose-codes-all-follow-the-rules-is-said-so) `CDFXC-B05`
+
+- [With no map the command says to build it](layers/spec.md#cdfxc-e01--with-no-map-the-command-says-to-build-it) `CDFXC-E01`
+
+- [An own code the generator gives for one of the file's names passes, and any other fails naming what it gives](layers/spec.md#cdcnc-b01--an-own-code-the-generator-gives-for-one-of-the-files-names-passes-and-any-other-fails-naming-what-it-gives) `CDCNC-B01`
+
+- [A renamed file keeps the code it was born with](layers/spec.md#cdcnc-b02--a-renamed-file-keeps-the-code-it-was-born-with) `CDCNC-B02`
+
+- [@code-chosen with a reason waives the own code, and with none waives nothing](layers/spec.md#cdcnc-b03--code-chosen-with-a-reason-waives-the-own-code-and-with-none-waives-nothing) `CDCNC-B03`
+
+- [A code of no declared shape is header-valid's, and a file with no header still has its sub-codes read](layers/spec.md#cdcnc-b04--a-code-of-no-declared-shape-is-header-valids-and-a-file-with-no-header-still-has-its-sub-codes-read) `CDCNC-B04`
+
+- [A sub-code of a unit out of the grammar fails, naming it, its line and what leaves](layers/spec.md#cdcnc-b05--a-sub-code-of-a-unit-out-of-the-grammar-fails-naming-it-its-line-and-what-leaves) `CDCNC-B05`
+
+- [A spec defining a rule under another unit's code fails, naming it and its own unit](layers/spec.md#cdcnc-b06--a-spec-defining-a-rule-under-another-units-code-fails-naming-it-and-its-own-unit) `CDCNC-B06`
+
+- [A binary file leaves without a verdict](layers/spec.md#cdcnc-b07--a-binary-file-leaves-without-a-verdict) `CDCNC-B07`
+
+- [The gate runs undeclared, from the catalog](layers/spec.md#cdcnc-b08--the-gate-runs-undeclared-from-the-catalog) `CDCNC-B08`
+
+- [An own code is given the generator's code for the file now, unique, and an owner's fix is the unit's](layers/spec.md#cdcnc-b09--an-own-code-is-given-the-generators-code-for-the-file-now-unique-and-an-owners-fix-is-the-units) `CDCNC-B09`
+
+- [A malformed sub-code is given the code it stands for](layers/spec.md#cdcnc-b10--a-malformed-sub-code-is-given-the-code-it-stands-for) `CDCNC-B10`
+
+- [What no rule can fix is given no code, with what a person decides](layers/spec.md#cdcnc-b11--what-no-rule-can-fix-is-given-no-code-with-what-a-person-decides) `CDCNC-B11`
+
+- [RewriteSubCodes rewrites only the tokens it is given](layers/spec.md#cdcnc-b12--rewritesubcodes-rewrites-only-the-tokens-it-is-given) `CDCNC-B12`
 

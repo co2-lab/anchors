@@ -1,6 +1,6 @@
 <!-- @anchors
   code: INCHN
-  updated_at: 2026-11-15
+  updated_at: 2026-12-05
   layer: gate
 -->
 # InternalChecks — the registry that routes a declared check name to a function
@@ -93,6 +93,7 @@ looked at.
 | `INCHN-B42` | `scenario-coverage` reads the rules whose scenarios are stale — their rule changed since they were proven, and nothing else of the spec did — as stale, apart from the rest: Pending naming them when every other rule is proven, and named beside the failing ones otherwise. (`checkScenarioCoverage`) |
 | `INCHN-B43` | `coverage-delta` on a file never measured is pending, as `line-coverage` is; on a file measured once — its first ingestion, no earlier measure — it skips, nothing to compare; an earlier measure of 0% is a baseline like any other: a rise or a hold passes, a fall cannot happen. (`checkCoverageDelta`, `PrevMeasured`) |
 | `INCHN-B44` | `mutation-score` reads the score without the survivors the tool marks static — they run only when the module loads — and names their count in the detail, whatever the verdict; a file whose only survivors are static does not apply, naming them. (`staticNote`) |
+| `INCHN-B45` | `header-valid` fails a header whose `code:` or `ref:` value is not an identity code — upper-case letters and digits at a length `code_lengths` declares —, naming the field, the value and that shape, instead of saying the file has no identity: the line is there and is not read. Each code of a `ref:` list is confronted, and a block comment's closer ends the value. (`malformedHeaderCode`) |
 | `INCHN-B15` | A file of a layer the project declares `headless` — the flows of an E2E runner, whose identity is in their file name and whose format is the runner's — steps aside from the header ruler; the core knows no runner's format, and a test of another layer is still charged. |
 | `INCHN-B16` | A guide with no compliance-points section, or with the section and no item in it, fails — the AI judgment gate would otherwise fall back on vague heuristics. |
 | `INCHN-B17` | When the project says how its tests are written, `scenario-coverage` counts a scenario as written in a file the source lists tests in only when a test TITLE cites its code; without a source, or in a file the source lists no test in, a code anywhere in the file outside comments counts. |

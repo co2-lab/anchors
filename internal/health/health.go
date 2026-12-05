@@ -326,6 +326,12 @@ func checkGateCoverage(g *mapx.Graph, cfg *config.Config) []Finding {
 	// kinds cobertos por algum gate
 	covered := map[string]bool{}
 	for _, gt := range cfg.Gates {
+		// An implicit gate confronts every kind with Anchors' own grammar, the same in every
+		// project: it covers none of the project's own rules, and counted it would hide
+		// every hole.
+		if gt.Implicit {
+			continue
+		}
 		for _, k := range gt.On {
 			covered[k] = true
 		}

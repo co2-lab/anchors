@@ -16,6 +16,7 @@ spec, so as not to collide with another unit (which would generate wrong cross p
   anchors code --check SPCR      → says whether SPCR is free or already belongs to someone
   anchors code list              → lists ALL the codes in use, with who uses them
   anchors code list --in apps/mobile     → only those of the workspace
+  anchors code fix --dry         → lists every code that leaves the rules and the code that replaces it
 
 The "code list" reads the identity field of the MAP, it does not search for a pattern in the text: a grep for
 ABCDX-X01 matches a mention in prose, a comment and a file name, and depends on the length of the
@@ -24,7 +25,8 @@ line; the summary goes to stderr, so "anchors code list | ..." pipes without dir
 
 The algorithm (Layer 2 of the SPEC_GUIDE: name compression; Layer 3: collision
 resolution) is agnostic. Module prefixes (Layer 1) are project dialect — if yours
-uses them, choose the code by hand and validate it with --check.
+uses them, choose the code by hand, validate it with --check, and say why in its header
+(`@code-chosen: <why>`), or the code-conforms gate reads it as made by hand.
 ```
 
 ## Uso
@@ -42,6 +44,48 @@ anchors code <name> [flags]
 | `--root` | `.` | project root |
 
 ## Subcomandos
+
+### `anchors code fix`
+
+Rewrite every code that leaves Anchors' rules into the code the rules give.
+
+```text
+Lists every code the code-conforms gate charges and the code that replaces it, and
+writes them:
+
+  • a file's own code that is not the generator's for the file — renamed across the
+    project, as recode does: the header, the rule and scenario codes, the cited mentions;
+  • a rule's or scenario's code out of the grammar (WDGTX-B1, wdgtx-B01, WDGTX-B01#2) —
+    rewritten where it is written, as the code it stands for (WDGTX-B01, WDGTX-B01#02).
+
+What no rule can fix is listed apart, with what a person decides: a number past 99, a token
+that would merge two rules, a rule defined under another unit's code. A code chosen by hand
+with `@code-chosen: <why>` in its header is no fix.
+
+  anchors code fix --dry                       # list, write nothing
+  anchors code fix                             # fix everything
+  anchors code fix --only MRNJS,'src/**'       # fix only these codes or paths
+  anchors code fix --skip WDGTX-B100           # fix everything else
+
+--only and --skip take codes (the wrong one as written), paths and path globs; --skip wins.
+The map is rebuilt after writing.
+```
+
+#### Uso
+
+```bash
+anchors code fix [flags]
+```
+
+#### Flags
+
+| Flag | Padrão | O que faz |
+| --- | --- | --- |
+| `--dry` |  | list the fixes, write nothing |
+| `--json` |  | write the report as anchors.codefix/v1 |
+| `--only` |  | fix only these codes, paths or path globs |
+| `--root` | `.` | project root |
+| `--skip` |  | leave these codes, paths or path globs as written |
 
 ### `anchors code list`
 

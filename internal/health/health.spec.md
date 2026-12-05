@@ -1,6 +1,6 @@
 <!-- @anchors
   code: DCTRO
-  updated_at: 2026-12-04
+  updated_at: 2026-12-05
   layer: infra
 -->
 # Doctor — the global health check that hunts the systemic loose ends of a project
@@ -71,7 +71,7 @@ same diagnosis and sorted into the same report.
 | --- | --- |
 | `DCTRO-B12` | A declared layer with no node of its kind is a warning `camada-vazia`, unless it declares `may_be_empty: true` — a layer empty on purpose most of the time. |
 | `DCTRO-B13` | A guide that is the source of no `governs` edge is a warning `guide-sem-governo`. |
-| `DCTRO-B14` | A spec, feature or test kind present in the map that no gate confronts is a warning `kind-sem-gate`; code and documents may legitimately have no gate of their own. |
+| `DCTRO-B14` | A spec, feature or test kind present in the map that no gate confronts is a warning `kind-sem-gate`; code and documents may legitimately have no gate of their own; an implicit gate, which confronts every kind with Anchors' own grammar, covers none. |
 
 ### Configuration
 

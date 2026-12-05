@@ -126,9 +126,13 @@ type Config struct {
 	// Progress configures the progress file, anchors.progress.md.
 	Progress *ProgressConfig `yaml:"progress,omitempty"`
 	// rev is the revision of the file the configuration was loaded from (Rev).
-	rev     string
-	Derived *Derived `yaml:"derived,omitempty"` // co-location dos derivados
-	Docs    *Docs    `yaml:"docs,omitempty"`    // as documentações que o projeto DEVE ter
+	rev string
+	// disabledGates are the gates declared `enabled: false`, dropped from Gates at load and
+	// kept here, as declared, so Save writes them back.
+	disabledGates map[string]bool
+	disabledDecls []Gate
+	Derived       *Derived `yaml:"derived,omitempty"` // co-location dos derivados
+	Docs          *Docs    `yaml:"docs,omitempty"`    // as documentações que o projeto DEVE ter
 	// Changelog says how `anchors changelog --write` writes the changelog: one file the
 	// new releases are added to the top of (`incremental`, the default), or one file per
 	// release (`per_version`), and the template that renders a release.
@@ -946,6 +950,13 @@ type Gate struct {
 	// Com `*bool`, `nil` é exatamente "a chave não veio no yaml" e o merge funciona
 	// como para todos os outros campos. Leia sempre por `IsBlocking()`.
 	Blocking *bool `yaml:"blocking,omitempty"`
+	// Enabled: false switches the gate off — it is dropped at load, and no suggestion names it
+	// again. It is how a project turns off a gate that runs without being declared
+	// (ImplicitGates), and works for any gate. Omitted or true, the gate runs.
+	Enabled *bool `yaml:"enabled,omitempty"`
+	// Implicit says the gate runs because Anchors runs it undeclared (ImplicitGates), not
+	// because the project wrote it.
+	Implicit bool `yaml:"-"`
 	// Duplicates: whether the gate also confronts the repeats of what it declares — a key
 	// its occurrence reader finds twice in one file.
 	// On unless `false`; a gate with no reader has nothing to count. Read by DuplicatesOn().
@@ -2177,6 +2188,9 @@ func (c *Config) Relates(g Gate) bool {
 // declaresGate says whether the project declares the gate, by its name or by the checker
 // it runs: a project that names `scenario-coverage` differently still has it.
 func (c *Config) declaresGate(g Gate) bool {
+	if c.disabledGates[g.Name] {
+		return true
+	}
 	for _, d := range c.Gates {
 		if d.Name == g.Name || (g.Check != "" && d.Check == g.Check) {
 			return true
@@ -2235,6 +2249,50 @@ func (c *Config) ApplicableUndeclared() []Gate {
 	return out
 }
 
+// ImplicitGates run in every project without being declared, from the catalog's entry: what
+// they measure is Anchors' own grammar, the same in every project, so a project should not
+// have to know to ask for it. Declared, the declaration rules — `blocking`, `severity`,
+// `on` —; declared with `enabled: false`, the gate does not run.
+var ImplicitGates = []string{"code-conforms"}
+
+// applyImplicitGates adds each implicit gate the project does not declare, and drops every
+// gate declared `enabled: false`, keeping its name so no suggestion asks for it again.
+func (c *Config) applyImplicitGates() {
+	if canonicalGate != nil {
+		for _, name := range ImplicitGates {
+			declared := false
+			for _, d := range c.Gates {
+				if d.Name == name || d.ID == name {
+					declared = true
+				}
+			}
+			if declared {
+				continue
+			}
+			if g, ok := canonicalGate(name); ok && g.Name == name {
+				g.Implicit = true
+				c.Gates = append(c.Gates, g)
+			}
+		}
+	}
+	kept := c.Gates[:0]
+	for _, g := range c.Gates {
+		if g.Enabled != nil && !*g.Enabled {
+			if c.disabledGates == nil {
+				c.disabledGates = map[string]bool{}
+			}
+			c.disabledGates[g.Name] = true
+			c.disabledDecls = append(c.disabledDecls, g)
+			continue
+		}
+		kept = append(kept, g)
+	}
+	c.Gates = kept
+}
+
+// GateDisabled says the project switched the gate off (`enabled: false`).
+func (c *Config) GateDisabled(name string) bool { return c != nil && c.disabledGates[name] }
+
 // Load lê o anchors.yaml da raiz do projeto.
 func Load(path string) (*Config, error) {
 	data, err := os.ReadFile(path)
@@ -2277,6 +2335,7 @@ func Load(path string) (*Config, error) {
 	for i := range c.Gates {
 		c.Gates[i] = mergeCanonical(c.Gates[i])
 	}
+	c.applyImplicitGates()
 	// O IDIOMA vale a partir da CARGA, e não de cada comando.
 	//
 	// Ligá-lo aqui é o que faz toda mensagem sair no idioma certo sem que cada comando
@@ -2913,6 +2972,15 @@ func Save(c *Config, path string) error {
 			out.Layers[name] = l
 		}
 	}
+	// An implicit gate is Anchors' default, as a canonical layer is; a gate switched off is the
+	// project's declaration, and goes back where it was written.
+	out.Gates = nil
+	for _, g := range c.Gates {
+		if !g.Implicit {
+			out.Gates = append(out.Gates, g)
+		}
+	}
+	out.Gates = append(out.Gates, c.disabledDecls...)
 	data, err := yaml.Marshal(&out)
 	if err != nil {
 		return err

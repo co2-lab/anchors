@@ -61,7 +61,7 @@ the question an AI answers for a judgment gate, and the ways out of a failure.`,
 func gateCatalog() map[string]config.Gate {
 	chosen := map[string]bool{"spec": true, "feature": true, "test": true, "guide": true, "plan": true, "code": true, "doc": true, "product": true, "flag": true}
 	out := map[string]config.Gate{}
-	for _, g := range initx.DefaultGates(chosen, true) {
+	for _, g := range append(initx.DefaultGates(chosen, true), initx.ImplicitCatalog()...) {
 		out[g.Name] = g
 	}
 	return out
@@ -146,6 +146,10 @@ func explainGate(w io.Writer, cfg *config.Config, name string) error {
 		fmt.Fprintf(w, "%s%s.\n\n", strings.ToUpper(d[:1]), strings.TrimSuffix(d[1:], "."))
 	}
 	switch {
+	case isDeclared && g.Implicit:
+		fmt.Fprintln(w, "In this project: runs without being declared (an implicit gate), and it INFORMS. Declare it under `gates:` to make it bar, or switch it off with `enabled: false`.")
+	case cfg.GateDisabled(name):
+		fmt.Fprintln(w, "In this project: switched off (`enabled: false`).")
 	case isDeclared && g.IsBlocking():
 		fmt.Fprintln(w, "In this project: declared, and it BARS — a failure stops the commit.")
 	case isDeclared:

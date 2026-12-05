@@ -2,7 +2,7 @@
 # @anchors
 #   code: CNFTC
 #   ref: CNFGO
-#   updated_at: 2026-12-01
+#   updated_at: 2026-12-05
 #   layer: feature
 
 @CNFGO
@@ -617,6 +617,19 @@ Feature: Config — loads the project's anchors.yaml, refuses what it cannot hon
     Given architecture_mode spec
     When the configuration is loaded
     Then it carries the mode
+
+  @CNFGO-B93 @unit-level
+  Scenario: An implicit gate runs undeclared, and a declaration of it rules
+    Given a configuration declaring no gate, then one declaring the implicit gate as blocking
+    When the configuration loads, and is saved
+    Then the first runs the implicit gate from the catalog, informative, and saving does not write it
+    And the second runs it once, blocking, with what it left out from the catalog
+
+  @CNFGO-B94 @unit-level
+  Scenario: A gate declared enabled false does not run, no suggestion names it, and saving keeps the declaration
+    Given the implicit gate and another gate, both declared with enabled false
+    When the configuration loads, and is saved
+    Then neither runs, the catalog suggests neither, and the file keeps both declarations
 
   @CNFGO-E18 @unit-level
   Scenario: Another architecture mode refuses the configuration

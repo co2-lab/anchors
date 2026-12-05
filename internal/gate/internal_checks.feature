@@ -2,7 +2,7 @@
 # @anchors
 #   code: ICFNT
 #   ref: INCHN
-#   updated_at: 2026-11-15
+#   updated_at: 2026-12-05
 #   layer: feature
 
 @INCHN
@@ -331,6 +331,13 @@ Feature: InternalChecks — the registry that routes a declared check name to a 
     Given a code file whose header only refs its unit, and one whose code another file of the map carries
     When header-valid runs
     Then the first fails asking for its own code, the second fails naming the other file, and a code no other file carries passes
+
+  @INCHN-B45 @unit-level
+  Scenario: A code or ref that is no identity code fails naming the value and the shape of a code
+    Given headers whose code or ref is "foo-1", "ABCDEFG", a lower-case ref and a list holding "PAY1"
+    When header-valid confronts them
+    Then each fails naming the field and its value, the shape of a code and the declared lengths
+    And well-formed codes pass, a ref list and a block closer included
 
   @INCHN-B40 @unit-level
   Scenario: The header is the block at the top, and a file of no unit is identified by its layer

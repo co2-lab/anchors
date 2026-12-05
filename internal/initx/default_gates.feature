@@ -2,7 +2,7 @@
 # @anchors
 #   code: DGFDF
 #   ref: DFGTD
-#   updated_at: 2026-11-10
+#   updated_at: 2026-12-05
 #   layer: feature
 
 @DFGTD
@@ -118,6 +118,7 @@ Feature: DefaultGates — the gates a project is born with, by artifact and by p
     Given every artifact name init offers, chosen
     When the default gates are seeded
     Then every gate of the canonical catalog is seeded, no-secret-leaked and layer-boundary among them
+    And an implicit gate, in the catalog, is not seeded
 
   @DFGTD-B14 @unit-level
   Scenario: The gates that run on specs, features and tests are seeded without plans

@@ -658,6 +658,10 @@
         "slug": "docs/gates/client-version-current"
       },
       {
+        "label": "code-conforms",
+        "slug": "docs/gates/code-conforms"
+      },
+      {
         "label": "component-specified",
         "slug": "docs/gates/component-specified"
       },

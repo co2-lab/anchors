@@ -1,0 +1,472 @@
+// @anchors
+//   code: CCGCA
+//   ref: CDCNC
+
+package gate
+
+import (
+	"fmt"
+	"os"
+	"path"
+	"path/filepath"
+	"regexp"
+	"sort"
+	"strconv"
+	"strings"
+
+	"github.com/co2-lab/anchors/internal/code"
+	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/gitmeta"
+	"github.com/co2-lab/anchors/internal/i18n"
+	"github.com/co2-lab/anchors/internal/mapx"
+	"github.com/co2-lab/anchors/internal/migra"
+	"github.com/co2-lab/anchors/internal/scan"
+)
+
+// code-conforms: are the file's codes the ones Anchors' rules give? `header-valid` asks that
+// a code has the shape of one and that no other file holds it; a code written by hand passes
+// both and still is not what the generator gives for the file, and a rule's or a scenario's
+// code that leaves the grammar is read by no gate at all — `WDGTX-B1` is no rule, so no
+// scenario is asked of it and no test proves it.
+//
+// It confronts three things: the header's own code against the generator, each sub-code
+// whose prefix is a unit of the map against the grammar of a rule, a scenario and a revision,
+// and, in a spec, each rule it defines against its own unit. `PlanCodeFixes` turns the same
+// reading into the fixes `anchors code fix` writes.
+
+// codeChosenRE is the waiver of a code chosen by hand, with its reason.
+var codeChosenRE = regexp.MustCompile(`@code-chosen[^\S\n]*:[^\S\n]*\S`)
+
+// codeChosenBareRE is the waiver written with no reason.
+var codeChosenBareRE = regexp.MustCompile(`@code-chosen\b`)
+
+// subCodeTokenRE is anything shaped like a rule's code, in any case: a prefix, a dash, letters,
+// digits and a scenario's suffix. Whether it is one is read against the units of the map.
+var subCodeTokenRE = regexp.MustCompile(`(?i)\b([a-z0-9]{2,8})-([a-z]{1,3})(\d{1,5})(#\d+)?\b`)
+
+// subCodeRE is the grammar: a rule `CODE-B01`, a scenario of it `CODE-B01#02`, a revision
+// `CODE-R0001`.
+func subCodeRE() *regexp.Regexp {
+	return regexp.MustCompile(`^[A-Z0-9]` + config.CodeLengthPattern() + `-(?:[A-Z]{1,2}\d{2}(?:#\d{2})?|R\d{4})$`)
+}
+
+// h1NameRE is a markdown title's name: what stands before ` — ` in `# CodeConforms — …`.
+var h1NameRE = regexp.MustCompile(`(?m)^#[^\S\n]+(.+?)(?:[^\S\n]+[—–][^\S\n].*)?$`)
+
+func checkCodeConforms(content string, n mapx.Node, root string, g *mapx.Graph, cfg *config.Config) (Verdict, string) {
+	if isBinary(content) {
+		return Skip, i18n.T("gate.code_conforms.skip_binary")
+	}
+	var findings []string
+	block := headerBlock(content, n, cfg)
+	if own, want, bare, bad := ownCodeOff(block, content, n, root, cfg); bad {
+		gives := "—"
+		if len(want) > 0 {
+			gives = "`" + strings.Join(want, "`, `") + "`"
+		}
+		if bare {
+			findings = append(findings, i18n.T("gate.code_conforms.own_bare_waiver", own, gives))
+		} else {
+			findings = append(findings, i18n.T("gate.code_conforms.own_not_generated", own, gives))
+		}
+	}
+	units, unit := unitsFor(block, n, g)
+	for _, s := range malformedSubCodes(content, units) {
+		findings = append(findings, i18n.T("gate.code_conforms.sub_malformed", s.token, strconv.Itoa(s.line), s.why))
+	}
+	if n.Kind == mapx.KindSpec && unit != "" {
+		for _, d := range foreignDefinitions(content, unit) {
+			findings = append(findings, i18n.T("gate.code_conforms.foreign_definition", d.code, strconv.Itoa(d.line), unit))
+		}
+	}
+	if len(findings) == 0 {
+		return Pass, ""
+	}
+	return Fail, strings.Join(findings, "\n")
+}
+
+// headerBlock is the file's `@anchors` header, "" with none or no comments declared for it.
+func headerBlock(content string, n mapx.Node, cfg *config.Config) string {
+	if cs := cfg.CommentsFor(n.ID); cs != nil {
+		if b := scan.AnchorsHeader([]byte(content), cs); b != nil {
+			return string(b)
+		}
+	}
+	return ""
+}
+
+// unitsFor are the units of the map with the file's own unit, and that unit: a spec's is the
+// code its header owns.
+func unitsFor(block string, n mapx.Node, g *mapx.Graph) (map[string]bool, string) {
+	units := unitCodes(g)
+	unit := n.Code
+	if n.Kind == mapx.KindSpec {
+		if own := headerCode(block); own != "" {
+			unit = own
+		}
+	}
+	if unit != "" {
+		units[unit] = true
+	}
+	return units, unit
+}
+
+// ownCodeOff confronts the header's own code with the codes the generator gives for the
+// file: bad when it is none of them and no `@code-chosen: <why>` waives it; want are the
+// generated codes, bare says a waiver was written with no reason. A code of no declared
+// shape is `header-valid`'s, and is not charged twice.
+func ownCodeOff(block, content string, n mapx.Node, root string, cfg *config.Config) (own string, want []string, bare, bad bool) {
+	m := headerOwnCodeRE().FindStringSubmatch(block)
+	if m == nil || codeChosenRE.MatchString(block) {
+		return "", nil, false, false
+	}
+	own = m[1]
+	names := codeNames(n.ID, n, cfg)
+	if strings.HasSuffix(n.ID, ".md") {
+		if t := h1NameRE.FindStringSubmatch(stripHeader(content, block)); t != nil {
+			names = append(names, strings.TrimSpace(strings.Trim(t[1], "`*")))
+		}
+	}
+	prefix := layerPrefix(n, cfg)
+	ok, want := code.Derivable(own, names, prefix, config.CodeLengths)
+	if ok {
+		return own, nil, false, false
+	}
+	// The history is read only for a code the file's names now do not give: a renamed file
+	// keeps the code it was born with, and asking git for every file would cost a process each.
+	if root != "" {
+		var past []string
+		for _, p := range gitmeta.PastPaths(root)[n.ID] {
+			past = append(past, codeNames(p, n, cfg)...)
+		}
+		if ok, _ := code.Derivable(own, past, prefix, config.CodeLengths); ok {
+			return own, nil, false, false
+		}
+	}
+	return own, want, codeChosenBareRE.MatchString(block), true
+}
+
+// layerPrefix is the module prefix the file's layer declares (`code_prefix`), "" with none.
+func layerPrefix(n mapx.Node, cfg *config.Config) string {
+	if cfg != nil {
+		if l, ok := cfg.Layers[n.Layer]; ok {
+			return l.CodePrefix
+		}
+	}
+	return ""
+}
+
+// codeNames are the names the generator is given for a file at a path: its name and type,
+// as `check --fix` and `migrate` give a file its own code, the unit's name, as `new` and
+// `code` give a unit its code, and the folder when the project says the file's name is a
+// role in it (`dialect.generic_basenames`).
+func codeNames(p string, n mapx.Node, cfg *config.Config) []string {
+	unit := cfg.UnitName(p)
+	names := []string{
+		migra.FileCodeName(scan.File{Path: p, Layer: n.Layer, Kind: string(n.Kind)}),
+		unit,
+	}
+	if cfg.DialectAt(p).IsGenericBasename(unit) {
+		if d := path.Base(path.Dir(p)); d != "." && d != "/" {
+			names = append(names, d)
+		}
+	}
+	return names
+}
+
+// stripHeader is the content without its header block, so a title is read from the body.
+func stripHeader(content, block string) string {
+	if block == "" {
+		return content
+	}
+	if i := strings.Index(content, block); i >= 0 {
+		return content[i+len(block):]
+	}
+	return content
+}
+
+// unitCodes are the units of the map: the codes the specs own.
+func unitCodes(g *mapx.Graph) map[string]bool {
+	out := map[string]bool{}
+	if g == nil {
+		return out
+	}
+	for _, x := range g.Nodes {
+		if x.Kind == mapx.KindSpec && x.Code != "" {
+			out[x.Code] = true
+		}
+	}
+	return out
+}
+
+// subCode is a token shaped like a rule's code whose prefix is a unit and that leaves the
+// grammar: what of it leaves, and the code it stands for when that can be told (norm, "" when
+// its number does not fit two digits).
+type subCode struct {
+	token, why, norm string
+	line             int
+}
+
+// malformedSubCodes are the codes whose prefix is a unit of the map, in any case, and that
+// leave the grammar: a gate reading rules and scenarios does not see them.
+func malformedSubCodes(content string, units map[string]bool) []subCode {
+	re := subCodeRE()
+	var out []subCode
+	for i, line := range strings.Split(content, "\n") {
+		for _, m := range subCodeTokenRE.FindAllStringSubmatch(line, -1) {
+			if !units[strings.ToUpper(m[1])] || re.MatchString(m[0]) {
+				continue
+			}
+			out = append(out, subCode{token: m[0], why: shapeOf(m), norm: normalizeSubCode(m), line: i + 1})
+		}
+	}
+	return out
+}
+
+// revisionToken says a token is a revision's code: the letter R and four digits, no suffix.
+func revisionToken(m []string) bool {
+	return strings.EqualFold(m[2], "R") && m[4] == "" && len(m[3]) == 4
+}
+
+// shapeOf says what of a token leaves the grammar.
+func shapeOf(m []string) string {
+	var why []string
+	if m[1] != strings.ToUpper(m[1]) {
+		why = append(why, i18n.T("gate.code_conforms.why_prefix_case"))
+	}
+	if m[2] != strings.ToUpper(m[2]) || len(m[2]) > 2 {
+		why = append(why, i18n.T("gate.code_conforms.why_letters"))
+	}
+	if !revisionToken(m) && len(m[3]) != 2 {
+		why = append(why, i18n.T("gate.code_conforms.why_digits", m[3]))
+	}
+	if m[4] != "" && len(m[4]) != 3 {
+		why = append(why, i18n.T("gate.code_conforms.why_suffix", m[4]))
+	}
+	return strings.Join(why, "; ")
+}
+
+// normalizeSubCode is the code a malformed token stands for — the prefix and the letters in
+// upper case, the number and the suffix in two digits —, "" when that cannot be told: three
+// letters, or a number past 99, which only a free number of the spec can take.
+func normalizeSubCode(m []string) string {
+	if len(m[2]) > 2 {
+		return ""
+	}
+	pad2 := func(d string) (string, bool) {
+		v, err := strconv.Atoi(d)
+		if err != nil || v > 99 {
+			return "", false
+		}
+		return fmt.Sprintf("%02d", v), true
+	}
+	head := strings.ToUpper(m[1]) + "-" + strings.ToUpper(m[2])
+	if revisionToken(m) {
+		return head + m[3]
+	}
+	num, ok := pad2(m[3])
+	if !ok {
+		return ""
+	}
+	out := head + num
+	if m[4] != "" {
+		sfx, ok := pad2(m[4][1:])
+		if !ok {
+			return ""
+		}
+		out += "#" + sfx
+	}
+	return out
+}
+
+// definition is a rule a spec defines, and its line.
+type definition struct {
+	code string
+	line int
+}
+
+// foreignDefinitions are the rules a spec defines under another unit's code: a rule lives in
+// its unit, and one defined elsewhere is charged to the wrong spec.
+func foreignDefinitions(content, unit string) []definition {
+	re := defineRuleCaptureRE()
+	var out []definition
+	for i, line := range strings.Split(content, "\n") {
+		m := re.FindStringSubmatch(line)
+		if m == nil || strings.HasPrefix(m[1], unit+"-") {
+			continue
+		}
+		out = append(out, definition{code: m[1], line: i + 1})
+	}
+	return out
+}
+
+// CodeFix is a code that leaves Anchors' rules and the code that replaces it: an own code
+// (Kind "own") renamed across the project as `recode` does, a sub-code (Kind "sub") rewritten
+// where it is written, or, with New "", one no rule can fix (Why says what a person decides).
+type CodeFix struct {
+	Kind string `json:"kind"`
+	Path string `json:"path"`
+	Line int    `json:"line"`
+	Old  string `json:"old"`
+	New  string `json:"new,omitempty"`
+	Why  string `json:"why,omitempty"`
+	// Unit says the own code is a unit's — a spec's —, so renaming it renames the unit.
+	Unit bool `json:"unit,omitempty"`
+}
+
+// PlanCodeFixes reads every node of the map as `code-conforms` does and says the fix of each
+// code that leaves the rules, ordered by kind, path and line.
+//
+// An own code is given the code the generator gives the file now, unique against every code
+// of the map and every code this plan gives: a spec's from its unit's name, as `anchors new`
+// gives it, another file's from its name and type, as `check --fix` does. A sub-code is given
+// the code it stands for, unless that code is a rule the spec already defines while the token
+// is defined too — then they are two rules, and renaming would merge them.
+func PlanCodeFixes(root string, cfg *config.Config, g *mapx.Graph) []CodeFix {
+	if g == nil {
+		return nil
+	}
+	taken := map[string]bool{}
+	for _, x := range g.Nodes {
+		for _, c := range []string{x.Code, x.FileCode} {
+			if c != "" {
+				taken[c] = true
+			}
+		}
+	}
+	units := unitCodes(g)
+	defined := map[string]bool{} // the well-formed rules the specs define
+	tokenDefined := map[string]bool{}
+	contents := map[string]string{}
+	nodes := append([]mapx.Node{}, g.Nodes...)
+	sort.Slice(nodes, func(i, j int) bool { return nodes[i].ID < nodes[j].ID })
+	for _, n := range nodes {
+		raw, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(n.ID)))
+		if err != nil || isBinary(string(raw)) {
+			continue
+		}
+		contents[n.ID] = string(raw)
+		if n.Kind != mapx.KindSpec {
+			continue
+		}
+		for _, line := range strings.Split(string(raw), "\n") {
+			if m := defineRuleCaptureRE().FindStringSubmatch(line); m != nil {
+				defined[m[1]] = true
+			}
+			if m := subCodeTokenRE.FindStringSubmatch(line); m != nil && definesAt(line, m[0]) {
+				tokenDefined[m[0]] = true
+			}
+		}
+	}
+	var out []CodeFix
+	for _, n := range nodes {
+		content, ok := contents[n.ID]
+		if !ok {
+			continue
+		}
+		block := headerBlock(content, n, cfg)
+		if own, _, _, bad := ownCodeOff(block, content, n, root, cfg); bad {
+			// A file whose header refs no unit owns its code: it is the unit's, a spec's, a
+			// flag's or a document's, and renaming it renames the unit.
+			owner := !headerRefRE().MatchString(block)
+			name := migra.FileCodeName(scan.File{Path: n.ID, Layer: n.Layer, Kind: string(n.Kind)})
+			if owner {
+				name = cfg.UnitName(n.ID)
+				if cfg.DialectAt(n.ID).IsGenericBasename(name) {
+					if d := path.Base(path.Dir(n.ID)); d != "." && d != "/" {
+						name = d
+					}
+				}
+			}
+			free := map[string]bool{}
+			for c := range taken {
+				free[c] = c != own
+			}
+			nw := code.GenerateUniqueWithPrefix(name, layerPrefix(n, cfg), free)
+			fix := CodeFix{Kind: "own", Path: n.ID, Line: lineOf(content, "code:"), Old: own, Unit: owner}
+			switch {
+			case !owner && own == n.Code:
+				// The unit's code, held as the file's own: renaming it renames the unit, which
+				// is its spec's to do.
+				fix.Why = i18n.T("gate.code_conforms.fix_unit_code")
+			case taken[nw]:
+				fix.Why = i18n.T("gate.code_conforms.fix_saturated")
+			default:
+				fix.New = nw
+				taken[nw] = true
+			}
+			out = append(out, fix)
+		}
+		u, unit := unitsFor(block, n, g)
+		for c := range units {
+			u[c] = true
+		}
+		for _, s := range malformedSubCodes(content, u) {
+			fix := CodeFix{Kind: "sub", Path: n.ID, Line: s.line, Old: s.token, New: s.norm}
+			switch {
+			case s.norm == "":
+				fix.Why = i18n.T("gate.code_conforms.fix_no_number")
+			case collides(s, defined, tokenDefined):
+				fix.New, fix.Why = "", i18n.T("gate.code_conforms.fix_collides", s.norm)
+			}
+			out = append(out, fix)
+		}
+		if n.Kind == mapx.KindSpec && unit != "" {
+			for _, d := range foreignDefinitions(content, unit) {
+				out = append(out, CodeFix{Kind: "foreign", Path: n.ID, Line: d.line, Old: d.code,
+					Why: i18n.T("gate.code_conforms.fix_foreign", unit)})
+			}
+		}
+	}
+	order := map[string]int{"own": 0, "sub": 1, "foreign": 2}
+	sort.SliceStable(out, func(i, j int) bool {
+		if out[i].Kind != out[j].Kind {
+			return order[out[i].Kind] < order[out[j].Kind]
+		}
+		if out[i].Path != out[j].Path {
+			return out[i].Path < out[j].Path
+		}
+		return out[i].Line < out[j].Line
+	})
+	return out
+}
+
+// collides says renaming the token's rule to the code it stands for would merge two rules:
+// the rule changes — not only a scenario's suffix —, the spec defines the token as a rule, and
+// defines the code it stands for too.
+func collides(s subCode, defined, tokenDefined map[string]bool) bool {
+	normRule := strings.SplitN(s.norm, "#", 2)[0]
+	tokenRule := strings.SplitN(s.token, "#", 2)[0]
+	return normRule != tokenRule && defined[normRule] && tokenDefined[tokenRule]
+}
+
+// definesAt says the token stands where a spec defines a rule: at the start of a line, an
+// item, a heading or a table's first cell.
+func definesAt(line, token string) bool {
+	rest := strings.TrimLeft(line, " \t#-*|`")
+	return strings.HasPrefix(rest, token)
+}
+
+// lineOf is the 1-based line where s first appears, 0 when it does not.
+func lineOf(content, s string) int {
+	i := strings.Index(content, s)
+	if i < 0 {
+		return 0
+	}
+	return strings.Count(content[:i], "\n") + 1
+}
+
+// RewriteSubCodes writes, in content, the code each malformed token stands for, as fixes
+// says (old token → new code); a token not in fixes is left as written. It returns the text
+// and how many it rewrote.
+func RewriteSubCodes(content string, fixes map[string]string) (string, int) {
+	n := 0
+	out := subCodeTokenRE.ReplaceAllStringFunc(content, func(t string) string {
+		if nw, ok := fixes[t]; ok && nw != "" {
+			n++
+			return nw
+		}
+		return t
+	})
+	return out, n
+}

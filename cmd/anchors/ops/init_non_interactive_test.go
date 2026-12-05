@@ -140,8 +140,14 @@ func TestNonInteractiveGithubModeAndExplicitNos(t *testing.T) {
 		cfg.Workflow.Repo != "acme/app" || strings.Join(cfg.Workflow.Labels, ",") != "anchors,work" {
 		t.Errorf("workflow = %+v, want github acme/app [anchors work]", cfg.Workflow)
 	}
-	if len(cfg.Gates) != 0 {
-		t.Errorf("--gates=false still seeded %d gate(s)", len(cfg.Gates))
+	seeded := 0
+	for _, g := range cfg.Gates {
+		if !g.Implicit {
+			seeded++
+		}
+	}
+	if seeded != 0 {
+		t.Errorf("--gates=false still seeded %d gate(s)", seeded)
 	}
 	if _, serr := os.Stat(filepath.Join(root, "guides", "HEADER_GUIDE.md")); serr == nil {
 		t.Error("--header=false still seeded the header guide")

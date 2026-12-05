@@ -30,6 +30,10 @@ func TestMain(m *testing.M) {
 		code, _ := strconv.Atoi(os.Getenv("ANCHORS_TEST_CHILD_EXIT"))
 		os.Exit(code)
 	}
+	// The tests of this package count the gates a project runs and read what each says; the
+	// implicit gates (config.ImplicitGates) would run in every one of them. They are left out
+	// here, and TestCheckRunsTheImplicitGateUndeclared brings them back.
+	config.ImplicitGates = nil
 	os.Exit(m.Run())
 }
 

@@ -201,6 +201,7 @@ Every gate below is generated from the catalog in the code. `anchors init` seeds
 | [`api-on-relationship`](/docs/gates/api-on-relationship/) | `spec` | Every HTTP relationship names operations the contract has |
 | [`architecture-tree`](/docs/gates/architecture-tree/) | `spec` | Every architecture spec sits where its c4-level, c4-element, parent and details say |
 | [`client-version-current`](/docs/gates/client-version-current/) | `code` `test` | Every call that consumes an operation declares the operation's version, or one the contract still serves |
+| [`code-conforms`](/docs/gates/code-conforms/) | — |  |
 | [`component-specified`](/docs/gates/component-specified/) | `spec` | Every component of an architecture spec names a spec of the map |
 | [`containers-agree`](/docs/gates/containers-agree/) | `spec` | In architecture_mode none or dsl, the architecture specs and the other source agree on the containers and, with containers:, on their layers |
 | [`contract-generated`](/docs/gates/contract-generated/) | `contract` `schema` | An artifact another source rules (mode code, migrations or dbml) is the file its generate command prints |

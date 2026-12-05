@@ -664,7 +664,7 @@ func rememberMaturationCheap(root string) {
 	}
 	var informativos int
 	for _, g := range cfg.Gates {
-		if !g.IsBlocking() {
+		if !g.IsBlocking() && !g.Implicit {
 			informativos++
 		}
 	}

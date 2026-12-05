@@ -1,0 +1,82 @@
+# language: en
+# @anchors
+#   code: CCFCA
+#   ref: CDCNC
+#   layer: feature
+
+@CDCNC
+Feature: CodeConforms — every code is one Anchors' rules give
+
+  @CDCNC-B01 @unit-level
+  Scenario: An own code the generator gives for one of the file's names passes, and any other fails naming what it gives
+    Given a code file whose own code is the generator's for its name and type, a collision's variation of it, the unit name's, a spec whose code comes from its title, and a code file under a layer with a module prefix
+    When code-conforms confronts each
+    Then each passes
+    And a code written by hand fails naming it, the generated code and the two ways out
+
+  @CDCNC-B02 @unit-level
+  Scenario: A renamed file keeps the code it was born with
+    Given a file committed with the code its name gives, then renamed with git
+    When code-conforms confronts it at its new path
+    Then it passes, and without the history it would fail
+
+  @CDCNC-B03 @unit-level
+  Scenario: @code-chosen with a reason waives the own code, and with none waives nothing
+    Given a code chosen by hand, once with `@code-chosen: <why>` and once with a bare `@code-chosen`
+    When code-conforms confronts them
+    Then the first passes and the second fails saying the reason is missing
+
+  @CDCNC-B04 @unit-level
+  Scenario: A code of no declared shape is header-valid's, and a file with no header still has its sub-codes read
+    Given a header whose code is "foo-1", and a file with no header citing a malformed rule code
+    When code-conforms confronts them
+    Then the first passes this gate, and the second fails for its sub-code
+
+  @CDCNC-B05 @unit-level
+  Scenario: A sub-code of a unit out of the grammar fails, naming it, its line and what leaves
+    Given a feature with well-formed rule, scenario and revision codes, and "WDGTX-B1", "WDGTX-B01#2", "wdgtx-B01", "WDGTX-b02", "WDGTX-B003", "WDGTX-ABC01", and tokens whose prefix is no unit
+    When code-conforms confronts it
+    Then each malformed code of the unit is named with its line and what of it leaves the grammar
+    And the well-formed codes and the tokens of no unit are not named
+
+  @CDCNC-B06 @unit-level
+  Scenario: A spec defining a rule under another unit's code fails, naming it and its own unit
+    Given a spec defining its own rule, which cites another unit's rule, and defining a rule under the other unit's code
+    When code-conforms confronts it
+    Then only the rule defined under the other unit's code is named, with its line and the spec's unit
+
+  @CDCNC-B07 @unit-level
+  Scenario: A binary file leaves without a verdict
+    Given an image
+    When code-conforms confronts it
+    Then it leaves without a verdict
+
+  @CDCNC-B08 @unit-level
+  Scenario: The gate runs undeclared, from the catalog
+    Given the implicit gates and the registered checks
+    When they are read
+    Then code-conforms is among the implicit gates and its check is registered
+
+  @CDCNC-B09 @unit-level
+  Scenario: An own code is given the generator's code for the file now, unique, and an owner's fix is the unit's
+    Given a spec and a feature whose own codes were written by hand
+    When the fixes are planned
+    Then the spec is given its unit name's code, marked as the unit's, and the feature a code from its name and type, another one
+
+  @CDCNC-B10 @unit-level
+  Scenario: A malformed sub-code is given the code it stands for
+    Given a spec with "PQRST-b02" and a feature with "PQRST-B01#2"
+    When the fixes are planned
+    Then they are given "PQRST-B02" and "PQRST-B01#02"
+
+  @CDCNC-B11 @unit-level
+  Scenario: What no rule can fix is given no code, with what a person decides
+    Given a rule numbered past 99, a token whose rule and the code it stands for are both defined, a rule defined under another unit's code, and a code file holding its unit's code as its own
+    When the fixes are planned
+    Then none is given a code, and each says what a person decides
+
+  @CDCNC-B12 @unit-level
+  Scenario: RewriteSubCodes rewrites only the tokens it is given
+    Given a text with three malformed codes and fixes for two of them
+    When it is rewritten
+    Then the two are rewritten and the third is left as written

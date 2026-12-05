@@ -2307,3 +2307,91 @@ func TestModules(t *testing.T) {
 		}
 	})
 }
+
+// An implicit gate runs in every project without being declared; a declaration rules it, and
+// `enabled: false` switches any gate off.
+func TestImplicitGates(t *testing.T) {
+	SetCanonicalGateResolver(func(name string) (Gate, bool) {
+		if name != "code-conforms" {
+			return Gate{}, false
+		}
+		return Gate{Name: "code-conforms", ID: "code-conforms", Check: "code-conforms", On: []string{"spec"}, Blocking: Bool(false)}, true
+	})
+	t.Cleanup(func() { SetCanonicalGateResolver(nil) })
+	find := func(c *Config, name string) *Gate {
+		for i := range c.Gates {
+			if c.Gates[i].Name == name {
+				return &c.Gates[i]
+			}
+		}
+		return nil
+	}
+	t.Run("CNFGO-B93: An implicit gate runs undeclared, and a declaration of it rules", func(t *testing.T) {
+		c, err := load(t, "version: 8\n")
+		if err != nil {
+			t.Fatal(err)
+		}
+		g := find(c, "code-conforms")
+		if g == nil || !g.Implicit || g.IsBlocking() || g.Check != "code-conforms" {
+			t.Fatalf("an undeclared implicit gate must run from the catalog, informative: %+v", g)
+		}
+		c, err = load(t, "version: 8\ngates:\n  - name: code-conforms\n    blocking: true\n")
+		if err != nil {
+			t.Fatal(err)
+		}
+		n := 0
+		for _, x := range c.Gates {
+			if x.Name == "code-conforms" {
+				n++
+			}
+		}
+		if g := find(c, "code-conforms"); n != 1 || g.Implicit || !g.IsBlocking() || g.Check != "code-conforms" {
+			t.Errorf("a declared implicit gate runs once, as declared, inheriting the rest: %d %+v", n, g)
+		}
+	})
+	t.Run("CNFGO-B94: A gate declared enabled false does not run, no suggestion names it, and saving keeps the declaration", func(t *testing.T) {
+		SetGateCatalog(func() []Gate {
+			return []Gate{{Name: "code-conforms", Check: "code-conforms", On: []string{"spec"}}}
+		})
+		t.Cleanup(func() { SetGateCatalog(nil) })
+		p := filepath.Join(t.TempDir(), "anchors.yaml")
+		if err := os.WriteFile(p, []byte("version: 8\nlayers:\n  s:\n    kind: spec\n    pattern: \"*.spec.md\"\ngates:\n  - name: code-conforms\n    enabled: false\n  - name: other\n    check: x\n    on: [spec]\n    enabled: false\n"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		c, err := Load(p)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if find(c, "code-conforms") != nil || find(c, "other") != nil || !c.GateDisabled("code-conforms") || !c.GateDisabled("other") {
+			t.Fatalf("a gate switched off must not run: %+v", c.Gates)
+		}
+		for _, g := range c.ApplicableUndeclared() {
+			if g.Name == "code-conforms" {
+				t.Error("a gate switched off is no suggestion")
+			}
+		}
+		if err := Save(c, p); err != nil {
+			t.Fatal(err)
+		}
+		b, _ := os.ReadFile(p)
+		if !strings.Contains(string(b), "enabled: false") || strings.Count(string(b), "name: code-conforms") != 1 {
+			t.Errorf("saving must keep the switched-off declarations:\n%s", b)
+		}
+	})
+	t.Run("CNFGO-B93: Saving leaves an implicit gate out of the file", func(t *testing.T) {
+		p := filepath.Join(t.TempDir(), "anchors.yaml")
+		if err := os.WriteFile(p, []byte("version: 8\n"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		c, err := Load(p)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := Save(c, p); err != nil {
+			t.Fatal(err)
+		}
+		if b, _ := os.ReadFile(p); strings.Contains(string(b), "code-conforms") {
+			t.Errorf("an implicit gate is Anchors' default, never written:\n%s", b)
+		}
+	})
+}

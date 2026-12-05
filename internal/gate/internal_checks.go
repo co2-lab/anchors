@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 
@@ -79,6 +80,7 @@ var checkersWithGraph = map[string]func(content string, n mapx.Node, root string
 	"code-reference-valid":            checkCodeReferenceValid,
 	"symbol-exists":                   checkSymbolExists,
 	"cross-unit-citation":             checkCrossUnitCitation,
+	"code-conforms":                   checkCodeConforms,
 	"scenario-asserts":                checkScenarioAsserts,
 	"domain-declared":                 checkDomainDeclared,
 	"rule-uses-declared":              checkRuleUsesDeclared,
@@ -502,6 +504,12 @@ func checkHeaderConforms(content string, n mapx.Node, cfg *config.Config) (Verdi
 		return Fail, i18n.T("gate.header.missing_block")
 	}
 	content = string(block)
+	// A `code:` or `ref:` whose value is not an identity code is not read as one: without
+	// naming it, the file was told it has no identity, and whoever wrote `code: foo-1` went
+	// looking for a missing line that was there.
+	if field, value, ok := malformedHeaderCode(content); ok {
+		return Fail, i18n.T("gate.header.code_malformed", field, value, codeLengthsText())
+	}
 	// A guide or a document belongs to no unit: no spec owns it and it points at none, so
 	// its minimal honest identity is the layer it is in — the same as a recognized layer's.
 	// A test SUPPORT file — helpers and fixtures shared by other tests — belongs to no
@@ -529,6 +537,43 @@ func checkHeaderConforms(content string, n mapx.Node, cfg *config.Config) (Verdi
 		return Fail, i18n.T("gate.header.governed_missing_id")
 	}
 	return Pass, ""
+}
+
+// headerCodeValueRE captures each `code:` and `ref:` line of a header with its whole value.
+var headerCodeValueRE = regexp.MustCompile(`(?m)` + config.HeaderLinePrefix + `(code|ref):[^\S\n]*([^\n]*)$`)
+
+// malformedHeaderCode returns the first `code:` or `ref:` value of a header block that is
+// not an identity code — upper-case letters and digits, at a length the project declares.
+// A `ref:` may list several codes, separated by commas or spaces; a block comment's closer
+// ends the value.
+func malformedHeaderCode(block string) (field, value string, ok bool) {
+	valid := regexp.MustCompile(`^[A-Z0-9]` + config.CodeLengthPattern() + `$`)
+	for _, m := range headerCodeValueRE.FindAllStringSubmatch(block, -1) {
+		v := m[2]
+		for _, closer := range []string{"-->", "*/"} {
+			if i := strings.Index(v, closer); i >= 0 {
+				v = v[:i]
+			}
+		}
+		for _, c := range strings.FieldsFunc(v, func(r rune) bool { return r == ',' || r == ' ' || r == '\t' || r == '\r' }) {
+			if !valid.MatchString(c) {
+				return m[1], c, true
+			}
+		}
+	}
+	return "", "", false
+}
+
+// codeLengthsText is the lengths the project declares, for a reader: "5", "4 or 5".
+func codeLengthsText() string {
+	ls := make([]string, 0, len(config.CodeLengths))
+	for _, l := range config.CodeLengths {
+		ls = append(ls, strconv.Itoa(l))
+	}
+	if len(ls) <= 1 {
+		return strings.Join(ls, "")
+	}
+	return strings.Join(ls[:len(ls)-1], ", ") + " or " + ls[len(ls)-1]
 }
 
 // checkOwnCode: does the header carry the file's OWN code, and is no other file in the map

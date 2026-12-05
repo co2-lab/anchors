@@ -1917,3 +1917,24 @@ func TestCoverageDelta_baseline(t *testing.T) {
 		t.Errorf("a rise from 0%% is measured: %v %s", v, msg)
 	}
 }
+
+// A `code:` or `ref:` whose value is no identity code is named as such, not as a header with
+// no identity.
+func TestHeaderValid_namesAMalformedCode(t *testing.T) {
+	t.Run("INCHN-B45: A code or ref that is no identity code fails naming the value and the shape of a code", func(t *testing.T) {})
+	hv := checkersWithGraph["header-valid"]
+	n := mapx.Node{ID: "src/pay.go", Kind: mapx.KindCode}
+	for _, bad := range []string{"code: foo-1", "code: ABCDEFG", "code: PAYMT\n//   ref: paymn", "code: PAYMT\n//   ref: PAYMN, PAY1"} {
+		header := "// @anchors\n//   " + bad + "\n\npackage src\n"
+		v, msg := hv(header, n, "", nil, testkit.WithComments(nil))
+		if v != Fail || !strings.Contains(msg, "is not an identity code") || !strings.Contains(msg, "code_lengths") {
+			t.Errorf("%q: want a failure naming the malformed value, got %v (%s)", bad, v, msg)
+		}
+	}
+	if v, msg := hv("// @anchors\n//   code: PAYMT\n//   ref: PAYMN, PAYRF\n\npackage src\n", n, "", nil, testkit.WithComments(nil)); v != Pass {
+		t.Errorf("well-formed codes must pass: %v (%s)", v, msg)
+	}
+	if v, msg := hv("<!-- @anchors\n  code: PAYMN -->\n# Pay\n", mapx.Node{ID: "src/pay.spec.md", Kind: mapx.KindSpec}, "", nil, testkit.WithComments(nil)); v != Pass {
+		t.Errorf("a block closer after the code is not part of it: %v (%s)", v, msg)
+	}
+}

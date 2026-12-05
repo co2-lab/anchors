@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:b455c9e6d65f896f — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:1dca223b88250411 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1547,6 +1547,8 @@ in `layers/`.
 - [GVGDG-B31 — The spec guide says a layer may declare the sections its code calls for (`requires_sections`), that `section-required` fails a spec missing one its code triggers, and that a unit with none of it writes the section saying so.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B32 — The review guide says that with `push_review` whoever pushes reviews what the push sends: runs the judgment gates the commits reach and commits the map, reviews with the guide's ruler, and records the verdict with `anchors push-review --ok` or `--fail`, saying what was validated and how; a failed review stops the push until an ok one; and with `require_gates`, a commit-message waiver is settled before the push, a waiver meant for the remote going in the artifact.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+
+- [GVGDG-B33 — `anchors guide gates <gate>` says an implicit gate runs without being declared, and that a declaration makes it bar and `enabled: false` switches it off; a gate the project declares `enabled: false` is said to be switched off. (`explainGate`)](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B21 — The spec guide ties every validation of a visual unit to a State Flow transition (or `@no-state: <reason>`) and every error to the message it shows (or `@no-message: <reason>`), and the test and feature guides ask a visual-regression capture of every message as of every state.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
@@ -3366,7 +3368,7 @@ in `layers/`.
 
 - [RPRTS-B09 — The structure perspective counts nodes by kind, gives the totals, lists the guides with how many nodes each governs, and the identity collisions, the orphans (specs with no implementation) and the missing identities the health validator found.](layers/comando.md#rprts--reports--markdown-perspectives-on-what-anchors-already-measures-written-into-docs)
 
-- [RPRTS-B10 — The configuration perspective lists the declared layers, governance rules, gates with their kind and force, the co-location setting, the guides with no governance and the kinds with no gate.](layers/comando.md#rprts--reports--markdown-perspectives-on-what-anchors-already-measures-written-into-docs)
+- [RPRTS-B10 — The configuration perspective lists the declared layers, governance rules, gates with their kind and force, the implicit gates apart — they run without being declared —, the co-location setting, the guides with no governance and the kinds with no gate.](layers/comando.md#rprts--reports--markdown-perspectives-on-what-anchors-already-measures-written-into-docs)
 
 - [RPRTS-B11 — The issues perspective counts issues per state, then lists the open issues waiting on the user, the open agent work and the deferred ones, each list only when not empty, then the live tasks or an empty queue.](layers/comando.md#rprts--reports--markdown-perspectives-on-what-anchors-already-measures-written-into-docs)
 
@@ -3925,6 +3927,10 @@ in `layers/`.
 - [CNFGO-B91 — A record layer says which of its codes must carry a measure (`measured:`) and which a feature scenario must cite (`accepted:`), each a regular expression of codes (MSGTR).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-B92 — A record layer of the risk module says, in the project's words, the header of each field (`columns:`), the number of each word of its scale (`scale:`), the exposure from which an open risk must respond (`respond_at:`), the roles that may own a risk (`owners:`), its severities' canonical names (`severities:`) and each canonical severity's deadline in days (`deadlines:`) (RSKGT). (`DeadlineDays`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+
+- [CNFGO-B93 — An implicit gate (`ImplicitGates`) runs in every project without being declared, from the catalog's entry, and is never written by `Save`; declared, it runs once, as declared, inheriting what the declaration leaves out. (`applyImplicitGates`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+
+- [CNFGO-B94 — A gate declared `enabled: false` does not run — it is dropped at load —, no catalog suggestion names it again, and `Save` writes its declaration back as it was. (`GateDisabled`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-I01 — What the configuration writer saves, the loader reads back with the same layers and gates (`Save`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
@@ -5577,6 +5583,8 @@ in `layers/`.
 - [INCHN-B43 — `coverage-delta` on a file never measured is pending, as `line-coverage` is; on a file measured once — its first ingestion, no earlier measure — it skips, nothing to compare; an earlier measure of 0% is a baseline like any other: a rise or a hold passes, a fall cannot happen. (`checkCoverageDelta`, `PrevMeasured`)](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function)
 
 - [INCHN-B44 — `mutation-score` reads the score without the survivors the tool marks static — they run only when the module loads — and names their count in the detail, whatever the verdict; a file whose only survivors are static does not apply, naming them. (`staticNote`)](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function)
+
+- [INCHN-B45 — `header-valid` fails a header whose `code:` or `ref:` value is not an identity code — upper-case letters and digits at a length `code_lengths` declares —, naming the field, the value and that shape, instead of saying the file has no identity: the line is there and is not read. Each code of a `ref:` list is confronted, and a block comment's closer ends the value. (`malformedHeaderCode`)](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function)
 
 - [INCHN-B15 — A file of a layer the project declares `headless` — the flows of an E2E runner, whose identity is in their file name and whose format is the runner's — steps aside from the header ruler; the core knows no runner's format, and a test of another layer is still charged.](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function)
 
@@ -7830,6 +7838,10 @@ in `layers/`.
 
 - [CDGNC-B11 — A name's letters are taken without their accents (`à` → `a`, `ç` → `c`), and any other character outside A–Z and 0–9 ends a word: the code is always letters and digits, whatever language the name is written in. (`asciiName`)](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name)
 
+- [CDGNC-B12 — A code is generated at a given length, apart from the length the generator emits, without changing it: the same compression at that number of slots. (`GenerateAt`)](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name)
+
+- [CDGNC-B13 — A code is derivable from names when it is the code generated for one of them at the code's own length — a length the project declares —, with the module prefix when there is one, or that code with one letter after the prefix changed, as a collision is resolved; otherwise the codes generated for the names at that length are returned as what was expected, and a code of a length the project does not declare is derivable from nothing. (`Derivable`)](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name)
+
 - [CDGNC-I01 — The same name and the same taken codes always give the same code, and a resolved collision is never a taken code.](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name)
 
 - [CDGNC-X01 — Does not guarantee a free code when every variation is taken: it then returns the generated code, taken as it is.](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name)
@@ -7935,6 +7947,8 @@ in `layers/`.
 - [GTMTG-B17 — The files git reads as moved since HEAD — staged or in the tree, decided by their content as `git status` decides it — are given from their old path to their new one, relative to the root; none outside git or before a first commit. (`Renames`)](layers/infra.md#gtmtg--gitmeta--what-git-knows-about-the-files-last-commit-dates-pending-changes-head-dirty-count)
 
 - [GTMTG-B18 — A merge commit counts, in the bulk reader, for the files it changed against every parent — a conflict resolved, a header dated in the merge —, as the one-file reader counts it; a file that came from one side unchanged keeps the day of that side's commit. (`AllCommitDates`)](layers/infra.md#gtmtg--gitmeta--what-git-knows-about-the-files-last-commit-dates-pending-changes-head-dirty-count)
+
+- [GTMTG-B19 — The paths each file had before are read from the renames git finds in the history of HEAD, followed back to the first, with the moves since HEAD, newest first; read once per root and HEAD, none outside git or before a first commit. (`PastPaths`)](layers/infra.md#gtmtg--gitmeta--what-git-knows-about-the-files-last-commit-dates-pending-changes-head-dirty-count)
 
 - [GTMTG-X01 — The dirty count never answers 0 when it could not count: outside a repository or without git it answers a negative number.](layers/infra.md#gtmtg--gitmeta--what-git-knows-about-the-files-last-commit-dates-pending-changes-head-dirty-count)
 
@@ -8046,7 +8060,7 @@ in `layers/`.
 
 - [DCTRO-B13 — A guide that is the source of no `governs` edge is a warning `guide-sem-governo`.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
-- [DCTRO-B14 — A spec, feature or test kind present in the map that no gate confronts is a warning `kind-sem-gate`; code and documents may legitimately have no gate of their own.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+- [DCTRO-B14 — A spec, feature or test kind present in the map that no gate confronts is a warning `kind-sem-gate`; code and documents may legitimately have no gate of their own; an implicit gate, which confronts every kind with Anchors' own grammar, covers none.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-B15 — A perspective in a gate's `skip_on` other than `change` or `all` is a warning `skip-on-invalido` on the gate, quoting the value.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
@@ -8254,7 +8268,7 @@ in `layers/`.
 
 - [DFGTD-B12 — The gate is of the BLOCKING class: a new project is born with it blocking, and an existing one takes it through the same maturation as every structural gate — informative until the project promotes it. It never depends on an ingested signal, so it can block from day one.](layers/infra.md#dfgtd--defaultgates--the-gates-a-project-is-born-with-by-artifact-and-by-project-age-and-the-canonical-gate-catalog)
 
-- [DFGTD-B13 — Choosing every artifact `anchors init` offers (ARCHR-B01) seeds every gate of the catalog, the code gates included.](layers/infra.md#dfgtd--defaultgates--the-gates-a-project-is-born-with-by-artifact-and-by-project-age-and-the-canonical-gate-catalog)
+- [DFGTD-B13 — Choosing every artifact `anchors init` offers (ARCHR-B01) seeds every gate of the catalog, the code gates included — but the implicit gates (`config.ImplicitGates`), which run undeclared and are in the catalog only so a declaration of one inherits what it leaves out. (`ImplicitCatalog`)](layers/infra.md#dfgtd--defaultgates--the-gates-a-project-is-born-with-by-artifact-and-by-project-age-and-the-canonical-gate-catalog)
 
 - [DFGTD-B14 — The gates that run on specs, features and tests — documentation, doctrine, flags, failures, the way back of the unit, the contracted document and the justified change — are seeded without plans; the justified-change gate then runs on specs alone, and the gates that run only on plans are not seeded.](layers/infra.md#dfgtd--defaultgates--the-gates-a-project-is-born-with-by-artifact-and-by-project-age-and-the-canonical-gate-catalog)
 
@@ -10151,4 +10165,46 @@ in `layers/`.
 - [UPOWP-I01 — Nothing after the header's comment is part of the header, whichever of the comment forms opened it.](layers/scan.md#upowp--upstreamownership--which-files-anchors-still-owns-in-a-project-and-where-a-files-anchors-header-begins-and-ends)
 
 - [UPOWP-X01 — Ownership is decided by the marker and the directory alone; the file's name and contents otherwise are not consulted.](layers/scan.md#upowp--upstreamownership--which-files-anchors-still-owns-in-a-project-and-where-a-files-anchors-header-begins-and-ends)
+
+## spec
+
+### [CDFXC — CodeFix — `anchors code fix`: every code that leaves Anchors' rules, rewritten into the one they give](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
+
+- [CDFXC-B01 — `--dry` lists each fix — the wrong code, the code that replaces it, the file and line —, the fixes left out, and what no rule fixes with what a person decides, and writes nothing. (`codeFixText`)](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
+
+- [CDFXC-B02 — Without `--dry` every fix is written: the sub-codes where they are written, then the own codes renamed across the project as a migration renames them, a unit's testIDs with them; the bare mentions left are listed, and the map is rebuilt. (`applyCodeFixes`, `rebuildMapAfterFix`)](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
+
+- [CDFXC-B03 — `--only` writes only the fixes it names and `--skip` leaves those it names, each by the wrong code as written, the path or a glob over it; `--skip` wins, and a fix with no code is never written. (`planCodeFix`, `matchesAnyFix`)](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
+
+- [CDFXC-B04 — `--json` writes the report as `anchors.codefix/v1`: whether it was written, the fixes, those left out, those with no fix, and the bare mentions. (`CodeFixReport`)](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
+
+- [CDFXC-B05 — A project whose codes all follow the rules is told so.](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
+
+- [CDFXC-E01 — No map built](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
+
+### [CDCNC — CodeConforms — every code is one Anchors' rules give](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
+
+- [CDCNC-B01 — A file's own code that is the code the generator gives for one of its names — its name and type, its unit's name, its folder when its name is a role in it, a markdown file's title —, at a length the project declares and with its layer's module prefix, or that code with one letter after the prefix changed, as a collision is resolved, passes; any other fails, naming the code and the codes the generator gives, and the two ways out. (`ownCodeOff`, `code.Derivable`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
+
+- [CDCNC-B02 — The names are read at every path git says the file had — renamed in a commit or since HEAD —, so a renamed file keeps the code it was born with. (`gitmeta.PastPaths`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
+
+- [CDCNC-B03 — `@code-chosen: <why>` in the header waives the own code; written with no reason it waives nothing, and the failure says the reason is missing.](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
+
+- [CDCNC-B04 — An own code of no declared shape is not confronted by this gate — the shape is `header-valid`'s —, and a file with no header has no own code to confront; its sub-codes still are.](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
+
+- [CDCNC-B05 — A token shaped like a rule's code whose prefix, in any case, is a unit of the map and that leaves the grammar — the prefix or the letters not upper case, more than two letters, a number not of two digits, a suffix not of two — fails, naming the token, its line and what of it leaves; a revision's four digits are its grammar, and a prefix that is no unit is not read. (`malformedSubCodes`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
+
+- [CDCNC-B06 — A spec defining a rule — at the start of a line, an item, a heading or a table's first cell — under another unit's code fails, naming the rule, its line and its own unit. (`foreignDefinitions`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
+
+- [CDCNC-B07 — A binary file leaves without a verdict.](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
+
+- [CDCNC-B08 — The catalog holds the gate for every governed kind, informative, and `init` does not seed it: it runs undeclared. (`ImplicitCatalog`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
+
+- [CDCNC-B09 — `PlanCodeFixes` gives each own code the gate fails the code the generator gives the file now — an owner's, a file whose header refs no unit, from the unit's name, another's from its name and type —, unique against every code of the map and every code the plan gave; it marks an owner's fix as the unit's. (`PlanCodeFixes`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
+
+- [CDCNC-B10 — `PlanCodeFixes` gives each malformed sub-code the code it stands for — prefix and letters upper case, number and suffix in two digits.](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
+
+- [CDCNC-B11 — `PlanCodeFixes` gives no code, saying what a person decides, to: a number past 99 or three letters; a token whose rule the spec defines while it defines the code it stands for too — renaming would merge two rules —; a rule defined under another unit's code; a unit's code held as the own code of a file that refs it; an own code the generator finds no free code for.](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
+
+- [CDCNC-B12 — `RewriteSubCodes` rewrites, in a text, only the tokens it is given, each as its code, and says how many. (`RewriteSubCodes`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
 

@@ -10,6 +10,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/gate"
 	"github.com/co2-lab/anchors/internal/health"
 	"github.com/co2-lab/anchors/internal/i18n"
@@ -147,11 +148,19 @@ func renderConfig(ctx reportCtx) string {
 			fmt.Fprintf(&b, "- `%s` governs the tag `%s`\n", gr.From, gr.Governs)
 		}
 	}
-	fmt.Fprintf(&b, "\n## Declared gates (%d)\n\n", len(ctx.cfg.Gates))
-	if len(ctx.cfg.Gates) == 0 {
+	var declared, implicit []config.Gate
+	for _, gt := range ctx.cfg.Gates {
+		if gt.Implicit {
+			implicit = append(implicit, gt)
+		} else {
+			declared = append(declared, gt)
+		}
+	}
+	fmt.Fprintf(&b, "\n## Declared gates (%d)\n\n", len(declared))
+	if len(declared) == 0 {
 		b.WriteString("_No gate._ Consider `anchors init` to seed the defaults.\n")
 	} else {
-		for _, gt := range ctx.cfg.Gates {
+		for _, gt := range declared {
 			force := "informative"
 			if gt.IsBlocking() {
 				force = "blocking"
@@ -163,6 +172,12 @@ func renderConfig(ctx reportCtx) string {
 				kind = "external: " + gt.Run
 			}
 			fmt.Fprintf(&b, "- `%s` (%s, %s) over %v\n", gt.Name, kind, force, gt.On)
+		}
+	}
+	if len(implicit) > 0 {
+		fmt.Fprintf(&b, "\n## Implicit gates (%d) — run without being declared\n\n", len(implicit))
+		for _, gt := range implicit {
+			fmt.Fprintf(&b, "- `%s` over %v\n", gt.Name, gt.On)
 		}
 	}
 	b.WriteString("\n## Derived (co-location): ")

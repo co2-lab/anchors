@@ -2,7 +2,7 @@
 # @anchors
 #   code: GGFGV
 #   ref: GVGDG
-#   updated_at: 2026-11-11
+#   updated_at: 2026-12-05
 #   layer: feature
 
 @GVGDG
@@ -218,6 +218,12 @@ Feature: GovernanceGuides — the guides an agent reads to operate Anchors, and 
     Given a project declaring a blocking gate and an informative one
     When the gates guide lists them, with --all, explains the blocking one, one of the catalog it does not declare, a judgment gate, and a name nowhere
     Then each is listed with bars or informs, the catalog's others appear with --all, each explanation says what it measures, whether it bars here, the ways out with the waiver in its name and its page, the judgment's question, and the unknown name is refused pointing to --all
+
+  @GVGDG-B33 @unit-level
+  Scenario: The gates guide says a gate runs undeclared, or is switched off
+    Given a project declaring no gate, then one switching the implicit gate off
+    When the gates guide explains the implicit gate
+    Then it says the gate runs without being declared and how to make it bar or switch it off, and then that it is switched off
 
   @GVGDG-B31 @unit-level
   Scenario: The spec guide explains the sections a layer calls for

@@ -785,3 +785,20 @@ func TestReviewGuideTeachesThePushReview(t *testing.T) {
 		}
 	}
 }
+
+func TestGatesGuide_implicitAndSwitchedOff(t *testing.T) {
+	t.Run("GVGDG-B33: The gates guide says a gate runs undeclared, or is switched off", func(t *testing.T) {})
+	root := t.TempDir()
+	if err := os.WriteFile(filepath.Join(root, "anchors.yaml"), []byte("version: 8\nlayers: {}\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if one := guideOut(t, "gates", "code-conforms", "--root", root); !strings.Contains(one, "implicit gate") || !strings.Contains(one, "enabled: false") {
+		t.Errorf("an implicit gate says it runs undeclared and how to switch it off:\n%s", one)
+	}
+	if err := os.WriteFile(filepath.Join(root, "anchors.yaml"), []byte("version: 8\nlayers: {}\ngates:\n  - name: code-conforms\n    enabled: false\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if off := guideOut(t, "gates", "code-conforms", "--root", root); !strings.Contains(off, "switched off") {
+		t.Errorf("a gate switched off says so:\n%s", off)
+	}
+}

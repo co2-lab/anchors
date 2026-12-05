@@ -3299,3 +3299,19 @@ func TestCheckBaseRefusals(t *testing.T) {
 		t.Errorf("a base the clone does not have: %v", err)
 	}
 }
+
+func TestCheckRunsTheImplicitGateUndeclared(t *testing.T) {
+	t.Run("CNFGO-B93: An implicit gate runs undeclared, and a declaration of it rules", func(t *testing.T) {})
+	englishOutput(t)
+	prev := config.ImplicitGates
+	config.ImplicitGates = []string{"code-conforms"}
+	t.Cleanup(func() { config.ImplicitGates = prev })
+	dir := qProject(t, checkYAML, checkFiles(), checkGraph())
+	out, err := runQ(t, newCheckCmd(), "--root", dir, "--all", "--no-record")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(out, "code-conforms") || !strings.Contains(out, "3 nodes, 5 gates") {
+		t.Errorf("check runs the implicit gate beside the declared ones:\n%s", out)
+	}
+}

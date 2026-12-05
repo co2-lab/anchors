@@ -657,3 +657,29 @@ func TestUnstagedChangesOnce(t *testing.T) {
 		}
 	})
 }
+
+func TestPastPaths(t *testing.T) {
+	t.Run("GTMTG-B19: The paths a file had before are read from the history and the moves since HEAD", func(t *testing.T) {})
+	d := gitRepo(t)
+	body := []byte("export const pay = 1\nexport const fee = 2\nexport const tax = 3\n")
+	os.WriteFile(filepath.Join(d, "a.ts"), body, 0o644)
+	if PastPaths(d) != nil {
+		t.Error("before a first commit there is no history")
+	}
+	commitOn(t, d, "2026-01-10", "first")
+	mv := func(from, to string) {
+		cmd := exec.Command("git", "-C", d, "mv", from, to)
+		cmd.Env = shell.WithoutRepoEnv(os.Environ())
+		if out, err := cmd.CombinedOutput(); err != nil {
+			t.Fatalf("mv: %v %s", err, out)
+		}
+	}
+	mv("a.ts", "b.ts")
+	commitOn(t, d, "2026-01-11", "to b")
+	mv("b.ts", "c.ts")
+	commitOn(t, d, "2026-01-12", "to c")
+	mv("c.ts", "d.ts")
+	if got := PastPaths(d)["d.ts"]; !reflect.DeepEqual(got, []string{"c.ts", "b.ts", "a.ts"}) {
+		t.Errorf("the paths d.ts had, newest first: %v", got)
+	}
+}

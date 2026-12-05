@@ -91,10 +91,17 @@ func TestEveryOfferedArtifactSeedsTheFullCatalog(t *testing.T) {
 		offered[n] = true
 	}
 	seeded := gateNames(DefaultGates(offered, true))
+	implicit := map[string]bool{}
+	for _, n := range config.ImplicitGates {
+		implicit[n] = true
+	}
 	for _, g := range canonicalCatalog() {
-		if !seeded[g.Name] {
+		if !seeded[g.Name] && !implicit[g.Name] {
 			t.Errorf("gate %q is in the catalog but no init answer seeds it", g.Name)
 		}
+	}
+	if seeded["code-conforms"] {
+		t.Error("an implicit gate runs undeclared and must not be seeded")
 	}
 	if !seeded["no-secret-leaked"] || !seeded["layer-boundary"] {
 		t.Error("the code gates must be seeded when every offered artifact is chosen")

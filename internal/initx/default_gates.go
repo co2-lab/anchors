@@ -1305,10 +1305,22 @@ func CanonicalGate(name string) (config.Gate, bool) {
 // nomeados de forma única, então ligar tudo não gera colisão — só a união.
 func canonicalCatalog() []config.Gate {
 	// `false`: aqui só importa QUAIS gates existem, não o estado de maturação deles.
-	return DefaultGates(map[string]bool{
+	return append(DefaultGates(map[string]bool{
 		"spec": true, "feature": true, "test": true,
 		"code": true, "guide": true, "plan": true,
-	}, false)
+	}, false), ImplicitCatalog()...)
+}
+
+// ImplicitCatalog are the gates that run in every project undeclared (config.ImplicitGates):
+// in the catalog, so a declaration of one inherits what it leaves out, and never seeded by
+// `init`, since they need no declaration.
+func ImplicitCatalog() []config.Gate {
+	return []config.Gate{{
+		Name: "code-conforms", ID: "code-conforms", Check: "code-conforms",
+		On:       []string{"spec", "feature", "code", "test", "guide", "doc", "plan", "product", "flag"},
+		Blocking: config.Bool(false),
+		Measures: "each code is one Anchors' rules give: a file's own code is the generator's for its name, and a rule's or scenario's code follows the grammar",
+	}}
 }
 
 // init registra o catálogo canônico no pacote `config`, que o usa para completar os

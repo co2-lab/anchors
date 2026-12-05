@@ -333,8 +333,11 @@ Um gate canônico precisa só do nome — `- name: unit-complete` — e herda o 
 | `min_coverage:` | para o `line-coverage`: o piso, 70 quando não declarado |
 | `coverage_floors:` | para o `line-coverage`: um piso por glob, cada um com o seu `why` — `{"cmd/**": {min: 40, why: "..."}}` |
 | `no_signal:` | alvos sem nada a medir, cada um com o motivo |
+| `enabled: false` | desliga o gate: ele não roda, e nenhuma sugestão volta a citá-lo |
 
 O `anchors doctor` lista todo gate do catálogo que cobre suas camadas e não está declarado, e o `anchors check --all` diz quantos numa linha.
+
+**Gates implícitos.** Um gate roda em todo projeto sem ser declarado: o `code-conforms`, que confronta cada código com as regras do próprio Anchors — o código próprio de um arquivo é o que o gerador dá para o nome dele, e o código de uma regra ou de um cenário segue a gramática (`CODE-B01`, `CODE-B01#02`, `CODE-R0001`). Ele roda informativo. Declare-o para barrar (`- name: code-conforms` com `blocking: true`), ou desligue-o com `enabled: false`. Um código escolhido à mão diz o porquê no cabeçalho, `@code-chosen: <por quê>`; o `anchors code fix` reescreve os outros (`--dry` só lista).
 
 ---
 

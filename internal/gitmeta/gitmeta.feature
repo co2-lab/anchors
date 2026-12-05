@@ -2,7 +2,7 @@
 # @anchors
 #   code: GTFTA
 #   ref: GTMTG
-#   updated_at: 2026-11-19
+#   updated_at: 2026-12-05
 #   layer: feature
 
 @GTMTG
@@ -145,3 +145,9 @@ Feature: GitMeta — what git knows about the files: last commit dates, pending 
     Given a.md staged at v2, and b.md staged at v2 and then changed to v3 in the tree
     When a run asks about each
     Then b.md has changes outside the index and a.md does not, and outside a repository it cannot be told
+
+  @GTMTG-B19 @unit-level
+  Scenario: The paths a file had before are read from the history and the moves since HEAD
+    Given a file committed, renamed in a commit, renamed again in another, then moved and not committed
+    When the past paths are read
+    Then the file's path now lists the three it had, newest first, and nothing is read before a first commit

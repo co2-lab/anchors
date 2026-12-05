@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CNFGO
-  updated_at: 2026-12-01
+  updated_at: 2026-12-05
   layer: config
 -->
 # Config — loads the project's anchors.yaml, refuses what it cannot honour, and answers every setting with its default
@@ -176,6 +176,8 @@ patterns a spec governs.
 | `CNFGO-B90` | A module's judgment gate that names no guide reads the module's method guide: the judge reads the method the project declared, else the default guide Anchors ships for the module, by URL. (`moduleGuides`, `MethodOf`, `DefaultMethods`) |
 | `CNFGO-B91` | A record layer says which of its codes must carry a measure (`measured:`) and which a feature scenario must cite (`accepted:`), each a regular expression of codes (MSGTR). |
 | `CNFGO-B92` | A record layer of the risk module says, in the project's words, the header of each field (`columns:`), the number of each word of its scale (`scale:`), the exposure from which an open risk must respond (`respond_at:`), the roles that may own a risk (`owners:`), its severities' canonical names (`severities:`) and each canonical severity's deadline in days (`deadlines:`) (RSKGT). (`DeadlineDays`) |
+| `CNFGO-B93` | An implicit gate (`ImplicitGates`) runs in every project without being declared, from the catalog's entry, and is never written by `Save`; declared, it runs once, as declared, inheriting what the declaration leaves out. (`applyImplicitGates`) |
+| `CNFGO-B94` | A gate declared `enabled: false` does not run — it is dropped at load —, no catalog suggestion names it again, and `Save` writes its declaration back as it was. (`GateDisabled`) |
 
 ## Invariants
 

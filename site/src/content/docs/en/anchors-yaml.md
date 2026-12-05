@@ -329,8 +329,11 @@ A canonical gate needs only its name — `- name: unit-complete` — and inherit
 | `min_coverage:` | for `line-coverage`: the floor, 70 when undeclared |
 | `coverage_floors:` | for `line-coverage`: a floor per glob, each with its `why` — `{"cmd/**": {min: 40, why: "..."}}` |
 | `no_signal:` | targets with nothing to measure, each with its reason |
+| `enabled: false` | switches the gate off: it does not run, and no suggestion names it again |
 
 `anchors doctor` names every catalog gate that covers your layers and is not declared, and `anchors check --all` says how many in one line.
+
+**Implicit gates.** One gate runs in every project without being declared: `code-conforms`, which confronts every code with Anchors' own rules — a file's own code is the one the generator gives for its name, and a rule's or a scenario's code follows the grammar (`CODE-B01`, `CODE-B01#02`, `CODE-R0001`). It runs informative. Declare it to make it bar (`- name: code-conforms` with `blocking: true`), or switch it off with `enabled: false`. A code chosen by hand says why in its header, `@code-chosen: <why>`; `anchors code fix` rewrites the others (`--dry` lists them).
 
 ---
 

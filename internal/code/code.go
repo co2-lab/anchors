@@ -133,15 +133,21 @@ func Generate(name string) string { return GenerateWithPrefix(name, "") }
 // preenchendo o resto dos slots. Sem prefixo, é a Camada 2 pura (compressão do nome).
 // Espelha o SPEC_GUIDE: ≥4 palavras → iniciais; 2-3 → consoantes 2+2; 1 → consoantes
 // e depois vogais. Sempre padronizado para Slots com X-padding.
-func GenerateWithPrefix(name, prefix string) string {
+func GenerateWithPrefix(name, prefix string) string { return GenerateAt(name, prefix, Slots) }
+
+// GenerateAt is GenerateWithPrefix at a given code length, apart from the generated one
+// (`Slots`): a reader that asks which codes the generator gives at every length the project
+// declares asks it without changing what the generator emits.
+func GenerateAt(name, prefix string, slots int) string {
+	pad := func(s string) string { return padTo(s, slots) }
 	name = asciiName(name)
 	if prefix != "" {
 		p := strings.ToUpper(prefix)
-		if len(p) > Slots {
-			p = p[:Slots]
+		if len(p) > slots {
+			p = p[:slots]
 		}
 		// distintivo: comprime o nome nos slots restantes
-		rest := Slots - len(p)
+		rest := slots - len(p)
 		distinct := lettersFrom(StripGeneric(name), rest, true)
 		return pad(p + string(distinct))
 	}
@@ -156,17 +162,17 @@ func GenerateWithPrefix(name, prefix string) string {
 
 	var picked []byte
 	switch {
-	case len(words) >= Slots:
-		// iniciais das primeiras Slots palavras
+	case len(words) >= slots:
+		// iniciais das primeiras slots palavras
 		for _, w := range words {
-			if len(picked) >= Slots {
+			if len(picked) >= slots {
 				break
 			}
 			picked = append(picked, upper(w[0]))
 		}
 	case len(words) >= 2:
 		// distribui os slots entre as palavras: consoantes de cada, 2+2 típico
-		per := Slots / len(words)
+		per := slots / len(words)
 		if per < 1 {
 			per = 1
 		}
@@ -174,12 +180,12 @@ func GenerateWithPrefix(name, prefix string) string {
 			picked = append(picked, lettersFrom(w, per, true)...)
 		}
 		// se faltou (poucas consoantes), completa com a estratégia de 1-palavra
-		if len(picked) < Slots {
-			picked = append(picked, lettersFrom(strings.Join(words, ""), Slots-len(picked), false)...)
+		if len(picked) < slots {
+			picked = append(picked, lettersFrom(strings.Join(words, ""), slots-len(picked), false)...)
 		}
 	default:
 		// 1 palavra: consoantes primeiro, depois vogais
-		picked = lettersFrom(words[0], Slots, false)
+		picked = lettersFrom(words[0], slots, false)
 	}
 	return pad(string(picked))
 }
@@ -270,12 +276,14 @@ func pad2(s string) string {
 	return s[:2]
 }
 
-func pad(s string) string {
+func pad(s string) string { return padTo(s, Slots) }
+
+func padTo(s string, slots int) string {
 	s = strings.ToUpper(s)
-	for len(s) < Slots {
+	for len(s) < slots {
 		s += "X"
 	}
-	return s[:Slots]
+	return s[:slots]
 }
 
 func upper(c byte) byte {
@@ -308,3 +316,54 @@ func init() { config.SetSlotsHook(SetSlots) }
 // quem nomeou; `MTVR` → `LRTS` (regenerar do nome) a descartaria — e testado no app de referência, o
 // gerado divergia do declarado em 5 de 5 casos sem nenhum deles estar errado.
 func Pad(s string) string { return pad(s) }
+
+// Derivable says whether c is a code the generator gives for one of the names: the code it
+// generates for the name at c's length — one the project declares —, with the layer's module
+// prefix when there is one, or that code with one letter after the prefix changed, as a
+// collision is resolved (`GenerateUniqueWithPrefix`). It returns, when it is not, the codes
+// generated for the names at c's length, the closest reading of what was expected.
+func Derivable(c string, names []string, prefix string, lengths []int) (bool, []string) {
+	declared := false
+	for _, l := range lengths {
+		if l == len(c) {
+			declared = true
+		}
+	}
+	if !declared {
+		return false, nil
+	}
+	fixed := len(prefix)
+	var want []string
+	seen := map[string]bool{}
+	for _, n := range names {
+		if strings.TrimSpace(n) == "" {
+			continue
+		}
+		g := GenerateAt(n, prefix, len(c))
+		if oneLetterApart(c, g, fixed) {
+			return true, nil
+		}
+		if !seen[g] {
+			seen[g] = true
+			want = append(want, g)
+		}
+	}
+	return false, want
+}
+
+// oneLetterApart: equal, or different in exactly one position at or after fixed.
+func oneLetterApart(c, g string, fixed int) bool {
+	if len(c) != len(g) {
+		return false
+	}
+	diff := 0
+	for i := 0; i < len(c); i++ {
+		if c[i] != g[i] {
+			if i < fixed {
+				return false
+			}
+			diff++
+		}
+	}
+	return diff <= 1
+}
