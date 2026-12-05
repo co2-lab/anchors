@@ -64,7 +64,7 @@ var tbdLineRE = regexp.MustCompile("(?i)(^|[^`])@TBD[^\\S\\n]*:[^\\S\\n]*\\S+")
 // of another declared length (a 7- or 8-character code was invisible to the gate).
 func doctrineRuleRE() *regexp.Regexp {
 	return regexp.MustCompile(`(?m)(?:^#{1,6}\s+|^\s*\|\s*` + "`?" + `|^\s*-\s+\*\*)([A-Z0-9]` +
-		config.CodeLengthPattern() + `-[A-Z]{1,2}[0-9]{2})`)
+		config.CodeLengthPattern() + `-[A-Z]{1,2}` + config.RuleNumber + `)`)
 }
 
 // doctrineSeedCiteRE finds the doctrine a plan cites inside backticks.
@@ -282,7 +282,7 @@ func checkSpecDoctrineExists(content string, n mapx.Node, root string, g *mapx.G
 // loaded after the package globals. As a `var` with a fixed `{3,6}` it never saw a code
 // of another declared length (a 7- or 8-character code was invisible to the gate).
 func realizesTagRE() *regexp.Regexp {
-	return regexp.MustCompile("@realizes\\s+`?([A-Z0-9]" + config.CodeLengthPattern() + "-[A-Z]{1,2}[0-9]{2})`?")
+	return regexp.MustCompile("@realizes\\s+`?([A-Z0-9]" + config.CodeLengthPattern() + "-[A-Z]{1,2}" + config.RuleNumber + ")`?")
 }
 
 // isOpenQuestion says whether a code names an open question (`-Q`) rather than a rule.

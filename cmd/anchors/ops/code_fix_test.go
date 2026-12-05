@@ -7,6 +7,7 @@ package ops
 import (
 	"encoding/json"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -16,6 +17,7 @@ import (
 	"github.com/co2-lab/anchors/internal/gate"
 	"github.com/co2-lab/anchors/internal/mapx"
 	"github.com/co2-lab/anchors/internal/scan"
+	"github.com/co2-lab/anchors/internal/shell"
 )
 
 const fixYAML = `version: 8
@@ -56,7 +58,7 @@ func fixProject(t *testing.T) string {
 		}
 	}
 	write("anchors.yaml", fixYAML)
-	write("src/widget.spec.md", "<!-- @anchors\n  code: PQRST\n-->\n# Widget — a probe\n\n| `PQRST-B01` | one |\n| `PQRST-B02` | two |\n| `PQRST-B100` | past 99 |\n")
+	write("src/widget.spec.md", "<!-- @anchors\n  code: PQRST\n-->\n# Widget — a probe\n\n| `PQRST-B01` | one |\n| `PQRST-B02` | two |\n| `PQRST-B1000` | past 999 |\n")
 	write("src/widget.feature", "# @anchors\n#   code: "+code.Generate("widget feature")+"\n#   ref: PQRST\n@PQRST-B01#2\n@PQRST-B2\n")
 	write("src/widget.go", "// @anchors\n//   code: "+code.Generate("widget code")+"\n//   ref: PQRST\n\npackage src\n")
 	cfg, err := config.Load(filepath.Join(root, "anchors.yaml"))
@@ -92,7 +94,7 @@ func TestCodeFix(t *testing.T) {
 			t.Fatal(err)
 		}
 		for _, want := range []string{"to fix (3)", "PQRST", unit, "PQRST-B01#2", "PQRST-B01#02", "PQRST-B2", "PQRST-B02",
-			"no automatic fix (1)", "PQRST-B100", "two digits", "--dry"} {
+			"no automatic fix (1)", "PQRST-B1000", "three digits", "--dry"} {
 			if !strings.Contains(out, want) {
 				t.Errorf("want %q in:\n%s", want, out)
 			}
@@ -116,7 +118,7 @@ func TestCodeFix(t *testing.T) {
 		if !strings.Contains(src, "ref: "+unit) {
 			t.Errorf("the code file follows the unit:\n%s", src)
 		}
-		if !strings.Contains(spec, unit+"-B100") {
+		if !strings.Contains(spec, unit+"-B1000") {
 			t.Errorf("what no rule fixes is left as written, renamed with its unit:\n%s", spec)
 		}
 		g, err := mapx.Load(filepath.Join(root, mapx.DefaultPath))
@@ -189,6 +191,35 @@ func TestCodeFix(t *testing.T) {
 	t.Run("CDFXC-B05: A project whose codes all follow the rules is said so", func(t *testing.T) {
 		if got := codeFixText(CodeFixReport{}, true); !strings.Contains(got, "every code follows") {
 			t.Errorf("%q", got)
+		}
+	})
+	t.Run("CDFXC-B06: A renamed code follows into the configuration and the tracked files the map does not govern, never into an untracked one", func(t *testing.T) {
+		root := fixProject(t)
+		cfgText := read(t, root, "anchors.yaml") + "# the probe unit is `PQRST`\n"
+		os.WriteFile(filepath.Join(root, "anchors.yaml"), []byte(cfgText), 0o644)
+		os.WriteFile(filepath.Join(root, "anchors.progress.md"), []byte("## PQRST-W01 — first phase\nthe word PQRST alone\n"), 0o644)
+		git := func(args ...string) {
+			cmd := exec.Command("git", append([]string{"-C", root, "-c", "user.email=t@t", "-c", "user.name=t"}, args...)...)
+			cmd.Env = shell.WithoutRepoEnv(os.Environ())
+			if out, err := cmd.CombinedOutput(); err != nil {
+				t.Fatalf("git %v: %v %s", args, err, out)
+			}
+		}
+		git("init", "-q")
+		git("add", "-A")
+		git("commit", "-qm", "base")
+		os.WriteFile(filepath.Join(root, "notes.md"), []byte("PQRST-B01 in a draft\n"), 0o644)
+		if err, out := runCmd(t, newCodeFixCmd(), "--root", root); err != nil {
+			t.Fatalf("%v\n%s", err, out)
+		}
+		if p := read(t, root, "anchors.progress.md"); !strings.Contains(p, unit+"-W01") || !strings.Contains(p, "word PQRST alone") {
+			t.Errorf("the progress follows in its phase codes, a bare word stays:\n%s", p)
+		}
+		if c := read(t, root, "anchors.yaml"); !strings.Contains(c, "`"+unit+"`") {
+			t.Errorf("the configuration follows where it cites the code:\n%s", c)
+		}
+		if n := read(t, root, "notes.md"); !strings.Contains(n, "PQRST-B01") {
+			t.Errorf("an untracked file is never rewritten:\n%s", n)
 		}
 	})
 	t.Run("CDFXC-E01: With no map the command says to build it", func(t *testing.T) {

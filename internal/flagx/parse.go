@@ -5,6 +5,7 @@
 package flagx
 
 import (
+	"github.com/co2-lab/anchors/internal/config"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -66,7 +67,7 @@ func (f Flag) Absent() bool {
 // consequence) are columns of one statement — unlike a spec rule, which may span
 // paragraphs and therefore accepts three forms.
 var scenarioRowRE = regexp.MustCompile(
-	"^\\s*\\|\\s*`?([A-Z0-9]{3,6}-G[0-9]{2})`?\\s*\\|([^|]*)\\|(.*)$")
+	"^\\s*\\|\\s*`?([A-Z0-9]{3,6}-G" + config.RuleNumber + ")`?\\s*\\|([^|]*)\\|(.*)$")
 
 // ParseFile reads one flag file.
 func ParseFile(path, rel string) (Flag, error) {

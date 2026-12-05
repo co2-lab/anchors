@@ -294,7 +294,7 @@ func featCodeREFor(letters string) *regexp.Regexp {
 	// `VR` may carry the state it captures (`BUTTN-VR-S01`): one VR scenario per state is
 	// how the visual-regression gates read it, and cut at `-VR` every state's scenario was
 	// the same code — `scenario-identity` failed them as repeated.
-	return regexp.MustCompile(`@([A-Z0-9]` + config.CodeLengthPattern() + `-(?:[` + regexp.QuoteMeta(letters) + `]\d{2}|DS-[A-Za-z0-9-]+|VR(?:-[` + regexp.QuoteMeta(letters) + `]\d{2})?|CT))(#\d{2})?\b`)
+	return regexp.MustCompile(`@([A-Z0-9]` + config.CodeLengthPattern() + `-(?:[` + regexp.QuoteMeta(letters) + `]` + config.RuleNumber + `|DS-[A-Za-z0-9-]+|VR(?:-[` + regexp.QuoteMeta(letters) + `]` + config.RuleNumber + `)?|CT))(#\d{2})?\b`)
 }
 
 // rootCodeRE separa a raiz (`USBPX-B01`) do sufixo de cenário (`#02`). Os gates que
@@ -488,7 +488,7 @@ func quoteAll(xs []string) []string {
 // and in a `[4]` project it matched no requirement at all — a title citing three
 // scenarios counted zero.
 func titleCodeRE() *regexp.Regexp {
-	return regexp.MustCompile(`[A-Z0-9]` + config.CodeLengthPattern() + `-[A-Z]{1,2}\d{2}(?:#\d{2})?`)
+	return regexp.MustCompile(`[A-Z0-9]` + config.CodeLengthPattern() + `-[A-Z]{1,2}` + config.RuleNumber + `(?:#\d{2})?`)
 }
 
 // titleFor finds, among the listed tests, the first whose title LEADS with `code` — alone
@@ -567,7 +567,7 @@ func leadingCodesRE(code string) *regexp.Regexp {
 	// the first code's title, which produced "similar 100%": same text, different
 	// comparison. Each code may carry its own brackets (`[A], [B]`), or one bracket may
 	// wrap the whole list (`[A / B]`).
-	outro := `\[?[A-Z0-9]` + config.CodeLengthPattern() + `-(?:[A-Z]{1,2}\d{2}(?:#\d{2})?|DS-[\w-]+)\]?`
+	outro := `\[?[A-Z0-9]` + config.CodeLengthPattern() + `-(?:[A-Z]{1,2}` + config.RuleNumber + `(?:#\d{2})?|DS-[\w-]+)\]?`
 	irmaos := `(?:\s*[/,]?\s*` + outro + `)*`
 	re := regexp.MustCompile(`(?s)^\s*\[?` + irmaos + `\s*[/,]?\s*` + cod + irmaos + `\]?\s*[:—-]?\s*(.*)$`)
 	leadingCodesCache[code] = re

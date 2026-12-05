@@ -171,7 +171,7 @@ func RewriteRuleCodes(content, old, new string) (string, int) {
 
 // ruleCodeRE matches the rule and scenario codes of OLD, with their suffix.
 func ruleCodeRE(old string) *regexp.Regexp {
-	return regexp.MustCompile(`\b` + regexp.QuoteMeta(old) + `(-(?:VR(?:-[A-Z]{1,2}\d{2})?|CT|[A-Z]{1,2}\d{2,}[a-z]?)(?:#\d+)?)\b`)
+	return regexp.MustCompile(`\b` + regexp.QuoteMeta(old) + `(-(?:VR(?:-[A-Z]{1,2}` + config.RuleNumber + `)?|CT|[A-Z]{1,2}\d{2,}[a-z]?)(?:#\d+)?)\b`)
 }
 
 // RewriteCited rewrites OLD only where the text cites it AS A CODE: the rule and scenario
@@ -198,7 +198,7 @@ func NewCitedSet(to map[string]string) *CitedSet { return &CitedSet{to: to} }
 
 var (
 	citedWordRE   = regexp.MustCompile(`[A-Za-z0-9_]+`)
-	citedSuffixRE = regexp.MustCompile(`^-(?:VR(?:-[A-Z]{1,2}\d{2})?|CT|[A-Z]{1,2}\d{2,}[a-z]?)(?:#\d+)?\b`)
+	citedSuffixRE = regexp.MustCompile(`^-(?:VR(?:-[A-Z]{1,2}` + config.RuleNumber + `)?|CT|[A-Z]{1,2}\d{2,}[a-z]?)(?:#\d+)?\b`)
 	citedFieldRE  = regexp.MustCompile(`(?:code|refs?|dep|needs)\s*:`)
 	citedJoinedRE = regexp.MustCompile(`^-[A-Za-z0-9]`)
 )

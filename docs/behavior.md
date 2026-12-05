@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:dea7a548ad6d07e3 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:01e252cb32401382 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -2842,23 +2842,23 @@ is what the test proves.
 
 - [A spec whose header names its unit's layer brings the pieces that layer's override names](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B99`
 
-- [Awaited decisions show in their own column and list, with who decides, apart from the divergences](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) ``
+- [Awaited decisions show in their own column and list, with who decides, apart from the divergences](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B100`
 
-- [The files after the flags join --changed](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) ``
+- [The files after the flags join --changed](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B101`
 
-- [The check says the waivers that spared nothing](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) ``
+- [The check says the waivers that spared nothing](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B102`
 
-- [The check takes the override of the branch it confronts and says it](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) ``
+- [The check takes the override of the branch it confronts and says it](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B103`
 
-- [A changed file whose evidence held brings its dependents and climbs no further](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) ``
+- [A changed file whose evidence held brings its dependents and climbs no further](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B104`
 
-- [A folder after the flags names the governed files it holds](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) ``
+- [A folder after the flags names the governed files it holds](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B105`
 
-- [--base auto takes the base the branch left](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) ``
+- [--base auto takes the base the branch left](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B106`
 
-- [--base auto takes the base the pull request names](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) ``
+- [--base auto takes the base the pull request names](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B107`
 
-- [A branch the flow sends nowhere is judged by its last commit](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) ``
+- [A branch the flow sends nowhere is judged by its last commit](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B108`
 
 - [--base with another scope, or a base the clone lacks, is refused](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-E10`
 
@@ -3637,6 +3637,8 @@ is what the test proves.
 - [An implicit gate runs undeclared, and a declaration of it rules](layers/config.md#cnfgo-b93--an-implicit-gate-runs-undeclared-and-a-declaration-of-it-rules) `CNFGO-B93`
 
 - [A gate declared enabled false does not run, no suggestion names it, and saving keeps the declaration](layers/config.md#cnfgo-b94--a-gate-declared-enabled-false-does-not-run-no-suggestion-names-it-and-saving-keeps-the-declaration) `CNFGO-B94`
+
+- [A rule's number is two digits up to 99 and three from 100](layers/config.md#cnfgo-b95--a-rules-number-is-two-digits-up-to-99-and-three-from-100) `CNFGO-B95`
 
 - [Another architecture mode refuses the configuration](layers/config.md#cnfgo-e18--another-architecture-mode-refuses-the-configuration) `CNFGO-E18`
 
@@ -7130,6 +7132,8 @@ is what the test proves.
 
 - [A code is derivable from names when the generator gives it, or a collision's variation of it](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name) `CDGNC-B13`
 
+- [A name's ordinal prefix is dropped before compressing](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name) `CDGNC-B14`
+
 - [Whether a name is generic is the caller's to say](layers/infra.md#cfpcd--codefrompath--the-most-meaningful-unique-code-for-a-unit-given-its-file-path) `CFPCD-B01`
 
 - [A generic file name takes its code from the parent folder](layers/infra.md#cfpcd--codefrompath--the-most-meaningful-unique-code-for-a-unit-given-its-file-path) `CFPCD-B02`
@@ -9263,6 +9267,8 @@ is what the test proves.
 - [--json writes the report as anchors.codefix/v1](layers/spec.md#cdfxc-b04----json-writes-the-report-as-anchorscodefixv1) `CDFXC-B04`
 
 - [A project whose codes all follow the rules is said so](layers/spec.md#cdfxc-b05--a-project-whose-codes-all-follow-the-rules-is-said-so) `CDFXC-B05`
+
+- [A renamed code follows into the configuration and the tracked files the map does not govern, never into an untracked one](layers/spec.md#cdfxc-b06--a-renamed-code-follows-into-the-configuration-and-the-tracked-files-the-map-does-not-govern-never-into-an-untracked-one) `CDFXC-B06`
 
 - [With no map the command says to build it](layers/spec.md#cdfxc-e01--with-no-map-the-command-says-to-build-it) `CDFXC-E01`
 

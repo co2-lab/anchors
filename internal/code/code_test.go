@@ -324,3 +324,23 @@ func TestGenerateAtAndDerivable(t *testing.T) {
 		}
 	})
 }
+
+func TestStripOrdinal(t *testing.T) {
+	t.Run("CDGNC-B14: A name's ordinal prefix is dropped before compressing", func(t *testing.T) {
+		if Generate("02-identidade") != Generate("identidade") || Generate("001_init") != Generate("init") {
+			t.Errorf("the ordinal is dropped: %s %s", Generate("02-identidade"), Generate("001_init"))
+		}
+		for _, whole := range []string{"2fa", "07"} {
+			if StripOrdinal(whole) != whole {
+				t.Errorf("%q is kept whole: %q", whole, StripOrdinal(whole))
+			}
+		}
+		old := generateAt("02-identidade", "", 5)
+		if old == Generate("identidade") {
+			t.Fatalf("the old code must differ to prove anything: %s", old)
+		}
+		if ok, _ := Derivable(old, []string{"02-identidade"}, "", []int{5}); !ok {
+			t.Errorf("the code with the ordinal's digits, %s, is still derivable", old)
+		}
+	})
+}

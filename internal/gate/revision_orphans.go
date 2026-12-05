@@ -70,7 +70,7 @@ func escapeKeywords(xs []string) []string {
 // Short rather than full (`NTCNN-B03`) because that is how a revision is written: it is
 // already inside the unit, and repeating the prefix on every item would be noise. The long
 // form matches too — whoever writes switches between the two without thinking about it.
-var ruleRefRE = regexp.MustCompile(`\b(?:[A-Z0-9]{3,6}-)?([A-Z]\d{2})\b`)
+var ruleRefRE = regexp.MustCompile(`\b(?:[A-Z0-9]{3,6}-)?([A-Z]` + config.RuleNumber + `)\b`)
 
 // --- the gate ---
 func checkRevisionOrphans(content string, n mapx.Node, root string, g *mapx.Graph, cfg *config.Config) (Verdict, string) {

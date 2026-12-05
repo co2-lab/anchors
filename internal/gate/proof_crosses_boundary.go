@@ -83,7 +83,7 @@ var relationClaimRE = []*regexp.Regexp{
 // projeto (`code_lengths`), carregada DEPOIS dos globais. Um `var` congelaria o
 // default e a declaração do projeto não teria efeito.
 func targetRuleCodeRE() *regexp.Regexp {
-	return regexp.MustCompile("`([A-Z0-9]" + config.CodeLengthPattern() + ")-[A-Z]\\d{2}(?:#\\d{2})?`")
+	return regexp.MustCompile("`([A-Z0-9]" + config.CodeLengthPattern() + ")-[A-Z]" + config.RuleNumber + "(?:#\\d{2})?`")
 }
 
 // citedUnitRE captura o ARQUIVO citado na regra: um caminho com extensão, entre
@@ -101,7 +101,7 @@ var citedUnitRE = regexp.MustCompile("`?([\\w./@-]+/[\\w.-]+\\.\\w{1,6})`?|`([\\
 // projeto (`code_lengths`), carregada DEPOIS dos globais. Um `var` congelaria o
 // default e a declaração do projeto não teria efeito.
 func ruleLineRE() *regexp.Regexp {
-	return regexp.MustCompile("(?m)^\\s*\\|\\s*`([A-Z0-9]" + config.CodeLengthPattern() + "-[A-Z]\\d{2}(?:#\\d{2})?)`\\s*\\|(.+)$")
+	return regexp.MustCompile("(?m)^\\s*\\|\\s*`([A-Z0-9]" + config.CodeLengthPattern() + "-[A-Z]" + config.RuleNumber + "(?:#\\d{2})?)`\\s*\\|(.+)$")
 }
 
 // boundaryWaiverRE é a saída declarada: a relação existe mas não é importável

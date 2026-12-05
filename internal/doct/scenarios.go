@@ -45,7 +45,7 @@ var (
 	// após a palavra impedem que a tabela `Exemplos:` passe por cenário `Exemplo`.
 	cenarioTituloRE = scenarioTitleRE()
 	// O código de identidade tem a forma `ABCDE-B01` (com `#NN` opcional).
-	cenarioCodigoRE = regexp.MustCompile(`^[A-Z0-9]{4,6}-(?:[A-Z]{1,2}\d{2}|DS-[A-Za-z0-9-]+|VR)(?:#\d{2})?$`)
+	cenarioCodigoRE = regexp.MustCompile(`^[A-Z0-9]{4,6}-(?:[A-Z]{1,2}` + config.RuleNumber + `|DS-[A-Za-z0-9-]+|VR)(?:#\d{2})?$`)
 )
 
 // scenarioTitleRE monta o título a partir das palavras de cenário de todos os dialetos.

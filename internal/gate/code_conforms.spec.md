@@ -16,11 +16,13 @@ scenario's code follows one grammar — `CODE-B01`, `CODE-B01#02`, a revision `C
 code written by hand passes both and still is not the generator's, and a sub-code that leaves
 the grammar is worse than odd: no gate reads `WDGTX-B1` as a rule, so no scenario is asked of
 it and no test proves it — measured in this project, nine rules numbered past 99 were read by
-no gate at all.
+no gate at all, and a rule's number is two digits up to 99 and three from 100 (`CNFGO-B95`).
 
-The gate is **implicit**: it runs in every project without being declared, informative, since
-what it confronts is Anchors' own grammar, the same everywhere (`CNFGO-B93`). A project
-declares it to make it bar or to narrow it, and switches it off with `enabled: false`.
+The gate is **implicit** and **blocking**: it runs in every project without being declared, and
+a failure stops the commit, since what it confronts is Anchors' own grammar, the same everywhere
+(`CNFGO-B93`) — a code off the rules is read by no gate, and nothing else would stop it. A
+project declares it to make it inform (`blocking: false`) or to narrow it, and switches it off
+with `enabled: false`; `anchors code fix` rewrites what it charges.
 
 **A code chosen by hand is allowed, and says so.** The generator's spec says a person may pick
 a more readable code; `@code-chosen: <why>` in the header records that decision, and the gate
@@ -51,13 +53,13 @@ cannot be told, or would merge two rules.
 | `CDCNC-B02` | The names are read at every path git says the file had — renamed in a commit or since HEAD —, so a renamed file keeps the code it was born with. (`gitmeta.PastPaths`) |
 | `CDCNC-B03` | `@code-chosen: <why>` in the header waives the own code; written with no reason it waives nothing, and the failure says the reason is missing. |
 | `CDCNC-B04` | An own code of no declared shape is not confronted by this gate — the shape is `header-valid`'s —, and a file with no header has no own code to confront; its sub-codes still are. |
-| `CDCNC-B05` | A token shaped like a rule's code whose prefix, in any case, is a unit of the map and that leaves the grammar — the prefix or the letters not upper case, more than two letters, a number not of two digits, a suffix not of two — fails, naming the token, its line and what of it leaves; a revision's four digits are its grammar, and a prefix that is no unit is not read. (`malformedSubCodes`) |
+| `CDCNC-B05` | A token shaped like a rule's code whose prefix, in any case, is a unit of the map and that leaves the grammar — the prefix or the letters not upper case, more than two letters, a number not of two digits up to 99 or three from 100, a suffix not of two — fails, naming the token, its line and what of it leaves; a revision's four digits are its grammar, and a prefix that is no unit is not read. (`malformedSubCodes`) |
 | `CDCNC-B06` | A spec defining a rule — at the start of a line, an item, a heading or a table's first cell — under another unit's code fails, naming the rule, its line and its own unit. (`foreignDefinitions`) |
 | `CDCNC-B07` | A binary file leaves without a verdict. |
-| `CDCNC-B08` | The catalog holds the gate for every governed kind, informative, and `init` does not seed it: it runs undeclared. (`ImplicitCatalog`) |
+| `CDCNC-B08` | The catalog holds the gate for every governed kind, blocking, and `init` does not seed it: it runs undeclared. (`ImplicitCatalog`) |
 | `CDCNC-B09` | `PlanCodeFixes` gives each own code the gate fails the code the generator gives the file now — an owner's, a file whose header refs no unit, from the unit's name, another's from its name and type —, unique against every code of the map and every code the plan gave; it marks an owner's fix as the unit's. (`PlanCodeFixes`) |
-| `CDCNC-B10` | `PlanCodeFixes` gives each malformed sub-code the code it stands for — prefix and letters upper case, number and suffix in two digits. |
-| `CDCNC-B11` | `PlanCodeFixes` gives no code, saying what a person decides, to: a number past 99 or three letters; a token whose rule the spec defines while it defines the code it stands for too — renaming would merge two rules —; a rule defined under another unit's code; a unit's code held as the own code of a file that refs it; an own code the generator finds no free code for. |
+| `CDCNC-B10` | `PlanCodeFixes` gives each malformed sub-code the code it stands for — prefix and letters upper case, the number in two digits up to 99 and three from 100, the suffix in two digits. |
+| `CDCNC-B11` | `PlanCodeFixes` gives no code, saying what a person decides, to: a number past 999 or three letters; a token whose rule the spec defines while it defines the code it stands for too — renaming would merge two rules —; a rule defined under another unit's code; a unit's code held as the own code of a file that refs it; an own code the generator finds no free code for. |
 | `CDCNC-B12` | `RewriteSubCodes` rewrites, in a text, only the tokens it is given, each as its code, and says how many. (`RewriteSubCodes`) |
 
 ## Errors

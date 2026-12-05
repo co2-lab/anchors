@@ -1318,7 +1318,7 @@ func ImplicitCatalog() []config.Gate {
 	return []config.Gate{{
 		Name: "code-conforms", ID: "code-conforms", Check: "code-conforms",
 		On:       []string{"spec", "feature", "code", "test", "guide", "doc", "plan", "product", "flag"},
-		Blocking: config.Bool(false),
+		Blocking: config.Bool(true),
 		Measures: "each code is one Anchors' rules give: a file's own code is the generator's for its name, and a rule's or scenario's code follows the grammar",
 	}}
 }

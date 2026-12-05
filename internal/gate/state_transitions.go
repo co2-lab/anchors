@@ -74,7 +74,7 @@ func checkValidationTransitions(_ string, n mapx.Node, root string, _ *mapx.Grap
 	if !ok {
 		return Skip, why
 	}
-	codeRE := regexp.MustCompile(`\b` + regexp.QuoteMeta(code) + `-[A-Z]\d{2}\b`)
+	codeRE := regexp.MustCompile(`\b` + regexp.QuoteMeta(code) + `-[A-Z]` + config.RuleNumber + `\b`)
 	var validations []string
 	exempt := map[string]bool{}
 	var unreasoned []string
@@ -102,7 +102,7 @@ func checkValidationTransitions(_ string, n mapx.Node, root string, _ *mapx.Grap
 	for _, s := range registeredStates(content, code, stateLetter(cfg)) {
 		states[code+"-"+s] = true
 	}
-	stateRE := regexp.MustCompile(`\b` + regexp.QuoteMeta(code) + `-[A-Z]\d{2}\b`)
+	stateRE := regexp.MustCompile(`\b` + regexp.QuoteMeta(code) + `-[A-Z]` + config.RuleNumber + `\b`)
 	linked := map[string]bool{}
 	var unknown []string
 	for _, r := range sectionRows(content, "section.title.state_flow") {
@@ -147,7 +147,7 @@ func checkErrorMessageDeclared(_ string, n mapx.Node, root string, _ *mapx.Graph
 	if !ok {
 		return Skip, why
 	}
-	codeRE := regexp.MustCompile(`\b` + regexp.QuoteMeta(code) + `-[A-Z]\d{2}\b`)
+	codeRE := regexp.MustCompile(`\b` + regexp.QuoteMeta(code) + `-[A-Z]` + config.RuleNumber + `\b`)
 	messages := map[string]bool{}
 	for _, m := range sectionCodes(content, "section.title.messages", code) {
 		messages[code+"-"+m] = true

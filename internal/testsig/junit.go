@@ -10,6 +10,7 @@ package testsig
 
 import (
 	"encoding/xml"
+	"github.com/co2-lab/anchors/internal/config"
 	"os"
 	"regexp"
 	"strconv"
@@ -177,7 +178,7 @@ func ScenarioCodesInCase(name string) []string {
 
 // capturedStateRE is a visual-regression code that names the state it captures:
 // `BUTTN-VR-S01` captures `BUTTN-S01`.
-var capturedStateRE = regexp.MustCompile(`^([A-Z0-9]+)-VR-([A-Z]\d{2})$`)
+var capturedStateRE = regexp.MustCompile(`^([A-Z0-9]+)-VR-([A-Z]` + config.RuleNumber + `)$`)
 
 // withCapturedState is the code, and — for a visual-regression code of a state — the state
 // it captures. A green capture of a state proves the state: it shows it under its condition,

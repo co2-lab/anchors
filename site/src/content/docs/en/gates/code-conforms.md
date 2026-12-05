@@ -20,11 +20,13 @@ scenario's code follows one grammar — `CODE-B01`, `CODE-B01#02`, a revision `C
 code written by hand passes both and still is not the generator's, and a sub-code that leaves
 the grammar is worse than odd: no gate reads `WDGTX-B1` as a rule, so no scenario is asked of
 it and no test proves it — measured in this project, nine rules numbered past 99 were read by
-no gate at all.
+no gate at all, and a rule's number is two digits up to 99 and three from 100 (`CNFGO-B95`).
 
-The gate is **implicit**: it runs in every project without being declared, informative, since
-what it confronts is Anchors' own grammar, the same everywhere (`CNFGO-B93`). A project
-declares it to make it bar or to narrow it, and switches it off with `enabled: false`.
+The gate is **implicit** and **blocking**: it runs in every project without being declared, and
+a failure stops the commit, since what it confronts is Anchors' own grammar, the same everywhere
+(`CNFGO-B93`) — a code off the rules is read by no gate, and nothing else would stop it. A
+project declares it to make it inform (`blocking: false`) or to narrow it, and switches it off
+with `enabled: false`; `anchors code fix` rewrites what it charges.
 
 **A code chosen by hand is allowed, and says so.** The generator's spec says a person may pick
 a more readable code; `@code-chosen: <why>` in the header records that decision, and the gate

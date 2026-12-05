@@ -76,7 +76,7 @@ func checkCodeReferenceValid(content string, n mapx.Node, root string, g *mapx.G
 // projeto (`code_lengths`), carregada DEPOIS dos globais. Um `var` congelaria o
 // default e a declaração do projeto não teria efeito.
 func refCodeRE() *regexp.Regexp {
-	return regexp.MustCompile(`\b([A-Z0-9]` + config.CodeLengthPattern() + `)-[A-Z]\d{2}\b`)
+	return regexp.MustCompile(`\b([A-Z0-9]` + config.CodeLengthPattern() + `)-[A-Z]` + config.RuleNumber + `\b`)
 }
 
 // headerCodeCaptureRE é o `headerCodeRE` (internal_checks.go) com o código CAPTURADO:

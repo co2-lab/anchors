@@ -242,7 +242,7 @@ func checkPresentationConflict(content string, n mapx.Node, root string, g *mapx
 
 var (
 	quotedCopyRE = regexp.MustCompile(`["“«][^"”»]*\p{L}{2,}[^"”»]*["”»]`)
-	messageRefRE = regexp.MustCompile(`[A-Z0-9]{3,8}-M\d{2}`)
+	messageRefRE = regexp.MustCompile(`[A-Z0-9]{3,8}-M` + config.RuleNumber)
 )
 
 func checkPresentationCopySingleSource(content string, n mapx.Node, root string, g *mapx.Graph, cfg *config.Config) (Verdict, string) {

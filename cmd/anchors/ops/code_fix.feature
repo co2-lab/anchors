@@ -9,15 +9,15 @@ Feature: CodeFix — every code that leaves Anchors' rules, rewritten into the o
 
   @CDFXC-B01 @unit-level
   Scenario: --dry lists each wrong code with the code that replaces it, and what no rule fixes apart, writing nothing
-    Given a project whose spec owns a code made by hand, whose feature cites "PQRST-B01#2" and "PQRST-B2", and whose spec numbers a rule past 99
+    Given a project whose spec owns a code made by hand, whose feature cites "PQRST-B01#2" and "PQRST-B2", and whose spec numbers a rule past 999
     When anchors code fix runs with --dry
-    Then the three fixes are listed with their codes, the rule past 99 apart saying why, and nothing is written
+    Then the three fixes are listed with their codes, the rule past 999 apart saying why, and nothing is written
 
   @CDFXC-B02 @unit-level
   Scenario: Without --dry every fix is written and the map is rebuilt
     Given the same project
     When anchors code fix runs
-    Then the unit's code is renamed in its spec, its rules, the feature and the code file, the feature's sub-codes are fixed, the rule past 99 is renamed with its unit and left as numbered, and the map carries the new code
+    Then the unit's code is renamed in its spec, its rules, the feature and the code file, the feature's sub-codes are fixed, the rule past 999 is renamed with its unit and left as numbered, and the map carries the new code
 
   @CDFXC-B03 @unit-level
   Scenario: --only fixes only what it names and --skip leaves what it names
@@ -37,6 +37,12 @@ Feature: CodeFix — every code that leaves Anchors' rules, rewritten into the o
     Given a plan with no fix
     When the report is written
     Then it says every code follows Anchors' rules
+
+  @CDFXC-B06 @unit-level
+  Scenario: A renamed code follows into the configuration and the tracked files the map does not govern, never into an untracked one
+    Given the same project in git, its configuration citing the unit's code, a progress file with the unit's phase and the bare word, and an untracked draft citing a rule
+    When anchors code fix runs
+    Then the configuration and the progress file follow the new code, the bare word stays, and the untracked draft is left as written
 
   @CDFXC-E01 @unit-level
   Scenario: With no map the command says to build it

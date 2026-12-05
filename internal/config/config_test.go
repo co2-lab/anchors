@@ -2315,7 +2315,7 @@ func TestImplicitGates(t *testing.T) {
 		if name != "code-conforms" {
 			return Gate{}, false
 		}
-		return Gate{Name: "code-conforms", ID: "code-conforms", Check: "code-conforms", On: []string{"spec"}, Blocking: Bool(false)}, true
+		return Gate{Name: "code-conforms", ID: "code-conforms", Check: "code-conforms", On: []string{"spec"}, Blocking: Bool(true)}, true
 	})
 	t.Cleanup(func() { SetCanonicalGateResolver(nil) })
 	find := func(c *Config, name string) *Gate {
@@ -2332,10 +2332,10 @@ func TestImplicitGates(t *testing.T) {
 			t.Fatal(err)
 		}
 		g := find(c, "code-conforms")
-		if g == nil || !g.Implicit || g.IsBlocking() || g.Check != "code-conforms" {
-			t.Fatalf("an undeclared implicit gate must run from the catalog, informative: %+v", g)
+		if g == nil || !g.Implicit || !g.IsBlocking() || g.Check != "code-conforms" {
+			t.Fatalf("an undeclared implicit gate must run from the catalog: %+v", g)
 		}
-		c, err = load(t, "version: 8\ngates:\n  - name: code-conforms\n    blocking: true\n")
+		c, err = load(t, "version: 8\ngates:\n  - name: code-conforms\n    blocking: false\n")
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -2345,7 +2345,7 @@ func TestImplicitGates(t *testing.T) {
 				n++
 			}
 		}
-		if g := find(c, "code-conforms"); n != 1 || g.Implicit || !g.IsBlocking() || g.Check != "code-conforms" {
+		if g := find(c, "code-conforms"); n != 1 || g.Implicit || g.IsBlocking() || g.Check != "code-conforms" {
 			t.Errorf("a declared implicit gate runs once, as declared, inheriting the rest: %d %+v", n, g)
 		}
 	})
@@ -2392,6 +2392,20 @@ func TestImplicitGates(t *testing.T) {
 		}
 		if b, _ := os.ReadFile(p); strings.Contains(string(b), "code-conforms") {
 			t.Errorf("an implicit gate is Anchors' default, never written:\n%s", b)
+		}
+	})
+}
+
+func TestRuleNumber(t *testing.T) {
+	t.Run("CNFGO-B95: A rule's number is two digits up to 99 and three from 100", func(t *testing.T) {
+		whole := regexp.MustCompile(`^` + RuleNumber + `$`)
+		for n, want := range map[string]bool{"01": true, "99": true, "100": true, "999": true, "1": false, "007": false, "1000": false} {
+			if got := whole.MatchString(n); got != want {
+				t.Errorf("%s: %v, want %v", n, got, want)
+			}
+		}
+		if m := regexp.MustCompile(`B(` + RuleNumber + `)`).FindStringSubmatch("CODE-B100 x"); m == nil || m[1] != "100" {
+			t.Errorf("with no boundary after it the three digits are read whole: %v", m)
 		}
 	})
 }

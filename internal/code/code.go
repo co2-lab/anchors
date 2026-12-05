@@ -15,6 +15,7 @@
 package code
 
 import (
+	"regexp"
 	"strings"
 	"unicode"
 
@@ -139,6 +140,25 @@ func GenerateWithPrefix(name, prefix string) string { return GenerateAt(name, pr
 // (`Slots`): a reader that asks which codes the generator gives at every length the project
 // declares asks it without changing what the generator emits.
 func GenerateAt(name, prefix string, slots int) string {
+	return generateAt(StripOrdinal(name), prefix, slots)
+}
+
+// ordinalRE is a name's ordinal prefix: digits and a separator, `02-` in `02-identidade`.
+var ordinalRE = regexp.MustCompile(`^\d+[-_. ]+`)
+
+// StripOrdinal drops a name's ordinal prefix — the number a plan or a migration takes for its
+// order (`02-identidade`, `001_init`) —: it says where the unit stands, not what it is, and
+// compressed it put the order's digits in the code (`00IDD`). A name that is only the number,
+// or whose number is joined to a word (`2fa`), is kept whole.
+func StripOrdinal(name string) string {
+	if loc := ordinalRE.FindStringIndex(name); loc != nil && loc[1] < len(name) {
+		return name[loc[1]:]
+	}
+	return name
+}
+
+// generateAt is the compression itself, of the name as given.
+func generateAt(name, prefix string, slots int) string {
 	pad := func(s string) string { return padTo(s, slots) }
 	name = asciiName(name)
 	if prefix != "" {
@@ -340,7 +360,9 @@ func Derivable(c string, names []string, prefix string, lengths []int) (bool, []
 			continue
 		}
 		g := GenerateAt(n, prefix, len(c))
-		if oneLetterApart(c, g, fixed) {
+		// A code generated before the ordinal prefix was dropped, with its digits, is still
+		// the generator's.
+		if oneLetterApart(c, g, fixed) || oneLetterApart(c, generateAt(n, prefix, len(c)), fixed) {
 			return true, nil
 		}
 		if !seen[g] {

@@ -337,7 +337,7 @@ Um gate canônico precisa só do nome — `- name: unit-complete` — e herda o 
 
 O `anchors doctor` lista todo gate do catálogo que cobre suas camadas e não está declarado, e o `anchors check --all` diz quantos numa linha.
 
-**Gates implícitos.** Um gate roda em todo projeto sem ser declarado: o `code-conforms`, que confronta cada código com as regras do próprio Anchors — o código próprio de um arquivo é o que o gerador dá para o nome dele, e o código de uma regra ou de um cenário segue a gramática (`CODE-B01`, `CODE-B01#02`, `CODE-R0001`). Ele roda informativo. Declare-o para barrar (`- name: code-conforms` com `blocking: true`), ou desligue-o com `enabled: false`. Um código escolhido à mão diz o porquê no cabeçalho, `@code-chosen: <por quê>`; o `anchors code fix` reescreve os outros (`--dry` só lista).
+**Gates implícitos.** Um gate roda em todo projeto sem ser declarado: o `code-conforms`, que confronta cada código com as regras do próprio Anchors — o código próprio de um arquivo é o que o gerador dá para o nome dele, e o código de uma regra ou de um cenário segue a gramática (`CODE-B01` até `CODE-B999`, `CODE-B01#02`, `CODE-R0001`). Ele barra: uma falha para o commit. Declare-o para só informar (`- name: code-conforms` com `blocking: false`), ou desligue-o com `enabled: false`. Um código escolhido à mão diz o porquê no cabeçalho, `@code-chosen: <por quê>`; o `anchors code fix` reescreve os outros (`--dry` só lista).
 
 ---
 

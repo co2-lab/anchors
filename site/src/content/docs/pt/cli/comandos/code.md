@@ -58,14 +58,14 @@ writes them:
   • a rule's or scenario's code out of the grammar (WDGTX-B1, wdgtx-B01, WDGTX-B01#2) —
     rewritten where it is written, as the code it stands for (WDGTX-B01, WDGTX-B01#02).
 
-What no rule can fix is listed apart, with what a person decides: a number past 99, a token
+What no rule can fix is listed apart, with what a person decides: a number past 999, a token
 that would merge two rules, a rule defined under another unit's code. A code chosen by hand
 with `@code-chosen: <why>` in its header is no fix.
 
   anchors code fix --dry                       # list, write nothing
   anchors code fix                             # fix everything
   anchors code fix --only MRNJS,'src/**'       # fix only these codes or paths
-  anchors code fix --skip WDGTX-B100           # fix everything else
+  anchors code fix --skip WDGTX-B1000          # fix everything else
 
 --only and --skip take codes (the wrong one as written), paths and path globs; --skip wins.
 The map is rebuilt after writing.

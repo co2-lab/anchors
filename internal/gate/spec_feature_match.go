@@ -207,7 +207,7 @@ func definedRequirements(content string) []string {
 // on all 691 specs, blocking and blind.
 func defineRuleCaptureRE() *regexp.Regexp {
 	return regexp.MustCompile(
-		"(?m)^\\s*(?:#{2,6}\\s+|[-*]\\s+\\**|\\|\\s*)`?\\*{0,2}([A-Z0-9]" + config.CodeLengthPattern() + "-[A-Z]\\d{2})\\b")
+		"(?m)^\\s*(?:#{2,6}\\s+|[-*]\\s+\\**|\\|\\s*)`?\\*{0,2}([A-Z0-9]" + config.CodeLengthPattern() + "-[A-Z]" + config.RuleNumber + ")\\b")
 }
 
 // ruleAliasRE is a rule declared as an ALIAS of another rule of the same spec:
@@ -223,7 +223,7 @@ func defineRuleCaptureRE() *regexp.Regexp {
 // Built per call from `code_lengths`, like defineRuleCaptureRE: a fixed length made an
 // alias of a 7-character code unrecognised, and its rule was then charged a scenario.
 func ruleAliasRE() *regexp.Regexp {
-	return regexp.MustCompile("^REF\\[`?([A-Z0-9]" + config.CodeLengthPattern() + "-[A-Z]\\d{2})`?\\]([^\\S\\n]*:[^\\S\\n]*[^\\s|])?")
+	return regexp.MustCompile("^REF\\[`?([A-Z0-9]" + config.CodeLengthPattern() + "-[A-Z]" + config.RuleNumber + ")`?\\]([^\\S\\n]*:[^\\S\\n]*[^\\s|])?")
 }
 
 // ruleAliasTarget returns the rule a DEFINING line aliases, if it is an alias.

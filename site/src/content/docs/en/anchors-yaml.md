@@ -333,7 +333,7 @@ A canonical gate needs only its name — `- name: unit-complete` — and inherit
 
 `anchors doctor` names every catalog gate that covers your layers and is not declared, and `anchors check --all` says how many in one line.
 
-**Implicit gates.** One gate runs in every project without being declared: `code-conforms`, which confronts every code with Anchors' own rules — a file's own code is the one the generator gives for its name, and a rule's or a scenario's code follows the grammar (`CODE-B01`, `CODE-B01#02`, `CODE-R0001`). It runs informative. Declare it to make it bar (`- name: code-conforms` with `blocking: true`), or switch it off with `enabled: false`. A code chosen by hand says why in its header, `@code-chosen: <why>`; `anchors code fix` rewrites the others (`--dry` lists them).
+**Implicit gates.** One gate runs in every project without being declared: `code-conforms`, which confronts every code with Anchors' own rules — a file's own code is the one the generator gives for its name, and a rule's or a scenario's code follows the grammar (`CODE-B01` up to `CODE-B999`, `CODE-B01#02`, `CODE-R0001`). It bars: a failure stops the commit. Declare it to make it inform (`- name: code-conforms` with `blocking: false`), or switch it off with `enabled: false`. A code chosen by hand says why in its header, `@code-chosen: <why>`; `anchors code fix` rewrites the others (`--dry` lists them).
 
 ---
 

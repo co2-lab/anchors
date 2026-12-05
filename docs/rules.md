@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:1dca223b88250411 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:fdbe5b9edaf6ac68 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1548,7 +1548,7 @@ in `layers/`.
 
 - [GVGDG-B32 — The review guide says that with `push_review` whoever pushes reviews what the push sends: runs the judgment gates the commits reach and commits the map, reviews with the guide's ruler, and records the verdict with `anchors push-review --ok` or `--fail`, saying what was validated and how; a failed review stops the push until an ok one; and with `require_gates`, a commit-message waiver is settled before the push, a waiver meant for the remote going in the artifact.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
-- [GVGDG-B33 — `anchors guide gates <gate>` says an implicit gate runs without being declared, and that a declaration makes it bar and `enabled: false` switches it off; a gate the project declares `enabled: false` is said to be switched off. (`explainGate`)](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+- [GVGDG-B33 — `anchors guide gates <gate>` says an implicit gate runs without being declared, whether it bars or informs, and how a declaration turns that around and `enabled: false` switches it off; a gate the project declares `enabled: false` is said to be switched off. (`explainGate`)](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B21 — The spec guide ties every validation of a visual unit to a State Flow transition (or `@no-state: <reason>`) and every error to the message it shows (or `@no-message: <reason>`), and the test and feature guides ask a visual-regression capture of every message as of every state.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
@@ -2912,7 +2912,11 @@ in `layers/`.
 
 - [CGPCH-B67 — A plan's progress companion is not governed, while the plan beside it stays governed.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
-- [CGPCH-B10 — 6`](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+- [CGPCH-B106 — With `--base auto`, the files are those the branch changed since it left its base: the bases the `branch_flow` sends the branch to (BFSBR-B04), taken from origin, else as is; of several, the one it left — the fewest commits since the merge base —, said with the others. The branch is `--head`, else `$GITHUB_HEAD_REF`, `$GITHUB_REF_NAME`, the branch checked out. The files are the merge base's diff to HEAD, deletions left out; a change is measured from the merge base, and the waivers are those the branch's commits wrote, unless `--commit-msg` names a message. (`scopeFromBase`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
+- [CGPCH-B107 — `--base auto` in a pull request takes the base it names (`$GITHUB_BASE_REF`); a ref given to `--base` is taken as is, else from origin. Nothing changed since the base is said, and nothing is judged.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
+- [CGPCH-B108 — A branch the flow sends nowhere is judged by its last commit, with a warning that names the branch and asks for `--base <branch>`.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-B07 — Only the gates of the requested phase and category are charged; when none is left, the check says so and runs nothing.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
@@ -2936,11 +2940,25 @@ in `layers/`.
 
 - [CGPCH-B99 — The pieces of a changed file's unit are named by its unit's layer — the one a spec's header declares —, so a `derived.overrides` of that layer brings the pieces it puts elsewhere; `deliver` and `watch` look for a unit's pieces by the same layer.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
+- [CGPCH-B100 — Awaited decisions show apart from the divergences: a ⏸ column in the table of gates, a line in the legend, a list after the findings — each with what it does, the gate, the target and its detail, where who decides is named —, and a line under the verdict counting them. (`printAwaiting`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
+- [CGPCH-B101 — The arguments after the flags are files, and join `--changed` as the comma would: `--changed a b c` judges the three. (`positionalFiles`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
+- [CGPCH-B102 — After the report, the check says each waiver restricted to a target that spared nothing: the targets that passed without it, or that it names no target this check confronts. It informs and blocks nothing. (`printIdleWaivers`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
+- [CGPCH-B103 — The check takes the override of the branch it confronts (BROVB) — `$ANCHORS_BRANCH`, else a pull request's base (`$GITHUB_BASE_REF`), else the branch pushed (`$GITHUB_REF_NAME`), else the branch checked out — before the phase's filter, and says, under its header, the branch, the pattern and how many of the declared gates run; the gates it leaves out are still declared for the catalog's tips. A pull request is confronted by its base's gates, never its head's. (`RunBranch`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
+- [CGPCH-B104 — `--changed` measures each changed file from HEAD — the pre-push hook, from the remote's tip —: one whose evidence, read as the gates read it and at the base, is the same brings its direct dependents into the scope and climbs no further (IMANM-B11); one new to the base, unreadable, or whose evidence changed brings every dependent, as before. (`evidenceHeld`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
+- [CGPCH-B105 — A folder after the flags names the governed files it holds — the map's files inside it (CMCLC-B11) —, and the check confronts them as if each were named. (`positionalFiles`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
 - [CGPCH-B92 — A gate the project declares counts as declared in the catalog line and the governance tips even when this run leaves it out — `when: [manual]`, `skip_on`, another phase.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-B08 — A gate that declares no perspective to skip runs both on the full sweep and on changed files.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-B09 — A gate that declares it skips the change perspective is not charged on changed files and is charged on the full sweep.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
+- [CGPCH-B10 — A gate that declares it skips the full-sweep perspective is charged on changed files and not on the full sweep.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-B11 — A gate that declares both perspectives to skip is charged in neither.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
@@ -3931,6 +3949,8 @@ in `layers/`.
 - [CNFGO-B93 — An implicit gate (`ImplicitGates`) runs in every project without being declared, from the catalog's entry, and is never written by `Save`; declared, it runs once, as declared, inheriting what the declaration leaves out. (`applyImplicitGates`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-B94 — A gate declared `enabled: false` does not run — it is dropped at load —, no catalog suggestion names it again, and `Save` writes its declaration back as it was. (`GateDisabled`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+
+- [CNFGO-B95 — A rule's number in its code is two digits up to 99 and three from 100 — `CODE-B01` … `CODE-B999` —, never three with a leading zero; it is one pattern every reader of the grammar uses, and a reader with no boundary after the number reads the three digits whole. (`RuleNumber`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-I01 — What the configuration writer saves, the loader reads back with the same layers and gates (`Save`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
@@ -7842,6 +7862,8 @@ in `layers/`.
 
 - [CDGNC-B13 — A code is derivable from names when it is the code generated for one of them at the code's own length — a length the project declares —, with the module prefix when there is one, or that code with one letter after the prefix changed, as a collision is resolved; otherwise the codes generated for the names at that length are returned as what was expected, and a code of a length the project does not declare is derivable from nothing. (`Derivable`)](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name)
 
+- [CDGNC-B14 — A name's ordinal prefix — digits and a separator, `02-identidade`, `001_init` — is dropped before compressing: it says where the unit stands, not what it is; a name that is only the number, or whose number joins a word (`2fa`), is kept whole; a code generated with the ordinal's digits, before they were dropped, is still derivable. (`StripOrdinal`)](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name)
+
 - [CDGNC-I01 — The same name and the same taken codes always give the same code, and a resolved collision is never a taken code.](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name)
 
 - [CDGNC-X01 — Does not guarantee a free code when every variation is taken: it then returns the generated code, taken as it is.](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name)
@@ -10180,6 +10202,8 @@ in `layers/`.
 
 - [CDFXC-B05 — A project whose codes all follow the rules is told so.](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
 
+- [CDFXC-B06 — A renamed own code follows into the files the map does not govern: the configuration where it cites the code as one, and every other file git tracks — the progress file, a script — in its rule, scenario and phase codes only (`CODE-W01`), a bare word left as written; an untracked file is never rewritten. (`sweepUngoverned`, `trackedFiles`)](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
+
 - [CDFXC-E01 — No map built](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
 
 ### [CDCNC — CodeConforms — every code is one Anchors' rules give](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
@@ -10192,19 +10216,19 @@ in `layers/`.
 
 - [CDCNC-B04 — An own code of no declared shape is not confronted by this gate — the shape is `header-valid`'s —, and a file with no header has no own code to confront; its sub-codes still are.](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
 
-- [CDCNC-B05 — A token shaped like a rule's code whose prefix, in any case, is a unit of the map and that leaves the grammar — the prefix or the letters not upper case, more than two letters, a number not of two digits, a suffix not of two — fails, naming the token, its line and what of it leaves; a revision's four digits are its grammar, and a prefix that is no unit is not read. (`malformedSubCodes`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
+- [CDCNC-B05 — A token shaped like a rule's code whose prefix, in any case, is a unit of the map and that leaves the grammar — the prefix or the letters not upper case, more than two letters, a number not of two digits up to 99 or three from 100, a suffix not of two — fails, naming the token, its line and what of it leaves; a revision's four digits are its grammar, and a prefix that is no unit is not read. (`malformedSubCodes`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
 
 - [CDCNC-B06 — A spec defining a rule — at the start of a line, an item, a heading or a table's first cell — under another unit's code fails, naming the rule, its line and its own unit. (`foreignDefinitions`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
 
 - [CDCNC-B07 — A binary file leaves without a verdict.](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
 
-- [CDCNC-B08 — The catalog holds the gate for every governed kind, informative, and `init` does not seed it: it runs undeclared. (`ImplicitCatalog`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
+- [CDCNC-B08 — The catalog holds the gate for every governed kind, blocking, and `init` does not seed it: it runs undeclared. (`ImplicitCatalog`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
 
 - [CDCNC-B09 — `PlanCodeFixes` gives each own code the gate fails the code the generator gives the file now — an owner's, a file whose header refs no unit, from the unit's name, another's from its name and type —, unique against every code of the map and every code the plan gave; it marks an owner's fix as the unit's. (`PlanCodeFixes`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
 
-- [CDCNC-B10 — `PlanCodeFixes` gives each malformed sub-code the code it stands for — prefix and letters upper case, number and suffix in two digits.](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
+- [CDCNC-B10 — `PlanCodeFixes` gives each malformed sub-code the code it stands for — prefix and letters upper case, the number in two digits up to 99 and three from 100, the suffix in two digits.](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
 
-- [CDCNC-B11 — `PlanCodeFixes` gives no code, saying what a person decides, to: a number past 99 or three letters; a token whose rule the spec defines while it defines the code it stands for too — renaming would merge two rules —; a rule defined under another unit's code; a unit's code held as the own code of a file that refs it; an own code the generator finds no free code for.](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
+- [CDCNC-B11 — `PlanCodeFixes` gives no code, saying what a person decides, to: a number past 999 or three letters; a token whose rule the spec defines while it defines the code it stands for too — renaming would merge two rules —; a rule defined under another unit's code; a unit's code held as the own code of a file that refs it; an own code the generator finds no free code for.](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
 
 - [CDCNC-B12 — `RewriteSubCodes` rewrites, in a text, only the tokens it is given, each as its code, and says how many. (`RewriteSubCodes`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
 

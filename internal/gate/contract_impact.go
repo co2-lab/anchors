@@ -320,7 +320,7 @@ func acknowledgedFullCodes(content, head string) map[string]bool {
 }
 
 // fullRuleRefRE is a rule code with its unit.
-var fullRuleRefRE = regexp.MustCompile(`\b[A-Z0-9]{3,6}-[A-Z]\d{2}\b`)
+var fullRuleRefRE = regexp.MustCompile(`\b[A-Z0-9]{3,6}-[A-Z]` + config.RuleNumber + `\b`)
 
 // shortRule is a rule's code without its unit: `DATAR-R03` → `R03`.
 func shortRule(code string) string {

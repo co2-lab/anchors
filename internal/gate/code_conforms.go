@@ -47,7 +47,7 @@ var subCodeTokenRE = regexp.MustCompile(`(?i)\b([a-z0-9]{2,8})-([a-z]{1,3})(\d{1
 // subCodeRE is the grammar: a rule `CODE-B01`, a scenario of it `CODE-B01#02`, a revision
 // `CODE-R0001`.
 func subCodeRE() *regexp.Regexp {
-	return regexp.MustCompile(`^[A-Z0-9]` + config.CodeLengthPattern() + `-(?:[A-Z]{1,2}\d{2}(?:#\d{2})?|R\d{4})$`)
+	return regexp.MustCompile(`^[A-Z0-9]` + config.CodeLengthPattern() + `-(?:[A-Z]{1,2}` + config.RuleNumber + `(?:#\d{2})?|R\d{4})$`)
 }
 
 // h1NameRE is a markdown title's name: what stands before ` — ` in `# CodeConforms — …`.
@@ -237,7 +237,7 @@ func shapeOf(m []string) string {
 	if m[2] != strings.ToUpper(m[2]) || len(m[2]) > 2 {
 		why = append(why, i18n.T("gate.code_conforms.why_letters"))
 	}
-	if !revisionToken(m) && len(m[3]) != 2 {
+	if !revisionToken(m) && !ruleNumberOK(m[3]) {
 		why = append(why, i18n.T("gate.code_conforms.why_digits", m[3]))
 	}
 	if m[4] != "" && len(m[4]) != 3 {
@@ -246,9 +246,16 @@ func shapeOf(m []string) string {
 	return strings.Join(why, "; ")
 }
 
+// ruleNumberOK says a rule's number is written as the grammar asks: two digits up to 99,
+// three from 100 (config.RuleNumber).
+func ruleNumberOK(d string) bool {
+	return len(d) == 2 || len(d) == 3 && d[0] != '0'
+}
+
 // normalizeSubCode is the code a malformed token stands for — the prefix and the letters in
-// upper case, the number and the suffix in two digits —, "" when that cannot be told: three
-// letters, or a number past 99, which only a free number of the spec can take.
+// upper case, the number as the grammar writes it (two digits up to 99, three from 100) and
+// the suffix in two digits —, "" when that cannot be told: three letters, or a number past
+// 999, which only a free number of the spec can take.
 func normalizeSubCode(m []string) string {
 	if len(m[2]) > 2 {
 		return ""
@@ -260,11 +267,18 @@ func normalizeSubCode(m []string) string {
 		}
 		return fmt.Sprintf("%02d", v), true
 	}
+	number := func(d string) (string, bool) {
+		v, err := strconv.Atoi(d)
+		if err != nil || v > 999 {
+			return "", false
+		}
+		return fmt.Sprintf("%02d", v), true
+	}
 	head := strings.ToUpper(m[1]) + "-" + strings.ToUpper(m[2])
 	if revisionToken(m) {
 		return head + m[3]
 	}
-	num, ok := pad2(m[3])
+	num, ok := number(m[3])
 	if !ok {
 		return ""
 	}

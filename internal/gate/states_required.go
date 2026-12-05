@@ -76,7 +76,7 @@ func stateNames(content, code, letter string) []string {
 		return nil
 	}
 	def := regexp.MustCompile("^\\s*(#{2,6}\\s+|[-*]\\s+\\**|\\|\\s*)`?\\*{0,2}" +
-		regexp.QuoteMeta(code) + "-" + regexp.QuoteMeta(letter) + `\d{2}\b(.*)$`)
+		regexp.QuoteMeta(code) + "-" + regexp.QuoteMeta(letter) + config.RuleNumber + `\b(.*)$`)
 	var out []string
 	for _, l := range strings.Split(content, "\n") {
 		m := def.FindStringSubmatch(l)

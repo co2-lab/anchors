@@ -144,7 +144,7 @@ var variantTagRE = regexp.MustCompile(`@variant:([^\s@]+)`)
 // rule of the same unit it follows (`@variants: B02` or `@variants: UNIT-B02`).
 func declaredVariants(content, unit string) (own map[string][]string, follows map[string]string) {
 	own, follows = map[string][]string{}, map[string]string{}
-	letter := regexp.MustCompile(`^(?:` + regexp.QuoteMeta(unit) + `-)?([A-Z]\d{2})$`)
+	letter := regexp.MustCompile(`^(?:` + regexp.QuoteMeta(unit) + `-)?([A-Z]` + config.RuleNumber + `)$`)
 	for _, line := range strings.Split(content, "\n") {
 		m := variantsMarkRE.FindStringSubmatch(line)
 		if m == nil || retiredLine(line) {

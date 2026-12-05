@@ -100,3 +100,10 @@ Feature: CodeGenerator — the short, stable identity code suggested for a unit'
     When each is confronted with the name at the declared lengths
     Then the generated code, its variation and the prefixed one are derivable
     And the one made by hand is not, returning the generated code, and a code of an undeclared length is derivable from nothing
+
+  @CDGNC-B14 @unit-level
+  Scenario: A name's ordinal prefix is dropped before compressing
+    Given the names "02-identidade", "001_init", "2fa" and "07"
+    When their codes are generated
+    Then "02-identidade" gives the code of "identidade" and "001_init" the code of "init", "2fa" and "07" are compressed whole
+    And the code "02-identidade" gave with its digits is still derivable from it

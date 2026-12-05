@@ -785,6 +785,13 @@ func normalizeTitle(s string) string {
 // that cite it — `frozen: QLDTQ-F01` — need it canonical.
 var DefaultRuleLetters = "SRVAXBNMDEIQWGPF"
 
+// RuleNumber is a rule's number in its code: two digits up to 99, three from 100 —
+// `CODE-B01`, `CODE-B100` —, never a leading zero beyond two (`CODE-B001` is no code). It is
+// ONE definition for every reader of the grammar: each kept its own `\d{2}`, and a rule
+// numbered past 99 was read by none of them. The three-digit form comes first, so a reader
+// with no boundary after the number never takes `B10` out of `B100`.
+const RuleNumber = `(?:[1-9]\d{2}|\d{2})`
+
 // CodeLengths são os comprimentos de código de identidade que o engine reconhece.
 //
 // Era FIXO — e trocar o número fixo de 4 para 5 (ou o contrário) só move o problema de

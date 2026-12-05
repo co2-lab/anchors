@@ -213,7 +213,7 @@ func waived(content, unidade, regra string) bool {
 // de qualquer unidade, ou o estado de dados que ela define; vazio numa linha que não
 // declara nenhuma.
 func ruleOnLine(linha, unidade string) string {
-	re := regexp.MustCompile(`^\s*(?:\|\s*|-\s*|#{2,4}\s+)` + "`?" + `([A-Z0-9]` + config.CodeLengthPattern() + `-[A-Z]\d{2})\b`)
+	re := regexp.MustCompile(`^\s*(?:\|\s*|-\s*|#{2,4}\s+)` + "`?" + `([A-Z0-9]` + config.CodeLengthPattern() + `-[A-Z]` + config.RuleNumber + `)\b`)
 	if m := re.FindStringSubmatch(linha); m != nil {
 		return m[1]
 	}
@@ -239,7 +239,7 @@ func specCode(content string) string {
 // lista ou título. Uma citação no meio de um parágrafo é referência, não declaração, e
 // contá-la faria o gate cobrar do código regras que pertencem a outra unidade.
 func declaredRules(content, unidade string) []string {
-	re := regexp.MustCompile(`(?m)^\s*(?:\|\s*|-\s*|#{2,4}\s+)` + "`?" + `(` + unidade + `-[A-Z]\d{2})\b` + "`?")
+	re := regexp.MustCompile(`(?m)^\s*(?:\|\s*|-\s*|#{2,4}\s+)` + "`?" + `(` + unidade + `-[A-Z]` + config.RuleNumber + `)\b` + "`?")
 	visto := map[string]bool{}
 	var out []string
 	for _, linha := range strings.Split(content, "\n") {

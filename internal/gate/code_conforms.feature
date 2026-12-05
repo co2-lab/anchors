@@ -34,7 +34,7 @@ Feature: CodeConforms — every code is one Anchors' rules give
 
   @CDCNC-B05 @unit-level
   Scenario: A sub-code of a unit out of the grammar fails, naming it, its line and what leaves
-    Given a feature with well-formed rule, scenario and revision codes, and "WDGTX-B1", "WDGTX-B01#2", "wdgtx-B01", "WDGTX-b02", "WDGTX-B003", "WDGTX-ABC01", and tokens whose prefix is no unit
+    Given a feature with well-formed rule, scenario and revision codes, a rule numbered past 99, and "WDGTX-B1", "WDGTX-B01#2", "wdgtx-B01", "WDGTX-b02", "WDGTX-B003", "WDGTX-ABC01", "WDGTX-B1000", and tokens whose prefix is no unit
     When code-conforms confronts it
     Then each malformed code of the unit is named with its line and what of it leaves the grammar
     And the well-formed codes and the tokens of no unit are not named
@@ -65,13 +65,13 @@ Feature: CodeConforms — every code is one Anchors' rules give
 
   @CDCNC-B10 @unit-level
   Scenario: A malformed sub-code is given the code it stands for
-    Given a spec with "PQRST-b02" and a feature with "PQRST-B01#2"
+    Given a spec with "PQRST-b02" and "PQRST-B007", and a feature with "PQRST-B01#2"
     When the fixes are planned
-    Then they are given "PQRST-B02" and "PQRST-B01#02"
+    Then they are given "PQRST-B02", "PQRST-B07" and "PQRST-B01#02"
 
   @CDCNC-B11 @unit-level
   Scenario: What no rule can fix is given no code, with what a person decides
-    Given a rule numbered past 99, a token whose rule and the code it stands for are both defined, a rule defined under another unit's code, and a code file holding its unit's code as its own
+    Given a rule numbered past 999, a token whose rule and the code it stands for are both defined, a rule defined under another unit's code, and a code file holding its unit's code as its own
     When the fixes are planned
     Then none is given a code, and each says what a person decides
 

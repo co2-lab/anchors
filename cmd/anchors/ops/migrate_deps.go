@@ -50,7 +50,7 @@ var (
 	depItemRE      = regexp.MustCompile("^`?DEP\\d+(?:[.:][^`]*)?`?$")
 	depMentionRE   = regexp.MustCompile(`\bDEP\d+\b`)
 	headingLineRE  = regexp.MustCompile(`^(#{1,6})\s+(.+?)\s*$`)
-	ruleCodeCellRE = regexp.MustCompile("^`?[A-Z0-9]{3,}-[A-Z]\\d{2}")
+	ruleCodeCellRE = regexp.MustCompile("^`?[A-Z0-9]{3,}-[A-Z]" + config.RuleNumber)
 )
 
 // migrateSpecDependencies runs the step over every spec of the project.

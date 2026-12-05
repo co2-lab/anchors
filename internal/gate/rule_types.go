@@ -32,7 +32,7 @@ import (
 // projeto (`code_lengths`), carregada DEPOIS dos globais. Um `var` congelaria o
 // default e a declaração do projeto não teria efeito.
 func ruleCodeRE() *regexp.Regexp {
-	return regexp.MustCompile(`\b[A-Z0-9]` + config.CodeLengthPattern() + `-([A-Z])\d{2}\b`)
+	return regexp.MustCompile(`\b[A-Z0-9]` + config.CodeLengthPattern() + `-([A-Z])` + config.RuleNumber + `\b`)
 }
 
 // canonicalLetters confronta a spec contra `config.DefaultRuleLetters` — o que o gate faz
@@ -162,7 +162,7 @@ func conflictingLetters(types []config.RuleType) string {
 // every rules section passed as "catalogues no rule".
 func definesRuleRE() *regexp.Regexp {
 	return regexp.MustCompile(
-		"(?m)^\\s*(?:#{2,6}\\s+|[-*]\\s+\\**|\\|\\s*)`?\\*{0,2}[A-Z0-9]" + config.CodeLengthPattern() + "-[A-Z]\\d{2}")
+		"(?m)^\\s*(?:#{2,6}\\s+|[-*]\\s+\\**|\\|\\s*)`?\\*{0,2}[A-Z0-9]" + config.CodeLengthPattern() + "-[A-Z]" + config.RuleNumber)
 }
 
 // unclaimedSections acha seções que catalogam regras (DEFINEM ao menos um código) sob um

@@ -11,6 +11,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/i18n"
 	"github.com/co2-lab/anchors/internal/mapx"
 )
@@ -19,7 +20,7 @@ import (
 //
 // The HEADING form only, not the three forms a spec rule accepts. A state opens a section:
 // its exits come below it, and a table row has no "below".
-var stateRE = regexp.MustCompile(`(?m)^#{1,6}\s+([A-Z0-9]{3,6}-[A-Z]{1,2}[0-9]{2})\s*(?:—|-)?\s*(.*)$`)
+var stateRE = regexp.MustCompile(`(?m)^#{1,6}\s+([A-Z0-9]{3,6}-[A-Z]{1,2}` + config.RuleNumber + `)\s*(?:—|-)?\s*(.*)$`)
 
 // transitionRE matches an EXIT: a bullet carrying the destination code in backticks.
 //
@@ -28,7 +29,7 @@ var stateRE = regexp.MustCompile(`(?m)^#{1,6}\s+([A-Z0-9]{3,6}-[A-Z]{1,2}[0-9]{2
 // require Anchors to understand each project's domain — and a flow that only accepts the
 // computable does not cover the real case ("the measurement points at a concrete target").
 // What Anchors guarantees is the SET: from here, these exits, and no others.
-var transitionRE = regexp.MustCompile("(?m)^\\s*[-*]\\s+`([A-Z0-9]{3,6}-[A-Z]{1,2}[0-9]{2})`\\s*(.*)$")
+var transitionRE = regexp.MustCompile("(?m)^\\s*[-*]\\s+`([A-Z0-9]{3,6}-[A-Z]{1,2}" + config.RuleNumber + ")`\\s*(.*)$")
 
 // escapeAll prepares translated keywords to enter a regex alternation.
 func escapeAll(xs []string) []string {
@@ -60,7 +61,7 @@ var fitsRE = regexp.MustCompile("(?im)^\\s*(?:" +
 //
 // Two codes on one line: the result that arrived, and where it goes. The arrow may be
 // `→`, `->` or nothing — what identifies the destination is being the SECOND code.
-var resultLinkRE = regexp.MustCompile("(?m)`?([A-Z0-9]{3,6}-[A-Z]{1,2}[0-9]{2})`?[^`\\n]*?`([A-Z0-9]{3,6}-[A-Z]{1,2}[0-9]{2})`")
+var resultLinkRE = regexp.MustCompile("(?m)`?([A-Z0-9]{3,6}-[A-Z]{1,2}" + config.RuleNumber + ")`?[^`\\n]*?`([A-Z0-9]{3,6}-[A-Z]{1,2}" + config.RuleNumber + ")`")
 
 // suggestsRE matches the REACTION a result suggests: `Sugere: <o que fazer>`.
 //

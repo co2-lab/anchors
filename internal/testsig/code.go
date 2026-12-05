@@ -5,6 +5,7 @@
 package testsig
 
 import (
+	"github.com/co2-lab/anchors/internal/config"
 	"regexp"
 	"strings"
 )
@@ -60,7 +61,7 @@ func mustCodeRE() *regexp.Regexp {
 }
 
 func codeCore() string {
-	return `\b[A-Z0-9]` + codeLenPattern + `-(?:[` + regexp.QuoteMeta(ruleLetters) + `]\d{2}(?:-[a-z][a-z0-9-]*)?|DS-[A-Za-z0-9-]+|VR(?:-[` + regexp.QuoteMeta(ruleLetters) + `]\d{2})?|CT)`
+	return `\b[A-Z0-9]` + codeLenPattern + `-(?:[` + regexp.QuoteMeta(ruleLetters) + `]` + config.RuleNumber + `(?:-[a-z][a-z0-9-]*)?|DS-[A-Za-z0-9-]+|VR(?:-[` + regexp.QuoteMeta(ruleLetters) + `]` + config.RuleNumber + `)?|CT)`
 }
 
 // mustScenarioRE is the scenario code WITH its variant suffix, when it carries one:

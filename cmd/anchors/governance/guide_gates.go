@@ -146,6 +146,8 @@ func explainGate(w io.Writer, cfg *config.Config, name string) error {
 		fmt.Fprintf(w, "%s%s.\n\n", strings.ToUpper(d[:1]), strings.TrimSuffix(d[1:], "."))
 	}
 	switch {
+	case isDeclared && g.Implicit && g.IsBlocking():
+		fmt.Fprintln(w, "In this project: runs without being declared (an implicit gate), and it BARS — a failure stops the commit. Declare it under `gates:` with `blocking: false` to make it inform, or switch it off with `enabled: false`.")
 	case isDeclared && g.Implicit:
 		fmt.Fprintln(w, "In this project: runs without being declared (an implicit gate), and it INFORMS. Declare it under `gates:` to make it bar, or switch it off with `enabled: false`.")
 	case cfg.GateDisabled(name):

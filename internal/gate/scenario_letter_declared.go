@@ -103,5 +103,5 @@ func containsStr(xs []string, s string) bool {
 // projeto (`code_lengths`), carregada DEPOIS dos globais. Um `var` congelaria o
 // default e a declaração do projeto não teria efeito.
 func freeScenarioCodeRE() *regexp.Regexp {
-	return regexp.MustCompile(`@([A-Z0-9]` + config.CodeLengthPattern() + `)-([A-Z]{1,2})(\d{2})(?:#\d{2})?\b`)
+	return regexp.MustCompile(`@([A-Z0-9]` + config.CodeLengthPattern() + `)-([A-Z]{1,2})(` + config.RuleNumber + `)(?:#\d{2})?\b`)
 }

@@ -105,7 +105,7 @@ func isTautology(resto string) (string, bool) {
 // projeto (`code_lengths`), carregada DEPOIS dos globais. Um `var` congelaria o
 // default e a declaração do projeto não teria efeito.
 func tautoCodeRE() *regexp.Regexp {
-	return regexp.MustCompile(`\b([A-Z0-9]` + config.CodeLengthPattern() + `-[A-Z]\d{2})\b`)
+	return regexp.MustCompile(`\b([A-Z0-9]` + config.CodeLengthPattern() + `-[A-Z]` + config.RuleNumber + `)\b`)
 }
 
 // linkRE são as palavras que só ligam — sem elas, o passo não perde afirmação. Cobre os

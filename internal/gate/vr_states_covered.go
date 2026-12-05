@@ -78,7 +78,7 @@ func readVRUnit(n mapx.Node, root string, g *mapx.Graph, cfg *config.Config) (*v
 	sort.Strings(u.targets)
 	u.exempt, u.unreasoned = exemptStates(string(spec), u.code, `[A-Z]`)
 
-	stateRE := regexp.MustCompile(`\b` + regexp.QuoteMeta(u.code) + `-(?:VR-)?([A-Z]\d{2})\b`)
+	stateRE := regexp.MustCompile(`\b` + regexp.QuoteMeta(u.code) + `-(?:VR-)?([A-Z]` + config.RuleNumber + `)\b`)
 	vrCodeRE := regexp.MustCompile(`@(` + regexp.QuoteMeta(u.code) + `-VR[\w-]*)`)
 	if feature, err := readFile(root, base+".feature"); err == nil {
 		tag := "@" + visualRegimeTag(cfg)
@@ -101,7 +101,7 @@ func readVRUnit(n mapx.Node, root string, g *mapx.Graph, cfg *config.Config) (*v
 		}
 	}
 
-	refRE := regexp.MustCompile(`\b` + regexp.QuoteMeta(u.code) + `-VR-([A-Z]\d{2})\b`)
+	refRE := regexp.MustCompile(`\b` + regexp.QuoteMeta(u.code) + `-VR-([A-Z]` + config.RuleNumber + `)\b`)
 	if g != nil {
 		for _, t := range g.Nodes {
 			if t.Kind != mapx.KindTest || isImage(t.ID) || !testOfUnit(t.ID, u) {
@@ -296,7 +296,7 @@ func registeredStates(content, code, letter string) []string {
 
 // specStates are the state codes the spec registers — `S01`, `S02` — in order, once each.
 func specStates(content, code, letter string) []string {
-	re := regexp.MustCompile(`\b` + regexp.QuoteMeta(code) + `-(` + regexp.QuoteMeta(letter) + `\d{2})\b`)
+	re := regexp.MustCompile(`\b` + regexp.QuoteMeta(code) + `-(` + regexp.QuoteMeta(letter) + config.RuleNumber + `)\b`)
 	seen := map[string]bool{}
 	var out []string
 	for _, m := range re.FindAllStringSubmatch(content, -1) {
@@ -316,7 +316,7 @@ var noVRRE = regexp.MustCompile(`@no-vr\b(?::\s*([^|]*))?`)
 // — the state's heading or its row in the states table —, and the ones marked with no
 // reason, which stay asked.
 func exemptStates(content, code, letterClass string) (map[string]bool, []string) {
-	re := regexp.MustCompile(`\b` + regexp.QuoteMeta(code) + `-(` + letterClass + `\d{2})\b`)
+	re := regexp.MustCompile(`\b` + regexp.QuoteMeta(code) + `-(` + letterClass + config.RuleNumber + `)\b`)
 	exempt := map[string]bool{}
 	var unreasoned []string
 	for _, line := range strings.Split(content, "\n") {
@@ -351,7 +351,7 @@ func exemptStates(content, code, letterClass string) (map[string]bool, []string)
 // sectionCodes are the codes of the unit — their suffix, `M01` — in the first column of the
 // table of the section the catalog key names, in any language.
 func sectionCodes(content, key, code string) []string {
-	re := regexp.MustCompile(`\b` + regexp.QuoteMeta(code) + `-([A-Z]\d{2})\b`)
+	re := regexp.MustCompile(`\b` + regexp.QuoteMeta(code) + `-([A-Z]` + config.RuleNumber + `)\b`)
 	seen := map[string]bool{}
 	var out []string
 	for _, r := range sectionRows(content, key) {

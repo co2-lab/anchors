@@ -55,7 +55,7 @@ var noAbsentRE = regexp.MustCompile(`(?i)(^|[^` + "`" + `])@no-absent[^\S\n]*:[^
 // loaded after the package globals. As a `var` with a fixed `{3,6}` it never saw a code
 // of another declared length (a 7- or 8-character code was invisible to the gate).
 func gatedByRE() *regexp.Regexp {
-	return regexp.MustCompile("@gated-by\\s+`?([A-Z0-9]" + config.CodeLengthPattern() + "-G[0-9]{2})`?")
+	return regexp.MustCompile("@gated-by\\s+`?([A-Z0-9]" + config.CodeLengthPattern() + "-G" + config.RuleNumber + ")`?")
 }
 
 // --- is the condition written in the grammar? ---

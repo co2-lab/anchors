@@ -5,13 +5,16 @@
 package ops
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"os"
+	"os/exec"
 	"path"
 	"path/filepath"
 	"sort"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/gate"
@@ -53,14 +56,14 @@ writes them:
   • a rule's or scenario's code out of the grammar (WDGTX-B1, wdgtx-B01, WDGTX-B01#2) —
     rewritten where it is written, as the code it stands for (WDGTX-B01, WDGTX-B01#02).
 
-What no rule can fix is listed apart, with what a person decides: a number past 99, a token
+What no rule can fix is listed apart, with what a person decides: a number past 999, a token
 that would merge two rules, a rule defined under another unit's code. A code chosen by hand
 with ` + "`@code-chosen: <why>`" + ` in its header is no fix.
 
   anchors code fix --dry                       # list, write nothing
   anchors code fix                             # fix everything
   anchors code fix --only MRNJS,'src/**'       # fix only these codes or paths
-  anchors code fix --skip WDGTX-B100           # fix everything else
+  anchors code fix --skip WDGTX-B1000          # fix everything else
 
 --only and --skip take codes (the wrong one as written), paths and path globs; --skip wins.
 The map is rebuilt after writing.`,
@@ -223,6 +226,9 @@ func applyCodeFixes(root string, cfg *config.Config, fixes []gate.CodeFix) ([]st
 		}
 	}
 	sort.Strings(bare)
+	if err := sweepUngoverned(root, cfg, pairs); err != nil {
+		return bare, err
+	}
 	// A unit's code is also the prefix of the testIDs the project derives from it
 	// (`recode.test_id`), as `recode` rewrites them.
 	if rc.TestID != "" && len(units) > 0 {
@@ -250,6 +256,68 @@ func applyCodeFixes(root string, cfg *config.Config, fixes []gate.CodeFix) ([]st
 		}
 	}
 	return bare, nil
+}
+
+// sweepUngoverned follows the renamed codes into the files the map does not govern: the
+// configuration, where a code is cited as one (a coordinating spec's `code:`), and every other
+// versioned text file — the progress file, a runner script —, where only the rule and scenario
+// codes follow (`DNTDD-W01`), never a bare code, which there is as likely a word. The map is
+// rebuilt after, and left out here. Only the files git tracks are read.
+func sweepUngoverned(root string, cfg *config.Config, pairs [][2]string) error {
+	to := map[string]string{}
+	for _, p := range pairs {
+		to[p[0]] = p[1]
+	}
+	cited := recode.NewCitedSet(to)
+	files, err := scan.Walk(root, cfg)
+	if err != nil {
+		return err
+	}
+	governed := map[string]bool{mapx.DefaultPath: true}
+	for _, f := range files {
+		governed[f.Path] = true
+	}
+	if err := rewriteText(filepath.Join(root, config.DefaultFile), func(s string) string {
+		s, _, _ = cited.Rewrite(s)
+		return s
+	}); err != nil {
+		return err
+	}
+	governed[config.DefaultFile] = true
+	for _, rel := range trackedFiles(root) {
+		if governed[rel] {
+			continue
+		}
+		abs := filepath.Join(root, filepath.FromSlash(rel))
+		b, err := os.ReadFile(abs)
+		if err != nil || bytes.IndexByte(b, 0) >= 0 || !utf8.Valid(b) {
+			continue // a binary is never rewritten as text
+		}
+		if out, counts := cited.RewriteRuleCodes(string(b)); len(counts) > 0 {
+			if err := writeKeepingMode(abs, out); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
+// trackedFiles are the files git tracks, relative to root: an untracked file may be another
+// session's work in progress, and is never rewritten.
+func trackedFiles(root string) []string {
+	cmd := exec.Command("git", "ls-files", "--cached", "-z")
+	cmd.Dir = root
+	out, err := cmd.Output()
+	if err != nil {
+		return nil // @resilient: outside git there is no versioned file to follow
+	}
+	var files []string
+	for _, f := range strings.Split(string(out), "\x00") {
+		if f != "" {
+			files = append(files, filepath.ToSlash(f))
+		}
+	}
+	return files
 }
 
 // rebuildMapAfterFix rebuilds the map from the headers, keeping what the old map stamped.

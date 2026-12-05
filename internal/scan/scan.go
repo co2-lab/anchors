@@ -52,7 +52,7 @@ func scenarioCodeREFor(letters string) *regexp.Regexp {
 		letters = config.DefaultRuleLetters
 	}
 	return regexp.MustCompile(`\b[A-Z0-9]` + config.CodeLengthPattern() + `-(?:[` + regexp.QuoteMeta(letters) +
-		`]\d{2}(?:-[a-z][a-z0-9-]*)?|DS-[A-Za-z0-9-]+|VR(?:-[` + regexp.QuoteMeta(letters) + `]\d{2})?|CT)\b`)
+		`]` + config.RuleNumber + `(?:-[a-z][a-z0-9-]*)?|DS-[A-Za-z0-9-]+|VR(?:-[` + regexp.QuoteMeta(letters) + `]` + config.RuleNumber + `)?|CT)\b`)
 }
 
 // SetRuleLetters reconfigura a gramática de código deste pacote para o vocabulário do
@@ -1256,7 +1256,7 @@ func extractHeaderCode(content string, cs *config.Comments) string {
 // nisso — e recusar um dos formatos faria a declaracao sumir em silencio, que e' o modo
 // de falha que os gates existem para acabar.
 func realizesRE() *regexp.Regexp {
-	return regexp.MustCompile("@realizes\\s+`?([A-Z0-9]" + config.CodeLengthPattern() + "-[A-Z]{1,2}[0-9]{2})`?")
+	return regexp.MustCompile("@realizes\\s+`?([A-Z0-9]" + config.CodeLengthPattern() + "-[A-Z]{1,2}" + config.RuleNumber + ")`?")
 }
 
 // gatedByRE acha as declaracoes `@gated-by` — a regra desta spec so' vale sob um CENARIO
@@ -1268,7 +1268,7 @@ func realizesRE() *regexp.Regexp {
 // de quem escreveu, e casar qualquer letra faria o mapa criar uma aresta para um cenario
 // que nunca vai existir, em vez de deixar o gate reportar o codigo errado.
 func gatedByRE() *regexp.Regexp {
-	return regexp.MustCompile("@gated-by\\s+`?([A-Z0-9]" + config.CodeLengthPattern() + "-G[0-9]{2})`?")
+	return regexp.MustCompile("@gated-by\\s+`?([A-Z0-9]" + config.CodeLengthPattern() + "-G" + config.RuleNumber + ")`?")
 }
 
 // RuleDefinitionRE is the line that defines a rule, in any of the three catalogued forms
@@ -1280,7 +1280,7 @@ func RuleDefinitionRE() *regexp.Regexp { return localRuleRE() }
 // localRuleRE acha o codigo da regra DESTA spec numa linha — as tres formas catalogadas
 // (cabecalho, linha de tabela, bullet-negrito).
 func localRuleRE() *regexp.Regexp {
-	return regexp.MustCompile("(?:^#{1,6}\\s+|^\\s*\\|\\s*`?|^\\s*-\\s+\\*\\*)([A-Z0-9]" + config.CodeLengthPattern() + "-[A-Z]{1,2}[0-9]{2})")
+	return regexp.MustCompile("(?:^#{1,6}\\s+|^\\s*\\|\\s*`?|^\\s*-\\s+\\*\\*)([A-Z0-9]" + config.CodeLengthPattern() + "-[A-Z]{1,2}" + config.RuleNumber + ")")
 }
 
 // extractRealizes le as declaracoes `@realizes` de uma spec.
@@ -1643,7 +1643,7 @@ var (
 	usedByRE = regexp.MustCompile(`@used-by:\s*([A-Z0-9][A-Z0-9 ,]*?)\s*(?:\(\s*([^()\s]+)\s*\))?\s*$`)
 	// navigatesRE: the flag at the end of the line, or a block comment inside it — after the
 	// call on a JSX line, where text after the tag would render (`/* @navigates: X */}>`).
-	navigatesRE = regexp.MustCompile(`@navigates:\s*([A-Z0-9][A-Z0-9 ,]*?)\s*(?:\[\s*([A-Z0-9]+-(?:[A-Z]\d{2}|DS-[A-Za-z0-9_-]+))\s*\])?\s*(?:@dormant:\s*(\S.*?)?)?\s*$`)
+	navigatesRE = regexp.MustCompile(`@navigates:\s*([A-Z0-9][A-Z0-9 ,]*?)\s*(?:\[\s*([A-Z0-9]+-(?:[A-Z]` + config.RuleNumber + `|DS-[A-Za-z0-9_-]+))\s*\])?\s*(?:@dormant:\s*(\S.*?)?)?\s*$`)
 	noNavRE     = regexp.MustCompile(`@no-nav:\s*(\S.*?)\s*$`)
 )
 
@@ -1833,7 +1833,7 @@ var (
 	// outHeadingRE opens a spec's Out table, in the languages of the catalog.
 	outHeadingRE = regexp.MustCompile(`(?i)^#{2,4}\s+(?:Sa[íi]da|Exit|Out|Outgoing|Destino|Destination)\b`)
 	// outRuleRE is the rule a row cites: the first scenario code in it.
-	outRuleRE = regexp.MustCompile("`?([A-Z0-9]{3,}-[A-Z][0-9]{2})`?")
+	outRuleRE = regexp.MustCompile("`?([A-Z0-9]{3,}-[A-Z]" + config.RuleNumber + ")`?")
 )
 
 // extractOutRows reads the rows under a spec's Out heading: each row's rule, with the

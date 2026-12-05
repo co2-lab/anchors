@@ -50,6 +50,7 @@ it instead of generating a different code.
 | `CDGNC-B11` | A name's letters are taken without their accents (`à` → `a`, `ç` → `c`), and any other character outside A–Z and 0–9 ends a word: the code is always letters and digits, whatever language the name is written in. (`asciiName`) |
 | `CDGNC-B12` | A code is generated at a given length, apart from the length the generator emits, without changing it: the same compression at that number of slots. (`GenerateAt`) |
 | `CDGNC-B13` | A code is derivable from names when it is the code generated for one of them at the code's own length — a length the project declares —, with the module prefix when there is one, or that code with one letter after the prefix changed, as a collision is resolved; otherwise the codes generated for the names at that length are returned as what was expected, and a code of a length the project does not declare is derivable from nothing. (`Derivable`) |
+| `CDGNC-B14` | A name's ordinal prefix — digits and a separator, `02-identidade`, `001_init` — is dropped before compressing: it says where the unit stands, not what it is; a name that is only the number, or whose number joins a word (`2fa`), is kept whole; a code generated with the ordinal's digits, before they were dropped, is still derivable. (`StripOrdinal`) |
 
 ## Invariants
 

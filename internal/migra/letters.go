@@ -5,6 +5,7 @@
 package migra
 
 import (
+	"github.com/co2-lab/anchors/internal/config"
 	"regexp"
 	"sort"
 )
@@ -12,7 +13,7 @@ import (
 // codeRefRE matches a code with a two-digit item: `PLANA-F01`, `FLOWA-P04`. Exactly two
 // digits and no letter or digit after them: a plan's revision block (`PLTFR-R0004`) has
 // four, and is not an item whose letter changed.
-var codeRefRE = regexp.MustCompile(`\b([A-Z0-9]{2,8})-([A-Z])([0-9]{2})\b`)
+var codeRefRE = regexp.MustCompile(`\b([A-Z0-9]{2,8})-([A-Z])(` + config.RuleNumber + `)\b`)
 
 // LetterRenamesBetween gathers the letter renames of the steps that take a project from
 // `from` to `to`, in order.

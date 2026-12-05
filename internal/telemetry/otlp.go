@@ -9,6 +9,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"github.com/co2-lab/anchors/internal/config"
 	"net/http"
 	"regexp"
 	"sync"
@@ -164,7 +165,7 @@ func (e *Emitter) build(ev Event) ([]byte, error) {
 // unitCodeRE recognises a unit's identity code (`RLSGR`) or one of its rule codes
 // (`RLSGR-B01`) as a whole attribute value. The product's vocabulary — gate names, card
 // states — is lower case, so an upper-case code is the project's own word.
-var unitCodeRE = regexp.MustCompile(`^[A-Z0-9]{3,}(?:-[A-Z]{1,2}[0-9]{2}(?:-[a-z0-9-]+)?)?$`)
+var unitCodeRE = regexp.MustCompile(`^[A-Z0-9]{3,}(?:-[A-Z]{1,2}` + config.RuleNumber + `(?:-[a-z0-9-]+)?)?$`)
 
 // otlpValue converte um valor Go para o formato do protocolo.
 //

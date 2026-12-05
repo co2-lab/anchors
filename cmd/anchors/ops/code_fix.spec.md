@@ -17,13 +17,13 @@ and a project measured with 235 hand-made codes would not do it.
 
 **It writes by default.** `--dry` lists and writes nothing; `--only` and `--skip` choose what
 is written, by the wrong code as written, a path or a path glob — `--skip` wins. What no rule
-can fix — a number past 99, a token that would merge two rules, a rule defined under another
+can fix — a number past 999, a token that would merge two rules, a rule defined under another
 unit's code — is listed apart, with what a person decides, and never written.
 
 **An own code is renamed as a migration renames codes.** One walk of the project rewrites every
 renamed code where it is cited as one (`recode.BuildBatchCited`): the header, the rule and
 scenario codes, a code in backticks, a tag, a `dep:`; a bare word with the same letters is
-left as written and listed for a person to judge. A unit's code also renames the testIDs the
+left as written and listed for a person to judge. The configuration and the other files git tracks follow too — the progress file's phase codes among them —, an untracked file never. A unit's code also renames the testIDs the
 project derives from it (`recode.test_id`) and the files whose name carries it. Sub-codes are
 rewritten first, so a unit renamed after them carries them along. The map is rebuilt after.
 
@@ -44,6 +44,7 @@ rewritten first, so a unit renamed after them carries them along. The map is reb
 | `CDFXC-B03` | `--only` writes only the fixes it names and `--skip` leaves those it names, each by the wrong code as written, the path or a glob over it; `--skip` wins, and a fix with no code is never written. (`planCodeFix`, `matchesAnyFix`) |
 | `CDFXC-B04` | `--json` writes the report as `anchors.codefix/v1`: whether it was written, the fixes, those left out, those with no fix, and the bare mentions. (`CodeFixReport`) |
 | `CDFXC-B05` | A project whose codes all follow the rules is told so. |
+| `CDFXC-B06` | A renamed own code follows into the files the map does not govern: the configuration where it cites the code as one, and every other file git tracks — the progress file, a script — in its rule, scenario and phase codes only (`CODE-W01`), a bare word left as written; an untracked file is never rewritten. (`sweepUngoverned`, `trackedFiles`) |
 
 ## Errors
 

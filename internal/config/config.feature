@@ -620,16 +620,22 @@ Feature: Config — loads the project's anchors.yaml, refuses what it cannot hon
 
   @CNFGO-B93 @unit-level
   Scenario: An implicit gate runs undeclared, and a declaration of it rules
-    Given a configuration declaring no gate, then one declaring the implicit gate as blocking
+    Given a configuration declaring no gate, then one declaring the implicit gate as informative
     When the configuration loads, and is saved
-    Then the first runs the implicit gate from the catalog, informative, and saving does not write it
-    And the second runs it once, blocking, with what it left out from the catalog
+    Then the first runs the implicit gate from the catalog, and saving does not write it
+    And the second runs it once, as declared, with what it left out from the catalog
 
   @CNFGO-B94 @unit-level
   Scenario: A gate declared enabled false does not run, no suggestion names it, and saving keeps the declaration
     Given the implicit gate and another gate, both declared with enabled false
     When the configuration loads, and is saved
     Then neither runs, the catalog suggests neither, and the file keeps both declarations
+
+  @CNFGO-B95 @unit-level
+  Scenario: A rule's number is two digits up to 99 and three from 100
+    Given the rule numbers "01", "99", "100", "999", "1", "007" and "1000"
+    When each is read whole by the rule number's pattern, and "B100" is read with no boundary after it
+    Then the first four are numbers and the rest are not, and "B100" is read as one number
 
   @CNFGO-E18 @unit-level
   Scenario: Another architecture mode refuses the configuration

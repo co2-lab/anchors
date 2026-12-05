@@ -362,7 +362,7 @@ type renderedSection struct {
 // takes the next free number for each code it would repeat. A section citing a code
 // (`Rule uses`) realizes no letter and is left as it is: it cites the rules section's.
 func numberRuleCodes(parts []renderedSection, id string) []renderedSection {
-	codeRE := regexp.MustCompile(regexp.QuoteMeta(id) + `-([A-Z])(\d{2})\b`)
+	codeRE := regexp.MustCompile(regexp.QuoteMeta(id) + `-([A-Z])(` + config.RuleNumber + `)\b`)
 	used := map[string]bool{}
 	next := map[string]int{}
 	claim := func(i int) {

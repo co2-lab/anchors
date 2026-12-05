@@ -113,18 +113,18 @@ func TestCodeConforms_subCodes(t *testing.T) {
 	}}
 	feature := mapx.Node{ID: "src/widget.feature", Kind: mapx.KindFeature, Code: "WDGTX"}
 	t.Run("CDCNC-B05: A sub-code of a unit out of the grammar fails, naming it, its line and what leaves", func(t *testing.T) {
-		text := "@WDGTX-B01 @WDGTX-B01#02 @WDGTX-R0001\n@WDGTX-B1\n@WDGTX-B01#2\nwdgtx-B01 WDGTX-b02 WDGTX-B003 WDGTX-ABC01\nSHA-B256 UTF-B8 NOTAU-B1\n"
+		text := "@WDGTX-B01 @WDGTX-B01#02 @WDGTX-R0001 @WDGTX-B100 @WDGTX-B999#03\n@WDGTX-B1\n@WDGTX-B01#2\nwdgtx-B01 WDGTX-b02 WDGTX-B003 WDGTX-ABC01 WDGTX-B1000\nSHA-B256 UTF-B8 NOTAU-B1\n"
 		v, msg := checkCodeConforms(text, feature, "", g, cfg)
 		if v != Fail {
 			t.Fatalf("malformed sub-codes must fail: %v", v)
 		}
 		for _, want := range []string{"`WDGTX-B1` (line 2)", "not `1`", "`WDGTX-B01#2` (line 3)", "not `#2`", "`wdgtx-B01` (line 4)", "upper case",
-			"`WDGTX-b02`", "one or two upper-case letters", "`WDGTX-B003`", "`WDGTX-ABC01`"} {
+			"`WDGTX-b02`", "one or two upper-case letters", "`WDGTX-B003`", "not `003`", "`WDGTX-ABC01`", "`WDGTX-B1000`"} {
 			if !strings.Contains(msg, want) {
 				t.Errorf("want %q in:\n%s", want, msg)
 			}
 		}
-		for _, not := range []string{"`WDGTX-B01`", "`WDGTX-B01#02`", "`WDGTX-R0001`", "SHA-B256", "UTF-B8", "NOTAU-B1"} {
+		for _, not := range []string{"`WDGTX-B01`", "`WDGTX-B01#02`", "`WDGTX-R0001`", "`WDGTX-B100`", "`WDGTX-B999#03`", "SHA-B256", "UTF-B8", "NOTAU-B1"} {
 			if strings.Contains(msg, not) {
 				t.Errorf("%s is no finding:\n%s", not, msg)
 			}
@@ -157,7 +157,7 @@ func TestCodeConforms_implicitInCatalog(t *testing.T) {
 func TestPlanCodeFixes(t *testing.T) {
 	cfg := testkit.WithComments(nil)
 	root := t.TempDir()
-	widgetSpec := "<!-- @anchors\n  code: PQRST\n-->\n# Widget\n\n| `PQRST-B01` | one |\n| `PQRST-B1` | another |\n| `PQRST-b02` | lower |\n| `PQRST-B100` | past 99 |\n| `THRXX-B02` | foreign |\n"
+	widgetSpec := "<!-- @anchors\n  code: PQRST\n-->\n# Widget\n\n| `PQRST-B01` | one |\n| `PQRST-B1` | another |\n| `PQRST-b02` | lower |\n| `PQRST-B1000` | past 999 |\n| `PQRST-B007` | a leading zero |\n| `THRXX-B02` | foreign |\n"
 	writeFile(t, root, "src/widget.spec.md", widgetSpec)
 	writeFile(t, root, "src/widget.feature", "# @anchors\n#   code: QQQQQ\n#   ref: PQRST\n@PQRST-B01#2\n@PQRST-B1\n")
 	writeFile(t, root, "src/widget.go", "// @anchors\n//   code: PQRST\n//   ref: PQRST\n\npackage src\n")
@@ -187,6 +187,9 @@ func TestPlanCodeFixes(t *testing.T) {
 		}
 	})
 	t.Run("CDCNC-B10: A malformed sub-code is given the code it stands for", func(t *testing.T) {
+		if f := find("src/widget.spec.md", "PQRST-B007"); f == nil || f.New != "PQRST-B07" {
+			t.Errorf("a leading zero is dropped: %+v", f)
+		}
 		for path, pair := range map[string][2]string{"src/widget.spec.md": {"PQRST-b02", "PQRST-B02"}, "src/widget.feature": {"PQRST-B01#2", "PQRST-B01#02"}} {
 			if f := find(path, pair[0]); f == nil || f.New != pair[1] {
 				t.Errorf("%s: %+v", pair[0], f)
@@ -195,7 +198,7 @@ func TestPlanCodeFixes(t *testing.T) {
 	})
 	t.Run("CDCNC-B11: What no rule can fix is given no code, with what a person decides", func(t *testing.T) {
 		for _, c := range []struct{ path, old, why string }{
-			{"src/widget.spec.md", "PQRST-B100", "two digits"},
+			{"src/widget.spec.md", "PQRST-B1000", "three digits"},
 			{"src/widget.spec.md", "PQRST-B1", "merge two rules"},
 			{"src/widget.feature", "PQRST-B1", "merge two rules"},
 			{"src/widget.spec.md", "THRXX-B02", "another unit"},
