@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:c046fbe02c90d1e8 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:f62e99538ff66b44 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
@@ -640,7 +640,7 @@ default. A prose naming another screen without its code is a judgment, asked in 
 guide.
 
 
-- **CUCCR-B01** — A spec citing a rule of another unit's spec that realizes no product rule — no `@realizes` on the rule's line — fails, naming each code and the lines it is cited on; a cited rule that realizes the product passes; the navigation sections and their subsections — a reference —, a line realizing the product, an alias, a revision and a retired rule are no citation, and a spec citing none passes. (`checkCrossUnitCitation`)
+- **CUCCR-B01** — A spec citing a rule of another unit's spec that realizes no product rule — no `@realizes` on the rule's line — fails, naming each code and the lines it is cited on; a cited rule that realizes the product passes; the navigation sections and their subsections — a reference —, a line answering a provider's failure (`@answers:`, `FLOTF`), a line realizing the product, an alias, a revision and a retired rule are no citation, and a spec citing none passes. (`checkCrossUnitCitation`)
 
 
 ## DCGDP — DependencyChain — every import flagged with the code it uses, and every symbol with who uses it

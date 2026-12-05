@@ -82,6 +82,7 @@ var checkersWithGraph = map[string]func(content string, n mapx.Node, root string
 	"cross-unit-citation":             checkCrossUnitCitation,
 	"code-conforms":                   checkCodeConforms,
 	"mutants-concluded":               checkMutantsConcluded,
+	"failure-outcomes-answered":       checkFailureOutcomesAnswered,
 	"scenario-asserts":                checkScenarioAsserts,
 	"domain-declared":                 checkDomainDeclared,
 	"rule-uses-declared":              checkRuleUsesDeclared,

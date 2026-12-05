@@ -258,8 +258,9 @@ decidido é visível, nunca suposto.
 
 - **Os desfechos de erro atravessam a fronteira.** O provedor declara cada desfecho que
   devolve (`-E`, e numa API cada status com o seu código de negócio). O consumidor que o
-  importa responde a **cada** um: uma falha sua que o cita, ou um tratamento genérico
-  que a spec diz valer ali, com o motivo. Um erro do provedor com significado próprio
+  importa responde a **cada** um, na linha da falha sua que o trata — `@answers:
+  PROVR-E03` —, ou diz que um tratamento genérico vale para o resto, e por quê —
+  `@answers: PROVR-*: <por quê>` (gate `failure-outcomes-answered`). Um erro do provedor com significado próprio
   — "convite inválido" — não pode cair no tratamento genérico de outro significado
   — "sessão encerrada" — sem que alguém tenha decidido.
 - **Uma jornada decide as combinações.** Quando o desfecho depende do estado de vários

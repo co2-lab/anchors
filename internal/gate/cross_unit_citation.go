@@ -22,7 +22,8 @@ import (
 // comes first: the cited rule realizes a rule of the doctrine (`@realizes` on its line), so
 // neither spec watches the other, both follow the product above them.
 //
-// Left out: the navigation sections — a reference —, the lines realizing the product, aliases,
+// Left out: the navigation sections — a reference —, the lines answering a provider's failure
+// (`@answers:`, FLOTF — a contract answered, not a rule shared), the lines realizing the product, aliases,
 // revisions and retired rules. A prose that names another screen without its code is a
 // judgment, asked in the review guide, not here.
 func checkCrossUnitCitation(content string, n mapx.Node, root string, g *mapx.Graph, cfg *config.Config) (Verdict, string) {
@@ -67,7 +68,7 @@ func checkCrossUnitCitation(content string, n mapx.Node, root string, g *mapx.Gr
 		if strings.HasPrefix(line, "# ") {
 			stack = nil
 		}
-		if inRef() || retiredLine(line) || strings.Contains(line, "@realizes") || strings.Contains(line, "REF[") ||
+		if inRef() || retiredLine(line) || strings.Contains(line, "@realizes") || strings.Contains(line, "REF[") || answersRE.MatchString(line) ||
 			revisesRE().MatchString(line) || checkedRE().MatchString(line) || revisionRE().MatchString(line) {
 			continue
 		}

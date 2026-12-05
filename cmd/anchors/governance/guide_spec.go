@@ -249,9 +249,11 @@ A unit whose spec, feature, test and mutation are all green covers its own possi
 what is left breaks where two units meet. Write the border, so nothing there is assumed:
 - The failures of what this unit imports are answered here, each one: a provider declares
   every outcome it returns (` + "`-E`" + `, and an API each status with its business code); this
-  spec answers each with a failure of its own that cites it, or says a generic handling
-  holds there and why. A provider's "invalid invite" must not fall into a generic
-  "session ended" that nobody chose.
+  spec answers each on the line of the failure of its own that handles it —
+  ` + "`@answers: PROVR-E03, PROVR-E04`" + ` —, or says a generic handling holds for the rest, and
+  why: ` + "`@answers: PROVR-*: <why>`" + `. A provider's "invalid invite" must not fall into a
+  generic "session ended" that nobody chose (gate ` + "`failure-outcomes-answered`" + `). A failure the
+  provider marks ` + "`@resilient`" + ` is absorbed there and asks no answer.
 - A behaviour that depends on the state of several actors and on where one comes in is a
   combination to decide, not an accident: name the variants on the rule (` + "`@variants:`" + `), and
   when they cross units, the combinations belong to a journey that points each one at the

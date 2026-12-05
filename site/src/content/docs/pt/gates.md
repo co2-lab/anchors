@@ -213,6 +213,7 @@ Cada gate abaixo é gerado do catálogo no código. O `anchors init` semeia os q
 | [`decision-realised`](/pt/docs/gates/decision-realised/) | `adr` `decision` | Every accepted decision is cited where it is carried out, or says @no-code: why |
 | [`dep-declared`](/pt/docs/gates/dep-declared/) | `code` `test` | Every import of a governed file carries `@dep:` with the code of the file it uses, or `@no-dep: <reason>` |
 | [`dep-honored`](/pt/docs/gates/dep-honored/) | `code` `test` | Every `@dep:` flag names the code of the file its import resolves to |
+| [`failure-outcomes-answered`](/pt/docs/gates/failure-outcomes-answered/) | `spec` | Each failure a provider the unit imports declares is answered by the unit's spec: `@answers: PROVR-E03`, or `@answers: PROVR-*: <why>` for a generic handling |
 | [`incident-closed`](/pt/docs/gates/incident-closed/) | `incident` | Every incident record names a rule of a spec — the rule or the test added because of it |
 | [`inventory-specified`](/pt/docs/gates/inventory-specified/) | `design` | Every component of the design inventory names a spec of the map |
 | [`layer-in-container`](/pt/docs/gates/layer-in-container/) | `spec` | Every code layer is held by exactly one container of the architecture specs |

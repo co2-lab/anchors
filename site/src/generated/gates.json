@@ -706,6 +706,10 @@
         "slug": "docs/gates/dep-honored"
       },
       {
+        "label": "failure-outcomes-answered",
+        "slug": "docs/gates/failure-outcomes-answered"
+      },
+      {
         "label": "incident-closed",
         "slug": "docs/gates/incident-closed"
       },

@@ -278,8 +278,9 @@ border without an owner: each interaction has a side that **declares** and one t
 
 - **Error outcomes cross the border.** The provider declares each outcome it returns
   (`-E`, and an API each status with its business code). The consumer that imports it
-  answers **each** one: a failure of its own that cites it, or a generic handling the spec
-  says holds there, with the reason. A provider's error with a meaning of its own —
+  answers **each** one on the line of the failure of its own that handles it —
+  `@answers: PROVR-E03` —, or says a generic handling holds for the rest, and why —
+  `@answers: PROVR-*: <why>` (gate `failure-outcomes-answered`). A provider's error with a meaning of its own —
   "invalid invite" — must not fall into the generic handling of another meaning —
   "session ended" — without someone having decided it.
 - **A journey decides the combinations.** When the outcome depends on the state of several

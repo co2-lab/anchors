@@ -807,7 +807,7 @@ func TestGuides_teachTheCodesAndTheBorder(t *testing.T) {
 	t.Run("GVGDG-B34: The spec guide teaches how codes are written and what each side of an interaction says", func(t *testing.T) {
 		spec := guideOut(t, "spec")
 		for _, want := range []string{"code-conforms", "@code-chosen", "CODE-B999", "CODE-B01#02", "CODE-R0001", "anchors code fix --dry",
-			"The rule at the border", "cites it", "journey", "@variants: present, gone", "no rule decided"} {
+			"The rule at the border", "@answers: PROVR-E03, PROVR-E04", "@answers: PROVR-*: <why>", "failure-outcomes-answered", "journey", "@variants: present, gone", "no rule decided"} {
 			if !strings.Contains(spec, want) {
 				t.Errorf("the spec guide lacks %q", want)
 			}

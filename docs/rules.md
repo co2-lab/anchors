@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:0f13d6f0dc10bfd5 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:83e8a11b33468447 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1550,7 +1550,7 @@ in `layers/`.
 
 - [GVGDG-B33 — `anchors guide gates <gate>` says an implicit gate runs without being declared, whether it bars or informs, and how a declaration turns that around and `enabled: false` switches it off — and the list of gates says that the implicit gates run undeclared and that `enabled: false` switches any gate off; a gate the project declares `enabled: false` is said to be switched off. (`explainGate`)](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
-- [GVGDG-B34 — `anchors guide spec` teaches how codes are written — the unit's code the generator's, `@code-chosen: <why>` for one chosen by hand, a rule `CODE-<letter><number>` with two digits up to 99 and three from 100, a scenario's `#NN`, a revision's `R0001`, rules defined only under the unit's own code, and `anchors code fix` — and what each side of an interaction says: each failure of an import answered, combinations decided by `@variants` or a journey, shared data under a product rule, a cache's `present, gone`, a surviving mutant that no rule decided going back to a rule.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+- [GVGDG-B34 — `anchors guide spec` teaches how codes are written — the unit's code the generator's, `@code-chosen: <why>` for one chosen by hand, a rule `CODE-<letter><number>` with two digits up to 99 and three from 100, a scenario's `#NN`, a revision's `R0001`, rules defined only under the unit's own code, and `anchors code fix` — and what each side of an interaction says: each failure of an import answered (`@answers: <UNIT>-E03`, or `@answers: <UNIT>-*: <why>` for a generic handling), combinations decided by `@variants` or a journey, shared data under a product rule, a cache's `present, gone`, a surviving mutant that no rule decided going back to a rule.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B35 — `anchors guide header` teaches that a file's code is the generator's, that `@code-chosen: <why>` keeps one chosen by hand, and that `anchors code fix` lists and renames the others.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
@@ -4680,7 +4680,7 @@ in `layers/`.
 
 ### [CUCCR — CrossUnitCitation — a rule of another unit a spec cites lives in the product](layers/gate.md#cuccr--crossunitcitation--a-rule-of-another-unit-a-spec-cites-lives-in-the-product)
 
-- [CUCCR-B01 — A spec citing a rule of another unit's spec that realizes no product rule — no `@realizes` on the rule's line — fails, naming each code and the lines it is cited on; a cited rule that realizes the product passes; the navigation sections and their subsections — a reference —, a line realizing the product, an alias, a revision and a retired rule are no citation, and a spec citing none passes. (`checkCrossUnitCitation`)](layers/gate.md#cuccr--crossunitcitation--a-rule-of-another-unit-a-spec-cites-lives-in-the-product)
+- [CUCCR-B01 — A spec citing a rule of another unit's spec that realizes no product rule — no `@realizes` on the rule's line — fails, naming each code and the lines it is cited on; a cited rule that realizes the product passes; the navigation sections and their subsections — a reference —, a line answering a provider's failure (`@answers:`, `FLOTF`), a line realizing the product, an alias, a revision and a retired rule are no citation, and a spec citing none passes. (`checkCrossUnitCitation`)](layers/gate.md#cuccr--crossunitcitation--a-rule-of-another-unit-a-spec-cites-lives-in-the-product)
 
 ### [DCGDP — DependencyChain — every import flagged with the code it uses, and every symbol with who uses it](layers/gate.md#dcgdp--dependencychain--every-import-flagged-with-the-code-it-uses-and-every-symbol-with-who-uses-it)
 
@@ -10239,6 +10239,26 @@ in `layers/`.
 - [CDCNC-B11 — `PlanCodeFixes` gives no code, saying what a person decides, to: a number past 999 or three letters; a token whose rule the spec defines while it defines the code it stands for too — renaming would merge two rules —; a rule defined under another unit's code; a unit's code held as the own code of a file that refs it; an own code the generator finds no free code for.](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
 
 - [CDCNC-B12 — `RewriteSubCodes` rewrites, in a text, only the tokens it is given, each as its code, and says how many. (`RewriteSubCodes`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
+
+### [FLOTF — FailureOutcomes — each failure a provider declares is answered by who imports it](layers/spec.md#flotf--failureoutcomes--each-failure-a-provider-declares-is-answered-by-who-imports-it)
+
+- [FLOTF-B01 — Each outcome of a provider the spec answers neither by name nor by its provider's wildcard fails, named with the provider's spec, with the two ways to answer. (`checkFailureOutcomesAnswered`)](layers/spec.md#flotf--failureoutcomes--each-failure-a-provider-declares-is-answered-by-who-imports-it)
+
+- [FLOTF-B02 — `@answers: <UNIT>-E03, <UNIT>-E04` answers those outcomes; `@answers: <UNIT>-*: <why>` answers every other outcome of that provider.](layers/spec.md#flotf--failureoutcomes--each-failure-a-provider-declares-is-answered-by-who-imports-it)
+
+- [FLOTF-B03 — A wildcard with no reason answers nothing.](layers/spec.md#flotf--failureoutcomes--each-failure-a-provider-declares-is-answered-by-who-imports-it)
+
+- [FLOTF-B04 — An answer to an outcome the provider does not declare fails, named as drift.](layers/spec.md#flotf--failureoutcomes--each-failure-a-provider-declares-is-answered-by-who-imports-it)
+
+- [FLOTF-B05 — A failure the provider marks `@resilient` asks no answer.](layers/spec.md#flotf--failureoutcomes--each-failure-a-provider-declares-is-answered-by-who-imports-it)
+
+- [FLOTF-B06 — The providers are the units of the files the spec's specified code imports; the spec's own unit and a unit with no spec are no providers, and a spec whose code imports no provider with a declared failure leaves without a verdict. (`providersOf`)](layers/spec.md#flotf--failureoutcomes--each-failure-a-provider-declares-is-answered-by-who-imports-it)
+
+- [FLOTF-B07 — A node that is not a spec leaves without a verdict; with no map the gate is pending.](layers/spec.md#flotf--failureoutcomes--each-failure-a-provider-declares-is-answered-by-who-imports-it)
+
+- [FLOTF-B08 — A line answering with `@answers:` is no citation for `cross-unit-citation`.](layers/spec.md#flotf--failureoutcomes--each-failure-a-provider-declares-is-answered-by-who-imports-it)
+
+- [FLOTF-B09 — The catalog holds the gate for specs, informative.](layers/spec.md#flotf--failureoutcomes--each-failure-a-provider-declares-is-answered-by-who-imports-it)
 
 ### [MTCNM — MutantsConcluded — every surviving mutant carries its answer](layers/spec.md#mtcnm--mutantsconcluded--every-surviving-mutant-carries-its-answer)
 

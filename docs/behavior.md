@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:df4a82a75136e513 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:8f19663472dfa760 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -9303,6 +9303,24 @@ is what the test proves.
 - [What no rule can fix is given no code, with what a person decides](layers/spec.md#cdcnc-b11--what-no-rule-can-fix-is-given-no-code-with-what-a-person-decides) `CDCNC-B11`
 
 - [RewriteSubCodes rewrites only the tokens it is given](layers/spec.md#cdcnc-b12--rewritesubcodes-rewrites-only-the-tokens-it-is-given) `CDCNC-B12`
+
+- [An outcome with no answer fails, named with its provider](layers/spec.md#flotf-b01--an-outcome-with-no-answer-fails-named-with-its-provider) `FLOTF-B01`
+
+- [Outcomes answered by name and by the provider's wildcard pass](layers/spec.md#flotf-b02--outcomes-answered-by-name-and-by-the-providers-wildcard-pass) `FLOTF-B02`
+
+- [A wildcard with no reason answers nothing](layers/spec.md#flotf-b03--a-wildcard-with-no-reason-answers-nothing) `FLOTF-B03`
+
+- [An answer to an outcome the provider does not declare is drift](layers/spec.md#flotf-b04--an-answer-to-an-outcome-the-provider-does-not-declare-is-drift) `FLOTF-B04`
+
+- [A resilient failure of the provider asks no answer](layers/spec.md#flotf-b05--a-resilient-failure-of-the-provider-asks-no-answer) `FLOTF-B05`
+
+- [The providers are the units the specified code imports](layers/spec.md#flotf-b06--the-providers-are-the-units-the-specified-code-imports) `FLOTF-B06`
+
+- [Outside a spec, or with no map, there is no verdict](layers/spec.md#flotf-b07--outside-a-spec-or-with-no-map-there-is-no-verdict) `FLOTF-B07`
+
+- [An answer is no cross-unit citation](layers/spec.md#flotf-b08--an-answer-is-no-cross-unit-citation) `FLOTF-B08`
+
+- [The catalog holds the gate for specs, informative](layers/spec.md#flotf-b09--the-catalog-holds-the-gate-for-specs-informative) `FLOTF-B09`
 
 - [A survivor with no conclusion fails, naming its lines and the ways out](layers/spec.md#mtcnm-b01--a-survivor-with-no-conclusion-fails-naming-its-lines-and-the-ways-out) `MTCNM-B01`
 
