@@ -40,6 +40,7 @@ marks the line, or the line above it, that holds a value a decision fixed.
 | `MSRSE-B01` | A measure and a trigger read their record, report, field or pattern, comparison and line; a judged and a never trigger read as such; a quoted value keeps its spaces. (`ExtractMeasures`, `Measure`) |
 | `MSRSE-B02` | The value is read from the report by its dotted path — keys and indexes, a number or a numeric string — or by the first group of its pattern, a decimal comma read as a point, and confronted with the target. (`Measure.Value`, `Measure.Holds`) |
 | `MSRSE-B03` | A decision's value the code marks is read with its line, and a value is found in a text only as a whole token. (`ExtractParams`, `Param`, `HasValue`) |
+| `MSRSE-B04` | A measure of a limit (`<=`, `<`) takes its headroom, `warn_at=` and `fail_at=` in percent of the target (`80%`, the sign optional); a headroom on a trigger, on a comparison that is no limit, out of 0 to 100, or a `warn_at=` not below `fail_at=` is a problem of the annotation. (`Used`) |
 
 ## Errors
 

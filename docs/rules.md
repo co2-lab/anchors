@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:72d71bab3806831e — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:35e5aa2913cc9644 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1496,7 +1496,7 @@ in `layers/`.
 
 - [GVGDG-B01 — `anchors guide` with no subcommand prints the operating playbook.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
-- [GVGDG-B02 — `anchors guide` has its subcommands — changelog, code, feature, flag, flow, gates, guidance, guide, header, journey, monitor, navigation, plan, product, project, report-bug, review, spec, test, work — each with a short description, each printing its own guide.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+- [GVGDG-B02 — `anchors guide` has its subcommands — changelog, code, feature, flag, flow, gates, guidance, guide, header, journey, measure, monitor, navigation, plan, product, project, report-bug, review, spec, test, work — each with a short description, each printing its own guide.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B03 — `guide review` and `guide work` print their guide followed by the autonomy section of the root given by `--root`; a root that is not a project still prints, with the section for no role declared.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
@@ -1559,6 +1559,8 @@ in `layers/`.
 - [GVGDG-B37 — `anchors guide journey` teaches where a journey lives (a section of the product doctrine), how its entries, dimensions — `@critical` among them — and rows `<CODE>-J<NN>` are written, what an impossible row decides, what `journey-decided` and `journey-proven` ask, and `anchors journey plan`; `anchors guide product` and `anchors guide spec` point at it.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B38 — `anchors guide header` teaches `caches:` beside `writes:` and `reads:`, and `anchors guide product` teaches the shared-data rule — the data named on the rule's line with `@data:`, each writing unit realizing it —, each naming the gate that asks it.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+
+- [GVGDG-B39 — `anchors guide measure` teaches the `@measure:` annotation — report, field or pattern, comparison —, a limit's headroom `warn_at=` and `fail_at=` with a budget measured on the artifact as deployed, the triggers and `@param:`, each with the gate that asks it.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B21 — The spec guide ties every validation of a visual unit to a State Flow transition (or `@no-state: <reason>`) and every error to the message it shows (or `@no-message: <reason>`), and the test and feature guides ask a visual-regression capture of every message as of every state.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
@@ -5782,6 +5784,8 @@ in `layers/`.
 
 - [MSGTR-B05 — `trigger-judged` is a judgment on the ADRs and decisions whose question reads each judged trigger against the project, a `never` one not asked.](layers/gate.md#msgtr--measure-gates--requirements-evidenced-and-accepted-triggers-decision-values)
 
+- [MSGTR-B06 — A measure within its limit past its `fail_at=` fails, and past its `warn_at=` diverges — informing, the limit not yet reached —, each naming the value, how much of the limit it takes and the threshold; the record's verdict is the worst of its measures, a divergence above a pass. (`confrontMeasure`, `worst`)](layers/gate.md#msgtr--measure-gates--requirements-evidenced-and-accepted-triggers-decision-values)
+
 - [MSGTR-E01 — A measured record with no measure, or a report missing or older than what realises the record; a report that misses the target.](layers/gate.md#msgtr--measure-gates--requirements-evidenced-and-accepted-triggers-decision-values)
 
 - [MSGTR-E02 — A trigger that does not read, or a report without its field.](layers/gate.md#msgtr--measure-gates--requirements-evidenced-and-accepted-triggers-decision-values)
@@ -9955,6 +9959,8 @@ in `layers/`.
 - [MSRSE-B02 — The value is read from the report by its dotted path — keys and indexes, a number or a numeric string — or by the first group of its pattern, a decimal comma read as a point, and confronted with the target. (`Measure.Value`, `Measure.Holds`)](layers/scan.md#msrse--measures-triggers-and-decision-values--what-a-record-is-measured-by-and-where-its-value-lives)
 
 - [MSRSE-B03 — A decision's value the code marks is read with its line, and a value is found in a text only as a whole token. (`ExtractParams`, `Param`, `HasValue`)](layers/scan.md#msrse--measures-triggers-and-decision-values--what-a-record-is-measured-by-and-where-its-value-lives)
+
+- [MSRSE-B04 — A measure of a limit (`<=`, `<`) takes its headroom, `warn_at=` and `fail_at=` in percent of the target (`80%`, the sign optional); a headroom on a trigger, on a comparison that is no limit, out of 0 to 100, or a `warn_at=` not below `fail_at=` is a problem of the annotation. (`Used`)](layers/scan.md#msrse--measures-triggers-and-decision-values--what-a-record-is-measured-by-and-where-its-value-lives)
 
 - [MSRSE-E01 — An annotation with no report, both or neither of field and pattern, no comparison, a target that is no number, or a pattern with no group; a report that is not JSON, lacks the field, or holds no number there.](layers/scan.md#msrse--measures-triggers-and-decision-values--what-a-record-is-measured-by-and-where-its-value-lives)
 

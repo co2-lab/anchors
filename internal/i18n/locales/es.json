@@ -404,6 +404,8 @@
   "gate.measure.no_value": "%s: %s",
   "gate.measure.missed": "%s: %g %s %g no alcanza — leído en %s",
   "gate.measure.met": "%s: %g %s %g",
+  "gate.measure.headroom_fail": "`%s` es %g, %.0f%% de su límite %g — pasó el %.0f%% que el proyecto se permite (`fail_at`), sin alcanzar aún el límite; bájalo, o sube el límite en el registro diciendo por qué (%s).",
+  "gate.measure.headroom_warn": "`%s` es %g, %.0f%% de su límite %g — pasó el %.0f%% que el proyecto vigila (`warn_at`): dentro del límite, y cerca de él (%s).",
   "gate.measure.skip_none": "ninguna medida declarada, y la capa no dice que algún registro se mida",
   "gate.measure.undeclared": "%s no tiene @measure — diga su informe, campo y meta",
   "gate.measure.all_met": "%d medida(s) al día y en la meta",

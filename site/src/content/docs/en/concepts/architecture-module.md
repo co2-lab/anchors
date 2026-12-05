@@ -82,8 +82,11 @@ decision fixed lives. Each one is an annotation that carries the record's code:
 ```markdown
 | RNF-02 | 50 req/s | <!-- @measure: RNF-02 report=load/k6.json field=metrics.http_reqs.values.rate >= 50 --> |
 | D-18 | Wait 1 to 60 s | <!-- @trigger: D-18 report=load/lag.json field=lag_seconds > 60 --> |
+| RNF-07 | Env under 4 KB | <!-- @measure: RNF-07 report=build/budget.json field=env.largest <= 4096 warn_at=80% fail_at=90% --> |
 | ADR-0003 | … | <!-- @trigger: ADR-0003 judged --> |
 ```
+
+A limit (`<=`, `<`) takes its headroom in percent of the target: past `warn_at=` it informs, past `fail_at=` it fails, the limit not yet reached — a budget measured on the artifact as deployed sees the sum of many small changes before it breaks. `anchors guide measure` explains.
 
 ```go
 // @param: D-14=100

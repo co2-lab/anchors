@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:eb16ef461be7255b — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:8ed42eb334a40fe9 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1437,6 +1437,8 @@ is what the test proves.
 - [The journey guide teaches how a journey is written and what its gates ask](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B37`
 
 - [The header and product guides teach the copy and the shared data](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B38`
+
+- [The measure guide teaches targets, a limit's headroom, triggers and values](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B39`
 
 - [The spec guide explains the sections a layer calls for](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B31`
 
@@ -5238,6 +5240,8 @@ is what the test proves.
 
 - [trigger-judged asks the judge about each judged trigger](layers/gate.md#msgtr--measure-gates--requirements-evidenced-and-accepted-triggers-decision-values) `MSGTR-B05`
 
+- [A limit past its headroom fails or diverges before it breaks](layers/gate.md#msgtr--measure-gates--requirements-evidenced-and-accepted-triggers-decision-values) `MSGTR-B06`
+
 - [A generated stamp passes the gate, and a change to its snippet fails it](layers/gate.md#msgma--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one) `MSGMA-B01`
 
 - [An ambiguous specifier resolves to the test's workspace, or is skipped](layers/gate.md#msgma--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one) `MSGMA-B02`
@@ -9037,6 +9041,8 @@ is what the test proves.
 - [A decision's value is marked in the code](layers/scan.md#msrse-b03--a-decisions-value-is-marked-in-the-code) `MSRSE-B03`
 
 - [An annotation that does not read says its problem](layers/scan.md#msrse-e01--an-annotation-that-does-not-read-says-its-problem) `MSRSE-E01`
+
+- [A limit's headroom is read, and a misplaced one is a problem](layers/scan.md#msrse-b04--a-limits-headroom-is-read-and-a-misplaced-one-is-a-problem) `MSRSE-B04`
 
 - [Only the progress suffix marks a progress file](layers/scan.md#prflp-b01--only-the-progress-suffix-marks-a-progress-file) `PRFLP-B01`
 

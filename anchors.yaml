@@ -370,6 +370,7 @@ derived:
           - "cmd/anchors/governance/guide.go"
           - "cmd/anchors/governance/guide_code.go"
           - "cmd/anchors/governance/guide_journey.go"
+          - "cmd/anchors/governance/guide_measure.go"
           - "cmd/anchors/governance/guide_feature.go"
           - "cmd/anchors/governance/guide_flag.go"
           - "cmd/anchors/governance/guide_flow.go"

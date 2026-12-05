@@ -179,3 +179,21 @@ func TestTriggerJudgedIsAJudgment(t *testing.T) {
 	}
 	t.Error("trigger-judged is not in the catalog")
 }
+
+func TestRequirementEvidenced_headroom(t *testing.T) {
+	t.Run("MSGTR-B06: A limit past its headroom fails or diverges before it breaks", func(t *testing.T) {
+		n, g, cfg := reqFixture()
+		n.Records = []scan.Record{{Code: "RNF-02", Line: 1}}
+		doc := "| RNF-02 | env under 4 KB |\n\n<!-- @measure: RNF-02 report=load/k6.json field=rate <= 4096 warn_at=80% fail_at=90% -->\n"
+		for _, c := range []struct {
+			report string
+			want   Verdict
+			says   string
+		}{{`{"rate": 3000}`, Pass, ""}, {`{"rate": 3500}`, Diverge, "85%"}, {`{"rate": 3800}`, Fail, "93%"}} {
+			root := measuredRepo(t, c.report)
+			if v, msg := checkRequirementEvidenced(doc, n, root, g, cfg); v != c.want || !strings.Contains(msg, c.says) {
+				t.Errorf("%s: %v %s", c.report, v, msg)
+			}
+		}
+	})
+}

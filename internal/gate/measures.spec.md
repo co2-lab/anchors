@@ -38,6 +38,7 @@ reports, their scenarios and the code:
 | `MSGTR-B03` | A measurable trigger whose condition holds is pending, its record to revisit; none holding passes; judged and never triggers are not measured, and a file with none is skipped. (`checkTriggerFired`) |
 | `MSGTR-B04` | A value the code marks is the record's — its row, or its whole document — and the one the marked line, its mark left out, or the next line with something on it holds. (`checkDecisionParameter`) |
 | `MSGTR-B05` | `trigger-judged` is a judgment on the ADRs and decisions whose question reads each judged trigger against the project, a `never` one not asked. |
+| `MSGTR-B06` | A measure within its limit past its `fail_at=` fails, and past its `warn_at=` diverges — informing, the limit not yet reached —, each naming the value, how much of the limit it takes and the threshold; the record's verdict is the worst of its measures, a divergence above a pass. (`confrontMeasure`, `worst`) |
 
 ## Errors
 

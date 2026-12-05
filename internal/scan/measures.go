@@ -37,6 +37,11 @@ type Measure struct {
 	// Op and Target are the comparison: the value Op Target.
 	Op     string
 	Target float64
+	// WarnAt and FailAt are a limit's headroom, in percent of the target (`warn_at=80%`,
+	// `fail_at=90%`): a value past WarnAt informs and one past FailAt fails, the limit not yet
+	// reached — a budget summed by many small changes is seen before it breaks. Zero when not
+	// given; only a limit (`<=`, `<`) takes them.
+	WarnAt, FailAt float64
 	// Judged and Never are a trigger's other forms.
 	Judged, Never bool
 	Line          int
@@ -103,6 +108,18 @@ func parseMeasure(kind, rest string) Measure {
 			m.Field = strings.TrimPrefix(w, "field=")
 		case strings.HasPrefix(w, "pattern="):
 			m.Pattern = strings.TrimPrefix(w, "pattern=")
+		case strings.HasPrefix(w, "warn_at=") || strings.HasPrefix(w, "fail_at="):
+			key, raw, _ := strings.Cut(w, "=")
+			pct, err := strconv.ParseFloat(strings.TrimSuffix(raw, "%"), 64)
+			if err != nil || pct <= 0 || pct > 100 {
+				m.Problem = fmt.Sprintf("%s=%s is not a percent of the target, above 0 and up to 100", key, raw)
+				return m
+			}
+			if key == "warn_at" {
+				m.WarnAt = pct
+			} else {
+				m.FailAt = pct
+			}
 		default:
 			m.Problem = fmt.Sprintf("%q is not report=, field=, pattern= or a comparison", w)
 			return m
@@ -115,6 +132,12 @@ func parseMeasure(kind, rest string) Measure {
 		m.Problem = "names one of field= or pattern="
 	case m.Op == "":
 		m.Problem = "has no comparison (>=, <=, >, <, ==, !=) and target"
+	case (m.WarnAt > 0 || m.FailAt > 0) && kind == "trigger":
+		m.Problem = "warn_at= and fail_at= are a measure's headroom, not a trigger's"
+	case (m.WarnAt > 0 || m.FailAt > 0) && m.Op != "<=" && m.Op != "<":
+		m.Problem = "warn_at= and fail_at= are a limit's headroom: they take a comparison <= or <"
+	case m.WarnAt > 0 && m.FailAt > 0 && m.WarnAt >= m.FailAt:
+		m.Problem = "warn_at= is below fail_at="
 	}
 	if m.Pattern != "" && m.Problem == "" {
 		if re, err := regexp.Compile(m.Pattern); err != nil || re.NumSubexp() < 1 {
@@ -146,6 +169,15 @@ func splitWords(s string) []string {
 		out = append(out, b.String())
 	}
 	return out
+}
+
+// Used is how much of a limit the value takes, in percent of the target; zero when the target
+// is not above zero.
+func (m Measure) Used(v float64) float64 {
+	if m.Target <= 0 {
+		return 0
+	}
+	return v / m.Target * 100
 }
 
 // Value is the value the measure reads from the report's content.

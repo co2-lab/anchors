@@ -39,6 +39,7 @@ var guideTitles = map[string]string{
 	"header":     "# Header guide",
 	"navigation": "# Navigation guide",
 	"journey":    "# Journey guide",
+	"measure":    "# Measure guide",
 	"monitor":    "# Monitor guide",
 	"changelog":  "# Changelog guide",
 	"plan":       "# Plan guide",
@@ -869,6 +870,18 @@ func TestGuides_sharedState(t *testing.T) {
 		}
 		if p := guideOut(t, "product"); !strings.Contains(p, "@data: OrgSeat") || !strings.Contains(p, "shared-write-decided") {
 			t.Error("the product guide teaches @data")
+		}
+	})
+}
+
+func TestMeasureGuide(t *testing.T) {
+	t.Run("GVGDG-B39: The measure guide teaches targets, a limit's headroom, triggers and values", func(t *testing.T) {
+		g := guideOut(t, "measure")
+		for _, want := range []string{"@measure:", "report=", "field=", "pattern=", "warn_at=80%", "fail_at=90%", "requirement-evidenced",
+			"@trigger:", "trigger-fired", "@param:", "decision-parameter", "the artifact"} {
+			if !strings.Contains(g, want) {
+				t.Errorf("the measure guide lacks %q", want)
+			}
 		}
 	})
 }

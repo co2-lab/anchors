@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:824e4794ef1b3414 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:9e198a8386e2e6cf — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 110 units and 1583 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 110 units and 1584 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APSPP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -2338,6 +2338,8 @@ reports, their scenarios and the code:
 - **MSGTR-B04** — A value the code marks is the record's — its row, or its whole document — and the one the marked line, its mark left out, or the next line with something on it holds. (`checkDecisionParameter`)
 
 - **MSGTR-B05** — `trigger-judged` is a judgment on the ADRs and decisions whose question reads each judged trigger against the project, a `never` one not asked.
+
+- **MSGTR-B06** — A measure within its limit past its `fail_at=` fails, and past its `warn_at=` diverges — informing, the limit not yet reached —, each naming the value, how much of the limit it takes and the threshold; the record's verdict is the worst of its measures, a divergence above a pass. (`confrontMeasure`, `worst`)
 
 - **MSGTR-E01** — A measured record with no measure, or a report missing or older than what realises the record; a report that misses the target.
 

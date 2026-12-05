@@ -404,6 +404,8 @@
   "gate.measure.no_value": "%s: %s",
   "gate.measure.missed": "%s: %g %s %g misses — read in %s",
   "gate.measure.met": "%s: %g %s %g",
+  "gate.measure.headroom_fail": "`%s` is %g, %.0f%% of its limit %g — past the %.0f%% the project allows itself (`fail_at`), the limit not yet reached; bring it down, or raise the limit where the record says why (%s).",
+  "gate.measure.headroom_warn": "`%s` is %g, %.0f%% of its limit %g — past the %.0f%% the project watches (`warn_at`): within the limit, and close to it (%s).",
   "gate.measure.skip_none": "no measure declared, and the layer says no record is measured",
   "gate.measure.undeclared": "%s has no @measure — say its report, field and target",
   "gate.measure.all_met": "%d measure(s) fresh and on target",

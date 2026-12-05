@@ -83,8 +83,11 @@ decisão fixou. Cada um é uma anotação com o código do registro:
 ```markdown
 | RNF-02 | 50 req/s | <!-- @measure: RNF-02 report=load/k6.json field=metrics.http_reqs.values.rate >= 50 --> |
 | D-18 | Espera de 1 a 60 s | <!-- @trigger: D-18 report=load/lag.json field=lag_seconds > 60 --> |
+| RNF-07 | Env abaixo de 4 KB | <!-- @measure: RNF-07 report=build/budget.json field=env.largest <= 4096 warn_at=80% fail_at=90% --> |
 | ADR-0003 | … | <!-- @trigger: ADR-0003 judged --> |
 ```
+
+Um limite (`<=`, `<`) aceita sua folga em percentual do alvo: passado o `warn_at=` ele informa, passado o `fail_at=` ele falha, sem o limite ainda atingido — um orçamento medido no artefato como será implantado vê a soma de muitas mudanças pequenas antes de estourar. O `anchors guide measure` explica.
 
 ```go
 // @param: D-14=100

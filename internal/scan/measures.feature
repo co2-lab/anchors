@@ -30,3 +30,9 @@ Feature: Measures, triggers and decision values
     Given measures with no report, two sources, no comparison, a target that is no number, a pattern with no group
     When they are read, and a measure reads reports without its field
     Then each names its problem, and each read fails
+
+  @MSRSE-B04 @unit-level
+  Scenario: A limit's headroom is read, and a misplaced one is a problem
+    Given measures "<= 4096 warn_at=80% fail_at=90", ">= 50 warn_at=80%", "<= 10 warn_at=95% fail_at=90%" and a trigger with a headroom
+    When they are read
+    Then the first has its headroom, and each of the others has a problem

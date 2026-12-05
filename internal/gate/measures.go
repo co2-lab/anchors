@@ -113,10 +113,16 @@ func confrontMeasure(m scan.Measure, root, own string, g *mapx.Graph) (Verdict, 
 	if !m.Holds(v) {
 		return Fail, i18n.T("gate.measure.missed", m.Code, v, m.Op, m.Target, m.Report)
 	}
+	// A limit's headroom: within the limit, and already past what the project allows itself.
+	if used := m.Used(v); m.FailAt > 0 && used > m.FailAt {
+		return Fail, i18n.T("gate.measure.headroom_fail", m.Code, v, used, m.Target, m.FailAt, m.Report)
+	} else if m.WarnAt > 0 && used > m.WarnAt {
+		return Diverge, i18n.T("gate.measure.headroom_warn", m.Code, v, used, m.Target, m.WarnAt, m.Report)
+	}
 	return Pass, i18n.T("gate.measure.met", m.Code, v, m.Op, m.Target)
 }
 
-// worst is the verdicts' worst: a failure, then a pending, then a pass.
+// worst is the verdicts' worst: a failure, then a pending, then a divergence, then a pass.
 func worst(vs []Verdict) Verdict {
 	out := Pass
 	for _, v := range vs {
@@ -125,6 +131,8 @@ func worst(vs []Verdict) Verdict {
 			return Fail
 		case v == Pending:
 			out = Pending
+		case v == Diverge && out == Pass:
+			out = Diverge
 		}
 	}
 	return out

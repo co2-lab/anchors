@@ -258,6 +258,12 @@ Feature: GovernanceGuides — the guides an agent reads to operate Anchors, and 
     When they are printed
     Then the header guide teaches caches with cache-gone-decided, and the product guide @data with shared-write-decided
 
+  @GVGDG-B39 @unit-level
+  Scenario: The measure guide teaches targets, a limit's headroom, triggers and values
+    Given the measure guide
+    When it is printed
+    Then it teaches @measure, warn_at and fail_at with a budget on the deployed artifact, the triggers and @param, with their gates
+
   @GVGDG-B31 @unit-level
   Scenario: The spec guide explains the sections a layer calls for
     Given the spec guide

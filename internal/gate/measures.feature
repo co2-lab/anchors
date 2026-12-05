@@ -55,3 +55,9 @@ Feature: Measure gates
     Given the catalog Anchors seeds
     When its trigger-judged is read
     Then it is a non-blocking judgment whose question reads each judged trigger, never ones not asked
+
+  @MSGTR-B06 @unit-level
+  Scenario: A limit past its headroom fails or diverges before it breaks
+    Given a measure "<= 4096 warn_at=80% fail_at=90%" whose report reads 3000, then 3500, then 3800
+    When requirement-evidenced confronts it
+    Then it passes, then diverges naming 85% of the limit, then fails naming 93% of it

@@ -70,3 +70,23 @@ func TestExtractParams(t *testing.T) {
 		}
 	})
 }
+
+func TestMeasureHeadroom(t *testing.T) {
+	t.Run("MSRSE-B04: A limit's headroom is read, and a misplaced one is a problem", func(t *testing.T) {
+		ms := ExtractMeasures([]byte("@measure: RNF-07 report=env.json field=bytes <= 4096 warn_at=80% fail_at=90\n" +
+			"@measure: RNF-02 report=k6.json field=rate >= 50 warn_at=80%\n" +
+			"@measure: RNF-08 report=x.json field=v <= 10 warn_at=95% fail_at=90%\n" +
+			"@trigger: D-18 report=lag.json field=lag > 60 warn_at=80%\n"))
+		if len(ms) != 4 {
+			t.Fatalf("%+v", ms)
+		}
+		if m := ms[0]; m.Problem != "" || m.WarnAt != 80 || m.FailAt != 90 || m.Used(3686.4) != 90 {
+			t.Errorf("%+v", m)
+		}
+		for _, m := range ms[1:] {
+			if m.Problem == "" {
+				t.Errorf("a misplaced headroom is a problem: %+v", m)
+			}
+		}
+	})
+}
