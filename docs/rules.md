@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:15e07941bf26aa9b — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:41c4aeed4e50afbb — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1548,7 +1548,11 @@ in `layers/`.
 
 - [GVGDG-B32 — The review guide says that with `push_review` whoever pushes reviews what the push sends: runs the judgment gates the commits reach and commits the map, reviews with the guide's ruler, and records the verdict with `anchors push-review --ok` or `--fail`, saying what was validated and how; a failed review stops the push until an ok one; and with `require_gates`, a commit-message waiver is settled before the push, a waiver meant for the remote going in the artifact.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
-- [GVGDG-B33 — `anchors guide gates <gate>` says an implicit gate runs without being declared, whether it bars or informs, and how a declaration turns that around and `enabled: false` switches it off; a gate the project declares `enabled: false` is said to be switched off. (`explainGate`)](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+- [GVGDG-B33 — `anchors guide gates <gate>` says an implicit gate runs without being declared, whether it bars or informs, and how a declaration turns that around and `enabled: false` switches it off — and the list of gates says that the implicit gates run undeclared and that `enabled: false` switches any gate off; a gate the project declares `enabled: false` is said to be switched off. (`explainGate`)](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+
+- [GVGDG-B34 — `anchors guide spec` teaches how codes are written — the unit's code the generator's, `@code-chosen: <why>` for one chosen by hand, a rule `CODE-<letter><number>` with two digits up to 99 and three from 100, a scenario's `#NN`, a revision's `R0001`, rules defined only under the unit's own code, and `anchors code fix` — and what each side of an interaction says: each failure of an import answered, combinations decided by `@variants` or a journey, shared data under a product rule, a cache's `present, gone`, a surviving mutant that no rule decided going back to a rule.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+
+- [GVGDG-B35 — `anchors guide header` teaches that a file's code is the generator's, that `@code-chosen: <why>` keeps one chosen by hand, and that `anchors code fix` lists and renames the others.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B21 — The spec guide ties every validation of a visual unit to a State Flow transition (or `@no-state: <reason>`) and every error to the message it shows (or `@no-message: <reason>`), and the test and feature guides ask a visual-regression capture of every message as of every state.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 

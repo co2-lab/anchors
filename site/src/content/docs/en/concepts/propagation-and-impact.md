@@ -47,7 +47,7 @@ anchors wave src/services/auth/session.spec.md
 # Output:
 # Wave Origin: src/services/auth/session.spec.md
 # Direct Dependents:
-#   - src/services/billing/checkout.spec.md (via @uses: AUTH-B01)
+#   - src/services/billing/checkout.spec.md (via @uses: LGNOI-B01)
 #   - src/api/handlers/auth_handler.go
 # Downstream Impact:
 #   - tests/integration/checkout_flow_test.go [STALE]

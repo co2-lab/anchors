@@ -65,7 +65,11 @@ identity of where it belongs: the spec's own code is its unit's; the rest of the
   which anything else names this file (the dependency chain does). Every file has one. The
   SPEC's own code is also its UNIT's code: the rules and scenarios are numbered from it
   (DIVID-B01). 'anchors check --fix' generates a missing one from the file's name and type;
-  'anchors code <name>' gives one by hand.
+  'anchors code <name>' gives one by hand. The code is the one the generator gives for the
+  file's name, its unit's name or its title: the 'code-conforms' gate bars any other.
+  A code chosen by hand says why, in the header: '@code-chosen: <why>'.
+  'anchors code fix --dry' lists the codes off the rules; without '--dry' it renames them
+  across the project.
 - 'ref: <CODE> [, <CODE>...]' — the UNIT(S) the file realizes, covers or proves. It can be
   MULTIPLE. Thus, beside its own code:
     - the CODE (Divider.tsx) that realizes the spec  → 'ref: DIVID'

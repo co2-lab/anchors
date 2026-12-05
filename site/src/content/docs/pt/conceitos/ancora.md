@@ -46,17 +46,17 @@ No desenvolvimento de software assistido por IA, uma **âncora** funciona exatam
 O nome vem da escalada; o **conceito** vem do **quadro de evidências** — o quadro de investigação, o quadro da conspiração, a *crazy wall* dos filmes de detetive. Cada evidência é presa no quadro com uma **tachinha**, e **linhas** esticadas de uma tachinha a outra mostram o que liga o quê. Uma peça que nenhuma linha alcança é palpite; uma linha que não chega a lugar nenhum é teoria sem prova.
 
 ```
-   (📌 SPEC AUTH-B01) ─────────── (📌 FEATURE @AUTH-B01)
+   (📌 SPEC LGNOI-B01) ─────────── (📌 FEATURE @LGNOI-B01)
           │  ╲                            │
           │    ╲                          │
           │      ╲                        │
-   (📌 CODE ref: AUTH) ──────── (📌 TEST [AUTH-B01])
+   (📌 CODE ref: AUTH) ──────── (📌 TEST [LGNOI-B01])
 ```
 
 No Anchors:
 
 - **As tachinhas são os documentos** — spec, feature, teste, código —, cada um preso no repositório com sua identidade.
-- **As linhas são os códigos de identidade e as arestas do mapa** — o `AUTH-B01` que aparece na spec, no cenário e no teste, o `ref:` do código —, que ligam uma peça à outra.
+- **As linhas são os códigos de identidade e as arestas do mapa** — o `LGNOI-B01` que aparece na spec, no cenário e no teste, o `ref:` do código —, que ligam uma peça à outra.
 - **Os gates puxam cada linha para ver se ela segura**: uma regra sem cenário, um cenário sem teste, um código que cita uma unidade inexistente são linhas soltas, e o gate as acusa.
 
 

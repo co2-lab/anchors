@@ -290,13 +290,13 @@ de fato, versionadas e revisáveis em PR. O mapa é a fonte de verdade; qualquer
 **A aresta de reúso entre camadas (`depends-on`) é `declared`.** Quando uma unidade
 consome outra camada — uma tela que usa um hook/store, um usecase que usa um
 repository — essa dependência não é co-location (as peças não moram juntas) nem sempre
-é inferível (a relação é conceitual). Ela é **declarada na spec consumidora**, pelo
-formato codificado de `SPEC_TYPES.md` §5 (a Tabela de Dependências: `DEPn · Arquivo ·
-Método · Camada`). Cada linha vira uma aresta `depends-on` da spec para o **arquivo**
-referenciado, com o **método** como metadado (para impacto fino). É por essas arestas
-que a Propagação desce pelas camadas de dados — sem elas, a mudança numa spec de
-repository nunca alcançaria as telas que dela dependem (uma **dependência invisível**,
-abaixo). Declará-las é o que dá trilho à propagação de reúso.
+é inferível (a relação é conceitual). Ela é **declarada no código consumidor**, onde o
+import está, pela flag `@dep: <CODE>` com o código próprio do arquivo importado
+(`SPEC_TYPES.md` §5). Cada flag vira uma aresta `depends-on` do arquivo que importa para
+o importado. É por essas arestas que a Propagação desce pelas camadas de dados — sem
+elas, a mudança numa spec de repository nunca alcançaria as telas que dela dependem
+(uma **dependência invisível**, abaixo). Declará-las é o que dá trilho à propagação de
+reúso.
 
 ### O mapa também não pode mentir
 

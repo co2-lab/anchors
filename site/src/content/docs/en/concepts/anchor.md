@@ -21,7 +21,7 @@ Instead of keeping requirements in issue trackers or wiki pages disconnected fro
 ```
              ┌────────────────────────────────────────────────────────┐
              │                         ANCHOR                         │
-             │       Identity Code: AUTH-B01 (e.g. Session Token)     │
+             │       Identity Code: LGNOI-B01 (e.g. Session Token)     │
              └───────────────────────────┬────────────────────────────┘
                                          │
                    ┌─────────────────────┼─────────────────────┐
@@ -45,17 +45,17 @@ An anchor is not just a file; it is the **formal relationship** that connects in
 The name comes from climbing; the **concept** comes from the **evidence board** — the investigation board, the conspiracy board, the *crazy wall* of detective films. Each piece of evidence is pinned to the board with a **pushpin**, and **strings** stretched from pin to pin show what connects to what. A piece no string reaches is a guess; a string that leads nowhere is a theory without proof.
 
 ```
-   (📌 SPEC AUTH-B01) ─────────── (📌 FEATURE @AUTH-B01)
+   (📌 SPEC LGNOI-B01) ─────────── (📌 FEATURE @LGNOI-B01)
           │  ╲                            │
           │    ╲                          │
           │      ╲                        │
-   (📌 CODE ref: AUTH) ──────── (📌 TEST [AUTH-B01])
+   (📌 CODE ref: AUTH) ──────── (📌 TEST [LGNOI-B01])
 ```
 
 In Anchors:
 
 - **The pins are the documents** — spec, feature, test, code —, each pinned in the repository with its identity.
-- **The strings are the identity codes and the edges of the map** — the `AUTH-B01` that appears in the spec, the scenario and the test, the code's `ref:` —, tying one piece to the next.
+- **The strings are the identity codes and the edges of the map** — the `LGNOI-B01` that appears in the spec, the scenario and the test, the code's `ref:` —, tying one piece to the next.
 - **The gates pull each string to see whether it holds**: a rule with no scenario, a scenario with no test, a code citing a unit that does not exist are loose strings, and the gate calls them out.
 
 
@@ -65,7 +65,7 @@ In Anchors:
 
 Every anchor travels through a defined lifecycle, tracked deterministically by the Anchors CLI:
 
-1. **Seed (Planning)**: The requirement is conceived during planning. It is tagged with an identity prefix (e.g., `SEED: AUTH-B01`) in `PLANNING.md` or a feature plan.
+1. **Seed (Planning)**: The requirement is conceived during planning. It is tagged with an identity prefix (e.g., `SEED: LGNOI-B01`) in `PLANNING.md` or a feature plan.
 2. **Draft (Spec First)**: A specification (`*.spec.md`) is written *before* any implementation code exists. The rules and constraints are declared.
 3. **Realization (The Unit)**: The feature scenario (`*.feature`), executable test (`*_test.go`, `*.test.ts`), and implementation code are created, all stamped with the anchor's identity code.
 4. **Governed (Gates Active)**: Automated quality [gates](/docs/gates/) inspect the anchor on every commit and pull request. If the code drifts from the spec, the build fails.
@@ -89,4 +89,4 @@ Anchors act as **guardrails that hold the rope**:
 
 - Explore [The Unit](/docs/concepts/unit/): The indivisible unit of Spec, Feature, Test, and Code.
 - Learn about [The Graph & Dependency Map](/docs/concepts/graph-and-map/): How anchors connect across the system.
-- Understand [Traceability & Identity Codes](/docs/concepts/traceability-and-codes/): How codes like `@rule: AUTH-B01` tie everything together.
+- Understand [Traceability & Identity Codes](/docs/concepts/traceability-and-codes/): How codes like `@rule: LGNOI-B01` tie everything together.

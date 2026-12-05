@@ -37,7 +37,7 @@ Leia os guias conceituais escritos de forma simples e direta para quem está che
 - [**O que é uma Âncora?**](/pt/docs/concepts/ancora/) — A metáfora da escalada: como as âncoras apontam, seguram o safepoint e demarcam o caminho.
 - [**A Unidade**](/pt/docs/concepts/unidade/) — Por que código sem spec ou teste é débito técnico imediato.
 - [**Camadas do Projeto**](/pt/docs/layers/) — A planta da casa: diferença entre Camadas Regidas (negócio) e Reconhecidas (infra/doc).
-- [**Rastreabilidade e Códigos**](/pt/docs/concepts/rastreabilidade-e-codigos/) — Como códigos curtos (ex: `AUTH-B01`) conectam requisitos do início ao fim.
+- [**Rastreabilidade e Códigos**](/pt/docs/concepts/rastreabilidade-e-codigos/) — Como códigos curtos (ex: `LGNOI-B01`) conectam requisitos do início ao fim.
 - [**Gates e Vereditos**](/pt/docs/concepts/gates-e-vereditos/) — Os 4 desfechos (`✓`, `✗`, `~`, `Skip`) e a regra de ouro: todo gate nasce informativo.
 - [**Maturidade e Saúde**](/pt/docs/concepts/maturidade-e-saude/) — O comando `anchors doctor` e como transformar seu projeto em uma fortaleza.
 

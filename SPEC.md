@@ -139,7 +139,7 @@ esqueleto comum + um bloco de variação**:
 | **Contrato de saída / efeitos** | o que retorna ou muda no mundo |
 | **Regras / comportamento** | pré/pós-condições, invariantes |
 | **Erros / falhas** | como e por que falha (e quem sinaliza) |
-| **Dependências** | de que camadas depende — e quais é **proibido** chamar (as fronteiras vêm da Estrutura, `STRUCTURE.md`; a spec apenas as instancia/estreita para este target) |
+| **Dependências** | de que camadas depende — e quais é **proibido** chamar (as fronteiras vêm da Estrutura, `STRUCTURE.md`; a spec apenas as instancia/estreita para este target). Os arquivos que a unidade importa, o código os declara, por `@dep:` (`SPEC_TYPES.md` §5) |
 | **Rastreabilidade** | os códigos que descem para feature/teste |
 
 **Bloco de variação** — cada tipo acrescenta *um* bloco, ditado pela sua "fonte da

@@ -37,7 +37,7 @@ Read the conceptual guides written plainly for newcomers:
 - [**What is an Anchor?**](/docs/concepts/anchor/) — The climbing metaphor: how anchors point the route, hold the safety rope, and mark the trail.
 - [**The Unit**](/docs/concepts/unit/) — Why code without a spec or test is immediate technical debt.
 - [**Project Layers**](/docs/layers/) — The blueprint: the difference between Governed Layers (business rules) and Recognized Layers (infrastructure/types).
-- [**Traceability & Identity Codes**](/docs/concepts/traceability-and-codes/) — How concise identity codes (e.g. `AUTH-B01`) connect requirements end-to-end.
+- [**Traceability & Identity Codes**](/docs/concepts/traceability-and-codes/) — How concise identity codes (e.g. `LGNOI-B01`) connect requirements end-to-end.
 - [**Gates & Verdicts**](/docs/concepts/gates-and-verdicts/) — The 4 verdict outcomes (`OK`, `FAIL`, `WARN`, `SKIP`) and why every gate starts informative.
 - [**Maturity & Project Health**](/docs/concepts/maturity-and-health/) — The `anchors doctor` inspection and how to turn a fragile repo into a fortress.
 

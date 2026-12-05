@@ -1,6 +1,6 @@
 ---
 title: "Traceability & Identity Codes"
-description: "How identity codes like AUTH-B01 connect specs, features, tests, and code into an unbroken chain of custody."
+description: "How identity codes like LGNOI-B01 connect specs, features, tests, and code into an unbroken chain of custody."
 ---
 
 How do you prove that line 142 of `invoice_service.go` exists to satisfy Requirement 3.2 of the billing specification?
@@ -13,76 +13,58 @@ Anchors establishes **deterministic traceability** through **Identity Codes**.
 
 ## 1. The Anatomy of an Identity Code
 
-Every business rule, scenario, and contract in Anchors carries a standardized identity code:
+Every unit gets a short code, and every rule, scenario and revision of the unit is numbered from it:
 
 ```
-                  AUTH - B 0 1
-                   │    │  │
-                   │    │  └── Sequence number (01, 02, ...)
-                   │    └───── Rule type letter:
-                   │           B = Business Rule
-                   │           V = Validation Rule
-                   │           S = Security Rule
-                   │           F = Failure / Error Handling
-                   │           P = Performance / Scale
-                   └────────── Module / Domain prefix (AUTH, BILL, USER)
+            LGNOI  -  B  01
+              │       │   │
+              │       │   └── the rule's number: two digits up to 99, three from 100 (01 … 999)
+              │       └────── the rule's letter: its category (B behaviour, E error, I invariant…)
+              └────────────── the unit's code: what `anchors code Login` gives for the unit's name
 ```
 
-Examples:
-- `AUTH-B01`: Authentication Business Rule #1 (e.g. Issue JWT on valid credentials).
-- `BILL-V02`: Billing Validation Rule #2 (e.g. Invoice amount must be greater than zero).
-- `PAY-F01`: Payment Failure Rule #1 (e.g. Handle payment gateway timeout with exponential backoff).
+- **The unit's code** has the length the project declares (`code_lengths`, 5 by default) and is the one the generator gives for the unit's name: `anchors code <name>`. A code chosen by hand says why in its header, `@code-chosen: <why>`.
+- **The letter** is the rule's category, from the vocabulary the project declares (`rule_types`); with none, the canonical letters are `S R V A X B N M D E I Q W G P F`. The [`rule-types`](/docs/gates/rule-types/) gate refuses a letter outside it.
+- **The number** is two digits up to 99 and three from 100: `LGNOI-B01` … `LGNOI-B999`. `LGNOI-B1` and `LGNOI-B001` are no codes, and no gate would read them.
+- **A scenario** of a rule is `LGNOI-B01`, or `LGNOI-B01#02` when the rule has several. **A revision** is `LGNOI-R0001`.
+
+The [`code-conforms`](/docs/gates/code-conforms/) gate confronts every code with these rules, and bars by default. `anchors code fix --dry` lists every code off them with the one that replaces it; without `--dry` it rewrites them across the project.
 
 ---
 
 ## 2. Connecting the Four Pieces with Identity Codes
 
-The identity code appears across all four artifacts of [The Unit](/docs/concepts/unit/):
+The same code follows the rule through every piece of the unit:
 
-### 1. In the Spec (`*.spec.md`):
-```markdown
-### AUTH-B01 — Issue Session JWT
-Upon successful credential validation, the system MUST issue a cryptographically
-signed JWT with an expiration of 15 minutes.
+```
+1. IN THE SPEC (login.spec.md) — the rule is defined under its own unit's code
+   | `LGNOI-B01` | three wrong passwords in a row lock the account |
+
+2. IN THE FEATURE (login.feature) — the scenario's tag
+   @LGNOI-B01
+   Scenario: Three wrong passwords lock the account
+
+3. IN THE TEST (login_test.go) — the test's title
+   t.Run("LGNOI-B01: three wrong passwords lock the account", func(t *testing.T) { … })
+
+4. IN THE CODE (login.go) — optionally, the region that realizes it
+   // #region LGNOI-B01
+   …
+   // #endregion LGNOI-B01
 ```
 
-### 2. In the Feature File (`*.feature`):
-```gherkin
-@rule:AUTH-B01
-Scenario: User logs in with valid credentials
-  Given a registered user with email "alice@example.com"
-  When they submit valid credentials
-  Then the system responds with a signed JWT token valid for 15 minutes
-```
-
-### 3. In the Test Code (`*_test.go`):
-```go
-// @test:AUTH-B01
-func TestIssueSessionJWT_ValidCredentials(t *testing.T) {
-    token, err := service.Authenticate("alice@example.com", "secret")
-    assert.NoError(t, err)
-    assert.True(t, token.ExpiresInMinutes(15))
-}
-```
-
-### 4. In the Source Code (`*.go`):
-```go
-// @rule:AUTH-B01
-func (s *AuthService) IssueToken(user *User) (string, error) {
-    return s.jwtSigner.Sign(user.Claims(), 15 * time.Minute)
-}
-```
+Rename `login.go` or move the test to another folder, and the chain holds: the gates follow the code, not the path.
 
 ---
 
 ## 3. How Gates Verify Traceability
 
-When you run Anchors, traceability gates inspect this chain:
-- [`spec-feature-match`](/docs/gates/spec-feature-match/): Ensures code `AUTH-B01` defined in the spec appears in the `.feature` file.
-- [`feature-test-match`](/docs/gates/feature-test-match/): Ensures scenario `@rule:AUTH-B01` is implemented in test code.
-- [`code-cataloged`](/docs/gates/code-cataloged/): Ensures the function tagged `@rule:AUTH-B01` exists in the codebase.
+- [`spec-feature-match`](/docs/gates/spec-feature-match/): every rule the spec defines has a scenario in the feature.
+- [`feature-test-match`](/docs/gates/feature-test-match/): every scenario of the feature is implemented by a test whose title carries its code.
+- [`scenario-coverage`](/docs/gates/scenario-coverage/): every rule is proven by an execution that was ingested.
+- [`code-conforms`](/docs/gates/code-conforms/): every code follows the rules above.
 
-If someone deletes the test or changes the rule without updating the other artifacts, the build fails immediately.
+If someone deletes the test or changes the rule without updating the other pieces, the gates say which piece is missing.
 
 ---
 

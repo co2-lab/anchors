@@ -265,14 +265,14 @@ source of truth; any in-memory index is a cache reconstructible from it
 unit consumes another layer — a screen that uses a hook/store, a usecase
 that uses a repository — that dependency isn't co-location (the pieces
 don't live together) and isn't always inferable (the relation is
-conceptual). It's **declared in the consuming spec**, via `SPEC_TYPES.md`
-§5's coded format (the Dependencies Table: `DEPn · File · Method ·
-Layer`). Each row becomes a `depends-on` edge from the spec to the
-referenced **file**, with the **method** as metadata (for fine-grained
-impact). It's through these edges that Propagation flows down through the
-data layers — without them, a change in a repository spec would never
-reach the screens that depend on it (an **invisible dependency**, below).
-Declaring them is what gives track to reuse propagation.
+conceptual). It's **declared in the consuming code**, where the import is,
+by the `@dep: <CODE>` flag naming the imported file's own code
+(`SPEC_TYPES.md` §5). Each flag becomes a `depends-on` edge from the
+importing file to the imported one. It's through these edges that
+Propagation flows down through the data layers — without them, a change in
+a repository spec would never reach the screens that depend on it (an
+**invisible dependency**, below). Declaring them is what gives track to
+reuse propagation.
 
 ### The map also can't lie
 

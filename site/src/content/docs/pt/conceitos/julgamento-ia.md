@@ -52,7 +52,7 @@ Diferente de sistemas que chamam LLMs em tempo real em todo `git commit` (o que 
 anchors judge src/services/Login.spec.md \
   --gate regra-cumprida \
   --verdict pass \
-  --reason "A função valida as 3 tentativas e atualiza o campo LockUntil corretamente conforme AUTH-B01"
+  --reason "A função valida as 3 tentativas e atualiza o campo LockUntil corretamente conforme LGNOI-B01"
 ```
 
 Uma vez gravado o laudo com o hash do arquivo analisado, o gate passa a rodar em milissegundos nos commits subsequentes. Se o arquivo de código ou a spec forem alterados, o laudo fica [stale (desatualizado)](/pt/docs/concepts/propagacao-e-impacto/) e exige um novo julgamento.

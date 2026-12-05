@@ -224,6 +224,20 @@ Feature: GovernanceGuides — the guides an agent reads to operate Anchors, and 
     Given a project declaring no gate, then one switching the implicit gate off
     When the gates guide explains the implicit gate
     Then it says the gate runs without being declared and how to make it bar or switch it off, and then that it is switched off
+    And the list of gates says the implicit gates run undeclared and enabled false switches any off
+
+  @GVGDG-B34 @unit-level
+  Scenario: The spec guide teaches how codes are written and what each side of an interaction says
+    Given the spec guide
+    When it is printed
+    Then it teaches the generator's code, @code-chosen, the rule grammar up to CODE-B999, a scenario's #NN, a revision's R0001 and anchors code fix
+    And the border: each import's failure answered, combinations decided by a journey, a cache's present and gone, a surviving mutant no rule decided
+
+  @GVGDG-B35 @unit-level
+  Scenario: The header guide teaches the generator's code, @code-chosen and code fix
+    Given the header guide
+    When it is printed
+    Then it says code-conforms bars any code but the generator's, how @code-chosen keeps one chosen by hand, and anchors code fix --dry
 
   @GVGDG-B31 @unit-level
   Scenario: The spec guide explains the sections a layer calls for

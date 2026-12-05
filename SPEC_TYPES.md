@@ -33,7 +33,7 @@ Independente do tipo, toda spec tem este esqueleto. O que muda entre tipos é s�
 | **Contrato de saída / efeitos** | o que retorna ou muda no mundo. |
 | **Regras / comportamento** | pré/pós-condições, invariantes. |
 | **Erros / falhas** | como e por que falha; quem sinaliza. |
-| **Dependências** | de que camadas depende — e quais é **proibido** chamar (limite de camada). |
+| **Dependências** | de que camadas depende — e quais é **proibido** chamar (limite de camada). Os arquivos que importa, o código os declara, por `@dep:` (§5). |
 | **Rastreabilidade** | os códigos que descem para feature/teste. |
 
 ---
@@ -86,8 +86,8 @@ quando são a mesma coisa arquitetural: a porta de entrada do processo.
   declara o que consome e a propagação desce dela para as camadas de dados
   (interface → usecase/business-logic → repository/service). `STRUCTURE.md` §4 fala em
   "spec de interface demanda alteração numa spec de usecase" — é este conceito, não um
-  tipo backend-específico. A Tabela de Dependências (§5) da interface é o que liga essa
-  cadeia, seja a interface uma tela ou uma rota.
+  tipo backend-específico. As flags `@dep:` do código da interface (§5) são o que liga
+  essa cadeia, seja a interface uma tela ou uma rota.
 - **Mesmo regime.** Comportamental: "dado a entrada X, o processo faz Y e responde Z" —
   propaga naturalmente para feature → teste, em qualquer dialeto.
 
@@ -106,7 +106,8 @@ dialeto do contrato de entrada/saída.
 > Regra prática: ao encontrar um "ponto de entrada" num projeto novo — uma tela, uma
 > rota, um comando, um trigger de job — trate-o como uma **interface**. Dê-lhe o nome do
 > dialeto do projeto, mas escreva a spec pela régua de interface (entrada, saída,
-> estados, erros, auth), e ligue a Tabela de Dependências para a propagação descer dela.
+> estados, erros, auth), e marque com `@dep:` os imports do código dela para a propagação
+> descer.
 
 ---
 
@@ -208,78 +209,85 @@ variação + regime), não a lista.
 
 ---
 
-## 5. A declaração de dependências: como uma spec aponta as camadas que consome
+## 5. A declaração de dependências: quem consome diz, na linha em que consome
 
-O esqueleto (§1) tem o bloco **Dependências** ("de que camadas depende — e quais é
-proibido chamar"). Este é o **formato concreto** desse bloco, e é o que materializa a
-aresta de reúso que os pilares pressupõem: `STRUCTURE.md` §4 ("quando uma spec de
-interface demanda alteração numa spec de usecase, é a Estrutura que diz que essa
-dependência existe e em que direção") e `TRACEABILITY.md` §"Como as arestas entram no
-mapa" (a aresta **`declared`** — a dependência conceitual que a inferência não pega).
+O esqueleto (§1) tem o bloco **Dependências**, e ele **não é uma tabela da spec**. A
+spec vem antes do código, e os arquivos que uma unidade importa e os métodos que chama
+nascem com o código: só ele sabe quais são. A dependência é declarada **onde o import
+está**, pela flag `@dep: <CODE>` no fim da linha do import, com o código próprio do
+arquivo importado (`anchors guide header`, "Flags beside the code"). A spec declarava
+isso numa Tabela de Dependências (`DEPn · Arquivo · Método · Camada`); a tabela foi
+aposentada (`DPHND-R0001`) porque dizia, no artefato que vem primeiro, o que só o código
+pode saber — e divergia dele.
 
 ### Por que declarar, e não inferir
 
 Uma camada (usecase, repository, service, hook, store) existe porque é **reutilizada**:
 consumida por N unidades. Comportamento reutilizável precisa ser **regulado por spec
-própria** — senão cada consumidor o redefine e diverge. É a mesma razão pela qual um
-componente reusado por N telas ganha spec própria (Atomic), só que no eixo de **dados**
-em vez do **visual**. A dependência é **declarada por quem a tem** (a spec consumidora),
-não inferida do import: a declaração é honesta (o autor afirma "eu dependo disto"),
-estável (não quebra ao refatorar imports) e agnóstica de linguagem (o Anchors só lê
-texto).
+própria** — senão cada consumidor o redefine e diverge. A dependência continua
+**declarada por quem a tem**, e não inferida em silêncio: o `dep-declared` pede a flag em
+todo import que resolve para um arquivo do projeto, e o `dep-honored` confere que ela
+nomeia o código do arquivo que o import alcança. A declaração é honesta (o autor afirma
+"eu dependo disto"), estável (ela nomeia códigos, não caminhos: um rename não a quebra)
+e agnóstica de linguagem (o Anchors só lê texto, e o dialeto diz como um import se
+escreve).
 
-### O mecanismo: duas tabelas ligadas por código
-
-A spec consumidora (uma tela, um usecase) já tem uma tabela de **contrato de dados**
-(entrada/saída). Para não inchar essa tabela com origem de cada campo, a dependência
-vive em **tabela própria, codificada**, e o contrato apenas **aponta o código**:
-
-**Tabela de Dependências** — uma linha por origem de dado, com código local à spec:
-
-| Cód  | Arquivo                   | Método         | Camada     |
-| ---- | ------------------------- | -------------- | ---------- |
-| DEP1 | `stores/auth.store.ts`    | `useAuthStore` | store      |
-| DEP2 | `hooks/useAuth.ts`        | `signIn`       | hook       |
-
-- **Cód** — `DEPn`, **local à spec** (numera de DEP1; único dentro da spec). A aresta
-  real do grafo vem do **Arquivo**, não do código — o `DEPn` é só o ponteiro que o
-  contrato usa.
-- **Arquivo** e **Método** são colunas **separadas**: o mesmo método (`signIn`, `list`,
-  `get`) pode morar em arquivos diferentes conforme a situação; juntá-los perderia a
-  referência. A aresta liga ao **arquivo** (o nó do grafo); o **método** é **metadado
-  da aresta** — habilita impacto fino ("mudou `signIn` → só as telas que usam `signIn`").
-- **Camada** — o tipo (§3) da dependência, para os gates de limite de camada ("uma
-  tela pode depender de hook/store/service; um repository não pode depender de tela").
-
-**Contrato de dados** — a coluna de origem passa a referenciar o `DEPn` em vez de texto
-livre:
-
-| Campo       | Origem | Obrigatório | … |
-| ----------- | ------ | ----------- | - |
-| `isLoading` | DEP1   | ✅          | … |
-| `user`      | DEP2   | ✅          | … |
+- `@dep[type]: <CODE>` — um import só de tipos: nada daquele arquivo roda com este.
+- `@dep[<kind>]: <nome>` — o que o código alcança sem import (uma tabela do banco, uma
+  API externa, uma fila), nos tipos que o projeto declara (`dependency_kinds:`).
+- `@used-by: <CODE>` — acima de cada símbolo que outro arquivo importa: quem o usa.
 
 ### A aresta que nasce disso
 
-Cada linha da Tabela de Dependências vira uma aresta **`depends-on`** (declared) da
-spec consumidora para o **arquivo** referenciado, carregando o **método** como
-metadado. É por essas arestas que a Propagação **desce** pelas camadas de dados: mudou
-a spec do repository → as telas que o consomem ficam stale (a onda de reúso). É o
-trilho que faltava para a propagação de dados descrita em `PROPAGATION.md` §7 fluir
-para além da unidade de uma única unidade.
+Cada `@dep:` vira uma aresta **`depends-on`** do arquivo que importa para o arquivo
+importado. É por essas arestas que a Propagação **desce** pelas camadas de dados: mudou
+a spec do repository → o código dele avança → os arquivos que o importam ficam stale, e
+com eles as unidades que os especificam (a onda de reúso, `PROPAGATION.md` §3).
 
 > Profundidade variável por projeto. A cadeia de dependência tem o comprimento que a
 > Estrutura daquele projeto declara: um projeto vai `tela → repository/service` direto;
-> outro vai `tela → usecase → repository → service`. A tabela é a mesma em cada elo —
-> um usecase declara suas dependências de repository/service do mesmo jeito que a tela
-> declara as dele. A recursão é a propagação seguindo a planta (`STRUCTURE.md` §4).
+> outro vai `tela → usecase → repository → service`. A flag é a mesma em cada elo, e a
+> recursão é a propagação seguindo a planta (`STRUCTURE.md` §4).
+
+---
+
+## 6. As interações entre unidades: o que cada lado diz da fronteira
+
+Uma unidade com spec, feature, teste e mutação em dia cobre as suas possibilidades. Os
+defeitos que sobram nascem no **cruzamento**: duas unidades de módulos diferentes, cada
+uma certa sozinha, e ninguém decidiu a combinação. A doutrina não deixa a fronteira sem
+dono: cada interação tem um lado que **declara** e um que **responde**, e o que não foi
+decidido é visível, nunca suposto.
+
+- **Os desfechos de erro atravessam a fronteira.** O provedor declara cada desfecho que
+  devolve (`-E`, e numa API cada status com o seu código de negócio). O consumidor que o
+  importa responde a **cada** um: uma falha sua que o cita, ou um tratamento genérico
+  que a spec diz valer ali, com o motivo. Um erro do provedor com significado próprio
+  — "convite inválido" — não pode cair no tratamento genérico de outro significado
+  — "sessão encerrada" — sem que alguém tenha decidido.
+- **Uma jornada decide as combinações.** Quando o desfecho depende do estado de vários
+  atores e de por onde se entra, a combinação é uma dimensão, não um acaso: a jornada
+  declara as dimensões e cada combinação aponta a regra, de qualquer unidade, que a
+  decide — ou diz por que é impossível. É o `@variants` de uma regra, com várias
+  dimensões e atravessando unidades; o ambiente em que um dado nasce e o em que é lido é
+  uma dimensão como as outras.
+- **O estado compartilhado tem uma regra acima dos dois.** Quando unidades de módulos
+  diferentes gravam o mesmo dado, a regra que as concilia mora no produto, e cada uma a
+  realiza (`@realizes`) — como uma regra citada por duas specs (`cross-unit-citation`).
+- **Quem mostra de um cache declara o que faz quando o item já sumiu.** A leitura de um
+  dado que outra unidade grava, guardada em cache, tem na sua regra o caso do item que
+  sumiu entre a leitura e a ação.
+- **O que a mutação revela volta para a spec.** Um mutante que sobrevive é um teste que
+  falta, uma mudança sem efeito, ou um comportamento que nenhuma regra decidiu. No
+  terceiro caso, um teste novo não fecha a lacuna: ela volta para a spec, e a cascata
+  de sempre (regra → cenário → teste → código) leva a decisão adiante.
 
 ---
 
 ## Compliance points
 
 - CK1: every spec type adheres to the common skeleton (identity, purpose, inputs, outputs, rules, errors, dependencies, traceability).
-- CK2: data dependencies are declared explicitly by the consuming spec in a dedicated dependencies table using local `DEPn` codes.
-- CK3: dependencies table columns separate target file from method, enabling precise edge metadata and fine-grained impact analysis.
+- CK2: dependencies are declared where the code consumes them, by a `@dep:` flag on the import line naming the imported file's code — never in a table of the spec.
+- CK3: an interaction between units has a declaring side and an answering side: the consumer answers each error outcome of its provider, a journey decides each combination, shared state answers to a product rule, and a surviving mutant that no rule decides goes back to the spec.
 - CK4: layer boundaries declared in dependencies conform to architectural layering rules defined in project structure.
 

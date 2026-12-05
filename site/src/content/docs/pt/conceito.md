@@ -22,7 +22,7 @@ Cada conceito central do Anchors possui sua própria página detalhada, escrita 
 | **O Grafo e o Mapa** | Como o Anchors mapeia todas as conexões do projeto em `anchors.graph.yaml`. | [Ler sobre o Grafo](/pt/docs/concepts/grafo-e-mapa/) |
 | **Camadas e Regimes** | A planta da casa: diferença entre Camadas Regidas (negócio) e Reconhecidas (infra/doc). | [Ler sobre Camadas](/pt/docs/layers/) |
 | **Gates e Vereditos** | Os verificadores de qualidade (`✓` Pass, `✗` Fail, `~` Indeterminado, `Skip`) e Informativo vs Bloqueante. | [Ler sobre Gates](/pt/docs/concepts/gates-e-vereditos/) |
-| **Rastreabilidade e Códigos** | Como códigos como `AUTH-B01` conectam a spec ao código fonte sem depender de caminhos. | [Ler sobre Rastreabilidade](/pt/docs/concepts/rastreabilidade-e-codigos/) |
+| **Rastreabilidade e Códigos** | Como códigos como `LGNOI-B01` conectam a spec ao código fonte sem depender de caminhos. | [Ler sobre Rastreabilidade](/pt/docs/concepts/rastreabilidade-e-codigos/) |
 | **Propagação e Impacto** | A onda de alterações: como o Anchors detecta o que ficou desatualizado (`stale`). | [Ler sobre Propagação](/pt/docs/concepts/propagacao-e-impacto/) |
 | **Doutrina de Produto** | Como governar regras de negócio transversais que cortam múltiplas telas com `@realizes`. | [Ler sobre Doutrina](/pt/docs/concepts/doutrina-de-produto/) |
 | **Feature Flags** | Como governar cenários alternativos e flags sem duplicar especificações com `@gated-by`. | [Ler sobre Feature Flags](/pt/docs/concepts/feature-flags/) |

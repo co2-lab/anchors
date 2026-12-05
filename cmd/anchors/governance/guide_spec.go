@@ -40,8 +40,22 @@ how the decision was materialized today — and it is clear that this is the pre
 Each specifiable unit receives a short, unique and STABLE CODE — it does not change if
 the file is renamed. That code prefixes every internal item (rules,
 states, messages) and crosses spec → feature → test. It is what lets you, given a
-code, find the spec, the scenario and the test. (The exact format of the code is the project's;
-the EXISTENCE of a stable and unique ID is universal.)
+code, find the spec, the scenario and the test. (The code's LENGTH is the project's,
+` + "`code_lengths`" + `; the EXISTENCE of a stable and unique ID is universal.)
+
+How the codes are written — the ` + "`code-conforms`" + ` gate confronts every one of them, and bars
+by default:
+- The unit's code is the one ` + "`anchors code <name>`" + ` gives for the unit's name. A code
+  chosen by hand says why in the header: ` + "`@code-chosen: <why>`" + `.
+- A rule is ` + "`CODE-<letter><number>`" + `: the letter is its category (` + "`B`" + ` behaviour,
+  ` + "`E`" + ` error… as the project declares them), the number two digits up to 99 and three from
+  100 — ` + "`CODE-B01`" + ` … ` + "`CODE-B999`" + `, never ` + "`CODE-B1`" + ` nor ` + "`CODE-B001`" + `.
+- A scenario of a rule is ` + "`CODE-B01`" + `, or ` + "`CODE-B01#02`" + ` when the rule has several; a
+  revision is ` + "`CODE-R0001`" + `.
+- A spec defines rules only under its own unit's code; another unit's rule is cited, never
+  defined here.
+- ` + "`anchors code fix --dry`" + ` lists every code off these rules and the one that replaces
+  it; without ` + "`--dry`" + ` it rewrites them across the project.
 
 ## Specialize the spec by the ORIGIN OF THE VARIATION
 
@@ -228,6 +242,26 @@ leaves its siblings to arrive one by one.
   section with the reason instead of inventing a failure:
       ## Errors
       none — <why the matches are not defences>
+
+## The rule at the border: what each side of an interaction says
+
+A unit whose spec, feature, test and mutation are all green covers its own possibilities;
+what is left breaks where two units meet. Write the border, so nothing there is assumed:
+- The failures of what this unit imports are answered here, each one: a provider declares
+  every outcome it returns (` + "`-E`" + `, and an API each status with its business code); this
+  spec answers each with a failure of its own that cites it, or says a generic handling
+  holds there and why. A provider's "invalid invite" must not fall into a generic
+  "session ended" that nobody chose.
+- A behaviour that depends on the state of several actors and on where one comes in is a
+  combination to decide, not an accident: name the variants on the rule (` + "`@variants:`" + `), and
+  when they cross units, the combinations belong to a journey that points each one at the
+  rule deciding it — or says why it cannot happen.
+- Data written by units of different modules answers to a product rule each of them
+  realizes (` + "`@realizes`" + `), below.
+- A rule that shows data from a cache says what happens when the item is already gone:
+  ` + "`@variants: present, gone`" + `.
+- A mutant that survives may be a behaviour no rule decided. Then the fix starts here, in a
+  rule, not in a test that pins what nobody chose.
 
 ## The rule that is not yours: product doctrine
 

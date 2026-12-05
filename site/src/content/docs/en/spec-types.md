@@ -32,7 +32,7 @@ types is only the **vocabulary** that fills input/output/contract, and the
 | **Output / effects contract** | what it returns or changes in the world. |
 | **Rules / behavior** | pre/post-conditions, invariants. |
 | **Errors / failures** | how and why it fails; who signals. |
-| **Dependencies** | which layers it depends on — and which it's **forbidden** to call (layer boundary). |
+| **Dependencies** | which layers it depends on — and which it's **forbidden** to call (layer boundary). The files it imports, the code declares, by `@dep:` (§5). |
 | **Traceability** | the codes that flow down to feature/test. |
 
 ---
@@ -90,8 +90,8 @@ architectural thing: the entry door of the process.
   from it to the data layers (interface → usecase/business-logic →
   repository/service). `STRUCTURE.md` §4 talks about "an interface spec
   demands a change in a usecase spec" — it's this concept, not a
-  backend-specific type. The Dependencies Table (§5) of the interface is
-  what ties this chain together, whether the interface is a screen or a
+  backend-specific type. The `@dep:` flags in the interface's code (§5) are
+  what tie this chain together, whether the interface is a screen or a
   route.
 - **Same regime.** Behavioral: "given input X, the process does Y and
   responds Z" — propagates naturally to feature → test, in any dialect.
@@ -113,7 +113,7 @@ dialect changes.
 > screen, a route, a command, a job trigger — treat it as an
 > **interface**. Give it the name of the project's dialect, but write the
 > spec by the interface ruler (input, output, states, errors, auth), and
-> link the Dependencies Table so propagation can flow down from it.
+> mark its code's imports with `@dep:` so propagation can flow down from it.
 
 ---
 
@@ -227,79 +227,74 @@ types according to its reality. What Anchors standardizes is the **model**
 
 ---
 
-## 5. Declaring dependencies: how a spec points to the layers it consumes
+## 5. Declaring dependencies: whoever consumes says so, on the line that consumes
 
-The skeleton (§1) has the **Dependencies** block ("which layers it depends
-on — and which it's forbidden to call"). This is the **concrete format**
-of that block, and it's what materializes the reuse edge that the pillars
-presuppose: `STRUCTURE.md` §4 ("when an interface spec demands a change in
-a usecase spec, it's the Structure that says that dependency exists and in
-which direction") and `TRACEABILITY.md` §"How edges enter the map" (the
-**`declared`** edge — the conceptual dependency that inference doesn't
-catch).
+The skeleton (§1) has the **Dependencies** block, and it is **not a table of the spec**.
+The spec comes before the code, and the files a unit imports and the methods it calls are
+born with the code: only the code knows them. The dependency is declared **where the
+import is**, by the `@dep: <CODE>` flag at the end of the import line, with the imported
+file's own code (`anchors guide header`, "Flags beside the code"). The spec used to declare
+it in a Dependencies Table (`DEPn · File · Method · Layer`); the table was retired
+(`DPHND-R0001`) because it stated, in the artifact that comes first, what only the code can
+know — and drifted from it.
 
 ### Why declare, and not infer
 
-A layer (usecase, repository, service, hook, store) exists because it's
-**reused**: consumed by N units. Reusable behavior needs to be **regulated
-by its own spec** — otherwise every consumer redefines it and diverges.
-It's the same reason a component reused by N screens gets its own spec
-(Atomic), just on the **data** axis instead of the **visual** one. The
-dependency is **declared by whoever has it** (the consuming spec), not
-inferred from the import: the declaration is honest (the author states "I
-depend on this"), stable (doesn't break when imports are refactored) and
-language-agnostic (Anchors only reads text).
+A layer (usecase, repository, service, hook, store) exists because it is **reused**:
+consumed by N units. Reusable behaviour needs to be **regulated by its own spec** —
+otherwise each consumer redefines it and they diverge. The dependency is still **declared
+by whoever has it**, not inferred in silence: `dep-declared` asks for the flag on every
+import that resolves to a file of the project, and `dep-honored` checks that it names the
+code of the file the import reaches. The declaration is honest (the author states "I
+depend on this"), stable (it names codes, not paths: a rename does not break it) and
+language-agnostic (Anchors only reads text, and the dialect says how an import is written).
 
-### The mechanism: two tables linked by code
-
-The consuming spec (a screen, a usecase) already has a **data contract**
-table (input/output). To avoid bloating that table with the origin of
-each field, the dependency lives in its **own, coded table**, and the
-contract just **points to the code**:
-
-**Dependencies Table** — one row per data origin, with a code local to the
-spec:
-
-| Code | File                      | Method         | Layer      |
-| ---- | ------------------------- | -------------- | ---------- |
-| DEP1 | `stores/auth.store.ts`    | `useAuthStore` | store      |
-| DEP2 | `hooks/useAuth.ts`        | `signIn`       | hook       |
-
-- **Code** — `DEPn`, **local to the spec** (numbered from DEP1; unique
-  within the spec). The graph's real edge comes from the **File**, not the
-  code — the `DEPn` is just the pointer the contract uses.
-- **File** and **Method** are **separate** columns: the same method
-  (`signIn`, `list`, `get`) can live in different files depending on the
-  situation; merging them would lose that reference. The edge links to
-  the **file** (the graph node); the **method** is **edge metadata** — it
-  enables fine-grained impact ("changed `signIn` → only screens that use
-  `signIn`").
-- **Layer** — the type (§3) of the dependency, for layer-boundary gates
-  ("a screen can depend on hook/store/service; a repository can't depend
-  on a screen").
-
-**Data contract** — the origin column now references the `DEPn` instead of
-free text:
-
-| Field       | Origin | Required | … |
-| ----------- | ------ | -------- | - |
-| `isLoading` | DEP1   | ✅       | … |
-| `user`      | DEP2   | ✅       | … |
+- `@dep[type]: <CODE>` — a types-only import: nothing of that file runs with this one.
+- `@dep[<kind>]: <name>` — what the code reaches with no import (a database table, an
+  external API, a queue), in the kinds the project declares (`dependency_kinds:`).
+- `@used-by: <CODE>` — above each symbol another file imports: who uses it.
 
 ### The edge born from this
 
-Each row of the Dependencies Table becomes a **`depends-on`** (declared)
-edge from the consuming spec to the referenced **file**, carrying the
-**method** as metadata. It's through these edges that Propagation **flows
-down** through the data layers: the repository's spec changes → the
-screens that consume it go stale (the reuse wave). It's the track that was
-missing for the data-propagation described in `PROPAGATION.md` §7 to flow
-beyond a single unit's trio.
+Each `@dep:` becomes a **`depends-on`** edge from the importing file to the imported one.
+Those edges are how Propagation **descends** through the data layers: the repository's
+spec changed → its code advances → the files importing it go stale, and with them the
+units that specify them (the reuse wave, Propagation §3).
 
-> Variable depth per project. The dependency chain has whatever length
-> that project's Structure declares: one project goes `screen →
-> repository/service` directly; another goes `screen → usecase →
-> repository → service`. The table is the same at each link — a usecase
-> declares its repository/service dependencies the same way a screen
-> declares its own. The recursion is propagation following the blueprint
-> (`STRUCTURE.md` §4).
+> Depth varies per project. The dependency chain has the length the project's Structure
+> declares: one project goes `screen → repository/service` directly; another goes
+> `screen → usecase → repository → service`. The flag is the same at every link, and the
+> recursion is propagation following the blueprint (Structure §4).
+
+---
+
+## 6. Interactions between units: what each side of the border says
+
+A unit whose spec, feature, test and mutation are all in order covers its own
+possibilities. The defects left are born at the **crossing**: two units of different
+modules, each right on its own, and nobody decided the combination. The doctrine leaves no
+border without an owner: each interaction has a side that **declares** and one that
+**answers**, and what was not decided is visible, never assumed.
+
+- **Error outcomes cross the border.** The provider declares each outcome it returns
+  (`-E`, and an API each status with its business code). The consumer that imports it
+  answers **each** one: a failure of its own that cites it, or a generic handling the spec
+  says holds there, with the reason. A provider's error with a meaning of its own —
+  "invalid invite" — must not fall into the generic handling of another meaning —
+  "session ended" — without someone having decided it.
+- **A journey decides the combinations.** When the outcome depends on the state of several
+  actors and on where one comes in, the combination is a dimension, not an accident: the
+  journey declares the dimensions, and each combination points at the rule, of any unit,
+  that decides it — or says why it cannot happen. It is a rule's `@variants`, with several
+  dimensions and crossing units; the environment where a datum is born and the one where it
+  is read is a dimension like any other.
+- **Shared state has a rule above both.** When units of different modules write the same
+  data, the rule reconciling them lives in the product, and each realizes it
+  (`@realizes`) — like a rule two specs cite (`cross-unit-citation`).
+- **Whoever shows data from a cache says what happens when the item is already gone.**
+  Reading data another unit writes, kept in a cache, has in its rule the case of the item
+  that vanished between the read and the action.
+- **What mutation reveals goes back to the spec.** A surviving mutant is a missing test, a
+  change with no effect, or a behaviour no rule decided. In the third case, a new test does
+  not close the gap: it goes back to the spec, and the usual cascade (rule → scenario →
+  test → code) carries the decision forward.

@@ -128,6 +128,9 @@ func listGates(w io.Writer, cfg *config.Config, all bool) {
 	} else if extra := len(catalog) - len(names); extra > 0 {
 		fmt.Fprintf(w, "\n`anchors guide gates --all` lists the catalog's other gates too.\n")
 	}
+	fmt.Fprintln(w, "\nA gate runs only where anchors.yaml declares it, except the implicit ones (`code-conforms`),")
+	fmt.Fprintln(w, "which run undeclared: declare one to change how it bars or what it confronts. `enabled: false`")
+	fmt.Fprintln(w, "on a gate's entry switches any gate off.")
 	fmt.Fprintln(w, "\n`anchors guide gates <gate>` explains one: what it measures, and the ways out of a failure.")
 }
 

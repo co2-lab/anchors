@@ -22,7 +22,7 @@ Every central concept in Anchors has its own dedicated page, written to be clear
 | **The Graph & Map** | How Anchors maps all project connections into `anchors.graph.yaml`. | [Read about the Graph](/docs/concepts/graph-and-map/) |
 | **Layers & Regimes** | The house blueprint: Governed Layers (business) vs. Recognized Layers (infra/types). | [Read about Layers](/docs/layers/) |
 | **Gates & Verdicts** | Automated quality checkers (`OK`, `FAIL`, `WARN`, `SKIP`) and Advisory vs. Blocking. | [Read about Gates](/docs/concepts/gates-and-verdicts/) |
-| **Traceability & Codes** | How short codes like `AUTH-B01` connect specs to source code without brittle paths. | [Read about Traceability](/docs/concepts/traceability-and-codes/) |
+| **Traceability & Codes** | How short codes like `LGNOI-B01` connect specs to source code without brittle paths. | [Read about Traceability](/docs/concepts/traceability-and-codes/) |
 | **Propagation & Impact** | The change wave: how Anchors detects what became stale when an anchor moves. | [Read about Propagation](/docs/concepts/propagation-and-impact/) |
 | **Product Doctrine** | Enforcing cross-cutting business rules across multiple screens with `@realizes`. | [Read about Doctrine](/docs/concepts/doctrine/) |
 | **Feature Flags** | Governing conditional scenarios and flags without duplicating specs via `@gated-by`. | [Read about Feature Flags](/docs/concepts/feature-flags/) |

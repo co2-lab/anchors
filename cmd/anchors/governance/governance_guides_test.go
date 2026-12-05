@@ -802,3 +802,32 @@ func TestGatesGuide_implicitAndSwitchedOff(t *testing.T) {
 		t.Errorf("a gate switched off says so:\n%s", off)
 	}
 }
+
+func TestGuides_teachTheCodesAndTheBorder(t *testing.T) {
+	t.Run("GVGDG-B34: The spec guide teaches how codes are written and what each side of an interaction says", func(t *testing.T) {
+		spec := guideOut(t, "spec")
+		for _, want := range []string{"code-conforms", "@code-chosen", "CODE-B999", "CODE-B01#02", "CODE-R0001", "anchors code fix --dry",
+			"The rule at the border", "cites it", "journey", "@variants: present, gone", "no rule decided"} {
+			if !strings.Contains(spec, want) {
+				t.Errorf("the spec guide lacks %q", want)
+			}
+		}
+	})
+	t.Run("GVGDG-B35: The header guide teaches the generator's code, @code-chosen and code fix", func(t *testing.T) {
+		header := guideOut(t, "header")
+		for _, want := range []string{"code-conforms", "@code-chosen: <why>", "anchors code fix --dry"} {
+			if !strings.Contains(header, want) {
+				t.Errorf("the header guide lacks %q", want)
+			}
+		}
+	})
+	t.Run("GVGDG-B33: The gates guide says a gate runs undeclared, or is switched off", func(t *testing.T) {
+		root := t.TempDir()
+		if err := os.WriteFile(filepath.Join(root, "anchors.yaml"), []byte("version: 8\nlayers: {}\n"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		if list := guideOut(t, "gates", "--root", root); !strings.Contains(list, "implicit ones") || !strings.Contains(list, "enabled: false") {
+			t.Errorf("the gates list teaches implicit gates and how to switch one off:\n%s", list)
+		}
+	})
+}

@@ -62,20 +62,20 @@ A Unidade transforma uma funcionalidade em um **fato auditável e inegociável**
 
 ## 3. Como as peças conversam: O Código de Identidade
 
-As peças da unidade não se conectam simplesmente por terem nomes de arquivos parecidos. Elas se conectam através de um [Código de Identidade de Cenário](/pt/docs/concepts/rastreabilidade-e-codigos/) compartilhado (ex: `AUTH-B01`).
+As peças da unidade não se conectam simplesmente por terem nomes de arquivos parecidos. Elas se conectam através de um [Código de Identidade de Cenário](/pt/docs/concepts/rastreabilidade-e-codigos/) compartilhado (ex: `LGNOI-B01`).
 
 Veja um exemplo real:
 
 ### 1. Na Spec (`Login.spec.md`)
 ```markdown
-### AUTH-B01 — Bloqueio após três tentativas incorretas
+### LGNOI-B01 — Bloqueio após três tentativas incorretas
 Se o usuário errar a senha por 3 vezes consecutivas, a conta deve ser
 bloqueada temporariamente por 15 minutos.
 ```
 
 ### 2. Na Feature (`Login.feature`)
 ```gherkin
-@AUTH-B01
+@LGNOI-B01
 Cenário: Bloqueio de conta após três erros
   Dado que o usuário "maria@exemplo.com" errou a senha 2 vezes
   Quando ela tenta fazer login com a senha errada pela 3ª vez
@@ -85,19 +85,19 @@ Cenário: Bloqueio de conta após três erros
 ### 3. No Teste (`Login_test.go`)
 ```go
 func TestLogin_AUTH_B01_BloqueioAposTresErros(t *testing.T) {
-    // Prova executável do cenário AUTH-B01
+    // Prova executável do cenário LGNOI-B01
     // ...
 }
 ```
 
 ### 4. No Código (`Login.go`)
 ```go
-// #region AUTH-B01
+// #region LGNOI-B01
 if user.FailedAttempts >= 3 {
     user.LockUntil = time.Now().Add(15 * time.Minute)
     return ErrAccountLocked
 }
-// #endregion AUTH-B01
+// #endregion LGNOI-B01
 ```
 
 ---
@@ -140,5 +140,5 @@ Em ambos os casos, a declaração de superfícies no [`anchors.yaml`](/pt/docs/a
 ## 6. Próximos Passos
 
 - [Camadas do Projeto](/pt/docs/layers/): Entenda quais camadas exigem a Unidade completa.
-- [Rastreabilidade e Códigos](/pt/docs/concepts/rastreabilidade-e-codigos/): Como estruturar códigos como `AUTH-B01`.
+- [Rastreabilidade e Códigos](/pt/docs/concepts/rastreabilidade-e-codigos/): Como estruturar códigos como `LGNOI-B01`.
 - [Gate unit-complete](/pt/docs/gates//unit-complete/): A documentação completa do gate que vigia a integridade da unidade.
