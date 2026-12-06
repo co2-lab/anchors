@@ -36,19 +36,23 @@ func newBranchCmd() *cobra.Command {
       review:     [develop, "hotfix/*"]
       production: [review, "hotfix/*"]
     protected: [review, production]
+    propagate:
+      production: [review, develop]   # every hotfix goes back
+    propagate_within: 1d
 
   anchors branch check --head develop --base review   a pull request's pair
   anchors branch check --push --ref production --sha <sha>
                                                         a push: the merged pull request that made it
   anchors branch guard                                   the hooks: no commit on a protected branch
   anchors branch flow [--json]                           the flow, and the branches the copy knows in it
+  anchors branch propagation [--json]                    what each branch still has to carry over (propagate:)
 
 In a CI, check reads its sides from the environment: GITHUB_EVENT_NAME, GITHUB_HEAD_REF and
 GITHUB_BASE_REF for a pull request, GITHUB_REF_NAME and GITHUB_SHA for a push. A push asks
 GitHub, with the gh CLI (GH_TOKEN), for the merged pull request whose merge commit is the
 sha.`,
 	}
-	cmd.AddCommand(newBranchCheckCmd(), newBranchGuardCmd(), newBranchFlowCmd())
+	cmd.AddCommand(newBranchCheckCmd(), newBranchGuardCmd(), newBranchFlowCmd(), newBranchPropagationCmd())
 	return cmd
 }
 
@@ -160,10 +164,16 @@ stages, and does not take --push.`,
 				msg, err = checkPush(absRoot, cfg.BranchFlow, or(ref, os.Getenv("GITHUB_REF_NAME")), or(sha, os.Getenv("GITHUB_SHA")))
 			} else {
 				base = or(base, os.Getenv("GITHUB_BASE_REF"))
-				if msg, err = checkMerge(cfg.BranchFlow, or(head, os.Getenv("GITHUB_HEAD_REF")), base); err == nil {
+				h := or(head, os.Getenv("GITHUB_HEAD_REF"))
+				if msg, err = checkMerge(cfg.BranchFlow, h, base); err == nil {
 					var stages string
 					stages, err = checkStages(absRoot, cfg, base, or(headSHA, eventHeadSHA()))
 					msg += stages
+				}
+				if err == nil {
+					var prop string
+					prop, err = checkPullPropagation(absRoot, cfg.BranchFlow, h, base, or(headSHA, eventHeadSHA()))
+					msg = joinNonEmpty(msg, prop)
 				}
 			}
 			if msg != "" {
@@ -297,6 +307,14 @@ func checkMerge(f *config.BranchFlow, head, base string) (string, error) {
 func checkPush(root string, f *config.BranchFlow, ref, sha string) (string, error) {
 	if ref == "" || sha == "" {
 		return "", errors.New("name the push: --ref and --sha, or $GITHUB_REF_NAME and $GITHUB_SHA")
+	}
+	if f != nil && len(f.Propagate) > 0 {
+		fetchAllSources(root, "origin", f)
+		if note, err := propagationVerdict(root, "origin", f, []string{sha}, time.Now()); err != nil {
+			return note, err
+		} else if !guards(f, ref) {
+			return joinNonEmpty(note, fmt.Sprintf("✓ %s: the branch flow does not guard it", ref)), nil
+		}
 	}
 	if !guards(f, ref) {
 		return fmt.Sprintf("✓ %s: the branch flow does not guard it", ref), nil

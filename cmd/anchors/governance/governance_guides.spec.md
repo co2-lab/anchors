@@ -1,6 +1,6 @@
 <!-- @anchors
   code: GVGDG
-  updated_at: 2026-12-05
+  updated_at: 2026-12-06
   layer: comando
 -->
 # GovernanceGuides — the guides an agent reads to operate Anchors, and the contracts other code relies on
@@ -67,6 +67,7 @@ The review and work guides are also the two that tell an agent what to do with w
 | `GVGDG-B38` | `anchors guide header` teaches `caches:` beside `writes:` and `reads:`, and `anchors guide product` teaches the shared-data rule — the data named on the rule's line with `@data:`, each writing unit realizing it —, each naming the gate that asks it. |
 | `GVGDG-B39` | `anchors guide measure` teaches the `@measure:` annotation — report, field or pattern, comparison —, a limit's headroom `warn_at=` and `fail_at=` with a budget measured on the artifact as deployed, the triggers and `@param:`, each with the gate that asks it. |
 | `GVGDG-B40` | `anchors guide spec` teaches how a failure that happened is concluded on its line — `@cause: <what> → <CODE>-B07` naming the rule that now decides the case, with the gate that asks it, `@resilient: <why>`, `@observing: <what was ruled out>`. |
+| `GVGDG-B41` | `anchors guide work` teaches what to do when a push or a pull request is refused for propagation: bring the source into the destination first, never `--no-verify`, and `anchors branch propagation` to see what is missing. |
 | `GVGDG-B21` | The spec guide ties every validation of a visual unit to a State Flow transition (or `@no-state: <reason>`) and every error to the message it shows (or `@no-message: <reason>`), and the test and feature guides ask a visual-regression capture of every message as of every state. |
 | `GVGDG-B20` | The test guide strongly recommends a contract test for every API unit, validating the API against the OpenAPI compiled from the specs with the language's own tool, named by `{CODE}-CT`, loading the document instead of copying it, and asserting each error response's status, code and message. |
 | `GVGDG-B19` | The test guide strongly recommends a visual-regression test for every state a visual unit's spec registers, tied both ways — a VR scenario per state, a VR test naming `{CODE}-VR-<state>` and a baseline image per scenario, every scenario of a state and every test of a scenario, a state with no visual value exempted by `@no-vr: <reason>` on its line —, the spec guide points every state of a visual unit to it, and the feature guide asks for one VR scenario per state. |

@@ -171,3 +171,27 @@ func TestBranchFlowCommand(t *testing.T) {
 		t.Errorf("the text: %s", txt)
 	}
 }
+
+func TestBranchFlowCommand_propagation(t *testing.T) {
+	t.Run("BRJSS-B05: The flow's contract carries what each propagation still lacks", func(t *testing.T) {
+		root, _ := propagationRepo(t)
+		yaml := "version: 8\nbranch_flow:\n  propagate:\n    production: [review]\n"
+		if err := os.WriteFile(filepath.Join(root, "anchors.yaml"), []byte(yaml), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		cmd := newBranchFlowCmd()
+		var out bytes.Buffer
+		cmd.SetOut(&out)
+		cmd.SetArgs([]string{"--root", root, "--json"})
+		if err := cmd.Execute(); err != nil {
+			t.Fatal(err)
+		}
+		var r BranchFlowReport
+		if err := json.Unmarshal(out.Bytes(), &r); err != nil {
+			t.Fatal(err)
+		}
+		if len(r.Propagation) != 1 || r.Propagation[0].From != "production" || r.Propagation[0].To != "review" || r.Propagation[0].Missing != 3 {
+			t.Errorf("%+v", r.Propagation)
+		}
+	})
+}

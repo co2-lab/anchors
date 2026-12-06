@@ -133,3 +133,9 @@ Feature: RunMonitor — reading the project's runs tick by tick: what started, s
     Given a sleep running under the project, and a runner declaring its own stall
     When the run's process is located and the stalls of two commands asked
     Then the sleep's process is found, a claimed one is not, and the runner's stall wins over the timing's
+
+  @MNTRS-B20 @unit-level
+  Scenario: An ancestor outside the project naming the program does not hide the run
+    Given a shell outside the project whose script names sleep, launching under the project a test that runs "sleep 37"
+    When the run "sleep 37" is located
+    Then the sleep under the project is found

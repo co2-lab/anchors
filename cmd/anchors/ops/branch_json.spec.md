@@ -1,6 +1,6 @@
 <!-- @anchors
   code: BRJSS
-  updated_at: 2026-12-04
+  updated_at: 2026-12-06
   layer: comando
 -->
 # BranchJSON — the branch flow and a pair's verdict, as versioned contracts
@@ -36,6 +36,7 @@ elsewhere against the declared patterns itself.
 | `BRJSS-B02` | Each known branch, by name, says whether it is local and the remotes that track it, whether it is the default, the entry that rules it as a base with the heads it takes, the entries that take it as a head, the bases it merges into (BFSBR-B04), and the protected patterns that match it. With no flow, every branch is placed in none. (`branchFlowReport`, `listBranches`) |
 | `BRJSS-B03` | The pair's verdict names `anchors.branchcheck/v1`, the time, head and base, whether the merge is allowed, the rule — `entry` (the base's entry ruled), `protected` (a protected base no entry rules) or `unguarded` —, the entry and its heads, and the transition's label. (`branchCheckReport`) |
 | `BRJSS-B04` | `branch check --json` writes the verdict and exits 0 whether the pair is allowed or not; it confronts the flow only, not the stages, and refuses `--push` or a missing side. `branch flow` without `--json` lists the same for a person. (`newBranchFlowCmd`, `branchFlowText`) |
+| `BRJSS-B05` | `anchors.branchflow/v1` carries `propagation`: for each pair `propagate` declares, what the destination lacks of the source, as `anchors.propagation/v1`'s pairs; empty with none declared. |
 
 ## Errors
 

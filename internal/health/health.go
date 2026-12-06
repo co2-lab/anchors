@@ -77,6 +77,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkFamilyIgnored(cfg)...)
 	r.Findings = append(r.Findings, checkGitMissing(cfg, root)...)
 	r.Findings = append(r.Findings, checkGitHubEnv(cfg, root)...)
+	r.Findings = append(r.Findings, checkBranchFlowEnforced(cfg, root)...)
 	r.Findings = append(r.Findings, checkPlanNeeds(g)...)
 	r.Findings = append(r.Findings, checkMissingSignals(g)...)
 	r.Findings = append(r.Findings, checkPendingDecisions(g, root, cfg)...)

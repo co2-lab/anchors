@@ -896,3 +896,14 @@ func TestSpecGuide_failureConclusions(t *testing.T) {
 		}
 	})
 }
+
+func TestWorkGuide_propagation(t *testing.T) {
+	t.Run("GVGDG-B41: The work guide teaches what to do when propagation refuses", func(t *testing.T) {
+		g := guideOut(t, "work")
+		for _, want := range []string{"refused for propagation", "branch_flow.propagate", "--no-verify", "anchors branch propagation"} {
+			if !strings.Contains(g, want) {
+				t.Errorf("the work guide lacks %q", want)
+			}
+		}
+	})
+}

@@ -2,7 +2,7 @@
 # @anchors
 #   code: BJFBA
 #   ref: BRJSS
-#   updated_at: 2026-12-05
+#   updated_at: 2026-12-06
 #   layer: feature
 
 @BRJSS
@@ -31,3 +31,9 @@ Feature: BranchJSON — the branch flow and a pair's verdict, as versioned contr
     Given a project whose flow refuses a pair
     When branch check --json runs on it, and with --push
     Then the verdict is written and the command succeeds, and --push is refused
+
+  @BRJSS-B05 @unit-level
+  Scenario: The flow's contract carries what each propagation still lacks
+    Given a flow propagating production to review, production holding a commit review lacks
+    When the flow is reported as JSON
+    Then propagation names the pair, with one commit missing

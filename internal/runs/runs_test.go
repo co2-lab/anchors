@@ -225,3 +225,16 @@ func TestMarkSeen(t *testing.T) {
 		t.Error("marks are no runs")
 	}
 }
+
+func TestLsofPath(t *testing.T) {
+	t.Run("RNSUX-B10: The working directories are read with a short PATH too", func(t *testing.T) {
+		if runtime.GOOS != "darwin" {
+			t.Skip("lsof reads the directories on macOS; Linux reads /proc, and Windows gives none")
+		}
+		t.Setenv("PATH", "/nonexistent")
+		p := lsofPath()
+		if _, err := os.Stat(p); err != nil {
+			t.Errorf("with a short PATH, the system's lsof is run: %q (%v)", p, err)
+		}
+	})
+}

@@ -2,7 +2,7 @@
 # @anchors
 #   code: GGFGV
 #   ref: GVGDG
-#   updated_at: 2026-12-05
+#   updated_at: 2026-12-06
 #   layer: feature
 
 @GVGDG
@@ -281,3 +281,9 @@ Feature: GovernanceGuides — the guides an agent reads to operate Anchors, and 
     Given the spec guide
     When it is printed
     Then it teaches @cause naming the rule with failure-cause-closed, @resilient and @observing
+
+  @GVGDG-B41 @unit-level
+  Scenario: The work guide teaches what to do when propagation refuses
+    Given the work guide
+    When it is printed
+    Then it says to bring the source into the destination first, never --no-verify, and anchors branch propagation

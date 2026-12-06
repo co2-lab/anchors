@@ -380,6 +380,10 @@ branch_flow:
     - {from: develop, to: review, label: promocao}
     - {from: production, to: develop, label: retorno}
     - {from: "hotfix/*", to: production, label: hotfix}
+  propagate:                   # opcional: todo commit de uma branch chega a estas
+    production: [review, develop]
+    review:     [develop]
+  propagate_within: 1d         # opcional: quanto um commit pode esperar antes de o trabalho ser recusado
 ```
 
 Uma branch é um glob cujo `*` não cruza `/` (`hotfix/*`), ou uma expressão regular depois de
@@ -391,6 +395,17 @@ retorno, hotfix, trabalho. O Anchors não dá sentido ao rótulo: a primeira tra
 casa a head e cujo `to` casa a base nomeia o merge, e o rótulo sai em `anchors branch flow
 --json` e `anchors branch check --json`, para quem o transforma no rótulo do pull request.
 
+`propagate` diz o que precisa voltar: todo commit da `production` — um hotfix — chega à
+`review` e à `develop`. Cada nome é de uma branch, não um padrão. Dentro do `propagate_within`
+(`2d`, `12h`) um commit que falta só informa; passado o prazo — ou na hora, sem prazo — o trabalho
+que sobe sem os commits vencidos é recusado: o hook de pre-push recusa o push, e o `anchors branch
+check` recusa o pull request ou o push no CI, cada um dizendo o que trazer para qual branch,
+quantos commits e quais pull requests (`bring origin/production into review: 12 commit(s),
+#64–#76`). O merge que leva a origem passa, e também o trabalho feito sobre uma branch que já a
+recebeu. O `anchors branch propagation [--json]` lista o que falta em cada par
+(`anchors.propagation/v1`); uma branch que a cópia não tem deixa o seu par sem confronto, dizendo
+isso.
+
 `anchors branch flow` mostra o fluxo e onde cada branch que a cópia conhece fica nele; com
 `--json` escreve `anchors.branchflow/v1`. `anchors branch check --head X --base Y --json`
 escreve o veredito do fluxo sobre o par (`anchors.branchcheck/v1`) e sai com 0 nos dois casos.
@@ -401,7 +416,11 @@ O sentido de um padrão faz parte dos dois contratos.
   de um pull request permitido: um repositório sem proteção no servidor ainda aceita push direto.
   A consulta ao GitHub é pelo `gh` (`GH_TOKEN`).
 - **Na máquina**, os hooks pre-commit e pre-merge-commit recusam commit numa branch protegida
-  (`anchors branch guard`). Merge não é confrontado ali: ele chega ao remoto como pull request.
+  (`anchors branch guard`). Merge não é confrontado ali: ele chega ao remoto como pull request. O
+  hook de pre-push recusa um push sem uma propagação vencida (`anchors install-hooks --force` leva
+  o passo a um hook instalado antes dele).
+- O `anchors doctor` avisa quando o fluxo está declarado e nenhum arquivo de CI roda `anchors
+  branch check`: o hook de pre-push sozinho é pulado pelo `--no-verify`.
 
 ```yaml
 # .github/workflows/branch-flow.yml
@@ -414,6 +433,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # a propagação conta commits: um clone raso não os tem
       - run: anchors branch check
         env:
           GH_TOKEN: ${{ github.token }}

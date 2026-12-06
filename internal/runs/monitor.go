@@ -538,19 +538,28 @@ func findProcess(tree Tree, root, command string, runners []Runner, excluded, cl
 		isCand[c] = true
 	}
 	cwd := Cwds(cand)
+	inProject := func(pid int) bool {
+		p := tree.ByPID[pid]
+		if p.Cwd == "" {
+			p.Cwd = cwd[pid]
+		}
+		return InProject(p, root)
+	}
 	for _, c := range cand {
+		if !inProject(c) {
+			continue
+		}
+		// The topmost under the project: an ancestor running the program counts only when it
+		// is under the project too — a shell outside it whose script merely names the program
+		// (a wait loop's `sleep 5`) hid the run it launched.
 		top := true
 		for _, a := range tree.Ancestors(c) {
-			if isCand[a] {
+			if isCand[a] && inProject(a) {
 				top = false
 				break
 			}
 		}
-		p := tree.ByPID[c]
-		if p.Cwd == "" {
-			p.Cwd = cwd[c]
-		}
-		if top && InProject(p, root) {
+		if top {
 			return c
 		}
 	}

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:94d559a2b721074d — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:863496edad02d480 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1564,6 +1564,8 @@ in `layers/`.
 
 - [GVGDG-B40 — `anchors guide spec` teaches how a failure that happened is concluded on its line — `@cause: <what> → <CODE>-B07` naming the rule that now decides the case, with the gate that asks it, `@resilient: <why>`, `@observing: <what was ruled out>`.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
+- [GVGDG-B41 — `anchors guide work` teaches what to do when a push or a pull request is refused for propagation: bring the source into the destination first, never `--no-verify`, and `anchors branch propagation` to see what is missing.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+
 - [GVGDG-B21 — The spec guide ties every validation of a visual unit to a State Flow transition (or `@no-state: <reason>`) and every error to the message it shows (or `@no-message: <reason>`), and the test and feature guides ask a visual-regression capture of every message as of every state.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B20 — The test guide strongly recommends a contract test for every API unit, validating the API against the OpenAPI compiled from the specs with the language's own tool, named by `{CODE}-CT`, loading the document instead of copying it, and asserting each error response's status, code and message.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
@@ -2139,6 +2141,8 @@ in `layers/`.
 - [BRJSS-B03 — The pair's verdict names `anchors.branchcheck/v1`, the time, head and base, whether the merge is allowed, the rule — `entry` (the base's entry ruled), `protected` (a protected base no entry rules) or `unguarded` —, the entry and its heads, and the transition's label. (`branchCheckReport`)](layers/comando.md#brjss--branchjson--the-branch-flow-and-a-pairs-verdict-as-versioned-contracts)
 
 - [BRJSS-B04 — `branch check --json` writes the verdict and exits 0 whether the pair is allowed or not; it confronts the flow only, not the stages, and refuses `--push` or a missing side. `branch flow` without `--json` lists the same for a person. (`newBranchFlowCmd`, `branchFlowText`)](layers/comando.md#brjss--branchjson--the-branch-flow-and-a-pairs-verdict-as-versioned-contracts)
+
+- [BRJSS-B05 — `anchors.branchflow/v1` carries `propagation`: for each pair `propagate` declares, what the destination lacks of the source, as `anchors.propagation/v1`'s pairs; empty with none declared.](layers/comando.md#brjss--branchjson--the-branch-flow-and-a-pairs-verdict-as-versioned-contracts)
 
 - [BRJSS-E01 — REF[BRJSS-B04]: `--json` with `--push`, or with a side missing](layers/comando.md#brjss--branchjson--the-branch-flow-and-a-pairs-verdict-as-versioned-contracts)
 
@@ -3744,7 +3748,11 @@ in `layers/`.
 
 - [BFSBR-B06 — The entry ruling a base is the one naming it exactly, else the first pattern, sorted, that matches it; the entries taking a head are every key whose heads match it, patterns included, sorted. (`EntryOf`, `EntriesTaking`)](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit)
 
+- [BFSBR-B07 — `propagate` names, for a branch, the branches every commit of it must reach, each a branch's own name; `propagate_within` is how long a commit may wait before work is refused, in days (`2d`) or a duration (`12h`), zero when not declared. (`PropagateWindow`)](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit)
+
 - [BFSBR-E01 — A pattern of `merges`, `protected` or `transitions` is neither a glob nor a regular expression, or a transition lacks `from`, `to` or `label`.](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit)
+
+- [BFSBR-E02 — `propagate` names a pattern instead of a branch, or a branch propagating to itself, or `propagate_within` is no number of days nor duration.](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit)
 
 ### [BROVB — Branch overrides — what a branch pattern changes of the push's demands and of the gates](layers/config.md#brovb--branch-overrides--what-a-branch-pattern-changes-of-the-pushs-demands-and-of-the-gates)
 
@@ -9010,6 +9018,8 @@ in `layers/`.
 
 - [MNTRS-B19 — Outside a tick, one read of the process table finds the process of each run recorded with none, as a tick does, skipping the processes other runs hold and Anchors itself; and the stall a run's command gets is its runner's own, else the timing's. (`Locate`, `StallAfter`)](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
 
+- [MNTRS-B20 — A run is located at the topmost process under the project that runs its program: an ancestor running it counts only when it is under the project too, so a shell outside it whose script merely names the program does not hide the run it launched. (`findProcess`)](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
+
 - [MNTRS-I01 — Every run that ended is said, and said once: across ticks and re-armed monitors, no ended run is silent and none is repeated.](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
 
 - [MNTRS-E01 — A `monitor:` value that does not read — a duration that is not positive, a pattern that does not compile.](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
@@ -9033,6 +9043,8 @@ in `layers/`.
 - [RNSUX-B08 — The system says, of a process, its working directory — none on Windows, which gives it to no other process —, whether it is alive — never for a process id below one —, and the one-minute load average where it has one. (`Cwds`, `Alive`, `LoadAverage`)](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
 
 - [RNSUX-B09 — A session marked active keeps the latest moment it was marked; reading them gives each session's last mark; a session with no name marks nothing. (`MarkSeen`, `LastSeen`)](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
+
+- [RNSUX-B10 — The working directories are read by the PATH's `lsof`, else by the system's own (`/usr/sbin/lsof` on macOS): a short PATH — a git hook's, a CI step's — still reads them. (`lsofPath`)](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
 
 - [RNSUX-I01 — A reader never sees half a record: a record is written to a temporary file and renamed.](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
 
@@ -10218,6 +10230,26 @@ in `layers/`.
 
 ## spec
 
+### [BRPRB — BranchPropagate — what a branch must carry back, refused when it is overdue](layers/spec.md#brprb--branchpropagate--what-a-branch-must-carry-back-refused-when-it-is-overdue)
+
+- [BRPRB-B01 — Each declared pair says the commits of the source the destination lacks, when the oldest was committed, and whether it waited past `propagate_within` — any missing commit, with no window. (`propagationReport`)](layers/spec.md#brprb--branchpropagate--what-a-branch-must-carry-back-refused-when-it-is-overdue)
+
+- [BRPRB-B02 — A branch the copy does not have leaves its pair unconfronted, saying which.](layers/spec.md#brprb--branchpropagate--what-a-branch-must-carry-back-refused-when-it-is-overdue)
+
+- [BRPRB-B03 — Past the window, work that does not hold an overdue source is refused, naming for each pair the branch to bring into which, how many commits, the pull requests their subjects name (`#64–#76` when in sequence) and the oldest date. (`propagationVerdict`, `pullRequestsOf`)](layers/spec.md#brprb--branchpropagate--what-a-branch-must-carry-back-refused-when-it-is-overdue)
+
+- [BRPRB-B04 — Work that holds every overdue source passes: the merge carrying it over, and work built on a branch that received it.](layers/spec.md#brprb--branchpropagate--what-a-branch-must-carry-back-refused-when-it-is-overdue)
+
+- [BRPRB-B05 — Within the window, the missing commits inform and the work goes up.](layers/spec.md#brprb--branchpropagate--what-a-branch-must-carry-back-refused-when-it-is-overdue)
+
+- [BRPRB-B06 — `--pre-push` reads the refs git sends — local ref, local sha, remote ref, remote sha — and confronts each commit pushed, after fetching the flow's branches; a deletion pushes nothing. (`prePushPropagation`)](layers/spec.md#brprb--branchpropagate--what-a-branch-must-carry-back-refused-when-it-is-overdue)
+
+- [BRPRB-B07 — `anchors branch check` confronts a pull request with what its merge will hold, its base and its head; `branch check --push` confronts the commit pushed; with no `propagate`, nothing is confronted. (`checkPullPropagation`)](layers/spec.md#brprb--branchpropagate--what-a-branch-must-carry-back-refused-when-it-is-overdue)
+
+- [BRPRB-B08 — `anchors branch propagation` says each pair's state for a person; with `--json` it writes `anchors.propagation/v1`; with no `propagate` declared it says so. (`propagationText`)](layers/spec.md#brprb--branchpropagate--what-a-branch-must-carry-back-refused-when-it-is-overdue)
+
+- [BRPRB-B09 — The pre-push hook keeps the refs git sends and hands them to the propagation step, which a binary older than it skips.](layers/spec.md#brprb--branchpropagate--what-a-branch-must-carry-back-refused-when-it-is-overdue)
+
 ### [CDFXC — CodeFix — `anchors code fix`: every code that leaves Anchors' rules, rewritten into the one they give](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
 
 - [CDFXC-B01 — `--dry` lists each fix — the wrong code, the code that replaces it, the file and line —, the fixes left out, and what no rule fixes with what a person decides, and writes nothing. (`codeFixText`)](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
@@ -10341,4 +10373,10 @@ in `layers/`.
 - [SHSTS-B05 — A copy decided by such a rule passes; a spec whose code caches nothing, and a node that is not a spec, leave without a verdict; with no map the gate is pending.](layers/spec.md#shsts--sharedstate--what-two-units-write-answers-to-a-rule-above-both-and-a-copy-says-what-happens-when-the-item-is-gone)
 
 - [SHSTS-B06 — The catalog holds both gates, informative: `shared-write-decided` for code, `cache-gone-decided` for specs.](layers/spec.md#shsts--sharedstate--what-two-units-write-answers-to-a-rule-above-both-and-a-copy-says-what-happens-when-the-item-is-gone)
+
+### [BFEBR — BranchFlowEnforced — the doctor says when a declared branch flow is run by no CI](layers/spec.md#bfebr--branchflowenforced--the-doctor-says-when-a-declared-branch-flow-is-run-by-no-ci)
+
+- [BFEBR-B01 — A declared branch flow that no CI file runs (`anchors branch check` in none of them) is a warning `branch-flow-unenforced`, saying the hook alone is skipped by `--no-verify` and to run the check on every pull request and push. (`checkBranchFlowEnforced`)](layers/spec.md#bfebr--branchflowenforced--the-doctor-says-when-a-declared-branch-flow-is-run-by-no-ci)
+
+- [BFEBR-B02 — A CI file running `anchors branch check`, in any of the CIs read, or no branch flow declared, leaves no finding. (`ciFiles`)](layers/spec.md#bfebr--branchflowenforced--the-doctor-says-when-a-declared-branch-flow-is-run-by-no-ci)
 

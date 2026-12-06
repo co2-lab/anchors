@@ -95,6 +95,9 @@ type BranchFlowReport struct {
 	Protected     []BranchPattern  `json:"protected"`
 	Transitions   []FlowTransition `json:"transitions"`
 	Branches      []FlowBranch     `json:"branches"`
+	// Propagation is, for each pair `propagate` declares, what the destination still lacks of
+	// the source (anchors.propagation/v1's pairs).
+	Propagation []Propagation `json:"propagation"`
 }
 
 // knownBranch is a branch name and where the copy has it.
@@ -139,7 +142,7 @@ var listBranches = func(root string) (map[string]*knownBranch, string) {
 func branchFlowReport(f *config.BranchFlow, known map[string]*knownBranch, def string, now time.Time) BranchFlowReport {
 	r := BranchFlowReport{Protocol: BranchFlowProtocol, GeneratedAt: now.UTC().Format(time.RFC3339),
 		Declared: f != nil, DefaultBranch: def, Merges: []FlowMerge{}, Protected: []BranchPattern{},
-		Transitions: []FlowTransition{}, Branches: []FlowBranch{}}
+		Transitions: []FlowTransition{}, Branches: []FlowBranch{}, Propagation: []Propagation{}}
 	if f != nil {
 		keys := make([]string, 0, len(f.Merges))
 		for k := range f.Merges {
@@ -244,6 +247,7 @@ With --json, writes it as anchors.branchflow/v1.`,
 			}
 			known, def := listBranches(absRoot)
 			r := branchFlowReport(cfg.BranchFlow, known, def, time.Now())
+			r.Propagation = propagationReport(absRoot, "origin", cfg.BranchFlow, time.Now()).Pairs
 			if asJSON {
 				return writeBranchJSON(cmd.OutOrStdout(), r)
 			}

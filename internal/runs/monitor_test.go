@@ -607,25 +607,38 @@ func TestLocateAndStallAfter(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	cmd := exec.Command("sleep", "127")
+	cmd := exec.Command("sleep", "37")
 	cmd.Dir = root
 	if err := cmd.Start(); err != nil {
 		t.Fatal(err)
 	}
 	defer func() { _ = cmd.Process.Kill(); _ = cmd.Wait() }()
-	// Reading each process's directory is slow on a loaded machine — a commit hook runs
-	// every suite at once —, so the wait is long and the reads are spaced.
 	var got map[string]int
-	for deadline := time.Now().Add(45 * time.Second); time.Now().Before(deadline); {
-		if got = Locate(root, nil, map[string]string{"r1": "sleep 127"}, nil); got["r1"] == cmd.Process.Pid {
+	for deadline := time.Now().Add(15 * time.Second); time.Now().Before(deadline); {
+		if got = Locate(root, nil, map[string]string{"r1": "sleep 37"}, nil); got["r1"] == cmd.Process.Pid {
 			break
 		}
-		time.Sleep(time.Second)
+		time.Sleep(200 * time.Millisecond)
 	}
 	if got["r1"] != cmd.Process.Pid {
-		t.Fatalf("the sleep's process is found: %v, want %d", got, cmd.Process.Pid)
+		t.Fatalf("the sleep's process is found: %v, want %d (root %s; cwd %v; lsof %s)",
+			got, cmd.Process.Pid, root, Cwds([]int{cmd.Process.Pid}), lsofPath())
 	}
-	if got := Locate(root, nil, map[string]string{"r1": "sleep 127"}, map[int]bool{cmd.Process.Pid: true}); got["r1"] != 0 {
+	if got := Locate(root, nil, map[string]string{"r1": "sleep 37"}, map[int]bool{cmd.Process.Pid: true}); got["r1"] != 0 {
 		t.Errorf("a process another run holds is not located: %v", got)
 	}
+}
+
+func TestLocate_ancestorOutsideTheProject(t *testing.T) {
+	t.Run("MNTRS-B20: An ancestor outside the project naming the program does not hide the run", func(t *testing.T) {
+		root := "/work/app"
+		tree := NewTree([]Proc{
+			{PID: 10, PPID: 1, Cmd: "/bin/zsh -c while busy; do sleep 5; done", Cwd: "/home/me"},
+			{PID: 11, PPID: 10, Cmd: "go test ./...", Cwd: "/work/app/pkg"},
+			{PID: 12, PPID: 11, Cmd: "sleep 37", Cwd: "/work/app"},
+		})
+		if got := findProcess(tree, root, "sleep 37", nil, map[int]bool{}, map[int]bool{}); got != 12 {
+			t.Errorf("the sleep under the project is found: got %d, want 12", got)
+		}
+	})
 }

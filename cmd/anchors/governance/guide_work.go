@@ -162,6 +162,17 @@ commit, and whoever touched the file is the one with the context to answer:
     anchors judge --pending
     anchors judge <target> --gate <g> --verdict pass|fail --reason "..."
 
+## When a push or a PR is refused for propagation
+
+The branch flow may say that every commit of a branch reaches others (` + "`branch_flow.propagate`" + `):
+a hotfix on production goes back to review and develop. Past ` + "`propagate_within`" + `, a push or a
+pull request that does not carry those commits is refused, and the refusal says what to do —
+` + "`bring origin/production into review: 12 commit(s), #64–#76`" + `. Do it before going on: merge
+the source into the destination (through the pull request the flow allows), push that, and
+then your work. Do not skip the hook with ` + "`--no-verify`" + `: the propagation left for later is the
+merge of hundreds of conflicts at the release. ` + "`anchors branch propagation`" + ` lists what each
+branch still lacks.
+
 ## When opening the PR: Anchors writes the closing lines
 
     anchors pr-body

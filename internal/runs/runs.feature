@@ -72,3 +72,9 @@ Feature: ProcessRuns — the record of the project's long processes, and the ope
     Given a project with no mark
     When session a is marked twice and session b once, and an empty session is marked
     Then a reads its latest mark, b its own, and the empty one is not there
+
+  @RNSUX-B10 @unit-level
+  Scenario: The working directories are read with a short PATH too
+    Given a PATH without the system's sbin
+    When the lsof to run is chosen
+    Then it is the system's own, which exists

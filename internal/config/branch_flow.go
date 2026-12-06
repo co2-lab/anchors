@@ -9,7 +9,9 @@ import (
 	"path"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
+	"time"
 )
 
 // BranchFlow is the project's branch flow: which branches a branch may receive a merge from,
@@ -27,6 +29,46 @@ type BranchFlow struct {
 	// it to whoever reads the flow (`anchors branch flow --json`, `branch check --json`), which
 	// turns it into the pull request's label.
 	Transitions []BranchTransition `yaml:"transitions,omitempty"`
+	// Propagate names, for a branch, the branches every commit of it must reach — a hotfix on
+	// the production branch goes back to review and to develop. Each is a branch's own name,
+	// not a pattern: what is confronted is that one branch contains another. A release whose
+	// branch received thirty hotfixes nobody carried back met them all at once, as hundreds of
+	// conflicts (reported from a project).
+	Propagate map[string][]string `yaml:"propagate,omitempty"`
+	// PropagateWithin is how long a commit may wait to reach a branch it must propagate to
+	// before work into that branch is refused — `1d`, `12h`; empty, it must have arrived before
+	// any.
+	PropagateWithin string `yaml:"propagate_within,omitempty"`
+}
+
+// PropagateWindow is the wait `propagate_within` allows: days (`2d`) or a Go duration
+// (`12h`); zero when not declared.
+func (f *BranchFlow) PropagateWindow() time.Duration {
+	if f == nil {
+		return 0
+	}
+	d, _ := parseWindow(f.PropagateWithin)
+	return d
+}
+
+// parseWindow reads `Nd` or a Go duration; empty is zero.
+func parseWindow(s string) (time.Duration, error) {
+	s = strings.TrimSpace(s)
+	if s == "" {
+		return 0, nil
+	}
+	if days, ok := strings.CutSuffix(s, "d"); ok {
+		n, err := strconv.Atoi(days)
+		if err != nil || n < 0 {
+			return 0, fmt.Errorf("%q is not a number of days", s)
+		}
+		return time.Duration(n) * 24 * time.Hour, nil
+	}
+	d, err := time.ParseDuration(s)
+	if err != nil || d < 0 {
+		return 0, fmt.Errorf("%q is not a duration (2d, 12h)", s)
+	}
+	return d, nil
 }
 
 // BranchTransition labels the merges of a `from` (head) pattern into a `to` (base) pattern.
@@ -184,6 +226,26 @@ func validateBranchFlow(f *BranchFlow) error {
 		if err := validBranchPattern(p); err != nil {
 			return fmt.Errorf("branch_flow: %w", err)
 		}
+	}
+	froms := make([]string, 0, len(f.Propagate))
+	for from := range f.Propagate {
+		froms = append(froms, from)
+	}
+	sort.Strings(froms)
+	for _, from := range froms {
+		for _, b := range append([]string{from}, f.Propagate[from]...) {
+			if b == "" || strings.HasPrefix(b, "re:") || strings.ContainsAny(b, "*?[") {
+				return fmt.Errorf("branch_flow: propagate names branches, not patterns: %q", b)
+			}
+		}
+		for _, to := range f.Propagate[from] {
+			if to == from {
+				return fmt.Errorf("branch_flow: propagate: %s propagates to itself", from)
+			}
+		}
+	}
+	if _, err := parseWindow(f.PropagateWithin); err != nil {
+		return fmt.Errorf("branch_flow: propagate_within: %w", err)
 	}
 	return nil
 }

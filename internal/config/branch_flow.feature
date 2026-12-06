@@ -2,7 +2,7 @@
 # @anchors
 #   code: BFFBR
 #   ref: BFSBR
-#   updated_at: 2026-12-04
+#   updated_at: 2026-12-06
 #   layer: feature
 
 @BFSBR
@@ -49,3 +49,15 @@ Feature: BranchFlow — which branch merges into which, and which branches take 
     Given a branch_flow whose pattern is re:( or [
     When the configuration is loaded
     Then it does not load, naming branch_flow
+
+  @BFSBR-B07 @unit-level
+  Scenario: A flow declares what must propagate, and how long it may wait
+    Given a flow propagating production to review and develop, within "2d", then "12h", then none
+    When the configuration loads
+    Then the propagation is kept and the window is two days, then twelve hours, then zero
+
+  @BFSBR-E02 @unit-level
+  Scenario: A propagation of a pattern, to itself, or with an unreadable window is refused
+    Given propagate naming "hotfix/*", production propagating to production, and propagate_within "soon"
+    When the configuration loads
+    Then each is refused, naming branch_flow

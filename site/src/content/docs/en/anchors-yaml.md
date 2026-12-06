@@ -376,6 +376,10 @@ branch_flow:
     - {from: develop, to: review, label: promotion}
     - {from: production, to: develop, label: back-merge}
     - {from: "hotfix/*", to: production, label: hotfix}
+  propagate:                   # optional: every commit of a branch reaches these
+    production: [review, develop]
+    review:     [develop]
+  propagate_within: 1d         # optional: how long a commit may wait before work is refused
 ```
 
 A branch is a glob whose `*` does not cross `/` (`hotfix/*`), or a regular expression after
@@ -386,6 +390,17 @@ promotion, a back-merge, a hotfix, work. Anchors gives a label no meaning: the f
 whose `from` matches the head and whose `to` matches the base names the merge, and the label
 comes out in `anchors branch flow --json` and `anchors branch check --json`, for whoever turns
 it into a pull request's label.
+
+`propagate` says what must come back: every commit of `production` — a hotfix — reaches
+`review` and `develop`. Each name is a branch's own, not a pattern. Within `propagate_within`
+(`2d`, `12h`) a missing commit only informs; past it — or at once, with no window — work that
+goes up without the overdue commits is refused: the pre-push hook refuses the push, and
+`anchors branch check` refuses the pull request or the push in the CI, each saying what to bring
+into which branch, how many commits and which pull requests (`bring origin/production into
+review: 12 commit(s), #64–#76`). The merge that carries a source over passes, and so does work
+built on a branch that already received it. `anchors branch propagation [--json]` lists what
+each pair still lacks (`anchors.propagation/v1`); a branch the copy does not have leaves its pair
+unconfronted, saying so.
 
 `anchors branch flow` shows the flow and where each branch the copy knows sits in it; with
 `--json` it writes `anchors.branchflow/v1`. `anchors branch check --head X --base Y --json`
@@ -398,7 +413,10 @@ meaning of a pattern is part of both contracts.
   direct push. It asks GitHub through the `gh` CLI (`GH_TOKEN`).
 - **On the machine**, the pre-commit and pre-merge-commit hooks refuse a commit on a protected
   branch (`anchors branch guard`). Merges are not confronted there: they reach the remote as pull
-  requests.
+  requests. The pre-push hook refuses a push that lacks an overdue propagation
+  (`anchors install-hooks --force` brings the step to a hook installed before it).
+- `anchors doctor` warns when a flow is declared and no CI file runs `anchors branch check`: the
+  pre-push hook alone is skipped by `--no-verify`.
 
 ```yaml
 # .github/workflows/branch-flow.yml
@@ -411,6 +429,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the propagation counts commits: a shallow clone has not got them
       - run: anchors branch check
         env:
           GH_TOKEN: ${{ github.token }}

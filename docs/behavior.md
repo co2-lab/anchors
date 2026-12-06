@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:a2e6996aeb43697a — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:cd416952ea522d68 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1446,6 +1446,8 @@ is what the test proves.
 
 - [The spec guide teaches how a failure that happened is concluded](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B40`
 
+- [The work guide teaches what to do when propagation refuses](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B41`
+
 - [The board ranks each guide by how many files it governs](layers/comando.md#gvrns--governs--who-each-guide-governs-and-how-many-read-from-the-map) `GVRNS-B01`
 
 - [A map without governance has an empty board](layers/comando.md#gvrns--governs--who-each-guide-governs-and-how-many-read-from-the-map) `GVRNS-B02`
@@ -1945,6 +1947,8 @@ is what the test proves.
 - [A pair's verdict names the rule and the label](layers/comando.md#brjss--branchjson--the-branch-flow-and-a-pairs-verdict-as-versioned-contracts) `BRJSS-B03`
 
 - [branch check --json answers a refused pair with exit 0](layers/comando.md#brjss--branchjson--the-branch-flow-and-a-pairs-verdict-as-versioned-contracts) `BRJSS-B04`
+
+- [The flow's contract carries what each propagation still lacks](layers/comando.md#brjss--branchjson--the-branch-flow-and-a-pairs-verdict-as-versioned-contracts) `BRJSS-B05`
 
 - [The latest release by default](layers/comando.md#chnga--anchors-changelog--the-technical-changelog-printed-or-written) `CHNGA-B01`
 
@@ -3423,6 +3427,10 @@ is what the test proves.
 - [The entry ruling a base and the entries taking a head](layers/config.md#bfsbr-b06--the-entry-ruling-a-base-and-the-entries-taking-a-head) `BFSBR-B06`
 
 - [A branch pattern that is neither a glob nor a regular expression refuses the configuration](layers/config.md#bfsbr-e01--a-branch-pattern-that-is-neither-a-glob-nor-a-regular-expression-refuses-the-configuration) `BFSBR-E01`
+
+- [A flow declares what must propagate, and how long it may wait](layers/config.md#bfsbr-b07--a-flow-declares-what-must-propagate-and-how-long-it-may-wait) `BFSBR-B07`
+
+- [A propagation of a pattern, to itself, or with an unreadable window is refused](layers/config.md#bfsbr-e02--a-propagation-of-a-pattern-to-itself-or-with-an-unreadable-window-is-refused) `BFSBR-E02`
 
 - [A branch a pattern matches runs only the gates it names, with the fields it gives, and the push asks what it says](layers/config.md#brovb-b01--a-branch-a-pattern-matches-runs-only-the-gates-it-names-with-the-fields-it-gives-and-the-push-asks-what-it-says) `BROVB-B01`
 
@@ -8172,6 +8180,8 @@ is what the test proves.
 
 - [One read finds a pid-less run's process, and a command's stall](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs) `MNTRS-B19`
 
+- [An ancestor outside the project naming the program does not hide the run](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs) `MNTRS-B20`
+
 - [A record is written whole and read back as written](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them) `RNSUX-B01`
 
 - [Finishing a run records how it ended](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them) `RNSUX-B02`
@@ -8193,6 +8203,8 @@ is what the test proves.
 - [Finishing a run that has no record fails](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them) `RNSUX-E01`
 
 - [A session's last activity is kept](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them) `RNSUX-B09`
+
+- [The working directories are read with a short PATH too](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them) `RNSUX-B10`
 
 - [The sh on PATH is the shell](layers/infra.md#shlle--shell--the-posix-shell-that-runs-a-projects-commands) `SHLLE-B01`
 
@@ -9286,6 +9298,24 @@ is what the test proves.
 
 ## spec
 
+- [Each pair says what the destination lacks, since when, and whether it is overdue](layers/spec.md#brprb-b01--each-pair-says-what-the-destination-lacks-since-when-and-whether-it-is-overdue) `BRPRB-B01`
+
+- [A branch the copy does not have leaves its pair unconfronted](layers/spec.md#brprb-b02--a-branch-the-copy-does-not-have-leaves-its-pair-unconfronted) `BRPRB-B02`
+
+- [Overdue work that does not hold the source is refused, saying what to do](layers/spec.md#brprb-b03--overdue-work-that-does-not-hold-the-source-is-refused-saying-what-to-do) `BRPRB-B03`
+
+- [Work that holds the source passes](layers/spec.md#brprb-b04--work-that-holds-the-source-passes) `BRPRB-B04`
+
+- [Within the window the missing commits inform](layers/spec.md#brprb-b05--within-the-window-the-missing-commits-inform) `BRPRB-B05`
+
+- [The pre-push confronts each commit pushed, and a deletion pushes nothing](layers/spec.md#brprb-b06--the-pre-push-confronts-each-commit-pushed-and-a-deletion-pushes-nothing) `BRPRB-B06`
+
+- [A pull request is confronted with what its merge will hold](layers/spec.md#brprb-b07--a-pull-request-is-confronted-with-what-its-merge-will-hold) `BRPRB-B07`
+
+- [The report for a person says each pair's state](layers/spec.md#brprb-b08--the-report-for-a-person-says-each-pairs-state) `BRPRB-B08`
+
+- [The pre-push hook hands the refs to the propagation step](layers/spec.md#brprb-b09--the-pre-push-hook-hands-the-refs-to-the-propagation-step) `BRPRB-B09`
+
 - [--dry lists each wrong code with the code that replaces it, and what no rule fixes apart, writing nothing](layers/spec.md#cdfxc-b01----dry-lists-each-wrong-code-with-the-code-that-replaces-it-and-what-no-rule-fixes-apart-writing-nothing) `CDFXC-B01`
 
 - [Without --dry every fix is written and the map is rebuilt](layers/spec.md#cdfxc-b02--without---dry-every-fix-is-written-and-the-map-is-rebuilt) `CDFXC-B02`
@@ -9395,4 +9425,8 @@ is what the test proves.
 - [A copy decided passes, and what is out of scope has no verdict](layers/spec.md#shsts-b05--a-copy-decided-passes-and-what-is-out-of-scope-has-no-verdict) `SHSTS-B05`
 
 - [The catalog holds both gates, informative](layers/spec.md#shsts-b06--the-catalog-holds-both-gates-informative) `SHSTS-B06`
+
+- [A declared flow no CI runs is warned](layers/spec.md#bfebr-b01--a-declared-flow-no-ci-runs-is-warned) `BFEBR-B01`
+
+- [A flow a CI runs, or no flow, leaves no finding](layers/spec.md#bfebr-b02--a-flow-a-ci-runs-or-no-flow-leaves-no-finding) `BFEBR-B02`
 

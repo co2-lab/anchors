@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
 
 // releaseFlow is the flow of a project with a work branch, a review branch, a production branch
@@ -168,4 +169,37 @@ func TestBranchFlow_entries(t *testing.T) {
 	if _, _, ok := none.EntryOf("x"); ok || none.EntriesTaking("x") != nil {
 		t.Error("no flow rules nothing")
 	}
+}
+
+func TestBranchFlowPropagate(t *testing.T) {
+	load := func(t *testing.T, body string) (*Config, error) {
+		p := filepath.Join(t.TempDir(), "anchors.yaml")
+		if err := os.WriteFile(p, []byte("version: 8\nbranch_flow:\n"+body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		return Load(p)
+	}
+	t.Run("BFSBR-B07: A flow declares what must propagate, and how long it may wait", func(t *testing.T) {
+		for within, want := range map[string]time.Duration{"2d": 48 * time.Hour, "12h": 12 * time.Hour, "": 0} {
+			body := "  propagate:\n    production: [review, develop]\n"
+			if within != "" {
+				body += "  propagate_within: " + within + "\n"
+			}
+			c, err := load(t, body)
+			if err != nil || len(c.BranchFlow.Propagate["production"]) != 2 || c.BranchFlow.PropagateWindow() != want {
+				t.Errorf("%q: %v %+v", within, err, c)
+			}
+		}
+		if (*BranchFlow)(nil).PropagateWindow() != 0 {
+			t.Error("no flow, no window")
+		}
+	})
+	t.Run("BFSBR-E02: A propagation of a pattern, to itself, or with an unreadable window is refused", func(t *testing.T) {
+		for _, bad := range []string{"  propagate:\n    production: [\"hotfix/*\"]\n", "  propagate:\n    production: [production]\n",
+			"  propagate:\n    production: [review]\n  propagate_within: soon\n"} {
+			if _, err := load(t, bad); err == nil || !strings.Contains(err.Error(), "branch_flow") {
+				t.Errorf("%q: %v", bad, err)
+			}
+		}
+	})
 }

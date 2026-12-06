@@ -616,12 +616,21 @@ ROOT="$(git rev-parse --show-toplevel)"
 CFG="anchors.yaml"
 [ -f "$ROOT/$CFG" ] || exit 0
 
+# git hands the refs this push sends on stdin, once: kept, they are passed to each step.
+refs="$(cat)"
+remoto="${1:-origin}"
+
 # THE PUSH'S EVIDENCE — when the project asks for it (push_review), each pushed commit
 # carries its review and the judgment gates' verdicts. It is local, so it comes before the
-# network; git hands the refs this push sends on stdin, and the subshell passes them on.
-(cd "$ROOT" && anchors push-review verify)
+# network.
+printf '%s\n' "$refs" | (cd "$ROOT" && anchors push-review verify)
 
-remoto="${1:-origin}"
+# THE PROPAGATION — a branch the flow propagates to (branch_flow.propagate) receives no push
+# that lacks, past propagate_within, the commits it must carry back. A binary older than
+# the step skips it.
+if (cd "$ROOT" && anchors branch propagation --help >/dev/null 2>&1); then
+  printf '%s\n' "$refs" | (cd "$ROOT" && anchors branch propagation --pre-push --remote "$remoto")
+fi
 
 # O branch de INTEGRAÇÃO é a referência, não o branch atual: o congelamento é declarado
 # lá, e um branch de trabalho não o teria mesmo estando em dia.

@@ -1,6 +1,6 @@
 <!-- @anchors
   code: BFSBR
-  updated_at: 2026-12-04
+  updated_at: 2026-12-06
   layer: config
 -->
 # BranchFlow — which branch merges into which, and which branches take no commit
@@ -54,9 +54,11 @@ commands that confront a merge or a commit read this unit (`anchors branch`).
 | `BFSBR-B04` | The bases a head merges into are the bases the flow names by their own name whose entry takes the head, sorted; a base written as a pattern names no one branch and is left out, as is the head itself. (`BasesOf`) |
 | `BFSBR-B05` | A merge's label is the label of the first transition, in the order written, whose `from` matches the head and whose `to` matches the base; none matching, it has no label. (`TransitionOf`) |
 | `BFSBR-B06` | The entry ruling a base is the one naming it exactly, else the first pattern, sorted, that matches it; the entries taking a head are every key whose heads match it, patterns included, sorted. (`EntryOf`, `EntriesTaking`) |
+| `BFSBR-B07` | `propagate` names, for a branch, the branches every commit of it must reach, each a branch's own name; `propagate_within` is how long a commit may wait before work is refused, in days (`2d`) or a duration (`12h`), zero when not declared. (`PropagateWindow`) |
 
 ## Errors
 
 | Code | Condition | Result | Why |
 | --- | --- | --- | --- |
 | `BFSBR-E01` | A pattern of `merges`, `protected` or `transitions` is neither a glob nor a regular expression, or a transition lacks `from`, `to` or `label`. | The configuration does not load, naming `branch_flow` and the pattern or the transition. | A pattern matching nothing would leave the flow it guards unguarded. |
+| `BFSBR-E02` | `propagate` names a pattern instead of a branch, or a branch propagating to itself, or `propagate_within` is no number of days nor duration. | The configuration does not load, naming `branch_flow` and what is wrong. |

@@ -11,6 +11,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"regexp"
 	"sort"
@@ -212,4 +213,19 @@ func LastSeen(root string) map[string]time.Time {
 		}
 	}
 	return out
+}
+
+// lsofPath is the lsof to run: the PATH's, else the system's own place. macOS keeps it in
+// /usr/sbin, which a short PATH — a git hook's, a CI step's — leaves out; without it no
+// directory was read, and no recorded run was ever located.
+func lsofPath() string {
+	if p, err := exec.LookPath("lsof"); err == nil {
+		return p
+	}
+	for _, p := range []string{"/usr/sbin/lsof", "/usr/bin/lsof", "/sbin/lsof"} {
+		if _, err := os.Stat(p); err == nil {
+			return p
+		}
+	}
+	return "lsof"
 }

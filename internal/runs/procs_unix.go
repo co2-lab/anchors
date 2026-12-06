@@ -45,7 +45,7 @@ func Cwds(pids []int) map[int]string {
 	for i, p := range pids {
 		list[i] = strconv.Itoa(p)
 	}
-	b, _ := exec.Command("lsof", "-a", "-d", "cwd", "-Fpn", "-p", strings.Join(list, ",")).Output()
+	b, _ := exec.Command(lsofPath(), "-a", "-d", "cwd", "-Fpn", "-p", strings.Join(list, ",")).Output()
 	return parseLsofCwd(string(b))
 }
 
