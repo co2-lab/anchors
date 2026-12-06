@@ -31,6 +31,8 @@ with `enabled: false`; `anchors code fix` rewrites what it charges.
 **A change is charged for the codes it wrote.** An incremental check judges a change's impact
 radius, and a file the change did not edit keeps the codes it had: the gate judges only the files
 that changed, and `check --all` judges every file — the sweep that finds the codes already there.
+A file `anchors docs build` generates is not judged — its codes are its specs', judged at the
+source —, and a link's destination is a URL: its fragment is a heading's slug, not a code.
 
 **A code chosen by hand is allowed, and says so.** The generator's spec says a person may pick
 a more readable code; `@code-chosen: <why>` in the header records that decision, and the gate

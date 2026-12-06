@@ -86,3 +86,15 @@ Feature: CodeConforms — every code is one Anchors' rules give
     Given a file with a code by hand in the impact radius of a change that did not edit it
     When the gate confronts it with the changed files named, and again with none named
     Then the first is skipped, saying the change did not edit it, and the second fails
+
+  @CDCNC-B14 @unit-level
+  Scenario: A file anchors docs build generated is not judged
+    Given a generated doc carrying the docs build marker and a malformed code
+    When the gate confronts it
+    Then it is skipped, saying the codes are judged at their source, and no fix is planned in it
+
+  @CDCNC-B15 @unit-level
+  Scenario: A link's destination is not read for codes
+    Given a doc linking a heading's slug, and naming a malformed code in a link's text
+    When the gate confronts it
+    Then only the code in the link's text is named

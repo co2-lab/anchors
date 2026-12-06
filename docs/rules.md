@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:395fe80a0c9ac9f1 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:eaea4d283a431dc2 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -10321,6 +10321,10 @@ in `layers/`.
 - [CDCNC-B12 — `RewriteSubCodes` rewrites, in a text, only the tokens it is given, each as its code, and says how many. (`RewriteSubCodes`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
 
 - [CDCNC-B13 — In a check that names the files changed — `--changed`, `--index`, `--base` —, a file of the impact radius the change did not edit is skipped, saying so: a change is charged for the codes it wrote. `--all` names none and judges every file. (`Config.Alterados`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
+
+- [CDCNC-B14 — A file carrying the marker `anchors docs build` writes is skipped, saying so: its codes are the specs' it was built from, judged at their source; `PlanCodeFixes` plans no fix in it, since the next build would write it back. (`doct.IsGenerated`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
+
+- [CDCNC-B15 — A markdown link's destination — `](target)` — and a reference definition's — `[label]: target` — are not read for sub-codes: a fragment is the slug markdown makes of a heading, not a code; the link's text still is. (`withoutLinkTargets`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
 
 ### [FLOTF — FailureOutcomes — each failure a provider declares is answered by who imports it](layers/spec.md#flotf--failureoutcomes--each-failure-a-provider-declares-is-answered-by-who-imports-it)
 

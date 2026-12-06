@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:558ba811f33cc392 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:3d382bd7407fd733 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -9379,6 +9379,10 @@ is what the test proves.
 - [RewriteSubCodes rewrites only the tokens it is given](layers/spec.md#cdcnc-b12--rewritesubcodes-rewrites-only-the-tokens-it-is-given) `CDCNC-B12`
 
 - [An incremental check judges only the files the change edited](layers/spec.md#cdcnc-b13--an-incremental-check-judges-only-the-files-the-change-edited) `CDCNC-B13`
+
+- [A file anchors docs build generated is not judged](layers/spec.md#cdcnc-b14--a-file-anchors-docs-build-generated-is-not-judged) `CDCNC-B14`
+
+- [A link's destination is not read for codes](layers/spec.md#cdcnc-b15--a-links-destination-is-not-read-for-codes) `CDCNC-B15`
 
 - [An outcome with no answer fails, named with its provider](layers/spec.md#flotf-b01--an-outcome-with-no-answer-fails-named-with-its-provider) `FLOTF-B01`
 

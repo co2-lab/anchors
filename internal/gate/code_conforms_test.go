@@ -157,6 +157,37 @@ func TestCodeConforms_onlyTheChanged(t *testing.T) {
 	}
 }
 
+func TestCodeConforms_generatedAndLinks(t *testing.T) {
+	cfg := testkit.WithComments(nil)
+	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "src/widget.spec.md", Kind: mapx.KindSpec, Code: "WDGTX"}}}
+	doc := mapx.Node{ID: "docs/rules.md", Kind: mapx.KindDoc}
+	t.Run("CDCNC-B14: A file anchors docs build generated is not judged", func(t *testing.T) {
+		text := "<!-- anchors:generated from doct/rules.md.tmpl — inputs:0123456789abcdef — DO NOT EDIT: run `anchors docs build` -->\n\nWDGTX-B1\n"
+		if v, msg := checkCodeConforms(text, doc, "", g, cfg); v != Skip || !strings.Contains(msg, "docs build") {
+			t.Errorf("a generated doc is skipped: %v %s", v, msg)
+		}
+		root := t.TempDir()
+		writeFile(t, root, "docs/rules.md", text)
+		writeFile(t, root, "docs/notes.md", "WDGTX-B1\n")
+		pg := &mapx.Graph{Nodes: append(append([]mapx.Node{}, g.Nodes...), doc, mapx.Node{ID: "docs/notes.md", Kind: mapx.KindDoc})}
+		for _, f := range PlanCodeFixes(root, cfg, pg) {
+			if f.Path == "docs/rules.md" {
+				t.Errorf("no fix is planned in a generated doc: %+v", f)
+			}
+		}
+		if fs := PlanCodeFixes(root, cfg, pg); len(fs) == 0 {
+			t.Error("a hand-written doc still gets its fix")
+		}
+	})
+	t.Run("CDCNC-B15: A link's destination is not read for codes", func(t *testing.T) {
+		text := "- [the rule](layers/widget.md#wdgtx-b0101--the-rule) `WDGTX-B01#01`\n[ref]: layers/widget.md#wdgtx-s01\n- [WDGTX-B1 typo](x.md#wdgtx-b1)\n"
+		v, msg := checkCodeConforms(text, doc, "", g, cfg)
+		if v != Fail || !strings.Contains(msg, "`WDGTX-B1` (line 3)") || strings.Contains(msg, "wdgtx-b0101") || strings.Contains(msg, "wdgtx-s01") || strings.Contains(msg, "`wdgtx-b1`") {
+			t.Errorf("only the code in the link's text is named: %v %s", v, msg)
+		}
+	})
+}
+
 func TestCodeConforms_implicitInCatalog(t *testing.T) {
 	t.Run("CDCNC-B08: The gate runs undeclared, from the catalog", func(t *testing.T) {
 		found := false

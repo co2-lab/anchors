@@ -16,6 +16,7 @@ import (
 
 	"github.com/co2-lab/anchors/internal/code"
 	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/doct"
 	"github.com/co2-lab/anchors/internal/gitmeta"
 	"github.com/co2-lab/anchors/internal/i18n"
 	"github.com/co2-lab/anchors/internal/mapx"
@@ -56,6 +57,11 @@ var h1NameRE = regexp.MustCompile(`(?m)^#[^\S\n]+(.+?)(?:[^\S\n]+[—–][^\S\n]
 func checkCodeConforms(content string, n mapx.Node, root string, g *mapx.Graph, cfg *config.Config) (Verdict, string) {
 	if isBinary(content) {
 		return Skip, i18n.T("gate.code_conforms.skip_binary")
+	}
+	// A file `anchors docs build` writes carries the codes of the specs it was built from, which
+	// the gate judges at their source; the fix it would ask is forbidden in a generated file.
+	if doct.IsGenerated([]byte(content)) {
+		return Skip, i18n.T("gate.code_conforms.skip_generated")
 	}
 	// A change is charged for the codes it wrote. An incremental check hands the gate the
 	// change's impact radius, and a file of the radius the change did not edit keeps the codes
@@ -220,7 +226,7 @@ func malformedSubCodes(content string, units map[string]bool) []subCode {
 	re := subCodeRE()
 	var out []subCode
 	for i, line := range strings.Split(content, "\n") {
-		for _, m := range subCodeTokenRE.FindAllStringSubmatch(line, -1) {
+		for _, m := range subCodeTokenRE.FindAllStringSubmatch(withoutLinkTargets(line), -1) {
 			if !units[strings.ToUpper(m[1])] || re.MatchString(m[0]) {
 				continue
 			}
@@ -228,6 +234,16 @@ func malformedSubCodes(content string, units map[string]bool) []subCode {
 		}
 	}
 	return out
+}
+
+// linkTargetRE are a markdown link's destination — `](target)` — and a reference definition's —
+// `[label]: target` —: a URL, whose fragment is the slug markdown makes of a heading
+// (`#wdgtx-b01--the-rule`), not a code anyone wrote.
+var linkTargetRE = regexp.MustCompile(`\]\([^)\s]*\)|^\s*\[[^\]]+\]:\s*\S+`)
+
+// withoutLinkTargets blanks a line's link destinations, keeping every other token where it is.
+func withoutLinkTargets(line string) string {
+	return linkTargetRE.ReplaceAllStringFunc(line, func(s string) string { return strings.Repeat(" ", len(s)) })
 }
 
 // revisionToken says a token is a revision's code: the letter R and four digits, no suffix.
@@ -382,7 +398,7 @@ func PlanCodeFixes(root string, cfg *config.Config, g *mapx.Graph) []CodeFix {
 	var out []CodeFix
 	for _, n := range nodes {
 		content, ok := contents[n.ID]
-		if !ok {
+		if !ok || doct.IsGenerated([]byte(content)) {
 			continue
 		}
 		block := headerBlock(content, n, cfg)
