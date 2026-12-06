@@ -49,3 +49,9 @@ Feature: CodeFix — every code that leaves Anchors' rules, rewritten into the o
     Given a project with no map
     When anchors code fix runs
     Then it fails saying to run anchors map build
+
+  @CDFXC-B07 @unit-level
+  Scenario: An applied fix keeps the proofs and the evidence
+    Given a map proving a unit's scenario and a test file the fix rewrites
+    When the fixes are applied
+    Then the rebuilt map holds the proof under the new code and the test's evidence fresh

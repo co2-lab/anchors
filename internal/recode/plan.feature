@@ -2,7 +2,7 @@
 # @anchors
 #   code: PLFTP
 #   ref: RCPLR
-#   updated_at: 2026-10-04
+#   updated_at: 2026-12-06
 #   layer: feature
 
 @RCPLR
@@ -110,3 +110,15 @@ Feature: RecodePlan — planning and applying the rename of a code across the wh
     Given a VR baseline named by GOAL whose compressed bytes hold the letters GOAL-B01 and GOAL
     When the batch for GOAL → GOALG is applied
     Then the baseline is renamed to carry GOALG and its bytes are the same
+
+  @RCPLR-B15 @unit-level
+  Scenario: A declared testID form is rewritten, and one that cuts to another unit's prefix is refused
+    Given a project declaring a testID form of the code's first four letters, and another declaring one letter where another unit shares it
+    When the recode is planned in each
+    Then the first form is rewritten with the convention's, and the second is left out naming the unit
+
+  @RCPLR-B16 @unit-level
+  Scenario: The tracked files the map does not govern follow the rule and scenario codes
+    Given a tracked script citing a scenario code and the bare code, and an untracked file citing the scenario code
+    When the recode is planned
+    Then the script's scenario code follows, its bare code stays, and the untracked file is left

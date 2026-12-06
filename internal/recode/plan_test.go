@@ -16,6 +16,7 @@ import (
 
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/gitmeta"
+	"github.com/co2-lab/anchors/internal/shell"
 )
 
 // writeProject writes a minimal synthetic project to exercise BuildPlan.
@@ -135,13 +136,88 @@ func TestBuildPlan_dialect_conformingProject(t *testing.T) {
 	if plan.TestIDLegacy != "" {
 		t.Errorf("a conforming project should NOT carry the legacy warning: %q", plan.TestIDLegacy)
 	}
-	// Without the dialect, neither the testID nor the file name is touched.
+	// Without the dialect the testID is left and counted, and the file named by the code is
+	// still renamed with it.
 	plain, err := BuildPlan(root, plainCfg(), "ABCDX", "WXYZX")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if plain.TestIDs != 0 || len(plain.Renames) != 0 {
-		t.Errorf("without the recode block: %d testIDs, %v renames; want none", plain.TestIDs, plain.Renames)
+	if plain.TestIDs != 0 || plain.TestIDUndeclared != 1 || len(plain.Renames) != 1 || plain.Renames[0].To != "flows/WXYZX-S01.yaml" {
+		t.Errorf("without the recode block: %d testIDs, %d undeclared, %v renames", plain.TestIDs, plain.TestIDUndeclared, plain.Renames)
+	}
+}
+
+func TestBuildPlan_testIDForms(t *testing.T) {
+	t.Run("RCPLR-B15: A declared testID form is rewritten, and one that cuts to another unit's prefix is refused", func(t *testing.T) {})
+	root := writeProject(t, map[string]string{
+		"Foo.spec.md":   "<!-- @anchors\n  code: ABCDX\n-->\n### ABCDX-S01 x\n",
+		"Foo.tsx":       "// @anchors\n//   ref: ABCDX\nconst x = <View testID=\":abcd-root\" />\nconst y = 'abcdx-warn'\n",
+		"Other.spec.md": "<!-- @anchors\n  code: QRSTU\n-->\n### QRSTU-S01 y\n",
+	})
+	cfg := testCfg()
+	cfg.Recode.TestIDForms = []string{":{{lower:4}}"}
+	plan, err := BuildPlan(root, cfg, "ABCDX", "WXYZX")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var tsx string
+	for _, f := range plan.Files {
+		if f.Path == "Foo.tsx" {
+			tsx = f.NewContent
+		}
+	}
+	if plan.TestIDs != 2 || !strings.Contains(tsx, `":wxyz-root"`) || !strings.Contains(tsx, "'wxyzx-warn'") {
+		t.Errorf("both forms are rewritten: %d %q", plan.TestIDs, tsx)
+	}
+	cfg.Recode.TestIDForms = []string{":{{lower:1}}"}
+	root2 := writeProject(t, map[string]string{
+		"Foo.spec.md": "<!-- @anchors\n  code: ABCDX\n-->\n### ABCDX-S01 x\n",
+		"Foo.tsx":     "// @anchors\n//   ref: ABCDX\nconst x = <View testID=\":a-root\" />\n",
+		"Bar.spec.md": "<!-- @anchors\n  code: AQRST\n-->\n### AQRST-S01 y\n",
+	})
+	plan, err = BuildPlan(root2, cfg, "ABCDX", "WXYZX")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(plan.FormsRefused) != 1 || !strings.Contains(plan.FormsRefused[0], "AQRST") || plan.TestIDs != 0 {
+		t.Errorf("a form cutting to another unit's prefix is refused: %v %d", plan.FormsRefused, plan.TestIDs)
+	}
+	if TestIDPrefix("ABCDX", "x{{lower:9}}") != "" || TestIDPrefix("ABCDX", "{{code}}-") != "ABCDX-" {
+		t.Error("a form cutting past the code gives none; {{code}} is the code as written")
+	}
+}
+
+func TestBuildPlan_ungoverned(t *testing.T) {
+	t.Run("RCPLR-B16: The tracked files the map does not govern follow the rule and scenario codes", func(t *testing.T) {})
+	root := writeProject(t, map[string]string{
+		"Foo.spec.md":          "<!-- @anchors\n  code: ABCDX\n-->\n### ABCDX-S01 x\n",
+		"scripts/seed.mjs":     "// seeds ABCDX-S01 for the flows; ABCDX alone is a word here\n",
+		"scripts/untracked.js": "// ABCDX-S01\n",
+	})
+	git := func(args ...string) {
+		cmd := exec.Command("git", append([]string{"-C", root, "-c", "user.email=t@t", "-c", "user.name=t"}, args...)...)
+		cmd.Env = shell.WithoutRepoEnv(os.Environ())
+		if out, err := cmd.CombinedOutput(); err != nil {
+			t.Fatalf("git %v: %v %s", args, err, out)
+		}
+	}
+	git("init", "-q")
+	git("add", "Foo.spec.md", "scripts/seed.mjs")
+	plan, err := BuildPlan(root, testCfg(), "ABCDX", "WXYZX")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var seed string
+	for _, f := range plan.Files {
+		if f.Path == "scripts/untracked.js" {
+			t.Error("an untracked file is never rewritten")
+		}
+		if f.Path == "scripts/seed.mjs" {
+			seed = f.NewContent
+		}
+	}
+	if !strings.Contains(seed, "WXYZX-S01") || !strings.Contains(seed, "ABCDX alone") {
+		t.Errorf("the scenario code follows and the bare code stays: %q", seed)
 	}
 }
 

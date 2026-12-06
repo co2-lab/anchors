@@ -47,6 +47,13 @@ type Plan struct {
 	TestIDs      int          // substituições de prefixo de testID (parte do Total? não — separado)
 	Renames      []FileRename // arquivos a renomear (git mv)
 	TestIDLegacy string       // aviso: prefixo esperado ausente, mas este candidato existe
+
+	// TestIDUndeclared counts the testIDs prefixed by the old code in lower case when the
+	// project declares no testID convention: the recode leaves them, and says what to declare.
+	TestIDUndeclared int
+	// FormsRefused are the testID forms left out because another unit's code cuts to the
+	// same prefix, each with that unit.
+	FormsRefused []string
 }
 
 // BuildPlan varre o projeto e monta o plano de recode de OLD→NEW. Valida:
@@ -86,19 +93,41 @@ func BuildPlan(root string, cfg *config.Config, old, new string) (*Plan, error) 
 
 	// Dialeto de projeto (opcional): prefixo de testID + patterns de nome de arquivo.
 	oldTID, newTID := "", ""
-	var filePatterns []string
+	// A file whose name holds the old code on its boundaries is renamed with it, declared or
+	// not, as `code fix` renames it: a flow named by its scenario's code left behind ran no more.
+	filePatterns := []string{"**/*{{code}}*"}
+	plan := &Plan{Old: old, New: new}
+	type form struct{ old, new string }
+	var forms []form
 	if cfg.Recode != nil {
 		oldTID = TestIDPrefix(old, cfg.Recode.TestID)
 		newTID = TestIDPrefix(new, cfg.Recode.TestID)
-		filePatterns = cfg.Recode.FilePatterns
+		filePatterns = append(append([]string(nil), cfg.Recode.FilePatterns...), filePatterns...)
+		for _, f := range cfg.Recode.TestIDForms {
+			o, n := TestIDPrefix(old, f), TestIDPrefix(new, f)
+			if o == "" || n == "" || o == n || o == oldTID {
+				continue
+			}
+			if CutsCode(f) {
+				if other := sharedCut(files, f, o, old); other != "" {
+					plan.FormsRefused = append(plan.FormsRefused, fmt.Sprintf("%s (%s cuts to the same prefix)", f, other))
+					continue
+				}
+			}
+			forms = append(forms, form{o, n})
+		}
 	}
-
-	plan := &Plan{Old: old, New: new}
+	undeclared := oldTID == "" && len(forms) == 0
+	governed := map[string]bool{}
 	legacyHits := 0 // ocorrências de um prefixo de testID divergente (aviso de legado)
 	for _, f := range files {
+		governed[f.Path] = true
 		content, rerr := os.ReadFile(filepath.Join(root, f.Path))
 		if rerr != nil {
 			continue
+		}
+		if undeclared {
+			plan.TestIDUndeclared += CountTestIDPrefix(string(content), strings.ToLower(old))
 		}
 		occ := Find(string(content), old)
 		newContent, n := Rewrite(string(content), old, new)
@@ -117,6 +146,12 @@ func BuildPlan(root string, cfg *config.Config, old, new string) (*Plan, error) 
 				legacyHits += CountAnyTestID(string(content))
 			}
 		}
+		for _, fm := range forms {
+			var k int
+			newContent, k = RewriteTestIDs(newContent, fm.old, fm.new)
+			tn += k
+			plan.TestIDs += k
+		}
 
 		if n == 0 && tn == 0 {
 			continue
@@ -124,6 +159,33 @@ func BuildPlan(root string, cfg *config.Config, old, new string) (*Plan, error) 
 		plan.Files = append(plan.Files, FileChange{
 			Path: f.Path, Occurrences: occ, NewContent: newContent, count: n + tn,
 		})
+		plan.Total += n
+	}
+
+	// The versioned files the map does not govern — a runner script, the progress file —
+	// follow the rule and scenario codes, never the bare code, which there is as likely a
+	// word (`RewriteRuleCodes`); the configuration follows the code where it is cited as one.
+	// Only what git tracks: an untracked file may be another session's work.
+	tracked, _ := trackedFiles(root)
+	for _, rel := range tracked {
+		if governed[rel] || rel == "anchors.graph.yaml" {
+			continue
+		}
+		b, rerr := os.ReadFile(filepath.Join(root, filepath.FromSlash(rel)))
+		if rerr != nil || !isText(b) {
+			continue
+		}
+		var out string
+		var n int
+		if rel == config.DefaultFile {
+			out, n = RewriteCited(string(b), old, new)
+		} else {
+			out, n = RewriteRuleCodes(string(b), old, new)
+		}
+		if n == 0 {
+			continue
+		}
+		plan.Files = append(plan.Files, FileChange{Path: rel, Occurrences: Find(string(b), old), NewContent: out, count: n})
 		plan.Total += n
 	}
 
@@ -142,12 +204,49 @@ func BuildPlan(root string, cfg *config.Config, old, new string) (*Plan, error) 
 			"The recode does NOT touch them (it does not guess) — standardize them by hand to the prefix derived from the code", oldTID, legacyHits)
 	}
 
-	if plan.Total == 0 && plan.TestIDs == 0 && len(plan.Renames) == 0 {
+	if plan.Total == 0 && plan.TestIDs == 0 && len(plan.Renames) == 0 && plan.TestIDUndeclared == 0 {
 		return nil, fmt.Errorf("the code %s does not appear in any file of the project", old)
 	}
 	sort.Slice(plan.Files, func(i, j int) bool { return plan.Files[i].Path < plan.Files[j].Path })
 	return plan, nil
 }
+
+// sharedCut is another unit whose code a cutting form gives the same prefix as the old code:
+// renaming that prefix would rename the other unit's testIDs too.
+func sharedCut(files []scan.File, form, prefix, old string) string {
+	seen := map[string]bool{}
+	for _, f := range files {
+		c := f.HeaderCode
+		if c == "" || c == old || seen[c] {
+			continue
+		}
+		seen[c] = true
+		if TestIDPrefix(c, form) == prefix {
+			return c
+		}
+	}
+	return ""
+}
+
+// trackedFiles are the files git tracks, relative to root; known=false outside git.
+func trackedFiles(root string) ([]string, bool) {
+	cmd := exec.Command("git", "ls-files", "--cached", "-z")
+	cmd.Dir = root
+	out, err := cmd.Output()
+	if err != nil {
+		return nil, false
+	}
+	var files []string
+	for _, f := range strings.Split(string(out), "\x00") {
+		if f != "" {
+			files = append(files, filepath.ToSlash(f))
+		}
+	}
+	return files, true
+}
+
+// isText says a file is text to rewrite: valid UTF-8 with no NUL byte — never a baseline.
+func isText(b []byte) bool { return bytes.IndexByte(b, 0) < 0 && utf8.Valid(b) }
 
 // owns diz se o arquivo já pertence ao código: declarado no header ou prefixo de um
 // dos seus códigos de cenário.
@@ -171,6 +270,24 @@ func lengthsText() string {
 		parts[i] = strconv.Itoa(l)
 	}
 	return strings.Join(parts, "/")
+}
+
+// Revisions are the revision of each file's content after the plan, at the path it ends at:
+// what a rebuilt map gives the files the recode rewrote or renamed.
+func (p *Plan) Revisions() map[string]string {
+	to := map[string]string{}
+	for _, r := range p.Renames {
+		to[r.From] = r.To
+	}
+	out := map[string]string{}
+	for _, fc := range p.Files {
+		path := fc.Path
+		if t, ok := to[path]; ok {
+			path = t
+		}
+		out[path] = scan.ShortHash([]byte(fc.NewContent))
+	}
+	return out
 }
 
 // findRenames varre o filesystem (não só as layers — .png/.yaml podem estar fora do

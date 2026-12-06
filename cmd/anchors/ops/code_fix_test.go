@@ -133,6 +133,37 @@ func TestCodeFix(t *testing.T) {
 			t.Error("the map is rebuilt with the new code")
 		}
 	})
+	t.Run("CDFXC-B07: An applied fix keeps the proofs and the evidence", func(t *testing.T) {
+		root := fixProject(t)
+		mp := filepath.Join(root, mapx.DefaultPath)
+		g, err := mapx.Load(mp)
+		if err != nil {
+			t.Fatal(err)
+		}
+		f := g.Node("src/widget.feature")
+		if f == nil {
+			t.Fatal("the fixture has no feature node")
+		}
+		f.Signal = &mapx.TestSignal{ProvenCodes: []string{"PQRST-B01"},
+			ProvenBySuite: map[string][]string{"j": {"PQRST-B01"}}, ProvenRevBySuite: map[string]string{"j": f.Rev}}
+		if err := mapx.Save(g, mp); err != nil {
+			t.Fatal(err)
+		}
+		if err, out := runCmd(t, newCodeFixCmd(), "--root", root); err != nil {
+			t.Fatalf("%v\n%s", err, out)
+		}
+		after, err := mapx.Load(mp)
+		if err != nil {
+			t.Fatal(err)
+		}
+		n := after.Node("src/widget.feature")
+		if n == nil || n.Signal == nil || len(n.Signal.ProvenCodes) != 1 || n.Signal.ProvenCodes[0] != unit+"-B01" {
+			t.Fatalf("the proof follows the renamed code: %+v", n)
+		}
+		if n.Signal.ProvenRevBySuite["j"] != n.Rev {
+			t.Errorf("the rewritten feature keeps its evidence: proven at %q, node at %q", n.Signal.ProvenRevBySuite["j"], n.Rev)
+		}
+	})
 	t.Run("CDFXC-B03: --only fixes only what it names and --skip leaves what it names, codes, paths and globs alike", func(t *testing.T) {
 		root := fixProject(t)
 		if err, out := runCmd(t, newCodeFixCmd(), "--root", root, "--skip", "PQRST", "--skip", "src/*.feature"); err != nil {

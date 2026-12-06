@@ -2,7 +2,7 @@
 # @anchors
 #   code: DLFTB
 #   ref: RCDLR
-#   updated_at: 2026-10-03
+#   updated_at: 2026-12-06
 #   layer: feature
 
 @RCDLR
@@ -55,3 +55,9 @@ Feature: RecodeDialect — the project's own surfaces of a code: testID prefixes
     Given the path "a/b/TCDTXX-B01.yaml"
     When "TCDTX" is renamed to "TCTXX"
     Then the path is unchanged
+
+  @RCDLR-B08 @unit-level
+  Scenario: A form with a count cuts the code
+    Given the forms "{{lower}}", ":{{lower:4}}" and "{{code}}-"
+    When each is asked whether it cuts the code
+    Then only ":{{lower:4}}" does

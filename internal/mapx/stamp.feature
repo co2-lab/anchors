@@ -2,7 +2,7 @@
 # @anchors
 #   code: STFTE
 #   ref: EDSTD
-#   updated_at: 2026-11-16
+#   updated_at: 2026-12-06
 #   layer: feature
 
 @EDSTD
@@ -176,3 +176,9 @@ Feature: EdgeStamping — recording on each relation that it was confronted, wit
     Given a code file measured by a unit suite, edited with a comment line inserted above its condition
     When the map is rebuilt, again with an "istanbul ignore next" inserted instead, and again from a map that does not know the old layout
     Then the coverage moves to the new numbers and stays fresh while the mutation is stale, and the other two leave the coverage stale
+
+  @EDSTD-B27 @unit-level
+  Scenario: A recode carries the proofs to the new codes and the rewritten files' evidence
+    Given a map whose spec holds proofs, a stale scenario and a failure under the old code, and a flow rewritten by the recode
+    When the recode is carried
+    Then the codes are the new unit's, a neighbour code with the old one inside is left, and the flow's evidence is at its new revision

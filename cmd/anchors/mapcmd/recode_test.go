@@ -248,3 +248,29 @@ func TestRecode_firstWriteFailureIsNotHalfConverted(t *testing.T) {
 		t.Errorf("nothing was changed, yet the project is called half converted:\n%s", out)
 	}
 }
+
+func TestRecode_applyCarriesProofsAndEvidence(t *testing.T) {
+	t.Run("RCDEO-B10: An applied recode keeps the proofs and the evidence", func(t *testing.T) {})
+	root := fixtureProject(t)
+	g := loadMap(t, root)
+	test := g.Node("src/login.test.ts")
+	if test == nil {
+		t.Fatal("the fixture has no test node")
+	}
+	test.Signal = &mapx.TestSignal{ProvenCodes: []string{"LOGIN-B01"},
+		ProvenBySuite: map[string][]string{"junit.xml": {"LOGIN-B01"}}, ProvenRevBySuite: map[string]string{"junit.xml": test.Rev}}
+	if err := mapx.Save(g, filepath.Join(root, mapx.DefaultPath)); err != nil {
+		t.Fatal(err)
+	}
+	runCmd(t, newRecodeCmd(), "LOGIN", "SIGNN", "--apply", "--root", root)
+	after := loadMap(t, root).Node("src/login.test.ts")
+	if after == nil || after.Signal == nil {
+		t.Fatal("the test node lost its signal")
+	}
+	if len(after.Signal.ProvenCodes) != 1 || after.Signal.ProvenCodes[0] != "SIGNN-B01" || after.Signal.ProvenBySuite["junit.xml"][0] != "SIGNN-B01" {
+		t.Errorf("the proofs follow the codes: %+v", after.Signal)
+	}
+	if after.Signal.ProvenRevBySuite["junit.xml"] != after.Rev {
+		t.Errorf("the rewritten test keeps its evidence: proven at %q, node at %q", after.Signal.ProvenRevBySuite["junit.xml"], after.Rev)
+	}
+}

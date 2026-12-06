@@ -422,3 +422,58 @@ func shiftBranches(s string, shift func(int) (int, bool)) string {
 	}
 	return strings.Join(out, " ")
 }
+
+// CarryRecode prepares the map as it was before a recode (`old`) to be carried into the
+// rebuilt one. A recode swaps codes and nothing else, so what was proven still holds:
+//
+//   - every scenario code its signals hold under a renamed unit — the proofs, the stale
+//     scenarios, a suite's parked proofs, a failure's rule — is renamed to the new unit's;
+//   - each file the recode rewrote has its evidence carried to its new content (`after`, the
+//     revision of each file's new content), as a mechanical repair does: only what held at
+//     the file's revision before it.
+//
+// Renaming a screen's code had left its flows with no result and the flows that cite it with
+// stale proofs, though no behaviour had changed. Call it after FollowMoves, before
+// PreserveStamps.
+func CarryRecode(old *Graph, pairs map[string]string, after map[string]string, reason, at string) {
+	if old == nil {
+		return
+	}
+	rename := func(c string) string {
+		for o, n := range pairs {
+			if c == o || strings.HasPrefix(c, o+"-") {
+				return n + c[len(o):]
+			}
+		}
+		return c
+	}
+	all := func(cs []string) {
+		for i := range cs {
+			cs[i] = rename(cs[i])
+		}
+	}
+	for i := range old.Nodes {
+		n := &old.Nodes[i]
+		for k := range n.Failures {
+			n.Failures[k].Rule = rename(n.Failures[k].Rule)
+		}
+		for k := range n.ParkedProofs {
+			all(n.ParkedProofs[k].Codes)
+		}
+		if s := n.Signal; s != nil {
+			all(s.ProvenCodes)
+			all(s.StaleCodes)
+			for _, cs := range s.ProvenBySuite {
+				all(cs)
+			}
+		}
+	}
+	ids := make([]string, 0, len(after))
+	for id := range after {
+		ids = append(ids, id)
+	}
+	sort.Strings(ids)
+	for _, id := range ids {
+		old.KeepFixedEvidence(id, after[id], reason, at, true)
+	}
+}

@@ -908,6 +908,11 @@ type Recode struct {
 	// {{code}} (ex.: "**/{{code}}-*.yaml", "**/*.{{code}}-*.png"). O recode renomeia
 	// esses arquivos (git mv) ao aplicar, e atualiza as referências a eles.
 	FilePatterns []string `yaml:"file_patterns,omitempty" path:"glob"`
+	// TestIDForms are more testID prefixes the project derives from a code, as templates:
+	// `{{lower}}` is the code in lower case, `{{lower:N}}` its first N letters, `{{code}}` the
+	// code as written, around literal text (`":{{lower:4}}"` for `':ivid-…'`). A form that
+	// cuts the code is refused for a recode when another unit's code cuts to the same prefix.
+	TestIDForms []string `yaml:"test_id_forms,omitempty"`
 }
 
 // Gate é um gate de qualidade declarado (QUALITY §4: "ligar um gate é declarativo").

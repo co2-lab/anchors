@@ -7,6 +7,7 @@ package recode
 import (
 	"path/filepath"
 	"regexp"
+	"strconv"
 	"strings"
 
 	"github.com/bmatcuk/doublestar/v4"
@@ -16,12 +17,48 @@ import (
 // "lower" → o código em minúsculo (TCDT → "tcdt"). Vazio/desconhecido → "".
 // A convenção IDEAL do projeto: o testID é a projeção do código na borda observável.
 func TestIDPrefix(code, convention string) string {
-	switch convention {
-	case "lower":
+	switch {
+	case convention == "lower":
 		return strings.ToLower(code)
+	case strings.Contains(convention, "{{"):
+		ok := true
+		out := testIDFormRE.ReplaceAllStringFunc(convention, func(m string) string {
+			sm := testIDFormRE.FindStringSubmatch(m)
+			switch {
+			case sm[1] == "code":
+				return code
+			case sm[2] == "":
+				return strings.ToLower(code)
+			default:
+				n, _ := strconv.Atoi(sm[2])
+				if n <= 0 || n > len(code) {
+					ok = false
+					return ""
+				}
+				return strings.ToLower(code[:n])
+			}
+		})
+		if !ok || strings.Contains(out, "{{") {
+			return ""
+		}
+		return out
 	default:
 		return ""
 	}
+}
+
+// testIDFormRE is a placeholder of a testID form: `{{code}}`, `{{lower}}`, `{{lower:N}}`.
+var testIDFormRE = regexp.MustCompile(`\{\{(code|lower)(?::(\d+))?\}\}`)
+
+// CutsCode says a form keeps only part of the code (`{{lower:N}}`), so two codes may give it
+// the same prefix.
+func CutsCode(form string) bool {
+	for _, m := range testIDFormRE.FindAllStringSubmatch(form, -1) {
+		if m[2] != "" {
+			return true
+		}
+	}
+	return false
 }
 
 // testIDToken casa um prefixo de testID usado como token: dentro de aspas/backtick

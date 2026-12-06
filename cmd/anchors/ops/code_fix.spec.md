@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CDFXC
-  updated_at: 2026-12-05
+  updated_at: 2026-12-06
   layer: spec
 -->
 # CodeFix — `anchors code fix`: every code that leaves Anchors' rules, rewritten into the one they give
@@ -45,6 +45,7 @@ rewritten first, so a unit renamed after them carries them along. The map is reb
 | `CDFXC-B04` | `--json` writes the report as `anchors.codefix/v1`: whether it was written, the fixes, those left out, those with no fix, and the bare mentions. (`CodeFixReport`) |
 | `CDFXC-B05` | A project whose codes all follow the rules is told so. |
 | `CDFXC-B06` | A renamed own code follows into the files the map does not govern: the configuration where it cites the code as one, and every other file git tracks — the progress file, a script — in its rule, scenario and phase codes only (`CODE-W01`), a bare word left as written; an untracked file is never rewritten. (`sweepUngoverned`, `trackedFiles`) |
+| `CDFXC-B07` | After applying, the rebuilt map holds the proofs under the renamed codes and the evidence of every governed file the fix rewrote carried to its new content, with the fix as the reason (`mapx.CarryRecode`). |
 
 ## Errors
 

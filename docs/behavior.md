@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:ca1c31da66b1ee1e — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:6da30f5ccb94d1dd — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1837,6 +1837,8 @@ is what the test proves.
 - [A write failure after some files changed says the project is half converted](layers/comando.md#rcdeo--recode--renames-an-identity-code-and-carries-the-change-to-every-textual-surface-of-the-project) `RCDEO-E03`
 
 - [A recode with a single code is refused](layers/comando.md#rcdeo--recode--renames-an-identity-code-and-carries-the-change-to-every-textual-surface-of-the-project) `RCDEO-E04`
+
+- [An applied recode keeps the proofs and the evidence](layers/comando.md#rcdeo--recode--renames-an-identity-code-and-carries-the-change-to-every-textual-surface-of-the-project) `RCDEO-B10`
 
 - [Registering the map domain makes each of its commands reachable from the root](layers/comando.md#mprgm--mapregister--hangs-the-map-domains-commands-on-the-root-command) `MPRGM-B01`
 
@@ -8066,6 +8068,8 @@ is what the test proves.
 
 - [A longer code in a file name is not renamed](layers/infra.md#rcdlr--recodedialect--the-projects-own-surfaces-of-a-code-testid-prefixes-and-file-names) `RCDLR-X01`
 
+- [A form with a count cuts the code](layers/infra.md#rcdlr--recodedialect--the-projects-own-surfaces-of-a-code-testid-prefixes-and-file-names) `RCDLR-B08`
+
 - [A malformed source or target code is refused](layers/infra.md#rcplr--recodeplan--planning-and-applying-the-rename-of-a-code-across-the-whole-project) `RCPLR-B01`
 
 - [Renaming a code to itself is refused](layers/infra.md#rcplr--recodeplan--planning-and-applying-the-rename-of-a-code-across-the-whole-project) `RCPLR-B02`
@@ -8099,6 +8103,10 @@ is what the test proves.
 - [A batch plans many codes in one pass, cited only, renames the files their names carry, and lists the bare words](layers/infra.md#rcplr--recodeplan--planning-and-applying-the-rename-of-a-code-across-the-whole-project) `RCPLR-B13`
 
 - [A binary file is renamed with its code and its bytes are never rewritten](layers/infra.md#rcplr--recodeplan--planning-and-applying-the-rename-of-a-code-across-the-whole-project) `RCPLR-B14`
+
+- [A declared testID form is rewritten, and one that cuts to another unit's prefix is refused](layers/infra.md#rcplr--recodeplan--planning-and-applying-the-rename-of-a-code-across-the-whole-project) `RCPLR-B15`
+
+- [The tracked files the map does not govern follow the rule and scenario codes](layers/infra.md#rcplr--recodeplan--planning-and-applying-the-rename-of-a-code-across-the-whole-project) `RCPLR-B16`
 
 - [A code is well formed only in the project's lengths and alphabet](layers/infra.md#rcrwr--recoderewrite--renaming-an-identity-code-inside-a-text-on-every-surface-where-it-appears) `RCRWR-B01`
 
@@ -8914,6 +8922,8 @@ is what the test proves.
 
 - [A comment-only edit moves the coverage to the new line numbers, unless a coverage directive changed](layers/mapa.md#edstd-b26--a-comment-only-edit-moves-the-coverage-to-the-new-line-numbers-unless-a-coverage-directive-changed) `EDSTD-B26`
 
+- [A recode carries the proofs to the new codes and the rewritten files' evidence](layers/mapa.md#edstd-b27--a-recode-carries-the-proofs-to-the-new-codes-and-the-rewritten-files-evidence) `EDSTD-B27`
+
 - [Saving stamps the current format and the running binary's release](layers/mapa.md#grprg-b01--saving-stamps-the-current-format-and-the-running-binarys-release) `GRPRG-B01`
 
 - [The saved file starts with the fixed comment header](layers/mapa.md#grprg-b02--the-saved-file-starts-with-the-fixed-comment-header) `GRPRG-B02`
@@ -9349,6 +9359,8 @@ is what the test proves.
 - [A renamed code follows into the configuration and the tracked files the map does not govern, never into an untracked one](layers/spec.md#cdfxc-b06--a-renamed-code-follows-into-the-configuration-and-the-tracked-files-the-map-does-not-govern-never-into-an-untracked-one) `CDFXC-B06`
 
 - [With no map the command says to build it](layers/spec.md#cdfxc-e01--with-no-map-the-command-says-to-build-it) `CDFXC-E01`
+
+- [An applied fix keeps the proofs and the evidence](layers/spec.md#cdfxc-b07--an-applied-fix-keeps-the-proofs-and-the-evidence) `CDFXC-B07`
 
 - [Open combinations are proposed as rows to decide](layers/spec.md#jrplj-b01--open-combinations-are-proposed-as-rows-to-decide) `JRPLJ-B01`
 

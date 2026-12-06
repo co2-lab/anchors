@@ -1,6 +1,6 @@
 <!-- @anchors
   code: RCDLR
-  updated_at: 2026-09-26
+  updated_at: 2026-12-06
   layer: infra
 -->
 # RecodeDialect — the project's own surfaces of a code: testID prefixes and file names
@@ -35,13 +35,14 @@ uses.
 
 | Effect | Description |
 | --- | --- |
-| `RCDLR-B01` | The `lower` convention derives the testID prefix as the code in lower case; any other convention derives none. (`TestIDPrefix`) |
+| `RCDLR-B01` | The `lower` convention derives the testID prefix as the code in lower case; a template derives it replacing `{{lower}}` with the code in lower case, `{{lower:N}}` with its first N letters and `{{code}}` with the code as written, keeping the literal text; a template cutting past the code, and any other convention, derive none. (`TestIDPrefix`) |
 | `RCDLR-B02` | A testID prefix is rewritten only right after a quote or backtick and when followed by a hyphen and a letter or digit; the number of rewrites is counted. (`RewriteTestIDs`) |
 | `RCDLR-B03` | With no old prefix, or the same prefix on both sides, the text is left unchanged with zero rewrites. |
 | `RCDLR-B04` | The occurrences of a testID prefix are counted with the same rule, and an empty prefix counts zero. (`CountTestIDPrefix`) |
 | `RCDLR-B05` | The `testID=` attributes of a text are counted whatever their prefix. (`CountAnyTestID`) |
 | `RCDLR-B06` | A path matches the project's file patterns for a code when one pattern, with `{{code}}` replaced by the code, matches it; the code is matched with its exact case. (`FileMatchesCode`) |
 | `RCDLR-B07` | A file whose name holds the old code on its boundaries (start, dot, hyphen, end) is renamed to the new code in the name only, keeping its folder; a name without it keeps its path. (`RenameFilePath`) |
+| `RCDLR-B08` | A form cuts the code when it holds `{{lower:N}}`. (`CutsCode`) |
 
 ## Constraints
 

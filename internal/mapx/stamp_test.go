@@ -857,3 +857,25 @@ func TestCarry_aCommentLineMovesTheCoverage(t *testing.T) {
 		t.Error("a map written before the layout was recorded moves nothing")
 	}
 }
+
+func TestCarryRecode(t *testing.T) {
+	t.Run("EDSTD-B27: A recode carries the proofs to the new codes and the rewritten files' evidence", func(t *testing.T) {})
+	g := &Graph{Nodes: []Node{
+		{ID: "a.spec.md", Kind: KindSpec, Rev: "s1", Failures: []FailureSignal{{Rule: "ABCDX-E01"}},
+			ParkedProofs: []ParkedProof{{Suite: "j", Rev: "s0", Codes: []string{"ABCDX-B02"}}}},
+		{ID: "a.test.ts", Kind: KindTest, Rev: "t1", Signal: &TestSignal{
+			ProvenCodes: []string{"ABCDX-B01", "ABCDXY-B01", "OTHER-B01"}, StaleCodes: []string{"ABCDX-B03"},
+			ProvenBySuite: map[string][]string{"j": {"ABCDX-B01"}}, ProvenRevBySuite: map[string]string{"j": "t1"}}},
+	}}
+	CarryRecode(g, map[string]string{"ABCDX": "WXYZX"}, map[string]string{"a.test.ts": "t2"}, "recode", "2026-12-06")
+	s := g.Nodes[1].Signal
+	if !reflect.DeepEqual(s.ProvenCodes, []string{"WXYZX-B01", "ABCDXY-B01", "OTHER-B01"}) || s.StaleCodes[0] != "WXYZX-B03" || s.ProvenBySuite["j"][0] != "WXYZX-B01" {
+		t.Errorf("the proofs follow the new code, a longer code is left: %+v", s)
+	}
+	if g.Nodes[0].Failures[0].Rule != "WXYZX-E01" || g.Nodes[0].ParkedProofs[0].Codes[0] != "WXYZX-B02" {
+		t.Errorf("failures and parked proofs follow: %+v", g.Nodes[0])
+	}
+	if g.Nodes[1].Rev != "t2" || s.ProvenRevBySuite["j"] != "t2" {
+		t.Errorf("the rewritten file's evidence is at its new revision: %q %+v", g.Nodes[1].Rev, s.ProvenRevBySuite)
+	}
+}

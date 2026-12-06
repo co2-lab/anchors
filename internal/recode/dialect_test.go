@@ -8,6 +8,9 @@ import "testing"
 
 func TestTestIDPrefix(t *testing.T) {
 	t.Run("RCDLR-B01: The lower convention derives the lower-case prefix", func(t *testing.T) {})
+	if TestIDPrefix("IVIDI", ":{{lower:4}}") != ":ivid" || TestIDPrefix("IVIDI", "{{lower}}") != "ividi" {
+		t.Error("a template derives the prefix with its literal text")
+	}
 	if got := TestIDPrefix("TCDTX", "lower"); got != "tcdtx" {
 		t.Errorf("lower: %q", got)
 	}
@@ -117,4 +120,11 @@ func contains(s, sub string) bool {
 		}
 	}
 	return false
+}
+
+func TestCutsCode(t *testing.T) {
+	t.Run("RCDLR-B08: A form with a count cuts the code", func(t *testing.T) {})
+	if CutsCode("{{lower}}") || !CutsCode(":{{lower:4}}") || CutsCode("{{code}}-") {
+		t.Error("only a form with a count cuts the code")
+	}
 }

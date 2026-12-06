@@ -84,12 +84,12 @@ The map is rebuilt after writing.`,
 			}
 			rep := planCodeFix(gate.PlanCodeFixes(absRoot, cfg, g), only, skip)
 			if !dry && len(rep.Fixes) > 0 {
-				bare, err := applyCodeFixes(absRoot, cfg, rep.Fixes)
+				bare, done, err := applyCodeFixes(absRoot, cfg, rep.Fixes)
 				if err != nil {
 					return err
 				}
 				rep.Bare, rep.Applied = bare, true
-				if err := rebuildMapAfterFix(absRoot, cfg, mapPath); err != nil {
+				if err := rebuildMapAfterFix(absRoot, cfg, mapPath, done); err != nil {
 					return err
 				}
 			}
@@ -170,7 +170,20 @@ func globMatch(glob, p string) bool {
 // applyCodeFixes writes the fixes: the own codes renamed across the project in one walk, as
 // a migration renames them, then each sub-code rewritten in the files it is written in. It
 // returns the bare mentions of a renamed code left as written.
-func applyCodeFixes(root string, cfg *config.Config, fixes []gate.CodeFix) ([]string, error) {
+// fixesDone is what applying the fixes did, for the rebuilt map to carry: the codes renamed and
+// the governed files rewritten, at the path each ends at.
+type fixesDone struct {
+	renamed map[string]string
+	written map[string]bool
+}
+
+func applyCodeFixes(root string, cfg *config.Config, fixes []gate.CodeFix) ([]string, fixesDone, error) {
+	done := fixesDone{renamed: map[string]string{}, written: map[string]bool{}}
+	bare, err := applyCodeFixesTo(root, cfg, fixes, &done)
+	return bare, done, err
+}
+
+func applyCodeFixesTo(root string, cfg *config.Config, fixes []gate.CodeFix, done *fixesDone) ([]string, error) {
 	var pairs [][2]string
 	units := map[string]string{}
 	subs := map[string]map[string]string{} // path → token → code
@@ -178,6 +191,7 @@ func applyCodeFixes(root string, cfg *config.Config, fixes []gate.CodeFix) ([]st
 		switch f.Kind {
 		case "own":
 			pairs = append(pairs, [2]string{f.Old, f.New})
+			done.renamed[f.Old] = f.New
 			if f.Unit {
 				units[f.Old] = f.New
 			}
@@ -200,6 +214,7 @@ func applyCodeFixes(root string, cfg *config.Config, fixes []gate.CodeFix) ([]st
 			if err := os.WriteFile(full, []byte(out), 0o644); err != nil {
 				return nil, err
 			}
+			done.written[p] = true
 		}
 	}
 	bare := []string{}
@@ -217,6 +232,23 @@ func applyCodeFixes(root string, cfg *config.Config, fixes []gate.CodeFix) ([]st
 	}
 	if err := batch.Apply(root); err != nil {
 		return nil, err
+	}
+	moved := map[string]string{}
+	for _, r := range batch.Renames {
+		moved[r.From] = r.To
+	}
+	for p := range done.written {
+		if t, ok := moved[p]; ok {
+			delete(done.written, p)
+			done.written[t] = true
+		}
+	}
+	for _, fc := range batch.Files {
+		if t, ok := moved[fc.Path]; ok {
+			done.written[t] = true
+		} else {
+			done.written[fc.Path] = true
+		}
 	}
 	for _, p := range pairs {
 		for file, ms := range batch.Bare[p[0]] {
@@ -252,6 +284,7 @@ func applyCodeFixes(root string, cfg *config.Config, fixes []gate.CodeFix) ([]st
 				if err := os.WriteFile(full, []byte(content), 0o644); err != nil {
 					return bare, err
 				}
+				done.written[f.Path] = true
 			}
 		}
 	}
@@ -321,7 +354,7 @@ func trackedFiles(root string) []string {
 }
 
 // rebuildMapAfterFix rebuilds the map from the headers, keeping what the old map stamped.
-func rebuildMapAfterFix(root string, cfg *config.Config, mapPath string) error {
+func rebuildMapAfterFix(root string, cfg *config.Config, mapPath string, done fixesDone) error {
 	files, err := scan.Walk(root, cfg)
 	if err != nil {
 		return fmt.Errorf("map rebuild (scan): %w", err)
@@ -330,6 +363,15 @@ func rebuildMapAfterFix(root string, cfg *config.Config, mapPath string) error {
 	return mapx.WithLock(mapPath, func() error {
 		if before, err := mapx.Load(mapPath); err == nil {
 			mapx.FollowMoves(g, before, gitmeta.Renames(root))
+			// The fix swapped codes and nothing else: the proofs follow the codes, and the
+			// files it rewrote keep their evidence.
+			after := map[string]string{}
+			for p := range done.written {
+				if b, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(p))); err == nil {
+					after[p] = scan.ShortHash(b)
+				}
+			}
+			mapx.CarryRecode(before, done.renamed, after, "anchors code fix: only codes swapped", gitmeta.Today())
 			mapx.PreserveStamps(g, before)
 			g.Flow = before.Flow
 		}

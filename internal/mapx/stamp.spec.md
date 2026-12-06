@@ -1,6 +1,6 @@
 <!-- @anchors
   code: EDSTD
-  updated_at: 2026-11-16
+  updated_at: 2026-12-06
   layer: mapa
 -->
 # EdgeStamping — recording on each relation that it was confronted, with what result, and since when
@@ -73,6 +73,7 @@ an unrelated gate erase a person's decision, which is what the check already ref
 | `EDSTD-B24` | A judgment given on a node with no edge is kept on the node, at its revision, and survives a rebuild; every judgment records the revision of the configuration the map was built with, and a gate whose judgment is about the configuration (`stale_on_config`) holds it only while that revision is the map's. (`JudgedBy`, `StampNodeByGate`) |
 | `EDSTD-B25` | A file git moved since HEAD is the same node at its new path: before a rebuild carries the previous map, the node, the edges at it, and the closures and doubles of the tests that name it move to the new path, so its evidence is carried as any file's — the same revision keeps it, the same evidence carries it, another drops it. A move is taken only from a path the new map no longer has to one the previous map does not have (the user, 2026-11-02). (`FollowMoves`) |
 | `EDSTD-B26` | When a file's evidence revision held and its line revision did not — only comments changed —, its coverage measured at the previous revision is moved to the new one line by line: the i-th line the old evidence read is the i-th of the new, for the lines each suite instrumented and covered and the branches no suite took; it stays fresh. Nothing is moved when a comment that steers the coverage tool changed (`coverage_directives`), or when the map does not know the old layout (written before it was recorded); the mutation is never moved. (`lineMapping`, `remapCoverage`) |
+| `EDSTD-B27` | `CarryRecode` renames, in the map before a recode, every scenario code its signals hold under a renamed unit — proofs per suite and in union, stale scenarios, parked proofs, failures' rules — to the new unit's, and carries each rewritten file's evidence to its new revision as a mechanical repair does: only what held at its revision before. (`CarryRecode`) |
 | `EDSTD-B14` | Judging a node or a single relation keeps a waived stamp recorded by another gate, or when no gate is named, and still records the judging gate's judgment; the gate that recorded the waiver replaces it, and a new waiver always replaces the stamp. |
 
 ## Invariants

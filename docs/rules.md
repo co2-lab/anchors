@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:bf8752befc32e06d — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:58994c254f2f6e48 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2005,6 +2005,8 @@ in `layers/`.
 - [RCDEO-B08 — When the dialect's testID prefix appears nowhere but the files that carry the code hold testIDs with another prefix, the report warns about the divergent prefix; with nothing to warn about, no warning appears.](layers/comando.md#rcdeo--recode--renames-an-identity-code-and-carries-the-change-to-every-textual-surface-of-the-project)
 
 - [RCDEO-B09 — A write failure before any file changed fails the apply without saying the project is half converted.](layers/comando.md#rcdeo--recode--renames-an-identity-code-and-carries-the-change-to-every-textual-surface-of-the-project)
+
+- [RCDEO-B10 — The report warns, with the block to declare, when testIDs start with the old code in lower case and no convention is declared, and names each testID form left out; after applying, the rebuilt map holds the proofs under the new code and the rewritten files' evidence fresh, with the recode as the reason (`mapx.CarryRecode`).](layers/comando.md#rcdeo--recode--renames-an-identity-code-and-carries-the-change-to-every-textual-surface-of-the-project)
 
 - [RCDEO-I01 — After an apply, the old code is found neither in the rewritten spec nor in the rebuilt map: the files and the map describe the same identity.](layers/comando.md#rcdeo--recode--renames-an-identity-code-and-carries-the-change-to-every-textual-surface-of-the-project)
 
@@ -8874,7 +8876,7 @@ in `layers/`.
 
 ### [RCDLR — RecodeDialect — the project's own surfaces of a code: testID prefixes and file names](layers/infra.md#rcdlr--recodedialect--the-projects-own-surfaces-of-a-code-testid-prefixes-and-file-names)
 
-- [RCDLR-B01 — The `lower` convention derives the testID prefix as the code in lower case; any other convention derives none. (`TestIDPrefix`)](layers/infra.md#rcdlr--recodedialect--the-projects-own-surfaces-of-a-code-testid-prefixes-and-file-names)
+- [RCDLR-B01 — The `lower` convention derives the testID prefix as the code in lower case; a template derives it replacing `{{lower}}` with the code in lower case, `{{lower:N}}` with its first N letters and `{{code}}` with the code as written, keeping the literal text; a template cutting past the code, and any other convention, derive none. (`TestIDPrefix`)](layers/infra.md#rcdlr--recodedialect--the-projects-own-surfaces-of-a-code-testid-prefixes-and-file-names)
 
 - [RCDLR-B02 — A testID prefix is rewritten only right after a quote or backtick and when followed by a hyphen and a letter or digit; the number of rewrites is counted. (`RewriteTestIDs`)](layers/infra.md#rcdlr--recodedialect--the-projects-own-surfaces-of-a-code-testid-prefixes-and-file-names)
 
@@ -8888,6 +8890,8 @@ in `layers/`.
 
 - [RCDLR-B07 — A file whose name holds the old code on its boundaries (start, dot, hyphen, end) is renamed to the new code in the name only, keeping its folder; a name without it keeps its path. (`RenameFilePath`)](layers/infra.md#rcdlr--recodedialect--the-projects-own-surfaces-of-a-code-testid-prefixes-and-file-names)
 
+- [RCDLR-B08 — A form cuts the code when it holds `{{lower:N}}`. (`CutsCode`)](layers/infra.md#rcdlr--recodedialect--the-projects-own-surfaces-of-a-code-testid-prefixes-and-file-names)
+
 - [RCDLR-X01 — Does not rename a file whose name holds a longer code that contains the old one.](layers/infra.md#rcdlr--recodedialect--the-projects-own-surfaces-of-a-code-testid-prefixes-and-file-names)
 
 ### [RCPLR — RecodePlan — planning and applying the rename of a code across the whole project](layers/infra.md#rcplr--recodeplan--planning-and-applying-the-rename-of-a-code-across-the-whole-project)
@@ -8898,13 +8902,13 @@ in `layers/`.
 
 - [RCPLR-B03 — The plan holds, sorted by path, every project file that holds the old code, with its rewritten content; files without the code are left out, and the total counts the content replacements. (`BuildPlan`)](layers/infra.md#rcplr--recodeplan--planning-and-applying-the-rename-of-a-code-across-the-whole-project)
 
-- [RCPLR-B04 — With the testID convention declared, the testID prefix derived from the old code is rewritten to the new one, counted apart from the content replacements; without the dialect no testID is touched.](layers/infra.md#rcplr--recodeplan--planning-and-applying-the-rename-of-a-code-across-the-whole-project)
+- [RCPLR-B04 — With the testID convention declared, the testID prefix derived from the old code is rewritten to the new one, counted apart from the content replacements; with none declared, no testID is rewritten and those prefixed by the old code in lower case are counted (`TestIDUndeclared`).](layers/infra.md#rcplr--recodeplan--planning-and-applying-the-rename-of-a-code-across-the-whole-project)
 
-- [RCPLR-B05 — With file patterns declared, every file whose name matches them for the old code is planned for renaming to the new code; without the dialect no file is renamed.](layers/infra.md#rcplr--recodeplan--planning-and-applying-the-rename-of-a-code-across-the-whole-project)
+- [RCPLR-B05 — Every file whose name holds the old code on its boundaries is planned for renaming to the new code, declared or not, as `code fix` renames it; the file patterns the project declares are matched too.](layers/infra.md#rcplr--recodeplan--planning-and-applying-the-rename-of-a-code-across-the-whole-project)
 
 - [RCPLR-B06 — When the expected testID prefix appears nowhere but files holding the old code carry testIDs, the plan warns about a divergent prefix and does not rewrite it.](layers/infra.md#rcplr--recodeplan--planning-and-applying-the-rename-of-a-code-across-the-whole-project)
 
-- [RCPLR-B07 — An old code that appears in no file content, no testID and no file name is refused.](layers/infra.md#rcplr--recodeplan--planning-and-applying-the-rename-of-a-code-across-the-whole-project)
+- [RCPLR-B07 — An old code that appears in no file content, no testID — declared or counted — and no file name is refused.](layers/infra.md#rcplr--recodeplan--planning-and-applying-the-rename-of-a-code-across-the-whole-project)
 
 - [RCPLR-B08 — Applying writes every planned file with its original mode and performs every rename, and answers how many files were written and renamed.](layers/infra.md#rcplr--recodeplan--planning-and-applying-the-rename-of-a-code-across-the-whole-project)
 
@@ -8919,6 +8923,10 @@ in `layers/`.
 - [RCPLR-B13 — `BuildBatchCited` plans the rename of many codes at once, as a migration makes it: one walk of the governed files, each rewritten once for every code where it is cited as a code (`NewCitedSet`), the files whose names carry a code renamed with it (the given name patterns), the counts per code, and the bare mentions left, per code and file; `Batch.Apply` writes the files and makes the renames as `Plan.Apply` does.](layers/infra.md#rcplr--recodeplan--planning-and-applying-the-rename-of-a-code-across-the-whole-project)
 
 - [RCPLR-B14 — A batch never rewrites a binary as text — a file that is not valid UTF-8 or holds a NUL byte, such as a VR baseline —: it is renamed with its code when its name carries one, byte for byte.](layers/infra.md#rcplr--recodeplan--planning-and-applying-the-rename-of-a-code-across-the-whole-project)
+
+- [RCPLR-B15 — Each testID form the project declares (`recode.test_id_forms`) is rewritten from the old code's prefix to the new one's, counted with the testIDs; a form that cuts the code and gives another unit's code the same prefix is left out, naming that unit (`FormsRefused`).](layers/infra.md#rcplr--recodeplan--planning-and-applying-the-rename-of-a-code-across-the-whole-project)
+
+- [RCPLR-B16 — The files git tracks that the map does not govern follow the rule and scenario codes of the old code — never the bare code —, and the configuration follows the code where it is cited as one; a file git does not track, the map and a binary are never rewritten.](layers/infra.md#rcplr--recodeplan--planning-and-applying-the-rename-of-a-code-across-the-whole-project)
 
 - [RCPLR-X01 — A refusal from git is returned as an error naming the move, and the file is not moved by other means.](layers/infra.md#rcplr--recodeplan--planning-and-applying-the-rename-of-a-code-across-the-whole-project)
 
@@ -9802,6 +9810,8 @@ in `layers/`.
 
 - [EDSTD-B26 — When a file's evidence revision held and its line revision did not — only comments changed —, its coverage measured at the previous revision is moved to the new one line by line: the i-th line the old evidence read is the i-th of the new, for the lines each suite instrumented and covered and the branches no suite took; it stays fresh. Nothing is moved when a comment that steers the coverage tool changed (`coverage_directives`), or when the map does not know the old layout (written before it was recorded); the mutation is never moved. (`lineMapping`, `remapCoverage`)](layers/mapa.md#edstd--edgestamping--recording-on-each-relation-that-it-was-confronted-with-what-result-and-since-when)
 
+- [EDSTD-B27 — `CarryRecode` renames, in the map before a recode, every scenario code its signals hold under a renamed unit — proofs per suite and in union, stale scenarios, parked proofs, failures' rules — to the new unit's, and carries each rewritten file's evidence to its new revision as a mechanical repair does: only what held at its revision before. (`CarryRecode`)](layers/mapa.md#edstd--edgestamping--recording-on-each-relation-that-it-was-confronted-with-what-result-and-since-when)
+
 - [EDSTD-B14 — Judging a node or a single relation keeps a waived stamp recorded by another gate, or when no gate is named, and still records the judging gate's judgment; the gate that recorded the waiver replaces it, and a new waiver always replaces the stamp.](layers/mapa.md#edstd--edgestamping--recording-on-each-relation-that-it-was-confronted-with-what-result-and-since-when)
 
 - [EDSTD-I01 — Two rounds over the same graph, with the same verdicts on the same date, produce the same stamps.](layers/mapa.md#edstd--edgestamping--recording-on-each-relation-that-it-was-confronted-with-what-result-and-since-when)
@@ -10285,6 +10295,8 @@ in `layers/`.
 - [CDFXC-B05 — A project whose codes all follow the rules is told so.](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
 
 - [CDFXC-B06 — A renamed own code follows into the files the map does not govern: the configuration where it cites the code as one, and every other file git tracks — the progress file, a script — in its rule, scenario and phase codes only (`CODE-W01`), a bare word left as written; an untracked file is never rewritten. (`sweepUngoverned`, `trackedFiles`)](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
+
+- [CDFXC-B07 — After applying, the rebuilt map holds the proofs under the renamed codes and the evidence of every governed file the fix rewrote carried to its new content, with the fix as the reason (`mapx.CarryRecode`).](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
 
 - [CDFXC-E01 — No map built](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
 

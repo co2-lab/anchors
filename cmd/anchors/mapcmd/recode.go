@@ -39,10 +39,18 @@ func newRecodeCmd() *cobra.Command {
 DRY-RUN by default: shows each occurrence classified, writes nothing. --apply writes and
 rebuilds the map (the graph is reindexed from the headers, the source of truth).
 
+It also renames (git mv) every file whose name holds the code on its boundaries
+(` + "`ABCDX-S01.yaml`" + `, ` + "`Screen.ABCDX-VR-01.png`" + `), and follows the rule and scenario codes into
+the versioned files the map does not govern (a runner script, the progress file).
+
 When anchors.yaml declares a ` + "`recode:`" + ` block, it also:
-  • swaps the testID prefix derived from the code (recode.test_id: lower);
-  • renames (git mv) the files whose name matches recode.file_patterns for the code.
-Without that block, no testID and no file name is touched.
+  • swaps the testID prefixes derived from the code (recode.test_id: lower, and
+    recode.test_id_forms: templates such as ":{{lower:4}}");
+  • renames the files whose name matches recode.file_patterns for the code.
+Without a testID convention, the testIDs are left, counted, and the block to declare is shown.
+
+Applied, the proofs follow the codes — the scenarios proven under OLD are proven under NEW —,
+and every file it rewrote keeps its evidence: the recode swapped codes and nothing else.
 
 Validates: NEW must not already belong to another unit (collision); OLD must exist; both
 must have a length declared in code_lengths.
@@ -96,6 +104,16 @@ must have a length declared in code_lengths.
 			if plan.TestIDLegacy != "" {
 				fmt.Printf("\n  ⚠ %s\n", plan.TestIDLegacy)
 			}
+			if plan.TestIDUndeclared > 0 {
+				fmt.Printf("\n  ⚠ %d testID(s) start with %q, and anchors.yaml declares no testID convention: the recode leaves them.\n", plan.TestIDUndeclared, strings.ToLower(plan.Old)+"-")
+				fmt.Println("    Declare how the project derives testIDs from a code, and run the recode again:")
+				fmt.Println("      recode:")
+				fmt.Println("        test_id: lower                    # the code in lower case: abcdx-…")
+				fmt.Println("        test_id_forms: [\":{{lower:4}}\"]  # more forms, if the project has them")
+			}
+			for _, f := range plan.FormsRefused {
+				fmt.Printf("\n  ⚠ testID form %s: left out, renaming it would rename that unit's testIDs too\n", f)
+			}
 			fmt.Println()
 
 			if !apply {
@@ -136,6 +154,10 @@ must have a length declared in code_lengths.
 			if err := mapx.WithLock(mapPath, func() error {
 				if anterior, lerr := mapx.Load(mapPath); lerr == nil {
 					mapx.FollowMoves(g, anterior, gitmeta.Renames(absRoot))
+					// The recode swapped codes and nothing else: the proofs follow the
+					// codes, and the files it rewrote keep their evidence.
+					mapx.CarryRecode(anterior, map[string]string{plan.Old: plan.New}, plan.Revisions(),
+						fmt.Sprintf("recode %s → %s: only the code's citations swapped", plan.Old, plan.New), gitmeta.Today())
 					mapx.PreserveStamps(g, anterior)
 					g.Flow = anterior.Flow
 					perdidos = stampLossWarning(anterior, g)

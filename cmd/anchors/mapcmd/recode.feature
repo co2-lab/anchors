@@ -2,7 +2,7 @@
 # @anchors
 #   code: RCFTR
 #   ref: RCDEO
-#   updated_at: 2026-10-03
+#   updated_at: 2026-12-06
 #   layer: feature
 
 @RCDEO
@@ -109,3 +109,9 @@ Feature: Recode — renames an identity code and carries the change to every tex
     Given a project whose login spec has the code LOGIN
     When the recode runs with only "LOGIN"
     Then it is refused for the number of arguments
+
+  @RCDEO-B10 @unit-level
+  Scenario: An applied recode keeps the proofs and the evidence
+    Given a project whose spec was proven under the old code and whose test files carry it
+    When the recode is applied
+    Then the rebuilt map holds the proofs under the new code and the rewritten test's evidence fresh
