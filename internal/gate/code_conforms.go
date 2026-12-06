@@ -72,7 +72,15 @@ func checkCodeConforms(content string, n mapx.Node, root string, g *mapx.Graph, 
 	}
 	var findings []string
 	block := headerBlock(content, n, cfg)
-	if own, want, bare, bad := ownCodeOff(block, content, n, root, cfg); bad {
+	// What the change found is inherited: the file at the base the change is measured from.
+	// Editing a file to swap a citation charged its own code, written long before, and one
+	// project's four recodes became 92 files and five more codes to rename.
+	before, inherited := contentAtBase(root, n.ID, cfg)
+	beforeBlock := ""
+	if inherited {
+		beforeBlock = headerBlock(before, n, cfg)
+	}
+	if own, want, bare, bad := ownCodeOff(block, content, n, root, cfg); bad && !(inherited && headerCode(beforeBlock) == own) {
 		gives := "—"
 		if len(want) > 0 {
 			gives = "`" + strings.Join(want, "`, `") + "`"
@@ -84,11 +92,30 @@ func checkCodeConforms(content string, n mapx.Node, root string, g *mapx.Graph, 
 		}
 	}
 	units, unit := unitsFor(block, n, g)
+	had := map[string]int{}
+	if inherited {
+		for _, s := range malformedSubCodes(before, units) {
+			had["sub\x00"+s.token]++
+		}
+	}
 	for _, s := range malformedSubCodes(content, units) {
+		if k := "sub\x00" + s.token; had[k] > 0 {
+			had[k]--
+			continue
+		}
 		findings = append(findings, i18n.T("gate.code_conforms.sub_malformed", s.token, strconv.Itoa(s.line), s.why))
 	}
 	if n.Kind == mapx.KindSpec && unit != "" {
+		if inherited {
+			for _, d := range foreignDefinitions(before, unit) {
+				had["def\x00"+d.code]++
+			}
+		}
 		for _, d := range foreignDefinitions(content, unit) {
+			if k := "def\x00" + d.code; had[k] > 0 {
+				had[k]--
+				continue
+			}
 			findings = append(findings, i18n.T("gate.code_conforms.foreign_definition", d.code, strconv.Itoa(d.line), unit))
 		}
 	}
@@ -96,6 +123,21 @@ func checkCodeConforms(content string, n mapx.Node, root string, g *mapx.Graph, 
 		return Pass, ""
 	}
 	return Fail, strings.Join(findings, "\n")
+}
+
+// contentAtBase is the file as it was at the base an incremental check measures the change
+// from (`Config.ChangedBase`) — at its path, or a path git says it had —; not inherited with
+// no base (`--all`), or a file new since it.
+func contentAtBase(root, id string, cfg *config.Config) (string, bool) {
+	if cfg == nil || cfg.ChangedBase == "" || root == "" {
+		return "", false
+	}
+	for _, p := range append([]string{id}, gitmeta.PastPaths(root)[id]...) {
+		if b, ok := gitmeta.AtCommit(root, cfg.ChangedBase, p); ok {
+			return string(b), true
+		}
+	}
+	return "", false
 }
 
 // headerBlock is the file's `@anchors` header, "" with none or no comments declared for it.
@@ -142,7 +184,7 @@ func ownCodeOff(block, content string, n mapx.Node, root string, cfg *config.Con
 	}
 	prefix := layerPrefix(n, cfg)
 	ok, want := code.Derivable(own, names, prefix, config.CodeLengths)
-	if ok {
+	if ok || genericCandidate(own, n.ID, prefix, cfg) {
 		return own, nil, false, false
 	}
 	// The history is read only for a code the file's names now do not give: a renamed file
@@ -155,8 +197,27 @@ func ownCodeOff(block, content string, n mapx.Node, root string, cfg *config.Con
 		if ok, _ := code.Derivable(own, past, prefix, config.CodeLengths); ok {
 			return own, nil, false, false
 		}
+		for _, p := range gitmeta.PastPaths(root)[n.ID] {
+			if genericCandidate(own, p, prefix, cfg) {
+				return own, nil, false, false
+			}
+		}
 	}
 	return own, want, codeChosenBareRE.MatchString(block), true
+}
+
+// genericCandidate says the code is one the generator gives a file whose name is generic at
+// that path — its parent folder's, or one climbing the folders above (`code.GenericCandidates`).
+func genericCandidate(own, p, prefix string, cfg *config.Config) bool {
+	if !cfg.DialectAt(p).IsGenericBasename(cfg.UnitName(p)) {
+		return false
+	}
+	for _, c := range code.GenericCandidates(p, prefix, len(own)) {
+		if c == own {
+			return true
+		}
+	}
+	return false
 }
 
 // layerPrefix is the module prefix the file's layer declares (`code_prefix`), "" with none.
@@ -364,11 +425,16 @@ func PlanCodeFixes(root string, cfg *config.Config, g *mapx.Graph) []CodeFix {
 		return nil
 	}
 	taken := map[string]bool{}
+	holders := map[string][]string{} // own code → the files whose header holds it
 	for _, x := range g.Nodes {
 		for _, c := range []string{x.Code, x.FileCode} {
 			if c != "" {
 				taken[c] = true
 			}
+		}
+		// A file holding its unit's code as its own is that case, not a code shared.
+		if x.FileCode != "" && (x.Kind == mapx.KindSpec || x.FileCode != x.Code) {
+			holders[x.FileCode] = append(holders[x.FileCode], x.ID)
 		}
 	}
 	units := unitCodes(g)
@@ -409,23 +475,32 @@ func PlanCodeFixes(root string, cfg *config.Config, g *mapx.Graph) []CodeFix {
 			name := migra.FileCodeName(scan.File{Path: n.ID, Layer: n.Layer, Kind: string(n.Kind)})
 			if owner {
 				name = cfg.UnitName(n.ID)
-				if cfg.DialectAt(n.ID).IsGenericBasename(name) {
-					if d := path.Base(path.Dir(n.ID)); d != "." && d != "/" {
-						name = d
-					}
-				}
 			}
 			free := map[string]bool{}
 			for c := range taken {
 				free[c] = c != own
 			}
-			nw := code.GenerateUniqueWithPrefix(name, layerPrefix(n, cfg), free)
+			// A generic name (`handler`) is a role in its folder: the folders tell the files
+			// apart, climbing while the codes they give are taken (`code.GenericCandidates`).
+			generic := cfg.DialectAt(n.ID).IsGenericBasename(cfg.UnitName(n.ID))
+			nw := code.GenerateFromPathWithPrefix(n.ID, name, layerPrefix(n, cfg), generic, free)
 			fix := CodeFix{Kind: "own", Path: n.ID, Line: lineOf(content, "code:"), Old: own, Unit: owner}
 			switch {
 			case !owner && own == n.Code:
 				// The unit's code, held as the file's own: renaming it renames the unit, which
 				// is its spec's to do.
 				fix.Why = i18n.T("gate.code_conforms.fix_unit_code")
+			case len(holders[own]) > 1:
+				// Which of the files keeps the code is a judgment no rule makes: the fix
+				// leaves it to whoever knows the files.
+				others := []string{}
+				for _, h := range holders[own] {
+					if h != n.ID {
+						others = append(others, h)
+					}
+				}
+				sort.Strings(others)
+				fix.Why = i18n.T("gate.code_conforms.fix_shared", strings.Join(others, ", "))
 			case taken[nw]:
 				fix.Why = i18n.T("gate.code_conforms.fix_saturated")
 			default:

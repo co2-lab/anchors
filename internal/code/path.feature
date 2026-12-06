@@ -2,7 +2,7 @@
 # @anchors
 #   code: PTFTP
 #   ref: CFPCD
-#   updated_at: 2026-10-19
+#   updated_at: 2026-12-06
 #   layer: feature
 
 @CFPCD
@@ -38,3 +38,15 @@ Feature: CodeFromPath — the most meaningful unique code for a unit, given its 
     Given the code of "packages/backend/models/metadata.spec.md" already taken
     When the code of "packages/backend/repositories/metadata.spec.md" is generated twice
     Then both answers are equal, differ from the first unit's code, and are not taken
+
+  @CFPCD-B05 @unit-level
+  Scenario: A generic file name climbs the folders while the codes are taken
+    Given a handler file whose parent folder's code is taken
+    When a code is generated for it, and again with the first climbed code taken too
+    Then it takes the grandparent's first letter and the parent's letters, then two of the grandparent's
+
+  @CFPCD-B06 @unit-level
+  Scenario: The module prefix leads every code of the climb
+    Given a layer with a module prefix and a handler file whose parent folder's code is taken
+    When a code is generated for it
+    Then the code starts with the prefix and the folders fill the rest

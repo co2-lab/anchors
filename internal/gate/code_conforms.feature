@@ -98,3 +98,15 @@ Feature: CodeConforms — every code is one Anchors' rules give
     Given a doc linking a heading's slug, and naming a malformed code in a link's text
     When the gate confronts it
     Then only the code in the link's text is named
+
+  @CDCNC-B16 @unit-level
+  Scenario: A generic file name passes with a code of the climb, and the fix climbs too
+    Given two handler files in sibling function folders whose parent folder codes are taken
+    When the gate confronts a climbed code and the fixes are planned for codes by hand
+    Then the climbed code passes, and each file is given a distinct free code of its climb
+
+  @CDCNC-B17 @unit-level
+  Scenario: A changed file is charged only for the codes the change wrote
+    Given a committed file with a code by hand and a malformed sub-code
+    When a change edits a word in it, then adds another malformed sub-code, then changes its own code
+    Then the edit passes, the added sub-code is charged alone, and the written own code is charged

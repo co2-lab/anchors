@@ -57,6 +57,49 @@ func TestGenerateFromPath_genericBasenameUsesParent(t *testing.T) {
 	}
 }
 
+func TestGenerateFromPath_climbsTheFolders(t *testing.T) {
+	t.Run("CFPCD-B05: A generic file name climbs the folders while the codes are taken", func(t *testing.T) {})
+	p := "packages/backend/functions/job-status/handler.feature"
+	parent := Generate("job-status")
+	gp := Generate("functions")
+	pl := GenerateAt("job-status", "", Slots)
+	taken := map[string]bool{parent: true}
+	want := gp[:1] + pl[:Slots-1]
+	if got := GenerateFromPath(p, "handler", true, taken); got != want {
+		t.Fatalf("the grandparent's first letter and the parent's letters: want %q, got %q", want, got)
+	}
+	taken[want] = true
+	want2 := gp[:2] + pl[:Slots-2]
+	if got := GenerateFromPath(p, "handler", true, taken); got != want2 {
+		t.Errorf("then two of the grandparent's: want %q, got %q", want2, got)
+	}
+	cs := GenericCandidates(p, "", Slots)
+	if len(cs) != 1+3*(Slots-1) || cs[0] != parent || cs[Slots] != Generate("backend")[:1]+pl[:Slots-1] {
+		t.Errorf("the climb goes folder by folder, nearest first: %v", cs)
+	}
+	all := map[string]bool{}
+	for _, c := range cs {
+		all[c] = true
+	}
+	if got := GenerateFromPath(p, "handler", true, all); got != GenerateUnique("job-status", all) {
+		t.Errorf("every one taken, the parent's code with the tiebreak: %q", got)
+	}
+	if GenericCandidates("handler.ts", "", Slots) != nil {
+		t.Error("a file at the root has no folder to climb")
+	}
+}
+
+func TestGenerateFromPath_prefixLeadsTheClimb(t *testing.T) {
+	t.Run("CFPCD-B06: The module prefix leads every code of the climb", func(t *testing.T) {})
+	p := "functions/job-status/handler.ts"
+	first := GenerateAt("job-status", "AU", Slots)
+	got := GenerateFromPathWithPrefix(p, "handler", "AU", true, map[string]bool{first: true})
+	rest := Slots - 2
+	if want := "AU" + Generate("functions")[:1] + GenerateAt("job-status", "", rest)[:rest-1]; got != want {
+		t.Errorf("want %q, got %q", want, got)
+	}
+}
+
 func TestGenerateFromPath_artifactSuffixesShareTheBase(t *testing.T) {
 	t.Run("CFPCD-B03: The code comes from the unit's name the caller gives", func(t *testing.T) {})
 	want := GenerateFromPath("a/Login.tsx", "Login", false, map[string]bool{})

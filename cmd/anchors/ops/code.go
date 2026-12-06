@@ -127,7 +127,11 @@ uses them, choose the code by hand, validate it with --check, and say why in its
 			switch {
 			case prefix != "":
 				canonical = code.GenerateWithPrefix(name, prefix)
-				unique = code.GenerateUniqueWithPrefix(name, prefix, taken)
+				if strings.ContainsRune(args[0], '/') {
+					unique = code.GenerateFromPathWithPrefix(args[0], name, prefix, cfg.DialectAt(args[0]).IsGenericBasename(cfg.UnitName(args[0])), taken)
+				} else {
+					unique = code.GenerateUniqueWithPrefix(name, prefix, taken)
+				}
 			case strings.ContainsRune(args[0], '/'):
 				canonical = code.Generate(name)
 				unique = code.GenerateFromPath(args[0], cfg.UnitName(args[0]), cfg.DialectAt(args[0]).IsGenericBasename(cfg.UnitName(args[0])), taken)

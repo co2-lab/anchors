@@ -563,6 +563,7 @@
   "gate.code_conforms.why_suffix": "o sufixo de um cenário é `#` e dois dígitos, não `%s`",
   "gate.code_conforms.foreign_definition": "a spec define `%s` (linha %s) sob o código de outra unidade — uma regra mora na spec da sua unidade, `%s`: defina-a lá, ou cite-a aqui sem defini-la.",
   "gate.code_conforms.fix_saturated": "o gerador não acha código livre para este arquivo: escolha um à mão e diga por quê (`@code-chosen: <por quê>`)",
+  "gate.code_conforms.fix_shared": "outros arquivos também têm este código (%s): qual fica com ele é julgamento — dê aos outros códigos próprios (`anchors code <caminho>`)",
   "gate.code_conforms.fix_unit_code": "é o código da unidade, usado como código próprio do arquivo: dê ao arquivo um código próprio (`anchors check --fix` depois de remover a linha), ou corrija o código da unidade na spec dela",
   "gate.mutants_concluded.skip_not_code": "só um arquivo de código tem mutantes",
   "gate.mutants_concluded.no_signal": "nenhuma execução de mutação ingerida para este arquivo — o `mutation-score` pede uma",

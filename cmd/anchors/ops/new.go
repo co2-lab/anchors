@@ -626,7 +626,7 @@ func resolveNewCode(root, nameOrPath string) (string, error) {
 			}
 		}
 		if prefix != "" {
-			return code.GenerateUniqueWithPrefix(cfg.UnitName(nameOrPath), prefix, taken), nil
+			return code.GenerateFromPathWithPrefix(nameOrPath, cfg.UnitName(nameOrPath), prefix, cfg.DialectAt(nameOrPath).IsGenericBasename(cfg.UnitName(nameOrPath)), taken), nil
 		}
 		return code.GenerateFromPath(nameOrPath, cfg.UnitName(nameOrPath), cfg.DialectAt(nameOrPath).IsGenericBasename(cfg.UnitName(nameOrPath)), taken), nil
 	}

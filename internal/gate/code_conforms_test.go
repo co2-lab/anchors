@@ -188,6 +188,98 @@ func TestCodeConforms_generatedAndLinks(t *testing.T) {
 	})
 }
 
+func TestCodeConforms_genericClimb(t *testing.T) {
+	t.Run("CDCNC-B16: A generic file name passes with a code of the climb, and the fix climbs too", func(t *testing.T) {})
+	cfg := testkit.WithComments(&config.Config{Dialect: &config.Dialect{GenericBasenames: []string{"handler"}}})
+	p1, p2 := "functions/job-status/handler.feature", "functions/job-state/handler.feature"
+	c1 := code.GenericCandidates(p1, "", code.Slots)
+	node := mapx.Node{ID: p1, Kind: mapx.KindFeature, Layer: "feature"}
+	feat := func(own string) string { return "# @anchors\n#   code: " + own + "\n#   ref: JBSTS\n" }
+	if v, msg := checkCodeConforms(feat(c1[1]), node, "", nil, cfg); v != Pass {
+		t.Errorf("a climbed code passes: %s %v %s", c1[1], v, msg)
+	}
+	root := t.TempDir()
+	writeFile(t, root, p1, feat("ZZQQK"))
+	writeFile(t, root, p2, feat("ZZQQW"))
+	g := &mapx.Graph{Nodes: []mapx.Node{
+		{ID: "functions/job-status/handler.spec.md", Kind: mapx.KindSpec, Code: c1[0], FileCode: c1[0], Layer: "spec"},
+		node, {ID: p2, Kind: mapx.KindFeature, Layer: "feature"},
+	}}
+	got := map[string]string{}
+	for _, f := range PlanCodeFixes(root, cfg, g) {
+		if f.Kind == "own" {
+			got[f.Path] = f.New
+		}
+	}
+	if got[p1] == "" || got[p2] == "" || got[p1] == got[p2] || got[p1] == c1[0] {
+		t.Errorf("each file gets a distinct free code of its climb: %v", got)
+	}
+}
+
+func TestPlanCodeFixes_sharedOwnCode(t *testing.T) {
+	t.Run("CDCNC-B11: What no rule can fix is given no code, with what a person decides", func(t *testing.T) {})
+	cfg := testkit.WithComments(nil)
+	root := t.TempDir()
+	writeFile(t, root, "src/a.go", goHeader("ZZQQK", "PYFLW"))
+	writeFile(t, root, "src/b.go", goHeader("ZZQQK", "PYFLW"))
+	g := &mapx.Graph{Nodes: []mapx.Node{
+		{ID: "src/a.go", Kind: mapx.KindCode, FileCode: "ZZQQK", Layer: "code"},
+		{ID: "src/b.go", Kind: mapx.KindCode, FileCode: "ZZQQK", Layer: "code"},
+	}}
+	fixes := PlanCodeFixes(root, cfg, g)
+	if len(fixes) != 2 {
+		t.Fatalf("both files are listed: %+v", fixes)
+	}
+	for _, f := range fixes {
+		other := "src/b.go"
+		if f.Path == "src/b.go" {
+			other = "src/a.go"
+		}
+		if f.New != "" || !strings.Contains(f.Why, other) {
+			t.Errorf("a code more than one file holds is left to judgment, naming the others: %+v", f)
+		}
+	}
+}
+
+func TestCodeConforms_inherited(t *testing.T) {
+	t.Run("CDCNC-B17: A changed file is charged only for the codes the change wrote", func(t *testing.T) {})
+	root := t.TempDir()
+	git := func(args ...string) {
+		cmd := exec.Command("git", append([]string{"-C", root, "-c", "user.email=t@t", "-c", "user.name=t"}, args...)...)
+		cmd.Env = shell.WithoutRepoEnv(os.Environ())
+		if out, err := cmd.CombinedOutput(); err != nil {
+			t.Fatalf("git %v: %v %s", args, err, out)
+		}
+	}
+	git("init", "-q")
+	old := goHeader("ZZQQK", "PYFLW") + "// cites PYFLW-B1 the old way\nfunc A() {}\n"
+	writeFile(t, root, "src/pay_flow.go", old)
+	git("add", "-A")
+	git("commit", "-qm", "legacy")
+	cfg := testkit.WithComments(nil)
+	cfg.Alterados = []string{"src/pay_flow.go"}
+	cfg.ChangedBase = "HEAD"
+	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "src/pay_flow.spec.md", Kind: mapx.KindSpec, Code: "PYFLW"}}}
+	node := mapx.Node{ID: "src/pay_flow.go", Kind: mapx.KindCode, Layer: "code"}
+	edited := strings.Replace(old, "the old way", "as it was", 1)
+	if v, msg := checkCodeConforms(edited, node, root, g, cfg); v != Pass {
+		t.Errorf("a word edited charges nothing inherited: %v %s", v, msg)
+	}
+	added := edited + "// and PYFLW-B2#1\n"
+	if v, msg := checkCodeConforms(added, node, root, g, cfg); v != Fail || !strings.Contains(msg, "PYFLW-B2#1") || strings.Contains(msg, "PYFLW-B1") || strings.Contains(msg, "ZZQQK") {
+		t.Errorf("only the added sub-code is charged: %v %s", v, msg)
+	}
+	recoded := strings.Replace(edited, "ZZQQK", "ZZQQW", 1)
+	if v, msg := checkCodeConforms(recoded, node, root, g, cfg); v != Fail || !strings.Contains(msg, "ZZQQW") {
+		t.Errorf("an own code the change wrote is charged: %v %s", v, msg)
+	}
+	cfg.ChangedBase = ""
+	cfg.Alterados = nil
+	if v, msg := checkCodeConforms(edited, node, root, g, cfg); v != Fail || !strings.Contains(msg, "ZZQQK") || !strings.Contains(msg, "PYFLW-B1") {
+		t.Errorf("--all judges what the file holds: %v %s", v, msg)
+	}
+}
+
 func TestCodeConforms_implicitInCatalog(t *testing.T) {
 	t.Run("CDCNC-B08: The gate runs undeclared, from the catalog", func(t *testing.T) {
 		found := false

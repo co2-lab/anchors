@@ -27,7 +27,8 @@ with `enabled: false`; `anchors code fix` rewrites what it charges.
 **A change is charged for the codes it wrote.** An incremental check judges a change's impact
 radius, and a file the change did not edit keeps the codes it had: the gate judges only the files
 that changed, and `check --all` judges every file — the sweep that finds the codes already there.
-A file `anchors docs build` generates is not judged — its codes are its specs', judged at the
+Within a changed file, what it held at the base is inherited: its own code is judged when the
+change writes it, a sub-code when the change adds it. A file `anchors docs build` generates is not judged — its codes are its specs', judged at the
 source —, and a link's destination is a URL: its fragment is a heading's slug, not a code.
 
 **A code chosen by hand is allowed, and says so.** The generator's spec says a person may pick
@@ -65,11 +66,13 @@ cannot be told, or would merge two rules.
 | `CDCNC-B08` | The catalog holds the gate for every governed kind, blocking, and `init` does not seed it: it runs undeclared. (`ImplicitCatalog`) |
 | `CDCNC-B09` | `PlanCodeFixes` gives each own code the gate fails the code the generator gives the file now — an owner's, a file whose header refs no unit, from the unit's name, another's from its name and type —, unique against every code of the map and every code the plan gave; it marks an owner's fix as the unit's. (`PlanCodeFixes`) |
 | `CDCNC-B10` | `PlanCodeFixes` gives each malformed sub-code the code it stands for — prefix and letters upper case, the number in two digits up to 99 and three from 100, the suffix in two digits. |
-| `CDCNC-B11` | `PlanCodeFixes` gives no code, saying what a person decides, to: a number past 999 or three letters; a token whose rule the spec defines while it defines the code it stands for too — renaming would merge two rules —; a rule defined under another unit's code; a unit's code held as the own code of a file that refs it; an own code the generator finds no free code for. |
+| `CDCNC-B11` | `PlanCodeFixes` gives no code, saying what a person decides, to: a number past 999 or three letters; a token whose rule the spec defines while it defines the code it stands for too — renaming would merge two rules —; a rule defined under another unit's code; a unit's code held as the own code of a file that refs it; an own code more than one file holds — which keeps it is a judgment, and the fix names the others —; an own code the generator finds no free code for. |
 | `CDCNC-B12` | `RewriteSubCodes` rewrites, in a text, only the tokens it is given, each as its code, and says how many. (`RewriteSubCodes`) |
 | `CDCNC-B13` | In a check that names the files changed — `--changed`, `--index`, `--base` —, a file of the impact radius the change did not edit is skipped, saying so: a change is charged for the codes it wrote. `--all` names none and judges every file. (`Config.Alterados`) |
 | `CDCNC-B14` | A file carrying the marker `anchors docs build` writes is skipped, saying so: its codes are the specs' it was built from, judged at their source; `PlanCodeFixes` plans no fix in it, since the next build would write it back. (`doct.IsGenerated`) |
 | `CDCNC-B15` | A markdown link's destination — `](target)` — and a reference definition's — `[label]: target` — are not read for sub-codes: a fragment is the slug markdown makes of a heading, not a code; the link's text still is. (`withoutLinkTargets`) |
+| `CDCNC-B16` | A file whose name the project calls generic (`dialect.generic_basenames`) also passes with any code the generator gives climbing its folders (`CFPCD-B05`), at its path or a past one; `PlanCodeFixes` gives it the first of them free, as `new` and `code` do. (`genericCandidate`, `code.GenericCandidates`) |
+| `CDCNC-B17` | In an incremental check, what the file held at the base the change is measured from is inherited: its own code is judged only when the change wrote it — a new file, or a `code:` that differs from the base's —, and a malformed sub-code or a foreign definition only as many times as the change added it. A file renamed in the change is read at its past path; `--all` has no base and judges what every file holds. (`contentAtBase`, `Config.ChangedBase`) |
 
 ## Errors
 

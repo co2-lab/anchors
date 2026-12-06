@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:3d382bd7407fd733 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:ca1c31da66b1ee1e — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -7176,6 +7176,10 @@ is what the test proves.
 
 - [Same-named units get distinct, deterministic codes](layers/infra.md#cfpcd--codefrompath--the-most-meaningful-unique-code-for-a-unit-given-its-file-path) `CFPCD-I01`
 
+- [A generic file name climbs the folders while the codes are taken](layers/infra.md#cfpcd--codefrompath--the-most-meaningful-unique-code-for-a-unit-given-its-file-path) `CFPCD-B05`
+
+- [The module prefix leads every code of the climb](layers/infra.md#cfpcd--codefrompath--the-most-meaningful-unique-code-for-a-unit-given-its-file-path) `CFPCD-B06`
+
 - [The state files live in the project's state folder](layers/infra.md#dmstd--daemonstate--the-background-watchers-state-files-pid-pause-flag-log-and-meta) `DMSTD-B01`
 
 - [Running answers the live PID and 0 otherwise](layers/infra.md#dmstd--daemonstate--the-background-watchers-state-files-pid-pause-flag-log-and-meta) `DMSTD-B02`
@@ -9383,6 +9387,10 @@ is what the test proves.
 - [A file anchors docs build generated is not judged](layers/spec.md#cdcnc-b14--a-file-anchors-docs-build-generated-is-not-judged) `CDCNC-B14`
 
 - [A link's destination is not read for codes](layers/spec.md#cdcnc-b15--a-links-destination-is-not-read-for-codes) `CDCNC-B15`
+
+- [A generic file name passes with a code of the climb, and the fix climbs too](layers/spec.md#cdcnc-b16--a-generic-file-name-passes-with-a-code-of-the-climb-and-the-fix-climbs-too) `CDCNC-B16`
+
+- [A changed file is charged only for the codes the change wrote](layers/spec.md#cdcnc-b17--a-changed-file-is-charged-only-for-the-codes-the-change-wrote) `CDCNC-B17`
 
 - [An outcome with no answer fails, named with its provider](layers/spec.md#flotf-b01--an-outcome-with-no-answer-fails-named-with-its-provider) `FLOTF-B01`
 

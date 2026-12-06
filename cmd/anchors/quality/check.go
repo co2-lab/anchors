@@ -272,6 +272,7 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 			// confronts its dependents, and climbs no further.
 			if !all {
 				defer setScopeBase(cmp.Or(baseCommit, "HEAD"))()
+				cfg.ChangedBase = cmp.Or(baseCommit, "HEAD")
 			}
 			nodes, scope, err := selectNodes(g, cfg, all, changed, absRoot)
 			if err != nil {

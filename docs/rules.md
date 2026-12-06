@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:eaea4d283a431dc2 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:bf8752befc32e06d — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -7910,6 +7910,10 @@ in `layers/`.
 
 - [CFPCD-B04 — A file name that is not generic gives the generator's code for that name when it is free.](layers/infra.md#cfpcd--codefrompath--the-most-meaningful-unique-code-for-a-unit-given-its-file-path)
 
+- [CFPCD-B05 — When the parent folder's code is taken, a generic file name takes the first free code climbing the folders: for each folder above the parent, nearest first, its first letter and the parent's letters filling the rest, then its first two letters and one fewer of the parent's, while the parent keeps one; a folder's and the parent's letters are those the generator compresses their names to. Every one taken, the parent's code with the collision tiebreak. (`GenericCandidates`)](layers/infra.md#cfpcd--codefrompath--the-most-meaningful-unique-code-for-a-unit-given-its-file-path)
+
+- [CFPCD-B06 — With the layer's module prefix, the prefix leads every code of the climb and the folders fill what it leaves. (`GenerateFromPathWithPrefix`)](layers/infra.md#cfpcd--codefrompath--the-most-meaningful-unique-code-for-a-unit-given-its-file-path)
+
 - [CFPCD-I01 — Two units with the same base name get different codes, and the same path with the same taken codes gets the same code.](layers/infra.md#cfpcd--codefrompath--the-most-meaningful-unique-code-for-a-unit-given-its-file-path)
 
 ### [DMSTD — DaemonState — the background watcher's state files: PID, pause flag, log and meta](layers/infra.md#dmstd--daemonstate--the-background-watchers-state-files-pid-pause-flag-log-and-meta)
@@ -10316,7 +10320,7 @@ in `layers/`.
 
 - [CDCNC-B10 — `PlanCodeFixes` gives each malformed sub-code the code it stands for — prefix and letters upper case, the number in two digits up to 99 and three from 100, the suffix in two digits.](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
 
-- [CDCNC-B11 — `PlanCodeFixes` gives no code, saying what a person decides, to: a number past 999 or three letters; a token whose rule the spec defines while it defines the code it stands for too — renaming would merge two rules —; a rule defined under another unit's code; a unit's code held as the own code of a file that refs it; an own code the generator finds no free code for.](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
+- [CDCNC-B11 — `PlanCodeFixes` gives no code, saying what a person decides, to: a number past 999 or three letters; a token whose rule the spec defines while it defines the code it stands for too — renaming would merge two rules —; a rule defined under another unit's code; a unit's code held as the own code of a file that refs it; an own code more than one file holds — which keeps it is a judgment, and the fix names the others —; an own code the generator finds no free code for.](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
 
 - [CDCNC-B12 — `RewriteSubCodes` rewrites, in a text, only the tokens it is given, each as its code, and says how many. (`RewriteSubCodes`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
 
@@ -10325,6 +10329,10 @@ in `layers/`.
 - [CDCNC-B14 — A file carrying the marker `anchors docs build` writes is skipped, saying so: its codes are the specs' it was built from, judged at their source; `PlanCodeFixes` plans no fix in it, since the next build would write it back. (`doct.IsGenerated`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
 
 - [CDCNC-B15 — A markdown link's destination — `](target)` — and a reference definition's — `[label]: target` — are not read for sub-codes: a fragment is the slug markdown makes of a heading, not a code; the link's text still is. (`withoutLinkTargets`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
+
+- [CDCNC-B16 — A file whose name the project calls generic (`dialect.generic_basenames`) also passes with any code the generator gives climbing its folders (`CFPCD-B05`), at its path or a past one; `PlanCodeFixes` gives it the first of them free, as `new` and `code` do. (`genericCandidate`, `code.GenericCandidates`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
+
+- [CDCNC-B17 — In an incremental check, what the file held at the base the change is measured from is inherited: its own code is judged only when the change wrote it — a new file, or a `code:` that differs from the base's —, and a malformed sub-code or a foreign definition only as many times as the change added it. A file renamed in the change is read at its past path; `--all` has no base and judges what every file holds. (`contentAtBase`, `Config.ChangedBase`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
 
 ### [FLOTF — FailureOutcomes — each failure a provider declares is answered by who imports it](layers/spec.md#flotf--failureoutcomes--each-failure-a-provider-declares-is-answered-by-who-imports-it)
 

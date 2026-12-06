@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CFPCD
-  updated_at: 2026-10-19
+  updated_at: 2026-12-06
   layer: infra
 -->
 # CodeFromPath — the most meaningful unique code for a unit, given its file path
@@ -13,7 +13,10 @@ When a code is generated for a file rather than a name, the file name is not alw
 In `functions/manage-metadata/handler.ts` the unit is "manage-metadata": "handler" is a role inside the
 folder, shared by every sibling unit. For such generic file names (handler, index, main, types, route,
 routes, schema, config, resource, mod) the parent folder is the identity, and the code is generated from
-it. Otherwise the code comes from the file name.
+it. When the parent folder's code is taken — seventeen `handler.feature` files of one project met
+in one name —, the folders above tell the files apart: the grandparent's first letter and the parent's
+letters filling the rest, then more of the grandparent and less of the parent, then the same with the
+folder above, up to the root. Otherwise the code comes from the file name.
 
 The unit's base name drops the artifact suffixes, so the spec, the feature and the test of a unit all
 compress the same name as its code file. The result is always unique against the codes already taken,
@@ -36,6 +39,8 @@ first.
 | `CFPCD-B02` | A unit whose file name the caller says is generic takes its code from its parent folder's name; one with no parent folder keeps its own name. (`GenerateFromPath`) |
 | `CFPCD-B03` | The code comes from the unit's name the caller gives — the basename without what the project's layers add to it (`config.UnitName`) —, so every artifact of a unit compresses the same name. (`GenerateFromPath`) |
 | `CFPCD-B04` | A file name that is not generic gives the generator's code for that name when it is free. |
+| `CFPCD-B05` | When the parent folder's code is taken, a generic file name takes the first free code climbing the folders: for each folder above the parent, nearest first, its first letter and the parent's letters filling the rest, then its first two letters and one fewer of the parent's, while the parent keeps one; a folder's and the parent's letters are those the generator compresses their names to. Every one taken, the parent's code with the collision tiebreak. (`GenericCandidates`) |
+| `CFPCD-B06` | With the layer's module prefix, the prefix leads every code of the climb and the folders fill what it leaves. (`GenerateFromPathWithPrefix`) |
 
 ## Invariants
 

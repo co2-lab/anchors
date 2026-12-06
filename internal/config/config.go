@@ -43,6 +43,10 @@ type Config struct {
 	// "mudou" de "foi afetado por quem mudou", e a perspectiva sozinha não distingue os
 	// dois. Medido: o `plano-alterado-justificado` acusou 8 arquivos quando 1 mudara.
 	Alterados []string `yaml:"-"`
+	// ChangedBase is the commit an incremental check measures the change from — `HEAD`, or
+	// the base `--base` resolved —; empty in `--all`. A gate that charges a change for what it
+	// wrote reads the file there to tell what it inherited. Not configuration.
+	ChangedBase string `yaml:"-"`
 
 	// Enabled: o INTERRUPTOR do projeto. `enabled: false` congela o Anchors inteiro —
 	// nenhum comando que escreve roda, e os que leem avisam antes de responder.
