@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CDCNC
-  updated_at: 2026-12-05
+  updated_at: 2026-12-06
   layer: spec
 -->
 # CodeConforms — every code is one Anchors' rules give
@@ -23,6 +23,10 @@ a failure stops the commit, since what it confronts is Anchors' own grammar, the
 (`CNFGO-B93`) — a code off the rules is read by no gate, and nothing else would stop it. A
 project declares it to make it inform (`blocking: false`) or to narrow it, and switches it off
 with `enabled: false`; `anchors code fix` rewrites what it charges.
+
+**A change is charged for the codes it wrote.** An incremental check judges a change's impact
+radius, and a file the change did not edit keeps the codes it had: the gate judges only the files
+that changed, and `check --all` judges every file — the sweep that finds the codes already there.
 
 **A code chosen by hand is allowed, and says so.** The generator's spec says a person may pick
 a more readable code; `@code-chosen: <why>` in the header records that decision, and the gate
@@ -61,6 +65,7 @@ cannot be told, or would merge two rules.
 | `CDCNC-B10` | `PlanCodeFixes` gives each malformed sub-code the code it stands for — prefix and letters upper case, the number in two digits up to 99 and three from 100, the suffix in two digits. |
 | `CDCNC-B11` | `PlanCodeFixes` gives no code, saying what a person decides, to: a number past 999 or three letters; a token whose rule the spec defines while it defines the code it stands for too — renaming would merge two rules —; a rule defined under another unit's code; a unit's code held as the own code of a file that refs it; an own code the generator finds no free code for. |
 | `CDCNC-B12` | `RewriteSubCodes` rewrites, in a text, only the tokens it is given, each as its code, and says how many. (`RewriteSubCodes`) |
+| `CDCNC-B13` | In a check that names the files changed — `--changed`, `--index`, `--base` —, a file of the impact radius the change did not edit is skipped, saying so: a change is charged for the codes it wrote. `--all` names none and judges every file. (`Config.Alterados`) |
 
 ## Errors
 

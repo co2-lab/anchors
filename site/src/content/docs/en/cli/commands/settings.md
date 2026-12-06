@@ -107,6 +107,7 @@ Commands of the same family — what tells each apart:
 | [`anchors new`](/docs/cli/commands/new/) | Emit the skeleton of an artifact (spec, feature, test, plan…) per the ruler |
 | [`anchors code`](/docs/cli/commands/code/) | Generate a unique identity code for a new unit |
 | [`anchors guide`](/docs/cli/commands/guide/) | Print the Anchors guides for AI agents |
+| [`anchors journey`](/docs/cli/commands/journey/) | Work with the journeys of the product doctrine: the combinations each rule decides |
 | [`anchors docs`](/docs/cli/commands/docs/) | Compile the documentation from the templates in `doct/` |
 | [`anchors install-hooks`](/docs/cli/commands/install-hooks/) | Install the git pre-commit that runs the gates over staged files |
 | [`anchors migrate`](/docs/cli/commands/migrate/) | Bring the Anchors files up to the current format |

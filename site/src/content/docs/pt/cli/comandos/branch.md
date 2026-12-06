@@ -15,12 +15,16 @@ Confronts the branch flow anchors.yaml declares:
       review:     [develop, "hotfix/*"]
       production: [review, "hotfix/*"]
     protected: [review, production]
+    propagate:
+      production: [review, develop]   # every hotfix goes back
+    propagate_within: 1d
 
   anchors branch check --head develop --base review   a pull request's pair
   anchors branch check --push --ref production --sha <sha>
                                                         a push: the merged pull request that made it
   anchors branch guard                                   the hooks: no commit on a protected branch
   anchors branch flow [--json]                           the flow, and the branches the copy knows in it
+  anchors branch propagation [--json]                    what each branch still has to carry over (propagate:)
 
 In a CI, check reads its sides from the environment: GITHUB_EVENT_NAME, GITHUB_HEAD_REF and
 GITHUB_BASE_REF for a pull request, GITHUB_REF_NAME and GITHUB_SHA for a push. A push asks
@@ -113,6 +117,39 @@ anchors branch guard [flags]
 
 | Flag | Padrão | O que faz |
 | --- | --- | --- |
+| `--root` | `.` | project root |
+
+### `anchors branch propagation`
+
+Say what each branch still has to carry to the branches the flow propagates it to.
+
+```text
+Confronts branch_flow.propagate — every commit of a branch reaches the branches it propagates
+to, a hotfix on production going back to review and develop — with the branches the copy has,
+as they are (no fetch): for each pair, the commits the destination lacks and since when, and
+whether they waited past propagate_within.
+
+The same confrontation refuses work into a destination that does not bring what is overdue:
+a pull request (anchors branch check), a push (branch check --push, and the pre-push hook with
+--pre-push, which reads the refs git sends on stdin).
+
+With --json, writes anchors.propagation/v1.
+```
+
+#### Uso
+
+```bash
+anchors branch propagation [flags]
+```
+
+#### Flags
+
+| Flag | Padrão | O que faz |
+| --- | --- | --- |
+| `--conflicts` |  | also say the files each pair's merge would leave in conflict |
+| `--json` |  | write the report as anchors.propagation/v1 |
+| `--pre-push` |  | confront the refs a push sends (git's pre-push stdin) |
+| `--remote` | `origin` | the remote whose branches are read |
 | `--root` | `.` | project root |
 
 ## Versões, changelog, pull requests e pipeline — família

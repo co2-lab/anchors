@@ -24,7 +24,8 @@ empty-state skeleton never rendered — every line covered, every branch not.
 The lcov format carries branches (`BRDA`) whatever the language that wrote it, and the coverage
 ingestion keeps them on the node: how many, and the ones no suite took. A branch never taken on a
 line where the mutation run also found mutants no test ran is reported apart as likely dead —
-nothing the tests do reaches it.
+nothing the tests do reaches it. Only a mutation run as wide as the coverage tells that: an
+`isolated` run ran the unit's own test, and a mutant it left unrun says that test skips the line.
 
 ## Declaring it
 

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:8490a10f24d3bb45 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:558ba811f33cc392 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -4003,6 +4003,8 @@ is what the test proves.
 - [Nothing to measure is skipped or pending](layers/gate.md#brcvb--branchcoverage--the-tests-take-the-branches-the-code-has) `BRCVB-B04`
 
 - [Branch coverage reads a file with nothing to cover as line coverage does](layers/gate.md#brcvb--branchcoverage--the-tests-take-the-branches-the-code-has) `BRCVB-B05`
+
+- [An isolated mutation marks no branch dead](layers/gate.md#brcvb--branchcoverage--the-tests-take-the-branches-the-code-has) `BRCVB-B06`
 
 - [A bypass with no test passed in a suite that runs its path fails](layers/gate.md#byprs--bypassproven--a-path-the-code-skips-while-a-test-runs-is-run-by-a-suite-that-reaches-it) `BYPRS-B01`
 
@@ -8780,6 +8782,8 @@ is what the test proves.
 
 - [The lines where a mutant survived are recorded](layers/mapa.md#sgina-b37--the-lines-where-a-mutant-survived-are-recorded) `SGINA-B37`
 
+- [An isolated mutation keeps the uncovered lines of a wider run](layers/mapa.md#sgina-b38--an-isolated-mutation-keeps-the-uncovered-lines-of-a-wider-run) `SGINA-B38`
+
 - [The lock is a file beside the map with its owner](layers/mapa.md#mplck-b01--the-lock-is-a-file-beside-the-map-with-its-owner) `MPLCK-B01`
 
 - [A second writer waits for the first](layers/mapa.md#mplck-b02--a-second-writer-waits-for-the-first) `MPLCK-B02`
@@ -9373,6 +9377,8 @@ is what the test proves.
 - [What no rule can fix is given no code, with what a person decides](layers/spec.md#cdcnc-b11--what-no-rule-can-fix-is-given-no-code-with-what-a-person-decides) `CDCNC-B11`
 
 - [RewriteSubCodes rewrites only the tokens it is given](layers/spec.md#cdcnc-b12--rewritesubcodes-rewrites-only-the-tokens-it-is-given) `CDCNC-B12`
+
+- [An incremental check judges only the files the change edited](layers/spec.md#cdcnc-b13--an-incremental-check-judges-only-the-files-the-change-edited) `CDCNC-B13`
 
 - [An outcome with no answer fails, named with its provider](layers/spec.md#flotf-b01--an-outcome-with-no-answer-fails-named-with-its-provider) `FLOTF-B01`
 

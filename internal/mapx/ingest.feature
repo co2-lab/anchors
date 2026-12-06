@@ -2,7 +2,7 @@
 # @anchors
 #   code: INFTD
 #   ref: SGINA
-#   updated_at: 2026-12-05
+#   updated_at: 2026-12-06
 #   layer: feature
 
 @SGINA
@@ -248,3 +248,9 @@ Feature: SignalIngestion — hanging the runner's results on the map's nodes
     Given a mutation report with survivors on three lines
     When it is ingested, and its signal is adopted by a new one
     Then the node reads the same lines back, and so does the adopting signal
+
+  @SGINA-B38 @unit-level
+  Scenario: An isolated mutation keeps the uncovered lines of a wider run
+    Given a full mutation run with uncovered lines, ingested at the node's revision
+    When an isolated run is ingested over it, then another at a new revision, then one with no scope and an isolated one over it
+    Then the full run's lines stay, the run at the new revision replaces them, and the lines with no scope stay

@@ -17,7 +17,8 @@ Once the application runs, the log has the context that answers it.
 
 Three conclusions, and all three are progress:
 
-  cause found    write it beside the rule — the handling can stop being generic
+  cause found    `@cause: <what> → <the rule that now decides it>` — the incident
+                 becomes a rule, with its scenario (failure-cause-closed)
   resilient      `@resilient: <reason>` — it leaves the radar without leaving the record
   still unknown  `@observing: <what was ruled out>` — different from nobody having looked
 
@@ -35,7 +36,7 @@ anchors failures [flags]
 
 | Flag | Padrão | O que faz |
 | --- | --- | --- |
-| `--all` |  | also list the failures that already carry a conclusion (resilient or under observation) |
+| `--all` |  | also list the failures that already carry a conclusion (a cause found, resilient, or under observation) |
 | `--map` |  | path to the map |
 | `--root` | `.` | project root |
 

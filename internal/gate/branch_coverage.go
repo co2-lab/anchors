@@ -64,8 +64,12 @@ func checkBranchCoverage(content string, n mapx.Node, root string, g *mapx.Graph
 	if e := gateEntry(cfg, "branch-coverage"); e.MinPercent != nil {
 		floor = *e.MinPercent
 	}
+	// Likely dead asks that no suite reach the line, so it reads the mutation of a run as
+	// wide as the coverage: an isolated run ran the unit's own test only, and a mutant it
+	// left unrun on a line another suite runs proves nothing dead — 39 branches of a project
+	// were charged so after an isolated ingestion.
 	var dead []int
-	if !n.MutationStale() {
+	if !n.MutationStale() && n.Signal.NoCoverageScope != "isolated" {
 		for _, l := range n.Signal.NoCoverageLines() {
 			if byLine[l] > 0 && !containsInt(dead, l) {
 				dead = append(dead, l)

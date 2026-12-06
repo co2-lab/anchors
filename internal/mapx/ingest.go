@@ -5,6 +5,7 @@
 package mapx
 
 import (
+	"cmp"
 	"path/filepath"
 	"sort"
 	"strconv"
@@ -849,6 +850,7 @@ func (s *TestSignal) AdoptMissingMutation(from *TestSignal) bool {
 	}
 	s.MutantsKilled, s.MutantsSurvived, s.MutationScore = from.MutantsKilled, from.MutantsSurvived, from.MutationScore
 	s.MutantsNoCoverage, s.NoCoverageAt, s.SurvivedAt = from.MutantsNoCoverage, from.NoCoverageAt, from.SurvivedAt
+	s.NoCoverageScope = from.NoCoverageScope
 	s.MutantsIgnored, s.MutantsTimedOut, s.MutantsStatic = from.MutantsIgnored, from.MutantsTimedOut, from.MutantsStatic
 	s.MutationLow, s.MutationHigh = from.MutationLow, from.MutationHigh
 	s.MutationByScope = cloneScopes(from.MutationByScope)
@@ -936,7 +938,13 @@ func (g *Graph) IngestMutationScoped(byFile map[string]FileMutation, scope, now 
 			n.Signal.MutantsStatic = mu.Static
 			n.Signal.MutationScore = mu.Score
 			n.Signal.MutationLow, n.Signal.MutationHigh = low, high
-			n.Signal.NoCoverageAt = encodeRanges(mu.NoCoverageAt)
+			// The lines no test ran a mutant on are kept from the widest run at this revision:
+			// an isolated run after a full one at the same content would trade "no suite runs
+			// it" for "its own test does not", and a likely dead branch is read from them.
+			if scope != "isolated" || !widerNoCoverage(n) {
+				n.Signal.NoCoverageAt = encodeRanges(mu.NoCoverageAt)
+				n.Signal.NoCoverageScope = cmp.Or(scope, "unscoped")
+			}
 			n.Signal.SurvivedAt = encodeRanges(mu.SurvivedAt)
 			if scope != "" {
 				if n.Signal.MutationByScope == nil {
@@ -1240,6 +1248,14 @@ func (s *TestSignal) SurvivedLines() []int {
 		return nil
 	}
 	return decodeRanges(s.SurvivedAt)
+}
+
+// widerNoCoverage says the node keeps uncovered lines from a run wider than an isolated one,
+// measured at the node's revision. Lines a map kept before their scope was recorded have
+// no scope, and an isolated run may have written them: they are not taken as wider.
+func widerNoCoverage(n *Node) bool {
+	s := n.Signal
+	return s.NoCoverageScope != "" && s.NoCoverageScope != "isolated" && s.MutationAtRev != "" && s.MutationAtRev == n.Rev
 }
 
 // NoCoverageLines are the lines of the mutants no test ran, as the signal keeps them.

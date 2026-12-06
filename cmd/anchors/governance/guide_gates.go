@@ -131,6 +131,9 @@ func listGates(w io.Writer, cfg *config.Config, all bool) {
 	fmt.Fprintln(w, "\nA gate runs only where anchors.yaml declares it, except the implicit ones (`code-conforms`),")
 	fmt.Fprintln(w, "which run undeclared: declare one to change how it bars or what it confronts. `enabled: false`")
 	fmt.Fprintln(w, "on a gate's entry switches any gate off.")
+	fmt.Fprintln(w, "\nAn incremental check (`--changed`, `--index`, `--base`) runs the gates over the change's impact")
+	fmt.Fprintln(w, "radius: what depends on a changed file is confronted too. A gate that judges what a file says of")
+	fmt.Fprintln(w, "itself — `code-conforms` — judges only the files the change edited; `check --all` judges every file.")
 	fmt.Fprintln(w, "\n`anchors guide gates <gate>` explains one: what it measures, and the ways out of a failure.")
 }
 

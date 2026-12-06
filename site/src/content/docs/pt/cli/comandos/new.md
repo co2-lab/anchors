@@ -54,6 +54,7 @@ Comandos da mesma família — o que distingue cada um:
 | **`anchors new`** | Emit the skeleton of an artifact (spec, feature, test, plan…) per the ruler |
 | [`anchors code`](/pt/docs/cli/commands/code/) | Generate a unique identity code for a new unit |
 | [`anchors guide`](/pt/docs/cli/commands/guide/) | Print the Anchors guides for AI agents |
+| [`anchors journey`](/pt/docs/cli/commands/journey/) | Work with the journeys of the product doctrine: the combinations each rule decides |
 | [`anchors docs`](/pt/docs/cli/commands/docs/) | Compile the documentation from the templates in `doct/` |
 | [`anchors install-hooks`](/pt/docs/cli/commands/install-hooks/) | Install the git pre-commit that runs the gates over staged files |
 | [`anchors migrate`](/pt/docs/cli/commands/migrate/) | Bring the Anchors files up to the current format |

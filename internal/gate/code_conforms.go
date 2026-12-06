@@ -57,6 +57,13 @@ func checkCodeConforms(content string, n mapx.Node, root string, g *mapx.Graph, 
 	if isBinary(content) {
 		return Skip, i18n.T("gate.code_conforms.skip_binary")
 	}
+	// A change is charged for the codes it wrote. An incremental check hands the gate the
+	// change's impact radius, and a file of the radius the change did not edit keeps the codes
+	// it had: charging them barred a fix for 298 files it never touched. With the files that
+	// changed known, only they are judged; `--all` names none, and judges every file.
+	if cfg != nil && len(cfg.Alterados) > 0 && !actuallyChanged(n.ID, cfg.Alterados) {
+		return Skip, i18n.T("gate.code_conforms.skip_not_changed")
+	}
 	var findings []string
 	block := headerBlock(content, n, cfg)
 	if own, want, bare, bad := ownCodeOff(block, content, n, root, cfg); bad {

@@ -44,6 +44,11 @@ A stage with release: <product> writes, when it passes, the product's tag on its
 version the sha carries, and the tag's GitHub Release with its changelog (contents: write). A tag
 already on the sha is a rerun; on another sha, the version was released twice, and the record fails.
 
+When the branch flow declares propagate:, can-run also reports how far the stage's branch is from
+each branch the propagation ties it to — the commits each lacks and the files their merge would
+leave in conflict — and appends it to $GITHUB_STEP_SUMMARY: the release knows the distance before
+the merge is due. It informs only.
+
 A stage with when: { changed: [<glob>, …] } applies only to a merge that changes one of those
 files — against its first parent, and on a pull request against where it left the base.
 Another is skipped: branch check passes it, can-run says so, exits 0 and writes applies=false

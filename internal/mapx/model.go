@@ -411,6 +411,11 @@ type TestSignal struct {
 	// NoCoverageAt: the lines of those mutants, as ranges, measured at `MutationAtRev`.
 	// A branch never taken on a line where no test ran a mutant either is likely dead.
 	NoCoverageAt string `yaml:"no_coverage_at,omitempty"`
+	// NoCoverageScope is the scope of the run `NoCoverageAt` came from. An `isolated` run
+	// ran the unit's own test only: a mutant it left unrun says that test skips the line,
+	// not that nothing reaches it. A run with no scope is kept as `unscoped`; empty is a map
+	// written before the scope was kept.
+	NoCoverageScope string `yaml:"no_coverage_scope,omitempty"`
 	// SurvivedAt: the lines where a mutant survived, as ranges, measured at `MutationAtRev`.
 	// Each one asks a conclusion (`mutants-concluded`): a test that kills it, a mutation with
 	// no effect, or a behaviour no rule decided.

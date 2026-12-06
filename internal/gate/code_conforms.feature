@@ -80,3 +80,9 @@ Feature: CodeConforms — every code is one Anchors' rules give
     Given a text with three malformed codes and fixes for two of them
     When it is rewritten
     Then the two are rewritten and the third is left as written
+
+  @CDCNC-B13 @unit-level
+  Scenario: An incremental check judges only the files the change edited
+    Given a file with a code by hand in the impact radius of a change that did not edit it
+    When the gate confronts it with the changed files named, and again with none named
+    Then the first is skipped, saying the change did not edit it, and the second fails

@@ -139,6 +139,24 @@ func TestCodeConforms_subCodes(t *testing.T) {
 	})
 }
 
+func TestCodeConforms_onlyTheChanged(t *testing.T) {
+	t.Run("CDCNC-B13: An incremental check judges only the files the change edited", func(t *testing.T) {})
+	node := mapx.Node{ID: "src/pay_flow.go", Kind: mapx.KindCode, Layer: "code"}
+	cfg := testkit.WithComments(nil)
+	cfg.Alterados = []string{"src/other.go"}
+	if v, msg := checkCodeConforms(goHeader("ZZQQK", "PYFLW"), node, "", nil, cfg); v != Skip || !strings.Contains(msg, "did not edit") {
+		t.Errorf("a file of the radius the change did not edit is skipped: %v %s", v, msg)
+	}
+	cfg.Alterados = []string{"src/other.go", "src/pay_flow.go"}
+	if v, _ := checkCodeConforms(goHeader("ZZQQK", "PYFLW"), node, "", nil, cfg); v != Fail {
+		t.Errorf("a changed file is judged: %v", v)
+	}
+	cfg.Alterados = nil
+	if v, _ := checkCodeConforms(goHeader("ZZQQK", "PYFLW"), node, "", nil, cfg); v != Fail {
+		t.Errorf("with no file named (--all) every file is judged: %v", v)
+	}
+}
+
 func TestCodeConforms_implicitInCatalog(t *testing.T) {
 	t.Run("CDCNC-B08: The gate runs undeclared, from the catalog", func(t *testing.T) {
 		found := false

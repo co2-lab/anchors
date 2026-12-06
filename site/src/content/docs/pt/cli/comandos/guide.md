@@ -26,6 +26,8 @@ Subcommands print the guides for the specific rulers:
   anchors guide guide    how to write a guide (the ruler of a ruler)
   anchors guide header   the header block of every file (cross-cutting, mandatory)
   anchors guide navigation  an app's navigation (the screen's In and Out, the flag on each call)
+  anchors guide journey  the combinations no single unit decides (dimensions, each decided by a rule)
+  anchors guide measure  targets, limits and their headroom, triggers and values a record measures
   anchors guide monitor     waiting on a long process: watch 'anchors monitor' and react to each line
   anchors guide gates [gate]  the gates: what each one measures, whether it bars here, the ways out
   anchors guide work     how to work a card (the order, and a finding that is not its own)
@@ -163,6 +165,26 @@ the header block of every file (cross-cutting, mandatory).
 anchors guide header
 ```
 
+### `anchors guide journey`
+
+the combinations no single unit decides: dimensions, each combination decided by a rule.
+
+#### Uso
+
+```bash
+anchors guide journey
+```
+
+### `anchors guide measure`
+
+targets, limits and their headroom, triggers and values a record measures.
+
+#### Uso
+
+```bash
+anchors guide measure
+```
+
 ### `anchors guide monitor`
 
 waiting on a long process: watch `anchors monitor` and react to each line.
@@ -295,6 +317,7 @@ Comandos da mesma família — o que distingue cada um:
 | [`anchors new`](/pt/docs/cli/commands/new/) | Emit the skeleton of an artifact (spec, feature, test, plan…) per the ruler |
 | [`anchors code`](/pt/docs/cli/commands/code/) | Generate a unique identity code for a new unit |
 | **`anchors guide`** | Print the Anchors guides for AI agents |
+| [`anchors journey`](/pt/docs/cli/commands/journey/) | Work with the journeys of the product doctrine: the combinations each rule decides |
 | [`anchors docs`](/pt/docs/cli/commands/docs/) | Compile the documentation from the templates in `doct/` |
 | [`anchors install-hooks`](/pt/docs/cli/commands/install-hooks/) | Install the git pre-commit that runs the gates over staged files |
 | [`anchors migrate`](/pt/docs/cli/commands/migrate/) | Bring the Anchors files up to the current format |

@@ -654,6 +654,10 @@
         "slug": "docs/gates/architecture-tree"
       },
       {
+        "label": "cache-gone-decided",
+        "slug": "docs/gates/cache-gone-decided"
+      },
+      {
         "label": "client-version-current",
         "slug": "docs/gates/client-version-current"
       },
@@ -706,6 +710,10 @@
         "slug": "docs/gates/dep-honored"
       },
       {
+        "label": "failure-cause-closed",
+        "slug": "docs/gates/failure-cause-closed"
+      },
+      {
         "label": "failure-outcomes-answered",
         "slug": "docs/gates/failure-outcomes-answered"
       },
@@ -716,6 +724,14 @@
       {
         "label": "inventory-specified",
         "slug": "docs/gates/inventory-specified"
+      },
+      {
+        "label": "journey-decided",
+        "slug": "docs/gates/journey-decided"
+      },
+      {
+        "label": "journey-proven",
+        "slug": "docs/gates/journey-proven"
       },
       {
         "label": "layer-in-container",
@@ -824,6 +840,10 @@
       {
         "label": "schema-bound",
         "slug": "docs/gates/schema-bound"
+      },
+      {
+        "label": "shared-write-decided",
+        "slug": "docs/gates/shared-write-decided"
       },
       {
         "label": "states-designed",

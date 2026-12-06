@@ -2,7 +2,7 @@
 # @anchors
 #   code: BCFBR
 #   ref: BRCVB
-#   updated_at: 2026-12-05
+#   updated_at: 2026-12-06
 #   layer: feature
 
 @BRCVB
@@ -37,3 +37,9 @@ Feature: BranchCoverage — the tests take the branches the code has
     Given a file listed with no line, and a file a whole run of its suite left out
     When branch coverage confronts each
     Then the first is skipped and the second is a divergence
+
+  @BRCVB-B06 @unit-level
+  Scenario: An isolated mutation marks no branch dead
+    Given a missed branch on a line where an isolated mutation run left a mutant unrun
+    When branch coverage confronts the file
+    Then no branch is likely dead, and the same lines from a full run mark it dead

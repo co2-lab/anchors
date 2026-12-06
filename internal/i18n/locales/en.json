@@ -552,6 +552,7 @@
   "gate.header.code_taken": "the code `%s` is also the own code of %s — a code is the address of ONE file. Give this file another (`anchors code generate <name>`), or remove the `code:` line and let `anchors check --fix` generate one.",
   "gate.header.code_malformed": "the header's `%s: %s` is not an identity code — a code is upper-case letters and digits, %s characters long (`code_lengths`), so it is not read and the file has no identity. `anchors code generate <name>` gives one; `anchors recode` renames a code across the project.",
   "gate.code_conforms.skip_binary": "a binary file carries no code to confront",
+  "gate.code_conforms.skip_not_changed": "the change did not edit this file: its codes are judged when it changes, or by `check --all`",
   "gate.code_conforms.own_not_generated": "the own code `%s` is not one the generator gives for this file — from its name and type, its unit's name or its title it gives %s, or one of them with one letter changed after a collision. Give the file the generated code (`anchors recode`), or say why this one was chosen by hand: `@code-chosen: <why>` in the header.",
   "gate.code_conforms.own_bare_waiver": "the own code `%s` is not one the generator gives for this file (it gives %s), and its `@code-chosen` says no reason — a waiver with no reason waives nothing: write `@code-chosen: <why>`.",
   "gate.code_conforms.sub_malformed": "`%s` (line %s) is no code a gate reads: %s. A rule is `CODE-B01` (up to `CODE-B999`), a scenario of it `CODE-B01#02`, a revision `CODE-R0001`.",

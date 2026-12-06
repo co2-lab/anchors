@@ -1,6 +1,6 @@
 <!-- @anchors
   code: BRCVB
-  updated_at: 2026-12-05
+  updated_at: 2026-12-06
   layer: gate
 -->
 # BranchCoverage — the tests take the branches the code has
@@ -17,7 +17,8 @@ empty-state skeleton never rendered — every line covered, every branch not.
 The lcov format carries branches (`BRDA`) whatever the language that wrote it, and the coverage
 ingestion keeps them on the node: how many, and the ones no suite took. A branch never taken on a
 line where the mutation run also found mutants no test ran is reported apart as likely dead —
-nothing the tests do reaches it.
+nothing the tests do reaches it. Only a mutation run as wide as the coverage tells that: an
+`isolated` run ran the unit's own test, and a mutant it left unrun says that test skips the line.
 
 ## Domain
 
@@ -37,6 +38,7 @@ nothing the tests do reaches it.
 | `BRCVB-B03` | A missed branch on a line where the mutation, measured at the node's revision, found a mutant no test ran fails as likely dead, naming the lines — whatever the floor. A mutation measured at another revision says nothing about these lines. |
 | `BRCVB-B04` | A node that is not code is skipped; a node with no coverage, or coverage of another revision, is pending; a coverage with no branch is skipped. |
 | `BRCVB-B05` | A file a coverage report listed with no instrumentable line is skipped, and one a whole run of its suite left out of the report is a divergence, as `line-coverage` reads them. (`coverageAbsence`) |
+| `BRCVB-B06` | Likely dead reads the uncovered lines of a mutation as wide as the coverage: lines from an `isolated` run — the unit's own test only — mark no branch dead, since another suite may run the line; the floor still judges the missed. (`NoCoverageScope`) |
 
 ## Errors
 

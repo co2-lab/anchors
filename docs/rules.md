@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:9414eccb8d33c1e8 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:395fe80a0c9ac9f1 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -4395,6 +4395,8 @@ in `layers/`.
 - [BRCVB-B04 — A node that is not code is skipped; a node with no coverage, or coverage of another revision, is pending; a coverage with no branch is skipped.](layers/gate.md#brcvb--branchcoverage--the-tests-take-the-branches-the-code-has)
 
 - [BRCVB-B05 — A file a coverage report listed with no instrumentable line is skipped, and one a whole run of its suite left out of the report is a divergence, as `line-coverage` reads them. (`coverageAbsence`)](layers/gate.md#brcvb--branchcoverage--the-tests-take-the-branches-the-code-has)
+
+- [BRCVB-B06 — Likely dead reads the uncovered lines of a mutation as wide as the coverage: lines from an `isolated` run — the unit's own test only — mark no branch dead, since another suite may run the line; the floor still judges the missed. (`NoCoverageScope`)](layers/gate.md#brcvb--branchcoverage--the-tests-take-the-branches-the-code-has)
 
 ### [BYPRS — BypassProven — a path the code skips while a test runs is run by a suite that reaches it](layers/gate.md#byprs--bypassproven--a-path-the-code-skips-while-a-test-runs-is-run-by-a-suite-that-reaches-it)
 
@@ -9650,6 +9652,8 @@ in `layers/`.
 
 - [SGINA-B37 — A mutation ingestion records the lines where a mutant survived, as ranges, read back as the same lines; a signal carried from HEAD carries them too. (`SurvivedLines`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
 
+- [SGINA-B38 — A mutation ingested under the `isolated` scope does not replace the uncovered lines a wider run — `full` or no scope — measured at the node's revision; any other ingestion replaces them and keeps the scope they came from — `unscoped` for a run with none —, and an adopted signal carries it. Lines a map kept before their scope was recorded are not taken as wider. (`NoCoverageScope`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
+
 - [SGINA-B33 — Each ingestion drops, from a spec's proof, the scenarios whose rule the spec no longer declares — from every suite, the ones this ingestion did not run included —, a suite left with none leaves with its revision, and what the spec proves and the revision it was proven at are recomputed: a suite nobody runs again keeps no spec stale through a scenario the spec renamed or removed. (`dropUndeclared`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
 
 - [SGINA-B34 — A suite that measured an earlier revision holds the union back only for what it alone proves: when every code it proves is proven again by a suite at the current revision, the node reads fresh; a code it alone proves keeps the node stale. (`unionRev`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
@@ -10315,6 +10319,8 @@ in `layers/`.
 - [CDCNC-B11 — `PlanCodeFixes` gives no code, saying what a person decides, to: a number past 999 or three letters; a token whose rule the spec defines while it defines the code it stands for too — renaming would merge two rules —; a rule defined under another unit's code; a unit's code held as the own code of a file that refs it; an own code the generator finds no free code for.](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
 
 - [CDCNC-B12 — `RewriteSubCodes` rewrites, in a text, only the tokens it is given, each as its code, and says how many. (`RewriteSubCodes`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
+
+- [CDCNC-B13 — In a check that names the files changed — `--changed`, `--index`, `--base` —, a file of the impact radius the change did not edit is skipped, saying so: a change is charged for the codes it wrote. `--all` names none and judges every file. (`Config.Alterados`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
 
 ### [FLOTF — FailureOutcomes — each failure a provider declares is answered by who imports it](layers/spec.md#flotf--failureoutcomes--each-failure-a-provider-declares-is-answered-by-who-imports-it)
 

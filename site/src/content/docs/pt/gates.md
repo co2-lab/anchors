@@ -200,6 +200,7 @@ Cada gate abaixo é gerado do catálogo no código. O `anchors init` semeia os q
 | --- | --- | --- |
 | [`api-on-relationship`](/pt/docs/gates/api-on-relationship/) | `spec` | Every HTTP relationship names operations the contract has |
 | [`architecture-tree`](/pt/docs/gates/architecture-tree/) | `spec` | Every architecture spec sits where its c4-level, c4-element, parent and details say |
+| [`cache-gone-decided`](/pt/docs/gates/cache-gone-decided/) | `spec` | For each data the unit's code keeps a copy of (`caches:`), a rule says what happens when the item is already gone (`@variants: present, gone`) |
 | [`client-version-current`](/pt/docs/gates/client-version-current/) | `code` `test` | Every call that consumes an operation declares the operation's version, or one the contract still serves |
 | [`code-conforms`](/pt/docs/gates/code-conforms/) | — |  |
 | [`component-specified`](/pt/docs/gates/component-specified/) | `spec` | Every component of an architecture spec names a spec of the map |
@@ -213,9 +214,12 @@ Cada gate abaixo é gerado do catálogo no código. O `anchors init` semeia os q
 | [`decision-realised`](/pt/docs/gates/decision-realised/) | `adr` `decision` | Every accepted decision is cited where it is carried out, or says @no-code: why |
 | [`dep-declared`](/pt/docs/gates/dep-declared/) | `code` `test` | Every import of a governed file carries `@dep:` with the code of the file it uses, or `@no-dep: <reason>` |
 | [`dep-honored`](/pt/docs/gates/dep-honored/) | `code` `test` | Every `@dep:` flag names the code of the file its import resolves to |
+| [`failure-cause-closed`](/pt/docs/gates/failure-cause-closed/) | `spec` | A failure concluded by a found cause (`@cause:`) names the rule that now decides the case, which exists and has its scenario |
 | [`failure-outcomes-answered`](/pt/docs/gates/failure-outcomes-answered/) | `spec` | Each failure a provider the unit imports declares is answered by the unit's spec: `@answers: PROVR-E03`, or `@answers: PROVR-*: <why>` for a generic handling |
 | [`incident-closed`](/pt/docs/gates/incident-closed/) | `incident` | Every incident record names a rule of a spec — the rule or the test added because of it |
 | [`inventory-specified`](/pt/docs/gates/inventory-specified/) | `design` | Every component of the design inventory names a spec of the map |
+| [`journey-decided`](/pt/docs/gates/journey-decided/) | `product` | Every pair of values of a journey's dimensions, and every combination of its critical ones, is decided by existing rules or said to be impossible |
+| [`journey-proven`](/pt/docs/gates/journey-proven/) | `product` | Every decided combination of a journey has a scenario tagged with its code |
 | [`layer-in-container`](/pt/docs/gates/layer-in-container/) | `spec` | Every code layer is held by exactly one container of the architecture specs |
 | [`matrix-floor`](/pt/docs/gates/matrix-floor/) | `adr` | An ADR's radar compares at least 3 criteria and 2 options, weights every criterion, scores every option inside the scale with evidence, and chooses the winner or explains why not |
 | [`matrix-fragile`](/pt/docs/gates/matrix-fragile/) | `adr` | An ADR's winner holds with every criterion weighed the same and without its decisive criterion — informative: a winner that hangs on one weight is to be seen |
@@ -243,6 +247,7 @@ Cada gate abaixo é gerado do catálogo no código. O `anchors init` semeia os q
 | [`risk-responded`](/pt/docs/gates/risk-responded/) | `risk` | Every open risk at or above the layer's respond_at names its response: a record that exists or a file it links to |
 | [`runbook-for-failure`](/pt/docs/gates/runbook-for-failure/) | `spec` | Every failure a spec declares has a runbook that names it, when the project keeps runbooks |
 | [`schema-bound`](/pt/docs/gates/schema-bound/) | `code` `test` | Every object the code marks as a schema of the contract binds, between @schema and @schema-end, the properties the contract has, as many as it declares |
+| [`shared-write-decided`](/pt/docs/gates/shared-write-decided/) | `code` | A data units of the project write together answers to a product rule naming it (`@data:`), and each writing unit realizes it |
 | [`states-designed`](/pt/docs/gates/states-designed/) | `spec` | Every state a spec registers has its frame in the design (<CODE>-<state>) |
 | [`table-specified`](/pt/docs/gates/table-specified/) | `schema` | Every table of a data model names the spec of the model it stores |
 | [`threat-controlled`](/pt/docs/gates/threat-controlled/) | `threat` | Every threat whose control is implemented or tested is cited by the code or a test that carries it |

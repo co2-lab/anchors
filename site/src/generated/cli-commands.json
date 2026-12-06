@@ -120,6 +120,10 @@
     "slug": "docs/cli/commands/install-hooks"
   },
   {
+    "label": "anchors journey",
+    "slug": "docs/cli/commands/journey"
+  },
+  {
     "label": "anchors judge",
     "slug": "docs/cli/commands/judge"
   },

@@ -82,6 +82,24 @@ func TestBranchCoverage_likelyDead(t *testing.T) {
 	}
 }
 
+func TestBranchCoverage_isolatedMutation(t *testing.T) {
+	t.Run("BRCVB-B06: An isolated mutation marks no branch dead", func(t *testing.T) {})
+	n := branchNode()
+	n.Signal.MutationAtRev = "r1"
+	n.Signal.NoCoverageAt = "7"
+	n.Signal.NoCoverageScope = "isolated"
+	if v, msg := checkBranchCoverage("", n, "", nil, branchCfg(pct(0))); v != Pass || strings.Contains(msg, "dead") {
+		t.Errorf("the unit's own test skipping a line proves nothing dead, got %v: %s", v, msg)
+	}
+	if v, msg := checkBranchCoverage("", n, "", nil, branchCfg(nil)); v != Fail || !strings.Contains(msg, "below the floor") || strings.Contains(msg, "dead") {
+		t.Errorf("the floor still judges the missed, got %v: %s", v, msg)
+	}
+	n.Signal.NoCoverageScope = "full"
+	if _, msg := checkBranchCoverage("", n, "", nil, branchCfg(pct(0))); !strings.Contains(msg, "likely dead branch on line(s) 7:") {
+		t.Errorf("a full run's lines mark it dead, got %s", msg)
+	}
+}
+
 func TestBranchCoverage_nothingToMeasure(t *testing.T) {
 	t.Run("BRCVB-B04: Nothing to measure is skipped or pending", func(t *testing.T) {})
 	if v, _ := checkBranchCoverage("", mapx.Node{Kind: mapx.KindSpec}, "", nil, testkit.WithComments(nil)); v != Skip {

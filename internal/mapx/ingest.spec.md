@@ -1,6 +1,6 @@
 <!-- @anchors
   code: SGINA
-  updated_at: 2026-12-05
+  updated_at: 2026-12-06
   layer: mapa
 -->
 # SignalIngestion — hanging the runner's results on the map's nodes: executions, proven rules, coverage and mutation
@@ -104,6 +104,7 @@ instead — an under-estimate, never a double count.
 | `SGINA-B32` | A late ingestion's run placed (`SetRunAsOf`) stamps each file its proofs stand on — the test, each file and navigation row of its closure, each spec whose scenarios it proves — with its revision now when the run measured the same file, and `changed-after-run` otherwise, which no revision equals: the proof reads as stale, naming the file. The signals it stamps record when the run happened and the aliases it was read with. With no run placed, everything is stamped as the map holds it. (`RunAsOf`, `revAsOf`, `ChangedAfterRun`) |
 | `SGINA-B36` | A run placed with runs of its own (`ByFile`, `ByCode`) stamps a test node — its file, its closure, its signal's time — by the run its report path names, and a spec by the earliest run among those that proved its codes; a file or a code with none is stamped by the report's run. (`runOfFile`, `runOfCodes`) |
 | `SGINA-B37` | A mutation ingestion records the lines where a mutant survived, as ranges, read back as the same lines; a signal carried from HEAD carries them too. (`SurvivedLines`) |
+| `SGINA-B38` | A mutation ingested under the `isolated` scope does not replace the uncovered lines a wider run — `full` or no scope — measured at the node's revision; any other ingestion replaces them and keeps the scope they came from — `unscoped` for a run with none —, and an adopted signal carries it. Lines a map kept before their scope was recorded are not taken as wider. (`NoCoverageScope`) |
 | `SGINA-B33` | Each ingestion drops, from a spec's proof, the scenarios whose rule the spec no longer declares — from every suite, the ones this ingestion did not run included —, a suite left with none leaves with its revision, and what the spec proves and the revision it was proven at are recomputed: a suite nobody runs again keeps no spec stale through a scenario the spec renamed or removed. (`dropUndeclared`) |
 | `SGINA-B34` | A suite that measured an earlier revision holds the union back only for what it alone proves: when every code it proves is proven again by a suite at the current revision, the node reads fresh; a code it alone proves keeps the node stale. (`unionRev`) |
 | `SGINA-B35` | A file's static survivors — out of the tool's reach — are kept on its signal and on the scope ingested, apart from the survivors. (`MutantsStatic`) |

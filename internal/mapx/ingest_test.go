@@ -1040,6 +1040,36 @@ func TestIngestMutation_keepsTheStaticSurvivors(t *testing.T) {
 	}
 }
 
+func TestIngestMutation_isolatedKeepsWiderUncovered(t *testing.T) {
+	t.Run("SGINA-B38: An isolated mutation keeps the uncovered lines of a wider run", func(t *testing.T) {})
+	g := &Graph{Nodes: []Node{{ID: "a.ts", Kind: KindCode, Rev: "r1"}}}
+	g.IngestMutationScoped(map[string]FileMutation{"a.ts": {NoCoverage: 1, NoCoverageAt: []int{7}}}, "full", "t1", 0, 0)
+	g.IngestMutationScoped(map[string]FileMutation{"a.ts": {NoCoverage: 2, NoCoverageAt: []int{7, 9}}}, "isolated", "t2", 0, 0)
+	s := g.Nodes[0].Signal
+	if !reflect.DeepEqual(s.NoCoverageLines(), []int{7}) || s.NoCoverageScope != "full" {
+		t.Errorf("the full run's lines stay: %v %q", s.NoCoverageLines(), s.NoCoverageScope)
+	}
+	g.Nodes[0].Rev = "r2"
+	g.IngestMutationScoped(map[string]FileMutation{"a.ts": {NoCoverage: 1, NoCoverageAt: []int{9}}}, "isolated", "t3", 0, 0)
+	if !reflect.DeepEqual(s.NoCoverageLines(), []int{9}) || s.NoCoverageScope != "isolated" {
+		t.Errorf("a full run of another revision is replaced: %v %q", s.NoCoverageLines(), s.NoCoverageScope)
+	}
+	g.IngestMutation(map[string]FileMutation{"a.ts": {NoCoverage: 1, NoCoverageAt: []int{3}}}, "t4")
+	g.IngestMutationScoped(map[string]FileMutation{"a.ts": {NoCoverageAt: []int{4}}}, "isolated", "t5", 0, 0)
+	if !reflect.DeepEqual(s.NoCoverageLines(), []int{3}) || s.NoCoverageScope != "unscoped" {
+		t.Errorf("a run with no scope is wider than an isolated one: %v %q", s.NoCoverageLines(), s.NoCoverageScope)
+	}
+	legacy := &Graph{Nodes: []Node{{ID: "a.ts", Kind: KindCode, Rev: "r1", Signal: &TestSignal{MutationAtRev: "r1", NoCoverageAt: "7"}}}}
+	legacy.IngestMutationScoped(map[string]FileMutation{"a.ts": {NoCoverageAt: []int{9}}}, "isolated", "t6", 0, 0)
+	if ls := legacy.Nodes[0].Signal; !reflect.DeepEqual(ls.NoCoverageLines(), []int{9}) || ls.NoCoverageScope != "isolated" {
+		t.Errorf("lines kept with no scope are not taken as wider: %v %q", ls.NoCoverageLines(), ls.NoCoverageScope)
+	}
+	fresh := &TestSignal{}
+	if !fresh.AdoptMissingMutation(s) || fresh.NoCoverageScope != s.NoCoverageScope {
+		t.Errorf("an adopted signal carries the scope: %q", fresh.NoCoverageScope)
+	}
+}
+
 func TestIngestMutation_survivedLines(t *testing.T) {
 	t.Run("SGINA-B37: The lines where a mutant survived are recorded", func(t *testing.T) {})
 	g := &Graph{Nodes: []Node{{ID: "a.ts", Kind: KindCode, Rev: "r1"}}}
