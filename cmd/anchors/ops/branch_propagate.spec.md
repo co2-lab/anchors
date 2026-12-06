@@ -51,6 +51,7 @@ person or an agent does it.
 | `BRPRB-B07` | `anchors branch check` confronts a pull request with what its merge will hold, its base and its head; `branch check --push` confronts the commit pushed; with no `propagate`, nothing is confronted. (`checkPullPropagation`) |
 | `BRPRB-B08` | `anchors branch propagation` says each pair's state for a person; with `--json` it writes `anchors.propagation/v1`; with no `propagate` declared it says so. (`propagationText`) |
 | `BRPRB-B09` | The pre-push hook keeps the refs git sends and hands them to the propagation step, which a binary older than it skips. |
+| `BRPRB-B10` | With `--conflicts`, each pair the destination lacks commits of also says the files the merge of the source into it would leave in conflict, or why they cannot be told (`BRDSB`). (`conflictsLine`) |
 
 ## Errors
 

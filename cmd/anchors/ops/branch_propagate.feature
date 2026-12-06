@@ -60,3 +60,9 @@ Feature: BranchPropagate — what a branch must carry back, refused when it is o
     Given the pre-push hook anchors installs
     When it is read
     Then it keeps the refs git sends and runs the propagation step with them
+
+  @BRPRB-B10 @unit-level
+  Scenario: With --conflicts each pair says the files its merge would conflict in
+    Given production and review each changing the same line of app.go, production propagating to review
+    When anchors branch propagation runs with --conflicts
+    Then the pair says its merge would conflict in app.go

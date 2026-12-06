@@ -46,6 +46,10 @@ type Propagation struct {
 	Overdue bool `json:"overdue"`
 	// Skipped is why the pair was not confronted: a branch the copy does not have.
 	Skipped string `json:"skipped,omitempty"`
+	// Conflicts are the files the merge of the source into the destination would leave in
+	// conflict, asked with --conflicts; ConflictsUnknown why they could not be told.
+	Conflicts        []string `json:"conflicts,omitempty"`
+	ConflictsUnknown string   `json:"conflictsUnknown,omitempty"`
 }
 
 // PropagationReport is `anchors branch propagation --json`.
@@ -268,7 +272,7 @@ func prePushPropagation(root, remote string, f *config.BranchFlow, in io.Reader,
 
 func newBranchPropagationCmd() *cobra.Command {
 	var root, remote string
-	var asJSON, prePush bool
+	var asJSON, prePush, conflicts bool
 	cmd := &cobra.Command{
 		Use:   "propagation",
 		Short: "Say what each branch still has to carry to the branches the flow propagates it to",
@@ -304,6 +308,19 @@ With --json, writes anchors.propagation/v1.`,
 				return err
 			}
 			rep := propagationReport(absRoot, remote, cfg.BranchFlow, now)
+			if conflicts {
+				for i, p := range rep.Pairs {
+					if p.Skipped != "" || p.Missing == 0 {
+						continue
+					}
+					files, err := mergeConflicts(absRoot, p.FromRef, p.ToRef)
+					if err != nil {
+						rep.Pairs[i].ConflictsUnknown = err.Error()
+						continue
+					}
+					rep.Pairs[i].Conflicts = files
+				}
+			}
 			if asJSON {
 				enc := json.NewEncoder(os.Stdout)
 				enc.SetIndent("", "  ")
@@ -317,6 +334,7 @@ With --json, writes anchors.propagation/v1.`,
 	cmd.Flags().StringVar(&remote, "remote", "origin", "the remote whose branches are read")
 	cmd.Flags().BoolVar(&asJSON, "json", false, "write the report as "+PropagationProtocol)
 	cmd.Flags().BoolVar(&prePush, "pre-push", false, "confront the refs a push sends (git's pre-push stdin)")
+	cmd.Flags().BoolVar(&conflicts, "conflicts", false, "also say the files each pair's merge would leave in conflict")
 	return cmd
 }
 
@@ -335,9 +353,11 @@ func propagationText(r PropagationReport) string {
 		case p.Overdue:
 			fmt.Fprintf(&b, "✗ %s → %s: %d commit(s) missing, the oldest from %s — overdue, work into %s is refused until it brings them\n",
 				p.From, p.To, p.Missing, p.OldestAt[:10], p.To)
+			b.WriteString(conflictsLine(p))
 		default:
 			fmt.Fprintf(&b, "⚠ %s → %s: %d commit(s) missing, the oldest from %s — within propagate_within (%s)\n",
 				p.From, p.To, p.Missing, p.OldestAt[:10], r.Within)
+			b.WriteString(conflictsLine(p))
 		}
 	}
 	return b.String()
@@ -389,4 +409,17 @@ func joinNonEmpty(parts ...string) string {
 		}
 	}
 	return strings.Join(out, "\n")
+}
+
+// conflictsLine says a pair's predicted conflicts, when they were asked.
+func conflictsLine(p Propagation) string {
+	switch {
+	case p.ConflictsUnknown != "":
+		return "    conflicts not told — " + p.ConflictsUnknown + "\n"
+	case p.Conflicts == nil:
+		return ""
+	case len(p.Conflicts) == 0:
+		return "    the merge conflicts in no file\n"
+	}
+	return fmt.Sprintf("    the merge would conflict in %d file(s): %s\n", len(p.Conflicts), strings.Join(p.Conflicts, ", "))
 }

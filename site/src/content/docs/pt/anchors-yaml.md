@@ -403,8 +403,12 @@ check` recusa o pull request ou o push no CI, cada um dizendo o que trazer para 
 quantos commits e quais pull requests (`bring origin/production into review: 12 commit(s),
 #64–#76`). O merge que leva a origem passa, e também o trabalho feito sobre uma branch que já a
 recebeu. O `anchors branch propagation [--json]` lista o que falta em cada par
-(`anchors.propagation/v1`); uma branch que a cópia não tem deixa o seu par sem confronto, dizendo
-isso.
+(`anchors.propagation/v1`), e com `--conflicts` os arquivos que cada merge deixaria em conflito;
+uma branch que a cópia não tem deixa o seu par sem confronto, dizendo isso. Toda etapa do
+pipeline relata a distância da sua branch para as branches com que a propagação a liga — os
+commits que faltam de cada lado e os conflitos previstos, pelo merge em memória do git (2.38 ou
+mais novo) — no log e no resumo do job no CI, para a liberação saber a distância antes de o
+merge chegar.
 
 `anchors branch flow` mostra o fluxo e onde cada branch que a cópia conhece fica nele; com
 `--json` escreve `anchors.branchflow/v1`. `anchors branch check --head X --base Y --json`

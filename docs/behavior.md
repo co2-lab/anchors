@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:cd416952ea522d68 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:8490a10f24d3bb45 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -9298,6 +9298,16 @@ is what the test proves.
 
 ## spec
 
+- [The distance says each side's commits and the files their merge would conflict in](layers/spec.md#brdsb-b01--the-distance-says-each-sides-commits-and-the-files-their-merge-would-conflict-in) `BRDSB-B01`
+
+- [When the conflicts cannot be told, the distance says why](layers/spec.md#brdsb-b02--when-the-conflicts-cannot-be-told-the-distance-says-why) `BRDSB-B02`
+
+- [A stage's branch is measured against the branches the propagation ties it to](layers/spec.md#brdsb-b03--a-stages-branch-is-measured-against-the-branches-the-propagation-ties-it-to) `BRDSB-B03`
+
+- [The stage's report says the distance, and goes to the step summary](layers/spec.md#brdsb-b04--the-stages-report-says-the-distance-and-goes-to-the-step-summary) `BRDSB-B04`
+
+- [A stage's can-run reports its branch's distance](layers/spec.md#brdsb-b05--a-stages-can-run-reports-its-branchs-distance) `BRDSB-B05`
+
 - [Each pair says what the destination lacks, since when, and whether it is overdue](layers/spec.md#brprb-b01--each-pair-says-what-the-destination-lacks-since-when-and-whether-it-is-overdue) `BRPRB-B01`
 
 - [A branch the copy does not have leaves its pair unconfronted](layers/spec.md#brprb-b02--a-branch-the-copy-does-not-have-leaves-its-pair-unconfronted) `BRPRB-B02`
@@ -9315,6 +9325,8 @@ is what the test proves.
 - [The report for a person says each pair's state](layers/spec.md#brprb-b08--the-report-for-a-person-says-each-pairs-state) `BRPRB-B08`
 
 - [The pre-push hook hands the refs to the propagation step](layers/spec.md#brprb-b09--the-pre-push-hook-hands-the-refs-to-the-propagation-step) `BRPRB-B09`
+
+- [With --conflicts each pair says the files its merge would conflict in](layers/spec.md#brprb-b10--with---conflicts-each-pair-says-the-files-its-merge-would-conflict-in) `BRPRB-B10`
 
 - [--dry lists each wrong code with the code that replaces it, and what no rule fixes apart, writing nothing](layers/spec.md#cdfxc-b01----dry-lists-each-wrong-code-with-the-code-that-replaces-it-and-what-no-rule-fixes-apart-writing-nothing) `CDFXC-B01`
 

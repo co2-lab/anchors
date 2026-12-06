@@ -399,8 +399,12 @@ goes up without the overdue commits is refused: the pre-push hook refuses the pu
 into which branch, how many commits and which pull requests (`bring origin/production into
 review: 12 commit(s), #64–#76`). The merge that carries a source over passes, and so does work
 built on a branch that already received it. `anchors branch propagation [--json]` lists what
-each pair still lacks (`anchors.propagation/v1`); a branch the copy does not have leaves its pair
-unconfronted, saying so.
+each pair still lacks (`anchors.propagation/v1`), and with `--conflicts` the files each merge
+would leave in conflict; a branch the copy does not have leaves its pair unconfronted, saying so.
+Every stage of the pipeline reports the distance from its branch to the branches the
+propagation ties it to — the commits each lacks and the predicted conflicts, from git's merge in
+memory (git 2.38 or newer) — in its log and in the CI's step summary, so the release knows the
+distance before the merge is due.
 
 `anchors branch flow` shows the flow and where each branch the copy knows sits in it; with
 `--json` it writes `anchors.branchflow/v1`. `anchors branch check --head X --base Y --json`

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:863496edad02d480 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:9414eccb8d33c1e8 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -10230,6 +10230,18 @@ in `layers/`.
 
 ## spec
 
+### [BRDSB — BranchDistance — how far two branches are, told at every stage](layers/spec.md#brdsb--branchdistance--how-far-two-branches-are-told-at-every-stage)
+
+- [BRDSB-B01 — The distance between two branches says the commits of each the other lacks and the files their merge would leave in conflict, none when it merges clean. (`branchDistance`, `mergeConflicts`)](layers/spec.md#brdsb--branchdistance--how-far-two-branches-are-told-at-every-stage)
+
+- [BRDSB-B02 — When the conflicts cannot be told — a git older than 2.38, a branch the copy has not got — the distance says why.](layers/spec.md#brdsb--branchdistance--how-far-two-branches-are-told-at-every-stage)
+
+- [BRDSB-B03 — A stage's branch is measured against every branch `propagate` ties it to, as a source or as a destination; a branch it ties to none has no distance to report. (`stageDistances`)](layers/spec.md#brdsb--branchdistance--how-far-two-branches-are-told-at-every-stage)
+
+- [BRDSB-B04 — The stage's report says each distance, the conflicting files up to ten with how many more, and is appended to `$GITHUB_STEP_SUMMARY` when it is set; with no propagation there is no report. (`reportStageDistance`, `distanceText`)](layers/spec.md#brdsb--branchdistance--how-far-two-branches-are-told-at-every-stage)
+
+- [BRDSB-B05 — `anchors pipeline can-run` prints the stage's report after its verdict, informing only.](layers/spec.md#brdsb--branchdistance--how-far-two-branches-are-told-at-every-stage)
+
 ### [BRPRB — BranchPropagate — what a branch must carry back, refused when it is overdue](layers/spec.md#brprb--branchpropagate--what-a-branch-must-carry-back-refused-when-it-is-overdue)
 
 - [BRPRB-B01 — Each declared pair says the commits of the source the destination lacks, when the oldest was committed, and whether it waited past `propagate_within` — any missing commit, with no window. (`propagationReport`)](layers/spec.md#brprb--branchpropagate--what-a-branch-must-carry-back-refused-when-it-is-overdue)
@@ -10249,6 +10261,8 @@ in `layers/`.
 - [BRPRB-B08 — `anchors branch propagation` says each pair's state for a person; with `--json` it writes `anchors.propagation/v1`; with no `propagate` declared it says so. (`propagationText`)](layers/spec.md#brprb--branchpropagate--what-a-branch-must-carry-back-refused-when-it-is-overdue)
 
 - [BRPRB-B09 — The pre-push hook keeps the refs git sends and hands them to the propagation step, which a binary older than it skips.](layers/spec.md#brprb--branchpropagate--what-a-branch-must-carry-back-refused-when-it-is-overdue)
+
+- [BRPRB-B10 — With `--conflicts`, each pair the destination lacks commits of also says the files the merge of the source into it would leave in conflict, or why they cannot be told (`BRDSB`). (`conflictsLine`)](layers/spec.md#brprb--branchpropagate--what-a-branch-must-carry-back-refused-when-it-is-overdue)
 
 ### [CDFXC — CodeFix — `anchors code fix`: every code that leaves Anchors' rules, rewritten into the one they give](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
 

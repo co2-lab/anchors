@@ -5,6 +5,8 @@
 package ops
 
 import (
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -135,6 +137,19 @@ func TestBranchPropagation(t *testing.T) {
 	t.Run("BRPRB-B09: The pre-push hook hands the refs to the propagation step", func(t *testing.T) {
 		if !strings.Contains(prePushScript, `refs="$(cat)"`) || !strings.Contains(prePushScript, "anchors branch propagation --pre-push") {
 			t.Error("the pre-push hook runs the propagation step with the refs git sent")
+		}
+	})
+}
+
+func TestBranchPropagation_conflicts(t *testing.T) {
+	t.Run("BRPRB-B10: With --conflicts each pair says the files its merge would leave in conflict", func(t *testing.T) {
+		dir := conflictRepo(t)
+		if err := os.WriteFile(filepath.Join(dir, "anchors.yaml"), []byte("version: 8\nbranch_flow:\n  propagate:\n    production: [review]\n"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		err, out := runCmd(t, newBranchPropagationCmd(), "--root", dir, "--conflicts")
+		if err != nil || !strings.Contains(out, "the merge would conflict in 1 file(s): app.go") {
+			t.Errorf("%v %s", err, out)
 		}
 	})
 }
