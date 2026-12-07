@@ -23,6 +23,7 @@ import (
 	"github.com/co2-lab/anchors/internal/gitmeta"
 	"github.com/co2-lab/anchors/internal/i18n"
 	"github.com/co2-lab/anchors/internal/mapx"
+	"github.com/co2-lab/anchors/internal/progress"
 )
 
 // Severity de um achado.
@@ -83,6 +84,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkPendingDecisions(g, root, cfg)...)
 	r.Findings = append(r.Findings, checkGovernanceOpportunities(g, cfg)...)
 	r.Findings = append(r.Findings, checkSpecSections(g, cfg, root)...)
+	r.Findings = append(r.Findings, checkLooseDemands(root)...)
 	sortFindings(r.Findings)
 	return r
 }
@@ -678,6 +680,35 @@ func checkPlanNeeds(g *mapx.Graph) []Finding {
 				break // um ciclo relatado basta: o segundo seria o mesmo problema
 			}
 		}
+	}
+	return out
+}
+
+// --- a demand whose plan does not hold ---
+//
+// A demand of anchors.progress.md developing a plan that is gone — deleted before it was
+// committed, moved outside a commit — or a plan another demand already develops: its work is
+// counted against nothing, or split in two counts. No gate sees it, since the progress file is
+// confronted only for being intact; the doctor says it once, with the way out. Warn: the
+// progress the project reads is not the one it has.
+func checkLooseDemands(root string) []Finding {
+	if root == "" {
+		return nil
+	}
+	if _, err := os.Stat(progress.Path(root)); err != nil {
+		return nil
+	}
+	f, err := progress.Load(root)
+	if err != nil {
+		return nil // progress-intact is the gate that fails it
+	}
+	var out []Finding
+	for _, l := range progress.LooseDemands(f, root) {
+		check, detail := "demand-plan-missing", i18n.T("health.demand_plan_missing", l.Plan, l.Demand)
+		if l.Shared != "" {
+			check, detail = "demand-plan-shared", i18n.T("health.demand_plan_shared", l.Plan, l.Shared, l.Demand)
+		}
+		out = append(out, Finding{check, Warn, l.Demand, detail})
 	}
 	return out
 }

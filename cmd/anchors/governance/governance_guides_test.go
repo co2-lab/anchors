@@ -907,3 +907,26 @@ func TestWorkGuide_propagation(t *testing.T) {
 		}
 	})
 }
+
+func TestGatesGuide_cost(t *testing.T) {
+	t.Run("GVGDG-B42: The gates guide teaches how a costly gate runs only where it is needed", func(t *testing.T) {})
+	root := t.TempDir()
+	yaml := "version: 8\nlayers: {}\ngates:\n" +
+		"  - name: audit\n    on: [code]\n    run: \"true\"\n    scope: project\n    cost: slow\n    when: [ci]\n" +
+		"  - name: inventory\n    on: [code]\n    run: \"true\"\n    scope: project\n    cache: {inputs: [go.sum], inputs_only: true}\n"
+	if err := os.WriteFile(filepath.Join(root, "anchors.yaml"), []byte(yaml), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	list := guideOut(t, "gates", "--root", root)
+	for _, want := range []string{"when: [pre-push, ci]", "--phase ci", "cost: slow", "skip_on", "scope: batch|project", "inputs:", "inputs_only: true", "failures: true", "ci: true", "declares no cache", "--no-cache", "--timing"} {
+		if !strings.Contains(list, want) {
+			t.Errorf("the gates guide lacks %q", want)
+		}
+	}
+	if one := guideOut(t, "gates", "audit", "--root", root); !strings.Contains(one, "Charged in: ci") || !strings.Contains(one, "cache.inputs") {
+		t.Errorf("a costly tool with no cache says its phase and points to the cache:\n%s", one)
+	}
+	if one := guideOut(t, "gates", "inventory", "--root", root); !strings.Contains(one, "inputs' content alone") || !strings.Contains(one, "go.sum") {
+		t.Errorf("a gate keeping its verdict says what keeps it:\n%s", one)
+	}
+}

@@ -2058,6 +2058,7 @@ func TestGateLegacyAndCache(t *testing.T) {
 		"names no severity":            "    legacy: {before: 2026-10-21}\n",
 		"stronger than":                "    legacy: {before: 2026-10-21, severity: {pending: block}}\n",
 		"names no inputs":              "    cache: {failures: true}\n",
+		"needs `scope: project`":       "    cache: {inputs: [go.sum], inputs_only: true}\n",
 		"legacy.until` must be a date": "    legacy: {before: 2026-10-21, until: later, severity: {pending: inform}}\n",
 		"must come after":              "    legacy: {before: 2026-10-21, until: 2026-10-01, severity: {pending: inform}}\n",
 	} {

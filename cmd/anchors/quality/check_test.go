@@ -2952,6 +2952,14 @@ func TestSelectNodes_ownFiles(t *testing.T) {
 	if !strings.Contains(out, "⚠ anchors.progress.md:") || !errors.As(err, &nr) || !nr.own {
 		t.Errorf("a hand edit is a warning, not a failure: %v\n%s", err, out)
 	}
+	os.Remove(progress.Path(dir))
+	if err := progress.Update(dir, "", func(f *progress.File) error { _, err := f.AddDemand("Gone", "plans/gone.md"); return err }); err != nil {
+		t.Fatal(err)
+	}
+	out = capturaSaida(t, func() { _, _, err = selectNodes(g, cfg, false, []string{progress.FileName}, dir) })
+	if !strings.Contains(out, "D01 develops plans/gone.md, which does not exist") || !errors.As(err, &nr) || !nr.own {
+		t.Errorf("a demand whose plan is gone is a warning, not a failure: %v\n%s", err, out)
+	}
 }
 
 func TestFindingsPointToTheGateGuide(t *testing.T) {

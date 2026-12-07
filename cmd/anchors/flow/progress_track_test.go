@@ -294,3 +294,39 @@ func TestProgressCmd_replan(t *testing.T) {
 		t.Errorf("a plan that is no file is refused: %v", err)
 	}
 }
+
+func TestProgressCmd_dropDemandAndLoose(t *testing.T) {
+	t.Run("LDCML-B12: A demand born by mistake is dropped, and a loose one is warned", func(t *testing.T) {})
+	root := progressProject(t, "")
+	mustProg(t, root, "add", "demand", "--plan", "plans/0012.md")
+	mustProg(t, root, "add", "demand", "Again")
+	if _, err := prog(t, root, "replan", "D02", "plans/0012.md"); err == nil || !strings.Contains(err.Error(), "D01") {
+		t.Errorf("a plan another demand develops is refused, naming it: %v", err)
+	}
+	if err := os.WriteFile(filepath.Join(root, "plans", "gone.md"), []byte("# Gone\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	mustProg(t, root, "add", "demand", "Gone", "--plan", "plans/gone.md")
+	if err := os.Remove(filepath.Join(root, "plans", "gone.md")); err != nil {
+		t.Fatal(err)
+	}
+	for _, read := range []string{"summary", "show"} {
+		var out, errs strings.Builder
+		c := newProgressTrackCmd()
+		c.SetArgs([]string{read, "--root", root})
+		c.SetOut(&out)
+		c.SetErr(&errs)
+		if err := c.Execute(); err != nil {
+			t.Fatal(err)
+		}
+		if w := errs.String(); !strings.Contains(w, "D03 develops plans/gone.md, which does not exist") || !strings.Contains(w, "progress drop D03") {
+			t.Errorf("%s warns of the gone plan with the way out: %q", read, w)
+		}
+	}
+	if out := mustProg(t, root, "drop", "D03"); !strings.Contains(out, "✗ demand D03 removed") {
+		t.Errorf("said: %s", out)
+	}
+	if out := mustProg(t, root, "show"); strings.Contains(out, "D03") {
+		t.Errorf("the demand is gone:\n%s", out)
+	}
+}

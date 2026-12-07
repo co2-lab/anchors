@@ -14,6 +14,7 @@ import (
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/i18n"
 	"github.com/co2-lab/anchors/internal/mapx"
+	"github.com/co2-lab/anchors/internal/progress"
 	"github.com/co2-lab/anchors/internal/shell"
 )
 
@@ -788,5 +789,33 @@ func TestFamilyIgnored(t *testing.T) {
 	}
 	if checkFamilyIgnored(&config.Config{Dialect: &config.Dialect{}}) != nil || checkFamilyIgnored(nil) != nil {
 		t.Error("no family, no note")
+	}
+}
+
+// Reported from a project: demands born by mistake — a plan tracked twice, a plan deleted
+// before its commit — stayed at 0/0 with nothing saying so.
+func TestCheckLooseDemands(t *testing.T) {
+	t.Run("DCTRO-B31: A demand whose plan does not hold is reported", func(t *testing.T) {})
+	root := t.TempDir()
+	_ = os.MkdirAll(filepath.Join(root, "plans"), 0o755)
+	_ = os.WriteFile(filepath.Join(root, "plans", "here.md"), []byte("# Here\n"), 0o644)
+	f := &progress.File{Unit: progress.DefaultUnit}
+	here, _ := f.AddDemand("Here", "plans/here.md")
+	gone, _ := f.AddDemand("Gone", "plans/gone.md")
+	twice, _ := f.AddDemand("Twice", "plans/here.md")
+	if err := os.WriteFile(progress.Path(root), []byte(progress.Render(f)), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	got := checkLooseDemands(root)
+	if len(got) != 2 || got[0].Check != "demand-plan-missing" || got[0].Subject != gone || got[0].Severity != Warn ||
+		got[1].Check != "demand-plan-shared" || got[1].Subject != twice || !strings.Contains(got[1].Detail, here) {
+		t.Errorf("the gone plan and the shared one are warned on their demands: %+v", got)
+	}
+	if got := checkLooseDemands(t.TempDir()); len(got) != 0 {
+		t.Errorf("no progress file, nothing: %+v", got)
+	}
+	_ = os.WriteFile(progress.Path(root), []byte("edited by hand\n"), 0o644)
+	if got := checkLooseDemands(root); len(got) != 0 {
+		t.Errorf("a file that does not read is progress-intact's, not the doctor's: %+v", got)
 	}
 }

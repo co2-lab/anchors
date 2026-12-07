@@ -2,7 +2,7 @@
 # @anchors
 #   code: CHFTA
 #   ref: CGPCH
-#   updated_at: 2026-12-02
+#   updated_at: 2026-12-07
 #   layer: feature
 
 @CGPCH
@@ -655,9 +655,9 @@ Feature: CheckGatePipeline — confronts the map's nodes against the declared ga
 
   @CGPCH-B95 @unit-level
   Scenario: Anchors' own files in a change have nothing to confront
-    Given a project with its map and a progress file, then the progress file edited by hand
+    Given a project with its map and a progress file, then the progress file edited by hand, then one with a demand whose plan is gone
     When the nodes are selected for the progress file, for it with the map, and for it with a governed file outside the map
-    Then the first two read as Anchors' own files, not as outside the Structure, the third fails on the governed file, and the hand edit is only a warning
+    Then the first two read as Anchors' own files, not as outside the Structure, the third fails on the governed file, and the hand edit and the gone plan are only warnings
 
   @CGPCH-B96 @unit-level
   Scenario: The findings point to the gate's guide

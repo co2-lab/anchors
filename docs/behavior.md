@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:1bacaef74f9f2df5 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:819ce3753ff186d0 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1038,6 +1038,8 @@ is what the test proves.
 
 - [replan points a demand at another plan file](layers/comando.md#ldcml--ledgercommand--anchors-progress-the-only-writer-of-the-projects-progress-file) `LDCML-B11`
 
+- [A demand born by mistake is dropped, and a loose one is warned](layers/comando.md#ldcml--ledgercommand--anchors-progress-the-only-writer-of-the-projects-progress-file) `LDCML-B12`
+
 - [queue lists the live tasks with the hygiene hints](layers/comando.md#wrquw--workqueue--list-pull-close-and-discard-the-work-from-the-local-queue-or-from-the-board) `WRQUW-B01`
 
 - [next claims the next task in local mode](layers/comando.md#wrquw--workqueue--list-pull-close-and-discard-the-work-from-the-local-queue-or-from-the-board) `WRQUW-B02`
@@ -1447,6 +1449,8 @@ is what the test proves.
 - [The spec guide teaches how a failure that happened is concluded](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B40`
 
 - [The work guide teaches what to do when propagation refuses](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B41`
+
+- [The gates guide teaches how a costly gate runs only where it is needed](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B42`
 
 - [The board ranks each guide by how many files it governs](layers/comando.md#gvrns--governs--who-each-guide-governs-and-how-many-read-from-the-map) `GVRNS-B01`
 
@@ -4974,6 +4978,8 @@ is what the test proves.
 
 - [A target older than the legacy cutoff answers with the legacy severity](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes) `GTENG-B34`
 
+- [A tool that reads only its inputs is keyed on them](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes) `GTENG-B43`
+
 - [A tool is not run again over the same inputs](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes) `GTENG-B35`
 
 - [An external file — a guide read from a URL — is out of every gate](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes) `GTENG-B36`
@@ -7406,6 +7412,8 @@ is what the test proves.
 
 - [A family a dialect declares is noted as having no effect](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B30`
 
+- [A demand whose plan does not hold is reported](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B31`
+
 - [A spec with two open decisions gives one warning carrying the count](layers/infra.md#pndcp--pendingdecisions--the-doctor-lists-the-specs-that-still-hold-open-decisions-the-heaviest-first) `PNDCP-B01`
 
 - [A section closed with none is not pending](layers/infra.md#pndcp--pendingdecisions--the-doctor-lists-the-specs-that-still-hold-open-decisions-the-heaviest-first) `PNDCP-B02`
@@ -7993,6 +8001,12 @@ is what the test proves.
 - [A demand with nothing in motion is settled](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B15`
 
 - [A demand points at another plan, by hand or by the plan's move](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B16`
+
+- [A demand with no task is removed, and stays removed across a merge](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B17`
+
+- [A plan is developed by one demand](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B18`
+
+- [A demand whose plan is gone, or developed by another, is loose](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B19`
 
 - [A review is written as an entry](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them) `PSHRV-B01`
 

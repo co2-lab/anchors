@@ -2,7 +2,7 @@
 # @anchors
 #   code: HLFTH
 #   ref: DCTRO
-#   updated_at: 2026-12-04
+#   updated_at: 2026-12-07
 #   layer: feature
 
 @DCTRO
@@ -201,3 +201,9 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     Given a dialect with family go, and dialects ts with family ts and py with none
     When the doctor runs
     Then it notes dialect.family and dialects.ts.family, and nothing for py
+
+  @DCTRO-B31 @unit-level
+  Scenario: A demand whose plan does not hold is reported
+    Given a progress file with a demand on a plan on disk, one on a plan that is gone, and one on the plan on disk again
+    When the doctor runs, then in a project with no progress file, and with one edited by hand
+    Then the gone plan and the shared one are warned on their demands, then nothing, and nothing

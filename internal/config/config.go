@@ -1246,6 +1246,11 @@ type ToolCache struct {
 	Inputs   []string `yaml:"inputs" path:"glob"`
 	Failures bool     `yaml:"failures,omitempty"`
 	CI       bool     `yaml:"ci,omitempty"`
+	// InputsOnly keys a project-scope run on its inputs alone, the targets' content left out:
+	// a tool that reads only the lockfiles — an inventory, a license list — ran again on every
+	// edit of a target it never reads (reported from a project). Only for the project scope:
+	// a batch or a node run reads its targets.
+	InputsOnly bool `yaml:"inputs_only,omitempty"`
 }
 
 // LegacyActionFor is what a verdict of this level does on a target last changed before the
@@ -1297,6 +1302,9 @@ func (g Gate) checkLegacyAndCache() error {
 			if strings.TrimSpace(glob) == "" || !doublestar.ValidatePattern(glob) {
 				return fmt.Errorf("`gates[%s].cache.inputs` has an invalid glob: %q", g.Name, glob)
 			}
+		}
+		if c.InputsOnly && g.EffectiveScope() != ScopeProject && g.ScopeFull != ScopeProject {
+			return fmt.Errorf("`gates[%s].cache.inputs_only` needs `scope: project` (or `scope_full: project`): a batch or a node run reads its targets, and its key must too", g.Name)
 		}
 	}
 	return nil

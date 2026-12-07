@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:7a857fc3382a55dc — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:42d8ab903cffa57b — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1140,6 +1140,8 @@ in `layers/`.
 
 - [LDCML-B11 — `progress replan <demand> <plan>` points the demand at the plan, a path from the root or from where the command runs, which must be a file; its stages and tasks stay.](layers/comando.md#ldcml--ledgercommand--anchors-progress-the-only-writer-of-the-projects-progress-file)
 
+- [LDCML-B12 — `progress drop <demand>` removes a demand left with no task and says so, while `drop <stage>` keeps removing a stage; `replan` to a plan another demand develops is refused naming it; `summary` and `show` warn on the error stream of each demand whose plan is gone or developed by another, with the way out.](layers/comando.md#ldcml--ledgercommand--anchors-progress-the-only-writer-of-the-projects-progress-file)
+
 - [LDCML-E01 — A change the file refuses — an unknown id, a held task, a title the format cannot read, a hand-edited file — or `add demand` with neither title nor plan.](layers/comando.md#ldcml--ledgercommand--anchors-progress-the-only-writer-of-the-projects-progress-file)
 
 ### [WRQUW — WorkQueue — list, pull, close and discard the work, from the local queue or from the board](layers/comando.md#wrquw--workqueue--list-pull-close-and-discard-the-work-from-the-local-queue-or-from-the-board)
@@ -1565,6 +1567,8 @@ in `layers/`.
 - [GVGDG-B40 — `anchors guide spec` teaches how a failure that happened is concluded on its line — `@cause: <what> → <CODE>-B07` naming the rule that now decides the case, with the gate that asks it, `@resilient: <why>`, `@observing: <what was ruled out>`.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B41 — `anchors guide work` teaches what to do when a push or a pull request is refused for propagation: bring the source into the destination first, never `--no-verify`, and `anchors branch propagation` to see what is missing.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+
+- [GVGDG-B42 — `anchors guide gates` teaches how a costly gate runs only where and when it is needed — `when`, `cost`, `skip_on`, `scope`, and `cache` with `inputs`, `inputs_only`, `failures` and `ci` —, that a tool depending on something outside the project declares no cache, and `--no-cache` and `--timing`; `anchors guide gates <gate>` says the phases that charge a gate, what keeps its verdict when it declares a cache, and points a costly tool with no cache to it. (`listGates`, `explainGate`)](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B21 — The spec guide ties every validation of a visual unit to a State Flow transition (or `@no-state: <reason>`) and every error to the message it shows (or `@no-message: <reason>`), and the test and feature guides ask a visual-regression capture of every message as of every state.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
@@ -2952,7 +2956,7 @@ in `layers/`.
 
 - [CGPCH-B94 — `check --fix` carries, in the map, the evidence of each file its repairs changed to the file's new content — the repairs write comments, and prove nothing new —, with the declaration on the node; the line-level signals (coverage, mutation) go only when the repair moved no line. (`keepFixedEvidence`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
-- [CGPCH-B95 — Anchors' own files — the map and `anchors.progress.md` — in a change are not confronted and not said to be outside the Structure: a change of only them reads as Anchors' own files with nothing to confront (still exit 3, so the hook passes it); the progress file is read, and one edited by hand is a warning that does not fail.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+- [CGPCH-B95 — Anchors' own files — the map and `anchors.progress.md` — in a change are not confronted and not said to be outside the Structure: a change of only them reads as Anchors' own files with nothing to confront (still exit 3, so the hook passes it); the progress file is read, and one edited by hand, or a demand whose plan is gone or developed by another, is a warning that does not fail.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-B96 — After the findings, one line points to `anchors guide gates <gate>`, named after the first finding, for what a gate measures and the ways out of its failure; with no finding there is no such line.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
@@ -3880,7 +3884,7 @@ in `layers/`.
 
 - [CNFGO-B76 — `frozen_paths` lists freezes by folder — each a freeze (its code, or the reason itself) and the globs it covers —; `FrozenPathOf` is the freeze of the first entry whose glob matches a file, in the order declared, or empty. (`FrozenPath`, `FrozenPathOf`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
-- [CNFGO-B77 — A gate may declare `legacy` — a `before` date and a `severity` for the targets last changed before it, each level falling back to the gate's own, and an `until` date from which the legacy ends — and `cache` — the `inputs` its tool reads besides its targets, and whether a failure (`failures`) and a CI (`ci`) keep its verdict. (`LegacySeverity`, `LegacyActionFor`, `ToolCache`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+- [CNFGO-B77 — A gate may declare `legacy` — a `before` date and a `severity` for the targets last changed before it, each level falling back to the gate's own, and an `until` date from which the legacy ends — and `cache` — the `inputs` its tool reads besides its targets, whether a failure (`failures`) and a CI (`ci`) keep its verdict, and whether a project-scope run is keyed on the inputs alone (`inputs_only`). (`LegacySeverity`, `LegacyActionFor`, `ToolCache`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-B78 — `required_states` maps a spec layer to the names of the states every spec of it registers; the names are the project's. (`RequiredStates`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
@@ -4012,7 +4016,7 @@ in `layers/`.
 
 - [CNFGO-E12 — A `frozen_paths` entry with no freeze, no paths, or a glob that is empty or does not compile.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
-- [CNFGO-E13 — A `legacy` whose `before` or `until` is no date, whose `until` does not come after its `before`, that names no severity, or whose severity is stronger than the gate's at any level; a `cache` with no inputs or a glob that is none.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+- [CNFGO-E13 — A `legacy` whose `before` or `until` is no date, whose `until` does not come after its `before`, that names no severity, or whose severity is stronger than the gate's at any level; a `cache` with no inputs or a glob that is none, or with `inputs_only` on a gate with no project scope.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-E14 — A layer's item has no kind or no path (`select`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
@@ -5463,6 +5467,8 @@ in `layers/`.
 - [GTENG-B41 — Of the gates that ran, a waiver restricted to a target that spared nothing is listed, with the targets that passed without it, or none when it matched no target confronted. (`Waiver.Idle`)](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes)
 
 - [GTENG-B42 — On a target whose layer declares a severity, each level of a gate's verdict does at most what the layer allows: a layer adopted gradually informs where its gates would bar, and never bars where they inform. (`capByLayer`, `Layer.CapAction`)](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes)
+
+- [GTENG-B43 — A project-scope gate declaring `cache.inputs_only` keys its tool's verdict on its inputs alone: an edit of a target, or another set of targets, replays the kept verdict, and a changed input runs the tool. A gate declaring it with no project scope — neither `scope` nor `scope_full` — is refused when anchors.yaml loads: a batch or a node run reads its targets. (`toolKey`, `ToolCache`)](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes)
 
 - [GTENG-B06 — An UNREADABLE target does not apply: better to stop charging than to charge blind.](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes)
 
@@ -8156,6 +8162,8 @@ in `layers/`.
 
 - [DCTRO-B30 — A `family:` a dialect declares — in `dialect:` or in a dialect of `dialects:` — is a note `familia-ignorada` at its place: it has no effect, since Anchors knows no language beyond how its files comment (GVOPG-B09). (`checkFamilyIgnored`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
+- [DCTRO-B31 — A demand of `anchors.progress.md` whose plan file is not on disk is a warning `demand-plan-missing`, and one developing a plan an earlier demand develops is a warning `demand-plan-shared` naming both, each on the demand and with the way out (`anchors progress replan`, `move`, `drop`); a project with no progress file, or one that does not read — `progress-intact` fails it —, gives nothing. (`checkLooseDemands`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
 - [DCTRO-B28 — A pre-commit Anchors installed with no commit-msg of its own beside it is a warning `hooks-desatualizados`: a waiver in the commit message is never read; the way out is `anchors install-hooks --force`. A repository whose pre-commit is not Anchors', or that has both, or no git, gives nothing. (`checkCommitMsgHook`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-B29 — A `core.hooksPath` left in the configuration that points to a folder with no Anchors pre-commit, while the repository's own hooks folder holds the ones Anchors installed, is a warning `hooks-desviados` naming where it points: every commit skips the gates on the machine. The ways out are unsetting it or installing the hooks there. Hooks where git runs them, Anchors' hooks installed where it points, no Anchors hook anywhere, or no git give nothing. A one-off `git -c core.hooksPath=…` leaves nothing to read: the CI confronts that commit. (`checkHooksPathAway`) @realizes DWODC-R07](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
@@ -8807,6 +8815,12 @@ in `layers/`.
 - [DMLDD-B15 — A demand, and a summary row, is settled when nothing of it is in motion: all of its counted weight done, or none of it — no task in progress either way. (`Demand.Settled`, `Row.Settled`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 - [DMLDD-B16 — A demand points at another plan — `Replan`, or `FollowMoves` with the moves of a commit (old path → new) —; its title, stages and tasks stay, and the new plan is written and read back. An unknown demand or an empty plan is refused. (`Replan`, `FollowMoves`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+
+- [DMLDD-B17 — A demand with no task is removed, its empty stages with it; one that still holds a task, or an unknown one, is refused. Across a merge, a demand of the base one side removed stays removed while the other side left it with no task; given a task on either side, it is kept with the task. (`DropDemand`, `Merge`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+
+- [DMLDD-B18 — A plan is developed by one demand: replanning a demand to a plan another demand develops is refused, naming that demand, and tracking a plan already developed is refused; plan paths are kept and compared clean — slashes, no `./`, no doubled separator. (`Replan`, `PlanDemand`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+
+- [DMLDD-B19 — A demand is loose when the file of its plan is not on disk, or when an earlier demand develops the same plan; a demand with no plan never is. A loose demand says so with the way out — `replan` or `drop`. (`LooseDemands`, `Loose`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 - [DMLDD-E01 — The file's content does not match its sum, or holds a line this unit does not write.](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 

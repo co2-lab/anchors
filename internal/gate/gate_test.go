@@ -1782,3 +1782,40 @@ func TestLayerSeverityLowers(t *testing.T) {
 		t.Errorf("a layer never raises: %+v", r)
 	}
 }
+
+func TestToolCacheInputsOnly(t *testing.T) {
+	t.Run("GTENG-B43: A tool that reads only its inputs is keyed on them", func(t *testing.T) {})
+	root := legacyRepo(t)
+	t.Setenv("CI", "")
+	lock := filepath.Join(root, "go.sum")
+	if err := os.WriteFile(lock, []byte("a v1\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	count := filepath.Join(root, "count.log")
+	g := config.Gate{Name: "inventory", On: []string{"code"}, Scope: config.ScopeProject,
+		Run: "echo run >> count.log", Cache: &config.ToolCache{Inputs: []string{"go.sum"}, InputsOnly: true}}
+	runs := func() int {
+		b, _ := os.ReadFile(count)
+		return strings.Count(string(b), "run")
+	}
+	run := func(nodes ...mapx.Node) Result {
+		ForgetRunState()
+		return RunWithConfig([]config.Gate{g}, nodes, root, nil, nil)[0]
+	}
+	run(mapx.Node{ID: "new.ts", Kind: mapx.KindCode})
+	if err := os.WriteFile(filepath.Join(root, "new.ts"), []byte("edited\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if r := run(mapx.Node{ID: "new.ts", Kind: mapx.KindCode}); runs() != 1 || r.Verdict != Pass {
+		t.Errorf("an edited target replays the kept verdict: %d %+v", runs(), r)
+	}
+	if run(mapx.Node{ID: "new.ts", Kind: mapx.KindCode}, mapx.Node{ID: "old.ts", Kind: mapx.KindCode}); runs() != 1 {
+		t.Errorf("another set of targets replays it too: %d", runs())
+	}
+	if err := os.WriteFile(lock, []byte("a v2\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if run(mapx.Node{ID: "new.ts", Kind: mapx.KindCode}); runs() != 2 {
+		t.Errorf("a changed input runs the tool: %d", runs())
+	}
+}

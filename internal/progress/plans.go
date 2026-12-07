@@ -36,9 +36,9 @@ func cleanText(s string) string {
 // PlanDemand adds a plan as a demand: titled as the plan (or by the title given), with one
 // stage per phase the plan declares in its headers. A plan already tracked is refused.
 func (f *File) PlanDemand(plan, content, title string) (string, error) {
-	plan = filepath.ToSlash(plan)
+	plan = cleanPlan(plan)
 	for _, d := range f.Demands {
-		if d.Plan == plan {
+		if d.Plan != "" && cleanPlan(d.Plan) == plan {
 			return "", fmt.Errorf("%s is already tracked by %s", plan, d.ID)
 		}
 	}

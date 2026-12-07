@@ -28,8 +28,8 @@ import (
 //
 // A gate that declares what its tool reads besides its targets (`cache.inputs`) keeps the
 // tool's verdict under a key of everything that verdict depends on — the gate as declared,
-// each target's content, each input's content, the version of Anchors —, and replays it when
-// the key comes again. A pass is kept; a failure only where the gate opts in; in a CI only
+// each target's content (left out of a project run with `inputs_only`), each input's content,
+// the version of Anchors —, and replays it when the key comes again. A pass is kept; a failure only where the gate opts in; in a CI only
 // where it opts in. With no inputs, the tool runs every time.
 
 var noToolCache atomic.Bool
@@ -123,6 +123,11 @@ func toolKey(g config.Gate, scope string, targets []string, root string) (string
 		}
 	}
 	write("anchors", mapx.GeneratedBy, "gate", g.Name, g.Run, scope)
+	// inputs_only: a project run whose tool reads its inputs alone is keyed on them — the
+	// same under `--changed` and `--all`, whatever the targets.
+	if g.Cache.InputsOnly && scope == config.ScopeProject {
+		targets = nil
+	}
 	sorted := append([]string(nil), targets...)
 	sort.Strings(sorted)
 	for _, t := range sorted {

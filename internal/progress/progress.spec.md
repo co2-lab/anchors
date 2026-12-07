@@ -1,6 +1,6 @@
 <!-- @anchors
   code: DMLDD
-  updated_at: 2026-11-18
+  updated_at: 2026-12-07
   layer: infra
 -->
 # DemandLedger — the project's progress file: demands, stages and weighted tasks, written only by Anchors
@@ -45,6 +45,9 @@ plan as a demand with one stage per phase, and moves the per-plan `-progress.md`
 | `DMLDD-B14` | Loading the file reads, for each demand with a plan, the freeze that covers the plan — a frozen folder of anchors.yaml, or the plan's own header mark —, never writing it into the file; the counted tasks leave a frozen demand's out, and its summary rows, its stages' included, carry the freeze. (`markFrozen`, `CountedTasks`) |
 | `DMLDD-B15` | A demand, and a summary row, is settled when nothing of it is in motion: all of its counted weight done, or none of it — no task in progress either way. (`Demand.Settled`, `Row.Settled`) |
 | `DMLDD-B16` | A demand points at another plan — `Replan`, or `FollowMoves` with the moves of a commit (old path → new) —; its title, stages and tasks stay, and the new plan is written and read back. An unknown demand or an empty plan is refused. (`Replan`, `FollowMoves`) |
+| `DMLDD-B17` | A demand with no task is removed, its empty stages with it; one that still holds a task, or an unknown one, is refused. Across a merge, a demand of the base one side removed stays removed while the other side left it with no task; given a task on either side, it is kept with the task. (`DropDemand`, `Merge`) |
+| `DMLDD-B18` | A plan is developed by one demand: replanning a demand to a plan another demand develops is refused, naming that demand, and tracking a plan already developed is refused; plan paths are kept and compared clean — slashes, no `./`, no doubled separator. (`Replan`, `PlanDemand`) |
+| `DMLDD-B19` | A demand is loose when the file of its plan is not on disk, or when an earlier demand develops the same plan; a demand with no plan never is. A loose demand says so with the way out — `replan` or `drop`. (`LooseDemands`, `Loose`) |
 
 ## Errors
 

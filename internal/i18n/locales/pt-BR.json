@@ -752,6 +752,8 @@
   "health.missing_signal.lcov": "%d arquivo(s) de código e NENHUMA cobertura ingerida — sem ela não se distingue código exercitado de código nunca executado. Rode `anchors ingest --lcov <arquivo>`",
   "health.missing_signal.mutation": "nenhum sinal de mutação ingerido. É o único sinal que responde se o teste PROVA a linha. Rode a ferramenta de mutação e `anchors ingest --mutation <relatório>`",
   "health.missing_signal.mutation_partial": "%d de %d arquivo(s) com sinal de mutação — o resto do código não tem essa prova",
+  "health.demand_plan_missing": "o plano %s de %s não está no disco — `anchors progress replan` aponta a demanda para o caminho do plano, ou `anchors progress drop` a remove quando não tem tarefa",
+  "health.demand_plan_shared": "o plano %s é desenvolvido por %s e de novo por %s — mova as tarefas da segunda (`anchors progress move`) e remova-a com `anchors progress drop`",
   "health.invalid_skip_on": "perspectiva desconhecida em `skip_on`: %s (use `change` ou `all`) — como está, o gate não é pulado em lugar nenhum",
   "health.missing_tool": "comando '%s' não encontrado no PATH — o gate '%s' vai falhar quando for executado",
   "health.git_missing": "git não encontrado no PATH — recursos git desativados",

@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:fee7a874381c348d — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:d949751819aab243 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 110 units and 1591 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 110 units and 1592 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APSPP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -1833,6 +1833,8 @@ restricted to codes must leave the gate RUNNING to confront everybody else.
 - **GTENG-B41** — Of the gates that ran, a waiver restricted to a target that spared nothing is listed, with the targets that passed without it, or none when it matched no target confronted. (`Waiver.Idle`)
 
 - **GTENG-B42** — On a target whose layer declares a severity, each level of a gate's verdict does at most what the layer allows: a layer adopted gradually informs where its gates would bar, and never bars where they inform. (`capByLayer`, `Layer.CapAction`)
+
+- **GTENG-B43** — A project-scope gate declaring `cache.inputs_only` keys its tool's verdict on its inputs alone: an edit of a target, or another set of targets, replays the kept verdict, and a changed input runs the tool. A gate declaring it with no project scope — neither `scope` nor `scope_full` — is refused when anchors.yaml loads: a batch or a node run reads its targets. (`toolKey`, `ToolCache`)
 
 - **GTENG-B06** — An UNREADABLE target does not apply: better to stop charging than to charge blind.
 

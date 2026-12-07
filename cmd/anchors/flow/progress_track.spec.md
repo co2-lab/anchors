@@ -1,6 +1,6 @@
 <!-- @anchors
   code: LDCML
-  updated_at: 2026-11-18
+  updated_at: 2026-12-07
   layer: comando
 -->
 # LedgerCommand — `anchors progress`, the only writer of the project's progress file
@@ -37,6 +37,7 @@ keeps the shape Anchors reads back. The weight's unit is the one `anchors.yaml` 
 | `LDCML-B09` | The summary's total, the monitor's and the status's leave a frozen plan's demand out, and its row says it is frozen and out of the total. (`printSummary`) |
 | `LDCML-B10` | A settled demand — all done, or none started, nothing in progress — is one line: the summary and the monitor leave out its stages, and `show` of the whole file its stages and tasks; `show <demand>` details it, and the file and `--json` keep everything. (`printSummary`, `withoutSettledDetail`) |
 | `LDCML-B11` | `progress replan <demand> <plan>` points the demand at the plan, a path from the root or from where the command runs, which must be a file; its stages and tasks stay. |
+| `LDCML-B12` | `progress drop <demand>` removes a demand left with no task and says so, while `drop <stage>` keeps removing a stage; `replan` to a plan another demand develops is refused naming it; `summary` and `show` warn on the error stream of each demand whose plan is gone or developed by another, with the way out. |
 
 ## Errors
 

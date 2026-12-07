@@ -325,6 +325,10 @@ Um gate canônico precisa só do nome — `- name: unit-complete` — e herda o 
 
 | Campo | O que faz |
 | --- | --- |
+| `when: [pre-push, ci]` | as fases que cobram o gate (`pre-commit`, `pre-push`, `ci`, `manual`); cada hook pede a sua fase, e um check sem `--phase` roda todo gate menos os só manuais — o CI pede a sua com `--phase ci` |
+| `cost: slow` | `--skip-slow` deixa o gate fora de um loop rápido |
+| `skip_on: [change]` | o gate se abstém do check incremental (`change`) ou do `--all` (`all`) |
+| `cache:` | a ferramenta de um gate `run:` não roda de novo sobre as mesmas entradas. `inputs:` os arquivos que ela lê além dos alvos (globs); o veredito fica em `.anchors/cache/tools` sob uma chave do gate, do conteúdo dos alvos e do conteúdo das entradas. `inputs_only: true` (só escopo `project`) tira os alvos da chave, para uma ferramenta que lê só as entradas — um inventário ou uma lista de licenças a partir dos lockfiles. `failures: true` repete também a falha, `ci: true` usa o cache no CI. Ferramenta que depende de algo fora do projeto (uma base de vulnerabilidades) não declara cache. `check --no-cache` roda toda ferramenta |
 | `when: [manual]` | o gate roda só com `anchors check --phase manual`; um check sem fase o deixa de fora |
 | `severity:` | o que cada nível de veredito faz (`fail`, `divergence`, `pending`, `awaiting` → `block`, `inform`, `ignore`); sem ele, um gate bloqueante barra as falhas e as decisões aguardadas (`awaiting`, ⏸: uma escolha registrada de propósito que uma pessoa decide — a decisão em aberto de uma spec) e informa o resto. Um `severity:` no topo é o padrão do projeto |
 | `legacy:` | a severidade dos alvos alterados pela última vez antes de uma data: `before:` a data, `severity:` o que os vereditos deles fazem (nunca mais forte que o do gate), `until:` o prazo a partir do qual o legado acaba e todo alvo responde com a severidade do gate — um gate novo barra o código novo já e o antigo a partir de uma data |

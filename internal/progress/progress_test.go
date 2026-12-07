@@ -558,3 +558,93 @@ func TestReplanAndFollowMoves(t *testing.T) {
 		t.Errorf("the new plan is written and read back: %v %+v", err, g)
 	}
 }
+
+func TestDropDemand(t *testing.T) {
+	t.Run("DMLDD-B17: A demand with no task is removed, and stays removed across a merge", func(t *testing.T) {})
+	base := &File{}
+	kept, _ := base.AddDemand("Kept", "plans/a.md")
+	_, _ = base.AddTask(kept, "work", 1, false)
+	empty, _ := base.AddDemand("Born by mistake", "plans/b.md")
+	_, _ = base.AddStage(empty, "Phase 1")
+	clone := func() *File { f, _ := Parse(Render(base)); return f }
+
+	f := clone()
+	if err := f.DropDemand(kept); err == nil || !strings.Contains(err.Error(), "task") {
+		t.Errorf("a demand holding a task is refused, saying why: %v", err)
+	}
+	if err := f.DropDemand("D99"); err == nil {
+		t.Error("an unknown demand is refused")
+	}
+	if err := f.DropDemand(empty); err != nil || f.Demand(empty) != nil || f.Demand(kept) == nil {
+		t.Errorf("an empty demand goes, its empty stages with it: %v %+v", err, f.Demands)
+	}
+	if g, err := Parse(Render(f)); err != nil || g.Demand(empty) != nil {
+		t.Errorf("the removal is written and read back: %v", err)
+	}
+
+	// Ours dropped it, theirs left it as it was: it stays dropped — either way round.
+	if m := Merge(clone(), f, clone()); m.Demand(empty) != nil || m.Demand(kept) == nil {
+		t.Errorf("a demand ours dropped stays dropped: %+v", m.Demands)
+	}
+	ours := clone()
+	if m := Merge(clone(), ours, f); m.Demand(empty) != nil || m.Demand(kept) == nil {
+		t.Errorf("a demand theirs dropped stays dropped: %+v", m.Demands)
+	}
+	// Theirs gave it work meanwhile: the work is never lost to the drop.
+	worked := clone()
+	_, _ = worked.AddTask(empty, "found work", 2, false)
+	if m := Merge(clone(), f, worked); m.Demand(empty) == nil || len(m.Demand(empty).AllTasks()) != 1 {
+		t.Errorf("a demand given work on the other side comes back with it: %+v", m.Demands)
+	}
+	worked = clone()
+	_, _ = worked.AddTask(empty, "found work", 2, false)
+	if m := Merge(clone(), worked, f); m.Demand(empty) == nil || len(m.Demand(empty).AllTasks()) != 1 {
+		t.Errorf("our work on a demand theirs dropped is kept: %+v", m.Demands)
+	}
+}
+
+func TestOnePlanOneDemand(t *testing.T) {
+	t.Run("DMLDD-B18: A plan is developed by one demand", func(t *testing.T) {})
+	f := &File{}
+	first, _ := f.AddDemand("Gates", "plans/18-gates.md")
+	second, _ := f.AddDemand("Gates again", "")
+	if err := f.Replan(second, "./plans//18-gates.md"); err == nil || !strings.Contains(err.Error(), first) {
+		t.Errorf("a plan another demand develops is refused, naming it — the path compared as written clean: %v", err)
+	}
+	if err := f.Replan(second, "./plans/19-portal.md"); err != nil || f.Demand(second).Plan != "plans/19-portal.md" {
+		t.Errorf("the plan is kept clean: %v %+v", err, f.Demand(second))
+	}
+	if err := f.Replan(first, "plans/18-gates.md"); err != nil {
+		t.Errorf("a demand replanned to its own plan is no conflict: %v", err)
+	}
+	if _, err := f.PlanDemand("./plans/19-portal.md", "# Portal\n", ""); err == nil || !strings.Contains(err.Error(), second) {
+		t.Errorf("a new plan already developed is refused however its path is written: %v", err)
+	}
+}
+
+func TestLooseDemands(t *testing.T) {
+	t.Run("DMLDD-B19: A demand whose plan is gone, or developed by another, is loose", func(t *testing.T) {})
+	root := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(root, "plans"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(root, "plans", "here.md"), []byte("# Here\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	f := &File{}
+	here, _ := f.AddDemand("Here", "plans/here.md")
+	gone, _ := f.AddDemand("Gone", "plans/gone.md")
+	_, _ = f.AddDemand("No plan", "")
+	// A file written before this rule may hold two demands on one plan.
+	twice, _ := f.AddDemand("Twice", "plans/here.md")
+	got := LooseDemands(f, root)
+	if len(got) != 2 || got[0].Demand != gone || got[0].Shared != "" || got[1].Demand != twice || got[1].Shared != here {
+		t.Fatalf("the gone plan and the shared one are loose, nothing else: %+v", got)
+	}
+	if s := got[0].String(); !strings.Contains(s, "does not exist") || !strings.Contains(s, "progress drop "+gone) {
+		t.Errorf("a gone plan says so, with the way out: %s", s)
+	}
+	if s := got[1].String(); !strings.Contains(s, here) || !strings.Contains(s, "progress drop "+twice) {
+		t.Errorf("a shared plan names the first demand, with the way out: %s", s)
+	}
+}

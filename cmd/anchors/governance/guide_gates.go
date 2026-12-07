@@ -136,8 +136,31 @@ func listGates(w io.Writer, cfg *config.Config, all bool) {
 	fmt.Fprintln(w, "itself — `code-conforms`, `spec-sections`, `has-code` and the other checks of a file's own text —")
 	fmt.Fprintln(w, "judges only the files the change edited, and in them only what the change wrote: what a file")
 	fmt.Fprintln(w, "already failed at the base is inherited. `check --all` judges every file whole.")
+	fmt.Fprint(w, gatesCostText)
 	fmt.Fprintln(w, "\n`anchors guide gates <gate>` explains one: what it measures, and the ways out of a failure.")
 }
+
+// gatesCostText is how a project keeps a costly gate from running where it is not needed.
+const gatesCostText = `
+A costly gate runs only where and when it is needed — each a field of its entry:
+  when: [pre-push, ci]   the phases that charge it (pre-commit, pre-push, ci, manual). The hooks
+                         ask for their phase; a check with no --phase runs every gate but the
+                         manual-only ones, so the CI asks for its own with --phase ci.
+  cost: slow             --skip-slow leaves it out of a quick loop.
+  skip_on: [change]      it abstains from an incremental check (change) or from --all (all).
+  scope: batch|project   one run over all its targets, instead of one per file.
+  cache:                 its tool is not run again over the same inputs:
+    inputs: [go.sum]     the files the tool reads besides its targets (globs). The verdict is
+                         kept in .anchors/cache/tools under a key of the gate, the targets'
+                         content and the inputs' content, and replayed while the key holds.
+    inputs_only: true    scope project only: the targets stay out of the key — for a tool that
+                         reads the inputs alone (an inventory or a license list from the lockfiles).
+    failures: true       a failure is replayed too; by default only a pass is.
+    ci: true             the CI uses it too; by default a CI always runs the tool.
+  A tool whose verdict depends on something outside the project — a vulnerability database, a
+  remote service — declares no cache: its answer changes with the inputs unchanged.
+  check --no-cache runs every tool; check --timing says what each gate cost.
+`
 
 func explainGate(w io.Writer, cfg *config.Config, name string) error {
 	catalog, declared := gateCatalog(), declaredGates(cfg)
@@ -177,6 +200,18 @@ func explainGate(w io.Writer, cfg *config.Config, name string) error {
 	}
 	if len(g.On) > 0 {
 		fmt.Fprintf(w, "Confronts: %s.\n", strings.Join(g.On, ", "))
+	}
+	if len(g.When) > 0 {
+		fmt.Fprintf(w, "Charged in: %s.\n", strings.Join(g.When, ", "))
+	}
+	if c := g.Cache; c != nil && len(c.Inputs) > 0 {
+		key := "the targets' and the inputs' content"
+		if c.InputsOnly {
+			key = "the inputs' content alone"
+		}
+		fmt.Fprintf(w, "Kept: its tool's verdict is replayed while %s holds (inputs: %s) — `anchors guide gates` says how.\n", key, strings.Join(c.Inputs, ", "))
+	} else if g.Run != "" && g.IsSlow() {
+		fmt.Fprintln(w, "Costly, and nothing kept: if its tool reads only some files, `cache.inputs` keeps its verdict — `anchors guide gates` says how.")
 	}
 	if len(g.Presupposes) > 0 {
 		fmt.Fprintf(w, "Presupposes: %s — until anchors.yaml declares them, the gate is pending and asks nothing.\n", strings.Join(g.Presupposes, ", "))

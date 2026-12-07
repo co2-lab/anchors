@@ -49,8 +49,11 @@ marked so it is seen:
   anchors progress unplanned D01.T31 [--undo]   mark a task already added
   anchors progress move D01.T31 D01.S2         take a task to the stage it arose in
   anchors progress drop D01.S8                 remove a stage left with no task
+  anchors progress drop D07                    remove a demand with no task — born by mistake
+  anchors progress replan D07 plans/x.md       point a demand at another plan (one plan, one demand)
   anchors progress summary              the demands and their stages, with their progress
   anchors progress show [D01] [--json]  every task
+Both warn of a demand whose plan is gone or developed by another demand, with the way out.
 
 Only these commands write the file: it is never edited by hand, and a hand edit is refused.
 Each change takes the file's lock, so agents working at once lose nothing.`,
@@ -252,9 +255,14 @@ Each change takes the file's lock, so agents working at once lose nothing.`,
 		},
 	}
 	drop := &cobra.Command{
-		Use: "drop <stage>", Short: "Remove a stage left with no task", Args: cobra.ExactArgs(1),
+		Use: "drop <demand|stage>", Short: "Remove a demand or a stage left with no task — a demand born by mistake, a plan tracked twice or deleted", Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			c.SilenceUsage = true
+			if !strings.Contains(args[0], ".") {
+				return change(c, func(f *progress.File) (string, error) {
+					return "✗ demand " + args[0] + " removed", f.DropDemand(args[0])
+				})
+			}
 			return change(c, func(f *progress.File) (string, error) {
 				return "✗ stage " + args[0] + " removed", f.DropStage(args[0])
 			})
@@ -293,7 +301,13 @@ Each change takes the file's lock, so agents working at once lose nothing.`,
 			if err != nil {
 				return err
 			}
-			return printSummary(c.OutOrStdout(), f, asJSON)
+			if err := printSummary(c.OutOrStdout(), f, asJSON); err != nil {
+				return err
+			}
+			if !asJSON {
+				sayLoose(c, f, root)
+			}
+			return nil
 		},
 	}
 	show := &cobra.Command{
@@ -321,6 +335,7 @@ Each change takes the file's lock, so agents working at once lose nothing.`,
 				body = withoutSettledDetail(body, f)
 			}
 			fmt.Fprint(c.OutOrStdout(), strings.TrimSuffix(body, "\n")+"\n")
+			sayLoose(c, f, root)
 			return nil
 		},
 	}
@@ -329,6 +344,18 @@ Each change takes the file's lock, so agents working at once lose nothing.`,
 	}
 	cmd.AddCommand(add, start, done, reopen, cancel, weigh, rename, replan, move, drop, markUnplanned, summary, show)
 	return cmd
+}
+
+// sayLoose warns of each demand whose plan does not hold — gone, or developed by another
+// demand —, with the way out; it never fails the command.
+func sayLoose(c *cobra.Command, f *progress.File, root string) {
+	abs, err := config.AbsRoot(root)
+	if err != nil {
+		return
+	}
+	for _, l := range progress.LooseDemands(f, abs) {
+		fmt.Fprintln(c.ErrOrStderr(), "⚠ "+l.String())
+	}
 }
 
 // progressBody is the file as Anchors renders it, without its first and last lines — the

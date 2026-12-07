@@ -752,6 +752,8 @@
   "health.missing_signal.lcov": "%d code file(s) and NO ingested coverage — without it exercised code cannot be distinguished from unexercised code. Run `anchors ingest --lcov <file>`",
   "health.missing_signal.mutation": "no mutation signal ingested. Only signal answering if tests PROVE the line. Run mutation tool and `anchors ingest --mutation <report>`",
   "health.missing_signal.mutation_partial": "%d of %d file(s) with mutation signal — rest of code lacks this proof",
+  "health.demand_plan_missing": "the plan %s of %s is not on disk — `anchors progress replan` points it at the plan's path, or `anchors progress drop` removes it when it holds no task",
+  "health.demand_plan_shared": "the plan %s is developed by %s and again by %s — move the second one's tasks (`anchors progress move`) and `anchors progress drop` it",
   "health.invalid_skip_on": "unknown perspective in `skip_on`: %s (use `change` or `all`) — gate will not be skipped anywhere",
   "health.missing_tool": "command '%s' not found in PATH — gate '%s' will fail when executed",
   "health.git_missing": "git not found in PATH — git features disabled",

@@ -2,7 +2,7 @@
 # @anchors
 #   code: GGFGV
 #   ref: GVGDG
-#   updated_at: 2026-12-06
+#   updated_at: 2026-12-07
 #   layer: feature
 
 @GVGDG
@@ -287,3 +287,9 @@ Feature: GovernanceGuides — the guides an agent reads to operate Anchors, and 
     Given the work guide
     When it is printed
     Then it says to bring the source into the destination first, never --no-verify, and anchors branch propagation
+
+  @GVGDG-B42 @unit-level
+  Scenario: The gates guide teaches how a costly gate runs only where it is needed
+    Given a project declaring a costly tool gate charged in the CI with no cache, and one keeping its verdict on its inputs alone
+    When the gates guide is read, and each gate is explained
+    Then the guide teaches the phases, the cost, the cache and its fields, and the tool that declares no cache; the first gate says its phase and points to the cache, the second what keeps its verdict

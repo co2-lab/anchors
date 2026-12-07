@@ -2,7 +2,7 @@
 # @anchors
 #   code: PCFPR
 #   ref: LDCML
-#   updated_at: 2026-11-16
+#   updated_at: 2026-12-07
 #   layer: feature
 
 @LDCML
@@ -79,3 +79,9 @@ Feature: LedgerCommand — anchors progress
     Given a progress file with demand D01 and a plan file plans/videos.md
     When progress replan D01 plans/videos.md runs, and again with plans/ghost.md
     Then the demand points at plans/videos.md, and the missing file is refused
+
+  @LDCML-B12 @unit-level
+  Scenario: A demand born by mistake is dropped, and a loose one is warned
+    Given a project with a plan tracked by one demand, a demand replanned to it, and a demand whose plan is deleted
+    When the second is replanned to the tracked plan, the summary and the show are read, and the empty demand is dropped
+    Then the replan is refused naming the first demand, both reads warn of the gone plan with the way out, and the drop says it removed the demand

@@ -1026,8 +1026,12 @@ func impactOf(g *mapx.Graph, cfg *config.Config, changed, root string) ([]string
 	// a warning, as `progress-intact` informs.
 	if p := filepath.ToSlash(target); p == filepath.ToSlash(mapx.DefaultPath) || p == scan.ProgressFile {
 		if p == scan.ProgressFile {
-			if _, err := progress.Load(root); err != nil {
+			if f, err := progress.Load(root); err != nil {
 				fmt.Printf("⚠ %s: %v\n", p, err)
+			} else {
+				for _, l := range progress.LooseDemands(f, root) {
+					fmt.Printf("⚠ %s: %s\n", p, l)
+				}
 			}
 		}
 		return nil, errNotGoverned{target: target, own: true}

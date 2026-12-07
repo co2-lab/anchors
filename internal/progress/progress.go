@@ -13,6 +13,7 @@ import (
 	"fmt"
 	"math"
 	"os"
+	"path"
 	"path/filepath"
 	"regexp"
 	"strconv"
@@ -708,9 +709,37 @@ func (f *File) Rename(id, title string) error {
 	return fmt.Errorf("no demand, stage or task %s", id)
 }
 
+// DropDemand removes a demand that holds no task, its empty stages with it: one born by
+// mistake — a plan tracked twice, a plan deleted before it was committed — had no way out
+// but a hand edit, which `progress-intact` refuses (reported from a project). One that still
+// holds a task is refused, so no work is lost with it.
+func (f *File) DropDemand(id string) error {
+	for i, d := range f.Demands {
+		if d.ID != id {
+			continue
+		}
+		if n := len(d.AllTasks()); n > 0 {
+			return fmt.Errorf("%s still holds %d task(s) — move them first (`anchors progress move`), or cancel them", id, n)
+		}
+		f.Demands = append(f.Demands[:i:i], f.Demands[i+1:]...)
+		return nil
+	}
+	return fmt.Errorf("no demand %s", id)
+}
+
+// cleanPlan is a plan path as the file keeps it: slashes, no `./`, no doubled separator.
+func cleanPlan(plan string) string {
+	plan = strings.TrimSpace(filepath.ToSlash(plan))
+	if plan == "" {
+		return ""
+	}
+	return path.Clean(plan)
+}
+
 // Replan points a demand at another plan; its title, stages and tasks stay. Measured on a project: a
 // plan moved out of `plans/review/` once approved left its demand naming the old path, and
-// no command could change it.
+// no command could change it. A plan another demand already develops is refused: two demands
+// on one plan split its work in two counts (reported from a project).
 func (f *File) Replan(id, plan string) error {
 	if err := checkText("plan", plan); err != nil {
 		return err
@@ -719,8 +748,55 @@ func (f *File) Replan(id, plan string) error {
 	if d == nil {
 		return fmt.Errorf("no demand %s", id)
 	}
-	d.Plan = strings.TrimSpace(plan)
+	plan = cleanPlan(plan)
+	for _, o := range f.Demands {
+		if o != d && o.Plan != "" && cleanPlan(o.Plan) == plan {
+			return fmt.Errorf("%s is already developed by %s — move its tasks there (`anchors progress move`) and drop this demand (`anchors progress drop %s`), or replan %s first", plan, o.ID, id, o.ID)
+		}
+	}
+	d.Plan = plan
 	return nil
+}
+
+// Loose is a demand whose plan does not hold: the plan file is gone, or another demand
+// develops the same plan.
+type Loose struct {
+	Demand string `json:"demand"`
+	Plan   string `json:"plan"`
+	// Shared is the demand that develops the same plan before this one; empty when the plan
+	// file is gone.
+	Shared string `json:"shared,omitempty"`
+}
+
+// LooseDemands are the demands whose plan does not hold, in the file's order: a plan file
+// that is not on disk under root, and a plan an earlier demand already develops. A demand
+// with no plan is never loose.
+func LooseDemands(f *File, root string) []Loose {
+	var out []Loose
+	first := map[string]string{}
+	for _, d := range f.Demands {
+		if d.Plan == "" {
+			continue
+		}
+		p := cleanPlan(d.Plan)
+		if o, ok := first[p]; ok {
+			out = append(out, Loose{Demand: d.ID, Plan: d.Plan, Shared: o})
+			continue
+		}
+		first[p] = d.ID
+		if _, err := os.Stat(filepath.Join(root, filepath.FromSlash(p))); err != nil {
+			out = append(out, Loose{Demand: d.ID, Plan: d.Plan})
+		}
+	}
+	return out
+}
+
+// String is the loose demand for a person, with the way out.
+func (l Loose) String() string {
+	if l.Shared != "" {
+		return fmt.Sprintf("%s develops %s, as %s does — move its tasks to %s and `anchors progress drop %s`", l.Demand, l.Plan, l.Shared, l.Shared, l.Demand)
+	}
+	return fmt.Sprintf("%s develops %s, which does not exist — `anchors progress replan %s <plan>`, or `anchors progress drop %s` when it holds no task", l.Demand, l.Plan, l.Demand, l.Demand)
 }
 
 // FollowMoves points each demand whose plan was moved (old path → new) at the plan's new path,
@@ -857,11 +933,25 @@ func Merge(base, ours, theirs *File) *File {
 			od = nil
 		}
 		if od == nil {
+			// Ours dropped a demand of the base: it stays dropped unless their side gave it
+			// work since — a task is never lost to a drop.
+			if bd != nil && len(td.AllTasks()) == 0 {
+				continue
+			}
 			out.Demands = append(out.Demands, td)
 			continue
 		}
 		mergeDemand(bd, od, td)
 	}
+	// Theirs dropped a demand of the base that ours left with no task: it stays dropped.
+	kept := out.Demands[:0]
+	for _, od := range out.Demands {
+		if base.Demand(od.ID) != nil && theirs.Demand(od.ID) == nil && len(od.AllTasks()) == 0 {
+			continue
+		}
+		kept = append(kept, od)
+	}
+	out.Demands = kept
 	if theirs.Unit != "" && ours.Unit == "" {
 		out.Unit = theirs.Unit
 	}

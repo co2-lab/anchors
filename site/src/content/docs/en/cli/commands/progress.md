@@ -27,8 +27,11 @@ marked so it is seen:
   anchors progress unplanned D01.T31 [--undo]   mark a task already added
   anchors progress move D01.T31 D01.S2         take a task to the stage it arose in
   anchors progress drop D01.S8                 remove a stage left with no task
+  anchors progress drop D07                    remove a demand with no task — born by mistake
+  anchors progress replan D07 plans/x.md       point a demand at another plan (one plan, one demand)
   anchors progress summary              the demands and their stages, with their progress
   anchors progress show [D01] [--json]  every task
+Both warn of a demand whose plan is gone or developed by another demand, with the way out.
 
 Only these commands write the file: it is never edited by hand, and a hand edit is refused.
 Each change takes the file's lock, so agents working at once lose nothing.
@@ -92,12 +95,12 @@ anchors progress done <task> [flags]
 
 ### `anchors progress drop`
 
-Remove a stage left with no task.
+Remove a demand or a stage left with no task — a demand born by mistake, a plan tracked twice or deleted.
 
 #### Usage
 
 ```bash
-anchors progress drop <stage> [flags]
+anchors progress drop <demand|stage> [flags]
 ```
 
 ### `anchors progress move`

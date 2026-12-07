@@ -321,6 +321,10 @@ A canonical gate needs only its name — `- name: unit-complete` — and inherit
 
 | Field | What it does |
 | --- | --- |
+| `when: [pre-push, ci]` | the phases that charge the gate (`pre-commit`, `pre-push`, `ci`, `manual`); each hook asks for its phase, and a check with no `--phase` runs every gate but the manual-only ones — the CI asks for its own with `--phase ci` |
+| `cost: slow` | `--skip-slow` leaves the gate out of a quick loop |
+| `skip_on: [change]` | the gate abstains from an incremental check (`change`) or from `--all` (`all`) |
+| `cache:` | a `run:` gate's tool is not run again over the same inputs. `inputs:` the files it reads besides its targets (globs); the verdict is kept in `.anchors/cache/tools` under a key of the gate, the targets' content and the inputs' content. `inputs_only: true` (scope `project` only) leaves the targets out of the key, for a tool that reads the inputs alone — an inventory or a license list from the lockfiles. `failures: true` replays a failure too, `ci: true` uses it in a CI. A tool that depends on something outside the project (a vulnerability database) declares no cache. `check --no-cache` runs every tool |
 | `when: [manual]` | the gate runs only under `anchors check --phase manual`; a check with no phase leaves it out |
 | `severity:` | what each verdict level does (`fail`, `divergence`, `pending`, `awaiting` → `block`, `inform`, `ignore`); with none, a blocking gate blocks its failures and its awaited decisions (`awaiting`, ⏸: a choice registered on purpose that a person decides — an open decision of a spec) and informs the rest. A top-level `severity:` is the project's default |
 | `legacy:` | the severity of the targets last changed before a date: `before:` the date, `severity:` what their verdicts do (never stronger than the gate's), `until:` the deadline from which the legacy ends and every target answers with the gate's own — a new gate can bar the new code at once and the old code from a date on |

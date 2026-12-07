@@ -2,7 +2,7 @@
 # @anchors
 #   code: GTFTG
 #   ref: GTENG
-#   updated_at: 2026-11-30
+#   updated_at: 2026-12-07
 #   layer: feature
 
 @GTENG
@@ -284,6 +284,12 @@ Feature: GateEngine — which gates reach which node, and what the run concludes
     Given a blocking gate whose legacy informs failures before a date, a file last committed before it, and one committed after
     When the gate fails on both, and again with the old file edited and uncommitted
     Then the old file's failure informs and the new one's blocks, and the edited old file's blocks
+
+  @GTENG-B43 @unit-level
+  Scenario: A tool that reads only its inputs is keyed on them
+    Given a project-scope gate keeping its tool's verdict over a lockfile, with inputs_only, in a repository
+    When the run is made, then with a target edited, then with other targets, then with the lockfile changed, and a node-scope gate declares inputs_only
+    Then the tool runs once for the first three, again after the lockfile changes, and the node-scope gate is refused
 
   @GTENG-B35 @unit-level
   Scenario: A tool is not run again over the same inputs

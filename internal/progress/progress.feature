@@ -2,7 +2,7 @@
 # @anchors
 #   code: PRFTP
 #   ref: DMLDD
-#   updated_at: 2026-12-05
+#   updated_at: 2026-12-07
 #   layer: feature
 
 @DMLDD
@@ -115,3 +115,21 @@ Feature: DemandLedger — the project's progress file
     Given a demand developing plans/review/videos.md, with a stage and a task
     When its plan moves to plans/videos.md, and then it is replanned to plans/videos-v2.md, and an unknown demand and an empty plan are replanned
     Then the demand follows the move and says so, takes the new plan with its stage kept and written back, and the last two are refused
+
+  @DMLDD-B17 @unit-level
+  Scenario: A demand with no task is removed, and stays removed across a merge
+    Given a demand with a task and a demand born by mistake, with an empty stage
+    When the first and an unknown one are dropped, the second is dropped, and the file is merged with a side that left it, and with one that gave it a task
+    Then the first two are refused, the second goes with its stage and stays gone across the merge, and comes back with the task given to it
+
+  @DMLDD-B18 @unit-level
+  Scenario: A plan is developed by one demand
+    Given a demand developing plans/18-gates.md and a demand with no plan
+    When the second is replanned to ./plans//18-gates.md, then to ./plans/19-portal.md, and the first to its own plan, and ./plans/19-portal.md is tracked as a new plan
+    Then the shared plan is refused naming the first demand, the new plan is kept clean, the own plan is no conflict, and the plan already developed is refused
+
+  @DMLDD-B19 @unit-level
+  Scenario: A demand whose plan is gone, or developed by another, is loose
+    Given demands on a plan on disk, on a plan that is gone, on no plan, and again on the plan on disk
+    When the loose demands are read
+    Then the one on the gone plan and the second one on the shared plan are loose, each with its way out
