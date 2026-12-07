@@ -551,6 +551,8 @@
   "gate.header.no_own_code": "the `@anchors` header has no `code:` of its own — since format 7 every governed file carries its own code (beside the `ref:` of its unit, when it has one), so the dependency chain can name it. `anchors check --fix` generates one from the file's name and type; `anchors code generate <name>` gives one by hand.",
   "gate.header.code_taken": "the code `%s` is also the own code of %s — a code is the address of ONE file. Give this file another (`anchors code generate <name>`), or remove the `code:` line and let `anchors check --fix` generate one.",
   "gate.header.code_malformed": "the header's `%s: %s` is not an identity code — a code is upper-case letters and digits, %s characters long (`code_lengths`), so it is not read and the file has no identity. `anchors code generate <name>` gives one; `anchors recode` renames a code across the project.",
+  "gate.own_text.not_changed": "the change did not edit this file, and this gate reads only its own text: it is judged when it changes, or by `check --all`",
+  "gate.own_text.inherited": "what fails here already failed at the base the change is measured from — inherited, not written by this change; `check --all` charges it: %s",
   "gate.code_conforms.skip_binary": "a binary file carries no code to confront",
   "gate.code_conforms.skip_generated": "`anchors docs build` wrote this file: its codes are the specs', judged at their source",
   "gate.code_conforms.skip_not_changed": "the change did not edit this file: its codes are judged when it changes, or by `check --all`",

@@ -230,17 +230,103 @@ func runInternal(name string, n mapx.Node, root string, graph *mapx.Graph, cfg *
 	if err != nil {
 		return Fail, i18n.T("gate.read_file_failed", err.Error())
 	}
+	if ownTextChecks[name] {
+		return ownTextScoped(name, string(content), n, root, graph, cfg)
+	}
+	return dispatchInternal(name, string(content), n, root, graph, cfg)
+}
+
+// ownTextChecks are the checks whose verdict depends only on the file's own text, path, kind
+// and the configuration — never the map, the project's other files, git or an ingested
+// signal. A change cannot break such a file without editing it, so an incremental check
+// charges it only for what the change wrote (`ownTextScoped`). `code-conforms` reads git for
+// a renamed file's past names and applies the same rule itself (`CDCNC-B13`, `B17`).
+//
+// A check joins the list only when its signature ignores the root and the graph and its body
+// reads no signal: `TestOwnTextChecks` holds the list to that.
+var ownTextChecks = map[string]bool{
+	"non-empty": true, "has-code": true, "guide-has-checklist": true, "route-declared": true,
+	"dependency-honored": true, "header-layer-declared": true, "matrix-floor": true,
+	"matrix-fragile": true, "matrix-guide-shape": true, "record-shape": true,
+	"region-pair-honored": true, "risk-exposure-computed": true, "risk-owned": true,
+	"scenario-identity": true, "scenario-letter-declared": true, "scenario-type-aligned": true,
+	"spec-sections": true,
+}
+
+// ownTextScoped runs a check of the file's own text as an incremental check should: a file of
+// the impact radius the change did not edit is skipped, and in a file it edited what failed at
+// the base the change is measured from is inherited. A new gate, or one made stricter, charged
+// every file of the radius for what each held long before: 298 files of one project barred a
+// fix that touched none of them. `check --all` names no base, and judges every file whole.
+//
+// The findings are compared by their text with the numbers dropped — line numbers move with
+// the edit — and counted: one more of the same is new. With anything new the verdict stands
+// with all its findings, the inherited ones still in sight.
+func ownTextScoped(name, content string, n mapx.Node, root string, graph *mapx.Graph, cfg *config.Config) (Verdict, string) {
+	if cfg != nil && len(cfg.Alterados) > 0 && !actuallyChanged(n.ID, cfg.Alterados) {
+		return Skip, i18n.T("gate.own_text.not_changed")
+	}
+	v, msg := dispatchInternal(name, content, n, root, graph, cfg)
+	if v != Fail && v != Diverge {
+		return v, msg
+	}
+	before, ok := contentAtBase(root, n.ID, cfg)
+	if !ok {
+		return v, msg
+	}
+	bv, bmsg := dispatchInternal(name, before, n, root, graph, cfg)
+	if bv != Fail && bv != Diverge {
+		return v, msg
+	}
+	if newFindings(msg, bmsg) {
+		return v, msg
+	}
+	return Skip, i18n.T("gate.own_text.inherited", msg)
+}
+
+// findingDigitsRE are the numbers a finding carries — lines, counts — dropped to compare it.
+var findingDigitsRE = regexp.MustCompile(`\d+`)
+
+// newFindings says the message holds a finding the base's did not: each part — a line, or a
+// clause after "; " — compared with its numbers dropped, and counted.
+func newFindings(msg, base string) bool {
+	parts := func(s string) []string {
+		var out []string
+		for _, l := range strings.Split(s, "\n") {
+			for _, p := range strings.Split(l, "; ") {
+				if p = strings.TrimSpace(findingDigitsRE.ReplaceAllString(p, "#")); p != "" {
+					out = append(out, p)
+				}
+			}
+		}
+		return out
+	}
+	had := map[string]int{}
+	for _, p := range parts(base) {
+		had[p]++
+	}
+	for _, p := range parts(msg) {
+		if had[p] == 0 {
+			return true
+		}
+		had[p]--
+	}
+	return false
+}
+
+// dispatchInternal runs the named check over a content.
+func dispatchInternal(name, content string, n mapx.Node, root string, graph *mapx.Graph, cfg *config.Config) (Verdict, string) {
 	if fn, ok := checkersWithGraph[name]; ok {
-		return fn(string(content), n, root, graph, cfg)
+		return fn(content, n, root, graph, cfg)
 	}
 	if fn, ok := checkersWithRoot[name]; ok {
-		return fn(string(content), n, root)
+		return fn(content, n, root)
 	}
 	fn, ok := internalCheckers[name]
 	if !ok {
 		return Pending, i18n.T("gate.checker_not_implemented", name)
 	}
-	return fn(string(content), n)
+	return fn(content, n)
 }
 
 // checkersComGate: os agregados que precisam saber QUAL instância os invocou.
@@ -1410,11 +1496,21 @@ func mutationVerdict(_ string, n mapx.Node) (Verdict, string) {
 		return Pass, ""
 	}
 
-	if n.Signal.MutationScore < threshold {
-		return Fail, i18n.T("gate.mutation.failed",
-			n.Signal.MutationScore, threshold, n.Signal.MutantsSurvived)
+	// One scope current: its numbers, the isolated before the full as above. The totals are
+	// the LAST ingestion's whatever its scope, so reading them made the verdict depend on the
+	// order of the runs — an isolated run then one with no scope gave the second's score,
+	// the other order the first's. The totals stay for a project that names no scope.
+	score, survived := n.Signal.MutationScore, n.Signal.MutantsSurvived
+	switch {
+	case temIso:
+		score, survived = iso.Score, iso.Survived
+	case temFull:
+		score, survived = full.Score, full.Survived
 	}
-	if faixa := middleRange(n.Signal.MutationScore, threshold, desejavel, n.Signal.MutantsSurvived); faixa != "" {
+	if score < threshold {
+		return Fail, i18n.T("gate.mutation.failed", score, threshold, survived)
+	}
+	if faixa := middleRange(score, threshold, desejavel, survived); faixa != "" {
 		return Diverge, faixa + " " + AdvisoryMarker
 	}
 	return Pass, ""

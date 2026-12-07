@@ -55,20 +55,51 @@ import (
 // Aceitar as duas não é indecisão: elas servem a leitores diferentes (o humano na web e a
 // ferramenta na linha de comando), e exigir uma delas obrigaria metade dos projetos a
 // escrever no formato que não é o seu.
-// topNoticeRE casa o aviso no topo do documento.
-func topNoticeRE() *regexp.Regexp {
-	return regexp.MustCompile(`(?i)(>\s*\[!IMPORTANT\][\s\S]{0,400}?[A-Z0-9]` +
-		config.CodeLengthPattern() + `\b|@revised-by[^\S\n]*:?[^\S\n]*\S)`)
-}
+// topNotice says the document's top carries the notice: a `> [!IMPORTANT]` callout citing a
+// code within the next 400 characters, or `@revised-by: <code or path>`.
+func topNotice(s string) bool { return calloutCites(s, "IMPORTANT", "@revised-by") }
 
-// changedByRE casa a marcação de UMA PARTE atingida pela revisão.
+// changedBy says the document marks ONE PART the revision reached, with a `> [!WARNING]`
+// callout citing a code, or `@amended-by: <code or path>`.
 //
 // Distinta do aviso de topo de propósito: aquele diz que o plano mudou, este diz ONDE. Um
 // plano revisado sem nenhuma marcação de parte obriga quem lê a reler tudo procurando o
 // que mudou — o mesmo custo de não haver aviso.
-func changedByRE() *regexp.Regexp {
-	return regexp.MustCompile(`(?i)(>\s*\[!WARNING\][\s\S]{0,400}?[A-Z0-9]` +
-		config.CodeLengthPattern() + `\b|@amended-by[^\S\n]*:?[^\S\n]*\S)`)
+func changedBy(s string) bool { return calloutCites(s, "WARNING", "@amended-by") }
+
+// calloutCites is the reading of both: the callout's name in any case, the code as one is
+// written — upper case, a letter first, a length the project declares. The case-insensitive
+// reading took every word of a code's length for a code: `> [!IMPORTANT] Este plano…` passed
+// with no code at all, "plano" being five letters.
+func calloutCites(s, callout, marker string) bool {
+	if regexp.MustCompile(`(?i)` + regexp.QuoteMeta(marker) + `[^\S\n]*:?[^\S\n]*\S`).MatchString(s) {
+		return true
+	}
+	re := regexp.MustCompile(`(?i)>\s*\[!` + callout + `\]`)
+	for _, loc := range re.FindAllStringIndex(s, -1) {
+		end := loc[1] + 400
+		if end > len(s) {
+			end = len(s)
+		}
+		for _, tok := range calloutCodeRE.FindAllString(s[loc[1]:end], -1) {
+			if validCodeLength(len(tok)) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// calloutCodeRE is a token shaped like a code: upper case, a letter first.
+var calloutCodeRE = regexp.MustCompile(`\b[A-Z][A-Z0-9]*\b`)
+
+func validCodeLength(n int) bool {
+	for _, l := range config.CodeLengths {
+		if l == n {
+			return true
+		}
+	}
+	return false
 }
 
 // checkPlanRevised confronta os dois lados do `revises`.
@@ -122,7 +153,7 @@ func checkPlanRevised(content string, n mapx.Node, root string, g *mapx.Graph, c
 		var semAviso []string
 		for _, alvo := range n.Revises {
 			b, err := readFile(root, alvo)
-			if err != nil || !topNoticeRE().MatchString(docTop(string(b))) {
+			if err != nil || !topNotice(docTop(string(b))) {
 				semAviso = append(semAviso, alvo)
 			}
 		}
@@ -142,14 +173,14 @@ func checkPlanRevised(content string, n mapx.Node, root string, g *mapx.Graph, c
 	// A cobrança é PENDENTE, não falha: nem toda revisão atinge uma parte nomeável (um
 	// plano pode ser revisado por inteiro), e transformar isso em reprovação obrigaria a
 	// inventar marcação onde ela não cabe.
-	if topNoticeRE().MatchString(docTop(content)) && !changedByRE().MatchString(content) {
+	if topNotice(docTop(content)) && !changedBy(content) {
 		return Diverge, i18n.T("gate.plan_revised.pending_parts_not_marked",
 			strings.Join(revisores, ", "), revisores[0], revisores[0])
 	}
 
 	// Revisado: o aviso é obrigatório, e no TOPO — quem lê de cima para baixo precisa
 	// saber antes de seguir a primeira decisão.
-	if !topNoticeRE().MatchString(docTop(content)) {
+	if !topNotice(docTop(content)) {
 		return Fail, i18n.T("gate.plan_revised.fail_revised_without_notice",
 			strings.Join(revisores, ", "), revisores[0])
 	}

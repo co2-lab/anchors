@@ -48,3 +48,9 @@ Feature: MutantsConcluded — every surviving mutant carries its answer
     Given the catalog and the gates that wait for an ingested signal
     When they are read
     Then mutants-concluded confronts code, informative, among them
+
+  @MTCNM-B08 @unit-level
+  Scenario: The survivors are read by the current scope, not by the last run
+    Given a file whose isolated run left survivors on a line and whose last run, full, left them on another
+    When mutants-concluded confronts it
+    Then the isolated run's line is the one asked a conclusion

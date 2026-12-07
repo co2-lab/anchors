@@ -209,3 +209,16 @@ func TestMarcacaoDeParteAceitaAsDuasFormas(t *testing.T) {
 		t.Errorf("alerta markdown com código deveria passar; veio %v (%s)", v, msg)
 	}
 }
+
+func TestPlanRevised_calloutNeedsCode(t *testing.T) {
+	t.Run("PLRVP-B12: A callout with no code is no notice", func(t *testing.T) {})
+	if topNotice("> [!IMPORTANT]\n> Este plano mudou.\n") || changedBy("> [!warning] parte nova aqui\n") {
+		t.Error("a word of a code's length is no code")
+	}
+	if !topNotice("> [!important]\n> Revisado por PRCNG-R0002.\n") || !changedBy("> [!WARNING] mudou em PRCNG\n") || !topNotice("@Revised-By: plans/b.md") {
+		t.Error("a callout citing a code, in any case of its name, is the notice; so is the marker")
+	}
+	if topNotice("> [!IMPORTANT] revisado em 2026\n") {
+		t.Error("a number is no code")
+	}
+}

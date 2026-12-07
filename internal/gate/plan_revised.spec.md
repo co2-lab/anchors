@@ -1,6 +1,6 @@
 <!-- @anchors
   code: PLRVP
-  updated_at: 2026-10-08
+  updated_at: 2026-12-07
   layer: gate
 -->
 # PlanRevised — mutual revision visibility between superseded and revising plans
@@ -46,6 +46,7 @@ This gate operates in distinct territory from neighbouring gates:
 | `PLRVP-B09` | When a revised plan has a top revision notice within the first 40 lines but no section amendment markers, the gate returns a divergence verdict. |
 | `PLRVP-B10` | When a revised plan contains both a top revision notice in the first 40 lines and section amendment markers, the gate passes. |
 | `PLRVP-B11` | Both markdown alert blocks and metadata revision directives are accepted as valid notices and section amendments. |
+| `PLRVP-B12` | A callout counts as the notice only citing a code as one is written — upper case, a letter first, a length the project declares — within 400 characters of it; the callout's name and the `@revised-by`/`@amended-by` markers are read in any case. A word of a code's length is no code. (`calloutCites`) |
 
 ## Invariants
 

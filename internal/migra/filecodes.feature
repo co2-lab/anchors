@@ -2,7 +2,7 @@
 # @anchors
 #   code: FLFTD
 #   ref: FLCDS
-#   updated_at: 2026-12-05
+#   updated_at: 2026-12-07
 #   layer: feature
 
 @FLCDS
@@ -55,3 +55,9 @@ Feature: FileCodes — every file a code of its own, of five characters
     Given a file whose header and body both write an updated_at, and a header without one
     When the date is set
     Then only the header's changes, and the header without one is left as it was
+
+  @FLCDS-B09 @unit-level
+  Scenario: A generic file name climbs its folders, and a saturated one gets no code
+    Given sibling handler files whose parent folder codes are taken, and a project whose every candidate is taken
+    When each is given its own code
+    Then the siblings get distinct codes of their climb, and the saturated one is told no code is free

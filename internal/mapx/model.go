@@ -524,7 +524,14 @@ type MutationScope struct {
 	// O gate julga PELO ISOLADO, então o veredito saía de um número velho — no caso,
 	// medido contra código que nem existia mais.
 	AtRev string `yaml:"at_rev,omitempty"`
+	// SurvivedAt are the lines where a mutant of this scope survived, as ranges: the
+	// survivors a conclusion is asked for are the isolated run's when it is current, so they
+	// cannot be the last ingestion's whatever its scope.
+	SurvivedAt string `yaml:"survived_at,omitempty"`
 }
+
+// SurvivedLines are the lines of this scope's survivors.
+func (m MutationScope) SurvivedLines() []int { return decodeRanges(m.SurvivedAt) }
 
 // Stale diz se ESTE escopo foi medido contra outra versão do arquivo. Sem AtRev
 // (sinal antigo, gravado antes deste campo existir) não dá para afirmar que está

@@ -1,6 +1,6 @@
 <!-- @anchors
   code: FLCDS
-  updated_at: 2026-12-05
+  updated_at: 2026-12-07
   layer: migra
 -->
 # FileCodes — every file a code of its own, of five characters
@@ -37,6 +37,7 @@ becomes, what a file's code is generated from, which file can carry the line, an
 | `FLCDS-B06` | `AsRefWithOwnCode`: A header whose `code:` is its unit's has that line turned into `code: <own>` followed by `ref: <unit>`, in the header's own syntax; a file with no header, or with no such line, is returned as it was. |
 | `FLCDS-B07` | `Renames`: The codes recorded in `anchors.renames.yaml` (`RenamesFile`) are read old → current, a code renamed twice resolving to the last one; a missing file is no rename. |
 | `FLCDS-B08` | `WithHeaderDate`: The `updated_at` of the `@anchors` header is set to the day given; one outside the header, or a header without it, is left as it was. |
+| `FLCDS-B09` | `FileCodeFor` gives a file its own code as the project does everywhere: from its name and type with its layer's module prefix, and, when its name is one the project calls generic, from its folders climbing while their codes are taken (`CFPCD-B05`); when every code it could take is taken it says so, and `check --fix`, `new` and `migrate` write none — a code in use is never written. (`FileCodeFor`) |
 
 ## Errors
 

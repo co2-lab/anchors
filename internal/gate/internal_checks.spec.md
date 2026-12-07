@@ -1,6 +1,6 @@
 <!-- @anchors
   code: INCHN
-  updated_at: 2026-12-05
+  updated_at: 2026-12-07
   layer: gate
 -->
 # InternalChecks — the registry that routes a declared check name to a function
@@ -94,6 +94,9 @@ looked at.
 | `INCHN-B43` | `coverage-delta` on a file never measured is pending, as `line-coverage` is; on a file measured once — its first ingestion, no earlier measure — it skips, nothing to compare; an earlier measure of 0% is a baseline like any other: a rise or a hold passes, a fall cannot happen. (`checkCoverageDelta`, `PrevMeasured`) |
 | `INCHN-B44` | `mutation-score` reads the score without the survivors the tool marks static — they run only when the module loads — and names their count in the detail, whatever the verdict; a file whose only survivors are static does not apply, naming them. (`staticNote`) |
 | `INCHN-B45` | `header-valid` fails a header whose `code:` or `ref:` value is not an identity code — upper-case letters and digits at a length `code_lengths` declares —, naming the field, the value and that shape, instead of saying the file has no identity: the line is there and is not read. Each code of a `ref:` list is confronted, and a block comment's closer ends the value. (`malformedHeaderCode`) |
+| `INCHN-B46` | With one mutation scope current, `mutation-score` reads its score and survivors — the isolated before the full —, not the totals, which are the last ingestion's whatever its scope: the verdict does not depend on the order the runs were ingested; with no scope current, the totals are read. |
+| `INCHN-B47` | A check whose verdict depends only on the file's own text, path, kind and the configuration (`ownTextChecks`) is, in an incremental check, skipped on a file of the impact radius the change did not edit, saying so; on a file it edited, a failure whose every finding — compared by text with the numbers dropped, and counted — already failed at the base the change is measured from is inherited and skipped, saying so with the findings; with anything new the verdict stands with all its findings. `check --all` judges every file whole. (`ownTextScoped`) |
+| `INCHN-B48` | A check is listed as one of the file's own text only when its function ignores the project root and the map and reads no signal. (`ownTextChecks`) |
 | `INCHN-B15` | A file of a layer the project declares `headless` — the flows of an E2E runner, whose identity is in their file name and whose format is the runner's — steps aside from the header ruler; the core knows no runner's format, and a test of another layer is still charged. |
 | `INCHN-B16` | A guide with no compliance-points section, or with the section and no item in it, fails — the AI judgment gate would otherwise fall back on vague heuristics. |
 | `INCHN-B17` | When the project says how its tests are written, `scenario-coverage` counts a scenario as written in a file the source lists tests in only when a test TITLE cites its code; without a source, or in a file the source lists no test in, a code anywhere in the file outside comments counts. |

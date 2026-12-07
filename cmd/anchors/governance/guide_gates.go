@@ -133,8 +133,9 @@ func listGates(w io.Writer, cfg *config.Config, all bool) {
 	fmt.Fprintln(w, "on a gate's entry switches any gate off.")
 	fmt.Fprintln(w, "\nAn incremental check (`--changed`, `--index`, `--base`) runs the gates over the change's impact")
 	fmt.Fprintln(w, "radius: what depends on a changed file is confronted too. A gate that judges what a file says of")
-	fmt.Fprintln(w, "itself — `code-conforms` — judges only the files the change edited, and in them only the codes")
-	fmt.Fprintln(w, "the change wrote: what a file held at the base is inherited. `check --all` judges every file whole.")
+	fmt.Fprintln(w, "itself — `code-conforms`, `spec-sections`, `has-code` and the other checks of a file's own text —")
+	fmt.Fprintln(w, "judges only the files the change edited, and in them only what the change wrote: what a file")
+	fmt.Fprintln(w, "already failed at the base is inherited. `check --all` judges every file whole.")
 	fmt.Fprintln(w, "\n`anchors guide gates <gate>` explains one: what it measures, and the ways out of a failure.")
 }
 

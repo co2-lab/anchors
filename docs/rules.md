@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:58994c254f2f6e48 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:7a857fc3382a55dc — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -5638,6 +5638,12 @@ in `layers/`.
 
 - [INCHN-B45 — `header-valid` fails a header whose `code:` or `ref:` value is not an identity code — upper-case letters and digits at a length `code_lengths` declares —, naming the field, the value and that shape, instead of saying the file has no identity: the line is there and is not read. Each code of a `ref:` list is confronted, and a block comment's closer ends the value. (`malformedHeaderCode`)](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function)
 
+- [INCHN-B46 — With one mutation scope current, `mutation-score` reads its score and survivors — the isolated before the full —, not the totals, which are the last ingestion's whatever its scope: the verdict does not depend on the order the runs were ingested; with no scope current, the totals are read.](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function)
+
+- [INCHN-B47 — A check whose verdict depends only on the file's own text, path, kind and the configuration (`ownTextChecks`) is, in an incremental check, skipped on a file of the impact radius the change did not edit, saying so; on a file it edited, a failure whose every finding — compared by text with the numbers dropped, and counted — already failed at the base the change is measured from is inherited and skipped, saying so with the findings; with anything new the verdict stands with all its findings. `check --all` judges every file whole. (`ownTextScoped`)](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function)
+
+- [INCHN-B48 — A check is listed as one of the file's own text only when its function ignores the project root and the map and reads no signal. (`ownTextChecks`)](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function)
+
 - [INCHN-B15 — A file of a layer the project declares `headless` — the flows of an E2E runner, whose identity is in their file name and whose format is the runner's — steps aside from the header ruler; the core knows no runner's format, and a test of another layer is still charged.](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function)
 
 - [INCHN-B16 — A guide with no compliance-points section, or with the section and no item in it, fails — the AI judgment gate would otherwise fall back on vague heuristics.](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function)
@@ -6289,6 +6295,8 @@ in `layers/`.
 - [PLRVP-B10 — When a revised plan contains both a top revision notice in the first 40 lines and section amendment markers, the gate passes.](layers/gate.md#plrvp--planrevised--mutual-revision-visibility-between-superseded-and-revising-plans)
 
 - [PLRVP-B11 — Both markdown alert blocks and metadata revision directives are accepted as valid notices and section amendments.](layers/gate.md#plrvp--planrevised--mutual-revision-visibility-between-superseded-and-revising-plans)
+
+- [PLRVP-B12 — A callout counts as the notice only citing a code as one is written — upper case, a letter first, a length the project declares — within 400 characters of it; the callout's name and the `@revised-by`/`@amended-by` markers are read in any case. A word of a code's length is no code. (`calloutCites`)](layers/gate.md#plrvp--planrevised--mutual-revision-visibility-between-superseded-and-revising-plans)
 
 - [PLRVP-I01 — The top revision notice must reside within the first 40 lines of the revised document so that readers following top-down reading order encounter the warning before acting on obsolete decisions.](layers/gate.md#plrvp--planrevised--mutual-revision-visibility-between-superseded-and-revising-plans)
 
@@ -9666,6 +9674,8 @@ in `layers/`.
 
 - [SGINA-B38 — A mutation ingested under the `isolated` scope does not replace the uncovered lines a wider run — `full` or no scope — measured at the node's revision; any other ingestion replaces them and keeps the scope they came from — `unscoped` for a run with none —, and an adopted signal carries it. Lines a map kept before their scope was recorded are not taken as wider. (`NoCoverageScope`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
 
+- [SGINA-B39 — A mutation ingested under a scope keeps, on that scope, the lines where its mutants survived. (`MutationScope.SurvivedAt`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
+
 - [SGINA-B33 — Each ingestion drops, from a spec's proof, the scenarios whose rule the spec no longer declares — from every suite, the ones this ingestion did not run included —, a suite left with none leaves with its revision, and what the spec proves and the revision it was proven at are recomputed: a suite nobody runs again keeps no spec stale through a scenario the spec renamed or removed. (`dropUndeclared`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
 
 - [SGINA-B34 — A suite that measured an earlier revision holds the union back only for what it alone proves: when every code it proves is proven again by a suite at the current revision, the node reads fresh; a code it alone proves keeps the node stale. (`unionRev`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
@@ -9921,6 +9931,8 @@ in `layers/`.
 - [FLCDS-B07 — `Renames`: The codes recorded in `anchors.renames.yaml` (`RenamesFile`) are read old → current, a code renamed twice resolving to the last one; a missing file is no rename.](layers/migra.md#flcds--filecodes--every-file-a-code-of-its-own-of-five-characters)
 
 - [FLCDS-B08 — `WithHeaderDate`: The `updated_at` of the `@anchors` header is set to the day given; one outside the header, or a header without it, is left as it was.](layers/migra.md#flcds--filecodes--every-file-a-code-of-its-own-of-five-characters)
+
+- [FLCDS-B09 — `FileCodeFor` gives a file its own code as the project does everywhere: from its name and type with its layer's module prefix, and, when its name is one the project calls generic, from its folders climbing while their codes are taken (`CFPCD-B05`); when every code it could take is taken it says so, and `check --fix`, `new` and `migrate` write none — a code in use is never written. (`FileCodeFor`)](layers/migra.md#flcds--filecodes--every-file-a-code-of-its-own-of-five-characters)
 
 ### [SYNTA — Declared syntax — what the core knew of a language, written into the project at format 8](layers/migra.md#synta--declared-syntax--what-the-core-knew-of-a-language-written-into-the-project-at-format-8)
 
@@ -10403,6 +10415,8 @@ in `layers/`.
 - [MTCNM-B06 — A node that is not code, a file with no mutation run ingested, and a run of another revision leave without a verdict, saying why.](layers/spec.md#mtcnm--mutantsconcluded--every-surviving-mutant-carries-its-answer)
 
 - [MTCNM-B07 — The catalog holds the gate for code, informative and among the gates that wait for an ingested signal.](layers/spec.md#mtcnm--mutantsconcluded--every-surviving-mutant-carries-its-answer)
+
+- [MTCNM-B08 — The survivors asked a conclusion are read as `mutation-score` reads the score: the isolated run's when current, else the full run's, else the last ingestion's; a scope kept before its lines were recorded gives none, and the signal's are read. (`survivedLines`)](layers/spec.md#mtcnm--mutantsconcluded--every-surviving-mutant-carries-its-answer)
 
 ### [SHSTS — SharedState — what two units write answers to a rule above both, and a copy says what happens when the item is gone](layers/spec.md#shsts--sharedstate--what-two-units-write-answers-to-a-rule-above-both-and-a-copy-says-what-happens-when-the-item-is-gone)
 

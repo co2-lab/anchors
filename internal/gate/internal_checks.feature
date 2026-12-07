@@ -2,7 +2,7 @@
 # @anchors
 #   code: ICFNT
 #   ref: INCHN
-#   updated_at: 2026-12-05
+#   updated_at: 2026-12-07
 #   layer: feature
 
 @INCHN
@@ -363,3 +363,21 @@ Feature: InternalChecks — the registry that routes a declared check name to a 
     Given a file with 6 killed mutants and 3 static survivors, and another whose only survivors are 2 static ones
     When mutation-score confronts them
     Then the first passes naming the 3 static ones, and the second does not apply, naming the 2
+
+  @INCHN-B46 @unit-level
+  Scenario: The mutation verdict does not depend on the order of the runs
+    Given a file with a current isolated scope below the floor and totals from a later run with no scope above it
+    When mutation-score confronts it, and again with only a full scope current
+    Then it fails by the isolated score, and then reads the full scope's
+
+  @INCHN-B47 @unit-level
+  Scenario: A check of the file's own text charges only what the change wrote
+    Given a committed spec missing a section, in the impact radius of a change, and the same spec edited
+    When spec-sections confronts it unedited, edited with a word, edited missing another section, and with no base
+    Then it is skipped as not edited, skipped as inherited, failed, and failed
+
+  @INCHN-B48 @unit-level
+  Scenario: Only a check of the file's own text is listed as one
+    Given the checks listed as reading only the file's own text
+    When each one's function is read
+    Then each ignores the root and the map and reads no signal

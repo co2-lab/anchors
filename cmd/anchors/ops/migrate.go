@@ -638,7 +638,10 @@ func migrateToFileCodes(absRoot string, cfg *config.Config, dryRun bool) (bool, 
 			if err != nil {
 				continue
 			}
-			c := migra.FileCode(f, taken)
+			c, ok := migra.FileCodeFor(f, cfg, taken)
+			if !ok {
+				continue // no free code: left for a person, as header-valid will ask
+			}
 			out := migra.AsRefWithOwnCode(string(b), f.HeaderCode, c, cfg.CommentsFor(f.Path))
 			if out == string(b) {
 				continue
@@ -666,7 +669,10 @@ func migrateToFileCodes(absRoot string, cfg *config.Config, dryRun bool) (bool, 
 		if err != nil || !migra.CanCarryCode(b, cfg.CommentsFor(f.Path)) {
 			continue
 		}
-		c := migra.FileCode(f, taken)
+		c, ok := migra.FileCodeFor(f, cfg, taken)
+		if !ok {
+			continue // no free code: left for a person, as header-valid will ask
+		}
 		taken[c] = true
 		given++
 		touched[f.Path] = true

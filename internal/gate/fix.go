@@ -9,7 +9,6 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/co2-lab/anchors/internal/code"
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/gitmeta"
 	"github.com/co2-lab/anchors/internal/i18n"
@@ -199,11 +198,14 @@ func fixMissingHeader(content string, n mapx.Node, _ string, g *mapx.Graph) (str
 			taken[c] = true
 		}
 		f := scan.File{Path: n.ID, Layer: n.Layer, Kind: string(n.Kind)}
-		own := code.GenerateUnique(migra.FileCodeName(f), taken)
-		if fixAssigned != nil {
-			fixAssigned[own] = true
+		// A generic name climbs its folders; with every code taken none is written, and the
+		// header stays without one for a person to choose (`header-valid` asks it).
+		if own, ok := migra.FileCodeFor(f, fixConfig, taken); ok {
+			if fixAssigned != nil {
+				fixAssigned[own] = true
+			}
+			fields = append(fields, "code: "+own)
 		}
-		fields = append(fields, "code: "+own)
 	}
 	if !headerCodeRE().MatchString(b) && !headerRefRE().MatchString(b) && !headerLayerRE.MatchString(b) {
 		var field string

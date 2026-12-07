@@ -954,7 +954,8 @@ func (g *Graph) IngestMutationScoped(byFile map[string]FileMutation, scope, now 
 					AtRev:  n.Rev,
 					Killed: mu.Killed, Survived: mu.Survived,
 					NoCoverage: mu.NoCoverage, Ignored: mu.Ignored, Static: mu.Static,
-					Score: mu.Score,
+					Score:      mu.Score,
+					SurvivedAt: encodeRanges(mu.SurvivedAt),
 				}
 			}
 			n.Signal.AtRev = n.Rev

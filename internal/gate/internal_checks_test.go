@@ -6,9 +6,14 @@ package gate
 
 import (
 	"github.com/co2-lab/anchors/internal/testkit"
+	"go/ast"
+	"go/parser"
+	"go/token"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"reflect"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -1936,5 +1941,125 @@ func TestHeaderValid_namesAMalformedCode(t *testing.T) {
 	}
 	if v, msg := hv("<!-- @anchors\n  code: PAYMN -->\n# Pay\n", mapx.Node{ID: "src/pay.spec.md", Kind: mapx.KindSpec}, "", nil, testkit.WithComments(nil)); v != Pass {
 		t.Errorf("a block closer after the code is not part of it: %v (%s)", v, msg)
+	}
+}
+
+func TestMutationScore_orderOfRuns(t *testing.T) {
+	t.Run("INCHN-B46: The mutation verdict does not depend on the order of the runs", func(t *testing.T) {})
+	n := mapx.Node{ID: "a.ts", Kind: mapx.KindCode, Rev: "r1", Signal: &mapx.TestSignal{
+		MutationAtRev: "r1", MutantsKilled: 9, MutantsSurvived: 1, MutationScore: 90, MutationLow: 70,
+		MutationByScope: map[string]mapx.MutationScope{"isolated": {AtRev: "r1", Killed: 3, Survived: 7, Score: 30}},
+	}}
+	if v, _ := checkMutationScore("", n); v != Fail {
+		t.Errorf("the current isolated scope decides, not the later totals: %v", v)
+	}
+	n.Signal.MutationByScope = map[string]mapx.MutationScope{"full": {AtRev: "r1", Killed: 2, Survived: 8, Score: 20}}
+	if v, msg := checkMutationScore("", n); v != Fail || !strings.Contains(msg, "20") {
+		t.Errorf("with only the full scope current, its score: %v %s", v, msg)
+	}
+	n.Signal.MutationByScope = nil
+	if v, _ := checkMutationScore("", n); v != Pass {
+		t.Errorf("with no scope, the totals: %v", v)
+	}
+}
+
+func TestOwnTextScoped(t *testing.T) {
+	t.Run("INCHN-B47: A check of the file's own text charges only what the change wrote", func(t *testing.T) {})
+	root := t.TempDir()
+	git := func(args ...string) {
+		cmd := exec.Command("git", append([]string{"-C", root, "-c", "user.email=t@t", "-c", "user.name=t"}, args...)...)
+		cmd.Env = os.Environ()
+		if out, err := cmd.CombinedOutput(); err != nil {
+			t.Fatalf("git %v: %v %s", args, err, out)
+		}
+	}
+	spec := "# Unit\n\n## Rules\n\n### ABCDX-B01 — first\n\nText.\n\n### ABCDX-B02 — second\n\nText.\n\n### ABCDX-B03 — third\n\nText.\n\n### ABCDX-B04 — fourth\n\nText.\n\n### The fifth rule\n\nNo code.\n"
+	write := func(s string) {
+		if err := os.WriteFile(filepath.Join(root, "u.spec.md"), []byte(s), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	git("init", "-q")
+	write(spec)
+	git("add", "-A")
+	git("commit", "-qm", "legacy")
+	n := mapx.Node{ID: "u.spec.md", Kind: mapx.KindSpec}
+	cfg := &config.Config{Alterados: []string{"other.go"}, ChangedBase: "HEAD"}
+	if v, msg := runInternal("spec-sections", n, root, nil, cfg); v != Skip || !strings.Contains(msg, "did not edit") {
+		t.Errorf("a file of the radius the change did not edit is skipped: %v %s", v, msg)
+	}
+	cfg.Alterados = []string{"u.spec.md"}
+	write(strings.Replace(spec, "Text.", "Some text.", 1))
+	if v, msg := runInternal("spec-sections", n, root, nil, cfg); v != Skip || !strings.Contains(msg, "inherited") {
+		t.Errorf("what failed at the base is inherited: %v %s", v, msg)
+	}
+	write(spec + "\n### A sixth rule\n\nNo code either.\n")
+	if v, _ := runInternal("spec-sections", n, root, nil, cfg); v != Fail {
+		t.Errorf("a new finding is charged: %v", v)
+	}
+	cfg.ChangedBase, cfg.Alterados = "", nil
+	write(strings.Replace(spec, "Text.", "Some text.", 1))
+	if v, _ := runInternal("spec-sections", n, root, nil, cfg); v != Fail {
+		t.Errorf("--all judges the file whole: %v", v)
+	}
+}
+
+func TestOwnTextChecks(t *testing.T) {
+	t.Run("INCHN-B48: Only a check of the file's own text is listed as one", func(t *testing.T) {})
+	fset := token.NewFileSet()
+	decls := map[string]*ast.FuncDecl{}
+	srcs := map[string][]byte{}
+	files, _ := filepath.Glob("*.go")
+	for _, f := range files {
+		if strings.HasSuffix(f, "_test.go") {
+			continue
+		}
+		b, err := os.ReadFile(f)
+		if err != nil {
+			t.Fatal(err)
+		}
+		af, err := parser.ParseFile(fset, f, b, 0)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, d := range af.Decls {
+			if fd, ok := d.(*ast.FuncDecl); ok && fd.Recv == nil {
+				decls[fd.Name.Name] = fd
+				srcs[fd.Name.Name] = b
+			}
+		}
+	}
+	nameOf := func(fn interface{}) string {
+		full := runtime.FuncForPC(reflect.ValueOf(fn).Pointer()).Name()
+		return full[strings.LastIndex(full, ".")+1:]
+	}
+	for check := range ownTextChecks {
+		var fn interface{}
+		if f, ok := checkersWithGraph[check]; ok {
+			fn = f
+		} else if f, ok := internalCheckers[check]; ok {
+			fn = f
+		} else {
+			t.Errorf("%s: no such check", check)
+			continue
+		}
+		name := nameOf(fn)
+		d := decls[name]
+		if d == nil {
+			t.Errorf("%s: function %s not found", check, name)
+			continue
+		}
+		params := d.Type.Params.List
+		if len(params) > 2 {
+			for _, i := range []int{2, 3} {
+				if i < len(params) && params[i].Names[0].Name != "_" {
+					t.Errorf("%s (%s) reads the %s", check, name, map[int]string{2: "root", 3: "map"}[i])
+				}
+			}
+		}
+		body := string(srcs[name][fset.Position(d.Body.Pos()).Offset:fset.Position(d.Body.End()).Offset])
+		if strings.Contains(body, "Signal") {
+			t.Errorf("%s (%s) reads a signal", check, name)
+		}
 	}
 }

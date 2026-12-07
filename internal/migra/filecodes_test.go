@@ -7,10 +7,13 @@ package migra
 import (
 	"github.com/co2-lab/anchors/internal/testkit"
 	"os"
+	"path"
 	"path/filepath"
 	"strings"
 	"testing"
 
+	"github.com/co2-lab/anchors/internal/code"
+	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/scan"
 )
 
@@ -114,5 +117,36 @@ func TestWithHeaderDate(t *testing.T) {
 	}
 	if got := WithHeaderDate("// @anchors\n//   code: ARSCR\n", "2026-10-04", testkit.AnyComment()); got != "// @anchors\n//   code: ARSCR\n" {
 		t.Errorf("a header without the date is left as it was: %q", got)
+	}
+}
+
+func TestFileCodeFor(t *testing.T) {
+	t.Run("FLCDS-B09: A generic file name climbs its folders, and a saturated one gets no code", func(t *testing.T) {})
+	cfg := &config.Config{Dialect: &config.Dialect{GenericBasenames: []string{"handler"}}}
+	a := scan.File{Path: "functions/job-status/handler.feature", Layer: "feature"}
+	b := scan.File{Path: "functions/job-state/handler.feature", Layer: "feature"}
+	taken := map[string]bool{}
+	for _, f := range []scan.File{a, b} {
+		taken[code.GenerateAt(path.Base(path.Dir(f.Path)), "", 5)] = true // each unit holds its folder's code
+	}
+	ca, ok1 := FileCodeFor(a, cfg, taken)
+	taken[ca] = true
+	cb, ok2 := FileCodeFor(b, cfg, taken)
+	if !ok1 || !ok2 || ca == cb || !strings.HasPrefix(ca, "F") {
+		t.Errorf("siblings climb to distinct codes: %q %v, %q %v", ca, ok1, cb, ok2)
+	}
+	all := map[string]bool{}
+	for _, c := range code.GenericCandidates(a.Path, "", 5) {
+		all[c] = true
+	}
+	for c := 'A'; c <= 'Z'; c++ {
+		for p := 0; p < 5; p++ {
+			base := []byte(code.GenerateAt("job-status", "", 5))
+			base[p] = byte(c)
+			all[string(base)] = true
+		}
+	}
+	if c, ok := FileCodeFor(a, cfg, all); ok {
+		t.Errorf("every candidate taken: no free code, got %q", c)
 	}
 }

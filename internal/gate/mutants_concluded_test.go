@@ -95,3 +95,20 @@ func TestMutantsConcluded(t *testing.T) {
 		}
 	})
 }
+
+func TestMutantsConcluded_byScope(t *testing.T) {
+	t.Run("MTCNM-B08: The survivors are read by the current scope, not by the last run", func(t *testing.T) {})
+	n := mutantNode("6")
+	n.Signal.MutationByScope = map[string]mapx.MutationScope{
+		"isolated": {AtRev: "r1", Survived: 1, SurvivedAt: "4"},
+		"full":     {AtRev: "r1", Survived: 1, SurvivedAt: "6"},
+	}
+	v, msg := checkMutantsConcluded(payCode, n, "", nil, nil)
+	if v != Fail || !strings.Contains(msg, "4") || strings.Contains(msg, "6") {
+		t.Errorf("the isolated run's survivor is asked: %v %s", v, msg)
+	}
+	n.Signal.MutationByScope = map[string]mapx.MutationScope{"isolated": {AtRev: "r1", Survived: 1}}
+	if v, msg := checkMutantsConcluded(payCode, n, "", nil, nil); v != Fail || !strings.Contains(msg, "6") {
+		t.Errorf("a scope with no lines recorded falls back to the signal's: %v %s", v, msg)
+	}
+}

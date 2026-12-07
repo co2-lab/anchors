@@ -1,6 +1,6 @@
 <!-- @anchors
   code: MTCNM
-  updated_at: 2026-12-05
+  updated_at: 2026-12-07
   layer: spec
 -->
 # MutantsConcluded — every surviving mutant carries its answer
@@ -46,6 +46,7 @@ the procedure `anchors guide test` teaches.
 | `MTCNM-B05` | A file with no survivor passes. |
 | `MTCNM-B06` | A node that is not code, a file with no mutation run ingested, and a run of another revision leave without a verdict, saying why. |
 | `MTCNM-B07` | The catalog holds the gate for code, informative and among the gates that wait for an ingested signal. |
+| `MTCNM-B08` | The survivors asked a conclusion are read as `mutation-score` reads the score: the isolated run's when current, else the full run's, else the last ingestion's; a scope kept before its lines were recorded gives none, and the signal's are read. (`survivedLines`) |
 
 ## Errors
 

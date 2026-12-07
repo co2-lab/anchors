@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:6da30f5ccb94d1dd — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:1bacaef74f9f2df5 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -5150,6 +5150,12 @@ is what the test proves.
 
 - [Static survivors are out of the score and named in the detail](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function) `INCHN-B44`
 
+- [The mutation verdict does not depend on the order of the runs](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function) `INCHN-B46`
+
+- [A check of the file's own text charges only what the change wrote](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function) `INCHN-B47`
+
+- [Only a check of the file's own text is listed as one](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function) `INCHN-B48`
+
 - [An artifact that is not code leaves without a verdict](layers/gate.md#lybnl--layerboundary--a-layer-does-not-reach-what-is-not-its-own) `LYBNL-B01`
 
 - [Content matching a forbidden pattern fails, naming line and reason](layers/gate.md#lybnl--layerboundary--a-layer-does-not-reach-what-is-not-its-own) `LYBNL-B02`
@@ -5711,6 +5717,8 @@ is what the test proves.
 - [Prose description quality accompanying revision markers is not evaluated](layers/gate.md#plrvp--planrevised--mutual-revision-visibility-between-superseded-and-revising-plans) `PLRVP-X02`
 
 - [Section amendment markers are not demanded on unrevised plans](layers/gate.md#plrvp--planrevised--mutual-revision-visibility-between-superseded-and-revising-plans) `PLRVP-X03`
+
+- [A callout with no code is no notice](layers/gate.md#plrvp--planrevised--mutual-revision-visibility-between-superseded-and-revising-plans) `PLRVP-B12`
 
 - [Non-plan artifacts skip confrontation](layers/gate.md#psvpl--planseedsvalid--specifications-seeded-in-a-plan-must-target-valid-governed-layers) `PSVPL-B01`
 
@@ -8796,6 +8804,8 @@ is what the test proves.
 
 - [An isolated mutation keeps the uncovered lines of a wider run](layers/mapa.md#sgina-b38--an-isolated-mutation-keeps-the-uncovered-lines-of-a-wider-run) `SGINA-B38`
 
+- [Each scope keeps its survivors' lines](layers/mapa.md#sgina-b39--each-scope-keeps-its-survivors-lines) `SGINA-B39`
+
 - [The lock is a file beside the map with its owner](layers/mapa.md#mplck-b01--the-lock-is-a-file-beside-the-map-with-its-owner) `MPLCK-B01`
 
 - [A second writer waits for the first](layers/mapa.md#mplck-b02--a-second-writer-waits-for-the-first) `MPLCK-B02`
@@ -9015,6 +9025,8 @@ is what the test proves.
 - [The renamed codes are read old to current, a code renamed twice to the last one](layers/migra.md#flcds-b07--the-renamed-codes-are-read-old-to-current-a-code-renamed-twice-to-the-last-one) `FLCDS-B07`
 
 - [The header's updated_at is set to the day given, and only in the header](layers/migra.md#flcds-b08--the-headers-updated-at-is-set-to-the-day-given-and-only-in-the-header) `FLCDS-B08`
+
+- [A generic file name climbs its folders, and a saturated one gets no code](layers/migra.md#flcds-b09--a-generic-file-name-climbs-its-folders-and-a-saturated-one-gets-no-code) `FLCDS-B09`
 
 - [The comments of the examples covering the project's files are added](layers/migra.md#synta-b01--the-comments-of-the-examples-covering-the-projects-files-are-added) `SYNTA-B01`
 
@@ -9455,6 +9467,8 @@ is what the test proves.
 - [What has no current run leaves without a verdict](layers/spec.md#mtcnm-b06--what-has-no-current-run-leaves-without-a-verdict) `MTCNM-B06`
 
 - [The catalog holds the gate, informative, waiting for an ingested signal](layers/spec.md#mtcnm-b07--the-catalog-holds-the-gate-informative-waiting-for-an-ingested-signal) `MTCNM-B07`
+
+- [The survivors are read by the current scope, not by the last run](layers/spec.md#mtcnm-b08--the-survivors-are-read-by-the-current-scope-not-by-the-last-run) `MTCNM-B08`
 
 - [Data written by two units with no product rule fails](layers/spec.md#shsts-b01--data-written-by-two-units-with-no-product-rule-fails) `SHSTS-B01`
 

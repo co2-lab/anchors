@@ -37,7 +37,7 @@ Each change takes the file's lock, so agents working at once lose nothing.
 ## Usage
 
 ```bash
-anchors progress
+anchors progress [flags]
 ```
 
 ## Flags
@@ -55,7 +55,7 @@ Add a demand, a stage or a task.
 #### Usage
 
 ```bash
-anchors progress add
+anchors progress add [flags]
 ```
 
 ### `anchors progress cancel`
@@ -97,7 +97,7 @@ Remove a stage left with no task.
 #### Usage
 
 ```bash
-anchors progress drop <stage>
+anchors progress drop <stage> [flags]
 ```
 
 ### `anchors progress move`
@@ -107,7 +107,7 @@ Take a task to another stage of its demand; its id and history stay.
 #### Usage
 
 ```bash
-anchors progress move <task> <demand|stage>
+anchors progress move <task> <demand|stage> [flags]
 ```
 
 ### `anchors progress rename`
@@ -117,7 +117,7 @@ Give a demand, a stage or a task a new title; its id and history stay.
 #### Usage
 
 ```bash
-anchors progress rename <demand|stage|task> <title>
+anchors progress rename <demand|stage|task> <title> [flags]
 ```
 
 ### `anchors progress reopen`
@@ -127,7 +127,7 @@ Put a task back to do.
 #### Usage
 
 ```bash
-anchors progress reopen <task>
+anchors progress reopen <task> [flags]
 ```
 
 ### `anchors progress replan`
@@ -137,7 +137,7 @@ Point a demand at another plan — a moved one, or a new one; its stages and tas
 #### Usage
 
 ```bash
-anchors progress replan <demand> <plan>
+anchors progress replan <demand> <plan> [flags]
 ```
 
 ### `anchors progress show`
@@ -212,7 +212,7 @@ Set a task's weight.
 #### Usage
 
 ```bash
-anchors progress weigh <task> <weight>
+anchors progress weigh <task> <weight> [flags]
 ```
 
 ## The work queue — family

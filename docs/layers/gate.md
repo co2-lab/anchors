@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:0f4f18a0e1eaeda4 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:fee7a874381c348d — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 110 units and 1587 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 110 units and 1591 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APSPP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -2104,6 +2104,12 @@ looked at.
 
 - **INCHN-B45** — `header-valid` fails a header whose `code:` or `ref:` value is not an identity code — upper-case letters and digits at a length `code_lengths` declares —, naming the field, the value and that shape, instead of saying the file has no identity: the line is there and is not read. Each code of a `ref:` list is confronted, and a block comment's closer ends the value. (`malformedHeaderCode`)
 
+- **INCHN-B46** — With one mutation scope current, `mutation-score` reads its score and survivors — the isolated before the full —, not the totals, which are the last ingestion's whatever its scope: the verdict does not depend on the order the runs were ingested; with no scope current, the totals are read.
+
+- **INCHN-B47** — A check whose verdict depends only on the file's own text, path, kind and the configuration (`ownTextChecks`) is, in an incremental check, skipped on a file of the impact radius the change did not edit, saying so; on a file it edited, a failure whose every finding — compared by text with the numbers dropped, and counted — already failed at the base the change is measured from is inherited and skipped, saying so with the findings; with anything new the verdict stands with all its findings. `check --all` judges every file whole. (`ownTextScoped`)
+
+- **INCHN-B48** — A check is listed as one of the file's own text only when its function ignores the project root and the map and reads no signal. (`ownTextChecks`)
+
 - **INCHN-B15** — A file of a layer the project declares `headless` — the flows of an E2E runner, whose identity is in their file name and whose format is the runner's — steps aside from the header ruler; the core knows no runner's format, and a test of another layer is still charged.
 
 - **INCHN-B16** — A guide with no compliance-points section, or with the section and no item in it, fails — the AI judgment gate would otherwise fall back on vague heuristics.
@@ -3129,6 +3135,8 @@ This gate operates in distinct territory from neighbouring gates:
 - **PLRVP-B10** — When a revised plan contains both a top revision notice in the first 40 lines and section amendment markers, the gate passes.
 
 - **PLRVP-B11** — Both markdown alert blocks and metadata revision directives are accepted as valid notices and section amendments.
+
+- **PLRVP-B12** — A callout counts as the notice only citing a code as one is written — upper case, a letter first, a length the project declares — within 400 characters of it; the callout's name and the `@revised-by`/`@amended-by` markers are read in any case. A word of a code's length is no code. (`calloutCites`)
 
 - **PLRVP-I01** — The top revision notice must reside within the first 40 lines of the revised document so that readers following top-down reading order encounter the warning before acting on obsolete decisions.
 

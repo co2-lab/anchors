@@ -34,6 +34,19 @@ var (
 	bareConclusionRE = regexp.MustCompile(`@(?:equivalent|spec-gap)\b`)
 )
 
+// survivedLines are the survivors a conclusion is asked for, read as mutation-score reads the
+// score: the isolated run's when it is current — the unit's own test leaves them alive —, else
+// the full run's, else the last ingestion's. A scope kept before its lines were recorded has
+// none to give, and the signal's are read.
+func survivedLines(n mapx.Node) []int {
+	for _, name := range []string{"isolated", "full"} {
+		if m, ok := n.Signal.MutationByScope[name]; ok && !m.Stale(n.Rev) && (m.SurvivedAt != "" || m.Survived == 0) {
+			return m.SurvivedLines()
+		}
+	}
+	return n.Signal.SurvivedLines()
+}
+
 func checkMutantsConcluded(content string, n mapx.Node, _ string, _ *mapx.Graph, _ *config.Config) (Verdict, string) {
 	if n.Kind != mapx.KindCode {
 		return Skip, i18n.T("gate.mutants_concluded.skip_not_code")
@@ -54,7 +67,7 @@ func checkMutantsConcluded(content string, n mapx.Node, _ string, _ *mapx.Graph,
 		return ""
 	}
 	var open, gaps, bare []string
-	for _, l := range n.Signal.SurvivedLines() {
+	for _, l := range survivedLines(n) {
 		here, above := at(l), at(l-1)
 		switch {
 		case equivalentRE.MatchString(here) || equivalentRE.MatchString(above):

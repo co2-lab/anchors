@@ -551,6 +551,8 @@
   "gate.header.no_own_code": "o cabeçalho `@anchors` não tem `code:` próprio — desde o formato 7 todo arquivo regido carrega o seu código (ao lado do `ref:` da sua unidade, quando tem), para que a cadeia de dependências possa nomeá-lo. `anchors check --fix` gera um a partir do nome e do tipo do arquivo; `anchors code generate <nome>` dá um à mão.",
   "gate.header.code_taken": "o código `%s` também é o código próprio de %s — um código é o endereço de UM arquivo. Dê outro a este arquivo (`anchors code generate <nome>`), ou remova a linha `code:` e deixe o `anchors check --fix` gerar um.",
   "gate.header.code_malformed": "o `%s: %s` do cabeçalho não é um código de identidade — um código é feito de letras maiúsculas e dígitos, com %s caracteres (`code_lengths`), então ele não é lido e o arquivo fica sem identidade. `anchors code generate <nome>` dá um; `anchors recode` renomeia um código no projeto inteiro.",
+  "gate.own_text.not_changed": "a mudança não editou este arquivo, e este gate lê só o texto dele: ele é julgado quando mudar, ou pelo `check --all`",
+  "gate.own_text.inherited": "o que falha aqui já falhava na base de onde a mudança é medida — herdado, não escrito por esta mudança; o `check --all` cobra: %s",
   "gate.code_conforms.skip_binary": "um arquivo binário não carrega código para confrontar",
   "gate.code_conforms.skip_generated": "o `anchors docs build` gravou este arquivo: os códigos dele são os das specs, julgados na origem",
   "gate.code_conforms.skip_not_changed": "a mudança não editou este arquivo: os códigos dele são julgados quando ele mudar, ou pelo `check --all`",

@@ -69,6 +69,26 @@ func FileCode(f scan.File, taken map[string]bool) string {
 	return code.GenerateUnique(FileCodeName(f), taken)
 }
 
+// FileCodeFor is the file's own code as the project gives it: from its name and type, with its
+// layer's module prefix, and — when its name is one the project calls generic (`handler`) —
+// from its folders, climbing while their codes are taken (`code.GenericCandidates`). ok is
+// false when every code it could take is taken: the code is then one in use, and is not to be
+// written — a person chooses one.
+func FileCodeFor(f scan.File, cfg *config.Config, taken map[string]bool) (c string, ok bool) {
+	prev := code.Slots
+	code.Slots = 5
+	defer func() { code.Slots = prev }()
+	prefix, generic := "", false
+	if cfg != nil {
+		if l, found := cfg.Layers[f.Layer]; found {
+			prefix = l.CodePrefix
+		}
+		generic = cfg.DialectAt(f.Path).IsGenericBasename(cfg.UnitName(f.Path))
+	}
+	c = code.GenerateFromPathWithPrefix(f.Path, FileCodeName(f), prefix, generic, taken)
+	return c, !taken[c]
+}
+
 // CanCarryCode says whether a file can be given a `code:` line: a text file whose comments
 // the project declares (`dialect.comments`), or one of Anchors' own formats. A JSON, an image
 // or a file of a type nobody declared would be broken by a comment.

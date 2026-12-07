@@ -2,7 +2,7 @@
 # @anchors
 #   code: PRFPL
 #   ref: PLRVP
-#   updated_at: 2026-10-03
+#   updated_at: 2026-12-07
 #   layer: feature
 
 @PLRVP
@@ -117,3 +117,9 @@ Feature: PlanRevised — mutual revision visibility between superseded and revis
     Given a plan that has no revising plans targeting it
     When the gate confronts it
     Then it skips section amendment checks
+
+  @PLRVP-B12 @unit-level
+  Scenario: A callout with no code is no notice
+    Given a plan whose important callout says only "Este plano mudou", and another citing a code
+    When the notice is read
+    Then the first has none and the second has one

@@ -66,6 +66,12 @@ func main() {
 	flow.Register(root)
 	ops.Register(root)
 
+	// Cobra merges a command's inherited flags lazily, on the first call that asks for them,
+	// and a usage line says `[flags]` only once they are merged: the page written first lacked
+	// it and the one written after had it, so the pages changed on every run. Merging them all
+	// first makes the pages the same whatever the order.
+	mergeFlags(root)
+
 	byName := map[string]*cobra.Command{}
 	for _, c := range root.Commands() {
 		if !c.Hidden && c.Name() != "help" && c.Name() != "completion" {
@@ -92,7 +98,13 @@ func main() {
 
 	base := filepath.Join("site", "src", "content", "docs")
 	written := 0
-	for lang, t := range texts {
+	langs := make([]string, 0, len(texts))
+	for l := range texts {
+		langs = append(langs, l)
+	}
+	sort.Strings(langs)
+	for _, lang := range langs {
+		t := texts[lang]
 		for name, c := range byName {
 			path := filepath.Join(base, filepath.FromSlash(t["dir"]), name+".md")
 			if err := writePage(path, c, familyOf[name], byName, lang); err != nil {
@@ -254,3 +266,12 @@ func oneLine(s string) string {
 }
 
 func escapeCell(s string) string { return strings.ReplaceAll(s, "|", "\\|") }
+
+// mergeFlags merges every command's inherited flags into it, as cobra does on first use.
+func mergeFlags(c *cobra.Command) {
+	_ = c.InheritedFlags()
+	_ = c.LocalFlags()
+	for _, sub := range c.Commands() {
+		mergeFlags(sub)
+	}
+}

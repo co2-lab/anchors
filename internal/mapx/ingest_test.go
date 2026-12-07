@@ -1086,3 +1086,14 @@ func TestIngestMutation_survivedLines(t *testing.T) {
 		t.Error("no signal, no line")
 	}
 }
+
+func TestIngestMutation_scopeSurvivors(t *testing.T) {
+	t.Run("SGINA-B39: Each scope keeps its survivors' lines", func(t *testing.T) {})
+	g := &Graph{Nodes: []Node{{ID: "a.ts", Kind: KindCode, Rev: "r1"}}}
+	g.IngestMutationScoped(map[string]FileMutation{"a.ts": {Survived: 2, SurvivedAt: []int{4, 9}}}, "isolated", "t1", 0, 0)
+	g.IngestMutationScoped(map[string]FileMutation{"a.ts": {Survived: 1, SurvivedAt: []int{6}}}, "full", "t2", 0, 0)
+	s := g.Nodes[0].Signal
+	if !reflect.DeepEqual(s.MutationByScope["isolated"].SurvivedLines(), []int{4, 9}) || !reflect.DeepEqual(s.MutationByScope["full"].SurvivedLines(), []int{6}) {
+		t.Errorf("each scope keeps its lines: %+v", s.MutationByScope)
+	}
+}

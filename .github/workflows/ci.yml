@@ -161,6 +161,23 @@ jobs:
           fi
           echo "✓ mapa em dia"
 
+      # As PÁGINAS DE REFERÊNCIA do site (comandos e gates) são geradas do próprio código pelo
+      # `tools/sitecli` e versionadas. Sem conferi-las aqui, uma falha do gerador passa calada:
+      # medido, ele parou numa checagem de família durante cinco versões, e nenhuma página de
+      # comando ou gate novo foi escrita. Rodá-lo e exigir que nada mude prova as duas coisas —
+      # que ele roda até o fim e que as páginas commitadas são as que ele escreve.
+      - name: As páginas de referência do site estão em dia?
+        run: |
+          go run ./tools/sitecli
+          if [ -n "$(git status --porcelain -- site/src)" ]; then
+            git status --short -- site/src
+            echo ""
+            echo "✗ as páginas de referência do site diferem do que o \`go run ./tools/sitecli\` escreve."
+            echo "  Rode-o e commite as páginas (as novas também)."
+            exit 1
+          fi
+          echo "✓ páginas do site em dia"
+
       # A EVIDENCIA DE EXECUCAO entra no mapa AQUI, e a ordem e' o que torna isso possivel.
       #
       # Depois do passo acima porque o `ingest` ESCREVE no mapa: os sinais sobrevivem a um

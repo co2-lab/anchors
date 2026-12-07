@@ -911,7 +911,13 @@ func withOwnCode(content, absRoot, outPath, kind string, cfg *config.Config) str
 	if cfg != nil {
 		f.Layer = targetLayer(absRoot, outPath, cfg)
 	}
-	return migra.WithHeaderCode(content, code.GenerateUnique(migra.FileCodeName(f), taken), cfg.CommentsFor(rel))
+	c, ok := migra.FileCodeFor(f, cfg, taken)
+	if !ok {
+		// Every code the file could take is taken: none is written, and a person chooses one.
+		fmt.Fprintf(os.Stderr, "⚠ %s: the generator finds no free code — write one in its header and say why (`@code-chosen: <why>`)\n", rel)
+		return content
+	}
+	return migra.WithHeaderCode(content, c, cfg.CommentsFor(rel))
 }
 
 // ownSectionTitle is the section title the project lists for a rule letter that is the
