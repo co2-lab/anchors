@@ -207,3 +207,9 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     Given a progress file with a demand on a plan on disk, one on a plan that is gone, and one on the plan on disk again
     When the doctor runs, then in a project with no progress file, and with one edited by hand
     Then the gone plan and the shared one are warned on their demands, then nothing, and nothing
+
+  @DCTRO-B32 @unit-level
+  Scenario: A slow gate charged at every commit is noted, with the ways out
+    Given a slow gate with no phase, a slow one charged at the pre-commit and in CI, a slow one kept for the push and CI, and an own check
+    When the doctor runs, and with no configuration
+    Then the first two are noted with the ways out, and nothing else; and nothing with no configuration

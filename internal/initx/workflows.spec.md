@@ -1,6 +1,6 @@
 <!-- @anchors
   code: FLWRF
-  updated_at: 2026-12-04
+  updated_at: 2026-12-07
   layer: infra
 -->
 # FlowWorkflows — declare the pipelines of the work flow, find what is missing or broken, and seed them without taking over what the team owns
@@ -78,6 +78,7 @@ card back to its author, and at the merge says on the card when the work landed 
 | `FLWRF-B23` | The claim pipeline takes the agent's preference as an optional input (`prefer`: a card number or a unit code): it moves that card to the head of the candidates only when it is among the available ones, before the scan that checks every candidate, and says whether the preference was honored or which card the board's order gave instead; the agent's own card still wins. |
 | `FLWRF-B24` | The board pipeline publishes, beside the page's `board.json`, the same board in the protocol `anchors.board/v1` (`board.v1.json`), built by `anchors board --json --from` the board it already collected — no other read of the API —; a failure warns and leaves the page as it was. |
 | `FLWRF-B25` | With `strict`, the claim pipeline takes the asked card as the only candidate, still checked as any other; it refuses — writing `anchors-claim-refused:` and why — when the card is not available, when the agent holds another card, or when the scan could not hand it, and assigns no other in its place. |
+| `FLWRF-B26` | The pipeline that confronts the gates runs them with `--phase ci` — the gates the project charges in CI, not those it keeps for another moment — and first restores the verdicts the gates' tools keep (`.anchors/cache/tools`), from the branch's last run or any branch's, so a tool declaring `cache: {ci: true}` is not run again over the same inputs. |
 
 ## Invariants
 

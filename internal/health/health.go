@@ -85,6 +85,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkGovernanceOpportunities(g, cfg)...)
 	r.Findings = append(r.Findings, checkSpecSections(g, cfg, root)...)
 	r.Findings = append(r.Findings, checkLooseDemands(root)...)
+	r.Findings = append(r.Findings, checkSlowOnCommit(cfg)...)
 	sortFindings(r.Findings)
 	return r
 }
@@ -709,6 +710,26 @@ func checkLooseDemands(root string) []Finding {
 			check, detail = "demand-plan-shared", i18n.T("health.demand_plan_shared", l.Plan, l.Shared, l.Demand)
 		}
 		out = append(out, Finding{check, Warn, l.Demand, detail})
+	}
+	return out
+}
+
+// --- a costly gate charged at every commit ---
+//
+// A gate declared `cost: slow` with no `when:`, or one naming the pre-commit, runs in every
+// commit's hook, and each try that bars pays it whole (reported from a project: forty minutes a
+// commit). The doctor names it once, with the ways out: the phases that charge it, a cache
+// over its inputs, or fail-fast for the hooks. Info: the project may want it there.
+func checkSlowOnCommit(cfg *config.Config) []Finding {
+	if cfg == nil {
+		return nil
+	}
+	var out []Finding
+	for _, g := range cfg.Gates {
+		if !g.IsSlow() || !g.RunsIn(config.PhasePreCommit) || cfg.GateDisabled(g.Name) {
+			continue
+		}
+		out = append(out, Finding{"slow-on-commit", Info, g.Name, i18n.T("health.slow_on_commit")})
 	}
 	return out
 }

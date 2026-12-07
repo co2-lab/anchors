@@ -5,7 +5,9 @@
 package gate
 
 import (
+	"errors"
 	"os"
+	"os/exec"
 	"runtime"
 	"strconv"
 	"strings"
@@ -76,6 +78,10 @@ func RunExternalArgs(command string, targets []string, root string) (Verdict, st
 	return v, detail
 }
 
+// ExitSkipped is the exit code a gate's tool says it measured nothing with — the convention of
+// automake's test harness. Exit 0 is a pass, any other code a failure.
+const ExitSkipped = 77
+
 // runExternal is RunExternalArgs saying also whether the tool ran: a batch that failed with
 // no output is the environment's failure — no `sh`, a command line too long —, no verdict of
 // the files, and kept nowhere.
@@ -88,12 +94,19 @@ func runExternal(command string, targets []string, root string) (Verdict, string
 	targets, clean, done := indexedTargets(root, targets)
 	defer done()
 
-	var falhas []string
+	var falhas, skipped []string
 	ran := true
 	for _, lote := range sliceTargets(targets, argvLimit()-len(script)) {
 		out, err := execShell(script, lote, root)
 		out = clean(out)
 		if err == nil {
+			continue
+		}
+		// Exit 77: the tool measured nothing — its own tool missing, an output it could not
+		// read. A skip, never a pass, and kept in no cache.
+		var ee *exec.ExitError
+		if errors.As(err, &ee) && ee.ExitCode() == ExitSkipped {
+			skipped = append(skipped, strings.TrimSpace(out))
 			continue
 		}
 		if detalhe := strings.TrimSpace(out); detalhe != "" {
@@ -105,6 +118,9 @@ func runExternal(command string, targets []string, root string) (Verdict, string
 		// o operador lê "violação de código" onde há problema de ambiente.
 		falhas = append(falhas, "gate não produziu saída: "+err.Error())
 		ran = false
+	}
+	if len(falhas) == 0 && len(skipped) > 0 {
+		return Skip, strings.TrimSpace(strings.Join(skipped, "\n")), false
 	}
 	if len(falhas) == 0 {
 		return Pass, "", true

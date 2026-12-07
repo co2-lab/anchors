@@ -269,10 +269,23 @@ jobs:
             echo "✓ os cards deste trabalho e o que nasceu sob eles estão declarados"
           fi
 
+      # The verdicts the gates' tools keep (`cache:` with `ci: true`), restored from the last
+      # run of the branch, or of any branch: a tool whose inputs did not change is not run again.
+      # A gate with no `ci: true` runs its tool every time, whatever is restored.
+      - uses: actions/cache@v4
+        with:
+          path: .anchors/cache/tools
+          key: anchors-tools-${{ github.ref_name }}-${{ github.sha }}
+          restore-keys: |
+            anchors-tools-${{ github.ref_name }}-
+            anchors-tools-
+
       - name: Confrontar os gates
         run: |
           set -euo pipefail
           # `--no-record` porque este pipeline NÃO escreve: ele reporta. Registrar daqui
           # abriria cards a cada push de PR — inclusive de trabalho que o autor ainda vai
           # corrigir na próxima revisão —, e o board viraria ruído.
-          anchors check --all --no-record
+          # `--phase ci`: the gates the project charges in CI (`when:`), and not those it keeps
+          # for another moment — a check with no phase runs every gate but the manual ones.
+          anchors check --all --no-record --phase ci

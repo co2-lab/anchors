@@ -176,3 +176,23 @@ func safeName(name string) string {
 		return '_'
 	}, name)
 }
+
+// keyTargets are the targets a run's kept verdict is keyed on. A project-scope tool reads the
+// whole project, not the slice of a change: keyed on the slice, a file outside it could break
+// the tool and the slice's key replay the pass (and a `--changed` and an `--all` of one tree
+// never shared a key). So a project run is keyed on every node of the map the gate applies to.
+func keyTargets(g config.Gate, scope string, targets []string, graph *mapx.Graph, root string) []string {
+	if scope != config.ScopeProject || graph == nil || !usesToolCache(g) || g.Cache.InputsOnly {
+		return targets
+	}
+	var all []string
+	for _, n := range graph.Nodes {
+		if applies(g, n, root) {
+			all = append(all, n.ID)
+		}
+	}
+	if len(all) == 0 {
+		return targets
+	}
+	return all
+}

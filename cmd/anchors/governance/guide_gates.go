@@ -152,7 +152,9 @@ A costly gate runs only where and when it is needed — each a field of its entr
   cache:                 its tool is not run again over the same inputs:
     inputs: [go.sum]     the files the tool reads besides its targets (globs). The verdict is
                          kept in .anchors/cache/tools under a key of the gate, the targets'
-                         content and the inputs' content, and replayed while the key holds.
+                         content and the inputs' content, and replayed while the key holds. A
+                         project-scope tool is keyed on every file the gate applies to, not
+                         only the change's.
     inputs_only: true    scope project only: the targets stay out of the key — for a tool that
                          reads the inputs alone (an inventory or a license list from the lockfiles).
     failures: true       a failure is replayed too; by default only a pass is.
@@ -160,6 +162,12 @@ A costly gate runs only where and when it is needed — each a field of its entr
   A tool whose verdict depends on something outside the project — a vulnerability database, a
   remote service — declares no cache: its answer changes with the inputs unchanged.
   check --no-cache runs every tool; check --timing says what each gate cost.
+  A tool that measured nothing — its own tool missing, an output it could not read — exits 77:
+  a skip, never a pass, and kept in no cache.
+  check --fail-fast (on for the hooks with verify.fail_fast: true) runs Anchors' own checks,
+  then the fast tools, then the slow ones, and stops at the first group that blocks. The
+  commit-msg replays the pre-commit's verdict while the index is the same and the message
+  waives nothing: a commit is measured once.
 `
 
 func explainGate(w io.Writer, cfg *config.Config, name string) error {

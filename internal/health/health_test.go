@@ -819,3 +819,22 @@ func TestCheckLooseDemands(t *testing.T) {
 		t.Errorf("a file that does not read is progress-intact's, not the doctor's: %+v", got)
 	}
 }
+
+// Reported from a project: a commit took forty minutes, its hook running the slow gates.
+func TestCheckSlowOnCommit(t *testing.T) {
+	t.Run("DCTRO-B32: A slow gate charged at every commit is noted, with the ways out", func(t *testing.T) {})
+	cfg := &config.Config{Gates: []config.Gate{
+		{Name: "sbom", Run: "syft", Cost: config.CostSlow},
+		{Name: "typecheck", Run: "tsc", Cost: config.CostSlow, When: []string{"pre-commit", "ci"}},
+		{Name: "mutation", Run: "stryker", Cost: config.CostSlow, When: []string{"pre-push", "ci"}},
+		{Name: "header", Check: "header-valid"},
+	}}
+	got := checkSlowOnCommit(cfg)
+	if len(got) != 2 || got[0].Subject != "sbom" || got[1].Subject != "typecheck" || got[0].Severity != Info || got[0].Check != "slow-on-commit" ||
+		!strings.Contains(got[0].Detail, "when: [pre-push, ci]") || !strings.Contains(got[0].Detail, "fail_fast") {
+		t.Errorf("the slow gates charged at the commit are noted, with the ways out: %+v", got)
+	}
+	if got := checkSlowOnCommit(nil); len(got) != 0 {
+		t.Errorf("no configuration, nothing: %+v", got)
+	}
+}

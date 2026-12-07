@@ -40,7 +40,7 @@ import (
 func newCheckCmd() *cobra.Command {
 	var root, mapPath, phase, category string
 	var changed []string
-	var all, noRecord, recordIssues, fix, deterministic, skipSlow, onlyIssues, showDrift, showSkips, showTiming, fromIndex, sequential, noCache bool
+	var all, noRecord, recordIssues, fix, deterministic, skipSlow, onlyIssues, showDrift, showSkips, showTiming, fromIndex, sequential, noCache, failFast bool
 	var skipRegras string
 	var msgPath string
 	var baseFlag, headFlag, baseMsgs string
@@ -328,7 +328,9 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 			// The gates run side by side; `--sequential` confronts one after another.
 			gate.SetSequential(sequential)
 			gate.SetNoToolCache(noCache)
-			results := gate.RunWithWaiver(cfg.Gates, nodes, absRoot, g, cfg, all, dispensa)
+			results := runGates(cfg.Gates, failFast, func(gs []config.Gate) []gate.Result {
+				return gate.RunWithWaiver(gs, nodes, absRoot, g, cfg, all, dispensa)
+			})
 			profile := gate.Aggregate(results)
 			if asJSON {
 				r := checkReport(profile, scope, time.Now())
@@ -496,6 +498,7 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 	cmd.Flags().BoolVar(&showSkips, "show-skips", false, "lists ALL the indeterminate (~) by gate and reason, with the address of each one: what does not apply, told from what could not be confronted")
 	cmd.Flags().BoolVar(&noCache, "no-cache", false, "runs every project tool, even one whose gate keeps its verdict over the same inputs (`cache:`)")
 	cmd.Flags().BoolVar(&sequential, "sequential", false, "confronts one gate after another instead of side by side — slower; to rule the parallel run out when a result looks wrong")
+	cmd.Flags().BoolVar(&failFast, "fail-fast", false, "confronts Anchors' own checks, then the fast tools, then the slow ones, and stops at the first group with a failure that blocks")
 	cmd.Flags().BoolVar(&showTiming, "timing", false, "measures how long each gate took, and names the slowest targets — to find what makes a scan expensive")
 	return cmd
 }

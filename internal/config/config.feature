@@ -2,7 +2,7 @@
 # @anchors
 #   code: CNFTC
 #   ref: CNFGO
-#   updated_at: 2026-12-05
+#   updated_at: 2026-12-07
 #   layer: feature
 
 @CNFGO
@@ -696,3 +696,9 @@ Feature: Config — loads the project's anchors.yaml, refuses what it cannot hon
     Given a severity mapped to "severe", then a deadline of "a month"
     When the configuration loads
     Then neither loads, naming the layer's field
+
+  @CNFGO-B96 @unit-level
+  Scenario: verify.fail_fast turns fail-fast on for the automatic phases
+    Given a configuration with no verify block, one with an empty one, and one declaring fail_fast
+    When fail-fast is asked of each
+    Then only the declared one has it on

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:819ce3753ff186d0 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:d73dcedb1b5f1c9f — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -2888,6 +2888,8 @@ is what the test proves.
 
 - [--base with another scope, or a base the clone lacks, is refused](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-E10`
 
+- [With fail-fast, the gates run cheapest group first and stop at the first group that blocks](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B109`
+
 - [The scenarios of one spec are listed as proven or not](layers/comando.md#cvcmc--coveragecommand--answers-the-confidence-questions-from-the-ingested-signals-by-scenario-by-line-of-the-diff-and-the-delta) `CVCMC-B01`
 
 - [A code another unit owns, cited in prose, is not a declared scenario](layers/comando.md#cvcmc--coveragecommand--answers-the-confidence-questions-from-the-ingested-signals-by-scenario-by-line-of-the-diff-and-the-delta) `CVCMC-B02`
@@ -3394,6 +3396,10 @@ is what the test proves.
 
 - [--timing reaches the check, so a slow pre-commit is measured as the hook runs it](layers/comando.md#vpfvr--verifyphasefacade--one-invocation-per-phase-delegated-to-the-check-pipeline) `VPFVR-B10`
 
+- [The commit-msg replays the pre-commit's verdict while the index holds and the message waives nothing](layers/comando.md#vpfvr--verifyphasefacade--one-invocation-per-phase-delegated-to-the-check-pipeline) `VPFVR-B12`
+
+- [The verify asks the check to fail fast when told to](layers/comando.md#vpfvr--verifyphasefacade--one-invocation-per-phase-delegated-to-the-check-pipeline) `VPFVR-B13`
+
 - [A frozen project refuses the command, naming it and the reason](layers/comando.md#clrtc--cliroot--every-command-passes-through-one-root-that-speaks-the-projects-language-and-honours-the-freeze) `CLRTC-B01`
 
 - [The commands that only read, and thaw, run while frozen](layers/comando.md#clrtc--cliroot--every-command-passes-through-one-root-that-speaks-the-projects-language-and-honours-the-freeze) `CLRTC-B02`
@@ -3689,6 +3695,8 @@ is what the test proves.
 - [A risk layer says its columns, scale, threshold, owners, severities and deadlines](layers/config.md#cnfgo-b92--a-risk-layer-says-its-columns-scale-threshold-owners-severities-and-deadlines) `CNFGO-B92`
 
 - [A severity or a deadline nobody can count is refused](layers/config.md#cnfgo-e18--a-severity-or-a-deadline-nobody-can-count-is-refused) `CNFGO-E18`
+
+- [verify.fail_fast turns fail-fast on for the automatic phases](layers/config.md#cnfgo-b96--verifyfail-fast-turns-fail-fast-on-for-the-automatic-phases) `CNFGO-B96`
 
 - [The declared containers come back as written, and a missing config has none](layers/config.md#cntnr-b01--the-declared-containers-come-back-as-written-and-a-missing-config-has-none) `CNTNR-B01`
 
@@ -4977,6 +4985,10 @@ is what the test proves.
 - [A gate's shape is answered without reading the node](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes) `GTENG-B33`
 
 - [A target older than the legacy cutoff answers with the legacy severity](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes) `GTENG-B34`
+
+- [A tool that exits 77 measured nothing: a skip, kept in no cache](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes) `GTENG-B44`
+
+- [A project run is keyed on every node the gate applies to, not on the change's slice](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes) `GTENG-B45`
 
 - [A tool that reads only its inputs is keyed on them](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes) `GTENG-B43`
 
@@ -7414,6 +7426,8 @@ is what the test proves.
 
 - [A demand whose plan does not hold is reported](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B31`
 
+- [A slow gate charged at every commit is noted, with the ways out](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B32`
+
 - [A spec with two open decisions gives one warning carrying the count](layers/infra.md#pndcp--pendingdecisions--the-doctor-lists-the-specs-that-still-hold-open-decisions-the-heaviest-first) `PNDCP-B01`
 
 - [A section closed with none is not pending](layers/infra.md#pndcp--pendingdecisions--the-doctor-lists-the-specs-that-still-hold-open-decisions-the-heaviest-first) `PNDCP-B02`
@@ -7871,6 +7885,8 @@ is what the test proves.
 - [The board pipeline publishes the protocol beside the page](layers/infra.md#flwrf--flowworkflows--declare-the-pipelines-of-the-work-flow-find-what-is-missing-or-broken-and-seed-them-without-taking-over-what-the-team-owns) `FLWRF-B24`
 
 - [The claim pipeline takes a strict ask](layers/infra.md#flwrf--flowworkflows--declare-the-pipelines-of-the-work-flow-find-what-is-missing-or-broken-and-seed-them-without-taking-over-what-the-team-owns) `FLWRF-B25`
+
+- [The pipeline that confronts the gates asks for the ci phase and restores the tools' kept verdicts](layers/infra.md#flwrf--flowworkflows--declare-the-pipelines-of-the-work-flow-find-what-is-missing-or-broken-and-seed-them-without-taking-over-what-the-team-owns) `FLWRF-B26`
 
 - [A card whose marker only starts with the key is not the issue's](layers/infra.md#ghigt--githubissues--the-issue-lifecycle-on-the-repositorys-cards-when-the-project-works-on-github) `GHIGT-B01`
 

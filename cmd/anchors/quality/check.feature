@@ -744,3 +744,9 @@ Feature: CheckGatePipeline — confronts the map's nodes against the declared ga
     Given the same repository
     When the check runs with "--base auto --changed a.go", and the base nowhere is resolved
     Then both are refused, the second asking for fetch-depth: 0
+
+  @CGPCH-B109 @unit-level
+  Scenario: With fail-fast, the gates run cheapest group first and stop at the first group that blocks
+    Given an own check, a tool, a slow tool and a slow own check
+    When they are grouped, run with a blocking own failure, with one that informs, and without fail-fast
+    Then the groups are the own check, the tool, the slow two; the blocking failure stops the run naming the three left, the informing one does not, and without the flag all run

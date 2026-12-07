@@ -179,6 +179,7 @@ patterns a spec governs.
 | `CNFGO-B93` | An implicit gate (`ImplicitGates`) runs in every project without being declared, from the catalog's entry, and is never written by `Save`; declared, it runs once, as declared, inheriting what the declaration leaves out. (`applyImplicitGates`) |
 | `CNFGO-B94` | A gate declared `enabled: false` does not run — it is dropped at load —, no catalog suggestion names it again, and `Save` writes its declaration back as it was. (`GateDisabled`) |
 | `CNFGO-B95` | A rule's number in its code is two digits up to 99 and three from 100 — `CODE-B01` … `CODE-B999` —, never three with a leading zero; it is one pattern every reader of the grammar uses, and a reader with no boundary after the number reads the three digits whole. (`RuleNumber`) |
+| `CNFGO-B96` | `verify.fail_fast: true` turns fail-fast on for the automatic phases; off unless declared. (`Verify`, `VerifyFailFast`) |
 
 ## Invariants
 

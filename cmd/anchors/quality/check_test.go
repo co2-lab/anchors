@@ -13,6 +13,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -3321,5 +3322,58 @@ func TestCheckRunsTheImplicitGateUndeclared(t *testing.T) {
 	}
 	if !strings.Contains(out, "code-conforms") || !strings.Contains(out, "3 nodes, 5 gates") {
 		t.Errorf("check runs the implicit gate beside the declared ones:\n%s", out)
+	}
+}
+
+// Reported from a project: a commit barred by a header waited forty minutes for the typecheck.
+func TestFailFast(t *testing.T) {
+	t.Run("CGPCH-B109: With fail-fast, the gates run cheapest group first and stop at the first group that blocks", func(t *testing.T) {})
+	gates := []config.Gate{
+		{Name: "sbom", Run: "syft", Cost: config.CostSlow},
+		{Name: "header", Check: "header-valid"},
+		{Name: "lint", Run: "eslint"},
+		{Name: "slow-own", Check: "x", Cost: config.CostSlow},
+	}
+	var names []string
+	for _, grp := range gateGroups(gates) {
+		var n []string
+		for _, g := range grp {
+			n = append(n, g.Name)
+		}
+		names = append(names, strings.Join(n, "+"))
+	}
+	if got := strings.Join(names, " | "); got != "header | lint | sbom+slow-own" {
+		t.Errorf("own checks, then fast tools, then the slow: %s", got)
+	}
+	var ran []string
+	run := func(verdict map[string]gate.Result) func([]config.Gate) []gate.Result {
+		return func(gs []config.Gate) []gate.Result {
+			var out []gate.Result
+			for _, g := range gs {
+				ran = append(ran, g.Name)
+				r, ok := verdict[g.Name]
+				if !ok {
+					r = gate.Result{Gate: g.Name, Verdict: gate.Pass}
+				}
+				out = append(out, r)
+			}
+			return out
+		}
+	}
+	barred := map[string]gate.Result{"header": {Gate: "header", Verdict: gate.Fail, Action: config.ActionBlock}}
+	out := capturaSaida(t, func() { runGates(gates, true, run(barred)) })
+	if !slices.Equal(ran, []string{"header"}) || !strings.Contains(out, "3 costlier gate(s)") {
+		t.Errorf("a blocking own check stops the run, saying how many were left: %v\n%s", ran, out)
+	}
+	ran = nil
+	informs := map[string]gate.Result{"header": {Gate: "header", Verdict: gate.Fail, Action: config.ActionInform}}
+	runGates(gates, true, run(informs))
+	if len(ran) != 4 {
+		t.Errorf("a failure that informs does not stop it: %v", ran)
+	}
+	ran = nil
+	runGates(gates, false, run(barred))
+	if len(ran) != 4 {
+		t.Errorf("without fail-fast every gate runs: %v", ran)
 	}
 }

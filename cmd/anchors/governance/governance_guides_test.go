@@ -918,7 +918,7 @@ func TestGatesGuide_cost(t *testing.T) {
 		t.Fatal(err)
 	}
 	list := guideOut(t, "gates", "--root", root)
-	for _, want := range []string{"when: [pre-push, ci]", "--phase ci", "cost: slow", "skip_on", "scope: batch|project", "inputs:", "inputs_only: true", "failures: true", "ci: true", "declares no cache", "--no-cache", "--timing"} {
+	for _, want := range []string{"when: [pre-push, ci]", "--phase ci", "cost: slow", "skip_on", "scope: batch|project", "inputs:", "inputs_only: true", "failures: true", "ci: true", "declares no cache", "--no-cache", "--timing", "exits 77", "--fail-fast", "verify.fail_fast: true", "measured once"} {
 		if !strings.Contains(list, want) {
 			t.Errorf("the gates guide lacks %q", want)
 		}

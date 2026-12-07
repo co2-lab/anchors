@@ -1819,3 +1819,63 @@ func TestToolCacheInputsOnly(t *testing.T) {
 		t.Errorf("a changed input runs the tool: %d", runs())
 	}
 }
+
+func TestToolSkipped(t *testing.T) {
+	t.Run("GTENG-B44: A tool that exits 77 measured nothing: a skip, kept in no cache", func(t *testing.T) {})
+	root := legacyRepo(t)
+	t.Setenv("CI", "")
+	if err := os.WriteFile(filepath.Join(root, "cfg.json"), []byte("{}\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	g := config.Gate{Name: "inventory", On: []string{"code"}, Scope: config.ScopeProject,
+		Run: "echo run >> count.log; echo 'syft is not installed. Gate SKIPPED'; exit 77", Cache: &config.ToolCache{Inputs: []string{"cfg.json"}}}
+	nodes := []mapx.Node{{ID: "new.ts", Kind: mapx.KindCode}}
+	run := func() Result {
+		ForgetRunState()
+		return RunWithConfig([]config.Gate{g}, nodes, root, nil, nil)[0]
+	}
+	if r := run(); r.Verdict != Skip || !strings.Contains(r.Detail, "SKIPPED") {
+		t.Errorf("exit 77 is a skip, saying why: %+v", r)
+	}
+	run()
+	if b, _ := os.ReadFile(filepath.Join(root, "count.log")); strings.Count(string(b), "run") != 2 {
+		t.Errorf("a skip is kept in no cache: the tool runs again: %q", b)
+	}
+	if v, _ := RunExternalArgs("exit 0", nil, root); v != Pass {
+		t.Errorf("exit 0 is a pass: %s", v)
+	}
+	if v, _ := RunExternalArgs("echo bad; exit 1", nil, root); v != Fail {
+		t.Errorf("another code is a failure: %s", v)
+	}
+}
+
+func TestToolCacheProjectKey(t *testing.T) {
+	t.Run("GTENG-B45: A project run is keyed on every node the gate applies to, not on the change's slice", func(t *testing.T) {})
+	root := legacyRepo(t)
+	t.Setenv("CI", "")
+	if err := os.WriteFile(filepath.Join(root, "cfg.json"), []byte("{}\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	g := config.Gate{Name: "typecheck", On: []string{"code"}, Scope: config.ScopeProject,
+		Run: "echo run >> count.log", Cache: &config.ToolCache{Inputs: []string{"cfg.json"}}}
+	newTS, oldTS := mapx.Node{ID: "new.ts", Kind: mapx.KindCode}, mapx.Node{ID: "old.ts", Kind: mapx.KindCode}
+	graph := &mapx.Graph{Nodes: []mapx.Node{newTS, oldTS}}
+	runs := func() int {
+		b, _ := os.ReadFile(filepath.Join(root, "count.log"))
+		return strings.Count(string(b), "run")
+	}
+	run := func(nodes ...mapx.Node) {
+		ForgetRunState()
+		RunWithConfig([]config.Gate{g}, nodes, root, graph, nil)
+	}
+	run(newTS)
+	if run(newTS, oldTS); runs() != 1 {
+		t.Errorf("the slice and the whole project share the key: %d", runs())
+	}
+	if err := os.WriteFile(filepath.Join(root, "old.ts"), []byte("broken\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if run(newTS); runs() != 2 {
+		t.Errorf("a file outside the slice changed: the tool runs again: %d", runs())
+	}
+}

@@ -462,7 +462,7 @@ func runAggregate(g config.Gate, alvos []mapx.Node, root string, completa bool, 
 	for _, n := range alvos {
 		targets = append(targets, n.ID)
 	}
-	r.Verdict, r.Detail = cachedTool(g, escopo, targets, root, func() (Verdict, string, bool) {
+	r.Verdict, r.Detail = cachedTool(g, escopo, keyTargets(g, escopo, targets, graph, root), root, func() (Verdict, string, bool) {
 		defer admitTool(root, cfg, g.Name, targets)()
 		return runExternal(g.Run, args, root)
 	})

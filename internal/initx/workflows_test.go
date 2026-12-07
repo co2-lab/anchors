@@ -4225,3 +4225,23 @@ func TestClaimTakesAStrictAsk(t *testing.T) {
 		t.Error("the strict refusal comes before the plain 'no free card'")
 	}
 }
+
+// Reported from a project: the CI ran the gates kept for the commit and re-ran every tool,
+// and `cache: {ci: true}` had nothing to replay on a fresh runner.
+func TestGatesPipelineAsksItsPhaseAndKeepsTheCache(t *testing.T) {
+	t.Run("FLWRF-B26: The pipeline that confronts the gates asks for the ci phase and restores the tools' kept verdicts", func(t *testing.T) {})
+	b, err := fs.ReadFile(workflowsFS, "workflows/anchors-gates.yml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	texto := string(b)
+	if !regexp.MustCompile(`(?m)^\s+anchors check --all .*--phase ci`).MatchString(texto) {
+		t.Error("the gates run with --phase ci: a check with no phase runs the gates kept for the commit too")
+	}
+	if !strings.Contains(texto, "actions/cache@") || !strings.Contains(texto, "path: .anchors/cache/tools") {
+		t.Error("the tools' kept verdicts are restored before the gates run")
+	}
+	if strings.Index(texto, "path: .anchors/cache/tools") > strings.Index(texto, "anchors check --all") {
+		t.Error("the cache is restored before the check, not after")
+	}
+}

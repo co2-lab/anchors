@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:d949751819aab243 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:4c0172dc3239c7c9 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 110 units and 1592 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 110 units and 1594 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APSPP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -1835,6 +1835,10 @@ restricted to codes must leave the gate RUNNING to confront everybody else.
 - **GTENG-B42** — On a target whose layer declares a severity, each level of a gate's verdict does at most what the layer allows: a layer adopted gradually informs where its gates would bar, and never bars where they inform. (`capByLayer`, `Layer.CapAction`)
 
 - **GTENG-B43** — A project-scope gate declaring `cache.inputs_only` keys its tool's verdict on its inputs alone: an edit of a target, or another set of targets, replays the kept verdict, and a changed input runs the tool. A gate declaring it with no project scope — neither `scope` nor `scope_full` — is refused when anchors.yaml loads: a batch or a node run reads its targets. (`toolKey`, `ToolCache`)
+
+- **GTENG-B44** — A gate's tool that exits 77 measured nothing — its own tool missing, an output it could not read —: the verdict is a skip carrying what the tool printed, never a pass, and it is kept in no cache; exit 0 is a pass and any other code a failure. (`runExternal`, `ExitSkipped`)
+
+- **GTENG-B45** — A project-scope run keeping its verdict is keyed on every node of the map the gate applies to, not on the change's slice: a file outside the slice that changed runs the tool again, and a slice and the whole project of one tree share a key; with no map, or `inputs_only`, the key is as before. (`keyTargets`)
 
 - **GTENG-B06** — An UNREADABLE target does not apply: better to stop charging than to charge blind.
 

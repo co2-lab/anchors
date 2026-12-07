@@ -42,6 +42,7 @@ anchors verify [flags]
 | `--category` |  | enforces only the gates of this nature (types\|style\|traceability…) |
 | `--changed` |  | file(s) to verify (repeatable, comma-separated, or listed after the flags) |
 | `--commit-msg` |  | path to the commit message file (the `commit-msg` hook passes it) |
+| `--fail-fast` |  | stops at the first group of gates with a failure that blocks — Anchors' own checks, then the fast tools, then the slow ones (on for the automatic phases with `verify.fail_fast: true`) |
 | `--no-record` |  | report only: neither stamps the map nor opens issues |
 | `--phase` |  | the phase to enforce (pre-commit\|pre-push\|ci\|manual) |
 | `--root` | `.` | project root |

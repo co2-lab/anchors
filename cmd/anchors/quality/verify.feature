@@ -2,7 +2,7 @@
 # @anchors
 #   code: VRFTV
 #   ref: VPFVR
-#   updated_at: 2026-11-19
+#   updated_at: 2026-12-07
 #   layer: feature
 
 @VPFVR
@@ -127,3 +127,15 @@ Feature: VerifyPhaseFacade — one invocation per phase, delegated to the check 
     Given verify asked for the pre-commit phase with and without --timing
     When the check's arguments are built
     Then --timing is among them only when asked, and verify takes the flag
+
+  @VPFVR-B12 @unit-level
+  Scenario: The commit-msg replays the pre-commit's verdict while the index holds and the message waives nothing
+    Given a repository whose pre-commit kept a failure, and a commit message that waives nothing
+    When the commit-msg reads it twice, then with a waiver in the message, with a changed index, with other arguments, and with nothing governed kept
+    Then the failure is replayed once, every other case is judged again, and nothing governed is replayed as such
+
+  @VPFVR-B13 @unit-level
+  Scenario: The verify asks the check to fail fast when told to
+    Given the check's arguments
+    When fail-fast is on, and off
+    Then the check is asked to fail fast only when on

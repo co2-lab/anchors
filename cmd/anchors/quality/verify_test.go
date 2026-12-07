@@ -399,3 +399,52 @@ func TestVerify_timingReachesTheCheck(t *testing.T) {
 		}
 	})
 }
+
+// Reported from a project: the commit-msg measured again what the pre-commit had just measured,
+// and a commit paid its impact radius twice.
+func TestHookVerdictKept(t *testing.T) {
+	t.Run("VPFVR-B12: The commit-msg replays the pre-commit's verdict while the index holds and the message waives nothing", func(t *testing.T) {})
+	root := touchRepo(t)
+	args := []string{"check", "--phase", "pre-commit"}
+	msg := filepath.Join(t.TempDir(), "MSG")
+	write := func(s string) {
+		if err := os.WriteFile(msg, []byte(s), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("feat: x\n")
+	keepHookVerdict(root, args, common.ExitCode{Code: 1})
+	if v, ok := keptHookVerdict(root, args, msg); !ok || v.Code != 1 {
+		t.Errorf("a failure is replayed while nothing changed: %+v %v", v, ok)
+	}
+	if _, ok := keptHookVerdict(root, args, msg); ok {
+		t.Error("the verdict is read once")
+	}
+	keepHookVerdict(root, args, nil)
+	write("feat: x\n\n[skip-unit-complete@ABCDE: the test lands next]\n")
+	if _, ok := keptHookVerdict(root, args, msg); ok {
+		t.Error("a message with a waiver is judged again")
+	}
+	write("feat: x\n")
+	keepHookVerdict(root, args, nil)
+	touchWrite(t, root, "a.ts", "export const changed = 1\n")
+	gitIn(t, root, "add", "a.ts")
+	if _, ok := keptHookVerdict(root, args, msg); ok {
+		t.Error("a changed index is judged again")
+	}
+	keepHookVerdict(root, args, nil)
+	if _, ok := keptHookVerdict(root, []string{"check", "--phase", "pre-commit", "--skip-slow"}, msg); ok {
+		t.Error("other arguments are judged again")
+	}
+	keepHookVerdict(root, args, common.ExitCode{Code: common.ExitNotGoverned})
+	if v, ok := keptHookVerdict(root, args, msg); !ok || v.Code != common.ExitNotGoverned {
+		t.Errorf("nothing governed is replayed as such: %+v %v", v, ok)
+	}
+}
+
+func TestVerifyPassesFailFast(t *testing.T) {
+	t.Run("VPFVR-B13: The verify asks the check to fail fast when told to", func(t *testing.T) {})
+	if !slices.Contains(withFailFast([]string{"check"}, true), "--fail-fast") || slices.Contains(withFailFast([]string{"check"}, false), "--fail-fast") {
+		t.Error("the verify passes --fail-fast to the check only when on")
+	}
+}

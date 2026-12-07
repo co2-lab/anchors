@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:42d8ab903cffa57b — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:2dac9fb44f3d51f7 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1568,7 +1568,7 @@ in `layers/`.
 
 - [GVGDG-B41 — `anchors guide work` teaches what to do when a push or a pull request is refused for propagation: bring the source into the destination first, never `--no-verify`, and `anchors branch propagation` to see what is missing.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
-- [GVGDG-B42 — `anchors guide gates` teaches how a costly gate runs only where and when it is needed — `when`, `cost`, `skip_on`, `scope`, and `cache` with `inputs`, `inputs_only`, `failures` and `ci` —, that a tool depending on something outside the project declares no cache, and `--no-cache` and `--timing`; `anchors guide gates <gate>` says the phases that charge a gate, what keeps its verdict when it declares a cache, and points a costly tool with no cache to it. (`listGates`, `explainGate`)](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+- [GVGDG-B42 — `anchors guide gates` teaches how a costly gate runs only where and when it is needed — `when`, `cost`, `skip_on`, `scope`, and `cache` with `inputs`, `inputs_only`, `failures` and `ci` —, that a tool depending on something outside the project declares no cache, that a tool which measured nothing exits 77, `--no-cache`, `--timing`, `--fail-fast` with `verify.fail_fast`, and that the commit-msg replays the pre-commit's verdict; `anchors guide gates <gate>` says the phases that charge a gate, what keeps its verdict when it declares a cache, and points a costly tool with no cache to it. (`listGates`, `explainGate`)](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B21 — The spec guide ties every validation of a visual unit to a State Flow transition (or `@no-state: <reason>`) and every error to the message it shows (or `@no-message: <reason>`), and the test and feature guides ask a visual-regression capture of every message as of every state.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
@@ -2944,6 +2944,8 @@ in `layers/`.
 
 - [CGPCH-B108 — A branch the flow sends nowhere is judged by its last commit, with a warning that names the branch and asks for `--base <branch>`.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
+- [CGPCH-B109 — With `--fail-fast`, the gates run in groups, cheapest first — Anchors' own checks, then the tools of no declared cost, then those declared `cost: slow` —, and the first group with a result that blocks ends the run, saying how many gates it left unrun; a failure that only informs does not stop it, and without the flag every gate runs at once. (`gateGroups`, `runGates`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
 - [CGPCH-B07 — Only the gates of the requested phase and category are charged; when none is left, the check says so and runs nothing.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-B89 — A check with no phase leaves out a gate declared for `manual` alone (CNFGO-B20): it runs, and a judgment gate queues its questions, only under `--phase manual`.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
@@ -3694,6 +3696,10 @@ in `layers/`.
 
 - [VPFVR-B11 — Over the index (`--staged`), the check is asked to read the files as the index has them (`--index`), so an unstaged edit — another session's — cannot bar the commit; over the tree it is not. (`subArgs`)](layers/comando.md#vpfvr--verifyphasefacade--one-invocation-per-phase-delegated-to-the-check-pipeline)
 
+- [VPFVR-B12 — The pre-commit's verify over the index keeps its verdict — passed, failed, or nothing governed — under a key of the index's tree, the commit it is measured from, its arguments, the waivers of the environment and the version of Anchors; the commit-msg's verify replays it, saying so, while the key holds and its message holds no waiver marker, and judges again otherwise. The kept verdict is read once. (`keepHookVerdict`, `keptHookVerdict`)](layers/comando.md#vpfvr--verifyphasefacade--one-invocation-per-phase-delegated-to-the-check-pipeline)
+
+- [VPFVR-B13 — `verify --fail-fast`, and every automatic phase (pre-commit, pre-push, ci) of a project declaring `verify.fail_fast: true`, asks the check to fail fast; the manual phase never does. (`withFailFast`)](layers/comando.md#vpfvr--verifyphasefacade--one-invocation-per-phase-delegated-to-the-check-pipeline)
+
 - [VPFVR-I01 — The check is never asked for both the full sweep and a list of files.](layers/comando.md#vpfvr--verifyphasefacade--one-invocation-per-phase-delegated-to-the-check-pipeline)
 
 - [VPFVR-X01 — Verify holds no verdict of its own: what passes is what the check says passes.](layers/comando.md#vpfvr--verifyphasefacade--one-invocation-per-phase-delegated-to-the-check-pipeline)
@@ -3981,6 +3987,8 @@ in `layers/`.
 - [CNFGO-B94 — A gate declared `enabled: false` does not run — it is dropped at load —, no catalog suggestion names it again, and `Save` writes its declaration back as it was. (`GateDisabled`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-B95 — A rule's number in its code is two digits up to 99 and three from 100 — `CODE-B01` … `CODE-B999` —, never three with a leading zero; it is one pattern every reader of the grammar uses, and a reader with no boundary after the number reads the three digits whole. (`RuleNumber`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+
+- [CNFGO-B96 — `verify.fail_fast: true` turns fail-fast on for the automatic phases; off unless declared. (`Verify`, `VerifyFailFast`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-I01 — What the configuration writer saves, the loader reads back with the same layers and gates (`Save`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
@@ -5469,6 +5477,10 @@ in `layers/`.
 - [GTENG-B42 — On a target whose layer declares a severity, each level of a gate's verdict does at most what the layer allows: a layer adopted gradually informs where its gates would bar, and never bars where they inform. (`capByLayer`, `Layer.CapAction`)](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes)
 
 - [GTENG-B43 — A project-scope gate declaring `cache.inputs_only` keys its tool's verdict on its inputs alone: an edit of a target, or another set of targets, replays the kept verdict, and a changed input runs the tool. A gate declaring it with no project scope — neither `scope` nor `scope_full` — is refused when anchors.yaml loads: a batch or a node run reads its targets. (`toolKey`, `ToolCache`)](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes)
+
+- [GTENG-B44 — A gate's tool that exits 77 measured nothing — its own tool missing, an output it could not read —: the verdict is a skip carrying what the tool printed, never a pass, and it is kept in no cache; exit 0 is a pass and any other code a failure. (`runExternal`, `ExitSkipped`)](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes)
+
+- [GTENG-B45 — A project-scope run keeping its verdict is keyed on every node of the map the gate applies to, not on the change's slice: a file outside the slice that changed runs the tool again, and a slice and the whole project of one tree share a key; with no map, or `inputs_only`, the key is as before. (`keyTargets`)](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes)
 
 - [GTENG-B06 — An UNREADABLE target does not apply: better to stop charging than to charge blind.](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes)
 
@@ -8164,6 +8176,8 @@ in `layers/`.
 
 - [DCTRO-B31 — A demand of `anchors.progress.md` whose plan file is not on disk is a warning `demand-plan-missing`, and one developing a plan an earlier demand develops is a warning `demand-plan-shared` naming both, each on the demand and with the way out (`anchors progress replan`, `move`, `drop`); a project with no progress file, or one that does not read — `progress-intact` fails it —, gives nothing. (`checkLooseDemands`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
+- [DCTRO-B32 — A gate declared `cost: slow` and charged at the pre-commit — no `when:`, or one naming it — is a note `slow-on-commit` on the gate, with the ways out: `when: [pre-push, ci]`, `cache.inputs`, `verify.fail_fast`; a slow gate kept for other phases, a gate of no declared cost, a switched-off gate, or no configuration give nothing. (`checkSlowOnCommit`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
 - [DCTRO-B28 — A pre-commit Anchors installed with no commit-msg of its own beside it is a warning `hooks-desatualizados`: a waiver in the commit message is never read; the way out is `anchors install-hooks --force`. A repository whose pre-commit is not Anchors', or that has both, or no git, gives nothing. (`checkCommitMsgHook`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-B29 — A `core.hooksPath` left in the configuration that points to a folder with no Anchors pre-commit, while the repository's own hooks folder holds the ones Anchors installed, is a warning `hooks-desviados` naming where it points: every commit skips the gates on the machine. The ways out are unsetting it or installing the hooks there. Hooks where git runs them, Anchors' hooks installed where it points, no Anchors hook anywhere, or no git give nothing. A one-off `git -c core.hooksPath=…` leaves nothing to read: the CI confronts that commit. (`checkHooksPathAway`) @realizes DWODC-R07](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
@@ -8665,6 +8679,8 @@ in `layers/`.
 - [FLWRF-B24 — The board pipeline publishes, beside the page's `board.json`, the same board in the protocol `anchors.board/v1` (`board.v1.json`), built by `anchors board --json --from` the board it already collected — no other read of the API —; a failure warns and leaves the page as it was.](layers/infra.md#flwrf--flowworkflows--declare-the-pipelines-of-the-work-flow-find-what-is-missing-or-broken-and-seed-them-without-taking-over-what-the-team-owns)
 
 - [FLWRF-B25 — With `strict`, the claim pipeline takes the asked card as the only candidate, still checked as any other; it refuses — writing `anchors-claim-refused:` and why — when the card is not available, when the agent holds another card, or when the scan could not hand it, and assigns no other in its place.](layers/infra.md#flwrf--flowworkflows--declare-the-pipelines-of-the-work-flow-find-what-is-missing-or-broken-and-seed-them-without-taking-over-what-the-team-owns)
+
+- [FLWRF-B26 — The pipeline that confronts the gates runs them with `--phase ci` — the gates the project charges in CI, not those it keeps for another moment — and first restores the verdicts the gates' tools keep (`.anchors/cache/tools`), from the branch's last run or any branch's, so a tool declaring `cache: {ci: true}` is not run again over the same inputs.](layers/infra.md#flwrf--flowworkflows--declare-the-pipelines-of-the-work-flow-find-what-is-missing-or-broken-and-seed-them-without-taking-over-what-the-team-owns)
 
 - [FLWRF-I01 — What seeding writes is never outdated for the same configuration, whatever the integration branch.](layers/infra.md#flwrf--flowworkflows--declare-the-pipelines-of-the-work-flow-find-what-is-missing-or-broken-and-seed-them-without-taking-over-what-the-team-owns)
 

@@ -45,6 +45,7 @@ anchors check [flags]
 | `--changed` |  | changed file(s) — repeatable, comma-separated, or listed after the flags; the gates run ONCE over the union of the impact paths |
 | `--commit-msg` |  | path to the commit message file, from which to read the `[skip-<gate>@<CODE>: reason]` markers |
 | `--deterministic` |  | runs only the computable gates (skips the AI-judgment ones) — the pre-commit mode |
+| `--fail-fast` |  | confronts Anchors' own checks, then the fast tools, then the slow ones, and stops at the first group with a failure that blocks |
 | `--fix` |  | self-healer: applies the automatic repairs (e.g. fixes updated_at) before confronting |
 | `--head` |  | with --base auto: the branch being judged (default $GITHUB_HEAD_REF, $GITHUB_REF_NAME, the branch checked out) |
 | `--index` |  | the gates read the files as the git index has them — what the commit records (the pre-commit mode) |

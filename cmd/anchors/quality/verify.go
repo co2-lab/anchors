@@ -35,7 +35,7 @@ func newVerifyCmd() *cobra.Command {
 	var root, phase, category string
 	var commitMsg string
 	var changed []string
-	var staged, all, skipSlow, noRecord, timing bool
+	var staged, all, skipSlow, noRecord, timing, failFast bool
 
 	cmd := &cobra.Command{
 		Use:   "verify",
@@ -62,6 +62,29 @@ README-only commit does not trigger the monorepo's typecheck.`,
 			// The commit hook jumps the load queue, and so do the commands it runs.
 			if phase == "pre-commit" {
 				skipLoadQueue()
+			}
+			// The commit's verdict is measured once: the commit-msg replays the pre-commit's
+			// while the index is the same and the message waives nothing.
+			hookRun := staged && phase == "pre-commit"
+			hookRoot, _ := config.AbsRoot(root)
+			// An automatic phase stops at the first group that blocks where the project says so.
+			if cfg, err := common.LoadConfig(hookRoot); err == nil && cfg.VerifyFailFast() && phase != "" && phase != "manual" {
+				failFast = true
+			}
+			keyArgs := withFailFast(checkArgs(root, phase, "", category, append(append([]string(nil), changed...), args...), all, skipSlow, noRecord, false), failFast)
+			if hookRun && commitMsg != "" {
+				if v, ok := keptHookVerdict(hookRoot, keyArgs, commitMsg); ok {
+					switch v.Code {
+					case 0:
+						fmt.Println("· commit-msg: the pre-commit's pass holds — the index is the same and the message waives nothing")
+						return nil
+					case common.ExitNotGoverned:
+						return common.ExitCode{Code: common.ExitNotGoverned}
+					default:
+						fmt.Println("· commit-msg: the pre-commit's failures above stand — the index is the same and the message waives none of them")
+						return common.ExitCode{Code: v.Code}
+					}
+				}
 			}
 			// The files after the flags join `--changed` (`--changed a b c`).
 			if len(args) > 0 {
@@ -141,7 +164,11 @@ README-only commit does not trigger the monorepo's typecheck.`,
 			// `verify` é uma fachada: delega ao MESMO pipeline do `check`, para não
 			// existirem duas verdades sobre o que é passar. O que ele acrescenta é a
 			// fase (e a coleta do staged), não uma segunda régua.
-			return runSubcommand(subArgs(checkArgs(root, phase, commitMsg, category, changed, all, skipSlow, noRecord, timing), staged))
+			err := runSubcommand(subArgs(withFailFast(checkArgs(root, phase, commitMsg, category, changed, all, skipSlow, noRecord, timing), failFast), staged))
+			if hookRun && commitMsg == "" {
+				keepHookVerdict(hookRoot, keyArgs, err)
+			}
+			return err
 		},
 	}
 	cmd.Flags().StringVar(&root, "root", ".", "project root")
@@ -154,8 +181,17 @@ README-only commit does not trigger the monorepo's typecheck.`,
 	cmd.Flags().BoolVar(&all, "all", false, "scan every node (the full picture; expensive)")
 	cmd.Flags().BoolVar(&skipSlow, "skip-slow", false, "skip gates declared `cost: slow`")
 	cmd.Flags().BoolVar(&noRecord, "no-record", false, "report only: neither stamps the map nor opens issues")
+	cmd.Flags().BoolVar(&failFast, "fail-fast", false, "stops at the first group of gates with a failure that blocks — Anchors' own checks, then the fast tools, then the slow ones (on for the automatic phases with `verify.fail_fast: true`)")
 	cmd.Flags().BoolVar(&timing, "timing", false, "measures how long each gate took, and names the slowest targets (passed to check)")
 	return cmd
+}
+
+// withFailFast asks the check to stop at the first group that blocks.
+func withFailFast(sub []string, on bool) []string {
+	if on {
+		return append(sub, "--fail-fast")
+	}
+	return sub
 }
 
 // stagedFiles lista o que está no índice do git (ACMR — sem deleções, que não há

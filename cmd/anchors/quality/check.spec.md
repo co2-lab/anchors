@@ -64,6 +64,7 @@ timing-metrics flag's own spec; what the measurement shows is stated here.
 | `CGPCH-B106` | With `--base auto`, the files are those the branch changed since it left its base: the bases the `branch_flow` sends the branch to (BFSBR-B04), taken from origin, else as is; of several, the one it left — the fewest commits since the merge base —, said with the others. The branch is `--head`, else `$GITHUB_HEAD_REF`, `$GITHUB_REF_NAME`, the branch checked out. The files are the merge base's diff to HEAD, deletions left out; a change is measured from the merge base, and the waivers are those the branch's commits wrote, unless `--commit-msg` names a message. (`scopeFromBase`) |
 | `CGPCH-B107` | `--base auto` in a pull request takes the base it names (`$GITHUB_BASE_REF`); a ref given to `--base` is taken as is, else from origin. Nothing changed since the base is said, and nothing is judged. |
 | `CGPCH-B108` | A branch the flow sends nowhere is judged by its last commit, with a warning that names the branch and asks for `--base <branch>`. |
+| `CGPCH-B109` | With `--fail-fast`, the gates run in groups, cheapest first — Anchors' own checks, then the tools of no declared cost, then those declared `cost: slow` —, and the first group with a result that blocks ends the run, saying how many gates it left unrun; a failure that only informs does not stop it, and without the flag every gate runs at once. (`gateGroups`, `runGates`) |
 
 ### Gate selection — which gates are charged
 

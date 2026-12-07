@@ -285,6 +285,18 @@ Feature: GateEngine — which gates reach which node, and what the run concludes
     When the gate fails on both, and again with the old file edited and uncommitted
     Then the old file's failure informs and the new one's blocks, and the edited old file's blocks
 
+  @GTENG-B44 @unit-level
+  Scenario: A tool that exits 77 measured nothing: a skip, kept in no cache
+    Given a project-scope gate keeping its verdict, whose tool says it is not installed and exits 77
+    When it runs twice, and tools exiting 0 and 1 run
+    Then it is a skip saying why both times, its tool running each time; exit 0 is a pass and 1 a failure
+
+  @GTENG-B45 @unit-level
+  Scenario: A project run is keyed on every node the gate applies to, not on the change's slice
+    Given a project-scope gate keeping its verdict, and a map of two code files
+    When it runs over one, then over both, then over one again after the other changed
+    Then the second run replays the first, and the third runs the tool again
+
   @GTENG-B43 @unit-level
   Scenario: A tool that reads only its inputs is keyed on them
     Given a project-scope gate keeping its tool's verdict over a lockfile, with inputs_only, in a repository

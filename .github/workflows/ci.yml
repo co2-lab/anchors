@@ -209,7 +209,7 @@ jobs:
       # respondem devagar, e o veredito deles vive carimbado no mapa. O que sobra aqui é
       # o que uma máquina decide sozinha.
       - name: Os gates do Anchors, sobre o Anchors
-        run: anchors check --all --deterministic
+        run: anchors check --all --deterministic --phase ci
 
       # O CHECK GRAVA o que reprova em `issues/` — é o modo local, e este repositório não
       # declara `workflow:`. No CI isso é ruído: a máquina é descartada, e um arquivo

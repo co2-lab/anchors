@@ -5,6 +5,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 )
 
 // findTool is the path of an external tool: on PATH, or in Go's install folder, where
@@ -26,6 +27,21 @@ func findTool(name string) string {
 // never a pass: the line says so, and how to install the tool.
 func skipMissing(name, hint string) int {
 	fmt.Printf("%s is not installed — `%s`. Gate SKIPPED (not approved).\n", name, hint)
+	return exitSkipped
+}
+
+// exitSkipped is the code a tool exits with when it measured nothing: Anchors reads it as a
+// skip, never a pass, and keeps it in no cache. An exit 0 with "SKIPPED" printed read as a
+// pass, and a gate keeping its verdict replayed it as one.
+const exitSkipped = 77
+
+// report prints a tool's summary, and is the code it exits with: skipped when the summary
+// says the tool's output could not be read.
+func report(text string) int {
+	fmt.Print(text)
+	if strings.Contains(text, "SKIPPED") {
+		return exitSkipped
+	}
 	return 0
 }
 

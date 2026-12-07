@@ -2,7 +2,7 @@
 # @anchors
 #   code: WRFTA
 #   ref: FLWRF
-#   updated_at: 2026-12-04
+#   updated_at: 2026-12-07
 #   layer: feature
 
 @FLWRF
@@ -219,3 +219,9 @@ Feature: FlowWorkflows — declare the pipelines of the work flow, find what is 
     Given the seeded claim pipeline
     When its strict path is read
     Then the asked card is the only candidate, and each refusal is written before the plain "no free card"
+
+  @FLWRF-B26 @unit-level
+  Scenario: The pipeline that confronts the gates asks for the ci phase and restores the tools' kept verdicts
+    Given the pipeline that confronts the gates
+    When its steps are read
+    Then the check asks for the ci phase, and the tools' kept verdicts are restored before it

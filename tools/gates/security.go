@@ -51,8 +51,7 @@ func runDepsVuln(_ []string) int {
 	}
 	// osv-scanner exits 1 when it FINDS something; its JSON is the answer either way.
 	out, _ := output(tool, "scan", "source", "--lockfile", "go.mod", "--format", "json")
-	fmt.Print(summarizeOSV(out))
-	return 0
+	return report(summarizeOSV(out))
 }
 
 // summarizeOSV is the report of an osv-scanner JSON: the vulnerabilities by severity, with
@@ -125,7 +124,7 @@ func runLicenses(_ []string) int {
 	out, err := output(tool, "report", "./cmd/anchors")
 	if err != nil && len(out) == 0 {
 		fmt.Println("go-licenses failed. Gate SKIPPED (not approved).")
-		return 0
+		return exitSkipped
 	}
 	mod, _ := goModule()
 	text, bad := classifyLicenses(out, mod)
@@ -236,15 +235,14 @@ func runSBOM(_ []string) int {
 	if _, err := output(tool, "scan", "dir:.", "--exclude", "./site/**", "--exclude", "./**/node_modules/**",
 		"--exclude", "./.claude/**", "--output", "cyclonedx-json="+out, "-q"); err != nil {
 		fmt.Println("syft failed. Gate SKIPPED (not approved).")
-		return 0
+		return exitSkipped
 	}
 	b, err := os.ReadFile(out)
 	if err != nil {
 		fmt.Println("syft wrote no SBOM. Gate SKIPPED (not approved).")
-		return 0
+		return exitSkipped
 	}
-	fmt.Print(summarizeSBOM(b, out))
-	return 0
+	return report(summarizeSBOM(b, out))
 }
 
 // summarizeSBOM counts a CycloneDX SBOM's components by type.
@@ -290,8 +288,7 @@ func runSemgrep(args []string) int {
 	}
 	// semgrep exits non-zero when it FINDS something; its JSON is the answer either way.
 	out, _ := output(tool, append([]string{"--config=p/gosec", "--json", "--quiet"}, targets...)...)
-	fmt.Print(summarizeSemgrep(out))
-	return 0
+	return report(summarizeSemgrep(out))
 }
 
 // summarizeSemgrep is the report of a semgrep JSON: the findings by rule, with an example.

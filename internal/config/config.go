@@ -304,7 +304,23 @@ type Config struct {
 	// Touch configures `anchors touch`, the command that bumps `updated_at` on changed
 	// files. See the type.
 	Touch *Touch `yaml:"touch,omitempty"`
+
+	// Verify configures the phases' `anchors verify` — what the commit hooks call. See the type.
+	Verify *Verify `yaml:"verify,omitempty"`
 }
+
+// Verify is the project's side of `anchors verify`.
+type Verify struct {
+	// FailFast: an automatic phase (pre-commit, pre-push, ci) confronts its gates in groups —
+	// Anchors' own checks, then the fast tools, then the slow ones — and stops at the first
+	// group with a failure that blocks: a commit barred by a header no longer waits for the
+	// typecheck to learn it (reported from a project: forty minutes a try). Off unless
+	// declared: the report then names only the first group's failures.
+	FailFast bool `yaml:"fail_fast,omitempty"`
+}
+
+// VerifyFailFast says whether the automatic phases stop at the first group that blocks.
+func (c *Config) VerifyFailFast() bool { return c != nil && c.Verify != nil && c.Verify.FailFast }
 
 // Touch is the project's side of `anchors touch`.
 //

@@ -2410,3 +2410,17 @@ func TestRuleNumber(t *testing.T) {
 		}
 	})
 }
+
+func TestVerifyFailFast(t *testing.T) {
+	t.Run("CNFGO-B96: verify.fail_fast turns fail-fast on for the automatic phases", func(t *testing.T) {})
+	if (&Config{}).VerifyFailFast() || (&Config{Verify: &Verify{}}).VerifyFailFast() {
+		t.Error("off unless declared")
+	}
+	p := filepath.Join(t.TempDir(), DefaultFile)
+	if err := os.WriteFile(p, []byte("version: 1\nlayers: {}\nverify:\n  fail_fast: true\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if c, err := Load(p); err != nil || !c.VerifyFailFast() {
+		t.Errorf("declared, it is on: %v", err)
+	}
+}
