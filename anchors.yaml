@@ -13,9 +13,9 @@ lang: en
 # "código em: [cli/internal cli/cmd]" — e não usou; os caminhos daquele dia tinham o
 # prefixo `cli/`, que saiu quando o `go.mod` foi para a raiz).
 version: 8
-# The version floor: `versioning:` (below) exists from 0.2.1 on. An older binary would
-# refuse to load this file; with the floor it asks to be updated instead.
-min_version: 0.2.1
+# The version floor: the newest key this file uses is `cache.per_file` (0.2.71). An older
+# binary would refuse to load this file; with the floor it asks to be updated instead.
+min_version: 0.2.71
 # THE VERSION OF THE CLI: only in its tags (`v0.2.1`), with no file holding it — the release
 # builds it into the binary. Each release raises the patch; `anchors version` shows the next.
 versioning:
@@ -879,8 +879,8 @@ gates:
   # `gofmt` local entrou num commit, e so o passo de formatacao do CI acusou — depois do
   # push, nas tres plataformas. Como gate, o pre-commit pega, onde o conserto e um comando.
   #
-  # gofmt judges each file alone: as a batch, a commit hands it only the files the change
-  # reaches, not the whole tree.
+  # gofmt judges each file alone: as a batch keeping its pass per file, a run hands it only
+  # the files changed since their last pass.
   - name: gofmt
     on: [code, test]
     run: "go run ./tools/gates format {{files}}"
@@ -888,6 +888,7 @@ gates:
     blocking: true
     when: [pre-commit, pre-push]
     cost: fast
+    cache: {inputs: [go.mod], per_file: true}
     measures: "todo arquivo Go esta na forma canonica do gofmt, como o CI exige"
 
   - name: vet
