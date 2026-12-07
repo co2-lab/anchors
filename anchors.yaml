@@ -543,6 +543,9 @@ gates:
     blocking: true
     when: [pre-push, ci]
     cost: fast
+    # The licenses come from the modules the lockfiles name: an edit of the code that leaves
+    # them as they are does not run the tool again.
+    cache: {inputs: [go.mod, go.sum], inputs_only: true}
     category: security
     measures: "nenhuma dependência copyleft forte no binário (incompatível com a ELv2)"
 
@@ -555,6 +558,8 @@ gates:
     blocking: true
     when: [ci]
     cost: slow
+    # The inventory is read from the lockfiles alone; a local `check --all` keeps it.
+    cache: {inputs: [go.mod, go.sum], inputs_only: true}
     category: security
     measures: "o inventário de componentes do binário, para quem audita o que distribuímos"
 
@@ -856,21 +861,33 @@ gates:
   #
   # Enquanto isso: nada — nem CI (so ha deploy-site e release-cli), nem o pre-commit —
   # verificava que o Anchors compila ou que a suite passa.
+  #
+  # WHERE EACH ONE RUNS. The CI workflow compiles, vets, formats and tests the tree in its
+  # own steps, before `anchors check --phase ci`: declared in the ci phase, the four ran
+  # twice there. The commit keeps the cheap ones (build, gofmt); vet and the suite, which
+  # cost the most, run before the push.
   - name: build
     on: [code]
     run: "go build ./..."
     scope: project
     blocking: true
+    when: [pre-commit, pre-push]
+    cost: fast
     measures: "o projeto compila"
 
   # O CI confere o gofmt e o commit nao conferia: um teste editado depois do ultimo
   # `gofmt` local entrou num commit, e so o passo de formatacao do CI acusou — depois do
   # push, nas tres plataformas. Como gate, o pre-commit pega, onde o conserto e um comando.
+  #
+  # gofmt judges each file alone: as a batch, a commit hands it only the files the change
+  # reaches, not the whole tree.
   - name: gofmt
     on: [code, test]
-    run: "go run ./tools/gates format"
-    scope: project
+    run: "go run ./tools/gates format {{files}}"
+    scope: batch
     blocking: true
+    when: [pre-commit, pre-push]
+    cost: fast
     measures: "todo arquivo Go esta na forma canonica do gofmt, como o CI exige"
 
   - name: vet
@@ -878,6 +895,7 @@ gates:
     run: "go vet ./..."
     scope: project
     blocking: true
+    when: [pre-push]
     measures: "o `go vet` não acusa nada (a régua que vem com a linguagem)"
 
   - name: tests-green
@@ -885,6 +903,8 @@ gates:
     run: "go test ./..."
     scope: project
     blocking: true
+    when: [pre-push]
+    cost: slow
     measures: "os 85 arquivos de teste passam"
 
   # ── PROVA DE TESTE ──────────────────────────────────────────────────────────────

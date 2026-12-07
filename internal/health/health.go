@@ -86,6 +86,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkSpecSections(g, cfg, root)...)
 	r.Findings = append(r.Findings, checkLooseDemands(root)...)
 	r.Findings = append(r.Findings, checkSlowOnCommit(cfg)...)
+	r.Findings = append(r.Findings, checkMinVersion(cfg)...)
 	sortFindings(r.Findings)
 	return r
 }
@@ -720,6 +721,17 @@ func checkLooseDemands(root string) []Finding {
 // commit's hook, and each try that bars pays it whole (reported from a project: forty minutes a
 // commit). The doctor names it once, with the ways out: the phases that charge it, a cache
 // over its inputs, or fail-fast for the hooks. Info: the project may want it there.
+// checkMinVersion notes a configuration with no version floor. Each release can add a key,
+// and a machine with an older binary refused the file that used one with "field … not
+// found" (reported from a project: a check machine two releases behind). With the floor
+// declared, that binary asks to be updated instead.
+func checkMinVersion(cfg *config.Config) []Finding {
+	if cfg == nil || strings.TrimSpace(cfg.MinVersion) != "" {
+		return nil
+	}
+	return []Finding{{"min-version-missing", Info, "anchors.yaml", i18n.T("health.min_version_missing")}}
+}
+
 func checkSlowOnCommit(cfg *config.Config) []Finding {
 	if cfg == nil {
 		return nil

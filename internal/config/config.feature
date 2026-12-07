@@ -18,7 +18,7 @@ Feature: Config — loads the project's anchors.yaml, refuses what it cannot hon
   Scenario: An unknown key gets the misspelling and old-binary hypotheses
     Given an anchors.yaml in format 1 with the unknown key "chaveQueNaoExiste"
     When the file is loaded
-    Then the error names the key, says the binary may be OLD, and gives the go install command
+    Then the error names the key, says the binary may be OLD, gives the go install command, and points at min_version
 
   @CNFGO-B03 @unit-level
   Scenario: A renamed key in an older-format file advises the migration
@@ -548,7 +548,7 @@ Feature: Config — loads the project's anchors.yaml, refuses what it cannot hon
 
   @CNFGO-E13 @unit-level
   Scenario: A legacy or a cache that cannot hold is refused
-    Given a legacy with no date, with a deadline that is no date or comes before its start, with no severity, and stronger than the gate, and a cache with no inputs
+    Given a legacy with no date, with a deadline that is no date or comes before its start, with no severity, and stronger than the gate, and a cache with no inputs, keyed per file off the batch scope, or both per file and on its inputs alone
     When each configuration is loaded
     Then each is refused naming the field
 

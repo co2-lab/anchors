@@ -14,15 +14,20 @@ import (
 // at once, after the push. As a gate it runs in the pre-commit, where the fix is one
 // command.
 //
-// It reads the files git tracks, as the CI's checkout has them: a copy of the tree another
-// agent works in (`.claude/worktrees/…`) is no file of this repository.
-func runFormat(_ []string) int {
-	tracked, err := exec.Command("git", "ls-files", "--", "*.go").Output()
-	if err != nil {
-		fmt.Printf("git could not list the Go files: %v\n", err)
-		return 1
+// With arguments it confronts those files — the batch the engine hands over, only the files
+// with no kept pass. With none it reads the files git tracks, as the CI's checkout has them: a
+// copy of the tree another agent works in (`.claude/worktrees/…`) is no file of this
+// repository.
+func runFormat(args []string) int {
+	files := args
+	if len(files) == 0 {
+		tracked, err := exec.Command("git", "ls-files", "--", "*.go").Output()
+		if err != nil {
+			fmt.Printf("git could not list the Go files: %v\n", err)
+			return 1
+		}
+		files = strings.Fields(string(tracked))
 	}
-	files := strings.Fields(string(tracked))
 	if len(files) == 0 {
 		return reportFormat("")
 	}

@@ -1820,6 +1820,58 @@ func TestToolCacheInputsOnly(t *testing.T) {
 	}
 }
 
+func TestToolCachePerFile(t *testing.T) {
+	t.Run("GTENG-B46: A batch tool runs only over the files it has not passed as they are", func(t *testing.T) {})
+	root := legacyRepo(t)
+	t.Setenv("CI", "")
+	write := func(name, body string) {
+		if err := os.WriteFile(filepath.Join(root, name), []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("cfg.json", "{}\n")
+	write("new.ts", "a\n")
+	write("old.ts", "b\n")
+	g := config.Gate{Name: "lint", On: []string{"code"}, Scope: config.ScopeBatch,
+		Run: `echo "$@" >> got.log; grep -l bad "$@" && exit 1; exit 0`, Cache: &config.ToolCache{Inputs: []string{"cfg.json"}, PerFile: true}}
+	nodes := []mapx.Node{{ID: "new.ts", Kind: mapx.KindCode}, {ID: "old.ts", Kind: mapx.KindCode}}
+	last := func() string {
+		b, _ := os.ReadFile(filepath.Join(root, "got.log"))
+		lines := strings.Split(strings.TrimSpace(string(b)), "\n")
+		return lines[len(lines)-1]
+	}
+	runs := func() int {
+		b, _ := os.ReadFile(filepath.Join(root, "got.log"))
+		return strings.Count(string(b), "\n")
+	}
+	run := func() Result {
+		ForgetRunState()
+		return RunWithConfig([]config.Gate{g}, nodes, root, nil, nil)[0]
+	}
+	if r := run(); r.Verdict != Pass || last() != "new.ts old.ts" {
+		t.Errorf("the first run hands the tool both files: %q %+v", last(), r)
+	}
+	write("new.ts", "a2\n")
+	if r := run(); r.Verdict != Pass || last() != "new.ts" || !strings.Contains(r.Detail, "1 file(s) kept") {
+		t.Errorf("an edited file alone is handed over, the other kept: %q %+v", last(), r)
+	}
+	if r := run(); r.Verdict != Pass || runs() != 2 || !strings.Contains(r.Detail, "passed these 2 file(s)") {
+		t.Errorf("nothing changed: the tool does not run, and the pass says so: %d %+v", runs(), r)
+	}
+	write("old.ts", "bad\n")
+	if r := run(); r.Verdict != Fail || last() != "old.ts" {
+		t.Errorf("a failing file is handed over alone, and fails: %q %+v", last(), r)
+	}
+	if run(); runs() != 4 || last() != "old.ts" {
+		t.Errorf("a failure is kept for no file: %d %q", runs(), last())
+	}
+	write("old.ts", "b\n")
+	write("cfg.json", "{\"x\":1}\n")
+	if run(); last() != "new.ts old.ts" {
+		t.Errorf("a changed input runs every file again: %q", last())
+	}
+}
+
 func TestToolSkipped(t *testing.T) {
 	t.Run("GTENG-B44: A tool that exits 77 measured nothing: a skip, kept in no cache", func(t *testing.T) {})
 	root := legacyRepo(t)

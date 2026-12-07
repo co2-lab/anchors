@@ -74,6 +74,9 @@ func TestLoad_unknownKeyNamesTheVersionHypothesis(t *testing.T) {
 	if !strings.Contains(msg, "go install") {
 		t.Errorf("the message states the problem but not the fix: %s", msg)
 	}
+	if !strings.Contains(msg, "min_version") {
+		t.Errorf("the message does not point at the floor that turns the next one into an update request: %s", msg)
+	}
 }
 
 // The hint only appears when it fits: malformed YAML has nothing to do with versions.
@@ -2059,6 +2062,8 @@ func TestGateLegacyAndCache(t *testing.T) {
 		"stronger than":                "    legacy: {before: 2026-10-21, severity: {pending: block}}\n",
 		"names no inputs":              "    cache: {failures: true}\n",
 		"needs `scope: project`":       "    cache: {inputs: [go.sum], inputs_only: true}\n",
+		"needs `scope: batch`":         "    cache: {inputs: [go.sum], per_file: true}\n",
+		"both `per_file`":              "    scope: batch\n    scope_full: project\n    cache: {inputs: [go.sum], per_file: true, inputs_only: true}\n",
 		"legacy.until` must be a date": "    legacy: {before: 2026-10-21, until: later, severity: {pending: inform}}\n",
 		"must come after":              "    legacy: {before: 2026-10-21, until: 2026-10-01, severity: {pending: inform}}\n",
 	} {

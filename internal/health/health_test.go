@@ -821,6 +821,20 @@ func TestCheckLooseDemands(t *testing.T) {
 }
 
 // Reported from a project: a commit took forty minutes, its hook running the slow gates.
+func TestCheckMinVersion(t *testing.T) {
+	t.Run("DCTRO-B33: A configuration with no version floor is noted, with the way to declare it", func(t *testing.T) {})
+	got := checkMinVersion(&config.Config{})
+	if len(got) != 1 || got[0].Check != "min-version-missing" || got[0].Severity != Info || !strings.Contains(got[0].Detail, "min_version:") {
+		t.Errorf("no floor is noted, with the key to declare: %+v", got)
+	}
+	if got := checkMinVersion(&config.Config{MinVersion: "0.2.71"}); len(got) != 0 {
+		t.Errorf("a declared floor gives nothing: %+v", got)
+	}
+	if got := checkMinVersion(nil); len(got) != 0 {
+		t.Errorf("no configuration, nothing: %+v", got)
+	}
+}
+
 func TestCheckSlowOnCommit(t *testing.T) {
 	t.Run("DCTRO-B32: A slow gate charged at every commit is noted, with the ways out", func(t *testing.T) {})
 	cfg := &config.Config{Gates: []config.Gate{

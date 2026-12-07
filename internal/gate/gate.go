@@ -462,6 +462,13 @@ func runAggregate(g config.Gate, alvos []mapx.Node, root string, completa bool, 
 	for _, n := range alvos {
 		targets = append(targets, n.ID)
 	}
+	if escopo == config.ScopeBatch && usesToolCache(g) && g.Cache.PerFile {
+		r.Verdict, r.Detail = perFileTool(g, args, root, func(subset []string) (Verdict, string, bool) {
+			defer admitTool(root, cfg, g.Name, subset)()
+			return runExternal(g.Run, subset, root)
+		})
+		return r
+	}
 	r.Verdict, r.Detail = cachedTool(g, escopo, keyTargets(g, escopo, targets, graph, root), root, func() (Verdict, string, bool) {
 		defer admitTool(root, cfg, g.Name, targets)()
 		return runExternal(g.Run, args, root)

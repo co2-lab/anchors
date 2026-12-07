@@ -157,6 +157,10 @@ A costly gate runs only where and when it is needed — each a field of its entr
                          only the change's.
     inputs_only: true    scope project only: the targets stay out of the key — for a tool that
                          reads the inputs alone (an inventory or a license list from the lockfiles).
+    per_file: true       scope batch only: each file the tool passed is kept on its own, and the
+                         tool is handed only the files with no kept pass — for a tool that judges
+                         each file alone (a formatter, a linter); never for one that reads the
+                         files together (a typecheck). A failure keeps no file.
     failures: true       a failure is replayed too; by default only a pass is.
     ci: true             the CI uses it too; by default a CI always runs the tool.
   A tool whose verdict depends on something outside the project — a vulnerability database, a
@@ -213,11 +217,13 @@ func explainGate(w io.Writer, cfg *config.Config, name string) error {
 		fmt.Fprintf(w, "Charged in: %s.\n", strings.Join(g.When, ", "))
 	}
 	if c := g.Cache; c != nil && len(c.Inputs) > 0 {
-		key := "the targets' and the inputs' content"
+		key := "its tool's verdict is replayed while the targets' and the inputs' content holds"
 		if c.InputsOnly {
-			key = "the inputs' content alone"
+			key = "its tool's verdict is replayed while the inputs' content alone holds"
+		} else if c.PerFile {
+			key = "each file its tool passed is kept, and the tool is handed only the files changed since"
 		}
-		fmt.Fprintf(w, "Kept: its tool's verdict is replayed while %s holds (inputs: %s) — `anchors guide gates` says how.\n", key, strings.Join(c.Inputs, ", "))
+		fmt.Fprintf(w, "Kept: %s (inputs: %s) — `anchors guide gates` says how.\n", key, strings.Join(c.Inputs, ", "))
 	} else if g.Run != "" && g.IsSlow() {
 		fmt.Fprintln(w, "Costly, and nothing kept: if its tool reads only some files, `cache.inputs` keeps its verdict — `anchors guide gates` says how.")
 	}

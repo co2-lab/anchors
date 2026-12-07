@@ -208,6 +208,12 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     When the doctor runs, then in a project with no progress file, and with one edited by hand
     Then the gone plan and the shared one are warned on their demands, then nothing, and nothing
 
+  @DCTRO-B33 @unit-level
+  Scenario: A configuration with no version floor is noted, with the way to declare it
+    Given a configuration with no min_version, one declaring 0.2.71, and none
+    When the doctor runs
+    Then only the first is noted, naming the key to declare
+
   @DCTRO-B32 @unit-level
   Scenario: A slow gate charged at every commit is noted, with the ways out
     Given a slow gate with no phase, a slow one charged at the pre-commit and in CI, a slow one kept for the push and CI, and an own check

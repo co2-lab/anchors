@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:2dac9fb44f3d51f7 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:89e45fa941ba93cf — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1568,7 +1568,7 @@ in `layers/`.
 
 - [GVGDG-B41 — `anchors guide work` teaches what to do when a push or a pull request is refused for propagation: bring the source into the destination first, never `--no-verify`, and `anchors branch propagation` to see what is missing.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
-- [GVGDG-B42 — `anchors guide gates` teaches how a costly gate runs only where and when it is needed — `when`, `cost`, `skip_on`, `scope`, and `cache` with `inputs`, `inputs_only`, `failures` and `ci` —, that a tool depending on something outside the project declares no cache, that a tool which measured nothing exits 77, `--no-cache`, `--timing`, `--fail-fast` with `verify.fail_fast`, and that the commit-msg replays the pre-commit's verdict; `anchors guide gates <gate>` says the phases that charge a gate, what keeps its verdict when it declares a cache, and points a costly tool with no cache to it. (`listGates`, `explainGate`)](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+- [GVGDG-B42 — `anchors guide gates` teaches how a costly gate runs only where and when it is needed — `when`, `cost`, `skip_on`, `scope`, and `cache` with `inputs`, `inputs_only`, `per_file`, `failures` and `ci` —, that a tool depending on something outside the project declares no cache, that a tool which measured nothing exits 77, `--no-cache`, `--timing`, `--fail-fast` with `verify.fail_fast`, and that the commit-msg replays the pre-commit's verdict; `anchors guide gates <gate>` says the phases that charge a gate, what keeps its verdict when it declares a cache, and points a costly tool with no cache to it. (`listGates`, `explainGate`)](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B21 — The spec guide ties every validation of a visual unit to a State Flow transition (or `@no-state: <reason>`) and every error to the message it shows (or `@no-message: <reason>`), and the test and feature guides ask a visual-regression capture of every message as of every state.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
@@ -3800,7 +3800,7 @@ in `layers/`.
 
 - [CNFGO-B01 — A key the configuration does not know, at the top level or inside a list item, is a load error that names the key.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
-- [CNFGO-B02 — The error for an unknown key adds two hypotheses: the key is misspelled, or the binary is older than the file, with the command that updates it.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+- [CNFGO-B02 — The error for an unknown key adds two hypotheses: the key is misspelled, or the binary is older than the file, with the command that updates it and the `min_version` floor that makes the next older binary ask for the update.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-B03 — When the file's format is older than the current one (a file with no `version:` is format 1) and the migration registry says the key was renamed, the error advises running the migration and does not advise updating the binary.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
@@ -3890,7 +3890,7 @@ in `layers/`.
 
 - [CNFGO-B76 — `frozen_paths` lists freezes by folder — each a freeze (its code, or the reason itself) and the globs it covers —; `FrozenPathOf` is the freeze of the first entry whose glob matches a file, in the order declared, or empty. (`FrozenPath`, `FrozenPathOf`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
-- [CNFGO-B77 — A gate may declare `legacy` — a `before` date and a `severity` for the targets last changed before it, each level falling back to the gate's own, and an `until` date from which the legacy ends — and `cache` — the `inputs` its tool reads besides its targets, whether a failure (`failures`) and a CI (`ci`) keep its verdict, and whether a project-scope run is keyed on the inputs alone (`inputs_only`). (`LegacySeverity`, `LegacyActionFor`, `ToolCache`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+- [CNFGO-B77 — A gate may declare `legacy` — a `before` date and a `severity` for the targets last changed before it, each level falling back to the gate's own, and an `until` date from which the legacy ends — and `cache` — the `inputs` its tool reads besides its targets, whether a failure (`failures`) and a CI (`ci`) keep its verdict, whether a project-scope run is keyed on the inputs alone (`inputs_only`), and whether a batch run keeps its pass per file (`per_file`). (`LegacySeverity`, `LegacyActionFor`, `ToolCache`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-B78 — `required_states` maps a spec layer to the names of the states every spec of it registers; the names are the project's. (`RequiredStates`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
@@ -4024,7 +4024,7 @@ in `layers/`.
 
 - [CNFGO-E12 — A `frozen_paths` entry with no freeze, no paths, or a glob that is empty or does not compile.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
-- [CNFGO-E13 — A `legacy` whose `before` or `until` is no date, whose `until` does not come after its `before`, that names no severity, or whose severity is stronger than the gate's at any level; a `cache` with no inputs or a glob that is none, or with `inputs_only` on a gate with no project scope.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+- [CNFGO-E13 — A `legacy` whose `before` or `until` is no date, whose `until` does not come after its `before`, that names no severity, or whose severity is stronger than the gate's at any level; a `cache` with no inputs or a glob that is none, with `inputs_only` on a gate with no project scope, with `per_file` on a gate with no batch scope, or with both.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-E14 — A layer's item has no kind or no path (`select`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
@@ -5481,6 +5481,8 @@ in `layers/`.
 - [GTENG-B44 — A gate's tool that exits 77 measured nothing — its own tool missing, an output it could not read —: the verdict is a skip carrying what the tool printed, never a pass, and it is kept in no cache; exit 0 is a pass and any other code a failure. (`runExternal`, `ExitSkipped`)](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes)
 
 - [GTENG-B45 — A project-scope run keeping its verdict is keyed on every node of the map the gate applies to, not on the change's slice: a file outside the slice that changed runs the tool again, and a slice and the whole project of one tree share a key; with no map, or `inputs_only`, the key is as before. (`keyTargets`)](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes)
+
+- [GTENG-B46 — A batch run whose cache declares `per_file` keeps each file it passed under a key of the gate, the inputs and that file's content, and runs the tool only over the files with no kept pass: with all of them kept the verdict is a pass that says so, with some kept the detail says how many; a failure or a skip keeps no file, and a changed input runs every file again. (`perFileTool`, `fileKey`)](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes)
 
 - [GTENG-B06 — An UNREADABLE target does not apply: better to stop charging than to charge blind.](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes)
 
@@ -8177,6 +8179,8 @@ in `layers/`.
 - [DCTRO-B31 — A demand of `anchors.progress.md` whose plan file is not on disk is a warning `demand-plan-missing`, and one developing a plan an earlier demand develops is a warning `demand-plan-shared` naming both, each on the demand and with the way out (`anchors progress replan`, `move`, `drop`); a project with no progress file, or one that does not read — `progress-intact` fails it —, gives nothing. (`checkLooseDemands`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-B32 — A gate declared `cost: slow` and charged at the pre-commit — no `when:`, or one naming it — is a note `slow-on-commit` on the gate, with the ways out: `when: [pre-push, ci]`, `cache.inputs`, `verify.fail_fast`; a slow gate kept for other phases, a gate of no declared cost, a switched-off gate, or no configuration give nothing. (`checkSlowOnCommit`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
+- [DCTRO-B33 — A configuration that declares no `min_version` is a note `min-version-missing` on anchors.yaml, saying that an older binary refuses a newer key and that the floor makes it ask for the update; a declared floor, or no configuration, gives nothing. (`checkMinVersion`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-B28 — A pre-commit Anchors installed with no commit-msg of its own beside it is a warning `hooks-desatualizados`: a waiver in the commit message is never read; the way out is `anchors install-hooks --force`. A repository whose pre-commit is not Anchors', or that has both, or no git, gives nothing. (`checkCommitMsgHook`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 

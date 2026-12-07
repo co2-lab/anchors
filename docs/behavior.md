@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:d73dcedb1b5f1c9f — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:f41f680f4e44c101 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -4990,6 +4990,8 @@ is what the test proves.
 
 - [A project run is keyed on every node the gate applies to, not on the change's slice](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes) `GTENG-B45`
 
+- [A batch tool runs only over the files it has not passed as they are](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes) `GTENG-B46`
+
 - [A tool that reads only its inputs is keyed on them](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes) `GTENG-B43`
 
 - [A tool is not run again over the same inputs](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes) `GTENG-B35`
@@ -7425,6 +7427,8 @@ is what the test proves.
 - [A family a dialect declares is noted as having no effect](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B30`
 
 - [A demand whose plan does not hold is reported](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B31`
+
+- [A configuration with no version floor is noted, with the way to declare it](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B33`
 
 - [A slow gate charged at every commit is noted, with the ways out](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B32`
 

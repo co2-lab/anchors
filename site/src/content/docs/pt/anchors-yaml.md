@@ -35,6 +35,11 @@ workflow:    # onde o trabalho vive (local ou GitHub)
 Só `version` e `layers` são obrigatórios. O resto entra conforme o projeto
 precisa.
 
+`min_version: 0.2.71` — o Anchors mais antigo que lê este arquivo. Cada versão pode
+trazer uma chave nova, e um binário mais velho recusa o arquivo que a usa ("field … not
+found"). Com o piso declarado, o binário mais velho pede para ser atualizado. Suba o piso
+quando começar a usar uma chave que as notas de versão introduzem.
+
 ---
 
 ## `layers` — o que o Anchors rege
@@ -329,7 +334,7 @@ Um gate canônico precisa só do nome — `- name: unit-complete` — e herda o 
 | `verify: {fail_fast: true}` (no topo) | as fases dos hooks rodam os checks do próprio Anchors, depois as ferramentas rápidas, depois as lentas, e param no primeiro grupo que barra (`check --fail-fast`); o commit-msg repete o veredito do pre-commit enquanto o índice é o mesmo e a mensagem não dispensa nada |
 | `cost: slow` | `--skip-slow` deixa o gate fora de um loop rápido |
 | `skip_on: [change]` | o gate se abstém do check incremental (`change`) ou do `--all` (`all`) |
-| `cache:` | a ferramenta de um gate `run:` não roda de novo sobre as mesmas entradas. `inputs:` os arquivos que ela lê além dos alvos (globs); o veredito fica em `.anchors/cache/tools` sob uma chave do gate, do conteúdo dos alvos e do conteúdo das entradas. `inputs_only: true` (só escopo `project`) tira os alvos da chave, para uma ferramenta que lê só as entradas — um inventário ou uma lista de licenças a partir dos lockfiles. `failures: true` repete também a falha, `ci: true` usa o cache no CI. Ferramenta que depende de algo fora do projeto (uma base de vulnerabilidades) não declara cache. `check --no-cache` roda toda ferramenta. Uma ferramenta de escopo project tem a chave sobre todo arquivo a que o gate se aplica. Uma ferramenta que não mediu nada sai com 77: pulado, nunca aprovado |
+| `cache:` | a ferramenta de um gate `run:` não roda de novo sobre as mesmas entradas. `inputs:` os arquivos que ela lê além dos alvos (globs); o veredito fica em `.anchors/cache/tools` sob uma chave do gate, do conteúdo dos alvos e do conteúdo das entradas. `inputs_only: true` (só escopo `project`) tira os alvos da chave, para uma ferramenta que lê só as entradas — um inventário ou uma lista de licenças a partir dos lockfiles. `per_file: true` (só escopo `batch`) guarda cada arquivo que a ferramenta aprovou por si e entrega a ela só os arquivos sem aprovação guardada — para uma ferramenta que julga cada arquivo sozinho (um formatador, um linter), nunca uma que lê os arquivos juntos (um typecheck); uma falha não guarda arquivo nenhum. `failures: true` repete também a falha, `ci: true` usa o cache no CI. Ferramenta que depende de algo fora do projeto (uma base de vulnerabilidades) não declara cache. `check --no-cache` roda toda ferramenta. Uma ferramenta de escopo project tem a chave sobre todo arquivo a que o gate se aplica. Uma ferramenta que não mediu nada sai com 77: pulado, nunca aprovado |
 | `when: [manual]` | o gate roda só com `anchors check --phase manual`; um check sem fase o deixa de fora |
 | `severity:` | o que cada nível de veredito faz (`fail`, `divergence`, `pending`, `awaiting` → `block`, `inform`, `ignore`); sem ele, um gate bloqueante barra as falhas e as decisões aguardadas (`awaiting`, ⏸: uma escolha registrada de propósito que uma pessoa decide — a decisão em aberto de uma spec) e informa o resto. Um `severity:` no topo é o padrão do projeto |
 | `legacy:` | a severidade dos alvos alterados pela última vez antes de uma data: `before:` a data, `severity:` o que os vereditos deles fazem (nunca mais forte que o do gate), `until:` o prazo a partir do qual o legado acaba e todo alvo responde com a severidade do gate — um gate novo barra o código novo já e o antigo a partir de uma data |

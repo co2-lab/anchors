@@ -1267,6 +1267,9 @@ type ToolCache struct {
 	// edit of a target it never reads (reported from a project). Only for the project scope:
 	// a batch or a node run reads its targets.
 	InputsOnly bool `yaml:"inputs_only,omitempty"`
+	// PerFile keeps a batch tool's pass per file: one file edited ran the tool again over the
+	// whole batch. Only for a tool that judges each file on its own, and only the batch scope.
+	PerFile bool `yaml:"per_file,omitempty"`
 }
 
 // LegacyActionFor is what a verdict of this level does on a target last changed before the
@@ -1321,6 +1324,12 @@ func (g Gate) checkLegacyAndCache() error {
 		}
 		if c.InputsOnly && g.EffectiveScope() != ScopeProject && g.ScopeFull != ScopeProject {
 			return fmt.Errorf("`gates[%s].cache.inputs_only` needs `scope: project` (or `scope_full: project`): a batch or a node run reads its targets, and its key must too", g.Name)
+		}
+		if c.PerFile && g.EffectiveScope() != ScopeBatch {
+			return fmt.Errorf("`gates[%s].cache.per_file` needs `scope: batch`: only a batch tool is handed the files it has not passed", g.Name)
+		}
+		if c.PerFile && c.InputsOnly {
+			return fmt.Errorf("`gates[%s].cache` declares both `per_file` and `inputs_only`: a per-file key is the file's content, an inputs-only key leaves it out", g.Name)
 		}
 	}
 	return nil
@@ -3341,7 +3350,8 @@ func versionHint(err error, data []byte) string {
 	return fmt.Sprintf("\n  Two possible causes, and the second is not your mistake:\n"+
 		"    • the key `%s` is misspelled (check it against the anchors.yaml reference — the `anchors-yaml` page of the Anchors docs)\n"+
 		"    • the key is NEW and this binary is OLD — the `anchors.yaml` was written by\n"+
-		"      a version that knows it. Update: `go install github.com/co2-lab/anchors/cmd/anchors@latest`",
+		"      a version that knows it. Update: `go install github.com/co2-lab/anchors/cmd/anchors@latest`\n"+
+		"      — and declare `min_version: <that version>` in anchors.yaml, so the next old binary asks for the update",
 		chave)
 }
 
