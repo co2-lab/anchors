@@ -12,6 +12,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"gopkg.in/yaml.v3"
 )
 
 // BranchFlow is the project's branch flow: which branches a branch may receive a merge from,
@@ -29,16 +31,110 @@ type BranchFlow struct {
 	// it to whoever reads the flow (`anchors branch flow --json`, `branch check --json`), which
 	// turns it into the pull request's label.
 	Transitions []BranchTransition `yaml:"transitions,omitempty"`
-	// Propagate names, for a branch, the branches every commit of it must reach — a hotfix on
-	// the production branch goes back to review and to develop. Each is a branch's own name,
-	// not a pattern: what is confronted is that one branch contains another. A release whose
-	// branch received thirty hotfixes nobody carried back met them all at once, as hundreds of
-	// conflicts (reported from a project).
-	Propagate map[string][]string `yaml:"propagate,omitempty"`
+	// Propagate names, for a branch or a pattern of branches, the branches every commit of it
+	// must reach — a hotfix on the production branch goes back to review and to develop. A
+	// release whose branch received thirty hotfixes nobody carried back met them all at once,
+	// as hundreds of conflicts (reported from a project). Each entry is the list of
+	// destinations, or `{to, mode, within}`: `mode: warn` informs until the work comes back
+	// and never refuses; `required` (the list's meaning) refuses past the window. A pattern
+	// (`hotfix/*`, `re:…`) names the branches it matches, and says its mode: most branches of
+	// a repository are named by a pattern, and few of them must come back.
+	Propagate map[string]PropagateTargets `yaml:"propagate,omitempty"`
 	// PropagateWithin is how long a commit may wait to reach a branch it must propagate to
 	// before work into that branch is refused — `1d`, `12h`; empty, it must have arrived before
-	// any.
+	// any. An entry's own `within` overrides it.
 	PropagateWithin string `yaml:"propagate_within,omitempty"`
+}
+
+// The modes of a propagation: required refuses past the window, warn only informs.
+const (
+	PropagateRequired = "required"
+	PropagateWarn     = "warn"
+)
+
+// PropagateTargets is a propagate entry: the branches the source reaches, its mode and its own
+// window. Written as a list, it is the destinations alone, required.
+type PropagateTargets struct {
+	To     []string `yaml:"to"`
+	Mode   string   `yaml:"mode,omitempty"`
+	Within string   `yaml:"within,omitempty"`
+}
+
+// UnmarshalYAML reads the list form and the mapping form, refusing a key the mapping does not
+// know: the configuration is strict, and a decode inside a custom reader is not.
+func (t *PropagateTargets) UnmarshalYAML(n *yaml.Node) error {
+	switch n.Kind {
+	case yaml.SequenceNode:
+		return n.Decode(&t.To)
+	case yaml.MappingNode:
+		for i := 0; i+1 < len(n.Content); i += 2 {
+			switch k := n.Content[i].Value; k {
+			case "to", "mode", "within":
+			default:
+				return fmt.Errorf("line %d: branch_flow: propagate: field %s not found (to, mode, within)", n.Content[i].Line, k)
+			}
+		}
+		type plain PropagateTargets
+		var p plain
+		if err := n.Decode(&p); err != nil {
+			return err
+		}
+		*t = PropagateTargets(p)
+		return nil
+	}
+	return fmt.Errorf("line %d: branch_flow: propagate: a list of branches or {to, mode, within}", n.Line)
+}
+
+// MarshalYAML writes the list form when the entry says nothing else.
+func (t PropagateTargets) MarshalYAML() (any, error) {
+	if t.Mode == "" && t.Within == "" {
+		return t.To, nil
+	}
+	type plain PropagateTargets
+	return plain(t), nil
+}
+
+// IsBranchPattern says whether a name is a pattern — a glob or `re:` — and not a branch.
+func IsBranchPattern(s string) bool {
+	return strings.HasPrefix(s, "re:") || strings.ContainsAny(s, "*?[")
+}
+
+// PropagateKeys are the sources propagate declares, sorted.
+func (f *BranchFlow) PropagateKeys() []string {
+	if f == nil {
+		return nil
+	}
+	keys := make([]string, 0, len(f.Propagate))
+	for k := range f.Propagate {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	return keys
+}
+
+// PropagateModeOf is an entry's mode: what it declares, else required.
+func (f *BranchFlow) PropagateModeOf(key string) string {
+	if f == nil {
+		return PropagateRequired
+	}
+	if m := f.Propagate[key].Mode; m != "" {
+		return m
+	}
+	return PropagateRequired
+}
+
+// PropagateWindowOf is the wait an entry allows, and how it was written: its own `within`,
+// else `propagate_within`.
+func (f *BranchFlow) PropagateWindowOf(key string) (time.Duration, string) {
+	if f == nil {
+		return 0, ""
+	}
+	w := f.PropagateWithin
+	if own := f.Propagate[key].Within; own != "" {
+		w = own
+	}
+	d, _ := parseWindow(w)
+	return d, w
 }
 
 // PropagateWindow is the wait `propagate_within` allows: days (`2d`) or a Go duration
@@ -227,21 +323,37 @@ func validateBranchFlow(f *BranchFlow) error {
 			return fmt.Errorf("branch_flow: %w", err)
 		}
 	}
-	froms := make([]string, 0, len(f.Propagate))
-	for from := range f.Propagate {
-		froms = append(froms, from)
-	}
-	sort.Strings(froms)
-	for _, from := range froms {
-		for _, b := range append([]string{from}, f.Propagate[from]...) {
-			if b == "" || strings.HasPrefix(b, "re:") || strings.ContainsAny(b, "*?[") {
-				return fmt.Errorf("branch_flow: propagate names branches, not patterns: %q", b)
+	for _, from := range f.PropagateKeys() {
+		t := f.Propagate[from]
+		if from == "" {
+			return fmt.Errorf("branch_flow: propagate: an entry with no source")
+		}
+		if IsBranchPattern(from) {
+			if err := validBranchPattern(from); err != nil {
+				return fmt.Errorf("branch_flow: propagate: %w", err)
+			}
+			if t.Mode == "" {
+				return fmt.Errorf("branch_flow: propagate: the pattern %q says its mode — {to: [...], mode: warn} or mode: required", from)
 			}
 		}
-		for _, to := range f.Propagate[from] {
+		if len(t.To) == 0 {
+			return fmt.Errorf("branch_flow: propagate: %s names no branch to reach", from)
+		}
+		switch t.Mode {
+		case "", PropagateRequired, PropagateWarn:
+		default:
+			return fmt.Errorf("branch_flow: propagate: %s: mode %q is warn or required", from, t.Mode)
+		}
+		for _, to := range t.To {
+			if to == "" || IsBranchPattern(to) {
+				return fmt.Errorf("branch_flow: propagate: %s reaches branches, not patterns: %q", from, to)
+			}
 			if to == from {
 				return fmt.Errorf("branch_flow: propagate: %s propagates to itself", from)
 			}
+		}
+		if _, err := parseWindow(t.Within); err != nil {
+			return fmt.Errorf("branch_flow: propagate: %s: within: %w", from, err)
 		}
 	}
 	if _, err := parseWindow(f.PropagateWithin); err != nil {

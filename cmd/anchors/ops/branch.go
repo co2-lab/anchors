@@ -37,7 +37,9 @@ func newBranchCmd() *cobra.Command {
       production: [review, "hotfix/*"]
     protected: [review, production]
     propagate:
-      production: [review, develop]   # every hotfix goes back
+      production: [review, develop]            # every hotfix goes back (required)
+      review: {to: [develop], mode: warn}      # said until it comes back, never refused
+      "release/*": {to: [develop], mode: required, within: 3d}
     propagate_within: 1d
 
   anchors branch check --head develop --base review   a pull request's pair

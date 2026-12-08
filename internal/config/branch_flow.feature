@@ -2,7 +2,7 @@
 # @anchors
 #   code: BFFBR
 #   ref: BFSBR
-#   updated_at: 2026-12-06
+#   updated_at: 2026-12-08
 #   layer: feature
 
 @BFSBR
@@ -56,8 +56,14 @@ Feature: BranchFlow — which branch merges into which, and which branches take 
     When the configuration loads
     Then the propagation is kept and the window is two days, then twelve hours, then zero
 
+  @BFSBR-B08 @unit-level
+  Scenario: An entry says its mode and its own window; the list form is required with the flow's window
+    Given propagate_within "1d", production listing develop, review in mode warn, and "hotfix/*" required within "3d"
+    When the configuration loads
+    Then production is required within a day, review warns, "hotfix/*" waits three days, and production is written back as a list
+
   @BFSBR-E02 @unit-level
   Scenario: A propagation of a pattern, to itself, or with an unreadable window is refused
-    Given propagate naming "hotfix/*", production propagating to production, and propagate_within "soon"
+    Given propagate naming "hotfix/*" as a destination or as a source with no mode, production propagating to production, a mode "sometimes", a key "when", an entry with no destination, and a window "soon"
     When the configuration loads
     Then each is refused, naming branch_flow

@@ -10,6 +10,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"gopkg.in/yaml.v3"
 )
 
 // releaseFlow is the flow of a project with a work branch, a review branch, a production branch
@@ -186,7 +188,7 @@ func TestBranchFlowPropagate(t *testing.T) {
 				body += "  propagate_within: " + within + "\n"
 			}
 			c, err := load(t, body)
-			if err != nil || len(c.BranchFlow.Propagate["production"]) != 2 || c.BranchFlow.PropagateWindow() != want {
+			if err != nil || len(c.BranchFlow.Propagate["production"].To) != 2 || c.BranchFlow.PropagateWindow() != want {
 				t.Errorf("%q: %v %+v", within, err, c)
 			}
 		}
@@ -194,9 +196,40 @@ func TestBranchFlowPropagate(t *testing.T) {
 			t.Error("no flow, no window")
 		}
 	})
+	t.Run("BFSBR-B08: An entry says its mode and its own window; the list form is required with the flow's window", func(t *testing.T) {
+		c, err := load(t, "  propagate_within: 1d\n  propagate:\n    production: [develop]\n    review: {to: [develop], mode: warn}\n    \"hotfix/*\": {to: [develop], mode: required, within: 3d}\n")
+		if err != nil {
+			t.Fatal(err)
+		}
+		f := c.BranchFlow
+		if f.PropagateModeOf("production") != PropagateRequired || f.PropagateModeOf("review") != PropagateWarn || f.PropagateModeOf("hotfix/*") != PropagateRequired {
+			t.Errorf("modes: %+v", f.Propagate)
+		}
+		if d, w := f.PropagateWindowOf("hotfix/*"); d != 72*time.Hour || w != "3d" {
+			t.Errorf("its own window: %v %q", d, w)
+		}
+		if d, w := f.PropagateWindowOf("production"); d != 24*time.Hour || w != "1d" {
+			t.Errorf("the flow's window: %v %q", d, w)
+		}
+		if got := f.PropagateKeys(); strings.Join(got, ",") != "hotfix/*,production,review" {
+			t.Errorf("keys: %v", got)
+		}
+		if !IsBranchPattern("hotfix/*") || !IsBranchPattern("re:rel-.*") || IsBranchPattern("develop") {
+			t.Error("a pattern is a glob or re:")
+		}
+		out, err := yaml.Marshal(f.Propagate)
+		if err != nil || !strings.Contains(string(out), "production:\n    - develop") || !strings.Contains(string(out), "mode: warn") {
+			t.Errorf("written back: %v\n%s", err, out)
+		}
+	})
 	t.Run("BFSBR-E02: A propagation of a pattern, to itself, or with an unreadable window is refused", func(t *testing.T) {
 		for _, bad := range []string{"  propagate:\n    production: [\"hotfix/*\"]\n", "  propagate:\n    production: [production]\n",
-			"  propagate:\n    production: [review]\n  propagate_within: soon\n"} {
+			"  propagate:\n    production: [review]\n  propagate_within: soon\n",
+			"  propagate:\n    \"hotfix/*\": [develop]\n",
+			"  propagate:\n    review: {to: [develop], mode: sometimes}\n",
+			"  propagate:\n    review: {to: [develop], when: always}\n",
+			"  propagate:\n    review: {to: [develop], within: soon}\n",
+			"  propagate:\n    review: {mode: warn}\n"} {
 			if _, err := load(t, bad); err == nil || !strings.Contains(err.Error(), "branch_flow") {
 				t.Errorf("%q: %v", bad, err)
 			}

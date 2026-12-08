@@ -387,8 +387,9 @@ branch_flow:
     - {from: production, to: develop, label: back-merge}
     - {from: "hotfix/*", to: production, label: hotfix}
   propagate:                   # optional: every commit of a branch reaches these
-    production: [review, develop]
-    review:     [develop]
+    production: [review, develop]                 # required: refused past the window
+    review: {to: [develop], mode: warn}           # said until it comes back, never refused
+    "hotfix/*": {to: [develop], mode: required, within: 3d}
   propagate_within: 1d         # optional: how long a commit may wait before work is refused
 ```
 
@@ -402,7 +403,21 @@ comes out in `anchors branch flow --json` and `anchors branch check --json`, for
 it into a pull request's label.
 
 `propagate` says what must come back: every commit of `production` — a hotfix — reaches
-`review` and `develop`. Each name is a branch's own, not a pattern. Within `propagate_within`
+`review` and `develop`. An entry is the list of destinations, or `{to, mode, within}`:
+
+| Key | Meaning |
+| --- | --- |
+| `to` | the branches the source reaches — each a branch's own name |
+| `mode` | `required` (the list form's meaning): refused past the window. `warn`: never refused, said until it comes back — on a push, on a pull request, in every `anchors check` outside the commit hook and in `anchors doctor` (`propagation-pending`) |
+| `within` | this entry's own window, instead of `propagate_within` |
+
+A source may be a pattern (`hotfix/*`, `re:…`), which must say its `mode`. It names each of the
+remote's branches it matches, leaving out the branches an entry names. A matched branch comes
+back by its commits, or by its content when it was merged by squash or cherry-pick: the merge
+of it into the destination, in memory, changes nothing (git 2.38 or newer). A branch the
+destination rewrote since conflicts in that merge and is told not come back — prefer `warn` for
+patterns, and delete a branch once merged: before a push is confronted, the pattern's branches
+are fetched with the deleted ones pruned. Within `propagate_within`
 (`2d`, `12h`) a missing commit only informs; past it — or at once, with no window — work that
 goes up without the overdue commits is refused: the pre-push hook refuses the push, and
 `anchors branch check` refuses the pull request or the push in the CI, each saying what to bring

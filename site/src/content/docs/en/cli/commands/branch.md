@@ -16,7 +16,9 @@ Confronts the branch flow anchors.yaml declares:
       production: [review, "hotfix/*"]
     protected: [review, production]
     propagate:
-      production: [review, develop]   # every hotfix goes back
+      production: [review, develop]            # every hotfix goes back (required)
+      review: {to: [develop], mode: warn}      # said until it comes back, never refused
+      "release/*": {to: [develop], mode: required, within: 3d}
     propagate_within: 1d
 
   anchors branch check --head develop --base review   a pull request's pair
@@ -127,7 +129,10 @@ Say what each branch still has to carry to the branches the flow propagates it t
 Confronts branch_flow.propagate — every commit of a branch reaches the branches it propagates
 to, a hotfix on production going back to review and develop — with the branches the copy has,
 as they are (no fetch): for each pair, the commits the destination lacks and since when, and
-whether they waited past propagate_within.
+whether they waited past its window. A pattern source names each branch it matches, and a
+branch merged by squash or cherry-pick counts as carried by its content. An entry in mode
+warn is only said, never refused — here, on a push, on a pull request, in anchors check and
+in the doctor, until it comes back.
 
 The same confrontation refuses work into a destination that does not bring what is overdue:
 a pull request (anchors branch check), a push (branch check --push, and the pre-push hook with

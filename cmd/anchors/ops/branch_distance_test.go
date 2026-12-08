@@ -74,7 +74,7 @@ func TestBranchDistance(t *testing.T) {
 	})
 	t.Run("BRDSB-B03: A stage's branch is measured against every branch the propagation ties it to", func(t *testing.T) {
 		dir := conflictRepo(t)
-		f := &config.BranchFlow{Propagate: map[string][]string{"production": {"review"}}}
+		f := &config.BranchFlow{Propagate: map[string]config.PropagateTargets{"production": {To: []string{"review"}}}}
 		ds := stageDistances(dir, "origin", f, "production")
 		if len(ds) != 1 || ds[0].To != "review" {
 			t.Fatalf("%+v", ds)
@@ -90,7 +90,7 @@ func TestBranchDistance(t *testing.T) {
 		dir := conflictRepo(t)
 		summary := filepath.Join(t.TempDir(), "summary.md")
 		t.Setenv("GITHUB_STEP_SUMMARY", summary)
-		f := &config.BranchFlow{Propagate: map[string][]string{"production": {"review"}}}
+		f := &config.BranchFlow{Propagate: map[string]config.PropagateTargets{"production": {To: []string{"review"}}}}
 		text := reportStageDistance(dir, f, "production")
 		if !strings.Contains(text, "production ↔ review: 1 commit(s) only in production, 1 only in review") || !strings.Contains(text, "would conflict in 1 file(s): app.go") {
 			t.Errorf("%s", text)

@@ -2358,17 +2358,17 @@ nodes:
       kept_lines: 4-6,9-231
     - id: cmd/anchors/governance/guide_work.go
       kind: code
-      rev: 5e47ab889421
-      updated_at: "2026-12-06"
+      rev: 7d515ab9e080
+      updated_at: "2026-12-08"
       code: GVGDG
       file_code: GWCGD
       layer: comando
       tags:
         - cli
         - comando
-      evidence_rev: 7cadab6fe857
-      line_rev: 1a3f27cbd260
-      kept_lines: 4-6,14-266
+      evidence_rev: ee36dd946b6d
+      line_rev: bb0394198507
+      kept_lines: 4-6,14-271
     - id: cmd/anchors/governance/register.go
       kind: code
       rev: 4c051b034424
@@ -3428,17 +3428,17 @@ nodes:
       kept_lines: 7-70
     - id: cmd/anchors/ops/branch.go
       kind: code
-      rev: 932fd1696d1c
-      updated_at: "2026-12-06"
+      rev: 50517755d1d6
+      updated_at: "2026-12-08"
       code: BRNCH
       file_code: BRCMB
       layer: comando
       tags:
         - cli
         - comando
-      evidence_rev: a0e9bd9c172a
-      line_rev: c27f7d1faa5e
-      kept_lines: 4-20,27-58,60-72,74-82,89-195,198-215,221-291,293-304,307-338,341-358,360-410,413-421
+      evidence_rev: 7d4e8d088c76
+      line_rev: 4e9a2278beed
+      kept_lines: 4-20,27-60,62-74,76-84,91-197,200-217,223-293,295-306,309-340,343-360,362-412,415-423
     - id: cmd/anchors/ops/branch.spec.md
       kind: spec
       rev: ec1435a8ac97
@@ -3467,16 +3467,16 @@ nodes:
       kept_lines: 6-39
     - id: cmd/anchors/ops/branch_distance.go
       kind: code
-      rev: 8dcbf99c8a3d
-      updated_at: "2026-12-06"
+      rev: dfe86f797df5
+      updated_at: "2026-12-08"
       code: BRDSB
       file_code: BDCBR
       layer: comando
       tags:
         - cli
         - comando
-      evidence_rev: 8cfadd3b49d4
-      line_rev: 3ea9effe6dcf
+      evidence_rev: 265601ad1123
+      line_rev: 5975829e53c8
       kept_lines: 4-16,21,23-25,27-28,31,34-36,38-58,62-83,86-112,115-142,145-158
     - id: cmd/anchors/ops/branch_distance.spec.md
       kind: spec
@@ -3493,15 +3493,15 @@ nodes:
       rest_rev: f581482f1c97
     - id: cmd/anchors/ops/branch_distance_test.go
       kind: test
-      rev: 1864ea82464c
-      updated_at: "2026-12-06"
+      rev: abe1e5a594ea
+      updated_at: "2026-12-08"
       code: BRDSB
       file_code: BDTBR
       layer: teste
       tags:
         - test
-      evidence_rev: ba6fcb8e5fde
-      line_rev: 026d1f016248
+      evidence_rev: bbd14b5ec6d8
+      line_rev: ce4ecba67a26
       kept_lines: 4-16,19-122
     - id: cmd/anchors/ops/branch_json.feature
       kind: feature
@@ -3557,54 +3557,54 @@ nodes:
       kept_lines: 4-198
     - id: cmd/anchors/ops/branch_propagate.feature
       kind: feature
-      rev: 1486ad785794
-      updated_at: "2026-12-06"
+      rev: 5b31e032dde0
+      updated_at: "2026-12-08"
       code: BRPRB
       file_code: BPFBR
       layer: feature
       tags:
         - feature
-      evidence_rev: 8477be1bbfcb
-      line_rev: 93825858b42e
-      kept_lines: 6-69
+      evidence_rev: 1173b59d36ff
+      line_rev: c66e206569e2
+      kept_lines: 6-93
     - id: cmd/anchors/ops/branch_propagate.go
       kind: code
-      rev: c9a0dcd97639
-      updated_at: "2026-12-06"
+      rev: e200a9bf45fc
+      updated_at: "2026-12-08"
       code: BRPRB
       file_code: BPCBR
       layer: comando
       tags:
         - cli
         - comando
-      evidence_rev: 8bff1829b905
-      line_rev: d8655c257724
-      kept_lines: 4-23,31,33-35,38-39,42-43,46,48,51-54,56-62,64-65,68-76,79-85,88-111,114-134,137-162,164-165,168-198,204-237,241-340,342-365,369-383,386-402,404-413,415-426
+      evidence_rev: 8abec2365e39
+      line_rev: 3381f314c009
+      kept_lines: 4-24,38,40-42,44,46-47,50,53-54,57-58,61,63,66-69,71-77,79-80,83-91,94-100,103-126,129-157,161-177,181-217,220-252,255-276,278-279,282-312,319-358,361-367,371-473,475-504,510-540,543-559,561-570,572-583
     - id: cmd/anchors/ops/branch_propagate.spec.md
       kind: spec
-      rev: 928107baf940
-      updated_at: "2026-12-06"
+      rev: 18b1a5676bd5
+      updated_at: "2026-12-08"
       code: BRPRB
       file_code: BRPRB
       layer: spec
       code_declared: true
       tags:
         - spec
-      evidence_rev: 90d0866729f8
-      rule_revs: {BRPRB-B01: a9cde6ebdf8e, BRPRB-B02: cad8a3055990, BRPRB-B03: 62cb7500d6f4, BRPRB-B04: 92fa963c9557, BRPRB-B05: f182ead5db6b, BRPRB-B06: 23573e52e61e, BRPRB-B07: 942aa914e98f, BRPRB-B08: 191d13ca1ad1, BRPRB-B09: 876f894baf25, BRPRB-B10: 3de2b00e0cb6}
-      rest_rev: 0c78d08bc522
+      evidence_rev: b224aa673a5b
+      rule_revs: {BRPRB-B01: 1220152a9c8c, BRPRB-B02: cad8a3055990, BRPRB-B03: 62cb7500d6f4, BRPRB-B04: 92fa963c9557, BRPRB-B05: f182ead5db6b, BRPRB-B06: 23573e52e61e, BRPRB-B07: 942aa914e98f, BRPRB-B08: 191d13ca1ad1, BRPRB-B09: 876f894baf25, BRPRB-B10: 3de2b00e0cb6, BRPRB-B11: a343d0bd6c90, BRPRB-B12: 27c1530f49a1, BRPRB-B13: 6387cb28793f, BRPRB-B14: c9c0e5065217}
+      rest_rev: 27bdaa15502c
     - id: cmd/anchors/ops/branch_propagate_test.go
       kind: test
-      rev: 9203dd3d36c6
-      updated_at: "2026-12-06"
+      rev: 44952cf60782
+      updated_at: "2026-12-08"
       code: BRPRB
       file_code: BPTBR
       layer: teste
       tags:
         - test
-      evidence_rev: 356cbf0ef075
-      line_rev: 51265f8fe94f
-      kept_lines: 4-16,19-156
+      evidence_rev: 2090874eccfd
+      line_rev: 960b633dbdfe
+      kept_lines: 4-17,20-157,160-289
     - id: cmd/anchors/ops/branch_test.go
       kind: test
       rev: 05435cf1468b
@@ -5227,17 +5227,17 @@ nodes:
       kept_lines: 7-753
     - id: cmd/anchors/quality/check.go
       kind: code
-      rev: 6184ba8c2105
-      updated_at: "2026-12-07"
+      rev: "322605445412"
+      updated_at: "2026-12-08"
       code: CGPCH
       file_code: CHCMA
       layer: comando
       tags:
         - cli
         - comando
-      evidence_rev: fd3ec4b9f431
-      line_rev: dcfc49108b05
-      kept_lines: 4-74,77-87,89-97,100-115,118-120,123,126-134,138-148,160-166,168-180,182-185,188-192,200-206,208-216,221-222,225-240,246-254,263-266,270,273-281,284-285,287-295,301-306,311-324,329-344,356-360,365-369,372-374,381-382,384-396,411-417,435-446,450-461,464-468,471-505,513-534,538-554,563-574,577-579,585-593,597,600-606,621,624-627,631-650,662-667,681-710,713-716,726-734,737-738,740-741,745-748,750-754,768-791,796-797,800-808,820,829-831,835-858,862-880,887-906,910-928,939-958,961-968,975-982,985-1000,1004-1020,1023-1024,1030-1045,1061-1067,1077-1091,1095-1101,1110-1114,1120-1129,1133-1146,1153-1162,1170-1174,1178-1189,1193-1200,1202-1204,1206-1212,1224-1225,1228-1232,1236-1240,1243-1249,1252-1255,1267-1270,1272-1309,1317-1327,1336-1363,1367-1372,1387-1391,1397-1406,1410-1430,1443-1449,1458-1480,1496,1500-1526,1529-1541,1554-1570,1574-1587,1600-1621,1625,1628-1633,1635-1648,1651-1659,1663-1678,1680-1690,1695-1700,1705-1712,1716-1721,1732-1736,1740-1752,1759-1790,1792-1798,1809-1812,1816,1820-1843,1853-1868,1879-1883,1887-1903,1906-1915,1926-1928,1939-1948,1952-1953,1960-1976,1983-2029,2032-2033,2038-2055,2057-2064,2072-2081,2084-2093,2096-2109,2113-2115,2118-2124,2147-2183,2187-2191,2196-2201,2205-2211,2213-2222,2237-2258,2262-2268,2272-2285,2287-2300,2306-2307,2311-2314,2320-2326,2334-2343,2346-2362,2365-2398,2402-2435,2440-2452,2455-2456,2458-2463,2469-2488,2491-2495,2500-2546,2549-2561,2564-2583,2585-2592
+      evidence_rev: b15164db4e16
+      line_rev: 2ef268d9fd70
+      kept_lines: 4-74,77-87,89-97,100-115,118-120,123,126-134,138-148,160-166,168-180,182-185,188-192,200-206,208-216,221-222,225-240,246-254,263-266,270,273-281,284-285,287-295,301-306,311-324,329-344,356-360,365-369,372-374,381-382,384-396,411-417,435-446,450-459,463-472,475-479,482-516,524-545,549-565,574-585,588-590,596-604,608,611-617,632,635-638,642-661,673-678,692-721,724-727,737-745,748-749,751-752,756-759,761-765,779-802,807-808,811-819,831,840-842,846-869,873-891,898-917,921-939,950-969,972-979,986-993,996-1011,1015-1031,1034-1035,1041-1056,1072-1078,1088-1102,1106-1112,1121-1125,1131-1140,1144-1157,1164-1173,1181-1185,1189-1200,1204-1211,1213-1215,1217-1223,1235-1236,1239-1243,1247-1251,1254-1260,1263-1266,1278-1281,1283-1320,1328-1338,1347-1374,1378-1383,1398-1402,1408-1417,1421-1441,1454-1460,1469-1491,1507,1511-1537,1540-1552,1565-1581,1585-1598,1611-1632,1636,1639-1644,1646-1659,1662-1670,1674-1689,1691-1701,1706-1711,1716-1723,1727-1732,1743-1747,1751-1763,1770-1801,1803-1809,1820-1823,1827,1831-1854,1864-1879,1890-1894,1898-1914,1917-1926,1937-1939,1950-1959,1963-1964,1971-1987,1994-2040,2043-2044,2049-2066,2068-2075,2083-2092,2095-2104,2107-2120,2124-2126,2129-2135,2158-2194,2198-2202,2207-2212,2216-2222,2224-2233,2248-2269,2273-2279,2283-2296,2298-2311,2317-2318,2322-2325,2331-2337,2345-2354,2357-2373,2376-2409,2413-2446,2451-2463,2466-2467,2469-2474,2480-2499,2502-2506,2511-2557,2560-2572,2575-2594,2596-2603
     - id: cmd/anchors/quality/check.spec.md
       kind: spec
       rev: c3473160a558
@@ -6911,34 +6911,34 @@ nodes:
       kept_lines: 4-10,12-20,24-34,36-43,45-49,51-53,55-119
     - id: internal/config/branch_flow.feature
       kind: feature
-      rev: 74c34a3d18d7
-      updated_at: "2026-12-06"
+      rev: 2e45907d0da3
+      updated_at: "2026-12-08"
       code: BFSBR
       file_code: BFFBR
       layer: feature
       tags:
         - feature
         - config
-      evidence_rev: fb59f0da34c7
-      line_rev: a59a0658e6c7
-      kept_lines: 7-64
+      evidence_rev: a91a020e644a
+      line_rev: 0f0a6526db5d
+      kept_lines: 7-70
     - id: internal/config/branch_flow.go
       kind: code
-      rev: 02c970e11aa1
-      updated_at: "2026-12-06"
+      rev: 095d636508c2
+      updated_at: "2026-12-08"
       code: BFSBR
       file_code: BRFLB
       layer: config
       tags:
         - nucleo
         - config
-      evidence_rev: c96f69066868
-      line_rev: a24f283ef0bd
-      kept_lines: 4-16,21,24,26,31,37,41-43,46-53,55-73,75-80,83-94,97-116,119-132,135-143,148-151,153-164,167-192,194-205,208-252,254-264
+      evidence_rev: dd90ea3388f5
+      line_rev: ff2db61e3795
+      kept_lines: 4-18,23,26,28,33,42,46-48,50-54,57-62,65-87,89-96,98-101,103-114,116-125,128-139,142-149,151-169,171-176,179-190,193-212,215-228,231-239,244-247,249-260,263-288,290-301,304-364,366-376
     - id: internal/config/branch_flow.spec.md
       kind: spec
-      rev: 74878b16425d
-      updated_at: "2026-12-06"
+      rev: a576c2c5a58a
+      updated_at: "2026-12-08"
       code: BFSBR
       file_code: BFSBR
       layer: spec
@@ -6946,21 +6946,21 @@ nodes:
       tags:
         - spec
         - config
-      evidence_rev: 95ba3caa564f
-      rule_revs: {BFSBR-B01: 7831130b4bbc, BFSBR-B02: b762e06063d5, BFSBR-B03: a91212476773, BFSBR-B04: f25d4df7fdbd, BFSBR-B05: 8791849f80ac, BFSBR-B06: "846499323081", BFSBR-B07: 3e393f3b381d, BFSBR-E01: d4f7a25519d7, BFSBR-E02: 201d592d9152}
+      evidence_rev: 1929423b0f4c
+      rule_revs: {BFSBR-B01: 7831130b4bbc, BFSBR-B02: b762e06063d5, BFSBR-B03: a91212476773, BFSBR-B04: f25d4df7fdbd, BFSBR-B05: 8791849f80ac, BFSBR-B06: "846499323081", BFSBR-B07: 3cfed8738469, BFSBR-B08: 60f30c44bf83, BFSBR-E01: d4f7a25519d7, BFSBR-E02: bc6851b16b4f}
       rest_rev: f310ca795e85
     - id: internal/config/branch_flow_test.go
       kind: test
-      rev: aa19f7b3b012
-      updated_at: "2026-12-06"
+      rev: 41a9264096d3
+      updated_at: "2026-12-08"
       code: BFSBR
       file_code: BFTBR
       layer: teste
       tags:
         - test
-      evidence_rev: 97e2bff22f3a
-      line_rev: 6b126dd60669
-      kept_lines: 4-14,17-206
+      evidence_rev: 3389f64a612c
+      line_rev: 391250a46ab8
+      kept_lines: 4-16,19-239
     - id: internal/config/branch_overrides.feature
       kind: feature
       rev: 20faa6ebf3a4
@@ -15056,15 +15056,15 @@ nodes:
       rest_rev: f21f8f8abe86
     - id: internal/health/branch_flow_enforced_test.go
       kind: test
-      rev: bf78c721a3d3
-      updated_at: "2026-12-06"
+      rev: e1f03520e3d2
+      updated_at: "2026-12-08"
       code: BFEBR
       file_code: BFETB
       layer: teste
       tags:
         - test
-      evidence_rev: f892578152a0
-      line_rev: 5477e053730c
+      evidence_rev: 84a0bcad8d7a
+      line_rev: 4131fe95c275
       kept_lines: 4-50
     - id: internal/health/github_environment.feature
       kind: feature
@@ -15172,21 +15172,21 @@ nodes:
       kept_lines: 4-26,28-55,57-79,81-96,98-107,109-131,133-151,153-308
     - id: internal/health/health.feature
       kind: feature
-      rev: 81f59ce91171
-      updated_at: "2026-12-07"
+      rev: a17c4eae02ae
+      updated_at: "2026-12-08"
       code: DCTRO
       file_code: HLFTH
       layer: feature
       tags:
         - feature
         - infra
-      evidence_rev: e9e078fcd153
-      line_rev: 6567027b9dce
-      kept_lines: 7-228
+      evidence_rev: 91a313985163
+      line_rev: 42bf09366fcb
+      kept_lines: 7-234
     - id: internal/health/health.go
       kind: code
-      rev: 7d46a1fac31d
-      updated_at: "2026-12-07"
+      rev: 7903fb273432
+      updated_at: "2026-12-08"
       code: DCTRO
       file_code: HLINH
       layer: infra
@@ -15194,13 +15194,13 @@ nodes:
         - infra
       regime: comportamental
       shared_code: true
-      evidence_rev: 83ce83eb046f
-      line_rev: ac67a2904b9d
-      kept_lines: 4,11-28,30-36,38-44,46-52,54-63,66-94,102,105-111,116-120,123-140,146-156,159-177,182-185,187-193,195-201,203-210,212-215,217-223,229,231-233,235-242,244-245,250-264,268-280,287-305,307-309,311-314,316-320,322-329,333-338,340-342,344-347,349-350,354-366,368-374,391-393,396-418,423-452,459-478,492-512,516-532,540-553,568-571,576-588,591-596,600-613,626-636,638-646,650-654,656-662,664-671,674-686,690-705,713-734,745-765
+      evidence_rev: c7e1af48f577
+      line_rev: d45cb1b75664
+      kept_lines: 4,11-28,30-36,38-44,46-52,54-63,66-95,103,106-112,117-121,124-141,147-157,160-178,183-186,188-194,196-202,204-211,213-216,218-224,230,232-234,236-243,245-246,251-265,269-281,285-286,290-300,307-325,327-329,331-334,336-340,342-349,353-358,360-362,364-367,369-370,374-386,388-394,411-413,416-438,443-472,479-498,512-532,536-552,560-573,588-591,596-608,611-616,620-633,646-656,658-666,670-674,676-682,684-691,694-706,710-725,733-754,765-785
     - id: internal/health/health.spec.md
       kind: spec
-      rev: ebc3bfe9802b
-      updated_at: "2026-12-07"
+      rev: bff300245afa
+      updated_at: "2026-12-08"
       code: DCTRO
       file_code: DCTRO
       layer: spec
@@ -15209,21 +15209,21 @@ nodes:
         - spec
         - infra
       shared_code: true
-      evidence_rev: 44c9f29953fa
-      rule_revs: {DCTRO-B01: 7a5baa822c01, DCTRO-B02: c5079ac075f8, DCTRO-B03: 7f663503753c, DCTRO-B04: 202eaa953752, DCTRO-B05: bcfd67692c96, DCTRO-B06: 76a2c09130b5, DCTRO-B07: 7d92f3e1623f, DCTRO-B08: 91a8f8e1ae3e, DCTRO-B09: 8a133a327be6, DCTRO-B10: 43d9b87ee0a6, DCTRO-B11: c4527cb0e14c, DCTRO-B12: 503c1b10fa11, DCTRO-B13: 8c0dbab1cb19, DCTRO-B14: 56a97d228fb3, DCTRO-B15: a77109d53043, DCTRO-B16: b4c95c27e314, DCTRO-B17: 12f8158733e6, DCTRO-B18: fe86113670c4, DCTRO-B19: 05f9223ff9fc, DCTRO-B20: 56ae3989b642, DCTRO-B21: 327c3de4028d, DCTRO-B22: c2f35e3accb7, DCTRO-B23: eb8130f44080, DCTRO-B24: 656db926c337, DCTRO-B25: bfb4245cc867, DCTRO-B26: 5dfb4f908c36, DCTRO-B27: ca8fd500292a, DCTRO-B28: f86a299fded8, DCTRO-B29: 191b83b0573a, DCTRO-B30: f80129bd0491, DCTRO-B31: b48adaa0f243, DCTRO-B32: a6188aa68c63, DCTRO-B33: d1c19589da0d, DCTRO-B34: 480fcf18c72e, DCTRO-I01: 0aa5c917b4cd, DCTRO-X01: 9f04eeed00b9}
+      evidence_rev: 63ce041eb7a8
+      rule_revs: {DCTRO-B01: 7a5baa822c01, DCTRO-B02: c5079ac075f8, DCTRO-B03: 7f663503753c, DCTRO-B04: 202eaa953752, DCTRO-B05: bcfd67692c96, DCTRO-B06: 76a2c09130b5, DCTRO-B07: 7d92f3e1623f, DCTRO-B08: 91a8f8e1ae3e, DCTRO-B09: 8a133a327be6, DCTRO-B10: 43d9b87ee0a6, DCTRO-B11: c4527cb0e14c, DCTRO-B12: 503c1b10fa11, DCTRO-B13: 8c0dbab1cb19, DCTRO-B14: 56a97d228fb3, DCTRO-B15: a77109d53043, DCTRO-B16: b4c95c27e314, DCTRO-B17: 12f8158733e6, DCTRO-B18: fe86113670c4, DCTRO-B19: 05f9223ff9fc, DCTRO-B20: 56ae3989b642, DCTRO-B21: 327c3de4028d, DCTRO-B22: c2f35e3accb7, DCTRO-B23: eb8130f44080, DCTRO-B24: 656db926c337, DCTRO-B25: bfb4245cc867, DCTRO-B26: 5dfb4f908c36, DCTRO-B27: ca8fd500292a, DCTRO-B28: f86a299fded8, DCTRO-B29: 191b83b0573a, DCTRO-B30: f80129bd0491, DCTRO-B31: b48adaa0f243, DCTRO-B32: a6188aa68c63, DCTRO-B33: d1c19589da0d, DCTRO-B34: 480fcf18c72e, DCTRO-B35: 474bbcb98535, DCTRO-I01: 0aa5c917b4cd, DCTRO-X01: 9f04eeed00b9}
       rest_rev: 14a61c0b147c
     - id: internal/health/health_test.go
       kind: test
-      rev: 1ef67a1b1215
-      updated_at: "2026-12-07"
+      rev: 71d5b8122fb7
+      updated_at: "2026-12-08"
       code: DCTRO
       file_code: HLTSA
       layer: teste
       tags:
         - test
-      evidence_rev: b598d0319d0e
-      line_rev: 987b81cd982f
-      kept_lines: 4-29,32-34,36-89,91-99,101-105,107-172,174-175,177-178,180-181,183,185-191,194-196,198-211,214-261,265-284,289-306,309-313,315,318-326,329-343,345-352,354-368,370-387,390-403,406-427,431-432,435-444,446-452,454-467,470-486,489-500,502-506,509-521,523-528,530-582,584-614,617-646,650-709,711-734,736-794,797-822,824-884
+      evidence_rev: 7fd0bc6c8115
+      line_rev: 55584aa216f2
+      kept_lines: 4-29,32-34,36-89,91-99,101-105,107-172,174-175,177-178,180-181,183,185-191,194-196,198-211,214-261,265-284,289-306,309-313,315,318-326,329-343,345-352,354-368,370-387,390-403,406-427,431-432,435-444,446-452,454-467,470-486,489-500,502-506,509-521,523-528,530-582,584-614,617-646,650-709,711-734,736-794,797-844,846-906
     - id: internal/health/pending_decision.feature
       kind: feature
       rev: 9a2a3760dc14

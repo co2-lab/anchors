@@ -14,7 +14,7 @@ import (
 )
 
 func TestBranchFlowEnforced(t *testing.T) {
-	flow := &config.Config{BranchFlow: &config.BranchFlow{Propagate: map[string][]string{"production": {"review"}}}}
+	flow := &config.Config{BranchFlow: &config.BranchFlow{Propagate: map[string]config.PropagateTargets{"production": {To: []string{"review"}}}}}
 	write := func(t *testing.T, root, rel, body string) {
 		p := filepath.Join(root, rel)
 		if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {

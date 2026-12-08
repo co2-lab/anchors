@@ -88,13 +88,13 @@ func stageDistances(root, remote string, f *config.BranchFlow, branch string) []
 		return nil
 	}
 	others := map[string]bool{}
-	for from, tos := range f.Propagate {
-		for _, to := range tos {
-			switch branch {
-			case from:
+	for from, t := range f.Propagate {
+		for _, to := range t.To {
+			switch {
+			case config.BranchMatches(from, branch):
 				others[to] = true
-			case to:
-				others[from] = true
+			case branch == to && !config.IsBranchPattern(from):
+				others[from] = true // a pattern names no one branch to measure against
 			}
 		}
 	}

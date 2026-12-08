@@ -391,8 +391,9 @@ branch_flow:
     - {from: production, to: develop, label: retorno}
     - {from: "hotfix/*", to: production, label: hotfix}
   propagate:                   # opcional: todo commit de uma branch chega a estas
-    production: [review, develop]
-    review:     [develop]
+    production: [review, develop]                 # required: recusado passado o prazo
+    review: {to: [develop], mode: warn}           # avisado até voltar, nunca recusado
+    "hotfix/*": {to: [develop], mode: required, within: 3d}
   propagate_within: 1d         # opcional: quanto um commit pode esperar antes de o trabalho ser recusado
 ```
 
@@ -406,7 +407,21 @@ casa a head e cujo `to` casa a base nomeia o merge, e o rótulo sai em `anchors 
 --json` e `anchors branch check --json`, para quem o transforma no rótulo do pull request.
 
 `propagate` diz o que precisa voltar: todo commit da `production` — um hotfix — chega à
-`review` e à `develop`. Cada nome é de uma branch, não um padrão. Dentro do `propagate_within`
+`review` e à `develop`. Uma entrada é a lista de destinos, ou `{to, mode, within}`:
+
+| Chave | Significado |
+| --- | --- |
+| `to` | as branches a que a origem chega — cada uma pelo seu nome |
+| `mode` | `required` (o sentido da forma de lista): recusado passado o prazo. `warn`: nunca recusado, avisado até voltar — no push, no pull request, em todo `anchors check` fora do hook de commit e no `anchors doctor` (`propagation-pending`) |
+| `within` | o prazo próprio da entrada, no lugar do `propagate_within` |
+
+A origem pode ser um padrão (`hotfix/*`, `re:…`), que precisa dizer o seu `mode`. Ele nomeia cada
+branch do remoto que casa, deixando de fora as branches que uma entrada nomeia. Uma branch casada
+volta pelos seus commits, ou pelo seu conteúdo quando entrou por squash ou cherry-pick: o merge
+dela no destino, em memória, não muda nada (git 2.38 ou mais novo). Uma branch que o destino
+reescreveu depois conflita nesse merge e é dada como não voltada — prefira `warn` para padrões, e
+apague a branch depois do merge: antes de um push ser confrontado, as branches do padrão são
+buscadas com as apagadas podadas. Dentro do `propagate_within`
 (`2d`, `12h`) um commit que falta só informa; passado o prazo — ou na hora, sem prazo — o trabalho
 que sobe sem os commits vencidos é recusado: o hook de pre-push recusa o push, e o `anchors branch
 check` recusa o pull request ou o push no CI, cada um dizendo o que trazer para qual branch,

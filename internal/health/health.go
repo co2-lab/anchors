@@ -88,6 +88,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkSlowOnCommit(cfg)...)
 	r.Findings = append(r.Findings, checkMinVersion(cfg)...)
 	r.Findings = append(r.Findings, checkSignalsUntracked(root)...)
+	r.Findings = append(r.Findings, checkPropagationPending(cfg, root)...)
 	sortFindings(r.Findings)
 	return r
 }
@@ -276,6 +277,25 @@ func checkSignalsUntracked(root string) []Finding {
 		return nil
 	}
 	return []Finding{{"signals-untracked", Warn, mapx.SignalsFile, i18n.T("health.signals_untracked")}}
+}
+
+// PropagationPending lists, one line each, the propagation pairs whose source has not come
+// back to its destination (`branch_flow.propagate`). The branch commands own the
+// confrontation and set it; unset, the doctor says nothing of it.
+var PropagationPending func(root string, f *config.BranchFlow) []string
+
+// checkPropagationPending repeats, on every diagnosis, each source that has not come back —
+// mode warn included, which refuses nothing and is only ever said: the work it asks for is
+// said until it is done.
+func checkPropagationPending(cfg *config.Config, root string) []Finding {
+	if PropagationPending == nil || cfg == nil || cfg.BranchFlow == nil {
+		return nil
+	}
+	var out []Finding
+	for _, l := range PropagationPending(root, cfg.BranchFlow) {
+		out = append(out, Finding{"propagation-pending", Warn, "branch_flow.propagate", i18n.T("health.propagation_pending", l)})
+	}
+	return out
 }
 
 // checkHooksPathAway reports a core.hooksPath that points away from the hooks Anchors

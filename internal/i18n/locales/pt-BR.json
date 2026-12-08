@@ -758,6 +758,8 @@
   "health.demand_plan_shared": "o plano %s é desenvolvido por %s e de novo por %s — mova as tarefas da segunda (`anchors progress move`) e remova-a com `anchors progress drop`",
   "health.signals_untracked": "o git versiona o mapa e não o seu arquivo de sinais: a evidência medida no mapa vive ali desde o formato 9, e um commit só do mapa deixa os outros clones e o CI sem as provas — `git add anchors.signals.jsonl` e commite junto com o mapa",
   "health.min_version_missing": "não declara `min_version` — uma máquina com um Anchors mais velho recusa o arquivo que usa uma chave nova (\"field … not found\"); `min_version: <a versão que você roda>` faz ela pedir a atualização (a referência do anchors.yaml)",
+  "health.propagation_pending": "%s — `anchors branch propagation` diz cada par",
+  "check.propagation_pending": "⚠ propagação: %s",
   "health.slow_on_commit": "declarado `cost: slow` e cobrado em todo commit — `when: [pre-push, ci]` o tira do commit, `cache: {inputs: [...]}` guarda o veredito sobre as mesmas entradas, e `verify: {fail_fast: true}` só o roda depois que os gates mais baratos passam (`anchors guide gates`)",
   "health.invalid_skip_on": "perspectiva desconhecida em `skip_on`: %s (use `change` ou `all`) — como está, o gate não é pulado em lugar nenhum",
   "health.missing_tool": "comando '%s' não encontrado no PATH — o gate '%s' vai falhar quando for executado",

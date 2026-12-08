@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/health"
 )
 
 // propagationRepo is a repository whose production received three hotfixes review and develop
@@ -44,7 +45,7 @@ func propagationRepo(t *testing.T) (string, map[string]string) {
 }
 
 func flowWith(within string) *config.BranchFlow {
-	return &config.BranchFlow{Propagate: map[string][]string{"production": {"review", "develop"}}, PropagateWithin: within}
+	return &config.BranchFlow{Propagate: map[string]config.PropagateTargets{"production": {To: []string{"review", "develop"}}}, PropagateWithin: within}
 }
 
 func TestBranchPropagation(t *testing.T) {
@@ -66,7 +67,7 @@ func TestBranchPropagation(t *testing.T) {
 	})
 	t.Run("BRPRB-B02: A branch the copy does not have leaves its pair unconfronted, saying so", func(t *testing.T) {
 		dir, _ := propagationRepo(t)
-		f := &config.BranchFlow{Propagate: map[string][]string{"production": {"staging"}}}
+		f := &config.BranchFlow{Propagate: map[string]config.PropagateTargets{"production": {To: []string{"staging"}}}}
 		rep := propagationReport(dir, "origin", f, now)
 		if len(rep.Pairs) != 1 || !strings.Contains(rep.Pairs[0].Skipped, "staging") {
 			t.Errorf("%+v", rep.Pairs)
@@ -150,6 +151,138 @@ func TestBranchPropagation_conflicts(t *testing.T) {
 		err, out := runCmd(t, newBranchPropagationCmd(), "--root", dir, "--conflicts")
 		if err != nil || !strings.Contains(out, "the merge would conflict in 1 file(s): app.go") {
 			t.Errorf("%v %s", err, out)
+		}
+	})
+}
+
+// patternRepo is a repository whose develop received hotfix/a by its commits and hotfix/b by
+// a squash; hotfix/c never came back, and feat/x is no hotfix.
+func patternRepo(t *testing.T) (string, map[string]string) {
+	t.Helper()
+	dir := newGitRepo(t)
+	git := func(args ...string) string {
+		out, err := runGit(dir, args...)
+		if err != nil {
+			t.Fatalf("git %v: %v\n%s", args, err, out)
+		}
+		return strings.TrimSpace(out)
+	}
+	file := func(name, body string) {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		git("add", name)
+	}
+	git("branch", "develop")
+	for _, b := range []string{"a", "b", "c"} {
+		git("checkout", "-q", "-b", "hotfix/"+b, "main")
+		file(b+".txt", b+"1\n")
+		git("commit", "-q", "-m", "fix "+b)
+		file(b+".txt", b+"2\n")
+		git("commit", "-q", "-m", "fix "+b+" again")
+	}
+	git("checkout", "-q", "-b", "feat/x", "main")
+	file("x.txt", "x\n")
+	git("commit", "-q", "-m", "feat x")
+	git("checkout", "-q", "develop")
+	git("merge", "-q", "--no-ff", "-m", "merge hotfix/a", "hotfix/a")
+	git("merge", "-q", "--squash", "hotfix/b")
+	git("commit", "-q", "-m", "hotfix/b (squash)")
+	git("checkout", "-q", "main")
+	return dir, map[string]string{"develop": git("rev-parse", "develop"), "main": git("rev-parse", "main")}
+}
+
+func patternFlow(mode string) *config.BranchFlow {
+	return &config.BranchFlow{Propagate: map[string]config.PropagateTargets{"hotfix/*": {To: []string{"develop"}, Mode: mode}}}
+}
+
+func TestBranchPropagation_modesAndPatterns(t *testing.T) {
+	now := time.Now()
+	t.Run("BRPRB-B11: An entry in mode warn informs whatever the wait, and never refuses", func(t *testing.T) {
+		dir, shas := propagationRepo(t)
+		f := &config.BranchFlow{Propagate: map[string]config.PropagateTargets{"production": {To: []string{"develop"}, Mode: config.PropagateWarn}}}
+		rep := propagationReport(dir, "origin", f, now)
+		if len(rep.Pairs) != 1 || rep.Pairs[0].Overdue || rep.Pairs[0].Mode != "warn" || rep.Pairs[0].Missing != 3 {
+			t.Fatalf("%+v", rep.Pairs)
+		}
+		msg, err := propagationVerdict(dir, "origin", f, []string{shas["develop"]}, now)
+		if err != nil || !strings.Contains(msg, "mode warn, it informs until it comes back: bring production into develop") {
+			t.Errorf("%v %s", err, msg)
+		}
+		if out := propagationText(rep); !strings.Contains(out, "⚠ production → develop: 3 commit(s) missing") || !strings.Contains(out, "mode warn") {
+			t.Errorf("%s", out)
+		}
+		if msg, _ := propagationVerdict(dir, "origin", f, []string{shas["production"]}, now); msg != "" {
+			t.Errorf("work that brings it says nothing: %q", msg)
+		}
+	})
+	t.Run("BRPRB-B12: A pattern names the branches it matches, carried by their commits or by their content", func(t *testing.T) {
+		dir, shas := patternRepo(t)
+		rep := propagationReport(dir, "origin", patternFlow(config.PropagateRequired), now)
+		got := map[string]Propagation{}
+		for _, p := range rep.Pairs {
+			got[p.From] = p
+		}
+		if len(rep.Pairs) != 3 || got["feat/x"].From != "" {
+			t.Fatalf("the hotfixes, not feat/x: %+v", rep.Pairs)
+		}
+		if p := got["hotfix/a"]; p.Missing != 0 || p.CarriedBy != "" || p.Source != "hotfix/*" {
+			t.Errorf("merged, carried by its commits: %+v", p)
+		}
+		if p := got["hotfix/b"]; p.Missing != 0 || p.CarriedBy != "content" {
+			t.Errorf("squashed, carried by its content: %+v", p)
+		}
+		if p := got["hotfix/c"]; p.Missing != 2 || !p.Overdue {
+			t.Errorf("never came back: %+v", p)
+		}
+		_, err := propagationVerdict(dir, "origin", patternFlow(config.PropagateRequired), []string{shas["develop"]}, now)
+		if err == nil || !strings.Contains(err.Error(), "bring hotfix/c into develop: 2 commit(s)") || strings.Contains(err.Error(), "hotfix/b") {
+			t.Errorf("only hotfix/c is refused: %v", err)
+		}
+		if out := propagationText(rep); !strings.Contains(out, "✓ hotfix/b → develop: carried over by its content") {
+			t.Errorf("%s", out)
+		}
+		if msg, err := propagationVerdict(dir, "origin", patternFlow(config.PropagateWarn), []string{shas["develop"]}, now); err != nil || !strings.Contains(msg, "hotfix/c") {
+			t.Errorf("in mode warn it informs: %v %s", err, msg)
+		}
+	})
+	t.Run("BRPRB-B13: The pairs not come back are one line each, said by check and the doctor", func(t *testing.T) {
+		dir, _ := patternRepo(t)
+		lines := pendingPropagation(dir, patternFlow(config.PropagateWarn), now)
+		if len(lines) != 1 || !strings.Contains(lines[0], "develop lacks 2 commit(s) of hotfix/c") || !strings.Contains(lines[0], "(mode warn)") {
+			t.Errorf("%q", lines)
+		}
+		if lines := pendingPropagation(dir, nil, now); lines != nil {
+			t.Errorf("no flow, nothing: %q", lines)
+		}
+		if health.PropagationPending == nil {
+			t.Error("the branch commands set the doctor's confrontation")
+		}
+	})
+	t.Run("BRPRB-B14: A pattern fetches the branches under it and prunes the ones the remote deleted", func(t *testing.T) {
+		dir, _ := patternRepo(t)
+		remote := t.TempDir()
+		for _, args := range [][]string{{"init", "-q", "--bare", remote}} {
+			if out, err := runGit(dir, args...); err != nil {
+				t.Fatalf("%v %s", err, out)
+			}
+		}
+		for _, args := range [][]string{{"remote", "add", "origin", remote}, {"push", "-q", "origin", "develop", "hotfix/a", "hotfix/c", "feat/x"}} {
+			if out, err := runGit(dir, args...); err != nil {
+				t.Fatalf("git %v: %v %s", args, err, out)
+			}
+		}
+		fetchAllSources(dir, "origin", patternFlow(config.PropagateWarn))
+		if got := patternBranches(dir, "origin", patternFlow(config.PropagateWarn), "hotfix/*"); strings.Join(got, ",") != "hotfix/a,hotfix/c" {
+			t.Errorf("the remote's hotfixes: %v", got)
+		}
+		if out, err := runGit(dir, "push", "-q", "origin", "--delete", "hotfix/a"); err != nil {
+			t.Fatalf("%v %s", err, out)
+		}
+		_, _ = runGit(dir, "update-ref", "refs/remotes/origin/hotfix/a", "hotfix/a") // as a copy that saw it before
+		fetchAllSources(dir, "origin", patternFlow(config.PropagateWarn))
+		if got := patternBranches(dir, "origin", patternFlow(config.PropagateWarn), "hotfix/*"); strings.Join(got, ",") != "hotfix/c" {
+			t.Errorf("a branch deleted on the remote is no longer asked: %v", got)
 		}
 	})
 }

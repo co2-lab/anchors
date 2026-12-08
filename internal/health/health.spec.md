@@ -1,6 +1,6 @@
 <!-- @anchors
   code: DCTRO
-  updated_at: 2026-12-07
+  updated_at: 2026-12-08
   layer: infra
 -->
 # Doctor — the global health check that hunts the systemic loose ends of a project
@@ -108,6 +108,7 @@ same diagnosis and sorted into the same report.
 | `DCTRO-B31` | A demand of `anchors.progress.md` whose plan file is not on disk is a warning `demand-plan-missing`, and one developing a plan an earlier demand develops is a warning `demand-plan-shared` naming both, each on the demand and with the way out (`anchors progress replan`, `move`, `drop`); a project with no progress file, or one that does not read — `progress-intact` fails it —, gives nothing. (`checkLooseDemands`) |
 | `DCTRO-B32` | A gate declared `cost: slow` and charged at the pre-commit — no `when:`, or one naming it — is a note `slow-on-commit` on the gate, with the ways out: `when: [pre-push, ci]`, `cache.inputs`, `verify.fail_fast`; a slow gate kept for other phases, a gate of no declared cost, a switched-off gate, or no configuration give nothing. (`checkSlowOnCommit`) |
 | `DCTRO-B34` | A map git tracks whose signals file is on disk and untracked is a warning `signals-untracked` on the signals file, with the command that stages it: a commit of the map alone leaves the other clones and the CI without the proofs. No signals file, a map git does not track, or both tracked give nothing. (`checkSignalsUntracked`) |
+| `DCTRO-B35` | Each propagation pair whose source has not come back to its destination is a warning `propagation-pending` on `branch_flow.propagate`, naming what to bring where, the mode or the window, and `anchors branch propagation`; a mode warn is said on every diagnosis until it comes back. No flow, or no confrontation set by the branch commands, gives nothing. (`checkPropagationPending`, `PropagationPending`) |
 | `DCTRO-B33` | A configuration that declares no `min_version` is a note `min-version-missing` on anchors.yaml, saying that an older binary refuses a newer key and that the floor makes it ask for the update; a declared floor, or no configuration, gives nothing. (`checkMinVersion`) |
 | `DCTRO-B28` | A pre-commit Anchors installed with no commit-msg of its own beside it is a warning `hooks-desatualizados`: a waiver in the commit message is never read; the way out is `anchors install-hooks --force`. A repository whose pre-commit is not Anchors', or that has both, or no git, gives nothing. (`checkCommitMsgHook`) |
 | `DCTRO-B29` | A `core.hooksPath` left in the configuration that points to a folder with no Anchors pre-commit, while the repository's own hooks folder holds the ones Anchors installed, is a warning `hooks-desviados` naming where it points: every commit skips the gates on the machine. The ways out are unsetting it or installing the hooks there. Hooks where git runs them, Anchors' hooks installed where it points, no Anchors hook anywhere, or no git give nothing. A one-off `git -c core.hooksPath=…` leaves nothing to read: the CI confronts that commit. (`checkHooksPathAway`) @realizes DWODC-R07 |

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:3583e422db7b36b5 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:a4282cfbd75362e6 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -3447,6 +3447,8 @@ is what the test proves.
 - [A branch pattern that is neither a glob nor a regular expression refuses the configuration](layers/config.md#bfsbr-e01--a-branch-pattern-that-is-neither-a-glob-nor-a-regular-expression-refuses-the-configuration) `BFSBR-E01`
 
 - [A flow declares what must propagate, and how long it may wait](layers/config.md#bfsbr-b07--a-flow-declares-what-must-propagate-and-how-long-it-may-wait) `BFSBR-B07`
+
+- [An entry says its mode and its own window; the list form is required with the flow's window](layers/config.md#bfsbr-b08--an-entry-says-its-mode-and-its-own-window-the-list-form-is-required-with-the-flows-window) `BFSBR-B08`
 
 - [A propagation of a pattern, to itself, or with an unreadable window is refused](layers/config.md#bfsbr-e02--a-propagation-of-a-pattern-to-itself-or-with-an-unreadable-window-is-refused) `BFSBR-E02`
 
@@ -7438,6 +7440,8 @@ is what the test proves.
 
 - [A map git tracks with its signals file untracked is a warning with the command](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B34`
 
+- [A source that has not come back is warned on every diagnosis](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B35`
+
 - [A configuration with no version floor is noted, with the way to declare it](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B33`
 
 - [A slow gate charged at every commit is noted, with the ways out](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B32`
@@ -9413,6 +9417,14 @@ is what the test proves.
 - [The pre-push hook hands the refs to the propagation step](layers/spec.md#brprb-b09--the-pre-push-hook-hands-the-refs-to-the-propagation-step) `BRPRB-B09`
 
 - [With --conflicts each pair says the files its merge would conflict in](layers/spec.md#brprb-b10--with---conflicts-each-pair-says-the-files-its-merge-would-conflict-in) `BRPRB-B10`
+
+- [An entry in mode warn informs whatever the wait, and never refuses](layers/spec.md#brprb-b11--an-entry-in-mode-warn-informs-whatever-the-wait-and-never-refuses) `BRPRB-B11`
+
+- [A pattern names the branches it matches, carried by their commits or by their content](layers/spec.md#brprb-b12--a-pattern-names-the-branches-it-matches-carried-by-their-commits-or-by-their-content) `BRPRB-B12`
+
+- [The pairs not come back are one line each, said by check and the doctor](layers/spec.md#brprb-b13--the-pairs-not-come-back-are-one-line-each-said-by-check-and-the-doctor) `BRPRB-B13`
+
+- [A pattern fetches the branches under it and prunes the ones the remote deleted](layers/spec.md#brprb-b14--a-pattern-fetches-the-branches-under-it-and-prunes-the-ones-the-remote-deleted) `BRPRB-B14`
 
 - [--dry lists each wrong code with the code that replaces it, and what no rule fixes apart, writing nothing](layers/spec.md#cdfxc-b01----dry-lists-each-wrong-code-with-the-code-that-replaces-it-and-what-no-rule-fixes-apart-writing-nothing) `CDFXC-B01`
 

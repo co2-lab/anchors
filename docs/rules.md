@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:a38f910ac8838353 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:f4c7e7c7f10622a3 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -3766,11 +3766,13 @@ in `layers/`.
 
 - [BFSBR-B06 — The entry ruling a base is the one naming it exactly, else the first pattern, sorted, that matches it; the entries taking a head are every key whose heads match it, patterns included, sorted. (`EntryOf`, `EntriesTaking`)](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit)
 
-- [BFSBR-B07 — `propagate` names, for a branch, the branches every commit of it must reach, each a branch's own name; `propagate_within` is how long a commit may wait before work is refused, in days (`2d`) or a duration (`12h`), zero when not declared. (`PropagateWindow`)](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit)
+- [BFSBR-B07 — `propagate` names, for a branch or a pattern of branches, the branches every commit of it must reach, each a branch's own name; `propagate_within` is how long a commit may wait before work is refused, in days (`2d`) or a duration (`12h`), zero when not declared. (`PropagateWindow`, `PropagateKeys`, `IsBranchPattern`)](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit)
+
+- [BFSBR-B08 — An entry is the list of destinations, or `{to, mode, within}`: its mode is what it declares, else `required`; `warn` informs and never refuses. Its window is its own `within`, else `propagate_within`. The list form is written back when the entry says nothing else. (`PropagateTargets`, `UnmarshalYAML`, `MarshalYAML`, `PropagateModeOf`, `PropagateWindowOf`)](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit)
 
 - [BFSBR-E01 — A pattern of `merges`, `protected` or `transitions` is neither a glob nor a regular expression, or a transition lacks `from`, `to` or `label`.](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit)
 
-- [BFSBR-E02 — `propagate` names a pattern instead of a branch, or a branch propagating to itself, or `propagate_within` is no number of days nor duration.](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit)
+- [BFSBR-E02 — `propagate` names a pattern as a destination, a branch propagating to itself, a pattern source that does not say its mode, an entry with no destination, a mode other than `warn` or `required`, a key the entry does not know, or a window (`propagate_within`, `within`) that is no number of days nor duration.](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit)
 
 ### [BROVB — Branch overrides — what a branch pattern changes of the push's demands and of the gates](layers/config.md#brovb--branch-overrides--what-a-branch-pattern-changes-of-the-pushs-demands-and-of-the-gates)
 
@@ -8190,6 +8192,8 @@ in `layers/`.
 
 - [DCTRO-B34 — A map git tracks whose signals file is on disk and untracked is a warning `signals-untracked` on the signals file, with the command that stages it: a commit of the map alone leaves the other clones and the CI without the proofs. No signals file, a map git does not track, or both tracked give nothing. (`checkSignalsUntracked`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
+- [DCTRO-B35 — Each propagation pair whose source has not come back to its destination is a warning `propagation-pending` on `branch_flow.propagate`, naming what to bring where, the mode or the window, and `anchors branch propagation`; a mode warn is said on every diagnosis until it comes back. No flow, or no confrontation set by the branch commands, gives nothing. (`checkPropagationPending`, `PropagationPending`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
 - [DCTRO-B33 — A configuration that declares no `min_version` is a note `min-version-missing` on anchors.yaml, saying that an older binary refuses a newer key and that the floor makes it ask for the update; a declared floor, or no configuration, gives nothing. (`checkMinVersion`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-B28 — A pre-commit Anchors installed with no commit-msg of its own beside it is a warning `hooks-desatualizados`: a waiver in the commit message is never read; the way out is `anchors install-hooks --force`. A repository whose pre-commit is not Anchors', or that has both, or no git, gives nothing. (`checkCommitMsgHook`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
@@ -10330,7 +10334,7 @@ in `layers/`.
 
 ### [BRPRB — BranchPropagate — what a branch must carry back, refused when it is overdue](layers/spec.md#brprb--branchpropagate--what-a-branch-must-carry-back-refused-when-it-is-overdue)
 
-- [BRPRB-B01 — Each declared pair says the commits of the source the destination lacks, when the oldest was committed, and whether it waited past `propagate_within` — any missing commit, with no window. (`propagationReport`)](layers/spec.md#brprb--branchpropagate--what-a-branch-must-carry-back-refused-when-it-is-overdue)
+- [BRPRB-B01 — Each declared pair says the commits of the source the destination lacks, when the oldest was committed, and whether it waited past its window — any missing commit, with no window. (`propagationReport`)](layers/spec.md#brprb--branchpropagate--what-a-branch-must-carry-back-refused-when-it-is-overdue)
 
 - [BRPRB-B02 — A branch the copy does not have leaves its pair unconfronted, saying which.](layers/spec.md#brprb--branchpropagate--what-a-branch-must-carry-back-refused-when-it-is-overdue)
 
@@ -10349,6 +10353,14 @@ in `layers/`.
 - [BRPRB-B09 — The pre-push hook keeps the refs git sends and hands them to the propagation step, which a binary older than it skips.](layers/spec.md#brprb--branchpropagate--what-a-branch-must-carry-back-refused-when-it-is-overdue)
 
 - [BRPRB-B10 — With `--conflicts`, each pair the destination lacks commits of also says the files the merge of the source into it would leave in conflict, or why they cannot be told (`BRDSB`). (`conflictsLine`)](layers/spec.md#brprb--branchpropagate--what-a-branch-must-carry-back-refused-when-it-is-overdue)
+
+- [BRPRB-B11 — An entry in `mode: warn` refuses nothing, whatever the wait: its missing commits inform, on a push and on a pull request, saying what to bring where, until the source comes back; work that brings it says nothing. Each pair carries its mode and its window. (`propagationOf`)](layers/spec.md#brprb--branchpropagate--what-a-branch-must-carry-back-refused-when-it-is-overdue)
+
+- [BRPRB-B12 — A pattern source names the branches it matches — the remote's branches, the local ones in a copy with none —, leaving out the branches an entry names and its own destinations. A matched branch is carried by its commits, or by its content: the merge of it into the destination, in memory, leaves the destination's tree as it is — how a squash or a cherry-pick comes back. (`patternBranches`, `contentCarried`, `held`)](layers/spec.md#brprb--branchpropagate--what-a-branch-must-carry-back-refused-when-it-is-overdue)
+
+- [BRPRB-B13 — The pairs whose source has not come back are one line each — what is missing, since when, the mode or the window, what to bring where —, said by `anchors check` outside the commit hook and by the doctor (`DCTRO-B35`) until it comes back. (`pendingPropagation`)](layers/spec.md#brprb--branchpropagate--what-a-branch-must-carry-back-refused-when-it-is-overdue)
+
+- [BRPRB-B14 — Before a push or a pull request is confronted, a pattern fetches the remote's branches under it, pruning the ones the remote deleted: a branch merged and deleted is no longer asked to come back. (`fetchAllSources`)](layers/spec.md#brprb--branchpropagate--what-a-branch-must-carry-back-refused-when-it-is-overdue)
 
 ### [CDFXC — CodeFix — `anchors code fix`: every code that leaves Anchors' rules, rewritten into the one they give](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
 

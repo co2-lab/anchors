@@ -820,6 +820,28 @@ func TestCheckLooseDemands(t *testing.T) {
 	}
 }
 
+func TestCheckPropagationPending(t *testing.T) {
+	t.Run("DCTRO-B35: A source that has not come back is warned on every diagnosis", func(t *testing.T) {
+		prev := PropagationPending
+		defer func() { PropagationPending = prev }()
+		cfg := &config.Config{BranchFlow: &config.BranchFlow{}}
+		lines := []string{"develop lacks 2 commit(s) of review, the oldest from 2026-12-01 (mode warn): bring origin/review into develop"}
+		PropagationPending = func(string, *config.BranchFlow) []string { return lines }
+		got := checkPropagationPending(cfg, t.TempDir())
+		if len(got) != 1 || got[0].Check != "propagation-pending" || got[0].Severity != Warn || !strings.Contains(got[0].Detail, "anchors branch propagation") || !strings.Contains(got[0].Detail, "mode warn") {
+			t.Errorf("the pair is a warning: %+v", got)
+		}
+		lines = nil
+		if got := checkPropagationPending(cfg, t.TempDir()); len(got) != 0 {
+			t.Errorf("all came back, nothing: %+v", got)
+		}
+		PropagationPending = nil
+		if got := checkPropagationPending(cfg, t.TempDir()); len(got) != 0 {
+			t.Errorf("no confrontation set, nothing: %+v", got)
+		}
+	})
+}
+
 // Reported from a project: a commit took forty minutes, its hook running the slow gates.
 func TestCheckSignalsUntracked(t *testing.T) {
 	t.Run("DCTRO-B34: A map git tracks with its signals file untracked is a warning with the command", func(t *testing.T) {})

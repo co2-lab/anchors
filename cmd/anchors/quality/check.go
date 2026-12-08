@@ -457,6 +457,17 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 			if all {
 				printCatalogUndeclared(&declared)
 			}
+			// What the branch flow asks to come back, said on every check outside the commit
+			// hook — mode warn refuses nothing, and is only ever said here, in the doctor, on a
+			// push and on a pull request (BRPRB).
+			if !fromIndex && health.PropagationPending != nil && cfg.BranchFlow != nil {
+				if lines := health.PropagationPending(absRoot, cfg.BranchFlow); len(lines) > 0 {
+					fmt.Fprintln(os.Stderr)
+					for _, l := range lines {
+						fmt.Fprintln(os.Stderr, i18n.T("check.propagation_pending", l))
+					}
+				}
+			}
 
 			if !profile.Passed {
 				// A protected branch barred in CI is said where the project listens

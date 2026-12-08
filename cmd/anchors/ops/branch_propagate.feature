@@ -66,3 +66,27 @@ Feature: BranchPropagate — what a branch must carry back, refused when it is o
     Given production and review each changing the same line of app.go, production propagating to review
     When anchors branch propagation runs with --conflicts
     Then the pair says its merge would conflict in app.go
+
+  @BRPRB-B11 @unit-level
+  Scenario: An entry in mode warn informs whatever the wait, and never refuses
+    Given production with three hotfixes develop lacks, propagated to develop in mode warn
+    When the propagation is reported and work into develop is confronted, without them and with them
+    Then the pair is not overdue, the work passes saying what to bring where, and brought, nothing is said
+
+  @BRPRB-B12 @unit-level
+  Scenario: A pattern names the branches it matches, carried by their commits or by their content
+    Given hotfix/a merged into develop, hotfix/b squashed into it, hotfix/c not, and feat/x
+    When "hotfix/*" is propagated to develop, required and then warn
+    Then a is carried by its commits, b by its content, c is refused, feat/x is not confronted, and in warn c is only said
+
+  @BRPRB-B13 @unit-level
+  Scenario: The pairs not come back are one line each, said by check and the doctor
+    Given hotfix/c not come back to develop in mode warn
+    When the pending pairs are read, then with no flow
+    Then one line names what develop lacks of hotfix/c and the mode, then nothing, and the doctor's confrontation is set
+
+  @BRPRB-B14 @unit-level
+  Scenario: A pattern fetches the branches under it and prunes the ones the remote deleted
+    Given a remote with hotfix/a and hotfix/c, then hotfix/a deleted on it
+    When the sources are fetched each time
+    Then the hotfixes are read, then hotfix/c alone

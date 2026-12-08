@@ -18,6 +18,7 @@ import (
 	"time"
 
 	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/health"
 	"github.com/spf13/cobra"
 )
 
@@ -27,12 +28,26 @@ import (
 // contain. A pull request into the destination will contain its base and its head; a push, the
 // commit pushed. Within `propagate_within` the missing commits inform; past it — or with no
 // window declared — work into the destination that does not bring them is refused. A change
-// that carries the source is the propagation itself, and passes.
+// that carries the source is the propagation itself, and passes. An entry in `mode: warn`
+// only informs, as long as the source has not come back.
+//
+// A pattern source (`hotfix/*`) names the branches it matches, read at the remote's branches.
+// A branch merged by squash or cherry-pick never has its own commits in the destination, so a
+// pattern's branch is also carried when its content is: the merge of it into the destination,
+// in memory, leaves the destination's tree as it is.
 
 // Propagation is a source branch and a branch it must reach: what is missing, since when.
 type Propagation struct {
 	From string `json:"from"`
 	To   string `json:"to"`
+	// Source is the pattern the source matched, when it was declared by one.
+	Source string `json:"source,omitempty"`
+	// Mode is the entry's mode, required or warn; Within the window it waits, as written.
+	Mode   string `json:"mode"`
+	Within string `json:"within,omitempty"`
+	// CarriedBy says the source came back by its content — a squash, a cherry-pick — and
+	// not by its commits.
+	CarriedBy string `json:"carriedBy,omitempty"`
 	// FromRef and ToRef are the refs read: the remote-tracking branch when the copy has one,
 	// else the local branch.
 	FromRef string `json:"fromRef"`
@@ -41,8 +56,8 @@ type Propagation struct {
 	// when the oldest of them was committed.
 	Missing  int    `json:"missing"`
 	OldestAt string `json:"oldestAt,omitempty"`
-	// Overdue says the oldest has waited past `propagate_within` (with none declared, any
-	// missing commit is overdue).
+	// Overdue says the oldest has waited past its window (with none declared, any missing
+	// commit is overdue); never in mode warn, which refuses nothing.
 	Overdue bool `json:"overdue"`
 	// Skipped is why the pair was not confronted: a branch the copy does not have.
 	Skipped string `json:"skipped,omitempty"`
@@ -110,9 +125,14 @@ func missingFrom(root, ref string, exclude ...string) (int, time.Time, error) {
 }
 
 // propagationOf confronts one source with what a destination will contain: the refs or commits
-// given.
-func propagationOf(root, remote string, f *config.BranchFlow, from, to string, contains []string, now time.Time) Propagation {
-	p := Propagation{From: from, To: to}
+// given. key is the entry that declared it — the branch itself, or the pattern it matched.
+func propagationOf(root, remote string, f *config.BranchFlow, key, from, to string, contains []string, now time.Time) Propagation {
+	p := Propagation{From: from, To: to, Mode: f.PropagateModeOf(key)}
+	if key != from {
+		p.Source = key
+	}
+	window, within := f.PropagateWindowOf(key)
+	p.Within = within
 	p.FromRef = branchRef(root, remote, from)
 	if p.FromRef == "" {
 		p.Skipped = "the copy has no branch " + from
@@ -123,41 +143,135 @@ func propagationOf(root, remote string, f *config.BranchFlow, from, to string, c
 		p.Skipped = "git could not compare " + from + " with " + to + ": " + err.Error()
 		return p
 	}
+	if n > 0 && p.Source != "" && contentCarried(root, p.FromRef, contains) {
+		p.CarriedBy = "content"
+		return p
+	}
 	p.Missing = n
 	if n > 0 {
 		p.OldestAt = oldest.UTC().Format(time.RFC3339)
-		window := f.PropagateWindow()
-		p.Overdue = window == 0 || now.Sub(oldest) > window
+		p.Overdue = p.Mode != config.PropagateWarn && (window == 0 || now.Sub(oldest) > window)
 	}
 	return p
 }
 
+// contentCarried says whether one of the commits given already holds src's content: the merge
+// of src into it, in memory, conflicts in nothing and leaves its tree as it is. It is how a
+// branch merged by squash or cherry-pick comes back.
+var contentCarried = func(root, src string, contains []string) bool {
+	for _, c := range contains {
+		tree, err := gitOutput(root, "rev-parse", c+"^{tree}")
+		if err != nil {
+			continue
+		}
+		merged, err := gitOutput(root, "merge-tree", "--write-tree", "--no-messages", c, src)
+		if err != nil {
+			continue // a conflict, or a git older than 2.38: not told carried
+		}
+		if first, _, _ := strings.Cut(strings.TrimSpace(merged), "\n"); first == strings.TrimSpace(tree) {
+			return true
+		}
+	}
+	return false
+}
+
+// patternBranches are the branches a pattern source matches, sorted: the remote's branches,
+// what others see; the local ones only in a copy with none of the remote. A branch some entry
+// names, and the entry's own destinations, are not the pattern's.
+func patternBranches(root, remote string, f *config.BranchFlow, key string) []string {
+	read := func(prefix string) []string {
+		out, err := gitOutput(root, "for-each-ref", "--format=%(refname)", prefix)
+		if err != nil {
+			return nil
+		}
+		var names []string
+		for _, l := range strings.Fields(out) {
+			if n := strings.TrimPrefix(l, prefix); n != "HEAD" {
+				names = append(names, n)
+			}
+		}
+		return names
+	}
+	names := read("refs/remotes/" + remote + "/")
+	if len(names) == 0 {
+		names = read("refs/heads/")
+	}
+	skip := map[string]bool{}
+	for _, k := range f.PropagateKeys() {
+		if !config.IsBranchPattern(k) {
+			skip[k] = true
+		}
+	}
+	for _, to := range f.Propagate[key].To {
+		skip[to] = true
+	}
+	var out []string
+	for _, n := range names {
+		if !skip[n] && config.BranchMatches(key, n) {
+			out = append(out, n)
+		}
+	}
+	sort.Strings(out)
+	return out
+}
+
 // propagationReport confronts every pair the flow declares with the copy's branches, as they
-// are.
+// are: a branch entry with its destinations, a pattern entry with each branch it matches.
 func propagationReport(root, remote string, f *config.BranchFlow, now time.Time) PropagationReport {
 	r := PropagationReport{Protocol: PropagationProtocol, GeneratedAt: now.UTC().Format(time.RFC3339), Pairs: []Propagation{}}
 	if f == nil {
 		return r
 	}
 	r.Within = f.PropagateWithin
-	froms := make([]string, 0, len(f.Propagate))
-	for from := range f.Propagate {
-		froms = append(froms, from)
-	}
-	sort.Strings(froms)
-	for _, from := range froms {
-		for _, to := range f.Propagate[from] {
-			toRef := branchRef(root, remote, to)
-			if toRef == "" {
-				r.Pairs = append(r.Pairs, Propagation{From: from, To: to, Skipped: "the copy has no branch " + to})
-				continue
+	for _, key := range f.PropagateKeys() {
+		froms := []string{key}
+		if config.IsBranchPattern(key) {
+			froms = patternBranches(root, remote, f, key)
+		}
+		for _, from := range froms {
+			for _, to := range f.Propagate[key].To {
+				toRef := branchRef(root, remote, to)
+				if toRef == "" {
+					r.Pairs = append(r.Pairs, Propagation{From: from, To: to, Mode: f.PropagateModeOf(key), Skipped: "the copy has no branch " + to})
+					continue
+				}
+				p := propagationOf(root, remote, f, key, from, to, []string{toRef}, now)
+				p.ToRef = toRef
+				r.Pairs = append(r.Pairs, p)
 			}
-			p := propagationOf(root, remote, f, from, to, []string{toRef}, now)
-			p.ToRef = toRef
-			r.Pairs = append(r.Pairs, p)
 		}
 	}
 	return r
+}
+
+func init() {
+	health.PropagationPending = func(root string, f *config.BranchFlow) []string {
+		return pendingPropagation(root, f, time.Now())
+	}
+}
+
+// pendingPropagation are the pairs whose source has not come back, one line each — what
+// `anchors check` and the doctor repeat until it does.
+func pendingPropagation(root string, f *config.BranchFlow, now time.Time) []string {
+	if f == nil || len(f.Propagate) == 0 {
+		return nil
+	}
+	var lines []string
+	for _, p := range propagationReport(root, "origin", f, now).Pairs {
+		if p.Skipped != "" || p.Missing == 0 {
+			continue
+		}
+		state := "within " + or(p.Within, "no window")
+		switch {
+		case p.Mode == config.PropagateWarn:
+			state = "mode warn"
+		case p.Overdue:
+			state = "overdue, work into " + p.To + " is refused"
+		}
+		lines = append(lines, fmt.Sprintf("%s lacks %d commit(s) of %s, the oldest from %s (%s): bring %s into %s",
+			p.To, p.Missing, p.From, p.OldestAt[:10], state, refName(p.FromRef), p.To))
+	}
+	return lines
 }
 
 // prNumbersRE finds the pull request a commit's subject names: `(#64)`, `Merge pull request #64`.
@@ -201,6 +315,7 @@ func pullRequestsOf(root, ref string, exclude string) string {
 // what it brings already holds every overdue source: the merge that carries a source over
 // does, and so does work built on a branch that already received it; anything else is refused,
 // saying which branch to bring into which, how many commits and which pull requests.
+// An entry in mode warn informs, whatever the wait.
 func propagationVerdict(root, remote string, f *config.BranchFlow, contains []string, now time.Time) (string, error) {
 	if f == nil || len(f.Propagate) == 0 {
 		return "", nil
@@ -212,11 +327,17 @@ func propagationVerdict(root, remote string, f *config.BranchFlow, contains []st
 		case p.Skipped != "":
 			notes = append(notes, fmt.Sprintf("· propagation %s → %s not confronted: %s", p.From, p.To, p.Skipped))
 		case p.Missing == 0:
+		case p.Mode == config.PropagateWarn:
+			if held(root, p, contains) {
+				continue
+			}
+			notes = append(notes, fmt.Sprintf("⚠ %s lacks %d commit(s) of %s, the oldest from %s — mode warn, it informs until it comes back: bring %s into %s",
+				p.To, p.Missing, p.From, p.OldestAt[:10], refName(p.FromRef), p.To))
 		case !p.Overdue:
 			notes = append(notes, fmt.Sprintf("⚠ %s lacks %d commit(s) of %s, the oldest from %s — within propagate_within (%s): bring %s into %s before it ends",
-				p.To, p.Missing, p.From, p.OldestAt[:10], f.PropagateWithin, refName(p.FromRef), p.To))
+				p.To, p.Missing, p.From, p.OldestAt[:10], p.Within, refName(p.FromRef), p.To))
 		default:
-			if n, _, err := missingFrom(root, p.FromRef, contains...); err == nil && n == 0 {
+			if held(root, p, contains) {
 				continue // what goes up already holds the source: it is, or rests on, the propagation
 			}
 			line := fmt.Sprintf("bring %s into %s: %d commit(s)", refName(p.FromRef), p.To, p.Missing)
@@ -233,6 +354,15 @@ func propagationVerdict(root, remote string, f *config.BranchFlow, contains []st
 			strings.Join(todo, "\n  "))
 	}
 	return msg, nil
+}
+
+// held says whether what goes up holds a pair's source: all its commits, or — for a branch a
+// pattern matched — its content.
+func held(root string, p Propagation, contains []string) bool {
+	if n, _, err := missingFrom(root, p.FromRef, contains...); err == nil && n == 0 {
+		return true
+	}
+	return p.Source != "" && contentCarried(root, p.FromRef, contains)
 }
 
 // prePushPropagation reads the refs a push sends (git's pre-push stdin: local ref, local sha,
@@ -279,7 +409,10 @@ func newBranchPropagationCmd() *cobra.Command {
 		Long: `Confronts branch_flow.propagate — every commit of a branch reaches the branches it propagates
 to, a hotfix on production going back to review and develop — with the branches the copy has,
 as they are (no fetch): for each pair, the commits the destination lacks and since when, and
-whether they waited past propagate_within.
+whether they waited past its window. A pattern source names each branch it matches, and a
+branch merged by squash or cherry-pick counts as carried by its content. An entry in mode
+warn is only said, never refused — here, on a push, on a pull request, in anchors check and
+in the doctor, until it comes back.
 
 The same confrontation refuses work into a destination that does not bring what is overdue:
 a pull request (anchors branch check), a push (branch check --push, and the pre-push hook with
@@ -348,15 +481,21 @@ func propagationText(r PropagationReport) string {
 		switch {
 		case p.Skipped != "":
 			fmt.Fprintf(&b, "· %s → %s: not confronted — %s\n", p.From, p.To, p.Skipped)
+		case p.CarriedBy != "":
+			fmt.Fprintf(&b, "✓ %s → %s: carried over by its content (a squash, a cherry-pick)\n", p.From, p.To)
 		case p.Missing == 0:
 			fmt.Fprintf(&b, "✓ %s → %s: carried over\n", p.From, p.To)
+		case p.Mode == config.PropagateWarn:
+			fmt.Fprintf(&b, "⚠ %s → %s: %d commit(s) missing, the oldest from %s — mode warn: it informs until it comes back\n",
+				p.From, p.To, p.Missing, p.OldestAt[:10])
+			b.WriteString(conflictsLine(p))
 		case p.Overdue:
 			fmt.Fprintf(&b, "✗ %s → %s: %d commit(s) missing, the oldest from %s — overdue, work into %s is refused until it brings them\n",
 				p.From, p.To, p.Missing, p.OldestAt[:10], p.To)
 			b.WriteString(conflictsLine(p))
 		default:
 			fmt.Fprintf(&b, "⚠ %s → %s: %d commit(s) missing, the oldest from %s — within propagate_within (%s)\n",
-				p.From, p.To, p.Missing, p.OldestAt[:10], r.Within)
+				p.From, p.To, p.Missing, p.OldestAt[:10], p.Within)
 			b.WriteString(conflictsLine(p))
 		}
 	}
@@ -365,18 +504,36 @@ func propagationText(r PropagationReport) string {
 
 // fetchAllSources reads fresh, from the remote, every branch the propagation confronts —
 // what others pushed to a source is what must come back, and a destination may have
-// received it meanwhile. A fetch that fails leaves the copy as it is.
+// received it meanwhile. A pattern fetches the branches under it, pruning the ones the remote
+// deleted: a branch merged and deleted is no longer asked to come back. A fetch that fails
+// leaves the copy as it is.
 func fetchAllSources(root, remote string, f *config.BranchFlow) {
 	if f == nil {
 		return
 	}
 	seen := map[string]bool{}
-	for from, tos := range f.Propagate {
-		for _, b := range append([]string{from}, tos...) {
-			if !seen[b] {
-				seen[b] = true
-				_, _ = gitOutput(root, "fetch", "-q", "--no-tags", remote, "+refs/heads/"+b+":refs/remotes/"+remote+"/"+b)
-			}
+	fetch := func(spec string, prune bool) {
+		if seen[spec] {
+			return
+		}
+		seen[spec] = true
+		args := []string{"fetch", "-q", "--no-tags"}
+		if prune {
+			args = append(args, "--prune")
+		}
+		_, _ = gitOutput(root, append(args, remote, spec)...)
+	}
+	for _, key := range f.PropagateKeys() {
+		switch {
+		case !config.IsBranchPattern(key):
+			fetch("+refs/heads/"+key+":refs/remotes/"+remote+"/"+key, false)
+		case !strings.HasPrefix(key, "re:") && strings.Count(key, "*") == 1 && !strings.ContainsAny(key, "?["):
+			fetch("+refs/heads/"+key+":refs/remotes/"+remote+"/"+key, true)
+		default:
+			fetch("+refs/heads/*:refs/remotes/"+remote+"/*", true)
+		}
+		for _, to := range f.Propagate[key].To {
+			fetch("+refs/heads/"+to+":refs/remotes/"+remote+"/"+to, false)
 		}
 	}
 }

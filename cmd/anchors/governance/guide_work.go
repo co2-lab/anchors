@@ -173,6 +173,11 @@ then your work. Do not skip the hook with ` + "`--no-verify`" + `: the propagati
 merge of hundreds of conflicts at the release. ` + "`anchors branch propagation`" + ` lists what each
 branch still lacks.
 
+An entry in ` + "`mode: warn`" + ` is never refused: ` + "`⚠ propagation: develop lacks …`" + ` comes back in every
+check, push, pull request and doctor until the branch returns. Bring it when the work allows,
+the same way. A pattern source (` + "`hotfix/*`" + `) names each branch it matches; one merged by squash
+or cherry-pick counts as returned when its content is in the destination.
+
 ## When opening the PR: Anchors writes the closing lines
 
     anchors pr-body

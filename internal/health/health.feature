@@ -2,7 +2,7 @@
 # @anchors
 #   code: HLFTH
 #   ref: DCTRO
-#   updated_at: 2026-12-07
+#   updated_at: 2026-12-08
 #   layer: feature
 
 @DCTRO
@@ -213,6 +213,12 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     Given a repository with a map and no signals file, then a signals file, then the map tracked, then both
     When the doctor runs at each step
     Then only the map tracked with its signals file untracked is a warning, naming `git add anchors.signals.jsonl`
+
+  @DCTRO-B35 @unit-level
+  Scenario: A source that has not come back is warned on every diagnosis
+    Given a flow whose confrontation lists one pair not come back, then none, then no confrontation set
+    When the doctor runs
+    Then the pair is a warning propagation-pending naming anchors branch propagation, then nothing, and nothing
 
   @DCTRO-B33 @unit-level
   Scenario: A configuration with no version floor is noted, with the way to declare it
