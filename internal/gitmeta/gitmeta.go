@@ -83,7 +83,8 @@ func AllCommitDates(root string) map[string]string {
 	if out, err := exec.Command("git", "-C", root, "rev-parse", "--show-toplevel").Output(); err == nil {
 		top = strings.TrimSpace(string(out))
 	}
-	dir := filepath.Join(common, "anchors", "commit-dates")
+	// `commit-dates-2`: the answers kept before the history was simplified are not read again.
+	dir := filepath.Join(common, "anchors", "commit-dates-2")
 	file := filepath.Join(dir, head+".json")
 	if b, err := os.ReadFile(file); err == nil {
 		var dates map[string]string
@@ -132,7 +133,12 @@ func allCommitDates(root string) map[string]string {
 	// header the hook dated in it — as `git log -- <file>` counts it. Without it a merge lists
 	// nothing, and a file dated in a merge read the date of the commit before (reported from a project).
 	// A file that came from one side unchanged is not listed: its date is that side's commit.
-	cmd := exec.Command("git", "-C", root, "log", "-c", "--format=D:%ad", "--date=short", "--name-only")
+	// `-- :/`: the whole tree as the pathspec turns on git's history simplification, as
+	// `git log -- <file>` has it. A merge whose tree is one parent's follows that parent alone:
+	// a merge-back that keeps the branch's tree (`-s ours`) brings in no date from the other
+	// side's commits. Without it a squash reached only through the second parent dated
+	// thousands of files the branch never changed (reported from a project).
+	cmd := exec.Command("git", "-C", root, "log", "-c", "--format=D:%ad", "--date=short", "--name-only", "--", ":/")
 	out, err := cmd.Output()
 	if err != nil {
 		return map[string]string{}

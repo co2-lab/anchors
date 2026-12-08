@@ -2,7 +2,7 @@
 # @anchors
 #   code: GTFTA
 #   ref: GTMTG
-#   updated_at: 2026-12-05
+#   updated_at: 2026-12-08
 #   layer: feature
 
 @GTMTG
@@ -73,6 +73,12 @@ Feature: GitMeta — what git knows about the files: last commit dates, pending 
     Given a committed file edited and not staged, one staged, and a new one added
     When each is asked whether the commit changes it
     Then the unstaged one does not, the other two do, and outside a repository it cannot be told
+
+  @GTMTG-B20 @unit-level
+  Scenario: A merge-back that keeps the branch's tree brings in no date
+    Given a file changed on the branch on the 7th, another branch squashing it and a second file on the 8th, merged back with the branch's tree
+    When the bulk reader reads the dates
+    Then the first file has the 7th and the second its base day
 
   @GTMTG-B10 @unit-level
   Scenario: The files with uncommitted changes are read in one status, relative to the root

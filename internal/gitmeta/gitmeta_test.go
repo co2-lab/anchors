@@ -331,6 +331,36 @@ func TestAllCommitDates_aMerge(t *testing.T) {
 	}
 }
 
+func TestAllCommitDates_aMergeBack(t *testing.T) {
+	t.Run("GTMTG-B20: A merge whose tree is its first parent's brings in no date from the other side", func(t *testing.T) {
+		d := gitRepo(t)
+		git := func(date string, args ...string) {
+			t.Helper()
+			c := exec.Command("git", append([]string{"-C", d}, args...)...)
+			c.Env = append(shell.WithoutRepoEnv(os.Environ()), "GIT_AUTHOR_DATE="+date+"T12:00:00", "GIT_COMMITTER_DATE="+date+"T12:00:00")
+			if out, err := c.CombinedOutput(); err != nil {
+				t.Fatalf("git %v: %v %s", args, err, out)
+			}
+		}
+		os.WriteFile(filepath.Join(d, "a.txt"), []byte("a"), 0o644)
+		os.WriteFile(filepath.Join(d, "b.txt"), []byte("b"), 0o644)
+		commitOn(t, d, "2026-12-01", "base")
+		os.WriteFile(filepath.Join(d, "a.txt"), []byte("a2"), 0o644)
+		commitOn(t, d, "2026-12-07", "develop")
+		git("2026-12-07", "checkout", "-q", "-b", "review", "HEAD~1")
+		os.WriteFile(filepath.Join(d, "a.txt"), []byte("a2"), 0o644)
+		os.WriteFile(filepath.Join(d, "b.txt"), []byte("b2"), 0o644)
+		commitOn(t, d, "2026-12-08", "squash")
+		git("2026-12-08", "checkout", "-q", "-")
+		git("2026-12-08", "merge", "-q", "-s", "ours", "review", "-m", "merge-back")
+
+		got := AllCommitDates(d)
+		if got["a.txt"] != "2026-12-07" || got["b.txt"] != "2026-12-01" {
+			t.Errorf("the branch's own days, not the squash's: %v", got)
+		}
+	})
+}
+
 func TestAllCommitDatesUnder(t *testing.T) {
 	t.Run("GTMTG-B11: The bulk date reader under a folder gives paths relative to it", func(t *testing.T) {})
 	d := gitRepo(t)
@@ -599,7 +629,7 @@ func TestAllCommitDates_keptPerHead(t *testing.T) {
 			t.Fatalf("first read: %v", got)
 		}
 		head, _ := Commit(d, "HEAD")
-		kept := filepath.Join(d, ".git", "anchors", "commit-dates", head+".json")
+		kept := filepath.Join(d, ".git", "anchors", "commit-dates-2", head+".json")
 		if _, err := os.Stat(kept); err != nil {
 			t.Fatalf("the answer is kept: %v", err)
 		}

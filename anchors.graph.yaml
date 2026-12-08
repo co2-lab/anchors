@@ -14914,34 +14914,34 @@ nodes:
       kept_lines: 4-14,16-24,27-44,46-50,52-76,79-109
     - id: internal/gitmeta/gitmeta.feature
       kind: feature
-      rev: efa3938e6f32
-      updated_at: "2026-12-05"
+      rev: 0578f932190b
+      updated_at: "2026-12-08"
       code: GTMTG
       file_code: GTFTA
       layer: feature
       tags:
         - feature
         - infra
-      evidence_rev: d5f6bae0aa86
-      line_rev: 871660264c31
-      kept_lines: 7-154
+      evidence_rev: 0a0bd0c11f5d
+      line_rev: 7bde23788670
+      kept_lines: 7-160
     - id: internal/gitmeta/gitmeta.go
       kind: code
-      rev: 9f9f74a0cdb3
-      updated_at: "2026-12-05"
+      rev: 344e13fc9c4e
+      updated_at: "2026-12-08"
       code: GTMTG
       file_code: GTING
       layer: infra
       tags:
         - infra
       regime: comportamental
-      evidence_rev: 70f0e06f5860
-      line_rev: d7ecfedb21ba
-      kept_lines: 4,8-20,24-25,31-43,51-68,73-75,78-107,109-130,135-157,166-170,175-183,187-194,198-225,229-256,263-274,282-293,297-304,307-312,315-320,322-330,332-339,342-356,361-391,396-427,430-444,447-461,465-484,487-488,492-502,504-537
+      evidence_rev: 23ecf14cb5d9
+      line_rev: 8b94ecef787a
+      kept_lines: 4,8-20,24-25,31-43,51-68,73-75,78-85,87-108,110-131,141-163,172-176,181-189,193-200,204-231,235-262,269-280,288-299,303-310,313-318,321-326,328-336,338-345,348-362,367-397,402-433,436-450,453-467,471-490,493-494,498-508,510-543
     - id: internal/gitmeta/gitmeta.spec.md
       kind: spec
-      rev: 7faad12c7324
-      updated_at: "2026-12-05"
+      rev: 2bb0143ebfcd
+      updated_at: "2026-12-08"
       code: GTMTG
       file_code: GTMTG
       layer: spec
@@ -14949,21 +14949,21 @@ nodes:
       tags:
         - spec
         - infra
-      evidence_rev: 40cb2d80ac15
-      rule_revs: {GTMTG-B01: 2ec789394cfb, GTMTG-B02: a188f5baab98, GTMTG-B03: 354645e42fe2, GTMTG-B04: 9ea2c9292531, GTMTG-B05: cd507c72a4bd, GTMTG-B06: bd0433a645c2, GTMTG-B07: 64abb2cffff0, GTMTG-B08: 41b93740bd72, GTMTG-B09: 122e9b62430c, GTMTG-B10: c05b13163c5d, GTMTG-B11: 0e042c7947b0, GTMTG-B12: ed1af7f586f9, GTMTG-B13: 280b20862221, GTMTG-B14: 10d297a08568, GTMTG-B15: e7b808905042, GTMTG-B16: 3867b4a328fe, GTMTG-B17: ef138229b857, GTMTG-B18: d4a0406c148e, GTMTG-B19: ff735f793ff0, GTMTG-E01: 44fbcd7fe94f, GTMTG-E02: bf50dffc86e8, GTMTG-X01: c56fd8ad98ef, GTMTG-X02: c03bbaae6d62}
+      evidence_rev: 6f231fd2ac55
+      rule_revs: {GTMTG-B01: 2ec789394cfb, GTMTG-B02: a188f5baab98, GTMTG-B03: 354645e42fe2, GTMTG-B04: 9ea2c9292531, GTMTG-B05: cd507c72a4bd, GTMTG-B06: bd0433a645c2, GTMTG-B07: 64abb2cffff0, GTMTG-B08: 41b93740bd72, GTMTG-B09: 122e9b62430c, GTMTG-B10: c05b13163c5d, GTMTG-B11: 0e042c7947b0, GTMTG-B12: ed1af7f586f9, GTMTG-B13: 280b20862221, GTMTG-B14: 10d297a08568, GTMTG-B15: e7b808905042, GTMTG-B16: 3867b4a328fe, GTMTG-B17: ef138229b857, GTMTG-B18: d4a0406c148e, GTMTG-B19: ff735f793ff0, GTMTG-B20: 227aca338570, GTMTG-E01: 44fbcd7fe94f, GTMTG-E02: bf50dffc86e8, GTMTG-X01: c56fd8ad98ef, GTMTG-X02: c03bbaae6d62}
       rest_rev: 11d9caa3e099
     - id: internal/gitmeta/gitmeta_test.go
       kind: test
-      rev: aeb83bd219f2
-      updated_at: "2026-12-05"
+      rev: 5bb505d12235
+      updated_at: "2026-12-08"
       code: GTMTG
       file_code: GTTSA
       layer: teste
       tags:
         - test
-      evidence_rev: c410c4a7f568
-      line_rev: a105949b50e5
-      kept_lines: 4-41,43-73,75-95,97-125,129-137,139-159,162-198,200-686
+      evidence_rev: 354c12707b27
+      line_rev: 0af5aed5be7c
+      kept_lines: 4-41,43-73,75-95,97-125,129-137,139-159,162-198,200-716
     - id: internal/health/approval.feature
       kind: feature
       rev: f2bd572f915b
