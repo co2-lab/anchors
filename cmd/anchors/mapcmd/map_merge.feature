@@ -2,7 +2,7 @@
 # @anchors
 #   code: MMFMP
 #   ref: MPMRM
-#   updated_at: 2026-10-03
+#   updated_at: 2026-12-07
 #   layer: feature
 
 @MPMRM
@@ -82,3 +82,9 @@ Feature: MapMerge — the git merge driver that unites two versions of the map i
     Given only our side and the other side are passed, without the base
     When the map merge driver runs
     Then it is refused for the number of arguments
+
+  @MPMRM-B09 @unit-level
+  Scenario: The map merges alone, and the signals file by its own driver
+    Given two temporary sides of the map, and two sides of the signals file measuring one node at different times
+    When the map's driver and the signals' driver run
+    Then nothing is written beside the map's temporary files, and our side of the signals file holds the side that ingested last

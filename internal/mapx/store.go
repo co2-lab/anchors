@@ -6,8 +6,12 @@ package mapx
 
 import (
 	"bytes"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
 	"fmt"
 	"os"
+	"path/filepath"
 	"reflect"
 	"regexp"
 	"strings"
@@ -40,8 +44,15 @@ func Save(g *Graph, path string) error {
 	// formato em que ele já está.
 	g.Version = FormatoAtual
 	g.GeradoPor = GeneratedBy
-	data, err := marshalGraph(g)
+	stored, signals, err := storedForm(g)
 	if err != nil {
+		return err
+	}
+	data, err := marshalGraph(stored)
+	if err != nil {
+		return err
+	}
+	if err := saveSignals(SignalsFileFor(path), signals); err != nil {
 		return err
 	}
 	// SE SÓ O `gerado_por` MUDOU, não reescreve. Sem isto o campo causaria justamente a
@@ -50,9 +61,7 @@ func Save(g *Graph, path string) error {
 	//
 	// A comparação é do CONTEÚDO — o mapa é derivado, e reescrevê-lo idêntico não é
 	// operação neutra: muda o mtime, e é o diff que importa.
-	header := []byte("# anchors.graph.yaml — o mapa de dependências (gerado por `anchors map build`)\n" +
-		"# Material e versionado. Fonte de verdade do grafo; índices em memória são cache.\n")
-	completo := append(header, data...)
+	completo := append([]byte(graphHeader), data...)
 	// A comparação é com o arquivo COMPLETO, header incluído. A primeira versão comparava
 	// só o YAML contra o arquivo em disco — e como o disco tem o header, nunca eram
 	// iguais: a guarda não guardava nada, e só o teste isolado mostrou.
@@ -153,8 +162,22 @@ func splitHead(b []byte) ([]byte, []byte) {
 	return b, nil
 }
 
-// Load lê um grafo existente do disco.
+// Load lê um grafo existente do disco, with the signals kept beside it.
 func Load(path string) (*Graph, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	signals, err := os.ReadFile(SignalsFileFor(path))
+	if err != nil && !os.IsNotExist(err) {
+		return nil, err
+	}
+	return LoadBytesWithSignals(data, signals, path)
+}
+
+// LoadGraphOnly reads a map file alone, with no signals file beside it: the merge driver's
+// sides are temporary files, and the signals are merged by their own driver.
+func LoadGraphOnly(path string) (*Graph, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err
@@ -162,9 +185,30 @@ func Load(path string) (*Graph, error) {
 	return LoadBytes(data, path)
 }
 
+// SaveGraphOnly writes the map file alone: what the graph holds of signals is not written.
+func SaveGraphOnly(g *Graph, path string) error {
+	g.Version = FormatoAtual
+	g.GeradoPor = GeneratedBy
+	stored, _, err := storedForm(g)
+	if err != nil {
+		return err
+	}
+	data, err := marshalGraph(stored)
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(path, append([]byte(graphHeader), data...), 0o644)
+}
+
 // LoadBytes reads a map from its bytes — one git keeps, for instance — with the same
-// format check as Load; `name` says where it came from in the errors.
+// format check as Load; `name` says where it came from in the errors. The signals are not
+// read: LoadBytesWithSignals takes them.
 func LoadBytes(data []byte, name string) (*Graph, error) {
+	return LoadBytesWithSignals(data, nil, name)
+}
+
+// LoadBytesWithSignals reads a map and its signals file from their bytes.
+func LoadBytesWithSignals(data, signals []byte, name string) (*Graph, error) {
 	path := name
 	var g Graph
 	if err := yaml.Unmarshal(data, &g); err != nil {
@@ -180,9 +224,17 @@ func LoadBytes(data []byte, name string) (*Graph, error) {
 	if err := ConfereFormato(path, g.Version); err != nil {
 		return nil, err
 	}
+	keys := resolveKeys(&g)
+	if err := attachSignals(&g, signals, keys, SignalsFileFor(path)); err != nil {
+		return nil, err
+	}
 	dropEmptySignals(&g)
 	return &g, nil
 }
+
+// graphHeader opens the map file.
+const graphHeader = "# anchors.graph.yaml — o mapa de dependências (gerado por `anchors map build`)\n" +
+	"# Material e versionado. Fonte de verdade do grafo; índices em memória são cache.\n"
 
 var generatedByLineRE = regexp.MustCompile(`(?m)^generated_by:.*\n`)
 
@@ -222,4 +274,270 @@ func dropEmptySignals(g *Graph) {
 			g.Nodes[i].Signal = nil
 		}
 	}
+}
+
+// --- the evidence lives beside the map, and the map names its nodes by a short key ---
+//
+// The map held two things that change for different reasons: the structure — nodes, layers,
+// edges —, which changes with the code, and the evidence measured on it — proofs, coverage,
+// mutation, times —, which changes at every ingestion with no line of code changed. Together
+// they passed 50 MB on a project, the size GitHub warns at, and every ingestion rewrote the
+// file the merge driver and the diff had to read whole. The evidence now lives in
+// `anchors.signals.jsonl`, beside the map: one line per measured node, in the map's order, as
+// compact JSON — a line merges and diffs on its own, and is read without building a YAML
+// document of the whole. Neither file is compressed: git deltas and diffs text, and a
+// compressed file changes whole at every write.
+//
+// Inside both files a node is named by its key — the first twelve hex digits of the sha256
+// of its path —, written once as `id:` in its own entry: the edges' ends and the files a
+// signal's closure read carry the key. The key is computed from the path, never stored
+// beside it. Two paths with one key are refused when the map is written, naming both.
+
+// SignalsFile is where the evidence measured on the map's nodes is kept.
+const SignalsFile = "anchors.signals.jsonl"
+
+// SignalsFileFor is the signals file that goes with a map file: beside it, named after it.
+func SignalsFileFor(graphPath string) string {
+	dir, base := filepath.Split(graphPath)
+	switch {
+	case base == DefaultPath:
+		base = SignalsFile
+	case strings.HasSuffix(base, ".graph.yaml"):
+		base = strings.TrimSuffix(base, ".graph.yaml") + ".signals.jsonl"
+	case strings.HasSuffix(base, ".yaml"):
+		base = strings.TrimSuffix(base, ".yaml") + ".signals.jsonl"
+	default:
+		base += ".signals.jsonl"
+	}
+	return dir + base
+}
+
+// nodeKey is NodeKey, replaceable by a test that needs two paths to share a key.
+var nodeKey = NodeKey
+
+// NodeKey is the short key a node is named by inside the map's files.
+func NodeKey(id string) string {
+	sum := sha256.Sum256([]byte(id))
+	return hex.EncodeToString(sum[:6])
+}
+
+var nodeKeyRE = regexp.MustCompile(`^[0-9a-f]{12}$`)
+
+// signalLine is one node's evidence in the signals file.
+type signalLine struct {
+	Node   string        `json:"n"`
+	Signal *TestSignal   `json:"signal,omitempty"`
+	Parked []ParkedProof `json:"parked,omitempty"`
+}
+
+// storedForm is the graph as its file holds it — no signals, the edges' ends by key — and
+// the signals file's bytes.
+func storedForm(g *Graph) (*Graph, []byte, error) {
+	keyOf := make(map[string]string, len(g.Nodes))
+	owner := make(map[string]string, len(g.Nodes))
+	for _, n := range g.Nodes {
+		k := nodeKey(n.ID)
+		if other, ok := owner[k]; ok && other != n.ID {
+			return nil, nil, fmt.Errorf("map: %q and %q share the key %s — rename one of them", other, n.ID, k)
+		}
+		owner[k], keyOf[n.ID] = n.ID, k
+	}
+	end := func(p string) (string, error) {
+		if k, ok := keyOf[p]; ok {
+			return k, nil
+		}
+		if nodeKeyRE.MatchString(p) && owner[p] != "" {
+			return "", fmt.Errorf("map: an edge names %q, which is not a node and is the key of %q", p, owner[p])
+		}
+		return p, nil
+	}
+	out := *g
+	out.Nodes = make([]Node, len(g.Nodes))
+	var signals bytes.Buffer
+	for i, n := range g.Nodes {
+		if n.Signal != nil || len(n.ParkedProofs) > 0 {
+			line := signalLine{Node: keyOf[n.ID], Signal: keyedClosure(n.Signal, keyOf), Parked: n.ParkedProofs}
+			b, err := json.Marshal(line)
+			if err != nil {
+				return nil, nil, err
+			}
+			signals.Write(b)
+			signals.WriteByte('\n')
+		}
+		n.Signal, n.ParkedProofs = nil, nil
+		out.Nodes[i] = n
+	}
+	out.Edges = make([]Edge, len(g.Edges))
+	for i, e := range g.Edges {
+		var err error
+		if e.From, err = end(e.From); err != nil {
+			return nil, nil, err
+		}
+		if e.To, err = end(e.To); err != nil {
+			return nil, nil, err
+		}
+		out.Edges[i] = e
+	}
+	return &out, signals.Bytes(), nil
+}
+
+// keyedClosure is the signal with the files its closure read named by key.
+func keyedClosure(s *TestSignal, keyOf map[string]string) *TestSignal {
+	if s == nil || len(s.ClosureRev) == 0 {
+		return s
+	}
+	c := *s
+	c.ClosureRev = make(map[string]string, len(s.ClosureRev))
+	for p, r := range s.ClosureRev {
+		if k, ok := keyOf[p]; ok {
+			p = k
+		}
+		c.ClosureRev[p] = r
+	}
+	return &c
+}
+
+// saveSignals writes the signals file, unless it already holds these bytes; with nothing to
+// keep and no file, it writes none.
+func saveSignals(path string, b []byte) error {
+	old, err := os.ReadFile(path)
+	if err != nil && len(b) == 0 {
+		return nil
+	}
+	if err == nil && bytes.Equal(old, b) {
+		return nil
+	}
+	return os.WriteFile(path, b, 0o644)
+}
+
+// resolveKeys turns the edges' keys back into paths, and returns each key's path. An end
+// that is no node's key is a path already — a map written before the keys, or a file
+// outside the map.
+func resolveKeys(g *Graph) map[string]string {
+	keys := make(map[string]string, len(g.Nodes))
+	for _, n := range g.Nodes {
+		keys[nodeKey(n.ID)] = n.ID
+	}
+	for i := range g.Edges {
+		if id, ok := keys[g.Edges[i].From]; ok {
+			g.Edges[i].From = id
+		}
+		if id, ok := keys[g.Edges[i].To]; ok {
+			g.Edges[i].To = id
+		}
+	}
+	return keys
+}
+
+// attachSignals puts each line of the signals file on its node. A line whose node the map
+// does not have is left out: the next save writes the evidence of the nodes there are.
+func attachSignals(g *Graph, b []byte, keys map[string]string, name string) error {
+	if len(bytes.TrimSpace(b)) == 0 {
+		return nil
+	}
+	at := make(map[string]int, len(g.Nodes))
+	for i, n := range g.Nodes {
+		at[n.ID] = i
+	}
+	for i, raw := range bytes.Split(b, []byte("\n")) {
+		if len(bytes.TrimSpace(raw)) == 0 {
+			continue
+		}
+		var line signalLine
+		if err := json.Unmarshal(raw, &line); err != nil {
+			return fmt.Errorf("%s:%d: %w", name, i+1, err)
+		}
+		id, ok := keys[line.Node]
+		if !ok {
+			continue
+		}
+		n := &g.Nodes[at[id]]
+		if s := line.Signal; s != nil && len(s.ClosureRev) > 0 {
+			closure := make(map[string]string, len(s.ClosureRev))
+			for p, r := range s.ClosureRev {
+				if path, ok := keys[p]; ok {
+					p = path
+				}
+				closure[p] = r
+			}
+			s.ClosureRev = closure
+		}
+		n.Signal, n.ParkedProofs = line.Signal, line.Parked
+	}
+	return nil
+}
+
+// MergeSignals merges two sides of the signals file, as git's merge driver: a node only one
+// side measured keeps that side's line; a node both measured keeps the side that ingested
+// last (`ingested_at`), ours on a tie, with the proofs either side set aside. Our lines keep
+// their order and theirs follow; the next save of the map puts them in its order.
+func MergeSignals(ours, theirs []byte) ([]byte, error) {
+	parse := func(b []byte, side string) ([]signalLine, error) {
+		var out []signalLine
+		for i, raw := range bytes.Split(b, []byte("\n")) {
+			if len(bytes.TrimSpace(raw)) == 0 {
+				continue
+			}
+			var l signalLine
+			if err := json.Unmarshal(raw, &l); err != nil {
+				return nil, fmt.Errorf("%s side, line %d: %w", side, i+1, err)
+			}
+			out = append(out, l)
+		}
+		return out, nil
+	}
+	a, err := parse(ours, "our")
+	if err != nil {
+		return nil, err
+	}
+	b, err := parse(theirs, "their")
+	if err != nil {
+		return nil, err
+	}
+	at := make(map[string]int, len(a))
+	for i, l := range a {
+		at[l.Node] = i
+	}
+	ingested := func(l signalLine) string {
+		if l.Signal == nil {
+			return ""
+		}
+		return l.Signal.IngestedAt
+	}
+	for _, l := range b {
+		i, ok := at[l.Node]
+		if !ok {
+			at[l.Node] = len(a)
+			a = append(a, l)
+			continue
+		}
+		parked := append(append([]ParkedProof(nil), a[i].Parked...), l.Parked...)
+		if ingested(l) > ingested(a[i]) {
+			a[i] = l
+		}
+		a[i].Parked = uniqueParked(parked)
+	}
+	var out bytes.Buffer
+	for _, l := range a {
+		line, err := json.Marshal(l)
+		if err != nil {
+			return nil, err
+		}
+		out.Write(line)
+		out.WriteByte('\n')
+	}
+	return out.Bytes(), nil
+}
+
+// uniqueParked is the proofs set aside, each suite and revision once.
+func uniqueParked(ps []ParkedProof) []ParkedProof {
+	seen := map[string]bool{}
+	var out []ParkedProof
+	for _, p := range ps {
+		if k := p.Suite + "\x00" + p.Rev; !seen[k] {
+			seen[k] = true
+			out = append(out, p)
+		}
+	}
+	return out
 }

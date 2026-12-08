@@ -95,7 +95,7 @@ func TestCovering(t *testing.T) {
 
 func TestExempt(t *testing.T) {
 	t.Run("PSHRV-B05: A commit that changes only the evidence owes no review", func(t *testing.T) {})
-	if !Exempt([]string{"REVIEWS.md", "anchors.graph.yaml"}, "REVIEWS.md", "anchors.graph.yaml") {
+	if !Exempt([]string{"REVIEWS.md", "anchors.graph.yaml", "anchors.signals.jsonl"}, "REVIEWS.md", "anchors.graph.yaml", "anchors.signals.jsonl") {
 		t.Error("the evidence alone owes no review")
 	}
 	if Exempt([]string{"REVIEWS.md", "a.go"}, "REVIEWS.md", "anchors.graph.yaml") || Exempt(nil, "REVIEWS.md", "anchors.graph.yaml") {

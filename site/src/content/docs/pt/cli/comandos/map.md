@@ -101,6 +101,31 @@ The result is written to <ours>, which is what git expects.
 anchors map merge <base> <ours> <theirs>
 ```
 
+### `anchors map merge-signals`
+
+Signals merge driver: each node's evidence, the side that ingested last (git merge=anchors-signals).
+
+```text
+Resolves the merge of `anchors.signals.jsonl` node by node: a node one side measured keeps
+that side's evidence, a node both measured keeps the side that ingested last.
+
+Not meant to be run by hand; `anchors install-hooks` registers it:
+
+  # .gitattributes
+  anchors.signals.jsonl merge=anchors-signals
+
+  # once per clone
+  git config merge.anchors-signals.driver "anchors map merge-signals %O %A %B"
+
+The result is written to <ours>, which is what git expects.
+```
+
+#### Uso
+
+```bash
+anchors map merge-signals <base> <ours> <theirs>
+```
+
 ### `anchors map nav`
 
 The app's navigation: which screen leads to which.

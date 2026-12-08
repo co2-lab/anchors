@@ -1,6 +1,6 @@
 <!-- @anchors
   code: INHKN
-  updated_at: 2026-11-11
+  updated_at: 2026-12-07
   layer: comando
 -->
 # InstallHooks — the git hooks that confront every commit and push with the gates and the freeze, installed without taking a hook the user wrote
@@ -10,7 +10,7 @@
 ## Overview
 
 The gates only protect a project if they run where the work leaves a machine. `install-hooks`
-writes three git hooks and registers two merge drivers.
+writes three git hooks and registers three merge drivers.
 
 The pre-commit first checks whether the project is frozen on the remote, because learning it
 at push time costs the whole afternoon's work; the remote is consulted at most once every ten
@@ -24,7 +24,7 @@ in hand and blocks what no waiver covers. The pre-push refuses a push while the 
 frozen and refuses a binary older than the minimum version the remote declares, so a fix can
 reach everyone before work proceeds.
 
-The merge drivers let git merge the map's judgment stamps and the plans' progress items
+The merge drivers let git merge the map's judgment stamps, the evidence of its signals file and the plans' progress items
 instead of merging them as text. Installing is safe to repeat: the hooks anchors wrote are
 recognized and updated, and the attribute lines are written once. A hook the user wrote is
 theirs and is not replaced without `--force`.
@@ -51,7 +51,7 @@ theirs and is not replaced without `--force`.
 | `INHKN-B08` | The installed pre-push refuses a push while the remote's configuration is frozen. |
 | `INHKN-B09` | The installed commit-msg refuses the commit when the message check refuses the subject. |
 | `INHKN-B10` | The installed pre-push refuses a push when the local binary is older than the minimum version the remote's configuration declares, and lets that exact version through. |
-| `INHKN-B11` | The install registers the map and progress merge drivers in the repository's git config and adds their attribute lines to `.gitattributes`. |
+| `INHKN-B11` | The install registers the map, signals and progress merge drivers in the repository's git config and adds their attribute lines to `.gitattributes`. |
 | `INHKN-B12` | The installed pre-push warns, without refusing, when the map on the remote was written by a version other than the local binary, reading the writer from the map's `generated_by:` key or the legacy `gerado_por:`; the same version is silent. |
 | `INHKN-B13` | On a real commit, on Linux, macOS and Windows alike, the installed pre-commit runs the project's blocking gates: a failing one refuses the commit, and a passing one lets it through. |
 | `INHKN-B14` | With `--agent`, the agent's hook goes into the project's Claude Code settings (`.claude/settings.json`), before and after each command of the agent and when a subagent starts and stops, and the freeze's hook before each of its edits (`anchors freeze hook`, `Edit|Write|MultiEdit|NotebookEdit`): the rest of the settings is kept, installing again adds nothing, settings that are not valid JSON are refused naming the file, and a folder with no anchors.yaml is refused. (`installAgentHook`) |

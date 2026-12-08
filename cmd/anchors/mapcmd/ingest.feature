@@ -2,7 +2,7 @@
 # @anchors
 #   code: INFTN
 #   ref: NGSTI
-#   updated_at: 2026-12-04
+#   updated_at: 2026-12-07
 #   layer: feature
 
 @NGSTI
@@ -56,6 +56,12 @@ Feature: Ingest — binds the test and log signals the project produced to the n
     Given a map holding the proof of an execution report ingested from outside the repository
     When a full execution report inside the repository is ingested
     Then it says what it measured again was dropped from one external suite, and no external suite remains on the spec
+
+  @NGSTI-B31 @unit-level
+  Scenario: A full run of a declared suite drops what reports no suite declares measured again
+    Given a suite declaring reports/junit.xml, and two reports of the same tests under names of their own ingested
+    When the second undeclared report is ingested, and then the declared one
+    Then each undeclared one is told it is kept apart and how to replace, drops nothing, and the declared one drops both, leaving only its own proof
 
   @NGSTI-B09 @unit-level
   Scenario: A partial run or another external report drops no external suite

@@ -59,8 +59,8 @@ func TestMigrateRewritesTheMapAndIsIdempotent(t *testing.T) {
 		t.Fatalf("migrate: %v", err)
 	}
 	b, _ := os.ReadFile(mapPath)
-	if !strings.Contains(string(b), fmt.Sprintf("version: %d", mapx.FormatoAtual)) ||
-		!strings.Contains(string(b), "generated_by: anchors") || strings.Contains(string(b), "gerado_por") {
+	// Format 9 reads the map and writes it back: the release that wrote it is the running one.
+	if !strings.Contains(string(b), fmt.Sprintf("version: %d", mapx.FormatoAtual)) || strings.Contains(string(b), "gerado_por") {
 		t.Errorf("the map was not migrated:\n%s", b)
 	}
 	if !strings.Contains(out, "· anchors.yaml:") {
@@ -473,5 +473,33 @@ func TestMigrateCrossingEightDeclaresTheSyntax(t *testing.T) {
 	}
 	if b, _ := os.ReadFile(filepath.Join(root, "src/Pay.ts")); !strings.HasPrefix(string(b), "// @anchors\n") {
 		t.Errorf("the code file gets its header in its own comments:\n%s", b)
+	}
+}
+
+func TestMigrateSplitsTheMap(t *testing.T) {
+	t.Run("MGCMM-B21: Crossing format 9 moves the map's evidence to its signals file and names its nodes by key", func(t *testing.T) {})
+	root := t.TempDir()
+	old := "version: 8\nnodes:\n  - id: a.go\n    kind: code\n    rev: r1\n    signal:\n      passed: 2\n  - id: b.go\n    kind: code\n    rev: r2\nedges:\n  - from: a.go\n    to: b.go\n    type: depends-on\n"
+	mapPath := writeFile(t, root, mapx.DefaultPath, old)
+	err, out := runCmd(t, newMigrateCmd(), "--root", root, "--dry-run")
+	if err != nil || !strings.Contains(out, "would keep its evidence in "+mapx.SignalsFile) {
+		t.Fatalf("the dry run says it: %v\n%s", err, out)
+	}
+	if b, _ := os.ReadFile(mapPath); string(b) != old {
+		t.Errorf("the dry run writes nothing:\n%s", b)
+	}
+	if err, out = runCmd(t, newMigrateCmd(), "--root", root); err != nil || !strings.Contains(out, "commit both files") {
+		t.Fatalf("migrate: %v\n%s", err, out)
+	}
+	graph, _ := os.ReadFile(mapPath)
+	signals, _ := os.ReadFile(filepath.Join(root, mapx.SignalsFile))
+	if strings.Contains(string(graph), "signal") || !strings.Contains(string(graph), "from: "+mapx.NodeKey("a.go")) || !strings.Contains(string(graph), "version: 9") {
+		t.Errorf("the map holds no evidence and names its nodes by key:\n%s", graph)
+	}
+	if !strings.Contains(string(signals), `{"n":"`+mapx.NodeKey("a.go")+`","signal":{"passed":2}}`) {
+		t.Errorf("the evidence is in the signals file:\n%s", signals)
+	}
+	if g, err := mapx.Load(mapPath); err != nil || g.Nodes[0].Signal == nil || g.Edges[0].To != "b.go" {
+		t.Errorf("the migrated map reads back whole: %+v %v", g, err)
 	}
 }

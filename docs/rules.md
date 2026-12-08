@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:dd443ad03efe7ef2 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:149512cb21501ea1 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1812,6 +1812,8 @@ in `layers/`.
 
 - [NGSTI-B30 — A JUnit case whose name carries no code is bound to the test the project's lister names the same (`name`, TSTLS-B11) — the whole name, else its last segments after `::`, `.` or `/`; a case naming its file keeps only that file's tests —: the case takes the test's title, so its codes are read, and the test's file when the report gave none. A case matching no test, or two, is left as it came; a lister that fails is warned of and the report is read as it is. (`bindCasesByName`, `sameFile`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
+- [NGSTI-B31 — A full run of a suite the configuration declares (`tests:`, its `junit:` or `lcov:`) drops, besides what reports from outside the repository measured, what reports no suite declares measured again — runs of a few tests under names of their own, which no later run replaced; a run of an undeclared report drops nothing, and its ingestion says it is kept apart under its path and how to make it replace (ingest it as the suite's report, or `--suite`). (`dropSuperseded`, `warnUndeclared`, `DropSupersededProof`, `DropSupersededCoverage`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
+
 - [NGSTI-B26 — A partial run's coverage is taken for the files its runner was handed — the impact path `anchors test --changed` gives `{{files}}` — and every other file in its report is left as it was, the count said. The tests related to a file are every test that can reach it, so its measurement is whole; another file was measured by a few of its tests, or reported at 0% unloaded (jest's `collectCoverageFrom`). The budget, selection and retry runs hand their batches the same way. A partial ingestion by hand, with no targets, takes the whole report. (`CoverageTargets`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
 - [NGSTI-B19 — A JUnit case with no `file` finds its test file from its class and name: the class names a test folder of the map by path suffix (segments split by `/`, or by `.` when it has none, dropped from the front until one exists; the root's folder when none does), and the case's file is the one test file there whose dialect `definition` defines the case's top-level test, the name before `/`; no folder, no file, or two files give the case no file. (`caseFileResolver`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
@@ -1950,7 +1952,9 @@ in `layers/`.
 
 - [MPMRM-B07 — On an edge both sides share, judgments are joined by gate: a gate only one side judged is kept, and a gate both sides judged keeps the judgment with the latest change date, ours on a tie; the edge's check stamp follows the same rule.](layers/comando.md#mpmrm--mapmerge--the-git-merge-driver-that-unites-two-versions-of-the-map-instead-of-merging-text)
 
-- [MPMRM-B08 — A node both sides have gets the other side's observed failures joined by rule (the latest last occurrence wins, ours on a tie), and the other side's test signal — and its declarations of kept evidence, when ours has none — when both carry the same revision; the flow graph is the union of both sides' states, by code, and transitions.](layers/comando.md#mpmrm--mapmerge--the-git-merge-driver-that-unites-two-versions-of-the-map-instead-of-merging-text)
+- [MPMRM-B08 — A node both sides have gets the other side's observed failures joined by rule (the latest last occurrence wins, ours on a tie), and its declarations of kept evidence, when ours has none and both carry the same revision (the test signals are the signals file's, MPMRM-B09); the flow graph is the union of both sides' states, by code, and transitions.](layers/comando.md#mpmrm--mapmerge--the-git-merge-driver-that-unites-two-versions-of-the-map-instead-of-merging-text)
+
+- [MPMRM-B09 — The two sides are read and the result written as the map alone, no signals file read or written beside the temporary files git hands over; `anchors map merge-signals` merges the signals file (GRPRG-B13), and writes its result to our side. (`newSignalsMergeCmd`)](layers/comando.md#mpmrm--mapmerge--the-git-merge-driver-that-unites-two-versions-of-the-map-instead-of-merging-text)
 
 - [MPMRM-B06 — After writing, the error stream reports how many judgments the result keeps and, when there are more than our side had, how many came from the other side.](layers/comando.md#mpmrm--mapmerge--the-git-merge-driver-that-unites-two-versions-of-the-map-instead-of-merging-text)
 
@@ -2356,7 +2360,7 @@ in `layers/`.
 
 ### [GNPTG — GeneratedPaths — the product names the files it derives, so a conflict in them is rebuilt, not merged](layers/comando.md#gnptg--generatedpaths--the-product-names-the-files-it-derives-so-a-conflict-in-them-is-rebuilt-not-merged)
 
-- [GNPTG-B01 — The patterns name exactly the map at the root, the compiled documentation directory at the root, the progress file at the root (`anchors.progress.md`), and any path ending in the legacy plan progress suffix; nothing else matches them.](layers/comando.md#gnptg--generatedpaths--the-product-names-the-files-it-derives-so-a-conflict-in-them-is-rebuilt-not-merged)
+- [GNPTG-B01 — The patterns name exactly the map at the root, its signals file at the root (`anchors.signals.jsonl`), the compiled documentation directory at the root, the progress file at the root (`anchors.progress.md`), and any path ending in the legacy plan progress suffix; nothing else matches them.](layers/comando.md#gnptg--generatedpaths--the-product-names-the-files-it-derives-so-a-conflict-in-them-is-rebuilt-not-merged)
 
 - [GNPTG-B02 — By default the command prints one pattern per line.](layers/comando.md#gnptg--generatedpaths--the-product-names-the-files-it-derives-so-a-conflict-in-them-is-rebuilt-not-merged)
 
@@ -2486,7 +2490,7 @@ in `layers/`.
 
 - [INHKN-B10 — The installed pre-push refuses a push when the local binary is older than the minimum version the remote's configuration declares, and lets that exact version through.](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote)
 
-- [INHKN-B11 — The install registers the map and progress merge drivers in the repository's git config and adds their attribute lines to `.gitattributes`.](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote)
+- [INHKN-B11 — The install registers the map, signals and progress merge drivers in the repository's git config and adds their attribute lines to `.gitattributes`.](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote)
 
 - [INHKN-B12 — The installed pre-push warns, without refusing, when the map on the remote was written by a version other than the local binary, reading the writer from the map's `generated_by:` key or the legacy `gerado_por:`; the same version is silent.](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote)
 
@@ -2559,6 +2563,8 @@ in `layers/`.
 - [MGCMM-B19 — Every run also moves the per-plan `-progress.md` files left into `anchors.progress.md` — each plan a demand, its phases stages, its items tasks weighing 1 as estimates — and deletes them, saying for each what it became; a dry run says it and writes nothing. No format step: it runs while one is left.](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
 
 - [MGCMM-B20 — When the project crosses format 8, the examples of what the old binary read by itself are written into its anchors.yaml where it declared nothing (SYNTA), each field named, and what no example can say printed as `! by hand` — a binary file, a NUL in its first 8000 bytes, needing no comments —; this runs before the file codes, which write a header in each file's comments — read, under `--dry-run`, as the examples would make them. A configuration that does not load with the examples is not written.](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
+
+- [MGCMM-B21 — When the project crosses format 9, the map is read and written back: its evidence moves to the signals file beside it and its edges name the nodes by key (GRPRG-B10, B11), and the command says the map's size before and after and the signals file's, asking to commit both; a dry run says it and writes nothing. (`migrateToSplitMap`)](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
 
 - [MGCMM-B06 — After a real migration the command tells the user to commit it.](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
 
@@ -2958,7 +2964,7 @@ in `layers/`.
 
 - [CGPCH-B94 — `check --fix` carries, in the map, the evidence of each file its repairs changed to the file's new content — the repairs write comments, and prove nothing new —, with the declaration on the node; the line-level signals (coverage, mutation) go only when the repair moved no line. (`keepFixedEvidence`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
-- [CGPCH-B95 — Anchors' own files — the map and `anchors.progress.md` — in a change are not confronted and not said to be outside the Structure: a change of only them reads as Anchors' own files with nothing to confront (still exit 3, so the hook passes it); the progress file is read, and one edited by hand, or a demand whose plan is gone or developed by another, is a warning that does not fail.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+- [CGPCH-B95 — Anchors' own files — the map, its signals file and `anchors.progress.md` — in a change are not confronted and not said to be outside the Structure: a change of only them reads as Anchors' own files with nothing to confront (still exit 3, so the hook passes it); the progress file is read, and one edited by hand, or a demand whose plan is gone or developed by another, is a warning that does not fail.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-B96 — After the findings, one line points to `anchors guide gates <gate>`, named after the first finding, for what a gate measures and the ways out of its failure; with no finding there is no such line.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
@@ -3330,7 +3336,7 @@ in `layers/`.
 
 - [MPSYN-B05 — A file the commit does not change keeps, in the committed map, what HEAD's map measured of it at that revision, when the map on disk no longer holds it — another session's unstaged edit made the map on disk speak of other content. (`FillSignals`)](layers/comando.md#mpsyn--mapsyncforcommit--the-commit-carries-the-map-a-build-of-the-commit-makes)
 
-- [MPSYN-B06 — When governed files of the tree differ from the index — unstaged edits, untracked files —, the commit's map goes straight into the index and the map on disk stays the tree's, with what was measured of those edits; with a tree that matches the index, the map on disk is the one staged.](layers/comando.md#mpsyn--mapsyncforcommit--the-commit-carries-the-map-a-build-of-the-commit-makes)
+- [MPSYN-B06 — When governed files of the tree differ from the index — unstaged edits, untracked files —, the commit's map goes straight into the index and the map on disk stays the tree's, with what was measured of those edits; with a tree that matches the index, the map on disk is the one staged. The signals file beside the map (`anchors.signals.jsonl`) is staged with it, both ways. (`stageMapBlob`, `mapFiles`)](layers/comando.md#mpsyn--mapsyncforcommit--the-commit-carries-the-map-a-build-of-the-commit-makes)
 
 - [MPSYN-B07 — What the map on disk measured of a file after the last commit — an ingestion since HEAD, or a new file measured before it was staged — survives the commit, in the committed map and in the map on disk, at the file's revision. (`PreserveStamps`)](layers/comando.md#mpsyn--mapsyncforcommit--the-commit-carries-the-map-a-build-of-the-commit-makes)
 
@@ -8180,6 +8186,8 @@ in `layers/`.
 
 - [DCTRO-B32 — A gate declared `cost: slow` and charged at the pre-commit — no `when:`, or one naming it — is a note `slow-on-commit` on the gate, with the ways out: `when: [pre-push, ci]`, `cache.inputs`, `verify.fail_fast`; a slow gate kept for other phases, a gate of no declared cost, a switched-off gate, or no configuration give nothing. (`checkSlowOnCommit`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
+- [DCTRO-B34 — A map git tracks whose signals file is on disk and untracked is a warning `signals-untracked` on the signals file, with the command that stages it: a commit of the map alone leaves the other clones and the CI without the proofs. No signals file, a map git does not track, or both tracked give nothing. (`checkSignalsUntracked`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
 - [DCTRO-B33 — A configuration that declares no `min_version` is a note `min-version-missing` on anchors.yaml, saying that an older binary refuses a newer key and that the floor makes it ask for the update; a declared floor, or no configuration, gives nothing. (`checkMinVersion`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-B28 — A pre-commit Anchors installed with no commit-msg of its own beside it is a warning `hooks-desatualizados`: a waiver in the commit message is never read; the way out is `anchors install-hooks --force`. A repository whose pre-commit is not Anchors', or that has both, or no git, gives nothing. (`checkCommitMsgHook`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
@@ -8856,7 +8864,7 @@ in `layers/`.
 
 - [PSHRV-B04 — A commit is covered by the newest entry that names it by hash, a short hash included, or by patch id; a commit no entry names is not covered. (`Covering`)](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
 
-- [PSHRV-B05 — A commit that changes only the reviews — the file, or files inside the folder when the path ends in `/` — and the map owes no review; one that changes anything else, or nothing, owes one. (`Exempt`)](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
+- [PSHRV-B05 — A commit that changes only the reviews — the file, or files inside the folder when the path ends in `/` — and the map's files (the map and its signals file) owes no review; one that changes anything else, or nothing, owes one. (`Exempt`)](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
 
 - [PSHRV-B06 — The commits of a range are read oldest first with their patch id and subject, merges left out, and a commit's files as the paths it changes; a commit reworded keeps its patch id. (`Commits`, `Files`)](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
 
@@ -9582,7 +9590,7 @@ in `layers/`.
 
 - [MPFRM-B05 — The two refusals do not mix: the refusal of a newer map never names the migration command.](layers/mapa.md#mpfrm--mapformat--the-maps-format-number-decides-whether-this-binary-may-read-it)
 
-- [MPFRM-I01 — The binary writes format 8 and reads only format 8 — format 8 moved what the core knew of a language into the project's dialect, and a project not migrated would have its headers and flags read in no file; every other format is refused.](layers/mapa.md#mpfrm--mapformat--the-maps-format-number-decides-whether-this-binary-may-read-it)
+- [MPFRM-I01 — The binary writes format 9 and reads only format 9 — format 9 moved the measured evidence into the signals file beside the map and named the edges' ends by key, and a map not migrated would hold edges an older reader takes as pointing nowhere; every other format is refused.](layers/mapa.md#mpfrm--mapformat--the-maps-format-number-decides-whether-this-binary-may-read-it)
 
 - [MPFRM-X01 — Format 1 is not read, even though earlier binaries wrote it: it is migrated.](layers/mapa.md#mpfrm--mapformat--the-maps-format-number-decides-whether-this-binary-may-read-it)
 
@@ -9656,7 +9664,7 @@ in `layers/`.
 
 - [SGINA-B07 — A partial run changes only what it saw: a node none of whose declared rules the run named keeps its proof, a rule it named takes this run's result, and a rule it did not name keeps its earlier proof.](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
 
-- [SGINA-B08 — Dropping the external proof a full run measured again removes, from each suite of a report from outside the repository, the scenarios the run saw — the suite's entry goes when none is left, the scenarios the run did not see keep their proof and its revision — recomputes the node's union and freshness from what remains, and names each suite touched, sorted. (`DropExternalProof`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
+- [SGINA-B08 — Dropping the external proof a full run measured again removes, from each suite of a report from outside the repository, the scenarios the run saw — the suite's entry goes when none is left, the scenarios the run did not see keep their proof and its revision — recomputes the node's union and freshness from what remains, and names each suite touched, sorted; a report is from outside when its suite carries the `external/` prefix (`IsExternalSuite`). `DropSupersededProof` does the same over the suites a predicate names — the caller adds the reports no suite declares. (`DropExternalProof`, `DropSupersededProof`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
 
 - [SGINA-B09 — With no suite named, a code node matched by a report path receives its covered and total lines, its percentage and its revision, and the percentage it replaces is kept as the baseline for the delta.](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
 
@@ -9698,7 +9706,7 @@ in `layers/`.
 
 - [SGINA-B30 — A suite that ran none of a file's lines at the current revision leaves the file's line and branch coverage when another suite ran it: its instrumented lines and branches say nothing about which run; with no suite having run the file, the coverage is none of its lines. (`unionCoverage`, `unionBranches`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
 
-- [SGINA-B31 — Dropping the external coverage for a full run removes the coverage of the reports from outside the repository only on the files that run covered and only of the run's own test layer — an entry with no layer recorded is `unit`, the default —, recomputes their coverage from what remains, and names each suite touched; a file the run did not cover, and another layer's coverage, keep it. (`DropExternalCoverage`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
+- [SGINA-B31 — Dropping the external coverage for a full run removes the coverage of the reports from outside the repository only on the files that run covered and only of the run's own test layer — an entry with no layer recorded is `unit`, the default —, recomputes their coverage from what remains, and names each suite touched; a file the run did not cover, and another layer's coverage, keep it. `DropSupersededCoverage` does the same over the suites a predicate names, never the run's own. (`DropExternalCoverage`, `DropSupersededCoverage`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
 
 - [SGINA-B32 — A late ingestion's run placed (`SetRunAsOf`) stamps each file its proofs stand on — the test, each file and navigation row of its closure, each spec whose scenarios it proves — with its revision now when the run measured the same file, and `changed-after-run` otherwise, which no revision equals: the proof reads as stale, naming the file. The signals it stamps record when the run happened and the aliases it was read with. With no run placed, everything is stamped as the map holds it. (`RunAsOf`, `revAsOf`, `ChangedAfterRun`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
 
@@ -9878,9 +9886,21 @@ in `layers/`.
 
 - [GRPRG-B05 — Loading a map whose format this binary cannot read returns the format refusal and no graph.](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
 
-- [GRPRG-B06 — A map read from its bytes — the one git keeps at a commit — is read like one from disk, with the same format check, and a refusal names where it came from. (`LoadBytes`)](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
+- [GRPRG-B06 — A map read from its bytes — the one git keeps at a commit — is read like one from disk, with the same format check, and a refusal names where it came from; its signals file is read from its bytes too when given (`LoadBytesWithSignals`), and `LoadBytes` reads the map alone. (`LoadBytes`)](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
 
 - [GRPRG-B07 — A node's signal that holds nothing is loaded as no signal: a signal means something was measured.](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
+
+- [GRPRG-B10 — The evidence measured on the nodes — the signal and the proofs set aside — is written to the signals file beside the map (`anchors.signals.jsonl`), one compact JSON line per measured node in the map's order, and the map holds none; with nothing measured and no file, none is written; a file already holding the same bytes is left untouched. Neither file is compressed: git deltas and diffs text. (`storedForm`, `saveSignals`, `SignalsFileFor`)](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
+
+- [GRPRG-B11 — Inside both files a node is named by its key — the first twelve hex digits of the sha256 of its path, computed and never stored —: the edges' ends and the files a signal's closure read carry the key when the map has the node, and the path when it has not; loading turns each key back into its path. (`NodeKey`, `resolveKeys`, `attachSignals`)](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
+
+- [GRPRG-B12 — Saving refuses two paths that share a key, and an edge's end that is no node yet is a node's key, naming both.](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
+
+- [GRPRG-B13 — The signals file's merge driver keeps, for a node one side measured, that side's line, and for a node both measured, the side that ingested last (`ingested_at`), ours on a tie, with the proofs either side set aside; our lines keep their order and theirs follow; an unreadable side is refused naming it. (`MergeSignals`)](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
+
+- [GRPRG-B14 — A map that still holds its evidence inline and its edges by path — written before format 9 — is read whole, and the next save moves the evidence to the signals file.](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
+
+- [GRPRG-B15 — The map alone is read and written with no signals file (`LoadGraphOnly`, `SaveGraphOnly`): the merge driver's sides are temporary files, and the signals file is merged by its own driver.](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
 
 - [GRPRG-I01 — A graph saved and loaded back has the same nodes, edges, stamps, judgments and signals it was saved with.](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
 

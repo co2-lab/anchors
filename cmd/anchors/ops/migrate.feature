@@ -2,7 +2,7 @@
 # @anchors
 #   code: MGFTM
 #   ref: MGCMM
-#   updated_at: 2026-10-16
+#   updated_at: 2026-12-07
 #   layer: feature
 
 @MGCMM
@@ -157,3 +157,9 @@ Feature: MigrateCommand — the command the format error promises, bringing the 
     When migrate runs with --dry-run, and then for real
     Then the dry run names the comments and the route pattern it would write and writes nothing
     And the real run writes them, and the code file gets its header in its own comment syntax
+
+  @MGCMM-B21 @unit-level
+  Scenario: Crossing format 9 moves the map's evidence to its signals file and names its nodes by key
+    Given a map of format 8 with a signal on a node and an edge by path
+    When migrate runs with --dry-run, then without it
+    Then the dry run says it and writes nothing, and the migration leaves the map with no evidence and its nodes by key, the evidence in the signals file, asking to commit both

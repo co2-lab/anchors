@@ -87,6 +87,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkLooseDemands(root)...)
 	r.Findings = append(r.Findings, checkSlowOnCommit(cfg)...)
 	r.Findings = append(r.Findings, checkMinVersion(cfg)...)
+	r.Findings = append(r.Findings, checkSignalsUntracked(root)...)
 	sortFindings(r.Findings)
 	return r
 }
@@ -259,6 +260,22 @@ func checkCommitMsgHook(root string) []Finding {
 		return nil
 	}
 	return []Finding{{"hooks-desatualizados", Warn, filepath.ToSlash(filepath.Join(dir, "commit-msg")), i18n.T("health.commit_msg_missing")}}
+}
+
+// checkSignalsUntracked warns when git tracks the map and not the signals file beside it:
+// the evidence measured on the map lives there since format 9, and a commit of the map alone
+// leaves the other clones and the CI with the structure and none of the proofs.
+func checkSignalsUntracked(root string) []Finding {
+	if _, err := os.Stat(filepath.Join(root, mapx.SignalsFile)); err != nil {
+		return nil
+	}
+	tracked := func(rel string) bool {
+		return exec.Command("git", "-C", root, "ls-files", "--error-unmatch", "--", rel).Run() == nil
+	}
+	if !tracked(mapx.DefaultPath) || tracked(mapx.SignalsFile) {
+		return nil
+	}
+	return []Finding{{"signals-untracked", Warn, mapx.SignalsFile, i18n.T("health.signals_untracked")}}
 }
 
 // checkHooksPathAway reports a core.hooksPath that points away from the hooks Anchors

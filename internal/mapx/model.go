@@ -132,23 +132,23 @@ const (
 // which it covered, and the file's rev when it measured. Lines are stored as ranges
 // (`1-5,9,12-20`), because the map is versioned and a list of every line would bloat it.
 type SuiteCoverage struct {
-	Instrumented string `yaml:"instrumented,omitempty"`
-	Covered      string `yaml:"covered,omitempty"`
+	Instrumented string `yaml:"instrumented,omitempty" json:"instrumented,omitempty"`
+	Covered      string `yaml:"covered,omitempty" json:"covered,omitempty"`
 	// Totals, for a report that gave no per-line detail (LF/LH only): the union cannot be
 	// computed line by line then, and the suite's own counts are what exists.
-	CoveredLines int `yaml:"covered_lines,omitempty"`
-	TotalLines   int `yaml:"total_lines,omitempty"`
+	CoveredLines int `yaml:"covered_lines,omitempty" json:"covered_lines,omitempty"`
+	TotalLines   int `yaml:"total_lines,omitempty" json:"total_lines,omitempty"`
 	// BranchTotal is how many branches the suite's report listed for the file, and
 	// BranchMissed the ones it never took, as `<line>:<block>:<branch>` separated by
 	// spaces. Only the missed are kept: a branch the suite lists and does not name as
 	// missed was taken.
-	BranchTotal  int    `yaml:"branch_total,omitempty"`
-	BranchMissed string `yaml:"branch_missed,omitempty"`
-	AtRev        string `yaml:"at_rev,omitempty"`
+	BranchTotal  int    `yaml:"branch_total,omitempty" json:"branch_total,omitempty"`
+	BranchMissed string `yaml:"branch_missed,omitempty" json:"branch_missed,omitempty"`
+	AtRev        string `yaml:"at_rev,omitempty" json:"at_rev,omitempty"`
 	// Layer is the test layer whose run measured it (`--layer`); empty is `unit`, the
 	// default. A run of one layer replaces no external coverage of another (see
 	// DropExternalCoverage).
-	Layer string `yaml:"layer,omitempty"`
+	Layer string `yaml:"layer,omitempty" json:"layer,omitempty"`
 }
 
 // Origin — como a aresta entrou no mapa (TRACEABILITY §4).
@@ -342,9 +342,9 @@ type FailureSignal struct {
 
 // ParkedProof is one suite's proof of a revision the file no longer has.
 type ParkedProof struct {
-	Suite string   `yaml:"suite"`
-	Rev   string   `yaml:"rev"`
-	Codes []string `yaml:"codes"`
+	Suite string   `yaml:"suite" json:"suite,omitempty"`
+	Rev   string   `yaml:"rev" json:"rev,omitempty"`
+	Codes []string `yaml:"codes" json:"codes,omitempty"`
 }
 
 // TestSignal são os sinais de qualidade de teste amarrados a um nó (código ou teste).
@@ -354,23 +354,23 @@ type TestSignal struct {
 	// Execução (de JUnit): quantos casos passaram/falharam sobre este nó de teste.
 	// Os totais são a soma de TODAS as camadas (ByLayer) — mantidos para os checks
 	// que não se importam com camada.
-	Passed  int `yaml:"passed,omitempty"`
-	Failed  int `yaml:"failed,omitempty"`
-	Skipped int `yaml:"skipped,omitempty"`
+	Passed  int `yaml:"passed,omitempty" json:"passed,omitempty"`
+	Failed  int `yaml:"failed,omitempty" json:"failed,omitempty"`
+	Skipped int `yaml:"skipped,omitempty" json:"skipped,omitempty"`
 	// ByLayer: execução por CAMADA de teste (unit/integration/e2e…), para o app de referência e
 	// afins que rodam suites separadas. A chave é o --layer da ingestão. Permite o
 	// relatório mergeado rotulado por camada, e a regra "crítico exige e2e".
-	ByLayer map[string]LayerExec `yaml:"by_layer,omitempty"`
+	ByLayer map[string]LayerExec `yaml:"by_layer,omitempty" json:"by_layer,omitempty"`
 	// Cobertura de linha (de lcov): % de linhas cobertas deste nó de código.
-	CoveredLines int     `yaml:"covered_lines,omitempty"`
-	TotalLines   int     `yaml:"total_lines,omitempty"`
-	LineCoverage float64 `yaml:"line_coverage,omitempty"` // 0..100
+	CoveredLines int     `yaml:"covered_lines,omitempty" json:"covered_lines,omitempty"`
+	TotalLines   int     `yaml:"total_lines,omitempty" json:"total_lines,omitempty"`
+	LineCoverage float64 `yaml:"line_coverage,omitempty" json:"line_coverage,omitempty"` // 0..100
 	// PrevLineCoverage: a cobertura de linha da ingestão ANTERIOR — o baseline para o
 	// delta ("a cobertura caiu?"). Preservado ao ingerir por cima. -1 = sem baseline.
-	PrevLineCoverage float64 `yaml:"prev_line_coverage,omitempty"`
+	PrevLineCoverage float64 `yaml:"prev_line_coverage,omitempty" json:"prev_line_coverage,omitempty"`
 	// PrevMeasured: there is a baseline — an earlier ingestion measured the file —, even at
 	// 0%, which PrevLineCoverage alone cannot tell from no baseline.
-	PrevMeasured bool `yaml:"prev_measured,omitempty"`
+	PrevMeasured bool `yaml:"prev_measured,omitempty" json:"prev_measured,omitempty"`
 	// CoverageBySuite: line coverage PER SUITE (key = the lcov report), and the fields
 	// above are the union — a line counts as covered if ANY suite covered it.
 	//
@@ -378,20 +378,20 @@ type TestSignal struct {
 	// ingested on its own, and with a single set of numbers the integration suite,
 	// ingested after the unit one, OVERWROTE the unit coverage of the same file. Some
 	// directories are only exercised by integration, so the two measure different lines.
-	CoverageBySuite map[string]SuiteCoverage `yaml:"coverage_by_suite,omitempty"`
+	CoverageBySuite map[string]SuiteCoverage `yaml:"coverage_by_suite,omitempty" json:"coverage_by_suite,omitempty"`
 	// CoverageRev is the file's revision when a coverage report last LISTED it — with lines
 	// or with none (`LF:0`): a file listed with no instrumentable line was measured and has
 	// nothing to cover.
-	CoverageRev string `yaml:"coverage_rev,omitempty"`
+	CoverageRev string `yaml:"coverage_rev,omitempty" json:"coverage_rev,omitempty"`
 	// CoverageOmitted is the file's revision when a whole run of a suite that covers it
 	// left it out of its coverage report. A tool may omit a file with no instrumentable line
 	// (istanbul, a file of types alone) — or the file may be outside what the tool collects.
-	CoverageOmitted string `yaml:"coverage_omitted,omitempty"`
+	CoverageOmitted string `yaml:"coverage_omitted,omitempty" json:"coverage_omitted,omitempty"`
 	// Branch coverage (lcov `BRDA`), the union over the suites measured at the current
 	// rev: how many branches the file has, and the ones NO suite took (`<line>:<block>:
 	// <branch>`, separated by spaces). Zero total when no report lists branches.
-	BranchTotal  int    `yaml:"branch_total,omitempty"`
-	BranchMissed string `yaml:"branch_missed,omitempty"`
+	BranchTotal  int    `yaml:"branch_total,omitempty" json:"branch_total,omitempty"`
+	BranchMissed string `yaml:"branch_missed,omitempty" json:"branch_missed,omitempty"`
 	// MUTAÇÃO (do formato Mutation Testing Elements, schemaVersion 1.x): quantos
 	// mutantes o teste MATOU. É a única medida objetiva de "o teste prova algo": um
 	// mutante SOBREVIVENTE é uma alteração no código que os testes não perceberam —
@@ -401,41 +401,41 @@ type TestSignal struct {
 	// Ingerido de artefato padrão, como JUnit e lcov: o Anchors não roda mutação e não
 	// conhece ferramenta. Stryker (JS), PIT (Java), Infection (PHP) e mutmut (Python)
 	// emitem o mesmo schema.
-	MutantsKilled   int     `yaml:"mutants_killed,omitempty"`
-	MutantsSurvived int     `yaml:"mutants_survived,omitempty"`
-	MutationScore   float64 `yaml:"mutation_score,omitempty"` // 0..100
+	MutantsKilled   int     `yaml:"mutants_killed,omitempty" json:"mutants_killed,omitempty"`
+	MutantsSurvived int     `yaml:"mutants_survived,omitempty" json:"mutants_survived,omitempty"`
+	MutationScore   float64 `yaml:"mutation_score,omitempty" json:"mutation_score,omitempty"` // 0..100
 	// MutantsNoCoverage são os que NENHUM teste executou. Fora do score: "existe teste
 	// que execute esta linha?" é pergunta do gate de COBERTURA. Ficam gravados porque a
 	// informação é útil — só não é deste gate.
-	MutantsNoCoverage int `yaml:"mutants_no_coverage,omitempty"`
+	MutantsNoCoverage int `yaml:"mutants_no_coverage,omitempty" json:"mutants_no_coverage,omitempty"`
 	// NoCoverageAt: the lines of those mutants, as ranges, measured at `MutationAtRev`.
 	// A branch never taken on a line where no test ran a mutant either is likely dead.
-	NoCoverageAt string `yaml:"no_coverage_at,omitempty"`
+	NoCoverageAt string `yaml:"no_coverage_at,omitempty" json:"no_coverage_at,omitempty"`
 	// NoCoverageScope is the scope of the run `NoCoverageAt` came from. An `isolated` run
 	// ran the unit's own test only: a mutant it left unrun says that test skips the line,
 	// not that nothing reaches it. A run with no scope is kept as `unscoped`; empty is a map
 	// written before the scope was kept.
-	NoCoverageScope string `yaml:"no_coverage_scope,omitempty"`
+	NoCoverageScope string `yaml:"no_coverage_scope,omitempty" json:"no_coverage_scope,omitempty"`
 	// SurvivedAt: the lines where a mutant survived, as ranges, measured at `MutationAtRev`.
 	// Each one asks a conclusion (`mutants-concluded`): a test that kills it, a mutation with
 	// no effect, or a behaviour no rule decided.
-	SurvivedAt string `yaml:"survived_at,omitempty"`
+	SurvivedAt string `yaml:"survived_at,omitempty" json:"survived_at,omitempty"`
 	// MutantsIgnored são os que a ferramenta descartou antes de rodar (`ignoreStatic`,
 	// `disable`). Ficam FORA do score — não houve experimento —, e existem no sinal para
 	// separar dois 100% que significam coisas diferentes: "tudo foi provado" e "não havia
 	// o que provar". Um arquivo de tabela de constantes cai no segundo.
-	MutantsIgnored int `yaml:"mutants_ignored,omitempty"`
+	MutantsIgnored int `yaml:"mutants_ignored,omitempty" json:"mutants_ignored,omitempty"`
 	// MutantsTimedOut: of the killed, how many were killed by the time limit. A share
 	// above the gate's `timeout_ceiling` means the run was measured under load.
-	MutantsTimedOut int `yaml:"mutants_timed_out,omitempty"`
+	MutantsTimedOut int `yaml:"mutants_timed_out,omitempty" json:"mutants_timed_out,omitempty"`
 	// MutantsStatic: survivors the tool marks static — they run only when the module loads,
 	// and a run per test switches them on after the import, so the mutation never takes
 	// effect. Out of the score: no test could kill them. Recorded so they do not vanish.
-	MutantsStatic int `yaml:"mutants_static,omitempty"`
+	MutantsStatic int `yaml:"mutants_static,omitempty" json:"mutants_static,omitempty"`
 	// SecondsBySuite: how long this file took in each suite's last run of it — a test file
 	// from its JUnit cases, a code file from Anchors timing its mutation run. It is what
 	// `--budget` orders by, fastest first.
-	SecondsBySuite map[string]float64 `yaml:"seconds_by_suite,omitempty"`
+	SecondsBySuite map[string]float64 `yaml:"seconds_by_suite,omitempty" json:"seconds_by_suite,omitempty"`
 	// MutationByScope: o mesmo arquivo medido em dois ESCOPOS de suíte.
 	//
 	//   isolated — só o teste da própria unidade
@@ -449,7 +449,7 @@ type TestSignal struct {
 	//
 	// A diferença (`full - isolated`) mede o quanto a unidade depende de terceiros
 	// para se provar. Num módulo bem testado ela tende a zero.
-	MutationByScope map[string]MutationScope `yaml:"mutation_by_scope,omitempty"`
+	MutationByScope map[string]MutationScope `yaml:"mutation_by_scope,omitempty" json:"mutation_by_scope,omitempty"`
 	// Os limiares que a FERRAMENTA DO PROJETO declarou, ingeridos junto com a medida.
 	// `thresholds` e campo obrigatorio do schema Mutation Testing Elements (com `high`
 	// e `low` obrigatorios dentro), entao lê-los daqui e tao agnostico quanto ler o
@@ -459,63 +459,63 @@ type TestSignal struct {
 	//   MutationHigh — o DESEJAVEL. Entre os dois, passa e aparece no relatorio.
 	//
 	// Zero = a ferramenta nao declarou; o gate cai no default do engine.
-	MutationLow  float64 `yaml:"mutation_low,omitempty"`
-	MutationHigh float64 `yaml:"mutation_high,omitempty"`
+	MutationLow  float64 `yaml:"mutation_low,omitempty" json:"mutation_low,omitempty"`
+	MutationHigh float64 `yaml:"mutation_high,omitempty" json:"mutation_high,omitempty"`
 	// Códigos de cenário PROVADOS: os que aparecem em um caso de teste que PASSOU.
 	// É a cobertura semântica (qual requisito da spec tem teste verde).
-	ProvenCodes []string `yaml:"proven_codes,omitempty"`
+	ProvenCodes []string `yaml:"proven_codes,omitempty" json:"proven_codes,omitempty"`
 	// ProvenBySuite: the proven codes PER SUITE (key = the JUnit report, relative to the
 	// root), and `ProvenCodes` is the union. It exists for the same reason as the test
 	// nodes' `ByLayer`: in a monorepo each suite is ingested alone, and with a single field
 	// the mobile ingestion wrote EMPTY on the backend's specs — which were not in that
 	// report, not specs that had lost their proof. MEASURED in the reference app (2026-09-23): 131
 	// backend specs zeroed by the same ingestion that proved 390 mobile ones.
-	ProvenBySuite map[string][]string `yaml:"proven_by_suite,omitempty"`
+	ProvenBySuite map[string][]string `yaml:"proven_by_suite,omitempty" json:"proven_by_suite,omitempty"`
 	// ProvenRevBySuite: the node's rev when EACH suite last measured it.
 	//
 	// One `AtRev` for the whole node is not enough once proofs come from several suites:
 	// suite A proves B01 at rev1, the spec changes, suite B runs at rev2 — and a single
 	// stamp said the whole union was measured at rev2, B01 included. Measured with a probe:
 	// `proven=[B01 B02] at_rev=rev2 stale=false`, with B01 never measured at rev2.
-	ProvenRevBySuite map[string]string `yaml:"proven_rev_by_suite,omitempty"`
+	ProvenRevBySuite map[string]string `yaml:"proven_rev_by_suite,omitempty" json:"proven_rev_by_suite,omitempty"`
 	// AtRev: a rev do nó quando o sinal foi ingerido (para detectar staleness).
-	AtRev string `yaml:"at_rev,omitempty"`
+	AtRev string `yaml:"at_rev,omitempty" json:"at_rev,omitempty"`
 	// MutationAtRev is the node's rev when its MUTATION was measured. `AtRev` is shared by
 	// every ingestion of the node, and a line-coverage ingestion after a code change moved
 	// it to the new rev: the old mutation score then read as fresh, and a default
 	// `anchors mutation` left the changed file out. Empty on a map written before this
 	// field: `MutationStale` falls back to `AtRev`.
-	MutationAtRev string `yaml:"mutation_at_rev,omitempty"`
+	MutationAtRev string `yaml:"mutation_at_rev,omitempty" json:"mutation_at_rev,omitempty"`
 	// ClosureRev: a rev de cada nó do FECHO deste teste no momento da ingestão — o que ele
 	// alcança descendo pelas arestas de saída (utils que compõe, unidade que importa).
 	//
 	// Sem isto, o frescor só enxergava o próprio arquivo de teste, e o custo foi medido:
 	// `utils/login.yaml` é composto por 290 roteiros; ao tocá-lo, a evidência dos 290 devia
 	// vencer, e nenhum sinal deles muda — o teste não mudou, mudou o que ele executa.
-	ClosureRev map[string]string `yaml:"closure_rev,omitempty"`
+	ClosureRev map[string]string `yaml:"closure_rev,omitempty" json:"closure_rev,omitempty"`
 	// StaleCodes are the proven scenarios whose rule changed since they were proven, when
 	// nothing else of the spec did: the rest of
 	// the spec's proofs still stand, and these read as stale until a run proves them again or
 	// the author keeps the evidence.
-	StaleCodes []string `yaml:"stale_codes,omitempty"`
-	IngestedAt string   `yaml:"ingested_at,omitempty"`
+	StaleCodes []string `yaml:"stale_codes,omitempty" json:"stale_codes,omitempty"`
+	IngestedAt string   `yaml:"ingested_at,omitempty" json:"ingested_at,omitempty"`
 	// RanAt is when the run a late ingestion measured happened, apart from when it was
 	// ingested; empty for a run ingested as it ended.
-	RanAt string `yaml:"ran_at,omitempty"`
+	RanAt string `yaml:"ran_at,omitempty" json:"ran_at,omitempty"`
 	// Remapped are the code aliases (`OLD=NEW`) that renamed the report's codes before it was
 	// read.
-	Remapped []string `yaml:"remapped,omitempty"`
+	Remapped []string `yaml:"remapped,omitempty" json:"remapped,omitempty"`
 }
 
 // LayerExec é o resultado de execução de UMA camada de teste sobre um nó.
 // MutationScope é o resultado de mutação de UM escopo de suíte sobre um nó.
 type MutationScope struct {
-	Killed     int     `yaml:"killed,omitempty"`
-	Survived   int     `yaml:"survived,omitempty"`
-	NoCoverage int     `yaml:"no_coverage,omitempty"`
-	Ignored    int     `yaml:"ignored,omitempty"`
-	Static     int     `yaml:"static,omitempty"`
-	Score      float64 `yaml:"score,omitempty"` // 0..100
+	Killed     int     `yaml:"killed,omitempty" json:"killed,omitempty"`
+	Survived   int     `yaml:"survived,omitempty" json:"survived,omitempty"`
+	NoCoverage int     `yaml:"no_coverage,omitempty" json:"no_coverage,omitempty"`
+	Ignored    int     `yaml:"ignored,omitempty" json:"ignored,omitempty"`
+	Static     int     `yaml:"static,omitempty" json:"static,omitempty"`
+	Score      float64 `yaml:"score,omitempty" json:"score,omitempty"` // 0..100
 	// AtRev é a rev do nó quando ESTE escopo foi medido — e ele é por escopo, não do
 	// sinal inteiro, porque os dois são ingeridos em momentos diferentes.
 	//
@@ -523,11 +523,11 @@ type MutationScope struct {
 	// sinal e o `isolated` de uma medição anterior pegava carona como se fosse atual.
 	// O gate julga PELO ISOLADO, então o veredito saía de um número velho — no caso,
 	// medido contra código que nem existia mais.
-	AtRev string `yaml:"at_rev,omitempty"`
+	AtRev string `yaml:"at_rev,omitempty" json:"at_rev,omitempty"`
 	// SurvivedAt are the lines where a mutant of this scope survived, as ranges: the
 	// survivors a conclusion is asked for are the isolated run's when it is current, so they
 	// cannot be the last ingestion's whatever its scope.
-	SurvivedAt string `yaml:"survived_at,omitempty"`
+	SurvivedAt string `yaml:"survived_at,omitempty" json:"survived_at,omitempty"`
 }
 
 // SurvivedLines are the lines of this scope's survivors.
@@ -542,9 +542,9 @@ func (m MutationScope) Stale(rev string) bool {
 }
 
 type LayerExec struct {
-	Passed  int `yaml:"passed,omitempty"`
-	Failed  int `yaml:"failed,omitempty"`
-	Skipped int `yaml:"skipped,omitempty"`
+	Passed  int `yaml:"passed,omitempty" json:"passed,omitempty"`
+	Failed  int `yaml:"failed,omitempty" json:"failed,omitempty"`
+	Skipped int `yaml:"skipped,omitempty" json:"skipped,omitempty"`
 }
 
 // Stamp — o carimbo de validação de uma aresta. Conjunto COMPLETO (fonte-única

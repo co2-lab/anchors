@@ -333,6 +333,13 @@ func TestDropExternalProof(t *testing.T) {
 	if again := g.DropExternalProof(map[string]bool{"AAAAA-B01": true}); len(again) != 0 {
 		t.Errorf("nothing left to drop, dropped %v", again)
 	}
+	if !IsExternalSuite("external/x.xml") || IsExternalSuite(".anchors/junit.xml") {
+		t.Errorf("a suite from outside carries the external/ prefix")
+	}
+	// The predicate the caller gives: here the in-repo suite itself is superseded.
+	if got := g.DropSupersededProof(map[string]bool{"AAAAA-B01": true}, func(s string) bool { return s == ".anchors/junit.xml" }); len(got) != 1 || g.Nodes[0].Signal.ProvenBySuite != nil {
+		t.Errorf("the suites the predicate names are dropped: %v %v", got, g.Nodes[0].Signal.ProvenBySuite)
+	}
 }
 
 // The external coverage goes only from the files the in-repo run covered.
@@ -364,6 +371,11 @@ func TestDropExternalCoverage(t *testing.T) {
 	g.IngestCoverageLayer(map[string]FileCov{"a.go": line(1)}, ".anchors/unit.lcov", "unit", "t3")
 	if got := g.DropExternalCoverage(".anchors/unit.lcov", "unit"); len(got) != 1 || got[0] != "external/unit.lcov" {
 		t.Errorf("a unit run drops the external unit coverage, the entry with no layer read as unit: %v", got)
+	}
+	g.IngestCoverageLayer(map[string]FileCov{"a.go": line(2)}, "adhoc.lcov", "unit", "t4")
+	all := func(string) bool { return true }
+	if got := g.DropSupersededCoverage(".anchors/unit.lcov", "unit", all); len(got) != 1 || got[0] != "adhoc.lcov" {
+		t.Errorf("the suites the predicate names are dropped, never the run's own: %v", got)
 	}
 }
 

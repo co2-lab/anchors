@@ -1,6 +1,6 @@
 <!-- @anchors
   code: MGCMM
-  updated_at: 2026-12-05
+  updated_at: 2026-12-07
   layer: comando
 -->
 # MigrateCommand — the command the format error promises, bringing the map and the config up to this binary's format
@@ -56,6 +56,7 @@ machine makes the next agent migrate again and produce the same diff.
 | `MGCMM-B18` | Taking a spec's Dependencies table out proves nothing new: what held at the spec's revision before — its scenarios' proofs, its stamps — moves, in the map, to the content without the table. |
 | `MGCMM-B19` | Every run also moves the per-plan `-progress.md` files left into `anchors.progress.md` — each plan a demand, its phases stages, its items tasks weighing 1 as estimates — and deletes them, saying for each what it became; a dry run says it and writes nothing. No format step: it runs while one is left. |
 | `MGCMM-B20` | When the project crosses format 8, the examples of what the old binary read by itself are written into its anchors.yaml where it declared nothing (SYNTA), each field named, and what no example can say printed as `! by hand` — a binary file, a NUL in its first 8000 bytes, needing no comments —; this runs before the file codes, which write a header in each file's comments — read, under `--dry-run`, as the examples would make them. A configuration that does not load with the examples is not written. |
+| `MGCMM-B21` | When the project crosses format 9, the map is read and written back: its evidence moves to the signals file beside it and its edges name the nodes by key (GRPRG-B10, B11), and the command says the map's size before and after and the signals file's, asking to commit both; a dry run says it and writes nothing. (`migrateToSplitMap`) |
 | `MGCMM-B06` | After a real migration the command tells the user to commit it. |
 
 ## Invariants

@@ -2,7 +2,7 @@
 # @anchors
 #   code: MSFMA
 #   ref: MPSYN
-#   updated_at: 2026-11-16
+#   updated_at: 2026-12-07
 #   layer: feature
 
 @MPSYN
@@ -48,7 +48,7 @@ Feature: MapSyncForCommit — the commit carries the map a build of the commit m
   Scenario: With the tree ahead of the commit, the map on disk stays the tree's
     Given a tree with unstaged edits and a measurement of one of them in the map on disk
     When the commit is synced
-    Then the staged map is the commit's, the map on disk keeps the measurement, and with a clean tree both are the same
+    Then the staged map is the commit's, the map on disk keeps the measurement, and with a clean tree both are the same, its signals file staged with it
 
   @MPSYN-B07 @unit-level
   Scenario: What was measured after the last commit survives the next one

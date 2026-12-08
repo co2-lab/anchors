@@ -1236,9 +1236,9 @@ func TestPipelineDiagnosticaOConflitoDoMapa(t *testing.T) {
 		t.Error("o diagnóstico precisa cruzar os arquivos dos DOIS lados — só olhar se o " +
 			"mapa está no PR acusaria todo PR, e um aviso que sempre sai não é lido")
 	}
-	if !strings.Contains(texto, `[ "$comuns" = "anchors.graph.yaml" ]`) {
-		t.Error("a condição deve exigir que o mapa seja o ÚNICO comum: com mais arquivos " +
-			"em comum o conflito é de trabalho, e mandar rebasear esconderia isso")
+	if !strings.Contains(texto, `grep -vxE 'anchors\.graph\.yaml|anchors\.signals\.jsonl'`) || !strings.Contains(texto, `[ -z "$gerados" ]`) {
+		t.Error("a condição deve exigir que o mapa (e o seu arquivo de sinais) sejam os ÚNICOS " +
+			"comuns: com mais arquivos em comum o conflito é de trabalho, e mandar rebasear esconderia isso")
 	}
 
 	// O CAMINHO DE SAÍDA, não só o diagnóstico. Dizer "é o mapa" sem dizer o que fazer

@@ -28,7 +28,7 @@ func codeProject(t *testing.T, cfg, nodes string) string {
 	t.Helper()
 	root := t.TempDir()
 	writeFile(t, root, config.DefaultFile, cfg)
-	writeFile(t, root, mapx.DefaultPath, "version: 8\nnodes:\n"+nodes+"edges: []\n")
+	writeFile(t, root, mapx.DefaultPath, "version: 9\nnodes:\n"+nodes+"edges: []\n")
 	return root
 }
 
@@ -270,7 +270,7 @@ func mapWithCodes(t *testing.T) string {
 	t.Helper()
 	dir := t.TempDir()
 	p := filepath.Join(dir, "anchors.graph.yaml")
-	const y = `version: 8
+	const y = `version: 9
 nodes:
     - id: apps/mobile/src/features/auth/LoginScreen.spec.md
       kind: spec
@@ -505,7 +505,7 @@ func TestCodeReservesItsSuggestion(t *testing.T) {
 	git("commit", "-q", "-m", "init")
 	wt := filepath.Join(t.TempDir(), "wt")
 	git("worktree", "add", "-q", "--detach", wt)
-	writeFile(t, wt, mapx.DefaultPath, "version: 8\nnodes:\nedges: []\n")
+	writeFile(t, wt, mapx.DefaultPath, "version: 9\nnodes:\nedges: []\n")
 	common, _ := gitmeta.CommonDir(main)
 	old := []reservation{{Code: "OLDCD", Name: "old", At: time.Now().Add(-8 * 24 * time.Hour)}}
 	if err := saveReservations(filepath.Join(common, "anchors-reserved-codes.json"), old); err != nil {

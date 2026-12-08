@@ -12,10 +12,10 @@ lang: en
 # interativo, ou inferir do escaneamento que ele mesmo acabou de fazer (ele JÁ detectou
 # "código em: [cli/internal cli/cmd]" — e não usou; os caminhos daquele dia tinham o
 # prefixo `cli/`, que saiu quando o `go.mod` foi para a raiz).
-version: 8
-# The version floor: the newest key this file uses is `cache.per_file` (0.2.71). An older
+version: 9
+# The version floor: the map is in format 9 (0.2.73) — the evidence in anchors.signals.jsonl. An older
 # binary would refuse to load this file; with the floor it asks to be updated instead.
-min_version: 0.2.71
+min_version: 0.2.73
 # THE VERSION OF THE CLI: only in its tags (`v0.2.1`), with no file holding it — the release
 # builds it into the binary. Each release raises the patch; `anchors version` shows the next.
 versioning:

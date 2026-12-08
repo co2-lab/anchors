@@ -756,6 +756,7 @@
   "health.missing_signal.mutation_partial": "%d of %d file(s) with mutation signal — rest of code lacks this proof",
   "health.demand_plan_missing": "the plan %s of %s is not on disk — `anchors progress replan` points it at the plan's path, or `anchors progress drop` removes it when it holds no task",
   "health.demand_plan_shared": "the plan %s is developed by %s and again by %s — move the second one's tasks (`anchors progress move`) and `anchors progress drop` it",
+  "health.signals_untracked": "git tracks the map and not its signals file: the evidence measured on the map lives there since format 9, and a commit of the map alone leaves the other clones and the CI without the proofs — `git add anchors.signals.jsonl` and commit it with the map",
   "health.min_version_missing": "declares no `min_version` — a machine with an older Anchors refuses a file that uses a newer key (\"field … not found\"); `min_version: <the version you run>` makes it ask for the update instead (the anchors.yaml reference)",
   "health.slow_on_commit": "declared `cost: slow` and charged at every commit — `when: [pre-push, ci]` takes it out of the commit, `cache: {inputs: [...]}` keeps its verdict over the same inputs, and `verify: {fail_fast: true}` runs it only once the cheaper gates pass (`anchors guide gates`)",
   "health.invalid_skip_on": "unknown perspective in `skip_on`: %s (use `change` or `all`) — gate will not be skipped anywhere",

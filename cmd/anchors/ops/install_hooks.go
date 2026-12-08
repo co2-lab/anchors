@@ -222,6 +222,17 @@ func installMergeDrivers(root string) {
 		efeito: "`git merge` now MERGES the map stamps instead of merging it as text.",
 	})
 	installMergeDriver(root, mergeDriver{
+		nome:    "anchors-signals",
+		attr:    mapx.SignalsFile,
+		rotulo:  "anchors: merges the evidence measured on the map",
+		comando: "anchors map merge-signals %O %A %B",
+		assunto: "signals",
+		porque: "# The SIGNALS file holds the evidence measured on the map, a line per node. Two\n" +
+			"# branches that ingested would conflict as text; the driver keeps, for each node,\n" +
+			"# the side that ingested last. Register it with `anchors install-hooks`.",
+		efeito: "`git merge` now MERGES anchors.signals.jsonl node by node.",
+	})
+	installMergeDriver(root, mergeDriver{
 		nome:    "anchors-progress",
 		attr:    scan.ProgressFile,
 		rotulo:  "anchors: merges the project's progress",

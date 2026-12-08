@@ -75,11 +75,13 @@ The result is written to <ours>, which is what git expects.`,
 			// ausência: se um lado tem e o outro não, o que tem vence.
 			nosso, deles := args[1], args[2]
 
-			gNosso, err := mapx.Load(nosso)
+			// The sides are temporary files: the map alone, the signals file merged by its
+			// own driver (anchors-signals).
+			gNosso, err := mapx.LoadGraphOnly(nosso)
 			if err != nil {
 				return fmt.Errorf("read our side (%s): %w", nosso, err)
 			}
-			gDeles, err := mapx.Load(deles)
+			gDeles, err := mapx.LoadGraphOnly(deles)
 			if err != nil {
 				return fmt.Errorf("read the other side (%s): %w", deles, err)
 			}
@@ -123,7 +125,7 @@ The result is written to <ours>, which is what git expects.`,
 			mergeCommonNodes(gNosso, gDeles)
 			gNosso.Flow = mergeFlow(gNosso.Flow, gDeles.Flow)
 
-			if err := mapx.Save(gNosso, nosso); err != nil {
+			if err := mapx.SaveGraphOnly(gNosso, nosso); err != nil {
 				return fmt.Errorf("write the result: %w", err)
 			}
 			depois := countJudgments(gNosso)
@@ -259,9 +261,6 @@ func mergeCommonNodes(nosso, deles *mapx.Graph) {
 		if !ok {
 			continue
 		}
-		if o.Signal != nil && o.Rev == n.Rev {
-			n.Signal = o.Signal
-		}
 		if len(o.EvidenceKept) > 0 && len(n.EvidenceKept) == 0 && o.Rev == n.Rev {
 			n.EvidenceKept = o.EvidenceKept
 		}
@@ -327,4 +326,46 @@ func mergeFlow(nosso, deles *mapx.FlowGraph) *mapx.FlowGraph {
 		}
 	}
 	return out
+}
+
+// newSignalsMergeCmd is the merge driver of the signals file: each node's evidence by key, the
+// side that ingested last when both measured it. As text, git would keep both lines of a node
+// both branches measured, or ask for a hand resolution of a file nobody writes by hand.
+func newSignalsMergeCmd() *cobra.Command {
+	return &cobra.Command{
+		Use:   "merge-signals <base> <ours> <theirs>",
+		Short: "Signals merge driver: each node's evidence, the side that ingested last (git merge=anchors-signals)",
+		Long: `Resolves the merge of ` + "`" + mapx.SignalsFile + "`" + ` node by node: a node one side measured keeps
+that side's evidence, a node both measured keeps the side that ingested last.
+
+Not meant to be run by hand; ` + "`anchors install-hooks`" + ` registers it:
+
+  # .gitattributes
+  ` + mapx.SignalsFile + ` merge=anchors-signals
+
+  # once per clone
+  git config merge.anchors-signals.driver "anchors map merge-signals %O %A %B"
+
+The result is written to <ours>, which is what git expects.`,
+		Args: cobra.ExactArgs(3),
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ours, err := os.ReadFile(args[1])
+			if err != nil {
+				return fmt.Errorf("read our side (%s): %w", args[1], err)
+			}
+			theirs, err := os.ReadFile(args[2])
+			if err != nil {
+				return fmt.Errorf("read the other side (%s): %w", args[2], err)
+			}
+			merged, err := mapx.MergeSignals(ours, theirs)
+			if err != nil {
+				return err
+			}
+			if err := os.WriteFile(args[1], merged, 0o644); err != nil {
+				return fmt.Errorf("write the result: %w", err)
+			}
+			fmt.Fprintln(os.Stderr, "anchors: signals merged — each node's evidence from the side that ingested last")
+			return nil
+		},
+	}
 }

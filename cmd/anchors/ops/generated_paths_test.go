@@ -42,6 +42,8 @@ func TestGeneratedPathsRegexSeparatesNoiseFromDivergence(t *testing.T) {
 	}
 	for path, generated := range map[string]bool{
 		"anchors.graph.yaml":         true,
+		"anchors.signals.jsonl":      true,
+		"sub/anchors.signals.jsonl":  false,
 		"docs/architecture.md":       true,
 		"plans/0001-progress.md":     true,
 		"anchors.progress.md":        true,
@@ -73,8 +75,8 @@ func TestGeneratedPathsLinesAndConfigRequired(t *testing.T) {
 	if got := strings.Join(strings.Fields(lines), "|"); got != strings.TrimSpace(alt) {
 		t.Errorf("lines %q and the alternation %q disagree", lines, alt)
 	}
-	if n := len(strings.Fields(lines)); n != 4 {
-		t.Errorf("want four patterns (map, docs, progress file, legacy progress), got %d:\n%s", n, lines)
+	if n := len(strings.Fields(lines)); n != 5 {
+		t.Errorf("want five patterns (map, signals, docs, progress file, legacy progress), got %d:\n%s", n, lines)
 	}
 	if _, err := generatedPaths(t, t.TempDir()); err == nil {
 		t.Error("a project without anchors.yaml must be refused")

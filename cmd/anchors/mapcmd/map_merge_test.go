@@ -386,3 +386,40 @@ func TestMergeCommonNodes_keptEvidence(t *testing.T) {
 		t.Error("a declaration of another revision does not come")
 	}
 }
+
+// The merge driver's sides are temporary files: the map alone is read and written, and the
+// signals file has its own driver.
+func TestSignalsMergeDriver(t *testing.T) {
+	t.Run("MPMRM-B09: The map merges alone, and the signals file by its own driver", func(t *testing.T) {})
+	dir := t.TempDir()
+	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "a.go", Rev: "r1", Signal: &mapx.TestSignal{Passed: 1}}}}
+	ours := filepath.Join(dir, ".merge_file_ours")
+	theirs := filepath.Join(dir, ".merge_file_theirs")
+	if err := mapx.SaveGraphOnly(g, ours); err != nil {
+		t.Fatal(err)
+	}
+	if err := mapx.SaveGraphOnly(g, theirs); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := runMerge(t, ours, ours, theirs); err != nil {
+		t.Fatal(err)
+	}
+	if entries, _ := os.ReadDir(dir); len(entries) != 2 {
+		t.Errorf("the map merge writes nothing beside the temporary files: %v", entries)
+	}
+	k := mapx.NodeKey("a.go")
+	a := filepath.Join(dir, "ours.jsonl")
+	b := filepath.Join(dir, "theirs.jsonl")
+	os.WriteFile(a, []byte(`{"n":"`+k+`","signal":{"passed":1,"ingested_at":"2026-12-01"}}`+"\n"), 0o644)
+	os.WriteFile(b, []byte(`{"n":"`+k+`","signal":{"passed":5,"ingested_at":"2026-12-02"}}`+"\n"), 0o644)
+	cmd := newSignalsMergeCmd()
+	cmd.SetArgs([]string{a, a, b})
+	cmd.SetOut(io.Discard)
+	cmd.SetErr(io.Discard)
+	if err := cmd.Execute(); err != nil {
+		t.Fatal(err)
+	}
+	if got, _ := os.ReadFile(a); !strings.Contains(string(got), `"passed":5`) {
+		t.Errorf("the signals driver writes the merge to our side, the side that ingested last: %s", got)
+	}
+}

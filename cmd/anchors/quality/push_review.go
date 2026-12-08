@@ -299,12 +299,12 @@ func owedCommits(root, file string, revs []string) ([]pushreview.Commit, []strin
 	var files []string
 	for _, c := range all {
 		fs := pushreview.Files(root, c.Hash)
-		if pushreview.Exempt(fs, file, mapx.DefaultPath) {
+		if pushreview.Exempt(fs, file, mapx.DefaultPath, mapx.SignalsFile) {
 			continue
 		}
 		owed = append(owed, c)
 		for _, f := range fs {
-			if !seen[f] && !pushreview.IsReview(f, file) && f != mapx.DefaultPath {
+			if !seen[f] && !pushreview.IsReview(f, file) && f != mapx.DefaultPath && f != mapx.SignalsFile {
 				seen[f] = true
 				files = append(files, f)
 			}
@@ -523,10 +523,8 @@ func staleBeyond(g *mapx.Graph, confronted map[string]bool) int {
 
 // mapAt is the map as a commit holds it, or the map on disk when the commit holds none.
 func mapAt(root, rev string) *mapx.Graph {
-	if b, ok := gitmeta.AtCommit(root, rev, mapx.DefaultPath); ok {
-		if g, err := mapx.LoadBytes(b, mapx.DefaultPath); err == nil {
-			return g
-		}
+	if g := mapAtGit(root, rev+":"); g != nil {
+		return g
 	}
 	g, err := mapx.Load(filepath.Join(root, mapx.DefaultPath))
 	if err != nil {

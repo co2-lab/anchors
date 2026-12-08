@@ -67,7 +67,26 @@ anchors inspect BILL-B01
 
 ---
 
-## 4. Related Concepts
+## 4. Where the Graph Lives
+
+The graph is versioned in two files at the project's root, both written by Anchors and committed by the team:
+
+| File | Holds | Changes when |
+| --- | --- | --- |
+| `anchors.graph.yaml` | the structure: nodes, layers, edges, stamps and judgments | the code, the specs or the configuration change |
+| `anchors.signals.jsonl` | the evidence measured on the nodes: proofs, coverage, mutation, run times, the proofs set aside | a test run is ingested (`anchors test`, `anchors ingest`) |
+
+The evidence changes at every ingestion with no line of code changed, so it lives apart: the map's diff stays about structure, and neither file grows past what a git host accepts. The signals file has one compact JSON line per measured node, so a merge and a diff deal with the nodes that changed. Neither file is compressed: git stores text as deltas, and a compressed file would change whole at every write.
+
+Inside both files a node is named by a **key** — the first twelve hex digits of the sha256 of its path —, and its path is written once, as the node's `id:`. The edges' ends and the files a test's closure read carry the key. `anchors map show <file>` reads them back as paths.
+
+`anchors install-hooks` registers a merge driver for each file: the map's unites the stamps of both sides, and the signals file's keeps, for each node, the side that ingested last. Commit the two files together; a map written by an Anchors before format 9 is converted by `anchors migrate`.
+
+A report no suite of `tests:` declares — a run of a few tests under a name of its own — is kept under its path until a full run of the declared suite measures the same scenarios or files again, and then dropped. Ingest a partial run under the declared suite's report path, or name it with `--suite`, so it replaces instead of piling up.
+
+---
+
+## 5. Related Concepts
 
 - [The Unit](/docs/concepts/unit/): The local cluster of nodes forming each unit.
 - [Project Layers](/docs/layers/): The architectural boundaries defining allowed edges in the graph.

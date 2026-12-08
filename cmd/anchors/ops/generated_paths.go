@@ -63,7 +63,7 @@ It is a single source: when a path changes, every project follows.`,
 
 			// O MAPA é o gerado por excelência: derivado da árvore, com merge driver
 			// próprio (`anchors map merge`).
-			padroes := []string{"^" + regexEscape(mapx.DefaultPath) + "$"}
+			padroes := []string{"^" + regexEscape(mapx.DefaultPath) + "$", "^" + regexEscape(mapx.SignalsFile) + "$"}
 
 			// A DOCUMENTAÇÃO COMPILADA. Hoje o diretório é a constante `doct.OutDir` — não
 			// é declarável, e por isso o ganho aqui não é "ler a config": é a lista sair de

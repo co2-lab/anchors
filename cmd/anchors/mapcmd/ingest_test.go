@@ -117,7 +117,7 @@ func TestIngest_fullRunDropsTheExternalSuite(t *testing.T) {
 
 	writeProjectFile(t, root, "reports/junit.xml", junitReport)
 	out := runCmd(t, newIngestCmd(), "--root", root, "--junit", filepath.Join(root, "reports/junit.xml"))
-	if !strings.Contains(out, "dropped, from 1 suite(s) ingested from outside the repository, what this run measured again") {
+	if !strings.Contains(out, "dropped, from 1 report(s) ingested from outside the repository or declared by no suite, what this run measured again") {
 		t.Errorf("the external suite was not dropped:\n%s", out)
 	}
 	spec := node(t, root, "src/login.spec.md").Signal
@@ -125,6 +125,30 @@ func TestIngest_fullRunDropsTheExternalSuite(t *testing.T) {
 		if strings.HasPrefix(suite, mapx.ExternalSuitePrefix) {
 			t.Errorf("the external suite is still in the map: %v", spec.ProvenBySuite)
 		}
+	}
+}
+
+// A report no suite declares — a run of a few tests under a name of its own — is superseded
+// by a full run of the declared suite; it supersedes nothing itself.
+func TestIngest_declaredSuiteSupersedesUndeclaredReports(t *testing.T) {
+	t.Run("NGSTI-B31: A full run of a declared suite drops what reports no suite declares measured again", func(t *testing.T) {})
+	root := fixtureProjectWith(t, "tests:\n  - layer: unit\n    run: \"true\"\n    junit: reports/junit.xml\n", fixtureSpec)
+	writeProjectFile(t, root, "reports/junit-task1.xml", junitReport)
+	if out := runCmd(t, newIngestCmd(), "--root", root, "--junit", filepath.Join(root, "reports/junit-task1.xml")); !strings.Contains(out, "reports/junit-task1.xml is no suite's report") || !strings.Contains(out, "--suite") {
+		t.Errorf("an undeclared report is told it is kept apart, and how to replace:\n%s", out)
+	}
+	writeProjectFile(t, root, "reports/junit-task2.xml", junitReport)
+	if out := runCmd(t, newIngestCmd(), "--root", root, "--junit", filepath.Join(root, "reports/junit-task2.xml")); strings.Contains(out, "dropped") {
+		t.Errorf("an undeclared report supersedes nothing:\n%s", out)
+	}
+	writeProjectFile(t, root, "reports/junit.xml", junitReport)
+	out := runCmd(t, newIngestCmd(), "--root", root, "--junit", filepath.Join(root, "reports/junit.xml"))
+	if !strings.Contains(out, "dropped, from 2 report(s)") {
+		t.Errorf("the declared suite's full run drops the two undeclared reports:\n%s", out)
+	}
+	spec := node(t, root, "src/login.spec.md").Signal
+	if len(spec.ProvenBySuite) != 1 || spec.ProvenBySuite["reports/junit.xml"] == nil {
+		t.Errorf("only the declared suite's proof stays: %v", spec.ProvenBySuite)
 	}
 }
 

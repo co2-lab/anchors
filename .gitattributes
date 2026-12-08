@@ -14,3 +14,19 @@
 *.woff binary
 *.woff2 binary
 *.ttf binary
+
+# The MAP is derived, and git merges it as TEXT — erasing judgment stamps
+# with no conflict and no warning (measured: 62 at once). The driver merges the
+# stamps from both sides. Register it with `anchors install-hooks`.
+anchors.graph.yaml merge=anchors-map
+
+# The SIGNALS file holds the evidence measured on the map, a line per node. Two
+# branches that ingested would conflict as text; the driver keeps, for each node,
+# the side that ingested last. Register it with `anchors install-hooks`.
+anchors.signals.jsonl merge=anchors-signals
+
+# The PROGRESS is changed by every agent that adds or finishes a task, and two
+# branches change it at once: as text, git asks for a manual resolution every time.
+# The driver merges both sides by id — what each added stays, done beats open, and
+# an id both created for different work is renumbered on one side.
+anchors.progress.md merge=anchors-progress

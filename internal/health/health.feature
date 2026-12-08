@@ -208,6 +208,12 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     When the doctor runs, then in a project with no progress file, and with one edited by hand
     Then the gone plan and the shared one are warned on their demands, then nothing, and nothing
 
+  @DCTRO-B34 @unit-level
+  Scenario: A map git tracks with its signals file untracked is a warning with the command
+    Given a repository with a map and no signals file, then a signals file, then the map tracked, then both
+    When the doctor runs at each step
+    Then only the map tracked with its signals file untracked is a warning, naming `git add anchors.signals.jsonl`
+
   @DCTRO-B33 @unit-level
   Scenario: A configuration with no version floor is noted, with the way to declare it
     Given a configuration with no min_version, one declaring 0.2.71, and none

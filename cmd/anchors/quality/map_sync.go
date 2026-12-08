@@ -139,7 +139,7 @@ func syncMapForCommit(absRoot string, cfg *config.Config, bumped []touchDecision
 	if apart {
 		return fmt.Sprintf("· map: the commit's map staged apart — %d governed file(s) differ in the tree, and the map on disk keeps them (%d staged file(s) dated today, %d re-dated kept their proofs)", len(ahead), staged, len(bumped)), nil
 	}
-	if err := exec.Command("git", "-C", absRoot, "add", "--", mapx.DefaultPath).Run(); err != nil {
+	if err := exec.Command("git", append([]string{"-C", absRoot, "add", "--"}, mapFiles(absRoot)...)...).Run(); err != nil {
 		return "", fmt.Errorf("stage the map: %w", err)
 	}
 	return fmt.Sprintf("· map: written as the commit will have it and staged (%d staged file(s) dated today, %d re-dated kept their proofs)", staged, len(bumped)), nil
@@ -152,15 +152,32 @@ func stageMapBlob(absRoot string, g *mapx.Graph) error {
 		return err
 	}
 	defer os.RemoveAll(dir)
-	tmp := filepath.Join(dir, "map.yaml")
+	tmp := filepath.Join(dir, mapx.DefaultPath)
 	if err := mapx.Save(g, tmp); err != nil {
 		return err
 	}
-	b, err := os.ReadFile(tmp)
-	if err != nil {
-		return err
+	for _, rel := range []string{mapx.DefaultPath, mapx.SignalsFile} {
+		b, err := os.ReadFile(filepath.Join(dir, rel))
+		if os.IsNotExist(err) && rel == mapx.SignalsFile {
+			continue // nothing measured: no signals file to stage
+		}
+		if err != nil {
+			return err
+		}
+		if err := stageBlob(absRoot, rel, b); err != nil {
+			return err
+		}
 	}
-	return stageBlob(absRoot, mapx.DefaultPath, b)
+	return nil
+}
+
+// mapFiles are the map's files to stage: the map, and its signals file when there is one.
+func mapFiles(absRoot string) []string {
+	files := []string{mapx.DefaultPath}
+	if _, err := os.Stat(filepath.Join(absRoot, mapx.SignalsFile)); err == nil {
+		files = append(files, mapx.SignalsFile)
+	}
+	return files
 }
 
 // syncProgressForCommit points each demand whose plan the commit moves (`git mv`) at the plan's

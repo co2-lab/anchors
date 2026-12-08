@@ -2,7 +2,7 @@
 # @anchors
 #   code: IHFNS
 #   ref: INHKN
-#   updated_at: 2026-11-11
+#   updated_at: 2026-12-07
 #   layer: feature
 
 @INHKN
@@ -77,11 +77,11 @@ Feature: InstallHooks — the git hooks that confront every commit and push with
     And the second succeeds
 
   @INHKN-B11 @unit-level
-  Scenario: Both merge drivers are registered in git config and .gitattributes
+  Scenario: The three merge drivers are registered in git config and .gitattributes
     Given a governed repository
     When install-hooks runs
-    Then .gitattributes holds "anchors.graph.yaml merge=anchors-map" and "anchors.progress.md merge=anchors-progress" once
-    And git config holds both driver commands
+    Then .gitattributes holds "anchors.graph.yaml merge=anchors-map", "anchors.signals.jsonl merge=anchors-signals" and "anchors.progress.md merge=anchors-progress" once
+    And git config holds the three driver commands
 
   @INHKN-I01 @unit-level
   Scenario: Reinstalling never duplicates an attribute line nor damages the user's lines

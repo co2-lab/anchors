@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:62ab46d8927db762 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:257ccf34980c6fb7 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1612,6 +1612,8 @@ is what the test proves.
 
 - [A full run of a suite inside the repository drops the suites ingested from outside it](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B08`
 
+- [A full run of a declared suite drops what reports no suite declares measured again](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B31`
+
 - [A partial run or another external report drops no external suite](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B09`
 
 - [When two report paths name the same node the path equal to the node id wins](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B10`
@@ -1789,6 +1791,8 @@ is what the test proves.
 - [An unreadable side fails the merge naming the side](layers/comando.md#mpmrm--mapmerge--the-git-merge-driver-that-unites-two-versions-of-the-map-instead-of-merging-text) `MPMRM-E01`
 
 - [A call with two paths is refused](layers/comando.md#mpmrm--mapmerge--the-git-merge-driver-that-unites-two-versions-of-the-map-instead-of-merging-text) `MPMRM-E02`
+
+- [The map merges alone, and the signals file by its own driver](layers/comando.md#mpmrm--mapmerge--the-git-merge-driver-that-unites-two-versions-of-the-map-instead-of-merging-text) `MPMRM-B09`
 
 - [The navigation is printed screen by screen, each with where it leads, sorted](layers/comando.md#mncmp--mapnav--the-apps-navigation-screen-by-screen) `MNCMP-B01`
 
@@ -2260,7 +2264,7 @@ is what the test proves.
 
 - [The pre-push refuses a binary older than the remote's minimum version](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote) `INHKN-B10`
 
-- [Both merge drivers are registered in git config and .gitattributes](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote) `INHKN-B11`
+- [The three merge drivers are registered in git config and .gitattributes](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote) `INHKN-B11`
 
 - [Reinstalling never duplicates an attribute line nor damages the user's lines](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote) `INHKN-I01`
 
@@ -2337,6 +2341,8 @@ is what the test proves.
 - [The per-plan progress files are moved into anchors.progress.md](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format) `MGCMM-B19`
 
 - [Crossing format 8 writes the families' examples before the file codes](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format) `MGCMM-B20`
+
+- [Crossing format 9 moves the map's evidence to its signals file and names its nodes by key](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format) `MGCMM-B21`
 
 - [The modules Anchors has](layers/comando.md#mdlou--module--the-conformance-modules-their-gates-and-the-block-that-adopts-one) `MDLOU-B01`
 
@@ -7428,6 +7434,8 @@ is what the test proves.
 
 - [A demand whose plan does not hold is reported](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B31`
 
+- [A map git tracks with its signals file untracked is a warning with the command](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B34`
+
 - [A configuration with no version floor is noted, with the way to declare it](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B33`
 
 - [A slow gate charged at every commit is noted, with the ways out](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B32`
@@ -8706,7 +8714,7 @@ is what the test proves.
 
 - [The newer-map refusal never names the migration command](layers/mapa.md#mpfrm-b05--the-newer-map-refusal-never-names-the-migration-command) `MPFRM-B05`
 
-- [Exactly format 8 is readable](layers/mapa.md#mpfrm-i01--exactly-format-8-is-readable) `MPFRM-I01`
+- [Exactly format 9 is readable](layers/mapa.md#mpfrm-i01--exactly-format-9-is-readable) `MPFRM-I01`
 
 - [Format 1 is migrated, not read](layers/mapa.md#mpfrm-x01--format-1-is-migrated-not-read) `MPFRM-X01`
 
@@ -8995,6 +9003,18 @@ is what the test proves.
 - [An empty signal loads as no signal](layers/mapa.md#grprg-b07--an-empty-signal-loads-as-no-signal) `GRPRG-B07`
 
 - [The map is written a node and an edge at a time, in the very bytes the whole graph marshals to](layers/mapa.md#grprg-b09--the-map-is-written-a-node-and-an-edge-at-a-time-in-the-very-bytes-the-whole-graph-marshals-to) `GRPRG-B09`
+
+- [The evidence is written to the signals file, a line per measured node, and the map holds none](layers/mapa.md#grprg-b10--the-evidence-is-written-to-the-signals-file-a-line-per-measured-node-and-the-map-holds-none) `GRPRG-B10`
+
+- [The edges' ends and the files a closure read are named by key, and read back as paths](layers/mapa.md#grprg-b11--the-edges-ends-and-the-files-a-closure-read-are-named-by-key-and-read-back-as-paths) `GRPRG-B11`
+
+- [Two paths with one key, or an edge's end that is another node's key, are refused naming both](layers/mapa.md#grprg-b12--two-paths-with-one-key-or-an-edges-end-that-is-another-nodes-key-are-refused-naming-both) `GRPRG-B12`
+
+- [Merging the signals file keeps each node's side that ingested last, ours on a tie, with both sides' proofs set aside](layers/mapa.md#grprg-b13--merging-the-signals-file-keeps-each-nodes-side-that-ingested-last-ours-on-a-tie-with-both-sides-proofs-set-aside) `GRPRG-B13`
+
+- [A map that still holds its evidence and its edges by path is read whole, and the next save moves the evidence out](layers/mapa.md#grprg-b14--a-map-that-still-holds-its-evidence-and-its-edges-by-path-is-read-whole-and-the-next-save-moves-the-evidence-out) `GRPRG-B14`
+
+- [The map alone is read and written with no signals file, for the merge driver's temporary sides](layers/mapa.md#grprg-b15--the-map-alone-is-read-and-written-with-no-signals-file-for-the-merge-drivers-temporary-sides) `GRPRG-B15`
 
 - [With code as the anchor a code file tests through its own name](layers/mapa.md#tsunt-b01--with-code-as-the-anchor-a-code-file-tests-through-its-own-name) `TSUNT-B01`
 

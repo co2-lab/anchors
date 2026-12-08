@@ -1,6 +1,6 @@
 <!-- @anchors
   code: MPFRM
-  updated_at: 2026-10-16
+  updated_at: 2026-12-07
   layer: mapa
 -->
 # MapFormat — the map's format number decides whether this binary may read it
@@ -48,7 +48,7 @@ ignores.
 
 | Rule | Always holds | How it is proven |
 | --- | --- | --- |
-| `MPFRM-I01` | The binary writes format 8 and reads only format 8 — format 8 moved what the core knew of a language into the project's dialect, and a project not migrated would have its headers and flags read in no file; every other format is refused. | walks every format from below the range to above it and checks accept or refuse for each |
+| `MPFRM-I01` | The binary writes format 9 and reads only format 9 — format 9 moved the measured evidence into the signals file beside the map and named the edges' ends by key, and a map not migrated would hold edges an older reader takes as pointing nowhere; every other format is refused. | walks every format from below the range to above it and checks accept or refuse for each |
 
 ## Constraints
 

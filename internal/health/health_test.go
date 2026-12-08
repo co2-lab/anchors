@@ -821,6 +821,35 @@ func TestCheckLooseDemands(t *testing.T) {
 }
 
 // Reported from a project: a commit took forty minutes, its hook running the slow gates.
+func TestCheckSignalsUntracked(t *testing.T) {
+	t.Run("DCTRO-B34: A map git tracks with its signals file untracked is a warning with the command", func(t *testing.T) {})
+	root := t.TempDir()
+	git := func(args ...string) {
+		t.Helper()
+		if out, err := exec.Command("git", append([]string{"-C", root, "-c", "user.email=t@t", "-c", "user.name=t"}, args...)...).CombinedOutput(); err != nil {
+			t.Skipf("git %v: %v %s", args, err, out)
+		}
+	}
+	git("init", "-q")
+	os.WriteFile(filepath.Join(root, mapx.DefaultPath), []byte("version: 9\n"), 0o644)
+	if got := checkSignalsUntracked(root); len(got) != 0 {
+		t.Errorf("no signals file, nothing: %+v", got)
+	}
+	os.WriteFile(filepath.Join(root, mapx.SignalsFile), []byte("{}\n"), 0o644)
+	if got := checkSignalsUntracked(root); len(got) != 0 {
+		t.Errorf("a map git does not track, nothing: %+v", got)
+	}
+	git("add", mapx.DefaultPath)
+	got := checkSignalsUntracked(root)
+	if len(got) != 1 || got[0].Check != "signals-untracked" || got[0].Severity != Warn || !strings.Contains(got[0].Detail, "git add anchors.signals.jsonl") {
+		t.Errorf("the map tracked and its signals file not is a warning with the command: %+v", got)
+	}
+	git("add", mapx.SignalsFile)
+	if got := checkSignalsUntracked(root); len(got) != 0 {
+		t.Errorf("both tracked, nothing: %+v", got)
+	}
+}
+
 func TestCheckMinVersion(t *testing.T) {
 	t.Run("DCTRO-B33: A configuration with no version floor is noted, with the way to declare it", func(t *testing.T) {})
 	got := checkMinVersion(&config.Config{})

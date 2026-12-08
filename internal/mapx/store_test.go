@@ -97,7 +97,7 @@ func TestSaveStampsTheCurrentFormatAndTheHeader(t *testing.T) {
 	if !strings.HasPrefix(text, "# anchors.graph.yaml — ") || !strings.Contains(strings.SplitN(text, "\n", 2)[0], "anchors map build") {
 		t.Errorf("the file must open with the fixed comment header; got:\n%s", text)
 	}
-	if !strings.Contains(text, "\nversion: 8\n") || !strings.Contains(text, "\ngenerated_by: 0.1.10\n") {
+	if !strings.Contains(text, "\nversion: 9\n") || !strings.Contains(text, "\ngenerated_by: 0.1.10\n") {
 		t.Errorf("the save must stamp the current format and the running release; got:\n%s", text)
 	}
 	if _, err := Load(p); err != nil {
@@ -139,7 +139,7 @@ func TestLoadRefusesAnUnreadableFormat(t *testing.T) {
 	t.Run("GRPRG-B05: Loading a map in an unreadable format is refused", func(t *testing.T) {})
 	t.Run("GRPRG-X01: An unreadable map yields no graph at all", func(t *testing.T) {})
 	dir := t.TempDir()
-	for _, v := range []string{"1", "9"} {
+	for _, v := range []string{"1", "8", "10"} {
 		p := filepath.Join(dir, "m"+v+".yaml")
 		os.WriteFile(p, []byte("version: "+v+"\nnodes:\n  - id: a\n    kind: code\n    rev: r1\nedges: []\n"), 0o644)
 		g, err := Load(p)
@@ -231,4 +231,135 @@ func TestSaveWritesTheWholeGraphsBytes(t *testing.T) {
 			}
 		}
 	})
+}
+
+// The evidence leaves the map for the signals file beside it, and the map names its nodes by
+// key: a project's map passed 50 MB, most of it evidence and repeated paths.
+func TestSaveKeepsTheEvidenceBesideTheMap(t *testing.T) {
+	t.Run("GRPRG-B10: The evidence is written to the signals file, a line per measured node, and the map holds none", func(t *testing.T) {})
+	t.Run("GRPRG-B11: The edges' ends and the files a closure read are named by key, and read back as paths", func(t *testing.T) {})
+	defer func(old string) { GeneratedBy = old }(GeneratedBy)
+	GeneratedBy = "dev"
+	g := &Graph{
+		Nodes: []Node{
+			{ID: "a.spec.md", Kind: KindSpec, Rev: "r1", Signal: &TestSignal{ProvenCodes: []string{"AAAAA-B01"}, ClosureRev: map[string]string{"a.go": "r2", "outside.png": "r9"}},
+				ParkedProofs: []ParkedProof{{Suite: "unit.xml", Rev: "r0", Codes: []string{"AAAAA-B01"}}}},
+			{ID: "a.go", Kind: KindCode, Rev: "r2"},
+			{ID: "b.go", Kind: KindCode, Rev: "r3", Signal: &TestSignal{CoveredLines: 2, TotalLines: 2}},
+		},
+		Edges: []Edge{{From: "a.spec.md", To: "a.go", Type: EdgeSpecifies}, {From: "a.go", To: "vendor/x.go", Type: EdgeDependsOn}},
+	}
+	dir := t.TempDir()
+	p := filepath.Join(dir, DefaultPath)
+	if err := Save(g, p); err != nil {
+		t.Fatal(err)
+	}
+	graph, _ := os.ReadFile(p)
+	signals, err := os.ReadFile(filepath.Join(dir, SignalsFile))
+	if err != nil {
+		t.Fatalf("the signals file is written beside the map: %v", err)
+	}
+	if strings.Contains(string(graph), "signal") || strings.Contains(string(graph), "parked") {
+		t.Errorf("the map holds no evidence:\n%s", graph)
+	}
+	lines := strings.Split(strings.TrimSpace(string(signals)), "\n")
+	if len(lines) != 2 || !strings.HasPrefix(lines[0], `{"n":"`+NodeKey("a.spec.md")+`"`) || !strings.HasPrefix(lines[1], `{"n":"`+NodeKey("b.go")+`"`) {
+		t.Errorf("a line per measured node, in the map's order:\n%s", signals)
+	}
+	if !strings.Contains(lines[0], `"`+NodeKey("a.go")+`":"r2"`) || !strings.Contains(lines[0], `"outside.png":"r9"`) {
+		t.Errorf("a closure's file the map has is named by key, one it has not by path:\n%s", lines[0])
+	}
+	if !strings.Contains(string(graph), "from: "+NodeKey("a.spec.md")) || !strings.Contains(string(graph), "to: vendor/x.go") {
+		t.Errorf("an edge's end the map has is named by key, one it has not by path:\n%s", graph)
+	}
+	back, err := Load(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(back, g) {
+		t.Errorf("the graph read back is the one saved:\nsaved  %+v\nloaded %+v", g, back)
+	}
+	if err := Save(&Graph{Nodes: []Node{{ID: "c.go", Rev: "r"}}}, filepath.Join(t.TempDir(), DefaultPath)); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(filepath.Join(filepath.Dir(p), "x", SignalsFile)); err == nil {
+		t.Errorf("nothing measured: no signals file is written")
+	}
+}
+
+func TestSaveRefusesAKeyTwoPathsShare(t *testing.T) {
+	t.Run("GRPRG-B12: Two paths with one key, or an edge's end that is another node's key, are refused naming both", func(t *testing.T) {})
+	defer func() { nodeKey = NodeKey }()
+	nodeKey = func(string) string { return "000000000000" }
+	err := Save(&Graph{Nodes: []Node{{ID: "a.go"}, {ID: "b.go"}}}, filepath.Join(t.TempDir(), DefaultPath))
+	if err == nil || !strings.Contains(err.Error(), `"a.go" and "b.go" share the key 000000000000`) {
+		t.Errorf("two paths with one key are refused naming both: %v", err)
+	}
+	nodeKey = NodeKey
+	err = Save(&Graph{Nodes: []Node{{ID: "a.go"}}, Edges: []Edge{{From: "a.go", To: NodeKey("a.go")}}}, filepath.Join(t.TempDir(), DefaultPath))
+	if err == nil || !strings.Contains(err.Error(), "is not a node and is the key of \"a.go\"") {
+		t.Errorf("an edge's end that is a node's key, and no node, is refused: %v", err)
+	}
+}
+
+func TestMergeSignals(t *testing.T) {
+	t.Run("GRPRG-B13: Merging the signals file keeps each node's side that ingested last, ours on a tie, with both sides' proofs set aside", func(t *testing.T) {})
+	line := func(n, at, passed string, parked ...string) string {
+		var p []string
+		for _, s := range parked {
+			p = append(p, `{"suite":"`+s+`","rev":"r"}`)
+		}
+		out := `{"n":"` + n + `","signal":{"passed":` + passed + `,"ingested_at":"` + at + `"}`
+		if len(p) > 0 {
+			out += `,"parked":[` + strings.Join(p, ",") + `]`
+		}
+		return out + "}\n"
+	}
+	ours := line("aaaaaaaaaaaa", "2026-12-01", "1", "u") + line("bbbbbbbbbbbb", "2026-12-05", "2")
+	theirs := line("bbbbbbbbbbbb", "2026-12-03", "9", "e") + line("aaaaaaaaaaaa", "2026-12-02", "3", "u") + line("cccccccccccc", "2026-12-01", "4")
+	got, err := MergeSignals([]byte(ours), []byte(theirs))
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := `{"n":"aaaaaaaaaaaa","signal":{"passed":3,"ingested_at":"2026-12-02"},"parked":[{"suite":"u","rev":"r"}]}` + "\n" +
+		`{"n":"bbbbbbbbbbbb","signal":{"passed":2,"ingested_at":"2026-12-05"},"parked":[{"suite":"e","rev":"r"}]}` + "\n" +
+		`{"n":"cccccccccccc","signal":{"passed":4,"ingested_at":"2026-12-01"}}` + "\n"
+	if string(got) != want {
+		t.Errorf("got\n%s\nwant\n%s", got, want)
+	}
+	if _, err := MergeSignals([]byte("{"), nil); err == nil || !strings.Contains(err.Error(), "our side, line 1") {
+		t.Errorf("an unreadable side is refused naming it: %v", err)
+	}
+}
+
+func TestLoadTakesEvidenceStillInTheMap(t *testing.T) {
+	t.Run("GRPRG-B14: A map that still holds its evidence and its edges by path is read whole, and the next save moves the evidence out", func(t *testing.T) {})
+	t.Run("GRPRG-B15: The map alone is read and written with no signals file, for the merge driver's temporary sides", func(t *testing.T) {})
+	dir := t.TempDir()
+	p := filepath.Join(dir, DefaultPath)
+	old := "version: 9\nnodes:\n  - id: a.go\n    kind: code\n    rev: r1\n    signal:\n      passed: 2\n  - id: b.go\n    kind: code\n    rev: r2\nedges:\n  - from: a.go\n    to: b.go\n    type: depends-on\n"
+	if err := os.WriteFile(p, []byte(old), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	g, err := Load(p)
+	if err != nil || g.Nodes[0].Signal == nil || g.Nodes[0].Signal.Passed != 2 || g.Edges[0].To != "b.go" {
+		t.Fatalf("the evidence inline and the edges by path are read: %+v %v", g, err)
+	}
+	if err := Save(g, p); err != nil {
+		t.Fatal(err)
+	}
+	if b, _ := os.ReadFile(filepath.Join(dir, SignalsFile)); !strings.Contains(string(b), `"passed":2`) {
+		t.Errorf("the next save moves the evidence out: %s", b)
+	}
+	tmp := filepath.Join(t.TempDir(), ".merge_file_x")
+	if err := SaveGraphOnly(g, tmp); err != nil {
+		t.Fatal(err)
+	}
+	if entries, _ := os.ReadDir(filepath.Dir(tmp)); len(entries) != 1 {
+		t.Errorf("the map alone is written, nothing beside it: %v", entries)
+	}
+	only, err := LoadGraphOnly(tmp)
+	if err != nil || only.Nodes[0].Signal != nil || only.Edges[0].To != "b.go" {
+		t.Errorf("the map alone is read, its keys resolved: %+v %v", only, err)
+	}
 }

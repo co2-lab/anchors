@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"os/exec"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -197,12 +198,12 @@ func sameHash(a, b string) bool {
 // Exempt says whether a commit owes no review: it changes nothing but the reviews and the map —
 // the evidence of a review, which a review of itself would never end. The reviews are a file,
 // or a folder when the path ends in `/`.
-func Exempt(files []string, reviews, mapFile string) bool {
+func Exempt(files []string, reviews string, mapFiles ...string) bool {
 	if len(files) == 0 {
 		return false
 	}
 	for _, f := range files {
-		if f != mapFile && !IsReview(f, reviews) {
+		if !slices.Contains(mapFiles, f) && !IsReview(f, reviews) {
 			return false
 		}
 	}

@@ -151,13 +151,15 @@ jobs:
             --jq '[.files[].filename] | sort | .[]' 2>/dev/null || echo "")
           comuns=$(comm -12 <(printf '%s\n' "$meus") <(printf '%s\n' "$outros") | grep -v '^$' || true)
 
-          if [ "$comuns" = "anchors.graph.yaml" ]; then
-            echo "::warning::#$PR conflita SÓ no \`anchors.graph.yaml\` — arquivo gerado. O merge driver do Anchors resolve, mas ele vive no seu clone: rode \`git rebase origin/$base\` e suba de novo."
+          # O mapa e o seu arquivo de sinais (formato 9) são os dois gerados.
+          gerados=$(printf '%s\n' "$comuns" | grep -vxE 'anchors\.graph\.yaml|anchors\.signals\.jsonl' || true)
+          if [ -n "$comuns" ] && [ -z "$gerados" ]; then
+            echo "::warning::#$PR conflita SÓ no mapa (\`anchors.graph.yaml\`, \`anchors.signals.jsonl\`) — arquivos gerados. O merge driver do Anchors resolve, mas ele vive no seu clone: rode \`git rebase origin/$base\` e suba de novo."
             {
               echo "### O conflito é só o mapa"
               echo ""
-              echo "Este PR e o \`$base\` mudaram **um único arquivo em comum**:"
-              echo "\`anchors.graph.yaml\` — que é gerado, não escrito."
+              echo "Este PR e o \`$base\` só têm em comum **o mapa**:"
+              echo "\`anchors.graph.yaml\` e \`anchors.signals.jsonl\` — gerados, não escritos."
               echo ""
               echo "O Anchors traz um merge driver que sabe uni-lo (preserva os julgamentos"
               echo "dos dois lados). Ele está no seu clone, não no servidor — por isso o"
@@ -166,7 +168,7 @@ jobs:
               echo '```console'
               echo "\$ git fetch origin $base"
               echo "\$ git rebase origin/$base     # o driver resolve o mapa"
-              echo "\$ anchors map build && git add anchors.graph.yaml"
+              echo "\$ anchors map build && git add anchors.graph.yaml anchors.signals.jsonl"
               echo "\$ git push --force-with-lease"
               echo '```'
               echo ""

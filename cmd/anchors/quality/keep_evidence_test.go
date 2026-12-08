@@ -145,8 +145,8 @@ func TestKeepEvidence_suitesNotRunAgainComeFromHead(t *testing.T) {
 	if err := mapx.Save(g, mapPath); err != nil {
 		t.Fatal(err)
 	}
-	r.git("add", mapx.DefaultPath)
-	r.git("commit", "-qm", "proven", "--", mapx.DefaultPath)
+	r.git("add", mapx.DefaultPath, mapx.SignalsFile)
+	r.git("commit", "-qm", "proven", "--", mapx.DefaultPath, mapx.SignalsFile)
 	// The map is rebuilt at the new content, and only the unit suite runs again.
 	_, newRev := keptSignal(t, mapPath)
 	g, _ = mapx.Load(mapPath)
@@ -234,7 +234,7 @@ func TestKeepEvidence_mutationNotRunAgainComesFromHead(t *testing.T) {
 	if err := mapx.Save(g, mapPath); err != nil {
 		t.Fatal(err)
 	}
-	r.git("add", mapx.DefaultPath)
+	r.git("add", mapx.DefaultPath, mapx.SignalsFile)
 	r.git("commit", "-qm", "mutated", "--", mapx.DefaultPath)
 	// Its import changes, the map is rebuilt, and only the coverage runs again: a new signal
 	// with no mutation.

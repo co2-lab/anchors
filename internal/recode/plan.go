@@ -168,7 +168,7 @@ func BuildPlan(root string, cfg *config.Config, old, new string) (*Plan, error) 
 	// Only what git tracks: an untracked file may be another session's work.
 	tracked, _ := trackedFiles(root)
 	for _, rel := range tracked {
-		if governed[rel] || rel == "anchors.graph.yaml" {
+		if governed[rel] || rel == "anchors.graph.yaml" || rel == "anchors.signals.jsonl" {
 			continue
 		}
 		b, rerr := os.ReadFile(filepath.Join(root, filepath.FromSlash(rel)))

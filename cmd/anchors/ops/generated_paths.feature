@@ -2,7 +2,7 @@
 # @anchors
 #   code: GPFGN
 #   ref: GNPTG
-#   updated_at: 2026-10-03
+#   updated_at: 2026-12-07
 #   layer: feature
 
 @GNPTG
@@ -12,8 +12,8 @@ Feature: GeneratedPaths — the product names the files it derives, so a conflic
   Scenario: The patterns match the map, the compiled docs and plan progress files only
     Given a governed project
     When the generated patterns are read
-    Then anchors.graph.yaml, docs/arquitetura.md and plans/0001-progress.md match
-    And sub/anchors.graph.yaml, internal/gate/x.spec.md and plans/0001-progress.md.bak do not
+    Then anchors.graph.yaml, anchors.signals.jsonl, docs/arquitetura.md and plans/0001-progress.md match
+    And sub/anchors.graph.yaml, sub/anchors.signals.jsonl, internal/gate/x.spec.md and plans/0001-progress.md.bak do not
 
   @GNPTG-B02 @unit-level
   Scenario: The default output is one pattern per line

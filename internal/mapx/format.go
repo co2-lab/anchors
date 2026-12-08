@@ -30,7 +30,7 @@ import "fmt"
 // Subir por isso tornaria toda adição uma barreira, e o número perderia o significado.
 const (
 	// FormatoAtual é o que este binário ESCREVE.
-	FormatoAtual = 8
+	FormatoAtual = 9
 
 	// FormatoMinimoLegivel é o mais antigo que ele lê sem migrar.
 	//
@@ -43,8 +43,10 @@ const (
 	// renomeou o gate `unit-complete` para `unit-complete`: um projeto não migrado
 	// declararia um gate que o binário não conhece, e as peças da unidade deixariam de ser
 	// cobradas em silêncio. The 8 moved what the core knew of a language into the dialect:
-	// a project not migrated would have its headers and flags read in no file.
-	FormatoMinimoLegivel = 8
+	// a project not migrated would have its headers and flags read in no file. The 9 moved the
+	// evidence into `anchors.signals.jsonl` and named the edges' ends by key: an older binary
+	// would read every edge as pointing nowhere.
+	FormatoMinimoLegivel = 9
 )
 
 // ErroDeFormato distingue "não sei ler isto" de "o arquivo está corrompido".

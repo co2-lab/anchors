@@ -1,6 +1,6 @@
 <!-- @anchors
   code: GRPRG
-  updated_at: 2026-11-19
+  updated_at: 2026-12-07
   layer: mapa
 -->
 # GraphPersistence — saving and loading the map file without churn and without partial reads
@@ -42,8 +42,14 @@ understood.
 | `GRPRG-B08` | A release LATER than the one the file names rewrites it even when nothing else changed, so the stale-binary warning can be cleared with `anchors map build`; an earlier release, or one that is not a release (`dev`), does not. |
 | `GRPRG-B09` | The map is written a node and an edge at a time, each one marshalled in its place under its list's key, and the bytes are those the whole graph marshals to. The file on disk is read once and compared as bytes. A project's 30 MB map, marshalled whole, allocated 3.5 GB: yaml.v3's emitter keeps every event of a document until it ends. (`marshalGraph`, `sameIgnoringGeneratedBy`) |
 | `GRPRG-B05` | Loading a map whose format this binary cannot read returns the format refusal and no graph. |
-| `GRPRG-B06` | A map read from its bytes — the one git keeps at a commit — is read like one from disk, with the same format check, and a refusal names where it came from. (`LoadBytes`) |
+| `GRPRG-B06` | A map read from its bytes — the one git keeps at a commit — is read like one from disk, with the same format check, and a refusal names where it came from; its signals file is read from its bytes too when given (`LoadBytesWithSignals`), and `LoadBytes` reads the map alone. (`LoadBytes`) |
 | `GRPRG-B07` | A node's signal that holds nothing is loaded as no signal: a signal means something was measured. |
+| `GRPRG-B10` | The evidence measured on the nodes — the signal and the proofs set aside — is written to the signals file beside the map (`anchors.signals.jsonl`), one compact JSON line per measured node in the map's order, and the map holds none; with nothing measured and no file, none is written; a file already holding the same bytes is left untouched. Neither file is compressed: git deltas and diffs text. (`storedForm`, `saveSignals`, `SignalsFileFor`) |
+| `GRPRG-B11` | Inside both files a node is named by its key — the first twelve hex digits of the sha256 of its path, computed and never stored —: the edges' ends and the files a signal's closure read carry the key when the map has the node, and the path when it has not; loading turns each key back into its path. (`NodeKey`, `resolveKeys`, `attachSignals`) |
+| `GRPRG-B12` | Saving refuses two paths that share a key, and an edge's end that is no node yet is a node's key, naming both. |
+| `GRPRG-B13` | The signals file's merge driver keeps, for a node one side measured, that side's line, and for a node both measured, the side that ingested last (`ingested_at`), ours on a tie, with the proofs either side set aside; our lines keep their order and theirs follow; an unreadable side is refused naming it. (`MergeSignals`) |
+| `GRPRG-B14` | A map that still holds its evidence inline and its edges by path — written before format 9 — is read whole, and the next save moves the evidence to the signals file. |
+| `GRPRG-B15` | The map alone is read and written with no signals file (`LoadGraphOnly`, `SaveGraphOnly`): the merge driver's sides are temporary files, and the signals file is merged by its own driver. |
 
 ## Invariants
 

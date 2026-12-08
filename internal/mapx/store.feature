@@ -2,7 +2,7 @@
 # @anchors
 #   code: STFTF
 #   ref: GRPRG
-#   updated_at: 2026-11-19
+#   updated_at: 2026-12-07
 #   layer: feature
 
 @GRPRG
@@ -91,3 +91,39 @@ Feature: GraphPersistence — saving and loading the map file without churn and 
     Given graphs with nodes, edges, judgments and flow, with no lists, with nodes only, and with no metadata
     When each is marshalled an item at a time and as a whole
     Then the bytes are the same
+
+  @GRPRG-B10 @unit-level
+  Scenario: The evidence is written to the signals file, a line per measured node, and the map holds none
+    Given a map of three nodes, two of them measured, one with proofs set aside
+    When it is saved
+    Then the map holds no evidence, and the signals file has a line for each measured node in the map's order
+
+  @GRPRG-B11 @unit-level
+  Scenario: The edges' ends and the files a closure read are named by key, and read back as paths
+    Given an edge between two nodes, an edge to a file outside the map, and a closure reading a node and an outside file
+    When the map is saved and loaded
+    Then the nodes are named by key and the outside files by path, and the graph read back is the one saved
+
+  @GRPRG-B12 @unit-level
+  Scenario: Two paths with one key, or an edge's end that is another node's key, are refused naming both
+    Given two paths made to share a key, and an edge whose end is a node's key
+    When each map is saved
+    Then each is refused, naming the paths and the key
+
+  @GRPRG-B13 @unit-level
+  Scenario: Merging the signals file keeps each node's side that ingested last, ours on a tie, with both sides' proofs set aside
+    Given a node only ours measured, nodes both measured at different times, and a node only theirs measured
+    When the two sides are merged
+    Then each node keeps the side that ingested last, the proofs set aside of both, ours first and theirs after; an unreadable side is refused
+
+  @GRPRG-B14 @unit-level
+  Scenario: A map that still holds its evidence and its edges by path is read whole, and the next save moves the evidence out
+    Given a map with a signal inline and an edge by path
+    When it is loaded and saved
+    Then the signal and the edge are read, and the signals file holds the signal
+
+  @GRPRG-B15 @unit-level
+  Scenario: The map alone is read and written with no signals file, for the merge driver's temporary sides
+    Given a map with evidence
+    When it is written and read as the map alone, at a temporary path
+    Then nothing is written beside it, and it reads back with its keys resolved and no evidence

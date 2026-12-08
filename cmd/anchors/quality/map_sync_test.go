@@ -67,7 +67,7 @@ func newSyncRepo(t *testing.T, trackMap bool) syncRepo {
 		t.Fatal(err)
 	}
 	if trackMap {
-		git("add", mapx.DefaultPath)
+		git("add", mapx.DefaultPath, mapx.SignalsFile)
 		git("commit", "-qm", "map")
 	}
 	past = false
@@ -91,9 +91,9 @@ func (r syncRepo) change(t *testing.T) []touchDecision {
 // stagedMap is the map the commit will record: the index's.
 func (r syncRepo) stagedMap(t *testing.T) *mapx.Graph {
 	t.Helper()
-	g, err := mapx.LoadBytes([]byte(r.git("show", ":"+mapx.DefaultPath)), "index")
-	if err != nil {
-		t.Fatal(err)
+	g := stagedMap(r.root, filepath.Join(r.root, mapx.DefaultPath))
+	if g == nil {
+		t.Fatal("no map in the index")
 	}
 	return g
 }
@@ -263,6 +263,10 @@ func TestSyncMap_theTreeKeepsItsMap(t *testing.T) {
 	if staged := clean.git("show", ":"+mapx.DefaultPath); staged != string(onDisk) {
 		t.Error("with a clean tree the map on disk is the one staged")
 	}
+	signals, _ := os.ReadFile(filepath.Join(clean.root, mapx.SignalsFile))
+	if staged := clean.git("show", ":"+mapx.SignalsFile); len(signals) == 0 || staged != string(signals) {
+		t.Errorf("its signals file is staged with it: %q", staged)
+	}
 }
 
 func TestSyncMap_stagedApartBelowTheTop(t *testing.T) {
@@ -278,15 +282,15 @@ func TestSyncMap_stagedApartBelowTheTop(t *testing.T) {
 	}
 	git("init", "-q")
 	git("commit", "-q", "--allow-empty", "-m", "base")
-	g := &mapx.Graph{}
+	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "a.go", Signal: &mapx.TestSignal{Passed: 1}}}}
 	if err := os.MkdirAll(filepath.Join(top, "app"), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	if err := stageMapBlob(filepath.Join(top, "app"), g); err != nil {
 		t.Fatal(err)
 	}
-	if staged := git("ls-files", "--cached"); strings.TrimSpace(staged) != "app/"+mapx.DefaultPath {
-		t.Errorf("the map is staged in the project's own directory, got %q", staged)
+	if staged := strings.Fields(git("ls-files", "--cached")); strings.Join(staged, " ") != "app/"+mapx.DefaultPath+" app/"+mapx.SignalsFile {
+		t.Errorf("the map and its signals file are staged in the project's own directory, got %q", staged)
 	}
 }
 

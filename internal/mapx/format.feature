@@ -2,7 +2,7 @@
 # @anchors
 #   code: FRFTA
 #   ref: MPFRM
-#   updated_at: 2026-10-16
+#   updated_at: 2026-12-07
 #   layer: feature
 
 @MPFRM
@@ -39,10 +39,10 @@ Feature: MapFormat — the map's format number decides whether this binary may r
     Then the newer map's message does not contain anchors migrate
 
   @MPFRM-I01 @unit-level
-  Scenario: Exactly format 8 is readable
-    Given every format from -1 to 10
+  Scenario: Exactly format 9 is readable
+    Given every format from -1 to 11
     When each format is checked
-    Then format 8 is accepted and every other one is refused
+    Then format 9 is accepted and every other one is refused
 
   @MPFRM-X01 @unit-level
   Scenario: Format 1 is migrated, not read

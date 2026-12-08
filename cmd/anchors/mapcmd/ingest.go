@@ -313,6 +313,7 @@ func IngestArtifactsLate(absRoot, mapPath, junit, lcov, mutation, layer, scope, 
 				key := suite
 				if key == "" {
 					key = suiteKey(absRoot, junit)
+					warnUndeclared(absRoot, key, "--junit")
 				}
 				var seen map[string]bool
 				if partial {
@@ -324,7 +325,7 @@ func IngestArtifactsLate(absRoot, mapPath, junit, lcov, mutation, layer, scope, 
 				if len(byFile) > 0 && mf == 0 {
 					fmt.Println("  warning: no test file matched — the report names no file the map knows: use a reporter that writes the 'file' attribute, or check that each case's class names its test's folder and that one test file there defines the top-level test")
 				}
-				dropExternal(g, key, layer, partial, rep.SeenCodes())
+				dropSuperseded(g, key, layer, partial, rep.SeenCodes(), declaredReports(absRoot))
 			}
 
 			if lcov != "" {
@@ -363,6 +364,7 @@ func IngestArtifactsLate(absRoot, mapPath, junit, lcov, mutation, layer, scope, 
 				key := suite
 				if key == "" {
 					key = suiteKey(absRoot, lcov)
+					warnUndeclared(absRoot, key, "--lcov")
 				}
 				m := g.IngestCoverageLayer(byFile, key, layer, now)
 				fmt.Printf("coverage: %d file(s) in the lcov, %d code node(s) matched\n", len(rep.Files), m)
@@ -376,7 +378,7 @@ func IngestArtifactsLate(absRoot, mapPath, junit, lcov, mutation, layer, scope, 
 						}
 					}
 				}
-				dropExternal(g, key, layer, partial, nil)
+				dropSuperseded(g, key, layer, partial, nil, declaredReports(absRoot))
 			}
 
 			if mutation != "" {
@@ -734,19 +736,59 @@ func relToWorkingCopy(report string) string {
 // mapx.DropExternalProof. A partial run measured only its cut, so it replaces nothing it did
 // not run; and an external report does not drop its own kind.
 func dropExternal(g *mapx.Graph, key, layer string, partial bool, seen map[string]bool) {
-	if partial || strings.HasPrefix(key, mapx.ExternalSuitePrefix) {
+	dropSuperseded(g, key, layer, partial, seen, nil)
+}
+
+// dropSuperseded is dropExternal, and when the run is a suite the configuration declares
+// (`declared`, its reports' keys), it also supersedes the reports no suite declares: runs of
+// a few tests under names of their own, which no later run replaced. A run of an undeclared
+// report supersedes nothing.
+func dropSuperseded(g *mapx.Graph, key, layer string, partial bool, seen map[string]bool, declared map[string]bool) {
+	if partial || mapx.IsExternalSuite(key) {
 		return
+	}
+	superseded := mapx.IsExternalSuite
+	if declared[key] {
+		superseded = func(s string) bool { return mapx.IsExternalSuite(s) || !declared[s] }
 	}
 	var dropped []string
 	if seen != nil {
-		dropped = g.DropExternalProof(seen)
+		dropped = g.DropSupersededProof(seen, superseded)
 	} else {
-		dropped = g.DropExternalCoverage(key, layer)
+		dropped = g.DropSupersededCoverage(key, layer, superseded)
 	}
 	if len(dropped) > 0 {
-		fmt.Printf("  dropped, from %d suite(s) ingested from outside the repository, what this run measured again: %s — the rest of their proof stays\n",
+		fmt.Printf("  dropped, from %d report(s) ingested from outside the repository or declared by no suite, what this run measured again: %s — the rest of their proof stays\n",
 			len(dropped), strings.Join(dropped, ", "))
 	}
+}
+
+// warnUndeclared tells, for a report inside the repository that no suite of a project with
+// suites declares, that it is kept apart under its path until the declared suite's full run
+// supersedes it, and how to make it replace instead.
+func warnUndeclared(absRoot, key, flag string) {
+	declared := declaredReports(absRoot)
+	if len(declared) == 0 || declared[key] || mapx.IsExternalSuite(key) {
+		return
+	}
+	fmt.Printf("· %s is no suite's report (tests:): its evidence is kept under its own path until a full run of the declared suite measures the same again. To replace instead of piling up, ingest it as the suite's report, or name it with --suite.\n", key)
+}
+
+// declaredReports are the keys of the reports the configuration's suites declare.
+func declaredReports(absRoot string) map[string]bool {
+	cfg, err := config.Load(filepath.Join(absRoot, config.DefaultFile))
+	if err != nil {
+		return nil
+	}
+	out := map[string]bool{}
+	for _, s := range cfg.Tests {
+		for _, r := range []string{s.JUnit, s.Lcov} {
+			if r != "" {
+				out[suiteKey(absRoot, filepath.Join(absRoot, r))] = true
+			}
+		}
+	}
+	return out
 }
 
 // relToRoot returns the report's path relative to the project root, with `/`.

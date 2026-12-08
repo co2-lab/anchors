@@ -306,7 +306,7 @@ func sweepUngoverned(root string, cfg *config.Config, pairs [][2]string) error {
 	if err != nil {
 		return err
 	}
-	governed := map[string]bool{mapx.DefaultPath: true}
+	governed := map[string]bool{mapx.DefaultPath: true, mapx.SignalsFile: true}
 	for _, f := range files {
 		governed[f.Path] = true
 	}

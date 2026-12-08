@@ -1027,7 +1027,7 @@ func impactOf(g *mapx.Graph, cfg *config.Config, changed, root string) ([]string
 	// "not governed by the Structure" (reported from a project: every commit after an `anchors
 	// progress` change). The progress file is still read here: one edited by hand is said —
 	// a warning, as `progress-intact` informs.
-	if p := filepath.ToSlash(target); p == filepath.ToSlash(mapx.DefaultPath) || p == scan.ProgressFile {
+	if p := filepath.ToSlash(target); p == filepath.ToSlash(mapx.DefaultPath) || p == mapx.SignalsFile || p == scan.ProgressFile {
 		if p == scan.ProgressFile {
 			if f, err := progress.Load(root); err != nil {
 				fmt.Printf("⚠ %s: %v\n", p, err)
@@ -2352,7 +2352,8 @@ func stagedMap(absRoot, mapPath string) *mapx.Graph {
 	if err != nil {
 		return nil
 	}
-	g, err := mapx.LoadBytes(out, "index:"+filepath.ToSlash(rel))
+	signals, _ := exec.Command("git", "-C", absRoot, "show", ":./"+filepath.ToSlash(mapx.SignalsFileFor(rel))).Output() // @resilient: a map with no signals file measured nothing
+	g, err := mapx.LoadBytesWithSignals(out, signals, "index:"+filepath.ToSlash(rel))
 	if err != nil {
 		return nil
 	}

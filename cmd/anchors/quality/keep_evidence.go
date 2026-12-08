@@ -155,11 +155,18 @@ unproven.`,
 
 // headMap is the map as HEAD has it, or nil when git has none.
 func headMap(absRoot string) *mapx.Graph {
-	out, err := exec.Command("git", "-C", absRoot, "show", "HEAD:./"+mapx.DefaultPath).Output()
+	return mapAtGit(absRoot, "HEAD:")
+}
+
+// mapAtGit is the map, with its signals, as git holds them at `at` — `HEAD:`, `<sha>:`, or
+// `:` for the index —, or nil when git holds no map there or this binary cannot read it.
+func mapAtGit(absRoot, at string) *mapx.Graph {
+	out, err := exec.Command("git", "-C", absRoot, "show", at+"./"+mapx.DefaultPath).Output()
 	if err != nil {
 		return nil // @resilient: no commit or no committed map — there is no earlier evidence to recover
 	}
-	g, err := mapx.LoadBytes(out, "HEAD:"+mapx.DefaultPath)
+	signals, _ := exec.Command("git", "-C", absRoot, "show", at+"./"+mapx.SignalsFile).Output() // @resilient: a map with no signals file measured nothing
+	g, err := mapx.LoadBytesWithSignals(out, signals, at+mapx.DefaultPath)
 	if err != nil {
 		return nil // @resilient: a committed map this binary cannot read has no evidence to offer
 	}

@@ -91,6 +91,23 @@ Esse comando lê os arquivos do disco, extrai os cabeçalhos `@anchors`, localiz
 
 No dia a dia, quando você roda `anchors check`, o CLI atualiza o mapa em milissegundos antes de rodar os [gates](/pt/docs/concepts/gates-e-vereditos/).
 
+### Onde o grafo fica
+
+O grafo é versionado em dois arquivos na raiz do projeto, os dois escritos pelo Anchors e commitados pelo time:
+
+| Arquivo | Guarda | Muda quando |
+| --- | --- | --- |
+| `anchors.graph.yaml` | a estrutura: nós, camadas, arestas, carimbos e julgamentos | o código, as specs ou a configuração mudam |
+| `anchors.signals.jsonl` | a evidência medida nos nós: provas, cobertura, mutação, tempos, provas guardadas | uma execução de teste é ingerida (`anchors test`, `anchors ingest`) |
+
+A evidência muda a cada ingestão sem nenhuma linha de código alterada, por isso fica à parte: o diff do mapa continua falando de estrutura, e nenhum dos dois arquivos passa do que um host de git aceita. O arquivo de sinais tem uma linha de JSON compacto por nó medido, então merge e diff tratam só dos nós que mudaram. Nenhum dos dois é comprimido: o git guarda texto como diferenças, e um arquivo comprimido mudaria inteiro a cada escrita.
+
+Dentro dos dois arquivos um nó é nomeado por uma **chave** — os doze primeiros dígitos hex do sha256 do seu caminho —, e o caminho aparece uma vez, como o `id:` do nó. As pontas das arestas e os arquivos que o fechamento de um teste leu levam a chave. `anchors map show <arquivo>` os lê de volta como caminhos.
+
+O `anchors install-hooks` registra um merge driver para cada arquivo: o do mapa une os carimbos dos dois lados, e o dos sinais fica, para cada nó, com o lado que ingeriu por último. Commite os dois juntos; um mapa escrito por um Anchors anterior ao formato 9 é convertido pelo `anchors migrate`.
+
+Um relatório que nenhuma suíte de `tests:` declara — uma execução de poucos testes com nome próprio — fica guardado pelo seu caminho até uma execução completa da suíte declarada medir os mesmos cenários ou arquivos de novo, e então sai. Ingira uma execução parcial pelo caminho do relatório da suíte declarada, ou dê o nome com `--suite`, para que ela substitua em vez de acumular.
+
 ---
 
 ## 5. Próximos Passos

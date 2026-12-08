@@ -2928,12 +2928,15 @@ func TestSelectNodes_ownFiles(t *testing.T) {
 	if err := progress.Update(dir, "", func(f *progress.File) error { _, err := f.AddDemand("A", ""); return err }); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(dir, mapx.DefaultPath), []byte("version: 8\n"), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, mapx.DefaultPath), []byte("version: 9\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, mapx.SignalsFile), nil, 0o644); err != nil {
 		t.Fatal(err)
 	}
 	cfg := governanceConfig() // its doc layer takes every .md, the progress file's name included
 	g := &mapx.Graph{}
-	for _, changed := range [][]string{{progress.FileName}, {progress.FileName, mapx.DefaultPath}} {
+	for _, changed := range [][]string{{progress.FileName}, {progress.FileName, mapx.DefaultPath, mapx.SignalsFile}} {
 		_, _, err := selectNodes(g, cfg, false, changed, dir)
 		var nr errNotGoverned
 		if !errors.As(err, &nr) || !nr.own || !strings.Contains(err.Error(), "Anchors' own file") {

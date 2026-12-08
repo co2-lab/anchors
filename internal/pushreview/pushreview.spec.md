@@ -1,6 +1,6 @@
 <!-- @anchors
   code: PSHRV
-  updated_at: 2026-12-05
+  updated_at: 2026-12-07
   layer: infra
 -->
 # PushReview — the reviews a push carries, as the repository keeps them
@@ -47,7 +47,7 @@ and reviewing them would never end.
 | `PSHRV-B02` | The file is read back into its entries, in its order, each with its date, verdict, author and commits and its text as written; a section with no machine line is no review. Written again, the file holds its header and the same entries. (`Parse`, `Render`) |
 | `PSHRV-B03` | Writing a review drops the entries older than the retention; with no retention, or with a date nobody can read, an entry stays. (`Keep`) |
 | `PSHRV-B04` | A commit is covered by the newest entry that names it by hash, a short hash included, or by patch id; a commit no entry names is not covered. (`Covering`) |
-| `PSHRV-B05` | A commit that changes only the reviews — the file, or files inside the folder when the path ends in `/` — and the map owes no review; one that changes anything else, or nothing, owes one. (`Exempt`) |
+| `PSHRV-B05` | A commit that changes only the reviews — the file, or files inside the folder when the path ends in `/` — and the map's files (the map and its signals file) owes no review; one that changes anything else, or nothing, owes one. (`Exempt`) |
 | `PSHRV-B06` | The commits of a range are read oldest first with their patch id and subject, merges left out, and a commit's files as the paths it changes; a commit reworded keeps its patch id. (`Commits`, `Files`) |
 | `PSHRV-B07` | A path ends in `/` names a folder of reviews: every file inside it is a review, and the entries read from its files are ordered newest first, as one file keeps them, so the covering review is still the latest. (`IsReview`, `Newest`) |
 

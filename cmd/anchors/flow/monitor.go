@@ -486,7 +486,7 @@ func lastEdit(dir string) time.Time {
 	for rel := range dirty {
 		// Anchors' own files are written by Anchors — its records, its map, the progress —,
 		// not by the agent's work.
-		if strings.HasPrefix(rel, ".anchors/") || rel == mapx.DefaultPath || rel == progress.FileName {
+		if strings.HasPrefix(rel, ".anchors/") || rel == mapx.DefaultPath || rel == mapx.SignalsFile || rel == progress.FileName {
 			continue
 		}
 		if fi, err := os.Stat(filepath.Join(dir, filepath.FromSlash(rel))); err == nil && fi.ModTime().After(at) {

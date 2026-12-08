@@ -60,7 +60,7 @@ func TestNewSpecIsBornWithAFreeCode(t *testing.T) {
 	t.Run("NWARN-B12: The artifact is written where out says and never overwritten", func(t *testing.T) {})
 	root := t.TempDir()
 	taken := code.Generate("Login")
-	writeFile(t, root, "anchors.graph.yaml", "version: 8\nnodes:\n    - id: x/Login.spec.md\n      kind: spec\n      code: "+taken+"\nedges: []\n")
+	writeFile(t, root, "anchors.graph.yaml", "version: 9\nnodes:\n    - id: x/Login.spec.md\n      kind: spec\n      code: "+taken+"\nedges: []\n")
 	err, out := runNew(t, "spec", "Login", "--root", root, "--out", "src/auth/Login.spec.md", "--with", "errors", "--without", "overview")
 	if err != nil {
 		t.Fatalf("new spec: %v", err)
@@ -544,7 +544,7 @@ func TestNewArtifactEntersTheMap(t *testing.T) {
 	t.Run("NWARN-B17: The new artifact enters the map at once", func(t *testing.T) {})
 	root := t.TempDir()
 	writeFile(t, root, "anchors.yaml", "version: 6\nlayers:\n  spec:\n    pattern: \"**/*.spec.md\"\n    kind: spec\n")
-	writeFile(t, root, "anchors.graph.yaml", "version: 8\nnodes: []\nedges: []\n")
+	writeFile(t, root, "anchors.graph.yaml", "version: 9\nnodes: []\nedges: []\n")
 	err, out := runNew(t, "spec", "Pay", "--root", root, "--out", "src/Pay.spec.md")
 	if err != nil {
 		t.Fatalf("new spec: %v", err)
@@ -562,7 +562,7 @@ func TestNewRefArtifactIsBornWithItsOwnCode(t *testing.T) {
 	t.Run("NWARN-B18: A new artifact that refs its unit is born with a code of its own", func(t *testing.T) {})
 	root := t.TempDir()
 	writeFile(t, root, "anchors.yaml", "version: 8\nlayers:\n  spec:\n    pattern: \"**/*.spec.md\"\n    kind: spec\n  feature:\n    pattern: \"**/*.feature\"\n    kind: feature\n")
-	writeFile(t, root, "anchors.graph.yaml", "version: 8\nnodes:\n  - id: src/Pay.spec.md\n    kind: spec\n    code: PAYMT\n    file_code: PAYMT\nedges: []\n")
+	writeFile(t, root, "anchors.graph.yaml", "version: 9\nnodes:\n  - id: src/Pay.spec.md\n    kind: spec\n    code: PAYMT\n    file_code: PAYMT\nedges: []\n")
 	writeFile(t, root, "src/Pay.spec.md", "<!-- @anchors\n  code: PAYMT\n-->\n# Pay\n")
 	if err, out := runNew(t, "feature", "Pay", "--root", root, "--out", "src/Pay.feature"); err != nil {
 		t.Fatalf("new feature: %v\n%s", err, out)

@@ -305,6 +305,18 @@ const ExternalSuitePrefix = "external/"
 // "test written and no run ingested". A scenario the run did not see keeps its external
 // proof, with the revision that proof measured.
 func (g *Graph) DropExternalProof(seen map[string]bool) (dropped []string) {
+	return g.DropSupersededProof(seen, IsExternalSuite)
+}
+
+// IsExternalSuite says whether a suite is a report ingested from outside the repository.
+func IsExternalSuite(suite string) bool { return strings.HasPrefix(suite, ExternalSuitePrefix) }
+
+// DropSupersededProof is DropExternalProof over the suites `superseded` names: a full run of
+// a declared suite supersedes, besides the reports from outside the repository, the reports
+// no suite declares — a run of a few tests under a name of its own, which no later run
+// replaced, and which a project's map kept by the thousand (reported from a project: 2,482
+// report keys, 894 of them still on disk).
+func (g *Graph) DropSupersededProof(seen map[string]bool, superseded func(string) bool) (dropped []string) {
 	touched := map[string]bool{}
 	for i := range g.Nodes {
 		sig := g.Nodes[i].Signal
@@ -313,7 +325,7 @@ func (g *Graph) DropExternalProof(seen map[string]bool) (dropped []string) {
 		}
 		changed := false
 		for s, codes := range sig.ProvenBySuite {
-			if !strings.HasPrefix(s, ExternalSuitePrefix) {
+			if !superseded(s) {
 				continue
 			}
 			var keep []string
@@ -354,6 +366,12 @@ func (g *Graph) DropExternalProof(seen map[string]bool) (dropped []string) {
 // dropped a unit lcov ingested from outside the repository, and pdfText fell from 100% of
 // its branches to 20%.
 func (g *Graph) DropExternalCoverage(run, layer string) (dropped []string) {
+	return g.DropSupersededCoverage(run, layer, IsExternalSuite)
+}
+
+// DropSupersededCoverage is DropExternalCoverage over the suites `superseded` names (see
+// DropSupersededProof).
+func (g *Graph) DropSupersededCoverage(run, layer string, superseded func(string) bool) (dropped []string) {
 	layer = coverageLayer(layer)
 	touched := map[string]bool{}
 	for i := range g.Nodes {
@@ -366,7 +384,7 @@ func (g *Graph) DropExternalCoverage(run, layer string) (dropped []string) {
 		}
 		changed := false
 		for s, c := range sig.CoverageBySuite {
-			if strings.HasPrefix(s, ExternalSuitePrefix) && c.Layer == layer {
+			if s != run && superseded(s) && c.Layer == layer {
 				delete(sig.CoverageBySuite, s)
 				touched[s], changed = true, true
 			}

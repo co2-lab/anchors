@@ -153,6 +153,16 @@ running it again changes nothing.
 				mudou = mudou || changed
 			}
 
+			// Format 9: the evidence beside the map, the nodes by key. The map, read in the form
+			// it had, is written back in the new one.
+			if from < 9 && mapx.FormatoAtual >= 9 {
+				changed, err := migrateToSplitMap(absRoot, dryRun)
+				if err != nil {
+					return err
+				}
+				mudou = mudou || changed
+			}
+
 			// The specs' Dependencies tables: no format step — they run while one is left.
 			// What is left may still not load — a key no step renames is the project's to fix —:
 			// the files are already rewritten, so the run says so and goes on without it, rather
@@ -548,7 +558,7 @@ func migrateToFileCodes(absRoot string, cfg *config.Config, dryRun bool) (bool, 
 	// cite the codes too, in comments: their rule and scenario codes follow, never a bare
 	// code, which there is as likely a word.
 	if len(pairs) > 0 {
-		governed := map[string]bool{config.DefaultFile: true, mapx.DefaultPath: true, migra.RenamesFile: true}
+		governed := map[string]bool{config.DefaultFile: true, mapx.DefaultPath: true, mapx.SignalsFile: true, migra.RenamesFile: true}
 		for _, f := range before {
 			governed[f.Path] = true
 			if to, ok := renamedPath[f.Path]; ok {
@@ -831,4 +841,35 @@ func rewriteText(p string, f func(string) string) error {
 		return err
 	}
 	return os.WriteFile(p, []byte(out), info.Mode())
+}
+
+// migrateToSplitMap writes the map back in format 9: the evidence into the signals file, the
+// edges' ends by key. The map was already given format 9 by the text step, and its reader
+// takes the evidence it still holds inline.
+func migrateToSplitMap(absRoot string, dryRun bool) (bool, error) {
+	mapPath := filepath.Join(absRoot, mapx.DefaultPath)
+	if _, err := os.Stat(mapPath); err != nil {
+		return false, nil
+	}
+	if dryRun {
+		fmt.Printf("✓ %s would keep its evidence in %s, and name its nodes by key\n", mapx.DefaultPath, mapx.SignalsFile)
+		return true, nil
+	}
+	before, _ := os.Stat(mapPath)
+	g, err := mapx.Load(mapPath)
+	if err != nil {
+		return false, err
+	}
+	if err := mapx.Save(g, mapPath); err != nil {
+		return false, err
+	}
+	after, _ := os.Stat(mapPath)
+	signals, _ := os.Stat(filepath.Join(absRoot, mapx.SignalsFile))
+	var sz int64
+	if signals != nil {
+		sz = signals.Size()
+	}
+	fmt.Printf("✓ %s: %.1f MB → %.1f MB, the evidence in %s (%.1f MB) — commit both files\n",
+		mapx.DefaultPath, float64(before.Size())/1e6, float64(after.Size())/1e6, mapx.SignalsFile, float64(sz)/1e6)
+	return true, nil
 }
