@@ -125,6 +125,16 @@ derived:
 É por convenção de nome: a spec `AreaStatus.spec.md` procura um `AreaStatus.ts`
 ao lado. É o que faz a unidade ser conferida sem ninguém declarar aresta à mão.
 
+Cada peça pode nomear vários padrões, e todo arquivo que eles acham é ligado. Uma unidade
+provada por um teste unitário e por um teste no navegador declara os dois, e a feature dela é
+testada por cada um — um cenário provado no navegador é procurado também no teste do navegador:
+
+```yaml
+derived:
+    files:
+        test: ['{{dir}}/{{name}}.test.{{ext}}', '{{dir}}/{{name}}.vr.test.{{ext}}']
+```
+
 ### `overrides` — quando a convenção não serve
 
 Arquivos de configuração quebram a convenção: uma spec chamada

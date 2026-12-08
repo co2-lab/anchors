@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:78215a4f0368ce1d — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:c0562ada32042def — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -8673,6 +8673,8 @@ is what the test proves.
 - [A file's contract uses are its node's, and the file references the artifact that holds each item it uses, once](layers/mapa.md#grblg-b35--a-files-contract-uses-are-its-nodes-and-the-file-references-the-artifact-that-holds-each-item-it-uses-once) `GRBLG-B35`
 
 - [A file's records are its node's, and a file that cites a record references the file that declares it, once](layers/mapa.md#grblg-b36--a-files-records-are-its-nodes-and-a-file-that-cites-a-record-references-the-file-that-declares-it-once) `GRBLG-B36`
+
+- [The feature is tested by every test its patterns find](layers/mapa.md#grblg-b37--the-feature-is-tested-by-every-test-its-patterns-find) `GRBLG-B37`
 
 - [A test that was never ingested has no verdict](layers/mapa.md#evfra-b01--a-test-that-was-never-ingested-has-no-verdict) `EVFRA-B01`
 

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:0e9e07b64120dd32 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:1055e62dc4553467 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -9535,6 +9535,8 @@ in `layers/`.
 - [GRBLG-B35 — A file's contract uses (CNMRC) are its node's, and the file references, once, each artifact that holds an item it uses. (`itemEdges`)](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
 
 - [GRBLG-B36 — A file's records (DCRCD) are its node's, and a file that cites a record references, once, the file that declares it. (`itemEdges`)](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
+
+- [GRBLG-B37 — The feature is tested by every test its unit's patterns find, each once — a unit proven by a unit test and by a test in the browser declares both patterns —, and, with no feature, so is the spec. (`Build`, `uniqueStrings`)](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
 
 - [GRBLG-B23 — Filling signals from another map gives each node that has none the signal that map holds for the same file at the same revision, with its declarations of kept evidence; a node that has a signal keeps it, and a file at another revision gets nothing. (`FillSignals`)](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
 

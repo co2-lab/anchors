@@ -124,6 +124,16 @@ It's by naming convention: the spec `AreaStatus.spec.md` looks for an
 `AreaStatus.ts` beside it. That's what lets the unit be checked without anyone
 declaring edges by hand.
 
+Each piece may name several patterns, and every file they find is linked. A unit proven by a
+unit test and by a test in the browser declares both, and its feature is tested by each — a
+scenario proven in the browser is looked for in the browser test too:
+
+```yaml
+derived:
+    files:
+        test: ['{{dir}}/{{name}}.test.{{ext}}', '{{dir}}/{{name}}.vr.test.{{ext}}']
+```
+
 ### `overrides` — when the convention doesn't fit
 
 Config files break the convention: a spec named `TypeScriptConfig.spec.md`

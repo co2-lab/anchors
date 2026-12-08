@@ -2,7 +2,7 @@
 # @anchors
 #   code: BLFTA
 #   ref: GRBLG
-#   updated_at: 2026-11-30
+#   updated_at: 2026-12-08
 #   layer: feature
 
 @GRBLG
@@ -249,3 +249,9 @@ Feature: GraphBuild — projecting the declared structure onto the scanned files
     Given a decisions log with D-14 and D-15, and code citing both
     When the map is built
     Then the log's node carries its records, and one reference goes from the code to the log
+
+  @GRBLG-B37 @unit-level
+  Scenario: The feature is tested by every test its patterns find
+    Given a unit with a feature, a unit test and a test in the browser, both declared as test patterns
+    When the map is built, and then without the feature
+    Then the feature is tested by both, and without it the spec is

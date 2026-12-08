@@ -1219,3 +1219,42 @@ func TestBuild_citationsReferenceTheRecords(t *testing.T) {
 		t.Errorf("one reference to the records' file: %d", refs)
 	}
 }
+
+func TestBuild_everyDerivedTest(t *testing.T) {
+	t.Run("GRBLG-B37: The feature is tested by every test its patterns find", func(t *testing.T) {
+		cfg := &config.Config{
+			Version: 1,
+			Layers: map[string]config.Layer{
+				"spec":      {Kind: "spec", Tags: []string{"spec"}},
+				"component": {Kind: "code", Tags: []string{"component"}},
+			},
+			Derived: &config.Derived{
+				Anchor: "code",
+				Files: map[string]config.Padroes{
+					"spec":    {"{{dir}}/{{name}}.spec.md"},
+					"feature": {"{{dir}}/{{name}}.feature"},
+					"test":    {"{{dir}}/{{name}}.test.{{ext}}", "{{dir}}/{{name}}.vr.test.{{ext}}"},
+				},
+			},
+		}
+		files := []scan.File{
+			{Path: "org/ui.tsx", Layer: "component", Kind: "code", Rev: "a"},
+			{Path: "org/ui.spec.md", Layer: "spec", Kind: "spec", Rev: "b"},
+			{Path: "org/ui.feature", Layer: "feature", Kind: "feature", Rev: "c"},
+			{Path: "org/ui.test.tsx", Layer: "test", Kind: "test", Rev: "d"},
+			{Path: "org/ui.vr.test.tsx", Layer: "test", Kind: "test", Rev: "e"},
+		}
+		g := Build(files, cfg, nil)
+		for _, test := range []string{"org/ui.test.tsx", "org/ui.vr.test.tsx"} {
+			if !hasEdge(g, "org/ui.feature", test, EdgeTestedBy) {
+				t.Errorf("the feature is tested by %s", test)
+			}
+		}
+		g = Build(append(files[:2:2], files[3:]...), cfg, nil)
+		for _, test := range []string{"org/ui.test.tsx", "org/ui.vr.test.tsx"} {
+			if !hasEdge(g, "org/ui.spec.md", test, EdgeTestedBy) {
+				t.Errorf("with no feature, the spec is tested by %s", test)
+			}
+		}
+	})
+}

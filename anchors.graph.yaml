@@ -1,7 +1,7 @@
 # anchors.graph.yaml — o mapa de dependências (gerado por `anchors map build`)
 # Material e versionado. Fonte de verdade do grafo; índices em memória são cache.
 version: 9
-generated_by: v0.2.75
+generated_by: v0.2.76
 config_rev: 3a4694cbcba4
 nodes:
     - id: BOOTSTRAP.md
@@ -16383,34 +16383,34 @@ nodes:
       kept_lines: 4-34,38-55,58-65,69-89,93-101,106-124,126-140,148-160,163-167,171-182,185-197,207-220,223-260
     - id: internal/mapx/build.feature
       kind: feature
-      rev: 121adc1a8bb6
-      updated_at: "2026-11-30"
+      rev: 5594d32877dd
+      updated_at: "2026-12-08"
       code: GRBLG
       file_code: BLFTA
       layer: feature
       tags:
         - feature
         - mapa
-      evidence_rev: 74c30770f9e3
-      line_rev: a4ab91d95265
-      kept_lines: 7-252
+      evidence_rev: 95b37eeca10c
+      line_rev: 03805c512c60
+      kept_lines: 7-258
     - id: internal/mapx/build.go
       kind: code
-      rev: f4e031216d7b
-      updated_at: "2026-11-30"
+      rev: d381477d8186
+      updated_at: "2026-12-08"
       code: GRBLG
       file_code: BLMPB
       layer: mapa
       tags:
         - nucleo
         - mapa
-      evidence_rev: 768d3c383537
-      line_rev: 9aa51ff1f4e1
-      kept_lines: 4-17,33-34,37-94,99-123,125-141,144-168,176-199,209-213,220-225,232-238,241-249,256-262,266-272,279-295,309-311,315-322,326-334,337-340,342-348,351-353,358-360,364-367,372,381-388,391-393,403-407,413-424,431-437,441-454,457-463,467,469-473,492-502,504-514,517-538,540-554,559,561-569,571-593,617-623,626-636,638-641,645-649,658,662-664,667-669,685-687,689-694,700-703,705-728,731-748,753-765,779-797,801-823,836-850,852-864,867-874,876-877,880-904,907-937,941-963,969-977,981-988,995-1006,1009-1010,1017-1023,1030-1056,1061-1067,1071-1090,1100-1159,1165-1215
+      evidence_rev: 2486233d04dd
+      line_rev: e1be7ca54e73
+      kept_lines: 4-17,33-34,37-94,99-123,125-141,144-168,176-199,209-213,220-225,232-238,241-249,256-262,266-272,279-295,309-311,315-322,326-334,337-340,342-348,351-353,358-360,364-367,372,381-388,391-393,403-407,413-424,431-436,441-442,446-461,464-472,476,478-482,501-511,513-523,526-547,549-563,568,570-578,580-602,626-632,635-645,647-650,654-658,667,671-673,676-678,694-696,698-703,709-712,714-737,740-757,762-774,788-806,810-832,845-859,861-873,876-883,885-886,889-913,916-946,950-972,978-986,990-997,1004-1015,1018-1019,1026-1032,1039-1065,1070-1076,1080-1099,1109-1168,1174-1224,1226-1237
     - id: internal/mapx/build.spec.md
       kind: spec
-      rev: fea0d5bbcc0e
-      updated_at: "2026-11-30"
+      rev: dbde795f6848
+      updated_at: "2026-12-08"
       code: GRBLG
       file_code: GRBLG
       layer: spec
@@ -16418,21 +16418,21 @@ nodes:
       tags:
         - spec
         - mapa
-      evidence_rev: 9cf1b3d355a1
-      rule_revs: {GRBLG-B01: d1af55813e33, GRBLG-B02: 00d86948296b, GRBLG-B03: 95792e998a60, GRBLG-B04: 77042d59a86c, GRBLG-B05: 6751552b8557, GRBLG-B06: 05dd2e8f966e, GRBLG-B07: 120c5a192758, GRBLG-B08: 2b00f29180a2, GRBLG-B09: b9b3b0e6b37b, GRBLG-B10: 1667bbbda6c1, GRBLG-B11: 20e85802280a, GRBLG-B12: 42720c7e7f7e, GRBLG-B13: b3120bf372e9, GRBLG-B14: a5f76104855f, GRBLG-B15: ae0831fb5ec9, GRBLG-B16: 460a2dac5aae, GRBLG-B17: 92bafdee7372, GRBLG-B18: 2282e7a75474, GRBLG-B19: 50853df34d7e, GRBLG-B20: 9f17e0e7e56d, GRBLG-B21: d27d81eed875, GRBLG-B22: 7d28a794a331, GRBLG-B23: abcd0dfaf6ad, GRBLG-B24: d0b4c8e3a606, GRBLG-B25: b3387971f82f, GRBLG-B26: 4244740acb6f, GRBLG-B27: 67d3fda925c6, GRBLG-B28: 511c64c4a29c, GRBLG-B29: 88f880618c8d, GRBLG-B30: 86555b7a6a1f, GRBLG-B31: e51a517d2ef3, GRBLG-B32: 3b018d84de21, GRBLG-B33: 5abfe9691616, GRBLG-B34: 8a3e9929a2af, GRBLG-B35: 4e70cc78b6fc, GRBLG-B36: 47f1d65df78e, GRBLG-I01: 1ba5307b3b4c, GRBLG-I02: 0179aa1388d1, GRBLG-X01: 6b629d8255ae, GRBLG-X02: 8b765bf5484f}
+      evidence_rev: 265b69e70257
+      rule_revs: {GRBLG-B01: d1af55813e33, GRBLG-B02: 00d86948296b, GRBLG-B03: 95792e998a60, GRBLG-B04: 77042d59a86c, GRBLG-B05: 6751552b8557, GRBLG-B06: 05dd2e8f966e, GRBLG-B07: 120c5a192758, GRBLG-B08: 2b00f29180a2, GRBLG-B09: b9b3b0e6b37b, GRBLG-B10: 1667bbbda6c1, GRBLG-B11: 20e85802280a, GRBLG-B12: 42720c7e7f7e, GRBLG-B13: b3120bf372e9, GRBLG-B14: a5f76104855f, GRBLG-B15: ae0831fb5ec9, GRBLG-B16: 460a2dac5aae, GRBLG-B17: 92bafdee7372, GRBLG-B18: 2282e7a75474, GRBLG-B19: 50853df34d7e, GRBLG-B20: 9f17e0e7e56d, GRBLG-B21: d27d81eed875, GRBLG-B22: 7d28a794a331, GRBLG-B23: abcd0dfaf6ad, GRBLG-B24: d0b4c8e3a606, GRBLG-B25: b3387971f82f, GRBLG-B26: 4244740acb6f, GRBLG-B27: 67d3fda925c6, GRBLG-B28: 511c64c4a29c, GRBLG-B29: 88f880618c8d, GRBLG-B30: 86555b7a6a1f, GRBLG-B31: e51a517d2ef3, GRBLG-B32: 3b018d84de21, GRBLG-B33: 5abfe9691616, GRBLG-B34: 8a3e9929a2af, GRBLG-B35: 4e70cc78b6fc, GRBLG-B36: 47f1d65df78e, GRBLG-B37: e46032f63e7c, GRBLG-I01: 1ba5307b3b4c, GRBLG-I02: 0179aa1388d1, GRBLG-X01: 6b629d8255ae, GRBLG-X02: 8b765bf5484f}
       rest_rev: b7ed8a017bf3
     - id: internal/mapx/build_test.go
       kind: test
-      rev: 98b0d13a0a71
-      updated_at: "2026-11-30"
+      rev: cffb8b84c588
+      updated_at: "2026-12-08"
       code: GRBLG
       file_code: BLTSA
       layer: teste
       tags:
         - test
-      evidence_rev: dd8c3d0d3598
-      line_rev: 3633d91fdd6f
-      kept_lines: 4-68,70-96,98-120,125-150,156-169,171-180,183-190,192-199,201-216,219-231,233-237,239-256,261-288,290-292,294-300,304-328,331-333,335-339,345-364,368-399,405-432,434-447,449-463,468-505,507-509,512-519,522-563,565-567,569-571,573-576,578-605,607-628,630-640,643-648,651-668,674-690,692-705,708-792,794-808,811-818,820-830,833-852,856-1031,1034-1049,1051-1063,1066-1222
+      evidence_rev: f2e09d8fe77a
+      line_rev: ecc7ccec9697
+      kept_lines: 4-68,70-96,98-120,125-150,156-169,171-180,183-190,192-199,201-216,219-231,233-237,239-256,261-288,290-292,294-300,304-328,331-333,335-339,345-364,368-399,405-432,434-447,449-463,468-505,507-509,512-519,522-563,565-567,569-571,573-576,578-605,607-628,630-640,643-648,651-668,674-690,692-705,708-792,794-808,811-818,820-830,833-852,856-1031,1034-1049,1051-1063,1066-1261
     - id: internal/mapx/captures.feature
       kind: feature
       rev: 2330acbf617e

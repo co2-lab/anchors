@@ -434,6 +434,11 @@ func colocationEdges(files []scan.File, cfg *config.Config) []Edge {
 		}
 		feat := derived["feature"]
 		test := derived["test"]
+		// EVERY test the patterns find, as every code file: a unit proven by a unit test and by
+		// a test in the browser (`x.test.tsx`, `x.vr.test.tsx`) declares both patterns, and
+		// linking the first left the scenario the other proves with no test (reported from a
+		// project).
+		tests := uniqueStrings(todos["test"])
 		if spec != "" && codigo != "" {
 			// TODOS os arquivos que a spec governa, e não só o primeiro: uma spec de
 			// configuração descreve vários, e ligar um deixaria os outros órfãos — o
@@ -450,12 +455,16 @@ func colocationEdges(files []scan.File, cfg *config.Config) []Edge {
 			edges = append(edges, Edge{From: spec, To: feat, Type: EdgeCoveredBy, Origin: OriginConvention})
 		}
 		if feat != "" && test != "" {
-			edges = append(edges, Edge{From: feat, To: test, Type: EdgeTestedBy, Origin: OriginConvention})
+			for _, t := range tests {
+				edges = append(edges, Edge{From: feat, To: t, Type: EdgeTestedBy, Origin: OriginConvention})
+			}
 		}
 		// Sem feature declarada, o teste ainda deriva da spec. Um projeto que não usa
 		// feature (o próprio Anchors é um) perderia a ligação spec→teste de outro modo.
 		if feat == "" && spec != "" && test != "" {
-			edges = append(edges, Edge{From: spec, To: test, Type: EdgeTestedBy, Origin: OriginConvention})
+			for _, t := range tests {
+				edges = append(edges, Edge{From: spec, To: t, Type: EdgeTestedBy, Origin: OriginConvention})
+			}
 		}
 	}
 	return edges
@@ -1208,6 +1217,19 @@ func itemEdges(g *Graph) []Edge {
 			}
 			seen[to] = true
 			out = append(out, Edge{From: n.ID, To: to, Type: EdgeReferences})
+		}
+	}
+	return out
+}
+
+// uniqueStrings keeps each string once, in its first place.
+func uniqueStrings(in []string) []string {
+	seen := map[string]bool{}
+	var out []string
+	for _, s := range in {
+		if !seen[s] {
+			seen[s] = true
+			out = append(out, s)
 		}
 	}
 	return out
