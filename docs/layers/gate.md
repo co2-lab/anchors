@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:be759d0f875f6eaa — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:b40249c672362ca1 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
@@ -531,7 +531,8 @@ spec beside it; a spec with no `Endpoint` section is no API unit.
 The contract versions each operation and each schema on its own (`x-anchors-version`), with a
 rule stricter than semver and simpler:
 
-- **patch**: the handler changed and the payload did not;
+- **patch**: the handler changed and the payload did not — the handler's own region of its file,
+  from its `@operationId` marker to the next, plus what comes before the file's first marker;
 - **minor**: any change of the payload — a field added or removed, a name, a type, a format;
 - **major**: the payload reformulated; always allowed, as the author judges.
 
@@ -545,7 +546,7 @@ passes, said.
 
 - **CNVRC-B01** — A payload change — the item's own, or a schema it carries — that jumps a minor or a major passes, and so does a jump with no change. (`checkContractVersionBumped`, `versionJump`)
 
-- **CNVRC-B02** — An operation whose handler's evidence changed since the base, its payload the same, needs at least a patch; a handler whose change is a comment does not. (`handlerMoved`)
+- **CNVRC-B02** — An operation whose handler's evidence changed since the base, its payload the same, needs at least a patch; a handler whose change is a comment does not. The handler answers for an operation with its region of the file — what comes before the first operation marker, and the lines from its marker to the next —, so a change to another handler of the same file asks it nothing; a marker not found measures the file whole. (`handlerMoved`, `handlerRegion`)
 
 - **CNVRC-B03** — A call at the operation's version, or at one the contract still serves, passes; the served one is said beside the current. (`checkClientVersionCurrent`)
 

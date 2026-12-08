@@ -274,6 +274,7 @@
   "gate.contract_version.base_unread": "the contract at %s could not be read: %s",
   "gate.contract_version.down": "%s went down from %s to %s",
   "gate.contract_version.payload_needs_minor": "%s changed its payload and went from %s to %s — a payload change takes a minor or a major",
+  "gate.contract_version.no_code": "%s has no code, so no waiver can name it: give it one in its own header (`@anchors` with `code:`, its extension's comments declared in the dialect), then `[skip-contract-version-bumped@<CODE>: why]`",
   "gate.contract_version.handler_needs_patch": "%s: its handler changed and its version stayed %s — a handler's change takes a patch",
   "gate.contract_version.unversioned": "payload changed with no version to jump: %s",
   "gate.contract_version.ok": "every change since %s carries its jump",

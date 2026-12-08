@@ -274,6 +274,7 @@
   "gate.contract_version.base_unread": "o contrato em %s não pôde ser lido: %s",
   "gate.contract_version.down": "%s desceu de %s para %s",
   "gate.contract_version.payload_needs_minor": "%s mudou o payload e foi de %s para %s — mudança de payload pede minor ou major",
+  "gate.contract_version.no_code": "%s não tem código, e nenhuma dispensa pode nomeá-lo: dê um no seu próprio cabeçalho (`@anchors` com `code:`, os comentários da extensão declarados no dialeto), e então `[skip-contract-version-bumped@<CODE>: motivo]`",
   "gate.contract_version.handler_needs_patch": "%s: o handler mudou e a versão ficou %s — mudança de handler pede patch",
   "gate.contract_version.unversioned": "payload mudou sem versão para saltar: %s",
   "gate.contract_version.ok": "toda mudança desde %s leva o seu salto",

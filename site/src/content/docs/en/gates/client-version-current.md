@@ -19,7 +19,8 @@ Every call that consumes an operation declares the operation's version, or one t
 The contract versions each operation and each schema on its own (`x-anchors-version`), with a
 rule stricter than semver and simpler:
 
-- **patch**: the handler changed and the payload did not;
+- **patch**: the handler changed and the payload did not — the handler's own region of its file,
+  from its `@operationId` marker to the next, plus what comes before the file's first marker;
 - **minor**: any change of the payload — a field added or removed, a name, a type, a format;
 - **major**: the payload reformulated; always allowed, as the author judges.
 

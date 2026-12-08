@@ -61,6 +61,20 @@ func contractRepo(t *testing.T) string {
 	return root
 }
 
+func detailOf(_ Verdict, m string) string { return m }
+
+// commitAll commits the repository's tree as the new base.
+func commitAll(t *testing.T, root string) {
+	t.Helper()
+	for _, args := range [][]string{{"add", "."}, {"commit", "-q", "-m", "next"}} {
+		c := exec.Command("git", append([]string{"-C", root}, args...)...)
+		c.Env = append(shell.WithoutRepoEnv(os.Environ()), "GIT_AUTHOR_NAME=t", "GIT_AUTHOR_EMAIL=t@t", "GIT_COMMITTER_NAME=t", "GIT_COMMITTER_EMAIL=t@t", "GIT_CONFIG_GLOBAL=/dev/null")
+		if out, err := c.CombinedOutput(); err != nil {
+			t.Fatalf("git: %v %s", err, out)
+		}
+	}
+}
+
 func confrontVersion(t *testing.T, root, contract string) (Verdict, string) {
 	t.Helper()
 	cfg := versionCfg()
@@ -110,6 +124,27 @@ func TestContractVersionBumped(t *testing.T) {
 		}
 		if v, msg := confrontVersion(t, root, strings.Replace(versionedContract, "1.1.0", "1.1.1", 1)); v != Pass {
 			t.Errorf("the patch it takes: %s %s", v, msg)
+		}
+		if !strings.Contains(detailOf(confrontVersion(t, root, versionedContract)), "has no code, so no waiver can name it") {
+			t.Errorf("a contract with no code is told how to get one")
+		}
+		// Another handler of the same file changed; getCredits' own region did not.
+		shared := "import x from 'x'\n// @operationId: getCredits\nexport const handler = () => 1\n// @operationId: getOther\nexport const other = () => 1\n"
+		if err := os.WriteFile(filepath.Join(root, "handler.ts"), []byte(shared), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		commitAll(t, root)
+		if err := os.WriteFile(filepath.Join(root, "handler.ts"), []byte(strings.Replace(shared, "other = () => 1", "other = () => 2", 1)), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		if v, msg := confrontVersion(t, root, versionedContract); v != Pass {
+			t.Errorf("another handler of the file changed: %s %s", v, msg)
+		}
+		if err := os.WriteFile(filepath.Join(root, "handler.ts"), []byte(strings.Replace(shared, "import x from 'x'", "import y from 'y'", 1)), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		if v, _ := confrontVersion(t, root, versionedContract); v != Fail {
+			t.Errorf("what comes before the first marker answers for every handler: %s", v)
 		}
 	})
 }

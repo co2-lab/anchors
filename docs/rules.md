@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:89e45fa941ba93cf — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:dd443ad03efe7ef2 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -4656,7 +4656,7 @@ in `layers/`.
 
 - [CNVRC-B01 — A payload change — the item's own, or a schema it carries — that jumps a minor or a major passes, and so does a jump with no change. (`checkContractVersionBumped`, `versionJump`)](layers/gate.md#cnvrc--contract-version--every-change-of-the-contract-carries-its-jump-and-every-client-its-version)
 
-- [CNVRC-B02 — An operation whose handler's evidence changed since the base, its payload the same, needs at least a patch; a handler whose change is a comment does not. (`handlerMoved`)](layers/gate.md#cnvrc--contract-version--every-change-of-the-contract-carries-its-jump-and-every-client-its-version)
+- [CNVRC-B02 — An operation whose handler's evidence changed since the base, its payload the same, needs at least a patch; a handler whose change is a comment does not. The handler answers for an operation with its region of the file — what comes before the first operation marker, and the lines from its marker to the next —, so a change to another handler of the same file asks it nothing; a marker not found measures the file whole. (`handlerMoved`, `handlerRegion`)](layers/gate.md#cnvrc--contract-version--every-change-of-the-contract-carries-its-jump-and-every-client-its-version)
 
 - [CNVRC-B03 — A call at the operation's version, or at one the contract still serves, passes; the served one is said beside the current. (`checkClientVersionCurrent`)](layers/gate.md#cnvrc--contract-version--every-change-of-the-contract-carries-its-jump-and-every-client-its-version)
 

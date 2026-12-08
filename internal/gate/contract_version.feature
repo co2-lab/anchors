@@ -2,7 +2,7 @@
 # @anchors
 #   code: CVFCN
 #   ref: CNVRC
-#   updated_at: 2026-11-30
+#   updated_at: 2026-12-07
 #   layer: feature
 
 @CNVRC
@@ -17,8 +17,8 @@ Feature: Contract version
   @CNVRC-B02 @unit-level
   Scenario: A handler whose evidence changed with no jump of its operation needs a patch; a comment alone does not
     Given the committed handler of getCredits
-    When a comment is added, when its code changes, and when its code changes with a patch
-    Then the first and third pass, and the second fails naming the patch it takes
+    When a comment is added, when its code changes, and when its code changes with a patch, and when another handler of the same file changes
+    Then the first, third and fourth pass, and the second fails naming the patch it takes
 
   @CNVRC-B03 @unit-level
   Scenario: A call at the operation's version, or at one the contract still serves, passes

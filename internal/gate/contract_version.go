@@ -85,7 +85,13 @@ func checkContractVersionBumped(content string, n mapx.Node, root string, g *map
 		}
 	}
 	if len(problems) > 0 {
-		return Fail, strings.Join(problems, "; ")
+		detail := strings.Join(problems, "; ")
+		// A waiver names a target by its code; a contract with none could not be waived, and
+		// nothing said how to give it one (reported from a project).
+		if n.Code == "" && n.FileCode == "" {
+			detail += "\n" + i18n.T("gate.contract_version.no_code", n.ID)
+		}
+		return Fail, detail
 	}
 	if len(unversioned) > 0 {
 		return Diverge, i18n.T("gate.contract_version.unversioned", strings.Join(unversioned, ", "))
@@ -207,11 +213,45 @@ func handlerMoved(root, base string, g *mapx.Graph, cfg *config.Config, id strin
 		if node := g.Node(h); node != nil {
 			kind = string(node.Kind)
 		}
+		cs := cfg.CommentsFor(h)
+		now, before = handlerRegion(now, cs, id), handlerRegion(before, cs, id)
 		if scan.EvidenceOf(kind, h, now, cfg).Rev != scan.EvidenceOf(kind, h, before, cfg).Rev {
 			return true
 		}
 	}
 	return false
+}
+
+// handlerRegion is the part of a handler's file that answers for one operation: what comes
+// before the file's first operation marker — imports, helpers, shared by every handler of the
+// file —, and the lines from the operation's marker to the next operation marker. A file with
+// several handlers was measured whole: changing one asked a patch of every operation in it
+// (reported from a project). The region knows no language: a helper written between two
+// handlers counts for the one above it. A file where the marker is not found is measured whole.
+func handlerRegion(content []byte, cs *config.Comments, id string) []byte {
+	var ops []scan.ContractMark
+	for _, m := range scan.ExtractContractMarks(content, cs) {
+		if m.Kind == "operation" {
+			ops = append(ops, m)
+		}
+	}
+	at := -1
+	for i, m := range ops {
+		if m.Name == id {
+			at = i
+			break
+		}
+	}
+	if at < 0 {
+		return content
+	}
+	lines := strings.Split(string(content), "\n")
+	end := len(lines)
+	if at+1 < len(ops) {
+		end = ops[at+1].Line - 1
+	}
+	region := append(append([]string(nil), lines[:ops[0].Line-1]...), lines[ops[at].Line-1:end]...)
+	return []byte(strings.Join(region, "\n"))
 }
 
 // contractBase is the commit a contract is confronted with: in CI, the merge base of the pull
