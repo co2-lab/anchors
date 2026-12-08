@@ -2,7 +2,7 @@
 # @anchors
 #   code: CNFTC
 #   ref: CNFGO
-#   updated_at: 2026-12-07
+#   updated_at: 2026-12-08
 #   layer: feature
 
 @CNFGO
@@ -637,7 +637,7 @@ Feature: Config — loads the project's anchors.yaml, refuses what it cannot hon
     When each is read whole by the rule number's pattern, and "B100" is read with no boundary after it
     Then the first four are numbers and the rest are not, and "B100" is read as one number
 
-  @CNFGO-E18 @unit-level
+  @CNFGO-E21 @unit-level
   Scenario: Another architecture mode refuses the configuration
     Given architecture_mode diagram
     When the configuration is loaded

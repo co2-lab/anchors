@@ -81,7 +81,7 @@ func TestNoReportInventsNoPath(t *testing.T) {
 // `--then` accepts only what makes sense after ingesting. Accepting any name would turn
 // the flag into a disguised shell runner, which is exactly what these commands are NOT.
 func TestChainRefusesAnUnknownCommand(t *testing.T) {
-	t.Run("STPRS-E08: A chain naming another command is refused", func(t *testing.T) {})
+	t.Run("STPRS-E10: A chain naming another command is refused", func(t *testing.T) {})
 	err := runChained("deploy", t.TempDir(), nil)
 	if err == nil {
 		t.Fatal("--then deploy should have been refused")

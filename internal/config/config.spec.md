@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CNFGO
-  updated_at: 2026-12-07
+  updated_at: 2026-12-08
   layer: config
 -->
 # Config — loads the project's anchors.yaml, refuses what it cannot honour, and answers every setting with its default
@@ -220,7 +220,7 @@ Most failures of the load are the refusals stated as behaviours; the rows below 
 | `CNFGO-E16` | A layer's severity has its levels out of order — a lesser level stronger than a graver one. | The configuration does not load, naming the layer's severity. | A cap stronger where the verdict is milder would read as a mistake nobody meant. |
 | `CNFGO-E17` | A layer's `code_pattern`, `token_pattern`, `measured` or `accepted` is no regular expression. | The configuration does not load, naming the layer's pattern. | A pattern that cannot match makes every record of the layer invisible. |
 | `CNFGO-E18` | A layer maps a severity to a name that is not critical, high, medium or low, or keys a deadline by one, or writes a deadline that is not a number of days (`30d`). | The configuration does not load, naming the layer's field. | A deadline nobody can count lets every vulnerability stay open. |
-| `CNFGO-E18` | `architecture_mode` is another word. | The configuration does not load, naming the modes. | A mode nobody can honour would leave the architecture with no source confronted. |
+| `CNFGO-E21` | `architecture_mode` is another word. | The configuration does not load, naming the modes. | A mode nobody can honour would leave the architecture with no source confronted. |
 | `CNFGO-E19` | A notify route takes no event or one Anchors does not produce, or its `webhook_env` is no variable's name — a URL written in its place included. | The configuration does not load, naming the route. | The URL is a secret, and the file is versioned. |
 | `CNFGO-E20` | A module Anchors does not have, or a module's severity out of order. | The configuration does not load, naming the module. | A module nobody ships, or a cap that reads backwards, would confront nothing as declared. |
 

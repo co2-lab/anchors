@@ -80,19 +80,19 @@ Feature: GitMeta — what git knows about the files: last commit dates, pending 
     When the bulk reader reads the dates
     Then the first file has the 7th and the second its base day
 
-  @GTMTG-B10 @unit-level
+  @GTMTG-B21 @unit-level
   Scenario: The files with uncommitted changes are read in one status, relative to the root
     Given a repository whose project root is a subdirectory, with a clean file, an edited one, a new one, and an edit outside the root
     When the dirty files of the root are read
     Then the edited and the new file are listed by their path from the root, and nothing else; outside git the answer is unknown
 
-  @GTMTG-B11 @unit-level
+  @GTMTG-B22 @unit-level
   Scenario: The bulk date reader under a folder gives paths relative to it
     Given a repository with a file at its root and one under pkg, each committed on its own day
     When the dates are read under pkg, and then at the root
     Then pkg gives b.txt its day and leaves the root's file out, and the root gives both
 
-  @GTMTG-B12 @unit-level
+  @GTMTG-B23 @unit-level
   Scenario: The worktrees of a repository are listed
     Given a repository with a subfolder and a second worktree, and a folder outside any repository
     When the worktrees of the subfolder are listed, and of the folder outside

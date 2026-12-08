@@ -932,7 +932,7 @@ func TestIngestCoverage_aSuiteThatRanNothingLeavesTheUnion(t *testing.T) {
 }
 
 func TestAdoptMissingSuites(t *testing.T) {
-	t.Run("SGINA-B24: The suites another measurement holds and this signal does not are adopted, and the ones it has stay", func(t *testing.T) {})
+	t.Run("SGINA-B40: The suites another measurement holds and this signal does not are adopted, and the ones it has stay", func(t *testing.T) {})
 	s := &TestSignal{ProvenBySuite: map[string][]string{"unit.xml": {"X-B01"}}, ProvenRevBySuite: map[string]string{"unit.xml": "new"}, AtRev: "new"}
 	head := &TestSignal{
 		ProvenBySuite:    map[string][]string{"unit.xml": {"X-B01", "X-B02"}, "e2e.xml": {"X-A01"}},

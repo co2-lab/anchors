@@ -331,7 +331,7 @@ func TestPrintPreCommitTouch(t *testing.T) {
 // The project root may sit below the repository's top (a monorepo package): the staged
 // files are handed to check by the project root's paths, and only the project's files.
 func TestVerifyStagedUnderAProjectBelowTheRepositoryTop(t *testing.T) {
-	t.Run("VPFVR-B10: A project root below the repository top hands check its own staged files, by its own paths", func(t *testing.T) {})
+	t.Run("VPFVR-B14: A project root below the repository top hands check its own staged files, by its own paths", func(t *testing.T) {})
 	repo := touchRepo(t)
 	touchWrite(t, repo, "sub/x.ts", touchHeader+"export const x = 1\n")
 	gitIn(t, repo, "add", "sub/x.ts")

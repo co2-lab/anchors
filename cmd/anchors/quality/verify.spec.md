@@ -1,6 +1,6 @@
 <!-- @anchors
   code: VPFVR
-  updated_at: 2026-12-07
+  updated_at: 2026-12-08
   layer: comando
 -->
 # VerifyPhaseFacade — one invocation per phase, delegated to the check pipeline
@@ -51,7 +51,7 @@ stays a failure.
 | `VPFVR-B08` | A staged file that also has changes outside the index is named as not dated. |
 | `VPFVR-B09` | The phase, the commit message file, the category, the skip-slow and the no-record choices reach the check unchanged. |
 | `VPFVR-B10` | `--timing` reaches the check, which then measures each gate and names the slowest targets: a slow pre-commit is measured as the hook runs it. (`checkArgs`) |
-| `VPFVR-B10` | A project root below the repository's top hands the check only its own staged files, named from the project root. |
+| `VPFVR-B14` | A project root below the repository's top hands the check only its own staged files, named from the project root. |
 | `VPFVR-B11` | Over the index (`--staged`), the check is asked to read the files as the index has them (`--index`), so an unstaged edit — another session's — cannot bar the commit; over the tree it is not. (`subArgs`) |
 | `VPFVR-B12` | The pre-commit's verify over the index keeps its verdict — passed, failed, or nothing governed — under a key of the index's tree, the commit it is measured from, its arguments, the waivers of the environment and the version of Anchors; the commit-msg's verify replays it, saying so, while the key holds and its message holds no waiver marker, and judges again otherwise. The kept verdict is read once. (`keepHookVerdict`, `keptHookVerdict`) |
 | `VPFVR-B13` | `verify --fail-fast`, and every automatic phase (pre-commit, pre-push, ci) of a project declaring `verify.fail_fast: true`, asks the check to fail fast; the manual phase never does. (`withFailFast`) |

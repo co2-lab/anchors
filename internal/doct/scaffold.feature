@@ -2,7 +2,7 @@
 # @anchors
 #   code: SCFTS
 #   ref: DCSCD
-#   updated_at: 2026-10-03
+#   updated_at: 2026-12-08
 #   layer: feature
 
 @DCSCD
@@ -35,7 +35,7 @@ Feature: DocScaffolds — the starting templates `anchors docs init` proposes, o
     Then the edited template is unchanged and it is reported as skipped
     And when init runs with force the template is rewritten
 
-  @DCSCD-B05 @unit-level
+  @DCSCD-B10 @unit-level
   Scenario: The small layer page carries each scenario under its own heading, and the index links it
     Given a small layer whose spec has a feature
     When the skeleton is built

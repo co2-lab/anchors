@@ -1,6 +1,6 @@
 <!-- @anchors
   code: STPRS
-  updated_at: 2026-11-16
+  updated_at: 2026-12-08
   layer: comando
 -->
 # SuiteProxy — runs the test and mutation suites the project declared, and binds their reports to the map
@@ -38,7 +38,7 @@ coverage, or the check over the run's own scope: the same changed files, or the 
 | the layer, workspace and scope filters | values that some declared suite carries | a value no suite declares; a combination no suite matches | this unit: it refuses (`STPRS-E03`, `STPRS-E04`) |
 | the changed files | files of the project | a project without a map | this unit: it refuses (`STPRS-E09`) |
 | the target | any text, used only where the command declares its placeholder | an empty target for a command that needs one | this unit: it refuses (`STPRS-E05`) |
-| the chain | `coverage` or `check`, comma separated, or nothing | any other name | this unit: it refuses (`STPRS-E08`) |
+| the chain | `coverage` or `check`, comma separated, or nothing | any other name | this unit: it refuses (`STPRS-E10`) |
 
 ## Effects
 
@@ -87,7 +87,7 @@ coverage, or the check over the run's own scope: the same changed files, or the 
 | `STPRS-E06` | Changed files were given and the suite declares no incremental command. | Error showing how to declare one. | Falling back to the full run would be expensive and would lie about what ran. |
 | `STPRS-E08` | The `retry_on_load.load` threshold does not read as a multiple of the CPUs, or `timeout_pattern` is not a regular expression. | The command fails naming the value. | A threshold guessed would retry what the project did not ask for. |
 | `STPRS-E07` | One invocation is longer than the platform's ceiling (overridable by an environment variable): a full run, or a single file of the impact path. | Error before running, with the ceiling and the ways out. | Past the ceiling the command fails without writing anything, and that failure looks like a red test. |
-| `STPRS-E08` | The chain names a command other than check or coverage. | Error naming what is accepted. | The chain is not a disguised shell runner. |
+| `STPRS-E10` | The chain names a command other than check or coverage. | Error naming what is accepted. | The chain is not a disguised shell runner. |
 | `STPRS-E09` | The incremental mode without a map points at the map build. | Error pointing at `anchors map build`. | The impact path is read from the map. |
 
 ## Open Decisions

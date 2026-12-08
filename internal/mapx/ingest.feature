@@ -2,7 +2,7 @@
 # @anchors
 #   code: INFTD
 #   ref: SGINA
-#   updated_at: 2026-12-07
+#   updated_at: 2026-12-08
 #   layer: feature
 
 @SGINA
@@ -207,7 +207,7 @@ Feature: SignalIngestion — hanging the runner's results on the map's nodes
     When the external coverage for the repository's integration run is dropped
     Then external/it.lcov is named, the first file keeps the repository's coverage and the external unit one, and the second keeps the external unit one
 
-  @SGINA-B24 @unit-level
+  @SGINA-B40 @unit-level
   Scenario: The suites another measurement holds and this signal does not are adopted, and the ones it has stay
     Given a signal with the unit suite at the new revision, and HEAD's with the unit and e2e suites at the old one
     When the missing suites are adopted from HEAD's

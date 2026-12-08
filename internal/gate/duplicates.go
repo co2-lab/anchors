@@ -136,7 +136,10 @@ func citingTitles(cfg *config.Config) map[string]bool {
 // definedRuleOccurrences are the rule codes a file defines — a heading, the first cell of a
 // table row, a bold bullet —, each where it is defined, outside the sections that cite codes
 // (and their subsections), alias and retired lines. A heading and the rows under it that open
-// with its own code are one definition: the occurrence is counted once per heading block.
+// with its own code are one definition: the occurrence is counted once per heading block. Only
+// the heading's own code groups the rows: in a table under a plain heading each row defines a
+// rule, and a code two rows open is declared twice (reported from a project: two states of
+// different components shared one code, and nothing said so).
 func definedRuleOccurrences(content string, _ mapx.Node, _ string, _ *mapx.Graph, cfg *config.Config) []Occurrence {
 	citing := citingTitles(cfg)
 	re := defineRuleCaptureRE()
@@ -174,15 +177,28 @@ func definedRuleOccurrences(content string, _ mapx.Node, _ string, _ *mapx.Graph
 		if _, ok := ruleAliasTarget(line); ok {
 			continue
 		}
-		m := re.FindStringSubmatch(line)
-		if m == nil || block[m[1]] || citingBullet(line) {
+		idx := re.FindStringSubmatchIndex(line)
+		if idx == nil {
 			continue
 		}
-		block[m[1]] = true
+		m := []string{line[idx[0]:idx[1]], line[idx[2]:idx[3]]}
+		// A row of `CODE#NN` is a variant the rule numbers itself, not the rule again.
+		if v := scenarioSuffixRE.FindString(line[idx[3]:]); v != "" {
+			m[1] += v
+		}
+		if block[m[1]] || citingBullet(line) {
+			continue
+		}
+		if headingRE.MatchString(line) {
+			block[m[1]] = true // the heading defines it: the rows under it opening with it are its own
+		}
 		out = append(out, Occurrence{Key: m[1], Line: i + 1})
 	}
 	return out
 }
+
+// scenarioSuffixRE is the `#NN` a row writes right after a rule's code.
+var scenarioSuffixRE = regexp.MustCompile(`^#\d+`)
 
 // citingBulletRE is a list item opening with a code in backticks and no bold: prose that
 // names the rule (`- ` + "`CODE-B03` registers…" + `), where a definition is bold or bare.

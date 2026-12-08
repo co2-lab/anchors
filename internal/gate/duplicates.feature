@@ -31,3 +31,8 @@ Feature: Duplicates — each gate confronts the repeats of what it declares
     When each gate's occurrences are read
     Then each names its repeated key, and the cited test ID and a used-by on another symbol are not counted
 
+  @DPLCT-B05 @unit-level
+  Scenario: A code two rows of one table open is declared twice
+    Given a states table under a plain heading where two rows open with ORUIU-S08, a row ORUIU-S09#02 after ORUIU-S09, and a heading ORUIU-B01 with a row of its own code
+    When rule-types reads what the spec defines
+    Then ORUIU-S08 is declared twice, ORUIU-S09 and its variant once each, and ORUIU-B01 once

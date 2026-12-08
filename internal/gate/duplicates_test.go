@@ -190,3 +190,22 @@ func TestDuplicates_flagsCodeAndFeatures(t *testing.T) {
 		t.Errorf("rows of two tables are no repeat: %q", got)
 	}
 }
+
+func TestDuplicates_rowsOfOneTable(t *testing.T) {
+	t.Run("DPLCT-B05: A code two rows of one table open is declared twice", func(t *testing.T) {
+		spec := "# UI\n\n## States\n\n| Rule | Component | State |\n| --- | --- | --- |\n" +
+			"| `ORUIU-S08` | `Modal` | open |\n| `ORUIU-S09` | `Field` | editable |\n| `ORUIU-S08` | `Icon` | size |\n| `ORUIU-S09#02` | `Field` | with a hint |\n\n" +
+			"### ORUIU-B01 — closes\n\n| `ORUIU-B01` | on escape |\n"
+		occ := definedRuleOccurrences(spec, mapx.Node{}, "", nil, nil)
+		count := map[string]int{}
+		for _, o := range occ {
+			count[o.Key]++
+		}
+		if count["ORUIU-S08"] != 2 || count["ORUIU-S09"] != 1 || count["ORUIU-S09#02"] != 1 || count["ORUIU-B01"] != 1 {
+			t.Errorf("ORUIU-S08 twice; ORUIU-S09, its variant and the heading's own code once each: %v", count)
+		}
+		if dups := duplicatesOf(occ); len(dups) != 1 || dups["ORUIU-S08"] == nil {
+			t.Errorf("only ORUIU-S08 is declared twice: %v", dups)
+		}
+	})
+}

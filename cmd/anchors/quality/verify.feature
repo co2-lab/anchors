@@ -2,7 +2,7 @@
 # @anchors
 #   code: VRFTV
 #   ref: VPFVR
-#   updated_at: 2026-12-07
+#   updated_at: 2026-12-08
 #   layer: feature
 
 @VPFVR
@@ -62,7 +62,7 @@ Feature: VerifyPhaseFacade — one invocation per phase, delegated to the check 
     When the check invocation is built for a.md and b.md
     Then it carries each of those flags and one changed-file argument per file
 
-  @VPFVR-B10 @unit-level
+  @VPFVR-B14 @unit-level
   Scenario: A project root below the repository top hands check its own staged files, by its own paths
     Given a repository whose project root is its sub directory, with sub/x.ts and a.ts staged
     When verify runs with the staged flag over the sub directory

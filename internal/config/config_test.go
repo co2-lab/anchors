@@ -2243,7 +2243,7 @@ func TestArchitectureMode(t *testing.T) {
 			t.Errorf("%v %+v", err, c)
 		}
 	})
-	t.Run("CNFGO-E18: Another architecture mode refuses the configuration", func(t *testing.T) {
+	t.Run("CNFGO-E21: Another architecture mode refuses the configuration", func(t *testing.T) {
 		if _, err := load(t, "version: 8\narchitecture_mode: diagram\n"); err == nil || !strings.Contains(err.Error(), "write config, spec, dsl or none") {
 			t.Errorf("%v", err)
 		}

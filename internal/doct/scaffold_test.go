@@ -84,7 +84,7 @@ func TestInitScaffolds_writesFixedAndPerLayer(t *testing.T) {
 // syntax error as a starting point.
 func TestInitScaffolds_theSkeletonCompiles(t *testing.T) {
 	t.Run("DCSCD-I01: The skeleton init writes compiles", func(t *testing.T) {})
-	t.Run("DCSCD-B05: The small layer page carries each scenario under its own heading, and the index links it", func(t *testing.T) {})
+	t.Run("DCSCD-B10: The small layer page carries each scenario under its own heading, and the index links it", func(t *testing.T) {})
 	root, g := projetoComFeature(t)
 	c, _ := New(root, g)
 

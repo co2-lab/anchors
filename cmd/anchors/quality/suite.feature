@@ -2,7 +2,7 @@
 # @anchors
 #   code: STFTD
 #   ref: STPRS
-#   updated_at: 2026-11-16
+#   updated_at: 2026-12-08
 #   layer: feature
 
 @STPRS
@@ -145,7 +145,7 @@ Feature: SuiteProxy — runs the test and mutation suites the project declared, 
     When the test command runs
     Then it fails with "(ceiling 10 on this platform)"
 
-  @STPRS-E08 @unit-level
+  @STPRS-E10 @unit-level
   Scenario: A chain naming another command is refused
     Given the chain "deploy"
     When the chain runs

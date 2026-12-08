@@ -2,7 +2,7 @@
 # @anchors
 #   code: INFTN
 #   ref: NGSTI
-#   updated_at: 2026-12-07
+#   updated_at: 2026-12-08
 #   layer: feature
 
 @NGSTI
@@ -208,7 +208,7 @@ Feature: Ingest — binds the test and log signals the project produced to the n
     When they are ingested together with one --suite
     Then the command refuses, saying to ingest each with its own suite
 
-  @NGSTI-B24 @unit-level
+  @NGSTI-B32 @unit-level
   Scenario: A report of an earlier run is stamped as that run found the files
     Given a project committed at a past time, a report of a run at that commit, and since then a rule of the spec rewritten
     When the report is ingested by hand, placed at that commit, and again after the test changed too

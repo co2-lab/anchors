@@ -748,7 +748,7 @@ func gitProject(t *testing.T) (root, sha string) {
 }
 
 func TestIngest_lateReportStampedAsItsRunFound(t *testing.T) {
-	t.Run("NGSTI-B24: A report of an earlier run is stamped as that run found the files", func(t *testing.T) {})
+	t.Run("NGSTI-B32: A report of an earlier run is stamped as that run found the files", func(t *testing.T) {})
 	root, sha := gitProject(t)
 	writeProjectFile(t, root, "src/login.spec.md", strings.Replace(fixtureSpec, "the password is checked", "the password and the device are checked", 1))
 	runCmd(t, newMapCmd(), "build", "--root", root)

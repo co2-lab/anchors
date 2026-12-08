@@ -281,7 +281,7 @@ func TestStagedChanges(t *testing.T) {
 }
 
 func TestDirtyFiles(t *testing.T) {
-	t.Run("GTMTG-B10: The files with uncommitted changes are read in one status, relative to the root", func(t *testing.T) {})
+	t.Run("GTMTG-B21: The files with uncommitted changes are read in one status, relative to the root", func(t *testing.T) {})
 	d := gitRepo(t)
 	os.MkdirAll(filepath.Join(d, "app", "src"), 0o755)
 	for _, f := range []string{"app/src/clean.ts", "app/src/edited.ts", "top.txt"} {
@@ -362,7 +362,7 @@ func TestAllCommitDates_aMergeBack(t *testing.T) {
 }
 
 func TestAllCommitDatesUnder(t *testing.T) {
-	t.Run("GTMTG-B11: The bulk date reader under a folder gives paths relative to it", func(t *testing.T) {})
+	t.Run("GTMTG-B22: The bulk date reader under a folder gives paths relative to it", func(t *testing.T) {})
 	d := gitRepo(t)
 	os.MkdirAll(filepath.Join(d, "pkg"), 0o755)
 	os.WriteFile(filepath.Join(d, "a.txt"), []byte("1"), 0o644)
@@ -377,7 +377,7 @@ func TestAllCommitDatesUnder(t *testing.T) {
 }
 
 func TestWorktrees(t *testing.T) {
-	t.Run("GTMTG-B12: The worktrees of a repository are listed", func(t *testing.T) {})
+	t.Run("GTMTG-B23: The worktrees of a repository are listed", func(t *testing.T) {})
 	if _, err := exec.LookPath("git"); err != nil {
 		t.Skip("git is not installed")
 	}

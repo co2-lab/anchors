@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:c0562ada32042def — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:9fffd9031824467f — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -202,7 +202,7 @@ is what the test proves.
 
 - [An edited template is kept unless forced](layers/apoio.md#dcscd--docscaffolds--the-starting-templates-anchors-docs-init-proposes-one-page-per-question-and-per-layer) `DCSCD-B04`
 
-- [The small layer page carries each scenario under its own heading, and the index links it](layers/apoio.md#dcscd--docscaffolds--the-starting-templates-anchors-docs-init-proposes-one-page-per-question-and-per-layer) `DCSCD-B05`
+- [The small layer page carries each scenario under its own heading, and the index links it](layers/apoio.md#dcscd--docscaffolds--the-starting-templates-anchors-docs-init-proposes-one-page-per-question-and-per-layer) `DCSCD-B10`
 
 - [The big layer page summarizes each unit without scenario steps](layers/apoio.md#dcscd--docscaffolds--the-starting-templates-anchors-docs-init-proposes-one-page-per-question-and-per-layer) `DCSCD-B06`
 
@@ -1662,7 +1662,7 @@ is what the test proves.
 
 - [One suite name for several reports is refused](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-E06`
 
-- [A report of an earlier run is stamped as that run found the files](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B24`
+- [A report of an earlier run is stamped as that run found the files](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B32`
 
 - [A code renamed since the run is read through an alias](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B25`
 
@@ -3304,7 +3304,7 @@ is what the test proves.
 
 - [A command line over the ceiling is refused before running](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map) `STPRS-E07`
 
-- [A chain naming another command is refused](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map) `STPRS-E08`
+- [A chain naming another command is refused](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map) `STPRS-E10`
 
 - [The incremental mode without a map points at the map build](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map) `STPRS-E09`
 
@@ -3382,7 +3382,7 @@ is what the test proves.
 
 - [The facade's flags reach check unchanged](layers/comando.md#vpfvr--verifyphasefacade--one-invocation-per-phase-delegated-to-the-check-pipeline) `VPFVR-B09`
 
-- [A project root below the repository top hands check its own staged files, by its own paths](layers/comando.md#vpfvr--verifyphasefacade--one-invocation-per-phase-delegated-to-the-check-pipeline) `VPFVR-B10`
+- [A project root below the repository top hands check its own staged files, by its own paths](layers/comando.md#vpfvr--verifyphasefacade--one-invocation-per-phase-delegated-to-the-check-pipeline) `VPFVR-B14`
 
 - [Verify never asks check for both the full sweep and a file list](layers/comando.md#vpfvr--verifyphasefacade--one-invocation-per-phase-delegated-to-the-check-pipeline) `VPFVR-I01`
 
@@ -3686,7 +3686,7 @@ is what the test proves.
 
 - [A rule's number is two digits up to 99 and three from 100](layers/config.md#cnfgo-b95--a-rules-number-is-two-digits-up-to-99-and-three-from-100) `CNFGO-B95`
 
-- [Another architecture mode refuses the configuration](layers/config.md#cnfgo-e18--another-architecture-mode-refuses-the-configuration) `CNFGO-E18`
+- [Another architecture mode refuses the configuration](layers/config.md#cnfgo-e21--another-architecture-mode-refuses-the-configuration) `CNFGO-E21`
 
 - [notify routes events by name or family to a channel, through the webhook a variable holds](layers/config.md#cnfgo-b87--notify-routes-events-by-name-or-family-to-a-channel-through-the-webhook-a-variable-holds) `CNFGO-B87`
 
@@ -4557,6 +4557,8 @@ is what the test proves.
 - [The spec catalogue's gates count their declarations](layers/gate.md#dplct--duplicates--each-gate-confronts-the-repeats-of-what-it-declares) `DPLCT-B03`
 
 - [The gates of flags, code and features count their declarations](layers/gate.md#dplct--duplicates--each-gate-confronts-the-repeats-of-what-it-declares) `DPLCT-B04`
+
+- [A code two rows of one table open is declared twice](layers/gate.md#dplct--duplicates--each-gate-confronts-the-repeats-of-what-it-declares) `DPLCT-B05`
 
 - [A file in no clone passes](layers/gate.md#dplca--duplication--no-code-file-holds-a-block-copied-from-somewhere-else) `DPLCA-B01`
 
@@ -7284,11 +7286,11 @@ is what the test proves.
 
 - [A merge-back that keeps the branch's tree brings in no date](layers/infra.md#gtmtg--gitmeta--what-git-knows-about-the-files-last-commit-dates-pending-changes-head-dirty-count) `GTMTG-B20`
 
-- [The files with uncommitted changes are read in one status, relative to the root](layers/infra.md#gtmtg--gitmeta--what-git-knows-about-the-files-last-commit-dates-pending-changes-head-dirty-count) `GTMTG-B10`
+- [The files with uncommitted changes are read in one status, relative to the root](layers/infra.md#gtmtg--gitmeta--what-git-knows-about-the-files-last-commit-dates-pending-changes-head-dirty-count) `GTMTG-B21`
 
-- [The bulk date reader under a folder gives paths relative to it](layers/infra.md#gtmtg--gitmeta--what-git-knows-about-the-files-last-commit-dates-pending-changes-head-dirty-count) `GTMTG-B11`
+- [The bulk date reader under a folder gives paths relative to it](layers/infra.md#gtmtg--gitmeta--what-git-knows-about-the-files-last-commit-dates-pending-changes-head-dirty-count) `GTMTG-B22`
 
-- [The worktrees of a repository are listed](layers/infra.md#gtmtg--gitmeta--what-git-knows-about-the-files-last-commit-dates-pending-changes-head-dirty-count) `GTMTG-B12`
+- [The worktrees of a repository are listed](layers/infra.md#gtmtg--gitmeta--what-git-knows-about-the-files-last-commit-dates-pending-changes-head-dirty-count) `GTMTG-B23`
 
 - [The worktrees share one git folder](layers/infra.md#gtmtg--gitmeta--what-git-knows-about-the-files-last-commit-dates-pending-changes-head-dirty-count) `GTMTG-B13`
 
@@ -8840,7 +8842,7 @@ is what the test proves.
 
 - [The external coverage goes only from the files the run covered](layers/mapa.md#sgina-b31--the-external-coverage-goes-only-from-the-files-the-run-covered) `SGINA-B31`
 
-- [The suites another measurement holds and this signal does not are adopted, and the ones it has stay](layers/mapa.md#sgina-b24--the-suites-another-measurement-holds-and-this-signal-does-not-are-adopted-and-the-ones-it-has-stay) `SGINA-B24`
+- [The suites another measurement holds and this signal does not are adopted, and the ones it has stay](layers/mapa.md#sgina-b40--the-suites-another-measurement-holds-and-this-signal-does-not-are-adopted-and-the-ones-it-has-stay) `SGINA-B40`
 
 - [A late run stamps what changed after it as changed](layers/mapa.md#sgina-b32--a-late-run-stamps-what-changed-after-it-as-changed) `SGINA-B32`
 
