@@ -170,7 +170,11 @@ map's edges by co-location (file names) and by scenario code
 			var perdidos string
 			var moved []string
 			if err := mapx.WithLock(outPath, func() error {
-				if anterior, err := mapx.Load(outPath); err == nil {
+				anterior, err := mapx.LoadPrevious(outPath)
+				if err != nil {
+					return err
+				}
+				if anterior != nil {
 					// A file git moved is the same node at its new path: its evidence goes with it
 					// as any file's does.
 					moved = mapx.FollowMoves(g, anterior, gitmeta.Renames(absRoot))

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:f4c7e7c7f10622a3 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:0e9e07b64120dd32 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1901,6 +1901,8 @@ in `layers/`.
 - [MPCMM-B11 — A file whose layer is decided by a declared priority is not reported as a guess: once one of the matching layers declares a priority, the build no longer warns about that file.](layers/comando.md#mpcmm--mapcommand--builds-the-dependency-map-from-the-project-and-answers-questions-about-it)
 
 - [MPCMM-B12 — Before the rebuild carries what the edits since the last map left proven, a map written before evidence revisions has each moved file's old content read as the commit has it, and else as the index does; a file in neither is not read. (`AtHeadReader`)](layers/comando.md#mpcmm--mapcommand--builds-the-dependency-map-from-the-project-and-answers-questions-about-it)
+
+- [MPCMM-B13 — A rebuild over a map in a format this binary does not read writes nothing and fails, naming `anchors migrate`: the migration carries the evidence to its file, and a rebuild would have dropped it (`GRPRG-B16`). The same holds for the rebuild after `anchors code fix` and for `anchors docs build`.](layers/comando.md#mpcmm--mapcommand--builds-the-dependency-map-from-the-project-and-answers-questions-about-it)
 
 - [MPCMM-B06 — Showing a file lists the edges that reach it and the edges that leave it, marking a file with nothing above it as a top and one with nothing below as a leaf.](layers/comando.md#mpcmm--mapcommand--builds-the-dependency-map-from-the-project-and-answers-questions-about-it)
 
@@ -9907,6 +9909,8 @@ in `layers/`.
 - [GRPRG-B14 — A map that still holds its evidence inline and its edges by path — written before format 9 — is read whole, and the next save moves the evidence to the signals file.](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
 
 - [GRPRG-B15 — The map alone is read and written with no signals file (`LoadGraphOnly`, `SaveGraphOnly`): the merge driver's sides are temporary files, and the signals file is merged by its own driver.](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
+
+- [GRPRG-B16 — The map a rebuild starts from is read as it is; none, or one that does not read, gives none and the rebuild starts afresh; one in a format this binary does not read is refused with the format error, which names `anchors migrate`: rebuilt over, it was a migration that left the evidence behind in silence. (`LoadPrevious`)](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
 
 - [GRPRG-I01 — A graph saved and loaded back has the same nodes, edges, stamps, judgments and signals it was saved with.](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
 

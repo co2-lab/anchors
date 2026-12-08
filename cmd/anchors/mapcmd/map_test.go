@@ -423,3 +423,27 @@ func TestAtHeadReader(t *testing.T) {
 		t.Error("a file in neither is not read")
 	}
 }
+
+func TestMapBuild_refusesAnOlderFormat(t *testing.T) {
+	t.Run("MPCMM-B13: A rebuild over a map in an older format fails, naming the migration", func(t *testing.T) {
+		root := fixtureProject(t)
+		path := filepath.Join(root, mapx.DefaultPath)
+		old := []byte("version: 8\nnodes: []\n")
+		if err := os.WriteFile(path, old, 0o644); err != nil {
+			t.Fatal(err)
+		}
+		cmd := newMapCmd()
+		cmd.SetArgs([]string{"build", "--root", root})
+		cmd.SetOut(io.Discard)
+		err := cmd.Execute()
+		if err == nil || !strings.Contains(err.Error(), "anchors migrate") {
+			t.Errorf("the rebuild over format 8 fails naming the migration: %v", err)
+		}
+		if b, _ := os.ReadFile(path); string(b) != string(old) {
+			t.Errorf("the map is left as it was:\n%s", b)
+		}
+		if _, err := os.Stat(filepath.Join(root, mapx.SignalsFile)); err == nil {
+			t.Error("no signals file is written")
+		}
+	})
+}

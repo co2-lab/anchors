@@ -363,3 +363,27 @@ func TestLoadTakesEvidenceStillInTheMap(t *testing.T) {
 		t.Errorf("the map alone is read, its keys resolved: %+v %v", only, err)
 	}
 }
+
+func TestLoadPrevious(t *testing.T) {
+	t.Run("GRPRG-B16: A rebuild refuses a map in a format it does not read", func(t *testing.T) {
+		dir := t.TempDir()
+		path := filepath.Join(dir, DefaultPath)
+		if g, err := LoadPrevious(path); g != nil || err != nil {
+			t.Errorf("no map, none: %v %v", g, err)
+		}
+		os.WriteFile(path, []byte("<<<<<<< ours\nversion: 9\n=======\n>>>>>>> theirs\n"), 0o644)
+		if g, err := LoadPrevious(path); g != nil || err != nil {
+			t.Errorf("a map that does not read, none: %v %v", g, err)
+		}
+		os.WriteFile(path, []byte("version: 8\nnodes: []\n"), 0o644)
+		if _, err := LoadPrevious(path); err == nil || !strings.Contains(err.Error(), "anchors migrate") {
+			t.Errorf("an older format is refused, naming the migration: %v", err)
+		}
+		if err := Save(&Graph{Nodes: []Node{{ID: "a.go"}}}, path); err != nil {
+			t.Fatal(err)
+		}
+		if g, err := LoadPrevious(path); err != nil || g == nil || len(g.Nodes) != 1 {
+			t.Errorf("the current format is read: %v %v", g, err)
+		}
+	})
+}

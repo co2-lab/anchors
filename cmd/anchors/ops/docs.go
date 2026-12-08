@@ -105,7 +105,11 @@ func newDocsBuildCmd() *cobra.Command {
 					return fmt.Errorf("scan: %w", err)
 				}
 				g = mapx.Build(files, cfg, gitmeta.AllCommitDates(absRoot))
-				if anterior, err := mapx.Load(mapPath); err == nil {
+				anterior, err := mapx.LoadPrevious(mapPath)
+				if err != nil {
+					return err
+				}
+				if anterior != nil {
 					mapx.FollowMoves(g, anterior, gitmeta.Renames(absRoot))
 					mapx.PreserveStamps(g, anterior)
 				}

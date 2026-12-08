@@ -1,7 +1,7 @@
 # anchors.graph.yaml — o mapa de dependências (gerado por `anchors map build`)
 # Material e versionado. Fonte de verdade do grafo; índices em memória são cache.
 version: 9
-generated_by: dev
+generated_by: v0.2.75
 config_rev: 3a4694cbcba4
 nodes:
     - id: BOOTSTRAP.md
@@ -2828,34 +2828,34 @@ nodes:
       kept_lines: 4-21,30,33-36,39,41-43,45-46,49-88,92-117,120-127,130-165,173-203,205-212,217-266,271-306,308-316
     - id: cmd/anchors/mapcmd/map.feature
       kind: feature
-      rev: bc313c3cb5e3
-      updated_at: "2026-11-18"
+      rev: 3771860fe0ce
+      updated_at: "2026-12-08"
       code: MPCMM
       file_code: MPFTM
       layer: feature
       tags:
         - feature
         - comando
-      evidence_rev: 85dea127a859
-      line_rev: 22a4e29f6721
-      kept_lines: 7-132
+      evidence_rev: ae6e31cb240e
+      line_rev: f254c1a3c5eb
+      kept_lines: 7-138
     - id: cmd/anchors/mapcmd/map.go
       kind: code
-      rev: f1e5953c1a1c
-      updated_at: "2026-12-07"
+      rev: 8a62d66a12aa
+      updated_at: "2026-12-08"
       code: MPCMM
       file_code: MPCMA
       layer: comando
       tags:
         - cli
         - comando
-      evidence_rev: b021060d68b0
-      line_rev: 101128aece50
-      kept_lines: 4-30,32-153,156-162,170-173,176-178,187,202-212,215-236,241-283,292-311,334-337,341-363,372-410,413-431
+      evidence_rev: a941851ec4fe
+      line_rev: 16b48daa0ad4
+      kept_lines: 4-30,32-153,156-162,170-177,180-182,191,206-216,219-240,245-287,296-315,338-341,345-367,376-414,417-435
     - id: cmd/anchors/mapcmd/map.spec.md
       kind: spec
-      rev: 6c41a684f4ac
-      updated_at: "2026-11-18"
+      rev: cf19fa8a0062
+      updated_at: "2026-12-08"
       code: MPCMM
       file_code: MPCMM
       layer: spec
@@ -2863,8 +2863,8 @@ nodes:
       tags:
         - spec
         - comando
-      evidence_rev: b147d25d3fcf
-      rule_revs: {MPCMM-B01: 0bcdba0359ad, MPCMM-B02: defbbce5decb, MPCMM-B03: 5f6e8f12038b, MPCMM-B04: 51cbaf6da973, MPCMM-B05: 8dd40d49141d, MPCMM-B06: 16d3e16a788b, MPCMM-B07: 47a76b978ba2, MPCMM-B08: daa616097f85, MPCMM-B09: 46e7e41847ab, MPCMM-B10: abf087a39e75, MPCMM-B11: 6258f66ccfab, MPCMM-B12: 0c52fda52f6f, MPCMM-E01: 62ccd1608e90, MPCMM-E02: 14410491cee5, MPCMM-E03: dde87525a0bd, MPCMM-E04: 017513348a29, MPCMM-E05: 85cd3cd6b4e7, MPCMM-I01: a9d6a4b79de7, MPCMM-X01: c3b1fd705807}
+      evidence_rev: 0d40bafc6343
+      rule_revs: {MPCMM-B01: 0bcdba0359ad, MPCMM-B02: defbbce5decb, MPCMM-B03: 5f6e8f12038b, MPCMM-B04: 51cbaf6da973, MPCMM-B05: 8dd40d49141d, MPCMM-B06: 16d3e16a788b, MPCMM-B07: 47a76b978ba2, MPCMM-B08: daa616097f85, MPCMM-B09: 46e7e41847ab, MPCMM-B10: abf087a39e75, MPCMM-B11: 6258f66ccfab, MPCMM-B12: 0c52fda52f6f, MPCMM-B13: 0c6190a0f648, MPCMM-E01: 62ccd1608e90, MPCMM-E02: 14410491cee5, MPCMM-E03: dde87525a0bd, MPCMM-E04: 017513348a29, MPCMM-E05: 85cd3cd6b4e7, MPCMM-I01: a9d6a4b79de7, MPCMM-X01: c3b1fd705807}
       rest_rev: f5afd188538e
     - id: cmd/anchors/mapcmd/map_deps.feature
       kind: feature
@@ -3078,16 +3078,16 @@ nodes:
       kept_lines: 4-18,20-41,48-58,60-72,74-84,87-91,93-100,102-133
     - id: cmd/anchors/mapcmd/map_test.go
       kind: test
-      rev: 86a3bd6766d1
-      updated_at: "2026-12-05"
+      rev: a32c30eb909b
+      updated_at: "2026-12-08"
       code: MPCMM
       file_code: MPTSM
       layer: teste
       tags:
         - test
-      evidence_rev: 4a562a60e843
-      line_rev: add96bc90179
-      kept_lines: 4-20,22,26-41,44-48,50-65,70-92,94-96,98-102,104-108,110-122,125-146,149-166,168-170,172-176,181-186,188-230,232,235-280,282-300,303-304,306-343,345-354,364-379,382-385,388-393,399-426
+      evidence_rev: d71a57ee1d86
+      line_rev: 77db8f94405f
+      kept_lines: 4-20,22,26-41,44-48,50-65,70-92,94-96,98-102,104-108,110-122,125-146,149-166,168-170,172-176,181-186,188-230,232,235-280,282-300,303-304,306-343,345-354,364-379,382-385,388-393,399-450
     - id: cmd/anchors/mapcmd/recode.feature
       kind: feature
       rev: 0ea32f13b154
@@ -3723,17 +3723,17 @@ nodes:
       kept_lines: 6-58
     - id: cmd/anchors/ops/code_fix.go
       kind: code
-      rev: d6e61c7c43c5
-      updated_at: "2026-12-07"
+      rev: c9b36aca6084
+      updated_at: "2026-12-08"
       code: CDFXC
       file_code: CFCCD
       layer: comando
       tags:
         - cli
         - comando
-      evidence_rev: 710598eed395
-      line_rev: f81fe8798af5
-      kept_lines: 4-27,30-33,35-36,38-40,42-112,115-130,133-145,147-169,175-204,207-263,266-293,299-337,340-355,357-365,368-381,383-422
+      evidence_rev: 3fa259c63f95
+      line_rev: 8749572b0f18
+      kept_lines: 4-27,30-33,35-36,38-40,42-112,115-130,133-145,147-169,175-204,207-263,266-293,299-337,340-355,357-369,372-385,387-426
     - id: cmd/anchors/ops/code_fix.spec.md
       kind: spec
       rev: bbee54f5a1f6
@@ -3838,17 +3838,17 @@ nodes:
       kept_lines: 7-91
     - id: cmd/anchors/ops/docs.go
       kind: code
-      rev: 7f022c8ff612
-      updated_at: "2026-11-18"
+      rev: 190e7f84b7de
+      updated_at: "2026-12-08"
       code: DCCMD
       file_code: DCCMB
       layer: comando
       tags:
         - cli
         - comando
-      evidence_rev: f74f7bf741fb
-      line_rev: dab374524815
-      kept_lines: 4-57,88-116,121-133,137-151,155-164,166-178,184-209,213-224,231-245,249,253-287
+      evidence_rev: 094f6381bbe6
+      line_rev: f8fdb85ceee9
+      kept_lines: 4-57,88-120,125-137,141-155,159-168,170-182,188-213,217-228,235-249,253,257-291
     - id: cmd/anchors/ops/docs.spec.md
       kind: spec
       rev: 3034e856ced4
@@ -17120,34 +17120,34 @@ nodes:
       kept_lines: 4-17,19-36,38-75,77-80,82-90,92-100,102-108,110-112,114-143,150-158,160-164,166-171,173-178,184-194,196-201,203-207,213-218,220-227,230-243,247-256,258-261,263-270,272-275,277-282,286-296,298-305,308-322,324-330,333-355,358-376,380-385,387-397,399-403,405-413,415-566,568-586,589-610,612-634,636-641,643-648,651-671,673-742,744-812,816-882
     - id: internal/mapx/store.feature
       kind: feature
-      rev: 8e48f52ab975
-      updated_at: "2026-12-07"
+      rev: 292f6bb64bc9
+      updated_at: "2026-12-08"
       code: GRPRG
       file_code: STFTF
       layer: feature
       tags:
         - feature
         - mapa
-      evidence_rev: f630579f1c37
-      line_rev: 561186e18841
-      kept_lines: 7-130
+      evidence_rev: 5dec6d6ecaa4
+      line_rev: 2a08b48b021d
+      kept_lines: 7-136
     - id: internal/mapx/store.go
       kind: code
-      rev: c1da7061496c
-      updated_at: "2026-12-07"
+      rev: 04554a515d41
+      updated_at: "2026-12-08"
       code: GRPRG
       file_code: STMPA
       layer: mapa
       tags:
         - nucleo
         - mapa
-      evidence_rev: 7643af0b2c4d
-      line_rev: e0f26ab50c47
-      kept_lines: 4-22,24-25,35-36,38,45-57,64,78-84,90-126,129-148,151-156,158-164,166-177,180-187,189-202,206-209,211-216,224-234,236-240,242-249,251-259,262-266,271-278,295,297-298,300-314,316-317,319-325,327-332,335-383,385-399,402-412,416-431,434-469,474-531,533-544
+      evidence_rev: 504ba6d818c0
+      line_rev: 5fc9b108105c
+      kept_lines: 4-23,25-26,36-37,39,46-58,65,79-85,91-127,130-149,152-157,159-165,167-178,185-196,199-206,208-221,225-228,230-235,243-253,255-259,261-268,270-278,281-285,290-297,314,316-317,319-333,335-336,338-344,346-351,354-402,404-418,421-431,435-450,453-488,493-550,552-563
     - id: internal/mapx/store.spec.md
       kind: spec
-      rev: 75ae3a48ff7a
-      updated_at: "2026-12-07"
+      rev: 2ebd86440229
+      updated_at: "2026-12-08"
       code: GRPRG
       file_code: GRPRG
       layer: spec
@@ -17155,21 +17155,21 @@ nodes:
       tags:
         - spec
         - mapa
-      evidence_rev: 7f281306e2cc
-      rule_revs: {GRPRG-B01: 4d08ab6c400c, GRPRG-B02: 3be1abbf9c5c, GRPRG-B03: 9e90f73fde22, GRPRG-B04: 49a986bd632e, GRPRG-B05: a522fdb5438f, GRPRG-B06: 558f4cfb388b, GRPRG-B07: 1e29e6bd2f76, GRPRG-B08: 2479a1374b5e, GRPRG-B09: 99b650eab6e4, GRPRG-B10: 6dd03ea7dc45, GRPRG-B11: 28752e795c3b, GRPRG-B12: 30b821cbad2e, GRPRG-B13: 7b17cefa717d, GRPRG-B14: ca93a0b4e3ce, GRPRG-B15: 50c2ea61c9b0, GRPRG-E01: 2b5edbd411e5, GRPRG-E02: fa55000d3260, GRPRG-E03: 2def2dbe702d, GRPRG-E04: 3789e2c071aa, GRPRG-I01: 6b6528344d02, GRPRG-X01: 7e0a32ab7d41}
+      evidence_rev: d349ff1fc959
+      rule_revs: {GRPRG-B01: 4d08ab6c400c, GRPRG-B02: 3be1abbf9c5c, GRPRG-B03: 9e90f73fde22, GRPRG-B04: 49a986bd632e, GRPRG-B05: a522fdb5438f, GRPRG-B06: 558f4cfb388b, GRPRG-B07: 1e29e6bd2f76, GRPRG-B08: 2479a1374b5e, GRPRG-B09: 99b650eab6e4, GRPRG-B10: 6dd03ea7dc45, GRPRG-B11: 28752e795c3b, GRPRG-B12: 30b821cbad2e, GRPRG-B13: 7b17cefa717d, GRPRG-B14: ca93a0b4e3ce, GRPRG-B15: 50c2ea61c9b0, GRPRG-B16: 7b258423fb27, GRPRG-E01: 2b5edbd411e5, GRPRG-E02: fa55000d3260, GRPRG-E03: 2def2dbe702d, GRPRG-E04: 3789e2c071aa, GRPRG-I01: 6b6528344d02, GRPRG-X01: 7e0a32ab7d41}
       rest_rev: 4cc7c5bdb667
     - id: internal/mapx/store_test.go
       kind: test
-      rev: 6e4efd7776ec
-      updated_at: "2026-12-07"
+      rev: ab899272d2e4
+      updated_at: "2026-12-08"
       code: GRPRG
       file_code: STTSF
       layer: teste
       tags:
         - test
-      evidence_rev: 07e9e3b846c9
-      line_rev: 1a8849a82cac
-      kept_lines: 4-18,27-40,42-51,53-62,66-82,86-135,138-204,207-235,238-366
+      evidence_rev: 7ebd2fa9a88d
+      line_rev: 5ab660ec6f5a
+      kept_lines: 4-18,27-40,42-51,53-62,66-82,86-135,138-204,207-235,238-390
     - id: internal/mapx/tested_units.feature
       kind: feature
       rev: 0b0173266197

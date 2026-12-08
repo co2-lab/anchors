@@ -9,6 +9,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -173,6 +174,24 @@ func Load(path string) (*Graph, error) {
 		return nil, err
 	}
 	return LoadBytesWithSignals(data, signals, path)
+}
+
+// LoadPrevious reads the map a rebuild starts from: what it keeps — stamps, judgments,
+// signals, the flow — comes from it. No map, or one that does not read (a merge left its
+// markers in it), gives none, and the rebuild starts afresh. A map in a format this binary
+// does not read is refused: rebuilt over, it was a migration that left its evidence behind
+// in silence (reported from a project: a rebuild over format 8 wrote format 9 with no
+// signals file, and the proofs were gone until a gate missed them).
+func LoadPrevious(path string) (*Graph, error) {
+	g, err := Load(path)
+	if err == nil {
+		return g, nil
+	}
+	var fe *ErroDeFormato
+	if errors.As(err, &fe) {
+		return nil, err
+	}
+	return nil, nil
 }
 
 // LoadGraphOnly reads a map file alone, with no signals file beside it: the merge driver's

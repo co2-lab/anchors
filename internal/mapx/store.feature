@@ -2,7 +2,7 @@
 # @anchors
 #   code: STFTF
 #   ref: GRPRG
-#   updated_at: 2026-12-07
+#   updated_at: 2026-12-08
 #   layer: feature
 
 @GRPRG
@@ -127,3 +127,9 @@ Feature: GraphPersistence — saving and loading the map file without churn and 
     Given a map with evidence
     When it is written and read as the map alone, at a temporary path
     Then nothing is written beside it, and it reads back with its keys resolved and no evidence
+
+  @GRPRG-B16 @unit-level
+  Scenario: A rebuild refuses a map in a format it does not read
+    Given no map, a map with merge markers, a map in format 8, and a map in the current format
+    When the map a rebuild starts from is read
+    Then none, none, the format error naming anchors migrate, and the map

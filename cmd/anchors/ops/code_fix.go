@@ -361,7 +361,11 @@ func rebuildMapAfterFix(root string, cfg *config.Config, mapPath string, done fi
 	}
 	g := mapx.Build(files, cfg, gitmeta.AllCommitDates(root))
 	return mapx.WithLock(mapPath, func() error {
-		if before, err := mapx.Load(mapPath); err == nil {
+		before, err := mapx.LoadPrevious(mapPath)
+		if err != nil {
+			return err
+		}
+		if before != nil {
 			mapx.FollowMoves(g, before, gitmeta.Renames(root))
 			// The fix swapped codes and nothing else: the proofs follow the codes, and the
 			// files it rewrote keep their evidence.

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:a4282cfbd75362e6 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:78215a4f0368ce1d — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1759,6 +1759,8 @@ is what the test proves.
 - [The pending worklist with no configuration is refused](layers/comando.md#mpcmm--mapcommand--builds-the-dependency-map-from-the-project-and-answers-questions-about-it) `MPCMM-E05`
 
 - [The map's old contents are read as the commit has them, and else as the index does](layers/comando.md#mpcmm--mapcommand--builds-the-dependency-map-from-the-project-and-answers-questions-about-it) `MPCMM-B12`
+
+- [A rebuild over a map in an older format fails, naming the migration](layers/comando.md#mpcmm--mapcommand--builds-the-dependency-map-from-the-project-and-answers-questions-about-it) `MPCMM-B13`
 
 - [The tree goes down what a file uses, and up who uses it, a cycle marked once](layers/comando.md#mdcmp--mapdeps--the-dependency-tree-of-a-file) `MDCMP-B01`
 
@@ -9021,6 +9023,8 @@ is what the test proves.
 - [A map that still holds its evidence and its edges by path is read whole, and the next save moves the evidence out](layers/mapa.md#grprg-b14--a-map-that-still-holds-its-evidence-and-its-edges-by-path-is-read-whole-and-the-next-save-moves-the-evidence-out) `GRPRG-B14`
 
 - [The map alone is read and written with no signals file, for the merge driver's temporary sides](layers/mapa.md#grprg-b15--the-map-alone-is-read-and-written-with-no-signals-file-for-the-merge-drivers-temporary-sides) `GRPRG-B15`
+
+- [A rebuild refuses a map in a format it does not read](layers/mapa.md#grprg-b16--a-rebuild-refuses-a-map-in-a-format-it-does-not-read) `GRPRG-B16`
 
 - [With code as the anchor a code file tests through its own name](layers/mapa.md#tsunt-b01--with-code-as-the-anchor-a-code-file-tests-through-its-own-name) `TSUNT-B01`
 

@@ -1,6 +1,6 @@
 <!-- @anchors
   code: MPCMM
-  updated_at: 2026-10-08
+  updated_at: 2026-12-08
   layer: comando
 -->
 # MapCommand — builds the dependency map from the project and answers questions about it
@@ -48,6 +48,7 @@ grouped, because it is where the decision is made. Both warnings inform and neve
 | `MPCMM-B05` | When the layer of a file was decided by pattern length, the build warns once per pair of winning and losing layers, with the number of files and one example, and says what the wrong choice costs; with no such file it says nothing. |
 | `MPCMM-B11` | A file whose layer is decided by a declared priority is not reported as a guess: once one of the matching layers declares a priority, the build no longer warns about that file. |
 | `MPCMM-B12` | Before the rebuild carries what the edits since the last map left proven, a map written before evidence revisions has each moved file's old content read as the commit has it, and else as the index does; a file in neither is not read. (`AtHeadReader`) |
+| `MPCMM-B13` | A rebuild over a map in a format this binary does not read writes nothing and fails, naming `anchors migrate`: the migration carries the evidence to its file, and a rebuild would have dropped it (`GRPRG-B16`). The same holds for the rebuild after `anchors code fix` and for `anchors docs build`. |
 
 ### Show
 

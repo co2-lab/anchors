@@ -2,7 +2,7 @@
 # @anchors
 #   code: MPFTM
 #   ref: MPCMM
-#   updated_at: 2026-10-08
+#   updated_at: 2026-12-08
 #   layer: feature
 
 @MPCMM
@@ -129,3 +129,9 @@ Feature: MapCommand — builds the dependency map from the project and answers q
     Given a committed file edited in the tree, a staged file edited after staging, and an untracked file
     When each is read for the map's old content
     Then the first is the commit's copy, the second the index's, and the third is not read
+
+  @MPCMM-B13 @unit-level
+  Scenario: A rebuild over a map in an older format fails, naming the migration
+    Given a project whose map is in format 8
+    When the map is built
+    Then it fails naming anchors migrate, and the map is left as it was

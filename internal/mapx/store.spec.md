@@ -1,6 +1,6 @@
 <!-- @anchors
   code: GRPRG
-  updated_at: 2026-12-07
+  updated_at: 2026-12-08
   layer: mapa
 -->
 # GraphPersistence — saving and loading the map file without churn and without partial reads
@@ -50,6 +50,7 @@ understood.
 | `GRPRG-B13` | The signals file's merge driver keeps, for a node one side measured, that side's line, and for a node both measured, the side that ingested last (`ingested_at`), ours on a tie, with the proofs either side set aside; our lines keep their order and theirs follow; an unreadable side is refused naming it. (`MergeSignals`) |
 | `GRPRG-B14` | A map that still holds its evidence inline and its edges by path — written before format 9 — is read whole, and the next save moves the evidence to the signals file. |
 | `GRPRG-B15` | The map alone is read and written with no signals file (`LoadGraphOnly`, `SaveGraphOnly`): the merge driver's sides are temporary files, and the signals file is merged by its own driver. |
+| `GRPRG-B16` | The map a rebuild starts from is read as it is; none, or one that does not read, gives none and the rebuild starts afresh; one in a format this binary does not read is refused with the format error, which names `anchors migrate`: rebuilt over, it was a migration that left the evidence behind in silence. (`LoadPrevious`) |
 
 ## Invariants
 
