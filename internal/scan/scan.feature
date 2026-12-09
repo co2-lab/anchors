@@ -2,7 +2,7 @@
 # @anchors
 #   code: SCFTC
 #   ref: RPSCR
-#   updated_at: 2026-12-05
+#   updated_at: 2026-12-09
 #   layer: feature
 
 @RPSCR
@@ -432,3 +432,9 @@ Feature: RepoScan — the repository read as text: which files exist, of which l
     Given a header with "caches: Invoice, `Seat`", and a file with no header
     When its caches are read
     Then the first keeps Invoice and Seat, and the second nothing
+
+  @RPSCR-B65 @unit-level
+  Scenario: A line outside the rules that cites the spec's own rules moves their revisions, not the rest
+    Given a spec whose testID table cites SPLSS-B05, then the rule and the citation renumbered to SPLSS-B07, then the line's text changed
+    When the spec's evidence is read each time
+    Then the renumbering leaves the rest and SPLSS-R01, moving SPLSS-B05 and SPLSS-B07, and the changed text moves the rest

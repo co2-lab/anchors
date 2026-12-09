@@ -1570,3 +1570,24 @@ func TestHeaderCaches(t *testing.T) {
 		t.Errorf("no header, no data: %v", got)
 	}
 }
+
+func TestEvidenceOf_aCitationOfTheSpecsOwnRules(t *testing.T) {
+	t.Run("RPSCR-B65: A line outside the rules that cites the spec's own rules moves their revisions, not the rest", func(t *testing.T) {
+		spec := func(row, cite, note string) []byte {
+			return []byte("<!-- @anchors\n  code: SPLSS\n-->\n# List\n\n## Rules\n\n" +
+				"| `SPLSS-R01` | restocks |\n| `SPLSS-B05` | archived items stay out |\n| `" + row + "` | a closed section blocks |\n\n" +
+				"## TestIDs\n\n| testID | What | Rules |\n| --- | --- | --- |\n| `blocked-state` | " + note + " | `" + cite + "` |\n")
+		}
+		base := EvidenceOf("spec", "a.spec.md", spec("SPLSS-B05", "SPLSS-B05", "the blocked screen"), nil)
+		renum := EvidenceOf("spec", "a.spec.md", spec("SPLSS-B07", "SPLSS-B07", "the blocked screen"), nil)
+		if renum.Rest != base.Rest {
+			t.Errorf("renumbering a rule and its citation leaves the rest: %+v %+v", base, renum)
+		}
+		if renum.Rules["SPLSS-R01"] != base.Rules["SPLSS-R01"] || renum.Rules["SPLSS-B05"] == base.Rules["SPLSS-B05"] || renum.Rules["SPLSS-B07"] == "" {
+			t.Errorf("the rules the line cites move, the others do not: %v %v", base.Rules, renum.Rules)
+		}
+		if other := EvidenceOf("spec", "a.spec.md", spec("SPLSS-B05", "SPLSS-B05", "the locked screen"), nil); other.Rest == base.Rest {
+			t.Error("a line that says something else moves the rest")
+		}
+	})
+}

@@ -283,6 +283,7 @@ func specEvidence(lines []string, header map[int]bool, cfg *config.Config) Evide
 			rest = append(rest, l)
 		}
 	}
+	rest = citingOwnRules(rest, byRule)
 	ev := Evidence{
 		Rev:  shortHash([]byte(strings.Join(kept, "\n"))),
 		Rest: shortHash([]byte(strings.Join(rest, "\n"))),
@@ -299,6 +300,47 @@ func specEvidence(lines []string, header map[int]bool, cfg *config.Config) Evide
 		}
 	}
 	return ev
+}
+
+// citingOwnRules moves, out of the rest, what a line there says of the spec's own rules: each
+// rule it cites takes the line into its own revision, and the rest keeps the line with the
+// codes masked. A renumbered rule rewrites its citations too — a testID table naming it —, and
+// with them in the rest every proof of the spec was dropped, the untouched rules' included
+// (reported from a project). Now the citation moves the rules it names, and the rest moves only
+// when the line says something else.
+func citingOwnRules(rest []string, byRule map[string][]string) []string {
+	prefixes := map[string]bool{}
+	for c := range byRule {
+		if p, _, ok := strings.Cut(c, "-"); ok {
+			prefixes[p] = true
+		}
+	}
+	if len(prefixes) == 0 {
+		return rest
+	}
+	names := make([]string, 0, len(prefixes))
+	for p := range prefixes {
+		names = append(names, regexp.QuoteMeta(p))
+	}
+	sort.Strings(names)
+	re := regexp.MustCompile(`\b(?:` + strings.Join(names, "|") + `)-[A-Z]{1,2}\d+\b`)
+	out := make([]string, len(rest))
+	for i, l := range rest {
+		codes := re.FindAllString(l, -1)
+		if len(codes) == 0 {
+			out[i] = l
+			continue
+		}
+		seen := map[string]bool{}
+		for _, c := range codes {
+			if !seen[c] {
+				seen[c] = true
+				byRule[c] = append(byRule[c], "cites: "+l)
+			}
+		}
+		out[i] = re.ReplaceAllString(l, "§")
+	}
+	return out
 }
 
 // captureCodeRE is a visual-regression or contract code, with its state when it has one.

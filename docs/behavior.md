@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:ed8751a10d829728 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:32b7371bf6cc07e7 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -9375,6 +9375,8 @@ is what the test proves.
 - [The evidence lists the lines it reads and the coverage directives](layers/scan.md#rpscr-b63--the-evidence-lists-the-lines-it-reads-and-the-coverage-directives) `RPSCR-B63`
 
 - [A header's caches is the data the file keeps a copy of](layers/scan.md#rpscr-b64--a-headers-caches-is-the-data-the-file-keeps-a-copy-of) `RPSCR-B64`
+
+- [A line outside the rules that cites the spec's own rules moves their revisions, not the rest](layers/scan.md#rpscr-b65--a-line-outside-the-rules-that-cites-the-specs-own-rules-moves-their-revisions-not-the-rest) `RPSCR-B65`
 
 - [Only a marked workflow is owned upstream](layers/scan.md#upowp-b01--only-a-marked-workflow-is-owned-upstream) `UPOWP-B01`
 

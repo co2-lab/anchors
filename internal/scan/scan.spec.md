@@ -1,6 +1,6 @@
 <!-- @anchors
   code: RPSCR
-  updated_at: 2026-12-05
+  updated_at: 2026-12-09
   layer: scan
 -->
 # RepoScan — the repository read as text: which files exist, of which layer, and what each declares
@@ -136,6 +136,7 @@ heuristic decided.
 | `RPSCR-B62` | The commit reader reads a file as a commit holds it — what a push sends: an edit not committed reads as committed, a file the commit does not hold is absent, a file the tree holds as the commit does is read from the tree; a revision git does not know is refused. (`CommitReader`) |
 | `RPSCR-B63` | Outside specs, the evidence lists the numbers of the lines its revision reads, in order (`Kept`), and the hash of the comments that match one of the project's coverage directives, in order — empty when none (`Directives`). (`EvidenceOf`) |
 | `RPSCR-B64` | A header's `caches:` is the data the file keeps a copy of, a comma-separated list of names out of their backticks, as `writes:` and `reads:` are read. (`HeaderCaches`) |
+| `RPSCR-B65` | A line of a spec outside its rules that cites the spec's own rules goes into the revision of each rule it cites, and into the rest with those codes masked: renumbering a rule and its citations moves the rules involved and not the rest, so the proofs of the untouched rules are carried (`GRPRG`'s carry by rule); a line that says something else still moves the rest. (`citingOwnRules`) |
 | `RPSCR-B38` | `RuleDefinitionRE` matches a line that defines a rule in any of the three forms — a heading, a table row whose first cell is the code, a bold bullet — and captures the code; a code cited in prose is not a definition. |
 
 ## Invariants
