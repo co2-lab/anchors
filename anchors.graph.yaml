@@ -14550,34 +14550,34 @@ nodes:
       kept_lines: 4-166,176-182,185-189,191-204,206-248,250-262
     - id: internal/gate/unit_complete.feature
       kind: feature
-      rev: 28b2d3096de3
-      updated_at: "2026-12-05"
+      rev: 2e2378f8503b
+      updated_at: "2026-12-09"
       code: UNCMA
       file_code: UCFNT
       layer: feature
       tags:
         - feature
         - gate
-      evidence_rev: 10886487a3fd
-      line_rev: 57407ecf7f31
-      kept_lines: 7-128
+      evidence_rev: 00cb5aedc351
+      line_rev: 9998db6bb50f
+      kept_lines: 7-134
     - id: internal/gate/unit_complete.go
       kind: code
-      rev: 67f02592a1b3
-      updated_at: "2026-12-05"
+      rev: 55a36ae3ef68
+      updated_at: "2026-12-09"
       code: UNCMA
       file_code: UCGNT
       layer: gate
       tags:
         - regra
         - gate
-      evidence_rev: a4e7e9af70cb
-      line_rev: af4d189ad198
-      kept_lines: 4-17,36-42,44-47,52-63,65-74,85-88,101-102,118-156,160-164,168-188,196-197,200-216,226-228,239-240,267-269,285-293,296-297,301-302,316-323,341-359,367-385,388-391,399-405,408-419,422-426,435-437,442-447,449-461
+      evidence_rev: e862d421bd96
+      line_rev: 480e40b5865f
+      kept_lines: 4-17,36-42,44-47,52-63,65-74,85-88,101-102,118-156,160-164,168-188,196-197,200-216,226-228,239-240,267-269,285-293,296-297,301-302,316-323,341-359,367-369,374-402,405-408,416-422,425-436,439-443,452-454,459-464,466-478
     - id: internal/gate/unit_complete.spec.md
       kind: spec
-      rev: f63f501dba78
-      updated_at: "2026-12-05"
+      rev: 2f80280f9cea
+      updated_at: "2026-12-09"
       code: UNCMA
       file_code: UNCMA
       layer: spec
@@ -14585,21 +14585,21 @@ nodes:
       tags:
         - spec
         - gate
-      evidence_rev: a8d2ff1046b7
-      rule_revs: {UNCMA-B01: 50d8da6577dc, UNCMA-B02: 96d6e372fc44, UNCMA-B03: 8121ed623694, UNCMA-B04: 830e08afec2d, UNCMA-B05: 466cc0c178ce, UNCMA-B06: 5f13b599c60d, UNCMA-B07: 81021f33fa1f, UNCMA-B08: 4c4508304ec2, UNCMA-B09: f085c0ebaf5e, UNCMA-E01: 69e19056ff7a, UNCMA-E02: 878b1aa08879, UNCMA-I01: 33a701c4fc73, UNCMA-I02: f8867aef97a3, UNCMA-I03: 62a789fad0ad, UNCMA-I04: 1ac314723108, UNCMA-X01: 95c36707c508, UNCMA-X02: 701bb28cc863}
+      evidence_rev: 648f7b0287b6
+      rule_revs: {UNCMA-B01: 50d8da6577dc, UNCMA-B02: 96d6e372fc44, UNCMA-B03: 8121ed623694, UNCMA-B04: 830e08afec2d, UNCMA-B05: 466cc0c178ce, UNCMA-B06: 5f13b599c60d, UNCMA-B07: 81021f33fa1f, UNCMA-B08: 4c4508304ec2, UNCMA-B09: f085c0ebaf5e, UNCMA-B10: ea178d330cfc, UNCMA-E01: 69e19056ff7a, UNCMA-E02: 878b1aa08879, UNCMA-I01: 33a701c4fc73, UNCMA-I02: f8867aef97a3, UNCMA-I03: 62a789fad0ad, UNCMA-I04: 1ac314723108, UNCMA-X01: 95c36707c508, UNCMA-X02: 701bb28cc863}
       rest_rev: 3f5af9f61fd3
     - id: internal/gate/unit_complete_test.go
       kind: test
-      rev: 33852b9f6380
-      updated_at: "2026-12-05"
+      rev: 0a01fc1a3350
+      updated_at: "2026-12-09"
       code: UNCMA
       file_code: UCTNT
       layer: teste
       tags:
         - test
-      evidence_rev: 4e77da63c643
-      line_rev: 17e9f3155a10
-      kept_lines: 4-18,21-43,47-66,69-88,90-112,114-133,138-146,149-157,160-168,171-179,184-201,204-215,219-233,236-245,249-257,264-293,295-298,301-305,315-335,338-344,358-369,372-374,376-378,380-384,392,394-398,400-406,410-416,420-421,423-428,432-439,449-470,473-563,565-595
+      evidence_rev: 30c95e6df253
+      line_rev: 032455a3fc4f
+      kept_lines: 4-18,21-43,47-66,69-88,90-112,114-133,138-146,149-157,160-168,171-179,184-201,204-215,219-233,236-245,249-257,264-293,295-298,301-305,315-335,338-344,358-369,372-374,376-378,380-384,392,394-398,400-406,410-416,420-421,423-428,432-439,449-470,473-563,565-613
     - id: internal/gate/value_anchored.feature
       kind: feature
       rev: 498071766ab7

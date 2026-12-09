@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:d4e6e6ac3b892421 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:648c5b01134fdcc2 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -7657,6 +7657,8 @@ in `layers/`.
 - [UNCMA-B08 — A piece declared TO BE DEVELOPED (`@TBD`) leaves the verdict a declared DIVERGENCE, never approved: it is DEBT, and it stays visible until someone writes it. Measured before the fix: `@TBD` shared a bucket with the permanent waiver, and a spec declaring three unwritten pieces came out green — the honest declaration erased the pending work from the radar. @realizes DWODC-R02 @realizes DWODC-R03](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist)
 
 - [UNCMA-B09 — A waiver written on a line that DEFINES a rule — its table row, its heading (`### CODE-S01: …`) or its bullet — is that rule's, not the unit's: only a marker on a line of its own waives a piece of the unit. Measured before the fix: the reference app had 308 unit failures, 293 of them per-rule `@no-code:` in table rows read as a unit waiver of code, feature and test.](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist)
+
+- [UNCMA-B10 — A waiver written in a rule's body — under the heading that is the rule's code, up to the next heading of its level or above — is that rule's, and waives nothing of the unit; the unit's waivers are the ones written outside any rule, its table rows and its definition lines. (`unitWaiver`)](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist)
 
 - [UNCMA-I01 — The test is reached in TWO hops — spec → feature → test —, because the one that points at the test is the feature. Checking the test directly on the spec would accuse the whole project of missing tests.](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist)
 

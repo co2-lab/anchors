@@ -2,7 +2,7 @@
 # @anchors
 #   code: UCFNT
 #   ref: UNCMA
-#   updated_at: 2026-12-05
+#   updated_at: 2026-12-09
 #   layer: feature
 
 @UNCMA
@@ -125,3 +125,9 @@ Feature: UnitComplete — the pieces that realise a spec EXIST
     And the spec waives the test with @no-test
     When the gate confronts the spec
     Then it fails, naming the feature whose scenario contradicts the waiver
+
+  @UNCMA-B10 @unit-level
+  Scenario: A waiver in a rule's body is the rule's, not the unit's
+    Given a spec whose rule XXXXX-B01 ends its body with @no-code, then the same spec with @no-code outside any rule
+    When the unit's waivers are read
+    Then the first waives nothing of the unit, and the second waives its code

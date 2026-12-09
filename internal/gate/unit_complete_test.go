@@ -592,3 +592,21 @@ func TestLinkedFeatureScenarios_countsEveryScenario(t *testing.T) {
 		t.Errorf("got %d scenarios in %q", count, path)
 	}
 }
+
+func TestSpecWaivers_aRulesOwnWaiver(t *testing.T) {
+	t.Run("UNCMA-B10: A waiver in a rule's body is the rule's, not the unit's", func(t *testing.T) {
+		spec := "# X\n\n## Rules\n\n### XXXXX-B01 — calls the API\n\nThe call is in the API tests.\n\n<!-- @no-code: kept in the API tests -->\n\n" +
+			"### XXXXX-B02 — other\n\nBody.\n\n## Notes\n\n"
+		if got := specWaivers(spec); len(got) != 0 {
+			t.Errorf("a rule's @no-code waives nothing of the unit: %v", got)
+		}
+		notes := "# X\n\n## Notes on XXXXX-B01\n\n@no-code: the unit is configuration\n"
+		if got := specWaivers(notes); !got["specifies"] {
+			t.Errorf("a heading that only names a rule is no rule's body: %v", got)
+		}
+		unit := spec + "@no-code: the unit is configuration\n"
+		if got := specWaivers(unit); !got["specifies"] {
+			t.Errorf("a waiver outside any rule is the unit's: %v", got)
+		}
+	})
+}

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:347201ae7e4da3ea — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:b8d9a43980ac79cd — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -6955,6 +6955,8 @@ is what the test proves.
 - [A test missing from disk does not orphan a reference another test resolves](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist) `UNCMA-E01`
 
 - [A feature missing from disk does not hide the scenario of the covered feature](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist) `UNCMA-E02`
+
+- [A waiver in a rule's body is the rule's, not the unit's](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist) `UNCMA-B10`
 
 - [A declaration matching its code line passes](layers/gate.md#vlanv--valueanchored--a-replicated-key-is-declared-where-it-is-used-and-every-copy-carries-the-same-value) `VLANV-B01`
 

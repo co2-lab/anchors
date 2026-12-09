@@ -366,8 +366,25 @@ func provingTest(codigo, root string, g *mapx.Graph) (arquivo string, achou bool
 // 308 unit failures were table rows, and 7 of the rest were rule headings.
 func unitWaiver(re *regexp.Regexp, content string) bool {
 	defines := definesRuleRE()
+	code := ruleCodeRE()
+	// ruleDepth is the depth of the heading of the rule whose body the line is in; 0 outside
+	// any. A waiver written in a rule's body is the rule's: read as the unit's, one rule's
+	// `@no-code` waived the unit's code, feature and test, and its feature's scenarios were
+	// charged as a contradiction (reported from a project).
+	ruleDepth := 0
 	for _, line := range strings.Split(content, "\n") {
-		if strings.HasPrefix(strings.TrimSpace(line), "|") || defines.MatchString(line) {
+		if m := headingRE.FindStringSubmatch(line); m != nil {
+			depth := len(m[1])
+			if ruleDepth > 0 && depth <= ruleDepth {
+				ruleDepth = 0
+			}
+			if loc := code.FindStringIndex(strings.TrimLeft(m[2], "`*")); loc != nil && loc[0] == 0 {
+				ruleDepth = depth // a heading that opens with a rule's code is the rule's
+			}
+		} else if strings.HasPrefix(line, "# ") {
+			ruleDepth = 0
+		}
+		if ruleDepth > 0 || strings.HasPrefix(strings.TrimSpace(line), "|") || defines.MatchString(line) {
 			continue
 		}
 		if re.MatchString(line) {
