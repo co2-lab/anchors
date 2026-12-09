@@ -1,7 +1,7 @@
 # anchors.graph.yaml — o mapa de dependências (gerado por `anchors map build`)
 # Material e versionado. Fonte de verdade do grafo; índices em memória são cache.
 version: 9
-generated_by: v0.2.77
+generated_by: dev
 config_rev: 3a4694cbcba4
 nodes:
     - id: BOOTSTRAP.md
@@ -558,8 +558,8 @@ nodes:
         - spec
         - comando
       evidence_rev: 6b6c13d6e02e
-      rule_revs: {TLSTT-B01: aa388ce65e28, TLSTT-B02: 5eb63093cd36, TLSTT-B03: c0c4ba707b07, TLSTT-B04: a298ad77cbc0, TLSTT-B05: b0115be565a5, TLSTT-B06: 7fcdb33aa13a, TLSTT-B07: 13bf68b53858, TLSTT-B08: a6d222de683e, TLSTT-I01: 4f5d044dcbed, TLSTT-X01: c52f796f52de}
-      rest_rev: f08f646fcec5
+      rule_revs: {TLSTT-B01: aa388ce65e28, TLSTT-B02: 5eb63093cd36, TLSTT-B03: c0c4ba707b07, TLSTT-B04: a298ad77cbc0, TLSTT-B05: b0115be565a5, TLSTT-B06: 7fcdb33aa13a, TLSTT-B07: 4e1bb7a28286, TLSTT-B08: a6d222de683e, TLSTT-I01: 4f5d044dcbed, TLSTT-X01: c52f796f52de}
+      rest_rev: ffea01e0bf3e
     - id: cmd/anchors/common/telemetry_test.go
       kind: test
       rev: 611d85d9d2af
@@ -1041,8 +1041,8 @@ nodes:
         - spec
         - comando
       evidence_rev: 8bc9b38e0506
-      rule_revs: {MNRNM-B01: 344cc997b1cd, MNRNM-B02: 07824dbc20db, MNRNM-B03: 0d0160b569d8, MNRNM-B04: eb7eb396962d, MNRNM-B05: c9f6a83c683b, MNRNM-E01: bcc09a29beaf}
-      rest_rev: dcdd5c9ef9b9
+      rule_revs: {MNRNM-B01: 344cc997b1cd, MNRNM-B02: 07824dbc20db, MNRNM-B03: 0d0160b569d8, MNRNM-B04: eb7eb396962d, MNRNM-B05: c9f6a83c683b, MNRNM-E01: 9e2b7d175c54}
+      rest_rev: e21a4c923c4c
     - id: cmd/anchors/flow/monitor_runs_test.go
       kind: test
       rev: d0dd7f38c64d
@@ -1417,8 +1417,8 @@ nodes:
         - spec
         - comando
       evidence_rev: 5fddc73ef393
-      rule_revs: {RLSEA-B01: 254091002e0a, RLSEA-B02: c3f3cfc1aa78, RLSEA-B03: ecafc721bb14, RLSEA-B04: 7d177f663d26, RLSEA-B05: b3ef5b0263ff, RLSEA-E01: 45ce4f98fa79}
-      rest_rev: fb4831e10e55
+      rule_revs: {RLSEA-B01: 254091002e0a, RLSEA-B02: c3f3cfc1aa78, RLSEA-B03: ecafc721bb14, RLSEA-B04: 7d177f663d26, RLSEA-B05: b3ef5b0263ff, RLSEA-E01: 63619c5f661c}
+      rest_rev: b10bbbf06260
     - id: cmd/anchors/flow/release_test.go
       kind: test
       rev: 5d6da7de3ec5
@@ -1469,8 +1469,8 @@ nodes:
         - spec
         - comando
       evidence_rev: 3088aebc2c63
-      rule_revs: {RPBGR-B01: 0b2841376704, RPBGR-B02: e06df0fa0dbd, RPBGR-B03: 907d0848ffe6, RPBGR-B04: 1fe8b0f49a9f, RPBGR-B05: b3b3b986f2d9, RPBGR-B06: c31659581ba4, RPBGR-B07: c27384c25c8c, RPBGR-E01: c8d0855e5a86, RPBGR-E02: ab223f04c594, RPBGR-E03: fa3eadad9482, RPBGR-X01: 4b8a0e89855c}
-      rest_rev: 2b7cdaedbc35
+      rule_revs: {RPBGR-B01: 0b2841376704, RPBGR-B02: e06df0fa0dbd, RPBGR-B03: 907d0848ffe6, RPBGR-B04: 1fe8b0f49a9f, RPBGR-B05: b3b3b986f2d9, RPBGR-B06: c31659581ba4, RPBGR-B07: c27384c25c8c, RPBGR-E01: 07156d8f0cd4, RPBGR-E02: ab223f04c594, RPBGR-E03: f1847d30474c, RPBGR-X01: 4b8a0e89855c}
+      rest_rev: 885303e0ac35
     - id: cmd/anchors/flow/report_bug_test.go
       kind: test
       rev: a25ab28f3dec
@@ -1961,8 +1961,8 @@ nodes:
         - spec
         - comando
       evidence_rev: c2dabe1f10ef
-      rule_revs: {GVGDG-B01: b349ae1187eb, GVGDG-B02: 9df7d6c78560, GVGDG-B03: 381eec47261f, GVGDG-B04: 2c2f605d33bd, GVGDG-B05: ceb29be3ff34, GVGDG-B06: 2a462b279ae2, GVGDG-B07: 1beb0468d7c8, GVGDG-B08: db6ae66ea9ff, GVGDG-B09: d612c8455228, GVGDG-B10: ff7cc96b36dc, GVGDG-B11: a802a82acce0, GVGDG-B12: 2efd749cd5f3, GVGDG-B13: 0cdb8e335cb3, GVGDG-B14: ebe804e9edd1, GVGDG-B15: 1fb79e76f896, GVGDG-B16: 4196a21e2b7a, GVGDG-B17: 48f3f0723c0e, GVGDG-B18: 0c0759427f38, GVGDG-B19: 28de7e86bd73, GVGDG-B20: caa6a6d4ef90, GVGDG-B21: ad6dd1fc0a38, GVGDG-B22: a7a8a3c00c58, GVGDG-B23: 18e26967ae6c, GVGDG-B24: c7cd358215e9, GVGDG-B25: 8a4d5a07ef64, GVGDG-B26: e8511f526cda, GVGDG-B27: e668bfbdcdbb, GVGDG-B28: 3e822a87f2cf, GVGDG-B29: a9ed7cc52bfe, GVGDG-B30: 536ee266e91a, GVGDG-B31: c1fa7b8e4ca4, GVGDG-B32: 268728b110f4, GVGDG-B33: 01fb8de2ab49, GVGDG-B34: ccbea348a9c0, GVGDG-B35: 5ee43707e50d, GVGDG-B36: 1ec2ea38ac38, GVGDG-B37: c9d0367f95e4, GVGDG-B38: 9a57a604334f, GVGDG-B39: 116a2131a415, GVGDG-B40: 878a88ee7478, GVGDG-B41: 6a2c24a56e86, GVGDG-B42: 87bf04044f4b, GVGDG-I01: 03775ebc5a32, GVGDG-I02: e2124ac26647, GVGDG-I03: 60c4c1e54a5a, GVGDG-X01: 32af7bca9b32}
-      rest_rev: dcfdd3ca5d96
+      rule_revs: {GVGDG-B01: b349ae1187eb, GVGDG-B02: 9df7d6c78560, GVGDG-B03: 14cc4b3f4e30, GVGDG-B04: 2c2f605d33bd, GVGDG-B05: ceb29be3ff34, GVGDG-B06: 2a462b279ae2, GVGDG-B07: 1beb0468d7c8, GVGDG-B08: db6ae66ea9ff, GVGDG-B09: d612c8455228, GVGDG-B10: ff7cc96b36dc, GVGDG-B11: a802a82acce0, GVGDG-B12: 2efd749cd5f3, GVGDG-B13: 0cdb8e335cb3, GVGDG-B14: ebe804e9edd1, GVGDG-B15: 1fb79e76f896, GVGDG-B16: 4196a21e2b7a, GVGDG-B17: 48f3f0723c0e, GVGDG-B18: 0c0759427f38, GVGDG-B19: 28de7e86bd73, GVGDG-B20: caa6a6d4ef90, GVGDG-B21: ad6dd1fc0a38, GVGDG-B22: a7a8a3c00c58, GVGDG-B23: 18e26967ae6c, GVGDG-B24: c7cd358215e9, GVGDG-B25: 8a4d5a07ef64, GVGDG-B26: e8511f526cda, GVGDG-B27: e668bfbdcdbb, GVGDG-B28: 3e822a87f2cf, GVGDG-B29: a9ed7cc52bfe, GVGDG-B30: 536ee266e91a, GVGDG-B31: c1fa7b8e4ca4, GVGDG-B32: 268728b110f4, GVGDG-B33: 01fb8de2ab49, GVGDG-B34: ccbea348a9c0, GVGDG-B35: 5ee43707e50d, GVGDG-B36: 1ec2ea38ac38, GVGDG-B37: c9d0367f95e4, GVGDG-B38: 9a57a604334f, GVGDG-B39: 116a2131a415, GVGDG-B40: 878a88ee7478, GVGDG-B41: 6a2c24a56e86, GVGDG-B42: 87bf04044f4b, GVGDG-I01: 03775ebc5a32, GVGDG-I02: e2124ac26647, GVGDG-I03: 60c4c1e54a5a, GVGDG-X01: 32af7bca9b32}
+      rest_rev: b92ecd39ae8f
     - id: cmd/anchors/governance/governance_guides_test.go
       kind: test
       rev: abbd25fc5ea5
@@ -2420,8 +2420,8 @@ nodes:
         - spec
         - comando
       evidence_rev: c1074d2f8bdf
-      rule_revs: {SPGDS-B01: 0349b19f674d, SPGDS-B02: dd337fb8f13d, SPGDS-B03: 2b1e84d22ff3, SPGDS-B04: dab1ffc3b063, SPGDS-B05: ab3afce5c257, SPGDS-B06: 5e87f9ab8979, SPGDS-B07: 707a7a6a78e6, SPGDS-X01: dd91fff0d441}
-      rest_rev: 283e08572ac8
+      rule_revs: {SPGDS-B01: f51b00151d2e, SPGDS-B02: dd337fb8f13d, SPGDS-B03: 2b1e84d22ff3, SPGDS-B04: dab1ffc3b063, SPGDS-B05: ab3afce5c257, SPGDS-B06: 5e87f9ab8979, SPGDS-B07: 707a7a6a78e6, SPGDS-X01: dd91fff0d441}
+      rest_rev: 3069fc7f5073
     - id: cmd/anchors/governance/spec_guide_test.go
       kind: test
       rev: cd55a17b5d58
@@ -3282,8 +3282,8 @@ nodes:
         - spec
         - comando
       evidence_rev: e5862e131356
-      rule_revs: {RVCMR-B01: f59d14bfee60, RVCMR-B02: 0e7c669783cf, RVCMR-B03: 8eb3d7634592, RVCMR-B04: f786d3a12fd2, RVCMR-E01: 9c81a6ff2606, RVCMR-I01: 7ccb9381f2b8, RVCMR-X01: 5d4e6cb08f5e}
-      rest_rev: 1b5ae7ccabce
+      rule_revs: {RVCMR-B01: f59d14bfee60, RVCMR-B02: 0e7c669783cf, RVCMR-B03: 8eb3d7634592, RVCMR-B04: f786d3a12fd2, RVCMR-E01: 5527e4e11f7b, RVCMR-I01: 7ccb9381f2b8, RVCMR-X01: 5d4e6cb08f5e}
+      rest_rev: 43810c232488
     - id: cmd/anchors/mapcmd/review_test.go
       kind: test
       rev: fda28eeb369e
@@ -3347,8 +3347,8 @@ nodes:
         - spec
         - comando
       evidence_rev: 1a9d53026c34
-      rule_revs: {BRJSB-B01: bc78ca4075bd, BRJSB-B02: 3b0b0c704b10, BRJSB-B03: 28f3ef28ebb5, BRJSB-B04: 4d398015c7df, BRJSB-E01: 650b094606cc}
-      rest_rev: 927e48028945
+      rule_revs: {BRJSB-B01: bc78ca4075bd, BRJSB-B02: 3b0b0c704b10, BRJSB-B03: 28f3ef28ebb5, BRJSB-B04: 4d398015c7df, BRJSB-E01: 72f3dad28dcf}
+      rest_rev: 8b4807dea37c
     - id: cmd/anchors/ops/board_json_test.go
       kind: test
       rev: b02cd5444c5a
@@ -3451,8 +3451,8 @@ nodes:
         - spec
         - comando
       evidence_rev: d373c7eeb82f
-      rule_revs: {BRNCH-B01: 88b7bed4fa85, BRNCH-B02: c90bafe2ad1e, BRNCH-B03: 0d2c1fc83cd9, BRNCH-B04: 7cd7d2a74a14, BRNCH-B05: 8263cfae9dde, BRNCH-B06: 213e4f2f17c3, BRNCH-E01: 1fe62cb2bda9, BRNCH-E02: c349f388aa0d, BRNCH-E03: 659e344c46d9, BRNCH-E04: a07dedace6b2}
-      rest_rev: 908c27cb3cdc
+      rule_revs: {BRNCH-B01: 88b7bed4fa85, BRNCH-B02: c90bafe2ad1e, BRNCH-B03: 0d2c1fc83cd9, BRNCH-B04: 7cd7d2a74a14, BRNCH-B05: 8263cfae9dde, BRNCH-B06: 213e4f2f17c3, BRNCH-E01: 1fe62cb2bda9, BRNCH-E02: c349f388aa0d, BRNCH-E03: 659e344c46d9, BRNCH-E04: e10c5660d735}
+      rest_rev: dcfd5cea1684
     - id: cmd/anchors/ops/branch_distance.feature
       kind: feature
       rev: e47fcfcb8470
@@ -4392,8 +4392,8 @@ nodes:
         - spec
         - comando
       evidence_rev: 88d95465c817
-      rule_revs: {MDLOU-B01: 9871270ce154, MDLOU-B02: f7012c146d41, MDLOU-E01: 4896574ab3fc}
-      rest_rev: 484915e23c80
+      rule_revs: {MDLOU-B01: 9871270ce154, MDLOU-B02: f7012c146d41, MDLOU-E01: e53f466a90cc}
+      rest_rev: 58bbf3150134
     - id: cmd/anchors/ops/module_test.go
       kind: test
       rev: 1efc6a45d69e
@@ -4484,8 +4484,8 @@ nodes:
         - spec
         - comando
       evidence_rev: 65bd6e822342
-      rule_revs: {NWTMN-B01: 542bae54d0cd, NWTMN-B02: b65eac0216b2, NWTMN-B03: e086c30ab142, NWTMN-B04: b313dbb126b7, NWTMN-B05: fc0ebebdff18, NWTMN-B06: 782954b9b13f, NWTMN-B07: 8671d8260118, NWTMN-B09: 076c42c4e0c6, NWTMN-B10: c04c79a6e245, NWTMN-B12: 713dc3e3e116, NWTMN-I01: 6f237acb9c3f, NWTMN-X01: 7078b1f39eb1}
-      rest_rev: 253cfa99fda7
+      rule_revs: {NWTMN-B01: 542bae54d0cd, NWTMN-B02: b65eac0216b2, NWTMN-B03: e086c30ab142, NWTMN-B04: b313dbb126b7, NWTMN-B05: fc0ebebdff18, NWTMN-B06: a039a28b11e9, NWTMN-B07: 8671d8260118, NWTMN-B09: 076c42c4e0c6, NWTMN-B10: c04c79a6e245, NWTMN-B12: 713dc3e3e116, NWTMN-I01: 6f237acb9c3f, NWTMN-X01: 7078b1f39eb1}
+      rest_rev: b02144f50f09
     - id: cmd/anchors/ops/new_templates_test.go
       kind: test
       rev: 7e0447d36c54
@@ -4548,8 +4548,8 @@ nodes:
         - spec
         - comando
       evidence_rev: e279dbc930b5
-      rule_revs: {PPLNI-B01: f50d69986738, PPLNI-B02: e21e1777d990, PPLNI-B03: 88bbdf04ea5b, PPLNI-B04: 099c923a4d7b, PPLNI-B05: 639154c7c0a6, PPLNI-B06: 251cf6bccd13, PPLNI-B07: 0fa2a0c6804a, PPLNI-B08: 56ea26011fd9, PPLNI-B09: b49c0cc5af0e, PPLNI-B10: 3713e0786771, PPLNI-E01: 2dae37195ca0, PPLNI-E02: 9117eabf8118, PPLNI-E03: 0d5681d0b183}
-      rest_rev: e131bb739fba
+      rule_revs: {PPLNI-B01: f50d69986738, PPLNI-B02: e21e1777d990, PPLNI-B03: 88bbdf04ea5b, PPLNI-B04: 099c923a4d7b, PPLNI-B05: 639154c7c0a6, PPLNI-B06: 251cf6bccd13, PPLNI-B07: 0fa2a0c6804a, PPLNI-B08: 56ea26011fd9, PPLNI-B09: 9498db804758, PPLNI-B10: 3713e0786771, PPLNI-E01: a70b62b9ff6f, PPLNI-E02: 7b71f0a3b674, PPLNI-E03: aa834749b08f}
+      rest_rev: 2f90980d20c6
     - id: cmd/anchors/ops/pipeline_test.go
       kind: test
       rev: 873ae59fe914
@@ -4704,8 +4704,8 @@ nodes:
         - spec
         - comando
       evidence_rev: 3a7961610cee
-      rule_revs: {RLTGR-B01: 01e09456bcd9, RLTGR-B02: 1eb519cdadf8, RLTGR-B03: 8ff7bdc727f9, RLTGR-B04: 5ce980942de5, RLTGR-E01: 2f9efa4e81d5, RLTGR-E02: b9a5d038eb6a, RLTGR-E03: 9c0d3d049aed}
-      rest_rev: e67c5b1a93d3
+      rule_revs: {RLTGR-B01: 01e09456bcd9, RLTGR-B02: 1eb519cdadf8, RLTGR-B03: 8ff7bdc727f9, RLTGR-B04: 5ce980942de5, RLTGR-E01: 32dcd34f508a, RLTGR-E02: b9a5d038eb6a, RLTGR-E03: 9c0d3d049aed}
+      rest_rev: 97b4889c98a5
     - id: cmd/anchors/ops/release_tag_test.go
       kind: test
       rev: 90e6dcc3d299
@@ -4756,8 +4756,8 @@ nodes:
         - spec
         - comando
       evidence_rev: 30e087867d56
-      rule_revs: {RMTEO-B01: bb165546d7ee, RMTEO-B02: 32de0125ebc1, RMTEO-B03: cd4af2ba6089, RMTEO-E01: 385274bd1d8e}
-      rest_rev: be9daf8556fe
+      rule_revs: {RMTEO-B01: bb165546d7ee, RMTEO-B02: 32de0125ebc1, RMTEO-B03: cd4af2ba6089, RMTEO-E01: bc98af43df0a}
+      rest_rev: 05353a8b0439
     - id: cmd/anchors/ops/remote_test.go
       kind: test
       rev: a230b047bfa4
@@ -4964,8 +4964,8 @@ nodes:
         - spec
         - comando
       evidence_rev: 5a58658411cc
-      rule_revs: {VRSNI-B01: 194024a853c1, VRSNI-B02: 15b32d184806, VRSNI-B03: 133bc0ee5cda, VRSNI-B04: 75d740e4f7fc, VRSNI-B05: 5b5f87b8f926, VRSNI-B06: 524928fd5f64, VRSNI-B07: f2c6d9d1b22c, VRSNI-B08: 5417f73c4eec, VRSNI-B09: 572c7bdd4d36, VRSNI-B10: 875e69356f44, VRSNI-B11: 4853ca4dc614, VRSNI-B12: dcc7f4370375, VRSNI-B13: ad4250d0a864, VRSNI-E01: 498cfc82b6a1, VRSNI-E02: 80bf657aaa5c, VRSNI-E03: 7236add2f66a, VRSNI-E04: cd6b27eca584}
-      rest_rev: 270eb6723315
+      rule_revs: {VRSNI-B01: 194024a853c1, VRSNI-B02: 15b32d184806, VRSNI-B03: 133bc0ee5cda, VRSNI-B04: 75d740e4f7fc, VRSNI-B05: 5b5f87b8f926, VRSNI-B06: 524928fd5f64, VRSNI-B07: f2c6d9d1b22c, VRSNI-B08: 5417f73c4eec, VRSNI-B09: 572c7bdd4d36, VRSNI-B10: 875e69356f44, VRSNI-B11: 4853ca4dc614, VRSNI-B12: dcc7f4370375, VRSNI-B13: ad4250d0a864, VRSNI-E01: d811dbfac9c7, VRSNI-E02: 61c8807a4f47, VRSNI-E03: 7236add2f66a, VRSNI-E04: ea87afa24500}
+      rest_rev: 83dff66ef56a
     - id: cmd/anchors/ops/version_apply.feature
       kind: feature
       rev: 8d866269d5b9
@@ -5004,8 +5004,8 @@ nodes:
         - spec
         - comando
       evidence_rev: c52871036cf0
-      rule_revs: {VRAPV-B01: f893605c258a, VRAPV-B02: 280c790d54bf, VRAPV-B03: dac5c2ee1141, VRAPV-B04: 16f81276ca1c, VRAPV-B05: b892cd49c00c, VRAPV-B06: fe69a4961c63, VRAPV-E01: 3ef2dca4c1a2}
-      rest_rev: 4f6a9b5332ae
+      rule_revs: {VRAPV-B01: f893605c258a, VRAPV-B02: 280c790d54bf, VRAPV-B03: dac5c2ee1141, VRAPV-B04: 16f81276ca1c, VRAPV-B05: b892cd49c00c, VRAPV-B06: fe69a4961c63, VRAPV-E01: bab31da12c32}
+      rest_rev: 58b10b77a266
     - id: cmd/anchors/ops/version_apply_test.go
       kind: test
       rev: 1d32edb013a5
@@ -5056,8 +5056,8 @@ nodes:
         - spec
         - comando
       evidence_rev: fb38ecb90f55
-      rule_revs: {VRRQV-B01: 9bb480862a6a, VRRQV-B02: 4eaf1f4694ca, VRRQV-B03: ba79efee84ea, VRRQV-B04: "284066276213", VRRQV-B05: cd11515344f4, VRRQV-B06: 10d7ab43dab9, VRRQV-B07: a93c17a0626e, VRRQV-B08: 9a35697511e0, VRRQV-B09: 1a01e61f2f54, VRRQV-E01: 4ace9859faab}
-      rest_rev: ab1bf4e71acc
+      rule_revs: {VRRQV-B01: 9bb480862a6a, VRRQV-B02: 4eaf1f4694ca, VRRQV-B03: ba79efee84ea, VRRQV-B04: "284066276213", VRRQV-B05: cd11515344f4, VRRQV-B06: 10d7ab43dab9, VRRQV-B07: a93c17a0626e, VRRQV-B08: 9a35697511e0, VRRQV-B09: 1a01e61f2f54, VRRQV-E01: 1d2cfbc9b994}
+      rest_rev: d6de3188b3db
     - id: cmd/anchors/ops/version_require_test.go
       kind: test
       rev: d7f87dfeccad
@@ -5250,8 +5250,8 @@ nodes:
         - spec
         - comando
       evidence_rev: 47d59559f3a4
-      rule_revs: {CGPCH-B01: b18d96b1a823, CGPCH-B02: e6f9e4e74293, CGPCH-B03: 7703a7a35e23, CGPCH-B04: 23dbba022d9f, CGPCH-B05: a6cf90579a60, CGPCH-B06: 4c9208723278, CGPCH-B07: 6fb118adf29b, CGPCH-B08: 8e7834cdf382, CGPCH-B09: b6b51ae3322c, CGPCH-B10: a59436b4ca4c, CGPCH-B11: 39138a87f9e0, CGPCH-B12: 77b213e40b48, CGPCH-B13: 790f305a8f94, CGPCH-B14: c89ea64028c6, CGPCH-B15: cb698c8a35d2, CGPCH-B16: 35bd76a024ad, CGPCH-B17: df79f061aef2, CGPCH-B18: "662146524472", CGPCH-B19: 1c65924a72be, CGPCH-B20: 2232ef59b18b, CGPCH-B21: af916ed368d2, CGPCH-B22: 5670187d7e10, CGPCH-B23: 8b7559371542, CGPCH-B24: 08ba8ba2fcf8, CGPCH-B25: 3dd614b76871, CGPCH-B26: d823359eba17, CGPCH-B27: 934a2380e851, CGPCH-B28: 7dd5cae79fab, CGPCH-B29: 80d3c45ec08d, CGPCH-B30: c3a8e8a7978a, CGPCH-B31: 17a432d74206, CGPCH-B32: 3cc68462e0df, CGPCH-B33: 909c29ab5fd3, CGPCH-B34: f6c815e83b1a, CGPCH-B35: 79278566eb3a, CGPCH-B36: 3672ae184a81, CGPCH-B37: 2c0a494960f5, CGPCH-B38: b301eb481633, CGPCH-B39: 60ad908e8864, CGPCH-B40: 60578322906c, CGPCH-B41: ea9bd4a2f563, CGPCH-B42: 16f4d5317b66, CGPCH-B43: 3cb8fd84600f, CGPCH-B44: 9d1c8865140f, CGPCH-B45: 3f7035eb6ae5, CGPCH-B46: 5ccd8066072e, CGPCH-B47: 028943637cdd, CGPCH-B48: ff1110310203, CGPCH-B49: a1ef6235ac26, CGPCH-B50: 3d3bc7cb4157, CGPCH-B51: acbef52fe00e, CGPCH-B52: dfa4702c5ae1, CGPCH-B53: de7f7e6e4e50, CGPCH-B54: 2f26ace87994, CGPCH-B55: 7415375c6412, CGPCH-B56: 188de152fe66, CGPCH-B57: 3b9daae8d6e7, CGPCH-B58: a12119f05d1d, CGPCH-B59: 89659ed002c8, CGPCH-B60: 483fc1feccee, CGPCH-B61: de62f5bb8946, CGPCH-B62: fbc38c61ff7a, CGPCH-B63: "690521013427", CGPCH-B64: 47009a305d44, CGPCH-B65: a1cc9c04016e, CGPCH-B66: ba144614f54d, CGPCH-B67: b12015df8494, CGPCH-B68: 86cfa20aa224, CGPCH-B69: c55ebae546e3, CGPCH-B70: c63cc0119302, CGPCH-B71: f7b8438aca66, CGPCH-B72: c21436344de8, CGPCH-B73: 92d215830875, CGPCH-B74: c9dc70c65809, CGPCH-B75: 2e23a83b84c5, CGPCH-B76: e17d117254ef, CGPCH-B77: 1c0235596450, CGPCH-B78: 832ad6a57e81, CGPCH-B79: ec046ea8680d, CGPCH-B80: 27a88a0b44bc, CGPCH-B81: 9282fd1759bb, CGPCH-B82: aefdcd3bd316, CGPCH-B83: 3f83539fb2be, CGPCH-B84: 87180dfe35c9, CGPCH-B85: 8a055a54bcd1, CGPCH-B86: 91b61e0bf2de, CGPCH-B87: e6c16be21b0f, CGPCH-B88: 676ac2822d3a, CGPCH-B89: f6be79246d48, CGPCH-B90: d52c9212a9f5, CGPCH-B91: 487e95f6eade, CGPCH-B92: 5d728d0c3e6f, CGPCH-B93: e76b4945dd82, CGPCH-B94: f25694e4c4e7, CGPCH-B95: 09a21abe46d0, CGPCH-B96: 0c30acfffaff, CGPCH-B97: b9abc1765911, CGPCH-B98: 4b12cbcc31cd, CGPCH-B99: 0f603039fadd, CGPCH-B100: 23f2f3e67baa, CGPCH-B101: 0b049bc30b4d, CGPCH-B102: f93c31466e62, CGPCH-B103: c5228276761a, CGPCH-B104: 7ad500d795a4, CGPCH-B105: 9a64ac4088f5, CGPCH-B106: e7d51982c510, CGPCH-B107: 8e64d9ea542d, CGPCH-B108: be015dd6402b, CGPCH-B109: 671172ab4c3f, CGPCH-E01: 5827199552cb, CGPCH-E02: 0bc754058731, CGPCH-E03: e9f3c957ed8d, CGPCH-E04: ce9b8c0d6efb, CGPCH-E05: 06a870c461a6, CGPCH-E06: d222e69cfe8f, CGPCH-E07: 4df43f3f3181, CGPCH-E08: 14773b8358a1, CGPCH-E09: 9ee1c9f463a7, CGPCH-E10: 983fa56f359e, CGPCH-I01: a38e1fcbbced, CGPCH-I02: 88b9556ea27a, CGPCH-I03: f700ec99f9a5, CGPCH-X01: 61c34ba32f5e}
-      rest_rev: f0bf893bf7b7
+      rule_revs: {CGPCH-B01: b18d96b1a823, CGPCH-B02: e6f9e4e74293, CGPCH-B03: 7703a7a35e23, CGPCH-B04: 23dbba022d9f, CGPCH-B05: a6cf90579a60, CGPCH-B06: 4c9208723278, CGPCH-B07: 2b406bc01eb8, CGPCH-B08: 8e7834cdf382, CGPCH-B09: b6b51ae3322c, CGPCH-B10: a59436b4ca4c, CGPCH-B11: 39138a87f9e0, CGPCH-B12: 77b213e40b48, CGPCH-B13: 790f305a8f94, CGPCH-B14: c89ea64028c6, CGPCH-B15: cb698c8a35d2, CGPCH-B16: 35bd76a024ad, CGPCH-B17: df79f061aef2, CGPCH-B18: "662146524472", CGPCH-B19: 1c65924a72be, CGPCH-B20: 2232ef59b18b, CGPCH-B21: af916ed368d2, CGPCH-B22: 5670187d7e10, CGPCH-B23: 8b7559371542, CGPCH-B24: 08ba8ba2fcf8, CGPCH-B25: 3dd614b76871, CGPCH-B26: d823359eba17, CGPCH-B27: 934a2380e851, CGPCH-B28: 7dd5cae79fab, CGPCH-B29: 80d3c45ec08d, CGPCH-B30: c3a8e8a7978a, CGPCH-B31: 17a432d74206, CGPCH-B32: 3cc68462e0df, CGPCH-B33: 909c29ab5fd3, CGPCH-B34: f6c815e83b1a, CGPCH-B35: 79278566eb3a, CGPCH-B36: 3672ae184a81, CGPCH-B37: 2c0a494960f5, CGPCH-B38: b301eb481633, CGPCH-B39: 60ad908e8864, CGPCH-B40: 60578322906c, CGPCH-B41: ea9bd4a2f563, CGPCH-B42: 16f4d5317b66, CGPCH-B43: 3cb8fd84600f, CGPCH-B44: 9d1c8865140f, CGPCH-B45: 3f7035eb6ae5, CGPCH-B46: 5ccd8066072e, CGPCH-B47: 028943637cdd, CGPCH-B48: ff1110310203, CGPCH-B49: a1ef6235ac26, CGPCH-B50: 3d3bc7cb4157, CGPCH-B51: acbef52fe00e, CGPCH-B52: dfa4702c5ae1, CGPCH-B53: de7f7e6e4e50, CGPCH-B54: 2f26ace87994, CGPCH-B55: 7415375c6412, CGPCH-B56: 188de152fe66, CGPCH-B57: 3b9daae8d6e7, CGPCH-B58: a12119f05d1d, CGPCH-B59: 89659ed002c8, CGPCH-B60: 483fc1feccee, CGPCH-B61: de62f5bb8946, CGPCH-B62: fbc38c61ff7a, CGPCH-B63: "690521013427", CGPCH-B64: 47009a305d44, CGPCH-B65: a1cc9c04016e, CGPCH-B66: ba144614f54d, CGPCH-B67: b12015df8494, CGPCH-B68: 86cfa20aa224, CGPCH-B69: c55ebae546e3, CGPCH-B70: c63cc0119302, CGPCH-B71: f7b8438aca66, CGPCH-B72: c21436344de8, CGPCH-B73: 92d215830875, CGPCH-B74: c9dc70c65809, CGPCH-B75: 2e23a83b84c5, CGPCH-B76: e17d117254ef, CGPCH-B77: 1c0235596450, CGPCH-B78: 832ad6a57e81, CGPCH-B79: ec046ea8680d, CGPCH-B80: 27a88a0b44bc, CGPCH-B81: 9282fd1759bb, CGPCH-B82: aefdcd3bd316, CGPCH-B83: 3f83539fb2be, CGPCH-B84: 87180dfe35c9, CGPCH-B85: 8a055a54bcd1, CGPCH-B86: 91b61e0bf2de, CGPCH-B87: e6c16be21b0f, CGPCH-B88: 676ac2822d3a, CGPCH-B89: f6be79246d48, CGPCH-B90: d52c9212a9f5, CGPCH-B91: 487e95f6eade, CGPCH-B92: 5d728d0c3e6f, CGPCH-B93: e76b4945dd82, CGPCH-B94: f25694e4c4e7, CGPCH-B95: 09a21abe46d0, CGPCH-B96: 0c30acfffaff, CGPCH-B97: b9abc1765911, CGPCH-B98: 4b12cbcc31cd, CGPCH-B99: 0f603039fadd, CGPCH-B100: 23f2f3e67baa, CGPCH-B101: 0b049bc30b4d, CGPCH-B102: f93c31466e62, CGPCH-B103: c5228276761a, CGPCH-B104: 7ad500d795a4, CGPCH-B105: 9a64ac4088f5, CGPCH-B106: e7d51982c510, CGPCH-B107: 8e64d9ea542d, CGPCH-B108: be015dd6402b, CGPCH-B109: 671172ab4c3f, CGPCH-E01: 1c990aa2395a, CGPCH-E02: cda5421ed103, CGPCH-E03: 5c3a94ceb735, CGPCH-E04: c32e41eff784, CGPCH-E05: 192c1b23ec84, CGPCH-E06: d222e69cfe8f, CGPCH-E07: 1a36ff176815, CGPCH-E08: 14773b8358a1, CGPCH-E09: 9ee1c9f463a7, CGPCH-E10: 983fa56f359e, CGPCH-I01: a38e1fcbbced, CGPCH-I02: 88b9556ea27a, CGPCH-I03: f700ec99f9a5, CGPCH-X01: 61c34ba32f5e}
+      rest_rev: b8bf32d46a8f
     - id: cmd/anchors/quality/check_test.go
       kind: test
       rev: 3e54ba3c924e
@@ -5302,8 +5302,8 @@ nodes:
         - spec
         - comando
       evidence_rev: 8ed5365843bd
-      rule_revs: {CVCMC-B01: 7f5ffdb02e55, CVCMC-B02: d627960ab360, CVCMC-B03: 034050c4ad05, CVCMC-B04: db926a60ea56, CVCMC-B05: 4a457e676e98, CVCMC-B06: 26963623b67a, CVCMC-B07: 17959609289c, CVCMC-B08: d06431163b4a, CVCMC-B09: eff0c7905ced, CVCMC-B10: be087ca24781, CVCMC-B11: 63b2681f80a7, CVCMC-B12: 2d8503f3a6dc, CVCMC-B13: 06fa6764ce66, CVCMC-B14: 60c3c349fb46, CVCMC-B15: 4c37117261c1, CVCMC-B16: 1d51547f594f, CVCMC-E01: 64a7c038a094, CVCMC-E02: 227a7264ac8f, CVCMC-E03: adf4b3f1cc3c, CVCMC-E04: 6a3895a08499, CVCMC-E05: dbc44f76d2ed, CVCMC-E06: 595ba9c3bd2e, CVCMC-I01: 5d6df9dcb701, CVCMC-X01: c44aa8039282}
-      rest_rev: c45f9aa91366
+      rule_revs: {CVCMC-B01: 7f5ffdb02e55, CVCMC-B02: d627960ab360, CVCMC-B03: 034050c4ad05, CVCMC-B04: db926a60ea56, CVCMC-B05: 4a457e676e98, CVCMC-B06: 26963623b67a, CVCMC-B07: 17959609289c, CVCMC-B08: d06431163b4a, CVCMC-B09: eff0c7905ced, CVCMC-B10: be087ca24781, CVCMC-B11: 63b2681f80a7, CVCMC-B12: 2d8503f3a6dc, CVCMC-B13: 06fa6764ce66, CVCMC-B14: 60c3c349fb46, CVCMC-B15: 4c37117261c1, CVCMC-B16: 1d51547f594f, CVCMC-E01: 64a7c038a094, CVCMC-E02: 04d353a2fd1f, CVCMC-E03: 9d265abc096b, CVCMC-E04: 604129c66762, CVCMC-E05: 36aab7255d25, CVCMC-E06: ac2e9bb7ddb1, CVCMC-I01: 5d6df9dcb701, CVCMC-X01: c44aa8039282}
+      rest_rev: f50877106a89
     - id: cmd/anchors/quality/coverage_test.go
       kind: test
       rev: 868cd1ee2ee6
@@ -5406,8 +5406,8 @@ nodes:
         - spec
         - comando
       evidence_rev: ebc554313d4a
-      rule_revs: {DCTRA-B01: 2d54d2bec69b, DCTRA-B02: 8b5ba96fbc9a, DCTRA-B03: b56091750cbe, DCTRA-B04: 8b3b46399463, DCTRA-B05: 0ea619fbd70e, DCTRA-B06: 7b2dc1baab08, DCTRA-B07: e99c136f0713, DCTRA-B08: 67f08621c4e5, DCTRA-B09: a2b8e115686e, DCTRA-B10: 01afd0552e80, DCTRA-B11: ee62a67fb211, DCTRA-B12: 52dcb18e8c8d, DCTRA-B13: 8e261c1338dd, DCTRA-E01: 4cbce671ce9e, DCTRA-E02: 3996aaaa988b, DCTRA-E03: b2b8bbbaeb35, DCTRA-E04: 16d61344c69a, DCTRA-I01: 9fd7d4f5eb7f, DCTRA-I02: 08c18e5b21bd, DCTRA-X01: 0bb3dba698c9, DCTRA-X02: 0c078396201d}
-      rest_rev: c9bd8d4f13bf
+      rule_revs: {DCTRA-B01: 2d54d2bec69b, DCTRA-B02: 8b5ba96fbc9a, DCTRA-B03: b56091750cbe, DCTRA-B04: 8b3b46399463, DCTRA-B05: 0ea619fbd70e, DCTRA-B06: 7b2dc1baab08, DCTRA-B07: e99c136f0713, DCTRA-B08: 67f08621c4e5, DCTRA-B09: a2b8e115686e, DCTRA-B10: 01afd0552e80, DCTRA-B11: ee62a67fb211, DCTRA-B12: 52dcb18e8c8d, DCTRA-B13: 8e261c1338dd, DCTRA-E01: 19582608e3b8, DCTRA-E02: ec19bd342a23, DCTRA-E03: 30175182106b, DCTRA-E04: b61c568edd7e, DCTRA-I01: 9fd7d4f5eb7f, DCTRA-I02: 08c18e5b21bd, DCTRA-X01: 0bb3dba698c9, DCTRA-X02: 0c078396201d}
+      rest_rev: 32a25467f2a2
     - id: cmd/anchors/quality/doctor_test.go
       kind: test
       rev: 5e58ef3f48aa
@@ -5588,8 +5588,8 @@ nodes:
         - spec
         - comando
       evidence_rev: 6a8a5d4f919e
-      rule_revs: {LCBCL-B01: 7c1f4e90ac4d, LCBCL-B02: be9aa9724ebe, LCBCL-B03: 36efb439edf7, LCBCL-B04: 8959f9076765, LCBCL-E01: 4a03a4a85b53, LCBCL-I01: afedf06a4345, LCBCL-X01: d1f59a0e132c}
-      rest_rev: ee6d49c3dae5
+      rule_revs: {LCBCL-B01: 7c1f4e90ac4d, LCBCL-B02: be9aa9724ebe, LCBCL-B03: 36efb439edf7, LCBCL-B04: 8959f9076765, LCBCL-E01: 3db7cd27e1d4, LCBCL-I01: afedf06a4345, LCBCL-X01: d1f59a0e132c}
+      rest_rev: c4a9a90e9dc7
     - id: cmd/anchors/quality/local_backlog_test.go
       kind: test
       rev: 025ff8f2c469
@@ -5744,8 +5744,8 @@ nodes:
         - spec
         - comando
       evidence_rev: 1781caadd1af
-      rule_revs: {PSRVP-B01: 849e76ac6c93, PSRVP-B02: 11d033b52bc5, PSRVP-B03: 95d8f82da196, PSRVP-B04: db64841efaf5, PSRVP-B05: 4b49749668e6, PSRVP-B06: 4139047fb4b8, PSRVP-B07: cd5e716e6bd2, PSRVP-B08: 72dbef3f1177, PSRVP-B09: d4b8c8fae5f1, PSRVP-B10: 2f7980d84fbf, PSRVP-B11: 5010a8c23801, PSRVP-B12: 88303cf6d588, PSRVP-B13: 891fdf918028, PSRVP-E01: 986b0ed81488}
-      rest_rev: 033b8018f5b1
+      rule_revs: {PSRVP-B01: 849e76ac6c93, PSRVP-B02: 11d033b52bc5, PSRVP-B03: 95d8f82da196, PSRVP-B04: db64841efaf5, PSRVP-B05: 4b49749668e6, PSRVP-B06: 4139047fb4b8, PSRVP-B07: cd5e716e6bd2, PSRVP-B08: 72dbef3f1177, PSRVP-B09: d4b8c8fae5f1, PSRVP-B10: 2f7980d84fbf, PSRVP-B11: 5010a8c23801, PSRVP-B12: 88303cf6d588, PSRVP-B13: 891fdf918028, PSRVP-E01: 68e02bd0fd8c}
+      rest_rev: 107c708f7d44
     - id: cmd/anchors/quality/push_review_test.go
       kind: test
       rev: 300c44cac5e4
@@ -5875,8 +5875,8 @@ nodes:
         - spec
         - comando
       evidence_rev: 889077e33a34
-      rule_revs: {RPRTS-B01: f1c564b16634, RPRTS-B02: c242a2f6738e, RPRTS-B03: 17373d758480, RPRTS-B04: 2b0160a75d17, RPRTS-B05: 574b7afeb69e, RPRTS-B06: c92e6c8b2043, RPRTS-B07: afb0361bd12f, RPRTS-B08: 49e2339d8e70, RPRTS-B09: 21de7f6c438b, RPRTS-B10: e4c95044c90c, RPRTS-B11: f358144e6499, RPRTS-B12: 71807ca5c043, RPRTS-B13: 8ea6ae53a4c1, RPRTS-B14: 2d808e14773e, RPRTS-B15: 42710b49c059, RPRTS-E01: 62b0eb39272d, RPRTS-E02: 329d13326b62, RPRTS-I01: 54d4f0623431, RPRTS-X01: 997e58b34c9e}
-      rest_rev: 32dda7050a3f
+      rule_revs: {RPRTS-B01: f1c564b16634, RPRTS-B02: c242a2f6738e, RPRTS-B03: 17373d758480, RPRTS-B04: 2b0160a75d17, RPRTS-B05: 574b7afeb69e, RPRTS-B06: c92e6c8b2043, RPRTS-B07: afb0361bd12f, RPRTS-B08: 49e2339d8e70, RPRTS-B09: 21de7f6c438b, RPRTS-B10: e4c95044c90c, RPRTS-B11: f358144e6499, RPRTS-B12: 71807ca5c043, RPRTS-B13: 8ea6ae53a4c1, RPRTS-B14: 9441e9502681, RPRTS-B15: 42710b49c059, RPRTS-E01: d4c684548325, RPRTS-E02: c0d6d7ceaf79, RPRTS-I01: 54d4f0623431, RPRTS-X01: 997e58b34c9e}
+      rest_rev: 7ced58c2d3ae
     - id: cmd/anchors/quality/reports_test.go
       kind: test
       rev: c0c6f79ef431
@@ -5992,8 +5992,8 @@ nodes:
         - spec
         - comando
       evidence_rev: 346568e95584
-      rule_revs: {STEDS-B01: cc0feb6ba82d, STEDS-B02: 9a24a8cc515d, STEDS-B03: f557f3e84755, STEDS-B04: 7be2fbf2f9a0, STEDS-E01: 5dafdf2ee32f, STEDS-I01: 5b13efb41647, STEDS-X01: 48b71e2a0f83}
-      rest_rev: e9934cd19fdd
+      rule_revs: {STEDS-B01: cc0feb6ba82d, STEDS-B02: 9a24a8cc515d, STEDS-B03: f557f3e84755, STEDS-B04: 7be2fbf2f9a0, STEDS-E01: acd1ae6c0118, STEDS-I01: 5b13efb41647, STEDS-X01: 48b71e2a0f83}
+      rest_rev: a3a96239a36c
     - id: cmd/anchors/quality/stale_test.go
       kind: test
       rev: 4f372ba14187
@@ -6044,8 +6044,8 @@ nodes:
         - spec
         - comando
       evidence_rev: 690c73bb8664
-      rule_revs: {STMPB-B01: 29f876ffdb1b, STMPB-B02: 5bcab90918a7, STMPB-B03: c364e07f1750, STMPB-B04: 1569816af084, STMPB-B05: 104c9ed244d5, STMPB-B06: 5229a847759c, STMPB-B07: 45d9b7a67be6, STMPB-B08: e364b77196f4, STMPB-B09: 5b6e76241450, STMPB-B10: 405ca4042430, STMPB-E01: 71926380a694, STMPB-E02: d990a6c8dabf, STMPB-E03: c7fcd44d6f29, STMPB-E04: 591188c04832, STMPB-I01: 3be539eacb84, STMPB-X01: 9e9bd99ec82d}
-      rest_rev: c739685e1ea8
+      rule_revs: {STMPB-B01: 29f876ffdb1b, STMPB-B02: 5bcab90918a7, STMPB-B03: c364e07f1750, STMPB-B04: 1569816af084, STMPB-B05: 21a459ce5586, STMPB-B06: 5229a847759c, STMPB-B07: 45d9b7a67be6, STMPB-B08: e364b77196f4, STMPB-B09: 5b6e76241450, STMPB-B10: 405ca4042430, STMPB-E01: 55dbc2264933, STMPB-E02: 5f4d9de47269, STMPB-E03: c7fcd44d6f29, STMPB-E04: d9c0af46ce6c, STMPB-I01: 3be539eacb84, STMPB-X01: 9e9bd99ec82d}
+      rest_rev: 956622341d36
     - id: cmd/anchors/quality/stamp_refresh_test.go
       kind: test
       rev: f982332cbfad
@@ -6110,8 +6110,8 @@ nodes:
         - spec
         - comando
       evidence_rev: 6ce69a824aaa
-      rule_revs: {PRSTP-B01: 29cc87cd79a5, PRSTP-B02: 3c36d893075f, PRSTP-B03: d60d1868fbf6, PRSTP-B04: 8c6bc24740f0, PRSTP-B05: ba6d29503e77, PRSTP-B06: fd4ab47e2156, PRSTP-B07: 12d2af029d70, PRSTP-B08: 7be005dfa41e, PRSTP-B09: 236a99c55954, PRSTP-B10: e3772ab1d7d2, PRSTP-B11: 2404f8e0ca09, PRSTP-B12: 0fc291993967, PRSTP-B13: d4f513dfbd52, PRSTP-B14: e8b2fd199e1d, PRSTP-B15: 8ef6fc36847f, PRSTP-B16: 4596bbcd8139, PRSTP-E01: 055115efebdf, PRSTP-I01: 932165595a3e, PRSTP-X01: de352c0fe43a}
-      rest_rev: bdaa3af39f20
+      rule_revs: {PRSTP-B01: 29cc87cd79a5, PRSTP-B02: 3c36d893075f, PRSTP-B03: d60d1868fbf6, PRSTP-B04: 8c6bc24740f0, PRSTP-B05: ba6d29503e77, PRSTP-B06: fd4ab47e2156, PRSTP-B07: 12d2af029d70, PRSTP-B08: 7be005dfa41e, PRSTP-B09: 236a99c55954, PRSTP-B10: e3772ab1d7d2, PRSTP-B11: 2404f8e0ca09, PRSTP-B12: e111c825b661, PRSTP-B13: d4f513dfbd52, PRSTP-B14: e8b2fd199e1d, PRSTP-B15: 8ef6fc36847f, PRSTP-B16: 4596bbcd8139, PRSTP-E01: bbc08d711e1b, PRSTP-I01: 932165595a3e, PRSTP-X01: de352c0fe43a}
+      rest_rev: 6ffcfeead5b3
     - id: cmd/anchors/quality/status_test.go
       kind: test
       rev: 3b45687e7f05
@@ -6162,8 +6162,8 @@ nodes:
         - spec
         - comando
       evidence_rev: 7eb633a3b307
-      rule_revs: {STPRS-B01: a6e0798095de, STPRS-B02: 89a87e23dc58, STPRS-B03: cb1d2bb0d306, STPRS-B04: fac265d9fe6c, STPRS-B05: 2b705e9256bd, STPRS-B06: c37dea25eddc, STPRS-B07: 8e604561e7c2, STPRS-B08: 86567a5defca, STPRS-B09: c86e67446c51, STPRS-B10: cdbda267a5a0, STPRS-B11: 207ae884407f, STPRS-B12: 37b914b845e2, STPRS-B13: 5ffa8c697104, STPRS-B14: ab02a551cd8b, STPRS-B15: d1a972ad35c3, STPRS-B16: 27935cd231db, STPRS-B17: 2b8ef4d71fa6, STPRS-B18: 757d33a855e4, STPRS-E01: 55a1ba5eaab5, STPRS-E02: da5472fb6eef, STPRS-E03: 0f663b0e5f80, STPRS-E04: a95f70664600, STPRS-E05: dfb119bc105b, STPRS-E06: cbb84b58fed2, STPRS-E07: f5756d8a406e, STPRS-E08: 18e7e4fa3d7f, STPRS-E09: 82932c5f3d86, STPRS-E10: 64eef85c9948, STPRS-I01: 7d38878af522, STPRS-X01: ebfb1c89dfe9}
-      rest_rev: 45ad92807755
+      rule_revs: {STPRS-B01: a6e0798095de, STPRS-B02: 89a87e23dc58, STPRS-B03: cb1d2bb0d306, STPRS-B04: fac265d9fe6c, STPRS-B05: 2b705e9256bd, STPRS-B06: c37dea25eddc, STPRS-B07: 8e604561e7c2, STPRS-B08: 86567a5defca, STPRS-B09: c86e67446c51, STPRS-B10: cdbda267a5a0, STPRS-B11: 207ae884407f, STPRS-B12: 37b914b845e2, STPRS-B13: 5ffa8c697104, STPRS-B14: ab02a551cd8b, STPRS-B15: d1a972ad35c3, STPRS-B16: 27935cd231db, STPRS-B17: 2b8ef4d71fa6, STPRS-B18: 757d33a855e4, STPRS-E01: 55a1ba5eaab5, STPRS-E02: a755608360b9, STPRS-E03: f7e4c41cdc4d, STPRS-E04: 7b279f46e840, STPRS-E05: e881c46899d3, STPRS-E06: cbb84b58fed2, STPRS-E07: f5756d8a406e, STPRS-E08: 18e7e4fa3d7f, STPRS-E09: c3151a1da147, STPRS-E10: ae831ec0fb57, STPRS-I01: 7d38878af522, STPRS-X01: ebfb1c89dfe9}
+      rest_rev: 4b5333780feb
     - id: cmd/anchors/quality/suite_test.go
       kind: test
       rev: 7e823f8673de
@@ -6214,8 +6214,8 @@ nodes:
         - spec
         - comando
       evidence_rev: 82cfb55e9ca2
-      rule_revs: {HDTHD-B01: bdbc1adf6805, HDTHD-B02: be0c86b8b870, HDTHD-B03: ca82c00b9e1a, HDTHD-B04: 35be994eb6c9, HDTHD-B05: 37838d915776, HDTHD-B06: 81ff177d3570, HDTHD-B07: f59bfe1108ee, HDTHD-B08: ae5a9837f30f, HDTHD-B09: e6fdfc7c2a33, HDTHD-B10: d0b514d888e0, HDTHD-B11: c026b6356f7c, HDTHD-B12: a76de5ef105b, HDTHD-B13: 6f1b323433a9, HDTHD-B14: ca37741bd504, HDTHD-B15: eb3e1e03eb91, HDTHD-B16: 060ae2b56f5c, HDTHD-E01: 13d09d2c3837, HDTHD-E02: edab8126f1eb, HDTHD-E03: 491c8ec1ecfe, HDTHD-I01: 5a2c7a4ba54c, HDTHD-X01: 126ad5a5271e}
-      rest_rev: eb1efb98b5f2
+      rule_revs: {HDTHD-B01: bdbc1adf6805, HDTHD-B02: be0c86b8b870, HDTHD-B03: ca82c00b9e1a, HDTHD-B04: 35be994eb6c9, HDTHD-B05: 37838d915776, HDTHD-B06: 81ff177d3570, HDTHD-B07: f59bfe1108ee, HDTHD-B08: ae5a9837f30f, HDTHD-B09: e6fdfc7c2a33, HDTHD-B10: d0b514d888e0, HDTHD-B11: c026b6356f7c, HDTHD-B12: a76de5ef105b, HDTHD-B13: 6f1b323433a9, HDTHD-B14: ca37741bd504, HDTHD-B15: eb3e1e03eb91, HDTHD-B16: 060ae2b56f5c, HDTHD-E01: 1a96bbca8c29, HDTHD-E02: 2e1529939732, HDTHD-E03: 491c8ec1ecfe, HDTHD-I01: 5a2c7a4ba54c, HDTHD-X01: 126ad5a5271e}
+      rest_rev: 59ca52874131
     - id: cmd/anchors/quality/touch_test.go
       kind: test
       rev: 451b8c0c1639
@@ -6266,8 +6266,8 @@ nodes:
         - spec
         - comando
       evidence_rev: 5fc0edc49187
-      rule_revs: {VPFVR-B01: 1d5e88a6b403, VPFVR-B02: eb88efcb53f1, VPFVR-B03: cab1f4baceb2, VPFVR-B04: a1f42d60ced1, VPFVR-B05: 1965ca170861, VPFVR-B06: 97c43f92fce7, VPFVR-B07: 89804abaa351, VPFVR-B08: 646d6e282ec0, VPFVR-B09: 9f4e72321966, VPFVR-B10: cc22b4fe3e9b, VPFVR-B11: c0c6c7ad93e6, VPFVR-B12: 7aaf35b69643, VPFVR-B13: 617cc56b842e, VPFVR-B14: f91adb5a339e, VPFVR-E01: c93519939064, VPFVR-E02: e56944010d1f, VPFVR-E03: 158b2def008b, VPFVR-E04: 1dac81135bfc, VPFVR-E05: 690b0b264280, VPFVR-E06: c3070eb0f9ce, VPFVR-I01: d2e68300ca72, VPFVR-X01: dd97ff7d62c1}
-      rest_rev: 0d6704df3bd9
+      rule_revs: {VPFVR-B01: 1d5e88a6b403, VPFVR-B02: eb88efcb53f1, VPFVR-B03: cab1f4baceb2, VPFVR-B04: a1f42d60ced1, VPFVR-B05: 1965ca170861, VPFVR-B06: 97c43f92fce7, VPFVR-B07: 89804abaa351, VPFVR-B08: 646d6e282ec0, VPFVR-B09: 9f4e72321966, VPFVR-B10: cc22b4fe3e9b, VPFVR-B11: c0c6c7ad93e6, VPFVR-B12: 7aaf35b69643, VPFVR-B13: 617cc56b842e, VPFVR-B14: f91adb5a339e, VPFVR-E01: c93519939064, VPFVR-E02: e56944010d1f, VPFVR-E03: ed980e832c0d, VPFVR-E04: 6337b20c165a, VPFVR-E05: 690b0b264280, VPFVR-E06: c3070eb0f9ce, VPFVR-I01: d2e68300ca72, VPFVR-X01: dd97ff7d62c1}
+      rest_rev: 0432c7f121b5
     - id: cmd/anchors/quality/verify_test.go
       kind: test
       rev: e864b2a9d391
@@ -6734,8 +6734,8 @@ nodes:
         - spec
         - infra
       evidence_rev: b420872c9bd3
-      rule_revs: {NTNTS-B01: 401232cc9867, NTNTS-B02: a3c12d932328, NTNTS-B03: 93db5afc508c, NTNTS-E01: 9492d9bc4d89}
-      rest_rev: 9ce199c0676c
+      rule_revs: {NTNTS-B01: 401232cc9867, NTNTS-B02: a3c12d932328, NTNTS-B03: a4a9153bbb99, NTNTS-E01: 920cb4387bc1}
+      rest_rev: 5e454fb3138c
     - id: internal/changelog/intents_test.go
       kind: test
       rev: 5adbd9ab4f15
@@ -6947,8 +6947,8 @@ nodes:
         - spec
         - config
       evidence_rev: 1929423b0f4c
-      rule_revs: {BFSBR-B01: 7831130b4bbc, BFSBR-B02: b762e06063d5, BFSBR-B03: a91212476773, BFSBR-B04: f25d4df7fdbd, BFSBR-B05: 8791849f80ac, BFSBR-B06: "846499323081", BFSBR-B07: 3cfed8738469, BFSBR-B08: 60f30c44bf83, BFSBR-E01: d4f7a25519d7, BFSBR-E02: bc6851b16b4f}
-      rest_rev: f310ca795e85
+      rule_revs: {BFSBR-B01: 7831130b4bbc, BFSBR-B02: b762e06063d5, BFSBR-B03: a91212476773, BFSBR-B04: f25d4df7fdbd, BFSBR-B05: 8791849f80ac, BFSBR-B06: "846499323081", BFSBR-B07: 3cfed8738469, BFSBR-B08: 60f30c44bf83, BFSBR-E01: ee6e56962df7, BFSBR-E02: bc6851b16b4f}
+      rest_rev: 00f7fa0c7ec1
     - id: internal/config/branch_flow_test.go
       kind: test
       rev: 41a9264096d3
@@ -6999,8 +6999,8 @@ nodes:
         - spec
         - config
       evidence_rev: 2a39f9c8ec47
-      rule_revs: {BROVB-B01: 1c1d4c526bc1, BROVB-B02: bddae46cdd25, BROVB-E01: 4041c7f0803f, BROVB-E02: 24c835f4cb75}
-      rest_rev: c7414417c4bc
+      rule_revs: {BROVB-B01: 1c1d4c526bc1, BROVB-B02: bddae46cdd25, BROVB-E01: 0011ec6b6043, BROVB-E02: 24c835f4cb75}
+      rest_rev: 948f8db92503
     - id: internal/config/branch_overrides_test.go
       kind: test
       rev: 5191b38d3b2b
@@ -7051,8 +7051,8 @@ nodes:
         - spec
         - config
       evidence_rev: 76a33a021866
-      rule_revs: {CMMNT-B01: 3ff558891c3c, CMMNT-B02: 1b0927433f2f, CMMNT-B03: a8de7f61410d, CMMNT-B04: aeb4c56fa1be, CMMNT-B05: 5dab0bea6ed9, CMMNT-B06: 33fbff692241, CMMNT-B07: 17001d6bf8c3, CMMNT-I01: 124dad81d2d7, CMMNT-X01: ba7effd96969}
-      rest_rev: 64466f9283a9
+      rule_revs: {CMMNT-B01: 3ff558891c3c, CMMNT-B02: 1b0927433f2f, CMMNT-B03: a8de7f61410d, CMMNT-B04: aeb4c56fa1be, CMMNT-B05: ff2fb679295c, CMMNT-B06: 33fbff692241, CMMNT-B07: 17001d6bf8c3, CMMNT-I01: 124dad81d2d7, CMMNT-X01: ba7effd96969}
+      rest_rev: 285939d6c294
     - id: internal/config/comments_test.go
       kind: test
       rev: c0f06c94c9be
@@ -7340,8 +7340,8 @@ nodes:
         - spec
         - config
       evidence_rev: cfdbef78fc3f
-      rule_revs: {EXSYX-B01: ae333d41af2b, EXSYX-E01: a56268160bf2}
-      rest_rev: b4fd1b9066b7
+      rule_revs: {EXSYX-B01: ae333d41af2b, EXSYX-E01: fa2bb38162b5}
+      rest_rev: 0fbcb586b2af
     - id: internal/config/external_systems_test.go
       kind: test
       rev: aab0d6288e4f
@@ -7392,8 +7392,8 @@ nodes:
         - spec
         - config
       evidence_rev: 70d3a9d6a5a3
-      rule_revs: {LDOAA-B01: 9b83da4aa789, LDOAA-E01: 800c89d28fbb}
-      rest_rev: 3dfc74812ff5
+      rule_revs: {LDOAA-B01: 9b83da4aa789, LDOAA-E01: daa10c948c60}
+      rest_rev: a7901a61b7c6
     - id: internal/config/load_test.go
       kind: test
       rev: 4028101faa1d
@@ -7496,8 +7496,8 @@ nodes:
         - spec
         - config
       evidence_rev: e5ae520bd18f
-      rule_revs: {PTHSA-B01: d9d7daf54588, PTHSA-E01: 24618d7a454c}
-      rest_rev: 4ba799cd2bef
+      rule_revs: {PTHSA-B01: d9d7daf54588, PTHSA-E01: 727d9159fc8f}
+      rest_rev: c4e23d539f9b
     - id: internal/config/paths_test.go
       kind: test
       rev: 99fb8a9460bf
@@ -7600,8 +7600,8 @@ nodes:
         - spec
         - config
       evidence_rev: c528abc123ae
-      rule_revs: {PCSPP-B01: 94c58390c520, PCSPP-B02: 476e0bcef7a3, PCSPP-B03: edc078d9dacd, PCSPP-B04: f4991d78c2c3, PCSPP-B05: 64786cbc9ccf, PCSPP-E01: e48cbe7103d3, PCSPP-E02: 81178eff44be, PCSPP-E03: ff8bacc36886, PCSPP-E04: 8dc12da42c84, PCSPP-E05: 1fc057262680}
-      rest_rev: 85335fff6720
+      rule_revs: {PCSPP-B01: 94c58390c520, PCSPP-B02: 476e0bcef7a3, PCSPP-B03: edc078d9dacd, PCSPP-B04: f4991d78c2c3, PCSPP-B05: 64786cbc9ccf, PCSPP-E01: 5280cfc67cf6, PCSPP-E02: 5db507648d8d, PCSPP-E03: ca849fabb90c, PCSPP-E04: b972181232bc, PCSPP-E05: ba0abb89bbf8}
+      rest_rev: 5db61fd47b28
     - id: internal/config/pipeline_test.go
       kind: test
       rev: e323d11f08cf
@@ -7652,8 +7652,8 @@ nodes:
         - spec
         - config
       evidence_rev: 8d99610a7ae2
-      rule_revs: {PSRVA-B01: 9f50727bef0a, PSRVA-B02: 10d2cc7506ad, PSRVA-E01: 176715e41ad2}
-      rest_rev: 5347b8326292
+      rule_revs: {PSRVA-B01: 9f50727bef0a, PSRVA-B02: 10d2cc7506ad, PSRVA-E01: 83e1c7de925e}
+      rest_rev: 2e7c420b4cc1
     - id: internal/config/push_review_test.go
       kind: test
       rev: ced195ee31cd
@@ -7795,8 +7795,8 @@ nodes:
         - spec
         - config
       evidence_rev: 2e4ed4f5a8fd
-      rule_revs: {TSBYT-B01: df63fc389d6e, TSBYT-E01: f79bd2eff4d1}
-      rest_rev: 0d43e78ded57
+      rule_revs: {TSBYT-B01: df63fc389d6e, TSBYT-E01: d28f94fe476c}
+      rest_rev: 637b55de5833
     - id: internal/config/test_bypass_test.go
       kind: test
       rev: 1703bb1070d1
@@ -7847,8 +7847,8 @@ nodes:
         - spec
         - config
       evidence_rev: 604b993a0250
-      rule_revs: {VRSNN-B01: a3709e02d547, VRSNN-B02: d860b8cc405e, VRSNN-B03: 01f909014c13, VRSNN-B04: b6321428c65f, VRSNN-B05: a733f1fa758b, VRSNN-B06: 6d3b06386e1f, VRSNN-B07: 3f25f76f1ab4, VRSNN-B08: 73fc05d4573a, VRSNN-B09: 2f6cfe8fc7bb, VRSNN-B10: 618a7fe6fcb4, VRSNN-B11: 48ae004ce813, VRSNN-B12: e103fcd7dbb2, VRSNN-B13: ab6191c78250, VRSNN-B14: 756c35f3c806, VRSNN-B15: 0bb5c8fb804f, VRSNN-B16: 3eca90c6bee5, VRSNN-B17: c969e498b5dd, VRSNN-E01: 737eda5a5fe6, VRSNN-E02: f2d498700520, VRSNN-E03: 27afb28ef2ff, VRSNN-E04: 159195de3caa, VRSNN-E05: ca4e64ad1f47, VRSNN-E06: c95c1f1d7331, VRSNN-E07: fdf58f150a3f, VRSNN-E08: 96560c28d2a8, VRSNN-E09: cf15e9242b5b, VRSNN-E10: a53eea663b73, VRSNN-E11: 3f11ce7eecb3, VRSNN-E12: b3a70d4d162a, VRSNN-E13: a9b4d800f74d}
-      rest_rev: a58e9dbdad56
+      rule_revs: {VRSNN-B01: a3709e02d547, VRSNN-B02: d860b8cc405e, VRSNN-B03: 01f909014c13, VRSNN-B04: b6321428c65f, VRSNN-B05: a733f1fa758b, VRSNN-B06: 6d3b06386e1f, VRSNN-B07: 3f25f76f1ab4, VRSNN-B08: 73fc05d4573a, VRSNN-B09: 2f6cfe8fc7bb, VRSNN-B10: 618a7fe6fcb4, VRSNN-B11: 48ae004ce813, VRSNN-B12: e103fcd7dbb2, VRSNN-B13: ab6191c78250, VRSNN-B14: 756c35f3c806, VRSNN-B15: 0bb5c8fb804f, VRSNN-B16: 3eca90c6bee5, VRSNN-B17: c969e498b5dd, VRSNN-E01: 737eda5a5fe6, VRSNN-E02: 2fa55a7077ab, VRSNN-E03: ca9cff39510a, VRSNN-E04: 14a265314702, VRSNN-E05: 4a5679f38e8c, VRSNN-E06: 7e9dc133f2ce, VRSNN-E07: 7e02c91e75c4, VRSNN-E08: af5488ae5c25, VRSNN-E09: dc7a813169ec, VRSNN-E10: a53eea663b73, VRSNN-E11: 65fb0798e379, VRSNN-E12: b3a70d4d162a, VRSNN-E13: bee19001e77b}
+      rest_rev: d65e37d64a61
     - id: internal/config/versioning_test.go
       kind: test
       rev: 90bbd3de94e3
@@ -8072,8 +8072,8 @@ nodes:
         - spec
         - apoio
       evidence_rev: 480aa297b0c2
-      rule_revs: {DCLND-B01: 794fa00efdf5, DCLND-B02: f747d55752a8, DCLND-B03: 5093d2799773, DCLND-B04: 921ee3062bf8, DCLND-B05: ace4c74d8c22, DCLND-B06: acf020586bf0, DCLND-B07: d6c5364b35ca, DCLND-B08: e49981afad7d, DCLND-B09: 62294e994259, DCLND-I01: c5cf29c289a1, DCLND-X01: d1560024e011}
-      rest_rev: 85c983da6850
+      rule_revs: {DCLND-B01: 794fa00efdf5, DCLND-B02: f747d55752a8, DCLND-B03: 5093d2799773, DCLND-B04: 921ee3062bf8, DCLND-B05: 4e23951a2be8, DCLND-B06: 3b5940a26bc5, DCLND-B07: d6c5364b35ca, DCLND-B08: e49981afad7d, DCLND-B09: 62294e994259, DCLND-I01: c5cf29c289a1, DCLND-X01: d1560024e011}
+      rest_rev: 11cb150c2db2
     - id: internal/doct/anchor_test.go
       kind: test
       rev: 04cd8899312a
@@ -8123,8 +8123,8 @@ nodes:
         - spec
         - apoio
       evidence_rev: a4d67a42b419
-      rule_revs: {C4CNC-B01: 7d89ca0fbe16, C4CNC-B02: bb093c581cb9, C4CNC-B03: 02b8715ce07a, C4CNC-B04: 6852b919a3fa, C4CNC-B05: 29ec397f7145, C4CNC-I01: f78dd5605b71, C4CNC-X01: 4c30e16b5d89}
-      rest_rev: c03dc0f7da8e
+      rule_revs: {C4CNC-B01: 7d89ca0fbe16, C4CNC-B02: bb093c581cb9, C4CNC-B03: 360802b7ddea, C4CNC-B04: a838d81b6593, C4CNC-B05: 29ec397f7145, C4CNC-I01: f78dd5605b71, C4CNC-X01: 4c30e16b5d89}
+      rest_rev: faade5d054f4
     - id: internal/doct/c4_test.go
       kind: test
       rev: b1c5cc2a2617
@@ -8186,8 +8186,8 @@ nodes:
         - spec
         - apoio
       evidence_rev: a151b0348b6a
-      rule_revs: {DTCDC-B01: 57436833b2bd, DTCDC-B02: 17765612da09, DTCDC-B03: f842e81ef460, DTCDC-B04: 5773df7eecbb, DTCDC-B05: 3014af68e201, DTCDC-B06: 53dec6ae3876, DTCDC-B07: 4eeaf0557a65, DTCDC-B08: 6b4d30f3e64c, DTCDC-B09: 458c4830f0c8, DTCDC-B10: b8aaf0988e1e, DTCDC-B11: 0bd862a4d091, DTCDC-B12: b2dc93c3db02, DTCDC-B13: bde52d97ccdf, DTCDC-B14: a9fe9a75f4c9, DTCDC-B15: 4c0ca3c3ed74, DTCDC-B16: 59b1b9dcc4ed, DTCDC-B17: c51ed33178e6, DTCDC-B18: 8ccb047b6572, DTCDC-B19: 0c73d65fb794, DTCDC-B20: d00db13a9a55, DTCDC-B21: 672ed1b469d2, DTCDC-B22: 4a4dc6929139, DTCDC-B23: 80c080f7958f, DTCDC-B24: b9010a1d99cf, DTCDC-B25: 47805d2bf91c, DTCDC-E01: 41ec1dd3e946, DTCDC-E02: f9327732675d, DTCDC-E03: a883865e785e, DTCDC-E04: 39e589d616d1, DTCDC-E05: 13d035cd869f, DTCDC-E06: 27f930711f9d, DTCDC-I01: eedad65297b6, DTCDC-X01: 238217880c9a, DTCDC-X02: 4c56e984b907}
-      rest_rev: 4f14b1117900
+      rule_revs: {DTCDC-B01: 57436833b2bd, DTCDC-B02: 17765612da09, DTCDC-B03: f842e81ef460, DTCDC-B04: 5773df7eecbb, DTCDC-B05: 3014af68e201, DTCDC-B06: 53dec6ae3876, DTCDC-B07: 4eeaf0557a65, DTCDC-B08: 6b4d30f3e64c, DTCDC-B09: 458c4830f0c8, DTCDC-B10: b8aaf0988e1e, DTCDC-B11: 0bd862a4d091, DTCDC-B12: b2dc93c3db02, DTCDC-B13: bde52d97ccdf, DTCDC-B14: a9fe9a75f4c9, DTCDC-B15: 4c0ca3c3ed74, DTCDC-B16: 59b1b9dcc4ed, DTCDC-B17: c51ed33178e6, DTCDC-B18: 8ccb047b6572, DTCDC-B19: 0c73d65fb794, DTCDC-B20: d00db13a9a55, DTCDC-B21: 672ed1b469d2, DTCDC-B22: 4a4dc6929139, DTCDC-B23: 80c080f7958f, DTCDC-B24: b9010a1d99cf, DTCDC-B25: 47805d2bf91c, DTCDC-E01: dad21284a911, DTCDC-E02: f9327732675d, DTCDC-E03: 48da809d90e8, DTCDC-E04: 26c09a979b50, DTCDC-E05: 13d035cd869f, DTCDC-E06: 27f930711f9d, DTCDC-I01: eedad65297b6, DTCDC-X01: 238217880c9a, DTCDC-X02: 4c56e984b907}
+      rest_rev: 9d40573274ba
     - id: internal/doct/doct_test.go
       kind: test
       rev: 2430ee076e33
@@ -8237,8 +8237,8 @@ nodes:
         - spec
         - doct
       evidence_rev: af6b4c0cc2ee
-      rule_revs: {NVRNM-B01: 64f6b778d069, NVRNM-B02: 831ef20d4471, NVRNM-B03: fdee77fe417a, NVRNM-E01: 642b52620136}
-      rest_rev: 5798220f5258
+      rule_revs: {NVRNM-B01: 64f6b778d069, NVRNM-B02: 831ef20d4471, NVRNM-B03: fdee77fe417a, NVRNM-E01: fdce0670b16e}
+      rest_rev: a7dc119d3623
     - id: internal/doct/environment_test.go
       kind: test
       rev: ac6950915057
@@ -8288,8 +8288,8 @@ nodes:
         - spec
         - apoio
       evidence_rev: 9d3e2eb94310
-      rule_revs: {DCKND-B01: 04175dac293f, DCKND-B02: b0364fdf0e2a, DCKND-B03: 7fba8c20e67a, DCKND-B04: 2b8e34f784ef, DCKND-I01: 4476abdb572b, DCKND-X01: a5db593b8a90}
-      rest_rev: 701c97356b2a
+      rule_revs: {DCKND-B01: 04175dac293f, DCKND-B02: b0364fdf0e2a, DCKND-B03: eec94b225153, DCKND-B04: 2b8e34f784ef, DCKND-I01: 4476abdb572b, DCKND-X01: a5db593b8a90}
+      rest_rev: b0d4174912a4
     - id: internal/doct/kinds_test.go
       kind: test
       rev: 2787890a779a
@@ -8441,8 +8441,8 @@ nodes:
         - spec
         - doct
       evidence_rev: 388a4cb853b0
-      rule_revs: {PNPOE-B01: 10f77a112590, PNPOE-B02: fb9e9c59be13, PNPOE-B03: 17f093f49ea2, PNPOE-B04: e9a06f41c6d2, PNPOE-B05: ad18a8b048f0, PNPOE-B06: f4472334324c, PNPOE-B07: f0b4be42de86, PNPOE-B08: f7912ffe2f7e, PNPOE-E01: 96119216734a, PNPOE-E02: 62b9dcd9e4e0, PNPOE-E03: 223c9a895cef}
-      rest_rev: 17d30e1ab0bc
+      rule_revs: {PNPOE-B01: 10f77a112590, PNPOE-B02: fb9e9c59be13, PNPOE-B03: 17f093f49ea2, PNPOE-B04: e9a06f41c6d2, PNPOE-B05: ad18a8b048f0, PNPOE-B06: f4472334324c, PNPOE-B07: f0b4be42de86, PNPOE-B08: f7912ffe2f7e, PNPOE-E01: f0f5f3704bf9, PNPOE-E02: 62b9dcd9e4e0, PNPOE-E03: fe91aa9cee5f}
+      rest_rev: 7e1b068ea007
     - id: internal/doct/openapi_test.go
       kind: test
       rev: dd6bd47ecbe9
@@ -8492,8 +8492,8 @@ nodes:
         - spec
         - apoio
       evidence_rev: 0b9ed14bdc68
-      rule_revs: {DCSCD-B01: 0d1a179ac1a1, DCSCD-B02: 452538bbfd81, DCSCD-B03: 0a75efe4eb27, DCSCD-B04: 2ddd17c89286, DCSCD-B05: 65e469da536f, DCSCD-B06: 7656fda5ac4c, DCSCD-B07: af9b5fdfc90a, DCSCD-B08: 5cee9c4f3c43, DCSCD-B09: 51f8a0968d35, DCSCD-B10: b657835a54a8, DCSCD-E01: 5cf56f912818, DCSCD-I01: 50d6a076929c, DCSCD-X01: cd86653a20fe}
-      rest_rev: 6ee87efb61cb
+      rule_revs: {DCSCD-B01: 0d1a179ac1a1, DCSCD-B02: 452538bbfd81, DCSCD-B03: 0a75efe4eb27, DCSCD-B04: 2ddd17c89286, DCSCD-B05: 65e469da536f, DCSCD-B06: 7656fda5ac4c, DCSCD-B07: af9b5fdfc90a, DCSCD-B08: 5cee9c4f3c43, DCSCD-B09: 51f8a0968d35, DCSCD-B10: b657835a54a8, DCSCD-E01: f13288146029, DCSCD-I01: 50d6a076929c, DCSCD-X01: cd86653a20fe}
+      rest_rev: dd7d4b33b5d1
     - id: internal/doct/scaffold_test.go
       kind: test
       rev: 1ffc3f4b160c
@@ -8851,8 +8851,8 @@ nodes:
         - spec
         - gate
       evidence_rev: 9de29c5eb0b0
-      rule_revs: {ARGTR-B01: dc7b69b54f7d, ARGTR-B02: 91f7396dfe8f, ARGTR-B03: c8d57b332bd9, ARGTR-E01: e97071db5054, ARGTR-E02: 8cfc5f1c3ef1, ARGTR-E03: de520e250b09}
-      rest_rev: ccb7747d56aa
+      rule_revs: {ARGTR-B01: dc7b69b54f7d, ARGTR-B02: 91f7396dfe8f, ARGTR-B03: c8d57b332bd9, ARGTR-E01: 4bae5af885f7, ARGTR-E02: 8cfc5f1c3ef1, ARGTR-E03: de520e250b09}
+      rest_rev: c0c2f461ff7f
     - id: internal/gate/architecture_test.go
       kind: test
       rev: a7e63d450e74
@@ -9007,8 +9007,8 @@ nodes:
         - spec
         - gate
       evidence_rev: 74b59d7874fd
-      rule_revs: {CHVLA-B01: 3103a61cd3e8, CHVLA-B02: 01a460b2be34, CHVLA-B03: 8b4dcec8032c, CHVLA-B04: deeec98bb558, CHVLA-B05: c1fead13d449, CHVLA-B06: a844ba460a45, CHVLA-B07: 73afd5cf643f, CHVLA-B08: a98a4308af77, CHVLA-B09: e95fc8ad7e49, CHVLA-B10: 5e196bd45634, CHVLA-B11: be2d23c49861}
-      rest_rev: 38bc9a92ef62
+      rule_revs: {CHVLA-B01: 3103a61cd3e8, CHVLA-B02: 01a460b2be34, CHVLA-B03: 034c77f6f60b, CHVLA-B04: deeec98bb558, CHVLA-B05: c1fead13d449, CHVLA-B06: a844ba460a45, CHVLA-B07: 2ec4dc49c3a5, CHVLA-B08: ec9870afcbef, CHVLA-B09: 05a6574ff7e8, CHVLA-B10: 5e196bd45634, CHVLA-B11: be2d23c49861}
+      rest_rev: 67c3c6bf53ee
     - id: internal/gate/changelog_valid_test.go
       kind: test
       rev: 47be236c5d39
@@ -9739,8 +9739,8 @@ nodes:
         - spec
         - gate
       evidence_rev: cfe197a2c460
-      rule_revs: {DPHND-B01: 14e7517573b7, DPHND-B02: d337b8f1c99c, DPHND-B03: 99e5f49b1a36, DPHND-B04: 7d12e18ecebb, DPHND-B05: b38dddfda328, DPHND-B06: 86a49299a1b7, DPHND-B07: 93d1857c6bab, DPHND-B08: 107cf7d30627, DPHND-B09: 93d52d429a28, DPHND-E01: d690d905f547, DPHND-I01: 5e07675c09c8, DPHND-I02: d30960f70e1b, DPHND-I03: 7840d0c83321, DPHND-X01: 94ae023bc6d7, DPHND-X02: 176bab181b7d}
-      rest_rev: 9add7a2b8cb9
+      rule_revs: {DPHND-B01: ee18798d2ca6, DPHND-B02: 656c1c3bd97e, DPHND-B03: e682e36126e3, DPHND-B04: 42999c3c2220, DPHND-B05: 02e3f7bb5f6f, DPHND-B06: e9314c88609f, DPHND-B07: 6944ff9699f8, DPHND-B08: 6d914bd8d1a9, DPHND-B09: 93d52d429a28, DPHND-E01: 5bb828d0d460, DPHND-I01: 6b64ebf5c478, DPHND-I02: 749fa97eb8f8, DPHND-I03: 4df1d42730e6, DPHND-R0001: 8b3dff2b8081, DPHND-X01: 775821fed010, DPHND-X02: 4cfed741834e}
+      rest_rev: d1c617638e0d
     - id: internal/gate/dependency_honored_test.go
       kind: test
       rev: d75a9bf3635c
@@ -10855,8 +10855,8 @@ nodes:
         - spec
         - gate
       evidence_rev: 0e1896dc1849
-      rule_revs: {GTENG-B01: aa24fe2171ad, GTENG-B02: 2c1cf43f428a, GTENG-B03: efa65a5b93b6, GTENG-B04: 77ba528d17e4, GTENG-B05: 9e23c38860a9, GTENG-B06: 0d7668a5421a, GTENG-B07: d1bb508a57b0, GTENG-B08: 00ec41ba8aff, GTENG-B09: 8af839b04c62, GTENG-B10: ff8b507b8cb7, GTENG-B11: a5c4f8ab4c6d, GTENG-B12: d7864e61e6c2, GTENG-B13: 00ff12faaaa7, GTENG-B14: 731cc9ea5195, GTENG-B15: 78b6c5c2ddfa, GTENG-B16: 02bee6a8838c, GTENG-B17: a14450d35eef, GTENG-B18: 5d7a5ce87391, GTENG-B19: 1ffb75f8d406, GTENG-B20: 7f99337b1ed2, GTENG-B21: 319b010ef6f2, GTENG-B22: d4d088a5fdc2, GTENG-B23: e07dbebd1126, GTENG-B24: 65410ac8ab29, GTENG-B25: 10e8d020ab6b, GTENG-B26: 098c21d7d627, GTENG-B27: 693312adad32, GTENG-B28: 1f2cb4338406, GTENG-B29: 01587bdea176, GTENG-B30: 7a7c39c7a21a, GTENG-B31: 13cfcb6ca365, GTENG-B32: 9402d745f4fb, GTENG-B33: 4aec78e1ec48, GTENG-B34: 487e97a418d0, GTENG-B35: fd6f0e8dac5f, GTENG-B36: 74d133efde80, GTENG-B37: a5d8d1d71712, GTENG-B38: 71b435d20d44, GTENG-B39: 5d8708e3feb5, GTENG-B40: f835a687fee9, GTENG-B41: de02fe9462bf, GTENG-B42: 673e3bb3d218, GTENG-B43: 80bbabbe582d, GTENG-B44: d09ac0f91225, GTENG-B45: 079593e1fecb, GTENG-B46: 76154d0dc3b4, GTENG-E01: 3e6b1bb5900b, GTENG-E02: 3e4ccdea676a, GTENG-I01: "867133229826", GTENG-I02: f75b3d03b6f9, GTENG-I03: f0c283fd625b, GTENG-I04: c6d3a243de1e, GTENG-I05: 7cf98ad0da6b, GTENG-X01: 6c315545cf86, GTENG-X02: 1abf8aed7542, GTENG-X03: 5b122c7c55d4}
-      rest_rev: e2ce20cfb2a5
+      rule_revs: {GTENG-B01: aa24fe2171ad, GTENG-B02: 2c1cf43f428a, GTENG-B03: efa65a5b93b6, GTENG-B04: 77ba528d17e4, GTENG-B05: 9e23c38860a9, GTENG-B06: 0d7668a5421a, GTENG-B07: d1bb508a57b0, GTENG-B08: 00ec41ba8aff, GTENG-B09: 8af839b04c62, GTENG-B10: ff8b507b8cb7, GTENG-B11: a5c4f8ab4c6d, GTENG-B12: d7864e61e6c2, GTENG-B13: 00ff12faaaa7, GTENG-B14: 731cc9ea5195, GTENG-B15: 78b6c5c2ddfa, GTENG-B16: 02bee6a8838c, GTENG-B17: a14450d35eef, GTENG-B18: 5d7a5ce87391, GTENG-B19: 1ffb75f8d406, GTENG-B20: 7f99337b1ed2, GTENG-B21: 319b010ef6f2, GTENG-B22: d4d088a5fdc2, GTENG-B23: e07dbebd1126, GTENG-B24: 65410ac8ab29, GTENG-B25: 10e8d020ab6b, GTENG-B26: 098c21d7d627, GTENG-B27: 693312adad32, GTENG-B28: 1f2cb4338406, GTENG-B29: 01587bdea176, GTENG-B30: 7a7c39c7a21a, GTENG-B31: 13cfcb6ca365, GTENG-B32: 9402d745f4fb, GTENG-B33: 4aec78e1ec48, GTENG-B34: 487e97a418d0, GTENG-B35: fd6f0e8dac5f, GTENG-B36: 74d133efde80, GTENG-B37: a5d8d1d71712, GTENG-B38: 71b435d20d44, GTENG-B39: 5d8708e3feb5, GTENG-B40: f835a687fee9, GTENG-B41: de02fe9462bf, GTENG-B42: 673e3bb3d218, GTENG-B43: 80bbabbe582d, GTENG-B44: d09ac0f91225, GTENG-B45: 079593e1fecb, GTENG-B46: 76154d0dc3b4, GTENG-E01: 3e6b1bb5900b, GTENG-E02: 3e4ccdea676a, GTENG-I01: "867133229826", GTENG-I02: f75b3d03b6f9, GTENG-I03: f0c283fd625b, GTENG-I04: c6d3a243de1e, GTENG-I05: 7cf98ad0da6b, GTENG-R0001: 599f6b49b5fe, GTENG-X01: 6c315545cf86, GTENG-X02: 1abf8aed7542, GTENG-X03: 5b122c7c55d4}
+      rest_rev: d025d6ce4124
     - id: internal/gate/gate_test.go
       kind: test
       rev: 0f97b8ada973
@@ -11961,8 +11961,8 @@ nodes:
         - spec
         - gate
       evidence_rev: afb8c948d9cd
-      rule_revs: {PWSPP-B01: 8fa1b2f8cfb8, PWSPP-B02: 8ff4af646fc0, PWSPP-B03: f9c308e999d7, PWSPP-B04: 534e1eac918a}
-      rest_rev: ed86f3c9dfed
+      rule_revs: {PWSPP-B01: 8fa1b2f8cfb8, PWSPP-B02: 8ff4af646fc0, PWSPP-B03: 437d1b1c456a, PWSPP-B04: 534e1eac918a}
+      rest_rev: a65f7ed5c126
     - id: internal/gate/pipeline_wired_test.go
       kind: test
       rev: 97521c0587d0
@@ -12754,8 +12754,8 @@ nodes:
         - spec
         - gate
       evidence_rev: 52823a6fe770
-      rule_revs: {RFRSR-B01: 9af992bafe9e, RFRSR-B02: 3de0f4fa058a, RFRSR-B03: 16a53ceecedf, RFRSR-B04: 2f5ebacee317, RFRSR-B05: 11eeca8fd2d3, RFRSR-B06: 06ec21c5f07a, RFRSR-B07: ce47e73c63ed, RFRSR-B08: d539d3496c11, RFRSR-B09: e8628b522789, RFRSR-B10: a121f5b0fc1d, RFRSR-B11: 7740eac28e11, RFRSR-B12: 0922b8b260d4, RFRSR-B13: 306cb885c59e, RFRSR-B14: 95db53b40c3e, RFRSR-B15: 0bee58f01ea5, RFRSR-B16: 819de53bd236, RFRSR-B17: 3ff8b4056a9b, RFRSR-E01: ae4a89135bc8, RFRSR-I01: e5ec088cc587, RFRSR-I02: 6edab4113b2a, RFRSR-X01: 0c46c3b66b52, RFRSR-X02: a69dd3ccab52, RFRSR-X03: 1f46d51a24cb, RFRSR-X04: a8c72ff68476}
-      rest_rev: b9a2f8599c22
+      rule_revs: {RFRSR-B01: 9af992bafe9e, RFRSR-B02: 3de0f4fa058a, RFRSR-B03: 16a53ceecedf, RFRSR-B04: 2f5ebacee317, RFRSR-B05: 11eeca8fd2d3, RFRSR-B06: 06ec21c5f07a, RFRSR-B07: ce47e73c63ed, RFRSR-B08: d539d3496c11, RFRSR-B09: e8628b522789, RFRSR-B10: a121f5b0fc1d, RFRSR-B11: 7740eac28e11, RFRSR-B12: 0922b8b260d4, RFRSR-B13: 306cb885c59e, RFRSR-B14: 95db53b40c3e, RFRSR-B15: 0bee58f01ea5, RFRSR-B16: 819de53bd236, RFRSR-B17: 3ff8b4056a9b, RFRSR-E01: ae4a89135bc8, RFRSR-I01: e5ec088cc587, RFRSR-I02: 6edab4113b2a, RFRSR-R0001: 889f9f1441f4, RFRSR-X01: 0c46c3b66b52, RFRSR-X02: a69dd3ccab52, RFRSR-X03: 1f46d51a24cb, RFRSR-X04: a8c72ff68476}
+      rest_rev: 0c69d51fd164
     - id: internal/gate/ref_resolves_test.go
       kind: test
       rev: f467ee60650f
@@ -13561,8 +13561,8 @@ nodes:
         - spec
         - gate
       evidence_rev: 8ec2ffac9db8
-      rule_revs: {SLDSC-B01: ae2f39e103ea, SLDSC-B02: b53ae715bd5d, SLDSC-B03: 88e481730b0f, SLDSC-B04: 51b0ff7fe57f, SLDSC-B05: edc92e176632, SLDSC-B06: 4a2d46cd233f, SLDSC-B07: 601f876672f1, SLDSC-I01: 18dbba70311c, SLDSC-I02: 5af2b2660f90, SLDSC-I03: c6cc6dd26d60, SLDSC-X01: fc7a01f97f3f, SLDSC-X02: 16708d4771b5}
-      rest_rev: 37768da36b34
+      rule_revs: {SLDSC-B01: ae2f39e103ea, SLDSC-B02: b53ae715bd5d, SLDSC-B03: 88e481730b0f, SLDSC-B04: 51b0ff7fe57f, SLDSC-B05: edc92e176632, SLDSC-B06: 4a2d46cd233f, SLDSC-B07: 601f876672f1, SLDSC-I01: 18dbba70311c, SLDSC-I02: 5af2b2660f90, SLDSC-I03: c6cc6dd26d60, SLDSC-R0001: 9679a1f33778, SLDSC-X01: fc7a01f97f3f, SLDSC-X02: 16708d4771b5}
+      rest_rev: 6b19a60e272a
     - id: internal/gate/scenario_letter_declared_test.go
       kind: test
       rev: 0e2189c04d48
@@ -14638,8 +14638,8 @@ nodes:
         - spec
         - gate
       evidence_rev: 7369f02a8234
-      rule_revs: {VLANV-B01: 81128727645f, VLANV-B02: 08440fa9376c, VLANV-B03: c646436236d0, VLANV-B04: f1f8ab392684, VLANV-B05: c40615dea414, VLANV-B06: 0cb646436c87, VLANV-B07: a1d240e7fab3, VLANV-B08: c4b30080fc4b, VLANV-E01: 6dd70ecfa4e5, VLANV-E02: 1affbce14bb9, VLANV-E03: d3bd945af425, VLANV-I01: d6cb94873969, VLANV-I02: 86f5d8c47860, VLANV-I03: fbb0b5c0ebfe, VLANV-X01: 9983a63f32eb, VLANV-X02: 10594acf7e83, VLANV-X03: c517297da1fb}
-      rest_rev: 244832df502e
+      rule_revs: {VLANV-B01: 81128727645f, VLANV-B02: 08440fa9376c, VLANV-B03: c646436236d0, VLANV-B04: f1f8ab392684, VLANV-B05: c40615dea414, VLANV-B06: 0cb646436c87, VLANV-B07: a1d240e7fab3, VLANV-B08: c4b30080fc4b, VLANV-E01: 6dd70ecfa4e5, VLANV-E02: 1affbce14bb9, VLANV-E03: d3bd945af425, VLANV-I01: d6cb94873969, VLANV-I02: 86f5d8c47860, VLANV-I03: fbb0b5c0ebfe, VLANV-R0001: d56c1d39c00c, VLANV-X01: 9983a63f32eb, VLANV-X02: 10594acf7e83, VLANV-X03: c517297da1fb}
+      rest_rev: 58c3136890ac
     - id: internal/gate/value_anchored_test.go
       kind: test
       rev: 6d25cdf39ebf
@@ -14742,8 +14742,8 @@ nodes:
         - spec
         - gate
       evidence_rev: 5a3f494a368e
-      rule_revs: {VRFRA-B01: 271819d700dc, VRFRA-B02: 63ebe80851bb, VRFRA-B03: dcff3a7abcbd, VRFRA-B04: 4bf85c4e2684}
-      rest_rev: 5aa99b2b17fd
+      rule_revs: {VRFRA-B01: 271819d700dc, VRFRA-B02: 72c3ee41b040, VRFRA-B03: 0f64ab20b7ee, VRFRA-B04: 31148d7a3b87}
+      rest_rev: cf5e5c6fc281
     - id: internal/gate/version_forward_test.go
       kind: test
       rev: 5effb7b283ec
@@ -15156,8 +15156,8 @@ nodes:
         - spec
         - infra
       evidence_rev: f5d5948fac8f
-      rule_revs: {GVOPG-B01: 1583ac5d27ca, GVOPG-B02: e88a4a4ec4e9, GVOPG-B03: 68b040403db6, GVOPG-B04: e2071ba7a413, GVOPG-B05: 6f98e281a3b9, GVOPG-B06: 2091e51b7978, GVOPG-B07: 70a40d0e83d6, GVOPG-B08: 4f8bc9013adb, GVOPG-B09: d02820fde3bc, GVOPG-B13: fd0f47583625, GVOPG-I01: 6f32beabc887, GVOPG-X01: ff7570a49e8e}
-      rest_rev: 812927af6b26
+      rule_revs: {GVOPG-B01: 1583ac5d27ca, GVOPG-B02: e88a4a4ec4e9, GVOPG-B03: 68b040403db6, GVOPG-B04: e2071ba7a413, GVOPG-B05: 6f98e281a3b9, GVOPG-B06: ebb0fac7a0c0, GVOPG-B07: 70a40d0e83d6, GVOPG-B08: 4f8bc9013adb, GVOPG-B09: d02820fde3bc, GVOPG-B13: fd0f47583625, GVOPG-I01: 6f32beabc887, GVOPG-X01: ff7570a49e8e}
+      rest_rev: e99ec0937853
     - id: internal/health/governance_test.go
       kind: test
       rev: a9ce382cab5c
@@ -15630,8 +15630,8 @@ nodes:
           reason: the spec's Dependencies table moved to the code's @dep flags
           at: "2026-10-08"
       evidence_rev: c436f5d77ede
-      rule_revs: {DFGTD-B01: dc6cf3fa55bf, DFGTD-B02: 06991ed587ce, DFGTD-B03: 6beed6c5bfd1, DFGTD-B04: f4af08ab2787, DFGTD-B05: 6dbb44e9eaa5, DFGTD-B06: 49eb219fb320, DFGTD-B07: 59d75dba4ca9, DFGTD-B08: 8dfc9399fe58, DFGTD-B09: d2eb241a7a3c, DFGTD-B10: 7464dc42bee7, DFGTD-B11: 5d090a394814, DFGTD-B12: 53a841c5380a, DFGTD-B13: 11ff0096e885, DFGTD-B14: 5cfdb7790c56, DFGTD-B15: 5d055d4503ec, DFGTD-B16: 03a575bf0cd2, DFGTD-B17: 7e39e93ba93b, DFGTD-B18: 096a7eb76796, DFGTD-B19: 040f7047cff9, DFGTD-B20: 228c417b4d0a, DFGTD-B21: dc41657dca73, DFGTD-B22: 94e042c44394, DFGTD-I01: 59132316a3e2, DFGTD-I02: 6408b5278a35, DFGTD-I03: 5a4b35b6be51, DFGTD-I04: c995802d1002, DFGTD-X01: dbe66b1b805d, DFGTD-X02: 7fab75671c05}
-      rest_rev: 68d863946cbf
+      rule_revs: {DFGTD-B01: dc6cf3fa55bf, DFGTD-B02: 06991ed587ce, DFGTD-B03: 6beed6c5bfd1, DFGTD-B04: f4af08ab2787, DFGTD-B05: 6dbb44e9eaa5, DFGTD-B06: 49eb219fb320, DFGTD-B07: 59d75dba4ca9, DFGTD-B08: 8dfc9399fe58, DFGTD-B09: d2eb241a7a3c, DFGTD-B10: "83294520e157", DFGTD-B11: 5d090a394814, DFGTD-B12: 53a841c5380a, DFGTD-B13: 11ff0096e885, DFGTD-B14: 5cfdb7790c56, DFGTD-B15: 5d055d4503ec, DFGTD-B16: 03a575bf0cd2, DFGTD-B17: 7e39e93ba93b, DFGTD-B18: 096a7eb76796, DFGTD-B19: 040f7047cff9, DFGTD-B20: 228c417b4d0a, DFGTD-B21: dc41657dca73, DFGTD-B22: 94e042c44394, DFGTD-I01: 59132316a3e2, DFGTD-I02: 6408b5278a35, DFGTD-I03: 5a4b35b6be51, DFGTD-I04: c995802d1002, DFGTD-X01: dbe66b1b805d, DFGTD-X02: 7fab75671c05}
+      rest_rev: 1fd9f1af5c12
     - id: internal/initx/default_gates_test.go
       kind: test
       rev: 8b22180ace9a
@@ -15840,8 +15840,8 @@ nodes:
         - spec
         - infra
       evidence_rev: 64d1a06131eb
-      rule_revs: {INPRN-B01: 1d49c3bd6e94, INPRN-B02: 79195d8a07c5, INPRN-B03: ac9928327c94, INPRN-B04: ac7a71920835, INPRN-B05: 26494d5f1f5d, INPRN-B06: f6d206b5d28e, INPRN-B07: c275269bfa62, INPRN-B08: e10ede1f4f9c, INPRN-B09: 7567d08180cc, INPRN-B10: 4c4cab819829, INPRN-B11: c2bae252d1fe, INPRN-B12: 37693d19e17f, INPRN-B13: 94fba45df11c, INPRN-B14: 50045ba644bd, INPRN-B15: fbd058257913, INPRN-E01: b7992805e169, INPRN-I01: 85fb661f72ab, INPRN-I02: 95073158ca35, INPRN-X01: 163e2126bcc2}
-      rest_rev: 9bd239928607
+      rule_revs: {INPRN-B01: 082bbab26779, INPRN-B02: 79195d8a07c5, INPRN-B03: ac9928327c94, INPRN-B04: ac7a71920835, INPRN-B05: 26494d5f1f5d, INPRN-B06: f6d206b5d28e, INPRN-B07: c275269bfa62, INPRN-B08: e10ede1f4f9c, INPRN-B09: 7567d08180cc, INPRN-B10: 4c4cab819829, INPRN-B11: c2bae252d1fe, INPRN-B12: 37693d19e17f, INPRN-B13: 94fba45df11c, INPRN-B14: 50045ba644bd, INPRN-B15: fbd058257913, INPRN-E01: 9cbd66fc9185, INPRN-I01: 85fb661f72ab, INPRN-I02: 95073158ca35, INPRN-X01: 163e2126bcc2}
+      rest_rev: 189b42b30238
     - id: internal/initx/infer_test.go
       kind: test
       rev: 7440602af3fc
@@ -15879,8 +15879,8 @@ nodes:
         - spec
         - infra
       evidence_rev: 83ac3763b801
-      rule_revs: {INCTN-B04: 81fdbd2307e0, INCTN-B06: 17c98b3dba98, INCTN-B07: fc8d8befb918, INCTN-B08: 56b32386b669, INCTN-B09: 066a68e26d4c, INCTN-B10: 0817e5b891d3, INCTN-B11: 4c361fdfd5d5, INCTN-B12: 8e29dbb94ded, INCTN-I02: 467ce704bb0b, INCTN-I03: 4c16ef907bed, INCTN-I04: 96077087d6b0, INCTN-X02: 7309944025cf}
-      rest_rev: 456bef40bc74
+      rule_revs: {INCTN-B04: 81fdbd2307e0, INCTN-B06: 086ffa318b31, INCTN-B07: fc8d8befb918, INCTN-B08: 56b32386b669, INCTN-B09: 066a68e26d4c, INCTN-B10: 0817e5b891d3, INCTN-B11: 4c361fdfd5d5, INCTN-B12: 8e29dbb94ded, INCTN-I02: 467ce704bb0b, INCTN-I03: 4c16ef907bed, INCTN-I04: 96077087d6b0, INCTN-X02: 7309944025cf}
+      rest_rev: 418ede0bf011
     - id: internal/initx/init_catalogs_test.go
       kind: test
       rev: f18f452bfb78
@@ -17052,8 +17052,8 @@ nodes:
         - spec
         - mapa
       evidence_rev: 788c97637650
-      rule_revs: {MPRVM-B01: a34866e671e1, MPRVM-B02: afc3d9d596be, MPRVM-B03: c5ebe3053f23, MPRVM-I01: f9f807fbb64e, MPRVM-X01: 4434d962771e}
-      rest_rev: c44a49c56a91
+      rule_revs: {MPRVM-B01: a34866e671e1, MPRVM-B02: 23f851444aaf, MPRVM-B03: c5ebe3053f23, MPRVM-I01: f9f807fbb64e, MPRVM-X01: 4434d962771e}
+      rest_rev: 9908cd23f917
     - id: internal/mapx/review_test.go
       kind: test
       rev: f4836d4413bb
@@ -17259,8 +17259,8 @@ nodes:
         - spec
         - migra
       evidence_rev: 768da333324d
-      rule_revs: {FLCDS-B01: 5320bab04ecd, FLCDS-B02: f3440dc80afd, FLCDS-B03: 57e49d4b37a8, FLCDS-B04: 4b127b8feb20, FLCDS-B05: c47bfdfc8632, FLCDS-B06: 82cd963677fe, FLCDS-B07: d78f26526ccb, FLCDS-B08: a36b0c019ca1, FLCDS-B09: e1478fb4437d}
-      rest_rev: 49746984b999
+      rule_revs: {FLCDS-B01: 5320bab04ecd, FLCDS-B02: f3440dc80afd, FLCDS-B03: 57e49d4b37a8, FLCDS-B04: 4b127b8feb20, FLCDS-B05: c47bfdfc8632, FLCDS-B06: 82cd963677fe, FLCDS-B07: cf07748b6322, FLCDS-B08: a36b0c019ca1, FLCDS-B09: e1478fb4437d}
+      rest_rev: a6138d016ce0
     - id: internal/migra/filecodes_test.go
       kind: test
       rev: 7b36b6c066a2
@@ -17650,8 +17650,8 @@ nodes:
         - spec
         - infra
       evidence_rev: 5901aa1370f5
-      rule_revs: {NTFYO-B01: 7f3e83e27d47, NTFYO-E01: 54804dd0ce49}
-      rest_rev: 26f5feb89226
+      rule_revs: {NTFYO-B01: 7f3e83e27d47, NTFYO-E01: e18a637303d7}
+      rest_rev: 1e5dc31bcfae
     - id: internal/notify/notify_test.go
       kind: test
       rev: 1497a9db9621
@@ -17701,8 +17701,8 @@ nodes:
         - spec
         - apoio
       evidence_rev: 07049da7348f
-      rule_revs: {LDLXC-B01: 0e227236e287, LDLXC-B02: ba81faddc7c4, LDLXC-B03: f0d64c81bfe9, LDLXC-B04: 8dd7ea31c01b, LDLXC-B05: 5430214afa38, LDLXC-B06: 0e03405de3b6, LDLXC-B07: 769622170c7a, LDLXC-B08: ee0a13197927, LDLXC-B09: e21b79d5bdc7, LDLXC-B10: e6553af31c76, LDLXC-B11: aaf722f4601a, LDLXC-B12: 98e42e89a6b3, LDLXC-B13: 6b7edc1debf1, LDLXC-B14: b390ad5a18c8, LDLXC-B15: b6a1a6ee9472, LDLXC-B16: e47f52385b4a, LDLXC-B17: a6b303e38a9d, LDLXC-B18: fdcac8cb9696, LDLXC-B19: 7c449cc5abb6, LDLXC-B20: 4932ae8c8455, LDLXC-B21: 1738824d9e59, LDLXC-B22: 2fd19786fa4d, LDLXC-B23: 8374c612259e, LDLXC-B24: 08db720c6896, LDLXC-I01: 114ae4fe6f9e, LDLXC-X01: f7e4dd708bd1}
-      rest_rev: b5c533a082c9
+      rule_revs: {LDLXC-B01: 0e227236e287, LDLXC-B02: ba81faddc7c4, LDLXC-B03: 276abfaded5b, LDLXC-B04: 8dd7ea31c01b, LDLXC-B05: 5430214afa38, LDLXC-B06: 0e03405de3b6, LDLXC-B07: 769622170c7a, LDLXC-B08: ee0a13197927, LDLXC-B09: e21b79d5bdc7, LDLXC-B10: e6553af31c76, LDLXC-B11: aaf722f4601a, LDLXC-B12: 98e42e89a6b3, LDLXC-B13: 6b7edc1debf1, LDLXC-B14: b390ad5a18c8, LDLXC-B15: b6a1a6ee9472, LDLXC-B16: e47f52385b4a, LDLXC-B17: a6b303e38a9d, LDLXC-B18: fdcac8cb9696, LDLXC-B19: 7c449cc5abb6, LDLXC-B20: 4932ae8c8455, LDLXC-B21: 1738824d9e59, LDLXC-B22: 2fd19786fa4d, LDLXC-B23: 8374c612259e, LDLXC-B24: 08db720c6896, LDLXC-I01: 114ae4fe6f9e, LDLXC-X01: f7e4dd708bd1}
+      rest_rev: b6e4d11079c4
     - id: internal/oldlexicon/oldlexicon_test.go
       kind: test
       rev: 0e5ab0bfc028
@@ -17804,8 +17804,8 @@ nodes:
         - spec
         - apoio
       evidence_rev: c5f2e22406d2
-      rule_revs: {PTRFS-B01: b1b765e7f64d, PTRFS-B02: 567008a18929, PTRFS-B03: 059cddcba37b, PTRFS-E01: 4fe0b093527d}
-      rest_rev: 77a6df8044fe
+      rule_revs: {PTRFS-B01: b1b765e7f64d, PTRFS-B02: 567008a18929, PTRFS-B03: 059cddcba37b, PTRFS-E01: c36add8fa032}
+      rest_rev: f85e402bdbcd
     - id: internal/pathref/pathref_test.go
       kind: test
       rev: 9cb1a3354657
@@ -17921,8 +17921,8 @@ nodes:
         - spec
         - infra
       evidence_rev: f7b9e5b0af18
-      rule_revs: {PSHRV-B01: 2fb723fc5e9a, PSHRV-B02: 0337abbf345b, PSHRV-B03: a10d50f17e08, PSHRV-B04: 4da75535eb5f, PSHRV-B05: 6c6ad450b27f, PSHRV-B06: cbd90145a2d8, PSHRV-B07: 165672d077a5, PSHRV-E01: 5d191b7ef6ed, PSHRV-E02: 520f203dd1c0}
-      rest_rev: 8e9c4624dc73
+      rule_revs: {PSHRV-B01: 2fb723fc5e9a, PSHRV-B02: 1186887e7085, PSHRV-B03: a10d50f17e08, PSHRV-B04: 4da75535eb5f, PSHRV-B05: 6c6ad450b27f, PSHRV-B06: cbd90145a2d8, PSHRV-B07: 165672d077a5, PSHRV-E01: 5d191b7ef6ed, PSHRV-E02: 520f203dd1c0}
+      rest_rev: 70ad33e97718
     - id: internal/pushreview/pushreview_test.go
       kind: test
       rev: f4e3ef0be7d9
@@ -18181,8 +18181,8 @@ nodes:
         - spec
         - infra
       evidence_rev: 3a1eb5d8e7d2
-      rule_revs: {RMRNR-B01: cd4459df8b60, RMRNR-B02: ec943dc029f1, RMRNR-B03: c49e8b1f81a4, RMRNR-B04: 8331b54bec97, RMRNR-B05: 43343f85b37a, RMRNR-B06: 3ff89c7ca18a, RMRNR-B07: b23b4e0a67a8, RMRNR-B08: bd3ef418dc0e, RMRNR-E01: 35448bda22df, RMRNR-E02: e0fb860110ee}
-      rest_rev: 99d69f2018db
+      rule_revs: {RMRNR-B01: cd4459df8b60, RMRNR-B02: ec943dc029f1, RMRNR-B03: c49e8b1f81a4, RMRNR-B04: 8331b54bec97, RMRNR-B05: 43343f85b37a, RMRNR-B06: 3ff89c7ca18a, RMRNR-B07: b23b4e0a67a8, RMRNR-B08: bd3ef418dc0e, RMRNR-E01: 478cb4a8b885, RMRNR-E02: 5c1c4e484942}
+      rest_rev: 1fb9f493a4c3
     - id: internal/remote/remote_test.go
       kind: test
       rev: 938ca071d09c
@@ -18586,8 +18586,8 @@ nodes:
         - spec
         - scan
       evidence_rev: 0ffb9a8b7efd
-      rule_revs: {ARITR-B01: 5b6b019a5a55, ARITR-B02: 21cb222097cd, ARITR-B03: 3167d507b0dc, ARITR-E01: 9ca8fff2a443}
-      rest_rev: ba61533f486b
+      rule_revs: {ARITR-B01: 5b6b019a5a55, ARITR-B02: 21cb222097cd, ARITR-B03: 3167d507b0dc, ARITR-E01: abc7c14a0ff0}
+      rest_rev: ffac225717bd
     - id: internal/scan/items_test.go
       kind: test
       rev: d3ecb89addb7
@@ -18742,8 +18742,8 @@ nodes:
         - spec
         - scan
       evidence_rev: ef21e3eecc33
-      rule_revs: {DCMTD-B01: 2a73b81f92ca, DCMTD-B02: 7612035b0bcb, DCMTD-B03: 6d1650c0d119, DCMTD-B04: 9efbcaa5e1e2, DCMTD-E01: 278fb7beca96}
-      rest_rev: 285e5ee9df47
+      rule_revs: {DCMTD-B01: 2a73b81f92ca, DCMTD-B02: 7612035b0bcb, DCMTD-B03: 6d1650c0d119, DCMTD-B04: 9efbcaa5e1e2, DCMTD-E01: 089d2d5c8143}
+      rest_rev: bfb8c5937090
     - id: internal/scan/radar_test.go
       kind: test
       rev: cad6b28484d9
@@ -19329,8 +19329,8 @@ nodes:
         - spec
         - apoio
       evidence_rev: 57cc19e38a02
-      rule_revs: {TLEVT-B01: 63302458e530, TLEVT-B02: beeddfead73a, TLEVT-B03: 81f1b05ae7b2, TLEVT-I01: 2889dd6e50a7, TLEVT-X01: a0968321b0fe}
-      rest_rev: 39c9090b9585
+      rule_revs: {TLEVT-B01: 63302458e530, TLEVT-B02: 7098476e2f51, TLEVT-B03: 81f1b05ae7b2, TLEVT-I01: 2889dd6e50a7, TLEVT-X01: a0968321b0fe}
+      rest_rev: f6a22afcc98c
     - id: internal/telemetry/event_test.go
       kind: test
       rev: ef8e7a184e95
@@ -19860,8 +19860,8 @@ nodes:
         - spec
         - infra
       evidence_rev: ca537de01083
-      rule_revs: {TMTIE-B01: 221bd18c3c6e, TMTIE-B02: a96ca1526a4b, TMTIE-B03: ec9dbb40139a, TMTIE-B04: 95bd41f92714, TMTIE-B05: ce0478c8b93a}
-      rest_rev: 860501aa4052
+      rule_revs: {TMTIE-B01: 221bd18c3c6e, TMTIE-B02: a96ca1526a4b, TMTIE-B03: ec9dbb40139a, TMTIE-B04: 95bd41f92714, TMTIE-B05: d19b7bf053d3}
+      rest_rev: 0a58d36cafa9
     - id: internal/testsig/timeout_test.go
       kind: test
       rev: 1f9381821251
@@ -19912,8 +19912,8 @@ nodes:
         - spec
         - infra
       evidence_rev: 97ef9de8210b
-      rule_revs: {VRSNE-B01: 4c9a16051af0, VRSNE-B02: 1ded03283323, VRSNE-B03: c93ffca122d3, VRSNE-B04: e8ddfa2e3d02, VRSNE-B05: d120d205402f, VRSNE-B06: 3d63bb3ee89e, VRSNE-B07: ca41066cfe62, VRSNE-B08: c7bc91be6144, VRSNE-B09: 391010469df8, VRSNE-B10: 9604ef321672, VRSNE-B11: 3772bb6dcb4b, VRSNE-B12: 96231f1b7daf, VRSNE-B13: c5f100c9eb02, VRSNE-B14: "558781216547", VRSNE-B15: 41a93e2df2fd, VRSNE-B16: be1e016e2814, VRSNE-E01: 85b70df92006, VRSNE-E02: 63e93920f37b, VRSNE-E03: b1b6d650b8f3, VRSNE-E04: 7ddc8a5188a9}
-      rest_rev: 841ec116cd28
+      rule_revs: {VRSNE-B01: 4c9a16051af0, VRSNE-B02: 1ded03283323, VRSNE-B03: c93ffca122d3, VRSNE-B04: e8ddfa2e3d02, VRSNE-B05: d120d205402f, VRSNE-B06: 3d63bb3ee89e, VRSNE-B07: ca41066cfe62, VRSNE-B08: c7bc91be6144, VRSNE-B09: 391010469df8, VRSNE-B10: 9604ef321672, VRSNE-B11: 3772bb6dcb4b, VRSNE-B12: 96231f1b7daf, VRSNE-B13: c5f100c9eb02, VRSNE-B14: "558781216547", VRSNE-B15: 41a93e2df2fd, VRSNE-B16: be1e016e2814, VRSNE-E01: 08be357b76c0, VRSNE-E02: 25f3f7a55cc5, VRSNE-E03: b1b6d650b8f3, VRSNE-E04: a673501ce005}
+      rest_rev: b6442a7c49c8
     - id: internal/version/version_test.go
       kind: test
       rev: 3b1d58807e04
