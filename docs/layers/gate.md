@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:8665fb98094de505 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:e84b7fa0978438ac — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 110 units and 1596 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 110 units and 1597 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APSPP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -5067,6 +5067,8 @@ demanding scenario codes from unlinked tests would require referencing nonexiste
 - **TSTRT-B12** — When the project says how its tests are written (`dialect.tests`, or its family's) and the source lists a test in this file, the test traces to its feature only through a test TITLE that cites one of the feature's codes; a code elsewhere in the file (a fixture, a helper) does not trace it. Without a source, or in a file the source lists no test in — one it does not describe, such as a YAML flow under a Jest pattern — the code counts anywhere in the file.
 
 - **TSTRT-B13** — A support file is not charged with tracing to a scenario (Skip, saying why), even when a feature links to it.
+
+- **TSTRT-B14** — With a tests source, a test written over a table (`it.each([...])('%s …')`) traces through the codes of its cases, in what the source's pattern matched to declare it (`TSTLS-B12`); a code elsewhere in the file still traces nothing.
 
 - **TSTRT-I01** — Traceability is strictly a test requirement; non-test artifacts skip confrontation to prevent misattributing test debt to other files.
 

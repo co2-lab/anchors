@@ -698,7 +698,9 @@ dialect:
 ```
 
 - **`pattern`** — a chamada que abre um teste, até o parêntese. O título é o literal de string
-  logo depois.
+  logo depois. Um teste escrito sobre uma tabela de casos (`it.each([['ABCDX-B01', …]])('%s …')`)
+  nomeia os códigos dos casos na tabela: quando o padrão casa a tabela também, um código no que
+  ele casou conta como citado pelo teste, como um no título.
 - **`script`** — um comando que o Anchors roda na raiz do projeto, uma vez por varredura. Ele
   pode perguntar à própria biblioteca de teste (`jest --listTests`, `pytest --collect-only`,
   `go/ast`), então quando a biblioteca muda, a resposta muda junto. Ele imprime um objeto JSON:

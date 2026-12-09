@@ -53,6 +53,16 @@ type Test struct {
 	Title string `json:"title"`
 	// Name is the name the runner reports the test under, when the script knows it.
 	Name string `json:"name,omitempty"`
+	// Declared is what the project's pattern matched to find the test, up to its title: a
+	// test written over a table (`it.each([...])('%s …')`) carries its cases' codes there,
+	// and its title only a placeholder. Empty when a script lists the tests.
+	Declared string `json:"declared,omitempty"`
+}
+
+// Names says whether the test names a code: in its title, or in what declares it — the
+// table a templated title is written over.
+func (t Test) Names(code string) bool {
+	return strings.Contains(t.Title, code) || strings.Contains(t.Declared, code)
 }
 
 // Source is how the project says its tests are written: a pattern or a script, never both.
@@ -175,17 +185,17 @@ func scanFiles(root string, files []string, pattern string, read func(rel string
 		}
 		src := string(b)
 		for _, m := range re.FindAllStringSubmatchIndex(src, -1) {
-			title := ""
+			title, end := "", 0
 			for _, gi := range groups {
 				if m[2*gi] >= 0 {
-					title = src[m[2*gi]:m[2*gi+1]]
+					title, end = src[m[2*gi]:m[2*gi+1]], m[2*gi+1]
 					break
 				}
 			}
 			if title == "" {
 				continue
 			}
-			out = append(out, Test{File: filepath.ToSlash(f), Line: strings.Count(src[:m[0]], "\n") + 1, Title: title})
+			out = append(out, Test{File: filepath.ToSlash(f), Line: strings.Count(src[:m[0]], "\n") + 1, Title: title, Declared: src[m[0]:end]})
 		}
 	}
 	return out, nil

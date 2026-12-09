@@ -2,7 +2,7 @@
 # @anchors
 #   code: TTFTS
 #   ref: TSTRT
-#   updated_at: 2026-10-03
+#   updated_at: 2026-12-09
 #   layer: feature
 
 @TSTRT
@@ -141,3 +141,9 @@ Feature: TestTraceable — a test linked to a feature must declare what scenario
     Given a support file a feature links to, which cites no code
     When test-traceable judges it
     Then it skips saying the file is support
+
+  @TSTRT-B14 @unit-level
+  Scenario: A test written over a table traces through its cases' codes
+    Given a tests pattern that matches a table before the title, a test over a table citing TRACX-B01, and one whose code is in a fixture
+    When test-traceable confronts each
+    Then the first passes and the second fails

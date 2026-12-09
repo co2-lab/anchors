@@ -2,7 +2,7 @@
 # @anchors
 #   code: TSFTT
 #   ref: TSTLS
-#   updated_at: 2026-12-04
+#   updated_at: 2026-12-09
 #   layer: feature
 
 @TSTLS
@@ -97,3 +97,9 @@ Feature: TestList — the project's tests, read the way the project says they ar
     Given a script's output with one test naming its runner name and one without
     When it is read
     Then the first carries its name and the second none
+
+  @TSTLS-B12 @unit-level
+  Scenario: A test written over a table names the codes of its cases
+    Given a test over a table of two cases with a templated title, and a plain test
+    When the tests are listed by a pattern that matches the table
+    Then the first names both cases' codes and keeps its template title, and the plain one names its own code alone

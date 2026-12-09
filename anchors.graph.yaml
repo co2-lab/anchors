@@ -1,7 +1,7 @@
 # anchors.graph.yaml — o mapa de dependências (gerado por `anchors map build`)
 # Material e versionado. Fonte de verdade do grafo; índices em memória são cache.
 version: 9
-generated_by: v0.2.76
+generated_by: v0.2.77
 config_rev: 3a4694cbcba4
 nodes:
     - id: BOOTSTRAP.md
@@ -10366,16 +10366,16 @@ nodes:
       kept_lines: 7-52
     - id: internal/gate/examples_match.go
       kind: code
-      rev: 4304de5060de
-      updated_at: "2026-12-05"
+      rev: c6ca4734af09
+      updated_at: "2026-12-09"
       code: EXMTX
       file_code: EMGXM
       layer: gate
       tags:
         - regra
         - gate
-      evidence_rev: 572921d2bac6
-      line_rev: 041f84f12785
+      evidence_rev: 25a51838c171
+      line_rev: 60bcc7e02ed6
       kept_lines: 4-16,33-106,108-109,112-169,172-183,186-189
     - id: internal/gate/examples_match.spec.md
       kind: spec
@@ -11040,16 +11040,16 @@ nodes:
       kept_lines: 7-384
     - id: internal/gate/internal_checks.go
       kind: code
-      rev: 3fe9b8798cf5
-      updated_at: "2026-12-07"
+      rev: c503d412efc2
+      updated_at: "2026-12-09"
       code: INCHN
       file_code: ICGNT
       layer: gate
       tags:
         - regra
         - gate
-      evidence_rev: 5ec88339301d
-      line_rev: 6edb373d0b79
+      evidence_rev: 4e4c8092e887
+      line_rev: 46d772dce353
       kept_lines: 4-22,29-37,40-43,49-155,157-238,247-255,265-286,288-289,292-316,318-331,338-339,342,345,347-350,357-367,383-392,406-409,413-416,420-423,429-437,442-443,448-457,459-468,476-479,483-488,490-491,497,501-503,521-523,535-538,542-551,555-558,564,569-571,582-585,590-591,594-599,603-605,610-616,621-627,629-634,636-637,642-659,661-671,677-700,702-706,715-720,726-734,747-750,753-779,781-794,800-808,811-819,823-826,828-829,840-855,866-875,877-889,892-896,923-931,937-948,952-953,963-966,973,976-984,986-994,1008-1010,1012-1026,1028,1032,1040-1042,1055-1062,1081-1106,1108-1146,1163-1254,1261-1274,1278-1298,1302-1305,1307-1309,1312-1324,1346-1372,1375-1380,1382-1384,1390-1391,1395-1400,1405-1414,1426-1434,1452-1457,1472-1484,1489-1498,1503-1518,1525-1532,1534-1544,1546-1571,1576-1583,1590,1593-1610
     - id: internal/gate/internal_checks.spec.md
       kind: spec
@@ -14251,34 +14251,34 @@ nodes:
       kept_lines: 4-18,20-29,31-100,102-198,202-210,212-215,217-241
     - id: internal/gate/test_traceable.feature
       kind: feature
-      rev: cee476e507a1
-      updated_at: "2026-11-18"
+      rev: a31df5fd514e
+      updated_at: "2026-12-09"
       code: TSTRT
       file_code: TTFTS
       layer: feature
       tags:
         - feature
         - gate
-      evidence_rev: be2382a488a3
-      line_rev: f4dc6538464f
-      kept_lines: 7-144
+      evidence_rev: e258bbd39ae3
+      line_rev: 32ea0b518213
+      kept_lines: 7-150
     - id: internal/gate/test_traceable.go
       kind: code
-      rev: dfab3dbeaaf7
-      updated_at: "2026-11-18"
+      rev: ac608f83feec
+      updated_at: "2026-12-09"
       code: TSTRT
       file_code: TTGTS
       layer: gate
       tags:
         - regra
         - gate
-      evidence_rev: 6ccd585bdcbe
-      line_rev: 4d6e064c8b58
+      evidence_rev: 338dafe110e6
+      line_rev: 410c59d35b53
       kept_lines: 4-15,39-49,52-61,67-89,91-99,101-123
     - id: internal/gate/test_traceable.spec.md
       kind: spec
-      rev: dfdace5167f1
-      updated_at: "2026-11-18"
+      rev: 7d83f98b1faa
+      updated_at: "2026-12-09"
       code: TSTRT
       file_code: TSTRT
       layer: spec
@@ -14286,21 +14286,21 @@ nodes:
       tags:
         - spec
         - gate
-      evidence_rev: b4c6370746e7
-      rule_revs: {TSTRT-B01: c57aa3a026e4, TSTRT-B02: 0e20fb9373aa, TSTRT-B03: ae54e3ff0dde, TSTRT-B04: b7ff923f566f, TSTRT-B05: bd4a7e9f1b67, TSTRT-B06: 86bcda9323e6, TSTRT-B07: ec460afc2078, TSTRT-B08: 77e18563c49a, TSTRT-B09: 6e9cb6d4e026, TSTRT-B10: 4f653cbc6138, TSTRT-B11: e126974dd0c6, TSTRT-B12: f497724ebe42, TSTRT-B13: 81cac56b6f03, TSTRT-E01: 3c055102f923, TSTRT-E02: c64d7cd522d7, TSTRT-E03: c6cf7f9c6825, TSTRT-I01: 243bc44a8a33, TSTRT-I02: 74e97ea9d620, TSTRT-I03: 4a0dba98aab5, TSTRT-I04: ffcd769fd720, TSTRT-X01: f044c5ed074c, TSTRT-X02: 39d36303d1f0, TSTRT-X03: 07118a8fc215, TSTRT-X04: 50ab2a881439}
+      evidence_rev: de405832ce85
+      rule_revs: {TSTRT-B01: c57aa3a026e4, TSTRT-B02: 0e20fb9373aa, TSTRT-B03: ae54e3ff0dde, TSTRT-B04: b7ff923f566f, TSTRT-B05: bd4a7e9f1b67, TSTRT-B06: 86bcda9323e6, TSTRT-B07: ec460afc2078, TSTRT-B08: 77e18563c49a, TSTRT-B09: 6e9cb6d4e026, TSTRT-B10: 4f653cbc6138, TSTRT-B11: e126974dd0c6, TSTRT-B12: f497724ebe42, TSTRT-B13: 81cac56b6f03, TSTRT-B14: 4458c1c28957, TSTRT-E01: 3c055102f923, TSTRT-E02: c64d7cd522d7, TSTRT-E03: c6cf7f9c6825, TSTRT-I01: 243bc44a8a33, TSTRT-I02: 74e97ea9d620, TSTRT-I03: 4a0dba98aab5, TSTRT-I04: ffcd769fd720, TSTRT-X01: f044c5ed074c, TSTRT-X02: 39d36303d1f0, TSTRT-X03: 07118a8fc215, TSTRT-X04: 50ab2a881439}
       rest_rev: f4aa54478041
     - id: internal/gate/test_traceable_test.go
       kind: test
-      rev: 286795b44960
-      updated_at: "2026-11-18"
+      rev: 1c5548697921
+      updated_at: "2026-12-09"
       code: TSTRT
       file_code: TTTTS
       layer: teste
       tags:
         - test
-      evidence_rev: 090d2b641843
-      line_rev: 0e5940797d17
-      kept_lines: 4-190,192-249,252-258
+      evidence_rev: 41104f550182
+      line_rev: 9e9aef0eefc0
+      kept_lines: 4-190,192-249,252-273
     - id: internal/gate/testid_consistent.go
       kind: code
       rev: 4c78dc9f179e
@@ -19447,34 +19447,34 @@ nodes:
       kept_lines: 4-19,21-41,45-84,88-105,108-122,125-190,194-203,205-218,227-230,233-249,252,256-271,281-284,287-289,293-310,313-317,320-347
     - id: internal/testlist/testlist.feature
       kind: feature
-      rev: 8cddcfd54af1
-      updated_at: "2026-12-04"
+      rev: fc2e5c80c81f
+      updated_at: "2026-12-09"
       code: TSTLS
       file_code: TSFTT
       layer: feature
       tags:
         - feature
         - infra
-      evidence_rev: 3561c021c5d7
-      line_rev: 708a2ab18344
-      kept_lines: 7-100
+      evidence_rev: c99c9d5dbacf
+      line_rev: 18c422d75f07
+      kept_lines: 7-106
     - id: internal/testlist/testlist.go
       kind: code
-      rev: 36ae1eb1a3be
-      updated_at: "2026-12-04"
+      rev: c6e0fca91fc9
+      updated_at: "2026-12-09"
       code: TSTLS
       file_code: TSINT
       layer: infra
       tags:
         - infra
       regime: comportamental
-      evidence_rev: 4ea473165b1d
-      line_rev: b1ac9ca60590
-      kept_lines: 4,28-43,45-46,48-50,52-53,55-57,59-63,65-66,69-72,76-87,89-106,108-144,151-193,195-199
+      evidence_rev: 1b4a890601e5
+      line_rev: b85a717dced4
+      kept_lines: 4,28-43,45-46,48-50,52-53,55,59-61,64-67,69-73,75-76,79-82,86-97,99-116,118-154,161-203,205-209
     - id: internal/testlist/testlist.spec.md
       kind: spec
-      rev: 2039a9295383
-      updated_at: "2026-12-04"
+      rev: 00980d91b52c
+      updated_at: "2026-12-09"
       code: TSTLS
       file_code: TSTLS
       layer: spec
@@ -19482,21 +19482,21 @@ nodes:
       tags:
         - spec
         - infra
-      evidence_rev: 7d0e41eef86a
-      rule_revs: {TSTLS-B01: 329ff77fc73a, TSTLS-B02: 00e52dcf60fa, TSTLS-B03: 3b4fee2574c6, TSTLS-B04: fe6611da2f33, TSTLS-B05: 9181cbef0fb0, TSTLS-B06: 37fd2fa63020, TSTLS-B07: a2b914c646cc, TSTLS-B08: cadfba8b4c50, TSTLS-B09: 95294803339b, TSTLS-B10: b76dd8da3a2a, TSTLS-B11: 540b4a0ebaaf, TSTLS-E01: e6669ddc6f28, TSTLS-E02: c00c571b1f0c, TSTLS-E03: 831271bb15eb, TSTLS-E04: 43879b809312, TSTLS-E05: 306b9b1a9d18}
+      evidence_rev: 07521f3ce483
+      rule_revs: {TSTLS-B01: 329ff77fc73a, TSTLS-B02: 00e52dcf60fa, TSTLS-B03: 3b4fee2574c6, TSTLS-B04: fe6611da2f33, TSTLS-B05: 9181cbef0fb0, TSTLS-B06: 37fd2fa63020, TSTLS-B07: a2b914c646cc, TSTLS-B08: cadfba8b4c50, TSTLS-B09: 95294803339b, TSTLS-B10: b76dd8da3a2a, TSTLS-B11: 540b4a0ebaaf, TSTLS-B12: 91b06eead06a, TSTLS-E01: e6669ddc6f28, TSTLS-E02: c00c571b1f0c, TSTLS-E03: 831271bb15eb, TSTLS-E04: 43879b809312, TSTLS-E05: 306b9b1a9d18}
       rest_rev: dfafd05343c9
     - id: internal/testlist/testlist_test.go
       kind: test
-      rev: 81910fe256ba
-      updated_at: "2026-12-04"
+      rev: 912359a70867
+      updated_at: "2026-12-09"
       code: TSTLS
       file_code: TSTST
       layer: teste
       tags:
         - test
-      evidence_rev: 70439ef9b7d2
-      line_rev: fc9dc7a0cc9f
-      kept_lines: 4-14,16-63,66-91,93-223
+      evidence_rev: 043c5e505fe1
+      line_rev: 9238a180eaaa
+      kept_lines: 4-14,16-63,66-91,93-241
     - id: internal/testsig/code.feature
       kind: feature
       rev: 44e458f23076
@@ -23992,7 +23992,7 @@ edges:
       origin: declared
       stamp:
         validated_from_rev: 83fdad85c2e3
-        validated_to_rev: 2039a9295383
+        validated_to_rev: 00980d91b52c
         changed_at: "2026-09-29"
         verdict: ok
     - from: 7426c9e3a694
@@ -26681,7 +26681,7 @@ edges:
       origin: declared
       stamp:
         validated_from_rev: 2ba0ba1e8da9
-        validated_to_rev: 2039a9295383
+        validated_to_rev: 00980d91b52c
         changed_at: "2026-09-29"
         verdict: ok
     - from: 79e1907e9981
@@ -35718,7 +35718,7 @@ edges:
       type: covered-by
       origin: convention
       stamp:
-        validated_from_rev: 2039a9295383
+        validated_from_rev: 00980d91b52c
         validated_to_rev: fe58910e38da
         changed_at: "2026-09-29"
         verdict: ok
@@ -35727,7 +35727,7 @@ edges:
       type: specifies
       origin: convention
       stamp:
-        validated_from_rev: 2039a9295383
+        validated_from_rev: 00980d91b52c
         validated_to_rev: 4a20392fe0ef
         changed_at: "2026-09-29"
         verdict: ok

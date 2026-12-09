@@ -64,7 +64,7 @@ func checkExamplesMatch(content string, n mapx.Node, root string, g *mapx.Graph,
 	for _, o := range outlines {
 		var bodies []string
 		for _, t := range tests {
-			if strings.Contains(t.Title, o.code) {
+			if t.Names(o.code) {
 				bodies = append(bodies, testBody(bodyOf(t.File), t, labels, newLayout(bodyOf(t.File), t.File, cfg)))
 			}
 		}

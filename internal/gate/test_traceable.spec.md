@@ -1,6 +1,6 @@
 <!-- @anchors
   code: TSTRT
-  updated_at: 2026-10-08
+  updated_at: 2026-12-09
   layer: gate
 -->
 # TestTraceable — a test linked to a feature must declare what scenario it proves
@@ -71,6 +71,7 @@ demanding scenario codes from unlinked tests would require referencing nonexiste
 | `TSTRT-B11` | Scenario codes occurring anywhere in the test file content (such as in comments or test titles) satisfy the traceability check. |
 | `TSTRT-B12` | When the project says how its tests are written (`dialect.tests`, or its family's) and the source lists a test in this file, the test traces to its feature only through a test TITLE that cites one of the feature's codes; a code elsewhere in the file (a fixture, a helper) does not trace it. Without a source, or in a file the source lists no test in — one it does not describe, such as a YAML flow under a Jest pattern — the code counts anywhere in the file. |
 | `TSTRT-B13` | A support file is not charged with tracing to a scenario (Skip, saying why), even when a feature links to it. |
+| `TSTRT-B14` | With a tests source, a test written over a table (`it.each([...])('%s …')`) traces through the codes of its cases, in what the source's pattern matched to declare it (`TSTLS-B12`); a code elsewhere in the file still traces nothing. |
 
 ## Invariants
 

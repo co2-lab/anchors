@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:30961cd9e2bf35f4 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:b3a8c0977d483b60 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -7440,6 +7440,8 @@ in `layers/`.
 
 - [TSTRT-B13 — A support file is not charged with tracing to a scenario (Skip, saying why), even when a feature links to it.](layers/gate.md#tstrt--testtraceable--a-test-linked-to-a-feature-must-declare-what-scenario-it-proves)
 
+- [TSTRT-B14 — With a tests source, a test written over a table (`it.each([...])('%s …')`) traces through the codes of its cases, in what the source's pattern matched to declare it (`TSTLS-B12`); a code elsewhere in the file still traces nothing.](layers/gate.md#tstrt--testtraceable--a-test-linked-to-a-feature-must-declare-what-scenario-it-proves)
+
 - [TSTRT-I01 — Traceability is strictly a test requirement; non-test artifacts skip confrontation to prevent misattributing test debt to other files.](layers/gate.md#tstrt--testtraceable--a-test-linked-to-a-feature-must-declare-what-scenario-it-proves)
 
 - [TSTRT-I02 — Tests without a linked feature in the graph are never charged, avoiding demands for references to nothing.](layers/gate.md#tstrt--testtraceable--a-test-linked-to-a-feature-must-declare-what-scenario-it-proves)
@@ -9235,6 +9237,8 @@ in `layers/`.
 - [TSTLS-B10 — A pattern scans the test files through the reader given to `ListFrom` — the git index, under `--index` —, and through the tree when none is given. (`ListFrom`)](layers/infra.md#tstls--testlist--the-projects-tests-read-the-way-the-project-says-they-are-written)
 
 - [TSTLS-B11 — The script may say the name the test runner reports each test under (`name`), and the test carries it; a test without `name`, and every test a pattern reads, carries none.](layers/infra.md#tstls--testlist--the-projects-tests-read-the-way-the-project-says-they-are-written)
+
+- [TSTLS-B12 — A test keeps what the pattern matched up to its title: a test written over a table (`it.each([...])('%s …')`) names the codes of its cases there, and a code counts as named by the test when its title or that declaration holds it; a script lists no declaration. (`Names`)](layers/infra.md#tstls--testlist--the-projects-tests-read-the-way-the-project-says-they-are-written)
 
 - [TSTLS-E01 — The source declares both a pattern and a script](layers/infra.md#tstls--testlist--the-projects-tests-read-the-way-the-project-says-they-are-written)
 

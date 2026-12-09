@@ -692,7 +692,9 @@ dialect:
 ```
 
 - **`pattern`** — the call that opens a test, up to its parenthesis. The title is the string
-  literal right after it.
+  literal right after it. A test written over a table of cases (`it.each([['ABCDX-B01', …]])('%s …')`)
+  names its cases' codes in the table: when the pattern matches the table too, a code in what
+  it matched counts as named by the test, as one in its title does.
 - **`script`** — a command Anchors runs at the project root, once per scan. It can ask your
   test library itself (`jest --listTests`, `pytest --collect-only`, `go/ast`), so when the
   library changes, the answer changes with it. It prints one JSON object:

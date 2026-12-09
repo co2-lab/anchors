@@ -34,7 +34,7 @@ func TestPatternReadsCallsFollowedByALiteral(t *testing.T) {
 	t.Run("TSTLS-B01: A pattern reads each match as a test, titled by its title group", func(t *testing.T) {})
 	root := write(t, map[string]string{"a_test.go": "package a\n\nfunc TestA(t *testing.T) {\n\tt.Run(\"ABCDX-B01: first\", func(t *testing.T) {})\n\tt.Run( \"ABCDX-B02: second\", nil)\n}\n"})
 	got, err := List(root, []string{"a_test.go"}, Source{Pattern: goRun})
-	want := []Test{{File: "a_test.go", Line: 4, Title: "ABCDX-B01: first"}, {File: "a_test.go", Line: 5, Title: "ABCDX-B02: second"}}
+	want := []Test{{File: "a_test.go", Line: 4, Title: "ABCDX-B01: first", Declared: `t.Run("ABCDX-B01: first`}, {File: "a_test.go", Line: 5, Title: "ABCDX-B02: second", Declared: `t.Run( "ABCDX-B02: second`}}
 	if err != nil || !reflect.DeepEqual(got, want) {
 		t.Fatalf("want %v, got %v (%v)", want, got, err)
 	}
@@ -219,4 +219,22 @@ func TestScriptNamesTheRunnerName(t *testing.T) {
 	if err != nil || len(got) != 2 || got[0].Name != "tests::one" || got[1].Name != "" {
 		t.Fatalf("the runner name, when given: %v (%v)", got, err)
 	}
+}
+
+func TestATableTitleNamesItsCases(t *testing.T) {
+	t.Run("TSTLS-B12: A test written over a table names the codes of its cases", func(t *testing.T) {
+		pattern := `\bit(?:\.each\s*\((?:[^()]|\([^()]*\))*\))?\s*\(\s*'(?P<title>[^']*)'`
+		src := "it.each([\n  ['CMPSP-VR-S01', {}],\n  ['CMPSP-VR-S02', {}],\n])('%s: matches the baseline', f)\nit('CMPSP-B01: plain', f)\n"
+		root := write(t, map[string]string{"a.test.tsx": src})
+		got, err := List(root, []string{"a.test.tsx"}, Source{Pattern: pattern})
+		if err != nil || len(got) != 2 {
+			t.Fatalf("%v %v", got, err)
+		}
+		if got[0].Title != "%s: matches the baseline" || !got[0].Names("CMPSP-VR-S02") || got[0].Names("CMPSP-B01") {
+			t.Errorf("the table's codes are the test's, its title stays the template: %+v", got[0])
+		}
+		if !got[1].Names("CMPSP-B01") || got[1].Names("CMPSP-VR-S01") {
+			t.Errorf("a plain test names its title's code alone: %+v", got[1])
+		}
+	})
 }

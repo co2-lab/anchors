@@ -1229,7 +1229,7 @@ func codesNamedByTests(codes []string, root string, g *mapx.Graph, id string, cf
 		if declared && listed[tp] {
 			for _, t := range byFile[tp] {
 				for _, c := range codes {
-					if strings.Contains(t.Title, c) {
+					if t.Names(c) {
 						written[c] = true
 					}
 				}

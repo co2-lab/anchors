@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:9fffd9031824467f — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:ed8751a10d829728 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -6756,6 +6756,8 @@ is what the test proves.
 
 - [A support file is not charged with tracing](layers/gate.md#tstrt--testtraceable--a-test-linked-to-a-feature-must-declare-what-scenario-it-proves) `TSTRT-B13`
 
+- [A test written over a table traces through its cases' codes](layers/gate.md#tstrt--testtraceable--a-test-linked-to-a-feature-must-declare-what-scenario-it-proves) `TSTRT-B14`
+
 - [The gate skips what is not a spec, and is Pending without a map](layers/gate.md#ticts--testidcontract--a-test-handle-is-one-contract-with-four-ends-the-code-exposes-it-the-spec-declares-it-a-consumer-queries-it) `TICTS-B01`
 
 - [Without the exposed patterns declared the gate is pending, naming the field](layers/gate.md#ticts--testidcontract--a-test-handle-is-one-contract-with-four-ends-the-code-exposes-it-the-spec-declares-it-a-consumer-queries-it) `TICTS-B02`
@@ -8375,6 +8377,8 @@ is what the test proves.
 - [A pattern scans the files through the reader given](layers/infra.md#tstls--testlist--the-projects-tests-read-the-way-the-project-says-they-are-written) `TSTLS-B10`
 
 - [The script may say the name the runner reports a test under](layers/infra.md#tstls--testlist--the-projects-tests-read-the-way-the-project-says-they-are-written) `TSTLS-B11`
+
+- [A test written over a table names the codes of its cases](layers/infra.md#tstls--testlist--the-projects-tests-read-the-way-the-project-says-they-are-written) `TSTLS-B12`
 
 - [A rule code of each canonical letter is recognized in a test name](layers/infra.md#rcgrl--rulecodegrammar--the-grammar-that-recognizes-a-scenario-code-in-a-tests-name-in-the-projects-vocabulary) `RCGRL-B01`
 

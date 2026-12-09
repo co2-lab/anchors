@@ -71,7 +71,7 @@ func checkTestTraceable(content string, n mapx.Node, root string, g *mapx.Graph,
 	if declared && listedFiles(tests)[n.ID] {
 		for _, t := range testsIn(tests, []string{n.ID}) {
 			for _, c := range codigos {
-				if strings.Contains(t.Title, c) {
+				if t.Names(c) {
 					return Pass, ""
 				}
 			}

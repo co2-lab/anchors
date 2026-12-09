@@ -255,3 +255,18 @@ func TestTestTraceable_FileTheSourceDoesNotDescribe(t *testing.T) {
 		t.Fatalf("a file the source does not describe must be read as without a source, got %v (%s)", v, msg)
 	}
 }
+
+func TestTestTraceable_aTableOfCases(t *testing.T) {
+	t.Run("TSTRT-B14: A test written over a table traces through its cases' codes", func(t *testing.T) {
+		pattern := `\bit(?:\.each\s*\((?:[^()]|\([^()]*\))*\))?\s*\(\s*'(?P<title>[^']*)'`
+		cfg := testkit.WithComments(&config.Config{Dialect: &config.Dialect{Tests: &config.TestsSource{Pattern: pattern}}})
+		table := "it.each([\n  ['TRACX-B01', {}],\n])('%s: matches the baseline', () => {})\n"
+		if v, msg := traceableWithSource(t, table, cfg); v != Pass {
+			t.Fatalf("the code in the test's table traces it, got %v (%s)", v, msg)
+		}
+		other := "const fixture = 'TRACX-B01'\nit.each([\n  ['x', {}],\n])('%s: matches the baseline', () => {})\n"
+		if v, msg := traceableWithSource(t, other, cfg); v != Fail {
+			t.Fatalf("a code outside the declaration still traces nothing, got %v (%s)", v, msg)
+		}
+	})
+}
