@@ -755,3 +755,51 @@ func TestMockStamped_onlyCommentsMoved(t *testing.T) {
 		}
 	}
 }
+
+func TestMockStamped_holdsInAMergeInProgress(t *testing.T) {
+	t.Run("MCSTM-B25: A stamp holds in the merge that brings its branch in", func(t *testing.T) {})
+	hooks := strings.Replace(realHooks, "export function useBalance(id) {\n", "export function useBalance(id) {\n  // BLNCH-B01: loads the balance\n", 1)
+	test := "jest.mock('@/src/hooks/balance', () => ({\n  useBalance: jest.fn(),\n  useLimits: jest.fn(),\n}))\n\nit('shows', () => {})\n"
+	testID := "apps/mobile/src/screens/Home.test.tsx"
+	modID := "apps/mobile/src/hooks/balance.ts"
+	root, g := stampProject(t, map[string]string{"README.md": "base\n"})
+	git := func(args ...string) {
+		t.Helper()
+		full := append([]string{"-C", root, "-c", "user.email=t@t", "-c", "user.name=t"}, args...)
+		if out, err := exec.Command("git", full...).CombinedOutput(); err != nil {
+			t.Skipf("git %v: %v %s", args, err, out)
+		}
+	}
+	write := func(rel, body string) {
+		t.Helper()
+		if err := os.MkdirAll(filepath.Dir(filepath.Join(root, rel)), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(root, rel), []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	git("init", "-q", "-b", "main")
+	git("add", ".")
+	git("commit", "-qm", "base")
+	git("checkout", "-qb", "feature")
+	write(modID, hooks)
+	write(testID, test)
+	g.Nodes = append(g.Nodes, mapx.Node{ID: modID, Kind: mapx.KindCode}, mapx.Node{ID: testID, Kind: mapx.KindTest})
+	root2, g2 := root, g
+	stamped, _, _, err := GenerateStamps(test, testID, root2, g2, stampCfg())
+	if err != nil {
+		t.Fatal(err)
+	}
+	write(testID, stamped)
+	git("add", ".")
+	git("commit", "-qm", "stamped")
+	write(modID, strings.Replace(hooks, "// BLNCH-B01:", "// BLNCH-B01/BLNCH-A01:", 1))
+	git("commit", "-qam", "a comment edited")
+	git("checkout", "-q", "main")
+	git("merge", "--no-ff", "--no-commit", "feature")
+	node := mapx.Node{ID: testID, Kind: mapx.KindTest}
+	if v, msg := checkMockStamped(stamped, node, root2, g2, stampCfg()); v != Pass {
+		t.Errorf("the stamp holds in the open merge as on its branch: %v %s", v, msg)
+	}
+}

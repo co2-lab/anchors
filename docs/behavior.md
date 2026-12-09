@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:b8d9a43980ac79cd — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:3f8873f7bcd74f31 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -5393,6 +5393,8 @@ is what the test proves.
 - [The stamp the writer wrote covers an aliased module and a directory's index](layers/gate.md#mcstm--mockstamped--the-double-carries-the-mark-of-the-snippet-it-replaces-and-the-gate-recomputes-it) `MCSTM-B23`
 
 - [A stamp holds across a change only to comments](layers/gate.md#mcstm--mockstamped--the-double-carries-the-mark-of-the-snippet-it-replaces-and-the-gate-recomputes-it) `MCSTM-B24`
+
+- [A stamp holds in the merge that brings its branch in](layers/gate.md#mcstm--mockstamped--the-double-carries-the-mark-of-the-snippet-it-replaces-and-the-gate-recomputes-it) `MCSTM-B25`
 
 - [A double with no tie fails and the verdict names the loose module](layers/gate.md#mctym--mocktyped--every-test-double-must-derive-from-the-module-it-replaces) `MCTYM-B01`
 

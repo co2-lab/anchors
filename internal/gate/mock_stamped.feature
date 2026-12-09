@@ -2,7 +2,7 @@
 # @anchors
 #   code: MSFMC
 #   ref: MCSTM
-#   updated_at: 2026-11-18
+#   updated_at: 2026-12-09
 #   layer: feature
 
 @MCSTM
@@ -239,3 +239,8 @@ Feature: MockStamped — the double carries the mark of the snippet it replaces,
     When the comment is edited, a comment is added at a line's end, a comment line is added, and the code changes
     Then the stamp holds for each comment change, and fails for the code change
 
+  @MCSTM-B25 @unit-level
+  Scenario: A stamp holds in the merge that brings its branch in
+    Given a stamp taken on a branch whose block later changed only in comments
+    When that branch is merged into a base that never had the module, the merge still open
+    Then the stamp holds as it does on the branch

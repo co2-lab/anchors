@@ -11389,36 +11389,36 @@ nodes:
       kept_lines: 4-57,60-84,86-94,97-113,116-130,132-147,149-177,181-193,196-212,215-230,232-238,240-248,252-278,280-283,285-334
     - id: internal/gate/mock_stamped.feature
       kind: feature
-      rev: ab5ddd24da88
-      updated_at: "2026-11-18"
+      rev: ac3f337543d7
+      updated_at: "2026-12-09"
       code: MCSTM
       file_code: MSFMC
       layer: feature
       tags:
         - feature
         - gate
-      evidence_rev: 6c7984bdeb75
-      line_rev: 3c13da5b966e
-      kept_lines: 7-242
+      evidence_rev: 73b43f3ca325
+      line_rev: 9d98c71e8d67
+      kept_lines: 7-247
     - id: internal/gate/mock_stamped.go
       kind: code
-      rev: 0c8e0d51e793
-      updated_at: "2026-11-18"
+      rev: 3e5054eb7ce1
+      updated_at: "2026-12-09"
       code: MCSTM
       file_code: MSGMC
       layer: gate
       tags:
         - regra
         - gate
-      evidence_rev: dba644fe946e
-      line_rev: 7f3285540de9
-      kept_lines: 4-26,44-49,52-54,59-66,84-119,126,130-141,143-149,156-158,161-186,190-203,210-230,233-261,264-271,274-298,301-310,316-330,336-348,352-362,365-366,369-379,383-387,393-410,412-421,430-452,455-465,476-519,522-543,548-560,565-587
+      evidence_rev: 9aa664f03380
+      line_rev: 842b5bfba2a9
+      kept_lines: 4-26,44-49,52-54,59-66,84-119,126,130-141,143-149,156-158,161-186,190-203,210-230,233-262,268-277,280-287,290-314,317-326,332-346,352-364,368-378,381-382,385-395,399-403,409-426,428-437,446-468,471-481,492-535,538-559,564-576,581-603
       resources:
         - db:`)
     - id: internal/gate/mock_stamped.spec.md
       kind: spec
-      rev: 42d98ef2a9ae
-      updated_at: "2026-11-18"
+      rev: 23481938a68e
+      updated_at: "2026-12-09"
       code: MCSTM
       file_code: MCSTM
       layer: spec
@@ -11426,21 +11426,21 @@ nodes:
       tags:
         - spec
         - gate
-      evidence_rev: b81dd235ade4
-      rule_revs: {MCSTM-B01: 7cc9cbd05d45, MCSTM-B02: 7f7c35124d96, MCSTM-B03: 33689f62af2d, MCSTM-B04: 1e5bb5401420, MCSTM-B05: 62668ac8c455, MCSTM-B06: d641a263ba9a, MCSTM-B07: 491e0dea5192, MCSTM-B08: 7e31579816cd, MCSTM-B09: 1703e9e70a71, MCSTM-B10: c2dcd8e32588, MCSTM-B11: 80f7f74c15ed, MCSTM-B12: 83dadfa72308, MCSTM-B13: c0baf07b7b47, MCSTM-B14: e102ab6b173a, MCSTM-B15: 26625c9c5879, MCSTM-B16: 6856c66e3316, MCSTM-B17: 03f741920560, MCSTM-B18: fca1a743afeb, MCSTM-B19: 3b57ca4ca2e0, MCSTM-B20: 8efda35d5669, MCSTM-B21: 4bc4f9f54080, MCSTM-B22: 87e901097429, MCSTM-B23: 203790e5ca86, MCSTM-B24: f8f34e30a538, MCSTM-E01: f1d7554c1362, MCSTM-E02: 18d1db7aaa1c, MCSTM-I01: f2aabd7bba3d, MCSTM-I02: a7c2a99e36ca, MCSTM-I03: 7c76dd2b05de, MCSTM-X01: c4c775947517, MCSTM-X02: 5f6699711e8c, MCSTM-X03: 6cc1162e05d6, MCSTM-X04: 364655ab9678}
+      evidence_rev: 56b4c22fb904
+      rule_revs: {MCSTM-B01: 7cc9cbd05d45, MCSTM-B02: 7f7c35124d96, MCSTM-B03: 33689f62af2d, MCSTM-B04: 1e5bb5401420, MCSTM-B05: 62668ac8c455, MCSTM-B06: d641a263ba9a, MCSTM-B07: 491e0dea5192, MCSTM-B08: 7e31579816cd, MCSTM-B09: 1703e9e70a71, MCSTM-B10: c2dcd8e32588, MCSTM-B11: 80f7f74c15ed, MCSTM-B12: 83dadfa72308, MCSTM-B13: c0baf07b7b47, MCSTM-B14: e102ab6b173a, MCSTM-B15: 26625c9c5879, MCSTM-B16: 6856c66e3316, MCSTM-B17: 03f741920560, MCSTM-B18: fca1a743afeb, MCSTM-B19: 3b57ca4ca2e0, MCSTM-B20: 8efda35d5669, MCSTM-B21: 4bc4f9f54080, MCSTM-B22: 87e901097429, MCSTM-B23: 203790e5ca86, MCSTM-B24: f8f34e30a538, MCSTM-B25: ee50ace79d8f, MCSTM-E01: f1d7554c1362, MCSTM-E02: 18d1db7aaa1c, MCSTM-I01: f2aabd7bba3d, MCSTM-I02: a7c2a99e36ca, MCSTM-I03: 7c76dd2b05de, MCSTM-X01: c4c775947517, MCSTM-X02: 5f6699711e8c, MCSTM-X03: 6cc1162e05d6, MCSTM-X04: 364655ab9678}
       rest_rev: 29ba413c56db
     - id: internal/gate/mock_stamped_test.go
       kind: test
-      rev: d9d0327ec27e
-      updated_at: "2026-11-30"
+      rev: 63fbca25826b
+      updated_at: "2026-12-09"
       code: MCSTM
       file_code: MSTMC
       layer: teste
       tags:
         - test
-      evidence_rev: fbbf2b8fdba2
-      line_rev: 87a74710c5e1
-      kept_lines: 4-32,34-39,41-52,54-88,90-92,94-106,110-121,124-138,141-154,157-158,160-175,177-195,199-205,207-220,222-225,231-245,248-258,260-272,275-287,290-302,305-320,322-333,337-341,343-346,348-354,358-371,375-397,401-403,405-416,420-422,424-430,433-437,441-443,445-455,458-469,471-476,481-493,497-533,538-555,557-561,563-570,572-579,581-639,641-657,660-667,669-673,675-691,693-758
+      evidence_rev: fd725ac1e2f9
+      line_rev: c31269998e80
+      kept_lines: 4-32,34-39,41-52,54-88,90-92,94-106,110-121,124-138,141-154,157-158,160-175,177-195,199-205,207-220,222-225,231-245,248-258,260-272,275-287,290-302,305-320,322-333,337-341,343-346,348-354,358-371,375-397,401-403,405-416,420-422,424-430,433-437,441-443,445-455,458-469,471-476,481-493,497-533,538-555,557-561,563-570,572-579,581-639,641-657,660-667,669-673,675-691,693-806
       resources:
         - api:profile.get\n"+ancora
     - id: internal/gate/mock_typed.feature

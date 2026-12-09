@@ -237,7 +237,8 @@ func stampedVersion(root string, c declaredStamp, cs *config.Comments) (string, 
 		return s, s != ""
 	}
 	found := ""
-	out, err := exec.Command("git", "-C", root, "log", "-n", "50", "--format=%H", "--", c.file).Output()
+	args := append([]string{"-C", root, "log", "-n", "50", "--format=%H"}, historyHeads(root)...)
+	out, err := exec.Command("git", append(args, "--", c.file)...).Output()
 	if err == nil {
 		for _, sha := range strings.Fields(string(out)) {
 			b, ok := gitmeta.AtCommit(root, sha, c.file)
@@ -258,6 +259,21 @@ func stampedVersion(root string, c declaredStamp, cs *config.Comments) (string, 
 }
 
 var stampedVersions sync.Map
+
+// historyHeads are the commits whose history holds the stamped version: HEAD, and the other
+// side of a merge, cherry-pick, revert or rebase still in progress. During a merge HEAD is the
+// branch being merged into, and the version a stamp was taken at lives on the side coming in:
+// read from HEAD alone, the same tree that passes on its own branch failed in the merge's
+// pre-commit (reported from a project).
+func historyHeads(root string) []string {
+	heads := []string{"HEAD"}
+	for _, ref := range []string{"MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD", "REBASE_HEAD"} {
+		if exec.Command("git", "-C", root, "rev-parse", "-q", "--verify", ref).Run() == nil {
+			heads = append(heads, ref)
+		}
+	}
+	return heads
+}
 
 // stampedCode is the code of the block a stamp covers in a content: its `count` lines from the
 // anchor, without comments, blank lines left out.
