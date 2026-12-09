@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:ede48b8769166b85 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:9dc038c9aaa9514f — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -5039,6 +5039,8 @@ in `layers/`.
 - [DMDCD-B06 — A line filled only with a pending marker is not a declaration: the untouched mould asserts nothing.](layers/gate.md#dmdcd--domaindeclared--the-spec-declares-what-the-unit-accepts-and-who-blocks-the-invalid)
 
 - [DMDCD-B07 — An input whose owner is named passes — it is the other side of the same ruler, and what makes it satisfiable.](layers/gate.md#dmdcd--domaindeclared--the-spec-declares-what-the-unit-accepts-and-who-blocks-the-invalid)
+
+- [DMDCD-B08 — The section is found under a `##` to `####` heading only: the spec's `#` title is never the section, even when it opens with "Domain" or "Domínio". (`sectionDomain`)](layers/gate.md#dmdcd--domaindeclared--the-spec-declares-what-the-unit-accepts-and-who-blocks-the-invalid)
 
 - [DMDCD-I01 — The waiver requires a REASON. A bare waiver mark does not silence the gate — silence without a why is what it exists to prevent.](layers/gate.md#dmdcd--domaindeclared--the-spec-declares-what-the-unit-accepts-and-who-blocks-the-invalid)
 

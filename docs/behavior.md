@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:3f8873f7bcd74f31 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:cba06b6e0ef4060d — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -4539,6 +4539,8 @@ is what the test proves.
 - [An entry with no owner is failed, and the verdict names it](layers/gate.md#dmdcd--domaindeclared--the-spec-declares-what-the-unit-accepts-and-who-blocks-the-invalid) `DMDCD-B04`
 
 - [An entry whose owner is named passes](layers/gate.md#dmdcd--domaindeclared--the-spec-declares-what-the-unit-accepts-and-who-blocks-the-invalid) `DMDCD-B07`
+
+- [A title that opens with the section's name is not the section](layers/gate.md#dmdcd--domaindeclared--the-spec-declares-what-the-unit-accepts-and-who-blocks-the-invalid) `DMDCD-B08`
 
 - [A waiver with a written reason silences the gate](layers/gate.md#dmdcd--domaindeclared--the-spec-declares-what-the-unit-accepts-and-who-blocks-the-invalid) `DMDCD-B05`
 

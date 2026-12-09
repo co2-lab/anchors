@@ -1,6 +1,6 @@
 <!-- @anchors
   code: DMDCD
-  updated_at: 2026-10-08
+  updated_at: 2026-12-09
   layer: gate
 -->
 # DomainDeclared — the spec declares what the unit ACCEPTS, and who blocks the invalid
@@ -45,6 +45,7 @@ someone on the other side.
 | `DMDCD-B05` | The waiver is DECLARED and with a written reason. Whoever has no external input records that in the spec, and the gate goes quiet — but the trace that someone looked remains. |
 | `DMDCD-B06` | A line filled only with a pending marker is not a declaration: the untouched mould asserts nothing. |
 | `DMDCD-B07` | An input whose owner is named passes — it is the other side of the same ruler, and what makes it satisfiable. |
+| `DMDCD-B08` | The section is found under a `##` to `####` heading only: the spec's `#` title is never the section, even when it opens with "Domain" or "Domínio". (`sectionDomain`) |
 
 ## Invariants
 

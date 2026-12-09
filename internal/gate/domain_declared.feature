@@ -2,7 +2,7 @@
 # @anchors
 #   code: DDFDM
 #   ref: DMDCD
-#   updated_at: 2026-10-03
+#   updated_at: 2026-12-09
 #   layer: feature
 
 @DMDCD
@@ -49,6 +49,12 @@ Feature: DomainDeclared — the spec declares what the unit ACCEPTS, and who rej
     And the column that says who guarantees it reads "the interface, before calling"
     When the gate confronts it
     Then it returns Pass
+
+  @DMDCD-B08 @unit-level
+  Scenario: A title that opens with the section's name is not the section
+    Given a spec titled "Domínio da organização" whose "Domain" section declares an entry with its owner
+    When the gate confronts it
+    Then it returns Pass, reading the section and not the title
 
   @DMDCD-B05 @unit-level
   Scenario: A waiver with a written reason silences the gate

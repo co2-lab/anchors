@@ -10067,34 +10067,34 @@ nodes:
       kept_lines: 4-19,21-37,41-45,50-62,65-73,77-96,101-103,105-111,118-141,144-157,166-183,185-267,269-296,298-311,315-326,329-421,424-459,462-489,492-502,506-540,543-552,556-569,572-578,581-604
     - id: internal/gate/domain_declared.feature
       kind: feature
-      rev: be5df4f3b1d0
-      updated_at: "2026-11-18"
+      rev: 2758a3d25c51
+      updated_at: "2026-12-09"
       code: DMDCD
       file_code: DDFDM
       layer: feature
       tags:
         - feature
         - gate
-      evidence_rev: 02dca383bdf3
-      line_rev: 7634b0fd9414
-      kept_lines: 7-90
+      evidence_rev: 90feefc4a6c3
+      line_rev: 89c2c55e6404
+      kept_lines: 7-96
     - id: internal/gate/domain_declared.go
       kind: code
-      rev: cdfe0da78456
-      updated_at: "2026-11-18"
+      rev: afd692e93401
+      updated_at: "2026-12-09"
       code: DMDCD
       file_code: DDGDM
       layer: gate
       tags:
         - regra
         - gate
-      evidence_rev: 993072e0488e
-      line_rev: 2cf2f6dfc57a
-      kept_lines: 4-15,40-46,68-90,92-105,108-117,119-132,136-150,166-181,185-186
+      evidence_rev: 17afbca13eb9
+      line_rev: 170d9aec46fd
+      kept_lines: 4-15,40-46,68-90,94-107,110-119,121-134,138-152,168-183,187-188
     - id: internal/gate/domain_declared.spec.md
       kind: spec
-      rev: 5990c2fc96dc
-      updated_at: "2026-11-18"
+      rev: 87ed2fdaae6b
+      updated_at: "2026-12-09"
       code: DMDCD
       file_code: DMDCD
       layer: spec
@@ -10102,21 +10102,21 @@ nodes:
       tags:
         - spec
         - gate
-      evidence_rev: bc70294019e1
-      rule_revs: {DMDCD-B01: 6c4554ed3621, DMDCD-B02: f48d42c11723, DMDCD-B03: 62a4f03ba1d9, DMDCD-B04: 0232a64d3e68, DMDCD-B05: 391e6d3931db, DMDCD-B06: 764a16d79078, DMDCD-B07: aee94f3dad5b, DMDCD-E01: 1a3102b00339, DMDCD-I01: 572637ddc804, DMDCD-I02: 1335653812ca, DMDCD-X01: e98fdc3443f9, DMDCD-X02: 1dcc7ca8da0e}
+      evidence_rev: 72dcfcb24452
+      rule_revs: {DMDCD-B01: 6c4554ed3621, DMDCD-B02: f48d42c11723, DMDCD-B03: 62a4f03ba1d9, DMDCD-B04: 0232a64d3e68, DMDCD-B05: 391e6d3931db, DMDCD-B06: 764a16d79078, DMDCD-B07: aee94f3dad5b, DMDCD-B08: 070f7d7b055e, DMDCD-E01: 1a3102b00339, DMDCD-I01: 572637ddc804, DMDCD-I02: 1335653812ca, DMDCD-X01: e98fdc3443f9, DMDCD-X02: 1dcc7ca8da0e}
       rest_rev: 1dd2344169ed
     - id: internal/gate/domain_declared_test.go
       kind: test
-      rev: dd7ba36d27ac
-      updated_at: "2026-11-18"
+      rev: 6bb5623bad68
+      updated_at: "2026-12-09"
       code: DMDCD
       file_code: DDTDM
       layer: teste
       tags:
         - test
-      evidence_rev: 6174aa96d320
-      line_rev: e051a46f03f3
-      kept_lines: 4-21,26-45,47-59,73-80,82-86,88-93,96-115,127-149,168-180,182-189,192-199,203-204,206-212,215-216,218-224
+      evidence_rev: 8bf0b2203545
+      line_rev: 4f6fc2e13374
+      kept_lines: 4-21,26-45,47-59,73-80,82-86,88-93,96-115,127-149,168-180,182-189,192-199,203-204,206-212,215-216,218-233
     - id: internal/gate/duplicates.feature
       kind: feature
       rev: 6f83f48a27d5
@@ -22689,7 +22689,7 @@ edges:
       origin: declared
       stamp:
         validated_from_rev: 83fdad85c2e3
-        validated_to_rev: 5990c2fc96dc
+        validated_to_rev: 87ed2fdaae6b
         changed_at: "2026-09-28"
         verdict: ok
     - from: 7426c9e3a694
@@ -25378,7 +25378,7 @@ edges:
       origin: declared
       stamp:
         validated_from_rev: 2ba0ba1e8da9
-        validated_to_rev: 5990c2fc96dc
+        validated_to_rev: 87ed2fdaae6b
         changed_at: "2026-09-28"
         verdict: ok
     - from: 79e1907e9981
@@ -31768,7 +31768,7 @@ edges:
       type: covered-by
       origin: convention
       stamp:
-        validated_from_rev: 5990c2fc96dc
+        validated_from_rev: 87ed2fdaae6b
         validated_to_rev: 55d5abacd4b5
         changed_at: "2026-09-28"
         verdict: ok
@@ -31777,7 +31777,7 @@ edges:
       type: specifies
       origin: convention
       stamp:
-        validated_from_rev: 5990c2fc96dc
+        validated_from_rev: 87ed2fdaae6b
         validated_to_rev: 996abb62116a
         changed_at: "2026-09-28"
         verdict: ok

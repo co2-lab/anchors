@@ -88,8 +88,10 @@ func checkDomainDeclared(content string, n mapx.Node, root string, g *mapx.Graph
 	return Fail, i18n.T("gate.domain.unowned", len(semDono), strings.Join(semDono, ", "))
 }
 
-// dominioRE reconhece o título da seção, com as variações que aparecem na prática.
-var dominioRE = regexp.MustCompile(`(?im)^#{1,4}\s*(dom[ií]nio|domain|entradas?\s+aceitas?|fronteira\s+de\s+entrada)\b[^\n]*\n`)
+// dominioRE recognises the section's heading, with the variations seen in practice. A `#`
+// heading is the spec's title, never a section: a title opening with "Domínio" was read as the
+// section, and its body up to the next heading was empty (reported from a project).
+var dominioRE = regexp.MustCompile(`(?im)^#{2,4}\s*(dom[ií]nio|domain|entradas?\s+aceitas?|fronteira\s+de\s+entrada)\b[^\n]*\n`)
 
 func sectionDomain(content string) (string, bool) {
 	loc := dominioRE.FindStringIndex(content)

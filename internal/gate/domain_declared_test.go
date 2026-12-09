@@ -221,3 +221,12 @@ func TestTheGateDoesNotReadTheCodeToCheckTheValidationExists(t *testing.T) {
 		t.Fatalf("o gate foi além do texto da spec: %s (%s)", v, d)
 	}
 }
+
+func TestATitleThatOpensWithTheSectionsNameIsNotTheSection(t *testing.T) {
+	t.Run("DMDCD-B08: A title that opens with the section's name is not the section", func(t *testing.T) {})
+	spec := "# Domínio da organização — x\n\n## Overview\n\ntext\n\n" + cabecalhoDominio +
+		"| `chave` | texto não-vazio | `__proto__` | a interface de cadastro |\n"
+	if v, d := rodaDominio(t, spec); v != Pass {
+		t.Fatalf("the title was read as the section: %s (%s)", v, d)
+	}
+}

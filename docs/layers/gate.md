@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:ab4046802b412672 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:13bba3bee44e3c0d — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 110 units and 1600 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 110 units and 1601 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APSPP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -1138,6 +1138,8 @@ someone on the other side.
 - **DMDCD-B06** — A line filled only with a pending marker is not a declaration: the untouched mould asserts nothing.
 
 - **DMDCD-B07** — An input whose owner is named passes — it is the other side of the same ruler, and what makes it satisfiable.
+
+- **DMDCD-B08** — The section is found under a `##` to `####` heading only: the spec's `#` title is never the section, even when it opens with "Domain" or "Domínio". (`sectionDomain`)
 
 - **DMDCD-I01** — The waiver requires a REASON. A bare waiver mark does not silence the gate — silence without a why is what it exists to prevent.
 
