@@ -318,3 +318,15 @@ func TestSecaoSemCodigoEhOndeOCenarioPerdeAAncora(t *testing.T) {
 		t.Errorf("com o código na tabela não há âncora perdida a reportar: %s", msg)
 	}
 }
+
+func TestRuleTypes_citingSectionsAreNoCatalogue(t *testing.T) {
+	t.Run("RLTYR-B13: A section whose rows cite rules is not charged as a catalogue with no letter", func(t *testing.T) {
+		spec := "# X\n\n## Rules\n\n### XXXXX-B01 — does\n\n## Errors / Failures\n\n| `XXXXX-E01` | fails |\n\n" +
+			"## Rule uses\n\n| Rule | Uses |\n| --- | --- |\n| `XXXXX-B01` | `campo` |\n\n## Extras\n\n| `XXXXX-B02` | another |\n"
+		types := []config.RuleType{{Letter: "B", Sections: []string{"Rules"}}, {Letter: "E", Sections: []string{"Errors / Failures"}}}
+		msg := unclaimedSections(spec, types, citingTitles(nil))
+		if strings.Contains(msg, "Rule uses") || !strings.Contains(msg, "Extras") {
+			t.Errorf("Rule uses cites, Extras catalogues: %q", msg)
+		}
+	})
+}

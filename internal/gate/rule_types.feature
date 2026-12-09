@@ -2,7 +2,7 @@
 # @anchors
 #   code: RTFRL
 #   ref: RLTYR
-#   updated_at: 2026-10-03
+#   updated_at: 2026-12-09
 #   layer: feature
 
 @RLTYR
@@ -149,3 +149,9 @@ Feature: RuleTypes — the rule vocabulary is extensible, but it must be declare
     When the gate confronts it
     Then it returns Pass, because a section that catalogues nothing has no traceability
       to defend, whatever its shape
+
+  @RLTYR-B13 @unit-level
+  Scenario: A section whose rows cite rules is not charged as a catalogue with no letter
+    Given rule_types with B under "Rules" and E under "Errors / Failures", and a spec with a "Rule uses" table and an "Extras" table opening with codes
+    When rule-types confronts the sections
+    Then "Extras" is charged and "Rule uses" is not

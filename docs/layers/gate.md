@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:5cca0a59cb828e59 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:79ae8a381c0a4a24 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 110 units and 1597 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 110 units and 1598 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APSPP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -4318,6 +4318,8 @@ exist.
 - **RLTYR-B11** — A declared section that is NOT in `sections_require_code` is not charged: it merely enumerates values, and demanding a rule of an index would invent a duty.
 
 - **RLTYR-B12** — A project that does not use `sections_require_code` changes no behaviour — the ruler is born opt-in, or it would accuse an entire existing base at once.
+
+- **RLTYR-B13** — A section whose rows cite rules — what each rule uses, the open decisions, the navigation, the state flow, the events, a change history, a plan's revisions —, known by the catalog's titles and the ones the project declares, is not charged as a section cataloguing rules with no letter: its rows open with a code and define none. (`unclaimedSections`, `citingTitles`)
 
 - **RLTYR-I01** — A spec with no rule code at all is not this gate's problem. Demanding a catalogue here would duplicate `spec-complete`, which is who charges the existence of a catalogued rule.
 

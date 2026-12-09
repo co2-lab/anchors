@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:32b7371bf6cc07e7 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:347201ae7e4da3ea — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -6367,6 +6367,8 @@ is what the test proves.
 - [The gate does not judge whether the letter suits the rule](layers/gate.md#rltyr--ruletypes--the-rule-vocabulary-is-extensible-but-it-must-be-declared) `RLTYR-X03`
 
 - [The gate charges traceability, not format](layers/gate.md#rltyr--ruletypes--the-rule-vocabulary-is-extensible-but-it-must-be-declared) `RLTYR-X04`
+
+- [A section whose rows cite rules is not charged as a catalogue with no letter](layers/gate.md#rltyr--ruletypes--the-rule-vocabulary-is-extensible-but-it-must-be-declared) `RLTYR-B13`
 
 - [The sections are read in any language and by position](layers/gate.md#rlusg--ruleuses--each-rule-says-what-it-uses-and-what-it-uses-exists) `RLUSG-B01`
 

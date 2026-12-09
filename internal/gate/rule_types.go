@@ -110,7 +110,7 @@ func checkRuleTypes(content string, n mapx.Node, root string, g *mapx.Graph, cfg
 	}
 
 	// (2) SEÇÃO QUE CATALOGA REGRAS mas cujo título nenhuma letra reivindica.
-	if msg := unclaimedSections(content, cfg.RuleTypes); msg != "" {
+	if msg := unclaimedSections(content, cfg.RuleTypes, citingTitles(cfg)); msg != "" {
 		return Fail, msg
 	}
 
@@ -168,7 +168,7 @@ func definesRuleRE() *regexp.Regexp {
 // unclaimedSections acha seções que catalogam regras (DEFINEM ao menos um código) sob um
 // título que nenhuma entrada do vocabulário declara. Seções sem código, ou que só citam
 // códigos alheios, são ignoradas — o gate cobra rastreabilidade, não formato.
-func unclaimedSections(content string, types []config.RuleType) string {
+func unclaimedSections(content string, types []config.RuleType, citing map[string]bool) string {
 	claimed := map[string]bool{}
 	for _, rt := range types {
 		for _, s := range rt.Sections {
@@ -190,6 +190,13 @@ func unclaimedSections(content string, types []config.RuleType) string {
 		}
 		key := normalizeSection(cur)
 		if claimed[key] || seen[key] {
+			continue
+		}
+		// A section whose rows CITE rules — what each rule uses, the open decisions, the
+		// navigation… — opens its rows with a code and catalogues none: declaring it under a
+		// letter would read its citations as rules (reported from a project: every spec's
+		// "Rule uses" was charged). The same sections the duplicates of this gate leave out.
+		if citing[key] {
 			continue
 		}
 		// Um título que É o próprio código (ex.: "### OCHIX-P01: Limite…") não é uma
