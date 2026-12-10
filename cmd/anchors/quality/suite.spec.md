@@ -61,7 +61,7 @@ coverage, or the check over the run's own scope: the same changed files, or the 
 | `STPRS-B16` | A run whose timeouts came under the threshold is not retried, and says the load and the threshold. |
 | `STPRS-B17` | A failed assertion is never retried, and a suite without `retry_on_load:` retries nothing. |
 | `STPRS-B18` | An argument names a layer when one is declared by that name, and a file of the project otherwise: the file joins `--changed`, as the comma would. One that is neither is refused as an undeclared layer, the error saying what an argument is. |
-| `STPRS-B19` | A mutation suite may declare `nothing_to_mutate`, a regular expression over the run's output: a targeted run that passes, writes no report and says it records each file it was handed as measured at its revision, with no mutant — the tool that finds nothing to mutate writes no report at all. A report the run did write is ingested as always. (`standInReport`, `saidNothingToMutate`, `execAtRootTail`) |
+| `STPRS-B19` | A mutation suite may declare `nothing_to_mutate`, a regular expression over the run's output: a targeted run that passes, writes no report and says it records each file it was handed as measured at its revision, with no mutant — for a tool that writes no report when it finds nothing to mutate; a report that omits the file already records it. A report the run did write is ingested as always. (`standInReport`, `saidNothingToMutate`, `execAtRootTail`) |
 | `STPRS-B12` | An incremental run hands each suite only the impact files its `paths:` cover; a suite the impact path does not reach says so and runs nothing. |
 
 ## Invariants

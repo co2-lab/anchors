@@ -3197,9 +3197,10 @@ type Suite struct {
 	// the test where it failed; empty, the built-in patterns.
 	TimeoutPattern string `yaml:"timeout_pattern,omitempty"`
 	// NothingToMutate is a regular expression over a mutation run's output that says the
-	// tool found nothing to mutate — a tool that then writes no report at all (Stryker:
-	// "It's a mutant-free world"). A targeted run that matches it and wrote no report records
-	// its files as measured, with no mutant, at their revision.
+	// tool found nothing to mutate, for a tool that then writes no report at all — one that
+	// writes a report omitting the file needs nothing (Stryker does). A targeted run that
+	// matches it and wrote no report records its files as measured, with no mutant, at their
+	// revision.
 	NothingToMutate string `yaml:"nothing_to_mutate,omitempty"`
 }
 

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:d2857fa9b5804415 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:6f51044b2ceac3b6 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -3634,7 +3634,7 @@ in `layers/`.
 
 - [STPRS-B18 — An argument names a layer when one is declared by that name, and a file of the project otherwise: the file joins `--changed`, as the comma would. One that is neither is refused as an undeclared layer, the error saying what an argument is.](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map)
 
-- [STPRS-B19 — A mutation suite may declare `nothing_to_mutate`, a regular expression over the run's output: a targeted run that passes, writes no report and says it records each file it was handed as measured at its revision, with no mutant — the tool that finds nothing to mutate writes no report at all. A report the run did write is ingested as always. (`standInReport`, `saidNothingToMutate`, `execAtRootTail`)](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map)
+- [STPRS-B19 — A mutation suite may declare `nothing_to_mutate`, a regular expression over the run's output: a targeted run that passes, writes no report and says it records each file it was handed as measured at its revision, with no mutant — for a tool that writes no report when it finds nothing to mutate; a report that omits the file already records it. A report the run did write is ingested as always. (`standInReport`, `saidNothingToMutate`, `execAtRootTail`)](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map)
 
 - [STPRS-B12 — An incremental run hands each suite only the impact files its `paths:` cover; a suite the impact path does not reach says so and runs nothing.](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map)
 

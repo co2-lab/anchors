@@ -93,8 +93,7 @@ func newMutationCmd() *cobra.Command {
     run: "cd packages/backend && npx stryker run --mutate {{target}}"
     run_changed: "cd packages/backend && npx stryker run --mutate {{files}}"
     report: "packages/backend/reports/mutation/mutation.json"
-    scope: full
-    nothing_to_mutate: "mutant-free world"   # the tool's words when it writes no report`,
+    scope: full`,
 		usoLongo: `Runs what the PROJECT declared in ` + "`mutation:`" + ` and ingests the report.
 
   anchors mutation                          only the files stale and below the floor, and the never measured
@@ -117,9 +116,11 @@ instead of it being proven by the dependents.
 
 A file the tool finds nothing to mutate in — a layout of metadata, a re-export — is measured too:
 a report that lists it with no mutant, or omits a file it was handed, records it at its revision,
-and the gate skips it. A tool that writes NO report when it finds nothing to mutate says so in its
-output instead; ` + "`nothing_to_mutate:`" + ` is that phrase, as a regular expression, and a targeted run
-that passes, writes no report and prints it records its files the same way.`,
+and the gate skips it. Stryker writes such a report. Only for a tool that writes NO report when it
+finds nothing to mutate, ` + "`nothing_to_mutate:`" + ` is the phrase that tool prints then, as a regular
+expression — check your tool's own output —, and a targeted run that passes, writes no report and
+prints it records its files the same way. A run that stops with "no tests were executed" is not
+one: it found a mutant and no test to run it, and the honest answer is a test.`,
 	})
 }
 

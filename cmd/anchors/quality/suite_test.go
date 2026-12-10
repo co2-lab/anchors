@@ -785,9 +785,9 @@ func TestMutationNothingToMutate(t *testing.T) {
 	yaml := suiteLayers + `mutation:
   - layer: mutation
     run: "true"
-    run_changed: "echo mutant-free world {{files}}"
+    run_changed: "echo nothing left to mutate {{files}}"
     report: "out/mutation.json"
-    nothing_to_mutate: "mutant-free world"
+    nothing_to_mutate: "nothing left to mutate"
 `
 	files := suiteFiles()
 	files["out/.keep"] = ""
