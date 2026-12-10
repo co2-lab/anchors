@@ -25,6 +25,7 @@ import (
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/disk"
 	"github.com/co2-lab/anchors/internal/gitmeta"
+	"github.com/co2-lab/anchors/internal/machine"
 	"github.com/co2-lab/anchors/internal/mapx"
 	"github.com/co2-lab/anchors/internal/notify"
 	"github.com/co2-lab/anchors/internal/progress"
@@ -53,6 +54,9 @@ reaction:
   and a heartbeat with what runs — "running=[NOTHING]" included —, the load and the free disk.
   ⚠ disk … a limit the project declared in ` + "`disk:`" + ` went past — said once —, ✓ disk … back within.
   🧹 disk cleared … an idle place the project allows ` + "`clear: auto`" + ` was removed, below ` + "`clear_below`" + `.
+  ✗ process … a process the project watches in ` + "`processes:`" + ` went past a limit and was closed
+  (` + "`clear: auto`" + `, the default) — or ⚠ process … only said (` + "`clear: never`" + `).
+  ⚠ machine … the free memory or the load went past a limit ` + "`processes.machine`" + ` declares.
 
 A project that declares ` + "`disk:`" + ` has its disk measured again, apart and at a low priority, when
 the saved measure is older than "disk_every" in the monitor block (default 6h, off never).
@@ -235,6 +239,9 @@ func runMonitor(w io.Writer, root string, set runs.Settings, untilDone, once boo
 			diskApart(root, "--clear", "--auto")
 		} else if measure {
 			diskApart(root, "--measure")
+		}
+		for _, l := range watchProcesses(st, root, set, procs, snap, now) {
+			fmt.Fprintln(w, l)
 		}
 		runs.Prune(root, set.Keep, set.MaxAge, now)
 		if err := runs.SaveState(root, watcher, st); err != nil {
@@ -845,4 +852,45 @@ func diskApart(root string, what ...string) {
 		return
 	}
 	go func() { _ = c.Wait() }()
+}
+
+// watchProcesses reads the processes the project declares in `processes:` against their limits
+// for this machine, closes what the project lets Anchors close, and says the machine's limits
+// past. The folders of only the processes a pattern matches are read: reading every process's
+// folder costs a system call each.
+func watchProcesses(st *runs.State, root string, set runs.Settings, procs []runs.Proc, snap runs.Snapshot, now time.Time) []string {
+	p := set.Processes
+	if p == nil {
+		return nil
+	}
+	m := config.Machine{CPUs: float64(runtime.NumCPU()), Memory: machine.TotalMemory()}
+	var lines []string
+	if len(p.Watch) > 0 {
+		var pids []int
+		for _, pr := range procs {
+			for _, w := range p.Watch {
+				if re := w.Regexp(); re != nil && re.MatchString(pr.Cmd) {
+					pids = append(pids, pr.PID)
+					break
+				}
+			}
+		}
+		if len(pids) > 0 {
+			cwds := runs.Cwds(pids)
+			for i := range procs {
+				if c, ok := cwds[procs[i].PID]; ok && procs[i].Cwd == "" {
+					procs[i].Cwd = c
+				}
+			}
+		}
+		var wt *config.DiskWorktrees
+		if set.Disk != nil {
+			wt = set.Disk.Worktrees
+		}
+		found := runs.WatchProcs(st, p, procs, runs.Stats(), disk.WorktreeDirs(root, wt), m, os.Getpid(), now)
+		lines = append(lines, runs.ProcLines(st, root, found, now, runs.Terminate, runs.Kill)...)
+	}
+	free, hasFree := machine.FreeMemory()
+	lines = append(lines, runs.MachineTick(st, p, m, free, hasFree, snap.Load, snap.HasLoad)...)
+	return lines
 }

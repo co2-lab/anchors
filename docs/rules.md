@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:2d071f6fbe40e9e4 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:86102c6f2391abdd — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2534,6 +2534,10 @@ in `layers/`.
 
 - [LDCMS-B04 — With `--disk --clear` the command removes, guarded, the idle places the clearing plans and says what it removed and what it kept and why; `--dry-run` says it and removes nothing; `--auto` is the monitor's — only `clear: auto` items, only below `clear_below`, until above `warn_free`. A project with no `disk:` or no measure is refused, saying how to have one. (`runDiskClear`, `diskGuard`)](layers/comando.md#ldcms--loadcommand--what-the-machine-lends-its-runs-and-who-holds-it)
 
+- [LDCMS-B05 — With `--procs` the command says the machine — CPUs, memory, free memory —, the limits declared for it, each watched kind with its limits for this machine, and the project's watched processes with their age and memory, marking those past `max_age`. A project with no `processes:` is told how to declare. (`runProcs`)](layers/comando.md#ldcms--loadcommand--what-the-machine-lends-its-runs-and-who-holds-it)
+
+- [LDCMS-B06 — A place a process works in is in use however the path reaches it: the place is confronted by its real path, links resolved, as the system says a process's folder. (`diskGuard`)](layers/comando.md#ldcms--loadcommand--what-the-machine-lends-its-runs-and-who-holds-it)
+
 ### [MGCMM — MigrateCommand — the command the format error promises, bringing the map and the config up to this binary's format](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
 
 - [MGCMM-B01 — One run brings both the map and the config to the binary's current format, each reported as migrated from its old format.](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
@@ -4144,6 +4148,8 @@ in `layers/`.
 
 - [DSWTD-B04 — An item allows Anchors to clear its idle places on its own with `clear: auto`, only as a `cache` or a `build`; the project then says below how much free space the clearing starts, `clear_below`, at or under `warn_free`. (`AutoClear`, `Clearable`, `ClearBelowBytes`)](layers/config.md#dswtd--diskwatch--what-the-project-writes-on-disk-and-asks-anchors-to-watch)
 
+- [DSWTD-B05 — The free-space limits and an item's `max` are read against the machine and the volume: a share is of the volume, and a tier is picked by the machine's CPUs and memory. (`WarnFreeBytes`, `ClearBelowBytes`, `MaxBytes`)](layers/config.md#dswtd--diskwatch--what-the-project-writes-on-disk-and-asks-anchors-to-watch)
+
 - [DSWTD-E01 — A size, a window, a level, a name or a path the domain does not accept.](layers/config.md#dswtd--diskwatch--what-the-project-writes-on-disk-and-asks-anchors-to-watch)
 
 ### [DCRQA — DocsRequired — which aggregate documentation a change of a unit obliges to touch](layers/config.md#dcrqa--docsrequired--which-aggregate-documentation-a-change-of-a-unit-obliges-to-touch)
@@ -4171,6 +4177,16 @@ in `layers/`.
 - [EXSYX-B01 — Each system declares its name, the pattern of a call to it, the suite layers that reach it, the API version the project speaks, and the days a recording lives. (`ExternalSystem`, `CallsRE`, `MaxAgeDays`)](layers/config.md#exsyx--externalsystems--the-real-systems-the-code-talks-to-and-the-suites-that-reach-them)
 
 - [EXSYX-E01 — A system with no name or a repeated one, an empty or invalid `calls`, no `proven_by`, or a `max_age` that is not a number of days.](layers/config.md#exsyx--externalsystems--the-real-systems-the-code-talks-to-and-the-suites-that-reach-them)
+
+### [LMTSI — Limit — a threshold that depends on the machine it runs on](layers/config.md#lmtsi--limit--a-threshold-that-depends-on-the-machine-it-runs-on)
+
+- [LMTSI-B01 — A limit is read as one value or as a list of tiers, and written back as it was written. (`Limit`, `UnmarshalYAML`, `MarshalYAML`, `Single`, `IsSet`, `IsZero`)](layers/config.md#lmtsi--limit--a-threshold-that-depends-on-the-machine-it-runs-on)
+
+- [LMTSI-B02 — For a machine, the first tier whose condition holds is the one, a tier with no condition is the default, and the one picked says which it was; with none for the machine, the limit is not set there. (`Pick`)](layers/config.md#lmtsi--limit--a-threshold-that-depends-on-the-machine-it-runs-on)
+
+- [LMTSI-B03 — A value reads as a count — a number, or a share of the whole asked — or as bytes — a size, or a share of the whole asked. (`Count`, `Bytes`)](layers/config.md#lmtsi--limit--a-threshold-that-depends-on-the-machine-it-runs-on)
+
+- [LMTSI-E01 — A limit that is neither a value nor a list, a tier with no value or a value of the wrong kind, or a condition that is empty or does not read.](layers/config.md#lmtsi--limit--a-threshold-that-depends-on-the-machine-it-runs-on)
 
 ### [LDOAA — Workload — what each kind of run costs, so heavy runs wait for one another](layers/config.md#ldoaa--workload--what-each-kind-of-run-costs-so-heavy-runs-wait-for-one-another)
 
@@ -4249,6 +4265,14 @@ in `layers/`.
 - [PCSPP-E04 — An empty list of requirements, or a requirement inside a list that would itself refuse the configuration.](layers/config.md#pcspp--pipeline--the-stages-a-workflow-asks-about-what-each-requires-and-what-validates-it)
 
 - [PCSPP-E05 — `when:` names no file (`changed:` empty or absent), a pattern that is no glob, or a key it does not know.](layers/config.md#pcspp--pipeline--the-stages-a-workflow-asks-about-what-each-requires-and-what-validates-it)
+
+### [PRCSS — Processes — the processes the project starts and may forget, and the machine's limits](layers/config.md#prcss--processes--the-processes-the-project-starts-and-may-forget-and-the-machines-limits)
+
+- [PRCSS-B01 — The project names each kind of process by a pattern, with its limits, the window it must stay over a memory or CPU limit before it counts (5 minutes by default), and the machine's limits. (`Processes`, `ProcessWatch`, `MachineLimits`, `SustainedFor`, `MaxAgeFor`, `Regexp`)](layers/config.md#prcss--processes--the-processes-the-project-starts-and-may-forget-and-the-machines-limits)
+
+- [PRCSS-B02 — A process past a limit is closed by default; `clear: never` only says it. (`AutoClose`)](layers/config.md#prcss--processes--the-processes-the-project-starts-and-may-forget-and-the-machines-limits)
+
+- [PRCSS-E01 — A kind with no name or one twice, no pattern or one that does not compile, no limit at all, a window that does not read, or a clear that is neither auto nor never.](layers/config.md#prcss--processes--the-processes-the-project-starts-and-may-forget-and-the-machines-limits)
 
 ### [PSRVA — PushReview — the evidence each push carries: a review of its commits and the judgments they reach](layers/config.md#psrva--pushreview--the-evidence-each-push-carries-a-review-of-its-commits-and-the-judgments-they-reach)
 
@@ -8060,6 +8084,8 @@ in `layers/`.
 
 - [DSKIX-B09 — A clearing takes what it removed out of the saved measure, so what reads it does not count it again before the next measure. (`Forget`)](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
 
+- [DSKIX-B10 — The project's folders a process may work in are its root, git's worktrees and the folders the declared worktree paths find, each once, without measuring them. (`WorktreeDirs`)](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
+
 - [DSKIX-E01 — The volume cannot be read — the root does not exist —, or a path inside the tree cannot be read while it is walked.](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
 
 - [DSKIX-E02 — A worktree's repository does not answer git.](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
@@ -8319,6 +8345,14 @@ in `layers/`.
 - [PNDCP-X01 — The unit does not decide what an open decision is: it delegates the count to the check's rule.](layers/infra.md#pndcp--pendingdecisions--the-doctor-lists-the-specs-that-still-hold-open-decisions-the-heaviest-first)
 
 - [PNDCP-E01 — A spec node's file cannot be read.](layers/infra.md#pndcp--pendingdecisions--the-doctor-lists-the-specs-that-still-hold-open-decisions-the-heaviest-first)
+
+### [PRHLP — ProcessHealth — the doctor says the project's processes past their age](layers/infra.md#prhlp--processhealth--the-doctor-says-the-projects-processes-past-their-age)
+
+- [PRHLP-B01 — A project with no `processes:` is told, as an observation, how to name the processes it starts and their limits. (`checkProcesses`)](layers/infra.md#prhlp--processhealth--the-doctor-says-the-projects-processes-past-their-age)
+
+- [PRHLP-B02 — Each watched process past its `max_age` is a warning with its age, its limits on this machine, its command and how to end it. (`checkProcesses`)](layers/infra.md#prhlp--processhealth--the-doctor-says-the-projects-processes-past-their-age)
+
+- [PRHLP-E01 — The process table cannot be read.](layers/infra.md#prhlp--processhealth--the-doctor-says-the-projects-processes-past-their-age)
 
 ### [SPSCS — SpecSections — the doctor tells when most specs of a layer lack a section a gate needs to see](layers/infra.md#spscs--specsections--the-doctor-tells-when-most-specs-of-a-layer-lack-a-section-a-gate-needs-to-see)
 
@@ -8882,6 +8916,14 @@ in `layers/`.
 
 - [LDQUS-B06 — A lease or a waiter whose process died is dropped at the next read under the lock.](layers/infra.md#ldqus--loadqueue--the-machines-runs-admitted-by-what-they-cost)
 
+### [MCHNA — Machine — the machine a limit is read against](layers/infra.md#mchna--machine--the-machine-a-limit-is-read-against)
+
+- [MCHNA-B01 — The machine's free memory is read on each system — what it can give without swapping on macOS, `MemAvailable` on Linux, the available physical memory on Windows —, and its total. (`FreeMemory`, `TotalMemory`, `parseVMStat`, `parseMeminfo`)](layers/infra.md#mchna--machine--the-machine-a-limit-is-read-against)
+
+- [MCHNA-B02 — The machine a limit is read against is its CPUs and its physical memory. (`This`)](layers/infra.md#mchna--machine--the-machine-a-limit-is-read-against)
+
+- [MCHNA-E01 — The system does not say its memory, or reading it fails.](layers/infra.md#mchna--machine--the-machine-a-limit-is-read-against)
+
 ### [NTFYO — Notify — the events Anchors produces, said where the project listens](layers/infra.md#ntfyo--notify--the-events-anchors-produces-said-where-the-project-listens)
 
 - [NTFYO-B01 — An event goes, as an incoming webhook's message — its text, the route's channel, `anchors` as the sender —, to every route that takes it by name or by family, and to none other. (`Send`)](layers/infra.md#ntfyo--notify--the-events-anchors-produces-said-where-the-project-listens)
@@ -9196,6 +9238,14 @@ in `layers/`.
 
 - [MNTRS-B24 — When the volume falls below `clear_below` and the project allows an item `clear: auto`, the monitor starts the automatic clearing apart, at most once per 30 minutes while it stays below; each removal recorded since its last tick is said, with how the place is made again. (`DiskTickClearing`, `diskApart`)](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
 
+- [MNTRS-B25 — A process of the project — its folder under the root or one of its worktrees — whose command line a declared pattern matches is past a limit when it lived past `max_age`, or stayed over `max_memory` or `max_cpu`, read for this machine, for the whole `sustained` window; the monitor and what it runs under, and a process whose folder the system does not say, are never watched. (`WatchProcs`)](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
+
+- [MNTRS-B26 — A process past a limit is asked to end, said and recorded, and ended by force when it is still there after 10 seconds; with `clear: never`, or where the system does not say the processes' folders, it is only said, once. (`ProcLines`, `Terminate`, `Kill`)](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
+
+- [MNTRS-B27 — Each machine limit the project declared — free memory below `warn_free_memory`, the load past `warn_load` — is said once while it lasts, and again when it is back within. (`MachineTick`)](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
+
+- [MNTRS-B28 — The project's watched processes are said with their age, memory and limits as they read on this machine, each limit with the tier it came from. (`ProcRows`, `LimitsFor`, `ReadProcRows`)](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
+
 - [MNTRS-I01 — Every run that ended is said, and said once: across ticks and re-armed monitors, no ended run is silent and none is repeated.](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
 
 - [MNTRS-E01 — A `monitor:` value that does not read — a duration that is not positive, a pattern that does not compile.](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
@@ -9221,6 +9271,8 @@ in `layers/`.
 - [RNSUX-B09 — A session marked active keeps the latest moment it was marked; reading them gives each session's last mark; a session with no name marks nothing. (`MarkSeen`, `LastSeen`)](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
 
 - [RNSUX-B10 — The working directories are read by the PATH's `lsof`, else by the system's own (`/usr/sbin/lsof` on macOS): a short PATH — a git hook's, a CI step's — still reads them. (`lsofPath`)](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
+
+- [RNSUX-B11 — Each process's resident memory and age are read from the system — `ps` where there is one, the process table on Windows —, and a process is asked to end, or ended by force, the same way on each system. (`Stats`, `parsePSStats`, `Terminate`, `Kill`)](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
 
 - [RNSUX-I01 — A reader never sees half a record: a record is written to a temporary file and renamed.](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
 

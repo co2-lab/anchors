@@ -10,6 +10,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"time"
 
@@ -17,6 +18,7 @@ import (
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/disk"
 	"github.com/co2-lab/anchors/internal/load"
+	"github.com/co2-lab/anchors/internal/machine"
 	"github.com/co2-lab/anchors/internal/runs"
 	"github.com/spf13/cobra"
 )
@@ -26,7 +28,7 @@ import (
 // and project on the machine.
 
 func newLoadCmd() *cobra.Command {
-	var asJSON, showDisk, measure, clear, dryRun, auto bool
+	var asJSON, showDisk, measure, clear, dryRun, auto, showProcs bool
 	cmd := &cobra.Command{
 		Use:   "load",
 		Short: "Show what the machine lends its runs, the runs holding it and the runs waiting (`load:`)",
@@ -52,9 +54,17 @@ first and the largest first — never a ` + "`record`" + ` or ` + "`work`" + `, 
 never a place a process works in or under which git tracks a file, each confronted again before
 it goes and recorded in .anchors/disk-cleared.jsonl. --dry-run says what it would remove and
 what it keeps, and why. --auto is the monitor's: only the items with ` + "`clear: auto`" + `, only when the
-volume is below ` + "`clear_below`" + `, and only until it is back above ` + "`warn_free`" + `.`,
+volume is below ` + "`clear_below`" + `, and only until it is back above ` + "`warn_free`" + `.
+
+With --procs, the processes the project declares in ` + "`processes:`" + ` — each with its age, its memory
+and its limits as they read on this machine, the tier a limit came from —, and the machine's free
+memory and load against the limits declared for it. The monitor watches them and closes, by
+default, a process past a limit; ` + "`anchors guide processes`" + ` says how to declare.`,
 		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
+			if showProcs {
+				return runProcs(cmd)
+			}
 			if showDisk || measure || clear {
 				if clear {
 					return runDiskClear(cmd, dryRun, auto)
@@ -73,6 +83,7 @@ volume is below ` + "`clear_below`" + `, and only until it is back above ` + "`w
 		},
 	}
 	cmd.Flags().BoolVar(&showDisk, "disk", false, "say what the project holds on disk: its volume, the outputs `disk.watch` declares, its worktrees")
+	cmd.Flags().BoolVar(&showProcs, "procs", false, "say the project's processes `processes:` watches — age, memory, limits for this machine — and the machine's free memory and load against its limits")
 	cmd.Flags().BoolVar(&clear, "clear", false, "with --disk, remove the idle places of the cache and build items, guarded (see above)")
 	cmd.Flags().BoolVar(&dryRun, "dry-run", false, "with --clear, say what would be removed and what is kept, and why, removing nothing")
 	cmd.Flags().BoolVar(&auto, "auto", false, "with --clear, the monitor's clearing: only `clear: auto` items, only below `clear_below`, until above `warn_free`")
@@ -189,12 +200,12 @@ func runDiskClear(cmd *cobra.Command, dryRun, auto bool) error {
 	}
 	var need int64
 	if auto {
-		below := d.ClearBelowBytes()
+		below := d.ClearBelowBytes(machine.This(), vol.Total)
 		if below == 0 || vol.Free >= below {
 			fmt.Fprintf(w, "volume %s free, not below clear_below — nothing to clear\n", disk.Size(vol.Free))
 			return nil
 		}
-		need = d.WarnFreeBytes() - vol.Free
+		need = d.WarnFreeBytes(machine.This(), vol.Total) - vol.Free
 	}
 	snap, err := disk.Load(root)
 	if err != nil {
@@ -259,6 +270,10 @@ func diskGuard() disk.Guard {
 		if len(cwds) == 0 && len(procs) > 0 {
 			return true, "the processes' folders cannot be read on this system"
 		}
+		// The system says a process's folder with its links resolved: so is the place.
+		if real, err := filepath.EvalSymlinks(abs); err == nil {
+			abs = real
+		}
 		top := worktreeTop(abs)
 		for _, p := range procs {
 			if p.PID == self {
@@ -293,4 +308,59 @@ func worktreeTop(p string) string {
 func insideDir(p, dir string) bool {
 	rel, err := filepath.Rel(dir, p)
 	return err == nil && rel != ".." && !strings.HasPrefix(rel, ".."+string(filepath.Separator))
+}
+
+// runProcs says the project's watched processes and the machine against its limits.
+func runProcs(cmd *cobra.Command) error {
+	root := common.ProjectRoot(cmd)
+	if root == "" {
+		return fmt.Errorf("no anchors.yaml here or above: --procs reads a project")
+	}
+	cfg, err := common.LoadConfig(root)
+	if err != nil {
+		return err
+	}
+	w := cmd.OutOrStdout()
+	m := config.Machine{CPUs: float64(runtime.NumCPU()), Memory: machine.TotalMemory()}
+	fmt.Fprintf(w, "machine    %.0f CPU, %s\n", m.CPUs, disk.Size(m.Memory))
+	if free, ok := machine.FreeMemory(); ok {
+		fmt.Fprintf(w, "free       %s of memory\n", disk.Size(free))
+	}
+	if cfg == nil || cfg.Processes == nil {
+		fmt.Fprintln(w, "processes  — the project declares no `processes:` (`anchors guide processes`)")
+		return nil
+	}
+	if mach := cfg.Processes.Machine; mach != nil {
+		if b, tier, ok := mach.WarnFreeMemory.Bytes(m, m.Memory); ok {
+			fmt.Fprintf(w, "warned     below %s free memory (%s)\n", disk.Size(b), tier)
+		}
+		if c, tier, ok := mach.WarnLoad.Count(m, m.CPUs); ok {
+			fmt.Fprintf(w, "warned     past a load of %.1f (%s)\n", c, tier)
+		}
+	}
+	for _, pw := range cfg.Processes.Watch {
+		fmt.Fprintf(w, "watch      %s /%s/ — %s\n", pw.Name, pw.Pattern, runs.LimitsFor(pw, m))
+	}
+	rows, ok := runs.ReadProcRows(root, cfg, m)
+	if !ok {
+		return fmt.Errorf("the process table could not be read")
+	}
+	if len(rows) == 0 {
+		fmt.Fprintln(w, "running    — no watched process of the project")
+	}
+	for _, r := range rows {
+		past := ""
+		if r.PastAge {
+			past = " ⚠ past max_age"
+		}
+		fmt.Fprintf(w, "running    %s pid %d, %s old, %s%s — %s\n", r.Watch, r.PID, disk.Age(r.Age), disk.Size(r.RSS), past, clip(r.Cmd))
+	}
+	return nil
+}
+
+func clip(s string) string {
+	if r := []rune(s); len(r) > 80 {
+		return string(r[:77]) + "..."
+	}
+	return s
 }

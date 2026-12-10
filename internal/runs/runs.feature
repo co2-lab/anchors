@@ -78,3 +78,9 @@ Feature: ProcessRuns — the record of the project's long processes, and the ope
     Given a PATH without the system's sbin
     When the lsof to run is chosen
     Then it is the system's own, which exists
+
+  @RNSUX-B11 @unit-level
+  Scenario: A process's memory and age are read, and it is asked to end, then forced
+    Given the output of ps with memory and elapsed time, and two processes started for the test
+    When the stats are read, the first is asked to end and the second is forced
+    Then each process says its memory and age, and both end

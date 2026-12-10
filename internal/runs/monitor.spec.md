@@ -55,6 +55,10 @@ configuration too.
 | `MNTRS-B22` | Each disk limit the project declared that the volume or the saved measure goes past is said once, while it lasts, and said again when it is back within — the free space read on every tick, the rest from the saved measure. (`DiskTick`) |
 | `MNTRS-B23` | A project that declares `disk:` has its disk measured again when the saved measure is older than `monitor.disk_every` (default 6h, `off` never), apart from the monitor and at a low priority; a measure started and not yet saved is not started again within that interval. (`DiskTick`, `Configure`, `diskApart`) |
 | `MNTRS-B24` | When the volume falls below `clear_below` and the project allows an item `clear: auto`, the monitor starts the automatic clearing apart, at most once per 30 minutes while it stays below; each removal recorded since its last tick is said, with how the place is made again. (`DiskTickClearing`, `diskApart`) |
+| `MNTRS-B25` | A process of the project — its folder under the root or one of its worktrees — whose command line a declared pattern matches is past a limit when it lived past `max_age`, or stayed over `max_memory` or `max_cpu`, read for this machine, for the whole `sustained` window; the monitor and what it runs under, and a process whose folder the system does not say, are never watched. (`WatchProcs`) |
+| `MNTRS-B26` | A process past a limit is asked to end, said and recorded, and ended by force when it is still there after 10 seconds; with `clear: never`, or where the system does not say the processes' folders, it is only said, once. (`ProcLines`, `Terminate`, `Kill`) |
+| `MNTRS-B27` | Each machine limit the project declared — free memory below `warn_free_memory`, the load past `warn_load` — is said once while it lasts, and again when it is back within. (`MachineTick`) |
+| `MNTRS-B28` | The project's watched processes are said with their age, memory and limits as they read on this machine, each limit with the tier it came from. (`ProcRows`, `LimitsFor`, `ReadProcRows`) |
 
 ## Invariants
 

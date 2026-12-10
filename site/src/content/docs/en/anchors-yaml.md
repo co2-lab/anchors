@@ -734,6 +734,42 @@ disk:
 
 ---
 
+## `processes` — what the project starts, and what it forgets running
+
+A project starts processes that outlive their purpose: test workers that never exit, a dev server
+from yesterday, a watcher an agent left behind. The project names them by a pattern of their
+command line, with the limits past which one is stuck or runaway; the monitor closes one past a
+limit unless it says `clear: never`.
+
+```yaml
+processes:
+  watch:
+    - name: test workers
+      pattern: 'jest-worker'
+      max_age: 2h
+      max_memory: 25%           # of the machine's memory, or a size
+      max_cpu:                  # by the machine it runs on
+        - when: {cpus: "<=2"}
+          value: 1
+        - when: {cpus: ">6"}
+          value: 4
+        - value: 2
+      sustained: 5m             # over a memory or CPU limit this long to count
+  machine:
+    warn_free_memory: 10%
+    warn_load: 100%             # of the machine's CPUs
+```
+
+Every limit — here and in `disk:` — is one value, a share (`50%` of the machine, or of the volume
+for a disk limit), or tiers by the machine's `cpus` and `memory`, the first that holds winning.
+A process is closed only when it is the project's — its folder under the root or one of its
+worktrees —, never the monitor or what it runs under; where the system does not say the processes'
+folders, as Windows, it is only said. Each closing is recorded in `.anchors/procs-closed.jsonl`.
+`anchors load --procs` says the limits as they read on this machine; `anchors guide processes` has
+the whole of it.
+
+---
+
 ## `enabled` — the panic button
 
 ```yaml

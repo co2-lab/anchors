@@ -163,3 +163,27 @@ Feature: RunMonitor — reading the project's runs tick by tick: what started, s
     Given a project allowing clear auto with clear_below at 10 GB, and a removal recorded
     When ticks read 5 GB free, again a minute later, and with no item allowing it
     Then the first starts a clearing and says the removal, the second starts none, and without an item allowing it none starts
+
+  @MNTRS-B25 @unit-level
+  Scenario: A watched process past a limit is found, only the project's
+    Given processes matching a pattern — one past max_age, one over max_cpu for the sustained window, one over it only for a moment, one outside the project, and the monitor's own parent
+    When the processes are watched
+    Then the old one and the sustained one are found, and none of the others
+
+  @MNTRS-B26 @unit-level
+  Scenario: A process past a limit is asked to end, then forced, and recorded
+    Given a process past its limit with clear auto, and another with clear never
+    When ticks pass, the second after the grace
+    Then the first is asked to end and recorded, then forced, and the second is only said, once
+
+  @MNTRS-B27 @unit-level
+  Scenario: A machine limit past is said once, and again when it is back
+    Given a machine warned below 10% free memory
+    When ticks read 5%, 4% and 20% free
+    Then the first says it, the second says nothing, and the third says it is back within
+
+  @MNTRS-B28 @unit-level
+  Scenario: The watched processes are said with their limits for this machine
+    Given a kind with limits in tiers and a process of the project it matches
+    When the rows are asked on a machine of 8 CPUs
+    Then the process is said with its age and memory, and the limit with the tier it came from

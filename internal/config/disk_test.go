@@ -29,8 +29,8 @@ func TestDiskWatch_declared(t *testing.T) {
 	}
 	d := c.Disk
 	it := d.Watch[0]
-	if d.WarnFreeBytes() != 50<<30 || it.Name != "deps" || it.DiskLevel() != "build" || it.Regenerate != "pnpm install" ||
-		it.MaxBytes() != 10<<30 || it.IdleFor() != 48*time.Hour || d.Worktrees.StaleFor() != 12*time.Hour || d.Worktrees.MaxCount != 20 {
+	if d.WarnFreeBytes(Machine{}, 0) != 50<<30 || it.Name != "deps" || it.DiskLevel() != "build" || it.Regenerate != "pnpm install" ||
+		it.MaxBytes(Machine{}, 0) != 10<<30 || it.IdleFor() != 48*time.Hour || d.Worktrees.StaleFor() != 12*time.Hour || d.Worktrees.MaxCount != 20 {
 		t.Errorf("read as written: %+v %+v", d, it)
 	}
 }
@@ -50,7 +50,7 @@ func TestDiskWatch_defaults(t *testing.T) {
 	t.Run("DSWTD-B03: What the project leaves unsaid takes the default", func(t *testing.T) {})
 	var d *DiskWatch
 	var w *DiskWorktrees
-	if d.WarnFreeBytes() != 20<<30 || (DiskItem{}).IdleFor() != 72*time.Hour || w.StaleFor() != 72*time.Hour {
+	if d.WarnFreeBytes(Machine{}, 0) != 20<<30 || (DiskItem{}).IdleFor() != 72*time.Hour || w.StaleFor() != 72*time.Hour {
 		t.Errorf("20 GB and 3 days by default")
 	}
 }
@@ -78,7 +78,7 @@ func TestDiskWatch_clearing(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !c.Disk.Watch[0].AutoClear() || c.Disk.ClearBelowBytes() != 10<<30 || !Clearable("cache") || Clearable("record") {
+	if !c.Disk.Watch[0].AutoClear() || c.Disk.ClearBelowBytes(Machine{}, 0) != 10<<30 || !Clearable("cache") || Clearable("record") {
 		t.Errorf("the build allows the clearing below 10 GB: %+v", c.Disk)
 	}
 	for _, block := range []string{
@@ -90,5 +90,20 @@ func TestDiskWatch_clearing(t *testing.T) {
 		if _, err := loadDisk(t, block); err == nil || !strings.Contains(err.Error(), "disk.") {
 			t.Errorf("%q must be refused naming the key, got %v", block, err)
 		}
+	}
+}
+
+func TestDiskWatch_limitsByMachine(t *testing.T) {
+	t.Run("DSWTD-B05: The disk limits read against the machine and the volume", func(t *testing.T) {})
+	c, err := loadDisk(t, "  warn_free: 10%\n  watch:\n    - name: deps\n      paths: [node_modules]\n      max:\n        - when: {memory: \">=32GB\"}\n          value: 50GB\n        - value: 10GB\n")
+	if err != nil {
+		t.Fatal(err)
+	}
+	vol := int64(1000) << 30
+	if got := c.Disk.WarnFreeBytes(Machine{}, vol); got != 100<<30 {
+		t.Errorf("10%% of the volume: %d", got)
+	}
+	if small, big := c.Disk.Watch[0].MaxBytes(Machine{Memory: 16 << 30}, vol), c.Disk.Watch[0].MaxBytes(Machine{Memory: 64 << 30}, vol); small != 10<<30 || big != 50<<30 {
+		t.Errorf("each machine its tier: %d %d", small, big)
 	}
 }

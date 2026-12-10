@@ -91,3 +91,9 @@ Feature: Disk — what a project holds on disk, measured and saved
     Given a measure with two places of an item
     When one is cleared and forgotten
     Then the item counts only the other
+
+  @DSKIX-B10 @unit-level
+  Scenario: The project's folders are its root and its worktrees
+    Given a project with a git worktree and a declared folder of copies
+    When its folders are asked
+    Then they are the root, the worktree and the copy, each once

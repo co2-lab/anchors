@@ -268,6 +268,9 @@ type Config struct {
 	// Disk is what the project writes on disk and asks Anchors to watch (DiskWatch). Apart from
 	// `load:`, whose presence turns the run queue on.
 	Disk *DiskWatch `yaml:"disk,omitempty"`
+	// Processes are the processes the project starts and may forget, and the machine's limits
+	// (Processes).
+	Processes *Processes `yaml:"processes,omitempty"`
 	// Boundaries são as FRONTEIRAS entre camadas: o que cada uma não pode alcançar.
 	// Declarar `layers:` sem isto é desenhar a arquitetura sem defendê-la. Ver Boundary.
 	Boundaries []Boundary `yaml:"boundaries,omitempty"`
@@ -2434,6 +2437,9 @@ func Load(path string) (*Config, error) {
 		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
 	}
 	if err := validateDisk(c.Disk); err != nil {
+		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
+	}
+	if err := validateProcesses(c.Processes); err != nil {
 		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
 	}
 	if err := c.validarDialetos(); err != nil {

@@ -31,6 +31,11 @@ never a place a process works in or under which git tracks a file, each confront
 it goes and recorded in .anchors/disk-cleared.jsonl. --dry-run says what it would remove and
 what it keeps, and why. --auto is the monitor's: only the items with `clear: auto`, only when the
 volume is below `clear_below`, and only until it is back above `warn_free`.
+
+With --procs, the processes the project declares in `processes:` — each with its age, its memory
+and its limits as they read on this machine, the tier a limit came from —, and the machine's free
+memory and load against the limits declared for it. The monitor watches them and closes, by
+default, a process past a limit; `anchors guide processes` says how to declare.
 ```
 
 ## Usage
@@ -49,6 +54,7 @@ anchors load [flags]
 | `--dry-run` |  | with --clear, say what would be removed and what is kept, and why, removing nothing |
 | `--json` |  | print the capacity and what the runs hold as JSON — what another machine reads to place a run here |
 | `--measure` |  | with --disk, walk the project and its worktrees now and save the measure (minutes on a large project) |
+| `--procs` |  | say the project's processes `processes:` watches — age, memory, limits for this machine — and the machine's free memory and load against its limits |
 
 ## Project health — family
 

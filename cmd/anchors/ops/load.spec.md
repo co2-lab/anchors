@@ -27,6 +27,8 @@ and the runs waiting, from every worktree and project on the machine.
 | `LDCMS-B02` | With `--json` the capacity and what the runs hold — CPU and memory, used, running and waiting — are printed as JSON: what another machine's Anchors reads to place a run there (RMRNR). (`printLoadJSON`) |
 | `LDCMS-B03` | With `--disk` the command says what the project holds on disk — the volume, the saved measure of its declared outputs and worktrees, and what is past a declared limit with its commands —; `--measure` walks the project and saves the measure first. Outside a project it is refused. (`runDisk`, DSKIX) |
 | `LDCMS-B04` | With `--disk --clear` the command removes, guarded, the idle places the clearing plans and says what it removed and what it kept and why; `--dry-run` says it and removes nothing; `--auto` is the monitor's — only `clear: auto` items, only below `clear_below`, until above `warn_free`. A project with no `disk:` or no measure is refused, saying how to have one. (`runDiskClear`, `diskGuard`) |
+| `LDCMS-B05` | With `--procs` the command says the machine — CPUs, memory, free memory —, the limits declared for it, each watched kind with its limits for this machine, and the project's watched processes with their age and memory, marking those past `max_age`. A project with no `processes:` is told how to declare. (`runProcs`) |
+| `LDCMS-B06` | A place a process works in is in use however the path reaches it: the place is confronted by its real path, links resolved, as the system says a process's folder. (`diskGuard`) |
 
 ## Errors
 

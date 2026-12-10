@@ -50,6 +50,11 @@ outcome as the last line — for a watch that should end with the work.
 - '🧹 disk cleared <path> — <size> of <item>, made again with <command>' — the project allows
   that item 'clear: auto' and the volume fell below 'clear_below': the monitor removed an idle
   place. If a run needs it, make it again with the command said.
+- '✗ process <name> pid <n> <why> — asked to end' — a process the project watches in 'processes:'
+  went past a limit and was closed. If it was yours and still needed, start it again and say so
+  to the user: its limits may be too tight. '⚠ process … — only said' — closing is off for it.
+- '⚠ machine memory …' / '⚠ machine load …' — the machine went past a limit the project declared:
+  heavy runs now will be slow; wait or free memory before starting one.
 
 ## What the monitor sees
 

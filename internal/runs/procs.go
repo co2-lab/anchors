@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"time"
 )
 
 // Proc is one process as the operating system lists it: its id, its parent, the CPU time it
@@ -163,4 +164,29 @@ func firstFloat(s string) (float64, bool) {
 	}
 	v, err := strconv.ParseFloat(f[0], 64)
 	return v, err == nil
+}
+
+// ProcStat is what a process holds: its resident memory and how long it has lived.
+type ProcStat struct {
+	RSS int64
+	Age time.Duration
+}
+
+// parsePSStats reads `ps -axo pid=,rss=,etime=`: the resident memory in KB and the elapsed time
+// as `[[dd-]hh:]mm:ss`.
+func parsePSStats(out string) map[int]ProcStat {
+	stats := map[int]ProcStat{}
+	for _, line := range strings.Split(out, "\n") {
+		f := strings.Fields(line)
+		if len(f) < 3 {
+			continue
+		}
+		pid, err := strconv.Atoi(f[0])
+		kb, err2 := strconv.ParseInt(f[1], 10, 64)
+		if err != nil || err2 != nil {
+			continue
+		}
+		stats[pid] = ProcStat{RSS: kb * 1024, Age: time.Duration(parseCPUTime(f[2]) * float64(time.Second))}
+	}
+	return stats
 }

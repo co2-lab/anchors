@@ -37,6 +37,7 @@ often reads the saved one.
 | `DSKIX-B07` | The clearing plans its removals from the measure: only the places of a `cache` or `build` item — with auto, only the items that allow `clear: auto` —, inside the project or a measured worktree, idle past the item's window, in no worktree with work pending; the least important first and the largest first, until the bytes asked are freed (all of them when none is asked); what it keeps it says, with why. (`Plan`) |
 | `DSKIX-B08` | Each planned place is confronted again before it goes — still there, still idle measured anew, no process working in it, no file under it tracked by git (git that cannot answer is taken as tracking) —, removed, and recorded with when, what, how much and how it is made again; the records are read back after a moment. (`Clear`, `GitTracks`, `ReadCleared`) |
 | `DSKIX-B09` | A clearing takes what it removed out of the saved measure, so what reads it does not count it again before the next measure. (`Forget`) |
+| `DSKIX-B10` | The project's folders a process may work in are its root, git's worktrees and the folders the declared worktree paths find, each once, without measuring them. (`WorktreeDirs`) |
 
 ## Errors
 

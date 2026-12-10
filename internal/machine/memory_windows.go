@@ -1,10 +1,10 @@
 // @anchors
 //   code: MWAMM
-//   ref: LDQUS
+//   ref: MCHNA
 
 //go:build windows
 
-package load
+package machine
 
 import (
 	"unsafe"
@@ -34,4 +34,13 @@ func totalMemory() int64 {
 		return 0
 	}
 	return int64(m.TotalPhys)
+}
+
+// freeMemory is the physical memory available, in bytes; 0 when it cannot be read.
+func freeMemory() int64 {
+	m := memoryStatusEx{Length: uint32(unsafe.Sizeof(memoryStatusEx{}))}
+	if r, _, _ := globalMemoryStatusEx.Call(uintptr(unsafe.Pointer(&m))); r == 0 {
+		return 0
+	}
+	return int64(m.AvailPhys)
 }

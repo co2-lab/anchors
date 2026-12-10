@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/machine"
 )
 
 // Size says bytes in the unit that reads best.
@@ -36,8 +37,10 @@ func Age(d time.Duration) string {
 		return fmt.Sprintf("%dd", int(d.Hours()/24))
 	case d >= time.Hour:
 		return fmt.Sprintf("%dh", int(d.Hours()))
+	case d >= time.Minute:
+		return fmt.Sprintf("%dm", int(d.Minutes()))
 	}
-	return fmt.Sprintf("%dm", int(d.Minutes()))
+	return fmt.Sprintf("%ds", int(d.Seconds()))
 }
 
 // Warning is one thing past a limit the project declared.
@@ -54,7 +57,7 @@ type Warning struct {
 // Warnings are the limits the project declared that the volume or the measure is past.
 func Warnings(s *Snapshot, vol Volume, d *config.DiskWatch, now time.Time) []Warning {
 	var out []Warning
-	if warn := d.WarnFreeBytes(); vol.Total > 0 && vol.Free < warn {
+	if warn := d.WarnFreeBytes(machine.This(), vol.Total); vol.Total > 0 && vol.Free < warn {
 		out = append(out, Warning{Kind: "low-free", Subject: "volume",
 			Detail: fmt.Sprintf("%s free of %s, below %s", Size(vol.Free), Size(vol.Total), Size(warn))})
 	}
@@ -134,7 +137,7 @@ func removal(p string, b int64, regenerate string) string {
 // Lines are the measure as `anchors load --disk` says it.
 func Lines(s *Snapshot, vol Volume, d *config.DiskWatch, now time.Time) []string {
 	var out []string
-	out = append(out, fmt.Sprintf("volume     %s free of %s (warned below %s)", Size(vol.Free), Size(vol.Total), Size(d.WarnFreeBytes())))
+	out = append(out, fmt.Sprintf("volume     %s free of %s (warned below %s)", Size(vol.Free), Size(vol.Total), Size(d.WarnFreeBytes(machine.This(), vol.Total))))
 	if s == nil {
 		return append(out, "measured   never — `anchors load --disk --measure` walks the project and its worktrees")
 	}

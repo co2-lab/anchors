@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:adc24f30ab271a7a — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:2112c82677a29411 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -2300,6 +2300,10 @@ is what the test proves.
 
 - [The disk is cleared, dry first](layers/comando.md#ldcms--loadcommand--what-the-machine-lends-its-runs-and-who-holds-it) `LDCMS-B04`
 
+- [The project's processes and the machine, with their limits](layers/comando.md#ldcms--loadcommand--what-the-machine-lends-its-runs-and-who-holds-it) `LDCMS-B05`
+
+- [A place reached through a link is in use when a process works in it](layers/comando.md#ldcms--loadcommand--what-the-machine-lends-its-runs-and-who-holds-it) `LDCMS-B06`
+
 - [Both the map and the config reach the current format](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format) `MGCMM-B01`
 
 - [A missing file is reported and the other still migrates](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format) `MGCMM-B02`
@@ -3438,535 +3442,551 @@ is what the test proves.
 
 ## config
 
-- [A merge is allowed when the base's entry names its head](layers/config.md#bfsbr-b01--a-merge-is-allowed-when-the-bases-entry-names-its-head) `BFSBR-B01`
+- [A merge is allowed when the base's entry names its head](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit) `BFSBR-B01`
 
-- [A base no entry names takes any head, unless it is protected](layers/config.md#bfsbr-b02--a-base-no-entry-names-takes-any-head-unless-it-is-protected) `BFSBR-B02`
+- [A base no entry names takes any head, unless it is protected](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit) `BFSBR-B02`
 
-- [A branch pattern is a glob whose * does not cross /, or a regular expression after re:](layers/config.md#bfsbr-b03--a-branch-pattern-is-a-glob-whose--does-not-cross--or-a-regular-expression-after-re) `BFSBR-B03`
+- [A branch pattern is a glob whose * does not cross /, or a regular expression after re:](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit) `BFSBR-B03`
 
-- [The bases a head merges into are the named bases whose entry takes it](layers/config.md#bfsbr-b04--the-bases-a-head-merges-into-are-the-named-bases-whose-entry-takes-it) `BFSBR-B04`
+- [The bases a head merges into are the named bases whose entry takes it](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit) `BFSBR-B04`
 
-- [A merge's label is the first transition matching it](layers/config.md#bfsbr-b05--a-merges-label-is-the-first-transition-matching-it) `BFSBR-B05`
+- [A merge's label is the first transition matching it](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit) `BFSBR-B05`
 
-- [The entry ruling a base and the entries taking a head](layers/config.md#bfsbr-b06--the-entry-ruling-a-base-and-the-entries-taking-a-head) `BFSBR-B06`
+- [The entry ruling a base and the entries taking a head](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit) `BFSBR-B06`
 
-- [A branch pattern that is neither a glob nor a regular expression refuses the configuration](layers/config.md#bfsbr-e01--a-branch-pattern-that-is-neither-a-glob-nor-a-regular-expression-refuses-the-configuration) `BFSBR-E01`
+- [A branch pattern that is neither a glob nor a regular expression refuses the configuration](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit) `BFSBR-E01`
 
-- [A flow declares what must propagate, and how long it may wait](layers/config.md#bfsbr-b07--a-flow-declares-what-must-propagate-and-how-long-it-may-wait) `BFSBR-B07`
+- [A flow declares what must propagate, and how long it may wait](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit) `BFSBR-B07`
 
-- [An entry says its mode and its own window; the list form is required with the flow's window](layers/config.md#bfsbr-b08--an-entry-says-its-mode-and-its-own-window-the-list-form-is-required-with-the-flows-window) `BFSBR-B08`
+- [An entry says its mode and its own window; the list form is required with the flow's window](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit) `BFSBR-B08`
 
-- [A propagation of a pattern, to itself, or with an unreadable window is refused](layers/config.md#bfsbr-e02--a-propagation-of-a-pattern-to-itself-or-with-an-unreadable-window-is-refused) `BFSBR-E02`
+- [A propagation of a pattern, to itself, or with an unreadable window is refused](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit) `BFSBR-E02`
 
-- [A branch a pattern matches runs only the gates it names, with the fields it gives, and the push asks what it says](layers/config.md#brovb-b01--a-branch-a-pattern-matches-runs-only-the-gates-it-names-with-the-fields-it-gives-and-the-push-asks-what-it-says) `BROVB-B01`
+- [A branch a pattern matches runs only the gates it names, with the fields it gives, and the push asks what it says](layers/config.md#brovb--branch-overrides--what-a-branch-pattern-changes-of-the-pushs-demands-and-of-the-gates) `BROVB-B01`
 
-- [A branch no pattern matches, or no branch known, runs as the project declares](layers/config.md#brovb-b02--a-branch-no-pattern-matches-or-no-branch-known-runs-as-the-project-declares) `BROVB-B02`
+- [A branch no pattern matches, or no branch known, runs as the project declares](layers/config.md#brovb--branch-overrides--what-a-branch-pattern-changes-of-the-pushs-demands-and-of-the-gates) `BROVB-B02`
 
-- [An override of a protected branch, of a gate not declared, or with a field the gate or push_review lacks refuses the configuration](layers/config.md#brovb-e01--an-override-of-a-protected-branch-of-a-gate-not-declared-or-with-a-field-the-gate-or-push-review-lacks-refuses-the-configuration) `BROVB-E01`
+- [An override of a protected branch, of a gate not declared, or with a field the gate or push_review lacks refuses the configuration](layers/config.md#brovb--branch-overrides--what-a-branch-pattern-changes-of-the-pushs-demands-and-of-the-gates) `BROVB-E01`
 
-- [A branch two patterns match is refused naming both](layers/config.md#brovb-e02--a-branch-two-patterns-match-is-refused-naming-both) `BROVB-E02`
+- [A branch two patterns match is refused naming both](layers/config.md#brovb--branch-overrides--what-a-branch-pattern-changes-of-the-pushs-demands-and-of-the-gates) `BROVB-E02`
 
-- [A file's syntax is the first entry that covers it, or Anchors' own for its formats](layers/config.md#cmmnt-b01--a-files-syntax-is-the-first-entry-that-covers-it-or-anchors-own-for-its-formats) `CMMNT-B01`
+- [A file's syntax is the first entry that covers it, or Anchors' own for its formats](layers/config.md#cmmnt--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect) `CMMNT-B01`
 
-- [Blanking keeps strings and lines, and turns comments into spaces](layers/config.md#cmmnt-b02--blanking-keeps-strings-and-lines-and-turns-comments-into-spaces) `CMMNT-B02`
+- [Blanking keeps strings and lines, and turns comments into spaces](layers/config.md#cmmnt--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect) `CMMNT-B02`
 
-- [Lines that are only a comment, the code of a content, a line cut](layers/config.md#cmmnt-b03--lines-that-are-only-a-comment-the-code-of-a-content-a-line-cut) `CMMNT-B03`
+- [Lines that are only a comment, the code of a content, a line cut](layers/config.md#cmmnt--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect) `CMMNT-B03`
 
-- [The writer's marker and where a comment cannot go](layers/config.md#cmmnt-b04--the-writers-marker-and-where-a-comment-cannot-go) `CMMNT-B04`
+- [The writer's marker and where a comment cannot go](layers/config.md#cmmnt--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect) `CMMNT-B04`
 
-- [A malformed entry refuses the config](layers/config.md#cmmnt-b05--a-malformed-entry-refuses-the-config) `CMMNT-B05`
+- [A malformed entry refuses the config](layers/config.md#cmmnt--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect) `CMMNT-B05`
 
-- [The families have an example of their comments, never applied by itself](layers/config.md#cmmnt-b06--the-families-have-an-example-of-their-comments-never-applied-by-itself) `CMMNT-B06`
+- [The families have an example of their comments, never applied by itself](layers/config.md#cmmnt--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect) `CMMNT-B06`
 
-- [Blanking never moves a line](layers/config.md#cmmnt-i01--blanking-never-moves-a-line) `CMMNT-I01`
+- [Blanking never moves a line](layers/config.md#cmmnt--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect) `CMMNT-I01`
 
-- [No language's comment is built in](layers/config.md#cmmnt-x01--no-languages-comment-is-built-in) `CMMNT-X01`
+- [No language's comment is built in](layers/config.md#cmmnt--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect) `CMMNT-X01`
 
-- [The examples' entries covering a set of files](layers/config.md#cmmnt-b07--the-examples-entries-covering-a-set-of-files) `CMMNT-B07`
+- [The examples' entries covering a set of files](layers/config.md#cmmnt--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect) `CMMNT-B07`
 
-- [An unknown key in the file is a load error naming the key](layers/config.md#cnfgo-b01--an-unknown-key-in-the-file-is-a-load-error-naming-the-key) `CNFGO-B01`
+- [An unknown key in the file is a load error naming the key](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B01`
 
-- [An unknown key gets the misspelling and old-binary hypotheses](layers/config.md#cnfgo-b02--an-unknown-key-gets-the-misspelling-and-old-binary-hypotheses) `CNFGO-B02`
+- [An unknown key gets the misspelling and old-binary hypotheses](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B02`
 
-- [A renamed key in an older-format file advises the migration](layers/config.md#cnfgo-b03--a-renamed-key-in-an-older-format-file-advises-the-migration) `CNFGO-B03`
+- [A renamed key in an older-format file advises the migration](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B03`
 
-- [The migration advice needs both an older format and a renamed key](layers/config.md#cnfgo-b04--the-migration-advice-needs-both-an-older-format-and-a-renamed-key) `CNFGO-B04`
+- [The migration advice needs both an older format and a renamed key](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B04`
 
-- [An error that is not an unknown key gets no version hint](layers/config.md#cnfgo-b05--an-error-that-is-not-an-unknown-key-gets-no-version-hint) `CNFGO-B05`
+- [An error that is not an unknown key gets no version hint](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B05`
 
-- [Two gates sharing an ID fail the load](layers/config.md#cnfgo-b06--two-gates-sharing-an-id-fail-the-load) `CNFGO-B06`
+- [Two gates sharing an ID fail the load](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B06`
 
-- [An unknown scope, full scope, cost, phase or perspective value fails the load](layers/config.md#cnfgo-b07--an-unknown-scope-full-scope-cost-phase-or-perspective-value-fails-the-load) `CNFGO-B07`
+- [An unknown scope, full scope, cost, phase or perspective value fails the load](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B07`
 
-- [Local and manual modes refuse the GitHub fields](layers/config.md#cnfgo-b08--local-and-manual-modes-refuse-the-github-fields) `CNFGO-B08`
+- [Local and manual modes refuse the GitHub fields](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B08`
 
-- [GitHub mode requires an owner/name repository and a label](layers/config.md#cnfgo-b09--github-mode-requires-an-ownername-repository-and-a-label) `CNFGO-B09`
+- [GitHub mode requires an owner/name repository and a label](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B09`
 
-- [An unknown workflow mode fails with no fallback](layers/config.md#cnfgo-b10--an-unknown-workflow-mode-fails-with-no-fallback) `CNFGO-B10`
+- [An unknown workflow mode fails with no fallback](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B10`
 
-- [The tests source is one source with a pattern that compiles](layers/config.md#cnfgo-b45--the-tests-source-is-one-source-with-a-pattern-that-compiles) `CNFGO-B45`
+- [The tests source is one source with a pattern that compiles](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B45`
 
-- [A test level's code filter accepts by allow and refuses by exclude](layers/config.md#cnfgo-b44--a-test-levels-code-filter-accepts-by-allow-and-refuses-by-exclude) `CNFGO-B44`
+- [A test level's code filter accepts by allow and refuses by exclude](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B44`
 
-- [A declared pattern that does not compile fails the load naming the field](layers/config.md#cnfgo-b11--a-declared-pattern-that-does-not-compile-fails-the-load-naming-the-field) `CNFGO-B11`
+- [A declared pattern that does not compile fails the load naming the field](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B11`
 
-- [An unsupported language fails the load](layers/config.md#cnfgo-b12--an-unsupported-language-fails-the-load) `CNFGO-B12`
+- [An unsupported language fails the load](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B12`
 
-- [Code lengths outside two to eight fail, and valid ones reach the engine](layers/config.md#cnfgo-b13--code-lengths-outside-two-to-eight-fail-and-valid-ones-reach-the-engine) `CNFGO-B13`
+- [Code lengths outside two to eight fail, and valid ones reach the engine](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B13`
 
-- [A file with no code lengths restores the default, whatever an earlier load set](layers/config.md#cnfgo-b42--a-file-with-no-code-lengths-restores-the-default-whatever-an-earlier-load-set) `CNFGO-B42`
+- [A file with no code lengths restores the default, whatever an earlier load set](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B42`
 
-- [Every load refusal and the header Save writes are in the project's language](layers/config.md#cnfgo-b43--every-load-refusal-and-the-header-save-writes-are-in-the-projects-language) `CNFGO-B43`
+- [Every load refusal and the header Save writes are in the project's language](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B43`
 
-- [A canonical gate inherits every field the project omitted](layers/config.md#cnfgo-b14--a-canonical-gate-inherits-every-field-the-project-omitted) `CNFGO-B14`
+- [A canonical gate inherits every field the project omitted](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B14`
 
-- [A field the project declared wins over the canonical one](layers/config.md#cnfgo-b15--a-field-the-project-declared-wins-over-the-canonical-one) `CNFGO-B15`
+- [A field the project declared wins over the canonical one](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B15`
 
-- [Declaring run or check inherits neither of the pair](layers/config.md#cnfgo-b16--declaring-run-or-check-inherits-neither-of-the-pair) `CNFGO-B16`
+- [Declaring run or check inherits neither of the pair](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B16`
 
-- [A gate the catalog does not know loads untouched](layers/config.md#cnfgo-b17--a-gate-the-catalog-does-not-know-loads-untouched) `CNFGO-B17`
+- [A gate the catalog does not know loads untouched](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B17`
 
-- [A gate with no declared severity does not block](layers/config.md#cnfgo-b18--a-gate-with-no-declared-severity-does-not-block) `CNFGO-B18`
+- [A gate with no declared severity does not block](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B18`
 
-- [The scope defaults to one run per target, and the full scan uses scope_full only when it is batch or project](layers/config.md#cnfgo-b19--the-scope-defaults-to-one-run-per-target-and-the-full-scan-uses-scope-full-only-when-it-is-batch-or-project) `CNFGO-B19`
+- [The scope defaults to one run per target, and the full scan uses scope_full only when it is batch or project](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B19`
 
-- [A gate with no phases runs in every phase](layers/config.md#cnfgo-b20--a-gate-with-no-phases-runs-in-every-phase) `CNFGO-B20`
+- [A gate with no phases runs in every phase](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B20`
 
-- [A gate participates in every perspective unless skip_on excludes it](layers/config.md#cnfgo-b21--a-gate-participates-in-every-perspective-unless-skip-on-excludes-it) `CNFGO-B21`
+- [A gate participates in every perspective unless skip_on excludes it](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B21`
 
-- [The mutation report format comes from the mutation-score gate, normalized, defaulting to the canonical format](layers/config.md#cnfgo-b22--the-mutation-report-format-comes-from-the-mutation-score-gate-normalized-defaulting-to-the-canonical-format) `CNFGO-B22`
+- [The mutation report format comes from the mutation-score gate, normalized, defaulting to the canonical format](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B22`
 
-- [Section language is checked unless the gate turns it off](layers/config.md#cnfgo-b23--section-language-is-checked-unless-the-gate-turns-it-off) `CNFGO-B23`
+- [Section language is checked unless the gate turns it off](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B23`
 
-- [The integration branch defaults to main, and a non-main integration branch protects main too](layers/config.md#cnfgo-b24--the-integration-branch-defaults-to-main-and-a-non-main-integration-branch-protects-main-too) `CNFGO-B24`
+- [The integration branch defaults to main, and a non-main integration branch protects main too](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B24`
 
-- [One approval is required unless the project declares another number, zero included](layers/config.md#cnfgo-b25--one-approval-is-required-unless-the-project-declares-another-number-zero-included) `CNFGO-B25`
+- [One approval is required unless the project declares another number, zero included](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B25`
 
-- [A stale pipeline or a manual ingest blocks only when the project asks](layers/config.md#cnfgo-b26--a-stale-pipeline-or-a-manual-ingest-blocks-only-when-the-project-asks) `CNFGO-B26`
+- [A stale pipeline or a manual ingest blocks only when the project asks](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B26`
 
-- [Only an explicit enabled false freezes the project](layers/config.md#cnfgo-b27--only-an-explicit-enabled-false-freezes-the-project) `CNFGO-B27`
+- [Only an explicit enabled false freezes the project](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B27`
 
-- [The freeze reason is shown trimmed, and a missing one asks for freeze_reason](layers/config.md#cnfgo-b28--the-freeze-reason-is-shown-trimmed-and-a-missing-one-asks-for-freeze-reason) `CNFGO-B28`
+- [The freeze reason is shown trimmed, and a missing one asks for freeze_reason](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B28`
 
-- [A section title comes from the layer, then the project, then the framework](layers/config.md#cnfgo-b29--a-section-title-comes-from-the-layer-then-the-project-then-the-framework) `CNFGO-B29`
+- [A section title comes from the layer, then the project, then the framework](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B29`
 
-- [Placeholder markers default to the templates' marker word](layers/config.md#cnfgo-b30--placeholder-markers-default-to-the-templates-marker-word) `CNFGO-B30`
+- [Placeholder markers default to the templates' marker word](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B30`
 
-- [Rule letters come from the declared rule types, or the canonical set](layers/config.md#cnfgo-b31--rule-letters-come-from-the-declared-rule-types-or-the-canonical-set) `CNFGO-B31`
+- [Rule letters come from the declared rule types, or the canonical set](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B31`
 
-- [A scenario tag maps to every letter that declares it](layers/config.md#cnfgo-b32--a-scenario-tag-maps-to-every-letter-that-declares-it) `CNFGO-B32`
+- [A scenario tag maps to every letter that declares it](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B32`
 
-- [The code length pattern matches exactly the declared lengths, contiguous or not](layers/config.md#cnfgo-b33--the-code-length-pattern-matches-exactly-the-declared-lengths-contiguous-or-not) `CNFGO-B33`
+- [The code length pattern matches exactly the declared lengths, contiguous or not](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B33`
 
-- [A rule type catalogues the sections it declares, ignoring case and surrounding spaces](layers/config.md#cnfgo-b41--a-rule-type-catalogues-the-sections-it-declares-ignoring-case-and-surrounding-spaces) `CNFGO-B41`
+- [A rule type catalogues the sections it declares, ignoring case and surrounding spaces](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B41`
 
-- [With no filter every suite is selected](layers/config.md#cnfgo-b34--with-no-filter-every-suite-is-selected) `CNFGO-B34`
+- [With no filter every suite is selected](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B34`
 
-- [The filter axes intersect](layers/config.md#cnfgo-b35--the-filter-axes-intersect) `CNFGO-B35`
+- [The filter axes intersect](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B35`
 
-- [Selected suites keep the order of the file](layers/config.md#cnfgo-b36--selected-suites-keep-the-order-of-the-file) `CNFGO-B36`
+- [Selected suites keep the order of the file](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B36`
 
-- [Suite names match ignoring case and surrounding spaces](layers/config.md#cnfgo-b37--suite-names-match-ignoring-case-and-surrounding-spaces) `CNFGO-B37`
+- [Suite names match ignoring case and surrounding spaces](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B37`
 
-- [A name missing from the file is reported with its axis, and an empty combination is not a missing name](layers/config.md#cnfgo-b38--a-name-missing-from-the-file-is-reported-with-its-axis-and-an-empty-combination-is-not-a-missing-name) `CNFGO-B38`
+- [A name missing from the file is reported with its axis, and an empty combination is not a missing name](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B38`
 
-- [The declared vocabulary lists each name once, in file order](layers/config.md#cnfgo-b39--the-declared-vocabulary-lists-each-name-once-in-file-order) `CNFGO-B39`
+- [The declared vocabulary lists each name once, in file order](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B39`
 
-- [Patterns replace the code template and keep the other derived files](layers/config.md#cnfgo-b40--patterns-replace-the-code-template-and-keep-the-other-derived-files) `CNFGO-B40`
+- [Patterns replace the code template and keep the other derived files](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B40`
 
-- [What Save writes, Load reads back](layers/config.md#cnfgo-i01--what-save-writes-load-reads-back) `CNFGO-I01`
+- [What Save writes, Load reads back](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-I01`
 
-- [A configuration with every key known keeps loading](layers/config.md#cnfgo-i02--a-configuration-with-every-key-known-keeps-loading) `CNFGO-I02`
+- [A configuration with every key known keeps loading](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-I02`
 
-- [Every reader answers its default on a nil configuration](layers/config.md#cnfgo-i03--every-reader-answers-its-default-on-a-nil-configuration) `CNFGO-I03`
+- [Every reader answers its default on a nil configuration](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-I03`
 
-- [GitHub mode never infers the repository from the git remote](layers/config.md#cnfgo-x01--github-mode-never-infers-the-repository-from-the-git-remote) `CNFGO-X01`
+- [GitHub mode never infers the repository from the git remote](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-X01`
 
-- [Suite names are the project's vocabulary, never a fixed list](layers/config.md#cnfgo-x02--suite-names-are-the-projects-vocabulary-never-a-fixed-list) `CNFGO-X02`
+- [Suite names are the project's vocabulary, never a fixed list](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-X02`
 
-- [A file that cannot be read fails the load with the read error](layers/config.md#cnfgo-e01--a-file-that-cannot-be-read-fails-the-load-with-the-read-error) `CNFGO-E01`
+- [A file that cannot be read fails the load with the read error](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-E01`
 
-- [Save to a path that cannot be written returns the write error](layers/config.md#cnfgo-e02--save-to-a-path-that-cannot-be-written-returns-the-write-error) `CNFGO-E02`
+- [Save to a path that cannot be written returns the write error](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-E02`
 
-- [A layer's support globs must be valid](layers/config.md#cnfgo-b46--a-layers-support-globs-must-be-valid) `CNFGO-B46`
+- [A layer's support globs must be valid](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B46`
 
-- [A gate's timeout ceiling is a share with a default](layers/config.md#cnfgo-b47--a-gates-timeout-ceiling-is-a-share-with-a-default) `CNFGO-B47`
+- [A gate's timeout ceiling is a share with a default](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B47`
 
-- [A gate's no_signal declares targets with their reason](layers/config.md#cnfgo-b48--a-gates-no-signal-declares-targets-with-their-reason) `CNFGO-B48`
+- [A gate's no_signal declares targets with their reason](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B48`
 
-- [A suite's paths say which files it runs](layers/config.md#cnfgo-b49--a-suites-paths-say-which-files-it-runs) `CNFGO-B49`
+- [A suite's paths say which files it runs](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B49`
 
-- [The changelog block has defaults and refuses an unknown mode](layers/config.md#cnfgo-b50--the-changelog-block-has-defaults-and-refuses-an-unknown-mode) `CNFGO-B50`
+- [The changelog block has defaults and refuses an unknown mode](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B50`
 
-- [A gate's letters are single letters](layers/config.md#cnfgo-b51--a-gates-letters-are-single-letters) `CNFGO-B51`
+- [A gate's letters are single letters](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B51`
 
-- [A gate's invocations compile and name the unit through a group](layers/config.md#cnfgo-b52--a-gates-invocations-compile-and-name-the-unit-through-a-group) `CNFGO-B52`
+- [A gate's invocations compile and name the unit through a group](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B52`
 
-- [A gate's floor is a percentage](layers/config.md#cnfgo-b53--a-gates-floor-is-a-percentage) `CNFGO-B53`
+- [A gate's floor is a percentage](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B53`
 
-- [The declared format is read from a CRLF file](layers/config.md#cnfgo-b54--the-declared-format-is-read-from-a-crlf-file) `CNFGO-B54`
+- [The declared format is read from a CRLF file](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B54`
 
-- [Each verdict level of a gate takes a state, in order](layers/config.md#cnfgo-b55--each-verdict-level-of-a-gate-takes-a-state-in-order) `CNFGO-B55`
+- [Each verdict level of a gate takes a state, in order](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B55`
 
-- [A project-wide severity is the default of its blocking gates](layers/config.md#cnfgo-b56--a-project-wide-severity-is-the-default-of-its-blocking-gates) `CNFGO-B56`
+- [A project-wide severity is the default of its blocking gates](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B56`
 
-- [Coverage floors are percentages, and each one says why](layers/config.md#cnfgo-b57--coverage-floors-are-percentages-and-each-one-says-why) `CNFGO-B57`
+- [Coverage floors are percentages, and each one says why](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B57`
 
-- [A field is declared when its path holds a value](layers/config.md#cnfgo-b58--a-field-is-declared-when-its-path-holds-a-value) `CNFGO-B58`
+- [A field is declared when its path holds a value](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B58`
 
-- [A gate's review asks its own question, else the gate's](layers/config.md#cnfgo-b59--a-gates-review-asks-its-own-question-else-the-gates) `CNFGO-B59`
+- [A gate's review asks its own question, else the gate's](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B59`
 
-- [A gate relates to the declared layers, and the catalog names what is missing](layers/config.md#cnfgo-b60--a-gate-relates-to-the-declared-layers-and-the-catalog-names-what-is-missing) `CNFGO-B60`
+- [A gate relates to the declared layers, and the catalog names what is missing](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B60`
 
-- [A gate's premises are missing or waived, and a waived one is never suggested](layers/config.md#cnfgo-b61--a-gates-premises-are-missing-or-waived-and-a-waived-one-is-never-suggested) `CNFGO-B61`
+- [A gate's premises are missing or waived, and a waived one is never suggested](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B61`
 
-- [data_states.required makes the data states requirements, and is off by default](layers/config.md#cnfgo-b62--data-statesrequired-makes-the-data-states-requirements-and-is-off-by-default) `CNFGO-B62`
+- [data_states.required makes the data states requirements, and is off by default](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B62`
 
-- [A layer may be marked fallible](layers/config.md#cnfgo-b63--a-layer-may-be-marked-fallible) `CNFGO-B63`
+- [A layer may be marked fallible](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B63`
 
-- [navigation.entry declares the routes the app opens on](layers/config.md#cnfgo-b64--navigationentry-declares-the-routes-the-app-opens-on) `CNFGO-B64`
+- [navigation.entry declares the routes the app opens on](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B64`
 
-- [A gate confronts the repeats of what it declares unless switched off](layers/config.md#cnfgo-b65--a-gate-confronts-the-repeats-of-what-it-declares-unless-switched-off) `CNFGO-B65`
+- [A gate confronts the repeats of what it declares unless switched off](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B65`
 
-- [dependency_kinds declares the kinds of the dependencies that are no import](layers/config.md#cnfgo-b66--dependency-kinds-declares-the-kinds-of-the-dependencies-that-are-no-import) `CNFGO-B66`
+- [dependency_kinds declares the kinds of the dependencies that are no import](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B66`
 
-- [evidence.no_side_effect names the flags and sections with no side effect](layers/config.md#cnfgo-b67--evidenceno-side-effect-names-the-flags-and-sections-with-no-side-effect) `CNFGO-B67`
+- [evidence.no_side_effect names the flags and sections with no side effect](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B67`
 
-- [A configuration that is not valid YAML is fixed, not recreated](layers/config.md#cnfgo-e11--a-configuration-that-is-not-valid-yaml-is-fixed-not-recreated) `CNFGO-E11`
+- [A configuration that is not valid YAML is fixed, not recreated](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-E11`
 
-- [The canonical guidance layer](layers/config.md#cnfgo-b68--the-canonical-guidance-layer) `CNFGO-B68`
+- [The canonical guidance layer](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B68`
 
-- [The configuration's revision](layers/config.md#cnfgo-b69--the-configurations-revision) `CNFGO-B69`
+- [The configuration's revision](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B69`
 
-- [The progress unit](layers/config.md#cnfgo-b70--the-progress-unit) `CNFGO-B70`
+- [The progress unit](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B70`
 
-- [A suite's retry on load reads its threshold and its retries](layers/config.md#cnfgo-b71--a-suites-retry-on-load-reads-its-threshold-and-its-retries) `CNFGO-B71`
+- [A suite's retry on load reads its threshold and its retries](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B71`
 
-- [A file's unit name drops what the layers add to it](layers/config.md#cnfgo-b72--a-files-unit-name-drops-what-the-layers-add-to-it) `CNFGO-B72`
+- [A file's unit name drops what the layers add to it](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B72`
 
-- [The code extensions are the code layers'](layers/config.md#cnfgo-b73--the-code-extensions-are-the-code-layers) `CNFGO-B73`
+- [The code extensions are the code layers'](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B73`
 
-- [The example runners, a unit's piece paths and a layer's extensions](layers/config.md#cnfgo-b74--the-example-runners-a-units-piece-paths-and-a-layers-extensions) `CNFGO-B74`
+- [The example runners, a unit's piece paths and a layer's extensions](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B74`
 
-- [A layer's required sections are checked on load](layers/config.md#cnfgo-b75--a-layers-required-sections-are-checked-on-load) `CNFGO-B75`
+- [A layer's required sections are checked on load](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B75`
 
-- [A frozen folder names its freeze](layers/config.md#cnfgo-b76--a-frozen-folder-names-its-freeze) `CNFGO-B76`
+- [A frozen folder names its freeze](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B76`
 
-- [A frozen_paths entry that freezes nothing is refused](layers/config.md#cnfgo-e12--a-frozen-paths-entry-that-freezes-nothing-is-refused) `CNFGO-E12`
+- [A frozen_paths entry that freezes nothing is refused](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-E12`
 
-- [A gate declares a legacy severity and a tool cache](layers/config.md#cnfgo-b77--a-gate-declares-a-legacy-severity-and-a-tool-cache) `CNFGO-B77`
+- [A gate declares a legacy severity and a tool cache](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B77`
 
-- [required_states maps a spec layer to the states its specs register](layers/config.md#cnfgo-b78--required-states-maps-a-spec-layer-to-the-states-its-specs-register) `CNFGO-B78`
+- [required_states maps a spec layer to the states its specs register](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B78`
 
-- [A suite's exclude leaves out files its paths cover](layers/config.md#cnfgo-b79--a-suites-exclude-leaves-out-files-its-paths-cover) `CNFGO-B79`
+- [A suite's exclude leaves out files its paths cover](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B79`
 
-- [A legacy or a cache that cannot hold is refused](layers/config.md#cnfgo-e13--a-legacy-or-a-cache-that-cannot-hold-is-refused) `CNFGO-E13`
+- [A legacy or a cache that cannot hold is refused](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-E13`
 
-- [The awaiting level blocks on a blocking gate and informs on an informative one, unless declared](layers/config.md#cnfgo-b80--the-awaiting-level-blocks-on-a-blocking-gate-and-informs-on-an-informative-one-unless-declared) `CNFGO-B80`
+- [The awaiting level blocks on a blocking gate and informs on an informative one, unless declared](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B80`
 
-- [coverage_directives replace the common tools' directives, and an invalid one fails the load](layers/config.md#cnfgo-b81--coverage-directives-replace-the-common-tools-directives-and-an-invalid-one-fails-the-load) `CNFGO-B81`
+- [coverage_directives replace the common tools' directives, and an invalid one fails the load](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B81`
 
-- [A layer declares where its artifacts hold their items, and the converter that reads a format that is not YAML or JSON](layers/config.md#cnfgo-b82--a-layer-declares-where-its-artifacts-hold-their-items-and-the-converter-that-reads-a-format-that-is-not-yaml-or-json) `CNFGO-B82`
+- [A layer declares where its artifacts hold their items, and the converter that reads a format that is not YAML or JSON](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B82`
 
-- [An item with no kind or no path refuses the configuration](layers/config.md#cnfgo-e14--an-item-with-no-kind-or-no-path-refuses-the-configuration) `CNFGO-E14`
+- [An item with no kind or no path refuses the configuration](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-E14`
 
-- [A contract layer says which side rules it, and the command that prints it from the code](layers/config.md#cnfgo-b83--a-contract-layer-says-which-side-rules-it-and-the-command-that-prints-it-from-the-code) `CNFGO-B83`
+- [A contract layer says which side rules it, and the command that prints it from the code](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B83`
 
-- [An unknown mode, or code mode with no generate command, refuses the configuration](layers/config.md#cnfgo-e15--an-unknown-mode-or-code-mode-with-no-generate-command-refuses-the-configuration) `CNFGO-E15`
+- [An unknown mode, or code mode with no generate command, refuses the configuration](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-E15`
 
-- [A layer declares a severity that caps its gates' verdicts on its files](layers/config.md#cnfgo-b84--a-layer-declares-a-severity-that-caps-its-gates-verdicts-on-its-files) `CNFGO-B84`
+- [A layer declares a severity that caps its gates' verdicts on its files](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B84`
 
-- [A layer severity whose levels are out of order refuses the configuration](layers/config.md#cnfgo-e16--a-layer-severity-whose-levels-are-out-of-order-refuses-the-configuration) `CNFGO-E16`
+- [A layer severity whose levels are out of order refuses the configuration](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-E16`
 
-- [A record layer declares the pattern of its codes and the project's words for a status](layers/config.md#cnfgo-b85--a-record-layer-declares-the-pattern-of-its-codes-and-the-projects-words-for-a-status) `CNFGO-B85`
+- [A record layer declares the pattern of its codes and the project's words for a status](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B85`
 
-- [A code pattern that is no regular expression refuses the configuration](layers/config.md#cnfgo-e17--a-code-pattern-that-is-no-regular-expression-refuses-the-configuration) `CNFGO-E17`
+- [A code pattern that is no regular expression refuses the configuration](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-E17`
 
-- [The project says which source of its architecture rules](layers/config.md#cnfgo-b86--the-project-says-which-source-of-its-architecture-rules) `CNFGO-B86`
+- [The project says which source of its architecture rules](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B86`
 
-- [An implicit gate runs undeclared, and a declaration of it rules](layers/config.md#cnfgo-b93--an-implicit-gate-runs-undeclared-and-a-declaration-of-it-rules) `CNFGO-B93`
+- [An implicit gate runs undeclared, and a declaration of it rules](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B93`
 
-- [A gate declared enabled false does not run, no suggestion names it, and saving keeps the declaration](layers/config.md#cnfgo-b94--a-gate-declared-enabled-false-does-not-run-no-suggestion-names-it-and-saving-keeps-the-declaration) `CNFGO-B94`
+- [A gate declared enabled false does not run, no suggestion names it, and saving keeps the declaration](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B94`
 
-- [A rule's number is two digits up to 99 and three from 100](layers/config.md#cnfgo-b95--a-rules-number-is-two-digits-up-to-99-and-three-from-100) `CNFGO-B95`
+- [A rule's number is two digits up to 99 and three from 100](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B95`
 
-- [Another architecture mode refuses the configuration](layers/config.md#cnfgo-e21--another-architecture-mode-refuses-the-configuration) `CNFGO-E21`
+- [Another architecture mode refuses the configuration](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-E21`
 
-- [notify routes events by name or family to a channel, through the webhook a variable holds](layers/config.md#cnfgo-b87--notify-routes-events-by-name-or-family-to-a-channel-through-the-webhook-a-variable-holds) `CNFGO-B87`
+- [notify routes events by name or family to a channel, through the webhook a variable holds](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B87`
 
-- [A route with no event, an unknown event, or a URL where the variable's name goes refuses the configuration](layers/config.md#cnfgo-e19--a-route-with-no-event-an-unknown-event-or-a-url-where-the-variables-name-goes-refuses-the-configuration) `CNFGO-E19`
+- [A route with no event, an unknown event, or a URL where the variable's name goes refuses the configuration](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-E19`
 
-- [A design layer declares how the code uses its tokens, and finds them at every depth](layers/config.md#cnfgo-b88--a-design-layer-declares-how-the-code-uses-its-tokens-and-finds-them-at-every-depth) `CNFGO-B88`
+- [A design layer declares how the code uses its tokens, and finds them at every depth](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B88`
 
-- [The project adopts a conformance module, with its method guide and the severity that caps its gates](layers/config.md#cnfgo-b89--the-project-adopts-a-conformance-module-with-its-method-guide-and-the-severity-that-caps-its-gates) `CNFGO-B89`
+- [The project adopts a conformance module, with its method guide and the severity that caps its gates](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B89`
 
-- [A module Anchors does not have, or a severity out of order, refuses the configuration](layers/config.md#cnfgo-e20--a-module-anchors-does-not-have-or-a-severity-out-of-order-refuses-the-configuration) `CNFGO-E20`
+- [A module Anchors does not have, or a severity out of order, refuses the configuration](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-E20`
 
-- [A module's judgment gate reads the module's method guide](layers/config.md#cnfgo-b90--a-modules-judgment-gate-reads-the-modules-method-guide) `CNFGO-B90`
+- [A module's judgment gate reads the module's method guide](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B90`
 
-- [A record layer says which codes are measured and which a scenario accepts](layers/config.md#cnfgo-b91--a-record-layer-says-which-codes-are-measured-and-which-a-scenario-accepts) `CNFGO-B91`
+- [A record layer says which codes are measured and which a scenario accepts](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B91`
 
-- [A risk layer says its columns, scale, threshold, owners, severities and deadlines](layers/config.md#cnfgo-b92--a-risk-layer-says-its-columns-scale-threshold-owners-severities-and-deadlines) `CNFGO-B92`
+- [A risk layer says its columns, scale, threshold, owners, severities and deadlines](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B92`
 
-- [A severity or a deadline nobody can count is refused](layers/config.md#cnfgo-e18--a-severity-or-a-deadline-nobody-can-count-is-refused) `CNFGO-E18`
+- [A severity or a deadline nobody can count is refused](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-E18`
 
-- [verify.fail_fast turns fail-fast on for the automatic phases](layers/config.md#cnfgo-b96--verifyfail-fast-turns-fail-fast-on-for-the-automatic-phases) `CNFGO-B96`
+- [verify.fail_fast turns fail-fast on for the automatic phases](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B96`
 
-- [The declared containers come back as written, and a missing config has none](layers/config.md#cntnr-b01--the-declared-containers-come-back-as-written-and-a-missing-config-has-none) `CNTNR-B01`
+- [The declared containers come back as written, and a missing config has none](layers/config.md#cntnr--containers--what-runs-separately-and-which-layers-run-inside-each) `CNTNR-B01`
 
-- [The internal containers are the declared ones without the external, in declared order](layers/config.md#cntnr-b02--the-internal-containers-are-the-declared-ones-without-the-external-in-declared-order) `CNTNR-B02`
+- [The internal containers are the declared ones without the external, in declared order](layers/config.md#cntnr--containers--what-runs-separately-and-which-layers-run-inside-each) `CNTNR-B02`
 
-- [A layer is found in its container ignoring case and surrounding spaces](layers/config.md#cntnr-b03--a-layer-is-found-in-its-container-ignoring-case-and-surrounding-spaces) `CNTNR-B03`
+- [A layer is found in its container ignoring case and surrounding spaces](layers/config.md#cntnr--containers--what-runs-separately-and-which-layers-run-inside-each) `CNTNR-B03`
 
-- [A layer no container claims has no container, and that is an answer, not an error](layers/config.md#cntnr-b04--a-layer-no-container-claims-has-no-container-and-that-is-an-answer-not-an-error) `CNTNR-B04`
+- [A layer no container claims has no container, and that is an answer, not an error](layers/config.md#cntnr--containers--what-runs-separately-and-which-layers-run-inside-each) `CNTNR-B04`
 
-- [The layers of an external container are still claimed by it](layers/config.md#cntnr-b05--the-layers-of-an-external-container-are-still-claimed-by-it) `CNTNR-B05`
+- [The layers of an external container are still claimed by it](layers/config.md#cntnr--containers--what-runs-separately-and-which-layers-run-inside-each) `CNTNR-B05`
 
-- [The orphan layers are the given ones no container claims, in the given order](layers/config.md#cntnr-b06--the-orphan-layers-are-the-given-ones-no-container-claims-in-the-given-order) `CNTNR-B06`
+- [The orphan layers are the given ones no container claims, in the given order](layers/config.md#cntnr--containers--what-runs-separately-and-which-layers-run-inside-each) `CNTNR-B06`
 
-- [A layer is an orphan exactly when it has no container](layers/config.md#cntnr-i01--a-layer-is-an-orphan-exactly-when-it-has-no-container) `CNTNR-I01`
+- [A layer is an orphan exactly when it has no container](layers/config.md#cntnr--containers--what-runs-separately-and-which-layers-run-inside-each) `CNTNR-I01`
 
-- [With no container declared, no layer is placed by guessing: every layer is an orphan](layers/config.md#cntnr-x01--with-no-container-declared-no-layer-is-placed-by-guessing-every-layer-is-an-orphan) `CNTNR-X01`
+- [With no container declared, no layer is placed by guessing: every layer is an orphan](layers/config.md#cntnr--containers--what-runs-separately-and-which-layers-run-inside-each) `CNTNR-X01`
 
-- [A layer that runs no code is never an orphan](layers/config.md#cntnr-b07--a-layer-that-runs-no-code-is-never-an-orphan) `CNTNR-B07`
+- [A layer that runs no code is never an orphan](layers/config.md#cntnr--containers--what-runs-separately-and-which-layers-run-inside-each) `CNTNR-B07`
 
-- [A project's dialect is what it declares, and nothing fills it](layers/config.md#dlcti-b01--a-projects-dialect-is-what-it-declares-and-nothing-fills-it) `DLCTI-B01`
+- [A project's dialect is what it declares, and nothing fills it](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code) `DLCTI-B01`
 
-- [The Gherkin language defaults to English, is found in any case, and one outside the table keeps its code with English keywords](layers/config.md#dlcti-b06--the-gherkin-language-defaults-to-english-is-found-in-any-case-and-one-outside-the-table-keeps-its-code-with-english-keywords) `DLCTI-B06`
+- [The Gherkin language defaults to English, is found in any case, and one outside the table keeps its code with English keywords](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code) `DLCTI-B06`
 
-- [Every way to open a scenario, in every language, deduplicated and longest first](layers/config.md#dlcti-b07--every-way-to-open-a-scenario-in-every-language-deduplicated-and-longest-first) `DLCTI-B07`
+- [Every way to open a scenario, in every language, deduplicated and longest first](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code) `DLCTI-B07`
 
-- [Every result keyword, in every language, sorted](layers/config.md#dlcti-b08--every-result-keyword-in-every-language-sorted) `DLCTI-B08`
+- [Every result keyword, in every language, sorted](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code) `DLCTI-B08`
 
-- [An empty or invalid pattern compiles to nothing](layers/config.md#dlcti-b09--an-empty-or-invalid-pattern-compiles-to-nothing) `DLCTI-B09`
+- [An empty or invalid pattern compiles to nothing](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code) `DLCTI-B09`
 
-- [The opt-out is read by the YAML field name, ignoring case and spaces](layers/config.md#dlcti-b10--the-opt-out-is-read-by-the-yaml-field-name-ignoring-case-and-spaces) `DLCTI-B10`
+- [The opt-out is read by the YAML field name, ignoring case and spaces](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code) `DLCTI-B10`
 
-- [The keywords written for any language are among those every reader recognises](layers/config.md#dlcti-i02--the-keywords-written-for-any-language-are-among-those-every-reader-recognises) `DLCTI-I02`
+- [The keywords written for any language are among those every reader recognises](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code) `DLCTI-I02`
 
-- [Every examples keyword, in every language, sorted](layers/config.md#dlcti-b18--every-examples-keyword-in-every-language-sorted) `DLCTI-B18`
+- [Every examples keyword, in every language, sorted](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code) `DLCTI-B18`
 
-- [The fallible patterns are the project's, and the family's only when the project declares none](layers/config.md#dlcti-b21--the-fallible-patterns-are-the-projects-and-the-familys-only-when-the-project-declares-none) `DLCTI-B21`
+- [The fallible patterns are the project's, and the family's only when the project declares none](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code) `DLCTI-B21`
 
-- [import_resolve and navigation_call are read from the dialect](layers/config.md#dlcti-b23--import-resolve-and-navigation-call-are-read-from-the-dialect) `DLCTI-B23`
+- [import_resolve and navigation_call are read from the dialect](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code) `DLCTI-B23`
 
-- [The import resolution declares imports by name](layers/config.md#dlcti-b25--the-import-resolution-declares-imports-by-name) `DLCTI-B25`
+- [The import resolution declares imports by name](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code) `DLCTI-B25`
 
-- [The test handle patterns are read and checked on load](layers/config.md#dlcti-b27--the-test-handle-patterns-are-read-and-checked-on-load) `DLCTI-B27`
+- [The test handle patterns are read and checked on load](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code) `DLCTI-B27`
 
-- [A dialect pattern runs over the whole content, as an expression or a region](layers/config.md#dlcti-b29--a-dialect-pattern-runs-over-the-whole-content-as-an-expression-or-a-region) `DLCTI-B29`
+- [A dialect pattern runs over the whole content, as an expression or a region](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code) `DLCTI-B29`
 
-- [Aliases scoped to the importers a glob matches](layers/config.md#dlcti-b33--aliases-scoped-to-the-importers-a-glob-matches) `DLCTI-B33`
+- [Aliases scoped to the importers a glob matches](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code) `DLCTI-B33`
 
-- [A file is read with its layer's dialect alone](layers/config.md#dlcti-b37--a-file-is-read-with-its-layers-dialect-alone) `DLCTI-B37`
+- [A file is read with its layer's dialect alone](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code) `DLCTI-B37`
 
-- [One dialect is every layer's](layers/config.md#dlcti-b38--one-dialect-is-every-layers) `DLCTI-B38`
+- [One dialect is every layer's](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code) `DLCTI-B38`
 
-- [The project's fields are every dialect's](layers/config.md#dlcti-b39--the-projects-fields-are-every-dialects) `DLCTI-B39`
+- [The project's fields are every dialect's](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code) `DLCTI-B39`
 
-- [The load refuses a dialect the layers cannot read by](layers/config.md#dlcti-b40--the-load-refuses-a-dialect-the-layers-cannot-read-by) `DLCTI-B40`
+- [The load refuses a dialect the layers cannot read by](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code) `DLCTI-B40`
 
-- [Every dialect's patterns are checked](layers/config.md#dlcti-b41--every-dialects-patterns-are-checked) `DLCTI-B41`
+- [Every dialect's patterns are checked](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code) `DLCTI-B41`
 
-- [A presupposed field is missing at each dialect that has it not](layers/config.md#dlcti-b42--a-presupposed-field-is-missing-at-each-dialect-that-has-it-not) `DLCTI-B42`
+- [A presupposed field is missing at each dialect that has it not](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code) `DLCTI-B42`
 
-- [A file's family is read from its extension](layers/config.md#dlcti-b43--a-files-family-is-read-from-its-extension) `DLCTI-B43`
+- [A file's family is read from its extension](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code) `DLCTI-B43`
 
-- [Two layers matching a file give one dialect](layers/config.md#dlcti-i03--two-layers-matching-a-file-give-one-dialect) `DLCTI-I03`
+- [Two layers matching a file give one dialect](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code) `DLCTI-I03`
 
-- [Another dialect changes only the layers that name it](layers/config.md#dlcti-x02--another-dialect-changes-only-the-layers-that-name-it) `DLCTI-X02`
+- [Another dialect changes only the layers that name it](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code) `DLCTI-X02`
 
-- [The project declares its outputs and its worktrees](layers/config.md#dswtd-b01--the-project-declares-its-outputs-and-its-worktrees) `DSWTD-B01`
+- [The project declares its outputs and its worktrees](layers/config.md#dswtd--diskwatch--what-the-project-writes-on-disk-and-asks-anchors-to-watch) `DSWTD-B01`
 
-- [The ruler orders the levels, and an unclassified item is a record](layers/config.md#dswtd-b02--the-ruler-orders-the-levels-and-an-unclassified-item-is-a-record) `DSWTD-B02`
+- [The ruler orders the levels, and an unclassified item is a record](layers/config.md#dswtd--diskwatch--what-the-project-writes-on-disk-and-asks-anchors-to-watch) `DSWTD-B02`
 
-- [What the project leaves unsaid takes the default](layers/config.md#dswtd-b03--what-the-project-leaves-unsaid-takes-the-default) `DSWTD-B03`
+- [What the project leaves unsaid takes the default](layers/config.md#dswtd--diskwatch--what-the-project-writes-on-disk-and-asks-anchors-to-watch) `DSWTD-B03`
 
-- [A declaration the domain does not accept refuses the configuration](layers/config.md#dswtd-e01--a-declaration-the-domain-does-not-accept-refuses-the-configuration) `DSWTD-E01`
+- [A declaration the domain does not accept refuses the configuration](layers/config.md#dswtd--diskwatch--what-the-project-writes-on-disk-and-asks-anchors-to-watch) `DSWTD-E01`
 
-- [A cache or build allows the clearing, with a threshold to start it](layers/config.md#dswtd-b04--a-cache-or-build-allows-the-clearing-with-a-threshold-to-start-it) `DSWTD-B04`
+- [A cache or build allows the clearing, with a threshold to start it](layers/config.md#dswtd--diskwatch--what-the-project-writes-on-disk-and-asks-anchors-to-watch) `DSWTD-B04`
 
-- [A trigger naming a layer charges every change in that layer, whatever the unit](layers/config.md#dcrqa-b01--a-trigger-naming-a-layer-charges-every-change-in-that-layer-whatever-the-unit) `DCRQA-B01`
+- [The disk limits read against the machine and the volume](layers/config.md#dswtd--diskwatch--what-the-project-writes-on-disk-and-asks-anchors-to-watch) `DSWTD-B05`
 
-- [A trigger naming a unit code charges that unit and not its neighbours in the same layer](layers/config.md#dcrqa-b02--a-trigger-naming-a-unit-code-charges-that-unit-and-not-its-neighbours-in-the-same-layer) `DCRQA-B02`
+- [A trigger naming a layer charges every change in that layer, whatever the unit](layers/config.md#dcrqa--docsrequired--which-aggregate-documentation-a-change-of-a-unit-obliges-to-touch) `DCRQA-B01`
 
-- [Asked without a unit code, the answer is the layer's alone](layers/config.md#dcrqa-b03--asked-without-a-unit-code-the-answer-is-the-layers-alone) `DCRQA-B03`
+- [A trigger naming a unit code charges that unit and not its neighbours in the same layer](layers/config.md#dcrqa--docsrequired--which-aggregate-documentation-a-change-of-a-unit-obliges-to-touch) `DCRQA-B02`
 
-- [A documentation with no trigger is never owed by a unit change](layers/config.md#dcrqa-b04--a-documentation-with-no-trigger-is-never-owed-by-a-unit-change) `DCRQA-B04`
+- [Asked without a unit code, the answer is the layer's alone](layers/config.md#dcrqa--docsrequired--which-aggregate-documentation-a-change-of-a-unit-obliges-to-touch) `DCRQA-B03`
 
-- [A trigger matches ignoring case and the spaces around it](layers/config.md#dcrqa-b05--a-trigger-matches-ignoring-case-and-the-spaces-around-it) `DCRQA-B05`
+- [A documentation with no trigger is never owed by a unit change](layers/config.md#dcrqa--docsrequired--which-aggregate-documentation-a-change-of-a-unit-obliges-to-touch) `DCRQA-B04`
 
-- [Every declared documentation is listed, and a project with no docs block owes none](layers/config.md#dcrqa-b06--every-declared-documentation-is-listed-and-a-project-with-no-docs-block-owes-none) `DCRQA-B06`
+- [A trigger matches ignoring case and the spaces around it](layers/config.md#dcrqa--docsrequired--which-aggregate-documentation-a-change-of-a-unit-obliges-to-touch) `DCRQA-B05`
 
-- [Naming the unit never removes a documentation the layer alone owes](layers/config.md#dcrqa-i01--naming-the-unit-never-removes-a-documentation-the-layer-alone-owes) `DCRQA-I01`
+- [Every declared documentation is listed, and a project with no docs block owes none](layers/config.md#dcrqa--docsrequired--which-aggregate-documentation-a-change-of-a-unit-obliges-to-touch) `DCRQA-B06`
 
-- [A trigger is matched whole, never as part of a longer name](layers/config.md#dcrqa-x01--a-trigger-is-matched-whole-never-as-part-of-a-longer-name) `DCRQA-X01`
+- [Naming the unit never removes a documentation the layer alone owes](layers/config.md#dcrqa--docsrequired--which-aggregate-documentation-a-change-of-a-unit-obliges-to-touch) `DCRQA-I01`
 
-- [The project keeps pages from the build's removal](layers/config.md#dcrqa-b07--the-project-keeps-pages-from-the-builds-removal) `DCRQA-B07`
+- [A trigger is matched whole, never as part of a longer name](layers/config.md#dcrqa--docsrequired--which-aggregate-documentation-a-change-of-a-unit-obliges-to-touch) `DCRQA-X01`
 
-- [A system declares its calls, the layers that reach it, its version and a recording's age](layers/config.md#exsyx-b01--a-system-declares-its-calls-the-layers-that-reach-it-its-version-and-a-recordings-age) `EXSYX-B01`
+- [The project keeps pages from the build's removal](layers/config.md#dcrqa--docsrequired--which-aggregate-documentation-a-change-of-a-unit-obliges-to-touch) `DCRQA-B07`
 
-- [A system that cannot hold refuses the configuration](layers/config.md#exsyx-e01--a-system-that-cannot-hold-refuses-the-configuration) `EXSYX-E01`
+- [A system declares its calls, the layers that reach it, its version and a recording's age](layers/config.md#exsyx--externalsystems--the-real-systems-the-code-talks-to-and-the-suites-that-reach-them) `EXSYX-B01`
 
-- [load: declares levels over the defaults, tasks by scope in the order written, wait limits and CI](layers/config.md#ldoaa-b01--load-declares-levels-over-the-defaults-tasks-by-scope-in-the-order-written-wait-limits-and-ci) `LDOAA-B01`
+- [A system that cannot hold refuses the configuration](layers/config.md#exsyx--externalsystems--the-real-systems-the-code-talks-to-and-the-suites-that-reach-them) `EXSYX-E01`
 
-- [A level with no CPU or an unreadable size, a task the queue does not know, an undeclared level, a bad pattern or duration refuse the configuration](layers/config.md#ldoaa-e01--a-level-with-no-cpu-or-an-unreadable-size-a-task-the-queue-does-not-know-an-undeclared-level-a-bad-pattern-or-duration-refuse-the-configuration) `LDOAA-E01`
+- [A limit reads as one value or as tiers, and writes back as written](layers/config.md#lmtsi--limit--a-threshold-that-depends-on-the-machine-it-runs-on) `LMTSI-B01`
 
-- [Versions are ordered part by part as numbers](layers/config.md#mnvrm-b01--versions-are-ordered-part-by-part-as-numbers) `MNVRM-B01`
+- [The first tier that holds for the machine is the one](layers/config.md#lmtsi--limit--a-threshold-that-depends-on-the-machine-it-runs-on) `LMTSI-B02`
 
-- [The tag prefix v is accepted on either side](layers/config.md#mnvrm-b02--the-tag-prefix-v-is-accepted-on-either-side) `MNVRM-B02`
+- [A value reads as a count or as bytes, plainly or as a share](layers/config.md#lmtsi--limit--a-threshold-that-depends-on-the-machine-it-runs-on) `LMTSI-B03`
 
-- [With no minimum declared, any running binary satisfies it](layers/config.md#mnvrm-b03--with-no-minimum-declared-any-running-binary-satisfies-it) `MNVRM-B03`
+- [A limit that does not read refuses the configuration](layers/config.md#lmtsi--limit--a-threshold-that-depends-on-the-machine-it-runs-on) `LMTSI-E01`
 
-- [A running version that cannot be ordered does not satisfy, and says why](layers/config.md#mnvrm-b04--a-running-version-that-cannot-be-ordered-does-not-satisfy-and-says-why) `MNVRM-B04`
+- [load: declares levels over the defaults, tasks by scope in the order written, wait limits and CI](layers/config.md#ldoaa--workload--what-each-kind-of-run-costs-so-heavy-runs-wait-for-one-another) `LDOAA-B01`
 
-- [A declared minimum that is not MAJOR.MINOR.PATCH is refused, dev included](layers/config.md#mnvrm-b05--a-declared-minimum-that-is-not-majorminorpatch-is-refused-dev-included) `MNVRM-B05`
+- [A level with no CPU or an unreadable size, a task the queue does not know, an undeclared level, a bad pattern or duration refuse the configuration](layers/config.md#ldoaa--workload--what-each-kind-of-run-costs-so-heavy-runs-wait-for-one-another) `LDOAA-E01`
 
-- [An absent or well-formed minimum is accepted](layers/config.md#mnvrm-b06--an-absent-or-well-formed-minimum-is-accepted) `MNVRM-B06`
+- [Versions are ordered part by part as numbers](layers/config.md#mnvrm--minversion--whether-the-running-binary-meets-the-minimum-version-the-project-declares) `MNVRM-B01`
 
-- [The refusal names the expected format, an example and what a bad value silences](layers/config.md#mnvrm-b07--the-refusal-names-the-expected-format-an-example-and-what-a-bad-value-silences) `MNVRM-B07`
+- [The tag prefix v is accepted on either side](layers/config.md#mnvrm--minversion--whether-the-running-binary-meets-the-minimum-version-the-project-declares) `MNVRM-B02`
 
-- [Swapping the two versions always flips the order](layers/config.md#mnvrm-i01--swapping-the-two-versions-always-flips-the-order) `MNVRM-I01`
+- [With no minimum declared, any running binary satisfies it](layers/config.md#mnvrm--minversion--whether-the-running-binary-meets-the-minimum-version-the-project-declares) `MNVRM-B03`
 
-- [A pre-release is never compared as if it were its final release](layers/config.md#mnvrm-x01--a-pre-release-is-never-compared-as-if-it-were-its-final-release) `MNVRM-X01`
+- [A running version that cannot be ordered does not satisfy, and says why](layers/config.md#mnvrm--minversion--whether-the-running-binary-meets-the-minimum-version-the-project-declares) `MNVRM-B04`
 
-- [A path that opens with an alias reads the path the alias stands for, in every field that holds a path](layers/config.md#pthsa-b01--a-path-that-opens-with-an-alias-reads-the-path-the-alias-stands-for-in-every-field-that-holds-a-path) `PTHSA-B01`
+- [A declared minimum that is not MAJOR.MINOR.PATCH is refused, dev included](layers/config.md#mnvrm--minversion--whether-the-running-binary-meets-the-minimum-version-the-project-declares) `MNVRM-B05`
 
-- [An alias badly named, empty or opening with another, a path citing an undeclared alias, or a URL in a glob or a file written, refuses the configuration](layers/config.md#pthsa-e01--an-alias-badly-named-empty-or-opening-with-another-a-path-citing-an-undeclared-alias-or-a-url-in-a-glob-or-a-file-written-refuses-the-configuration) `PTHSA-E01`
+- [An absent or well-formed minimum is accepted](layers/config.md#mnvrm--minversion--whether-the-running-binary-meets-the-minimum-version-the-project-declares) `MNVRM-B06`
 
-- [A single pattern written as text becomes a list of one](layers/config.md#drptd-b01--a-single-pattern-written-as-text-becomes-a-list-of-one) `DRPTD-B01`
+- [The refusal names the expected format, an example and what a bad value silences](layers/config.md#mnvrm--minversion--whether-the-running-binary-meets-the-minimum-version-the-project-declares) `MNVRM-B07`
 
-- [A list of patterns is kept whole and in order](layers/config.md#drptd-b02--a-list-of-patterns-is-kept-whole-and-in-order) `DRPTD-B02`
+- [Swapping the two versions always flips the order](layers/config.md#mnvrm--minversion--whether-the-running-binary-meets-the-minimum-version-the-project-declares) `MNVRM-I01`
 
-- [An empty list is refused, naming the cause](layers/config.md#drptd-b03--an-empty-list-is-refused-naming-the-cause) `DRPTD-B03`
+- [A pre-release is never compared as if it were its final release](layers/config.md#mnvrm--minversion--whether-the-running-binary-meets-the-minimum-version-the-project-declares) `MNVRM-X01`
 
-- [Any shape other than text or a list of text is refused](layers/config.md#drptd-b04--any-shape-other-than-text-or-a-list-of-text-is-refused) `DRPTD-B04`
+- [A path that opens with an alias reads the path the alias stands for, in every field that holds a path](layers/config.md#pthsa--paths--the-aliases-a-path-of-anchorsyaml-may-open-with-translated-in-one-place) `PTHSA-B01`
 
-- [Written back, one pattern is text and several are a list](layers/config.md#drptd-b05--written-back-one-pattern-is-text-and-several-are-a-list) `DRPTD-B05`
+- [An alias badly named, empty or opening with another, a path citing an undeclared alias, or a URL in a glob or a file written, refuses the configuration](layers/config.md#pthsa--paths--the-aliases-a-path-of-anchorsyaml-may-open-with-translated-in-one-place) `PTHSA-E01`
 
-- [What is written back reads back as the same patterns](layers/config.md#drptd-i01--what-is-written-back-reads-back-as-the-same-patterns) `DRPTD-I01`
+- [A single pattern written as text becomes a list of one](layers/config.md#drptd--derivedpatterns--a-derived-file-declared-as-one-pattern-or-as-a-list-of-them) `DRPTD-B01`
 
-- [The patterns are kept as written, neither expanded nor checked as globs](layers/config.md#drptd-x01--the-patterns-are-kept-as-written-neither-expanded-nor-checked-as-globs) `DRPTD-X01`
+- [A list of patterns is kept whole and in order](layers/config.md#drptd--derivedpatterns--a-derived-file-declared-as-one-pattern-or-as-a-list-of-them) `DRPTD-B02`
 
-- [A stage declares its branches, its requirements and the command that runs or validates it](layers/config.md#pcspp-b01--a-stage-declares-its-branches-its-requirements-and-the-command-that-runs-or-validates-it) `PCSPP-B01`
+- [An empty list is refused, naming the cause](layers/config.md#drptd--derivedpatterns--a-derived-file-declared-as-one-pattern-or-as-a-list-of-them) `DRPTD-B03`
 
-- [A stage with nothing that runs or validates it, a passed: naming no stage, or an unknown requirement refuses the configuration](layers/config.md#pcspp-e01--a-stage-with-nothing-that-runs-or-validates-it-a-passed-naming-no-stage-or-an-unknown-requirement-refuses-the-configuration) `PCSPP-E01`
+- [Any shape other than text or a list of text is refused](layers/config.md#drptd--derivedpatterns--a-derived-file-declared-as-one-pattern-or-as-a-list-of-them) `DRPTD-B04`
 
-- [A stage asks of the version its sha carries, and of a branch whose head the sha contains](layers/config.md#pcspp-b02--a-stage-asks-of-the-version-its-sha-carries-and-of-a-branch-whose-head-the-sha-contains) `PCSPP-B02`
+- [Written back, one pattern is text and several are a list](layers/config.md#drptd--derivedpatterns--a-derived-file-declared-as-one-pattern-or-as-a-list-of-them) `DRPTD-B05`
 
-- [A version asked of no product, with nothing asked, of a stage or a listing that do not exist, or a contains: pattern refuses the configuration](layers/config.md#pcspp-e02--a-version-asked-of-no-product-with-nothing-asked-of-a-stage-or-a-listing-that-do-not-exist-or-a-contains-pattern-refuses-the-configuration) `PCSPP-E02`
+- [What is written back reads back as the same patterns](layers/config.md#drptd--derivedpatterns--a-derived-file-declared-as-one-pattern-or-as-a-list-of-them) `DRPTD-I01`
 
-- [A stage names the product it releases](layers/config.md#pcspp-b03--a-stage-names-the-product-it-releases) `PCSPP-B03`
+- [The patterns are kept as written, neither expanded nor checked as globs](layers/config.md#drptd--derivedpatterns--a-derived-file-declared-as-one-pattern-or-as-a-list-of-them) `DRPTD-X01`
 
-- [A stage that releases a product versioning: does not declare refuses the configuration](layers/config.md#pcspp-e03--a-stage-that-releases-a-product-versioning-does-not-declare-refuses-the-configuration) `PCSPP-E03`
+- [A stage declares its branches, its requirements and the command that runs or validates it](layers/config.md#pcspp--pipeline--the-stages-a-workflow-asks-about-what-each-requires-and-what-validates-it) `PCSPP-B01`
 
-- [A list of requirements is one path of an any:, all of which hold](layers/config.md#pcspp-b04--a-list-of-requirements-is-one-path-of-an-any-all-of-which-hold) `PCSPP-B04`
+- [A stage with nothing that runs or validates it, a passed: naming no stage, or an unknown requirement refuses the configuration](layers/config.md#pcspp--pipeline--the-stages-a-workflow-asks-about-what-each-requires-and-what-validates-it) `PCSPP-E01`
 
-- [A stage's when: names the files a merge must change for it to apply](layers/config.md#pcspp-b05--a-stages-when-names-the-files-a-merge-must-change-for-it-to-apply) `PCSPP-B05`
+- [A stage asks of the version its sha carries, and of a branch whose head the sha contains](layers/config.md#pcspp--pipeline--the-stages-a-workflow-asks-about-what-each-requires-and-what-validates-it) `PCSPP-B02`
 
-- [A when: that names no file, or no glob, refuses the configuration](layers/config.md#pcspp-e05--a-when-that-names-no-file-or-no-glob-refuses-the-configuration) `PCSPP-E05`
+- [A version asked of no product, with nothing asked, of a stage or a listing that do not exist, or a contains: pattern refuses the configuration](layers/config.md#pcspp--pipeline--the-stages-a-workflow-asks-about-what-each-requires-and-what-validates-it) `PCSPP-E02`
 
-- [An empty list, or a requirement inside a list that does not hold up, refuses the configuration](layers/config.md#pcspp-e04--an-empty-list-or-a-requirement-inside-a-list-that-does-not-hold-up-refuses-the-configuration) `PCSPP-E04`
+- [A stage names the product it releases](layers/config.md#pcspp--pipeline--the-stages-a-workflow-asks-about-what-each-requires-and-what-validates-it) `PCSPP-B03`
 
-- [The section declares the review, the judgments, the file and the retention](layers/config.md#psrva-b01--the-section-declares-the-review-the-judgments-the-file-and-the-retention) `PSRVA-B01`
+- [A stage that releases a product versioning: does not declare refuses the configuration](layers/config.md#pcspp--pipeline--the-stages-a-workflow-asks-about-what-each-requires-and-what-validates-it) `PCSPP-E03`
 
-- [dir: names a folder that holds one file per review, in place of file:](layers/config.md#psrva-b02--dir-names-a-folder-that-holds-one-file-per-review-in-place-of-file) `PSRVA-B02`
+- [A list of requirements is one path of an any:, all of which hold](layers/config.md#pcspp--pipeline--the-stages-a-workflow-asks-about-what-each-requires-and-what-validates-it) `PCSPP-B04`
 
-- [A retention or a file that cannot hold refuses the configuration](layers/config.md#psrva-e01--a-retention-or-a-file-that-cannot-hold-refuses-the-configuration) `PSRVA-E01`
+- [A stage's when: names the files a merge must change for it to apply](layers/config.md#pcspp--pipeline--the-stages-a-workflow-asks-about-what-each-requires-and-what-validates-it) `PCSPP-B05`
 
-- [The project root is the nearest directory above the start that holds the config](layers/config.md#prrpr-b01--the-project-root-is-the-nearest-directory-above-the-start-that-holds-the-config) `PRRPR-B01`
+- [A when: that names no file, or no glob, refuses the configuration](layers/config.md#pcspp--pipeline--the-stages-a-workflow-asks-about-what-each-requires-and-what-validates-it) `PCSPP-E05`
 
-- [With no project above the start, the start comes back unchanged](layers/config.md#prrpr-b02--with-no-project-above-the-start-the-start-comes-back-unchanged) `PRRPR-B02`
+- [An empty list, or a requirement inside a list that does not hold up, refuses the configuration](layers/config.md#pcspp--pipeline--the-stages-a-workflow-asks-about-what-each-requires-and-what-validates-it) `PCSPP-E04`
 
-- [With no root given, the root is found by walking up from the working directory](layers/config.md#prrpr-b03--with-no-root-given-the-root-is-found-by-walking-up-from-the-working-directory) `PRRPR-B03`
+- [The project names its processes and the machine's limits](layers/config.md#prcss--processes--the-processes-the-project-starts-and-may-forget-and-the-machines-limits) `PRCSS-B01`
 
-- [The resolved root is always absolute, even outside any project](layers/config.md#prrpr-i01--the-resolved-root-is-always-absolute-even-outside-any-project) `PRRPR-I01`
+- [A process past a limit is closed unless the project says never](layers/config.md#prcss--processes--the-processes-the-project-starts-and-may-forget-and-the-machines-limits) `PRCSS-B02`
 
-- [An explicit root is made absolute and never walked above](layers/config.md#prrpr-x01--an-explicit-root-is-made-absolute-and-never-walked-above) `PRRPR-X01`
+- [A kind that cannot be watched refuses the configuration](layers/config.md#prcss--processes--the-processes-the-project-starts-and-may-forget-and-the-machines-limits) `PRCSS-E01`
 
-- [The root is written as the disk names it](layers/config.md#prrpr-b04--the-root-is-written-as-the-disk-names-it) `PRRPR-B04`
+- [The section declares the review, the judgments, the file and the retention](layers/config.md#psrva--pushreview--the-evidence-each-push-carries-a-review-of-its-commits-and-the-judgments-they-reach) `PSRVA-B01`
 
-- [The project declares its bypasses and the layers that run the skipped path](layers/config.md#tsbyt-b01--the-project-declares-its-bypasses-and-the-layers-that-run-the-skipped-path) `TSBYT-B01`
+- [dir: names a folder that holds one file per review, in place of file:](layers/config.md#psrva--pushreview--the-evidence-each-push-carries-a-review-of-its-commits-and-the-judgments-they-reach) `PSRVA-B02`
 
-- [A bypass declaration that cannot hold refuses the configuration](layers/config.md#tsbyt-e01--a-bypass-declaration-that-cannot-hold-refuses-the-configuration) `TSBYT-E01`
+- [A retention or a file that cannot hold refuses the configuration](layers/config.md#psrva--pushreview--the-evidence-each-push-carries-a-review-of-its-commits-and-the-judgments-they-reach) `PSRVA-E01`
 
-- [The versioning block loads its products, and a configuration without it versions nothing](layers/config.md#vrsnn-b01--the-versioning-block-loads-its-products-and-a-configuration-without-it-versions-nothing) `VRSNN-B01`
+- [The project root is the nearest directory above the start that holds the config](layers/config.md#prrpr--projectrootresolution--the-project-root-a-command-works-on) `PRRPR-B01`
 
-- [Next is a strategy's name or a map, and manual when none is written](layers/config.md#vrsnn-b02--next-is-a-strategys-name-or-a-map-and-manual-when-none-is-written) `VRSNN-B02`
+- [With no project above the start, the start comes back unchanged](layers/config.md#prrpr--projectrootresolution--the-project-root-a-command-works-on) `PRRPR-B02`
 
-- [A branch takes the first rule it matches, in the order written, else the default](layers/config.md#vrsnn-b03--a-branch-takes-the-first-rule-it-matches-in-the-order-written-else-the-default) `VRSNN-B03`
+- [With no root given, the root is found by walking up from the working directory](layers/config.md#prrpr--projectrootresolution--the-project-root-a-command-works-on) `PRRPR-B03`
 
-- [The tag is v{version} by default, and a tag is read back only with the product's text around it](layers/config.md#vrsnn-b04--the-tag-is-vversion-by-default-and-a-tag-is-read-back-only-with-the-products-text-around-it) `VRSNN-B04`
+- [The resolved root is always absolute, even outside any project](layers/config.md#prrpr--projectrootresolution--the-project-root-a-command-works-on) `PRRPR-I01`
 
-- [A source is read at its path or in its group, and the sources must agree](layers/config.md#vrsnn-b05--a-source-is-read-at-its-path-or-in-its-group-and-the-sources-must-agree) `VRSNN-B05`
+- [An explicit root is made absolute and never walked above](layers/config.md#prrpr--projectrootresolution--the-project-root-a-command-works-on) `PRRPR-X01`
 
-- [A source is rewritten in place, keeping every byte around the version](layers/config.md#vrsnn-b06--a-source-is-rewritten-in-place-keeping-every-byte-around-the-version) `VRSNN-B06`
+- [The root is written as the disk names it](layers/config.md#prrpr--projectrootresolution--the-project-root-a-command-works-on) `PRRPR-B04`
 
-- [A product whose scheme does not build refuses the configuration](layers/config.md#vrsnn-e01--a-product-whose-scheme-does-not-build-refuses-the-configuration) `VRSNN-E01`
+- [The project declares its bypasses and the layers that run the skipped path](layers/config.md#tsbyt--testbypass--how-the-code-skips-an-effect-while-a-test-runs-and-the-suites-that-run-it) `TSBYT-B01`
 
-- [A source that names no place refuses the configuration](layers/config.md#vrsnn-e02--a-source-that-names-no-place-refuses-the-configuration) `VRSNN-E02`
+- [A bypass declaration that cannot hold refuses the configuration](layers/config.md#tsbyt--testbypass--how-the-code-skips-an-effect-while-a-test-runs-and-the-suites-that-run-it) `TSBYT-E01`
 
-- [A tag without its version, or with it twice, refuses the configuration](layers/config.md#vrsnn-e03--a-tag-without-its-version-or-with-it-twice-refuses-the-configuration) `VRSNN-E03`
+- [The versioning block loads its products, and a configuration without it versions nothing](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-B01`
 
-- [A rule that cannot decide refuses the configuration](layers/config.md#vrsnn-e04--a-rule-that-cannot-decide-refuses-the-configuration) `VRSNN-E04`
+- [Next is a strategy's name or a map, and manual when none is written](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-B02`
 
-- [A version not found is an error naming the file](layers/config.md#vrsnn-e05--a-version-not-found-is-an-error-naming-the-file) `VRSNN-E05`
+- [A branch takes the first rule it matches, in the order written, else the default](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-B03`
 
-- [released: and a branch's range load, and a branch takes the range of the first rule it matches](layers/config.md#vrsnn-b07--released-and-a-branchs-range-load-and-a-branch-takes-the-range-of-the-first-rule-it-matches) `VRSNN-B07`
+- [The tag is v{version} by default, and a tag is read back only with the product's text around it](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-B04`
 
-- [A range keeps the parts written before its x, and from_base those of the base release but the last](layers/config.md#vrsnn-b08--a-range-keeps-the-parts-written-before-its-x-and-from-base-those-of-the-base-release-but-the-last) `VRSNN-B08`
+- [A source is read at its path or in its group, and the sources must agree](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-B05`
 
-- [A listing is the keys of a map whose entries hold every field of where](layers/config.md#vrsnn-b09--a-listing-is-the-keys-of-a-map-whose-entries-hold-every-field-of-where) `VRSNN-B09`
+- [A source is rewritten in place, keeping every byte around the version](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-B06`
 
-- [A product is the one named or the only one, and several with no name is an error saying where the name goes](layers/config.md#vrsnn-b10--a-product-is-the-one-named-or-the-only-one-and-several-with-no-name-is-an-error-saying-where-the-name-goes) `VRSNN-B10`
+- [A product whose scheme does not build refuses the configuration](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-E01`
 
-- [A range that is neither from_base nor parts and an x, or released: with no file, refuses the configuration](layers/config.md#vrsnn-e06--a-range-that-is-neither-from-base-nor-parts-and-an-x-or-released-with-no-file-refuses-the-configuration) `VRSNN-E06`
+- [A source that names no place refuses the configuration](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-E02`
 
-- [A listing whose file cannot be read, or has no map at its keys, is an error naming it](layers/config.md#vrsnn-e07--a-listing-whose-file-cannot-be-read-or-has-no-map-at-its-keys-is-an-error-naming-it) `VRSNN-E07`
+- [A tag without its version, or with it twice, refuses the configuration](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-E03`
 
-- [A product's changelog outputs load, and its branches say which release and which write the changelog](layers/config.md#vrsnn-b11--a-products-changelog-outputs-load-and-its-branches-say-which-release-and-which-write-the-changelog) `VRSNN-B11`
+- [A rule that cannot decide refuses the configuration](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-E04`
 
-- [An output with no path, an unknown mode, or a format that reads nothing refuses the configuration](layers/config.md#vrsnn-e08--an-output-with-no-path-an-unknown-mode-or-a-format-that-reads-nothing-refuses-the-configuration) `VRSNN-E08`
+- [A version not found is an error naming the file](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-E05`
 
-- [changelog.intents loads with its defaults, an output reads intents or commits, and intents is a strategy](layers/config.md#vrsnn-b12--changelogintents-loads-with-its-defaults-an-output-reads-intents-or-commits-and-intents-is-a-strategy) `VRSNN-B12`
+- [released: and a branch's range load, and a branch takes the range of the first rule it matches](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-B07`
 
-- [Intents consumed another way, a negative limit, or intents declared on an output refuse the configuration](layers/config.md#vrsnn-e09--intents-consumed-another-way-a-negative-limit-or-intents-declared-on-an-output-refuse-the-configuration) `VRSNN-E09`
+- [A range keeps the parts written before its x, and from_base those of the base release but the last](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-B08`
 
-- [promote names the branch it takes the version of, and script the command that decides](layers/config.md#vrsnn-b13--promote-names-the-branch-it-takes-the-version-of-and-script-the-command-that-decides) `VRSNN-B13`
+- [A listing is the keys of a map whose entries hold every field of where](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-B09`
 
-- [promote with no branch or a pattern, script with no command, or their options on another strategy refuse the configuration](layers/config.md#vrsnn-e10--promote-with-no-branch-or-a-pattern-script-with-no-command-or-their-options-on-another-strategy-refuse-the-configuration) `VRSNN-E10`
+- [A product is the one named or the only one, and several with no name is an error saying where the name goes](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-B10`
 
-- [A branch labels its versions as prereleases, in the tag by default; a source may be written by an updater, and a bump may run after_bump](layers/config.md#vrsnn-b14--a-branch-labels-its-versions-as-prereleases-in-the-tag-by-default-a-source-may-be-written-by-an-updater-and-a-bump-may-run-after-bump) `VRSNN-B14`
+- [A range that is neither from_base nor parts and an x, or released: with no file, refuses the configuration](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-E06`
 
-- [An updater reads the version with get and rewrites it with set, over a copy of the file, in the project's root](layers/config.md#vrsnn-b15--an-updater-reads-the-version-with-get-and-rewrites-it-with-set-over-a-copy-of-the-file-in-the-projects-root) `VRSNN-B15`
+- [A listing whose file cannot be read, or has no map at its keys, is an error naming it](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-E07`
 
-- [A label off semver, with a name or a place it may not have or a key it does not know, or a source with two ways refuses the configuration](layers/config.md#vrsnn-e11--a-label-off-semver-with-a-name-or-a-place-it-may-not-have-or-a-key-it-does-not-know-or-a-source-with-two-ways-refuses-the-configuration) `VRSNN-E11`
+- [A product's changelog outputs load, and its branches say which release and which write the changelog](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-B11`
 
-- [An updater that fails or prints no version is an error naming the file](layers/config.md#vrsnn-e12--an-updater-that-fails-or-prints-no-version-is-an-error-naming-the-file) `VRSNN-E12`
+- [An output with no path, an unknown mode, or a format that reads nothing refuses the configuration](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-E08`
 
-- [apply says how a computed version enters the repository, release_pr by default](layers/config.md#vrsnn-b16--apply-says-how-a-computed-version-enters-the-repository-release-pr-by-default) `VRSNN-B16`
+- [changelog.intents loads with its defaults, an output reads intents or commits, and intents is a strategy](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-B12`
 
-- [An apply other than release_pr, commit or build refuses the configuration](layers/config.md#vrsnn-e13--an-apply-other-than-release-pr-commit-or-build-refuses-the-configuration) `VRSNN-E13`
+- [Intents consumed another way, a negative limit, or intents declared on an output refuse the configuration](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-E09`
 
-- [A listing's skip names keys of the map that are not versions, and a requirement's listing on released:'s file takes them](layers/config.md#vrsnn-b17--a-listings-skip-names-keys-of-the-map-that-are-not-versions-and-a-requirements-listing-on-releaseds-file-takes-them) `VRSNN-B17`
+- [promote names the branch it takes the version of, and script the command that decides](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-B13`
 
-- [With no source registered, the default gate names are absent, not a failure](layers/config.md#gtvcg-b01--with-no-source-registered-the-default-gate-names-are-absent-not-a-failure) `GTVCG-B01`
+- [promote with no branch or a pattern, script with no command, or their options on another strategy refuse the configuration](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-E10`
 
-- [With a source registered, the default gate names are the ones it gives](layers/config.md#gtvcg-b02--with-a-source-registered-the-default-gate-names-are-the-ones-it-gives) `GTVCG-B02`
+- [A branch labels its versions as prereleases, in the tag by default; a source may be written by an updater, and a bump may run after_bump](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-B14`
 
-- [The letters of plans, flows and actions](layers/config.md#gtvcg-b03--the-letters-of-plans-flows-and-actions) `GTVCG-B03`
+- [An updater reads the version with get and rewrites it with set, over a copy of the file, in the project's root](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-B15`
 
-- [The answer always comes from the source registered last](layers/config.md#gtvcg-i01--the-answer-always-comes-from-the-source-registered-last) `GTVCG-I01`
+- [A label off semver, with a name or a place it may not have or a key it does not know, or a source with two ways refuses the configuration](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-E11`
 
-- [The names are not cached: each question asks the registered source again](layers/config.md#gtvcg-x01--the-names-are-not-cached-each-question-asks-the-registered-source-again) `GTVCG-X01`
+- [An updater that fails or prints no version is an error naming the file](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-E12`
 
-- [A value is a phase's code when it is a code, a dash, the phase letter and two digits](layers/config.md#gtvcg-b04--a-value-is-a-phases-code-when-it-is-a-code-a-dash-the-phase-letter-and-two-digits) `GTVCG-B04`
+- [apply says how a computed version enters the repository, release_pr by default](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-B16`
 
-- [With no name declared, the baseline keeps the dotted form](layers/config.md#vrbsn-b01--with-no-name-declared-the-baseline-keeps-the-dotted-form) `VRBSN-B01`
+- [An apply other than release_pr, commit or build refuses the configuration](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-E13`
 
-- [A declared name is the one the baselines take](layers/config.md#vrbsn-b02--a-declared-name-is-the-one-the-baselines-take) `VRBSN-B02`
+- [A listing's skip names keys of the map that are not versions, and a requirement's listing on released:'s file takes them](layers/config.md#vrsnn--versioning--the-products-a-project-versions-where-each-writes-its-version-and-how-each-branch-moves-it) `VRSNN-B17`
 
-- [A baseline name the gates cannot read refuses the configuration](layers/config.md#vrbsn-e01--a-baseline-name-the-gates-cannot-read-refuses-the-configuration) `VRBSN-E01`
+- [With no source registered, the default gate names are absent, not a failure](layers/config.md#gtvcg--gatevocabulary--the-list-of-default-gate-names-injected-into-the-configuration-layer) `GTVCG-B01`
+
+- [With a source registered, the default gate names are the ones it gives](layers/config.md#gtvcg--gatevocabulary--the-list-of-default-gate-names-injected-into-the-configuration-layer) `GTVCG-B02`
+
+- [The letters of plans, flows and actions](layers/config.md#gtvcg--gatevocabulary--the-list-of-default-gate-names-injected-into-the-configuration-layer) `GTVCG-B03`
+
+- [The answer always comes from the source registered last](layers/config.md#gtvcg--gatevocabulary--the-list-of-default-gate-names-injected-into-the-configuration-layer) `GTVCG-I01`
+
+- [The names are not cached: each question asks the registered source again](layers/config.md#gtvcg--gatevocabulary--the-list-of-default-gate-names-injected-into-the-configuration-layer) `GTVCG-X01`
+
+- [A value is a phase's code when it is a code, a dash, the phase letter and two digits](layers/config.md#gtvcg--gatevocabulary--the-list-of-default-gate-names-injected-into-the-configuration-layer) `GTVCG-B04`
+
+- [With no name declared, the baseline keeps the dotted form](layers/config.md#vrbsn--vrbaseline--the-name-of-a-visual-baseline-beside-its-unit) `VRBSN-B01`
+
+- [A declared name is the one the baselines take](layers/config.md#vrbsn--vrbaseline--the-name-of-a-visual-baseline-beside-its-unit) `VRBSN-B02`
+
+- [A baseline name the gates cannot read refuses the configuration](layers/config.md#vrbsn--vrbaseline--the-name-of-a-visual-baseline-beside-its-unit) `VRBSN-E01`
 
 ## doct
 
@@ -7312,6 +7332,8 @@ is what the test proves.
 
 - [The saved measure forgets what was cleared](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved) `DSKIX-B09`
 
+- [The project's folders are its root and its worktrees](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved) `DSKIX-B10`
+
 - [Without git on the PATH the answer is no binary](layers/infra.md#gtavg--gitavailability--why-a-git-operation-cannot-happen-named-with-its-fix) `GTAVG-B01`
 
 - [A repository above the root is seen](layers/infra.md#gtavg--gitavailability--why-a-git-operation-cannot-happen-named-with-its-fix) `GTAVG-B02`
@@ -7533,6 +7555,12 @@ is what the test proves.
 - [The count follows the check's rule, not a reading of its own](layers/infra.md#pndcp--pendingdecisions--the-doctor-lists-the-specs-that-still-hold-open-decisions-the-heaviest-first) `PNDCP-X01`
 
 - [A spec missing on disk is skipped and the others are still reported](layers/infra.md#pndcp--pendingdecisions--the-doctor-lists-the-specs-that-still-hold-open-decisions-the-heaviest-first) `PNDCP-E01`
+
+- [A project that declares no processes is told how](layers/infra.md#prhlp--processhealth--the-doctor-says-the-projects-processes-past-their-age) `PRHLP-B01`
+
+- [A watched process past its age is warned](layers/infra.md#prhlp--processhealth--the-doctor-says-the-projects-processes-past-their-age) `PRHLP-B02`
+
+- [A process table that cannot be read says nothing of the processes](layers/infra.md#prhlp--processhealth--the-doctor-says-the-projects-processes-past-their-age) `PRHLP-E01`
 
 - [A screen spec without any recommended section is told about all six](layers/infra.md#spscs--specsections--the-doctor-tells-when-most-specs-of-a-layer-lack-a-section-a-gate-needs-to-see) `SPSCS-B01`
 
@@ -8046,6 +8074,12 @@ is what the test proves.
 
 - [A lease whose process died is reclaimed](layers/infra.md#ldqus--loadqueue--the-machines-runs-admitted-by-what-they-cost) `LDQUS-B06`
 
+- [The machine's free memory is read](layers/infra.md#mchna--machine--the-machine-a-limit-is-read-against) `MCHNA-B01`
+
+- [The machine is its CPUs and memory](layers/infra.md#mchna--machine--the-machine-a-limit-is-read-against) `MCHNA-B02`
+
+- [Memory the system does not say reads as nothing](layers/infra.md#mchna--machine--the-machine-a-limit-is-read-against) `MCHNA-E01`
+
 - [An event goes to every route that takes it — by name or by family —, and to none other](layers/infra.md#ntfyo--notify--the-events-anchors-produces-said-where-the-project-listens) `NTFYO-B01`
 
 - [A route whose variable is unset, or a webhook that refuses, is said and does not stop the others](layers/infra.md#ntfyo--notify--the-events-anchors-produces-said-where-the-project-listens) `NTFYO-E01`
@@ -8334,6 +8368,14 @@ is what the test proves.
 
 - [Below the clearing threshold the monitor clears, and says each removal](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs) `MNTRS-B24`
 
+- [A watched process past a limit is found, only the project's](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs) `MNTRS-B25`
+
+- [A process past a limit is asked to end, then forced, and recorded](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs) `MNTRS-B26`
+
+- [A machine limit past is said once, and again when it is back](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs) `MNTRS-B27`
+
+- [The watched processes are said with their limits for this machine](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs) `MNTRS-B28`
+
 - [A record is written whole and read back as written](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them) `RNSUX-B01`
 
 - [Finishing a run records how it ended](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them) `RNSUX-B02`
@@ -8357,6 +8399,8 @@ is what the test proves.
 - [A session's last activity is kept](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them) `RNSUX-B09`
 
 - [The working directories are read with a short PATH too](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them) `RNSUX-B10`
+
+- [A process's memory and age are read, and it is asked to end, then forced](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them) `RNSUX-B11`
 
 - [The sh on PATH is the shell](layers/infra.md#shlle--shell--the-posix-shell-that-runs-a-projects-commands) `SHLLE-B01`
 

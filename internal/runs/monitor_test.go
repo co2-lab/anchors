@@ -704,7 +704,7 @@ func TestDiskTick_measuresWhenOld(t *testing.T) {
 func TestDiskTick_clearsBelowThreshold(t *testing.T) {
 	t.Run("MNTRS-B24: Below the clearing threshold the monitor clears, and says each removal", func(t *testing.T) {})
 	now := time.Now()
-	d := &config.DiskWatch{ClearBelow: "10GB", Watch: []config.DiskItem{{Name: "deps", Level: "build", Clear: "auto"}}}
+	d := &config.DiskWatch{ClearBelow: config.Single("10GB"), Watch: []config.DiskItem{{Name: "deps", Level: "build", Clear: "auto"}}}
 	set := Settings{Disk: d}
 	st := &State{}
 	vol := disk.Volume{Free: 5 << 30, Total: 900 << 30}
@@ -716,8 +716,101 @@ func TestDiskTick_clearsBelowThreshold(t *testing.T) {
 	if _, _, again := DiskTickClearing(st, set, vol, true, nil, nil, now.Add(time.Minute)); again {
 		t.Error("not again within the interval")
 	}
-	set.Disk = &config.DiskWatch{ClearBelow: "10GB", Watch: []config.DiskItem{{Name: "deps", Level: "build"}}}
+	set.Disk = &config.DiskWatch{ClearBelow: config.Single("10GB"), Watch: []config.DiskItem{{Name: "deps", Level: "build"}}}
 	if _, _, c := DiskTickClearing(&State{}, set, vol, true, nil, nil, now); c {
 		t.Error("with no item allowing it, none starts")
+	}
+}
+
+func procsCfg() *config.Processes {
+	return &config.Processes{Watch: []config.ProcessWatch{
+		{Name: "workers", Pattern: "jest-worker", MaxAge: "2h", MaxCPU: config.Single("1"), Sustained: "5m"},
+		{Name: "server", Pattern: "vite", MaxAge: "1h", Clear: "never"},
+	}}
+}
+
+func TestWatchProcs_findsPastLimits(t *testing.T) {
+	t.Run("MNTRS-B25: A watched process past a limit is found, only the project's", func(t *testing.T) {})
+	root := filepath.FromSlash("/p/proj")
+	m := config.Machine{CPUs: 8, Memory: 16 << 30}
+	now := time.Now()
+	procs := []Proc{
+		{PID: 10, PPID: 1, Cmd: "zsh", Cwd: root},
+		{PID: 11, PPID: 10, Cmd: "anchors monitor", Cwd: root},
+		{PID: 20, PPID: 1, Cmd: "node jest-worker old", Cwd: root},
+		{PID: 21, PPID: 1, Cmd: "node jest-worker busy", Cwd: root, CPU: 0},
+		{PID: 22, PPID: 1, Cmd: "node jest-worker burst", Cwd: root, CPU: 0},
+		{PID: 23, PPID: 1, Cmd: "node jest-worker elsewhere", Cwd: filepath.FromSlash("/other"), CPU: 0},
+		{PID: 10, PPID: 1, Cmd: "node jest-worker parent", Cwd: root},
+	}
+	stats := map[int]ProcStat{20: {Age: 3 * time.Hour}, 21: {Age: time.Minute}, 22: {Age: time.Minute}, 23: {Age: 5 * time.Hour}}
+	st := &State{}
+	dirs := []string{root}
+	WatchProcs(st, procsCfg(), procs, stats, dirs, m, 11, now)
+	// six minutes of two CPUs busy for 21; 22 busy only in the last minute
+	procs[3].CPU = 720
+	procs[4].CPU = 0
+	WatchProcs(st, procsCfg(), procs, stats, dirs, m, 11, now.Add(time.Minute))
+	procs[3].CPU = 1440
+	procs[4].CPU = 120
+	found := WatchProcs(st, procsCfg(), procs, stats, dirs, m, 11, now.Add(7*time.Minute))
+	pids := map[int]bool{}
+	for _, f := range found {
+		pids[f.PID] = true
+	}
+	if !pids[20] || !pids[21] || pids[22] || pids[23] || pids[10] || len(found) != 2 {
+		t.Errorf("the old and the sustained, none of the others: %+v", found)
+	}
+}
+
+func TestProcLines_closes(t *testing.T) {
+	t.Run("MNTRS-B26: A process past a limit is asked to end, then forced, and recorded", func(t *testing.T) {})
+	root := t.TempDir()
+	now := time.Now()
+	st := &State{Procs: map[int]*procSeen{30: {}, 31: {}}}
+	found := []ProcFinding{{Watch: "workers", PID: 30, Cmd: "w", Reason: "old", Close: true},
+		{Watch: "server", PID: 31, Cmd: "vite", Reason: "old", Why: "clear: never — only said"}}
+	var asked, forced []int
+	term := func(p int) error { asked = append(asked, p); return nil }
+	kill := func(p int) error { forced = append(forced, p); return nil }
+	first := ProcLines(st, root, found, now, term, kill)
+	second := ProcLines(st, root, found, now.Add(ProcCloseGrace+time.Second), term, kill)
+	if len(asked) != 1 || asked[0] != 30 || len(forced) != 1 || forced[0] != 30 {
+		t.Errorf("asked then forced: %v %v", asked, forced)
+	}
+	all := strings.Join(append(first, second...), "\n")
+	if strings.Count(all, "pid 31") != 1 || !strings.Contains(all, "asked to end") || !strings.Contains(all, "ended by force") {
+		t.Errorf("the never one said once, the auto one asked and forced:\n%s", all)
+	}
+	if b, _ := os.ReadFile(ClosedFile(root)); strings.Count(string(b), "\n") != 2 {
+		t.Errorf("both steps recorded: %s", b)
+	}
+}
+
+func TestMachineTick(t *testing.T) {
+	t.Run("MNTRS-B27: A machine limit past is said once, and again when it is back", func(t *testing.T) {})
+	p := &config.Processes{Machine: &config.MachineLimits{WarnFreeMemory: config.Single("10%")}}
+	m := config.Machine{CPUs: 8, Memory: 100 << 30}
+	st := &State{}
+	if l := MachineTick(st, p, m, 5<<30, true, 0, false); len(l) != 1 || !strings.Contains(l[0], "⚠ machine memory") {
+		t.Errorf("said: %v", l)
+	}
+	if l := MachineTick(st, p, m, 4<<30, true, 0, false); len(l) != 0 {
+		t.Errorf("nothing while it lasts: %v", l)
+	}
+	if l := MachineTick(st, p, m, 20<<30, true, 0, false); len(l) != 1 || !strings.Contains(l[0], "back within") {
+		t.Errorf("back within: %v", l)
+	}
+}
+
+func TestProcRows(t *testing.T) {
+	t.Run("MNTRS-B28: The watched processes are said with their limits for this machine", func(t *testing.T) {})
+	p := &config.Processes{Watch: []config.ProcessWatch{{Name: "workers", Pattern: "jest-worker", MaxAge: "1h",
+		MaxCPU: config.Limit{Tiers: []config.LimitTier{{When: &config.LimitWhen{CPUs: ">6"}, Value: "4"}, {Value: "2"}}}}}}
+	root := filepath.FromSlash("/p/proj")
+	rows := ProcRows(p, []Proc{{PID: 40, PPID: 1, Cmd: "node jest-worker", Cwd: root}}, map[int]ProcStat{40: {Age: 2 * time.Hour, RSS: 1 << 30}},
+		[]string{root}, config.Machine{CPUs: 8, Memory: 16 << 30}, 99)
+	if len(rows) != 1 || !rows[0].PastAge || rows[0].RSS != 1<<30 || !strings.Contains(rows[0].Limits, "max_cpu 4.0 (cpus >6)") {
+		t.Errorf("the process with its limits for this machine: %+v", rows)
 	}
 }

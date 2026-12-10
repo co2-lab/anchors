@@ -38,6 +38,7 @@ its command line.
 | `RNSUX-B08` | The system says, of a process, its working directory — none on Windows, which gives it to no other process —, whether it is alive — never for a process id below one —, and the one-minute load average where it has one. (`Cwds`, `Alive`, `LoadAverage`) |
 | `RNSUX-B09` | A session marked active keeps the latest moment it was marked; reading them gives each session's last mark; a session with no name marks nothing. (`MarkSeen`, `LastSeen`) |
 | `RNSUX-B10` | The working directories are read by the PATH's `lsof`, else by the system's own (`/usr/sbin/lsof` on macOS): a short PATH — a git hook's, a CI step's — still reads them. (`lsofPath`) |
+| `RNSUX-B11` | Each process's resident memory and age are read from the system — `ps` where there is one, the process table on Windows —, and a process is asked to end, or ended by force, the same way on each system. (`Stats`, `parsePSStats`, `Terminate`, `Kill`) |
 
 ## Invariants
 

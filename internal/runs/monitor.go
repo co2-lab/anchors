@@ -105,6 +105,10 @@ type State struct {
 	// removal it said.
 	DiskClearing    time.Time `json:"disk_clearing,omitempty"`
 	DiskClearedSeen time.Time `json:"disk_cleared_seen,omitempty"`
+	// Procs are the watched processes seen, by id (WatchProcs); MachineSaid the machine limits
+	// said past (MachineTick).
+	Procs       map[int]*procSeen `json:"procs,omitempty"`
+	MachineSaid map[string]string `json:"machine_said,omitempty"`
 	// IdleTasks are the tasks in progress said to have no activity from their holder, until
 	// it moves again.
 	IdleTasks map[string]bool `json:"idle_tasks,omitempty"`

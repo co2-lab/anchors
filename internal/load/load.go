@@ -30,6 +30,7 @@ import (
 	"time"
 
 	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/machine"
 	"github.com/co2-lab/anchors/internal/mapx"
 	"github.com/co2-lab/anchors/internal/runs"
 )
@@ -131,7 +132,7 @@ func MachineCapacity() Capacity {
 	if c.CPU < 1 {
 		c.CPU = 1
 	}
-	if total := totalMemory(); total > 0 {
+	if total := machine.TotalMemory(); total > 0 {
 		reserve := int64(2 << 30)
 		if total/4 < reserve {
 			reserve = total / 4

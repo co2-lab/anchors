@@ -8,6 +8,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"os"
+	"os/exec"
 	"runtime"
 	"strings"
 	"testing"
@@ -143,5 +144,56 @@ func TestLoadDiskClear(t *testing.T) {
 	}
 	if b, _ := os.ReadFile(root + "/.anchors/disk-cleared.jsonl"); !strings.Contains(string(b), "build-out") {
 		t.Error("recorded")
+	}
+}
+
+func TestLoadProcs(t *testing.T) {
+	t.Run("LDCMS-B05: The project's processes and the machine, with their limits", func(t *testing.T) {})
+	run := func(yamlBody string) string {
+		root := t.TempDir()
+		if err := os.WriteFile(root+"/anchors.yaml", []byte("version: 1\nlayers: {}\n"+yamlBody), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		cmd := newLoadCmd()
+		cmd.Flags().String("root", root, "")
+		var out bytes.Buffer
+		cmd.SetOut(&out)
+		cmd.SetArgs([]string{"--procs"})
+		if err := cmd.Execute(); err != nil {
+			t.Fatal(err)
+		}
+		return out.String()
+	}
+	declared := run("processes:\n  watch:\n    - name: workers\n      pattern: 'never-running-xyz'\n      max_cpu:\n        - when: {cpus: \">=1\"}\n          value: 3\n")
+	if !strings.Contains(declared, "machine ") || !strings.Contains(declared, "workers /never-running-xyz/ — max_cpu 3.0 (cpus >=1)") {
+		t.Errorf("the machine and the kind's limits for it:\n%s", declared)
+	}
+	if none := run(""); !strings.Contains(none, "guide processes") {
+		t.Errorf("how to declare:\n%s", none)
+	}
+}
+
+func TestDiskGuard_throughALink(t *testing.T) {
+	t.Run("LDCMS-B06: A place reached through a link is in use when a process works in it", func(t *testing.T) {})
+	if runtime.GOOS == "windows" {
+		t.Skip("the processes' folders are not read on Windows: every place is in use there")
+	}
+	base := t.TempDir()
+	real := base + "/real/node_modules"
+	if err := os.MkdirAll(real, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(base+"/real", base+"/link"); err != nil {
+		t.Skip(err)
+	}
+	c := exec.Command("sleep", "60")
+	c.Dir = real
+	if err := c.Start(); err != nil {
+		t.Skip(err)
+	}
+	defer func() { _ = c.Process.Kill(); _ = c.Wait() }()
+	time.Sleep(200 * time.Millisecond)
+	if busy, why := diskGuard().InUse(base + "/link/node_modules"); !busy {
+		t.Errorf("the process works there, reached through the link: %v %q", busy, why)
 	}
 }

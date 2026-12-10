@@ -740,6 +740,41 @@ O `anchors guide disk` tem tudo.
 
 ---
 
+## `processes` — o que o projeto inicia, e o que esquece rodando
+
+Um projeto inicia processos que sobrevivem ao propósito: workers de teste que nunca saem, um
+servidor de desenvolvimento de ontem, um watcher que um agente deixou para trás. O projeto os nomeia
+por um padrão da linha de comando, com os limites a partir dos quais um está preso ou descontrolado;
+o monitor fecha o que passar de um limite, a menos que diga `clear: never`.
+
+```yaml
+processes:
+  watch:
+    - name: workers de teste
+      pattern: 'jest-worker'
+      max_age: 2h
+      max_memory: 25%           # da memória da máquina, ou um tamanho
+      max_cpu:                  # pela máquina onde roda
+        - when: {cpus: "<=2"}
+          value: 1
+        - when: {cpus: ">6"}
+          value: 4
+        - value: 2
+      sustained: 5m             # acima de um limite de memória ou CPU por esse tempo para contar
+  machine:
+    warn_free_memory: 10%
+    warn_load: 100%             # das CPUs da máquina
+```
+
+Todo limite — aqui e no `disk:` — é um valor, uma proporção (`50%` da máquina, ou do volume num
+limite de disco) ou faixas pelas `cpus` e `memory` da máquina, vencendo a primeira que vale. Um
+processo só é fechado quando é do projeto — pasta sob a raiz ou um dos worktrees —, nunca o monitor
+ou o que está acima dele; onde o sistema não diz as pastas dos processos, como no Windows, ele só é
+avisado. Cada fechamento é registrado em `.anchors/procs-closed.jsonl`. O `anchors load --procs` diz
+os limites como valem nesta máquina; o `anchors guide processes` tem tudo.
+
+---
+
 ## `enabled` — o botão de pânico
 
 ```yaml

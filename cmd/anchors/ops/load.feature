@@ -31,3 +31,15 @@ Feature: LoadCommand — what the machine lends its runs, and who holds it
     Given a measured project with an idle build folder
     When anchors load --disk --clear --dry-run runs, then anchors load --disk --clear
     Then the dry run says it would remove the folder and leaves it, and the clearing removes it and records it
+
+  @LDCMS-B05 @unit-level
+  Scenario: The project's processes and the machine, with their limits
+    Given a project declaring a kind of process with tiers, and one with no processes block
+    When anchors load --procs runs in each
+    Then the first says the machine and the kind's limits for it, and the second says how to declare
+
+  @LDCMS-B06 @unit-level
+  Scenario: A place reached through a link is in use when a process works in it
+    Given a process working in a folder, and a link to that folder
+    When the clearing's guard confronts the place through the link
+    Then it is in use

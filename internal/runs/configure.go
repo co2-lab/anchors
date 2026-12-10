@@ -40,6 +40,8 @@ type Settings struct {
 	// monitor measures it again, 0 never.
 	Disk      *config.DiskWatch
 	DiskEvery time.Duration
+	// Processes are the processes the project watches and the machine's limits; nil for none.
+	Processes *config.Processes
 }
 
 // DefaultDiskEvery is how often the monitor measures the project's disk again.
@@ -56,6 +58,7 @@ func Configure(cfg *config.Config) (Settings, error) {
 		return s, nil
 	}
 	s.Disk = cfg.Disk
+	s.Processes = cfg.Processes
 	for _, suites := range [][]config.Suite{cfg.Tests, cfg.Mutation} {
 		for _, su := range suites {
 			if su.JUnit != "" {

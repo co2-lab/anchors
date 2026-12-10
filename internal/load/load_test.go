@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/machine"
 )
 
 const gb = int64(1) << 30
@@ -91,8 +92,8 @@ func TestCapacity(t *testing.T) {
 	t.Run("LDQUS-B04: The capacity is the machine's CPUs and memory minus a reserve, or what $ANCHORS_LOAD_CAPACITY says", func(t *testing.T) {
 		t.Setenv("ANCHORS_LOAD_CAPACITY", "")
 		c := MachineCapacity()
-		if c.CPU < 1 || (totalMemory() > 0 && (c.Memory <= 0 || c.Memory >= totalMemory())) {
-			t.Errorf("detected: %+v of %d", c, totalMemory())
+		if c.CPU < 1 || (machine.TotalMemory() > 0 && (c.Memory <= 0 || c.Memory >= machine.TotalMemory())) {
+			t.Errorf("detected: %+v of %d", c, machine.TotalMemory())
 		}
 		t.Setenv("ANCHORS_LOAD_CAPACITY", "cpu=3,memory=4GB")
 		if c := MachineCapacity(); c.CPU != 3 || c.Memory != 4*gb {

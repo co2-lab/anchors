@@ -37,3 +37,9 @@ Feature: DiskWatch — what the project writes on disk and asks Anchors to watch
     Given a build item with clear auto and clear_below under warn_free, and the same with the threshold above it, missing, or on a record
     When each configuration is loaded
     Then the first loads and allows the clearing, and the others are refused naming the key
+
+  @DSWTD-B05 @unit-level
+  Scenario: The disk limits read against the machine and the volume
+    Given warn_free at 10% and a max in tiers by memory
+    When they are read for a volume of 1000 GB, on machines of 16 GB and 64 GB
+    Then warn_free is 100 GB, and the max is the tier of each machine

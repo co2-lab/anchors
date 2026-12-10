@@ -6,6 +6,7 @@ package runs
 
 import (
 	"os"
+	"os/exec"
 	"path/filepath"
 	"reflect"
 	"runtime"
@@ -237,4 +238,37 @@ func TestLsofPath(t *testing.T) {
 			t.Errorf("with a short PATH, the system's lsof is run: %q (%v)", p, err)
 		}
 	})
+}
+
+func TestStatsAndClosing(t *testing.T) {
+	t.Run("RNSUX-B11: A process's memory and age are read, and it is asked to end, then forced", func(t *testing.T) {})
+	st := parsePSStats("  12  2048  01:02:03\n  13  10  05\nbad\n")
+	if st[12].RSS != 2048*1024 || st[12].Age != time.Hour+2*time.Minute+3*time.Second || st[13].Age != 5*time.Second {
+		t.Errorf("memory in bytes, age from elapsed: %+v", st)
+	}
+	if runtime.GOOS == "windows" {
+		t.Skip("ps and signals are the Unix systems'")
+	}
+	var cmds []*exec.Cmd
+	for i := 0; i < 2; i++ {
+		c := exec.Command("sleep", "300")
+		if err := c.Start(); err != nil {
+			t.Skip(err)
+		}
+		cmds = append(cmds, c)
+	}
+	if s, ok := Stats()[cmds[0].Process.Pid]; !ok || s.RSS <= 0 {
+		t.Errorf("a live process says its memory: %+v", s)
+	}
+	if err := Terminate(cmds[0].Process.Pid); err != nil {
+		t.Fatal(err)
+	}
+	if err := Kill(cmds[1].Process.Pid); err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range cmds {
+		if err := c.Wait(); err == nil {
+			t.Error("the process ended by a signal")
+		}
+	}
 }

@@ -37,7 +37,7 @@ disk does not queue its runs by doing so.
 
 | Input | Accepts | Outside the domain | Who guarantees |
 | --- | --- | --- | --- |
-| `disk.warn_free`, `watch[].max` | a size (`512MB`, `20GB`) | a number with no unit, a negative one | this unit: refuses the configuration (`DSWTD-E01`) |
+| `disk.warn_free`, `disk.clear_below`, `watch[].max` | a Limit (LMTSI) of bytes: a size (`20GB`), a share of the volume (`10%`), or tiers by the machine | a value that does not read as one | this unit: refuses the configuration (`DSWTD-E01`) |
 | `watch[].name` | a name, once | empty, or declared twice | this unit (`DSWTD-E01`) |
 | `watch[].paths` | globs inside the project | none, an invalid glob, an absolute path or one that leaves the project | this unit (`DSWTD-E01`) |
 | `watch[].level` | `cache`, `build`, `record`, `work`; empty is `record` | anything else | this unit (`DSWTD-E01`) |
@@ -55,6 +55,7 @@ disk does not queue its runs by doing so.
 | `DSWTD-B02` | The ruler of importance is cache < build < record < work, least important first; an item with no level is `record` — what nobody classified is kept and warned about, never taken for disposable. (`DiskLevels`, `DiskLevel`, `DiskLevelRank`) |
 | `DSWTD-B03` | What the project leaves unsaid takes the default: 20 GB of free space, 3 days to idle and to stale. (`WarnFreeBytes`, `IdleFor`, `StaleFor`) |
 | `DSWTD-B04` | An item allows Anchors to clear its idle places on its own with `clear: auto`, only as a `cache` or a `build`; the project then says below how much free space the clearing starts, `clear_below`, at or under `warn_free`. (`AutoClear`, `Clearable`, `ClearBelowBytes`) |
+| `DSWTD-B05` | The free-space limits and an item's `max` are read against the machine and the volume: a share is of the volume, and a tier is picked by the machine's CPUs and memory. (`WarnFreeBytes`, `ClearBelowBytes`, `MaxBytes`) |
 
 ## Errors
 

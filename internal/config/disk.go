@@ -21,11 +21,11 @@ import (
 type DiskWatch struct {
 	// WarnFree is the free space on the project's volume below which the project is warned.
 	// Empty: DefaultWarnFree.
-	WarnFree string `yaml:"warn_free,omitempty"`
+	WarnFree Limit `yaml:"warn_free,omitempty"`
 	// ClearBelow is the free space below which the monitor clears, on its own, the items the
 	// project allows (`clear: auto`), until the volume is back above WarnFree. Required when an
 	// item allows it: a project decides when its disk is too full to wait for a person.
-	ClearBelow string `yaml:"clear_below,omitempty"`
+	ClearBelow Limit `yaml:"clear_below,omitempty"`
 	// Watch are the outputs the project writes, each with its importance.
 	Watch []DiskItem `yaml:"watch,omitempty"`
 	// Worktrees are where the project's worktrees live, beyond `git worktree list`.
@@ -43,7 +43,7 @@ type DiskItem struct {
 	// Regenerate is the command that makes it again, said beside each suggestion to remove it.
 	Regenerate string `yaml:"regenerate,omitempty"`
 	// Max is the size above which the project is warned; empty warns on nothing.
-	Max string `yaml:"max,omitempty"`
+	Max Limit `yaml:"max,omitempty"`
 	// Idle is how long a path stays untouched before it is counted as idle (`3d`, `12h`).
 	Idle string `yaml:"idle,omitempty"`
 	// Clear is `auto` when Anchors may remove the item's idle places on its own once the volume
@@ -54,12 +54,14 @@ type DiskItem struct {
 // AutoClear says whether Anchors may remove the item's idle places on its own.
 func (it DiskItem) AutoClear() bool { return it.Clear == "auto" }
 
-// ClearBelowBytes is the free space below which the monitor clears; 0 when none is declared.
-func (d *DiskWatch) ClearBelowBytes() int64 {
+// ClearBelowBytes is the free space below which the monitor clears, for this machine and a
+// volume of `volume` bytes (a share is of the volume); 0 when none is declared or none is for
+// this machine.
+func (d *DiskWatch) ClearBelowBytes(m Machine, volume int64) int64 {
 	if d == nil {
 		return 0
 	}
-	b, _ := ParseBytes(d.ClearBelow)
+	b, _, _ := d.ClearBelow.Bytes(m, volume)
 	return b
 }
 
@@ -111,19 +113,21 @@ func DiskLevelRank(level string) int {
 	return -1
 }
 
-// WarnFreeBytes is the free space below which the project is warned.
-func (d *DiskWatch) WarnFreeBytes() int64 {
-	v := DefaultWarnFree
-	if d != nil && d.WarnFree != "" {
-		v = d.WarnFree
+// WarnFreeBytes is the free space below which the project is warned, for this machine and a
+// volume of `volume` bytes (a share is of the volume); DefaultWarnFree when unsaid.
+func (d *DiskWatch) WarnFreeBytes(m Machine, volume int64) int64 {
+	if d != nil {
+		if b, _, ok := d.WarnFree.Bytes(m, volume); ok {
+			return b
+		}
 	}
-	b, _ := ParseBytes(v)
+	b, _ := ParseBytes(DefaultWarnFree)
 	return b
 }
 
 // MaxBytes is the size above which the item warns; 0 for none.
-func (it DiskItem) MaxBytes() int64 {
-	b, _ := ParseBytes(it.Max)
+func (it DiskItem) MaxBytes(m Machine, volume int64) int64 {
+	b, _, _ := it.Max.Bytes(m, volume)
 	return b
 }
 
@@ -155,18 +159,24 @@ func validateDisk(d *DiskWatch) error {
 	if d == nil {
 		return nil
 	}
-	if d.WarnFree != "" {
-		if _, err := ParseBytes(d.WarnFree); err != nil {
-			return fmt.Errorf("disk.warn_free: %w", err)
-		}
+	if err := validateLimit("disk.warn_free", d.WarnFree, "bytes"); err != nil {
+		return err
 	}
-	if d.ClearBelow != "" {
-		b, err := ParseBytes(d.ClearBelow)
-		if err != nil {
-			return fmt.Errorf("disk.clear_below: %w", err)
+	if err := validateLimit("disk.clear_below", d.ClearBelow, "bytes"); err != nil {
+		return err
+	}
+	// Both as one value each, the clearing must start below the warning; tiers and shares are
+	// confronted on the machine, where the monitor reads them.
+	if len(d.ClearBelow.Tiers) == 1 && d.ClearBelow.Tiers[0].When == nil {
+		warn := d.WarnFree
+		if !warn.IsSet() {
+			warn = Single(DefaultWarnFree)
 		}
-		if b > d.WarnFreeBytes() {
-			return fmt.Errorf("disk.clear_below: %s is above warn_free — the clearing starts below the warning", d.ClearBelow)
+		cb, cerr := ParseBytes(d.ClearBelow.Tiers[0].Value)
+		if len(warn.Tiers) == 1 && warn.Tiers[0].When == nil {
+			if wb, werr := ParseBytes(warn.Tiers[0].Value); cerr == nil && werr == nil && cb > wb {
+				return fmt.Errorf("disk.clear_below: %s is above warn_free — the clearing starts below the warning", d.ClearBelow.Tiers[0].Value)
+			}
 		}
 	}
 	auto := false
@@ -192,10 +202,8 @@ func validateDisk(d *DiskWatch) error {
 		if it.Level != "" && DiskLevelRank(it.Level) < 0 {
 			return fmt.Errorf("%s.level: %q is not on the ruler — %s, least important first", where, it.Level, strings.Join(DiskLevels, ", "))
 		}
-		if it.Max != "" {
-			if _, err := ParseBytes(it.Max); err != nil {
-				return fmt.Errorf("%s.max: %w", where, err)
-			}
+		if err := validateLimit(where+".max", it.Max, "bytes"); err != nil {
+			return err
 		}
 		if _, err := parseWindow(it.Idle); err != nil {
 			return fmt.Errorf("%s.idle: %w", where, err)
@@ -211,7 +219,7 @@ func validateDisk(d *DiskWatch) error {
 			return fmt.Errorf("%s.clear: %q — write auto or never", where, it.Clear)
 		}
 	}
-	if auto && d.ClearBelow == "" {
+	if auto && !d.ClearBelow.IsSet() {
 		return fmt.Errorf("disk.clear_below is not declared — an item allows clear: auto, and the project says below how much free space it starts")
 	}
 	if w := d.Worktrees; w != nil {

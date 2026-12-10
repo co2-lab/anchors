@@ -38,6 +38,10 @@ disk:
     max_count: 20                 # optional: warn above it
 ` + "```" + `
 
+Each limit — ` + "`warn_free`" + `, ` + "`clear_below`" + `, ` + "`max`" + ` — is a size, a share of the volume (` + "`10%`" + `), or tiers
+by the machine (` + "`- when: {memory: \">=32GB\"} value: 50GB`" + `), the first that holds winning:
+` + "`anchors guide processes`" + ` says how tiers read.
+
 ## The ruler of importance
 
 Each item says how much it matters, least important first:

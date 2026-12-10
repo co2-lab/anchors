@@ -1661,5 +1661,7 @@
   "gate.version_forward.sideways": "%s: %s pasó a %s, que tiene el mismo orden — una versión cambiada avanza",
   "health.disk_undeclared": "el proyecto no declara `disk:` — Anchors vigila solo el espacio libre del volumen. Nombre lo que el stack escribe (dependencias, builds, cachés), cada uno con su nivel en la regla cache < build < record < work, y dónde viven los worktrees: `anchors guide disk`",
   "health.disk_unmeasured": "`disk:` está declarado y aún no se midió nada: `anchors load --disk --measure` recorre el proyecto y sus worktrees y guarda la medición que lee el doctor",
-  "health.disk_measured_at": "medido hace %s — `anchors load --disk --measure` mide de nuevo"
+  "health.disk_measured_at": "medido hace %s — `anchors load --disk --measure` mide de nuevo",
+  "health.processes_undeclared": "el proyecto no declara `processes:` — los workers de un runner de pruebas, un servidor de desarrollo o un watcher que inicia y olvida no son de nadie encontrar. Nombre cada uno por un patrón de su línea de comando, con max_age, max_memory o max_cpu (un valor, una proporción como 50%, o franjas por las CPUs y la memoria de la máquina); el monitor cierra el que pase un límite, salvo que diga clear: never: `anchors guide processes`",
+  "health.process_past_age": "vivo hace %s, más allá de sus límites (%s): %s — el monitor lo cierra (clear: auto), o `kill %d`"
 }

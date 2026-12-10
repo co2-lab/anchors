@@ -124,6 +124,7 @@ var notAPath = map[string]string{
 	"VersionSource.path":    "a path into a JSON or YAML document, not a file",
 	"Next.from":             "a branch name",
 	"BranchTransition.from": "a branch pattern",
+	"ProcessWatch.pattern":  "a regular expression over a process's command line",
 }
 
 func TestPaths_everyFieldNamedForAPathIsTagged(t *testing.T) {

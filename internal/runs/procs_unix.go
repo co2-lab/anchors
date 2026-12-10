@@ -70,3 +70,18 @@ func LoadAverage() (float64, bool) {
 	}
 	return firstFloat(strings.Trim(strings.TrimSpace(string(b)), "{} "))
 }
+
+// Stats reads each process's resident memory and age; empty when the system does not say.
+func Stats() map[int]ProcStat {
+	out, err := exec.Command("ps", "-axo", "pid=,rss=,etime=").Output()
+	if err != nil {
+		return map[int]ProcStat{}
+	}
+	return parsePSStats(string(out))
+}
+
+// Terminate asks a process to end; Kill ends it.
+func Terminate(pid int) error { return syscall.Kill(pid, syscall.SIGTERM) }
+
+// Kill ends a process that did not end when asked.
+func Kill(pid int) error { return syscall.Kill(pid, syscall.SIGKILL) }

@@ -20,6 +20,7 @@ import (
 
 	"github.com/bmatcuk/doublestar/v4"
 	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/machine"
 )
 
 // Volume is the space of the volume the project lives on.
@@ -119,8 +120,10 @@ func Measure(root string, d *config.DiskWatch, now time.Time) Snapshot {
 		items = d.Watch
 	}
 	byName := map[string]*Item{}
+	vol, _ := Free(root)
+	machine := machine.This()
 	for _, it := range items {
-		snap.Items = append(snap.Items, Item{Name: it.Name, Level: it.DiskLevel(), Regenerate: it.Regenerate, Max: it.MaxBytes()})
+		snap.Items = append(snap.Items, Item{Name: it.Name, Level: it.DiskLevel(), Regenerate: it.Regenerate, Max: it.MaxBytes(machine, vol.Total)})
 	}
 	for i := range snap.Items {
 		byName[snap.Items[i].Name] = &snap.Items[i]
@@ -333,4 +336,39 @@ func inspect(p, branch string) Worktree {
 // Stale says whether a worktree went untouched past the window.
 func (w Worktree) Stale(now time.Time, window time.Duration) bool {
 	return !w.Newest.IsZero() && now.Sub(w.Newest) >= window
+}
+
+// WorktreeDirs are the project's folders a process may work in: the root, git's worktrees and
+// the folders the declared worktree paths find — without measuring them —, each once and by its
+// real path: the folder the system says a process works in has its links resolved.
+func WorktreeDirs(root string, w *config.DiskWorktrees) []string {
+	var out []string
+	seen := map[string]bool{}
+	add := func(p string) {
+		real, err := filepath.EvalSymlinks(p)
+		if err != nil {
+			real = filepath.Clean(p)
+		}
+		if !seen[real] {
+			seen[real] = true
+			out = append(out, real)
+		}
+	}
+	add(root)
+	if b, err := exec.Command("git", "-C", root, "worktree", "list", "--porcelain").Output(); err == nil {
+		for _, l := range strings.Split(string(b), "\n") {
+			if p, ok := strings.CutPrefix(l, "worktree "); ok {
+				add(p)
+			}
+		}
+	}
+	if w != nil {
+		for _, pat := range w.Paths {
+			matches, _ := doublestar.FilepathGlob(filepath.Join(root, filepath.FromSlash(pat)))
+			for _, m := range matches {
+				add(m)
+			}
+		}
+	}
+	return out
 }

@@ -236,7 +236,7 @@ func TestConstraints_removesNothing(t *testing.T) {
 	t.Run("DSKIX-X01: Measuring removes nothing", func(t *testing.T) {})
 	root := t.TempDir()
 	write(t, filepath.Join(root, "node_modules", "x.js"), 4096)
-	d := &config.DiskWatch{Watch: []config.DiskItem{{Name: "deps", Paths: []string{"node_modules"}, Level: "build", Max: "1KB"}}}
+	d := &config.DiskWatch{Watch: []config.DiskItem{{Name: "deps", Paths: []string{"node_modules"}, Level: "build", Max: config.Single("1KB")}}}
 	s := Measure(root, d, time.Now())
 	_ = Warnings(&s, Volume{Free: 1, Total: 1 << 40}, d, time.Now())
 	if _, err := os.Stat(filepath.Join(root, "node_modules", "x.js")); err != nil {
@@ -344,5 +344,25 @@ func TestForget(t *testing.T) {
 	Forget(s, []Cleared{{Path: "a/node_modules", Bytes: 100}})
 	if it := s.Items[0]; it.Bytes != 200 || len(it.Places) != 1 || it.IdleBytes != 200 || s.Bytes != 200 {
 		t.Errorf("only the other counts: %+v %d", it, s.Bytes)
+	}
+}
+
+func TestWorktreeDirs(t *testing.T) {
+	t.Run("DSKIX-B10: The project's folders are its root and its worktrees", func(t *testing.T) {})
+	base := t.TempDir()
+	root := filepath.Join(base, "main")
+	write(t, filepath.Join(root, "a.txt"), 1)
+	git(t, root, "init", "-q", "-b", "main")
+	git(t, root, "add", ".")
+	git(t, root, "commit", "-qm", "base")
+	git(t, root, "worktree", "add", "-q", filepath.Join(base, "wt", "one"), "-b", "one")
+	write(t, filepath.Join(base, "wt", "copy", "x"), 1)
+	dirs := WorktreeDirs(root, &config.DiskWorktrees{Paths: []string{"../wt/*"}})
+	names := map[string]int{}
+	for _, d := range dirs {
+		names[filepath.Base(d)]++
+	}
+	if len(dirs) != 3 || names["main"] != 1 || names["one"] != 1 || names["copy"] != 1 {
+		t.Errorf("the root, the worktree and the copy, each once: %v", dirs)
 	}
 }

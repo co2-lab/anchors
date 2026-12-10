@@ -11,6 +11,7 @@ import (
 
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/disk"
+	"github.com/co2-lab/anchors/internal/machine"
 )
 
 // DiskTick is what one tick of the monitor says about the project's disk: each declared limit
@@ -44,7 +45,7 @@ func DiskTickClearing(st *State, set Settings, vol disk.Volume, hasVol bool, sav
 		}
 	}
 	if hasVol && set.Disk != nil && autoClears(set.Disk) {
-		if below := set.Disk.ClearBelowBytes(); below > 0 && vol.Free < below &&
+		if below := set.Disk.ClearBelowBytes(machine.This(), vol.Total); below > 0 && vol.Free < below &&
 			(st.DiskClearing.IsZero() || now.Sub(st.DiskClearing) >= DiskClearAgain) {
 			st.DiskClearing = now
 			clear = true
