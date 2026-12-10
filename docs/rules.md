@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:37a48ba25beed499 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:a432017ab0632da2 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -9177,6 +9177,12 @@ in `layers/`.
 - [MNTRS-B19 — Outside a tick, one read of the process table finds the process of each run recorded with none, as a tick does, skipping the processes other runs hold and Anchors itself; and the stall a run's command gets is its runner's own, else the timing's. (`Locate`, `StallAfter`)](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
 
 - [MNTRS-B20 — A run is located at the topmost process under the project that runs its program: an ancestor running it counts only when it is under the project too, so a shell outside it whose script merely names the program does not hide the run it launched. (`findProcess`)](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
+
+- [MNTRS-B21 — The heartbeat says the free space of the project's volume beside the load. (`heartbeat`)](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
+
+- [MNTRS-B22 — Each disk limit the project declared that the volume or the saved measure goes past is said once, while it lasts, and said again when it is back within — the free space read on every tick, the rest from the saved measure. (`DiskTick`)](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
+
+- [MNTRS-B23 — A project that declares `disk:` has its disk measured again when the saved measure is older than `monitor.disk_every` (default 6h, `off` never), apart from the monitor and at a low priority; a measure started and not yet saved is not started again within that interval. (`DiskTick`, `Configure`, `measureDiskApart`)](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
 
 - [MNTRS-I01 — Every run that ended is said, and said once: across ticks and re-armed monitors, no ended run is silent and none is repeated.](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
 

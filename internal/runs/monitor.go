@@ -13,6 +13,8 @@ import (
 	"sort"
 	"strings"
 	"time"
+
+	"github.com/co2-lab/anchors/internal/disk"
 )
 
 // States of a run, as the monitor reads them.
@@ -95,6 +97,10 @@ type State struct {
 	CPUTime  float64   `json:"cpu_time,omitempty"`
 	CPUAt    time.Time `json:"cpu_at,omitempty"`
 	SaidHigh bool      `json:"said_high,omitempty"`
+	// DiskSaid are the disk limits said past, each by its kind and subject, until it is back
+	// within; DiskMeasuring is when the monitor last started a measure of the disk.
+	DiskSaid      map[string]string `json:"disk_said,omitempty"`
+	DiskMeasuring time.Time         `json:"disk_measuring,omitempty"`
 	// IdleTasks are the tasks in progress said to have no activity from their holder, until
 	// it moves again.
 	IdleTasks map[string]bool `json:"idle_tasks,omitempty"`
@@ -173,6 +179,9 @@ type Snapshot struct {
 	HasBusy bool
 	Reports []Report
 	Output  func(path string) OutputInfo
+	// DiskFree is the free space of the project's volume, and HasDisk whether it was read.
+	DiskFree int64
+	HasDisk  bool
 }
 
 // Event is one line the monitor prints, and the run it is about.
@@ -732,6 +741,9 @@ func heartbeat(st *State, runs map[string]*Run, order []string, snap Snapshot) s
 	}
 	if snap.Overloaded() {
 		line += " (HIGH: processes wait for a CPU — timeouts may be load)"
+	}
+	if snap.HasDisk {
+		line += " disk=" + strings.ReplaceAll(disk.Size(snap.DiskFree), " ", "") + " free"
 	}
 	return line
 }

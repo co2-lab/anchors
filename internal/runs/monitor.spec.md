@@ -51,6 +51,9 @@ configuration too.
 | `MNTRS-B18` | Each watcher keeps a memory of its own — `monitor.<watcher>.json`, the watcher its `ANCHORS_SESSION`, `monitor.json` with none —, written through a temporary file of its own: two monitors of one tree neither take each other's file nor silence each other's events, and no watcher's state is read as a run. (`LoadState`, `SaveState`) |
 | `MNTRS-B19` | Outside a tick, one read of the process table finds the process of each run recorded with none, as a tick does, skipping the processes other runs hold and Anchors itself; and the stall a run's command gets is its runner's own, else the timing's. (`Locate`, `StallAfter`) |
 | `MNTRS-B20` | A run is located at the topmost process under the project that runs its program: an ancestor running it counts only when it is under the project too, so a shell outside it whose script merely names the program does not hide the run it launched. (`findProcess`) |
+| `MNTRS-B21` | The heartbeat says the free space of the project's volume beside the load. (`heartbeat`) |
+| `MNTRS-B22` | Each disk limit the project declared that the volume or the saved measure goes past is said once, while it lasts, and said again when it is back within — the free space read on every tick, the rest from the saved measure. (`DiskTick`) |
+| `MNTRS-B23` | A project that declares `disk:` has its disk measured again when the saved measure is older than `monitor.disk_every` (default 6h, `off` never), apart from the monitor and at a low priority; a measure started and not yet saved is not started again within that interval. (`DiskTick`, `Configure`, `measureDiskApart`) |
 
 ## Invariants
 

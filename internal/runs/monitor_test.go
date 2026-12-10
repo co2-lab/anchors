@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/disk"
 )
 
 // The process ids of the synthetic tables are high, so no real process shares one.
@@ -641,4 +642,61 @@ func TestLocate_ancestorOutsideTheProject(t *testing.T) {
 			t.Errorf("the sleep under the project is found: got %d, want 12", got)
 		}
 	})
+}
+
+func TestHeartbeat_saysTheDiskFree(t *testing.T) {
+	t.Run("MNTRS-B21: The heartbeat says the volume's free space", func(t *testing.T) {})
+	st := &State{}
+	snap := Snapshot{Now: time.Now(), DiskFree: 50 << 30, HasDisk: true, Load: 1, HasLoad: true, CPUs: 4}
+	if l := heartbeat(st, nil, nil, snap); !strings.Contains(l, "disk=50.0GB free") || !strings.Contains(l, "load=1.0/4") {
+		t.Errorf("the free space beside the load: %s", l)
+	}
+}
+
+func TestDiskTick_saysOnceAndBack(t *testing.T) {
+	t.Run("MNTRS-B22: A disk limit past is said once, and again when it is back", func(t *testing.T) {})
+	st := &State{}
+	set := Settings{}
+	now := time.Now()
+	tick := func(free int64) []string {
+		l, _ := DiskTick(st, set, disk.Volume{Free: free, Total: 900 << 30}, true, nil, now)
+		return l
+	}
+	if l := tick(10 << 30); len(l) != 1 || !strings.Contains(l[0], "⚠ disk volume") {
+		t.Errorf("the limit past, once: %v", l)
+	}
+	if l := tick(9 << 30); len(l) != 0 {
+		t.Errorf("nothing while it lasts: %v", l)
+	}
+	if l := tick(30 << 30); len(l) != 1 || !strings.Contains(l[0], "back within") {
+		t.Errorf("back within: %v", l)
+	}
+}
+
+func TestDiskTick_measuresWhenOld(t *testing.T) {
+	t.Run("MNTRS-B23: The disk is measured again when its measure is old, once per interval", func(t *testing.T) {})
+	now := time.Now()
+	saved := &disk.Snapshot{MeasuredAt: now.Add(-7 * time.Hour)}
+	set := Settings{Disk: &config.DiskWatch{}, DiskEvery: 6 * time.Hour}
+	st := &State{}
+	vol := disk.Volume{Free: 1 << 40, Total: 2 << 40}
+	if _, m := DiskTick(st, set, vol, true, saved, now); !m {
+		t.Error("an old measure starts a new one")
+	}
+	if _, m := DiskTick(st, set, vol, true, saved, now.Add(time.Minute)); m {
+		t.Error("one started and not yet saved is not started again")
+	}
+	set.DiskEvery = 0
+	if _, m := DiskTick(&State{}, set, vol, true, saved, now); m {
+		t.Error("with the interval off none starts")
+	}
+	if s, err := Configure(&config.Config{Monitor: &config.Monitor{DiskEvery: "off"}}); err != nil || s.DiskEvery != 0 {
+		t.Errorf("monitor.disk_every: off turns it off: %v %v", s.DiskEvery, err)
+	}
+	if s, _ := Configure(&config.Config{}); s.DiskEvery != DefaultDiskEvery {
+		t.Errorf("six hours by default: %v", s.DiskEvery)
+	}
+	if _, err := Configure(&config.Config{Monitor: &config.Monitor{DiskEvery: "often"}}); err == nil {
+		t.Error("a duration that does not read is refused")
+	}
 }

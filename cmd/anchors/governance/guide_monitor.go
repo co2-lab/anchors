@@ -42,6 +42,11 @@ outcome as the last line — for a watch that should end with the work.
   pending means a step never started: start it. The load is how many processes, on average
   over the last minute, used or waited for a CPU: up to the number of CPUs nothing waits.
   A load marked HIGH explains timeouts — do not chase them as bugs before it falls.
+  'disk=<n> free' is the free space of the project's volume.
+- '⚠ disk <subject>: <what was measured>' — a limit the project declared in 'disk:' went past:
+  the volume below 'warn_free', an output over its 'max', worktrees over 'max_count' or stale.
+  Said once. 'anchors load --disk' says where, with a command for each place that can go;
+  tell the user, and remove nothing that holds work. '✓ disk … back within' — it is over.
 
 ## What the monitor sees
 

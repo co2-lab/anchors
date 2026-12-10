@@ -708,7 +708,9 @@ a merge open is never suggested for removal.
 
 `anchors load --disk --measure` walks the project and its worktrees and saves the measure;
 `anchors load --disk` says it, and `anchors doctor` warns about what is past a limit, with a
-command for each place that can go. `anchors guide disk` has the whole of it.
+command for each place that can go. `anchors monitor` says the free space in its heartbeat and a
+limit past once, and measures again when the measure is older than `disk_every` in its block
+(default 6h, `off` never). `anchors guide disk` has the whole of it.
 
 ---
 

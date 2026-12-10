@@ -63,5 +63,9 @@ pushed or a merge open is never suggested for removal.
   item over its ` + "`max`" + `, worktrees over ` + "`max_count`" + ` or stale — with a command for each place
   that can go and how it is made again. It reads the saved measure, and the free space live.
 
+- ` + "`anchors monitor`" + ` says the free space in its heartbeat, a limit past once — and again when it is
+  back within —, and measures the disk again, apart and at a low priority, when the saved measure
+  is older than ` + "`disk_every`" + ` in the monitor block (default 6h, ` + "`off`" + ` never).
+
 Anchors says and suggests; it removes nothing by itself.
 `

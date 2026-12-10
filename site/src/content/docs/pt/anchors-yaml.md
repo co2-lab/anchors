@@ -714,7 +714,9 @@ commit não enviado ou merge aberto nunca recebe sugestão de remoção.
 
 `anchors load --disk --measure` percorre o projeto e os worktrees e grava a medição;
 `anchors load --disk` mostra, e o `anchors doctor` avisa o que passou de um limite, com um
-comando para cada lugar que pode sair. O `anchors guide disk` tem tudo.
+comando para cada lugar que pode sair. O `anchors monitor` diz o espaço livre no heartbeat e um
+limite ultrapassado uma vez, e mede de novo quando a medição tem mais que o `disk_every` do bloco
+dele (padrão 6h, `off` nunca). O `anchors guide disk` tem tudo.
 
 ---
 

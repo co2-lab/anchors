@@ -23,6 +23,7 @@ import (
 
 	"github.com/co2-lab/anchors/cmd/anchors/common"
 	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/disk"
 	"github.com/co2-lab/anchors/internal/gitmeta"
 	"github.com/co2-lab/anchors/internal/mapx"
 	"github.com/co2-lab/anchors/internal/notify"
@@ -49,7 +50,11 @@ reaction:
   ▶ started    ⏸ stalled (no output nor CPU for the runner's threshold)    ▶ moving again
   ☠ died (gone without an exit or a summary)    ✓/✗ ended, with its exit or its summary
   ✓/✗ a test report landed, with its failures    … progress, sparse
-  and a heartbeat with what runs — "running=[NOTHING]" included — and the load.
+  and a heartbeat with what runs — "running=[NOTHING]" included —, the load and the free disk.
+  ⚠ disk … a limit the project declared in ` + "`disk:`" + ` went past — said once —, ✓ disk … back within.
+
+A project that declares ` + "`disk:`" + ` has its disk measured again, apart and at a low priority, when
+the saved measure is older than "disk_every" in the monitor block (default 6h, off never).
 
 With --summary (or "summary: true" in the monitor block), it says the summary of
 anchors.progress.md — each demand and its stages — when it changes, with what the total was;
@@ -177,6 +182,8 @@ func runMonitor(w io.Writer, root string, set runs.Settings, untilDone, once boo
 		if err == nil {
 			snap.Busy, snap.HasBusy = st.MeasureBusy(procs, now, snap.CPUs)
 		}
+		vol, volErr := disk.Free(root)
+		snap.DiskFree, snap.HasDisk = vol.Free, volErr == nil
 		snap.Reports = runs.ReadReports(root, set.Reports, st.Reports)
 		events, writes := runs.Tick(st, snap, set.Runners, set.Timing)
 		for _, r := range writes {
@@ -216,6 +223,14 @@ func runMonitor(w io.Writer, root string, set runs.Settings, untilDone, once boo
 			for _, l := range progressLines(st, root, now, set.SummaryEvery) {
 				fmt.Fprintln(w, l)
 			}
+		}
+		saved, _ := disk.Load(root)
+		diskLines, measure := runs.DiskTick(st, set, vol, snap.HasDisk, saved, now)
+		for _, l := range diskLines {
+			fmt.Fprintln(w, l)
+		}
+		if measure {
+			measureDiskApart(root)
 		}
 		runs.Prune(root, set.Keep, set.MaxAge, now)
 		if err := runs.SaveState(root, watcher, st); err != nil {
@@ -805,4 +820,24 @@ func projectRootFrom(dir string) string {
 			return ""
 		}
 	}
+}
+
+// measureDiskApart starts `anchors load --disk --measure` in the project, apart from the
+// monitor and at a low priority where the system has one: a measure walks every file for
+// minutes, and the monitor keeps watching meanwhile. What it saves, the next ticks read.
+func measureDiskApart(root string) {
+	self, err := os.Executable()
+	if err != nil {
+		return
+	}
+	args := []string{self, "load", "--disk", "--measure"}
+	if nice, err := exec.LookPath("nice"); err == nil {
+		args = append([]string{nice, "-n", "10"}, args...)
+	}
+	c := exec.Command(args[0], args[1:]...)
+	c.Dir = root
+	if err := c.Start(); err != nil {
+		return
+	}
+	go func() { _ = c.Wait() }()
 }

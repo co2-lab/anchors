@@ -3559,6 +3559,9 @@ type Monitor struct {
 	// Idle is how long a task in progress may go without activity from its holder before the
 	// monitor says so (default 10m); off turns it off.
 	Idle string `yaml:"idle,omitempty"`
+	// DiskEvery is how often the monitor measures the project's disk again (default 6h); off
+	// turns the measuring off. The free space is read on every tick.
+	DiskEvery string `yaml:"disk_every,omitempty"`
 	// Runners are the project's kinds of long process: the monitor knows no tool by itself,
 	// only Anchors' own commands (ExampleRunners are the examples).
 	Runners []MonitorRunner `yaml:"runners,omitempty"`

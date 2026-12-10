@@ -139,3 +139,21 @@ Feature: RunMonitor — reading the project's runs tick by tick: what started, s
     Given a shell outside the project whose script names sleep, launching under the project a test that runs "sleep 37"
     When the run "sleep 37" is located
     Then the sleep under the project is found
+
+  @MNTRS-B21 @unit-level
+  Scenario: The heartbeat says the volume's free space
+    Given a tick that read 50 GB free on the project's volume
+    When the heartbeat is said
+    Then it carries the free space beside the load
+
+  @MNTRS-B22 @unit-level
+  Scenario: A disk limit past is said once, and again when it is back
+    Given a project warned below 20 GB free
+    When three ticks read 10 GB, 9 GB and 30 GB free
+    Then the first says the limit past, the second says nothing, and the third says it is back within
+
+  @MNTRS-B23 @unit-level
+  Scenario: The disk is measured again when its measure is old, once per interval
+    Given a project declaring disk, measured seven hours ago, with the interval at six
+    When two ticks run, and when the interval is off
+    Then the first starts a measure, the second does not, and with the interval off none starts

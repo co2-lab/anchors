@@ -36,7 +36,14 @@ type Settings struct {
 	// Idle is how long a task in progress may go without activity from its holder before
 	// the monitor says so; 0 is off.
 	Idle time.Duration
+	// Disk is what the project declares on disk, nil for nothing; DiskEvery how often the
+	// monitor measures it again, 0 never.
+	Disk      *config.DiskWatch
+	DiskEvery time.Duration
 }
+
+// DefaultDiskEvery is how often the monitor measures the project's disk again.
+const DefaultDiskEvery = 6 * time.Hour
 
 // Configure reads the project's `monitor:` block over the defaults: its timing, its runners
 // — read before Anchors' own, a runner of the same name replacing it —, the reports
@@ -44,10 +51,11 @@ type Settings struct {
 // pattern that does not read is an error, naming it.
 func Configure(cfg *config.Config) (Settings, error) {
 	s := Settings{Timing: DefaultTiming(), Runners: OwnRunners(), Keep: 50, MaxAge: 7 * 24 * time.Hour, Level: LevelAll,
-		Idle: DefaultIdle}
+		Idle: DefaultIdle, DiskEvery: DefaultDiskEvery}
 	if cfg == nil {
 		return s, nil
 	}
+	s.Disk = cfg.Disk
 	for _, suites := range [][]config.Suite{cfg.Tests, cfg.Mutation} {
 		for _, su := range suites {
 			if su.JUnit != "" {
@@ -79,6 +87,11 @@ func Configure(cfg *config.Config) (Settings, error) {
 		return s, fmt.Errorf("monitor.idle: %w, nor off", err)
 	} else if m.Idle != "" {
 		s.Timing.AgentStall = s.Idle // the same quiet time, for a held task and a subagent
+	}
+	if m.DiskEvery == "off" {
+		s.DiskEvery = 0
+	} else if err := setDuration(m.DiskEvery, &s.DiskEvery); err != nil {
+		return s, fmt.Errorf("monitor.disk_every: %w, nor off", err)
 	}
 	if m.Level != "" {
 		if err := CheckLevel(m.Level); err != nil {

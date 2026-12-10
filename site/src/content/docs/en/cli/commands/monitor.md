@@ -16,7 +16,11 @@ reaction:
   ▶ started    ⏸ stalled (no output nor CPU for the runner's threshold)    ▶ moving again
   ☠ died (gone without an exit or a summary)    ✓/✗ ended, with its exit or its summary
   ✓/✗ a test report landed, with its failures    … progress, sparse
-  and a heartbeat with what runs — "running=[NOTHING]" included — and the load.
+  and a heartbeat with what runs — "running=[NOTHING]" included —, the load and the free disk.
+  ⚠ disk … a limit the project declared in `disk:` went past — said once —, ✓ disk … back within.
+
+A project that declares `disk:` has its disk measured again, apart and at a low priority, when
+the saved measure is older than "disk_every" in the monitor block (default 6h, off never).
 
 With --summary (or "summary: true" in the monitor block), it says the summary of
 anchors.progress.md — each demand and its stages — when it changes, with what the total was;
