@@ -162,7 +162,8 @@ unit:
 - the state has a VR scenario in the feature, tagged with the project's visual regime and
   the state's code;
 - the VR scenario has a VR TEST — a capture flow or a screenshot test — that names
-  ` + "`{CODE}-VR-<state>`" + ` (` + "`BUTTN-VR-S01`" + `) in its file name or its text, and a BASELINE IMAGE
+  ` + "`{CODE}-VR-<state>`" + ` (` + "`BUTTN-VR-S01`" + `) in its file name or its text, written out — a name assembled in a
+  loop (` + "`` `BUTTN-VR-${state}` ``" + `) is not read, so write one test per state —, and a BASELINE IMAGE
   beside the unit: ` + "`<Unit>.{CODE}-VR-<state>.<ext>`" + `, an optional variant after the state, in
   png, jpg, webp or svg. The name is the project's: a runner that writes
   ` + "`<Unit>-{CODE}-VR-<state>`" + ` (one turns the dot into a hyphen unless the name is handed as an

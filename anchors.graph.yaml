@@ -2332,20 +2332,20 @@ nodes:
       kept_lines: 4-6,27-367
     - id: cmd/anchors/governance/guide_spec.go
       kind: code
-      rev: 30c7de92e8ad
-      updated_at: "2026-12-05"
+      rev: 4b0ee7f4b98f
+      updated_at: "2026-12-10"
       code: GVGDG
       file_code: GSCGD
       layer: comando
       tags:
         - cli
         - comando
-      evidence_rev: 2508ddc1a490
-      line_rev: f7d7a97819a4
-      kept_lines: 4-6,10-311
+      evidence_rev: 073975425f77
+      line_rev: 6004208d11f0
+      kept_lines: 4-6,10-312
     - id: cmd/anchors/governance/guide_tests.go
       kind: code
-      rev: 6563067a329a
+      rev: c8fc92ff6d82
       updated_at: "2026-12-10"
       code: GVGDG
       file_code: GDCMA
@@ -2353,9 +2353,9 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: dcf7e2ed0299
-      line_rev: 690e9e885f67
-      kept_lines: 4-6,9-235
+      evidence_rev: dcf202d4fdac
+      line_rev: 0627550b385c
+      kept_lines: 4-6,9-236
     - id: cmd/anchors/governance/guide_work.go
       kind: code
       rev: 7d515ab9e080

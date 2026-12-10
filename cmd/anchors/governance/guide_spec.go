@@ -102,7 +102,8 @@ A spec is not all alike — it specializes according to what makes the unit vary
    registered here is strongly recommended to be proven by VISUAL REGRESSION: a capture
    compared with a baseline image of that state — see ` + "`anchors guide test`" + `. It is what keeps
    each state looking as the spec says; ` + "`vr-states-covered`" + ` asks it of every state. A state with
-   no visual value of its own (a transient loading) carries ` + "`@no-vr: <reason>`" + ` on its line.
+   no visual value of its own (a transient loading) carries ` + "`@no-vr: <reason>`" + ` on the line that names it — its heading or its table row, not
+   a line of its body.
    In a visual unit, every VALIDATION (and presentation validation) changes the screen, so
    it is the TRIGGER of a State Flow row — from the state it is checked in to the state it
    leads to — and is proven by that state's capture; one that changes no state says

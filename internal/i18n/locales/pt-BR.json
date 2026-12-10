@@ -537,7 +537,7 @@
   "gate.api_spec.status_undeclared": "resposta(s) de erro sob um status que as Respostas não declaram: %s",
   "gate.api_spec.error_incomplete": "resposta(s) de erro sem código de erro ou sem mensagem: %s",
   "gate.api_spec.code_absent": "código(s) de erro que a spec declara e o código não emite: %s (lido: %s)",
-  "gate.vr_states.no_scenario": "%d estado(s) ou mensagem(ns) sem cenário de regressão visual na feature: %s — marque um cenário para cada um com `@%s` e o código dele, ou isente um sem valor visual com `@no-vr: <motivo>` na linha dele",
+  "gate.vr_states.no_scenario": "%d estado(s) ou mensagem(ns) sem cenário de regressão visual na feature: %s — marque um cenário para cada um com `@%s` e o código dele, ou isente um sem valor visual com `@no-vr: <motivo>` na linha que nomeia o estado — o título dele (`### <CODE>-S<nn> — … @no-vr: …`) ou a linha da tabela, não uma linha do corpo (**When**…)",
   "gate.vr_states.scenario_no_state": "%d cenário(s) VR de um estado ou mensagem que a spec não registra: %s",
   "gate.vr_states.skip_no_states": "a spec não registra estado nem cataloga mensagem",
   "gate.validation_transitions.skip_no_validations": "a spec não declara validação",
