@@ -81,7 +81,7 @@ func Build(files []scan.File, cfg *config.Config, updatedAt map[string]string) *
 	g.Edges = append(g.Edges, dependsOnEdges(files)...)
 	g.Edges = append(g.Edges, flagEdges(files, cfg)...)
 	g.Edges = append(g.Edges, seedEdges(files)...)
-	g.Edges = append(g.Edges, captureEdges(files)...)
+	g.Edges = append(g.Edges, captureEdges(files, cfg)...)
 	unitLayerTags(g, files)
 	g.Edges = append(g.Edges, composesEdges(files)...)
 	g.Edges = append(g.Edges, readsFromEdges(files)...)

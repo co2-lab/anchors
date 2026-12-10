@@ -2,7 +2,7 @@
 # @anchors
 #   code: VBFVR
 #   ref: VRBSV
-#   updated_at: 2026-10-03
+#   updated_at: 2026-12-10
 #   layer: feature
 
 @VRBSV
@@ -88,3 +88,10 @@ Feature: VRBaseline — ensures visual regression scenarios have captured refere
     Given baseline images on disk with old git history
     When checkVRBaseline executes
     Then it passes without inspecting git commit dates
+
+  @VRBSV-B10 @unit-level
+  Scenario: The baseline is looked for by the name the project declares
+    Given a project naming its baselines "{unit}-{code}-VR-{state}"
+    And a visual scenario whose baseline is saved in that form beside the unit
+    When the gate confronts the feature
+    Then it passes, and with the image missing the failure names that form

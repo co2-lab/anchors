@@ -30,7 +30,7 @@ import (
 // A CONTRACT test (`{CODE}-CT`) is tied the same way to what it validates: the API unit's
 // code, its spec — the OpenAPI is compiled from it — and the project's OpenAPI document when
 // the map knows it. A handler changed, or a contract regenerated, stales the contract test.
-func captureEdges(files []scan.File) []Edge {
+func captureEdges(files []scan.File, cfg *config.Config) []Edge {
 	vrRE := regexp.MustCompile(`\b([A-Z0-9]` + config.CodeLengthPattern() + `)-(VR|CT)(?:-(S\d{2}))?\b`)
 	var openapiDocs []string
 	for _, f := range files {
@@ -60,7 +60,7 @@ func captureEdges(files []scan.File) []Edge {
 			continue
 		}
 		for code, stem := range stemByCode {
-			if strings.HasPrefix(f.Path, stem+"."+code+"-VR") {
+			if strings.HasPrefix(f.Path, cfg.BaselineStem(stem, code, "")) {
 				images[code] = append(images[code], f.Path)
 			}
 		}
@@ -106,7 +106,7 @@ func captureEdges(files []scan.File) []Edge {
 				targets = append(targets, stem+".spec.md")
 				targets = append(targets, openapiDocs...)
 			}
-			imgs := imagesOfStates(images[code], stem+"."+code+"-VR", states[code])
+			imgs := imagesOfStates(images[code], func(st string) string { return cfg.BaselineStem(stem, code, st) }, states[code])
 			sort.Strings(imgs)
 			targets = append(targets, imgs...)
 			for _, t := range targets {
@@ -120,21 +120,18 @@ func captureEdges(files []scan.File) []Edge {
 }
 
 // imagesOfStates are the baseline images of the states named — all of them when a state
-// is left unnamed ("") —: `Home.HOMEH-VR-S02-loaded.png` is the image of S02.
-func imagesOfStates(imgs []string, prefix string, states map[string]bool) []string {
+// is left unnamed ("") —: `Home.HOMEH-VR-S02-loaded.png` is the image of S02. stemOf is the
+// name a state's baseline starts with, in the project's form (Config.BaselineStem).
+func imagesOfStates(imgs []string, stemOf func(string) string, states map[string]bool) []string {
 	if states[""] {
 		return append([]string(nil), imgs...)
 	}
 	var out []string
 	for _, img := range imgs {
-		rest := strings.TrimPrefix(img, prefix)
 		for st := range states {
-			if strings.HasPrefix(rest, "-"+st) {
-				after := rest[len(st)+1:]
-				if after == "" || after[0] == '-' || after[0] == '.' {
-					out = append(out, img)
-					break
-				}
+			if after, ok := strings.CutPrefix(img, stemOf(st)); ok && (after == "" || after[0] == '-' || after[0] == '.') {
+				out = append(out, img)
+				break
 			}
 		}
 	}

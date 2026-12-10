@@ -1,6 +1,6 @@
 <!-- @anchors
   code: VRBSV
-  updated_at: 2026-10-08
+  updated_at: 2026-12-10
   layer: gate
 -->
 # VRBaseline — ensures visual regression scenarios have captured reference baseline images
@@ -46,6 +46,7 @@ Verifies that visual regression scenarios declared in feature files have corresp
 | `VRBSV-B07` | Falls back to default tag `vr-level` when project configuration is nil or defines no visual regime. |
 | `VRBSV-B08` | Multiple missing baseline scenario codes are sorted alphabetically in the failure diagnostic message. |
 | `VRBSV-B09` | Only scenario codes containing the visual regression suffix `-VR` are matched for baseline existence. |
+| `VRBSV-B10` | The baseline is looked for by the name the project declares in `derived.vr_baseline` (VRBSN) — `<Unit>-<CODE>-VR-<state>` as a test runner writes it —, and the failure names the form to save it in. (`checkVRBaseline`, `BaselineStem`) |
 
 ## Invariants
 

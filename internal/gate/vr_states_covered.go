@@ -189,7 +189,7 @@ func checkVRScenariosTested(_ string, n mapx.Node, root string, g *mapx.Graph, c
 		if len(u.tests[s]) == 0 {
 			noTest = append(noTest, u.code+"-VR-"+s)
 		}
-		if found, _ := doublestar.Glob(os.DirFS(root), u.base+"."+u.code+"-VR-"+s+"*."+baselineExts); len(found) == 0 {
+		if found, _ := doublestar.Glob(os.DirFS(root), cfg.BaselineStem(u.base, u.code, s)+"*."+baselineExts); len(found) == 0 {
 			noImage = append(noImage, u.code+"-VR-"+s)
 		}
 	}
@@ -198,7 +198,7 @@ func checkVRScenariosTested(_ string, n mapx.Node, root string, g *mapx.Graph, c
 		gaps = append(gaps, i18n.T("gate.vr_states.no_test", len(noTest), strings.Join(noTest, ", ")))
 	}
 	if len(noImage) > 0 {
-		gaps = append(gaps, i18n.T("gate.vr_states.no_baseline", len(noImage), strings.Join(noImage, ", "), u.unit+"."+u.code+"-VR-<state>.png"))
+		gaps = append(gaps, i18n.T("gate.vr_states.no_baseline", len(noImage), strings.Join(noImage, ", "), path.Base(cfg.BaselineStem(u.unit, u.code, "<state>"))+".png"))
 	}
 	if len(gaps) == 0 {
 		return Pass, ""

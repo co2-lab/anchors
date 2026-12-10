@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:a5d6be69b8cd0c1f — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:5eb3da4e8677b0b2 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 110 units and 1602 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 110 units and 1603 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APSPP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -5567,6 +5567,8 @@ Verifies that visual regression scenarios declared in feature files have corresp
 - **VRBSV-B08** — Multiple missing baseline scenario codes are sorted alphabetically in the failure diagnostic message.
 
 - **VRBSV-B09** — Only scenario codes containing the visual regression suffix `-VR` are matched for baseline existence.
+
+- **VRBSV-B10** — The baseline is looked for by the name the project declares in `derived.vr_baseline` (VRBSN) — `<Unit>-<CODE>-VR-<state>` as a test runner writes it —, and the failure names the form to save it in. (`checkVRBaseline`, `BaselineStem`)
 
 - **VRBSV-I01** — Every visual regression scenario declared in a feature must correspond to at least one baseline image on disk.
 

@@ -155,6 +155,22 @@ Without this, the spec stays forever "with no code linked" and the
 `unit-complete` gate rightly fails — the file exists, but nothing connects
 them.
 
+### `vr_baseline` — the name of a visual baseline
+
+A visual unit's baseline images live beside it, named `<Unit>.<CODE>-VR-<state>` by default
+(`Button.BUTTN-VR-S01.png`, an optional variant after the state). The test runner decides the
+name it writes: one turns the dot into a hyphen unless the name is handed as an array. Declare
+the form your runner writes:
+
+```yaml
+derived:
+    vr_baseline: '{unit}-{code}-VR-{state}'
+```
+
+`{unit}`, `{code}` and `{state}` each appear once, and `{state}` comes last; no folder and no glob
+character. The visual gates and the map's capture edges find baselines by this name, and a
+missing one is named in this form. A name that breaks these rules does not load.
+
 ---
 
 ## `aliases` — short names for long paths

@@ -6,6 +6,7 @@ package gate
 
 import (
 	"os"
+	"path"
 	"sort"
 	"strings"
 
@@ -52,10 +53,12 @@ func checkVRBaseline(content string, n mapx.Node, root string, g *mapx.Graph, cf
 	base := strings.TrimSuffix(n.ID, ".feature")
 	var semImagem []string
 	for _, c := range cenarios {
-		// A convenção do baseline é `<Unidade>.<CODEX-VR-variante>.png`, ao lado da
-		// unidade. O glob cobre a variante opcional: `TCDTX-VR` casa
-		// `TCDTX-VR-loaded.png` tanto quanto `TCDTX-VR.png`.
-		achou, _ := doublestar.Glob(os.DirFS(root), base+"."+c+"*."+baselineExts)
+		// The baseline is named as the project says (`derived.vr_baseline`, by default
+		// `<Unit>.<CODE>-VR-<state>`), beside the unit. The glob covers the optional variant:
+		// `TCDTX-VR` matches `TCDTX-VR-loaded.png` as well as `TCDTX-VR.png`.
+		code, state, _ := strings.Cut(c, "-VR")
+		state = strings.TrimPrefix(state, "-")
+		achou, _ := doublestar.Glob(os.DirFS(root), cfg.BaselineStem(base, code, state)+"*."+baselineExts)
 		if len(achou) == 0 {
 			semImagem = append(semImagem, c)
 		}
@@ -64,7 +67,8 @@ func checkVRBaseline(content string, n mapx.Node, root string, g *mapx.Graph, cf
 		return Pass, ""
 	}
 	sort.Strings(semImagem)
-	return Fail, i18n.T("gate.vr.missing", len(semImagem), strings.Join(semImagem, ", "))
+	return Fail, i18n.T("gate.vr.missing", len(semImagem), strings.Join(semImagem, ", "),
+		path.Base(cfg.BaselineStem(base, "<CODE>", "<state>"))+".png")
 }
 
 // vrScenarios devolve os códigos de cenário marcados como regressão visual na feature.

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:1c4dca101e87effd — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:66829ee9647fdf73 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -4338,6 +4338,14 @@ in `layers/`.
 
 - [GTVCG-X01 — The names are not cached: each question asks the registered source again.](layers/config.md#gtvcg--gatevocabulary--the-list-of-default-gate-names-injected-into-the-configuration-layer)
 
+### [VRBSN — VRBaseline — the name of a visual baseline beside its unit](layers/config.md#vrbsn--vrbaseline--the-name-of-a-visual-baseline-beside-its-unit)
+
+- [VRBSN-B01 — With no name declared, a baseline is `<Unit>.<CODE>-VR-<state>` beside the unit, as before the key existed. (`VRBaselineTemplate`, `BaselineStem`)](layers/config.md#vrbsn--vrbaseline--the-name-of-a-visual-baseline-beside-its-unit)
+
+- [VRBSN-B02 — A declared name is the one a state's baseline starts with, beside the unit; with no state, the name up to `{state}` without the separator before it is the prefix every state's baseline shares. (`BaselineStem`)](layers/config.md#vrbsn--vrbaseline--the-name-of-a-visual-baseline-beside-its-unit)
+
+- [VRBSN-E01 — The name misses a placeholder or repeats one, does not end with `{state}`, or holds a folder or a glob character.](layers/config.md#vrbsn--vrbaseline--the-name-of-a-visual-baseline-beside-its-unit)
+
 ## doct
 
 ### [NVRNM — Environment — the project's environment variables page, compiled from its specs](layers/doct.md#nvrnm--environment--the-projects-environment-variables-page-compiled-from-its-specs)
@@ -7759,6 +7767,8 @@ in `layers/`.
 - [VRBSV-B08 — Multiple missing baseline scenario codes are sorted alphabetically in the failure diagnostic message.](layers/gate.md#vrbsv--vrbaseline--ensures-visual-regression-scenarios-have-captured-reference-baseline-images)
 
 - [VRBSV-B09 — Only scenario codes containing the visual regression suffix `-VR` are matched for baseline existence.](layers/gate.md#vrbsv--vrbaseline--ensures-visual-regression-scenarios-have-captured-reference-baseline-images)
+
+- [VRBSV-B10 — The baseline is looked for by the name the project declares in `derived.vr_baseline` (VRBSN) — `<Unit>-<CODE>-VR-<state>` as a test runner writes it —, and the failure names the form to save it in. (`checkVRBaseline`, `BaselineStem`)](layers/gate.md#vrbsv--vrbaseline--ensures-visual-regression-scenarios-have-captured-reference-baseline-images)
 
 - [VRBSV-I01 — Every visual regression scenario declared in a feature must correspond to at least one baseline image on disk.](layers/gate.md#vrbsv--vrbaseline--ensures-visual-regression-scenarios-have-captured-reference-baseline-images)
 

@@ -164,7 +164,9 @@ unit:
 - the VR scenario has a VR TEST — a capture flow or a screenshot test — that names
   ` + "`{CODE}-VR-<state>`" + ` (` + "`BUTTN-VR-S01`" + `) in its file name or its text, and a BASELINE IMAGE
   beside the unit: ` + "`<Unit>.{CODE}-VR-<state>.<ext>`" + `, an optional variant after the state, in
-  png, jpg, webp or svg;
+  png, jpg, webp or svg. The name is the project's: a runner that writes
+  ` + "`<Unit>-{CODE}-VR-<state>`" + ` (one turns the dot into a hyphen unless the name is handed as an
+  array) declares that form in ` + "`derived.vr_baseline: \"{unit}-{code}-VR-{state}\"`" + `;
 - the other way round, every VR scenario is of a state the spec registers, and every VR
   test is of a VR scenario the feature declares — a capture that outlived its state is
   removed with it.
@@ -189,7 +191,9 @@ use it. ` + "`anchors test --changed`" + ` runs the captures the changed files r
 Four gates ask the four questions: ` + "`vr-states-covered`" + ` (every state has a VR scenario),
 ` + "`vr-scenarios-tested`" + ` (every VR scenario has a VR test and an image),
 ` + "`vr-scenarios-of-states`" + ` (every VR scenario is of a state) and ` + "`vr-tests-of-scenarios`" + `
-(every VR test is of a scenario).
+(every VR test is of a scenario). They run on the unit's main CODE file, in a layer tagged
+` + "`screen`" + ` or ` + "`component`" + ` (` + "`on: [code]`" + `, ` + "`tags: [screen, component]`" + `), and read the spec, the
+feature, the VR tests and the baselines from it: the test and the images need no visual tag.
 
 ## Contract tests (APIs)
 

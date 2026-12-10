@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:fc6b61992bec442d — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:6388107a9f2ccede — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -3948,6 +3948,12 @@ is what the test proves.
 
 - [A value is a phase's code when it is a code, a dash, the phase letter and two digits](layers/config.md#gtvcg-b04--a-value-is-a-phases-code-when-it-is-a-code-a-dash-the-phase-letter-and-two-digits) `GTVCG-B04`
 
+- [With no name declared, the baseline keeps the dotted form](layers/config.md#vrbsn-b01--with-no-name-declared-the-baseline-keeps-the-dotted-form) `VRBSN-B01`
+
+- [A declared name is the one the baselines take](layers/config.md#vrbsn-b02--a-declared-name-is-the-one-the-baselines-take) `VRBSN-B02`
+
+- [A baseline name the gates cannot read refuses the configuration](layers/config.md#vrbsn-e01--a-baseline-name-the-gates-cannot-read-refuses-the-configuration) `VRBSN-E01`
+
 ## doct
 
 - [Every declared variable is listed by name, in any language](layers/doct.md#nvrnm-b01--every-declared-variable-is-listed-by-name-in-any-language) `NVRNM-B01`
@@ -7039,6 +7045,8 @@ is what the test proves.
 - [Does not evaluate baseline staleness using disk modification timestamps](layers/gate.md#vrbsv--vrbaseline--ensures-visual-regression-scenarios-have-captured-reference-baseline-images) `VRBSV-X01`
 
 - [Does not fail commits based on git commit dates of baseline images](layers/gate.md#vrbsv--vrbaseline--ensures-visual-regression-scenarios-have-captured-reference-baseline-images) `VRBSV-X02`
+
+- [The baseline is looked for by the name the project declares](layers/gate.md#vrbsv--vrbaseline--ensures-visual-regression-scenarios-have-captured-reference-baseline-images) `VRBSV-B10`
 
 - [Nothing to confront leaves every gate without a verdict](layers/gate.md#vscvr--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways) `VSCVR-B01`
 

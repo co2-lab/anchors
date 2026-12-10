@@ -1927,6 +1927,9 @@ type Derived struct {
 	// localiza a peça de teste daquele regime (unit→"test", e2e→"e2e", vr→"vr"…). Regime
 	// sem superfície mapeada = não confrontado por arquivo (verificado fora do grafo).
 	Surfaces map[string]string `yaml:"surfaces,omitempty"`
+	// VRBaseline — the name of a visual baseline beside its unit, from `{unit}`, `{code}` and
+	// `{state}`; empty is DefaultVRBaseline (`{unit}.{code}-VR-{state}`). See vr_baseline.go.
+	VRBaseline string `yaml:"vr_baseline,omitempty"`
 	// TestHandle — como ESTE projeto marca um elemento para ser alcançado de fora
 	// (pelo teste, pelo flow de ponta a ponta). O nome do atributo é do ecossistema,
 	// não do framework: React Native usa `testID`, a web `data-testid`, Android
@@ -2448,6 +2451,11 @@ func Load(path string) (*Config, error) {
 		return nil, fmt.Errorf("%s: architecture_mode %q — write config, spec, dsl or none", filepath.Base(path), c.ArchitectureMode)
 	}
 	c.moduleGuides()
+	if c.Derived != nil {
+		if err := validateVRBaseline(c.Derived.VRBaseline); err != nil {
+			return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
+		}
+	}
 	if err := c.validateModules(); err != nil {
 		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
 	}

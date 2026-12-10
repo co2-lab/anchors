@@ -43,7 +43,7 @@ func capturesFrom(edges []Edge, from string) []string {
 func TestCaptureEdges_aVRTestCapturesItsUnit(t *testing.T) {
 	t.Run("CPTRS-B01: A VR test captures its unit's code file and images", func(t *testing.T) {})
 	t.Run("CPTRS-B02: What captures nothing gets no edge", func(t *testing.T) {})
-	edges := captureEdges(captureFiles())
+	edges := captureEdges(captureFiles(), nil)
 	for test, want := range map[string]string{
 		".maestro/BUTTN-VR-S01.yaml": "ui/Button.BUTTN-VR-S01.png,ui/Button.tsx",
 		"ui/Button.vr.test.ts":       "ui/Button.BUTTN-VR-S02-dark.svg,ui/Button.tsx",
@@ -65,7 +65,7 @@ func captureGraph() *Graph {
 	for _, f := range captureFiles() {
 		g.Nodes = append(g.Nodes, Node{ID: f.Path, Kind: Kind(f.Kind), Rev: f.Rev})
 	}
-	g.Edges = append(captureEdges(captureFiles()), Edge{From: "ui/Button.tsx", To: "ui/Icon.tsx", Type: EdgeDependsOn})
+	g.Edges = append(captureEdges(captureFiles(), nil), Edge{From: "ui/Button.tsx", To: "ui/Icon.tsx", Type: EdgeDependsOn})
 	// The component has a capture of its own: that is what keeps it out of the screen's.
 	g.Nodes = append(g.Nodes, Node{ID: ".maestro/ICONX-VR-S01.yaml", Kind: KindTest, Rev: "x1"})
 	g.Edges = append(g.Edges, Edge{From: ".maestro/ICONX-VR-S01.yaml", To: "ui/Icon.tsx", Type: EdgeCaptures})
@@ -116,7 +116,7 @@ func TestCaptureEdges_aContractTestCapturesItsAPI(t *testing.T) {
 		{Path: "docs/openapi.yaml", Kind: "doc"},
 		{Path: "api/generate_contract_test.go", Kind: "test", CaptureCodes: []string{"GENAP-CT"}},
 	}
-	got := strings.Join(capturesFrom(captureEdges(files), "api/generate_contract_test.go"), ",")
+	got := strings.Join(capturesFrom(captureEdges(files, nil), "api/generate_contract_test.go"), ",")
 	if got != "api/generate.go,api/generate.spec.md,docs/openapi.yaml" {
 		t.Errorf("a contract test captures %s", got)
 	}
@@ -223,7 +223,7 @@ func TestCaptureEdges_whatTheTestComparesAgainst(t *testing.T) {
 		scan.File{Path: ".maestro/BUTTN-VR.yaml", Kind: "test"},
 		scan.File{Path: ".maestro/ALRTS-VR.yaml", Kind: "test", CaptureCodes: nil},
 	)
-	edges := captureEdges(files)
+	edges := captureEdges(files, nil)
 	if got := strings.Join(capturesFrom(edges, ".maestro/BUTTN-VR.yaml"), ","); got != "ui/Button.BUTTN-VR-S01.png,ui/Button.BUTTN-VR-S02-dark.svg,ui/Button.tsx" {
 		t.Errorf("a code with no state captures every state: %s", got)
 	}

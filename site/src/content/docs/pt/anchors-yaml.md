@@ -155,6 +155,22 @@ derived:
 Sem isto, a spec fica eternamente "sem código ligado" e o gate [`unit-complete`](/pt/docs/gates/unit-complete/)
 reprova com razão — o arquivo existe, mas nada os liga.
 
+### `vr_baseline` — o nome da imagem de referência visual
+
+As imagens de referência de uma unidade visual ficam ao lado dela, com o nome
+`<Unidade>.<CODE>-VR-<estado>` por padrão (`Button.BUTTN-VR-S01.png`, uma variante opcional
+depois do estado). Quem decide o nome gravado é o runner de teste: um deles troca o ponto por
+hífen, a menos que o nome seja passado como array. Declare a forma que o seu runner grava:
+
+```yaml
+derived:
+    vr_baseline: '{unit}-{code}-VR-{state}'
+```
+
+`{unit}`, `{code}` e `{state}` aparecem uma vez cada, e `{state}` vem por último; sem pasta e sem
+caractere de glob. Os gates visuais e as arestas de captura do mapa acham as imagens por esse
+nome, e uma imagem que falta é nomeada nessa forma. Um nome fora dessas regras não carrega.
+
 ---
 
 ## `aliases` — nomes curtos para caminhos longos

@@ -199,3 +199,23 @@ func TestVR_ConstraintDoesNotCheckGitCommitDates(t *testing.T) {
 		t.Fatalf("expected Pass without consulting git history, got %v (%s)", v, msg)
 	}
 }
+
+func TestVR_theProjectsBaselineName(t *testing.T) {
+	t.Run("VRBSV-B10: The baseline is looked for by the name the project declares", func(t *testing.T) {})
+	root := t.TempDir()
+	must(t, os.MkdirAll(filepath.Join(root, "tela"), 0o755))
+	cfg := testkit.WithComments(nil)
+	if cfg.Derived == nil {
+		cfg.Derived = &config.Derived{}
+	}
+	cfg.Derived.VRBaseline = "{unit}-{code}-VR-{state}"
+	node := mapx.Node{Kind: mapx.KindFeature, ID: "tela/T.feature"}
+	v, msg := checkVRBaseline(featVR, node, root, nil, cfg)
+	if v != Fail || !strings.Contains(msg, "T-<CODE>-VR-<state>.png") {
+		t.Errorf("missing, the failure names the declared form: %v %s", v, msg)
+	}
+	must(t, os.WriteFile(filepath.Join(root, "tela", "T-TCDTX-VR.png"), []byte("png"), 0o644))
+	if v, msg := checkVRBaseline(featVR, node, root, nil, cfg); v != Pass {
+		t.Errorf("saved in the declared form, it passes: %v %s", v, msg)
+	}
+}
