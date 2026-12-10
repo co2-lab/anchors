@@ -684,6 +684,40 @@ Os custos padrão são light 1 CPU / 512 MB, medium 2 CPU / 2 GB, heavy 4 CPU / 
 
 ---
 
+## `disk` — o que o projeto grava no disco, e quanto disso pode sair
+
+Um projeto grava mais que o código: dependências, builds, caches, worktrees. Quem decide o que
+são é a stack, então o Anchors não conhece nenhum por conta própria — o projeto nomeia, e o
+Anchors mede, guarda a medição e avisa. O bloco fica fora de `load:`, cuja presença liga a fila
+de execuções.
+
+```yaml
+disk:
+  warn_free: 20GB                 # avisa quando o volume tem menos que isso livre (padrão 20GB)
+  watch:
+    - name: dependências
+      paths: ['**/node_modules']  # globs dentro do projeto e de cada worktree
+      level: build                # cache < build < record < work
+      regenerate: pnpm install
+      max: 10GB                   # opcional
+      idle: 3d                    # parado por esse tempo conta como ocioso (padrão 3d)
+  worktrees:
+    paths: ['../wt/*']            # além do `git worktree list`
+    stale: 3d
+    max_count: 20                 # opcional
+```
+
+O nível diz quanto o item importa: um `cache` se refaz sozinho, um `build` se refaz com um
+comando, um `record` é evidência que alguém pode querer ler, e `work` pode ter o que não existe
+em nenhum outro lugar. Um item sem nível é `record`. Um worktree com mudança não commitada,
+commit não enviado ou merge aberto nunca recebe sugestão de remoção.
+
+`anchors load --disk --measure` percorre o projeto e os worktrees e grava a medição;
+`anchors load --disk` mostra, e o `anchors doctor` avisa o que passou de um limite, com um
+comando para cada lugar que pode sair. O `anchors guide disk` tem tudo.
+
+---
+
 ## `enabled` — o botão de pânico
 
 ```yaml

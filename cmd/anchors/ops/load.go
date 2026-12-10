@@ -11,6 +11,9 @@ import (
 	"path/filepath"
 	"time"
 
+	"github.com/co2-lab/anchors/cmd/anchors/common"
+	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/disk"
 	"github.com/co2-lab/anchors/internal/load"
 	"github.com/spf13/cobra"
 )
@@ -20,7 +23,7 @@ import (
 // and project on the machine.
 
 func newLoadCmd() *cobra.Command {
-	var asJSON bool
+	var asJSON, showDisk, measure bool
 	cmd := &cobra.Command{
 		Use:   "load",
 		Short: "Show what the machine lends its runs, the runs holding it and the runs waiting (`load:`)",
@@ -33,9 +36,18 @@ The commit hook jumps the queue, and CI skips it unless ` + "`load.ci`" + ` asks
   capacity   the machine's CPUs and memory, minus a reserve left to whoever uses it
              ($ANCHORS_LOAD_CAPACITY=cpu=8,memory=16GB sets it)
   running    each run holding the machine: project, task, level, cost, since when
-  waiting    each run waiting, how long, and whether it waited past its limit`,
+  waiting    each run waiting, how long, and whether it waited past its limit
+
+With --disk, what the project holds on disk instead: the free space of its volume, each output
+the project declares in ` + "`disk.watch`" + ` (its size, its level on the ruler cache < build < record
+< work, how much of it is idle), and its worktrees — size, last activity, and what in each exists
+nowhere else. Measuring walks every file, and --measure does it and saves it in .anchors/; the
+doctor and the check read the saved measure. ` + "`anchors guide disk`" + ` says how to declare.`,
 		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
+			if showDisk || measure {
+				return runDisk(cmd, measure)
+			}
 			st, err := load.Read()
 			if err != nil {
 				return err
@@ -47,6 +59,8 @@ The commit hook jumps the queue, and CI skips it unless ` + "`load.ci`" + ` asks
 			return nil
 		},
 	}
+	cmd.Flags().BoolVar(&showDisk, "disk", false, "say what the project holds on disk: its volume, the outputs `disk.watch` declares, its worktrees")
+	cmd.Flags().BoolVar(&measure, "measure", false, "with --disk, walk the project and its worktrees now and save the measure (minutes on a large project)")
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the capacity and what the runs hold as JSON — what another machine reads to place a run here")
 	return cmd
 }
@@ -92,4 +106,47 @@ func printLoadJSON(w io.Writer, st load.State, capacity load.Capacity) error {
 		"cpu": capacity.CPU, "memory": capacity.Memory, "used_cpu": used.CPU, "used_memory": used.Memory,
 		"running": len(st.Leases), "waiting": len(st.Waiters),
 	})
+}
+
+// runDisk says what the project holds on disk, measuring it first when asked.
+func runDisk(cmd *cobra.Command, measure bool) error {
+	root := common.ProjectRoot(cmd)
+	if root == "" {
+		return fmt.Errorf("no anchors.yaml here or above: --disk measures a project")
+	}
+	cfg, err := common.LoadConfig(root)
+	if err != nil {
+		return err
+	}
+	var d *config.DiskWatch
+	if cfg != nil {
+		d = cfg.Disk
+	}
+	now := time.Now()
+	vol, err := disk.Free(root)
+	if err != nil {
+		return err
+	}
+	snap, err := disk.Load(root)
+	if err != nil {
+		return err
+	}
+	if measure {
+		s := disk.Measure(root, d, now)
+		if err := disk.Save(root, s); err != nil {
+			return err
+		}
+		snap = &s
+	}
+	w := cmd.OutOrStdout()
+	for _, l := range disk.Lines(snap, vol, d, now) {
+		fmt.Fprintln(w, l)
+	}
+	for _, warn := range disk.Warnings(snap, vol, d, now) {
+		fmt.Fprintf(w, "⚠ %s: %s\n", warn.Subject, warn.Detail)
+		for _, sg := range warn.Suggest {
+			fmt.Fprintf(w, "    %s\n", sg)
+		}
+	}
+	return nil
 }

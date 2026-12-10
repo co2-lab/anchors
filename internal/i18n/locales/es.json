@@ -1658,5 +1658,8 @@
   "gate.version_forward.no_source": "ningún producto de `versioning:` declara fuente: no hay versión escrita que confrontar",
   "gate.version_forward.unreadable": "%s: %s",
   "gate.version_forward.backwards": "%s: la versión retrocede de %s a %s — una versión solo avanza",
-  "gate.version_forward.sideways": "%s: %s pasó a %s, que tiene el mismo orden — una versión cambiada avanza"
+  "gate.version_forward.sideways": "%s: %s pasó a %s, que tiene el mismo orden — una versión cambiada avanza",
+  "health.disk_undeclared": "el proyecto no declara `disk:` — Anchors vigila solo el espacio libre del volumen. Nombre lo que el stack escribe (dependencias, builds, cachés), cada uno con su nivel en la regla cache < build < record < work, y dónde viven los worktrees: `anchors guide disk`",
+  "health.disk_unmeasured": "`disk:` está declarado y aún no se midió nada: `anchors load --disk --measure` recorre el proyecto y sus worktrees y guarda la medición que lee el doctor",
+  "health.disk_measured_at": "medido hace %s — `anchors load --disk --measure` mide de nuevo"
 }

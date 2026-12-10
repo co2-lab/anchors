@@ -18,6 +18,12 @@ The commit hook jumps the queue, and CI skips it unless `load.ci` asks for it.
              ($ANCHORS_LOAD_CAPACITY=cpu=8,memory=16GB sets it)
   running    each run holding the machine: project, task, level, cost, since when
   waiting    each run waiting, how long, and whether it waited past its limit
+
+With --disk, what the project holds on disk instead: the free space of its volume, each output
+the project declares in `disk.watch` (its size, its level on the ruler cache < build < record
+< work, how much of it is idle), and its worktrees — size, last activity, and what in each exists
+nowhere else. Measuring walks every file, and --measure does it and saves it in .anchors/; the
+doctor and the check read the saved measure. `anchors guide disk` says how to declare.
 ```
 
 ## Uso
@@ -30,7 +36,9 @@ anchors load [flags]
 
 | Flag | Padrão | O que faz |
 | --- | --- | --- |
+| `--disk` |  | say what the project holds on disk: its volume, the outputs `disk.watch` declares, its worktrees |
 | `--json` |  | print the capacity and what the runs hold as JSON — what another machine reads to place a run here |
+| `--measure` |  | with --disk, walk the project and its worktrees now and save the measure (minutes on a large project) |
 
 ## Saúde do projeto — família
 

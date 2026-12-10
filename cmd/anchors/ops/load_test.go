@@ -55,3 +55,35 @@ func TestLoadJSON(t *testing.T) {
 		t.Errorf("%v %s", err, b.String())
 	}
 }
+
+func TestLoadDisk(t *testing.T) {
+	t.Run("LDCMS-B03: The disk the project holds, measured and said", func(t *testing.T) {})
+	root := t.TempDir()
+	if err := os.WriteFile(root+"/anchors.yaml", []byte("version: 1\nlayers: {}\ndisk:\n  watch:\n    - name: deps\n      paths: ['node_modules']\n      level: build\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(root+"/node_modules/x", 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(root+"/node_modules/x/i.js", make([]byte, 2048), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	run := func(args ...string) string {
+		cmd := newLoadCmd()
+		cmd.Flags().String("root", root, "")
+		var out bytes.Buffer
+		cmd.SetOut(&out)
+		cmd.SetArgs(args)
+		if err := cmd.Execute(); err != nil {
+			t.Fatal(err)
+		}
+		return out.String()
+	}
+	first := run("--disk", "--measure")
+	if !strings.Contains(first, "volume") || !strings.Contains(first, "deps (build): 2 KB") {
+		t.Errorf("the volume and the output:\n%s", first)
+	}
+	if second := run("--disk"); !strings.Contains(second, "deps (build): 2 KB") || !strings.Contains(second, "measured") {
+		t.Errorf("the saved measure read back:\n%s", second)
+	}
+}

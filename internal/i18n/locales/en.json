@@ -1658,5 +1658,8 @@
   "gate.version_forward.no_source": "no product of `versioning:` declares a source: there is no version written to confront",
   "gate.version_forward.unreadable": "%s: %s",
   "gate.version_forward.backwards": "%s: the version goes back from %s to %s — a version only moves forward",
-  "gate.version_forward.sideways": "%s: %s became %s, which ranks the same — a changed version moves forward"
+  "gate.version_forward.sideways": "%s: %s became %s, which ranks the same — a changed version moves forward",
+  "health.disk_undeclared": "the project declares no `disk:` — Anchors watches only the volume's free space. Name what the stack writes (dependencies, builds, caches), each with its level on the ruler cache < build < record < work, and where the worktrees live: `anchors guide disk`",
+  "health.disk_unmeasured": "`disk:` is declared and nothing was measured yet: `anchors load --disk --measure` walks the project and its worktrees and saves the measure the doctor reads",
+  "health.disk_measured_at": "measured %s ago — `anchors load --disk --measure` measures again"
 }

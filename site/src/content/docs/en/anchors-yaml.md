@@ -678,6 +678,40 @@ turns the queue off.
 
 ---
 
+## `disk` — what the project writes on disk, and how much of it can go
+
+A project writes more than its source: dependencies, builds, caches, worktrees. The stack decides
+what they are, so Anchors knows none by itself — the project names them, and Anchors measures,
+saves the measure and warns. The block is apart from `load:`, whose presence turns the run
+queue on.
+
+```yaml
+disk:
+  warn_free: 20GB                 # warn when the volume has less free (default 20GB)
+  watch:
+    - name: dependencies
+      paths: ['**/node_modules']  # globs inside the project, and inside each worktree
+      level: build                # cache < build < record < work
+      regenerate: pnpm install
+      max: 10GB                   # optional
+      idle: 3d                    # untouched this long counts as idle (default 3d)
+  worktrees:
+    paths: ['../wt/*']            # beyond `git worktree list`
+    stale: 3d
+    max_count: 20                 # optional
+```
+
+The level says how much an item matters: a `cache` remakes itself, a `build` is remade by a
+command, a `record` is evidence someone may read, and `work` may hold what exists nowhere else.
+An item with no level is a `record`. A worktree with changes not committed, commits not pushed or
+a merge open is never suggested for removal.
+
+`anchors load --disk --measure` walks the project and its worktrees and saves the measure;
+`anchors load --disk` says it, and `anchors doctor` warns about what is past a limit, with a
+command for each place that can go. `anchors guide disk` has the whole of it.
+
+---
+
 ## `enabled` — the panic button
 
 ```yaml

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:6388107a9f2ccede — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:d1565bcbcfb4ad30 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -2296,6 +2296,8 @@ is what the test proves.
 
 - [The load as JSON, for another machine to read](layers/comando.md#ldcms--loadcommand--what-the-machine-lends-its-runs-and-who-holds-it) `LDCMS-B02`
 
+- [The disk the project holds, measured and said](layers/comando.md#ldcms--loadcommand--what-the-machine-lends-its-runs-and-who-holds-it) `LDCMS-B03`
+
 - [Both the map and the config reach the current format](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format) `MGCMM-B01`
 
 - [A missing file is reported and the other still migrates](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format) `MGCMM-B02`
@@ -3771,6 +3773,14 @@ is what the test proves.
 - [Two layers matching a file give one dialect](layers/config.md#dlcti-i03--two-layers-matching-a-file-give-one-dialect) `DLCTI-I03`
 
 - [Another dialect changes only the layers that name it](layers/config.md#dlcti-x02--another-dialect-changes-only-the-layers-that-name-it) `DLCTI-X02`
+
+- [The project declares its outputs and its worktrees](layers/config.md#dswtd-b01--the-project-declares-its-outputs-and-its-worktrees) `DSWTD-B01`
+
+- [The ruler orders the levels, and an unclassified item is a record](layers/config.md#dswtd-b02--the-ruler-orders-the-levels-and-an-unclassified-item-is-a-record) `DSWTD-B02`
+
+- [What the project leaves unsaid takes the default](layers/config.md#dswtd-b03--what-the-project-leaves-unsaid-takes-the-default) `DSWTD-B03`
+
+- [A declaration the domain does not accept refuses the configuration](layers/config.md#dswtd-e01--a-declaration-the-domain-does-not-accept-refuses-the-configuration) `DSWTD-E01`
 
 - [A trigger naming a layer charges every change in that layer, whatever the unit](layers/config.md#dcrqa-b01--a-trigger-naming-a-layer-charges-every-change-in-that-layer-whatever-the-unit) `DCRQA-B01`
 
@@ -7270,6 +7280,28 @@ is what the test proves.
 
 - [Stopping leaves no PID file even when the process cleans nothing](layers/infra.md#dmrnd--daemonruntime--how-each-platform-probes-and-terminates-the-background-watcher) `DMRND-I01`
 
+- [The volume's free space is read live](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved) `DSKIX-B01`
+
+- [Each declared output is measured once where it lies, with its idle share](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved) `DSKIX-B02`
+
+- [The worktrees are listed with what in each exists nowhere else](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved) `DSKIX-B03`
+
+- [The measure is saved and read back](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved) `DSKIX-B04`
+
+- [A limit past is said, with commands only for what can go](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved) `DSKIX-B05`
+
+- [The measure is said as lines](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved) `DSKIX-B06`
+
+- [A volume that is not there, and a path that cannot be read](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved) `DSKIX-E01`
+
+- [A worktree whose repository does not answer is pending](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved) `DSKIX-E02`
+
+- [A saved measure that does not parse](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved) `DSKIX-E03`
+
+- [Measuring removes nothing](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved) `DSKIX-X01`
+
+- [No stack's output is known by itself](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved) `DSKIX-X02`
+
 - [Without git on the PATH the answer is no binary](layers/infra.md#gtavg--gitavailability--why-a-git-operation-cannot-happen-named-with-its-fix) `GTAVG-B01`
 
 - [A repository above the root is seen](layers/infra.md#gtavg--gitavailability--why-a-git-operation-cannot-happen-named-with-its-fix) `GTAVG-B02`
@@ -7351,6 +7383,14 @@ is what the test proves.
 - [The reachability check never changes the branch protection](layers/infra.md#aprcp--approvalreachable--the-doctor-says-when-the-required-approval-can-never-be-given-and-how-to-get-out) `APRCP-X01`
 
 - [A refused protection update names the branch and carries the platform output](layers/infra.md#aprcp--approvalreachable--the-doctor-says-when-the-required-approval-can-never-be-given-and-how-to-get-out) `APRCP-E01`
+
+- [A project that declares nothing is told how to](layers/infra.md#dshld--diskhealth--the-doctor-says-what-the-project-holds-on-disk-past-its-limits) `DSHLD-B01`
+
+- [A declared project with no measure is told how to measure](layers/infra.md#dshld--diskhealth--the-doctor-says-what-the-project-holds-on-disk-past-its-limits) `DSHLD-B02`
+
+- [A limit past is a warning with its commands and the measure's age](layers/infra.md#dshld--diskhealth--the-doctor-says-what-the-project-holds-on-disk-past-its-limits) `DSHLD-B03`
+
+- [A volume that cannot be read, and a measure that does not parse](layers/infra.md#dshld--diskhealth--the-doctor-says-what-the-project-holds-on-disk-past-its-limits) `DSHLD-E01`
 
 - [Local mode checks nothing](layers/infra.md#ghegt--githubenvironment--the-doctor-warns-before-the-work-starts-about-the-pieces-the-github-flow-silently-needs) `GHEGT-B01`
 

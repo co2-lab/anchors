@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:66829ee9647fdf73 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:37a48ba25beed499 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2530,6 +2530,8 @@ in `layers/`.
 
 - [LDCMS-B02 — With `--json` the capacity and what the runs hold — CPU and memory, used, running and waiting — are printed as JSON: what another machine's Anchors reads to place a run there (RMRNR). (`printLoadJSON`)](layers/comando.md#ldcms--loadcommand--what-the-machine-lends-its-runs-and-who-holds-it)
 
+- [LDCMS-B03 — With `--disk` the command says what the project holds on disk — the volume, the saved measure of its declared outputs and worktrees, and what is past a declared limit with its commands —; `--measure` walks the project and saves the measure first. Outside a project it is refused. (`runDisk`, DSKIX)](layers/comando.md#ldcms--loadcommand--what-the-machine-lends-its-runs-and-who-holds-it)
+
 ### [MGCMM — MigrateCommand — the command the format error promises, bringing the map and the config up to this binary's format](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
 
 - [MGCMM-B01 — One run brings both the map and the config to the binary's current format, each reported as migrated from its old format.](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
@@ -4129,6 +4131,16 @@ in `layers/`.
 - [DLCTI-X02 — Declaring another dialect changes the reading only of the layers that name it: every other file is read as before.](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
 
 - [DLCTI-E01 — REF[DLCTI-B09]: a pattern that does not compile is the failure B09 absorbs: it compiles to nothing, and the gate answers as for an undeclared pattern](layers/config.md#dlcti--dialect--the-lexicon-of-the-projects-language-between-an-agnostic-gate-and-concrete-code)
+
+### [DSWTD — DiskWatch — what the project writes on disk and asks Anchors to watch](layers/config.md#dswtd--diskwatch--what-the-project-writes-on-disk-and-asks-anchors-to-watch)
+
+- [DSWTD-B01 — The project declares the outputs it writes, each with where it lies, its level, how it is made again, its limit and its idle window, and where its worktrees live with their limits. (`DiskWatch`, `DiskItem`, `DiskWorktrees`)](layers/config.md#dswtd--diskwatch--what-the-project-writes-on-disk-and-asks-anchors-to-watch)
+
+- [DSWTD-B02 — The ruler of importance is cache < build < record < work, least important first; an item with no level is `record` — what nobody classified is kept and warned about, never taken for disposable. (`DiskLevels`, `DiskLevel`, `DiskLevelRank`)](layers/config.md#dswtd--diskwatch--what-the-project-writes-on-disk-and-asks-anchors-to-watch)
+
+- [DSWTD-B03 — What the project leaves unsaid takes the default: 20 GB of free space, 3 days to idle and to stale. (`WarnFreeBytes`, `IdleFor`, `StaleFor`)](layers/config.md#dswtd--diskwatch--what-the-project-writes-on-disk-and-asks-anchors-to-watch)
+
+- [DSWTD-E01 — A size, a window, a level, a name or a path the domain does not accept.](layers/config.md#dswtd--diskwatch--what-the-project-writes-on-disk-and-asks-anchors-to-watch)
 
 ### [DCRQA — DocsRequired — which aggregate documentation a change of a unit obliges to touch](layers/config.md#dcrqa--docsrequired--which-aggregate-documentation-a-change-of-a-unit-obliges-to-touch)
 
@@ -8024,6 +8036,30 @@ in `layers/`.
 
 - [DMRND-I01 — Whatever the platform's termination does, stopping the watcher leaves no PID file behind: the removal does not depend on the watcher's loop running its cleanup.](layers/infra.md#dmrnd--daemonruntime--how-each-platform-probes-and-terminates-the-background-watcher)
 
+### [DSKIX — Disk — what a project holds on disk, measured and saved](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
+
+- [DSKIX-B01 — The free and the total space of the project's volume are read live, on every operating system. (`Free`)](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
+
+- [DSKIX-B02 — Each declared output is measured where its paths match, in the project and inside each worktree, each place once — a match is not walked into again —, with its size, its newest file, and the bytes untouched past the item's idle window; a repository's `.git` is left out. (`Measure`, `walk`)](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
+
+- [DSKIX-B03 — The worktrees are git's list without the main one, and the folders the declared paths find, each once; each says its branch, its size, its last activity — the newest of its files and its last commit — and what in it exists nowhere else: changes not committed, a merge open, commits no remote has. A folder with no repository is listed as such. (`worktreesOf`, `inspect`)](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
+
+- [DSKIX-B04 — The measure is saved and read back as it was; none saved reads as none. (`Save`, `Load`, `File`)](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
+
+- [DSKIX-B05 — Past a declared limit, a warning says what was measured against what was declared: the volume below `warn_free`, an item over its `max` with the largest places and how each is made again, worktrees over `max_count`, and the worktrees stale past the window with how many hold pending work — a command to remove each stale one, never for one with work pending. (`Warnings`)](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
+
+- [DSKIX-B06 — The measure is said as lines: the volume, when it was measured, each item with its level and idle share, and the worktrees, largest first, with their state. (`Lines`)](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
+
+- [DSKIX-E01 — The volume cannot be read — the root does not exist —, or a path inside the tree cannot be read while it is walked.](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
+
+- [DSKIX-E02 — A worktree's repository does not answer git.](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
+
+- [DSKIX-E03 — The saved measure does not parse.](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
+
+- [DSKIX-X01 — Does not remove anything: measuring leaves every file where it was.](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
+
+- [DSKIX-X02 — Does not know any stack's outputs.](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
+
 ### [GTAVG — GitAvailability — why a git operation cannot happen, named with its fix](layers/infra.md#gtavg--gitavailability--why-a-git-operation-cannot-happen-named-with-its-fix)
 
 - [GTAVG-B01 — When `git` is not on the PATH, the answer is "no git binary", whatever the folder holds. (`Check`)](layers/infra.md#gtavg--gitavailability--why-a-git-operation-cannot-happen-named-with-its-fix)
@@ -8121,6 +8157,16 @@ in `layers/`.
 - [APRCP-E01 — The platform refuses the protection update.](layers/infra.md#aprcp--approvalreachable--the-doctor-says-when-the-required-approval-can-never-be-given-and-how-to-get-out)
 
 - [APRCP-E02 — REF[APRCP-B02]: an unreadable answer of the platform while deciding the bypass is a refusal with its reason, not an error](layers/infra.md#aprcp--approvalreachable--the-doctor-says-when-the-required-approval-can-never-be-given-and-how-to-get-out)
+
+### [DSHLD — DiskHealth — the doctor says what the project holds on disk past its limits](layers/infra.md#dshld--diskhealth--the-doctor-says-what-the-project-holds-on-disk-past-its-limits)
+
+- [DSHLD-B01 — A project with no `disk:` is told, as an observation, that only the volume's free space is watched, and how to name what its stack writes. (`checkDisk`)](layers/infra.md#dshld--diskhealth--the-doctor-says-what-the-project-holds-on-disk-past-its-limits)
+
+- [DSHLD-B02 — A project that declares `disk:` and has no measure saved is told how to measure. (`checkDisk`)](layers/infra.md#dshld--diskhealth--the-doctor-says-what-the-project-holds-on-disk-past-its-limits)
+
+- [DSHLD-B03 — Each limit past is a warning with what was measured, the commands for the places that can go, and how long ago the measure was taken. (`diskFindings`)](layers/infra.md#dshld--diskhealth--the-doctor-says-what-the-project-holds-on-disk-past-its-limits)
+
+- [DSHLD-E01 — The volume cannot be read, or the saved measure does not parse.](layers/infra.md#dshld--diskhealth--the-doctor-says-what-the-project-holds-on-disk-past-its-limits)
 
 ### [GHEGT — GitHubEnvironment — the doctor warns, before the work starts, about the pieces the GitHub flow silently needs](layers/infra.md#ghegt--githubenvironment--the-doctor-warns-before-the-work-starts-about-the-pieces-the-github-flow-silently-needs)
 

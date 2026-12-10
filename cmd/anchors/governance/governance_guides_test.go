@@ -41,6 +41,7 @@ var guideTitles = map[string]string{
 	"journey":    "# Journey guide",
 	"measure":    "# Measure guide",
 	"monitor":    "# Monitor guide",
+	"disk":       "# Disk guide",
 	"changelog":  "# Changelog guide",
 	"plan":       "# Plan guide",
 	"product":    "# Product doctrine guide",

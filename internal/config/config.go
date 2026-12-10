@@ -265,6 +265,9 @@ type Config struct {
 	Versioning Versioning `yaml:"versioning,omitempty"`
 	// Load is what each kind of run costs, so heavy runs wait for one another (see Workload).
 	Load *Workload `yaml:"load,omitempty"`
+	// Disk is what the project writes on disk and asks Anchors to watch (DiskWatch). Apart from
+	// `load:`, whose presence turns the run queue on.
+	Disk *DiskWatch `yaml:"disk,omitempty"`
 	// Boundaries são as FRONTEIRAS entre camadas: o que cada uma não pode alcançar.
 	// Declarar `layers:` sem isto é desenhar a arquitetura sem defendê-la. Ver Boundary.
 	Boundaries []Boundary `yaml:"boundaries,omitempty"`
@@ -2428,6 +2431,9 @@ func Load(path string) (*Config, error) {
 		p.root = filepath.Dir(path)
 	}
 	if err := validateLoad(c.Load); err != nil {
+		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
+	}
+	if err := validateDisk(c.Disk); err != nil {
 		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
 	}
 	if err := c.validarDialetos(); err != nil {

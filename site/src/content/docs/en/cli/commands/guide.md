@@ -29,6 +29,7 @@ Subcommands print the guides for the specific rulers:
   anchors guide journey  the combinations no single unit decides (dimensions, each decided by a rule)
   anchors guide measure  targets, limits and their headroom, triggers and values a record measures
   anchors guide monitor     waiting on a long process: watch 'anchors monitor' and react to each line
+  anchors guide disk        what the project writes on disk: the outputs to watch, their importance, the worktrees
   anchors guide gates [gate]  the gates: what each one measures, whether it bars here, the ways out
   anchors guide work     how to work a card (the order, and a finding that is not its own)
   anchors guide review   how to review a PR (what is yours and what check already measured)
@@ -62,6 +63,16 @@ how to implement the code guided by the spec.
 
 ```bash
 anchors guide code
+```
+
+### `anchors guide disk`
+
+what the project writes on disk: the outputs to watch, their importance, the worktrees.
+
+#### Usage
+
+```bash
+anchors guide disk
 ```
 
 ### `anchors guide feature`
