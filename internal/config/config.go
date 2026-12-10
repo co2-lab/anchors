@@ -2816,6 +2816,14 @@ func (c *Config) validarPadroes() error {
 					}
 				}
 			}
+			if su.NothingToMutate != "" {
+				if section != "mutation" {
+					return fmt.Errorf("`%s[%d].nothing_to_mutate` belongs to a mutation suite", section, i)
+				}
+				if _, err := regexp.Compile(su.NothingToMutate); err != nil {
+					return fmt.Errorf("`mutation[%d].nothing_to_mutate` is not a valid regular expression: %q", i, su.NothingToMutate)
+				}
+			}
 		}
 	}
 	for name, l := range c.Layers {
@@ -3188,6 +3196,11 @@ type Suite struct {
 	// TimeoutPattern is what tells a failure as a timeout, over its message and the line of
 	// the test where it failed; empty, the built-in patterns.
 	TimeoutPattern string `yaml:"timeout_pattern,omitempty"`
+	// NothingToMutate is a regular expression over a mutation run's output that says the
+	// tool found nothing to mutate — a tool that then writes no report at all (Stryker:
+	// "It's a mutant-free world"). A targeted run that matches it and wrote no report records
+	// its files as measured, with no mutant, at their revision.
+	NothingToMutate string `yaml:"nothing_to_mutate,omitempty"`
 }
 
 // RetryOnLoad is how a suite retries a test that failed on time under load.

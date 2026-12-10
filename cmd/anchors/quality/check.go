@@ -378,7 +378,17 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 				// execução ela devolve 0 porque a task já existia. Barrar por esse número
 				// deixaria passar exatamente o caso que importa: rodar o check, não
 				// julgar, e commitar. Medido no projeto de referência.
-				pendentes = queuedJudgments(absRoot)
+				//
+				// Only the judgments of the targets THIS check confronted bar it: the queue
+				// keeps the ones earlier runs and a full sweep left, and a commit that did not
+				// touch AGENTS.md was barred by its judgment (reported from a project: 168
+				// tasks, days old, blocking a branch that touched none of them). They stay
+				// in the queue, listed by `judge --pending`.
+				if all {
+					pendentes = queuedJudgments(absRoot)
+				} else {
+					pendentes = queuedJudgmentsOf(absRoot, profile.Judged)
+				}
 			}
 			// THE LOCAL BACKLOG, on the full sweep only — see local_backlog.go.
 			if all && !cfg.GitHubMode() {
@@ -2304,6 +2314,25 @@ func normalizeChanged(changed []string, root string) []string {
 		out = append(out, filepath.ToSlash(filepath.Clean(p)))
 	}
 	return out
+}
+
+// queuedJudgmentsOf counts the judgments awaiting a verdict among the targets a check confronted.
+func queuedJudgmentsOf(root string, judged []gate.Result) int {
+	want := map[string]bool{}
+	for _, r := range judged {
+		want[judgeTaskID(r.Gate, r.Target)] = true
+	}
+	tasks, err := queue.List(root)
+	if err != nil {
+		return 0
+	}
+	n := 0
+	for _, t := range tasks {
+		if isJudgeTask(t) && want[t.ID] {
+			n++
+		}
+	}
+	return n
 }
 
 // queuedJudgments conta os julgamentos que AGUARDAM resposta.

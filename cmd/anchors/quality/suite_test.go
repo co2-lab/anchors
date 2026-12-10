@@ -779,3 +779,33 @@ func TestRetryOnLoad_badThreshold(t *testing.T) {
 		t.Errorf("named: %v", err)
 	}
 }
+
+func TestMutationNothingToMutate(t *testing.T) {
+	t.Run("STPRS-B19: A run that had nothing to mutate records its files as measured", func(t *testing.T) {})
+	yaml := suiteLayers + `mutation:
+  - layer: mutation
+    run: "true"
+    run_changed: "echo mutant-free world {{files}}"
+    report: "out/mutation.json"
+    nothing_to_mutate: "mutant-free world"
+`
+	files := suiteFiles()
+	files["out/.keep"] = ""
+	dir := qProject(t, yaml, files, suiteGraph())
+	out, err := runQ(t, newMutationCmd(), "--root", dir, "a.go")
+	if err != nil {
+		t.Fatalf("%v\n%s", err, out)
+	}
+	if !strings.Contains(out, "nothing to mutate and wrote no report") {
+		t.Errorf("says it:\n%s", out)
+	}
+	g, err := mapx.Load(filepath.Join(dir, mapx.DefaultPath))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, n := range g.Nodes {
+		if n.ID == "a.go" && (n.Signal == nil || n.Signal.MutationAtRev == "" || n.Signal.MutationAtRev != n.Rev) {
+			t.Errorf("a.go is measured at its revision, with no mutant: %+v", n.Signal)
+		}
+	}
+}

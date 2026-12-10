@@ -66,6 +66,7 @@ timing-metrics flag's own spec; what the measurement shows is stated here.
 | `CGPCH-B108` | A branch the flow sends nowhere is judged by its last commit, with a warning that names the branch and asks for `--base <branch>`. |
 | `CGPCH-B109` | With `--fail-fast`, the gates run in groups, cheapest first — Anchors' own checks, then the tools of no declared cost, then those declared `cost: slow` —, and the first group with a result that blocks ends the run, saying how many gates it left unrun; a failure that only informs does not stop it, and without the flag every gate runs at once. (`gateGroups`, `runGates`) |
 | `CGPCH-B110` | Outside the commit hook, the check says each limit the project declared that its disk — from the saved measure and the free space read now — or its watched processes, past their age, are past, a line each with where to look; it measures nothing. (`resourceLines`) |
+| `CGPCH-B111` | An incremental check is barred only by the judgments awaiting a verdict for the targets it confronted; the ones earlier runs or a full sweep queued stay in the queue, listed by `judge --pending`, and bar no commit that did not touch them. (`queuedJudgmentsOf`) |
 
 ### Gate selection — which gates are charged
 

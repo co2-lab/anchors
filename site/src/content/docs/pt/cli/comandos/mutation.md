@@ -27,6 +27,12 @@ SURVIVING mutant is a line nobody proves.
 Mind the `scope:`: with `isolated` and `full` both ingested, the gate judges by the
 ISOLATED one, which is far harsher — it is the one that says whether the unit's test proves the unit,
 instead of it being proven by the dependents.
+
+A file the tool finds nothing to mutate in — a layout of metadata, a re-export — is measured too:
+a report that lists it with no mutant, or omits a file it was handed, records it at its revision,
+and the gate skips it. A tool that writes NO report when it finds nothing to mutate says so in its
+output instead; `nothing_to_mutate:` is that phrase, as a regular expression, and a targeted run
+that passes, writes no report and prints it records its files the same way.
 ```
 
 ## Uso

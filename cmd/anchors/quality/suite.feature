@@ -2,7 +2,7 @@
 # @anchors
 #   code: STFTD
 #   ref: STPRS
-#   updated_at: 2026-12-08
+#   updated_at: 2026-12-10
 #   layer: feature
 
 @STPRS
@@ -199,3 +199,9 @@ Feature: SuiteProxy — runs the test and mutation suites the project declared, 
     Given a project with a unit suite of the backend workspace, with no run_changed, and a test file a_test.go
     When the test command runs for layer unit, workspace backend and a_test.go, and again for "e2e"
     Then the first goes to the incremental mode, refused for its missing run_changed, and the second is refused saying an argument is a declared layer or a file
+
+  @STPRS-B19 @unit-level
+  Scenario: A run that had nothing to mutate records its files as measured
+    Given a mutation suite declaring nothing_to_mutate, whose run prints that phrase and writes no report
+    When anchors mutation runs for a code file
+    Then the file is recorded as measured at its revision, with no mutant

@@ -756,3 +756,9 @@ Feature: CheckGatePipeline — confronts the map's nodes against the declared ga
     Given a project whose saved disk measure has an output over its limit, and one with nothing past
     When the resource lines are asked
     Then the first says the output with where to look, and the second says nothing
+
+  @CGPCH-B111 @unit-level
+  Scenario: An incremental check is barred only by its own targets' judgments
+    Given a queue with judgments for a confronted target and for one an earlier sweep left
+    When the pending judgments of the check are counted
+    Then only the confronted target's judgment counts

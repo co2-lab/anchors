@@ -377,13 +377,23 @@ func runFiles(cs suiteCommand, s config.Suite, absRoot, target string, ids []str
 		release := admitRun(absRoot, task, s, batch)
 		start := time.Now()
 		sampler := sampleLoad()
-		errRun := execAtRoot(linha, absRoot)
+		said, errRun := execAtRootTail(linha, absRoot)
 		peak, measured := sampler.Stop()
 		// A code file in the batch had every related test run: its coverage is whole.
 		mapcmd.CoverageTargets = batch
-		errIngest := ingestIfRecent(absRoot, absPath(absRoot, s.JUnit), absPath(absRoot, s.Lcov), absPath(absRoot, s.Report), s, start, true)
+		// The files a mutation run was handed: one its report omits — or every one, when the
+		// tool found nothing to mutate and wrote no report — gave no mutant.
+		report := absPath(absRoot, s.Report)
+		if cs.secao == "mutation" && report != "" {
+			mapcmd.MutationTargets = batch
+			report = standInReport(s, report, said, errRun, start)
+		}
+		errIngest := ingestIfRecent(absRoot, absPath(absRoot, s.JUnit), absPath(absRoot, s.Lcov), report, s, start, true)
 		release()
-		mapcmd.CoverageTargets = nil
+		mapcmd.CoverageTargets, mapcmd.MutationTargets = nil, nil
+		if report != absPath(absRoot, s.Report) {
+			_ = os.Remove(report)
+		}
 		if err := errIngest; err != nil {
 			return fmt.Errorf("layer %q: ingest report: %w", s.Layer, err)
 		}

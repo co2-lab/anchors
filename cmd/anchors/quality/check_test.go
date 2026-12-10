@@ -3421,3 +3421,28 @@ func TestResourceLines_processPastAge(t *testing.T) {
 		t.Errorf("the process past its age is said: %v", resourceLines(root, cfg))
 	}
 }
+
+func TestQueuedJudgmentsOf_onlyTheConfronted(t *testing.T) {
+	t.Run("CGPCH-B111: An incremental check is barred only by its own targets' judgments", func(t *testing.T) {})
+	root := t.TempDir()
+	for _, f := range []string{"a.spec.md", "AGENTS.md"} {
+		if err := os.WriteFile(filepath.Join(root, f), []byte("x\n"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, tk := range []queue.Task{
+		{ID: judgeTaskID("rule-fulfilled", "a.spec.md"), Changed: "a.spec.md", Kind: "judgment", Origin: "check", SuggestedNext: "review"},
+		{ID: judgeTaskID("guidance-honored", "AGENTS.md"), Changed: "AGENTS.md", Kind: "judgment", Origin: "check", SuggestedNext: "review"},
+	} {
+		if _, err := queue.Enqueue(root, tk); err != nil {
+			t.Fatal(err)
+		}
+	}
+	judged := []gate.Result{{Gate: "rule-fulfilled", Target: "a.spec.md"}}
+	if n := queuedJudgmentsOf(root, judged); n != 1 {
+		t.Errorf("only the confronted target's judgment: %d", n)
+	}
+	if n := queuedJudgments(root); n != 2 {
+		t.Errorf("the queue keeps both: %d", n)
+	}
+}

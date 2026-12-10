@@ -6,12 +6,15 @@ package quality
 
 import (
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
+	"regexp"
 	"runtime"
 	"slices"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/co2-lab/anchors/cmd/anchors/common"
@@ -90,7 +93,8 @@ func newMutationCmd() *cobra.Command {
     run: "cd packages/backend && npx stryker run --mutate {{target}}"
     run_changed: "cd packages/backend && npx stryker run --mutate {{files}}"
     report: "packages/backend/reports/mutation/mutation.json"
-    scope: full`,
+    scope: full
+    nothing_to_mutate: "mutant-free world"   # the tool's words when it writes no report`,
 		usoLongo: `Runs what the PROJECT declared in ` + "`mutation:`" + ` and ingests the report.
 
   anchors mutation                          only the files stale and below the floor, and the never measured
@@ -109,7 +113,13 @@ SURVIVING mutant is a line nobody proves.
 
 Mind the ` + "`scope:`" + `: with ` + "`isolated`" + ` and ` + "`full`" + ` both ingested, the gate judges by the
 ISOLATED one, which is far harsher — it is the one that says whether the unit's test proves the unit,
-instead of it being proven by the dependents.`,
+instead of it being proven by the dependents.
+
+A file the tool finds nothing to mutate in — a layout of metadata, a re-export — is measured too:
+a report that lists it with no mutant, or omits a file it was handed, records it at its revision,
+and the gate skips it. A tool that writes NO report when it finds nothing to mutate says so in its
+output instead; ` + "`nothing_to_mutate:`" + ` is that phrase, as a regular expression, and a targeted run
+that passes, writes no report and prints it records its files the same way.`,
 	})
 }
 
@@ -379,7 +389,7 @@ func runSuites(cs suiteCommand, suites []config.Suite, absRoot, target string, a
 			release := admitRun(absRoot, task, s, batch)
 			inicio := time.Now()
 			sampler := sampleLoad()
-			errRun := execAtRoot(linha, absRoot)
+			said, errRun := execAtRootTail(linha, absRoot)
 			peak, measured := sampler.Stop()
 
 			// A ingestão acontece MESMO se o comando saiu != 0, e essa é a regra menos
@@ -402,7 +412,11 @@ func runSuites(cs suiteCommand, suites []config.Suite, absRoot, target string, a
 			if len(alvos) > 0 {
 				mapcmd.CoverageTargets = batch
 			}
-			errIngest := ingestIfRecent(absRoot, junit, lcov, mutation, s, inicio, len(alvos) > 0)
+			report := standInReport(s, mutation, said, errRun, inicio)
+			errIngest := ingestIfRecent(absRoot, junit, lcov, report, s, inicio, len(alvos) > 0)
+			if report != mutation {
+				_ = os.Remove(report)
+			}
 			release()
 			mapcmd.MutationTargets, mapcmd.CoverageTargets = nil, nil
 			if err := errIngest; err != nil {
@@ -615,6 +629,90 @@ func execAtRoot(linha, absRoot string) error {
 	cmd.Dir = absRoot
 	cmd.Stdout, cmd.Stderr, cmd.Stdin = os.Stdout, os.Stderr, os.Stdin
 	return cmd.Run()
+}
+
+// tailMax bounds what of a run's output is kept to read its words: the end is where a tool
+// says how the run went.
+const tailMax = 64 << 10
+
+// execAtRootTail is execAtRoot keeping the end of what the run printed, still shown live.
+func execAtRootTail(linha, absRoot string) (string, error) {
+	cmd, err := shell.Command(linha)
+	if err != nil {
+		return "", err
+	}
+	tail := &tailBuffer{max: tailMax}
+	cmd.Dir = absRoot
+	cmd.Stdout, cmd.Stderr, cmd.Stdin = io.MultiWriter(os.Stdout, tail), io.MultiWriter(os.Stderr, tail), os.Stdin
+	err = cmd.Run()
+	return tail.String(), err
+}
+
+// tailBuffer keeps the last max bytes written to it.
+type tailBuffer struct {
+	mu  sync.Mutex
+	b   []byte
+	max int
+}
+
+func (t *tailBuffer) Write(p []byte) (int, error) {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	t.b = append(t.b, p...)
+	if len(t.b) > t.max {
+		t.b = append([]byte(nil), t.b[len(t.b)-t.max:]...)
+	}
+	return len(p), nil
+}
+
+func (t *tailBuffer) String() string {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	return string(t.b)
+}
+
+// standInReport is the mutation report to ingest: the one the run wrote, or — when the tool
+// found nothing to mutate and wrote none, and the run's words say so as the suite declares
+// them — an empty report in the standard format, so each file the run was handed is recorded
+// measured, with no mutant (see mapcmd.MutationTargets).
+func standInReport(s config.Suite, mutation, said string, errRun error, start time.Time) string {
+	if mutation == "" || errRun != nil || len(mapcmd.MutationTargets) == 0 || writtenSince(mutation, start) || !saidNothingToMutate(s, said) {
+		return mutation
+	}
+	empty, err := emptyMutationReport()
+	if err != nil {
+		return mutation
+	}
+	fmt.Printf("  [%s] the tool found nothing to mutate and wrote no report — %d file(s) recorded as measured, with no mutant\n", s.Layer, len(mapcmd.MutationTargets))
+	return empty
+}
+
+// saidNothingToMutate says whether the run's output carries the words the suite declares for
+// a run that found nothing to mutate.
+func saidNothingToMutate(s config.Suite, said string) bool {
+	if s.NothingToMutate == "" {
+		return false
+	}
+	re, err := regexp.Compile(s.NothingToMutate)
+	return err == nil && re.MatchString(said)
+}
+
+// writtenSince says whether a report was written by this run.
+func writtenSince(p string, start time.Time) bool {
+	fi, err := os.Stat(p)
+	return err == nil && !fi.ModTime().Before(start.Add(-mtimeSlack))
+}
+
+// emptyMutationReport writes a report in the standard format with no file: a run that had
+// nothing to mutate, as the parser reads it.
+func emptyMutationReport() (string, error) {
+	f, err := os.CreateTemp("", "anchors-nothing-to-mutate-*.json")
+	if err != nil {
+		return "", err
+	}
+	defer f.Close()
+	_, err = f.WriteString(`{"schemaVersion":"1","files":{}}`)
+	return f.Name(), err
 }
 
 // absPath resolve o relatório contra a raiz. Vazio continua vazio — é o sinal de
