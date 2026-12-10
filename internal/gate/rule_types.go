@@ -177,12 +177,25 @@ func unclaimedSections(content string, types []config.RuleType, citing map[strin
 	}
 	lines := strings.Split(content, "\n")
 	cur := ""
+	// citingDepth is the level of the citing section the heading is under, 0 outside any: its
+	// subsections cite too — Navigation's `### In` and `### Out` (reported from a project).
+	citingDepth := 0
 	var orphan []string
 	seen := map[string]bool{}
 	defines := definesRuleRE()
 	for _, line := range lines {
 		if m := specSectionRE.FindStringSubmatch(line); m != nil {
 			cur = m[1]
+			depth := len(line) - len(strings.TrimLeft(line, "#"))
+			if citingDepth > 0 && depth <= citingDepth {
+				citingDepth = 0
+			}
+			if citingDepth == 0 && citing[normalizeSection(cur)] {
+				citingDepth = depth
+			}
+			continue
+		}
+		if citingDepth > 0 {
 			continue
 		}
 		if cur == "" || !defines.MatchString(line) {

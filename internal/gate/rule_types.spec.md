@@ -1,6 +1,6 @@
 <!-- @anchors
   code: RLTYR
-  updated_at: 2026-12-09
+  updated_at: 2026-12-10
   layer: gate
 -->
 # RuleTypes — the rule VOCABULARY is extensible, but it must be DECLARED
@@ -57,6 +57,7 @@ exist.
 | `RLTYR-B11` | A declared section that is NOT in `sections_require_code` is not charged: it merely enumerates values, and demanding a rule of an index would invent a duty. |
 | `RLTYR-B12` | A project that does not use `sections_require_code` changes no behaviour — the ruler is born opt-in, or it would accuse an entire existing base at once. |
 | `RLTYR-B13` | A section whose rows cite rules — what each rule uses, the open decisions, the navigation, the state flow, the events, a change history, a plan's revisions —, known by the catalog's titles and the ones the project declares, is not charged as a section cataloguing rules with no letter: its rows open with a code and define none. (`unclaimedSections`, `citingTitles`) |
+| `RLTYR-B14` | A subsection of a section whose rows cite rules cites too — Navigation's `### In` and `### Out` —, up to the next heading of the section's level or above. (`unclaimedSections`) |
 
 ## Invariants
 

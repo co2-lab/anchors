@@ -2,7 +2,7 @@
 # @anchors
 #   code: RTFRL
 #   ref: RLTYR
-#   updated_at: 2026-12-09
+#   updated_at: 2026-12-10
 #   layer: feature
 
 @RLTYR
@@ -155,3 +155,10 @@ Feature: RuleTypes — the rule vocabulary is extensible, but it must be declare
     Given rule_types with B under "Rules" and E under "Errors / Failures", and a spec with a "Rule uses" table and an "Extras" table opening with codes
     When rule-types confronts the sections
     Then "Extras" is charged and "Rule uses" is not
+
+  @RLTYR-B14 @unit-level
+  Scenario: A subsection of a citing section cites too
+    Given a spec whose Navigation section has an Out subsection that cites a rule of the spec
+    And a section after it that catalogues a rule under a title no letter declares
+    When the gate reads the sections
+    Then Out is not charged, and the section after it is

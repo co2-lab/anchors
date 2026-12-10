@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:5fc3736501f37e74 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:fc6b61992bec442d — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -6373,6 +6373,8 @@ is what the test proves.
 - [The gate charges traceability, not format](layers/gate.md#rltyr--ruletypes--the-rule-vocabulary-is-extensible-but-it-must-be-declared) `RLTYR-X04`
 
 - [A section whose rows cite rules is not charged as a catalogue with no letter](layers/gate.md#rltyr--ruletypes--the-rule-vocabulary-is-extensible-but-it-must-be-declared) `RLTYR-B13`
+
+- [A subsection of a citing section cites too](layers/gate.md#rltyr--ruletypes--the-rule-vocabulary-is-extensible-but-it-must-be-declared) `RLTYR-B14`
 
 - [The sections are read in any language and by position](layers/gate.md#rlusg--ruleuses--each-rule-says-what-it-uses-and-what-it-uses-exists) `RLUSG-B01`
 

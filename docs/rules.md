@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:fbe2c099ae6eea95 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:1c4dca101e87effd — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -7025,6 +7025,8 @@ in `layers/`.
 - [RLTYR-B12 — A project that does not use `sections_require_code` changes no behaviour — the ruler is born opt-in, or it would accuse an entire existing base at once.](layers/gate.md#rltyr--ruletypes--the-rule-vocabulary-is-extensible-but-it-must-be-declared)
 
 - [RLTYR-B13 — A section whose rows cite rules — what each rule uses, the open decisions, the navigation, the state flow, the events, a change history, a plan's revisions —, known by the catalog's titles and the ones the project declares, is not charged as a section cataloguing rules with no letter: its rows open with a code and define none. (`unclaimedSections`, `citingTitles`)](layers/gate.md#rltyr--ruletypes--the-rule-vocabulary-is-extensible-but-it-must-be-declared)
+
+- [RLTYR-B14 — A subsection of a section whose rows cite rules cites too — Navigation's `### In` and `### Out` —, up to the next heading of the section's level or above. (`unclaimedSections`)](layers/gate.md#rltyr--ruletypes--the-rule-vocabulary-is-extensible-but-it-must-be-declared)
 
 - [RLTYR-I01 — A spec with no rule code at all is not this gate's problem. Demanding a catalogue here would duplicate `spec-complete`, which is who charges the existence of a catalogued rule.](layers/gate.md#rltyr--ruletypes--the-rule-vocabulary-is-extensible-but-it-must-be-declared)
 

@@ -330,3 +330,14 @@ func TestRuleTypes_citingSectionsAreNoCatalogue(t *testing.T) {
 		}
 	})
 }
+
+func TestRuleTypes_aCitingSectionsSubsectionsCite(t *testing.T) {
+	t.Run("RLTYR-B14: A subsection of a citing section cites too", func(t *testing.T) {})
+	spec := "# X\n\n## Rules\n\n### XXXXX-B03 — ends\n\n## Navigation\n\n### In\n\n| Origin | Action |\n| --- | --- |\n| Home | opens |\n\n" +
+		"### Out\n\n| Rule | Destination | Action |\n| --- | --- | --- |\n| `XXXXX-B03` | CreateOrg | ends |\n\n## Extras\n\n| `XXXXX-B04` | another |\n"
+	types := []config.RuleType{{Letter: "B", Sections: []string{"Rules"}}}
+	msg := unclaimedSections(spec, types, citingTitles(nil))
+	if strings.Contains(msg, "Out") || !strings.Contains(msg, "Extras") {
+		t.Errorf("Navigation's Out cites, Extras catalogues: %q", msg)
+	}
+}
