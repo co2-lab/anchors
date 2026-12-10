@@ -53,7 +53,8 @@ configuration too.
 | `MNTRS-B20` | A run is located at the topmost process under the project that runs its program: an ancestor running it counts only when it is under the project too, so a shell outside it whose script merely names the program does not hide the run it launched. (`findProcess`) |
 | `MNTRS-B21` | The heartbeat says the free space of the project's volume beside the load. (`heartbeat`) |
 | `MNTRS-B22` | Each disk limit the project declared that the volume or the saved measure goes past is said once, while it lasts, and said again when it is back within — the free space read on every tick, the rest from the saved measure. (`DiskTick`) |
-| `MNTRS-B23` | A project that declares `disk:` has its disk measured again when the saved measure is older than `monitor.disk_every` (default 6h, `off` never), apart from the monitor and at a low priority; a measure started and not yet saved is not started again within that interval. (`DiskTick`, `Configure`, `measureDiskApart`) |
+| `MNTRS-B23` | A project that declares `disk:` has its disk measured again when the saved measure is older than `monitor.disk_every` (default 6h, `off` never), apart from the monitor and at a low priority; a measure started and not yet saved is not started again within that interval. (`DiskTick`, `Configure`, `diskApart`) |
+| `MNTRS-B24` | When the volume falls below `clear_below` and the project allows an item `clear: auto`, the monitor starts the automatic clearing apart, at most once per 30 minutes while it stays below; each removal recorded since its last tick is said, with how the place is made again. (`DiskTickClearing`, `diskApart`) |
 
 ## Invariants
 

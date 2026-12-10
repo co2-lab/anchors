@@ -24,6 +24,13 @@ the project declares in `disk.watch` (its size, its level on the ruler cache < b
 < work, how much of it is idle), and its worktrees — size, last activity, and what in each exists
 nowhere else. Measuring walks every file, and --measure does it and saves it in .anchors/; the
 doctor and the check read the saved measure. `anchors guide disk` says how to declare.
+
+With --disk --clear, it removes the idle places of the `cache` and `build` items, least important
+first and the largest first — never a `record` or `work`, never in a worktree with work pending,
+never a place a process works in or under which git tracks a file, each confronted again before
+it goes and recorded in .anchors/disk-cleared.jsonl. --dry-run says what it would remove and
+what it keeps, and why. --auto is the monitor's: only the items with `clear: auto`, only when the
+volume is below `clear_below`, and only until it is back above `warn_free`.
 ```
 
 ## Uso
@@ -36,7 +43,10 @@ anchors load [flags]
 
 | Flag | Padrão | O que faz |
 | --- | --- | --- |
+| `--auto` |  | with --clear, the monitor's clearing: only `clear: auto` items, only below `clear_below`, until above `warn_free` |
+| `--clear` |  | with --disk, remove the idle places of the cache and build items, guarded (see above) |
 | `--disk` |  | say what the project holds on disk: its volume, the outputs `disk.watch` declares, its worktrees |
+| `--dry-run` |  | with --clear, say what would be removed and what is kept, and why, removing nothing |
 | `--json` |  | print the capacity and what the runs hold as JSON — what another machine reads to place a run here |
 | `--measure` |  | with --disk, walk the project and its worktrees now and save the measure (minutes on a large project) |
 

@@ -67,5 +67,29 @@ pushed or a merge open is never suggested for removal.
   back within —, and measures the disk again, apart and at a low priority, when the saved measure
   is older than ` + "`disk_every`" + ` in the monitor block (default 6h, ` + "`off`" + ` never).
 
-Anchors says and suggests; it removes nothing by itself.
+## Clearing
+
+` + "`anchors load --disk --clear --dry-run`" + ` says what the clearing would remove and what it keeps, and
+why; without ` + "`--dry-run`" + ` it removes. It takes only the idle places of a ` + "`cache`" + ` or ` + "`build`" + ` item —
+the least important first, the largest first —, and each place is confronted again before it
+goes: still idle, no process working in it (in a worktree, anywhere in that worktree), no file
+under it tracked by git, in no worktree with work pending. Each removal is recorded in
+` + "`.anchors/disk-cleared.jsonl`" + ` with how the place is made again.
+
+To let the monitor clear on its own when the disk runs low, allow the item and say the threshold:
+
+` + "```yaml" + `
+disk:
+  warn_free: 20GB
+  clear_below: 10GB          # below this, the monitor clears…
+  watch:
+    - name: dependencies
+      paths: ['**/node_modules']
+      level: build
+      regenerate: pnpm install
+      clear: auto            # …this item's idle places, until the volume is back above warn_free
+` + "```" + `
+
+Only a ` + "`cache`" + ` or ` + "`build`" + ` may be ` + "`clear: auto`" + `; a ` + "`record`" + ` or ` + "`work`" + ` never is. The monitor says
+each removal ("🧹 disk cleared …"). Without ` + "`clear: auto`" + ` Anchors only says and suggests.
 `

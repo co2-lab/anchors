@@ -710,7 +710,27 @@ a merge open is never suggested for removal.
 `anchors load --disk` says it, and `anchors doctor` warns about what is past a limit, with a
 command for each place that can go. `anchors monitor` says the free space in its heartbeat and a
 limit past once, and measures again when the measure is older than `disk_every` in its block
-(default 6h, `off` never). `anchors guide disk` has the whole of it.
+(default 6h, `off` never).
+
+`anchors load --disk --clear --dry-run` says what the clearing would remove — only the idle
+places of a `cache` or `build` item, never in a worktree with work pending, never where a process
+works or git tracks a file — and without `--dry-run` removes and records it. An item with
+`clear: auto` is cleared by the monitor on its own once the volume falls below `clear_below`,
+until it is back above `warn_free`:
+
+```yaml
+disk:
+  warn_free: 20GB
+  clear_below: 10GB
+  watch:
+    - name: dependencies
+      paths: ['**/node_modules']
+      level: build
+      regenerate: pnpm install
+      clear: auto
+```
+
+`anchors guide disk` has the whole of it.
 
 ---
 

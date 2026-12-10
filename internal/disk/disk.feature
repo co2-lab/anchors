@@ -73,3 +73,21 @@ Feature: Disk — what a project holds on disk, measured and saved
     Given a project with a dependencies folder and no declared output
     When it is measured
     Then no item is reported
+
+  @DSKIX-B07 @unit-level
+  Scenario: The clearing plans the least important and largest idle places first
+    Given a measure with an idle cache, an idle build, a fresh build, a record, and a build inside a worktree with changes
+    When the clearing is planned, with all asked and with a few bytes asked
+    Then it plans the cache then the build, keeps the fresh, the pending and says why, never plans the record, and stops once the bytes are freed
+
+  @DSKIX-B08 @unit-level
+  Scenario: Each place is confronted again before it goes, and recorded
+    Given a plan of three places: one idle and free, one a process works in, one under which git tracks a file
+    When the clearing runs
+    Then only the first is removed and recorded, and the others are kept saying why
+
+  @DSKIX-B09 @unit-level
+  Scenario: The saved measure forgets what was cleared
+    Given a measure with two places of an item
+    When one is cleared and forgotten
+    Then the item counts only the other

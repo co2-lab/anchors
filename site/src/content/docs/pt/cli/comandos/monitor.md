@@ -18,6 +18,7 @@ reaction:
   ✓/✗ a test report landed, with its failures    … progress, sparse
   and a heartbeat with what runs — "running=[NOTHING]" included —, the load and the free disk.
   ⚠ disk … a limit the project declared in `disk:` went past — said once —, ✓ disk … back within.
+  🧹 disk cleared … an idle place the project allows `clear: auto` was removed, below `clear_below`.
 
 A project that declares `disk:` has its disk measured again, apart and at a low priority, when
 the saved measure is older than "disk_every" in the monitor block (default 6h, off never).

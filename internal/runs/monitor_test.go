@@ -700,3 +700,24 @@ func TestDiskTick_measuresWhenOld(t *testing.T) {
 		t.Error("a duration that does not read is refused")
 	}
 }
+
+func TestDiskTick_clearsBelowThreshold(t *testing.T) {
+	t.Run("MNTRS-B24: Below the clearing threshold the monitor clears, and says each removal", func(t *testing.T) {})
+	now := time.Now()
+	d := &config.DiskWatch{ClearBelow: "10GB", Watch: []config.DiskItem{{Name: "deps", Level: "build", Clear: "auto"}}}
+	set := Settings{Disk: d}
+	st := &State{}
+	vol := disk.Volume{Free: 5 << 30, Total: 900 << 30}
+	rec := []disk.Cleared{{At: now, Path: "../wt/a/node_modules", Bytes: 3 << 30, Item: "deps", Level: "build", Regenerate: "pnpm install"}}
+	lines, _, clear := DiskTickClearing(st, set, vol, true, nil, rec, now)
+	if !clear || !strings.Contains(strings.Join(lines, "\n"), "🧹 disk cleared ../wt/a/node_modules — 3.0 GB of deps (build), made again with `pnpm install`") {
+		t.Errorf("starts a clearing and says the removal: %v %v", clear, lines)
+	}
+	if _, _, again := DiskTickClearing(st, set, vol, true, nil, nil, now.Add(time.Minute)); again {
+		t.Error("not again within the interval")
+	}
+	set.Disk = &config.DiskWatch{ClearBelow: "10GB", Watch: []config.DiskItem{{Name: "deps", Level: "build"}}}
+	if _, _, c := DiskTickClearing(&State{}, set, vol, true, nil, nil, now); c {
+		t.Error("with no item allowing it, none starts")
+	}
+}

@@ -22,6 +22,10 @@ type DiskWatch struct {
 	// WarnFree is the free space on the project's volume below which the project is warned.
 	// Empty: DefaultWarnFree.
 	WarnFree string `yaml:"warn_free,omitempty"`
+	// ClearBelow is the free space below which the monitor clears, on its own, the items the
+	// project allows (`clear: auto`), until the volume is back above WarnFree. Required when an
+	// item allows it: a project decides when its disk is too full to wait for a person.
+	ClearBelow string `yaml:"clear_below,omitempty"`
 	// Watch are the outputs the project writes, each with its importance.
 	Watch []DiskItem `yaml:"watch,omitempty"`
 	// Worktrees are where the project's worktrees live, beyond `git worktree list`.
@@ -42,7 +46,26 @@ type DiskItem struct {
 	Max string `yaml:"max,omitempty"`
 	// Idle is how long a path stays untouched before it is counted as idle (`3d`, `12h`).
 	Idle string `yaml:"idle,omitempty"`
+	// Clear is `auto` when Anchors may remove the item's idle places on its own once the volume
+	// falls below ClearBelow; empty or `never` it only says. Only a `cache` or a `build` may.
+	Clear string `yaml:"clear,omitempty"`
 }
+
+// AutoClear says whether Anchors may remove the item's idle places on its own.
+func (it DiskItem) AutoClear() bool { return it.Clear == "auto" }
+
+// ClearBelowBytes is the free space below which the monitor clears; 0 when none is declared.
+func (d *DiskWatch) ClearBelowBytes() int64 {
+	if d == nil {
+		return 0
+	}
+	b, _ := ParseBytes(d.ClearBelow)
+	return b
+}
+
+// Clearable says whether a level may be cleared at all: what remakes itself or is remade by a
+// command. A record or work is never removed by Anchors.
+func Clearable(level string) bool { return level == "cache" || level == "build" }
 
 // DiskWorktrees are the folders where the project keeps worktrees, and the limits on them.
 type DiskWorktrees struct {
@@ -137,6 +160,16 @@ func validateDisk(d *DiskWatch) error {
 			return fmt.Errorf("disk.warn_free: %w", err)
 		}
 	}
+	if d.ClearBelow != "" {
+		b, err := ParseBytes(d.ClearBelow)
+		if err != nil {
+			return fmt.Errorf("disk.clear_below: %w", err)
+		}
+		if b > d.WarnFreeBytes() {
+			return fmt.Errorf("disk.clear_below: %s is above warn_free — the clearing starts below the warning", d.ClearBelow)
+		}
+	}
+	auto := false
 	seen := map[string]bool{}
 	for i, it := range d.Watch {
 		where := fmt.Sprintf("disk.watch[%d]", i)
@@ -167,6 +200,19 @@ func validateDisk(d *DiskWatch) error {
 		if _, err := parseWindow(it.Idle); err != nil {
 			return fmt.Errorf("%s.idle: %w", where, err)
 		}
+		switch it.Clear {
+		case "", "never":
+		case "auto":
+			if !Clearable(it.DiskLevel()) {
+				return fmt.Errorf("%s.clear: auto is for a cache or a build — a %s may hold what cannot be made again", where, it.DiskLevel())
+			}
+			auto = true
+		default:
+			return fmt.Errorf("%s.clear: %q — write auto or never", where, it.Clear)
+		}
+	}
+	if auto && d.ClearBelow == "" {
+		return fmt.Errorf("disk.clear_below is not declared — an item allows clear: auto, and the project says below how much free space it starts")
 	}
 	if w := d.Worktrees; w != nil {
 		for _, p := range w.Paths {

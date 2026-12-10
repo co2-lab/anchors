@@ -71,3 +71,24 @@ func TestDiskWatch_refused(t *testing.T) {
 		}
 	}
 }
+
+func TestDiskWatch_clearing(t *testing.T) {
+	t.Run("DSWTD-B04: A cache or build allows the clearing, with a threshold to start it", func(t *testing.T) {})
+	c, err := loadDisk(t, "  warn_free: 20GB\n  clear_below: 10GB\n  watch:\n    - name: deps\n      paths: [node_modules]\n      level: build\n      clear: auto\n")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !c.Disk.Watch[0].AutoClear() || c.Disk.ClearBelowBytes() != 10<<30 || !Clearable("cache") || Clearable("record") {
+		t.Errorf("the build allows the clearing below 10 GB: %+v", c.Disk)
+	}
+	for _, block := range []string{
+		"  clear_below: 30GB\n  watch:\n    - name: deps\n      paths: [node_modules]\n      level: build\n      clear: auto\n",
+		"  watch:\n    - name: deps\n      paths: [node_modules]\n      level: build\n      clear: auto\n",
+		"  clear_below: 5GB\n  watch:\n    - name: logs\n      paths: [logs]\n      level: record\n      clear: auto\n",
+		"  watch:\n    - name: deps\n      paths: [node_modules]\n      level: build\n      clear: sometimes\n",
+	} {
+		if _, err := loadDisk(t, block); err == nil || !strings.Contains(err.Error(), "disk.") {
+			t.Errorf("%q must be refused naming the key, got %v", block, err)
+		}
+	}
+}

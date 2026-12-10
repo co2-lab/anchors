@@ -101,6 +101,10 @@ type State struct {
 	// within; DiskMeasuring is when the monitor last started a measure of the disk.
 	DiskSaid      map[string]string `json:"disk_said,omitempty"`
 	DiskMeasuring time.Time         `json:"disk_measuring,omitempty"`
+	// DiskClearing is when the monitor last started a clearing, and DiskClearedSeen the last
+	// removal it said.
+	DiskClearing    time.Time `json:"disk_clearing,omitempty"`
+	DiskClearedSeen time.Time `json:"disk_cleared_seen,omitempty"`
 	// IdleTasks are the tasks in progress said to have no activity from their holder, until
 	// it moves again.
 	IdleTasks map[string]bool `json:"idle_tasks,omitempty"`

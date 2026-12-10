@@ -52,6 +52,7 @@ reaction:
   ✓/✗ a test report landed, with its failures    … progress, sparse
   and a heartbeat with what runs — "running=[NOTHING]" included —, the load and the free disk.
   ⚠ disk … a limit the project declared in ` + "`disk:`" + ` went past — said once —, ✓ disk … back within.
+  🧹 disk cleared … an idle place the project allows ` + "`clear: auto`" + ` was removed, below ` + "`clear_below`" + `.
 
 A project that declares ` + "`disk:`" + ` has its disk measured again, apart and at a low priority, when
 the saved measure is older than "disk_every" in the monitor block (default 6h, off never).
@@ -225,12 +226,15 @@ func runMonitor(w io.Writer, root string, set runs.Settings, untilDone, once boo
 			}
 		}
 		saved, _ := disk.Load(root)
-		diskLines, measure := runs.DiskTick(st, set, vol, snap.HasDisk, saved, now)
+		diskLines, measure, clear := runs.DiskTickClearing(st, set, vol, snap.HasDisk, saved,
+			disk.ReadCleared(root, st.DiskClearedSeen), now)
 		for _, l := range diskLines {
 			fmt.Fprintln(w, l)
 		}
-		if measure {
-			measureDiskApart(root)
+		if clear {
+			diskApart(root, "--clear", "--auto")
+		} else if measure {
+			diskApart(root, "--measure")
 		}
 		runs.Prune(root, set.Keep, set.MaxAge, now)
 		if err := runs.SaveState(root, watcher, st); err != nil {
@@ -822,15 +826,16 @@ func projectRootFrom(dir string) string {
 	}
 }
 
-// measureDiskApart starts `anchors load --disk --measure` in the project, apart from the
-// monitor and at a low priority where the system has one: a measure walks every file for
-// minutes, and the monitor keeps watching meanwhile. What it saves, the next ticks read.
-func measureDiskApart(root string) {
+// diskApart starts `anchors load --disk` with what it is asked — a measure, or the automatic
+// clearing — in the project, apart from the monitor and at a low priority where the system has
+// one: either walks files for minutes, and the monitor keeps watching meanwhile. What it saves
+// or records, the next ticks read.
+func diskApart(root string, what ...string) {
 	self, err := os.Executable()
 	if err != nil {
 		return
 	}
-	args := []string{self, "load", "--disk", "--measure"}
+	args := append([]string{self, "load", "--disk"}, what...)
 	if nice, err := exec.LookPath("nice"); err == nil {
 		args = append([]string{nice, "-n", "10"}, args...)
 	}

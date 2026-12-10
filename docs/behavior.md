@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:ce0d81ccff04c31b — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:adc24f30ab271a7a — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -2298,6 +2298,8 @@ is what the test proves.
 
 - [The disk the project holds, measured and said](layers/comando.md#ldcms--loadcommand--what-the-machine-lends-its-runs-and-who-holds-it) `LDCMS-B03`
 
+- [The disk is cleared, dry first](layers/comando.md#ldcms--loadcommand--what-the-machine-lends-its-runs-and-who-holds-it) `LDCMS-B04`
+
 - [Both the map and the config reach the current format](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format) `MGCMM-B01`
 
 - [A missing file is reported and the other still migrates](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format) `MGCMM-B02`
@@ -3781,6 +3783,8 @@ is what the test proves.
 - [What the project leaves unsaid takes the default](layers/config.md#dswtd-b03--what-the-project-leaves-unsaid-takes-the-default) `DSWTD-B03`
 
 - [A declaration the domain does not accept refuses the configuration](layers/config.md#dswtd-e01--a-declaration-the-domain-does-not-accept-refuses-the-configuration) `DSWTD-E01`
+
+- [A cache or build allows the clearing, with a threshold to start it](layers/config.md#dswtd-b04--a-cache-or-build-allows-the-clearing-with-a-threshold-to-start-it) `DSWTD-B04`
 
 - [A trigger naming a layer charges every change in that layer, whatever the unit](layers/config.md#dcrqa-b01--a-trigger-naming-a-layer-charges-every-change-in-that-layer-whatever-the-unit) `DCRQA-B01`
 
@@ -7302,6 +7306,12 @@ is what the test proves.
 
 - [No stack's output is known by itself](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved) `DSKIX-X02`
 
+- [The clearing plans the least important and largest idle places first](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved) `DSKIX-B07`
+
+- [Each place is confronted again before it goes, and recorded](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved) `DSKIX-B08`
+
+- [The saved measure forgets what was cleared](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved) `DSKIX-B09`
+
 - [Without git on the PATH the answer is no binary](layers/infra.md#gtavg--gitavailability--why-a-git-operation-cannot-happen-named-with-its-fix) `GTAVG-B01`
 
 - [A repository above the root is seen](layers/infra.md#gtavg--gitavailability--why-a-git-operation-cannot-happen-named-with-its-fix) `GTAVG-B02`
@@ -8321,6 +8331,8 @@ is what the test proves.
 - [A disk limit past is said once, and again when it is back](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs) `MNTRS-B22`
 
 - [The disk is measured again when its measure is old, once per interval](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs) `MNTRS-B23`
+
+- [Below the clearing threshold the monitor clears, and says each removal](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs) `MNTRS-B24`
 
 - [A record is written whole and read back as written](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them) `RNSUX-B01`
 

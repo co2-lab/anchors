@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:a432017ab0632da2 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:2d071f6fbe40e9e4 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2532,6 +2532,8 @@ in `layers/`.
 
 - [LDCMS-B03 — With `--disk` the command says what the project holds on disk — the volume, the saved measure of its declared outputs and worktrees, and what is past a declared limit with its commands —; `--measure` walks the project and saves the measure first. Outside a project it is refused. (`runDisk`, DSKIX)](layers/comando.md#ldcms--loadcommand--what-the-machine-lends-its-runs-and-who-holds-it)
 
+- [LDCMS-B04 — With `--disk --clear` the command removes, guarded, the idle places the clearing plans and says what it removed and what it kept and why; `--dry-run` says it and removes nothing; `--auto` is the monitor's — only `clear: auto` items, only below `clear_below`, until above `warn_free`. A project with no `disk:` or no measure is refused, saying how to have one. (`runDiskClear`, `diskGuard`)](layers/comando.md#ldcms--loadcommand--what-the-machine-lends-its-runs-and-who-holds-it)
+
 ### [MGCMM — MigrateCommand — the command the format error promises, bringing the map and the config up to this binary's format](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
 
 - [MGCMM-B01 — One run brings both the map and the config to the binary's current format, each reported as migrated from its old format.](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
@@ -4139,6 +4141,8 @@ in `layers/`.
 - [DSWTD-B02 — The ruler of importance is cache < build < record < work, least important first; an item with no level is `record` — what nobody classified is kept and warned about, never taken for disposable. (`DiskLevels`, `DiskLevel`, `DiskLevelRank`)](layers/config.md#dswtd--diskwatch--what-the-project-writes-on-disk-and-asks-anchors-to-watch)
 
 - [DSWTD-B03 — What the project leaves unsaid takes the default: 20 GB of free space, 3 days to idle and to stale. (`WarnFreeBytes`, `IdleFor`, `StaleFor`)](layers/config.md#dswtd--diskwatch--what-the-project-writes-on-disk-and-asks-anchors-to-watch)
+
+- [DSWTD-B04 — An item allows Anchors to clear its idle places on its own with `clear: auto`, only as a `cache` or a `build`; the project then says below how much free space the clearing starts, `clear_below`, at or under `warn_free`. (`AutoClear`, `Clearable`, `ClearBelowBytes`)](layers/config.md#dswtd--diskwatch--what-the-project-writes-on-disk-and-asks-anchors-to-watch)
 
 - [DSWTD-E01 — A size, a window, a level, a name or a path the domain does not accept.](layers/config.md#dswtd--diskwatch--what-the-project-writes-on-disk-and-asks-anchors-to-watch)
 
@@ -8050,13 +8054,19 @@ in `layers/`.
 
 - [DSKIX-B06 — The measure is said as lines: the volume, when it was measured, each item with its level and idle share, and the worktrees, largest first, with their state. (`Lines`)](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
 
+- [DSKIX-B07 — The clearing plans its removals from the measure: only the places of a `cache` or `build` item — with auto, only the items that allow `clear: auto` —, inside the project or a measured worktree, idle past the item's window, in no worktree with work pending; the least important first and the largest first, until the bytes asked are freed (all of them when none is asked); what it keeps it says, with why. (`Plan`)](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
+
+- [DSKIX-B08 — Each planned place is confronted again before it goes — still there, still idle measured anew, no process working in it, no file under it tracked by git (git that cannot answer is taken as tracking) —, removed, and recorded with when, what, how much and how it is made again; the records are read back after a moment. (`Clear`, `GitTracks`, `ReadCleared`)](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
+
+- [DSKIX-B09 — A clearing takes what it removed out of the saved measure, so what reads it does not count it again before the next measure. (`Forget`)](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
+
 - [DSKIX-E01 — The volume cannot be read — the root does not exist —, or a path inside the tree cannot be read while it is walked.](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
 
 - [DSKIX-E02 — A worktree's repository does not answer git.](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
 
 - [DSKIX-E03 — The saved measure does not parse.](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
 
-- [DSKIX-X01 — Does not remove anything: measuring leaves every file where it was.](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
+- [DSKIX-X01 — Measuring removes nothing: removing is the clearing's alone.](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
 
 - [DSKIX-X02 — Does not know any stack's outputs.](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
 
@@ -9182,7 +9192,9 @@ in `layers/`.
 
 - [MNTRS-B22 — Each disk limit the project declared that the volume or the saved measure goes past is said once, while it lasts, and said again when it is back within — the free space read on every tick, the rest from the saved measure. (`DiskTick`)](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
 
-- [MNTRS-B23 — A project that declares `disk:` has its disk measured again when the saved measure is older than `monitor.disk_every` (default 6h, `off` never), apart from the monitor and at a low priority; a measure started and not yet saved is not started again within that interval. (`DiskTick`, `Configure`, `measureDiskApart`)](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
+- [MNTRS-B23 — A project that declares `disk:` has its disk measured again when the saved measure is older than `monitor.disk_every` (default 6h, `off` never), apart from the monitor and at a low priority; a measure started and not yet saved is not started again within that interval. (`DiskTick`, `Configure`, `diskApart`)](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
+
+- [MNTRS-B24 — When the volume falls below `clear_below` and the project allows an item `clear: auto`, the monitor starts the automatic clearing apart, at most once per 30 minutes while it stays below; each removal recorded since its last tick is said, with how the place is made again. (`DiskTickClearing`, `diskApart`)](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
 
 - [MNTRS-I01 — Every run that ended is said, and said once: across ticks and re-armed monitors, no ended run is silent and none is repeated.](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
 

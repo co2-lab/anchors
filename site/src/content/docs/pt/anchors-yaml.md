@@ -716,7 +716,27 @@ commit não enviado ou merge aberto nunca recebe sugestão de remoção.
 `anchors load --disk` mostra, e o `anchors doctor` avisa o que passou de um limite, com um
 comando para cada lugar que pode sair. O `anchors monitor` diz o espaço livre no heartbeat e um
 limite ultrapassado uma vez, e mede de novo quando a medição tem mais que o `disk_every` do bloco
-dele (padrão 6h, `off` nunca). O `anchors guide disk` tem tudo.
+dele (padrão 6h, `off` nunca).
+
+`anchors load --disk --clear --dry-run` diz o que a limpeza removeria — só os lugares ociosos de
+um item `cache` ou `build`, nunca num worktree com trabalho pendente, nunca onde um processo
+trabalha ou o git rastreia um arquivo — e sem `--dry-run` remove e registra. Um item com
+`clear: auto` é limpo pelo monitor sozinho quando o volume cai abaixo de `clear_below`, até voltar
+acima de `warn_free`:
+
+```yaml
+disk:
+  warn_free: 20GB
+  clear_below: 10GB
+  watch:
+    - name: dependências
+      paths: ['**/node_modules']
+      level: build
+      regenerate: pnpm install
+      clear: auto
+```
+
+O `anchors guide disk` tem tudo.
 
 ---
 

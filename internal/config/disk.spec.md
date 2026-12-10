@@ -41,6 +41,8 @@ disk does not queue its runs by doing so.
 | `watch[].name` | a name, once | empty, or declared twice | this unit (`DSWTD-E01`) |
 | `watch[].paths` | globs inside the project | none, an invalid glob, an absolute path or one that leaves the project | this unit (`DSWTD-E01`) |
 | `watch[].level` | `cache`, `build`, `record`, `work`; empty is `record` | anything else | this unit (`DSWTD-E01`) |
+| `watch[].clear` | `auto` for a `cache` or `build`, `never`, or empty | `auto` on a `record` or `work`, any other word | this unit (`DSWTD-E01`) |
+| `disk.clear_below` | a size at or under `warn_free`; required when an item allows `clear: auto` | above `warn_free`, absent with an item that allows it | this unit (`DSWTD-E01`) |
 | `watch[].idle`, `worktrees.stale` | `Nd` or a duration (`12h`) | anything else | this unit (`DSWTD-E01`) |
 | `worktrees.paths` | folder globs, relative to the root (`../wt/*`) | an empty or invalid glob | this unit (`DSWTD-E01`) |
 | `worktrees.max_count` | a count, 0 for none | a negative number | this unit (`DSWTD-E01`) |
@@ -52,6 +54,7 @@ disk does not queue its runs by doing so.
 | `DSWTD-B01` | The project declares the outputs it writes, each with where it lies, its level, how it is made again, its limit and its idle window, and where its worktrees live with their limits. (`DiskWatch`, `DiskItem`, `DiskWorktrees`) |
 | `DSWTD-B02` | The ruler of importance is cache < build < record < work, least important first; an item with no level is `record` — what nobody classified is kept and warned about, never taken for disposable. (`DiskLevels`, `DiskLevel`, `DiskLevelRank`) |
 | `DSWTD-B03` | What the project leaves unsaid takes the default: 20 GB of free space, 3 days to idle and to stale. (`WarnFreeBytes`, `IdleFor`, `StaleFor`) |
+| `DSWTD-B04` | An item allows Anchors to clear its idle places on its own with `clear: auto`, only as a `cache` or a `build`; the project then says below how much free space the clearing starts, `clear_below`, at or under `warn_free`. (`AutoClear`, `Clearable`, `ClearBelowBytes`) |
 
 ## Errors
 

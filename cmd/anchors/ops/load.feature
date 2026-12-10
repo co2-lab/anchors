@@ -25,3 +25,9 @@ Feature: LoadCommand — what the machine lends its runs, and who holds it
     Given a project declaring an output, with a folder of it on disk
     When anchors load --disk --measure runs, and then anchors load --disk
     Then it says the volume and the output, and the second run reads the saved measure
+
+  @LDCMS-B04 @unit-level
+  Scenario: The disk is cleared, dry first
+    Given a measured project with an idle build folder
+    When anchors load --disk --clear --dry-run runs, then anchors load --disk --clear
+    Then the dry run says it would remove the folder and leaves it, and the clearing removes it and records it

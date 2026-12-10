@@ -8,6 +8,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"os"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -85,5 +86,62 @@ func TestLoadDisk(t *testing.T) {
 	}
 	if second := run("--disk"); !strings.Contains(second, "deps (build): 2 KB") || !strings.Contains(second, "measured") {
 		t.Errorf("the saved measure read back:\n%s", second)
+	}
+}
+
+func TestLoadDiskClear(t *testing.T) {
+	t.Run("LDCMS-B04: The disk is cleared, dry first", func(t *testing.T) {})
+	root := t.TempDir()
+	if err := os.WriteFile(root+"/anchors.yaml", []byte("version: 1\nlayers: {}\ndisk:\n  watch:\n    - name: deps\n      paths: ['build-out']\n      level: build\n      regenerate: make\n      idle: 1h\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(root+"/build-out", 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(root+"/build-out/a.o", make([]byte, 2048), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	old := time.Now().Add(-48 * time.Hour)
+	if err := os.Chtimes(root+"/build-out/a.o", old, old); err != nil {
+		t.Fatal(err)
+	}
+	run := func(args ...string) (string, error) {
+		cmd := newLoadCmd()
+		cmd.Flags().String("root", root, "")
+		var out bytes.Buffer
+		cmd.SetOut(&out)
+		cmd.SetArgs(args)
+		err := cmd.Execute()
+		return out.String(), err
+	}
+	if _, err := run("--disk", "--clear"); err == nil || !strings.Contains(err.Error(), "--measure") {
+		t.Errorf("no measure yet: refused, saying how: %v", err)
+	}
+	if _, err := run("--disk", "--measure"); err != nil {
+		t.Fatal(err)
+	}
+	dry, err := run("--disk", "--clear", "--dry-run")
+	if err != nil || !strings.Contains(dry, "would remove  build-out") || !strings.Contains(dry, "`make`") {
+		t.Errorf("the dry run says it would remove the folder: %s %v", dry, err)
+	}
+	if _, err := os.Stat(root + "/build-out"); err != nil {
+		t.Fatal("the dry run removes nothing")
+	}
+	out, err := run("--disk", "--clear")
+	if runtime.GOOS == "windows" {
+		// The processes' folders cannot be read there: every place is taken as in use.
+		if !strings.Contains(out, "kept     build-out") {
+			t.Errorf("on Windows the folder is kept, saying why: %s", out)
+		}
+		return
+	}
+	if err != nil || !strings.Contains(out, "removed  build-out") {
+		t.Errorf("the clearing removes it: %s %v", out, err)
+	}
+	if _, err := os.Stat(root + "/build-out"); !os.IsNotExist(err) {
+		t.Error("the folder is gone")
+	}
+	if b, _ := os.ReadFile(root + "/.anchors/disk-cleared.jsonl"); !strings.Contains(string(b), "build-out") {
+		t.Error("recorded")
 	}
 }

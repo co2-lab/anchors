@@ -978,7 +978,7 @@ nodes:
       kept_lines: 6-93
     - id: cmd/anchors/flow/monitor.go
       kind: code
-      rev: 54ffc8e5d1fd
+      rev: 7eae1fe4d0c4
       updated_at: "2026-12-10"
       code: MNCMD
       file_code: MNCMB
@@ -986,9 +986,9 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: 45b1f30a69a0
-      line_rev: a28e13c1dbc8
-      kept_lines: 4-34,39-159,163,166-260,267-270,276-312,321-341,343-357,360-385,388-389,391-405,407-420,423-463,466-483,485-492,495-501,504-513,515-526,528-535,538-545,548-570,572-577,579-586,588-618,620-655,660-672,674-685,690-700,702-703,707-716,718-739,741-748,751-752,754-772,774-775,780-805,808-809,811-824,828-844
+      evidence_rev: b7871bd68db0
+      line_rev: b8311916b124
+      kept_lines: 4-34,39-160,164,167-264,271-274,280-316,325-345,347-361,364-389,392-393,395-409,411-424,427-467,470-487,489-496,499-505,508-517,519-530,532-539,542-549,552-574,576-581,583-590,592-622,624-659,664-676,678-689,694-704,706-707,711-720,722-743,745-752,755-756,758-776,778-779,784-809,812-813,815-828,833-849
     - id: cmd/anchors/flow/monitor.spec.md
       kind: spec
       rev: 1aa52164fddb
@@ -2122,7 +2122,7 @@ nodes:
       kept_lines: 4-6,11-93
     - id: cmd/anchors/governance/guide_disk.go
       kind: code
-      rev: f3e97d84e54b
+      rev: 8b1d88a7530a
       updated_at: "2026-12-10"
       code: GVGDG
       file_code: GDCGD
@@ -2130,9 +2130,9 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: 1d3b606c5a9b
-      line_rev: 2b4cc46176b8
-      kept_lines: 4-6,8-72
+      evidence_rev: 8f6329d21afc
+      line_rev: ab85c88f1795
+      kept_lines: 4-6,8-96
     - id: cmd/anchors/governance/guide_feature.go
       kind: code
       rev: 3ea0705afd5a
@@ -2254,7 +2254,7 @@ nodes:
       kept_lines: 4-6,10-59
     - id: cmd/anchors/governance/guide_monitor.go
       kind: code
-      rev: e132d46f54b0
+      rev: dc42f920bc28
       updated_at: "2026-12-10"
       code: GVGDG
       file_code: GDMNG
@@ -2262,9 +2262,9 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: df592559b565
-      line_rev: 91a9f39cf037
-      kept_lines: 4-6,9-85
+      evidence_rev: 8ae2b18af1ac
+      line_rev: 5bcc6a96e215
+      kept_lines: 4-6,9-88
     - id: cmd/anchors/governance/guide_navigation.go
       kind: code
       rev: 7f788f1f01ca
@@ -4252,7 +4252,7 @@ nodes:
       kept_lines: 4-57
     - id: cmd/anchors/ops/load.feature
       kind: feature
-      rev: b86867cc3875
+      rev: 46b0ec389b84
       updated_at: "2026-12-10"
       code: LDCMS
       file_code: LDFTL
@@ -4260,12 +4260,12 @@ nodes:
       tags:
         - feature
         - comando
-      evidence_rev: 524d074daf6f
-      line_rev: 3c8515c8139d
-      kept_lines: 7-28
+      evidence_rev: 83fe0f56e1eb
+      line_rev: 6de97c5a52b2
+      kept_lines: 7-34
     - id: cmd/anchors/ops/load.go
       kind: code
-      rev: bebf661b2b46
+      rev: 1af6bd881b02
       updated_at: "2026-12-10"
       code: LDCMS
       file_code: LDCMV
@@ -4273,12 +4273,12 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: 7fb724cc9eee
-      line_rev: 53fef6333d10
-      kept_lines: 4-20,24-100,103-110,112-153
+      evidence_rev: ae15a7aca3b3
+      line_rev: a3cea33b1499
+      kept_lines: 4-23,27-116,119-126,128-169,171-242,247-278,281-297
     - id: cmd/anchors/ops/load.spec.md
       kind: spec
-      rev: aa58034918c7
+      rev: af0ad9b9083c
       updated_at: "2026-12-10"
       code: LDCMS
       file_code: LDCMS
@@ -4287,21 +4287,21 @@ nodes:
       tags:
         - spec
         - comando
-      evidence_rev: 2f8a7cf2a3a0
-      rule_revs: {LDCMS-B01: cebc77f55d82, LDCMS-B02: 61ce604fc363, LDCMS-B03: b69914f5c527}
+      evidence_rev: 74dc147a5f28
+      rule_revs: {LDCMS-B01: cebc77f55d82, LDCMS-B02: 61ce604fc363, LDCMS-B03: b69914f5c527, LDCMS-B04: 8cd105f6c91c}
       rest_rev: 4bb492fa65a5
     - id: cmd/anchors/ops/load_test.go
       kind: test
-      rev: 126bd1ded680
+      rev: 890b1d1c9544
       updated_at: "2026-12-10"
       code: LDCMS
       file_code: LDTSL
       layer: teste
       tags:
         - test
-      evidence_rev: 6da552535c34
-      line_rev: 024da4cd378b
-      kept_lines: 4-90
+      evidence_rev: ef876cc02d45
+      line_rev: c31252cf3d47
+      kept_lines: 4-131,133-148
     - id: cmd/anchors/ops/migrate.feature
       kind: feature
       rev: 909bb6ba8d8e
@@ -7265,7 +7265,7 @@ nodes:
       kept_lines: 4-42,45-452,454-501
     - id: internal/config/disk.feature
       kind: feature
-      rev: f8f99ac5151f
+      rev: 6bd7b17332d8
       updated_at: "2026-12-10"
       code: DSWTD
       file_code: DSFTE
@@ -7273,12 +7273,12 @@ nodes:
       tags:
         - feature
         - config
-      evidence_rev: b3d7961d5280
-      line_rev: f3c76233abf4
-      kept_lines: 7-34
+      evidence_rev: 77dcd9e4eb92
+      line_rev: 5e8cdc4c2f04
+      kept_lines: 7-40
     - id: internal/config/disk.go
       kind: code
-      rev: f45bee3da990
+      rev: 0f0beac25da0
       updated_at: "2026-12-10"
       code: DSWTD
       file_code: DSCND
@@ -7286,12 +7286,12 @@ nodes:
       tags:
         - nucleo
         - config
-      evidence_rev: 94fa23cd46cf
-      line_rev: d90de9081c03
-      kept_lines: 4-15,21,24,26,28-30,33-34,36,38,40,42,44-46,48,51,53,55-57,61-62,64-65,67-71,74-80,82-90,92-100,102-106,108-111,113-127,131-186,189-199
+      evidence_rev: e816395e8722
+      line_rev: 2bc47630b28b
+      kept_lines: 4-15,21,24,28,30,32-34,37-38,40,42,44,46,48,51-53,55-56,58-65,68-69,71,74,76,78-80,84-85,87-88,90-94,97-103,105-113,115-123,125-129,131-134,136-150,154-232,235-245
     - id: internal/config/disk.spec.md
       kind: spec
-      rev: 04009a67405a
+      rev: b48c8183247c
       updated_at: "2026-12-10"
       code: DSWTD
       file_code: DSWTD
@@ -7300,26 +7300,21 @@ nodes:
       tags:
         - spec
         - config
-      evidence_rev: 134ebf1649f5
-      rule_revs: {DSWTD-B01: 72f2f451b4f6, DSWTD-B02: 0c68334dcef6, DSWTD-B03: 2e6da11073bc, DSWTD-E01: daa01a4b7570}
-      rest_rev: b2e2943f54b1
+      evidence_rev: 32692a6363b5
+      rule_revs: {DSWTD-B01: 72f2f451b4f6, DSWTD-B02: 0c68334dcef6, DSWTD-B03: 2e6da11073bc, DSWTD-B04: d5fbacf46c38, DSWTD-E01: 772b00a573d5}
+      rest_rev: 3dfa19d0b43f
     - id: internal/config/disk_test.go
       kind: test
-      rev: babf00f03982
+      rev: 6a3a54ad98e4
       updated_at: "2026-12-10"
       code: DSWTD
       file_code: DSTSE
       layer: teste
       tags:
         - test
-      evidence_kept:
-        - from: 72c3ef95f827
-          to: babf00f03982
-          reason: comments written by `anchors check --fix` (header, date, dependency or used-by flags)
-          at: "2026-12-10"
-      evidence_rev: eaf553d04049
-      line_rev: 6859c8221212
-      kept_lines: 4-74
+      evidence_rev: f704110394e1
+      line_rev: 87d50c47d75f
+      kept_lines: 4-95
     - id: internal/config/docs.feature
       kind: feature
       rev: c8636127087d
@@ -8162,9 +8157,21 @@ nodes:
       evidence_rev: 85d185ec1274
       line_rev: 5ef69061005c
       kept_lines: 4,6-13,15-16,21-33,37-40
+    - id: internal/disk/clear.go
+      kind: code
+      rev: ee211ba306e5
+      updated_at: "2026-12-10"
+      code: DSKIX
+      file_code: CLAPC
+      layer: apoio
+      tags:
+        - apoio
+      evidence_rev: 7a33e115fc9b
+      line_rev: 299a94f156c6
+      kept_lines: 4-19,21-30,32-36,39-43,49-100,102-113,116-124,126-130,132-141,143-144,149-186,189-195,197-218,220-236,239-276
     - id: internal/disk/disk.feature
       kind: feature
-      rev: f614a99e0a5f
+      rev: 221cca7ba433
       updated_at: "2026-12-10"
       code: DSKIX
       file_code: DSFTB
@@ -8172,9 +8179,9 @@ nodes:
       tags:
         - feature
         - infra
-      evidence_rev: cb48d2e553de
-      line_rev: bb8e6c811869
-      kept_lines: 7-76
+      evidence_rev: 08e722047a65
+      line_rev: 9d478ba89205
+      kept_lines: 7-94
     - id: internal/disk/disk.go
       kind: code
       rev: 87045cb7298b
@@ -8189,7 +8196,7 @@ nodes:
       kept_lines: 4,9-24,26-30,32-36,38-43,45-54,56-60,62,65,67-69,71-78,80-81,83-97,99-113,115-178,181-214,216-228,230-247,250-290,292-307,310-332,334-337
     - id: internal/disk/disk.spec.md
       kind: spec
-      rev: 6d683bfe7bfe
+      rev: 511c0624bd6a
       updated_at: "2026-12-10"
       code: DSKIX
       file_code: DSKIX
@@ -8198,21 +8205,21 @@ nodes:
       tags:
         - spec
         - infra
-      evidence_rev: 466b309d1402
-      rule_revs: {DSKIX-B01: 37531b2150e8, DSKIX-B02: f669942c2120, DSKIX-B03: 37b5db964d07, DSKIX-B04: 3242bcfc2a59, DSKIX-B05: f2f95653ec19, DSKIX-B06: 6e2b7801ee6b, DSKIX-E01: 48a9df0ebf00, DSKIX-E02: 06c7c27dc0f5, DSKIX-E03: c2699cb8a667, DSKIX-X01: ad5bf7815c77, DSKIX-X02: c92c76c018dc}
+      evidence_rev: 28e7abc4f6db
+      rule_revs: {DSKIX-B01: 37531b2150e8, DSKIX-B02: f669942c2120, DSKIX-B03: 37b5db964d07, DSKIX-B04: 3242bcfc2a59, DSKIX-B05: f2f95653ec19, DSKIX-B06: 6e2b7801ee6b, DSKIX-B07: 2f15901aa4d5, DSKIX-B08: 9dbc4ce7eb53, DSKIX-B09: 2be265d4e7ad, DSKIX-E01: 48a9df0ebf00, DSKIX-E02: 06c7c27dc0f5, DSKIX-E03: c2699cb8a667, DSKIX-X01: 40747caa8dd0, DSKIX-X02: c92c76c018dc}
       rest_rev: ba7127bfbc5e
     - id: internal/disk/disk_test.go
       kind: test
-      rev: 0f784b505ef1
+      rev: d96f15042445
       updated_at: "2026-12-10"
       code: DSKIX
       file_code: DSTSB
       layer: teste
       tags:
         - test
-      evidence_rev: b17407c54c73
-      line_rev: "974915504922"
-      kept_lines: 4-256
+      evidence_rev: 2c2ffd6781bf
+      line_rev: 1e408dc0bac6
+      kept_lines: 4-349
     - id: internal/disk/free_unix.go
       kind: code
       rev: 98d297f860db
@@ -18476,7 +18483,7 @@ nodes:
       kept_lines: 4-18,20,23-28,32-33,35,38,41-44,46-47,52-125,129-160,163-164,166-187,191-233
     - id: internal/runs/disk.go
       kind: code
-      rev: c31d1bf600d4
+      rev: fea1307190b5
       updated_at: "2026-12-10"
       code: MNTRS
       file_code: DSINA
@@ -18484,12 +18491,12 @@ nodes:
       tags:
         - infra
       regime: comportamental
-      evidence_rev: e964c53f899e
-      line_rev: a6d1a058f58f
-      kept_lines: 4-14,21-64
+      evidence_rev: 713ec6a36452
+      line_rev: ba2b7f146be2
+      kept_lines: 4-15,22-26,29-30,35-104
     - id: internal/runs/monitor.feature
       kind: feature
-      rev: 103f9e234e00
+      rev: 2337b62b3a48
       updated_at: "2026-12-10"
       code: MNTRS
       file_code: MNFTR
@@ -18497,12 +18504,12 @@ nodes:
       tags:
         - feature
         - infra
-      evidence_rev: 8de1efca7c4c
-      line_rev: deec31f33241
-      kept_lines: 6-160
+      evidence_rev: 33714235de12
+      line_rev: 5c207ce88434
+      kept_lines: 6-166
     - id: internal/runs/monitor.go
       kind: code
-      rev: 2d0cb31272cc
+      rev: eedf331e0d03
       updated_at: "2026-12-10"
       code: MNTRS
       file_code: MNINM
@@ -18510,12 +18517,12 @@ nodes:
       tags:
         - infra
       regime: comportamental
-      evidence_rev: fe72961fd9fa
-      line_rev: 4dee12244bc4
-      kept_lines: 4-19,21-28,32-40,42-45,47-51,54-56,60-64,66-77,81-85,89-91,94,97-99,102-103,106,109-111,113-126,129-152,154-161,165-173,178-181,183-186,188-193,196-204,207-224,227-248,250-265,268-317,320-328,331-372,374-382,386-407,410-451,453-462,465-477,481-489,492-493,497-524,528-560,564-577,580-584,589-613,616-624,627-628,632-636,640-651,654-683,686-729,732-750,753-754,761-767,772-802,805-830,832-835,838-842,844-845,849-860,862-863,865-866,869-884,887-899
+      evidence_rev: 4f63ed16c432
+      line_rev: fd1aeb81c40a
+      kept_lines: 4-19,21-28,32-40,42-45,47-51,54-56,60-64,66-77,81-85,89-91,94,97-99,102-103,106-107,110,113-115,117-130,133-156,158-165,169-177,182-185,187-190,192-197,200-208,211-228,231-252,254-269,272-321,324-332,335-376,378-386,390-411,414-455,457-466,469-481,485-493,496-497,501-528,532-564,568-581,584-588,593-617,620-628,631-632,636-640,644-655,658-687,690-733,736-754,757-758,765-771,776-806,809-834,836-839,842-846,848-849,853-864,866-867,869-870,873-888,891-903
     - id: internal/runs/monitor.spec.md
       kind: spec
-      rev: 81444bc12e70
+      rev: 0c4406c1b592
       updated_at: "2026-12-10"
       code: MNTRS
       file_code: MNTRS
@@ -18524,21 +18531,21 @@ nodes:
       tags:
         - spec
         - infra
-      evidence_rev: 2233c68ddfb4
-      rule_revs: {MNTRS-B01: c8bdf62e7f25, MNTRS-B02: 7220abbf18ab, MNTRS-B03: f33da3d05698, MNTRS-B04: 1a6a87011ad9, MNTRS-B05: 6dd35c9ce297, MNTRS-B06: 9b16498e8338, MNTRS-B07: 1b6eb19133fb, MNTRS-B08: d6bb1dadfaea, MNTRS-B09: c2e77f9f1e08, MNTRS-B10: 23f9a6696026, MNTRS-B11: fd122ae60df3, MNTRS-B12: 02df871374c9, MNTRS-B13: 7bc54e7289de, MNTRS-B14: a90a911ef53f, MNTRS-B15: e4905a3370ee, MNTRS-B16: 2b4cde472fc5, MNTRS-B17: 2a9a1552fda8, MNTRS-B18: c5db4aedae2c, MNTRS-B19: fc29c5a5121f, MNTRS-B20: fbc36911d90d, MNTRS-B21: 12af2be323a4, MNTRS-B22: 453a2823f3b6, MNTRS-B23: a0d9d6ae8271, MNTRS-E01: 8a4af3f259ff, MNTRS-I01: dd14a82570bc}
+      evidence_rev: 21a0f2940a02
+      rule_revs: {MNTRS-B01: c8bdf62e7f25, MNTRS-B02: 7220abbf18ab, MNTRS-B03: f33da3d05698, MNTRS-B04: 1a6a87011ad9, MNTRS-B05: 6dd35c9ce297, MNTRS-B06: 9b16498e8338, MNTRS-B07: 1b6eb19133fb, MNTRS-B08: d6bb1dadfaea, MNTRS-B09: c2e77f9f1e08, MNTRS-B10: 23f9a6696026, MNTRS-B11: fd122ae60df3, MNTRS-B12: 02df871374c9, MNTRS-B13: 7bc54e7289de, MNTRS-B14: a90a911ef53f, MNTRS-B15: e4905a3370ee, MNTRS-B16: 2b4cde472fc5, MNTRS-B17: 2a9a1552fda8, MNTRS-B18: c5db4aedae2c, MNTRS-B19: fc29c5a5121f, MNTRS-B20: fbc36911d90d, MNTRS-B21: 12af2be323a4, MNTRS-B22: 453a2823f3b6, MNTRS-B23: aa4d7b26f65d, MNTRS-B24: 92eba1f1a082, MNTRS-E01: 8a4af3f259ff, MNTRS-I01: dd14a82570bc}
       rest_rev: 6f30f96257a6
     - id: internal/runs/monitor_test.go
       kind: test
-      rev: 7e49dbb04be9
+      rev: 538f01ac1f29
       updated_at: "2026-12-10"
       code: MNTRS
       file_code: MNTRT
       layer: teste
       tags:
         - test
-      evidence_rev: 97c62d1a0908
-      line_rev: 4728ae9538fc
-      kept_lines: 4-22,24-70,72-90,92-146,148-349,351-424,427-555,558-703
+      evidence_rev: 92b18ec07400
+      line_rev: 7f371b30f867
+      kept_lines: 4-22,24-70,72-90,92-146,148-349,351-424,427-555,558-724
     - id: internal/runs/output.go
       kind: code
       rev: 171f0c1063a8

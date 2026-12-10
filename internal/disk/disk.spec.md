@@ -34,6 +34,9 @@ often reads the saved one.
 | `DSKIX-B04` | The measure is saved and read back as it was; none saved reads as none. (`Save`, `Load`, `File`) |
 | `DSKIX-B05` | Past a declared limit, a warning says what was measured against what was declared: the volume below `warn_free`, an item over its `max` with the largest places and how each is made again, worktrees over `max_count`, and the worktrees stale past the window with how many hold pending work — a command to remove each stale one, never for one with work pending. (`Warnings`) |
 | `DSKIX-B06` | The measure is said as lines: the volume, when it was measured, each item with its level and idle share, and the worktrees, largest first, with their state. (`Lines`) |
+| `DSKIX-B07` | The clearing plans its removals from the measure: only the places of a `cache` or `build` item — with auto, only the items that allow `clear: auto` —, inside the project or a measured worktree, idle past the item's window, in no worktree with work pending; the least important first and the largest first, until the bytes asked are freed (all of them when none is asked); what it keeps it says, with why. (`Plan`) |
+| `DSKIX-B08` | Each planned place is confronted again before it goes — still there, still idle measured anew, no process working in it, no file under it tracked by git (git that cannot answer is taken as tracking) —, removed, and recorded with when, what, how much and how it is made again; the records are read back after a moment. (`Clear`, `GitTracks`, `ReadCleared`) |
+| `DSKIX-B09` | A clearing takes what it removed out of the saved measure, so what reads it does not count it again before the next measure. (`Forget`) |
 
 ## Errors
 
@@ -47,5 +50,5 @@ often reads the saved one.
 
 | Rule | Boundary | Why |
 | --- | --- | --- |
-| `DSKIX-X01` | Does not remove anything: measuring leaves every file where it was. | It says and suggests. A removal decided by a measurement would take work that exists nowhere else; the clearing, when it comes, is declared by the project and bounded. |
+| `DSKIX-X01` | Measuring removes nothing: removing is the clearing's alone. | A measure is read by the doctor and the check; a removal decided while measuring would take what nobody asked to clear. The clearing is declared by the project, guarded and recorded. |
 | `DSKIX-X02` | Does not know any stack's outputs. | `node_modules` and `target` are a stack's; the project names what it writes. |

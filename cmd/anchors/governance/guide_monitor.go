@@ -47,6 +47,9 @@ outcome as the last line — for a watch that should end with the work.
   the volume below 'warn_free', an output over its 'max', worktrees over 'max_count' or stale.
   Said once. 'anchors load --disk' says where, with a command for each place that can go;
   tell the user, and remove nothing that holds work. '✓ disk … back within' — it is over.
+- '🧹 disk cleared <path> — <size> of <item>, made again with <command>' — the project allows
+  that item 'clear: auto' and the volume fell below 'clear_below': the monitor removed an idle
+  place. If a run needs it, make it again with the command said.
 
 ## What the monitor sees
 

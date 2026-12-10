@@ -253,3 +253,96 @@ func TestConstraints_noStackKnown(t *testing.T) {
 		t.Errorf("nothing is an item unless declared: %+v", s)
 	}
 }
+
+func TestPlan_order(t *testing.T) {
+	t.Run("DSKIX-B07: The clearing plans the least important and largest idle places first", func(t *testing.T) {})
+	root := "/p/main"
+	now := time.Now()
+	old := now.Add(-10 * 24 * time.Hour)
+	s := &Snapshot{
+		Items: []Item{
+			{Name: "deps", Places: []Place{{Path: "node_modules", Bytes: 500, Newest: old}, {Path: "fresh/node_modules", Bytes: 900, Newest: now},
+				{Path: "../wt/a/node_modules", Bytes: 700, Newest: old}}},
+			{Name: "cache", Places: []Place{{Path: "coverage", Bytes: 100, Newest: old}}},
+			{Name: "logs", Places: []Place{{Path: "logs", Bytes: 999, Newest: old}}},
+		},
+		Worktrees: []Worktree{{Path: "../wt/a", Pending: []string{"changes"}}},
+	}
+	d := &config.DiskWatch{Watch: []config.DiskItem{
+		{Name: "deps", Level: "build"}, {Name: "cache", Level: "cache"}, {Name: "logs", Level: "record"}}}
+	plan, kept := Plan(s, d, root, now, false, 0)
+	if len(plan) != 2 || plan[0].Path != "coverage" || plan[1].Path != "node_modules" {
+		t.Fatalf("the cache then the build: %+v", plan)
+	}
+	reasons := map[string]string{}
+	for _, k := range kept {
+		reasons[k.Path] = k.Reason
+	}
+	if !strings.Contains(reasons["fresh/node_modules"], "touched") || !strings.Contains(reasons["../wt/a/node_modules"], "pending") {
+		t.Errorf("the fresh and the pending are kept, saying why: %+v", kept)
+	}
+	if few, _ := Plan(s, d, root, now, false, 50); len(few) != 1 {
+		t.Errorf("stops once the bytes asked are freed: %+v", few)
+	}
+	if none, _ := Plan(s, d, root, now, true, 0); len(none) != 0 {
+		t.Errorf("auto plans only what allows clear: auto: %+v", none)
+	}
+}
+
+func TestClear_guarded(t *testing.T) {
+	t.Run("DSKIX-B08: Each place is confronted again before it goes, and recorded", func(t *testing.T) {})
+	root := t.TempDir()
+	old := time.Now().Add(-10 * 24 * time.Hour)
+	for _, d := range []string{"free", "busy", "tracked"} {
+		f := filepath.Join(root, d, "x.js")
+		write(t, f, 10)
+		if err := os.Chtimes(f, old, old); err != nil {
+			t.Fatal(err)
+		}
+	}
+	plan := []Removal{}
+	for _, d := range []string{"free", "busy", "tracked"} {
+		plan = append(plan, Removal{Item: "deps", Level: "build", Regenerate: "pnpm install", Path: d, Abs: filepath.Join(root, d), Idle: time.Hour})
+	}
+	g := Guard{
+		InUse:   func(abs string) (bool, string) { return strings.HasSuffix(abs, "busy"), "a process works there" },
+		Tracked: func(abs string) bool { return strings.HasSuffix(abs, "tracked") },
+	}
+	now := time.Now()
+	done, kept := Clear(plan, root, now, true, g)
+	if len(done) != 1 || done[0].Path != "free" || done[0].Bytes != 10 || len(kept) != 2 {
+		t.Fatalf("only the free one goes: %+v %+v", done, kept)
+	}
+	if _, err := os.Stat(filepath.Join(root, "free")); !os.IsNotExist(err) {
+		t.Error("the free one is removed")
+	}
+	if _, err := os.Stat(filepath.Join(root, "busy")); err != nil {
+		t.Error("the busy one stays")
+	}
+	if rec := ReadCleared(root, now.Add(-time.Minute)); len(rec) != 1 || rec[0].Regenerate != "pnpm install" || !rec[0].Auto {
+		t.Errorf("recorded with how it is made again: %+v", rec)
+	}
+	if again := ReadCleared(root, now); len(again) != 0 {
+		t.Errorf("read after the moment, nothing: %+v", again)
+	}
+	repo := t.TempDir()
+	write(t, filepath.Join(repo, "lib", "a.go"), 1)
+	git(t, repo, "init", "-q")
+	git(t, repo, "add", ".")
+	if !GitTracks(filepath.Join(repo, "lib")) {
+		t.Error("git tracks a file under lib")
+	}
+	if GitTracks(t.TempDir()) {
+		t.Error("outside any repository nothing is tracked")
+	}
+}
+
+func TestForget(t *testing.T) {
+	t.Run("DSKIX-B09: The saved measure forgets what was cleared", func(t *testing.T) {})
+	s := &Snapshot{Bytes: 300, Items: []Item{{Name: "deps", Bytes: 300, IdleBytes: 300,
+		Places: []Place{{Path: "a/node_modules", Bytes: 100}, {Path: "b/node_modules", Bytes: 200}}}}}
+	Forget(s, []Cleared{{Path: "a/node_modules", Bytes: 100}})
+	if it := s.Items[0]; it.Bytes != 200 || len(it.Places) != 1 || it.IdleBytes != 200 || s.Bytes != 200 {
+		t.Errorf("only the other counts: %+v %d", it, s.Bytes)
+	}
+}

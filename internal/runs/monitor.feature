@@ -157,3 +157,9 @@ Feature: RunMonitor — reading the project's runs tick by tick: what started, s
     Given a project declaring disk, measured seven hours ago, with the interval at six
     When two ticks run, and when the interval is off
     Then the first starts a measure, the second does not, and with the interval off none starts
+
+  @MNTRS-B24 @unit-level
+  Scenario: Below the clearing threshold the monitor clears, and says each removal
+    Given a project allowing clear auto with clear_below at 10 GB, and a removal recorded
+    When ticks read 5 GB free, again a minute later, and with no item allowing it
+    Then the first starts a clearing and says the removal, the second starts none, and without an item allowing it none starts

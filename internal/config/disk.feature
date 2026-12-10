@@ -31,3 +31,9 @@ Feature: DiskWatch — what the project writes on disk and asks Anchors to watch
     Given declarations with a size with no unit, a level off the ruler, a name twice, no path, a path leaving the project, and a negative count
     When each configuration is loaded
     Then each is refused naming the key
+
+  @DSWTD-B04 @unit-level
+  Scenario: A cache or build allows the clearing, with a threshold to start it
+    Given a build item with clear auto and clear_below under warn_free, and the same with the threshold above it, missing, or on a record
+    When each configuration is loaded
+    Then the first loads and allows the clearing, and the others are refused naming the key
