@@ -642,6 +642,9 @@ type Graph struct {
 	Edges     []Edge `yaml:"edges"`
 	// runAsOf places a late ingestion's run (SetRunAsOf); never written.
 	runAsOf *RunAsOf
+	// unplaced holds the signals file's lines whose node this map does not have, by node key:
+	// a rebuild gives them to the node it creates for that file (preservarSinais); never written.
+	unplaced map[string]signalLine
 	// edges indexes where each node's edges are (Neighbors); never written.
 	edges *edgeIndex
 	// Flow é o grafo dos FLUXOS DE TRABALHO, no mesmo arquivo e em chave SEPARADA.

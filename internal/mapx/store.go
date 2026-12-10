@@ -449,7 +449,9 @@ func resolveKeys(g *Graph) map[string]string {
 }
 
 // attachSignals puts each line of the signals file on its node. A line whose node the map
-// does not have is left out: the next save writes the evidence of the nodes there are.
+// does not have is set apart (unplaced): a save writes only the evidence of the nodes there
+// are, and a rebuild gives the line to the node it creates for that file — in a merge the
+// signals file brings the incoming side's new files before the map has their nodes.
 func attachSignals(g *Graph, b []byte, keys map[string]string, name string) error {
 	if len(bytes.TrimSpace(b)) == 0 {
 		return nil
@@ -468,6 +470,10 @@ func attachSignals(g *Graph, b []byte, keys map[string]string, name string) erro
 		}
 		id, ok := keys[line.Node]
 		if !ok {
+			if g.unplaced == nil {
+				g.unplaced = map[string]signalLine{}
+			}
+			g.unplaced[line.Node] = line
 			continue
 		}
 		n := &g.Nodes[at[id]]

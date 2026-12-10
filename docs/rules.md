@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:9dc038c9aaa9514f — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:fbe2c099ae6eea95 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -9567,6 +9567,8 @@ in `layers/`.
 - [GRBLG-B36 — A file's records (DCRCD) are its node's, and a file that cites a record references, once, the file that declares it. (`itemEdges`)](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
 
 - [GRBLG-B37 — The feature is tested by every test its unit's patterns find, each once — a unit proven by a unit test and by a test in the browser declares both patterns —, and, with no feature, so is the spec. (`Build`, `uniqueStrings`)](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
+
+- [GRBLG-B38 — A rebuild gives a file the previous map had no node for the line the signals file holds for it, when that evidence was measured at the file's current content; measured at another content, the file gets nothing, as an edited file's signal is dropped. In a merge the signals file brings the incoming side's new files before the map has their nodes. (`placeUnplaced`)](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
 
 - [GRBLG-B23 — Filling signals from another map gives each node that has none the signal that map holds for the same file at the same revision, with its declarations of kept evidence; a node that has a signal keeps it, and a file at another revision gets nothing. (`FillSignals`)](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
 

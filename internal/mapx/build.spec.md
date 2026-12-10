@@ -1,6 +1,6 @@
 <!-- @anchors
   code: GRBLG
-  updated_at: 2026-12-08
+  updated_at: 2026-12-10
   layer: mapa
 -->
 # GraphBuild — projecting the declared structure onto the scanned files: one node per file, and the relations between them
@@ -108,6 +108,7 @@ of the nodes whose content did not change.
 | `GRBLG-B35` | A file's contract uses (CNMRC) are its node's, and the file references, once, each artifact that holds an item it uses. (`itemEdges`) |
 | `GRBLG-B36` | A file's records (DCRCD) are its node's, and a file that cites a record references, once, the file that declares it. (`itemEdges`) |
 | `GRBLG-B37` | The feature is tested by every test its unit's patterns find, each once — a unit proven by a unit test and by a test in the browser declares both patterns —, and, with no feature, so is the spec. (`Build`, `uniqueStrings`) |
+| `GRBLG-B38` | A rebuild gives a file the previous map had no node for the line the signals file holds for it, when that evidence was measured at the file's current content; measured at another content, the file gets nothing, as an edited file's signal is dropped. In a merge the signals file brings the incoming side's new files before the map has their nodes. (`placeUnplaced`) |
 | `GRBLG-B23` | Filling signals from another map gives each node that has none the signal that map holds for the same file at the same revision, with its declarations of kept evidence; a node that has a signal keeps it, and a file at another revision gets nothing. (`FillSignals`) |
 
 ## Invariants

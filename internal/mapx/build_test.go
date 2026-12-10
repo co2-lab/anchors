@@ -5,6 +5,8 @@
 package mapx
 
 import (
+	"os"
+	"path/filepath"
 	"reflect"
 	"slices"
 	"strings"
@@ -1257,4 +1259,35 @@ func TestBuild_everyDerivedTest(t *testing.T) {
 			}
 		}
 	})
+}
+
+func TestPreserveStamps_placesTheSignalsOfNewFiles(t *testing.T) {
+	t.Run("GRBLG-B38: A new file keeps the signal the signals file brought for it", func(t *testing.T) {})
+	dir := t.TempDir()
+	path := filepath.Join(dir, DefaultPath)
+	if err := Save(&Graph{Nodes: []Node{{ID: "old.ts", Rev: "r0"}}}, path); err != nil {
+		t.Fatal(err)
+	}
+	lines := `{"n":"` + NodeKey("new.ts") + `","signal":{"mutation_score":100,"mutants_killed":4,"at_rev":"r1","mutation_at_rev":"r1"}}` + "\n" +
+		`{"n":"` + NodeKey("edited.ts") + `","signal":{"mutation_score":90,"mutants_killed":9,"at_rev":"r1","mutation_at_rev":"r1"}}` + "\n"
+	sig := SignalsFileFor(path)
+	b, err := os.ReadFile(sig)
+	if err != nil && !os.IsNotExist(err) {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(sig, append(b, []byte(lines)...), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	prev, err := LoadPrevious(path)
+	if err != nil || prev == nil {
+		t.Fatalf("load: %v", err)
+	}
+	rebuilt := &Graph{Nodes: []Node{{ID: "old.ts", Rev: "r0"}, {ID: "new.ts", Rev: "r1"}, {ID: "edited.ts", Rev: "r2"}}}
+	PreserveStamps(rebuilt, prev)
+	if s := rebuilt.Nodes[1].Signal; s == nil || s.MutantsKilled != 4 {
+		t.Errorf("the new file measured at its content keeps its signal, got %+v", s)
+	}
+	if s := rebuilt.Nodes[2].Signal; s != nil {
+		t.Errorf("a signal measured at another content is not given, got %+v", s)
+	}
 }

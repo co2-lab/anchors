@@ -879,6 +879,46 @@ func preservarSinais(novo, antigo *Graph) {
 		}
 		n.ParkedProofs = restoreProofs(n, set)
 	}
+	placeUnplaced(novo, antigo)
+}
+
+// placeUnplaced gives a node the previous map did not have the line the signals file holds
+// for its file, when that evidence was measured at the content the file has now — the cut
+// preservarSinais makes, read from the signal's own revision since there was no node to hold
+// one. In a merge the signals file brings the incoming side's new files while the map is still
+// the one of HEAD: their lines were left out, and the rebuild created the nodes with nothing
+// measured (reported from a project: the mutation of 16 new files erased).
+func placeUnplaced(novo, antigo *Graph) {
+	if len(antigo.unplaced) == 0 {
+		return
+	}
+	byKey := make(map[string]string, len(novo.Nodes))
+	for _, n := range novo.Nodes {
+		byKey[NodeKey(n.ID)] = n.ID
+	}
+	for i := range novo.Nodes {
+		n := &novo.Nodes[i]
+		if n.Signal != nil {
+			continue
+		}
+		line, ok := antigo.unplaced[NodeKey(n.ID)]
+		if !ok || line.Signal == nil || line.Signal.AtRev == "" || line.Signal.AtRev != n.Rev {
+			continue
+		}
+		s := *line.Signal
+		if len(s.ClosureRev) > 0 {
+			closure := make(map[string]string, len(s.ClosureRev))
+			for p, r := range s.ClosureRev {
+				if path, ok := byKey[p]; ok {
+					p = path
+				}
+				closure[p] = r
+			}
+			s.ClosureRev = closure
+		}
+		n.Signal = &s
+		n.ParkedProofs = restoreProofs(n, line.Parked)
+	}
 }
 
 // parkedKeep bounds the proofs a node keeps set aside: the latest ones.

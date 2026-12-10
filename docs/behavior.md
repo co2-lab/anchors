@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:cba06b6e0ef4060d — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:5fc3736501f37e74 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -8689,6 +8689,8 @@ is what the test proves.
 - [A file's records are its node's, and a file that cites a record references the file that declares it, once](layers/mapa.md#grblg-b36--a-files-records-are-its-nodes-and-a-file-that-cites-a-record-references-the-file-that-declares-it-once) `GRBLG-B36`
 
 - [The feature is tested by every test its patterns find](layers/mapa.md#grblg-b37--the-feature-is-tested-by-every-test-its-patterns-find) `GRBLG-B37`
+
+- [A new file keeps the signal the signals file brought for it](layers/mapa.md#grblg-b38--a-new-file-keeps-the-signal-the-signals-file-brought-for-it) `GRBLG-B38`
 
 - [A test that was never ingested has no verdict](layers/mapa.md#evfra-b01--a-test-that-was-never-ingested-has-no-verdict) `EVFRA-B01`
 

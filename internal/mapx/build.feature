@@ -2,7 +2,7 @@
 # @anchors
 #   code: BLFTA
 #   ref: GRBLG
-#   updated_at: 2026-12-08
+#   updated_at: 2026-12-10
 #   layer: feature
 
 @GRBLG
@@ -255,3 +255,9 @@ Feature: GraphBuild — projecting the declared structure onto the scanned files
     Given a unit with a feature, a unit test and a test in the browser, both declared as test patterns
     When the map is built, and then without the feature
     Then the feature is tested by both, and without it the spec is
+
+  @GRBLG-B38 @unit-level
+  Scenario: A new file keeps the signal the signals file brought for it
+    Given a signals file with lines for two files the previous map has no node for, one measured at the file's current content and one at another
+    When the map is rebuilt with both files
+    Then the file measured at its current content has the signal, and the other has none
