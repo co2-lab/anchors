@@ -2,7 +2,7 @@
 # @anchors
 #   code: RPFTR
 #   ref: RPRTS
-#   updated_at: 2026-10-11
+#   updated_at: 2026-12-10
 #   layer: feature
 
 @RPRTS
@@ -137,3 +137,9 @@ Feature: Reports — markdown perspectives on what Anchors already measures, wri
     Given a project with a frozen code file below the line threshold and a spec whose unproven rule is frozen
     When the test report is rendered
     Then the frozen file is not listed and the frozen rule is not a gap
+
+  @RPRTS-B16 @unit-level
+  Scenario: The resources perspective says the machine, the disk and the processes
+    Given a project declaring an output over its limit and a kind of process, and one declaring neither
+    When the resources report is rendered for each
+    Then the first says the machine, the output past its limit with its command, and the kind with its limits, and the second how to declare

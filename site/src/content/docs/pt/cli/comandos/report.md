@@ -18,6 +18,7 @@ TERMINAL docs (human consumption, versioned in git to give history); they do not
   anchors report config           state of anchors.yaml and what is missing
   anchors report issues           issues (todo/doing/done) + tasks (queue)
   anchors report inconsistencies  the list of things to fix (errors/warnings)
+  anchors report resources        disk, worktrees, watched processes and the machine's limits
   anchors report all              generates them all + an index in docs/anchors/
 ```
 
@@ -116,6 +117,24 @@ anchors report quality [flags]
 | --- | --- | --- |
 | `--map` |  | path to the map |
 | `--out` |  | output file (default docs/anchors-quality-report.md) |
+| `--root` | `.` | project root |
+
+### `anchors report resources`
+
+what the project holds of the machine: disk, worktrees, watched processes, limits.
+
+#### Uso
+
+```bash
+anchors report resources [flags]
+```
+
+#### Flags
+
+| Flag | Padrão | O que faz |
+| --- | --- | --- |
+| `--map` |  | path to the map |
+| `--out` |  | output file (default docs/anchors-resources-report.md) |
 | `--root` | `.` | project root |
 
 ### `anchors report structure`

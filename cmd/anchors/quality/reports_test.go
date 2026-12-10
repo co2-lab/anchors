@@ -10,8 +10,10 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/disk"
 	"github.com/co2-lab/anchors/internal/health"
 	"github.com/co2-lab/anchors/internal/mapx"
 	"github.com/co2-lab/anchors/internal/queue"
@@ -156,7 +158,7 @@ func TestReportAllWritesEveryPerspectiveAndTheIndex(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(out, "6 report(s) + index generated in docs/anchors/") {
+	if !strings.Contains(out, "7 report(s) + index generated in docs/anchors/") {
 		t.Errorf("unexpected summary:\n%s", out)
 	}
 	docs := filepath.Join(dir, "docs", "anchors")
@@ -433,5 +435,29 @@ func TestReportsLeaveFrozenOut(t *testing.T) {
 	out := renderTests(ctx)
 	if strings.Contains(out, "frozen.go") || strings.Contains(out, "BBBBB-B02") || !strings.Contains(out, "low.go") {
 		t.Errorf("frozen parts leave the report:\n%s", out)
+	}
+}
+
+func TestRenderResources(t *testing.T) {
+	t.Run("RPRTS-B16: The resources perspective says the machine, the disk and the processes", func(t *testing.T) {})
+	root := t.TempDir()
+	if err := disk.Save(root, disk.Snapshot{MeasuredAt: time.Now(), Root: root,
+		Items: []disk.Item{{Name: "deps", Level: "build", Regenerate: "pnpm install", Max: 10, Bytes: 100,
+			Places: []disk.Place{{Path: "node_modules", Bytes: 100}}}}}); err != nil {
+		t.Fatal(err)
+	}
+	cfg := &config.Config{
+		Disk:      &config.DiskWatch{Watch: []config.DiskItem{{Name: "deps", Level: "build"}}},
+		Processes: &config.Processes{Watch: []config.ProcessWatch{{Name: "workers", Pattern: "never-xyz", MaxAge: "1h"}}},
+	}
+	out := renderResources(reportCtx{cfg: cfg, root: root, when: "now"})
+	for _, want := range []string{"## Machine", "CPU", "deps (build)", "rm -rf node_modules", "| workers | `never-xyz` | max_age 1h |"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("says %q:\n%s", want, out)
+		}
+	}
+	bare := renderResources(reportCtx{cfg: &config.Config{}, root: t.TempDir(), when: "now"})
+	if !strings.Contains(bare, "guide disk") || !strings.Contains(bare, "guide processes") {
+		t.Errorf("how to declare each:\n%s", bare)
 	}
 }

@@ -1666,5 +1666,7 @@
   "health.process_past_age": "alive %s, past its limits (%s): %s — the monitor closes it (clear: auto), or `kill %d`",
   "init.question.watch.text": "Write the disk: and processes: blocks suggested from the stack — the outputs to watch on disk, the test workers to close when stuck?",
   "init.question.watch.why": "The dependencies, builds and caches a stack writes, and the workers its test runners leave, fill a disk and hold a machine with nothing saying so. The blocks are an example in your anchors.yaml: edit what to watch, its importance and its limits (`anchors guide disk`, `anchors guide processes`).",
-  "init.watch_note": "disk: and processes: written as an example — edit them in anchors.yaml; `anchors guide disk` and `anchors guide processes` say how."
+  "init.watch_note": "disk: and processes: written as an example — edit them in anchors.yaml; `anchors guide disk` and `anchors guide processes` say how.",
+  "check.resource_disk": "⚠ disk %s — `anchors load --disk` says where, with a command for each place",
+  "check.resource_process": "⚠ process %s, past its max_age — the monitor closes it; `anchors load --procs` lists them"
 }

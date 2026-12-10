@@ -469,6 +469,18 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 				}
 			}
 
+			// What the project holds of the machine past a limit it declared — its disk from the
+			// saved measure, its watched processes past their age —, said outside the commit
+			// hook: measuring belongs to the monitor and `anchors load`, never to a check.
+			if !fromIndex {
+				if lines := resourceLines(absRoot, cfg); len(lines) > 0 {
+					fmt.Fprintln(os.Stderr)
+					for _, l := range lines {
+						fmt.Fprintln(os.Stderr, l)
+					}
+				}
+			}
+
 			if !profile.Passed {
 				// A protected branch barred in CI is said where the project listens
 				// (`notify:`, NTFYO).

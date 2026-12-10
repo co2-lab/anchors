@@ -48,6 +48,7 @@ var reportSpecs = []reportSpec{
 	{"config", "state of anchors.yaml: layers/derived/governs/gates and what is missing", "anchors-config-report.md", renderConfig},
 	{"issues", "issues (todo/doing/done) and tasks (the queue) — the tracked work", "anchors-issues-report.md", renderIssues},
 	{"inconsistencies", "the list of things to fix: every validator error/warning", "anchors-inconsistencies-report.md", renderInconsistencies},
+	{"resources", "what the project holds of the machine: disk, worktrees, watched processes, limits", "anchors-resources-report.md", renderResources},
 }
 
 func newReportCmd() *cobra.Command {
@@ -64,6 +65,7 @@ TERMINAL docs (human consumption, versioned in git to give history); they do not
   anchors report config           state of anchors.yaml and what is missing
   anchors report issues           issues (todo/doing/done) + tasks (queue)
   anchors report inconsistencies  the list of things to fix (errors/warnings)
+  anchors report resources        disk, worktrees, watched processes and the machine's limits
   anchors report all              generates them all + an index in docs/anchors/`,
 	}
 	for _, sp := range reportSpecs {

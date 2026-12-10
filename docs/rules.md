@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:c4449edbdef6c269 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:c1da84771b18ec2a — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2970,6 +2970,8 @@ in `layers/`.
 
 - [CGPCH-B109 — With `--fail-fast`, the gates run in groups, cheapest first — Anchors' own checks, then the tools of no declared cost, then those declared `cost: slow` —, and the first group with a result that blocks ends the run, saying how many gates it left unrun; a failure that only informs does not stop it, and without the flag every gate runs at once. (`gateGroups`, `runGates`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
+- [CGPCH-B110 — Outside the commit hook, the check says each limit the project declared that its disk — from the saved measure and the free space read now — or its watched processes, past their age, are past, a line each with where to look; it measures nothing. (`resourceLines`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
 - [CGPCH-B07 — Only the gates of the requested phase and category are charged; when none is left, the check says so and runs nothing.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-B89 — A check with no phase leaves out a gate declared for `manual` alone (CNFGO-B20): it runs, and a judgment gate queues its questions, only under `--phase manual`.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
@@ -3449,6 +3451,8 @@ in `layers/`.
 - [RPRTS-B14 — Without anchors.yaml the perspectives say what is missing instead of inventing: the quality one that no gate is declared, the configuration one that the file was not found, the issues one its zero counts and empty queue, and the structure and inconsistencies ones that the health validator needs the file; the all form still writes every perspective.](layers/comando.md#rprts--reports--markdown-perspectives-on-what-anchors-already-measures-written-into-docs)
 
 - [RPRTS-B15 — The reports leave out what a freeze covers — its files, with the edges that touch them, and the frozen rules of a spec.](layers/comando.md#rprts--reports--markdown-perspectives-on-what-anchors-already-measures-written-into-docs)
+
+- [RPRTS-B16 — The resources perspective says the machine, the disk — the volume, the saved measure of the declared outputs and worktrees, each limit past with its commands — and the watched processes with their limits on this machine; a project that declares neither is told how. (`renderResources`)](layers/comando.md#rprts--reports--markdown-perspectives-on-what-anchors-already-measures-written-into-docs)
 
 - [RPRTS-I01 — An issue waiting on the user is listed only as the user's, never also as agent work.](layers/comando.md#rprts--reports--markdown-perspectives-on-what-anchors-already-measures-written-into-docs)
 

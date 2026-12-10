@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CGPCH
-  updated_at: 2026-12-07
+  updated_at: 2026-12-10
   layer: comando
 -->
 # CheckGatePipeline — confronts the map's nodes against the declared gates, records the verdicts and reports the profile
@@ -65,6 +65,7 @@ timing-metrics flag's own spec; what the measurement shows is stated here.
 | `CGPCH-B107` | `--base auto` in a pull request takes the base it names (`$GITHUB_BASE_REF`); a ref given to `--base` is taken as is, else from origin. Nothing changed since the base is said, and nothing is judged. |
 | `CGPCH-B108` | A branch the flow sends nowhere is judged by its last commit, with a warning that names the branch and asks for `--base <branch>`. |
 | `CGPCH-B109` | With `--fail-fast`, the gates run in groups, cheapest first — Anchors' own checks, then the tools of no declared cost, then those declared `cost: slow` —, and the first group with a result that blocks ends the run, saying how many gates it left unrun; a failure that only informs does not stop it, and without the flag every gate runs at once. (`gateGroups`, `runGates`) |
+| `CGPCH-B110` | Outside the commit hook, the check says each limit the project declared that its disk — from the saved measure and the free space read now — or its watched processes, past their age, are past, a line each with where to look; it measures nothing. (`resourceLines`) |
 
 ### Gate selection — which gates are charged
 

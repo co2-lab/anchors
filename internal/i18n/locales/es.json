@@ -1666,5 +1666,7 @@
   "health.process_past_age": "vivo hace %s, más allá de sus límites (%s): %s — el monitor lo cierra (clear: auto), o `kill %d`",
   "init.question.watch.text": "¿Escribir los bloques disk: y processes: sugeridos por el stack — qué vigilar en disco, los workers de prueba a cerrar cuando se traban?",
   "init.question.watch.why": "Las dependencias, builds y cachés que escribe un stack, y los workers que dejan los runners de prueba, llenan un disco y retienen una máquina sin que nada lo diga. Los bloques son un ejemplo en su anchors.yaml: edite qué vigilar, su importancia y sus límites (`anchors guide disk`, `anchors guide processes`).",
-  "init.watch_note": "disk: y processes: escritos como ejemplo — edítelos en anchors.yaml; `anchors guide disk` y `anchors guide processes` dicen cómo."
+  "init.watch_note": "disk: y processes: escritos como ejemplo — edítelos en anchors.yaml; `anchors guide disk` y `anchors guide processes` dicen cómo.",
+  "check.resource_disk": "⚠ disco %s — `anchors load --disk` dice dónde, con un comando para cada lugar",
+  "check.resource_process": "⚠ proceso %s, más allá de su max_age — el monitor lo cierra; `anchors load --procs` los lista"
 }

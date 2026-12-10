@@ -13,6 +13,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"slices"
 	"strconv"
 	"strings"
@@ -25,6 +26,7 @@ import (
 
 	"github.com/co2-lab/anchors/cmd/anchors/common"
 	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/disk"
 	"github.com/co2-lab/anchors/internal/gate"
 	"github.com/co2-lab/anchors/internal/gitmeta"
 	"github.com/co2-lab/anchors/internal/i18n"
@@ -3378,5 +3380,44 @@ func TestFailFast(t *testing.T) {
 	runGates(gates, false, run(barred))
 	if len(ran) != 4 {
 		t.Errorf("without fail-fast every gate runs: %v", ran)
+	}
+}
+
+func TestResourceLines(t *testing.T) {
+	t.Run("CGPCH-B110: The check says the resources past a declared limit", func(t *testing.T) {})
+	root := t.TempDir()
+	if err := disk.Save(root, disk.Snapshot{MeasuredAt: time.Now(), Root: root,
+		Items: []disk.Item{{Name: "deps", Level: "build", Max: 10, Bytes: 100, Places: []disk.Place{{Path: "node_modules", Bytes: 100}}}}}); err != nil {
+		t.Fatal(err)
+	}
+	cfg := &config.Config{Disk: &config.DiskWatch{WarnFree: config.Single("1KB"), Watch: []config.DiskItem{{Name: "deps"}}}}
+	if l := resourceLines(root, cfg); len(l) != 1 || !strings.Contains(l[0], "deps") || !strings.Contains(l[0], "anchors load --disk") {
+		t.Errorf("the output with where to look: %v", l)
+	}
+	if l := resourceLines(t.TempDir(), &config.Config{Disk: &config.DiskWatch{WarnFree: config.Single("1KB")}}); len(l) != 0 {
+		t.Errorf("nothing past, nothing said: %v", l)
+	}
+}
+
+func TestResourceLines_processPastAge(t *testing.T) {
+	t.Run("CGPCH-B110: The check says the resources past a declared limit", func(t *testing.T) {})
+	if runtime.GOOS == "windows" {
+		t.Skip("the processes' folders are not read on Windows")
+	}
+	root := t.TempDir()
+	c := exec.Command("sleep", "61")
+	c.Dir = root
+	if err := c.Start(); err != nil {
+		t.Skip(err)
+	}
+	defer func() { _ = c.Process.Kill(); _ = c.Wait() }()
+	time.Sleep(1200 * time.Millisecond)
+	cfg := &config.Config{Processes: &config.Processes{Watch: []config.ProcessWatch{{Name: "sleeper", Pattern: "sleep 61", MaxAge: "1s"}}}}
+	found := false
+	for _, l := range resourceLines(root, cfg) {
+		found = found || strings.Contains(l, "sleeper pid")
+	}
+	if !found {
+		t.Errorf("the process past its age is said: %v", resourceLines(root, cfg))
 	}
 }
