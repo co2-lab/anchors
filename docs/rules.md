@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:86102c6f2391abdd — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:c4449edbdef6c269 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2408,6 +2408,8 @@ in `layers/`.
 
 - [ININT-B14 — What the non-interactive init writes passes its own gates: the configuration loads — in a project of several languages, with the naming conventions in `dialect:` —, and the header guide seeded carries its header and governs the layers it rules (HDGDH-B07, HDGDH-B08).](layers/comando.md#inint--initnoninteractive--the-init-that-an-agent-answers-with-flags-it-asks-in-json-and-writes-only-a-complete-valid-set-of-answers)
 
+- [ININT-B15 — `--watch` answers the watch question; true writes the `disk:` and `processes:` blocks suggested from the stack, false writes neither. (`flagAnswers`, `applyAnswers`)](layers/comando.md#inint--initnoninteractive--the-init-that-an-agent-answers-with-flags-it-asks-in-json-and-writes-only-a-complete-valid-set-of-answers)
+
 - [ININT-I01 — Either every answer is accepted and the file is written, or nothing is written.](layers/comando.md#inint--initnoninteractive--the-init-that-an-agent-answers-with-flags-it-asks-in-json-and-writes-only-a-complete-valid-set-of-answers)
 
 - [ININT-X01 — The non-interactive mode never prompts: every exchange is JSON on standard output.](layers/comando.md#inint--initnoninteractive--the-init-that-an-agent-answers-with-flags-it-asks-in-json-and-writes-only-a-complete-valid-set-of-answers)
@@ -2463,6 +2465,8 @@ in `layers/`.
 - [INWZN-B24 — When the language family has a coverage hint, the init prints how its tests emit the reports `anchors ingest` reads.](layers/comando.md#inwzn--initwizard--the-interactive-init-walks-a-person-from-an-unconfigured-directory-to-a-reviewed-anchorsyaml-and-writes-nothing-on-answers-nobody-gave)
 
 - [INWZN-B25 — Accepting the default gates prints that a gate step doing more than calling one tool is written in the project's language, not in shell, with the family's example (INCTN-B11).](layers/comando.md#inwzn--initwizard--the-interactive-init-walks-a-person-from-an-unconfigured-directory-to-a-reviewed-anchorsyaml-and-writes-nothing-on-answers-nobody-gave)
+
+- [INWZN-B26 — After the gates, the wizard asks whether to write the `disk:` and `processes:` blocks suggested from the stack; a yes writes them and says where to edit them. (`runInit`, `WatchSuggestion`)](layers/comando.md#inwzn--initwizard--the-interactive-init-walks-a-person-from-an-unconfigured-directory-to-a-reviewed-anchorsyaml-and-writes-nothing-on-answers-nobody-gave)
 
 - [INWZN-I01 — When any prompt of the init cannot run, the init writes no configuration and no guide, creates no repository and no commit, and fails naming `--non-interactive`.](layers/comando.md#inwzn--initwizard--the-interactive-init-walks-a-person-from-an-unconfigured-directory-to-a-reviewed-anchorsyaml-and-writes-nothing-on-answers-nobody-gave)
 
@@ -8770,6 +8774,8 @@ in `layers/`.
 
 - [INQSN-B12 — The question texts, their reasons and the refusal details are written in the project's language.](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer)
 
+- [INQSN-B13 — The question of what to watch — the `disk:` and `processes:` blocks suggested from the stack — comes after the gates, as a confirmation answered yes by default. (`Questions`, `ValidateAnswers`)](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer)
+
 - [INQSN-I01 — Every answer in the set shows up in the verdict, so an answer that was not understood can never pass as accepted in silence.](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer)
 
 - [INQSN-X01 — Does not correct an invalid answer to a valid one.](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer)
@@ -8777,6 +8783,16 @@ in `layers/`.
 - [INQSN-E01 — REF[INQSN-B06]: an answer outside the options is the input failure B06 refuses, with the accepted values](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer)
 
 - [INQSN-E02 — REF[INQSN-B07]: `github` mode without a repository or labels is the dependency failure B07 refuses](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer)
+
+### [WTSGW — WatchSuggestion — what init offers the project to watch, from its stack](layers/infra.md#wtsgw--watchsuggestion--what-init-offers-the-project-to-watch-from-its-stack)
+
+- [WTSGW-B01 — Every suggestion watches the worktrees, stale after 3 days, and warns below 10% of free memory. (`WatchSuggestion`)](layers/infra.md#wtsgw--watchsuggestion--what-init-offers-the-project-to-watch-from-its-stack)
+
+- [WTSGW-B02 — A `package.json` suggests its dependencies as a `build`, made again by the install of the lockfile found (pnpm, yarn, bun, npm), and the coverage as a `cache`; the jest or vitest it declares suggests its workers, with an age, a memory share and CPUs in tiers by the machine. (`WatchSuggestion`, `jsTestRunners`)](layers/infra.md#wtsgw--watchsuggestion--what-init-offers-the-project-to-watch-from-its-stack)
+
+- [WTSGW-B03 — A `Cargo.toml` suggests `target` as a `build` made again by `cargo build`; a Python project its environment as a `build` and its caches as a `cache`. (`WatchSuggestion`)](layers/infra.md#wtsgw--watchsuggestion--what-init-offers-the-project-to-watch-from-its-stack)
+
+- [WTSGW-E01 — The `package.json` does not read as JSON.](layers/infra.md#wtsgw--watchsuggestion--what-init-offers-the-project-to-watch-from-its-stack)
 
 ### [FLWRF — FlowWorkflows — declare the pipelines of the work flow, find what is missing or broken, and seed them without taking over what the team owns](layers/infra.md#flwrf--flowworkflows--declare-the-pipelines-of-the-work-flow-find-what-is-missing-or-broken-and-seed-them-without-taking-over-what-the-team-owns)
 

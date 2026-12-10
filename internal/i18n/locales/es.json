@@ -1663,5 +1663,8 @@
   "health.disk_unmeasured": "`disk:` está declarado y aún no se midió nada: `anchors load --disk --measure` recorre el proyecto y sus worktrees y guarda la medición que lee el doctor",
   "health.disk_measured_at": "medido hace %s — `anchors load --disk --measure` mide de nuevo",
   "health.processes_undeclared": "el proyecto no declara `processes:` — los workers de un runner de pruebas, un servidor de desarrollo o un watcher que inicia y olvida no son de nadie encontrar. Nombre cada uno por un patrón de su línea de comando, con max_age, max_memory o max_cpu (un valor, una proporción como 50%, o franjas por las CPUs y la memoria de la máquina); el monitor cierra el que pase un límite, salvo que diga clear: never: `anchors guide processes`",
-  "health.process_past_age": "vivo hace %s, más allá de sus límites (%s): %s — el monitor lo cierra (clear: auto), o `kill %d`"
+  "health.process_past_age": "vivo hace %s, más allá de sus límites (%s): %s — el monitor lo cierra (clear: auto), o `kill %d`",
+  "init.question.watch.text": "¿Escribir los bloques disk: y processes: sugeridos por el stack — qué vigilar en disco, los workers de prueba a cerrar cuando se traban?",
+  "init.question.watch.why": "Las dependencias, builds y cachés que escribe un stack, y los workers que dejan los runners de prueba, llenan un disco y retienen una máquina sin que nada lo diga. Los bloques son un ejemplo en su anchors.yaml: edite qué vigilar, su importancia y sus límites (`anchors guide disk`, `anchors guide processes`).",
+  "init.watch_note": "disk: y processes: escritos como ejemplo — edítelos en anchors.yaml; `anchors guide disk` y `anchors guide processes` dicen cómo."
 }

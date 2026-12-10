@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:2112c82677a29411 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:50410259c74e3e47 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -2192,6 +2192,8 @@ is what the test proves.
 
 - [What init writes passes its own gates](layers/comando.md#inint--initnoninteractive--the-init-that-an-agent-answers-with-flags-it-asks-in-json-and-writes-only-a-complete-valid-set-of-answers) `ININT-B14`
 
+- [--watch writes what to watch, or not](layers/comando.md#inint--initnoninteractive--the-init-that-an-agent-answers-with-flags-it-asks-in-json-and-writes-only-a-complete-valid-set-of-answers) `ININT-B15`
+
 - [An existing config is kept when the overwrite is not confirmed](layers/comando.md#inwzn--initwizard--the-interactive-init-walks-a-person-from-an-unconfigured-directory-to-a-reviewed-anchorsyaml-and-writes-nothing-on-answers-nobody-gave) `INWZN-B01`
 
 - [A ready repository makes the git step silent](layers/comando.md#inwzn--initwizard--the-interactive-init-walks-a-person-from-an-unconfigured-directory-to-a-reviewed-anchorsyaml-and-writes-nothing-on-answers-nobody-gave) `INWZN-B02`
@@ -2245,6 +2247,8 @@ is what the test proves.
 - [The family's coverage hint is printed](layers/comando.md#inwzn--initwizard--the-interactive-init-walks-a-person-from-an-unconfigured-directory-to-a-reviewed-anchorsyaml-and-writes-nothing-on-answers-nobody-gave) `INWZN-B24`
 
 - [Accepting the gates tells to write gate steps in the project's language](layers/comando.md#inwzn--initwizard--the-interactive-init-walks-a-person-from-an-unconfigured-directory-to-a-reviewed-anchorsyaml-and-writes-nothing-on-answers-nobody-gave) `INWZN-B25`
+
+- [The wizard writes what to watch when asked](layers/comando.md#inwzn--initwizard--the-interactive-init-walks-a-person-from-an-unconfigured-directory-to-a-reviewed-anchorsyaml-and-writes-nothing-on-answers-nobody-gave) `INWZN-B26`
 
 - [The hooks go where git looks for them](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote) `INHKN-B01`
 
@@ -7943,6 +7947,16 @@ is what the test proves.
 - [The artifacts question offers the artifact options, code included](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer) `INQSN-B11`
 
 - [The question texts, their reasons and the refusal details are in the project's language](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer) `INQSN-B12`
+
+- [What to watch is asked after the gates](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer) `INQSN-B13`
+
+- [Every suggestion watches the worktrees and the machine](layers/infra.md#wtsgw--watchsuggestion--what-init-offers-the-project-to-watch-from-its-stack) `WTSGW-B01`
+
+- [A JavaScript project is suggested its dependencies and its test workers](layers/infra.md#wtsgw--watchsuggestion--what-init-offers-the-project-to-watch-from-its-stack) `WTSGW-B02`
+
+- [A Rust and a Python project are suggested their builds](layers/infra.md#wtsgw--watchsuggestion--what-init-offers-the-project-to-watch-from-its-stack) `WTSGW-B03`
+
+- [A package.json that does not read suggests no workers](layers/infra.md#wtsgw--watchsuggestion--what-init-offers-the-project-to-watch-from-its-stack) `WTSGW-E01`
 
 - [Every declared pipeline has a carried template, a role and its serialization need](layers/infra.md#flwrf--flowworkflows--declare-the-pipelines-of-the-work-flow-find-what-is-missing-or-broken-and-seed-them-without-taking-over-what-the-team-owns) `FLWRF-B01`
 

@@ -2,7 +2,7 @@
 # @anchors
 #   code: INIFN
 #   ref: ININT
-#   updated_at: 2026-11-02
+#   updated_at: 2026-12-10
 #   layer: feature
 
 @ININT
@@ -113,3 +113,9 @@ Feature: InitNonInteractive — the init that an agent answers with flags: it as
     Given a TS app and a Go service
     When init writes the configuration with the guide layer
     Then the configuration loads with a dialect per family, and the header guide carries its header and governs
+
+  @ININT-B15 @unit-level
+  Scenario: --watch writes what to watch, or not
+    Given a project with a package.json declaring jest
+    When init runs with --watch=true and, in another, --watch=false
+    Then the first writes the dependencies and the jest workers, and the second neither block

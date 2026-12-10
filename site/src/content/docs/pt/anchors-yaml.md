@@ -736,7 +736,8 @@ disk:
       clear: auto
 ```
 
-O `anchors guide disk` tem tudo.
+O `anchors init` oferece este bloco e o `processes:` a partir da stack que encontra — dependências,
+builds, workers de teste — como exemplo para editar. O `anchors guide disk` tem tudo.
 
 ---
 

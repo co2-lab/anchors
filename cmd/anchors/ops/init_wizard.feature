@@ -2,7 +2,7 @@
 # @anchors
 #   code: IWFNT
 #   ref: INWZN
-#   updated_at: 2026-10-03
+#   updated_at: 2026-12-10
 #   layer: feature
 
 @INWZN
@@ -191,3 +191,9 @@ Feature: InitWizard — the interactive init walks a person from an unconfigured
     Given a repository with a go.mod and every question answered, the default gates accepted
     When the init runs
     Then it prints that a gate step is written in the project's language, not in shell, with `go run ./tools/gates <gate>`
+
+  @INWZN-B26 @unit-level
+  Scenario: The wizard writes what to watch when asked
+    Given a project with code answered through the wizard
+    When the watch question is answered yes
+    Then the written configuration has a disk and a processes block

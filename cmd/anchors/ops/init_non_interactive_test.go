@@ -411,3 +411,28 @@ func TestNonInteractive_whatItSeedsPassesItsOwnGates(t *testing.T) {
 		t.Errorf("the header guide governs the layers it rules, got %+v", cfg.Governs)
 	}
 }
+
+func TestNonInteractiveWatch(t *testing.T) {
+	t.Run("ININT-B15: --watch writes what to watch, or not", func(t *testing.T) {})
+	for _, c := range []struct {
+		flag string
+		want bool
+	}{{"--watch=true", true}, {"--watch=false", false}} {
+		root := t.TempDir()
+		if err := os.WriteFile(filepath.Join(root, "package.json"), []byte(`{"devDependencies":{"jest":"29"}}`), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		err, _, out := runNonInteractive(t, root, "--artifacts=spec,feature,test", "--workflow=manual", c.flag)
+		if err != nil {
+			t.Fatalf("init %s: %v\n%s", c.flag, err, out)
+		}
+		cfg := loadWritten(t, root)
+		got := cfg.Disk != nil && cfg.Processes != nil
+		if got != c.want {
+			t.Errorf("%s: disk and processes written = %v", c.flag, got)
+		}
+		if c.want && (len(cfg.Disk.Watch) == 0 || len(cfg.Processes.Watch) != 1) {
+			t.Errorf("the dependencies and the jest workers: %+v %+v", cfg.Disk.Watch, cfg.Processes.Watch)
+		}
+	}
+}

@@ -2,7 +2,7 @@
 # @anchors
 #   code: QSFTQ
 #   ref: INQSN
-#   updated_at: 2026-10-03
+#   updated_at: 2026-12-10
 #   layer: feature
 
 @INQSN
@@ -104,3 +104,9 @@ Feature: InitQuestions — describe the human decisions of `init` so an agent ca
     When the questions are asked and an unknown mode is answered
     Then the layers question, its reason and the refusal detail are written in that language
     And no question shows a bare catalog key
+
+  @INQSN-B13 @unit-level
+  Scenario: What to watch is asked after the gates
+    Given the questions of init
+    When the watch question is read and left unanswered
+    Then it follows the gates, is a confirmation, and is yes by default

@@ -730,7 +730,8 @@ disk:
       clear: auto
 ```
 
-`anchors guide disk` has the whole of it.
+`anchors init` offers this block and `processes:` from the stack it finds — dependencies, builds,
+test workers — as an example to edit. `anchors guide disk` has the whole of it.
 
 ---
 

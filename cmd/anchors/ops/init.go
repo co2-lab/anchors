@@ -62,6 +62,7 @@ anchors.yaml. The bulk is inferred; the questions cover only the human decisions
 	cmd.Flags().BoolVar(&f.contributing, "contributing", true, "seed CONTRIBUTING.md when the project has none")
 	cmd.Flags().StringSliceVar(&f.artifacts, "artifacts", nil, "anchor kinds of the project (spec,feature,test,…)")
 	cmd.Flags().BoolVar(&f.gates, "gates", true, "seed the default gates (informational)")
+	cmd.Flags().BoolVar(&f.watch, "watch", true, "write the disk: and processes: blocks suggested from the stack (what to watch on disk, the test workers to close)")
 	cmd.Flags().BoolVar(&f.colocation, "colocation", false, "derived files next to the code")
 	cmd.Flags().StringSliceVar(&f.layers, "layers", nil, "code directories to treat as layers")
 	cmd.Flags().StringArrayVar(&f.governs, "governs", nil, "governs rule: GUIDE=tag1,tag2 (repeatable)")
@@ -187,6 +188,13 @@ func runInit(root string) error {
 			}
 			fmt.Println(i18n.T("init.gate_scripts_note", initx.GateScriptExample(p.Family)))
 		}
+	}
+
+	// 1.6) WHAT TO WATCH — the disk the stack writes and the workers its runners leave, as an
+	// example in the project's own file: Anchors names no stack's output by itself.
+	if askConfirmDefault(i18n.T("init.question.watch.text"), true) {
+		cfg.Disk, cfg.Processes = initx.WatchSuggestion(root)
+		fmt.Println(i18n.T("init.watch_note"))
 	}
 
 	// 2) CO-LOCATION — SEMPRE perguntado (texto adaptado a detectado vs. a decidir).

@@ -34,6 +34,7 @@ type flagsInit struct {
 	workflow     string
 	repo         string
 	labels       []string
+	watch        bool
 }
 
 // flagAnswers converte as flags em Respostas, consultando quais foram REALMENTE
@@ -49,6 +50,9 @@ func flagAnswers(cmd *cobra.Command, f *flagsInit) (initx.Respostas, error) {
 	}
 	if cmd.Flags().Changed("gates") {
 		r.Gates = &f.gates
+	}
+	if cmd.Flags().Changed("watch") {
+		r.Watch = &f.watch
 	}
 	if cmd.Flags().Changed("colocation") {
 		r.Colocation = &f.colocation
@@ -160,7 +164,7 @@ func runInitNonInteractive(cmd *cobra.Command, root string, f *flagsInit, aceita
 func answeredSomething(r initx.Respostas) bool {
 	return r.Header != nil || r.Contributing != nil || r.Artifacts != nil || r.Gates != nil ||
 		r.Colocation != nil || r.Layers != nil || len(r.Governs) > 0 ||
-		r.Workflow != nil || r.Repo != nil || r.Labels != nil
+		r.Workflow != nil || r.Repo != nil || r.Labels != nil || r.Watch != nil
 }
 
 // applyAnswers monta o anchors.yaml a partir dos status já validados, na mesma ordem
@@ -190,6 +194,9 @@ func applyAnswers(root string, p *initx.Proposal, status []initx.StatusResposta,
 		// BLOQUEANTES — ver DefaultGates para o porquê da distinção.
 		novo := len(p.CodeDirs) == 0 && !p.HasSpecMD && !p.HasFeature && !p.HasTest
 		cfg.Gates = initx.SeedFor(cfg, initx.DefaultGates(artefatos, novo), artefatos)
+	}
+	if sim, _ := valor("watch").(bool); sim {
+		cfg.Disk, cfg.Processes = initx.WatchSuggestion(root)
 	}
 	colocado, _ := valor("colocation").(bool)
 	initx.ApplyColocation(cfg, colocado, artefatos, p.TestTemplate())

@@ -479,6 +479,7 @@ func answerEverything() []promptStep {
 		{"Seed CONTRIBUTING.md", "y"},
 		{"Which anchor kinds", "0"},
 		{"default gate(s)", "y"},
+		{"disk: and processes:", "y"},
 		{"derivatives", "n"},
 		{"Which code directories", "0"},
 		{"work queue live in GitHub", "n"},
@@ -498,6 +499,7 @@ func TestRunInitWritesWhatTheAnswersChose(t *testing.T) {
 	t.Run("INWZN-B23: CONTRIBUTING.md is seeded when absent, and an existing one is shown, not touched", func(t *testing.T) {})
 	t.Run("INWZN-B24: The family's coverage hint is printed", func(t *testing.T) {})
 	t.Run("INWZN-B25: Accepting the gates tells to write gate steps in the project's language", func(t *testing.T) {})
+	t.Run("INWZN-B26: The wizard writes what to watch when asked", func(t *testing.T) {})
 	resetPromptError(t)
 	root := repoWithCode(t)
 	writeFile(t, root, "go.mod", "module x\n")
@@ -518,6 +520,9 @@ func TestRunInitWritesWhatTheAnswersChose(t *testing.T) {
 	}
 	if len(cfg.Gates) == 0 {
 		t.Errorf("the accepted default gates are not in anchors.yaml")
+	}
+	if cfg.Disk == nil || cfg.Processes == nil {
+		t.Errorf("the watch question answered yes writes disk and processes: %+v %+v", cfg.Disk, cfg.Processes)
 	}
 	if _, ok := cfg.Layers["app-code"]; !ok {
 		t.Errorf("the project's own folder src/app is not a code layer: %v", cfg.Layers)

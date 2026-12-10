@@ -1,6 +1,6 @@
 <!-- @anchors
   code: INQSN
-  updated_at: 2026-10-08
+  updated_at: 2026-12-10
   layer: infra
 -->
 # InitQuestions — describe the human decisions of `init` so an agent can answer them without the terminal UI, and judge every answer
@@ -53,6 +53,7 @@ file conclude that the integration is active.
 | `INQSN-B10` | An answer given empty is a decision, not the default: it is kept as given and not marked as default. |
 | `INQSN-B11` | The artifacts question offers exactly the artifact options (ARCHR-B01), code included, so an answer of code is accepted. |
 | `INQSN-B12` | The question texts, their reasons and the refusal details are written in the project's language. |
+| `INQSN-B13` | The question of what to watch — the `disk:` and `processes:` blocks suggested from the stack — comes after the gates, as a confirmation answered yes by default. (`Questions`, `ValidateAnswers`) |
 
 ## Invariants
 

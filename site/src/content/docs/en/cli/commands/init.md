@@ -36,6 +36,7 @@ anchors init [flags]
 | `--non-interactive` |  | no TUI: with no answers, emit the questions as JSON; with answers in flags, apply them |
 | `--repo` |  | repository owner/name (required in github mode) |
 | `--root` | `.` | project root |
+| `--watch` | `true` | write the disk: and processes: blocks suggested from the stack (what to watch on disk, the test workers to close) |
 | `--workflow` |  | where the work queue lives: local\|manual\|github (manual: like local, and no command writes an issue on its own) |
 
 ## Setup and artifacts — family

@@ -1,6 +1,6 @@
 <!-- @anchors
   code: INWZN
-  updated_at: 2026-10-11
+  updated_at: 2026-12-10
   layer: comando
 -->
 # InitWizard — the interactive init walks a person from an unconfigured directory to a reviewed anchors.yaml, and writes nothing on answers nobody gave
@@ -77,6 +77,7 @@ the file, which is a successful no.
 | `INWZN-B23` | Accepting the contributing guide seeds `CONTRIBUTING.md` from the written configuration when the project has none; an existing one stays byte for byte, and the init prints the section that would be added. The agents' entry files (`AGENTS.md`, `CLAUDE.md`) are seeded the same way, and an existing one that does not mention `CONTRIBUTING.md` gets the line to add printed. |
 | `INWZN-B24` | When the language family has a coverage hint, the init prints how its tests emit the reports `anchors ingest` reads. |
 | `INWZN-B25` | Accepting the default gates prints that a gate step doing more than calling one tool is written in the project's language, not in shell, with the family's example (INCTN-B11). |
+| `INWZN-B26` | After the gates, the wizard asks whether to write the `disk:` and `processes:` blocks suggested from the stack; a yes writes them and says where to edit them. (`runInit`, `WatchSuggestion`) |
 
 ## Invariants
 
