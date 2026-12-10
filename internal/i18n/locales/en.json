@@ -1668,5 +1668,6 @@
   "init.question.watch.why": "The dependencies, builds and caches a stack writes, and the workers its test runners leave, fill a disk and hold a machine with nothing saying so. The blocks are an example in your anchors.yaml: edit what to watch, its importance and its limits (`anchors guide disk`, `anchors guide processes`).",
   "init.watch_note": "disk: and processes: written as an example — edit them in anchors.yaml; `anchors guide disk` and `anchors guide processes` say how.",
   "check.resource_disk": "⚠ disk %s — `anchors load --disk` says where, with a command for each place",
-  "check.resource_process": "⚠ process %s, past its max_age — the monitor closes it; `anchors load --procs` lists them"
+  "check.resource_process": "⚠ process %s, past its max_age — the monitor closes it; `anchors load --procs` lists them",
+  "gate.external_proven.not_blocking": " (blocking: false — it informs; set it true, or remove it, once the proof exists)"
 }

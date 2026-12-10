@@ -1668,5 +1668,6 @@
   "init.question.watch.why": "As dependências, builds e caches que uma stack grava, e os workers que os runners de teste deixam, enchem um disco e prendem uma máquina sem ninguém avisar. Os blocos são um exemplo no seu anchors.yaml: edite o que vigiar, a importância e os limites (`anchors guide disk`, `anchors guide processes`).",
   "init.watch_note": "disk: e processes: gravados como exemplo — edite no anchors.yaml; `anchors guide disk` e `anchors guide processes` dizem como.",
   "check.resource_disk": "⚠ disco %s — `anchors load --disk` diz onde, com um comando para cada lugar",
-  "check.resource_process": "⚠ processo %s, além do max_age — o monitor o fecha; `anchors load --procs` lista"
+  "check.resource_process": "⚠ processo %s, além do max_age — o monitor o fecha; `anchors load --procs` lista",
+  "gate.external_proven.not_blocking": " (blocking: false — só informa; ponha true, ou tire a chave, quando a prova existir)"
 }

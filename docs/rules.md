@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:383598efd9fee84a — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:d2857fa9b5804415 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -5269,6 +5269,8 @@ in `layers/`.
 - [EXPRS-B01 — A code file whose content matches a declared system's `calls`, and no test of which passed in a suite of that system's `proven_by` layers, fails, naming the system, the layers and how many tests of the file were seen; one with such a test passes. (`checkExternalProven`, `testsOfUnit`, `provenIn`)](layers/gate.md#exprs--externalproven--a-file-that-calls-a-real-system-is-proven-by-a-test-that-reached-it)
 
 - [EXPRS-B02 — A project that declares no system, a file that is no code, a file that calls no declared system, or one that waives the proof with a reason, is skipped.](layers/gate.md#exprs--externalproven--a-file-that-calls-a-real-system-is-proven-by-a-test-that-reached-it)
+
+- [EXPRS-B03 — A system the project declares `blocking: false` informs: a file missing only its proof diverges, and a file also missing the proof of a system that blocks still fails; the line of each non-blocking system says so. (`Blocks`, `checkExternalProven`)](layers/gate.md#exprs--externalproven--a-file-that-calls-a-real-system-is-proven-by-a-test-that-reached-it)
 
 - [EXPRS-E01 — No map is built.](layers/gate.md#exprs--externalproven--a-file-that-calls-a-real-system-is-proven-by-a-test-that-reached-it)
 

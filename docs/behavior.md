@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:e529cd718d572732 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:d78e8ba3e86bca3d — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -4743,6 +4743,8 @@ is what the test proves.
 - [Outside its subject the gate is skipped](layers/gate.md#exprs--externalproven--a-file-that-calls-a-real-system-is-proven-by-a-test-that-reached-it) `EXPRS-B02`
 
 - [Without a map the gate is pending](layers/gate.md#exprs--externalproven--a-file-that-calls-a-real-system-is-proven-by-a-test-that-reached-it) `EXPRS-E01`
+
+- [A system declared non-blocking only informs](layers/gate.md#exprs--externalproven--a-file-that-calls-a-real-system-is-proven-by-a-test-that-reached-it) `EXPRS-B03`
 
 - [Every failure gate skips an artifact that is not a spec](layers/gate.md#flrai--failure--the-failure-a-spec-declares-must-be-handled-recorded-and-every-handling-declared) `FLRAI-B01`
 

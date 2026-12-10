@@ -2,7 +2,7 @@
 # @anchors
 #   code: EXPRF
 #   ref: EXPRS
-#   updated_at: 2026-11-10
+#   updated_at: 2026-12-10
 #   layer: feature
 
 @EXPRS
@@ -25,3 +25,9 @@ Feature: ExternalProven — a file that calls a real system is proven by a test 
     Given a code file calling a declared system and no built map
     When the gate confronts it
     Then it is pending
+
+  @EXPRS-B03 @unit-level
+  Scenario: A system declared non-blocking only informs
+    Given a file calling a blocking system and a non-blocking one, proven only in unit tests
+    When the gate confronts it, and when it calls only the non-blocking one
+    Then the first fails, naming both, and the second diverges

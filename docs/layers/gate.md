@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:44c966c3df6d5ec3 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:8607f556c79d938c — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 110 units and 1603 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 110 units and 1604 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APSPP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -1403,6 +1403,8 @@ that only a CI may run against the system, waives it with `@no-external-proof: <
 - **EXPRS-B01** — A code file whose content matches a declared system's `calls`, and no test of which passed in a suite of that system's `proven_by` layers, fails, naming the system, the layers and how many tests of the file were seen; one with such a test passes. (`checkExternalProven`, `testsOfUnit`, `provenIn`)
 
 - **EXPRS-B02** — A project that declares no system, a file that is no code, a file that calls no declared system, or one that waives the proof with a reason, is skipped.
+
+- **EXPRS-B03** — A system the project declares `blocking: false` informs: a file missing only its proof diverges, and a file also missing the proof of a system that blocks still fails; the line of each non-blocking system says so. (`Blocks`, `checkExternalProven`)
 
 - **EXPRS-E01** — No map is built.
 

@@ -63,3 +63,19 @@ func TestExternalProven_outsideItsSubject(t *testing.T) {
 		t.Errorf("no map: %v", v)
 	}
 }
+
+func TestExternalProven_nonBlockingSystem(t *testing.T) {
+	t.Run("EXPRS-B03: A system declared non-blocking only informs", func(t *testing.T) {})
+	n := mapx.Node{ID: "src/alerts.ts", Kind: mapx.KindCode}
+	g, cfg := externalCase("unit")
+	off := false
+	cfg.ExternalSystems = append(cfg.ExternalSystems, config.ExternalSystem{Name: "cognito", Calls: `PreSignUpTriggerHandler`, ProvenBy: []string{"sandbox"}, Blocking: &off})
+	both := callsAppSync + "export const h: PreSignUpTriggerHandler = async (e) => e\n"
+	if v, msg := checkExternalProven(both, n, "", g, cfg); v != Fail || !strings.Contains(msg, "appsync") || !strings.Contains(msg, "cognito") {
+		t.Errorf("a blocking system unproven still fails: %v %s", v, msg)
+	}
+	only := "export const h: PreSignUpTriggerHandler = async (e) => e\n"
+	if v, msg := checkExternalProven(only, n, "", g, cfg); v != Diverge || !strings.Contains(msg, "blocking: false") {
+		t.Errorf("only the non-blocking one unproven informs: %v %s", v, msg)
+	}
+}

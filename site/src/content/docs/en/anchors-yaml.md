@@ -293,12 +293,17 @@ external_systems:
     proven_by: [live]
     version: 2025-09-30.dahlia               # the API version the project speaks
     max_age: 90d                             # how long a recorded response lives
+  - name: cognito
+    calls: "\\b(PreSignUp|PostConfirmation)TriggerHandler\\b"   # over the file's whole text
+    proven_by: [integration]
+    blocking: false                          # a missing proof only informs, for now
 ```
 
 A unit test proves a file against doubles, and a double accepts whatever shape it is given.
 [`external-proven`](/docs/gates/external-proven/) asks each file that calls a declared system for
 a test of its own that passed in one of its `proven_by` layers (`tests[].layer`); a file waives it
-with `@no-external-proof: <reason>`. [`recording-current`](/docs/gates/recording-current/) reads
+with `@no-external-proof: <reason>`. A system declared `blocking: false` only informs — the gate
+diverges when it is the only one unproven — so a new system's proof comes in as a warning first. [`recording-current`](/docs/gates/recording-current/) reads
 each recorded response's mark, `@recorded: stripe 2025-09-30.dahlia 2026-10-02`, and fails one of
 another version, diverging on one older than `max_age`.
 

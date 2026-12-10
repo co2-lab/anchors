@@ -32,7 +32,15 @@ type ExternalSystem struct {
 	// MaxAge is how old a recorded response may be before it is recorded again, in days
 	// (`90d`); empty, a recording does not age.
 	MaxAge string `yaml:"max_age,omitempty"`
+	// Blocking false makes a missing proof of this system only inform, while the systems left
+	// unset or true still bar: a project adds the proof of a new system as a warning first,
+	// without turning `external-proven` off for the ones it already enforces (reported from a
+	// project). Unset is true.
+	Blocking *bool `yaml:"blocking,omitempty"`
 }
+
+// Blocks says whether a missing proof of this system bars.
+func (b ExternalSystem) Blocks() bool { return b.Blocking == nil || *b.Blocking }
 
 // MaxAgeDays is MaxAge in days, 0 when it is not declared.
 func (b ExternalSystem) MaxAgeDays() int {

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/architecture.md.tmpl — inputs:3c327118ada1dae5 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/architecture.md.tmpl — inputs:52f9f10c3405a5a1 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Architecture

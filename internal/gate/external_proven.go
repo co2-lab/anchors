@@ -49,13 +49,24 @@ func checkExternalProven(content string, n mapx.Node, root string, g *mapx.Graph
 	}
 	tests := testsOfUnit(n.ID, g, cfg)
 	var missing []string
+	bars := false
 	for _, s := range called {
 		if !provenIn(tests, g, s.ProvenBy) {
-			missing = append(missing, i18n.T("gate.external_proven.unproven", s.Name, strings.Join(s.ProvenBy, ", ")))
+			line := i18n.T("gate.external_proven.unproven", s.Name, strings.Join(s.ProvenBy, ", "))
+			if !s.Blocks() {
+				line += i18n.T("gate.external_proven.not_blocking")
+			}
+			missing = append(missing, line)
+			bars = bars || s.Blocks()
 		}
 	}
 	if len(missing) == 0 {
 		return Pass, ""
+	}
+	// A system the project declares `blocking: false` informs: only the systems that block
+	// turn a missing proof into a failure.
+	if !bars {
+		return Diverge, strings.Join(missing, "; ") + i18n.T("gate.external_proven.tests_seen", len(tests))
 	}
 	return Fail, strings.Join(missing, "; ") + i18n.T("gate.external_proven.tests_seen", len(tests))
 }

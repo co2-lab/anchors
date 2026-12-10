@@ -7421,17 +7421,17 @@ nodes:
       kept_lines: 7-22
     - id: internal/config/external_systems.go
       kind: code
-      rev: 5c779316bb72
-      updated_at: "2026-12-05"
+      rev: ffdb22c7444d
+      updated_at: "2026-12-10"
       code: EXSYX
       file_code: ESCXT
       layer: config
       tags:
         - nucleo
         - config
-      evidence_rev: cbc9793fa47a
-      line_rev: 7b6075c43d4c
-      kept_lines: 4-13,21,23,25,28,31,34-36,38-42,45-52,55-83
+      evidence_rev: 0fc76320dd30
+      line_rev: 59037eab1f21
+      kept_lines: 4-13,21,23,25,28,31,34,39-41,43-44,46-50,53-60,63-91
     - id: internal/config/external_systems.spec.md
       kind: spec
       rev: 3c353670e8dc
@@ -10809,34 +10809,34 @@ nodes:
       rest_rev: 752775546d59
     - id: internal/gate/external_proven.feature
       kind: feature
-      rev: fe9f97c763f2
-      updated_at: "2026-11-18"
+      rev: 3903ca8f2b28
+      updated_at: "2026-12-10"
       code: EXPRS
       file_code: EXPRF
       layer: feature
       tags:
         - feature
         - gate
-      evidence_rev: c3552b327f35
-      line_rev: a50d2da7ef09
-      kept_lines: 7-28
+      evidence_rev: 028d7a25baf1
+      line_rev: 1a753e761b6e
+      kept_lines: 7-34
     - id: internal/gate/external_proven.go
       kind: code
-      rev: c7af8ee8fc53
-      updated_at: "2026-11-18"
+      rev: 4b763e18fe20
+      updated_at: "2026-12-10"
       code: EXPRS
       file_code: EXPRC
       layer: gate
       tags:
         - regra
         - gate
-      evidence_rev: cb71043fbeeb
-      line_rev: 0fc8e0058557
-      kept_lines: 4-16,28-62,64-65,69-106,108-122
+      evidence_rev: 52b236e5ee67
+      line_rev: 2b79902f384c
+      kept_lines: 4-16,28-65,68-73,75-76,80-117,119-133
     - id: internal/gate/external_proven.spec.md
       kind: spec
-      rev: 0a3c63b63c27
-      updated_at: "2026-12-05"
+      rev: f18244188d96
+      updated_at: "2026-12-10"
       code: EXPRS
       file_code: EXPRS
       layer: spec
@@ -10844,21 +10844,21 @@ nodes:
       tags:
         - spec
         - gate
-      evidence_rev: 50e0245d0b30
-      rule_revs: {EXPRS-B01: 8ad18a9364fe, EXPRS-B02: df4c1b321e1c, EXPRS-E01: 684303d65d7d}
+      evidence_rev: 9a855f88bc59
+      rule_revs: {EXPRS-B01: 8ad18a9364fe, EXPRS-B02: df4c1b321e1c, EXPRS-B03: 885aee114002, EXPRS-E01: 684303d65d7d}
       rest_rev: eed46328c86f
     - id: internal/gate/external_proven_test.go
       kind: test
-      rev: a127f9eacecf
-      updated_at: "2026-11-18"
+      rev: cc52e79d7db8
+      updated_at: "2026-12-10"
       code: EXPRS
       file_code: EXPRT
       layer: teste
       tags:
         - test
-      evidence_rev: c18726f3488b
-      line_rev: f02fbdfd272c
-      kept_lines: 4-66
+      evidence_rev: 2af66b61516b
+      line_rev: ba18cdca9eeb
+      kept_lines: 4-82
     - id: internal/gate/external_test.go
       kind: test
       rev: f44cc2d41016

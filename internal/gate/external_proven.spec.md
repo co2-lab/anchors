@@ -1,6 +1,6 @@
 <!-- @anchors
   code: EXPRS
-  updated_at: 2026-12-05
+  updated_at: 2026-12-10
   layer: gate
 -->
 # ExternalProven — a file that calls a real system is proven by a test that reached it
@@ -36,6 +36,7 @@ that only a CI may run against the system, waives it with `@no-external-proof: <
 | --- | --- |
 | `EXPRS-B01` | A code file whose content matches a declared system's `calls`, and no test of which passed in a suite of that system's `proven_by` layers, fails, naming the system, the layers and how many tests of the file were seen; one with such a test passes. (`checkExternalProven`, `testsOfUnit`, `provenIn`) |
 | `EXPRS-B02` | A project that declares no system, a file that is no code, a file that calls no declared system, or one that waives the proof with a reason, is skipped. |
+| `EXPRS-B03` | A system the project declares `blocking: false` informs: a file missing only its proof diverges, and a file also missing the proof of a system that blocks still fails; the line of each non-blocking system says so. (`Blocks`, `checkExternalProven`) |
 
 ## Errors
 

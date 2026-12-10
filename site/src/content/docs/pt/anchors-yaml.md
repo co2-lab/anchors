@@ -297,12 +297,17 @@ external_systems:
     proven_by: [live]
     version: 2025-09-30.dahlia               # a versão da API que o projeto fala
     max_age: 90d                             # quanto tempo uma resposta gravada vale
+  - name: cognito
+    calls: "\\b(PreSignUp|PostConfirmation)TriggerHandler\\b"   # sobre o texto inteiro do arquivo
+    proven_by: [integration]
+    blocking: false                          # a prova que falta só informa, por enquanto
 ```
 
 Um teste de unidade prova o arquivo contra dublês, e um dublê aceita a forma que receber.
 [`external-proven`](/pt/docs/gates/external-proven/) pede, a cada arquivo que chama um sistema
 declarado, um teste dele que passou numa das camadas de `proven_by` (`tests[].layer`); o arquivo
-dispensa com `@no-external-proof: <motivo>`. [`recording-current`](/pt/docs/gates/recording-current/)
+dispensa com `@no-external-proof: <motivo>`. Um sistema declarado `blocking: false` só informa — o
+gate diverge quando ele é o único sem prova —, e a prova de um sistema novo entra primeiro como aviso. [`recording-current`](/pt/docs/gates/recording-current/)
 lê a marca de cada resposta gravada, `@recorded: stripe 2025-09-30.dahlia 2026-10-02`, e reprova a
 de outra versão, divergindo na mais velha que `max_age`.
 
