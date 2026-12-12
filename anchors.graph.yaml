@@ -19338,7 +19338,7 @@ nodes:
       kept_lines: 7-76
     - id: internal/roadmap/roadmap.go
       kind: code
-      rev: cc7cd9686318
+      rev: 45c14cf908d0
       updated_at: "2026-12-12"
       code: RDMPO
       file_code: RDMPR
@@ -19346,9 +19346,9 @@ nodes:
       tags:
         - infra
       regime: comportamental
-      evidence_rev: 98d499042681
-      line_rev: f8d63eca1516
-      kept_lines: 4,14-32,34-35,37-51,53-55,57-66,69-73,75-78,81-116,118-189,192-211,213-225,229-273,276-382,385-412,414-427,429-444
+      evidence_rev: e40be1f87437
+      line_rev: c4c650d71eec
+      kept_lines: 4,14-32,34-35,37-51,53-55,57-66,69-73,75-78,81-116,118-199,202-221,223-235,239-279,283-304,307-413,416-443,445-458,460-475
     - id: internal/roadmap/roadmap.spec.md
       kind: spec
       rev: f72ce959e6fd
