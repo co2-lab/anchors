@@ -133,6 +133,7 @@ Cada gate abaixo é gerado do catálogo no código. O `anchors init` semeia os q
 | [`parent-valid`](/pt/docs/gates/parent-valid/) | `spec` `plan` `code` | The declared `parent:` points at something that exists, with no cycle |
 | [`plan-seeds-valid`](/pt/docs/gates/plan-seeds-valid/) | `plan` | The plan only seeds specs in a layer that has specs |
 | [`plan-source-declared`](/pt/docs/gates/plan-source-declared/) | `plan` | The source the plan names has the adapter's plan in `needs:` |
+| [`plan-concerns`](/pt/docs/gates/plan-concerns/) | `plan` | An open plan answers every declared concern (`@concern <name>: <answer>`) |
 | [`plan-revised`](/pt/docs/gates/plan-revised/) | `plan` | A plan revised by another tells whoever reads it |
 | [`plan-change-justified`](/pt/docs/gates/plan-change-justified/) | `plan` `spec` | The changed plan/spec records the revision that says why it changed |
 | [`open-questions-resolved`](/pt/docs/gates/open-questions-resolved/) | `spec` | The spec has no open question — implementing is not guessing |

@@ -53,7 +53,7 @@ func TestQuestionsCarryWhatTheAgentNeedsToDecide(t *testing.T) {
 // decided in silence by the default, in a file the user thinks they decided.
 func TestQuestionsFollowTheTUIOrder(t *testing.T) {
 	t.Run("INQSN-B01: The questions come in the order of the terminal UI", func(t *testing.T) {})
-	want := []string{"header", "contributing", "artifacts", "gates", "watch", "colocation", "layers",
+	want := []string{"header", "contributing", "artifacts", "gates", "watch", "concerns", "colocation", "layers",
 		"workflow", "repo", "labels", "governs"}
 	var got []string
 	for _, q := range testQuestions() {
@@ -354,6 +354,25 @@ func TestQuestions_watch(t *testing.T) {
 	for _, st := range ValidateAnswers(qs, Respostas{}) {
 		if st.ID == "watch" && (st.Valor != true || !st.UsouPada) {
 			t.Errorf("unanswered, the default yes: %+v", st)
+		}
+	}
+}
+
+func TestQuestions_concerns(t *testing.T) {
+	t.Run("INQSN-B14: The concerns are asked after what to watch", func(t *testing.T) {})
+	qs := Questions(nil)
+	at := map[string]int{}
+	for i, q := range qs {
+		at[q.ID] = i
+	}
+	c := qs[at["concerns"]]
+	if at["concerns"] != at["watch"]+1 || c.Tipo != "confirm" || c.Default != true {
+		t.Errorf("after what to watch, a confirmation, yes by default: %+v", c)
+	}
+	no := false
+	for _, st := range ValidateAnswers(qs, Respostas{Concerns: &no}) {
+		if st.ID == "concerns" && (st.Valor != false || st.UsouPada) {
+			t.Errorf("answered no, it is no: %+v", st)
 		}
 	}
 }

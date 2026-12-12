@@ -80,6 +80,16 @@ A spec is not all alike — it specializes according to what makes the unit vary
   whether it is deprecated (` + "`yes: use NEW_NAME`" + `). It is the contract with whoever deploys:
   ` + "`env-declared`" + ` confronts it with the code both ways — a variable read and not declared, or
   declared and no longer read —, and the project's variables page is compiled from it.
+- Any unit with a BUDGET — a response time, memory, a volume, a rate, a size — writes it in
+  ` + "`Limits`" + `: each limit with its value, what happens past it (refuses, degrades, queues) and
+  why. It is not only for APIs: a budget nobody wrote is found in production, and a test cannot
+  prove a number the spec never gave.
+- A unit that carries a CONTROL of a threat, or handles data the project classifies, cites the
+  record by its code — the threat in the rule that implements its control, the data class in the
+  rule that reads the datum — when the project keeps them (the ` + "`risk`" + ` module:
+  ` + "`threat-controlled`" + ` asks the code or a test to cite each control, ` + "`data-class-honoured`" + `
+  reads each classified datum against the code). The plan's ` + "`@concern`" + ` lines say WHICH spec
+  carries security, performance or privacy; this spec is where it is decided.
 - A layer may declare the SECTIONS its code calls for (` + "`layers.<layer>.requires_sections`" + `):
   ` + "`Test IDs`" + ` when the code exposes a handle, the data contract when it depends on a store,
   whatever the project names. ` + "`section-required`" + ` fails a spec missing a section its code

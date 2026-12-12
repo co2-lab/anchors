@@ -333,6 +333,11 @@ func renderArtifact(t template, name, id, outPath, root string, chosen map[strin
 		// ensinava que "a tag é do PROJETO e não é traduzível". O template contradizia
 		// a própria régua.
 		body = strings.ReplaceAll(body, "{UNIT_TAG}", unitRegimeTag(cfg))
+		// The plan's concerns are the project's (`concerns:`): one answer line per declared
+		// concern, its question as the TODO, so the plan is born asking each one.
+		if strings.Contains(body, "{CONCERNS}") {
+			body = strings.ReplaceAll(body, "{CONCERNS}", concernLines(cfg))
+		}
 		// palavras-chave do Gherkin no idioma do projeto (default `en`).
 		body = strings.NewReplacer(
 			"{FEATURE}", kw.Feature, "{SCENARIO}", kw.Scenario, "{OUTLINE}", kw.Outline,
@@ -769,6 +774,24 @@ func sectionPurpose(kind string, s section) string {
 		return t
 	}
 	return s.Purpose
+}
+
+// concernLines are the plan's answer lines, one per declared concern, each a TODO carrying the
+// concern's question; with none declared, the line that says how to declare them.
+func concernLines(cfg *config.Config) string {
+	names := cfg.ConcernNames()
+	if len(names) == 0 {
+		return i18n.TIn(langOf(cfg), "new.concerns_none") + "\n"
+	}
+	var b strings.Builder
+	for _, n := range names {
+		b.WriteString("@concern " + n + ": TODO")
+		if ask := cfg.ConcernAsk(n); ask != "" {
+			b.WriteString(" — " + ask)
+		}
+		b.WriteString("\n")
+	}
+	return b.String()
 }
 
 func langOf(cfg *config.Config) string {

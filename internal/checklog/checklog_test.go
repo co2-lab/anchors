@@ -5,6 +5,7 @@
 package checklog
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -168,5 +169,26 @@ func TestHeaderReportsTheRealCount(t *testing.T) {
 	}
 	if h := Header("c", "h", "a", 5, when); !strings.Contains(h, "5 modified file(s)") {
 		t.Errorf("5 dirty files: %s", h)
+	}
+}
+
+func TestLastResultIsKeptWhole(t *testing.T) {
+	t.Run("CHLGC-B07: The last result of a scope is kept as JSON, whole", func(t *testing.T) {})
+	root := t.TempDir()
+	if err := WriteLast(root, true, map[string]any{"passed": true}); err != nil {
+		t.Fatal(err)
+	}
+	b, err := ReadLast(root, true)
+	if err != nil || !strings.Contains(string(b), `"passed": true`) {
+		t.Fatalf("the kept result reads back: %v %s", err, b)
+	}
+	if filepath.Base(LastPath(root, true)) != "check-last-all.json" || LastName(false) != "check-last-changed.json" {
+		t.Errorf("names: %s %s", LastPath(root, true), LastName(false))
+	}
+	if _, err := os.Stat(LastPath(root, true) + ".tmp"); err == nil {
+		t.Error("the temporary file is left behind")
+	}
+	if _, err := ReadLast(root, false); !errors.Is(err, os.ErrNotExist) {
+		t.Errorf("a scope no check wrote does not exist: %v", err)
 	}
 }

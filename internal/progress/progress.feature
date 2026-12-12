@@ -2,7 +2,7 @@
 # @anchors
 #   code: PRFTP
 #   ref: DMLDD
-#   updated_at: 2026-12-07
+#   updated_at: 2026-12-12
 #   layer: feature
 
 @DMLDD
@@ -133,3 +133,9 @@ Feature: DemandLedger — the project's progress file
     Given demands on a plan on disk, on a plan that is gone, on no plan, and again on the plan on disk
     When the loose demands are read
     Then the one on the gone plan and the second one on the shared plan are loose, each with its way out
+
+  @DMLDD-B20 @unit-level
+  Scenario: A plan whose work is over, or frozen, is closed
+    Given demands on a plan with every counted task done, on a plan with a task still to do, on a plan with no task, and on a frozen plan
+    When each plan is asked whether it is closed
+    Then the done one and the frozen one are closed, and the plan with work left, the one with no task and a plan with no demand are open

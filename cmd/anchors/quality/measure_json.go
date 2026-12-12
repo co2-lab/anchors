@@ -33,6 +33,15 @@ type CheckReport struct {
 	Findings    []CheckFinding `json:"findings"`
 }
 
+// LastCheck is a check's result as it is kept on disk for whoever reads it later without
+// running the gates: the report, and when it ran, on which commit and branch.
+type LastCheck struct {
+	CheckReport
+	CheckedAt string `json:"checked_at"`
+	Commit    string `json:"commit,omitempty"`
+	Branch    string `json:"branch,omitempty"`
+}
+
 // GateCounts are a gate's verdicts by level.
 type GateCounts struct {
 	Name          string `json:"name"`

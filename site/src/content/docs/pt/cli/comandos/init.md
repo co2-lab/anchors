@@ -26,6 +26,7 @@ anchors init [flags]
 | --- | --- | --- |
 | `--artifacts` |  | anchor kinds of the project (spec,feature,test,…) |
 | `--colocation` |  | derived files next to the code |
+| `--concerns` | `true` | write a starting concerns: list every plan answers (security, performance, privacy, observability, accessibility) |
 | `--contributing` | `true` | seed CONTRIBUTING.md when the project has none |
 | `--defaults` |  | with --non-interactive and no answers: accept the defaults inferred from disk |
 | `--gates` | `true` | seed the default gates (informational) |

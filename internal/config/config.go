@@ -183,6 +183,9 @@ type Config struct {
 	// ExternalSystems are the real systems the code talks to, and the suite layers that reach
 	// them: a code file that calls one is proven by a test that ran in such a suite.
 	ExternalSystems []ExternalSystem `yaml:"external_systems,omitempty"`
+	// Concerns are the subjects every open plan answers — the spec, doctrine or risk that
+	// carries each one, or why it does not apply (`plan-concerns`).
+	Concerns []Concern `yaml:"concerns,omitempty"`
 	// TestBypass is how the code skips an effect while a test runs, and the suites whose
 	// proofs run the path it skips.
 	TestBypass *TestBypass `yaml:"test_bypass,omitempty"`
@@ -2449,6 +2452,9 @@ func Load(path string) (*Config, error) {
 		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
 	}
 	if err := validateExternalSystems(c.ExternalSystems); err != nil {
+		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
+	}
+	if err := validateConcerns(c.Concerns); err != nil {
 		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
 	}
 	if err := validateTestBypass(c.TestBypass); err != nil {

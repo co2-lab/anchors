@@ -22,6 +22,7 @@
 package checklog
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"os"
@@ -139,4 +140,43 @@ func Header(comando, head, assunto string, sujos int, quando time.Time) string {
 	b.WriteString("# Mirror of the check output — reread from here instead of re-running.\n")
 	b.WriteString("# If HEAD or the tree changed since `when`, this snapshot has aged.\n\n")
 	return b.String()
+}
+
+// LastName is the file the result of the last check of this scope is kept in, as JSON: read by
+// a tool that shows a project's gates without running them again (reported from a project: a
+// dashboard ran the whole check, minutes of linters, to show what the last run had already said).
+func LastName(all bool) string {
+	if all {
+		return "check-last-all.json"
+	}
+	return "check-last-changed.json"
+}
+
+// LastPath is where the last result of the scope lives.
+func LastPath(root string, all bool) string {
+	return filepath.Join(root, Dir, LastName(all))
+}
+
+// WriteLast keeps the result of the check as the last one of its scope, whole or not at all: it
+// is written beside the file and moved over it, so a reader never sees half of it. A failure to
+// write is not the check's: the result was already on the screen.
+func WriteLast(root string, all bool, v any) error {
+	b, err := json.MarshalIndent(v, "", "  ")
+	if err != nil {
+		return err
+	}
+	if err := os.MkdirAll(filepath.Join(root, Dir), 0o755); err != nil {
+		return err
+	}
+	tmp := LastPath(root, all) + ".tmp"
+	if err := os.WriteFile(tmp, append(b, '\n'), 0o644); err != nil {
+		return err
+	}
+	return os.Rename(tmp, LastPath(root, all))
+}
+
+// ReadLast is the last result of the scope as it was written; os.ErrNotExist when no check of
+// the scope wrote one.
+func ReadLast(root string, all bool) ([]byte, error) {
+	return os.ReadFile(LastPath(root, all))
 }

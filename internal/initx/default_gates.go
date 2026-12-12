@@ -239,6 +239,14 @@ func DefaultGates(chosen map[string]bool, projetoNovo bool) []config.Gate {
 			Check: "plan-source-declared", Blocking: config.Bool(false),
 			Measures: "the source the plan names has the adapter's plan in `needs:`",
 		})
+		// An open plan answers every concern the project declares — security, performance,
+		// what the project names —, or says why one does not apply. A plan silent on a subject
+		// closes as well as one that weighed it, and the specs it seeds inherit the silence.
+		gates = append(gates, config.Gate{
+			Name: "plan-concerns", ID: "plan-concerns", On: []string{"plan"},
+			Check: "plan-concerns", Blocking: config.Bool(false), Presupposes: []string{"concerns"},
+			Measures: "an open plan answers every declared concern (`@concern <name>: <answer>`)",
+		})
 	}
 	// Each gate below is seeded by the artifacts it RUNS ON, not by `plan`. They used to
 	// sit inside the `plan` block, so a project that chose spec, feature and test without

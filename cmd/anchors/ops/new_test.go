@@ -655,3 +655,41 @@ func TestSpecTemplate_declaresNoDependency(t *testing.T) {
 		}
 	}
 }
+
+func TestNewPlanAsksEachConcern(t *testing.T) {
+	t.Run("NWARN-B23: A plan is born asking each declared concern", func(t *testing.T) {})
+	root := t.TempDir()
+	yaml := "concerns:\n  - name: security\n    ask: who may do what\n  - name: performance\n"
+	if err := os.WriteFile(filepath.Join(root, "anchors.yaml"), []byte(yaml), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err, out := runNew(t, "plan", "Billing", "--root", root, "--out", "plans/0002-billing.md", "--code", "BLLNG"); err != nil {
+		t.Fatalf("new plan: %v\n%s", err, out)
+	}
+	b, _ := os.ReadFile(filepath.Join(root, "plans", "0002-billing.md"))
+	for _, want := range []string{"## Cross-cutting Concerns", "@concern security: TODO — who may do what\n", "@concern performance: TODO\n"} {
+		if !strings.Contains(string(b), want) {
+			t.Errorf("the plan lacks %q:\n%s", want, b)
+		}
+	}
+	bare := t.TempDir()
+	if err, out := runNew(t, "plan", "Billing", "--root", bare, "--out", "plans/0002-billing.md", "--code", "BLLNG"); err != nil {
+		t.Fatalf("new plan: %v\n%s", err, out)
+	}
+	b, _ = os.ReadFile(filepath.Join(bare, "plans", "0002-billing.md"))
+	if !strings.Contains(string(b), "declares no `concerns:`") {
+		t.Errorf("with none declared, the plan says how to declare them:\n%s", b)
+	}
+}
+
+func TestNewSpecLimitsForAnyUnit(t *testing.T) {
+	t.Run("NWARN-B24: Any spec may write its budget in Limits", func(t *testing.T) {})
+	root := t.TempDir()
+	if err, out := runNew(t, "spec", "Importer", "--root", root, "--out", "src/Importer.spec.md", "--with", "limits"); err != nil {
+		t.Fatalf("new spec: %v\n%s", err, out)
+	}
+	b, _ := os.ReadFile(filepath.Join(root, "src", "Importer.spec.md"))
+	if !strings.Contains(string(b), "| Limit | Value | Past it | Why |") {
+		t.Errorf("the Limits table asks value, past it and why:\n%s", b)
+	}
+}

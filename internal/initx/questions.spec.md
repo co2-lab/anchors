@@ -1,6 +1,6 @@
 <!-- @anchors
   code: INQSN
-  updated_at: 2026-12-10
+  updated_at: 2026-12-12
   layer: infra
 -->
 # InitQuestions — describe the human decisions of `init` so an agent can answer them without the terminal UI, and judge every answer
@@ -41,7 +41,7 @@ file conclude that the integration is active.
 
 | Effect | Description |
 | --- | --- |
-| `INQSN-B01` | The questions are, in this order: header, contributing, artifacts, gates, colocation, layers, workflow, repo, labels, governs. |
+| `INQSN-B01` | The questions are, in this order: header, contributing, artifacts, gates, watch, concerns, colocation, layers, workflow, repo, labels, governs. |
 | `INQSN-B02` | Every question carries its identifier, its text, its answer type and what the answer changes; every single-choice question carries its options. |
 | `INQSN-B03` | The defaults come from the inference: the artifacts detected on disk (in name order), whether the project is colocated, and the code layers of the inferred configuration as both the options and the default of the layers question; with no proposal or no configuration, those defaults are empty. |
 | `INQSN-B04` | The work queue is chosen among `local`, `manual` and `github`, `local` by default. |
@@ -54,6 +54,7 @@ file conclude that the integration is active.
 | `INQSN-B11` | The artifacts question offers exactly the artifact options (ARCHR-B01), code included, so an answer of code is accepted. |
 | `INQSN-B12` | The question texts, their reasons and the refusal details are written in the project's language. |
 | `INQSN-B13` | The question of what to watch — the `disk:` and `processes:` blocks suggested from the stack — comes after the gates, as a confirmation answered yes by default. (`Questions`, `ValidateAnswers`) |
+| `INQSN-B14` | The question of the concerns — the starting `concerns:` list every plan answers — comes after the question of what to watch, as a confirmation answered yes by default. (`Questions`, `ValidateAnswers`) |
 
 ## Invariants
 

@@ -198,6 +198,7 @@ var checkersWithGraph = map[string]func(content string, n mapx.Node, root string
 	"unit-complete":            checkUnitComplete,
 	"plan-seeds-valid":         checkPlanSeedsValid,
 	"plan-source-declared":     checkPlanSourceDeclared,
+	"plan-concerns":            checkPlanConcerns,
 	"phase-ordered":            checkPhaseOrdered,
 	"phase-exists":             checkPhaseExists,
 	"parent-valid":             checkParentValid,

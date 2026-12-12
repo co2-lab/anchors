@@ -2,7 +2,7 @@
 # @anchors
 #   code: DGFDF
 #   ref: DFGTD
-#   updated_at: 2026-12-05
+#   updated_at: 2026-12-12
 #   layer: feature
 
 @DFGTD
@@ -126,7 +126,7 @@ Feature: DefaultGates — the gates a project is born with, by artifact and by p
     When the default gates are seeded
     Then docs-fresh, the doctrine, flag and failure gates, feature-spec-match, test-feature-match, doc-required and plan-change-justified are seeded
     And plan-change-justified runs on specs alone
-    And plan-seeds-valid, plan-source-declared, plan-doctrine-exists, plan-revised and phase-ordered are not seeded
+    And plan-seeds-valid, plan-source-declared, plan-concerns, plan-doctrine-exists, plan-revised and phase-ordered are not seeded
 
   @DFGTD-B15 @unit-level
   Scenario: The gate names registered for the vocabulary check are the full catalog

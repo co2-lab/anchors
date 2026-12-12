@@ -252,8 +252,8 @@ var specTemplate = template{
 			Purpose: "Unidade de API: como quem chama se autentica — o esquema, por onde a credencial viaja e os escopos. A regra de negócio de quem pode (dono do dado, plano) fica em `auth`.",
 			Body:    "## Segurança\n| Esquema | Tipo | Onde | Escopos |\n| --- | --- | --- | --- |\n| TODO: um nome | TODO: apiKey / http bearer / oauth2 | TODO: header x-api-key | — |\n\n"},
 		{Key: "limits", Title: "Limites", Default: false,
-			Purpose: "Unidade de API: os limites que quem chama encontra — taxa, timeout, corpo máximo, chave de idempotência, tamanho de página. Cada um é uma decisão contra a qual o cliente programa; não escrito, é descoberto em produção.",
-			Body:    "## Limites\n| Limite | Valor | Por quê |\n| --- | --- | --- |\n| TODO: taxa / timeout / corpo máximo / idempotência | TODO | TODO |\n\n"},
+			Purpose: "Qualquer unidade com ORÇAMENTO — tempo de resposta, memória, volume, taxa, tamanho — e, numa API, os limites que quem chama encontra (timeout, corpo máximo, idempotência, página). Cada limite diz o valor, o que acontece além dele e por quê; não escrito, é descoberto em produção.",
+			Body:    "## Limites\n| Limite | Valor | Além dele | Por quê |\n| --- | --- | --- | --- |\n| TODO: tempo / memória / volume / taxa | TODO | TODO: recusa, degrada, enfileira | TODO |\n\n"},
 		// ─── AS SEÇÕES DE CRUZAMENTO DA UNIDADE DE INTERFACE ──────────────────────────
 		//
 		// As sete seções abaixo voltaram ao catálogo depois de terem sido cortadas na
@@ -622,6 +622,12 @@ var planTemplate = template{
 				"- `caminho/Unidade.spec.md` — TODO o que ela descreve\n\n" +
 				"### {id}-W02 — TODO nome da segunda fase (depende de {id}-W01)\n\n" +
 				"TODO: por que esta fase só começa depois da anterior.\n\n"},
+
+		{Key: "concerns", Title: "Critérios transversais (o que o projeto declara em `concerns:`)", Default: true,
+			Purpose: "Cada critério que o projeto declara em `concerns:` (segurança, desempenho…) " +
+				"respondido numa linha: a spec, doutrina ou risco que o carrega, ou por que não se " +
+				"aplica. Um plano que nunca pesou um assunto fecha tão bem quanto um que pesou.",
+			Body: "## Critérios transversais\n\n{CONCERNS}\n"},
 
 		{Key: "out-of-scope", Title: "Fora de escopo (o que este plano NÃO faz)", Default: true,
 			Purpose: "O que alguém razoavelmente esperaria daqui e não vai encontrar, com o lugar " +

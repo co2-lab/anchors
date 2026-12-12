@@ -1,6 +1,6 @@
 <!-- @anchors
   code: GVGDG
-  updated_at: 2026-12-07
+  updated_at: 2026-12-12
   layer: comando
 -->
 # GovernanceGuides — the guides an agent reads to operate Anchors, and the contracts other code relies on
@@ -69,6 +69,8 @@ The review and work guides are also the two that tell an agent what to do with w
 | `GVGDG-B40` | `anchors guide spec` teaches how a failure that happened is concluded on its line — `@cause: <what> → <CODE>-B07` naming the rule that now decides the case, with the gate that asks it, `@resilient: <why>`, `@observing: <what was ruled out>`. |
 | `GVGDG-B41` | `anchors guide work` teaches what to do when a push or a pull request is refused for propagation: bring the source into the destination first, never `--no-verify`, and `anchors branch propagation` to see what is missing. |
 | `GVGDG-B42` | `anchors guide gates` teaches how a costly gate runs only where and when it is needed — `when`, `cost`, `skip_on`, `scope`, and `cache` with `inputs`, `inputs_only`, `per_file`, `failures` and `ci` —, that a tool depending on something outside the project declares no cache, that a tool which measured nothing exits 77, `--no-cache`, `--timing`, `--fail-fast` with `verify.fail_fast`, and that the commit-msg replays the pre-commit's verdict; `anchors guide gates <gate>` says the phases that charge a gate, what keeps its verdict when it declares a cache, and points a costly tool with no cache to it. (`listGates`, `explainGate`) |
+| `GVGDG-B43` | The plan guide says how a plan answers each concern the project declares in `concerns:` — `@concern <name>: <answer>`, the carrier or "does not apply" with the reason —, that `plan-concerns` asks every open plan, and that a closed plan is revised by a new plan. |
+| `GVGDG-B44` | The spec guide says that any unit with a budget writes it in `Limits` — value, what happens past it and why —, and that a unit carrying a threat's control or a classified datum cites the record's code, naming `threat-controlled`, `data-class-honoured` and the plan's `@concern` lines. |
 | `GVGDG-B21` | The spec guide ties every validation of a visual unit to a State Flow transition (or `@no-state: <reason>`) and every error to the message it shows (or `@no-message: <reason>`), and the test and feature guides ask a visual-regression capture of every message as of every state. |
 | `GVGDG-B20` | The test guide strongly recommends a contract test for every API unit, validating the API against the OpenAPI compiled from the specs with the language's own tool, named by `{CODE}-CT`, loading the document instead of copying it, and asserting each error response's status, code and message. |
 | `GVGDG-B19` | The test guide strongly recommends a visual-regression test for every state a visual unit's spec registers, tied both ways — a VR scenario per state, a VR test naming `{CODE}-VR-<state>` and a baseline image per scenario, every scenario of a state and every test of a scenario, a state with no visual value exempted by `@no-vr: <reason>` on its line —, the spec guide points every state of a visual unit to it, and the feature guide asks for one VR scenario per state. |

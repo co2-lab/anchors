@@ -2,7 +2,7 @@
 # @anchors
 #   code: CHFTA
 #   ref: CGPCH
-#   updated_at: 2026-12-10
+#   updated_at: 2026-12-12
 #   layer: feature
 
 @CGPCH
@@ -756,6 +756,12 @@ Feature: CheckGatePipeline — confronts the map's nodes against the declared ga
     Given a project whose saved disk measure has an output over its limit, and one with nothing past
     When the resource lines are asked
     Then the first says the output with where to look, and the second says nothing
+
+  @CGPCH-B112 @unit-level
+  Scenario: The last check is kept and read without running the gates
+    Given a repository where a check ran over its whole scope
+    When the last check is read as JSON, as a summary, and for the changed scope no check ran
+    Then the JSON holds the report with when it ran, the commit and the branch, the summary names them, and the changed scope exits 4 saying how to make one
 
   @CGPCH-B111 @unit-level
   Scenario: An incremental check is barred only by its own targets' judgments

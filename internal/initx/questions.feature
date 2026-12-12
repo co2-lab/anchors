@@ -2,7 +2,7 @@
 # @anchors
 #   code: QSFTQ
 #   ref: INQSN
-#   updated_at: 2026-12-10
+#   updated_at: 2026-12-12
 #   layer: feature
 
 @INQSN
@@ -12,7 +12,7 @@ Feature: InitQuestions — describe the human decisions of `init` so an agent ca
   Scenario: The questions come in the order of the terminal UI
     Given an inference proposal with no configuration
     When the questions are built
-    Then their identifiers are header, contributing, artifacts, gates, colocation, layers, workflow, repo, labels, governs in that order
+    Then their identifiers are header, contributing, artifacts, gates, watch, concerns, colocation, layers, workflow, repo, labels, governs in that order
 
   @INQSN-B02 @unit-level
   Scenario: Every question carries what the agent needs to decide
@@ -110,3 +110,9 @@ Feature: InitQuestions — describe the human decisions of `init` so an agent ca
     Given the questions of init
     When the watch question is read and left unanswered
     Then it follows the gates, is a confirmation, and is yes by default
+
+  @INQSN-B14 @unit-level
+  Scenario: The concerns are asked after what to watch
+    Given the questions of init
+    When the concerns question is read and answered no
+    Then it follows the watch question, is a confirmation yes by default, and the answer no is kept

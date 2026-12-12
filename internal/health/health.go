@@ -89,6 +89,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkMinVersion(cfg)...)
 	r.Findings = append(r.Findings, checkSignalsUntracked(root)...)
 	r.Findings = append(r.Findings, checkPropagationPending(cfg, root)...)
+	r.Findings = append(r.Findings, checkConcerns(cfg, g)...)
 	r.Findings = append(r.Findings, checkDisk(cfg, root)...)
 	r.Findings = append(r.Findings, checkProcesses(cfg, root)...)
 	sortFindings(r.Findings)

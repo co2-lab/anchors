@@ -2,7 +2,7 @@
 # @anchors
 #   code: GGFGV
 #   ref: GVGDG
-#   updated_at: 2026-12-07
+#   updated_at: 2026-12-12
 #   layer: feature
 
 @GVGDG
@@ -212,6 +212,18 @@ Feature: GovernanceGuides — the guides an agent reads to operate Anchors, and 
     Given the plan guide
     When it is printed
     Then it says to record work the plan does not list with --unplanned, without rewriting the plan
+
+  @GVGDG-B44 @unit-level
+  Scenario: The spec guide asks budgets in Limits and cites the risk records
+    Given the spec guide
+    When it is printed
+    Then it asks any unit with a budget for Limits with what happens past each one, and a unit carrying a control or a classified datum to cite its record, naming threat-controlled, data-class-honoured and the plan's concern lines
+
+  @GVGDG-B43 @unit-level
+  Scenario: The plan guide says how a plan answers the declared concerns
+    Given the plan guide
+    When it is printed
+    Then it shows the concern answer line, the carrier and the "does not apply" forms, the plan-concerns gate, and that a closed plan is revised by a new plan
 
   @GVGDG-B30 @unit-level
   Scenario: The gates guide explains the project's gates

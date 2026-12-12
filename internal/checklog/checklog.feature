@@ -2,7 +2,7 @@
 # @anchors
 #   code: CHFTE
 #   ref: CHLGC
-#   updated_at: 2026-10-03
+#   updated_at: 2026-12-12
 #   layer: feature
 
 @CHLGC
@@ -44,6 +44,12 @@ Feature: CheckLog — the check's output mirrored to a file, so it can be reread
     Given dirty-file counts of 0, 1 and 5
     When a header is built for each
     Then the tree lines read "clean", "1 modified file" and "5 modified file(s)"
+
+  @CHLGC-B07 @unit-level
+  Scenario: The last result of a scope is kept as JSON, whole
+    Given a result kept for the all scope
+    When it is read back, and the changed scope is read
+    Then the all scope returns what was kept, no temporary file is left, and the changed scope does not exist
 
   @CHLGC-I01 @unit-level
   Scenario: The changed-files mirror leaves the full snapshot intact

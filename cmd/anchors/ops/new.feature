@@ -2,7 +2,7 @@
 # @anchors
 #   code: NWFTN
 #   ref: NWARN
-#   updated_at: 2026-12-04
+#   updated_at: 2026-12-12
 #   layer: feature
 
 @NWARN
@@ -166,4 +166,17 @@ Feature: NewArtifact — a new artifact is born beside its unit, with a resolved
     Given every spec section of the catalog and every spec preset
     When each is rendered
     Then none writes a Dependencies section nor cites a DEPn
+
+  @NWARN-B24 @unit-level
+  Scenario: Any spec may write its budget in Limits
+    Given a spec of no preset created with the Limits section
+    When it is rendered
+    Then the Limits table asks each limit's value, what happens past it and why
+
+  @NWARN-B23 @unit-level
+  Scenario: A plan is born asking each declared concern
+    Given a project declaring the concerns security, with a question, and performance
+    When a plan is created, and then a plan in a project declaring none
+    Then the first holds one TODO answer line per concern, security's with its question
+    And the second says how to declare the concerns
 

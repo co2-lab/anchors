@@ -1,6 +1,6 @@
 <!-- @anchors
   code: DMLDD
-  updated_at: 2026-12-07
+  updated_at: 2026-12-12
   layer: infra
 -->
 # DemandLedger — the project's progress file: demands, stages and weighted tasks, written only by Anchors
@@ -48,6 +48,7 @@ plan as a demand with one stage per phase, and moves the per-plan `-progress.md`
 | `DMLDD-B17` | A demand with no task is removed, its empty stages with it; one that still holds a task, or an unknown one, is refused. Across a merge, a demand of the base one side removed stays removed while the other side left it with no task; given a task on either side, it is kept with the task. (`DropDemand`, `Merge`) |
 | `DMLDD-B18` | A plan is developed by one demand: replanning a demand to a plan another demand develops is refused, naming that demand, and tracking a plan already developed is refused; plan paths are kept and compared clean — slashes, no `./`, no doubled separator. (`Replan`, `PlanDemand`) |
 | `DMLDD-B19` | A demand is loose when the file of its plan is not on disk, or when an earlier demand develops the same plan; a demand with no plan never is. A loose demand says so with the way out — `replan` or `drop`. (`LooseDemands`, `Loose`) |
+| `DMLDD-B20` | A plan is closed when its demand holds work and every task that counts is done, or when a freeze covers it; a plan with no demand, or whose work is not over, is open. (`PlanClosed`, `Demand.Closed`) |
 
 ## Errors
 

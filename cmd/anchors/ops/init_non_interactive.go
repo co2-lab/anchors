@@ -35,6 +35,7 @@ type flagsInit struct {
 	repo         string
 	labels       []string
 	watch        bool
+	concerns     bool
 }
 
 // flagAnswers converte as flags em Respostas, consultando quais foram REALMENTE
@@ -53,6 +54,9 @@ func flagAnswers(cmd *cobra.Command, f *flagsInit) (initx.Respostas, error) {
 	}
 	if cmd.Flags().Changed("watch") {
 		r.Watch = &f.watch
+	}
+	if cmd.Flags().Changed("concerns") {
+		r.Concerns = &f.concerns
 	}
 	if cmd.Flags().Changed("colocation") {
 		r.Colocation = &f.colocation
@@ -197,6 +201,9 @@ func applyAnswers(root string, p *initx.Proposal, status []initx.StatusResposta,
 	}
 	if sim, _ := valor("watch").(bool); sim {
 		cfg.Disk, cfg.Processes = initx.WatchSuggestion(root)
+	}
+	if sim, _ := valor("concerns").(bool); sim {
+		cfg.Concerns = initx.DefaultConcerns()
 	}
 	colocado, _ := valor("colocation").(bool)
 	initx.ApplyColocation(cfg, colocado, artefatos, p.TestTemplate())

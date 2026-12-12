@@ -648,3 +648,34 @@ func TestLooseDemands(t *testing.T) {
 		t.Errorf("a shared plan names the first demand, with the way out: %s", s)
 	}
 }
+
+func TestPlanClosed(t *testing.T) {
+	t.Run("DMLDD-B20: A plan whose work is over, or frozen, is closed", func(t *testing.T) {})
+	f := &File{}
+	done, _ := f.AddDemand("Done", "plans/done.md")
+	a, _ := f.AddTask(done, "first", 1, false)
+	b, _ := f.AddTask(done, "dropped", 2, false)
+	_ = f.Done(a, "agent:x", "2026-12-12")
+	_ = f.Cancel(b, "not needed")
+	open, _ := f.AddDemand("Open", "plans/open.md")
+	c, _ := f.AddTask(open, "first", 1, false)
+	d, _ := f.AddTask(open, "second", 1, false)
+	_ = f.Done(c, "agent:x", "2026-12-12")
+	_ = d
+	_, _ = f.AddDemand("Empty", "plans/empty.md")
+	frozen, _ := f.AddDemand("Frozen", "plans/frozen.md")
+	_, _ = f.AddTask(frozen, "never", 1, false)
+	f.Demand(frozen).Frozen = "frozen: paused"
+	for plan, want := range map[string]bool{
+		"plans/done.md": true, "plans/frozen.md": true,
+		"plans/open.md": false, "plans/empty.md": false, "plans/none.md": false,
+	} {
+		if got := f.PlanClosed(plan); got != want {
+			t.Errorf("PlanClosed(%s) = %v, want %v", plan, got, want)
+		}
+	}
+	var none *File
+	if none.PlanClosed("plans/done.md") {
+		t.Error("no progress file closes no plan")
+	}
+}

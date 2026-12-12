@@ -13,6 +13,10 @@ import (
 // ExitNotGoverned é o código de saída para "este caminho não é regido pela Estrutura".
 const ExitNotGoverned = 3
 
+// ExitNoLastCheck is the exit code of `anchors check --last` when no check of that scope has
+// written its result yet: whoever automates tells "nothing to read" from "the gates failed".
+const ExitNoLastCheck = 4
+
 // ErrNotGoverned indica que o caminho não é regido pela Estrutura.
 type ErrNotGoverned struct {
 	Path string

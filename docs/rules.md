@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:6f51044b2ceac3b6 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:1b2d350954bb8808 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1572,6 +1572,10 @@ in `layers/`.
 
 - [GVGDG-B42 — `anchors guide gates` teaches how a costly gate runs only where and when it is needed — `when`, `cost`, `skip_on`, `scope`, and `cache` with `inputs`, `inputs_only`, `per_file`, `failures` and `ci` —, that a tool depending on something outside the project declares no cache, that a tool which measured nothing exits 77, `--no-cache`, `--timing`, `--fail-fast` with `verify.fail_fast`, and that the commit-msg replays the pre-commit's verdict; `anchors guide gates <gate>` says the phases that charge a gate, what keeps its verdict when it declares a cache, and points a costly tool with no cache to it. (`listGates`, `explainGate`)](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
+- [GVGDG-B43 — The plan guide says how a plan answers each concern the project declares in `concerns:` — `@concern <name>: <answer>`, the carrier or "does not apply" with the reason —, that `plan-concerns` asks every open plan, and that a closed plan is revised by a new plan.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+
+- [GVGDG-B44 — The spec guide says that any unit with a budget writes it in `Limits` — value, what happens past it and why —, and that a unit carrying a threat's control or a classified datum cites the record's code, naming `threat-controlled`, `data-class-honoured` and the plan's `@concern` lines.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+
 - [GVGDG-B21 — The spec guide ties every validation of a visual unit to a State Flow transition (or `@no-state: <reason>`) and every error to the message it shows (or `@no-message: <reason>`), and the test and feature guides ask a visual-regression capture of every message as of every state.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B20 — The test guide strongly recommends a contract test for every API unit, validating the API against the OpenAPI compiled from the specs with the language's own tool, named by `{CODE}-CT`, loading the document instead of copying it, and asserting each error response's status, code and message.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
@@ -2468,6 +2472,8 @@ in `layers/`.
 
 - [INWZN-B26 — After the gates, the wizard asks whether to write the `disk:` and `processes:` blocks suggested from the stack; a yes writes them and says where to edit them. (`runInit`, `WatchSuggestion`)](layers/comando.md#inwzn--initwizard--the-interactive-init-walks-a-person-from-an-unconfigured-directory-to-a-reviewed-anchorsyaml-and-writes-nothing-on-answers-nobody-gave)
 
+- [INWZN-B27 — After what to watch, the wizard asks whether to write the starting `concerns:` list every plan answers; a yes writes it and says where to edit it.](layers/comando.md#inwzn--initwizard--the-interactive-init-walks-a-person-from-an-unconfigured-directory-to-a-reviewed-anchorsyaml-and-writes-nothing-on-answers-nobody-gave)
+
 - [INWZN-I01 — When any prompt of the init cannot run, the init writes no configuration and no guide, creates no repository and no commit, and fails naming `--non-interactive`.](layers/comando.md#inwzn--initwizard--the-interactive-init-walks-a-person-from-an-unconfigured-directory-to-a-reviewed-anchorsyaml-and-writes-nothing-on-answers-nobody-gave)
 
 - [INWZN-X01 — The init never initializes a repository nor commits without an explicit yes.](layers/comando.md#inwzn--initwizard--the-interactive-init-walks-a-person-from-an-unconfigured-directory-to-a-reviewed-anchorsyaml-and-writes-nothing-on-answers-nobody-gave)
@@ -2649,6 +2655,10 @@ in `layers/`.
 - [NWARN-B21 — Two sections of one rule letter never define the same code: the rules section keeps its codes, and another section of the letter takes the next free number for each code it would repeat — a section that only cites codes is left as it is. When the layer names its rules section and gives a section of the rules' letter no title of its own, that section goes inside the rules section as a subsection under its catalog title, instead of opening a second section under the letter's first title.](layers/comando.md#nwarn--newartifact--a-new-artifact-is-born-beside-its-unit-with-a-resolved-identity-and-the-sections-of-the-projects-ruler)
 
 - [NWARN-B22 — No spec template or preset writes a Dependencies section, and the rule uses' example cites no `DEPn`: a spec precedes the code, and the files a unit imports are declared where the import is.](layers/comando.md#nwarn--newartifact--a-new-artifact-is-born-beside-its-unit-with-a-resolved-identity-and-the-sections-of-the-projects-ruler)
+
+- [NWARN-B23 — A plan is born with a cross-cutting concerns section holding one `@concern <name>: TODO` line per concern the project declares, each carrying the concern's question; with none declared, the section says how to declare them. (`concernLines`)](layers/comando.md#nwarn--newartifact--a-new-artifact-is-born-beside-its-unit-with-a-resolved-identity-and-the-sections-of-the-projects-ruler)
+
+- [NWARN-B24 — The Limits section is offered to any spec, not only to an API: its table asks each limit's value, what happens past it and why.](layers/comando.md#nwarn--newartifact--a-new-artifact-is-born-beside-its-unit-with-a-resolved-identity-and-the-sections-of-the-projects-ruler)
 
 - [NWARN-I01 — A refused `new` leaves nothing behind in the tree.](layers/comando.md#nwarn--newartifact--a-new-artifact-is-born-beside-its-unit-with-a-resolved-identity-and-the-sections-of-the-projects-ruler)
 
@@ -2973,6 +2983,8 @@ in `layers/`.
 - [CGPCH-B110 — Outside the commit hook, the check says each limit the project declared that its disk — from the saved measure and the free space read now — or its watched processes, past their age, are past, a line each with where to look; it measures nothing. (`resourceLines`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-B111 — An incremental check is barred only by the judgments awaiting a verdict for the targets it confronted; the ones earlier runs or a full sweep queued stay in the queue, listed by `judge --pending`, and bar no commit that did not touch them. (`queuedJudgmentsOf`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
+- [CGPCH-B112 — Every check that runs its gates keeps its result as the last of its scope — the `anchors.check/v1` report plus `checked_at`, the full `commit` and the `branch` —, and `--last` (`all` by default, or `=changed`) prints it without running a gate: the JSON as kept with `--json`, a summary line without; with none kept it says how to make one and exits 4. (`keepLastCheck`, `printLastCheck`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-B07 — Only the gates of the requested phase and category are charged; when none is left, the check says so and runs nothing.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
@@ -3833,6 +3845,16 @@ in `layers/`.
 - [CMMNT-I01 — Blanking never changes a content's length nor the place of a line break: an offset or a line number read on the blanked content is the original's.](layers/config.md#cmmnt--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
 
 - [CMMNT-X01 — No language's comment is built in.](layers/config.md#cmmnt--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
+
+### [CNCRN — Concerns — the subjects every open plan answers](layers/config.md#cncrn--concerns--the-subjects-every-open-plan-answers)
+
+- [CNCRN-B01 — A concern declares its name and an optional question; the names are read in the declared order, and a concern's question by its name — empty when it has none or is not declared. (`ConcernNames`, `ConcernAsk`)](layers/config.md#cncrn--concerns--the-subjects-every-open-plan-answers)
+
+- [CNCRN-B02 — A name outside the grammar, or declared twice, refuses the file, naming the concern and how a plan cites it. (`validateConcerns`)](layers/config.md#cncrn--concerns--the-subjects-every-open-plan-answers)
+
+- [CNCRN-E01 — REF[CNCRN-B02]: a name outside the grammar, or repeated, refuses the file before any gate reads it](layers/config.md#cncrn--concerns--the-subjects-every-open-plan-answers)
+
+- [CNCRN-E02 — REF[CNCRN-B01]: with no configuration, no concern is declared and no question is read](layers/config.md#cncrn--concerns--the-subjects-every-open-plan-answers)
 
 ### [CNFGO — Config — loads the project's anchors.yaml, refuses what it cannot honour, and answers every setting with its default](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
@@ -6380,6 +6402,22 @@ in `layers/`.
 
 - [PCJPL-E01 — REF[PCJPL-B13]: a git that cannot report the changed files is the outside-a-repository case B13 answers: the caller's list is trusted](layers/gate.md#pcjpl--planchangejustified--a-modified-plan-or-spec-must-declare-why-it-changed)
 
+### [PLCNP — PlanConcerns — an open plan answers every concern the project declares](layers/gate.md#plcnp--planconcerns--an-open-plan-answers-every-concern-the-project-declares)
+
+- [PLCNP-B01 — A declared concern the plan does not answer FAILS, naming the concern and its question. (`checkPlanConcerns`)](layers/gate.md#plcnp--planconcerns--an-open-plan-answers-every-concern-the-project-declares)
+
+- [PLCNP-B02 — An answer is a line `@concern <name>: <answer>`, read after list, quote or emphasis marks; an answer that is empty or starts with TODO counts as not answered and is named as still TODO. (`ConcernAnswers`)](layers/gate.md#plcnp--planconcerns--an-open-plan-answers-every-concern-the-project-declares)
+
+- [PLCNP-B03 — With every declared concern answered, the gate passes, saying how many.](layers/gate.md#plcnp--planconcerns--an-open-plan-answers-every-concern-the-project-declares)
+
+- [PLCNP-B04 — An answer naming a concern the project does not declare fails, naming the declared ones — a typo, or a concern to add.](layers/gate.md#plcnp--planconcerns--an-open-plan-answers-every-concern-the-project-declares)
+
+- [PLCNP-B05 — A closed plan — its demand's work done, or frozen — is skipped: it is the record of what was decided. A plan with no demand is open.](layers/gate.md#plcnp--planconcerns--an-open-plan-answers-every-concern-the-project-declares)
+
+- [PLCNP-B06 — With no `concerns:` declared, or on an artifact that is not a plan, the gate skips: there is nothing for a plan to answer.](layers/gate.md#plcnp--planconcerns--an-open-plan-answers-every-concern-the-project-declares)
+
+- [PLCNP-B07 — The failing message shows both ways to answer — the carrier, or "does not apply" with the reason — and points at `anchors guide plan`.](layers/gate.md#plcnp--planconcerns--an-open-plan-answers-every-concern-the-project-declares)
+
 ### [PLRVP — PlanRevised — mutual revision visibility between superseded and revising plans](layers/gate.md#plrvp--planrevised--mutual-revision-visibility-between-superseded-and-revising-plans)
 
 - [PLRVP-B01 — When the confronted node is not a plan, the gate skips confrontation.](layers/gate.md#plrvp--planrevised--mutual-revision-visibility-between-superseded-and-revising-plans)
@@ -7988,6 +8026,8 @@ in `layers/`.
 
 - [CHLGC-B06 — The tree line reads `clean` for zero modified files, `1 modified file` for one, and `N modified file(s)` for more.](layers/infra.md#chlgc--checklog--the-checks-output-mirrored-to-a-file-so-it-can-be-reread-without-re-running)
 
+- [CHLGC-B07 — The last result of a scope is kept as JSON in `.anchors/check-last-all.json` or `.anchors/check-last-changed.json`, written beside and moved over the file so a reader never sees half of it; reading a scope no check wrote says it does not exist. (`LastName`, `LastPath`, `WriteLast`, `ReadLast`)](layers/infra.md#chlgc--checklog--the-checks-output-mirrored-to-a-file-so-it-can-be-reread-without-re-running)
+
 - [CHLGC-I01 — The two scopes never overwrite each other: a changed-files check leaves the full snapshot intact.](layers/infra.md#chlgc--checklog--the-checks-output-mirrored-to-a-file-so-it-can-be-reread-without-re-running)
 
 - [CHLGC-X01 — The header never claims a clean tree it could not count: a negative count reads `unknown`.](layers/infra.md#chlgc--checklog--the-checks-output-mirrored-to-a-file-so-it-can-be-reread-without-re-running)
@@ -8207,6 +8247,10 @@ in `layers/`.
 - [APRCP-E01 — The platform refuses the protection update.](layers/infra.md#aprcp--approvalreachable--the-doctor-says-when-the-required-approval-can-never-be-given-and-how-to-get-out)
 
 - [APRCP-E02 — REF[APRCP-B02]: an unreadable answer of the platform while deciding the bypass is a refusal with its reason, not an error](layers/infra.md#aprcp--approvalreachable--the-doctor-says-when-the-required-approval-can-never-be-given-and-how-to-get-out)
+
+### [CNHLC — ConcernsHealth — the doctor tells a project with plans that no concern is declared](layers/infra.md#cnhlc--concernshealth--the-doctor-tells-a-project-with-plans-that-no-concern-is-declared)
+
+- [CNHLC-B01 — A map holding a plan, with no `concerns:` declared, yields one Info finding `concerns-undeclared` showing how to declare them and naming `plan-concerns`; with concerns declared, with no plan or with no map, nothing is said. (`checkConcerns`)](layers/infra.md#cnhlc--concernshealth--the-doctor-tells-a-project-with-plans-that-no-concern-is-declared)
 
 ### [DSHLD — DiskHealth — the doctor says what the project holds on disk past its limits](layers/infra.md#dshld--diskhealth--the-doctor-says-what-the-project-holds-on-disk-past-its-limits)
 
@@ -8496,6 +8540,10 @@ in `layers/`.
 
 - [INDCN-X01 — REF[INDCN-B02]: this unit never removes an artifact layer; artifact layers belong to the artifact choice (ARCHR-B04)](layers/infra.md#indcn--initdecisions--the-pure-decisions-of-init-over-the-proposed-configuration-code-layers-tags-and-governs-rules)
 
+### [DFCND — DefaultConcerns — the starting list of concerns init offers](layers/infra.md#dfcnd--defaultconcerns--the-starting-list-of-concerns-init-offers)
+
+- [DFCND-B01 — The list is security, performance, privacy, observability and accessibility, in that order, each with a question in the language of the run; every name passes the configuration's grammar. (`DefaultConcerns`)](layers/infra.md#dfcnd--defaultconcerns--the-starting-list-of-concerns-init-offers)
+
 ### [DFGTD — DefaultGates — the gates a project is born with, by artifact and by project age, and the canonical gate catalog](layers/infra.md#dfgtd--defaultgates--the-gates-a-project-is-born-with-by-artifact-and-by-project-age-and-the-canonical-gate-catalog)
 
 - [DFGTD-B01 — A project with no artifact chosen is seeded with no gate, new or existing.](layers/infra.md#dfgtd--defaultgates--the-gates-a-project-is-born-with-by-artifact-and-by-project-age-and-the-canonical-gate-catalog)
@@ -8760,7 +8808,7 @@ in `layers/`.
 
 ### [INQSN — InitQuestions — describe the human decisions of `init` so an agent can answer them without the terminal UI, and judge every answer](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer)
 
-- [INQSN-B01 — The questions are, in this order: header, contributing, artifacts, gates, colocation, layers, workflow, repo, labels, governs.](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer)
+- [INQSN-B01 — The questions are, in this order: header, contributing, artifacts, gates, watch, concerns, colocation, layers, workflow, repo, labels, governs.](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer)
 
 - [INQSN-B02 — Every question carries its identifier, its text, its answer type and what the answer changes; every single-choice question carries its options.](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer)
 
@@ -8785,6 +8833,8 @@ in `layers/`.
 - [INQSN-B12 — The question texts, their reasons and the refusal details are written in the project's language.](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer)
 
 - [INQSN-B13 — The question of what to watch — the `disk:` and `processes:` blocks suggested from the stack — comes after the gates, as a confirmation answered yes by default. (`Questions`, `ValidateAnswers`)](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer)
+
+- [INQSN-B14 — The question of the concerns — the starting `concerns:` list every plan answers — comes after the question of what to watch, as a confirmation answered yes by default. (`Questions`, `ValidateAnswers`)](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer)
 
 - [INQSN-I01 — Every answer in the set shows up in the verdict, so an answer that was not understood can never pass as accepted in silence.](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer)
 
@@ -9021,6 +9071,8 @@ in `layers/`.
 - [DMLDD-B18 — A plan is developed by one demand: replanning a demand to a plan another demand develops is refused, naming that demand, and tracking a plan already developed is refused; plan paths are kept and compared clean — slashes, no `./`, no doubled separator. (`Replan`, `PlanDemand`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 - [DMLDD-B19 — A demand is loose when the file of its plan is not on disk, or when an earlier demand develops the same plan; a demand with no plan never is. A loose demand says so with the way out — `replan` or `drop`. (`LooseDemands`, `Loose`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+
+- [DMLDD-B20 — A plan is closed when its demand holds work and every task that counts is done, or when a freeze covers it; a plan with no demand, or whose work is not over, is open. (`PlanClosed`, `Demand.Closed`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 - [DMLDD-E01 — The file's content does not match its sum, or holds a line this unit does not write.](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 

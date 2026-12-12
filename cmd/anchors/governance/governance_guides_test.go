@@ -734,6 +734,26 @@ func TestPlanGuide_unplannedWork(t *testing.T) {
 	}
 }
 
+func TestPlanGuide_concerns(t *testing.T) {
+	t.Run("GVGDG-B43: The plan guide says how a plan answers the declared concerns", func(t *testing.T) {})
+	g := guideOut(t, "plan")
+	for _, want := range []string{"Cross-cutting concerns", "`concerns:`", "@concern security:", "does not apply", "`plan-concerns`", "revised by a new plan"} {
+		if !strings.Contains(g, want) {
+			t.Errorf("the plan guide lacks %q", want)
+		}
+	}
+}
+
+func TestSpecGuide_limitsAndRisk(t *testing.T) {
+	t.Run("GVGDG-B44: The spec guide asks budgets in Limits and cites the risk records", func(t *testing.T) {})
+	g := guideOut(t, "spec")
+	for _, want := range []string{"Any unit with a BUDGET", "what happens past it", "`threat-controlled`", "`data-class-honoured`", "`@concern`"} {
+		if !strings.Contains(g, want) {
+			t.Errorf("the spec guide lacks %q", want)
+		}
+	}
+}
+
 func TestGatesGuide(t *testing.T) {
 	t.Run("GVGDG-B30: The gates guide explains the project's gates", func(t *testing.T) {})
 	root := t.TempDir()

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:2ea5b19749733529 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:e6f2ba88b3889846 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1426,6 +1426,10 @@ is what the test proves.
 
 - [The plan guide says how to record unplanned work](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B29`
 
+- [The spec guide asks budgets in Limits and cites the risk records](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B44`
+
+- [The plan guide says how a plan answers the declared concerns](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B43`
+
 - [The gates guide explains the project's gates](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B30`
 
 - [The gates guide says a gate runs undeclared, or is switched off](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B33`
@@ -2250,6 +2254,8 @@ is what the test proves.
 
 - [The wizard writes what to watch when asked](layers/comando.md#inwzn--initwizard--the-interactive-init-walks-a-person-from-an-unconfigured-directory-to-a-reviewed-anchorsyaml-and-writes-nothing-on-answers-nobody-gave) `INWZN-B26`
 
+- [The wizard writes the starting concerns when asked](layers/comando.md#inwzn--initwizard--the-interactive-init-walks-a-person-from-an-unconfigured-directory-to-a-reviewed-anchorsyaml-and-writes-nothing-on-answers-nobody-gave) `INWZN-B27`
+
 - [The hooks go where git looks for them](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote) `INHKN-B01`
 
 - [A fresh install writes the four managed hooks, executable](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote) `INHKN-B02`
@@ -2411,6 +2417,10 @@ is what the test proves.
 - [Two sections of one letter never define the same code, and a section of the rules' letter with no title of its own goes inside the rules section the layer names](layers/comando.md#nwarn--newartifact--a-new-artifact-is-born-beside-its-unit-with-a-resolved-identity-and-the-sections-of-the-projects-ruler) `NWARN-B21`
 
 - [No spec template writes a Dependencies section](layers/comando.md#nwarn--newartifact--a-new-artifact-is-born-beside-its-unit-with-a-resolved-identity-and-the-sections-of-the-projects-ruler) `NWARN-B22`
+
+- [Any spec may write its budget in Limits](layers/comando.md#nwarn--newartifact--a-new-artifact-is-born-beside-its-unit-with-a-resolved-identity-and-the-sections-of-the-projects-ruler) `NWARN-B24`
+
+- [A plan is born asking each declared concern](layers/comando.md#nwarn--newartifact--a-new-artifact-is-born-beside-its-unit-with-a-resolved-identity-and-the-sections-of-the-projects-ruler) `NWARN-B23`
 
 - [The catalog holds seven kinds and each is born by new](layers/comando.md#nwtmn--newtemplates--the-catalog-of-artifact-skeletons-which-kinds-exist-their-headers-their-sections-and-the-presets-that-pick-them) `NWTMN-B01`
 
@@ -2911,6 +2921,8 @@ is what the test proves.
 - [With fail-fast, the gates run cheapest group first and stop at the first group that blocks](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B109`
 
 - [The check says the resources past a declared limit](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B110`
+
+- [The last check is kept and read without running the gates](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B112`
 
 - [An incremental check is barred only by its own targets' judgments](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B111`
 
@@ -3499,6 +3511,10 @@ is what the test proves.
 - [No language's comment is built in](layers/config.md#cmmnt--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect) `CMMNT-X01`
 
 - [The examples' entries covering a set of files](layers/config.md#cmmnt--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect) `CMMNT-B07`
+
+- [A concern declares its name and an optional question](layers/config.md#cncrn--concerns--the-subjects-every-open-plan-answers) `CNCRN-B01`
+
+- [A malformed or repeated name refuses the file](layers/config.md#cncrn--concerns--the-subjects-every-open-plan-answers) `CNCRN-B02`
 
 - [An unknown key in the file is a load error naming the key](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B01`
 
@@ -5774,6 +5790,20 @@ is what the test proves.
 
 - [A change only in the header and in renamed codes is mechanical and skips](layers/gate.md#pcjpl--planchangejustified--a-modified-plan-or-spec-must-declare-why-it-changed) `PCJPL-B16`
 
+- [A declared concern the plan does not answer fails](layers/gate.md#plcnp--planconcerns--an-open-plan-answers-every-concern-the-project-declares) `PLCNP-B01`
+
+- [An answer is a marked line, and a TODO answer is not one](layers/gate.md#plcnp--planconcerns--an-open-plan-answers-every-concern-the-project-declares) `PLCNP-B02`
+
+- [A plan answering every declared concern passes](layers/gate.md#plcnp--planconcerns--an-open-plan-answers-every-concern-the-project-declares) `PLCNP-B03`
+
+- [An answer naming an undeclared concern fails](layers/gate.md#plcnp--planconcerns--an-open-plan-answers-every-concern-the-project-declares) `PLCNP-B04`
+
+- [A closed plan is not charged, a plan with no demand is](layers/gate.md#plcnp--planconcerns--an-open-plan-answers-every-concern-the-project-declares) `PLCNP-B05`
+
+- [No declared concern, or no plan, is skipped](layers/gate.md#plcnp--planconcerns--an-open-plan-answers-every-concern-the-project-declares) `PLCNP-B06`
+
+- [The failing message shows how to answer](layers/gate.md#plcnp--planconcerns--an-open-plan-answers-every-concern-the-project-declares) `PLCNP-B07`
+
 - [Non-plan artifacts skip confrontation](layers/gate.md#plrvp--planrevised--mutual-revision-visibility-between-superseded-and-revising-plans) `PLRVP-B01`
 
 - [Confronting without a map graph returns pending](layers/gate.md#plrvp--planrevised--mutual-revision-visibility-between-superseded-and-revising-plans) `PLRVP-B02`
@@ -7240,6 +7270,8 @@ is what the test proves.
 
 - [The tree line reports the real count](layers/infra.md#chlgc--checklog--the-checks-output-mirrored-to-a-file-so-it-can-be-reread-without-re-running) `CHLGC-B06`
 
+- [The last result of a scope is kept as JSON, whole](layers/infra.md#chlgc--checklog--the-checks-output-mirrored-to-a-file-so-it-can-be-reread-without-re-running) `CHLGC-B07`
+
 - [The changed-files mirror leaves the full snapshot intact](layers/infra.md#chlgc--checklog--the-checks-output-mirrored-to-a-file-so-it-can-be-reread-without-re-running) `CHLGC-I01`
 
 - [A tree that could not be counted is never called clean](layers/infra.md#chlgc--checklog--the-checks-output-mirrored-to-a-file-so-it-can-be-reread-without-re-running) `CHLGC-X01`
@@ -7429,6 +7461,8 @@ is what the test proves.
 - [The reachability check never changes the branch protection](layers/infra.md#aprcp--approvalreachable--the-doctor-says-when-the-required-approval-can-never-be-given-and-how-to-get-out) `APRCP-X01`
 
 - [A refused protection update names the branch and carries the platform output](layers/infra.md#aprcp--approvalreachable--the-doctor-says-when-the-required-approval-can-never-be-given-and-how-to-get-out) `APRCP-E01`
+
+- [A project with plans and no concerns is told how to declare them](layers/infra.md#cnhlc--concernshealth--the-doctor-tells-a-project-with-plans-that-no-concern-is-declared) `CNHLC-B01`
 
 - [A project that declares nothing is told how to](layers/infra.md#dshld--diskhealth--the-doctor-says-what-the-project-holds-on-disk-past-its-limits) `DSHLD-B01`
 
@@ -7685,6 +7719,8 @@ is what the test proves.
 - [No answer gives no governs rule](layers/infra.md#indcn--initdecisions--the-pure-decisions-of-init-over-the-proposed-configuration-code-layers-tags-and-governs-rules) `INDCN-B05`
 
 - [After pruning, the code layer names are exactly the kept code layers](layers/infra.md#indcn--initdecisions--the-pure-decisions-of-init-over-the-proposed-configuration-code-layers-tags-and-governs-rules) `INDCN-I01`
+
+- [The starting list names five concerns, each with its question](layers/infra.md#dfcnd--defaultconcerns--the-starting-list-of-concerns-init-offers) `DFCND-B01`
 
 - [A project with no artifact chosen is seeded with no gate](layers/infra.md#dfgtd--defaultgates--the-gates-a-project-is-born-with-by-artifact-and-by-project-age-and-the-canonical-gate-catalog) `DFGTD-B01`
 
@@ -7960,6 +7996,8 @@ is what the test proves.
 
 - [What to watch is asked after the gates](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer) `INQSN-B13`
 
+- [The concerns are asked after what to watch](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer) `INQSN-B14`
+
 - [Every suggestion watches the worktrees and the machine](layers/infra.md#wtsgw--watchsuggestion--what-init-offers-the-project-to-watch-from-its-stack) `WTSGW-B01`
 
 - [A JavaScript project is suggested its dependencies and its test workers](layers/infra.md#wtsgw--watchsuggestion--what-init-offers-the-project-to-watch-from-its-stack) `WTSGW-B02`
@@ -8173,6 +8211,8 @@ is what the test proves.
 - [A plan is developed by one demand](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B18`
 
 - [A demand whose plan is gone, or developed by another, is loose](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B19`
+
+- [A plan whose work is over, or frozen, is closed](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B20`
 
 - [A review is written as an entry](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them) `PSHRV-B01`
 

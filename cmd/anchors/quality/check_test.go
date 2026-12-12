@@ -5,6 +5,7 @@
 package quality
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"net/http"
@@ -3444,5 +3445,44 @@ func TestQueuedJudgmentsOf_onlyTheConfronted(t *testing.T) {
 	}
 	if n := queuedJudgments(root); n != 2 {
 		t.Errorf("the queue keeps both: %d", n)
+	}
+}
+
+func TestLastCheck_keptAndRead(t *testing.T) {
+	t.Run("CGPCH-B112: The last check is kept and read without running the gates", func(t *testing.T) {})
+	root := t.TempDir()
+	for _, args := range [][]string{{"init", "-q", "-b", "main"}, {"-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", "x"}} {
+		if out, err := exec.Command("git", append([]string{"-C", root}, args...)...).CombinedOutput(); err != nil {
+			t.Fatalf("git %v: %v %s", args, err, out)
+		}
+	}
+	r := CheckReport{Protocol: CheckProtocol, Scope: "--all", Passed: false, Gates: []GateCounts{{Name: "g", Fail: 1}},
+		Findings: []CheckFinding{{Gate: "g", Target: "a", Verdict: "fail", Blocks: true}}}
+	keepLastCheck(root, true, r, time.Date(2026, 12, 12, 10, 0, 0, 0, time.UTC))
+
+	js := captureStdout(t, func() {
+		if err := printLastCheck(root, "all", true); err != nil {
+			t.Errorf("read the kept check: %v", err)
+		}
+	})
+	var lc LastCheck
+	if err := json.Unmarshal([]byte(js), &lc); err != nil {
+		t.Fatalf("the kept JSON parses: %v\n%s", err, js)
+	}
+	if lc.Protocol != CheckProtocol || lc.CheckedAt != "2026-12-12T10:00:00Z" || len(lc.Commit) != 40 || lc.Branch != "main" || lc.Scope != "--all" {
+		t.Errorf("report with when, commit and branch: %+v", lc)
+	}
+	sum := captureStdout(t, func() { _ = printLastCheck(root, "", false) })
+	if !strings.Contains(sum, lc.Commit[:9]) || !strings.Contains(sum, "main") || !strings.Contains(sum, "1 blocking") {
+		t.Errorf("the summary names the commit, branch and blocking count: %s", sum)
+	}
+	var err error
+	msg := captureStderr(t, func() { err = printLastCheck(root, "changed", true) })
+	var ec common.ExitCode
+	if !errors.As(err, &ec) || ec.Code != 4 || !strings.Contains(msg, "check-last-changed.json") || !strings.Contains(msg, "--changed") {
+		t.Errorf("no kept check exits 4 saying how to make one: %v %s", err, msg)
+	}
+	if err := printLastCheck(root, "weekly", true); err == nil {
+		t.Error("an unknown scope is refused")
 	}
 }

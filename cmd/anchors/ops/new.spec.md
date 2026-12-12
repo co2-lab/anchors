@@ -1,6 +1,6 @@
 <!-- @anchors
   code: NWARN
-  updated_at: 2026-12-04
+  updated_at: 2026-12-12
   layer: comando
 -->
 # NewArtifact — a new artifact is born beside its unit, with a resolved identity and the sections of the project's ruler
@@ -65,6 +65,8 @@ demand of `anchors.progress.md`, one stage per phase.
 | `NWARN-B20` | The screen preset writes the four states of a unit that loads data — loading, empty, load error, loaded — and the failure of its load naming the source, under the titles of the States and Errors sections: a section declared `As` another takes that section's title, the project's own when it renamed it. |
 | `NWARN-B21` | Two sections of one rule letter never define the same code: the rules section keeps its codes, and another section of the letter takes the next free number for each code it would repeat — a section that only cites codes is left as it is. When the layer names its rules section and gives a section of the rules' letter no title of its own, that section goes inside the rules section as a subsection under its catalog title, instead of opening a second section under the letter's first title. |
 | `NWARN-B22` | No spec template or preset writes a Dependencies section, and the rule uses' example cites no `DEPn`: a spec precedes the code, and the files a unit imports are declared where the import is. |
+| `NWARN-B23` | A plan is born with a cross-cutting concerns section holding one `@concern <name>: TODO` line per concern the project declares, each carrying the concern's question; with none declared, the section says how to declare them. (`concernLines`) |
+| `NWARN-B24` | The Limits section is offered to any spec, not only to an API: its table asks each limit's value, what happens past it and why. |
 
 ## Invariants
 

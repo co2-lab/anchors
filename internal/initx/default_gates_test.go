@@ -127,7 +127,7 @@ func TestUnitGatesAreSeededWithoutPlans(t *testing.T) {
 			t.Errorf("%q runs on the unit and must be seeded without plans", want)
 		}
 	}
-	for _, planOnly := range []string{"plan-seeds-valid", "plan-source-declared", "plan-doctrine-exists", "plan-revised", "phase-ordered"} {
+	for _, planOnly := range []string{"plan-seeds-valid", "plan-source-declared", "plan-concerns", "plan-doctrine-exists", "plan-revised", "phase-ordered"} {
 		if names[planOnly] {
 			t.Errorf("%q runs on plans only and must not be seeded without them", planOnly)
 		}

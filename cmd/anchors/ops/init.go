@@ -62,6 +62,7 @@ anchors.yaml. The bulk is inferred; the questions cover only the human decisions
 	cmd.Flags().BoolVar(&f.contributing, "contributing", true, "seed CONTRIBUTING.md when the project has none")
 	cmd.Flags().StringSliceVar(&f.artifacts, "artifacts", nil, "anchor kinds of the project (spec,feature,test,…)")
 	cmd.Flags().BoolVar(&f.gates, "gates", true, "seed the default gates (informational)")
+	cmd.Flags().BoolVar(&f.concerns, "concerns", true, "write a starting concerns: list every plan answers (security, performance, privacy, observability, accessibility)")
 	cmd.Flags().BoolVar(&f.watch, "watch", true, "write the disk: and processes: blocks suggested from the stack (what to watch on disk, the test workers to close)")
 	cmd.Flags().BoolVar(&f.colocation, "colocation", false, "derived files next to the code")
 	cmd.Flags().StringSliceVar(&f.layers, "layers", nil, "code directories to treat as layers")
@@ -195,6 +196,13 @@ func runInit(root string) error {
 	if askConfirmDefault(i18n.T("init.question.watch.text"), true) {
 		cfg.Disk, cfg.Processes = initx.WatchSuggestion(root)
 		fmt.Println(i18n.T("init.watch_note"))
+	}
+
+	// 1.7) CONCERNS — the subjects every plan answers, as a starting list the project edits:
+	// which subjects matter is the project's to say.
+	if askConfirmDefault(i18n.T("init.question.concerns.text"), true) {
+		cfg.Concerns = initx.DefaultConcerns()
+		fmt.Println(i18n.T("init.concerns_note"))
 	}
 
 	// 2) CO-LOCATION — SEMPRE perguntado (texto adaptado a detectado vs. a decidir).

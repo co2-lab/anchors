@@ -107,6 +107,27 @@ The progress file stays out of the map on purpose: it exists to change, and
 no gate should demand a justification from a file whose job is to record that the
 work moved. 'anchors progress summary' shows each plan and its phases with their progress.
 
+### 4b. Cross-cutting concerns
+
+The subjects that cut across every target — security, performance, privacy, observability,
+accessibility, what the project names — are declared once, in ` + "`concerns:`" + ` of
+anchors.yaml, and every open plan answers each one on its own line:
+
+  @concern security: features/auth/Login.spec.md — AUTH-B03 decides who may sign in
+  @concern performance: the Limits section of api/ListOrders.spec.md
+  @concern accessibility: does not apply — a batch job with no screen
+
+The answer names WHERE the subject is carried — the spec, the product doctrine or the risk
+(the ` + "`risk`" + ` module) —, or says why it does not apply. It is not the design: the HOW stays in
+the spec, as always. A plan that never weighed a subject closes as well as one that did, and
+the specs it seeds inherit the silence; ` + "`plan-concerns`" + ` names every concern an open plan
+leaves unanswered. 'anchors new plan' writes one TODO line per declared concern, with its
+question. A closed plan is not charged — it is the record of what was decided.
+
+The project chooses the list (` + "`anchors init`" + ` offers a starting one); Anchors never decides
+which subjects matter. A concern added later reaches the plans still open; the work already
+done under the old list is revised by a new plan, not by rewriting the closed ones.
+
 ### 5. Out of scope
 What this plan deliberately does NOT do. It closes the door to leaking scope. Each
 item here is a temptation named and refused.
@@ -185,6 +206,8 @@ drift of the specs.
 - A plan that lists code files → the spec is missing; go up one level.
 - A plan without "out of scope" → it will leak; name what it does not do.
 - A plan without a "definition of done" → there is no way to know when to stop; add one.
+- A plan silent on a declared concern → the subject was never weighed; answer it, even if
+  the answer is "does not apply" with the reason.
 - A plan that changes the ruler (a guide) in passing → changing a ruler is a plan of its own,
   not a side effect. Separate them.
 `

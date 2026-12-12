@@ -2,7 +2,7 @@
 # @anchors
 #   code: IWFNT
 #   ref: INWZN
-#   updated_at: 2026-12-10
+#   updated_at: 2026-12-12
 #   layer: feature
 
 @INWZN
@@ -197,3 +197,9 @@ Feature: InitWizard — the interactive init walks a person from an unconfigured
     Given a project with code answered through the wizard
     When the watch question is answered yes
     Then the written configuration has a disk and a processes block
+
+  @INWZN-B27 @unit-level
+  Scenario: The wizard writes the starting concerns when asked
+    Given a project where init runs with every question answered
+    When the concerns question is answered yes
+    Then anchors.yaml holds the starting concerns: list, and the run says where to edit it

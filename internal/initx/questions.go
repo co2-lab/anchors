@@ -57,6 +57,8 @@ type Respostas struct {
 	Labels       *[]string
 	// Watch is whether init writes the `disk:` and `processes:` blocks it suggests from the stack.
 	Watch *bool
+	// Concerns is whether init writes the starting `concerns:` list every plan answers.
+	Concerns *bool
 }
 
 // StatusResposta é o veredito de UMA resposta, na saída da segunda chamada. O agente
@@ -137,6 +139,13 @@ func Questions(p *Proposal) []Question {
 			PorQue:  i18n.T("init.question.watch.why"),
 		},
 		{
+			ID:      "concerns",
+			Texto:   i18n.T("init.question.concerns.text"),
+			Tipo:    "confirm",
+			Default: true,
+			PorQue:  i18n.T("init.question.concerns.why"),
+		},
+		{
 			ID:      "colocation",
 			Texto:   i18n.T("init.question.colocation.text"),
 			Tipo:    "confirm",
@@ -206,6 +215,8 @@ func ValidateAnswers(qs []Question, r Respostas) []StatusResposta {
 			st.Valor, st.UsouPada = valorBool(r.Colocation, q.Default)
 		case "watch":
 			st.Valor, st.UsouPada = valorBool(r.Watch, q.Default)
+		case "concerns":
+			st.Valor, st.UsouPada = valorBool(r.Concerns, q.Default)
 		case "artifacts":
 			st.Valor, st.UsouPada, st.Aceita, st.Detalhe = listValue(r.Artifacts, q)
 		case "layers":

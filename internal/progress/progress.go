@@ -861,6 +861,27 @@ func (d *Demand) Settled() bool {
 	return done == 0 || (total > 0 && done >= total)
 }
 
+// Closed says whether a demand's work is over: it holds work, and every task that counts is
+// done — a cancelled task does not count.
+func (d *Demand) Closed() bool {
+	done, total := Totals(d.AllTasks())
+	return total > 0 && done >= total
+}
+
+// PlanClosed says whether a plan is history rather than work to do: its demand is closed, or a
+// freeze covers it. A plan with no demand is not closed — nothing says its work is over.
+func (f *File) PlanClosed(plan string) bool {
+	if f == nil {
+		return false
+	}
+	for _, d := range f.Demands {
+		if d.Plan == plan && (d.Frozen != "" || d.Closed()) {
+			return true
+		}
+	}
+	return false
+}
+
 // Summary is the short view of what is in progress: one row per demand, and one per stage
 // when the demand has stages — never the tasks.
 func Summary(f *File) []Row {

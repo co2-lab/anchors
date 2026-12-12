@@ -426,6 +426,10 @@
         "slug": "docs/gates/plan-source-declared"
       },
       {
+        "label": "plan-concerns",
+        "slug": "docs/gates/plan-concerns"
+      },
+      {
         "label": "plan-revised",
         "slug": "docs/gates/plan-revised"
       },

@@ -327,6 +327,32 @@ header), um estado com cada nome — uma linha com o código do estado e o nome 
 
 ---
 
+## `concerns` — os assuntos que todo plano responde
+
+```yaml
+concerns:
+  - name: security
+    ask: quem pode fazer o quê, que dado fica exposto, e que ameaças se aplicam
+  - name: performance
+    ask: o orçamento de tempo, memória e volume, e o que acontece além dele
+```
+
+Um plano que nunca pesou segurança ou desempenho fecha tão bem quanto um que pesou.
+O [`plan-concerns`](/pt/docs/gates/plan-concerns/) pede a todo plano aberto que responda cada
+critério na sua linha — onde ele é carregado, ou por que não se aplica:
+
+```markdown
+@concern security: features/auth/Login.spec.md — AUTH-B03 decide quem pode entrar
+@concern performance: não se aplica — um lote que roda uma vez por dia
+```
+
+A lista é sua: o `anchors init` oferece segurança, desempenho, privacidade, observabilidade e
+acessibilidade, e o `anchors new plan` escreve uma linha TODO por critério, com a pergunta. Um
+plano fechado (trabalho concluído, ou congelado) não é cobrado. O `anchors doctor` avisa o
+projeto que escreve planos e não declara nenhum.
+
+---
+
 ## `test_bypass` — o que o código pula enquanto um teste roda
 
 ```yaml

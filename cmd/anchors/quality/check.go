@@ -6,6 +6,7 @@ package quality
 
 import (
 	"cmp"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io/fs"
@@ -45,6 +46,7 @@ func newCheckCmd() *cobra.Command {
 	var msgPath string
 	var baseFlag, headFlag, baseMsgs string
 	var asJSON bool
+	var last string
 	cmd := &cobra.Command{
 		Use:   "check",
 		Short: "Run the quality gates (the pipeline)",
@@ -71,6 +73,10 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 			absRoot, err := config.AbsRoot(root)
 			if err != nil {
 				return err
+			}
+			// --last: the result the last check of the scope kept, read and not run again.
+			if cmd.Flags().Changed("last") {
+				return printLastCheck(absRoot, last, asJSON)
 			}
 			// --json: the result in the contract anchors.check/v1 on stdout; the table and
 			// every note a person reads go to stderr.
@@ -332,10 +338,12 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 				return gate.RunWithWaiver(gs, nodes, absRoot, g, cfg, all, dispensa)
 			})
 			profile := gate.Aggregate(results)
+			now := time.Now()
+			r := checkReport(profile, scope, now)
 			if asJSON {
-				r := checkReport(profile, scope, time.Now())
 				report = &r
 			}
+			keepLastCheck(absRoot, all, r, now)
 			printProfile(profile, onlyIssues, showDrift, showSkips)
 			printIdleWaivers(dispensa, results, cfg.Gates)
 			reportTiming(showTiming, profile)
@@ -511,6 +519,8 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 	cmd.Flags().StringVar(&mapPath, "map", "", "path to the map")
 	cmd.Flags().BoolVar(&fromIndex, "index", false, "the gates read the files as the git index has them — what the commit records (the pre-commit mode)")
 	cmd.Flags().StringSliceVar(&changed, "changed", nil, "changed file(s) — repeatable, comma-separated, or listed after the flags; the gates run ONCE over the union of the impact paths")
+	cmd.Flags().StringVar(&last, "last", "", "print the result the last check of a scope kept — `--last` (or `--last=all`) reads .anchors/check-last-all.json, `--last=changed` reads check-last-changed.json —, running no gate; exits 4 when there is none")
+	cmd.Flags().Lookup("last").NoOptDefVal = "all"
 	cmd.Flags().BoolVar(&asJSON, "json", false, "write the result in the contract anchors.check/v1 (the scope, whether the blocking gates passed, each gate's counts and every finding); the table goes to stderr")
 	cmd.Flags().StringVar(&baseFlag, "base", "", "judge what the branch changed since it left this base (a ref), or `auto`: the base the pull request names, else the one the branch_flow sends the branch to")
 	cmd.Flags().StringVar(&headFlag, "head", "", "with --base auto: the branch being judged (default $GITHUB_HEAD_REF, $GITHUB_REF_NAME, the branch checked out)")
@@ -2640,4 +2650,67 @@ func gitOut(root string, args ...string) string {
 		return ""
 	}
 	return strings.TrimSpace(string(out))
+}
+
+// keepLastCheck keeps the check's result as the last one of its scope, with when it ran, the
+// commit and the branch, for whoever reads it later without running the gates
+// (`anchors check --last`). Every check keeps it — the commit hook's too.
+func keepLastCheck(root string, all bool, r CheckReport, now time.Time) {
+	lc := LastCheck{CheckReport: r, CheckedAt: now.UTC().Format(time.RFC3339)}
+	if out, err := exec.Command("git", "-C", root, "rev-parse", "HEAD").Output(); err == nil {
+		lc.Commit = strings.TrimSpace(string(out))
+	}
+	if out, err := exec.Command("git", "-C", root, "rev-parse", "--abbrev-ref", "HEAD").Output(); err == nil {
+		lc.Branch = strings.TrimSpace(string(out))
+	}
+	_ = checklog.WriteLast(root, all, lc)
+}
+
+// printLastCheck prints the result the last check of the scope kept: the JSON as it was
+// written, or a summary of it. With none kept, it says how to make one and exits with its own
+// code.
+func printLastCheck(root, scope string, asJSON bool) error {
+	var all bool
+	switch scope {
+	case "all", "":
+		all = true
+	case "changed":
+	default:
+		return fmt.Errorf("%s", i18n.T("check.last_scope", scope))
+	}
+	b, err := checklog.ReadLast(root, all)
+	if errors.Is(err, os.ErrNotExist) {
+		run := "--all"
+		if !all {
+			run = "--changed <file>"
+		}
+		fmt.Fprintln(os.Stderr, i18n.T("check.last_none", checklog.LastName(all), run))
+		return common.ExitCode{Code: common.ExitNoLastCheck}
+	}
+	if err != nil {
+		return err
+	}
+	if asJSON {
+		_, err = os.Stdout.Write(b)
+		return err
+	}
+	var lc LastCheck
+	if err := json.Unmarshal(b, &lc); err != nil {
+		return fmt.Errorf("%s: %w", checklog.LastPath(root, all), err)
+	}
+	fails := 0
+	for _, f := range lc.Findings {
+		if f.Blocks {
+			fails++
+		}
+	}
+	fmt.Println(i18n.T("check.last_summary", lc.Scope, lc.CheckedAt, shortSHA(lc.Commit), lc.Branch, lc.Passed, len(lc.Gates), len(lc.Findings), fails))
+	return nil
+}
+
+func shortSHA(s string) string {
+	if len(s) > 9 {
+		return s[:9]
+	}
+	return s
 }

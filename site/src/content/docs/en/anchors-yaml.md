@@ -323,6 +323,32 @@ A spec registers the states its author thought of.
 
 ---
 
+## `concerns` — the subjects every plan answers
+
+```yaml
+concerns:
+  - name: security
+    ask: who may do what, which data is exposed, and which threats apply
+  - name: performance
+    ask: the time, memory and volume budget, and what happens past it
+```
+
+A plan that never weighed security or performance closes as well as one that did.
+[`plan-concerns`](/docs/gates/plan-concerns/) asks every open plan to answer each concern on
+its own line — where it is carried, or why it does not apply:
+
+```markdown
+@concern security: features/auth/Login.spec.md — AUTH-B03 decides who may sign in
+@concern performance: does not apply — a batch run once a day
+```
+
+The list is yours: `anchors init` offers security, performance, privacy, observability and
+accessibility, and `anchors new plan` writes one TODO line per concern with its question. A
+closed plan (its work done, or frozen) is not charged. `anchors doctor` tells a project that
+writes plans and declares none.
+
+---
+
 ## `test_bypass` — what the code skips while a test runs
 
 ```yaml
