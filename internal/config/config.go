@@ -186,6 +186,10 @@ type Config struct {
 	// Concerns are the subjects every open plan answers — the spec, doctrine or risk that
 	// carries each one, or why it does not apply (`plan-concerns`).
 	Concerns []Concern `yaml:"concerns,omitempty"`
+	// JudgmentBatch is how many judgments asked again only because their ruler changed a check
+	// queues per gate (default 20, 0 for no limit): a guide that changes asks every target it
+	// judged again, and the queue takes them a batch at a time.
+	JudgmentBatch *int `yaml:"judgment_batch,omitempty"`
 	// TestBypass is how the code skips an effect while a test runs, and the suites whose
 	// proofs run the path it skips.
 	TestBypass *TestBypass `yaml:"test_bypass,omitempty"`
@@ -4225,4 +4229,19 @@ func (c *Config) moduleGuides() {
 			c.Gates[i].Guide = c.MethodOf(m)
 		}
 	}
+}
+
+// DefaultJudgmentBatch is how many re-asked judgments a check queues per gate when the project
+// declares no `judgment_batch`.
+const DefaultJudgmentBatch = 20
+
+// JudgmentBatchSize is the project's `judgment_batch`, or the default; 0 is no limit.
+func (c *Config) JudgmentBatchSize() int {
+	if c == nil || c.JudgmentBatch == nil {
+		return DefaultJudgmentBatch
+	}
+	if *c.JudgmentBatch < 0 {
+		return 0
+	}
+	return *c.JudgmentBatch
 }

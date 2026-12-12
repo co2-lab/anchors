@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:e6f2ba88b3889846 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:d3c13c6cda8133f1 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1426,6 +1426,10 @@ is what the test proves.
 
 - [The plan guide says how to record unplanned work](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B29`
 
+- [The Anchors guides are handed to the gates by name](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B46`
+
+- [The guide guide says a changed guide asks its targets again](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B45`
+
 - [The spec guide asks budgets in Limits and cites the risk records](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B44`
 
 - [The plan guide says how a plan answers the declared concerns](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B43`
@@ -1693,6 +1697,8 @@ is what the test proves.
 - [The review verdict stamps every edge of the target](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate) `JDGUE-B05`
 
 - [A target not in the map is recorded on its unit's spec](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate) `JDGUE-B06`
+
+- [A judgment is recorded with its ruler, and a changed guide asks again](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate) `JDGUE-B13`
 
 - [A test target not in the map is recorded on its unit's spec, for a Go unit as for a TypeScript one](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate) `JDGUE-B12`
 
@@ -2922,6 +2928,8 @@ is what the test proves.
 
 - [The check says the resources past a declared limit](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B110`
 
+- [A changed guide's judgments are queued a batch at a time](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B113`
+
 - [The last check is kept and read without running the gates](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B112`
 
 - [An incremental check is barred only by its own targets' judgments](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B111`
@@ -3741,6 +3749,8 @@ is what the test proves.
 - [A risk layer says its columns, scale, threshold, owners, severities and deadlines](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B92`
 
 - [A severity or a deadline nobody can count is refused](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-E18`
+
+- [judgment_batch sizes the re-asked judgments a check queues](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B97`
 
 - [verify.fail_fast turns fail-fast on for the automatic phases](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B96`
 
@@ -5073,6 +5083,8 @@ is what the test proves.
 - [A tool that exits 77 measured nothing: a skip, kept in no cache](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes) `GTENG-B44`
 
 - [A project run is keyed on every node the gate applies to, not on the change's slice](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes) `GTENG-B45`
+
+- [A judgment given against another ruler is asked again](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes) `GTENG-B47`
 
 - [A batch tool runs only over the files it has not passed as they are](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes) `GTENG-B46`
 
@@ -6475,6 +6487,10 @@ is what the test proves.
 - [The fields a rule uses appear in the code the spec governs](layers/gate.md#rlusg--ruleuses--each-rule-says-what-it-uses-and-what-it-uses-exists) `RLUSG-B07`
 
 - [A rule waived by @no-uses is not asked what it reads](layers/gate.md#rlusg--ruleuses--each-rule-says-what-it-uses-and-what-it-uses-exists) `RLUSG-B08`
+
+- [The ruler changes with the guide, the question and the Anchors guide it names](layers/gate.md#rlrvg--rulerrev--the-revision-of-what-a-judge-reads) `RLRVG-B01`
+
+- [No judgment, or no readable guide, has no ruler](layers/gate.md#rlrvg--rulerrev--the-revision-of-what-a-judge-reads) `RLRVG-B02`
 
 - [Non-feature artifacts skip confrontation](layers/gate.md#scass--scenarioasserts--scenario-outcome-steps-must-assert-concrete-verifiable-outcomes) `SCASS-B01`
 
@@ -9169,6 +9185,8 @@ is what the test proves.
 - [Advancing a node to its content carries the evidence its revisions show unchanged](layers/mapa.md#edstd-b22--advancing-a-node-to-its-content-carries-the-evidence-its-revisions-show-unchanged) `EDSTD-B22`
 
 - [A moved file's old evidence is read again from the content at its revision](layers/mapa.md#edstd-b23--a-moved-files-old-evidence-is-read-again-from-the-content-at-its-revision) `EDSTD-B23`
+
+- [A judgment holds only while its ruler is the same](layers/mapa.md#edstd-b28--a-judgment-holds-only-while-its-ruler-is-the-same) `EDSTD-B28`
 
 - [A judgment on a node with no edge, and one about the configuration](layers/mapa.md#edstd-b24--a-judgment-on-a-node-with-no-edge-and-one-about-the-configuration) `EDSTD-B24`
 

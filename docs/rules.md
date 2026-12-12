@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:1b2d350954bb8808 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:93801bf863c7e44f — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1576,6 +1576,10 @@ in `layers/`.
 
 - [GVGDG-B44 — The spec guide says that any unit with a budget writes it in `Limits` — value, what happens past it and why —, and that a unit carrying a threat's control or a classified datum cites the record's code, naming `threat-controlled`, `data-class-honoured` and the plan's `@concern` lines.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
+- [GVGDG-B45 — The guide guide says that a judgment records its ruler — the guide, the question and the Anchors guides it names — and that changing the guide asks every target it judged again, saying the ruler changed.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+
+- [GVGDG-B46 — The Anchors guides are handed to the gates by the name `anchors guide <name>` prints them under, so a judgment whose question names one records it in its ruler. (`EmbeddedGuides`)](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+
 - [GVGDG-B21 — The spec guide ties every validation of a visual unit to a State Flow transition (or `@no-state: <reason>`) and every error to the message it shows (or `@no-message: <reason>`), and the test and feature guides ask a visual-regression capture of every message as of every state.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B20 — The test guide strongly recommends a contract test for every API unit, validating the API against the OpenAPI compiled from the specs with the language's own tool, named by `{CODE}-CT`, loading the document instead of copying it, and asserting each error response's status, code and message.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
@@ -1861,6 +1865,8 @@ in `layers/`.
 - [JDGUE-B06 — A target not in the map is recorded on the piece of the same unit that is in the map, and the output says which.](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate)
 
 - [JDGUE-B12 — The piece of the same unit is found by name from a code or a test target: the test suffixes (`.test`, `.spec`, `_test`) are dropped, and the candidates are the spec, the feature, and the Go and TypeScript code and test names, plus the target's own extension.](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate)
+
+- [JDGUE-B13 — The judgment is recorded with the revision of the gate's ruler — its guide, its question and the Anchors guides it names (RLRVG) —, so a guide that changes later asks the target again even when no `governs:` edge joins them.](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate)
 
 - [JDGUE-B07 — A fail opens an issue whose body is the report; the same report again changes nothing, and a different report reopens the issue and appends it.](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate)
 
@@ -2986,6 +2992,8 @@ in `layers/`.
 
 - [CGPCH-B112 — Every check that runs its gates keeps its result as the last of its scope — the `anchors.check/v1` report plus `checked_at`, the full `commit` and the `branch` —, and `--last` (`all` by default, or `=changed`) prints it without running a gate: the JSON as kept with `--json`, a summary line without; with none kept it says how to make one and exits 4. (`keepLastCheck`, `printLastCheck`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
+- [CGPCH-B113 — Judgments asked again only because their ruler changed are queued at most `judgment_batch` per gate per check, the first by target; the rest wait for a later check, and the check says how many wait and how to change the batch. Judgments asked because the target changed are always queued. (`heldRejudgments`, `enqueueJudgmentsBatched`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
 - [CGPCH-B07 — Only the gates of the requested phase and category are charged; when none is left, the check says so and runs nothing.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-B89 — A check with no phase leaves out a gate declared for `manual` alone (CNFGO-B20): it runs, and a judgment gate queues its questions, only under `--phase manual`.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
@@ -4049,6 +4057,8 @@ in `layers/`.
 - [CNFGO-B95 — A rule's number in its code is two digits up to 99 and three from 100 — `CODE-B01` … `CODE-B999` —, never three with a leading zero; it is one pattern every reader of the grammar uses, and a reader with no boundary after the number reads the three digits whole. (`RuleNumber`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-B96 — `verify.fail_fast: true` turns fail-fast on for the automatic phases; off unless declared. (`Verify`, `VerifyFailFast`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+
+- [CNFGO-B97 — `judgment_batch` is how many judgments asked again because their ruler changed a check queues per gate: 20 when undeclared, no limit at 0 or below. (`JudgmentBatchSize`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-I01 — What the configuration writer saves, the loader reads back with the same layers and gates (`Save`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
@@ -5591,6 +5601,8 @@ in `layers/`.
 - [GTENG-B45 — A project-scope run keeping its verdict is keyed on every node of the map the gate applies to, not on the change's slice: a file outside the slice that changed runs the tool again, and a slice and the whole project of one tree share a key; with no map, or `inputs_only`, the key is as before. (`keyTargets`)](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes)
 
 - [GTENG-B46 — A batch run whose cache declares `per_file` keeps each file it passed under a key of the gate, the inputs and that file's content, and runs the tool only over the files with no kept pass: with all of them kept the verdict is a pass that says so, with some kept the detail says how many; a failure or a skip keeps no file, and a changed input runs every file again. (`perFileTool`, `fileKey`)](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes)
+
+- [GTENG-B47 — A judgment gate's answer holds only while its ruler is the one it was given against (RLRVG); a target judged against another ruler awaits judgment again, and the message says the ruler changed, not the target.](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes)
 
 - [GTENG-B06 — An UNREADABLE target does not apply: better to stop charging than to charge blind.](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes)
 
@@ -7159,6 +7171,14 @@ in `layers/`.
 - [RLUSG-B07 — `rule-uses-implemented` fails naming each field a rule uses that no code file the spec governs mentions as a whole word — the name, or the first or last segment of a dotted one —; codes and `DEPn` are not fields; a spec with no rule uses, or governing no code, is skipped.](layers/gate.md#rlusg--ruleuses--each-rule-says-what-it-uses-and-what-it-uses-exists)
 
 - [RLUSG-B08 — `rule-uses-implemented` does not ask a rule whose line carries `@no-uses: <why>` what it reads, as `rule-uses-declared` does not: its row's field cell may stay empty.](layers/gate.md#rlusg--ruleuses--each-rule-says-what-it-uses-and-what-it-uses-exists)
+
+### [RLRVG — RulerRev — the revision of what a judge reads](layers/gate.md#rlrvg--rulerrev--the-revision-of-what-a-judge-reads)
+
+- [RLRVG-B01 — A judgment gate's ruler revision changes when its guide's content changes, when its question changes, and when an Anchors guide its question or guide names changes; it stays the same otherwise. (`RulerRev`, `SetEmbeddedGuides`)](layers/gate.md#rlrvg--rulerrev--the-revision-of-what-a-judge-reads)
+
+- [RLRVG-B02 — A gate that is not a judgment, or whose guide cannot be read, has an empty ruler revision.](layers/gate.md#rlrvg--rulerrev--the-revision-of-what-a-judge-reads)
+
+- [RLRVG-E01 — REF[RLRVG-B02]: a guide that cannot be read gives an empty ruler, which moves no judgment](layers/gate.md#rlrvg--rulerrev--the-revision-of-what-a-judge-reads)
 
 ### [SCASS — ScenarioAsserts — scenario outcome steps must assert concrete verifiable outcomes](layers/gate.md#scass--scenarioasserts--scenario-outcome-steps-must-assert-concrete-verifiable-outcomes)
 
@@ -10113,6 +10133,8 @@ in `layers/`.
 - [EDSTD-B26 — When a file's evidence revision held and its line revision did not — only comments changed —, its coverage measured at the previous revision is moved to the new one line by line: the i-th line the old evidence read is the i-th of the new, for the lines each suite instrumented and covered and the branches no suite took; it stays fresh. Nothing is moved when a comment that steers the coverage tool changed (`coverage_directives`), or when the map does not know the old layout (written before it was recorded); the mutation is never moved. (`lineMapping`, `remapCoverage`)](layers/mapa.md#edstd--edgestamping--recording-on-each-relation-that-it-was-confronted-with-what-result-and-since-when)
 
 - [EDSTD-B27 — `CarryRecode` renames, in the map before a recode, every scenario code its signals hold under a renamed unit — proofs per suite and in union, stale scenarios, parked proofs, failures' rules — to the new unit's, and carries each rewritten file's evidence to its new revision as a mechanical repair does: only what held at its revision before. (`CarryRecode`)](layers/mapa.md#edstd--edgestamping--recording-on-each-relation-that-it-was-confronted-with-what-result-and-since-when)
+
+- [EDSTD-B28 — A judgment records the ruler revision its gate was given (`SetRuler`), on the edge and on a node with no edge, and holds only while a later check asks with the same ruler; a judgment recorded before rulers were — or a reader that asks none — holds as before, and `RulerMoved` says a judgment fell only because the ruler changed. (`SetRuler`, `JudgedAgainst`, `RulerMoved`)](layers/mapa.md#edstd--edgestamping--recording-on-each-relation-that-it-was-confronted-with-what-result-and-since-when)
 
 - [EDSTD-B14 — Judging a node or a single relation keeps a waived stamp recorded by another gate, or when no gate is named, and still records the judging gate's judgment; the gate that recorded the waiver replaces it, and a new waiver always replaces the stamp.](layers/mapa.md#edstd--edgestamping--recording-on-each-relation-that-it-was-confronted-with-what-result-and-since-when)
 

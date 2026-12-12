@@ -95,6 +95,20 @@ When a 'measures: judgment' gate confronts a target against the guide, the AI:
 A guide WITHOUT conformance points forces judgment to become heuristic —
 'anchors doctor' flags that as debt.
 
+## Changing a guide asks its targets again
+
+Every judgment records the revision of its RULER: the gate's guide, its question ('ask') and
+the Anchors guides the question names ('anchors guide <name>'). A judgment holds only while the
+ruler is the same. Change the guide — a new conformance point, a stricter one — and every target
+it judged awaits judgment again, its message saying the ruler changed and not the target. The
+same happens when a new Anchors version changes a guide a question names. A check queues those
+re-asked judgments a batch at a time — 'judgment_batch' per gate in anchors.yaml, 20 by
+default, 0 for no limit —, so a guide that judged hundreds of targets does not flood the queue.
+
+That is how a new rule reaches the work already done: not by rewriting it in silence, but by
+asking each target again against the guide as it is now. A judgment given before rulers were
+recorded holds until its target changes.
+
 ## Structure of a guide
 
 1. Purpose — what this guide governs and why (one or two sentences).

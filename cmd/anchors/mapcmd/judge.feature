@@ -2,7 +2,7 @@
 # @anchors
 #   code: JDFTJ
 #   ref: JDGUE
-#   updated_at: 2026-10-03
+#   updated_at: 2026-12-12
 #   layer: feature
 
 @JDGUE
@@ -45,6 +45,12 @@ Feature: Judge — records an AI's verdict on a judgment gate with the same book
     Given the login project with no "src/login.tsx" in the map
     When "src/login.tsx" is judged "pass" by review
     Then the output says it is "recording on `src/login.spec.md`"
+
+  @JDGUE-B13 @unit-level
+  Scenario: A judgment is recorded with its ruler, and a changed guide asks again
+    Given a judgment gate whose guide governs nothing
+    When a target is judged, and then the guide changes
+    Then the judgment holds against the ruler it was given, and no longer against the guide as it is now
 
   @JDGUE-B12 @unit-level
   Scenario: A test target not in the map is recorded on its unit's spec, for a Go unit as for a TypeScript one

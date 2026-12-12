@@ -2,7 +2,7 @@
 # @anchors
 #   code: STFTE
 #   ref: EDSTD
-#   updated_at: 2026-12-06
+#   updated_at: 2026-12-12
 #   layer: feature
 
 @EDSTD
@@ -158,6 +158,12 @@ Feature: EdgeStamping — recording on each relation that it was confronted, wit
     Given a proven spec in a map with no evidence revisions, edited since in its date and history alone
     When the build reads a content that is not the node's revision, then the one that is, then a map written by an older rule
     Then the first is not taken, the second carries the proof, and the older rule's revision is read again by today's
+
+  @EDSTD-B28 @unit-level
+  Scenario: A judgment holds only while its ruler is the same
+    Given a judgment given on an edge and one on a node with no edge, each with a ruler revision, and one given with no ruler
+    When a later check asks with the same ruler, with another ruler, and with none
+    Then the same ruler holds, another ruler asks again and says the ruler moved, and the judgment with no ruler holds
 
   @EDSTD-B24 @unit-level
   Scenario: A judgment on a node with no edge, and one about the configuration

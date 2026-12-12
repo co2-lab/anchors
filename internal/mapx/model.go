@@ -598,6 +598,11 @@ type Judgment struct {
 	// ConfigRev is the revision of anchors.yaml when the judgment was given: a gate whose
 	// question is about the configuration too (`stale_on_config`) asks again when it moves.
 	ConfigRev string `yaml:"config_rev,omitempty"`
+	// RulerRev is the revision of what the judge read — the gate's guide, its question and the
+	// Anchors guides the question names — when the judgment was given: a judgment holds only
+	// while the ruler is the same, so a guide that changes asks its targets again. Empty in a
+	// judgment given before it was recorded, which holds until its target changes.
+	RulerRev string `yaml:"ruler_rev,omitempty"`
 }
 
 // Edge — uma relação dirigida (identidade ou dependência).
@@ -647,6 +652,9 @@ type Graph struct {
 	unplaced map[string]signalLine
 	// edges indexes where each node's edges are (Neighbors); never written.
 	edges *edgeIndex
+	// rulers are the ruler revisions a judgment of each gate is recorded with (SetRuler); never
+	// written.
+	rulers map[string]string
 	// Flow é o grafo dos FLUXOS DE TRABALHO, no mesmo arquivo e em chave SEPARADA.
 	//
 	// Mesmo arquivo porque é um grafo só de conteúdos distintos, e dois arquivos

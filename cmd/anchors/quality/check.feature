@@ -757,6 +757,12 @@ Feature: CheckGatePipeline — confronts the map's nodes against the declared ga
     When the resource lines are asked
     Then the first says the output with where to look, and the second says nothing
 
+  @CGPCH-B113 @unit-level
+  Scenario: A changed guide's judgments are queued a batch at a time
+    Given a judgment batch of 2 and a gate whose guide changed, asking four targets again, and one target that changed
+    When the check queues the judgments
+    Then the first two re-asked targets and the changed one are queued, and two wait for a later check
+
   @CGPCH-B112 @unit-level
   Scenario: The last check is kept and read without running the gates
     Given a repository where a check ran over its whole scope

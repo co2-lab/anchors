@@ -11,6 +11,7 @@ import (
 	"testing"
 
 	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/gate"
 	"github.com/co2-lab/anchors/internal/mapx"
 	"github.com/co2-lab/anchors/internal/queue"
 )
@@ -414,5 +415,36 @@ func TestUnitExistingPiece_goAndTestTargets(t *testing.T) {
 		if got := unitExistingPiece(g, target); got != want {
 			t.Errorf("%s → %q, want %q", target, got, want)
 		}
+	}
+}
+
+func TestJudge_recordsTheRuler(t *testing.T) {
+	t.Run("JDGUE-B13: A judgment is recorded with its ruler, and a changed guide asks again", func(t *testing.T) {})
+	extra := "  - name: lonely\n    measures: judgment\n    on: [code]\n    guide: guides/LONELY.md\n"
+	root := fixtureProjectWith(t, extra, fixtureSpec)
+	runCmd(t, newJudgeCmd(), "src/login.ts", "--root", root, "--gate", "lonely", "--verdict", "pass")
+	cfg, err := config.Load(filepath.Join(root, "anchors.yaml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var gc config.Gate
+	for _, g := range cfg.Gates {
+		if g.Name == "lonely" {
+			gc = g
+		}
+	}
+	before := gate.RulerRev(gc, root)
+	g := loadMap(t, root)
+	if _, ok := g.JudgedAgainst("src/login.ts", "lonely", false, before); !ok || before == "" {
+		t.Fatalf("the judgment holds against the ruler it was given (%q)", before)
+	}
+	writeProjectFile(t, root, "guides/LONELY.md", "# Nobody points here\n\nA new rule.\n")
+	gc.Ask = gc.Ask + " " // a fresh key: the ruler is read once per process
+	after := gate.RulerRev(gc, root)
+	if after == before {
+		t.Fatal("the changed guide moves the ruler")
+	}
+	if _, ok := g.JudgedAgainst("src/login.ts", "lonely", false, after); ok {
+		t.Error("a changed guide asks the target again, with no governs edge between them")
 	}
 }

@@ -1931,3 +1931,26 @@ func TestToolCacheProjectKey(t *testing.T) {
 		t.Errorf("a file outside the slice changed: the tool runs again: %d", runs())
 	}
 }
+
+func TestRunOne_rulerMovedAsksAgain(t *testing.T) {
+	t.Run("GTENG-B47: A judgment given against another ruler is asked again", func(t *testing.T) {})
+	root := t.TempDir()
+	if err := os.WriteFile(filepath.Join(root, "G.md"), []byte("# G\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	g := config.Gate{Name: "judged", Measures: "judgment", On: []string{"code"}, Guide: "G.md", Ask: "ruler test"}
+	graph := &mapx.Graph{Nodes: []mapx.Node{{ID: "a.go", Kind: mapx.KindCode, Rev: "r1"}}}
+	graph.SetRuler("judged", RulerRev(g, root))
+	graph.StampNodeByGate("a.go", "ok", "now", "judged")
+	if r := runOne(g, graph.Nodes[0], root, graph, nil); r.Verdict != Pass {
+		t.Fatalf("the same ruler returns the judgment: %v %s", r.Verdict, r.Detail)
+	}
+	if err := os.WriteFile(filepath.Join(root, "G.md"), []byte("# G\nnew rule\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	g.Ask = "ruler test " // a fresh key: the ruler is read once per process
+	r := runOne(g, graph.Nodes[0], root, graph, nil)
+	if r.Verdict != Judge || !strings.Contains(r.Detail, "ruler changed") {
+		t.Errorf("a changed guide asks again, saying the ruler changed: %v %s", r.Verdict, r.Detail)
+	}
+}

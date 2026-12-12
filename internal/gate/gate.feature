@@ -2,7 +2,7 @@
 # @anchors
 #   code: GTFTG
 #   ref: GTENG
-#   updated_at: 2026-12-07
+#   updated_at: 2026-12-12
 #   layer: feature
 
 @GTENG
@@ -296,6 +296,12 @@ Feature: GateEngine — which gates reach which node, and what the run concludes
     Given a project-scope gate keeping its verdict, and a map of two code files
     When it runs over one, then over both, then over one again after the other changed
     Then the second run replays the first, and the third runs the tool again
+
+  @GTENG-B47 @unit-level
+  Scenario: A judgment given against another ruler is asked again
+    Given a target judged by a judgment gate against a ruler, with the target unchanged
+    When the gate runs with the ruler of that judgment, and with the guide changed
+    Then the first returns the judgment, and the second awaits judgment saying the ruler changed
 
   @GTENG-B46 @unit-level
   Scenario: A batch tool runs only over the files it has not passed as they are

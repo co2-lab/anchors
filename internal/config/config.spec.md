@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CNFGO
-  updated_at: 2026-12-08
+  updated_at: 2026-12-12
   layer: config
 -->
 # Config — loads the project's anchors.yaml, refuses what it cannot honour, and answers every setting with its default
@@ -180,6 +180,7 @@ patterns a spec governs.
 | `CNFGO-B94` | A gate declared `enabled: false` does not run — it is dropped at load —, no catalog suggestion names it again, and `Save` writes its declaration back as it was. (`GateDisabled`) |
 | `CNFGO-B95` | A rule's number in its code is two digits up to 99 and three from 100 — `CODE-B01` … `CODE-B999` —, never three with a leading zero; it is one pattern every reader of the grammar uses, and a reader with no boundary after the number reads the three digits whole. (`RuleNumber`) |
 | `CNFGO-B96` | `verify.fail_fast: true` turns fail-fast on for the automatic phases; off unless declared. (`Verify`, `VerifyFailFast`) |
+| `CNFGO-B97` | `judgment_batch` is how many judgments asked again because their ruler changed a check queues per gate: 20 when undeclared, no limit at 0 or below. (`JudgmentBatchSize`) |
 
 ## Invariants
 

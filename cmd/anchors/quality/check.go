@@ -377,8 +377,12 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 				}
 				// gates de JULGAMENTO: enfileira uma task `judge` por alvo pendente,
 				// para uma IA confrontar e reportar com `anchors judge`.
-				if n := enqueueJudgments(absRoot, cfg, profile, all); n > 0 {
+				n, held := enqueueJudgmentsBatched(absRoot, cfg, profile, all)
+				if n > 0 {
 					fmt.Println(i18n.T("check.awaiting_ai_judgment", n))
+				}
+				if held > 0 {
+					fmt.Println(i18n.T("check.rejudgments_held", held, cfg.JudgmentBatchSize()))
 				}
 				// PENDENTES é o que está NA FILA, não o que acabou de ser enfileirado.
 				//
@@ -638,6 +642,35 @@ func filterGates(gates []config.Gate, phase, category string, skipSlow bool, per
 // como pendente (verdict Judge). A task carrega o gate e o guide, para o worker (a
 // IA) saber o que ler e confrontar. Reusa a fila. Idempotente pelo dedup da fila.
 func enqueueJudgments(root string, cfg *config.Config, p gate.Profile, varreduraCompleta bool) int {
+	n, _ := enqueueJudgmentsBatched(root, cfg, p, varreduraCompleta)
+	return n
+}
+
+// heldRejudgments says, per gate, how many judgments asked again because the ruler moved wait
+// for a later check: past `judgment_batch` per gate, a check queues no more of them. The first
+// ones by target go first, so each run takes the next batch as the earlier ones are judged.
+func heldRejudgments(cfg *config.Config, judged []gate.Result) map[string]bool {
+	limit := cfg.JudgmentBatchSize()
+	held := map[string]bool{}
+	if limit == 0 {
+		return held
+	}
+	byGate := map[string][]string{}
+	for _, r := range judged {
+		if r.RulerMoved {
+			byGate[r.Gate] = append(byGate[r.Gate], r.Target)
+		}
+	}
+	for g, targets := range byGate {
+		sort.Strings(targets)
+		for _, t := range targets[min(limit, len(targets)):] {
+			held[judgeTaskID(g, t)] = true
+		}
+	}
+	return held
+}
+
+func enqueueJudgmentsBatched(root string, cfg *config.Config, p gate.Profile, varreduraCompleta bool) (int, int) {
 	// índice gate → (guide, ask) para enriquecer a task; the guides were read at the
 	// check's start, so an error cannot come back here.
 	guideOf, askOf, _ := judgmentGuides(root, cfg)
@@ -664,10 +697,14 @@ func enqueueJudgments(root string, cfg *config.Config, p gate.Profile, varredura
 	if cfg.GitHubMode() {
 		// The brief was already printed, before the record block: in `github` mode the
 		// queue is the board, and judgment is no exception.
-		return 0
+		return 0, 0
 	}
 	n := 0
+	held := heldRejudgments(cfg, p.Judged)
 	for _, r := range p.Judged {
+		if held[judgeTaskID(r.Gate, r.Target)] {
+			continue
+		}
 		// The reason carries the command that closes the task: the verb is the review
 		// stage, whose prompt ends in `anchors judge --gate review`, and a task of another
 		// judgment gate closes only with ITS gate.
@@ -705,7 +742,7 @@ func enqueueJudgments(root string, cfg *config.Config, p gate.Profile, varredura
 	if varreduraCompleta {
 		dropStaleJudgments(root, cfg, p)
 	}
-	return n
+	return n, len(held)
 }
 
 // dropStaleJudgments tira da fila as tasks de julgamento cujo alvo o gate

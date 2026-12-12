@@ -14,6 +14,7 @@ import (
 
 	"github.com/co2-lab/anchors/cmd/anchors/common"
 	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/gate"
 	"github.com/co2-lab/anchors/internal/issue"
 	"github.com/co2-lab/anchors/internal/mapx"
 	"github.com/co2-lab/anchors/internal/queue"
@@ -172,6 +173,7 @@ it is declared.`,
 			//    or ingest that wrote since this command read the map is kept.
 			stamped := 0
 			if err := mapx.Update(mapPath, func(g *mapx.Graph) error {
+				g.SetRuler(gateName, gate.RulerRev(gc, absRoot))
 				stamped = stampJudgment(g, gc, target, verdictStr, now, gateName)
 				return nil
 			}); err != nil {

@@ -754,6 +754,31 @@ func TestSpecGuide_limitsAndRisk(t *testing.T) {
 	}
 }
 
+func TestGuideGuide_rulerAsksAgain(t *testing.T) {
+	t.Run("GVGDG-B45: The guide guide says a changed guide asks its targets again", func(t *testing.T) {})
+	g := guideOut(t, "guide")
+	for _, want := range []string{"Changing a guide asks its targets again", "RULER", "awaits judgment again", "new Anchors version", "'judgment_batch'"} {
+		if !strings.Contains(g, want) {
+			t.Errorf("the guide guide lacks %q", want)
+		}
+	}
+}
+
+func TestEmbeddedGuides_byName(t *testing.T) {
+	t.Run("GVGDG-B46: The Anchors guides are handed to the gates by name", func(t *testing.T) {})
+	m := governance.EmbeddedGuides()
+	for _, name := range []string{"plan", "guidance", "flow", "product"} {
+		if m[name] != guideOut(t, name) {
+			t.Errorf("%s is under the name its subcommand prints it", name)
+		}
+	}
+	for name, body := range m {
+		if body == "" {
+			t.Errorf("%s is empty", name)
+		}
+	}
+}
+
 func TestGatesGuide(t *testing.T) {
 	t.Run("GVGDG-B30: The gates guide explains the project's gates", func(t *testing.T) {})
 	root := t.TempDir()

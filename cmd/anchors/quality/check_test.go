@@ -3486,3 +3486,44 @@ func TestLastCheck_keptAndRead(t *testing.T) {
 		t.Error("an unknown scope is refused")
 	}
 }
+
+func TestEnqueueJudgments_rejudgmentsInBatches(t *testing.T) {
+	t.Run("CGPCH-B113: A changed guide's judgments are queued a batch at a time", func(t *testing.T) {})
+	root := t.TempDir()
+	for _, f := range []string{"a.ts", "b.ts", "c.ts", "d.ts", "z.ts"} {
+		if err := os.WriteFile(filepath.Join(root, f), []byte("x\n"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	two := 2
+	cfg := &config.Config{JudgmentBatch: &two, Gates: []config.Gate{{Name: "atomic", Measures: "judgment"}}}
+	var judged []gate.Result
+	for _, tgt := range []string{"d.ts", "b.ts", "a.ts", "c.ts"} {
+		judged = append(judged, gate.Result{Gate: "atomic", Target: tgt, Verdict: gate.Judge, RulerMoved: true})
+	}
+	judged = append(judged, gate.Result{Gate: "atomic", Target: "z.ts", Verdict: gate.Judge})
+	n, held := enqueueJudgmentsBatched(root, cfg, gate.Profile{Judged: judged}, false)
+	if n != 3 || held != 2 {
+		t.Fatalf("queued %d, held %d; want 3 and 2", n, held)
+	}
+	for _, tgt := range []string{"a.ts", "b.ts", "z.ts"} {
+		if !queuedTask(root, judgeTaskID("atomic", tgt)) {
+			t.Errorf("%s is queued", tgt)
+		}
+	}
+	for _, tgt := range []string{"c.ts", "d.ts"} {
+		if queuedTask(root, judgeTaskID("atomic", tgt)) {
+			t.Errorf("%s waits for a later check", tgt)
+		}
+	}
+}
+
+func queuedTask(root, id string) bool {
+	tasks, _ := queue.List(root)
+	for _, tk := range tasks {
+		if tk.ID == id {
+			return true
+		}
+	}
+	return false
+}

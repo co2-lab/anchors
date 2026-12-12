@@ -349,6 +349,19 @@ writes plans and declares none.
 
 ---
 
+## `judgment_batch` — how many re-asked judgments a check queues
+
+```yaml
+judgment_batch: 20   # per gate, per check; 0 for no limit
+```
+
+Every judgment records the revision of what the judge read: the gate's guide, its question
+and the Anchors guides the question names. Change the guide and every target it judged awaits
+judgment again. A check queues those re-asked judgments `judgment_batch` per gate (20 by
+default) and says how many wait; each later check takes the next batch.
+
+---
+
 ## `test_bypass` — what the code skips while a test runs
 
 ```yaml

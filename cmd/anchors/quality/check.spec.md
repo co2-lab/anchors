@@ -68,6 +68,7 @@ timing-metrics flag's own spec; what the measurement shows is stated here.
 | `CGPCH-B110` | Outside the commit hook, the check says each limit the project declared that its disk — from the saved measure and the free space read now — or its watched processes, past their age, are past, a line each with where to look; it measures nothing. (`resourceLines`) |
 | `CGPCH-B111` | An incremental check is barred only by the judgments awaiting a verdict for the targets it confronted; the ones earlier runs or a full sweep queued stay in the queue, listed by `judge --pending`, and bar no commit that did not touch them. (`queuedJudgmentsOf`) |
 | `CGPCH-B112` | Every check that runs its gates keeps its result as the last of its scope — the `anchors.check/v1` report plus `checked_at`, the full `commit` and the `branch` —, and `--last` (`all` by default, or `=changed`) prints it without running a gate: the JSON as kept with `--json`, a summary line without; with none kept it says how to make one and exits 4. (`keepLastCheck`, `printLastCheck`) |
+| `CGPCH-B113` | Judgments asked again only because their ruler changed are queued at most `judgment_batch` per gate per check, the first by target; the rest wait for a later check, and the check says how many wait and how to change the batch. Judgments asked because the target changed are always queued. (`heldRejudgments`, `enqueueJudgmentsBatched`) |
 
 ### Gate selection — which gates are charged
 

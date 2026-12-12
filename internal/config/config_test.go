@@ -2429,3 +2429,17 @@ func TestVerifyFailFast(t *testing.T) {
 		t.Errorf("declared, it is on: %v", err)
 	}
 }
+
+func TestJudgmentBatchSize(t *testing.T) {
+	t.Run("CNFGO-B97: judgment_batch sizes the re-asked judgments a check queues", func(t *testing.T) {})
+	n := func(v int) *Config { return &Config{JudgmentBatch: &v} }
+	var none *Config
+	for _, c := range []struct {
+		cfg  *Config
+		want int
+	}{{none, 20}, {&Config{}, 20}, {n(5), 5}, {n(0), 0}, {n(-1), 0}} {
+		if got := c.cfg.JudgmentBatchSize(); got != c.want {
+			t.Errorf("JudgmentBatchSize() = %d, want %d", got, c.want)
+		}
+	}
+}

@@ -213,6 +213,18 @@ Feature: GovernanceGuides — the guides an agent reads to operate Anchors, and 
     When it is printed
     Then it says to record work the plan does not list with --unplanned, without rewriting the plan
 
+  @GVGDG-B46 @unit-level
+  Scenario: The Anchors guides are handed to the gates by name
+    Given the Anchors guides
+    When they are handed to the gates
+    Then each one is under the name its subcommand prints it
+
+  @GVGDG-B45 @unit-level
+  Scenario: The guide guide says a changed guide asks its targets again
+    Given the guide guide
+    When it is printed
+    Then it says a judgment records its ruler and that changing the guide, or an Anchors guide the question names, asks every target again
+
   @GVGDG-B44 @unit-level
   Scenario: The spec guide asks budgets in Limits and cites the risk records
     Given the spec guide

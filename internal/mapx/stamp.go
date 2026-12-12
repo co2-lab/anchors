@@ -173,12 +173,12 @@ func (g *Graph) StampNodeByGate(id, verdict, now, gateName string) int {
 	// was lost and the gate asked the same question forever (a guidance file stands alone).
 	if stamped == 0 && gateName != "" {
 		if n := g.node(id); n != nil {
-			j := Judgment{Gate: gateName, Verdict: verdict, ValidatedFromRev: n.Rev, ChangedAt: now, ConfigRev: g.ConfigRev}
+			j := Judgment{Gate: gateName, Verdict: verdict, ValidatedFromRev: n.Rev, ChangedAt: now, ConfigRev: g.ConfigRev, RulerRev: g.rulers[gateName]}
 			kept := n.Judgments[:0:0]
 			for _, old := range n.Judgments {
 				if old.Gate != gateName {
 					kept = append(kept, old)
-				} else if old.Verdict == verdict && old.ValidatedFromRev == n.Rev && old.ConfigRev == g.ConfigRev {
+				} else if old.Verdict == verdict && old.ValidatedFromRev == n.Rev && old.ConfigRev == g.ConfigRev && old.RulerRev == j.RulerRev {
 					j.ChangedAt = old.ChangedAt
 				}
 			}
@@ -209,10 +209,29 @@ func keepsWaiver(atual *Stamp, verdict, gateName string) bool {
 // qualquer uma responde. Se o alvo mudou depois, o veredito envelhece e volta a ser
 // pergunta — julgamento não é selo permanente, é leitura datada.
 func (g *Graph) JudgedBy(id, gateName string, withConfig ...bool) (verdict string, valido bool) {
-	config := len(withConfig) > 0 && withConfig[0]
+	return g.JudgedAgainst(id, gateName, len(withConfig) > 0 && withConfig[0], "")
+}
+
+// SetRuler names the ruler revision the judgments of a gate are recorded with from now on in
+// this graph — what `JudgedAgainst` compares a later check's ruler with.
+func (g *Graph) SetRuler(gateName, rev string) {
+	if g.rulers == nil {
+		g.rulers = map[string]string{}
+	}
+	g.rulers[gateName] = rev
+}
+
+// rulerHolds says a judgment recorded with ruler `had` still answers a question asked with
+// ruler `now`: the same ruler, or one side that does not know it — a judgment given before
+// the ruler was recorded, or a reader that does not ask.
+func rulerHolds(had, now string) bool { return had == "" || now == "" || had == now }
+
+// JudgedAgainst is JudgedBy that also asks the ruler the judgment was given against to be
+// `ruler`: a guide that changed since asks the judgment again, whatever the target did.
+func (g *Graph) JudgedAgainst(id, gateName string, config bool, ruler string) (verdict string, valido bool) {
 	if n := g.node(id); n != nil {
 		for _, j := range n.Judgments {
-			if j.Gate == gateName && j.ValidatedFromRev == n.Rev && (!config || j.ConfigRev == g.ConfigRev) {
+			if j.Gate == gateName && j.ValidatedFromRev == n.Rev && (!config || j.ConfigRev == g.ConfigRev) && rulerHolds(j.RulerRev, ruler) {
 				return j.Verdict, true
 			}
 		}
@@ -230,6 +249,9 @@ func (g *Graph) JudgedBy(id, gateName string, withConfig ...bool) (verdict strin
 			}
 			if config && j.ConfigRev != g.ConfigRev {
 				continue // the configuration it was judged against moved
+			}
+			if !rulerHolds(j.RulerRev, ruler) {
+				continue // the ruler it was judged against moved
 			}
 			return j.Verdict, true
 		}
@@ -270,13 +292,14 @@ func (g *Graph) recordJudgment(e *Edge, gateName, verdict, now string) {
 		ValidatedToRev:   g.nodeRev(e.To),
 		ChangedAt:        now,
 		ConfigRev:        g.ConfigRev,
+		RulerRev:         g.rulers[gateName],
 	}
 	// Mesma regra do carimbo: rejulgar e achar o mesmo não é fato novo. Sem
 	// isto, cada `anchors judge` reescreveria a data de todos os julgamentos.
 	for k := range e.Julgamentos {
 		a := e.Julgamentos[k]
 		if a.Gate == gateName && a.Verdict == verdict &&
-			a.ValidatedFromRev == j.ValidatedFromRev && a.ValidatedToRev == j.ValidatedToRev {
+			a.ValidatedFromRev == j.ValidatedFromRev && a.ValidatedToRev == j.ValidatedToRev && a.RulerRev == j.RulerRev {
 			j.ChangedAt = a.ChangedAt
 		}
 	}
@@ -578,4 +601,17 @@ func cloneScopes(m map[string]MutationScope) map[string]MutationScope {
 		out[k] = v
 	}
 	return out
+}
+
+// RulerMoved says the gate's judgment of the node would still hold but for its ruler: the
+// target is as it was judged, and the guide or the question changed since.
+func (g *Graph) RulerMoved(id, gateName string, config bool, ruler string) bool {
+	if ruler == "" {
+		return false
+	}
+	if _, ok := g.JudgedAgainst(id, gateName, config, ruler); ok {
+		return false
+	}
+	_, ok := g.JudgedAgainst(id, gateName, config, "")
+	return ok
 }

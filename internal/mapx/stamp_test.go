@@ -879,3 +879,38 @@ func TestCarryRecode(t *testing.T) {
 		t.Errorf("the rewritten file's evidence is at its new revision: %q %+v", g.Nodes[1].Rev, s.ProvenRevBySuite)
 	}
 }
+
+func TestJudgedAgainst_ruler(t *testing.T) {
+	t.Run("EDSTD-B28: A judgment holds only while its ruler is the same", func(t *testing.T) {})
+	g := &Graph{
+		Nodes: []Node{{ID: "guides/G.md", Rev: "g1"}, {ID: "a.spec.md", Rev: "a1"}, {ID: "AGENTS.md", Rev: "x1"}, {ID: "old.spec.md", Rev: "o1"}},
+		Edges: []Edge{{From: "guides/G.md", To: "a.spec.md", Type: EdgeGoverns}, {From: "guides/G.md", To: "old.spec.md", Type: EdgeGoverns}},
+	}
+	g.SetRuler("rule-fulfilled", "r1")
+	g.StampEdgeByGate("guides/G.md", "a.spec.md", "ok", "now", "rule-fulfilled")
+	g.SetRuler("guidance-honored", "r1")
+	g.StampNodeByGate("AGENTS.md", "ok", "now", "guidance-honored")
+	g.SetRuler("rule-fulfilled", "")
+	g.StampEdgeByGate("guides/G.md", "old.spec.md", "ok", "now", "rule-fulfilled")
+	for _, c := range []struct{ id, gate string }{{"a.spec.md", "rule-fulfilled"}, {"AGENTS.md", "guidance-honored"}} {
+		if _, ok := g.JudgedAgainst(c.id, c.gate, false, "r1"); !ok {
+			t.Errorf("%s: the same ruler holds", c.id)
+		}
+		if _, ok := g.JudgedAgainst(c.id, c.gate, false, "r2"); ok {
+			t.Errorf("%s: another ruler asks again", c.id)
+		}
+		if !g.RulerMoved(c.id, c.gate, false, "r2") || g.RulerMoved(c.id, c.gate, false, "r1") {
+			t.Errorf("%s: the ruler moved only for another ruler", c.id)
+		}
+		if _, ok := g.JudgedBy(c.id, c.gate); !ok {
+			t.Errorf("%s: a reader that asks no ruler holds", c.id)
+		}
+	}
+	if _, ok := g.JudgedAgainst("old.spec.md", "rule-fulfilled", false, "r2"); !ok {
+		t.Error("a judgment recorded with no ruler holds")
+	}
+	g.Nodes[1].Rev = "a2"
+	if g.RulerMoved("a.spec.md", "rule-fulfilled", false, "r2") {
+		t.Error("a target that changed is not a moved ruler")
+	}
+}

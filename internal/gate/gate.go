@@ -68,6 +68,9 @@ type Result struct {
 	// Spared says the gate's own verdict was not a pass, so the waiver spared something.
 	WaivedBy string
 	Spared   bool
+	// RulerMoved says a Judge verdict asks again only because the gate's ruler changed — its
+	// guide, question or a named Anchors guide —, the target being as it was judged.
+	RulerMoved bool
 	// Divida marca o Pending que é DÍVIDA ASSUMIDA — um dever conhecido, ainda válido,
 	// com um momento declarado para ser pago (`obligation_pending: <nome> — <quando>`).
 	//
@@ -537,7 +540,7 @@ func runOne(g config.Gate, n mapx.Node, root string, graph *mapx.Graph, cfg *con
 		// as revs das pontas, então um veredito envelhece se o alvo mudar depois — e
 		// nesse caso volta a ser pergunta, que é o comportamento certo.
 		if graph != nil {
-			if v, ok := graph.JudgedBy(n.ID, g.Name, g.StaleOnConfig); ok {
+			if v, ok := graph.JudgedAgainst(n.ID, g.Name, g.StaleOnConfig, RulerRev(g, root)); ok {
 				switch v {
 				case "issue":
 					r.Verdict = Fail
@@ -567,6 +570,10 @@ func runOne(g config.Gate, n mapx.Node, root string, graph *mapx.Graph, cfg *con
 		}
 		r.Verdict = Judge
 		r.Detail = i18n.T("gate.awaits_ai_judgment")
+		if graph != nil && graph.RulerMoved(n.ID, g.Name, g.StaleOnConfig, RulerRev(g, root)) {
+			r.Detail = i18n.T("gate.awaits_ai_judgment_ruler_moved")
+			r.RulerMoved = true
+		}
 		if g.Guide != "" {
 			r.Detail += " (guide: " + g.Guide + ")"
 		}

@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:29ad85ab71646df5 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:84d86b62cc74f445 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 111 units and 1611 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 112 units and 1615 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APSPP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -1848,6 +1848,8 @@ restricted to codes must leave the gate RUNNING to confront everybody else.
 - **GTENG-B45** — A project-scope run keeping its verdict is keyed on every node of the map the gate applies to, not on the change's slice: a file outside the slice that changed runs the tool again, and a slice and the whole project of one tree share a key; with no map, or `inputs_only`, the key is as before. (`keyTargets`)
 
 - **GTENG-B46** — A batch run whose cache declares `per_file` keeps each file it passed under a key of the gate, the inputs and that file's content, and runs the tool only over the files with no kept pass: with all of them kept the verdict is a pass that says so, with some kept the detail says how many; a failure or a skip keeps no file, and a changed input runs every file again. (`perFileTool`, `fileKey`)
+
+- **GTENG-B47** — A judgment gate's answer holds only while its ruler is the one it was given against (RLRVG); a target judged against another ruler awaits judgment again, and the message says the ruler changed, not the target.
 
 - **GTENG-B06** — An UNREADABLE target does not apply: better to stop charging than to charge blind.
 
@@ -4404,6 +4406,26 @@ it uses exists in the spec.
 - **RLUSG-B07** — `rule-uses-implemented` fails naming each field a rule uses that no code file the spec governs mentions as a whole word — the name, or the first or last segment of a dotted one —; codes and `DEPn` are not fields; a spec with no rule uses, or governing no code, is skipped.
 
 - **RLUSG-B08** — `rule-uses-implemented` does not ask a rule whose line carries `@no-uses: <why>` what it reads, as `rule-uses-declared` does not: its row's field cell may stay empty.
+
+
+## RLRVG — RulerRev — the revision of what a judge reads
+
+The ruler of a judgment is what the judge reads to answer it: the gate's guide (a file of the
+project or a URL), the gate's question and every Anchors guide the question or the guide names
+(`anchors guide <name>`), which ship inside the binary. A judgment records the revision of its
+ruler (EDSTD-B28), and holds only while the ruler is the same: a guide that changes asks its
+targets again, as a target that changes does.
+
+Without it, a judgment whose gate declared no `governs:` edge was kept on the target's own edges,
+and nothing about the guide reached it: a project changed its guide and every target kept the
+verdict given against the old one.
+
+
+- **RLRVG-B01** — A judgment gate's ruler revision changes when its guide's content changes, when its question changes, and when an Anchors guide its question or guide names changes; it stays the same otherwise. (`RulerRev`, `SetEmbeddedGuides`)
+
+- **RLRVG-B02** — A gate that is not a judgment, or whose guide cannot be read, has an empty ruler revision.
+
+- **RLRVG-E01** — REF[RLRVG-B02]: a guide that cannot be read gives an empty ruler, which moves no judgment
 
 
 ## SCASS — ScenarioAsserts — scenario outcome steps must assert concrete verifiable outcomes

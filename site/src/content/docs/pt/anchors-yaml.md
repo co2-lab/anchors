@@ -353,6 +353,19 @@ projeto que escreve planos e não declara nenhum.
 
 ---
 
+## `judgment_batch` — quantos julgamentos pedidos de novo um check enfileira
+
+```yaml
+judgment_batch: 20   # por gate, por check; 0 sem limite
+```
+
+Todo julgamento grava a revisão do que o juiz leu: o guia do gate, a pergunta e os guias do
+Anchors que ela cita. Mude o guia e todo alvo que ele julgou volta a aguardar julgamento. Um
+check enfileira esses julgamentos `judgment_batch` por gate (20 por padrão) e diz quantos
+esperam; cada check seguinte pega o próximo lote.
+
+---
+
 ## `test_bypass` — o que o código pula enquanto um teste roda
 
 ```yaml

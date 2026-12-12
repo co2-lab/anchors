@@ -2,7 +2,7 @@
 # @anchors
 #   code: CNFTC
 #   ref: CNFGO
-#   updated_at: 2026-12-08
+#   updated_at: 2026-12-12
 #   layer: feature
 
 @CNFGO
@@ -696,6 +696,12 @@ Feature: Config — loads the project's anchors.yaml, refuses what it cannot hon
     Given a severity mapped to "severe", then a deadline of "a month"
     When the configuration loads
     Then neither loads, naming the layer's field
+
+  @CNFGO-B97 @unit-level
+  Scenario: judgment_batch sizes the re-asked judgments a check queues
+    Given configurations with no judgment_batch, with 5, with 0 and with a negative value
+    When the batch size is read
+    Then it is 20, 5, and no limit for the last two
 
   @CNFGO-B96 @unit-level
   Scenario: verify.fail_fast turns fail-fast on for the automatic phases

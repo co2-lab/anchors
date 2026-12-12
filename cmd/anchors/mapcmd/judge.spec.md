@@ -1,6 +1,6 @@
 <!-- @anchors
   code: JDGUE
-  updated_at: 2026-10-08
+  updated_at: 2026-12-12
   layer: comando
 -->
 # Judge — records an AI's verdict on a judgment gate with the same bookkeeping as a deterministic gate
@@ -53,6 +53,7 @@ applicable suggestion, and recording a verdict closes the judge task the queue h
 | `JDGUE-B05` | A gate with no guide edge to the target is stamped on every edge of the target, with the gate's name. |
 | `JDGUE-B06` | A target not in the map is recorded on the piece of the same unit that is in the map, and the output says which. |
 | `JDGUE-B12` | The piece of the same unit is found by name from a code or a test target: the test suffixes (`.test`, `.spec`, `_test`) are dropped, and the candidates are the spec, the feature, and the Go and TypeScript code and test names, plus the target's own extension. |
+| `JDGUE-B13` | The judgment is recorded with the revision of the gate's ruler — its guide, its question and the Anchors guides it names (RLRVG) —, so a guide that changes later asks the target again even when no `governs:` edge joins them. |
 | `JDGUE-B07` | A fail opens an issue whose body is the report; the same report again changes nothing, and a different report reopens the issue and appends it. |
 | `JDGUE-B08` | A pass resolves the open issue of that gate and target; a waiver resolves it too, announcing a waiver and never a pass. |
 | `JDGUE-B09` | In manual workflow mode the verdict is stamped and the report printed, but no issue is written unless recording issues is asked; in every other mode the issue is written. |
