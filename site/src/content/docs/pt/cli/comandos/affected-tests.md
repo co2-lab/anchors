@@ -49,6 +49,7 @@ Comandos da mesma família — o que distingue cada um:
 | [`anchors verify`](/pt/docs/cli/commands/verify/) | Run EVERYTHING the phase requires: Anchors gates + external tools |
 | [`anchors coverage`](/pt/docs/cli/commands/coverage/) | Show coverage by scenario, by line, of the DIFF and the delta |
 | [`anchors stale`](/pt/docs/cli/commands/stale/) | List stale edges — what changed and has not been reconfronted |
+| [`anchors drift`](/pt/docs/cli/commands/drift/) | List the work done under a directive that changed since |
 | **`anchors affected-tests`** | List the tests a change can break — by rule and region where the project declares them |
 | [`anchors impact`](/pt/docs/cli/commands/impact/) | Impact analysis: who depends on these files, and the tests to run again |
 | [`anchors dependencies`](/pt/docs/cli/commands/dependencies/) | What these files depend on — impact the other way |

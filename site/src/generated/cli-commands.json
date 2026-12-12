@@ -72,6 +72,10 @@
     "slug": "docs/cli/commands/done"
   },
   {
+    "label": "anchors drift",
+    "slug": "docs/cli/commands/drift"
+  },
+  {
     "label": "anchors drop",
     "slug": "docs/cli/commands/drop"
   },
@@ -222,6 +226,10 @@
   {
     "label": "anchors review",
     "slug": "docs/cli/commands/review"
+  },
+  {
+    "label": "anchors roadmap",
+    "slug": "docs/cli/commands/roadmap"
   },
   {
     "label": "anchors settings",
