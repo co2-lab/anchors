@@ -107,7 +107,9 @@ default, 0 for no limit —, so a guide that judged hundreds of targets does not
 
 That is how a new rule reaches the work already done: not by rewriting it in silence, but by
 asking each target again against the guide as it is now. A judgment given before rulers were
-recorded holds until its target changes.
+recorded holds until its target changes. 'anchors drift <guide>' lists what the guide judged
+against an older ruler, or before rulers were recorded, and '--markdown' prints it as the phases
+of a revision plan.
 
 ## Structure of a guide
 

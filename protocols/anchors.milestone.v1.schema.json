@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anchors.co2lab.io/protocols/anchors.milestone.v1.schema.json",
+  "title": "anchors.milestone.v1",
+  "description": "A point of the timeline.",
+  "type": "object",
+  "required": [
+    "name",
+    "date"
+  ],
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "date": {
+      "$ref": "https://anchors.co2lab.io/protocols/anchors.date.v1.schema.json"
+    },
+    "release": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string"
+    }
+  }
+}

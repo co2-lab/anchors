@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anchors.co2lab.io/protocols/anchors.date.v1.schema.json",
+  "title": "anchors.date.v1",
+  "description": "A date as precise as it is known: a day (2027-03-15), a month (2027-03), a quarter (2027-Q1), a half (2027-H1) or a year (2027).",
+  "type": "string",
+  "pattern": "^\\d{4}(-(0[1-9]|1[0-2])(-\\d{2})?|-Q[1-4]|-H[12])?$"
+}

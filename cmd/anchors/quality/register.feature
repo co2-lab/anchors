@@ -2,17 +2,17 @@
 # @anchors
 #   code: RGFTC
 #   ref: QLCMQ
-#   updated_at: 2026-11-11
+#   updated_at: 2026-12-12
 #   layer: feature
 
 @QLCMQ
 Feature: QualityCommands — the quality domain puts its thirteen commands under the root command
 
   @QLCMQ-B01 @unit-level
-  Scenario: The quality domain registers exactly its thirteen commands
+  Scenario: The quality domain registers exactly its fifteen commands
     Given an empty root command
     When the quality domain registers into it
-    Then the root holds exactly check, verify, doctor, status, stale, affected-tests, coverage, report, test, mutation, stamp, touch, keep-evidence and push-review
+    Then the root holds exactly check, verify, doctor, status, stale, drift, affected-tests, coverage, report, test, mutation, stamp, touch, keep-evidence and push-review
 
   @QLCMQ-B02 @unit-level
   Scenario: Each quality command is reachable by its name

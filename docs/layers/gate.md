@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:84d86b62cc74f445 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:96e7fcaf388b1560 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
@@ -3140,7 +3140,7 @@ it did is revised by a new plan, not by rewriting the old one.
 
 - **PLCNP-B04** — An answer naming a concern the project does not declare fails, naming the declared ones — a typo, or a concern to add.
 
-- **PLCNP-B05** — A closed plan — its demand's work done, or frozen — is skipped: it is the record of what was decided. A plan with no demand is open.
+- **PLCNP-B05** — A closed plan — its demand's work done, or frozen — is skipped: it is the record of what was decided, and the skip points at `anchors drift concerns`. A plan with no demand is open.
 
 - **PLCNP-B06** — With no `concerns:` declared, or on an artifact that is not a plan, the gate skips: there is nothing for a plan to answer.
 

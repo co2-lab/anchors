@@ -213,6 +213,12 @@ Feature: GovernanceGuides — the guides an agent reads to operate Anchors, and 
     When it is printed
     Then it says to record work the plan does not list with --unplanned, without rewriting the plan
 
+  @GVGDG-B47 @unit-level
+  Scenario: The plan guide says how a plan writes its dates
+    Given the plan guide
+    When it is printed
+    Then it shows the date and release marks, the precisions, the baseline and slip, and the roadmap block
+
   @GVGDG-B46 @unit-level
   Scenario: The Anchors guides are handed to the gates by name
     Given the Anchors guides

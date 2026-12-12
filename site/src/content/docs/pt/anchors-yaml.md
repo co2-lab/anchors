@@ -366,6 +366,34 @@ esperam; cada check seguinte pega o próximo lote.
 
 ---
 
+## `roadmap` — versões, marcos e o calendário de trabalho
+
+```yaml
+roadmap:
+  releases:
+    - name: v2
+      target: 2027-Q1
+      shipped: 2027-03-20     # quando saiu
+  milestones:
+    - name: beta
+      date: 2027-02-01
+      release: v2
+  calendar:
+    workdays: [mon, tue, wed, thu, fri]
+    blocked:
+      - { from: 2026-12-24, to: 2027-01-02, label: festas }
+  forecast_weeks: 6
+```
+
+O `anchors roadmap` (e o `--json`, o documento `anchors.roadmap/v1`) desenha os planos com
+as datas planejadas (`@start:`, `@target:`, `@release:` no plano), a linha de base lida do
+git e o desvio em dias, as datas realizadas do progresso, as versões e marcos, e uma
+previsão linear pela velocidade das últimas `forecast_weeks` semanas, contada nos dias úteis
+e contornando as janelas bloqueadas. Uma data é um dia, um mês (2027-03), um trimestre
+(2027-Q1), um semestre (2027-H1) ou um ano. Todo campo é opcional.
+
+---
+
 ## `test_bypass` — o que o código pula enquanto um teste roda
 
 ```yaml

@@ -48,15 +48,18 @@ func Context() map[string]any {
 
 // Board is the protocol's document.
 type Board struct {
-	Protocol    string         `json:"protocol"`
-	Context     map[string]any `json:"@context"`
-	GeneratedAt string         `json:"generatedAt"`
-	Mode        string         `json:"mode"`
-	Repo        string         `json:"repo,omitempty"`
-	Plans       []Plan         `json:"plans"`
-	Phases      []Phase        `json:"phases"`
-	Tickets     []Ticket       `json:"tickets"`
-	Progress    *Progress      `json:"progress,omitempty"`
+	Protocol string `json:"protocol"`
+	// Contracts are the resource contracts the document carries, by name and version — what a
+	// consumer gates on (RSRCP).
+	Contracts   map[string]string `json:"contracts,omitempty"`
+	Context     map[string]any    `json:"@context"`
+	GeneratedAt string            `json:"generatedAt"`
+	Mode        string            `json:"mode"`
+	Repo        string            `json:"repo,omitempty"`
+	Plans       []Plan            `json:"plans"`
+	Phases      []Phase           `json:"phases"`
+	Tickets     []Ticket          `json:"tickets"`
+	Progress    *Progress         `json:"progress,omitempty"`
 }
 
 // Plan is a plan of the project.
@@ -65,6 +68,7 @@ type Plan struct {
 	Path  string   `json:"path"`
 	Title string   `json:"title"`
 	Needs []string `json:"needs"`
+	Dates
 }
 
 // Phase is a cataloged phase of a plan, with the phases it depends on.
@@ -73,6 +77,7 @@ type Phase struct {
 	Plan      string   `json:"plan"`
 	Title     string   `json:"title"`
 	DependsOn []string `json:"dependsOn"`
+	Dates
 }
 
 // Execution is an agent's execution of a ticket, in A2A's task states.
@@ -136,7 +141,7 @@ type Demand struct {
 
 // New is an empty board of the mode.
 func New(mode, now string) *Board {
-	return &Board{Protocol: Protocol, Context: Context(), GeneratedAt: now, Mode: mode,
+	return &Board{Protocol: Protocol, Contracts: BoardContracts(), Context: Context(), GeneratedAt: now, Mode: mode,
 		Plans: []Plan{}, Phases: []Phase{}, Tickets: []Ticket{}}
 }
 

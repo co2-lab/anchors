@@ -362,6 +362,34 @@ default) and says how many wait; each later check takes the next batch.
 
 ---
 
+## `roadmap` — releases, milestones and the working calendar
+
+```yaml
+roadmap:
+  releases:
+    - name: v2
+      target: 2027-Q1
+      shipped: 2027-03-20     # once it went out
+  milestones:
+    - name: beta
+      date: 2027-02-01
+      release: v2
+  calendar:
+    workdays: [mon, tue, wed, thu, fri]
+    blocked:
+      - { from: 2026-12-24, to: 2027-01-02, label: holidays }
+  forecast_weeks: 6
+```
+
+`anchors roadmap` (and `--json`, the `anchors.roadmap/v1` document) draws the plans with
+their planned dates (`@start:`, `@target:`, `@release:` in the plan), the baseline read from
+git and the slip in days, the actual dates from the progress, the releases and milestones,
+and a linear forecast on the velocity of the last `forecast_weeks` weeks, walked over the
+working days and around the blocked windows. A date is a day, a month (2027-03), a quarter
+(2027-Q1), a half (2027-H1) or a year. Every field is optional.
+
+---
+
 ## `test_bypass` — what the code skips while a test runs
 
 ```yaml

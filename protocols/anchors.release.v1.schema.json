@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anchors.co2lab.io/protocols/anchors.release.v1.schema.json",
+  "title": "anchors.release.v1",
+  "description": "A release plans are grouped into.",
+  "type": "object",
+  "required": [
+    "name",
+    "plans"
+  ],
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "start": {
+      "$ref": "https://anchors.co2lab.io/protocols/anchors.date.v1.schema.json"
+    },
+    "target": {
+      "$ref": "https://anchors.co2lab.io/protocols/anchors.date.v1.schema.json"
+    },
+    "shipped": {
+      "$ref": "https://anchors.co2lab.io/protocols/anchors.date.v1.schema.json"
+    },
+    "plans": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

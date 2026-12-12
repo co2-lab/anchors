@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:d3c13c6cda8133f1 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:e8b7abef598fbb21 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1426,6 +1426,8 @@ is what the test proves.
 
 - [The plan guide says how to record unplanned work](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B29`
 
+- [The plan guide says how a plan writes its dates](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B47`
+
 - [The Anchors guides are handed to the gates by name](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B46`
 
 - [The guide guide says a changed guide asks its targets again](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B45`
@@ -2510,6 +2512,14 @@ is what the test proves.
 
 - [remote run says what the run left there](layers/comando.md#rmteo--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back) `RMTEO-B03`
 
+- [The roadmap as a person reads it](layers/comando.md#rdcmr--roadmapcommand--anchors-roadmap) `RDCMR-B01`
+
+- [The roadmap as JSON](layers/comando.md#rdcmr--roadmapcommand--anchors-roadmap) `RDCMR-B02`
+
+- [The help explains the dates](layers/comando.md#rdcmr--roadmapcommand--anchors-roadmap) `RDCMR-B03`
+
+- [With no map the roadmap says how to build it](layers/comando.md#rdcmr--roadmapcommand--anchors-roadmap) `RDCMR-E01`
+
 - [A decision without a date is refused](layers/comando.md#stcms--settingscommand--one-agents-local-decisions-declared-with-a-date-and-kept-out-of-the-projects-configuration) `STCMS-B01`
 
 - [An unknown role or answer is refused naming it](layers/comando.md#stcms--settingscommand--one-agents-local-decisions-declared-with-a-date-and-kept-out-of-the-projects-configuration) `STCMS-B02`
@@ -3038,6 +3048,24 @@ is what the test proves.
 
 - [The fix with gh not logged in refuses before seeding anything](layers/comando.md#dctra--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment) `DCTRA-E04`
 
+- [A target judged against an older ruler is drift](layers/comando.md#drftc--drift--the-work-done-under-a-directive-that-changed-since) `DRFTC-B01`
+
+- [A judgment recorded with no ruler is listed as unrecorded](layers/comando.md#drftc--drift--the-work-done-under-a-directive-that-changed-since) `DRFTC-B02`
+
+- [A spec realizing a changed doctrine is drift](layers/comando.md#drftc--drift--the-work-done-under-a-directive-that-changed-since) `DRFTC-B03`
+
+- [A closed plan silent on a declared concern is drift](layers/comando.md#drftc--drift--the-work-done-under-a-directive-that-changed-since) `DRFTC-B04`
+
+- [A subject narrows the drift](layers/comando.md#drftc--drift--the-work-done-under-a-directive-that-changed-since) `DRFTC-B05`
+
+- [The drift as the phases of a revision plan](layers/comando.md#drftc--drift--the-work-done-under-a-directive-that-changed-since) `DRFTC-B06`
+
+- [The drift says nothing drifted, or lists each group with the way forward](layers/comando.md#drftc--drift--the-work-done-under-a-directive-that-changed-since) `DRFTC-B07`
+
+- [With no map the drift says how to build it](layers/comando.md#drftc--drift--the-work-done-under-a-directive-that-changed-since) `DRFTC-E01`
+
+- [An unreadable plan is skipped and the rest is listed](layers/comando.md#drftc--drift--the-work-done-under-a-directive-that-changed-since) `DRFTC-E03`
+
 - [The evidence moves to the current content with the reason](layers/comando.md#kpevd--keepevidence--a-change-that-proves-nothing-new-keeps-the-files-evidence) `KPEVD-B01`
 
 - [A rebuilt map's lost evidence comes from HEAD](layers/comando.md#kpevd--keepevidence--a-change-that-proves-nothing-new-keeps-the-files-evidence) `KPEVD-B02`
@@ -3126,7 +3154,7 @@ is what the test proves.
 
 - [With push_review.dir each review is a file of its own and parallel branches merge](layers/comando.md#psrvp--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook) `PSRVP-B13`
 
-- [The quality domain registers exactly its thirteen commands](layers/comando.md#qlcmq--qualitycommands--the-quality-domain-puts-its-thirteen-commands-under-the-root-command) `QLCMQ-B01`
+- [The quality domain registers exactly its fifteen commands](layers/comando.md#qlcmq--qualitycommands--the-quality-domain-puts-its-thirteen-commands-under-the-root-command) `QLCMQ-B01`
 
 - [Each quality command is reachable by its name](layers/comando.md#qlcmq--qualitycommands--the-quality-domain-puts-its-thirteen-commands-under-the-root-command) `QLCMQ-B02`
 
@@ -3931,6 +3959,12 @@ is what the test proves.
 - [dir: names a folder that holds one file per review, in place of file:](layers/config.md#psrva--pushreview--the-evidence-each-push-carries-a-review-of-its-commits-and-the-judgments-they-reach) `PSRVA-B02`
 
 - [A retention or a file that cannot hold refuses the configuration](layers/config.md#psrva--pushreview--the-evidence-each-push-carries-a-review-of-its-commits-and-the-judgments-they-reach) `PSRVA-E01`
+
+- [A roadmap date has a precision and a last day](layers/config.md#rdcnr--roadmapconfig--releases-milestones-the-calendar-and-the-forecasts-window) `RDCNR-B01`
+
+- [The forecast's window](layers/config.md#rdcnr--roadmapconfig--releases-milestones-the-calendar-and-the-forecasts-window) `RDCNR-B02`
+
+- [A roadmap a reader could not draw is refused](layers/config.md#rdcnr--roadmapconfig--releases-milestones-the-calendar-and-the-forecasts-window) `RDCNR-B03`
 
 - [The project root is the nearest directory above the start that holds the config](layers/config.md#prrpr--projectrootresolution--the-project-root-a-command-works-on) `PRRPR-B01`
 
@@ -7198,6 +7232,12 @@ is what the test proves.
 
 - [An action's answer names the protocol, the action and its ticket](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it) `BRDPS-B07`
 
+- [The board names the resources it carries](layers/infra.md#rsrcp--resources--the-contracts-the-perspectives-share) `RSRCP-B01`
+
+- [Every contract has its schema](layers/infra.md#rsrcp--resources--the-contracts-the-perspectives-share) `RSRCP-B03`
+
+- [A plan with no date is written as before](layers/infra.md#rsrcp--resources--the-contracts-the-perspectives-share) `RSRCP-B02`
+
 - [The key joins the stage and the normalised unit](layers/infra.md#chrcc--changerecord--the-delivery-record-an-agent-leaves-when-it-finishes-a-stage) `CHRCC-B01`
 
 - [A pending record lives in the changes folder under its key](layers/infra.md#chrcc--changerecord--the-delivery-record-an-agent-leaves-when-it-finishes-a-stage) `CHRCC-B02`
@@ -7625,6 +7665,10 @@ is what the test proves.
 - [A watched process past its age is warned](layers/infra.md#prhlp--processhealth--the-doctor-says-the-projects-processes-past-their-age) `PRHLP-B02`
 
 - [A process table that cannot be read says nothing of the processes](layers/infra.md#prhlp--processhealth--the-doctor-says-the-projects-processes-past-their-age) `PRHLP-E01`
+
+- [A plan date that is no date is warned](layers/infra.md#rdhlt--roadmaphealth--the-doctor-warns-of-a-plan-date-that-is-no-date) `RDHLT-B01`
+
+- [An unreadable plan is skipped](layers/infra.md#rdhlt--roadmaphealth--the-doctor-warns-of-a-plan-date-that-is-no-date) `RDHLT-E01`
 
 - [A screen spec without any recommended section is told about all six](layers/infra.md#spscs--specsections--the-doctor-tells-when-most-specs-of-a-layer-lack-a-section-a-gate-needs-to-see) `SPSCS-B01`
 
@@ -8395,6 +8439,28 @@ is what the test proves.
 - [A run is placed on the machine of its role with the most CPUs free](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back) `RMRNR-B07`
 
 - [The script travels as base64, through WSL on a wsl machine](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back) `RMRNR-B08`
+
+- [The marks of a plan and of its phases](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1) `RDMPO-B01`
+
+- [A plan carries its planned dates, a date of no precision is warned](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1) `RDMPO-B02`
+
+- [The baseline is the first declared date, and the slip its difference](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1) `RDMPO-B03`
+
+- [The tasks of the progress go out with their dates](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1) `RDMPO-B04`
+
+- [A plan's work and actual dates come from its tasks](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1) `RDMPO-B05`
+
+- [Needs and phase dependencies are finish-to-start](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1) `RDMPO-B06`
+
+- [Releases, milestones and the calendar](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1) `RDMPO-B07`
+
+- [The forecast walks the remaining work over the working days](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1) `RDMPO-B08`
+
+- [The document names what it carries](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1) `RDMPO-B09`
+
+- [A progress file edited by hand leaves the roadmap with no task and a warning](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1) `RDMPO-E01`
+
+- [A plan with no history has no baseline, an unreadable one is skipped](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1) `RDMPO-E02`
 
 - [A runner under the project that no record accounts for is a run found running](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs) `MNTRS-B01`
 

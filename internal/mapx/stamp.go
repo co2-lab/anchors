@@ -615,3 +615,35 @@ func (g *Graph) RulerMoved(id, gateName string, config bool, ruler string) bool 
 	_, ok := g.JudgedAgainst(id, gateName, config, "")
 	return ok
 }
+
+// JudgedTargets are the nodes a gate's judgment was ever recorded on — on the node itself or
+// on one of its edges —, sorted: what `anchors drift` asks about the ruler of.
+func (g *Graph) JudgedTargets(gateName string) []string {
+	seen := map[string]bool{}
+	for _, n := range g.Nodes {
+		for _, j := range n.Judgments {
+			if j.Gate == gateName {
+				seen[n.ID] = true
+			}
+		}
+	}
+	for _, e := range g.Edges {
+		for _, j := range e.Julgamentos {
+			if j.Gate != gateName {
+				continue
+			}
+			// A judgment through the guide's edge is about the edge's other end, the target.
+			if e.Type == EdgeGoverns {
+				seen[e.To] = true
+				continue
+			}
+			seen[e.From], seen[e.To] = true, true
+		}
+	}
+	out := make([]string, 0, len(seen))
+	for id := range seen {
+		out = append(out, id)
+	}
+	sort.Strings(out)
+	return out
+}

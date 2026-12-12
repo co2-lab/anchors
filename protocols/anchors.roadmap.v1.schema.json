@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anchors.co2lab.io/protocols/anchors.roadmap.v1.schema.json",
+  "title": "anchors.roadmap.v1",
+  "description": "The roadmap perspective: it composes the resource contracts and stands alone.",
+  "type": "object",
+  "required": [
+    "protocol",
+    "contracts",
+    "generatedAt",
+    "today",
+    "unit",
+    "plans",
+    "phases",
+    "tasks",
+    "dependencies",
+    "releases",
+    "milestones",
+    "calendar",
+    "warnings"
+  ],
+  "properties": {
+    "protocol": {
+      "const": "anchors.roadmap/v1"
+    },
+    "contracts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "today": {
+      "type": "string",
+      "format": "date"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "plans": {
+      "type": "array",
+      "items": {
+        "$ref": "https://anchors.co2lab.io/protocols/anchors.plan.v1.schema.json"
+      }
+    },
+    "phases": {
+      "type": "array",
+      "items": {
+        "$ref": "https://anchors.co2lab.io/protocols/anchors.phase.v1.schema.json"
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "$ref": "https://anchors.co2lab.io/protocols/anchors.task.v1.schema.json"
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "$ref": "https://anchors.co2lab.io/protocols/anchors.dependency.v1.schema.json"
+      }
+    },
+    "releases": {
+      "type": "array",
+      "items": {
+        "$ref": "https://anchors.co2lab.io/protocols/anchors.release.v1.schema.json"
+      }
+    },
+    "milestones": {
+      "type": "array",
+      "items": {
+        "$ref": "https://anchors.co2lab.io/protocols/anchors.milestone.v1.schema.json"
+      }
+    },
+    "calendar": {
+      "$ref": "https://anchors.co2lab.io/protocols/anchors.calendar.v1.schema.json"
+    },
+    "forecast": {
+      "$ref": "https://anchors.co2lab.io/protocols/anchors.forecast.v1.schema.json"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

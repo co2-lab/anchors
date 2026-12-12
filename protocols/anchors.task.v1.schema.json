@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anchors.co2lab.io/protocols/anchors.task.v1.schema.json",
+  "title": "anchors.task.v1",
+  "description": "A task of the progress: its weight in the progress unit, its state and the days it was started and done.",
+  "type": "object",
+  "required": [
+    "id",
+    "demand",
+    "title",
+    "weight",
+    "state"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "demand": {
+      "type": "string"
+    },
+    "plan": {
+      "type": "string"
+    },
+    "phase": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "weight": {
+      "type": "number"
+    },
+    "estimate": {
+      "type": "boolean"
+    },
+    "unplanned": {
+      "type": "boolean"
+    },
+    "state": {
+      "enum": [
+        "todo",
+        "doing",
+        "done",
+        "cancelled"
+      ]
+    },
+    "startedAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "doneAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "by": {
+      "type": "string"
+    }
+  }
+}

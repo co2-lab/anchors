@@ -38,6 +38,6 @@ it did is revised by a new plan, not by rewriting the old one.
 | `PLCNP-B02` | An answer is a line `@concern <name>: <answer>`, read after list, quote or emphasis marks; an answer that is empty or starts with TODO counts as not answered and is named as still TODO. (`ConcernAnswers`) |
 | `PLCNP-B03` | With every declared concern answered, the gate passes, saying how many. |
 | `PLCNP-B04` | An answer naming a concern the project does not declare fails, naming the declared ones — a typo, or a concern to add. |
-| `PLCNP-B05` | A closed plan — its demand's work done, or frozen — is skipped: it is the record of what was decided. A plan with no demand is open. |
+| `PLCNP-B05` | A closed plan — its demand's work done, or frozen — is skipped: it is the record of what was decided, and the skip points at `anchors drift concerns`. A plan with no demand is open. |
 | `PLCNP-B06` | With no `concerns:` declared, or on an artifact that is not a plan, the gate skips: there is nothing for a plan to answer. |
 | `PLCNP-B07` | The failing message shows both ways to answer — the carrier, or "does not apply" with the reason — and points at `anchors guide plan`. |

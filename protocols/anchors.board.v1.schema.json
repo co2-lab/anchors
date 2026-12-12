@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anchors.co2lab.io/protocols/anchors.board.v1.schema.json",
+  "title": "anchors.board.v1",
+  "description": "The board perspective: the tickets of the workflow's backend, the plans and phases, and the weighted progress.",
+  "type": "object",
+  "required": [
+    "protocol",
+    "@context",
+    "generatedAt",
+    "mode",
+    "plans",
+    "phases",
+    "tickets"
+  ],
+  "properties": {
+    "protocol": {
+      "const": "anchors.board/v1"
+    },
+    "contracts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "@context": {
+      "type": "object"
+    },
+    "generatedAt": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string"
+    },
+    "repo": {
+      "type": "string"
+    },
+    "plans": {
+      "type": "array",
+      "items": {
+        "$ref": "https://anchors.co2lab.io/protocols/anchors.plan.v1.schema.json"
+      }
+    },
+    "phases": {
+      "type": "array",
+      "items": {
+        "$ref": "https://anchors.co2lab.io/protocols/anchors.phase.v1.schema.json"
+      }
+    },
+    "tickets": {
+      "type": "array",
+      "items": {
+        "$ref": "https://anchors.co2lab.io/protocols/anchors.ticket.v1.schema.json"
+      }
+    },
+    "progress": {
+      "type": "object"
+    }
+  }
+}

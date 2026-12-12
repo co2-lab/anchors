@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anchors.co2lab.io/protocols/anchors.ticket.v1.schema.json",
+  "title": "anchors.ticket.v1",
+  "description": "A card of the board, as anchors.board/v1 writes it (ForgeFed and Activity Streams terms; Anchors' own prefixed anchors:).",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "name",
+    "assignedTo",
+    "isResolved",
+    "dependsOn",
+    "dependedBy",
+    "execution",
+    "anchors:state",
+    "anchors:kind"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string"
+    },
+    "attributedTo": {
+      "type": "string"
+    },
+    "assignedTo": {
+      "type": "string"
+    },
+    "isResolved": {
+      "type": "boolean"
+    },
+    "published": {
+      "type": "string"
+    },
+    "updated": {
+      "type": "string"
+    },
+    "resolved": {
+      "type": "string"
+    },
+    "dependsOn": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dependedBy": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "execution": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string"
+        },
+        "agent": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "state"
+      ]
+    },
+    "anchors:state": {
+      "type": "string"
+    },
+    "anchors:kind": {
+      "type": "string"
+    },
+    "anchors:code": {
+      "type": "string"
+    },
+    "anchors:target": {
+      "type": "string"
+    },
+    "anchors:gate": {
+      "type": "string"
+    },
+    "anchors:phase": {
+      "type": "string"
+    },
+    "anchors:needs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "anchors:labels": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

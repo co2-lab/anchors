@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anchors.co2lab.io/protocols/anchors.forecast.v1.schema.json",
+  "title": "anchors.forecast.v1",
+  "description": "The inputs of a forecast and the linear one Anchors computes; it never replaces a planned date.",
+  "type": "object",
+  "required": [
+    "method",
+    "windowWeeks",
+    "asOf",
+    "unit",
+    "remaining",
+    "velocity",
+    "velocityLow",
+    "velocityHigh",
+    "done"
+  ],
+  "properties": {
+    "method": {
+      "type": "string"
+    },
+    "windowWeeks": {
+      "type": "integer"
+    },
+    "asOf": {
+      "type": "string",
+      "format": "date"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "remaining": {
+      "type": "number"
+    },
+    "velocity": {
+      "type": "number"
+    },
+    "velocityLow": {
+      "type": "number"
+    },
+    "velocityHigh": {
+      "type": "number"
+    },
+    "expected": {
+      "type": "string",
+      "format": "date"
+    },
+    "optimistic": {
+      "type": "string",
+      "format": "date"
+    },
+    "pessimistic": {
+      "type": "string",
+      "format": "date"
+    },
+    "done": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "date",
+          "weight"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "weight": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

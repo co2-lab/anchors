@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:93801bf863c7e44f — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:4af6dab9cae28140 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1572,13 +1572,15 @@ in `layers/`.
 
 - [GVGDG-B42 — `anchors guide gates` teaches how a costly gate runs only where and when it is needed — `when`, `cost`, `skip_on`, `scope`, and `cache` with `inputs`, `inputs_only`, `per_file`, `failures` and `ci` —, that a tool depending on something outside the project declares no cache, that a tool which measured nothing exits 77, `--no-cache`, `--timing`, `--fail-fast` with `verify.fail_fast`, and that the commit-msg replays the pre-commit's verdict; `anchors guide gates <gate>` says the phases that charge a gate, what keeps its verdict when it declares a cache, and points a costly tool with no cache to it. (`listGates`, `explainGate`)](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
-- [GVGDG-B43 — The plan guide says how a plan answers each concern the project declares in `concerns:` — `@concern <name>: <answer>`, the carrier or "does not apply" with the reason —, that `plan-concerns` asks every open plan, and that a closed plan is revised by a new plan.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+- [GVGDG-B43 — The plan guide says how a plan answers each concern the project declares in `concerns:` — `@concern <name>: <answer>`, the carrier or "does not apply" with the reason —, that `plan-concerns` asks every open plan, and that a closed plan is revised by a new plan, which `anchors drift concerns` lists.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B44 — The spec guide says that any unit with a budget writes it in `Limits` — value, what happens past it and why —, and that a unit carrying a threat's control or a classified datum cites the record's code, naming `threat-controlled`, `data-class-honoured` and the plan's `@concern` lines.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
-- [GVGDG-B45 — The guide guide says that a judgment records its ruler — the guide, the question and the Anchors guides it names — and that changing the guide asks every target it judged again, saying the ruler changed.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+- [GVGDG-B45 — The guide guide says that a judgment records its ruler — the guide, the question and the Anchors guides it names — that changing the guide asks every target it judged again, saying the ruler changed, a batch of `judgment_batch` at a time, and that `anchors drift <guide>` lists them.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B46 — The Anchors guides are handed to the gates by the name `anchors guide <name>` prints them under, so a judgment whose question names one records it in its ruler. (`EmbeddedGuides`)](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+
+- [GVGDG-B47 — The plan guide says how a plan writes its dates and release — `@start:`, `@target:`, `@release:`, before the first phase or under a phase —, the precisions a date may have, that the first target is the baseline and `anchors roadmap` shows the slip, and that `roadmap:` declares releases, milestones and the calendar.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B21 — The spec guide ties every validation of a visual unit to a State Flow transition (or `@no-state: <reason>`) and every error to the message it shows (or `@no-message: <reason>`), and the test and feature guides ask a visual-regression capture of every message as of every state.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
@@ -2740,7 +2742,7 @@ in `layers/`.
 
 ### [OPRGP — OpsRegister — the operation commands reach the CLI through one registration point](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point)
 
-- [OPRGP-B01 — The root receives the operation commands: board, branch, changelog, code, commit-msg, docs, freeze, generated-paths, init, install-hooks, journey, load, migrate, module, new, pipeline, radar, remote, settings, suggest, synthesize, thaw and version.](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point)
+- [OPRGP-B01 — The root receives the operation commands: board, branch, changelog, code, commit-msg, docs, freeze, generated-paths, init, install-hooks, journey, load, migrate, module, new, pipeline, radar, remote, roadmap, settings, suggest, synthesize, thaw and version.](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point)
 
 - [OPRGP-I01 — Each operation command is registered exactly once.](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point)
 
@@ -2771,6 +2773,16 @@ in `layers/`.
 - [RMTEO-B03 — `remote run` says what the run left there — the commits it made and where `--bring` fetched them, what it left uncommitted, the files it changed in files mode and where `--bring-files` copied them —; `--role` places the run on the machine of that role with the most CPUs free, `--sync` brings a files-mode workspace in step. (`printArrival`)](layers/comando.md#rmteo--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back)
 
 - [RMTEO-E01 — The machine named is not declared.](layers/comando.md#rmteo--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back)
+
+### [RDCMR — RoadmapCommand — `anchors roadmap`](layers/comando.md#rdcmr--roadmapcommand--anchors-roadmap)
+
+- [RDCMR-B01 — Without `--json` it prints a line per plan with its planned dates, baseline, slip, actual dates and work, a line per release, the forecast — or why there is no day to give — and each warning. (`printRoadmap`)](layers/comando.md#rdcmr--roadmapcommand--anchors-roadmap)
+
+- [RDCMR-B02 — `--json` writes the roadmap document, and `--baseline` reads the baseline at the revision named. (`newRoadmapCmd`)](layers/comando.md#rdcmr--roadmapcommand--anchors-roadmap)
+
+- [RDCMR-B03 — The help says where each date comes from, the precisions a date may have, what `roadmap:` declares and that the forecast never replaces a planned date.](layers/comando.md#rdcmr--roadmapcommand--anchors-roadmap)
+
+- [RDCMR-E01 — The root cannot be resolved, the configuration does not load, the map is missing, or the roadmap cannot be built or written.](layers/comando.md#rdcmr--roadmapcommand--anchors-roadmap)
 
 ### [STCMS — SettingsCommand — one agent's local decisions, declared with a date and kept out of the project's configuration](layers/comando.md#stcms--settingscommand--one-agents-local-decisions-declared-with-a-date-and-kept-out-of-the-projects-configuration)
 
@@ -3326,6 +3338,28 @@ in `layers/`.
 
 - [DCTRA-E04 — The fix runs in github mode and `gh` is installed but not authenticated.](layers/comando.md#dctra--doctorcommand--the-global-health-x-ray-and-the-repair-of-the-github-mode-environment)
 
+### [DRFTC — Drift — the work done under a directive that changed since](layers/comando.md#drftc--drift--the-work-done-under-a-directive-that-changed-since)
+
+- [DRFTC-B01 — A target whose judgment would hold but for its ruler is listed as judged against an older ruler, under its gate; a target that changed is not drift. (`driftItems`)](layers/comando.md#drftc--drift--the-work-done-under-a-directive-that-changed-since)
+
+- [DRFTC-B02 — A target whose judgment holds and was recorded with no ruler is listed as judged before rulers were recorded.](layers/comando.md#drftc--drift--the-work-done-under-a-directive-that-changed-since)
+
+- [DRFTC-B03 — A spec whose realizes edge was stamped against an older revision of its doctrine is listed under the doctrine.](layers/comando.md#drftc--drift--the-work-done-under-a-directive-that-changed-since)
+
+- [DRFTC-B04 — A closed plan that does not answer a declared concern is listed under the concern; an open plan is not — `plan-concerns` charges it.](layers/comando.md#drftc--drift--the-work-done-under-a-directive-that-changed-since)
+
+- [DRFTC-B05 — A subject narrows the list: a judgment gate's name or guide to that gate, a doctrine's path to it, `concerns` to the plans; any other subject is refused naming what it accepts.](layers/comando.md#drftc--drift--the-work-done-under-a-directive-that-changed-since)
+
+- [DRFTC-B06 — `--markdown` prints one phase per batch of `judgment_batch` targets of the same source, each phase titled by what drifted, all in one phase per source at 0. (`driftPhases`)](layers/comando.md#drftc--drift--the-work-done-under-a-directive-that-changed-since)
+
+- [DRFTC-B07 — With nothing drifted it says so; otherwise it lists each group with its targets and how to revise them as a plan. (`printDriftItems`)](layers/comando.md#drftc--drift--the-work-done-under-a-directive-that-changed-since)
+
+- [DRFTC-E01 — The root cannot be resolved, the configuration does not load or the map is missing.](layers/comando.md#drftc--drift--the-work-done-under-a-directive-that-changed-since)
+
+- [DRFTC-E02 — REF[DRFTC-B05]: a subject that is no judgment gate, guide, doctrine nor `concerns` is refused naming what is accepted](layers/comando.md#drftc--drift--the-work-done-under-a-directive-that-changed-since)
+
+- [DRFTC-E03 — A plan that cannot be read, a target the map does not hold, or a progress file that does not parse.](layers/comando.md#drftc--drift--the-work-done-under-a-directive-that-changed-since)
+
 ### [KPEVD — KeepEvidence — a change that proves nothing new keeps the files' evidence](layers/comando.md#kpevd--keepevidence--a-change-that-proves-nothing-new-keeps-the-files-evidence)
 
 - [KPEVD-B01 — Each file's evidence moves to its current content, with the reason recorded on its node (never as a signal: a file with nothing measured stays unmeasured), and the command says what it carried; with `--lines` the coverage and mutation go along. (`KeepEvidence` does the moving.)](layers/comando.md#kpevd--keepevidence--a-change-that-proves-nothing-new-keeps-the-files-evidence)
@@ -3434,7 +3468,7 @@ in `layers/`.
 
 ### [QLCMQ — QualityCommands — the quality domain puts its thirteen commands under the root command](layers/comando.md#qlcmq--qualitycommands--the-quality-domain-puts-its-thirteen-commands-under-the-root-command)
 
-- [QLCMQ-B01 — Registers exactly fourteen commands under the root: check, verify, doctor, status, stale, affected-tests, coverage, report, test, mutation, stamp, touch, keep-evidence and push-review.](layers/comando.md#qlcmq--qualitycommands--the-quality-domain-puts-its-thirteen-commands-under-the-root-command)
+- [QLCMQ-B01 — Registers exactly fifteen commands under the root: check, verify, doctor, status, stale, drift, affected-tests, coverage, report, test, mutation, stamp, touch, keep-evidence and push-review.](layers/comando.md#qlcmq--qualitycommands--the-quality-domain-puts-its-thirteen-commands-under-the-root-command)
 
 - [QLCMQ-B02 — Each registered command is reachable from the root by its name.](layers/comando.md#qlcmq--qualitycommands--the-quality-domain-puts-its-thirteen-commands-under-the-root-command)
 
@@ -4325,6 +4359,16 @@ in `layers/`.
 - [PSRVA-B02 — `dir:`, in place of `file:`, names a folder where each review is a file of its own, so branches reviewed in parallel never change the same file; the reviews' path is then the folder with a trailing `/`. (`ReviewsPath`)](layers/config.md#psrva--pushreview--the-evidence-each-push-carries-a-review-of-its-commits-and-the-judgments-they-reach)
 
 - [PSRVA-E01 — A `retention` that is not a number of days; a `file` or `dir` that is absolute, outside the project or the root; or both `file` and `dir`.](layers/config.md#psrva--pushreview--the-evidence-each-push-carries-a-review-of-its-commits-and-the-judgments-they-reach)
+
+### [RDCNR — RoadmapConfig — releases, milestones, the calendar and the forecast's window](layers/config.md#rdcnr--roadmapconfig--releases-milestones-the-calendar-and-the-forecasts-window)
+
+- [RDCNR-B01 — A date's precision is day, month, quarter, half or year, and its last day is the day itself or the last day of its month, quarter, half or year; a text that is none has no precision. (`DatePrecision`, `DateEnd`)](layers/config.md#rdcnr--roadmapconfig--releases-milestones-the-calendar-and-the-forecasts-window)
+
+- [RDCNR-B02 — The forecast reads `forecast_weeks` weeks, 6 when undeclared. (`ForecastWindow`)](layers/config.md#rdcnr--roadmapconfig--releases-milestones-the-calendar-and-the-forecasts-window)
+
+- [RDCNR-B03 — A release or milestone with no name, a release named twice, a date of no precision, a weekday that is none, or a blocked window that is not two days in order refuses the file, naming the field and what it accepts. (`validateRoadmap`)](layers/config.md#rdcnr--roadmapconfig--releases-milestones-the-calendar-and-the-forecasts-window)
+
+- [RDCNR-E01 — REF[RDCNR-B03]: a roadmap a reader could not draw refuses the file before any command reads it](layers/config.md#rdcnr--roadmapconfig--releases-milestones-the-calendar-and-the-forecasts-window)
 
 ### [PRRPR — ProjectRootResolution — the project root a command works on](layers/config.md#prrpr--projectrootresolution--the-project-root-a-command-works-on)
 
@@ -6424,7 +6468,7 @@ in `layers/`.
 
 - [PLCNP-B04 — An answer naming a concern the project does not declare fails, naming the declared ones — a typo, or a concern to add.](layers/gate.md#plcnp--planconcerns--an-open-plan-answers-every-concern-the-project-declares)
 
-- [PLCNP-B05 — A closed plan — its demand's work done, or frozen — is skipped: it is the record of what was decided. A plan with no demand is open.](layers/gate.md#plcnp--planconcerns--an-open-plan-answers-every-concern-the-project-declares)
+- [PLCNP-B05 — A closed plan — its demand's work done, or frozen — is skipped: it is the record of what was decided, and the skip points at `anchors drift concerns`. A plan with no demand is open.](layers/gate.md#plcnp--planconcerns--an-open-plan-answers-every-concern-the-project-declares)
 
 - [PLCNP-B06 — With no `concerns:` declared, or on an artifact that is not a plan, the gate skips: there is nothing for a plan to answer.](layers/gate.md#plcnp--planconcerns--an-open-plan-answers-every-concern-the-project-declares)
 
@@ -7950,6 +7994,14 @@ in `layers/`.
 
 - [BRDPS-B07 — An action's answer names the protocol, the action and the mode, the ticket it acted on — or none —, the preference asked with whether it was honored, where a delivery was recorded, and what the backend said; it is written as indented JSON. (`Action`, `NewAction`, `Preference`)](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it)
 
+### [RSRCP — Resources — the contracts the perspectives share](layers/infra.md#rsrcp--resources--the-contracts-the-perspectives-share)
+
+- [RSRCP-B01 — The board names the resources it carries — plan, phase, ticket, date, each at v1 — in `contracts`. (`BoardContracts`)](layers/infra.md#rsrcp--resources--the-contracts-the-perspectives-share)
+
+- [RSRCP-B03 — Every resource contract and both perspectives have a JSON Schema in `protocols/`, named `<contract>.<version>.schema.json`, whose properties are the fields the resource writes.](layers/infra.md#rsrcp--resources--the-contracts-the-perspectives-share)
+
+- [RSRCP-B02 — A plan or phase with no date writes exactly the fields the board wrote before; its dates, baseline, slip, actual dates and work are written only when known. (`Dates`)](layers/infra.md#rsrcp--resources--the-contracts-the-perspectives-share)
+
 ### [CHRCC — ChangeRecord — the delivery record an agent leaves when it finishes a stage](layers/infra.md#chrcc--changerecord--the-delivery-record-an-agent-leaves-when-it-finishes-a-stage)
 
 - [CHRCC-B01 — The key of a record is its stage, two hyphens, its unit with the extension dropped and every `/`, `\`, space and `.` turned into a hyphen (leading and trailing hyphens trimmed), a hyphen, and the first 8 hex digits of the SHA-256 of the unit with `\` written as `/`.](layers/infra.md#chrcc--changerecord--the-delivery-record-an-agent-leaves-when-it-finishes-a-stage)
@@ -8431,6 +8483,12 @@ in `layers/`.
 - [PRHLP-B02 — Each watched process past its `max_age` is a warning with its age, its limits on this machine, its command and how to end it. (`checkProcesses`)](layers/infra.md#prhlp--processhealth--the-doctor-says-the-projects-processes-past-their-age)
 
 - [PRHLP-E01 — The process table cannot be read.](layers/infra.md#prhlp--processhealth--the-doctor-says-the-projects-processes-past-their-age)
+
+### [RDHLT — RoadmapHealth — the doctor warns of a plan date that is no date](layers/infra.md#rdhlt--roadmaphealth--the-doctor-warns-of-a-plan-date-that-is-no-date)
+
+- [RDHLT-B01 — A plan's or phase's `@start:` or `@target:` of no precision is a Warn finding `roadmap-date-invalid` naming the plan, the phase and the mark; a valid date says nothing. (`checkRoadmapDates`)](layers/infra.md#rdhlt--roadmaphealth--the-doctor-warns-of-a-plan-date-that-is-no-date)
+
+- [RDHLT-E01 — A plan of the map that cannot be read.](layers/infra.md#rdhlt--roadmaphealth--the-doctor-warns-of-a-plan-date-that-is-no-date)
 
 ### [SPSCS — SpecSections — the doctor tells when most specs of a layer lack a section a gate needs to see](layers/infra.md#spscs--specsections--the-doctor-tells-when-most-specs-of-a-layer-lack-a-section-a-gate-needs-to-see)
 
@@ -9285,6 +9343,34 @@ in `layers/`.
 - [RMRNR-E01 — The machine's Anchors is another version, or its workspace has changes of its own.](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back)
 
 - [RMRNR-E02 — A machine has no name, ssh destination or path, a name is declared twice, a field is unknown, or its shell or mode is not one Anchors knows.](layers/infra.md#rmrnr--remote-runs--a-projects-run-on-another-machine-the-user-keeps-its-reports-brought-back)
+
+### [RDMPO — Roadmap — the roadmap perspective, anchors.roadmap/v1](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1)
+
+- [RDMPO-B01 — The marks before a plan's first phase are the plan's and the marks under a phase's heading are the phase's; the first value of each mark is kept. (`PlanMarks`)](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1)
+
+- [RDMPO-B02 — A plan and a phase carry their planned dates and release; a date of no precision is left out and said in the warnings. (`Build`)](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1)
+
+- [RDMPO-B03 — The baseline is what the plan said at the first commit that declared each date, or at the revision named; the slip is the planned target's last day minus the baseline target's, in days.](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1)
+
+- [RDMPO-B04 — Every task of the progress goes out with its demand, plan, phase (the stage's code), weight, estimate and unplanned marks, state, and the day it was started or done.](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1)
+
+- [RDMPO-B05 — A plan and a phase carry their work done and total, and their actual start (the first task started or done) and end (the last task done, once no counted task is open); a frozen demand's work is left out.](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1)
+
+- [RDMPO-B06 — Each plan's `needs` and each phase's dependency is a finish-to-start dependency with no lag.](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1)
+
+- [RDMPO-B07 — The releases are the declared ones with the plans that name them; a release a plan names and the project does not declare goes out too, said in the warnings. The milestones and the calendar are the declared ones, the calendar mon to fri with no blocked window by default.](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1)
+
+- [RDMPO-B08 — The forecast gives each day's done weight and the remaining weight, the velocity of the window and its slowest and fastest week, and the days the remaining work ends at each — walked over the working days, around the blocked windows; with nothing done in the window it gives no day. (`forecast`)](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1)
+
+- [RDMPO-B09 — The document names its protocol and every resource contract it carries. (`Contracts`)](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1)
+
+- [RDMPO-E01 — The progress file cannot be read (edited by hand).](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1)
+
+- [RDMPO-E02 — A plan that cannot be read, a plan git does not know, or a revision git does not have.](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1)
+
+- [RDMPO-E03 — REF[RDMPO-B02]: a date of no precision is left out and said in the warnings](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1)
+
+- [RDMPO-E04 — REF[RDMPO-B08]: with nothing done in the window, or no working day, the forecast gives no day](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1)
 
 ### [MNTRS — RunMonitor — reading the project's runs tick by tick: what started, stalled, died, ended, and what runs](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
 

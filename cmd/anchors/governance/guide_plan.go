@@ -126,7 +126,25 @@ question. A closed plan is not charged — it is the record of what was decided.
 
 The project chooses the list (` + "`anchors init`" + ` offers a starting one); Anchors never decides
 which subjects matter. A concern added later reaches the plans still open; the work already
-done under the old list is revised by a new plan, not by rewriting the closed ones.
+done under the old list is revised by a new plan, not by rewriting the closed ones —
+'anchors drift concerns' lists the closed plans silent on a concern, and 'anchors drift
+--markdown' prints them as the phases of that revision plan.
+
+### 4c. Dates and releases (when the plan has them)
+
+A plan that commits to dates says them on their own lines — before its first phase for the
+plan, under a phase's heading for the phase:
+
+  @start: 2027-01-10
+  @target: 2027-Q1
+  @release: v2
+
+A date is as precise as it is known: a day (2027-03-15), a month (2027-03), a quarter (2027-Q1),
+a half (2027-H1) or a year (2027). Do not write a day nobody chose. Moving a target is a change
+of the plan, justified as any other ('plan-change-justified'); the first target stays as the
+baseline, read from git, and 'anchors roadmap' shows the slip in days. The releases a plan
+names, the milestones and the working calendar are declared in ` + "`roadmap:`" + ` of anchors.yaml.
+None of it is required: a plan with no date still has its phases, its progress and a forecast.
 
 ### 5. Out of scope
 What this plan deliberately does NOT do. It closes the door to leaking scope. Each

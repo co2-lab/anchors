@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anchors.co2lab.io/protocols/anchors.phase.v1.schema.json",
+  "title": "anchors.phase.v1",
+  "description": "A phase of a plan, with its dates when the plan declares them.",
+  "type": "object",
+  "required": [
+    "code",
+    "plan",
+    "title",
+    "dependsOn"
+  ],
+  "properties": {
+    "code": {
+      "type": "string"
+    },
+    "plan": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "dependsOn": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "start": {
+      "$ref": "https://anchors.co2lab.io/protocols/anchors.date.v1.schema.json"
+    },
+    "target": {
+      "$ref": "https://anchors.co2lab.io/protocols/anchors.date.v1.schema.json"
+    },
+    "release": {
+      "type": "string"
+    },
+    "baseline": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string"
+        },
+        "start": {
+          "$ref": "https://anchors.co2lab.io/protocols/anchors.date.v1.schema.json"
+        },
+        "target": {
+          "$ref": "https://anchors.co2lab.io/protocols/anchors.date.v1.schema.json"
+        }
+      },
+      "required": [
+        "ref"
+      ]
+    },
+    "slipDays": {
+      "type": "integer",
+      "description": "planned target's last day minus the baseline target's, in days"
+    },
+    "actual": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date"
+        },
+        "end": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "work": {
+      "type": "object",
+      "properties": {
+        "done": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "done",
+        "total"
+      ]
+    }
+  }
+}

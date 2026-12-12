@@ -737,7 +737,7 @@ func TestPlanGuide_unplannedWork(t *testing.T) {
 func TestPlanGuide_concerns(t *testing.T) {
 	t.Run("GVGDG-B43: The plan guide says how a plan answers the declared concerns", func(t *testing.T) {})
 	g := guideOut(t, "plan")
-	for _, want := range []string{"Cross-cutting concerns", "`concerns:`", "@concern security:", "does not apply", "`plan-concerns`", "revised by a new plan"} {
+	for _, want := range []string{"Cross-cutting concerns", "`concerns:`", "@concern security:", "does not apply", "`plan-concerns`", "revised by a new plan", "'anchors drift concerns'"} {
 		if !strings.Contains(g, want) {
 			t.Errorf("the plan guide lacks %q", want)
 		}
@@ -757,7 +757,7 @@ func TestSpecGuide_limitsAndRisk(t *testing.T) {
 func TestGuideGuide_rulerAsksAgain(t *testing.T) {
 	t.Run("GVGDG-B45: The guide guide says a changed guide asks its targets again", func(t *testing.T) {})
 	g := guideOut(t, "guide")
-	for _, want := range []string{"Changing a guide asks its targets again", "RULER", "awaits judgment again", "new Anchors version", "'judgment_batch'"} {
+	for _, want := range []string{"Changing a guide asks its targets again", "RULER", "awaits judgment again", "new Anchors version", "'judgment_batch'", "'anchors drift <guide>'"} {
 		if !strings.Contains(g, want) {
 			t.Errorf("the guide guide lacks %q", want)
 		}
@@ -775,6 +775,16 @@ func TestEmbeddedGuides_byName(t *testing.T) {
 	for name, body := range m {
 		if body == "" {
 			t.Errorf("%s is empty", name)
+		}
+	}
+}
+
+func TestPlanGuide_dates(t *testing.T) {
+	t.Run("GVGDG-B47: The plan guide says how a plan writes its dates", func(t *testing.T) {})
+	g := guideOut(t, "plan")
+	for _, want := range []string{"@target: 2027-Q1", "@release: v2", "a half (2027-H1)", "baseline", "'anchors roadmap'", "`roadmap:`"} {
+		if !strings.Contains(g, want) {
+			t.Errorf("the plan guide lacks %q", want)
 		}
 	}
 }

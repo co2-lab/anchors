@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anchors.co2lab.io/protocols/anchors.dependency.v1.schema.json",
+  "title": "anchors.dependency.v1",
+  "description": "An edge of the schedule: `to` waits on `from` — finish to start unless the type says otherwise —, lagDays after it.",
+  "type": "object",
+  "required": [
+    "from",
+    "to",
+    "type",
+    "lagDays"
+  ],
+  "properties": {
+    "from": {
+      "type": "string"
+    },
+    "to": {
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "FS",
+        "SS",
+        "FF",
+        "SF"
+      ]
+    },
+    "lagDays": {
+      "type": "integer"
+    }
+  }
+}
