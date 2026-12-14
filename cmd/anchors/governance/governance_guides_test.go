@@ -810,6 +810,20 @@ func TestWorkflowGuide_stateAndEvents(t *testing.T) {
 	}
 }
 
+func TestGatesGuide_publish(t *testing.T) {
+	t.Run("GVGDG-B50: The gates guide says how a CI gate publishes its status", func(t *testing.T) {})
+	root := t.TempDir()
+	if err := os.WriteFile(filepath.Join(root, "anchors.yaml"), []byte("version: 8\nlayers: {}\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	g := guideOut(t, "gates", "--root", root)
+	for _, want := range []string{"'when: [ci]'", "'anchors check --publish'", "anchors/<gate>", "'anchors check --last --ci'", "'publish:'"} {
+		if !strings.Contains(g, want) {
+			t.Errorf("the gates guide lacks %q", want)
+		}
+	}
+}
+
 func TestGatesGuide(t *testing.T) {
 	t.Run("GVGDG-B30: The gates guide explains the project's gates", func(t *testing.T) {})
 	root := t.TempDir()

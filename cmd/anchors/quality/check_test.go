@@ -26,6 +26,7 @@ import (
 	"github.com/co2-lab/anchors/internal/testkit"
 
 	"github.com/co2-lab/anchors/cmd/anchors/common"
+	"github.com/co2-lab/anchors/internal/cistatus"
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/disk"
 	"github.com/co2-lab/anchors/internal/gate"
@@ -3526,4 +3527,63 @@ func queuedTask(root, id string) bool {
 		}
 	}
 	return false
+}
+
+func TestPublishStatuses(t *testing.T) {
+	t.Run("CGPCH-B114: Each gate's outcome is published as a commit status", func(t *testing.T) {})
+	var got []string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		b := make([]byte, r.ContentLength)
+		_, _ = r.Body.Read(b)
+		got = append(got, string(b))
+	}))
+	defer srv.Close()
+	old := cistatus.Env
+	cistatus.Env = func(k string) string {
+		return map[string]string{"GITHUB_API_URL": srv.URL, "GITHUB_REPOSITORY": "o/r", "GITHUB_TOKEN": "t"}[k]
+	}
+	t.Cleanup(func() { cistatus.Env = old })
+	r := CheckReport{Passed: false, Gates: []GateCounts{{Name: "ok-gate", Pass: 3}, {Name: "bad-gate", Blocking: true, Fail: 1}}}
+	out := captureStdout(t, func() {
+		if err := publishStatuses(t.TempDir(), &config.Config{}, r, "abc"); err != nil {
+			t.Error(err)
+		}
+	})
+	all := strings.Join(got, "\n")
+	if len(got) != 3 || !strings.Contains(all, `"context":"anchors/bad-gate"`) || !strings.Contains(all, `"state":"failure"`) || !strings.Contains(out, "3 commit status") {
+		t.Errorf("each gate and the check posted:\n%s\n%s", all, out)
+	}
+}
+
+func TestPrintCICheck(t *testing.T) {
+	t.Run("CGPCH-B115: The CI's result read back as the last check", func(t *testing.T) {})
+	root := t.TempDir()
+	for _, args := range [][]string{{"init", "-q", "-b", "main"}, {"-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", "x"}} {
+		if out, err := exec.Command("git", append([]string{"-C", root}, args...)...).CombinedOutput(); err != nil {
+			t.Fatalf("%v %s", err, out)
+		}
+	}
+	_ = os.WriteFile(filepath.Join(root, "anchors.yaml"), []byte("version: 6\npublish:\n  repo: o/r\n"), 0o644)
+	oldEnv, oldGH := cistatus.Env, cistatus.GH
+	cistatus.Env = func(string) string { return "" }
+	t.Cleanup(func() { cistatus.Env, cistatus.GH = oldEnv, oldGH })
+	cistatus.GH = func(string) ([]byte, error) {
+		return []byte(`[{"context":"anchors/unit","state":"failure","description":"blocks · pass 2 · fail 1 · diverge 0 · pending 0 · judge 0","updated_at":"2026-12-14T10:00:00Z"},{"context":"anchors/check","state":"failure","updated_at":"2026-12-14T10:00:01Z"},{"context":"lint","state":"success"}]`), nil
+	}
+	js := captureStdout(t, func() {
+		if err := printCICheck(root, true); err != nil {
+			t.Error(err)
+		}
+	})
+	var lc LastCheck
+	if err := json.Unmarshal([]byte(js), &lc); err != nil || lc.Source != "ci" || lc.Passed || len(lc.Gates) != 1 || lc.Gates[0].Fail != 1 || !lc.Gates[0].Blocking {
+		t.Errorf("the gates with their counts, not passed: %v %+v", err, lc)
+	}
+	cistatus.GH = func(string) ([]byte, error) { return []byte(`[]`), nil }
+	var err error
+	_ = captureStderr(t, func() { err = printCICheck(root, true) })
+	var ec common.ExitCode
+	if !errors.As(err, &ec) || ec.Code != 4 {
+		t.Errorf("none published exits 4: %v", err)
+	}
 }

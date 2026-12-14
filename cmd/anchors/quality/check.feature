@@ -2,7 +2,7 @@
 # @anchors
 #   code: CHFTA
 #   ref: CGPCH
-#   updated_at: 2026-12-12
+#   updated_at: 2026-12-14
 #   layer: feature
 
 @CGPCH
@@ -756,6 +756,18 @@ Feature: CheckGatePipeline — confronts the map's nodes against the declared ga
     Given a project whose saved disk measure has an output over its limit, and one with nothing past
     When the resource lines are asked
     Then the first says the output with where to look, and the second says nothing
+
+  @CGPCH-B114 @unit-level
+  Scenario: Each gate's outcome is published as a commit status
+    Given a check report with a passing gate and a failing blocking one, and a forge that takes statuses
+    When the statuses are published on a commit
+    Then each gate and the check as a whole are posted, the failing one and the check as failure
+
+  @CGPCH-B115 @unit-level
+  Scenario: The CI's result read back as the last check
+    Given a commit whose statuses the CI published, one gate failing, and a commit with none
+    When the last check is read from the CI for each
+    Then the first lists the gates with their counts, not passed, source ci, and the second exits 4
 
   @CGPCH-B113 @unit-level
   Scenario: A changed guide's judgments are queued a batch at a time

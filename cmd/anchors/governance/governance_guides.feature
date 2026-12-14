@@ -213,6 +213,12 @@ Feature: GovernanceGuides — the guides an agent reads to operate Anchors, and 
     When it is printed
     Then it says to record work the plan does not list with --unplanned, without rewriting the plan
 
+  @GVGDG-B50 @unit-level
+  Scenario: The gates guide says how a CI gate publishes its status
+    Given the gates guide
+    When it is printed
+    Then it says a CI gate leaves developers' machines, publishes its status and is read back
+
   @GVGDG-B49 @unit-level
   Scenario: The workflow guide explains the state, the moves and the events
     Given the workflow guide

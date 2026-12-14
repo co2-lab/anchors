@@ -1750,5 +1750,9 @@
   "check.last_summary": "last check %s — %s, commit %s on %s: passed=%v, %d gate(s), %d finding(s), %d blocking",
   "check.last_none": "no check has kept its result in .anchors/%s yet — run `anchors check %s` once (every check keeps its result), then read it with `--last`",
   "check.last_scope": "--last reads `all` or `changed`, not %q",
+  "check.publish_failed": "the statuses were not published: %v",
+  "check.published": "✓ %d commit status(es) posted on %s of %s",
+  "check.ci_none": "the CI published no status of Anchors for this commit (%s) — its job runs `anchors check --publish`, or it has not finished",
+  "check.ci_summary": "CI check of %s — %s: passed=%v, %d gate(s)",
   "gate.external_proven.not_blocking": " (blocking: false — it informs; set it true, or remove it, once the proof exists)"
 }

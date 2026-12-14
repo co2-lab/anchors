@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CGPCH
-  updated_at: 2026-12-12
+  updated_at: 2026-12-14
   layer: comando
 -->
 # CheckGatePipeline — confronts the map's nodes against the declared gates, records the verdicts and reports the profile
@@ -69,6 +69,8 @@ timing-metrics flag's own spec; what the measurement shows is stated here.
 | `CGPCH-B111` | An incremental check is barred only by the judgments awaiting a verdict for the targets it confronted; the ones earlier runs or a full sweep queued stay in the queue, listed by `judge --pending`, and bar no commit that did not touch them. (`queuedJudgmentsOf`) |
 | `CGPCH-B112` | Every check that runs its gates keeps its result as the last of its scope — the `anchors.check/v1` report plus `checked_at`, the full `commit` and the `branch` —, and `--last` (`all` by default, or `=changed`) prints it without running a gate: the JSON as kept with `--json`, a summary line without; with none kept it says how to make one and exits 4. (`keepLastCheck`, `printLastCheck`) |
 | `CGPCH-B113` | Judgments asked again only because their ruler changed are queued at most `judgment_batch` per gate per check, the first by target; the rest wait for a later check, and the check says how many wait and how to change the batch. Judgments asked because the target changed are always queued. (`heldRejudgments`, `enqueueJudgmentsBatched`) |
+| `CGPCH-B114` | `--publish` posts each gate's outcome, and the check's as a whole (`check`), as commit statuses on `--sha` or HEAD, where `publish:` or the CI's environment says (CMSTC); a failure to post is said and changes no verdict. (`publishStatuses`, `gitHead`) |
+| `CGPCH-B115` | `--last --ci` reads the statuses the CI published for this commit — the latest of each gate, its counts read back, passed while none failed and the check's own passed — and prints them as the last check, `source: ci`; with none published it says so and exits 4. (`printCICheck`, `repoFromRemote`) |
 
 ### Gate selection — which gates are charged
 

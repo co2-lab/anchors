@@ -193,6 +193,8 @@ type Config struct {
 	// Roadmap is what the roadmap reads beyond the plans: releases, milestones, the working
 	// calendar and the forecast's window (`anchors roadmap`).
 	Roadmap *Roadmap `yaml:"roadmap,omitempty"`
+	// Publish is where each gate's outcome is posted as a commit status (`check --publish`).
+	Publish *Publish `yaml:"publish,omitempty"`
 	// TestBypass is how the code skips an effect while a test runs, and the suites whose
 	// proofs run the path it skips.
 	TestBypass *TestBypass `yaml:"test_bypass,omitempty"`
@@ -2478,6 +2480,9 @@ func Load(path string) (*Config, error) {
 		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
 	}
 	if err := validateRoadmap(c.Roadmap); err != nil {
+		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
+	}
+	if err := validatePublish(c.Publish); err != nil {
 		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
 	}
 	if err := validateTestBypass(c.TestBypass); err != nil {

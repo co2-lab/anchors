@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:650bb85da4d247f7 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:7eab27ff4b8e42e3 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1622,6 +1622,8 @@ in `layers/`.
 
 - [GVGDG-B49 — `anchors guide workflow` says where the board's state lives and that it is read before moving a card, `anchors move` and its exit, how the queue's claim and close follow the flow, the attention column, `anchors escalate` with `--option` and `anchors answer`, and where `workflow.events` records the events — files, a hook, the trail —, and how github mode follows the flow: a card's column is its label, `anchors move` changes the labels, `anchors doctor --fix` creates them and the guard undoes a move the flow has no transition for.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
+- [GVGDG-B50 — The gates guide says that a gate kept for `when: [ci]` leaves developers' machines, that `anchors check --publish` posts each gate as a commit status of its own and `anchors check --last --ci` reads them back, and that `publish:` says where.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+
 - [GVGDG-B21 — The spec guide ties every validation of a visual unit to a State Flow transition (or `@no-state: <reason>`) and every error to the message it shows (or `@no-message: <reason>`), and the test and feature guides ask a visual-regression capture of every message as of every state.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B20 — The test guide strongly recommends a contract test for every API unit, validating the API against the OpenAPI compiled from the specs with the language's own tool, named by `{CODE}-CT`, loading the document instead of copying it, and asserting each error response's status, code and message.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
@@ -3066,6 +3068,10 @@ in `layers/`.
 
 - [CGPCH-B113 — Judgments asked again only because their ruler changed are queued at most `judgment_batch` per gate per check, the first by target; the rest wait for a later check, and the check says how many wait and how to change the batch. Judgments asked because the target changed are always queued. (`heldRejudgments`, `enqueueJudgmentsBatched`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
+- [CGPCH-B114 — `--publish` posts each gate's outcome, and the check's as a whole (`check`), as commit statuses on `--sha` or HEAD, where `publish:` or the CI's environment says (CMSTC); a failure to post is said and changes no verdict. (`publishStatuses`, `gitHead`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
+- [CGPCH-B115 — `--last --ci` reads the statuses the CI published for this commit — the latest of each gate, its counts read back, passed while none failed and the check's own passed — and prints them as the last check, `source: ci`; with none published it says so and exits 4. (`printCICheck`, `repoFromRemote`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
 - [CGPCH-B07 — Only the gates of the requested phase and category are charged; when none is left, the check says so and runs nothing.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-B89 — A check with no phase leaves out a gate declared for `manual` alone (CNFGO-B20): it runs, and a judgment gate queues its questions, only under `--phase manual`.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
@@ -4433,6 +4439,14 @@ in `layers/`.
 - [PRCSS-B02 — A process past a limit is closed by default; `clear: never` only says it. (`AutoClose`)](layers/config.md#prcss--processes--the-processes-the-project-starts-and-may-forget-and-the-machines-limits)
 
 - [PRCSS-E01 — A kind with no name or one twice, no pattern or one that does not compile, no limit at all, a window that does not read, or a clear that is neither auto nor never.](layers/config.md#prcss--processes--the-processes-the-project-starts-and-may-forget-and-the-machines-limits)
+
+### [PBCNP — PublishConfig — where each gate's commit status goes](layers/config.md#pbcnp--publishconfig--where-each-gates-commit-status-goes)
+
+- [PBCNP-B01 — A gate's status is named by `context` with `{gate}` for the gate — `anchors/{gate}` when undeclared. (`StatusContext`)](layers/config.md#pbcnp--publishconfig--where-each-gates-commit-status-goes)
+
+- [PBCNP-B02 — A forge Anchors does not speak, a context with no `{gate}` or a repository that is not owner/name refuses the file. (`validatePublish`)](layers/config.md#pbcnp--publishconfig--where-each-gates-commit-status-goes)
+
+- [PBCNP-E01 — REF[PBCNP-B02]: a `publish:` no forge could take refuses the file before any status is posted](layers/config.md#pbcnp--publishconfig--where-each-gates-commit-status-goes)
 
 ### [PSRVA — PushReview — the evidence each push carries: a review of its commits and the judgments they reach](layers/config.md#psrva--pushreview--the-evidence-each-push-carries-a-review-of-its-commits-and-the-judgments-they-reach)
 
@@ -8215,6 +8229,18 @@ in `layers/`.
 - [CHLGC-X01 — The header never claims a clean tree it could not count: a negative count reads `unknown`.](layers/infra.md#chlgc--checklog--the-checks-output-mirrored-to-a-file-so-it-can-be-reread-without-re-running)
 
 - [CHLGC-E01 — REF[CHLGC-B04]: the state folder or the mirror file cannot be created, which B04 answers by running the check without a mirror](layers/infra.md#chlgc--checklog--the-checks-output-mirrored-to-a-file-so-it-can-be-reread-without-re-running)
+
+### [CMSTC — CommitStatus — each gate's outcome as a commit status, on GitHub, Gitea and Forgejo](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo)
+
+- [CMSTC-B01 — The target is what `publish:` declares, else the runner's: a Gitea or Forgejo runner is gitea and any other github; the API, the repository, the token (GITHUB_TOKEN, else GITEA_TOKEN on gitea, or `publish.token_env`) and the run's address come from its environment. (`Resolve`, `Env`)](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo)
+
+- [CMSTC-B02 — A gate's status is failure when a blocking gate failed, pending while a target awaits judgment, warning on gitea when it found something it only informs of, else success; its description carries the counts, which read back into them. (`FromCounts`, `Describe`, `Parse`)](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo)
+
+- [CMSTC-B03 — Each status is POSTed on the commit with the forge's authorization — a bearer token on GitHub, `token` on gitea. (`Publish`)](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo)
+
+- [CMSTC-B04 — A commit's statuses are read — through `gh api` on GitHub with no token —, keeping the latest of each context starting with the prefix. (`Read`, `GH`)](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo)
+
+- [CMSTC-E01 — No repository, API, commit or token to publish with, or a forge that does not answer 2xx.](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo)
 
 ### [CDGNC — CodeGenerator — the short, stable identity code suggested for a unit's name](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name)
 

@@ -25,6 +25,7 @@ import (
 	"github.com/co2-lab/anchors/cmd/anchors/common"
 	"github.com/co2-lab/anchors/cmd/anchors/mapcmd"
 	"github.com/co2-lab/anchors/internal/checklog"
+	"github.com/co2-lab/anchors/internal/cistatus"
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/gate"
 	"github.com/co2-lab/anchors/internal/gitmeta"
@@ -47,6 +48,8 @@ func newCheckCmd() *cobra.Command {
 	var baseFlag, headFlag, baseMsgs string
 	var asJSON bool
 	var last string
+	var publish, fromCI bool
+	var publishSHA string
 	cmd := &cobra.Command{
 		Use:   "check",
 		Short: "Run the quality gates (the pipeline)",
@@ -76,6 +79,9 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 			}
 			// --last: the result the last check of the scope kept, read and not run again.
 			if cmd.Flags().Changed("last") {
+				if fromCI {
+					return printCICheck(absRoot, asJSON)
+				}
 				return printLastCheck(absRoot, last, asJSON)
 			}
 			// --json: the result in the contract anchors.check/v1 on stdout; the table and
@@ -344,6 +350,11 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 				report = &r
 			}
 			keepLastCheck(absRoot, all, r, now)
+			if publish {
+				if err := publishStatuses(absRoot, cfg, r, publishSHA); err != nil {
+					fmt.Fprintln(os.Stderr, "⚠ "+i18n.T("check.publish_failed", err))
+				}
+			}
 			printProfile(profile, onlyIssues, showDrift, showSkips)
 			printIdleWaivers(dispensa, results, cfg.Gates)
 			reportTiming(showTiming, profile)
@@ -525,6 +536,9 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 	cmd.Flags().StringSliceVar(&changed, "changed", nil, "changed file(s) — repeatable, comma-separated, or listed after the flags; the gates run ONCE over the union of the impact paths")
 	cmd.Flags().StringVar(&last, "last", "", "print the result the last check of a scope kept — `--last` (or `--last=all`) reads .anchors/check-last-all.json, `--last=changed` reads check-last-changed.json —, running no gate; exits 4 when there is none")
 	cmd.Flags().Lookup("last").NoOptDefVal = "all"
+	cmd.Flags().BoolVar(&publish, "publish", false, "post each gate's outcome as a commit status of its own (`anchors/<gate>`) on GitHub, Gitea or Forgejo — what a branch protection or a flow's requirement points at; `publish:` in anchors.yaml, else the CI's environment, says where")
+	cmd.Flags().StringVar(&publishSHA, "sha", "", "with --publish: the commit to post on (default HEAD; a pull request job passes the head's sha)")
+	cmd.Flags().BoolVar(&fromCI, "ci", false, "with --last: read the result the CI published for this commit — its commit statuses — instead of the local run")
 	cmd.Flags().BoolVar(&asJSON, "json", false, "write the result in the contract anchors.check/v1 (the scope, whether the blocking gates passed, each gate's counts and every finding); the table goes to stderr")
 	cmd.Flags().StringVar(&baseFlag, "base", "", "judge what the branch changed since it left this base (a ref), or `auto`: the base the pull request names, else the one the branch_flow sends the branch to")
 	cmd.Flags().StringVar(&headFlag, "head", "", "with --base auto: the branch being judged (default $GITHUB_HEAD_REF, $GITHUB_REF_NAME, the branch checked out)")
@@ -2750,4 +2764,106 @@ func shortSHA(s string) string {
 		return s[:9]
 	}
 	return s
+}
+
+// publishStatuses posts each gate's outcome, and the check's as a whole, as commit statuses.
+func publishStatuses(root string, cfg *config.Config, r CheckReport, sha string) error {
+	if sha == "" {
+		sha = gitHead(root)
+	}
+	t := cistatus.Resolve(cfg.Publish)
+	var statuses []cistatus.Status
+	all := cistatus.Counts{Gate: "check", Blocking: true}
+	for _, g := range r.Gates {
+		c := cistatus.Counts{Gate: g.Name, Blocking: g.Blocking, Pass: g.Pass, Fail: g.Fail, Diverge: g.Diverge, Pending: g.Pending, Judge: g.Judge, Awaiting: g.Awaiting}
+		statuses = append(statuses, cistatus.FromCounts(c, t.Forge, cfg.Publish.StatusContext(g.Name), t.RunURL))
+		all.Pass += g.Pass
+		if g.Blocking {
+			all.Fail += g.Fail
+		}
+	}
+	overall := cistatus.FromCounts(all, t.Forge, cfg.Publish.StatusContext("check"), t.RunURL)
+	if r.Passed {
+		overall.State = "success"
+	} else {
+		overall.State = "failure"
+	}
+	statuses = append(statuses, overall)
+	if err := cistatus.Publish(t, sha, statuses); err != nil {
+		return err
+	}
+	fmt.Println(i18n.T("check.published", len(statuses), shortSHA(sha), t.Repo))
+	return nil
+}
+
+func gitHead(root string) string {
+	out, err := exec.Command("git", "-C", root, "rev-parse", "HEAD").Output()
+	if err != nil {
+		return ""
+	}
+	return strings.TrimSpace(string(out))
+}
+
+// printCICheck prints the result the CI published for this commit — its commit statuses — as the
+// last check: the gates' counts read back from each status, and whether any failed.
+func printCICheck(root string, asJSON bool) error {
+	cfg, err := config.Load(filepath.Join(root, config.DefaultFile))
+	if err != nil {
+		return fmt.Errorf("load config: %w", err)
+	}
+	sha := gitHead(root)
+	t := cistatus.Resolve(cfg.Publish)
+	if t.Repo == "" {
+		t.Repo = repoFromRemote(root)
+	}
+	prefix := strings.SplitN(cfg.Publish.StatusContext("\x00"), "\x00", 2)[0]
+	statuses, err := cistatus.Read(t, sha, prefix)
+	if err != nil {
+		return err
+	}
+	if len(statuses) == 0 {
+		fmt.Fprintln(os.Stderr, i18n.T("check.ci_none", shortSHA(sha)))
+		return common.ExitCode{Code: common.ExitNoLastCheck}
+	}
+	lc := LastCheck{CheckReport: CheckReport{Protocol: CheckProtocol, Scope: "ci", Passed: true, Gates: []GateCounts{}, Findings: []CheckFinding{}},
+		Commit: sha, Source: "ci"}
+	for _, s := range statuses {
+		name := strings.TrimPrefix(s.Context, prefix)
+		if s.UpdatedAt > lc.CheckedAt {
+			lc.CheckedAt = s.UpdatedAt
+		}
+		if name == "check" {
+			lc.Passed = s.State == "success" || s.State == "warning"
+			continue
+		}
+		c := cistatus.Parse(name, s.Description)
+		lc.Gates = append(lc.Gates, GateCounts{Name: name, Blocking: c.Blocking, Pass: c.Pass, Fail: c.Fail, Diverge: c.Diverge, Pending: c.Pending, Judge: c.Judge})
+		if s.State == "failure" || s.State == "error" {
+			lc.Passed = false
+		}
+	}
+	lc.GeneratedAt = lc.CheckedAt
+	if asJSON {
+		enc := json.NewEncoder(os.Stdout)
+		enc.SetIndent("", "  ")
+		return enc.Encode(lc)
+	}
+	fmt.Println(i18n.T("check.ci_summary", shortSHA(sha), lc.CheckedAt, lc.Passed, len(lc.Gates)))
+	return nil
+}
+
+// repoFromRemote is owner/name of the origin remote, for a read outside CI.
+func repoFromRemote(root string) string {
+	out, err := exec.Command("git", "-C", root, "remote", "get-url", "origin").Output()
+	if err != nil {
+		return ""
+	}
+	u := strings.TrimSuffix(strings.TrimSpace(string(out)), ".git")
+	u = strings.TrimPrefix(u, "git@")
+	u = strings.ReplaceAll(u, ":", "/")
+	parts := strings.Split(u, "/")
+	if len(parts) < 2 {
+		return ""
+	}
+	return parts[len(parts)-2] + "/" + parts[len(parts)-1]
 }

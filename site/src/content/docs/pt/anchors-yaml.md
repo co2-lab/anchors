@@ -394,6 +394,27 @@ e contornando as janelas bloqueadas. Uma data é um dia, um mês (2027-03), um t
 
 ---
 
+## `publish` — o resultado de cada gate como status do commit
+
+```yaml
+publish:                          # todo campo é opcional: um job de CI os dá
+  forge: gitea                    # github | gitea (o Forgejo fala a API do gitea)
+  api: https://forge.example/api/v1
+  repo: acme/app
+  token_env: FORGE_TOKEN          # padrão GITHUB_TOKEN, senão GITEA_TOKEN no gitea
+  context: "anchors/{gate}"
+```
+
+`anchors check --publish [--sha <commit>]` publica o resultado de cada gate, e o do check inteiro
+(`anchors/check`), como um status de commit próprio: failure quando um gate bloqueante falhou,
+pending enquanto um alvo aguarda julgamento, success nos demais — warning no Gitea para o que só
+informa. Uma proteção de branch ou um check obrigatório passa a apontar para um gate pelo nome, e
+os gates pesados saem da máquina de quem desenvolve: declare-os `when: [ci]`, e o pipeline de
+gates semeado os publica. `anchors check --last --ci` lê de volta os status do CI do commit atual
+como o último check.
+
+---
+
 ## `test_bypass` — o que o código pula enquanto um teste roda
 
 ```yaml

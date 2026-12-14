@@ -1750,5 +1750,9 @@
   "check.last_summary": "último check %s — %s, commit %s em %s: passed=%v, %d gate(s), %d achado(s), %d bloqueante(s)",
   "check.last_none": "nenhum check guardou o resultado em .anchors/%s ainda — rode `anchors check %s` uma vez (todo check guarda o resultado) e leia com `--last`",
   "check.last_scope": "--last lê `all` ou `changed`, não %q",
+  "check.publish_failed": "os status não foram publicados: %v",
+  "check.published": "✓ %d status de commit publicados em %s de %s",
+  "check.ci_none": "o CI não publicou status do Anchors para este commit (%s) — o job roda `anchors check --publish`, ou ainda não terminou",
+  "check.ci_summary": "check do CI de %s — %s: passed=%v, %d gate(s)",
   "gate.external_proven.not_blocking": " (blocking: false — só informa; ponha true, ou tire a chave, quando a prova existir)"
 }

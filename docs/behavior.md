@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:91f6de91bef1fab5 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:2ef44de85c0eca43 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1455,6 +1455,8 @@ is what the test proves.
 - [The guidance guide says what the working agreement must say](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B28`
 
 - [The plan guide says how to record unplanned work](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B29`
+
+- [The gates guide says how a CI gate publishes its status](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B50`
 
 - [The workflow guide explains the state, the moves and the events](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B49`
 
@@ -2988,6 +2990,10 @@ is what the test proves.
 
 - [The check says the resources past a declared limit](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B110`
 
+- [Each gate's outcome is published as a commit status](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B114`
+
+- [The CI's result read back as the last check](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B115`
+
 - [A changed guide's judgments are queued a batch at a time](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B113`
 
 - [The last check is kept and read without running the gates](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B112`
@@ -4021,6 +4027,10 @@ is what the test proves.
 - [A process past a limit is closed unless the project says never](layers/config.md#prcss--processes--the-processes-the-project-starts-and-may-forget-and-the-machines-limits) `PRCSS-B02`
 
 - [A kind that cannot be watched refuses the configuration](layers/config.md#prcss--processes--the-processes-the-project-starts-and-may-forget-and-the-machines-limits) `PRCSS-E01`
+
+- [A gate's status is named by the context](layers/config.md#pbcnp--publishconfig--where-each-gates-commit-status-goes) `PBCNP-B01`
+
+- [A publish block no forge could take is refused](layers/config.md#pbcnp--publishconfig--where-each-gates-commit-status-goes) `PBCNP-B02`
 
 - [The section declares the review, the judgments, the file and the retention](layers/config.md#psrva--pushreview--the-evidence-each-push-carries-a-review-of-its-commits-and-the-judgments-they-reach) `PSRVA-B01`
 
@@ -7421,6 +7431,16 @@ is what the test proves.
 - [The changed-files mirror leaves the full snapshot intact](layers/infra.md#chlgc--checklog--the-checks-output-mirrored-to-a-file-so-it-can-be-reread-without-re-running) `CHLGC-I01`
 
 - [A tree that could not be counted is never called clean](layers/infra.md#chlgc--checklog--the-checks-output-mirrored-to-a-file-so-it-can-be-reread-without-re-running) `CHLGC-X01`
+
+- [The target comes from anchors.yaml, else from the runner](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo) `CMSTC-B01`
+
+- [A gate's status and its counts](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo) `CMSTC-B02`
+
+- [Statuses are posted with the forge's authorization](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo) `CMSTC-B03`
+
+- [The latest status of each gate is read back](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo) `CMSTC-B04`
+
+- [Nothing to publish on, or a forge that refuses](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo) `CMSTC-E01`
 
 - [Generic suffixes are dropped unless they are the whole name](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name) `CDGNC-B01`
 

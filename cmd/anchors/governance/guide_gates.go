@@ -146,6 +146,10 @@ A costly gate runs only where and when it is needed — each a field of its entr
   when: [pre-push, ci]   the phases that charge it (pre-commit, pre-push, ci, manual). The hooks
                          ask for their phase; a check with no --phase runs every gate but the
                          manual-only ones, so the CI asks for its own with --phase ci.
+                         A gate kept for 'when: [ci]' leaves developers' machines: the CI's
+                         'anchors check --publish' posts each gate as a commit status of its
+                         own (anchors/<gate>), and 'anchors check --last --ci' reads them back
+                         ('publish:' in anchors.yaml says where, else the CI's environment).
   cost: slow             --skip-slow leaves it out of a quick loop.
   skip_on: [change]      it abstains from an incremental check (change) or from --all (all).
   scope: batch|project   one run over all its targets, instead of one per file.

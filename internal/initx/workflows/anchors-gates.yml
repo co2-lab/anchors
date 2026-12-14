@@ -38,6 +38,10 @@ permissions:
   # devolve VAZIO em vez de erro, e a conferência da palavra-chave concluía "o PR não
   # cita card" em todo PR. Medido na primeira execução do passo.
   pull-requests: read
+  # EACH GATE'S OUTCOME becomes a commit status of its own (`anchors/<gate>`): what a branch
+  # protection, a required check or a flow's requirement points at by name, and what `anchors
+  # check --last --ci` reads back without running the gates on anyone's machine.
+  statuses: write
 
 jobs:
   gates:
@@ -281,6 +285,9 @@ jobs:
             anchors-tools-
 
       - name: Confrontar os gates
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
           # `--no-record` porque este pipeline NÃO escreve: ele reporta. Registrar daqui
@@ -288,4 +295,6 @@ jobs:
           # corrigir na próxima revisão —, e o board viraria ruído.
           # `--phase ci`: the gates the project charges in CI (`when:`), and not those it keeps
           # for another moment — a check with no phase runs every gate but the manual ones.
-          anchors check --all --no-record --phase ci
+          # `--publish`: each gate's outcome as a commit status on the PR's head — a failure to
+          # post is said and does not change the check's verdict.
+          anchors check --all --no-record --phase ci --publish --sha "$HEAD_SHA"

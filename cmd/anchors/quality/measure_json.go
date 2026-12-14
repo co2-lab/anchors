@@ -40,6 +40,9 @@ type LastCheck struct {
 	CheckedAt string `json:"checked_at"`
 	Commit    string `json:"commit,omitempty"`
 	Branch    string `json:"branch,omitempty"`
+	// Source is where the result comes from: empty for a check run here, `ci` for the commit
+	// statuses a CI run published (`check --last --ci`).
+	Source string `json:"source,omitempty"`
 }
 
 // GateCounts are a gate's verdicts by level.

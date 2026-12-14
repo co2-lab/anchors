@@ -43,6 +43,7 @@ anchors check [flags]
 | `--base` |  | judge what the branch changed since it left this base (a ref), or `auto`: the base the pull request names, else the one the branch_flow sends the branch to |
 | `--category` |  | enforces only the gates of this nature (types\|style\|traceability…) |
 | `--changed` |  | changed file(s) — repeatable, comma-separated, or listed after the flags; the gates run ONCE over the union of the impact paths |
+| `--ci` |  | with --last: read the result the CI published for this commit — its commit statuses — instead of the local run |
 | `--commit-msg` |  | path to the commit message file, from which to read the `[skip-<gate>@<CODE>: reason]` markers |
 | `--deterministic` |  | runs only the computable gates (skips the AI-judgment ones) — the pre-commit mode |
 | `--fail-fast` |  | confronts Anchors' own checks, then the fast tools, then the slow ones, and stops at the first group with a failure that blocks |
@@ -56,9 +57,11 @@ anchors check [flags]
 | `--no-record` |  | report only: neither stamps the map nor opens issues |
 | `--only-issues` |  | omits from the table the gates that passed everything and left no pending item (the total remains in the footer) |
 | `--phase` |  | enforces only the gates of this phase (pre-commit\|pre-push\|ci\|manual) |
+| `--publish` |  | post each gate's outcome as a commit status of its own (`anchors/<gate>`) on GitHub, Gitea or Forgejo — what a branch protection or a flow's requirement points at; `publish:` in anchors.yaml, else the CI's environment, says where |
 | `--record-issues` |  | github mode: open/close board issues from a local run too (by default only CI does); manual mode: write the issues to issues/ (by default none is written) |
 | `--root` | `.` | project root |
 | `--sequential` |  | confronts one gate after another instead of side by side — slower; to rule the parallel run out when a result looks wrong |
+| `--sha` |  | with --publish: the commit to post on (default HEAD; a pull request job passes the head's sha) |
 | `--show-drift` |  | lists ALL the pending items (⚠) with the address of each one; without the flag, only the table counter |
 | `--show-skips` |  | lists ALL the indeterminate (~) by gate and reason, with the address of each one: what does not apply, told from what could not be confronted |
 | `--skip-rule` |  | waives rules in this run: `id=reason[,id=reason]`. The reason is mandatory |
