@@ -30,7 +30,7 @@ func TestRegister_attachesTheFlowCommandsOnce(t *testing.T) {
 	// Commands() already sorts and a duplicate would show up as a repeated name.
 	got := childNames(root)
 	want := []string{"answer", "backfill-labels", "decided", "deliver", "discard", "done", "drop", "escalate",
-		"merge-board-state", "merge-progress", "monitor", "move", "next", "pr-body", "progress", "queue", "reclaim", "release", "report-bug", "task-status", "unblock", "watch", "work"}
+		"merge-board-state", "merge-progress", "monitor", "move", "next", "pr-body", "progress", "queue", "reclaim", "release", "report-bug", "task-status", "unblock", "watch", "work", "workflow-guard"}
 	if strings.Join(got, ",") != strings.Join(want, ",") {
 		t.Errorf("root children:\n got  %v\n want %v", got, want)
 	}

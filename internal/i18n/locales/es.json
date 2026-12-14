@@ -822,6 +822,7 @@
   "workflow.default_note": "el proyecto no declara `workflow.flows` — este es el flujo propio de Anchors. `anchors workflow --yaml` lo escribe como el bloque a pegar bajo `workflow:` para hacerlo del proyecto",
   "workflow.applies": "se aplica a: %s",
   "workflow.branches": "branches: solo %s, nunca %s",
+  "workflow.guard_undone": "Anchors deshizo `%s`: el flujo no tiene movimiento de `%s` hacia ella. Los movimientos que salen de allí: %s. Use `anchors move <card> <columna>`, que dice lo que exige cada movimiento.",
   "move.refused": "✗ %s: el movimiento %q (%s → %s) fue rechazado — todo requisito de abajo debe cumplirse:",
   "move.done": "✓ %s: %s → %s (%s)",
   "answer.done": "✓ %s: respuesta registrada; la tarjeta ya no espera a una persona y volvió a %s. Quien la trabaje después escribe la regla que decide y la cierra con `anchors decided`.",

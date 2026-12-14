@@ -306,5 +306,9 @@
   {
     "label": "anchors workflow",
     "slug": "docs/cli/commands/workflow"
+  },
+  {
+    "label": "anchors workflow-guard",
+    "slug": "docs/cli/commands/workflow-guard"
   }
 ]

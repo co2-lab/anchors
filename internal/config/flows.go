@@ -245,6 +245,7 @@ func DefaultFlow() Flow {
 			{ID: "ready-to-test", Name: "Ready to test", Category: "waiting"},
 			{ID: "in-test", Name: "In test", Category: "doing", Active: true, Claims: true},
 			{ID: "ready-to-release", Name: "Ready to release", Category: "waiting"},
+			{ID: "production", Name: "In production", Category: "done"},
 			{ID: "needs-user", Name: "Needs you", Category: "waiting", Attention: true},
 			{ID: "done", Name: "Done", Category: "done", Final: true, Resolution: "done"},
 			{ID: "discarded", Name: "Discarded", Category: "done", Final: true, Resolution: "discarded"},
@@ -259,7 +260,8 @@ func DefaultFlow() Flow {
 			{ID: "reject", Name: "Send back", From: FlowFrom{"in-review", "in-test"}, To: "in-progress", Requires: []FlowRequirement{{Check: "comment"}}},
 			{ID: "test", Name: "Test", From: FlowFrom{"ready-to-test"}, To: "in-test"},
 			{ID: "pass", Name: "Pass the test", From: FlowFrom{"in-test"}, To: "ready-to-release", Then: []string{"release-claim"}},
-			{ID: "ship", Name: "Ship", From: FlowFrom{"ready-to-release", "ready-to-test"}, To: "done"},
+			{ID: "ship", Name: "Ship", From: FlowFrom{"ready-to-release"}, To: "production"},
+			{ID: "close", Name: "Close", From: FlowFrom{"production", "ready-to-test"}, To: "done"},
 			{ID: "discard", Name: "Discard", From: FlowFrom{"*"}, To: "discarded", Who: []string{"human"}, Requires: []FlowRequirement{{Check: "comment"}}},
 		},
 	}
@@ -560,6 +562,34 @@ func validateEvents(e *FlowEvents) error {
 		return fmt.Errorf("workflow.events.hook: a command or a url, not both")
 	}
 	return nil
+}
+
+// LabelColumns are the columns a backend of labels marks with `anchors:<id>`: every column but a
+// final one resolving the card as done — there the issue is closed, and the closed state says it.
+func (f Flow) LabelColumns() []string {
+	var out []string
+	for _, c := range f.Columns {
+		if c.Final && c.Resolution == "done" {
+			continue
+		}
+		out = append(out, c.ID)
+	}
+	return out
+}
+
+// FlowLabels are the labels of every flow's label columns, each once, in the flows' order.
+func (c *Config) FlowLabels() []string {
+	seen := map[string]bool{}
+	var out []string
+	for _, f := range c.FlowsOf() {
+		for _, id := range f.LabelColumns() {
+			if l := FlowLabel(id); !seen[l] {
+				seen[l] = true
+				out = append(out, l)
+			}
+		}
+	}
+	return out
 }
 
 // FlowLabel is the label a card in a column carries in a backend of labels: `anchors:<id>`.

@@ -26,7 +26,7 @@ those commands are attached to the root command of the CLI.
 
 | Effect | Description |
 | --- | --- |
-| `FLRGF-B01` | After registration the root holds exactly the twenty-three flow commands: answer, backfill-labels, decided, deliver, discard, done, drop, escalate, merge-board-state, merge-progress, monitor, move, next, pr-body, progress, queue, reclaim, release, report-bug, task-status, unblock, watch and work. |
+| `FLRGF-B01` | After registration the root holds exactly the twenty-four flow commands: answer, backfill-labels, decided, deliver, discard, done, drop, escalate, merge-board-state, merge-progress, monitor, move, next, pr-body, progress, queue, reclaim, release, report-bug, task-status, unblock, watch, work and workflow-guard. |
 | `FLRGF-B02` | The watcher's control commands (start, run, status, stop, pause, resume, logs) arrive under `watch`, not at the root. |
 
 ## Invariants

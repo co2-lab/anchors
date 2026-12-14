@@ -822,6 +822,7 @@
   "workflow.default_note": "the project declares no `workflow.flows` — this is Anchors' own flow. `anchors workflow --yaml` writes it as the block to paste under `workflow:` and make it the project's",
   "workflow.applies": "applies to: %s",
   "workflow.branches": "branches: only %s, never %s",
+  "workflow.guard_undone": "Anchors undid `%s`: the flow has no move from `%s` to it. The moves that leave from there: %s. Use `anchors move <card> <column>`, which says what each move requires.",
   "move.refused": "✗ %s: the move %q (%s → %s) is refused — every requirement below must hold:",
   "move.done": "✓ %s: %s → %s (%s)",
   "answer.done": "✓ %s: answer recorded; the card no longer waits for a person and is back in %s. Whoever works it next writes the rule it decides and closes it with `anchors decided`.",

@@ -130,6 +130,18 @@ says. A card waiting for a person (needs-user) moves only once answered (` + "`a
 			}
 			now := nowFn()
 			actor := flowmove.Actor{ID: common.AgentID(), Kind: as}
+			if cfg.GitHubMode() {
+				result, err := transitionOnGitHub(absRoot, cfg, args[0], args[1], actor, comment)
+				if errors.Is(err, errRefused) {
+					printTransition(result, asJSON)
+					return common.ExitCode{Code: ExitTransitionRefused}
+				}
+				if err != nil {
+					return err
+				}
+				printTransition(result, asJSON)
+				return nil
+			}
 			var result transitionResult
 			var refused []flowmove.Unmet
 			err = cardstate.Update(absRoot, func(st *cardstate.File) error {

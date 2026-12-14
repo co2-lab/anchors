@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"time"
 
@@ -328,9 +329,22 @@ func createStateLabels(cfg *config.Config) error {
 	// O OPT-OUT entra pelo mesmo motivo do `needs-user` acima: sem ele criado, quem quiser
 	// mover um card à mão não consegue aplicá-lo, e a trava de estado vira uma parede sem
 	// porta. `gh issue edit` com label inexistente falha em silêncio.
-	todas := append([]string{cfg.Workflow.Labels[0], initx.LabelNeedsUser, initx.LabelBug,
-		initx.LabelManual, initx.LabelDiscarded},
-		initx.WorkStates...)
+	// The columns of the project's flows carry the state: each one's label is created, colored
+	// by its category when Anchors has no color of its own for it.
+	byCategory := map[string]string{"todo": "ededed", "waiting": "ededed", "doing": "1d76db", "done": "0e8a16"}
+	for _, f := range cfg.FlowsOf() {
+		for _, c := range f.Columns {
+			if l := config.FlowLabel(c.ID); cor[l] == "" {
+				cor[l] = byCategory[c.Category]
+			}
+		}
+	}
+	todas := []string{cfg.Workflow.Labels[0], initx.LabelNeedsUser, initx.LabelBug, initx.LabelManual, initx.LabelDiscarded}
+	for _, l := range append(append([]string{}, initx.WorkStates...), cfg.FlowLabels()...) {
+		if !slices.Contains(todas, l) {
+			todas = append(todas, l)
+		}
+	}
 	for _, e := range todas {
 		c := cor[e]
 		if c == "" {

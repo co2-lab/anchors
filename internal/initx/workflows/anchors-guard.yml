@@ -271,6 +271,73 @@ jobs:
           git push -q origin HEAD:"${{ github.event.repository.default_branch }}" || \
             echo "⚠ não consegui gravar o histórico — o board segue sem o tempo por coluna"
 
+  # THE DECLARED FLOW: when the project declares its flows (`workflow.flows`), a column label a
+  # person puts on a card is a move, and a move the flow has no transition for is undone, with
+  # the card told why and which moves leave from there. With no flow declared, `anchors
+  # workflow-guard` leaves every label as it is, and the rules below stay the only ones.
+  fluxo:
+    runs-on: ubuntu-latest
+    if: github.event.action == 'labeled' && startsWith(github.event.label.name, 'anchors:') && github.event.sender.login != 'github-actions[bot]'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar o Anchors
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          # WHICH ANCHORS: the one `min_version` in anchors.yaml names, and the latest
+          # release ONLY when the project declares none. A project pinned to a version
+          # keeps that binary in CI until someone raises the floor; with `latest` the CI
+          # would jump to a newer binary on its own, and what it does would depend on
+          # WHEN it ran. Every template that installs Anchors runs this same snippet —
+          # a test compares them, so they cannot drift apart again.
+          MIN=$(grep -m1 -E '^min_version:' anchors.yaml 2>/dev/null | cut -d'#' -f1 \
+            | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' || true)
+          if [ -n "$MIN" ]; then
+            TAG="v$MIN"
+            echo "installing Anchors $TAG (the min_version in anchors.yaml)"
+          else
+            TAG=$(gh release view --repo co2-lab/anchors --json tagName --jq .tagName)
+            echo "installing Anchors $TAG (latest: anchors.yaml declares no min_version)"
+          fi
+          gh release download "$TAG" --repo co2-lab/anchors \
+            --pattern 'anchors_*_linux_amd64.tar.gz' --output /tmp/anchors.tar.gz --clobber
+          tar -xzf /tmp/anchors.tar.gz -C /tmp anchors
+          sudo install /tmp/anchors /usr/local/bin/anchors
+          anchors --version
+
+      - name: Conferir se este pipeline está atualizado
+        run: |
+          # SEM `continue-on-error` E SEM ENGOLIR O CÓDIGO DE SAÍDA: quem decide se isto
+          # barra é o PROJETO, pelo `stale_pipeline_blocks` no anchors.yaml — e o `doctor`
+          # já implementa essa decisão, saindo com 1 quando o projeto a declarou.
+          #
+          # HAVIA AQUI UM `if ! ...; then echo ::warning::; fi`, e ele ANULAVA a decisão: o
+          # `if` consome o código de saída, então o passo passava verde mesmo com o projeto
+          # tendo declarado `true`. O comentário acima dizia que o projeto decide, e o
+          # código logo abaixo tirava a decisão dele.
+          #
+          # MEDIDO (#798): mutação aplicada ao próprio pipeline — 6 dos 10 passos de
+          # verificação somem sem que NENHUM sinal acuse. Os quatro passos deste arquivo
+          # eram o único caso detectado, e por este comando; mas o aviso saía de dentro do
+          # arquivo verificado, então apagar o passo apagava o aviso junto.
+          #
+          # Agora o comando decide: `stale_pipeline_blocks: false` (ou ausente) faz o
+          # `doctor` sair com 0 e imprimir o aviso ele mesmo; `true` faz sair com 1 e o
+          # passo reprova.
+          anchors doctor --check-pipelines
+
+      - name: Desfazer a transição que o fluxo não tem
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          N: ${{ github.event.issue.number }}
+          LABEL_MEXIDA: ${{ github.event.label.name }}
+        run: |
+          set -euo pipefail
+          anchors workflow-guard --issue "$N" --label "$LABEL_MEXIDA"
+
   reverter:
     runs-on: ubuntu-latest
     # O PRÓPRIO PIPELINE não se vigia: ele move card o tempo todo, e reagir aos próprios

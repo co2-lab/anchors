@@ -704,7 +704,7 @@ nodes:
       kept_lines: 7-58
     - id: cmd/anchors/flow/cards.go
       kind: code
-      rev: 8675b124167e
+      rev: 61b2f0755d08
       updated_at: "2026-12-14"
       code: CRDSA
       file_code: CRCMA
@@ -712,9 +712,9 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: 5243568b6a3c
-      line_rev: 9fd3a86d14b4
-      kept_lines: 4-28,31-32,34-35,39-46,48-79,82-182,184-193,197-311,314-358,362-381,384-422
+      evidence_rev: 11a5d370177a
+      line_rev: 36eb9d1eb592
+      kept_lines: 4-28,31-32,34-35,39-46,48-79,82-194,196-205,209-323,326-370,374-393,396-434
     - id: cmd/anchors/flow/cards.spec.md
       kind: spec
       rev: e272329c7c42
@@ -729,6 +729,58 @@ nodes:
       evidence_rev: b5f13432db8b
       rule_revs: {CRDSA-B01: 8516b09a5729, CRDSA-B02: b8ac08332838, CRDSA-B03: 4523da4eaed0, CRDSA-B04: 18eb1ad9ef0d, CRDSA-B05: "334164991e52", CRDSA-B06: d08b7e1feeab, CRDSA-E01: 1eb1203cfed9, CRDSA-E02: 0f9ef2adbb00}
       rest_rev: 7044364d6bb9
+    - id: cmd/anchors/flow/cards_github.feature
+      kind: feature
+      rev: dff927d5280c
+      updated_at: "2026-12-14"
+      code: CRGTC
+      file_code: CGFCR
+      layer: feature
+      tags:
+        - feature
+        - comando
+      evidence_rev: 2a55946663c6
+      line_rev: adcf74289963
+      kept_lines: 7-40
+    - id: cmd/anchors/flow/cards_github.go
+      kind: code
+      rev: 1d56e638d20c
+      updated_at: "2026-12-14"
+      code: CRGTC
+      file_code: CGCCR
+      layer: comando
+      tags:
+        - cli
+        - comando
+      evidence_rev: 8aa72e0be0af
+      line_rev: c9ffad1dea5e
+      kept_lines: 4-24,28,30-45,47-50,52-55,58-81,84-100,102-160,165-248
+    - id: cmd/anchors/flow/cards_github.spec.md
+      kind: spec
+      rev: ef5742894c90
+      updated_at: "2026-12-14"
+      code: CRGTC
+      file_code: CRGTC
+      layer: spec
+      code_declared: true
+      tags:
+        - spec
+        - comando
+      evidence_rev: d608e7c14c2c
+      rule_revs: {CRGTC-B01: a44336ca2029, CRGTC-B02: 524c7a89128f, CRGTC-B03: 2187c1df7e33, CRGTC-B04: 5a0463c13905, CRGTC-E01: 9f92e224a7e8}
+      rest_rev: 1fcbe9435f42
+    - id: cmd/anchors/flow/cards_github_test.go
+      kind: test
+      rev: 0c83b0d4fb55
+      updated_at: "2026-12-14"
+      code: CRGTC
+      file_code: CGTCR
+      layer: teste
+      tags:
+        - test
+      evidence_rev: e3902941584e
+      line_rev: 4df9682e5dc0
+      kept_lines: 4-21,23-70,72-217
     - id: cmd/anchors/flow/cards_test.go
       kind: test
       rev: 7c81676184c3
@@ -1433,7 +1485,7 @@ nodes:
       kept_lines: 4-47,50-62,64-101,104-131,134-158,160-167,169-183,185-248,251-281,285-325,327-340,343-365,367-391,393-399,401-408,410-417,419-433,435-461,463-486,493-531,533-538,542-550,552-564,568-580,585-598,601-626,629-746
     - id: cmd/anchors/flow/register.feature
       kind: feature
-      rev: 2f073574d3a0
+      rev: 5521624e51f2
       updated_at: "2026-12-14"
       code: FLRGF
       file_code: RGFTR
@@ -1441,12 +1493,12 @@ nodes:
       tags:
         - feature
         - comando
-      evidence_rev: 0010d4ea50e4
-      line_rev: e3d102d6a019
+      evidence_rev: ce076015f778
+      line_rev: 8398803d619f
       kept_lines: 7-29
     - id: cmd/anchors/flow/register.go
       kind: code
-      rev: d601a5d31f21
+      rev: 9ad37846eae5
       updated_at: "2026-12-14"
       code: FLRGF
       file_code: RGCMR
@@ -1454,12 +1506,12 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: 2970627fd15b
-      line_rev: e9805bf17391
-      kept_lines: 4-8,10-35
+      evidence_rev: 11d88d8994ca
+      line_rev: 8ea50c4de76c
+      kept_lines: 4-8,10-36
     - id: cmd/anchors/flow/register.spec.md
       kind: spec
-      rev: 62ac27172372
+      rev: bd1145f95dda
       updated_at: "2026-12-14"
       code: FLRGF
       file_code: FLRGF
@@ -1468,20 +1520,20 @@ nodes:
       tags:
         - spec
         - comando
-      evidence_rev: 59527ee02d86
-      rule_revs: {FLRGF-B01: d0eaae2ae203, FLRGF-B02: c9abdeb6087c, FLRGF-I01: "612931508695"}
+      evidence_rev: 2c280ddb1bfd
+      rule_revs: {FLRGF-B01: 17de2dda8afb, FLRGF-B02: c9abdeb6087c, FLRGF-I01: "612931508695"}
       rest_rev: affd9dd3062c
     - id: cmd/anchors/flow/register_test.go
       kind: test
-      rev: a069e3b989f6
+      rev: 4137aa5da523
       updated_at: "2026-12-14"
       code: FLRGF
       file_code: RGTSR
       layer: teste
       tags:
         - test
-      evidence_rev: 56579df425d4
-      line_rev: 935ae4de3b77
+      evidence_rev: 47f27eded24f
+      line_rev: 1605d71b607d
       kept_lines: 4-29,31-66
     - id: cmd/anchors/flow/release.feature
       kind: feature
@@ -2055,7 +2107,7 @@ nodes:
       kept_lines: 7-338
     - id: cmd/anchors/governance/governance_guides.spec.md
       kind: spec
-      rev: 5a25cae80848
+      rev: da62fb4b671e
       updated_at: "2026-12-14"
       code: GVGDG
       file_code: GVGDG
@@ -2064,20 +2116,20 @@ nodes:
       tags:
         - spec
         - comando
-      evidence_rev: f4ff24d2322d
-      rule_revs: {GVGDG-B01: b349ae1187eb, GVGDG-B02: d2938a17dc3a, GVGDG-B03: 14cc4b3f4e30, GVGDG-B04: 2c2f605d33bd, GVGDG-B05: ceb29be3ff34, GVGDG-B06: 2a462b279ae2, GVGDG-B07: 1beb0468d7c8, GVGDG-B08: db6ae66ea9ff, GVGDG-B09: d612c8455228, GVGDG-B10: ff7cc96b36dc, GVGDG-B11: a802a82acce0, GVGDG-B12: 2efd749cd5f3, GVGDG-B13: 0cdb8e335cb3, GVGDG-B14: ebe804e9edd1, GVGDG-B15: 1fb79e76f896, GVGDG-B16: 4196a21e2b7a, GVGDG-B17: 48f3f0723c0e, GVGDG-B18: 0c0759427f38, GVGDG-B19: 28de7e86bd73, GVGDG-B20: caa6a6d4ef90, GVGDG-B21: ad6dd1fc0a38, GVGDG-B22: a7a8a3c00c58, GVGDG-B23: 18e26967ae6c, GVGDG-B24: c7cd358215e9, GVGDG-B25: 8a4d5a07ef64, GVGDG-B26: e8511f526cda, GVGDG-B27: e668bfbdcdbb, GVGDG-B28: 3e822a87f2cf, GVGDG-B29: a9ed7cc52bfe, GVGDG-B30: 536ee266e91a, GVGDG-B31: c1fa7b8e4ca4, GVGDG-B32: 268728b110f4, GVGDG-B33: 01fb8de2ab49, GVGDG-B34: ccbea348a9c0, GVGDG-B35: 5ee43707e50d, GVGDG-B36: 1ec2ea38ac38, GVGDG-B37: c9d0367f95e4, GVGDG-B38: 9a57a604334f, GVGDG-B39: 116a2131a415, GVGDG-B40: 878a88ee7478, GVGDG-B41: 6a2c24a56e86, GVGDG-B42: 87bf04044f4b, GVGDG-B43: 9c114b89fcc2, GVGDG-B44: 6a7c2d435290, GVGDG-B45: de0d55fa166f, GVGDG-B46: 5e78ed1f60a5, GVGDG-B47: a7f0f0f61317, GVGDG-B48: b6df139c9215, GVGDG-B49: b5f5acf733a6, GVGDG-I01: 03775ebc5a32, GVGDG-I02: e2124ac26647, GVGDG-I03: 60c4c1e54a5a, GVGDG-X01: 32af7bca9b32}
+      evidence_rev: 793b51599667
+      rule_revs: {GVGDG-B01: b349ae1187eb, GVGDG-B02: d2938a17dc3a, GVGDG-B03: 14cc4b3f4e30, GVGDG-B04: 2c2f605d33bd, GVGDG-B05: ceb29be3ff34, GVGDG-B06: 2a462b279ae2, GVGDG-B07: 1beb0468d7c8, GVGDG-B08: db6ae66ea9ff, GVGDG-B09: d612c8455228, GVGDG-B10: ff7cc96b36dc, GVGDG-B11: a802a82acce0, GVGDG-B12: 2efd749cd5f3, GVGDG-B13: 0cdb8e335cb3, GVGDG-B14: ebe804e9edd1, GVGDG-B15: 1fb79e76f896, GVGDG-B16: 4196a21e2b7a, GVGDG-B17: 48f3f0723c0e, GVGDG-B18: 0c0759427f38, GVGDG-B19: 28de7e86bd73, GVGDG-B20: caa6a6d4ef90, GVGDG-B21: ad6dd1fc0a38, GVGDG-B22: a7a8a3c00c58, GVGDG-B23: 18e26967ae6c, GVGDG-B24: c7cd358215e9, GVGDG-B25: 8a4d5a07ef64, GVGDG-B26: e8511f526cda, GVGDG-B27: e668bfbdcdbb, GVGDG-B28: 3e822a87f2cf, GVGDG-B29: a9ed7cc52bfe, GVGDG-B30: 536ee266e91a, GVGDG-B31: c1fa7b8e4ca4, GVGDG-B32: 268728b110f4, GVGDG-B33: 01fb8de2ab49, GVGDG-B34: ccbea348a9c0, GVGDG-B35: 5ee43707e50d, GVGDG-B36: 1ec2ea38ac38, GVGDG-B37: c9d0367f95e4, GVGDG-B38: 9a57a604334f, GVGDG-B39: 116a2131a415, GVGDG-B40: 878a88ee7478, GVGDG-B41: 6a2c24a56e86, GVGDG-B42: 87bf04044f4b, GVGDG-B43: 9c114b89fcc2, GVGDG-B44: 6a7c2d435290, GVGDG-B45: de0d55fa166f, GVGDG-B46: 5e78ed1f60a5, GVGDG-B47: a7f0f0f61317, GVGDG-B48: b6df139c9215, GVGDG-B49: 3c884245318b, GVGDG-I01: 03775ebc5a32, GVGDG-I02: e2124ac26647, GVGDG-I03: 60c4c1e54a5a, GVGDG-X01: 32af7bca9b32}
       rest_rev: b92ecd39ae8f
     - id: cmd/anchors/governance/governance_guides_test.go
       kind: test
-      rev: 05c7bfe0589f
+      rev: c28d9f54afee
       updated_at: "2026-12-14"
       code: GVGDG
       file_code: GGTGV
       layer: teste
       tags:
         - test
-      evidence_rev: a03f6346aedb
-      line_rev: 2e85af5b9094
+      evidence_rev: c77f035cd8c5
+      line_rev: b5d4a570002a
       kept_lines: 4-27,31,33-59,61-65,67-72,74-85,87-142,144-183,186-225,227-245,249-273,277-289,294-319,322-336,341-346,348-350,352-356,360-367,369-403,405-416,420-433,435-439,443-460,464-473,477-491,495-524,527-1011
       resources:
         - db:transactions"
@@ -2501,7 +2553,7 @@ nodes:
       kept_lines: 4-6,14-271
     - id: cmd/anchors/governance/guide_workflow.go
       kind: code
-      rev: 853b675cff07
+      rev: 12ffe1cc3638
       updated_at: "2026-12-14"
       code: GVGDG
       file_code: GWCGA
@@ -2509,9 +2561,9 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: 5e344c9211de
-      line_rev: e8f3dc80c6c8
-      kept_lines: 4-6,9-124
+      evidence_rev: 02ff3899a7e3
+      line_rev: 25679bd4c2e8
+      kept_lines: 4-6,9-134
     - id: cmd/anchors/governance/register.go
       kind: code
       rev: 7b816f5556d4
@@ -5371,15 +5423,15 @@ nodes:
       rest_rev: 8251f8216d99
     - id: cmd/anchors/ops/workflow_test.go
       kind: test
-      rev: 99a19bdbcd74
+      rev: ed611984c1a1
       updated_at: "2026-12-14"
       code: WRCMA
       file_code: WRTSB
       layer: teste
       tags:
         - test
-      evidence_rev: 746a6951f7fc
-      line_rev: b153e348a663
+      evidence_rev: a73fe0837a9a
+      line_rev: 591046c78e72
       kept_lines: 4-88
     - id: cmd/anchors/quality/affected_tests.feature
       kind: feature
@@ -5695,17 +5747,17 @@ nodes:
       kept_lines: 7-147
     - id: cmd/anchors/quality/doctor.go
       kind: code
-      rev: db27805a23c2
-      updated_at: "2026-12-05"
+      rev: 235b0e4266e4
+      updated_at: "2026-12-14"
       code: DCTRA
       file_code: DCCMC
       layer: comando
       tags:
         - cli
         - comando
-      evidence_rev: 21bc407fe943
-      line_rev: 675f2a0af7f3
-      kept_lines: 4-49,61-81,84-102,111-129,131-141,144-168,180-185,198-200,210-212,215-221,230-246,250-256,260-263,270-280,283-286,289-293,297-301,304-308,311,314,318,321-323,331-349,365-370,376-382,386-391,394-404,413-436,439-444,448-455,461-471,485-494,499-506,508-514
+      evidence_rev: dd5c532806a5
+      line_rev: e27200298513
+      kept_lines: 4-50,62-82,85-103,112-130,132-142,145-169,181-186,199-201,211-213,216-222,231-247,251-257,261-264,271-281,284-287,290-294,298-302,305-309,312,315,319,322-324,334-363,379-384,390-396,400-405,408-418,427-450,453-458,462-469,475-485,499-508,513-520,522-528
     - id: cmd/anchors/quality/doctor.spec.md
       kind: spec
       rev: 6d36d6b59b0b
@@ -8005,7 +8057,7 @@ nodes:
       kept_lines: 4-51
     - id: internal/config/flows.feature
       kind: feature
-      rev: 2d1db28dbcf0
+      rev: 721e6d0844e1
       updated_at: "2026-12-14"
       code: FLWSO
       file_code: FLFTE
@@ -8013,12 +8065,12 @@ nodes:
       tags:
         - feature
         - config
-      evidence_rev: a50af1312be2
-      line_rev: 6c6d78aba32d
+      evidence_rev: fbefc972c109
+      line_rev: 49f2ff598ef2
       kept_lines: 7-58
     - id: internal/config/flows.go
       kind: code
-      rev: 80c9cfd71efb
+      rev: 53b554244134
       updated_at: "2026-12-14"
       code: FLWSO
       file_code: FLCNF
@@ -8026,12 +8078,12 @@ nodes:
       tags:
         - nucleo
         - config
-      evidence_rev: bce0a93709a7
-      line_rev: f522e0ed87e8
-      kept_lines: 4-13,21-30,32-36,39-43,45-47,50,52-53,55-56,58,60,62,64,67,69,71,73-75,77-79,81-82,84-85,87,89-91,93-94,96-109,112-113,117-122,124-138,140-147,149-158,161-167,169-172,175-196,198-206,209-222,224-234,237-267,272-399,401-485,488-498,501-509,513-515,517-519,521-525,527-528,530-536,538-544,546-564,566-567,569-576
+      evidence_rev: 42d5b58609ca
+      line_rev: bd22d41d59c8
+      kept_lines: 4-13,21-30,32-36,39-43,45-47,50,52-53,55-56,58,60,62,64,67,69,71,73-75,77-79,81-82,84-85,87,89-91,93-94,96-109,112-113,117-122,124-138,140-147,149-158,161-167,169-172,175-196,198-206,209-222,224-234,237-269,274-401,403-487,490-500,503-511,515-517,519-521,523-527,529-530,532-538,540-546,548-566,569-579,581-594,596-597,599-606
     - id: internal/config/flows.spec.md
       kind: spec
-      rev: 1d8603ad40ae
+      rev: f0b559022be3
       updated_at: "2026-12-14"
       code: FLWSO
       file_code: FLWSO
@@ -8040,21 +8092,21 @@ nodes:
       tags:
         - spec
         - config
-      evidence_rev: d4d008500e0b
-      rule_revs: {FLWSO-B01: b04c19b3ba92, FLWSO-B02: 2b6a54dce1e6, FLWSO-B03: fb90e2b08133, FLWSO-B04: 88ab8365bc27, FLWSO-B05: 25be824553ba, FLWSO-B06: 60fe3edc29da, FLWSO-B07: 9d9aadeaadcc, FLWSO-B08: 2b2840c7929b, FLWSO-E01: ae0ab985e0e8}
+      evidence_rev: c87840ea0d9a
+      rule_revs: {FLWSO-B01: c1ccfcba2d9d, FLWSO-B02: 2b6a54dce1e6, FLWSO-B03: fb90e2b08133, FLWSO-B04: 88ab8365bc27, FLWSO-B05: 25be824553ba, FLWSO-B06: 0f6078882e40, FLWSO-B07: 9d9aadeaadcc, FLWSO-B08: 2b2840c7929b, FLWSO-E01: ae0ab985e0e8}
       rest_rev: ba3e66922ab5
     - id: internal/config/flows_test.go
       kind: test
-      rev: 2a1eb3b0788e
+      rev: e33ba5ff4a03
       updated_at: "2026-12-14"
       code: FLWSO
       file_code: FLTSE
       layer: teste
       tags:
         - test
-      evidence_rev: 955fed9522a6
-      line_rev: bfdf7e2b1db7
-      kept_lines: 4-202
+      evidence_rev: 10e8cca984fe
+      line_rev: e59de93e7479
+      kept_lines: 4-206
     - id: internal/config/limits.feature
       kind: feature
       rev: 396c42e11e0a
@@ -9687,7 +9739,7 @@ nodes:
       kept_lines: 7-58
     - id: internal/flowmove/flowmove.go
       kind: code
-      rev: c33669aef1bb
+      rev: eed99d0400d8
       updated_at: "2026-12-14"
       code: FLMVE
       file_code: FLINF
@@ -9695,15 +9747,9 @@ nodes:
       tags:
         - infra
       regime: comportamental
-      evidence_kept:
-        - from: 2916cdad80e8
-          to: c33669aef1bb
-          reason: 'anchors code fix: only codes swapped'
-          at: "2026-12-14"
-          lines: true
-      evidence_rev: 55b55182f42a
-      line_rev: 4a7a4d2171c3
-      kept_lines: 4,13-27,29-33,35-45,47-50,52-56,58-61,63-64,67-96,98-196,198-199,202-238,241-261,263-288,290-316
+      evidence_rev: 6f528c774e17
+      line_rev: 5b047d45c0d6
+      kept_lines: 4,13-27,29-33,35-40,43-48,50-53,55-59,61-64,66-67,70-99,101-208,210-211,214-250,253-273,275-300,302-328
     - id: internal/flowmove/flowmove.spec.md
       kind: spec
       rev: b322673c645d
@@ -23179,6 +23225,10 @@ edges:
       type: governs
       origin: declared
     - from: 7426c9e3a694
+      to: 2cee664fc28a
+      type: governs
+      origin: declared
+    - from: 7426c9e3a694
       to: 5243f9dbe294
       type: governs
       origin: declared
@@ -26001,6 +26051,10 @@ edges:
       origin: declared
     - from: 79e1907e9981
       to: aeaffa9ec347
+      type: governs
+      origin: declared
+    - from: 79e1907e9981
+      to: 2cee664fc28a
       type: governs
       origin: declared
     - from: 79e1907e9981
@@ -29938,6 +29992,18 @@ edges:
       origin: convention
     - from: aeaffa9ec347
       to: 641cf44fd802
+      type: specifies
+      origin: convention
+    - from: 7b9c95027ad5
+      to: b4af97020e62
+      type: tested-by
+      origin: convention
+    - from: 2cee664fc28a
+      to: 7b9c95027ad5
+      type: covered-by
+      origin: convention
+    - from: 2cee664fc28a
+      to: c8fc1dce81fb
       type: specifies
       origin: convention
     - from: b4577dbbaa06

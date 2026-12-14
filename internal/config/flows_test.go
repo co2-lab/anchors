@@ -66,8 +66,8 @@ func TestFlows_declaredOrDefault(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if none.FlowsDeclared() || len(none.FlowsOf()) != 1 || len(none.FlowsOf()[0].Columns) != 11 {
-		t.Errorf("Anchors' own flow with eleven columns: %+v", none.FlowsOf())
+	if none.FlowsDeclared() || len(none.FlowsOf()) != 1 || len(none.FlowsOf()[0].Columns) != 12 {
+		t.Errorf("Anchors' own flow with twelve columns: %+v", none.FlowsOf())
 	}
 	if err := validateFlows([]Flow{DefaultFlow()}, nil); err != nil {
 		t.Errorf("Anchors' own flow is valid: %v", err)
@@ -154,6 +154,10 @@ func TestFlows_label(t *testing.T) {
 	t.Run("FLWSO-B06: A column's label", func(t *testing.T) {})
 	if FlowLabel("in-review") != "anchors:in-review" {
 		t.Error(FlowLabel("in-review"))
+	}
+	labels := (&Config{}).FlowLabels()
+	if slices.Contains(labels, "anchors:done") || !slices.Contains(labels, "anchors:discarded") || !slices.Contains(labels, "anchors:production") {
+		t.Errorf("done is the closed issue, discarded a label: %v", labels)
 	}
 }
 

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:cebefe8cec038696 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:944f93fe626fd43d — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -767,6 +767,16 @@ is what the test proves.
 - [A card nobody can find, or a bad argument, is refused](layers/comando.md#crdsa--cardcommands--anchors-move-anchors-answer-and-the-queues-steps-in-the-boards-state) `CRDSA-E01`
 
 - [A hook that fails does not undo the move](layers/comando.md#crdsa--cardcommands--anchors-move-anchors-answer-and-the-queues-steps-in-the-boards-state) `CRDSA-E02`
+
+- [An issue's column comes from its labels](layers/comando.md#crgtc--cardsongithub--the-flow-in-github-mode-moves-by-labels-and-the-guard) `CRGTC-B01`
+
+- [A move changes the issue's labels](layers/comando.md#crgtc--cardsongithub--the-flow-in-github-mode-moves-by-labels-and-the-guard) `CRGTC-B02`
+
+- [A refused move changes nothing](layers/comando.md#crgtc--cardsongithub--the-flow-in-github-mode-moves-by-labels-and-the-guard) `CRGTC-B03`
+
+- [The guard undoes a column label the flow has no move to](layers/comando.md#crgtc--cardsongithub--the-flow-in-github-mode-moves-by-labels-and-the-guard) `CRGTC-B04`
+
+- [An issue that cannot be read fails the command](layers/comando.md#crgtc--cardsongithub--the-flow-in-github-mode-moves-by-labels-and-the-guard) `CRGTC-E01`
 
 - [decided without a card is refused](layers/comando.md#dcdde--decided--release-the-card-an-escalation-stopped-for-a-person-once-the-decision-became-a-rule) `DCDDE-B01`
 

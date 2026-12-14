@@ -97,6 +97,16 @@ flags the card needs-user: it shows in the attention column and moves only once 
 records the answer; whoever works the card next writes the rule it decides and closes it with
 ` + "`anchors decided`" + `.
 
+## In github mode
+
+The forge holds the board: a card is an issue, its column the ` + "`anchors:<id>`" + ` label of a column
+of its flow, and a card resolved as done a closed issue. ` + "`anchors move`" + ` checks a move against the
+flow as anywhere, and makes it by the issue's labels. ` + "`anchors doctor --fix`" + ` creates a label for
+every column. With flows declared, the seeded anchors-guard pipeline runs
+` + "`anchors workflow-guard`" + ` on every column label a person adds: a move the flow has no transition
+for is undone, the column the card left goes back, and the issue is told which moves leave from
+there.
+
 ## Events
 
 Every change to a card — created, moved, claimed, released, flagged, asked, answered — is an

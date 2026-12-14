@@ -33,11 +33,14 @@ type Actor struct {
 
 // Request is a move asked for.
 type Request struct {
-	Root    string
-	Cfg     *config.Config
-	Flow    config.Flow
-	Card    *cardstate.Card
-	State   *cardstate.File
+	Root  string
+	Cfg   *config.Config
+	Flow  config.Flow
+	Card  *cardstate.Card
+	State *cardstate.File
+	// Count is how many cards a column holds when there is no state to count them in — a
+	// forge's issues, by their column's label.
+	Count   func(column string) int
 	Kind    string   // the card's kind of work
 	Targets []string // the files the card is about
 	To      string   // a column's id or a transition's id
@@ -121,7 +124,16 @@ func Check(r Request) (config.FlowTransition, []Unmet, error) {
 	if to.Review && !reviewer(r) && !slices.ContainsFunc(unmet, func(u Unmet) bool { return u.Requirement == "reviewer" }) {
 		add("review", fmt.Sprintf("%q is a review column, and %s implemented the card", to.ID, r.Card.Implementer))
 	}
-	if to.WIP > 0 && r.State != nil && r.State.CountIn(r.Flow.ID, to.ID) >= to.WIP {
+	inColumn := func(id string) int {
+		if r.State != nil {
+			return r.State.CountIn(r.Flow.ID, id)
+		}
+		if r.Count != nil {
+			return r.Count(id)
+		}
+		return 0
+	}
+	if to.WIP > 0 && inColumn(to.ID) >= to.WIP {
 		add("wip", fmt.Sprintf("%q holds %d card(s), its limit", to.ID, to.WIP))
 	}
 	if to.NeedsPerson && r.Actor.Kind != "human" && to.Claims {

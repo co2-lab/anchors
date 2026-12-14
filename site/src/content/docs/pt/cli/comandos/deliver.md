@@ -82,6 +82,7 @@ Comandos da mesma família — o que distingue cada um:
 | [`anchors workflow`](/pt/docs/cli/commands/workflow/) | Print the board's flows: the columns, their roles and the moves between them |
 | [`anchors move`](/pt/docs/cli/commands/move/) | Move a card along its flow — to a column, or by a transition's id — when the flow allows it |
 | [`anchors answer`](/pt/docs/cli/commands/answer/) | Record a person's answer to a card's question; the card no longer waits for a person |
+| [`anchors workflow-guard`](/pt/docs/cli/commands/workflow-guard/) | Undo a column label a person put on an issue when its flow has no move to that column |
 | [`anchors progress`](/pt/docs/cli/commands/progress/) | Track the project's demands, stages and weighted tasks in anchors.progress.md |
 
 <!-- cli-reference:end -->

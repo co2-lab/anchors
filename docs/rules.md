@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:33141356e1c896e1 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:2a332686a39cb23f — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -852,6 +852,18 @@ in `layers/`.
 
 - [CRDSA-E02 — The events cannot be recorded (a hook that fails).](layers/comando.md#crdsa--cardcommands--anchors-move-anchors-answer-and-the-queues-steps-in-the-boards-state)
 
+### [CRGTC — CardsOnGitHub — the flow in github mode: moves by labels, and the guard](layers/comando.md#crgtc--cardsongithub--the-flow-in-github-mode-moves-by-labels-and-the-guard)
+
+- [CRGTC-B01 — An issue's column is the column label it carries, a closed issue the flow's column resolving a card as done, else the initial column. (`issueColumn`, `ghIssue`)](layers/comando.md#crgtc--cardsongithub--the-flow-in-github-mode-moves-by-labels-and-the-guard)
+
+- [CRGTC-B02 — A move the flow allows takes the old column's label off and puts the new one on, closes the issue when the new column is final, and is recorded as an event; the WIP of a column is counted over the open issues carrying its label. (`transitionOnGitHub`)](layers/comando.md#crgtc--cardsongithub--the-flow-in-github-mode-moves-by-labels-and-the-guard)
+
+- [CRGTC-B03 — A move the flow refuses changes no label and says why.](layers/comando.md#crgtc--cardsongithub--the-flow-in-github-mode-moves-by-labels-and-the-guard)
+
+- [CRGTC-B04 — With flows declared, a column label put on an issue in another column with no move to it comes off, the column it left goes back on, and the issue is told why and which moves leave from there; the column it left is the other column label it carries, else the last column label its events took off. A label of no column, a card entering the flow, or a project with no declared flow is left as it is. (`guardLabel`, `lastLeft`, `newWorkflowGuardCmd`)](layers/comando.md#crgtc--cardsongithub--the-flow-in-github-mode-moves-by-labels-and-the-guard)
+
+- [CRGTC-E01 — The issue cannot be read or its labels cannot be changed, or the guard runs outside github mode.](layers/comando.md#crgtc--cardsongithub--the-flow-in-github-mode-moves-by-labels-and-the-guard)
+
 ### [DCDDE — Decided — release the card an escalation stopped for a person, once the decision became a rule](layers/comando.md#dcdde--decided--release-the-card-an-escalation-stopped-for-a-person-once-the-decision-became-a-rule)
 
 - [DCDDE-B01 — Without `--card` the command refuses with an example.](layers/comando.md#dcdde--decided--release-the-card-an-escalation-stopped-for-a-person-once-the-decision-became-a-rule)
@@ -1228,7 +1240,7 @@ in `layers/`.
 
 ### [FLRGF — FlowRegister — attach the flow domain's commands to the root command, once each](layers/comando.md#flrgf--flowregister--attach-the-flow-domains-commands-to-the-root-command-once-each)
 
-- [FLRGF-B01 — After registration the root holds exactly the twenty-three flow commands: answer, backfill-labels, decided, deliver, discard, done, drop, escalate, merge-board-state, merge-progress, monitor, move, next, pr-body, progress, queue, reclaim, release, report-bug, task-status, unblock, watch and work.](layers/comando.md#flrgf--flowregister--attach-the-flow-domains-commands-to-the-root-command-once-each)
+- [FLRGF-B01 — After registration the root holds exactly the twenty-four flow commands: answer, backfill-labels, decided, deliver, discard, done, drop, escalate, merge-board-state, merge-progress, monitor, move, next, pr-body, progress, queue, reclaim, release, report-bug, task-status, unblock, watch, work and workflow-guard.](layers/comando.md#flrgf--flowregister--attach-the-flow-domains-commands-to-the-root-command-once-each)
 
 - [FLRGF-B02 — The watcher's control commands (start, run, status, stop, pause, resume, logs) arrive under `watch`, not at the root.](layers/comando.md#flrgf--flowregister--attach-the-flow-domains-commands-to-the-root-command-once-each)
 
@@ -1608,7 +1620,7 @@ in `layers/`.
 
 - [GVGDG-B48 — `anchors guide workflow` says where the flows live and how to start from Anchors' own, why each column and move has an id and a name, every column role, a move's who, requires — a check, a gate with its level and scope, a branch — and then, several flows and their branches, and what refuses the file.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
-- [GVGDG-B49 — `anchors guide workflow` says where the board's state lives and that it is read before moving a card, `anchors move` and its exit, how the queue's claim and close follow the flow, the attention column, `anchors escalate` with `--option` and `anchors answer`, and where `workflow.events` records the events — files, a hook, the trail.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+- [GVGDG-B49 — `anchors guide workflow` says where the board's state lives and that it is read before moving a card, `anchors move` and its exit, how the queue's claim and close follow the flow, the attention column, `anchors escalate` with `--option` and `anchors answer`, and where `workflow.events` records the events — files, a hook, the trail —, and how github mode follows the flow: a card's column is its label, `anchors move` changes the labels, `anchors doctor --fix` creates them and the guard undoes a move the flow has no transition for.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B21 — The spec guide ties every validation of a visual unit to a State Flow transition (or `@no-state: <reason>`) and every error to the message it shows (or `@no-message: <reason>`), and the test and feature guides ask a visual-regression capture of every message as of every state.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
@@ -4306,7 +4318,7 @@ in `layers/`.
 
 ### [FLWSO — Flows — the board's workflows](layers/config.md#flwso--flows--the-boards-workflows)
 
-- [FLWSO-B01 — The project's flows are the declared ones, or Anchors' own when it declares none; Anchors' own is valid by the same rules, with the columns future, to-do, in-progress, ready-to-review, in-review, ready-to-test, in-test, ready-to-release, needs-user, done and discarded. (`FlowsOf`, `FlowsDeclared`, `DefaultFlow`)](layers/config.md#flwso--flows--the-boards-workflows)
+- [FLWSO-B01 — The project's flows are the declared ones, or Anchors' own when it declares none; Anchors' own is valid by the same rules, with the columns future, to-do, in-progress, ready-to-review, in-review, ready-to-test, in-test, ready-to-release, production, needs-user, done and discarded. (`FlowsOf`, `FlowsDeclared`, `DefaultFlow`)](layers/config.md#flwso--flows--the-boards-workflows)
 
 - [FLWSO-B02 — A card follows the first flow whose `applies_to` takes its kind or a label, else the default flow, else the first; it is born in the column initial for its kind, else the initial one. (`FlowFor`, `InitialColumn`, `Column`)](layers/config.md#flwso--flows--the-boards-workflows)
 
@@ -4320,7 +4332,7 @@ in `layers/`.
 
 - [FLWSO-B08 — `workflow.events` says where the cards' events go — `files`, `hook`, both — and how many stays the state keeps per card (20 by default, 0 for all); a destination of no name, a hook store with no command or URL, a hook with no hook store, or a hook with both a command and a URL refuses the file. (`EventsTo`, `TrailKeep`, `validateEvents`)](layers/config.md#flwso--flows--the-boards-workflows)
 
-- [FLWSO-B06 — A card in a column carries the label `anchors:<id>` in a backend of labels. (`FlowLabel`)](layers/config.md#flwso--flows--the-boards-workflows)
+- [FLWSO-B06 — A card in a column carries the label `anchors:<id>` in a backend of labels: every column but a final one resolving it as done — there the issue is closed —; the labels of all flows are listed once each. (`FlowLabel`, `LabelColumns`, `FlowLabels`)](layers/config.md#flwso--flows--the-boards-workflows)
 
 - [FLWSO-E01 — REF[FLWSO-B05]: a flow a board could not follow refuses the file before any command reads it](layers/config.md#flwso--flows--the-boards-workflows)
 
