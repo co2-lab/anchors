@@ -32,3 +32,15 @@ func TestCheckConcerns(t *testing.T) {
 		}
 	}
 }
+
+func TestCheckFlowDeclared(t *testing.T) {
+	t.Run("CNHLC-B02: A project with no board flow is told how to declare it", func(t *testing.T) {})
+	got := checkFlowDeclared(&config.Config{})
+	if len(got) != 1 || got[0].Check != "workflow-undeclared" || !strings.Contains(got[0].Detail, "anchors workflow --yaml") {
+		t.Fatalf("told how to declare it: %+v", got)
+	}
+	own := &config.Config{Workflow: &config.Workflow{Flows: []config.Flow{config.DefaultFlow()}}}
+	if len(checkFlowDeclared(own)) != 0 {
+		t.Error("a declared flow says nothing")
+	}
+}

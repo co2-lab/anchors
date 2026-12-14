@@ -21,7 +21,7 @@ func TestBoardContracts(t *testing.T) {
 	if err := b.Write(&sb); err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{`"anchors.plan": "v1"`, `"anchors.phase": "v1"`, `"anchors.ticket": "v1"`, `"anchors.date": "v1"`} {
+	for _, want := range []string{`"anchors.plan": "v1"`, `"anchors.phase": "v1"`, `"anchors.ticket": "v1"`, `"anchors.date": "v1"`, `"anchors.workflow": "v1"`} {
 		if !strings.Contains(sb.String(), want) {
 			t.Errorf("contracts lacks %s:\n%s", want, sb.String())
 		}
@@ -45,7 +45,7 @@ func TestProtocolSchemas(t *testing.T) {
 	t.Run("RSRCP-B03: Every contract has its schema", func(t *testing.T) {})
 	dir := filepath.Join("..", "..", "protocols")
 	for _, name := range []string{PlanContract, PhaseContract, TaskContract, TicketContract, DependencyContract, ReleaseContract,
-		MilestoneContract, CalendarContract, ForecastContract, DateContract, "anchors.board", "anchors.roadmap"} {
+		MilestoneContract, CalendarContract, ForecastContract, DateContract, WorkflowContract, "anchors.board", "anchors.roadmap"} {
 		b, err := os.ReadFile(filepath.Join(dir, name+"."+ResourceVersion+".schema.json"))
 		var schema map[string]any
 		if err != nil || json.Unmarshal(b, &schema) != nil {

@@ -4,12 +4,13 @@ The JSON documents Anchors writes, as JSON Schema (draft 2020-12).
 
 Each **resource** has a contract of its own, versioned on its own: `anchors.plan`, `anchors.phase`,
 `anchors.task`, `anchors.ticket`, `anchors.dependency`, `anchors.release`, `anchors.milestone`,
-`anchors.calendar`, `anchors.forecast`, `anchors.date`. A **perspective** only composes resources:
+`anchors.calendar`, `anchors.forecast`, `anchors.date`, `anchors.workflow`. A **perspective** only composes resources:
 
 | Perspective | Command | Schema |
 | --- | --- | --- |
 | `anchors.board/v1` | `anchors board --json` | `anchors.board.v1.schema.json` |
 | `anchors.roadmap/v1` | `anchors roadmap --json` | `anchors.roadmap.v1.schema.json` |
+| `anchors.workflow/v1` | `anchors workflow --json` (and the board's `workflows`) | `anchors.workflow.v1.schema.json` |
 
 Every document names, in `contracts`, each resource it carries and its version — what a reader
 gates on. A resource grows by optional fields; only a change that breaks a reader gives it a new

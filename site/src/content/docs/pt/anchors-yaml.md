@@ -473,6 +473,39 @@ O `repo` é obrigatório e não é inferido do remote do git de propósito: infe
 faria o Anchors escrever em outro repositório quando alguém trabalha num fork, e
 escrita em lugar errado é o erro que não se desfaz com um revert.
 
+
+### `flows` — as colunas do board e as transições entre elas
+
+```yaml
+workflow:
+  flows:
+    - id: feature
+      name: Funcionalidade
+      default: true
+      branches: { only: ["feat/*", "fix/*"], never: [main] }
+      columns:
+        - { id: to-do, name: A fazer, category: todo, initial: true }
+        - { id: doing, name: Em andamento, category: doing, active: true, claims: true, wip: 3, branch: "feat/{card}-*" }
+        - { id: review, name: Em revisão, category: doing, active: true, claims: true, review: true }
+        - { id: done, name: Concluído, category: done, final: true, resolution: done }
+      transitions:
+        - { id: start, name: Começar, from: to-do, to: doing, who: [agent, human] }
+        - { id: submit, name: Enviar, from: doing, to: review, requires: [pr-open] }
+        - id: ship
+          name: Entregar
+          from: review
+          to: done
+          requires: [pr-approved, { gate: "vr-*", clean: diverge, scope: card }]
+```
+
+Cada coluna e transição tem um `id` — a label `anchors:<id>`, o protocolo, os comandos — e um
+`name`, o que a pessoa lê. Os papéis da coluna (`initial`, `final` com a `resolution`, `active`,
+`claims`, `needs_person`, `review`, `backlog`, `wip`, `branch`) são o que o Anchors usa; o
+`requires` de uma transição é uma verificação (`pr-open`, `pr-approved`, `pr-merged`, `ci-green`,
+`blocking-gates-pass`, `comment`, `judged`), um gate limpo até um nível num escopo, ou a branch de
+onde ela é feita. Sem nada declarado vale o fluxo do próprio Anchors: `anchors workflow --yaml` o
+escreve como o bloco a colar. O [`anchors guide workflow`](/pt/docs/cli/comandos/guide/) explica tudo.
+
 ---
 
 ## `branch_flow` — qual branch entra em qual

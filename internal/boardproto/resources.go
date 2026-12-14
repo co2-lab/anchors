@@ -26,12 +26,13 @@ const (
 	CalendarContract   = "anchors.calendar"
 	ForecastContract   = "anchors.forecast"
 	DateContract       = "anchors.date"
+	WorkflowContract   = "anchors.workflow"
 	ResourceVersion    = "v1"
 )
 
 // BoardContracts are the resources the board carries.
 func BoardContracts() map[string]string {
-	return contracts(PlanContract, PhaseContract, TicketContract, DateContract)
+	return contracts(PlanContract, PhaseContract, TicketContract, DateContract, WorkflowContract)
 }
 
 func contracts(names ...string) map[string]string {

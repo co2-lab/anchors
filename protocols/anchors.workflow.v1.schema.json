@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anchors.co2lab.io/protocols/anchors.workflow.v1.schema.json",
+  "title": "anchors.workflow.v1",
+  "description": "A board's flow: its columns by id (internal) and name (shown), their roles, and the moves between them with who may make each and what it requires. A column's label in a backend of labels is anchors:<id>.",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "columns",
+    "transitions"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "default": {
+      "type": "boolean"
+    },
+    "appliesTo": {
+      "type": "object",
+      "properties": {
+        "kinds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "branches": {
+      "type": "object",
+      "properties": {
+        "only": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "never": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "columns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "category"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "todo",
+              "doing",
+              "waiting",
+              "done"
+            ]
+          },
+          "initial": {
+            "type": "boolean"
+          },
+          "initialFor": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "final": {
+            "type": "boolean"
+          },
+          "resolution": {
+            "enum": [
+              "done",
+              "cancelled",
+              "discarded"
+            ]
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "claims": {
+            "type": "boolean"
+          },
+          "needsPerson": {
+            "type": "boolean"
+          },
+          "review": {
+            "type": "boolean"
+          },
+          "backlog": {
+            "type": "boolean"
+          },
+          "wip": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "branch": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "transitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "from",
+          "to"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "from": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "to": {
+            "type": "string"
+          },
+          "who": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "agent",
+                "human",
+                "reviewer"
+              ]
+            }
+          },
+          "requires": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "exactly one of check, gate or branch",
+              "oneOf": [
+                {
+                  "required": [
+                    "check"
+                  ],
+                  "properties": {
+                    "check": {
+                      "enum": [
+                        "pr-open",
+                        "pr-approved",
+                        "pr-merged",
+                        "ci-green",
+                        "blocking-gates-pass",
+                        "comment",
+                        "judged"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "gate"
+                  ],
+                  "properties": {
+                    "gate": {
+                      "type": "string"
+                    },
+                    "clean": {
+                      "enum": [
+                        "fail",
+                        "diverge",
+                        "pending"
+                      ]
+                    },
+                    "scope": {
+                      "enum": [
+                        "card",
+                        "branch",
+                        "project"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "branch"
+                  ],
+                  "properties": {
+                    "branch": {
+                      "type": "string"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "then": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "release-claim",
+                "enqueue-judgment"
+              ]
+            }
+          },
+          "reopen": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

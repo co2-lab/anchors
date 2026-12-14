@@ -1,0 +1,82 @@
+// @anchors
+//   code: GWCGA
+//   ref: GVGDG
+
+package governance
+
+// workflowGuide says how a project declares its board's flow: the columns, their roles, the
+// moves and what each requires.
+const workflowGuide = "# Workflow guide (the board's columns and the moves between them)\n" + `
+## The problem
+
+A board without a declared flow is a list of columns anyone moves anything between. Nothing
+says where a card is born, which column means "someone is working on it now", which one ends
+it, who may send a card to review, or that it may only reach "done" once the visual gates are
+clean and the branch is a release branch. Each rule lives in someone's head, and each agent
+moves cards its own way.
+
+## Where it lives
+
+In anchors.yaml, under ` + "`workflow.flows`" + ` — one or more flows. With none declared, Anchors works by
+its own; ` + "`anchors workflow`" + ` prints the flows in effect, and ` + "`anchors workflow --yaml`" + ` writes them
+as the block to paste under ` + "`workflow:`" + `, the start of the project's own.
+
+## Ids and names
+
+Every flow, column and move has an ` + "`id`" + ` and a ` + "`name`" + `. The id is what Anchors writes and reads
+behind the scenes — the label ` + "`anchors:<id>`" + `, the protocol, the commands —: lower case, words
+joined by hyphens, and stable. The name is what a person reads, in the project's own words.
+Renaming a name changes nothing; changing an id moves every card that carries it, so it is a
+migration, not an edit.
+
+## A column's roles
+
+Each role is something Anchors acts on:
+
+- ` + "`category`" + `: todo, doing, waiting or done — the summary a board and a progress read. A waiting
+  column is a queue between steps: still by definition, never stalled.
+- ` + "`initial: true`" + `: a card is born here. ` + "`initial_for: [judgment]`" + ` narrows it to kinds of work.
+- ` + "`final: true`" + ` with its ` + "`resolution`" + ` (done, cancelled, discarded): the card is resolved here.
+- ` + "`active`" + `: someone works the card now — it counts toward the WIP limit and can be stalled.
+- ` + "`claims`" + `: entering it claims the card for whoever moved it; leaving it releases the claim.
+- ` + "`needs_person`" + `: the card waits for a person; no agent is handed it.
+- ` + "`review`" + `: whoever acts here may not be whoever implemented the card.
+- ` + "`backlog`" + `: the card exists and stays out of the queue.
+- ` + "`wip: <n>`" + `: the most cards the column holds.
+- ` + "`branch: \"feat/{card}-*\"`" + `: the pattern the branch must match to work a card here —
+  ` + "`{card}`" + `, ` + "`{kind}`" + ` and ` + "`{code}`" + ` stand for the card's id, kind and unit code.
+
+## A move
+
+` + "```yaml" + `
+- id: ship
+  name: Ship
+  from: ready-to-release        # a column, a list, or "*" for any column not final
+  to: done
+  who: [human]                  # agent, human, reviewer
+  requires:
+    - pr-merged                 # a check Anchors knows
+    - gate: "vr-*"              # a gate's name or a pattern of names
+      clean: diverge            # fail | diverge | pending — the most severe level that must be clean
+      scope: card               # card | branch | project
+    - branch: "release/*"       # the branch the move is made from
+  then: [release-claim]         # release-claim, enqueue-judgment
+` + "```" + `
+
+The checks are pr-open, pr-approved, pr-merged, ci-green, blocking-gates-pass, comment and
+judged. A gate requirement reads the last check of the current commit; a result of another
+commit never authorizes a move. A move that leaves a final column says ` + "`reopen: true`" + `.
+
+## Several flows, and branches
+
+A flow says which cards it takes — ` + "`applies_to: { kinds: [...], labels: [...] }`" + `, or
+` + "`default: true`" + ` for the rest — and where they may be worked:
+` + "`branches: { only: [\"hotfix/*\"], never: [main] }`" + `.
+
+## What is refused
+
+The file does not load when a flow has no initial or no final column, a column no card can
+reach or none can leave toward a final one, a final column left without ` + "`reopen`" + `, a word out
+of a vocabulary, a move citing a column that does not exist, or a gate pattern that matches no
+declared gate — a typo would make the move always pass.
+`

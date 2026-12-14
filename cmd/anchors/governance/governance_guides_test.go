@@ -52,6 +52,7 @@ var guideTitles = map[string]string{
 	"spec":       "# Spec guide",
 	"test":       "# Test guide",
 	"work":       "# Work guide",
+	"workflow":   "# Workflow guide",
 	"report-bug": "# Report-bug guide",
 	"gates":      "# Gates guide",
 }
@@ -785,6 +786,16 @@ func TestPlanGuide_dates(t *testing.T) {
 	for _, want := range []string{"@target: 2027-Q1", "@release: v2", "a half (2027-H1)", "baseline", "'anchors roadmap'", "`roadmap:`"} {
 		if !strings.Contains(g, want) {
 			t.Errorf("the plan guide lacks %q", want)
+		}
+	}
+}
+
+func TestWorkflowGuide(t *testing.T) {
+	t.Run("GVGDG-B48: The workflow guide explains the board's flow", func(t *testing.T) {})
+	g := guideOut(t, "workflow")
+	for _, want := range []string{"`workflow.flows`", "`anchors workflow --yaml`", "`anchors:<id>`", "`initial: true`", "`final: true`", "`claims`", "`review`", "clean: diverge", "branch: \"release/*\"", "`reopen: true`", "applies_to", "matches no\ndeclared gate"} {
+		if !strings.Contains(g, want) {
+			t.Errorf("the workflow guide lacks %q", want)
 		}
 	}
 }

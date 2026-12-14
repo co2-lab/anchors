@@ -2,7 +2,7 @@
 # @anchors
 #   code: GGFGV
 #   ref: GVGDG
-#   updated_at: 2026-12-12
+#   updated_at: 2026-12-14
 #   layer: feature
 
 @GVGDG
@@ -24,7 +24,7 @@ Feature: GovernanceGuides — the guides an agent reads to operate Anchors, and 
   Scenario: Each guide subcommand prints its own guide
     Given the governance commands registered on a root
     When each subcommand of anchors guide runs
-    Then the subcommands are exactly changelog, code, feature, flag, flow, guide, header, plan, product, project, report-bug, review, spec, test and work, each with a short description
+    Then the subcommands are exactly changelog, code, feature, flag, flow, guide, header, plan, product, project, report-bug, review, spec, test, work and workflow, each with a short description
     And each prints a different text opening with its own title, such as "# Work guide" for work
 
   @GVGDG-B03 @unit-level
@@ -212,6 +212,12 @@ Feature: GovernanceGuides — the guides an agent reads to operate Anchors, and 
     Given the plan guide
     When it is printed
     Then it says to record work the plan does not list with --unplanned, without rewriting the plan
+
+  @GVGDG-B48 @unit-level
+  Scenario: The workflow guide explains the board's flow
+    Given the workflow guide
+    When it is printed
+    Then it says where flows live, ids and names, every column role, a move's requirements and branches, and what refuses the file
 
   @GVGDG-B47 @unit-level
   Scenario: The plan guide says how a plan writes its dates

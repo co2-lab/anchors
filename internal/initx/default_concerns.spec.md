@@ -1,6 +1,6 @@
 <!-- @anchors
   code: DFCND
-  updated_at: 2026-12-12
+  updated_at: 2026-12-14
   layer: infra
 -->
 # DefaultConcerns — the starting list of concerns init offers
@@ -24,4 +24,12 @@ accessibility with "does not apply" in one line, or removes it.
 
 | Effect | Description |
 | --- | --- |
+| `DFCND-B02` | Init writes Anchors' own board flow into the configuration whole, creating the `workflow:` block when there is none and keeping flows already declared. (`SeedFlows`) |
 | `DFCND-B01` | The list is security, performance, privacy, observability and accessibility, in that order, each with a question in the language of the run; every name passes the configuration's grammar. (`DefaultConcerns`) |
+
+## Errors
+
+| Code | Condition | Result | Why |
+| --- | --- | --- | --- |
+| `DFCND-E01` | REF[DFCND-B02]: a configuration with flows of its own keeps them; seeding never writes over a declared flow | — <!-- @resilient: keeping the declared flow is the outcome, not a failure; nothing is lost to record --> | — |
+

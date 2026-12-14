@@ -83,6 +83,7 @@ func buildBoardWith(root string, source func(repo string) ([]byte, error), now t
 		}
 		b.Tickets = append(b.Tickets, issues...)
 	}
+	b.Workflows = cfg.FlowsOf()
 	plansAndPhases(root, b)
 	b.Progress = boardProgress(root)
 	b.Sort()

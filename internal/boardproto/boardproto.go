@@ -24,6 +24,8 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+
+	"github.com/co2-lab/anchors/internal/config"
 )
 
 // Protocol is the name and version every output carries.
@@ -60,6 +62,9 @@ type Board struct {
 	Phases      []Phase           `json:"phases"`
 	Tickets     []Ticket          `json:"tickets"`
 	Progress    *Progress         `json:"progress,omitempty"`
+	// Workflows are the board's flows, once for the whole board (`anchors.workflow/v1`): the
+	// columns by id and name, their roles, and the moves between them.
+	Workflows []config.Flow `json:"workflows,omitempty"`
 }
 
 // Plan is a plan of the project.

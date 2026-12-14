@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:e8b7abef598fbb21 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:a44f783ac8344145 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1426,6 +1426,8 @@ is what the test proves.
 
 - [The plan guide says how to record unplanned work](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B29`
 
+- [The workflow guide explains the board's flow](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B48`
+
 - [The plan guide says how a plan writes its dates](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B47`
 
 - [The Anchors guides are handed to the gates by name](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B46`
@@ -2654,6 +2656,14 @@ is what the test proves.
 
 - [A key of released: that is not a version stops fresh pointing to skip:, and skipped it is no release](layers/comando.md#vrrqv--versionrequirement--what-a-stage-asks-of-the-version-its-sha-carries-and-of-the-fixes-it-contains) `VRRQV-B09`
 
+- [The flows as a person reads them](layers/comando.md#wrcma--workflowcommand--anchors-workflow) `WRCMA-B01`
+
+- [The flows as JSON](layers/comando.md#wrcma--workflowcommand--anchors-workflow) `WRCMA-B02`
+
+- [The flows as the block to paste](layers/comando.md#wrcma--workflowcommand--anchors-workflow) `WRCMA-B03`
+
+- [A configuration that does not load is refused](layers/comando.md#wrcma--workflowcommand--anchors-workflow) `WRCMA-E01`
+
 - [A changed rule reaches its tests](layers/comando.md#aftsf--affectedtests--which-tests-to-run-for-what-changed-by-rule-and-region-where-the-project-declares-them) `AFTSF-B01`
 
 - [A changed region reaches its tests, and a change outside reaches the closure](layers/comando.md#aftsf--affectedtests--which-tests-to-run-for-what-changed-by-rule-and-region-where-the-project-declares-them) `AFTSF-B02`
@@ -3879,6 +3889,18 @@ is what the test proves.
 - [A system declares its calls, the layers that reach it, its version and a recording's age](layers/config.md#exsyx--externalsystems--the-real-systems-the-code-talks-to-and-the-suites-that-reach-them) `EXSYX-B01`
 
 - [A system that cannot hold refuses the configuration](layers/config.md#exsyx--externalsystems--the-real-systems-the-code-talks-to-and-the-suites-that-reach-them) `EXSYX-E01`
+
+- [The declared flows, or Anchors' own](layers/config.md#flwso--flows--the-boards-workflows) `FLWSO-B01`
+
+- [A card follows the flow its kind or label picks](layers/config.md#flwso--flows--the-boards-workflows) `FLWSO-B02`
+
+- [The moves that leave a column](layers/config.md#flwso--flows--the-boards-workflows) `FLWSO-B03`
+
+- [A requirement is a name or a map](layers/config.md#flwso--flows--the-boards-workflows) `FLWSO-B04`
+
+- [A flow a board could not follow is refused](layers/config.md#flwso--flows--the-boards-workflows) `FLWSO-B05`
+
+- [A column's label](layers/config.md#flwso--flows--the-boards-workflows) `FLWSO-B06`
 
 - [A limit reads as one value or as tiers, and writes back as written](layers/config.md#lmtsi--limit--a-threshold-that-depends-on-the-machine-it-runs-on) `LMTSI-B01`
 
@@ -7520,6 +7542,8 @@ is what the test proves.
 
 - [A project with plans and no concerns is told how to declare them](layers/infra.md#cnhlc--concernshealth--the-doctor-tells-a-project-with-plans-that-no-concern-is-declared) `CNHLC-B01`
 
+- [A project with no board flow is told how to declare it](layers/infra.md#cnhlc--concernshealth--the-doctor-tells-a-project-with-plans-that-no-concern-is-declared) `CNHLC-B02`
+
 - [A project that declares nothing is told how to](layers/infra.md#dshld--diskhealth--the-doctor-says-what-the-project-holds-on-disk-past-its-limits) `DSHLD-B01`
 
 - [A declared project with no measure is told how to measure](layers/infra.md#dshld--diskhealth--the-doctor-says-what-the-project-holds-on-disk-past-its-limits) `DSHLD-B02`
@@ -7781,6 +7805,8 @@ is what the test proves.
 - [After pruning, the code layer names are exactly the kept code layers](layers/infra.md#indcn--initdecisions--the-pure-decisions-of-init-over-the-proposed-configuration-code-layers-tags-and-governs-rules) `INDCN-I01`
 
 - [The starting list names five concerns, each with its question](layers/infra.md#dfcnd--defaultconcerns--the-starting-list-of-concerns-init-offers) `DFCND-B01`
+
+- [Init writes the board's flow whole](layers/infra.md#dfcnd--defaultconcerns--the-starting-list-of-concerns-init-offers) `DFCND-B02`
 
 - [A project with no artifact chosen is seeded with no gate](layers/infra.md#dfgtd--defaultgates--the-gates-a-project-is-born-with-by-artifact-and-by-project-age-and-the-canonical-gate-catalog) `DFGTD-B01`
 

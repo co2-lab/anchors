@@ -55,6 +55,12 @@
     },
     "progress": {
       "type": "object"
+    },
+    "workflows": {
+      "type": "array",
+      "items": {
+        "$ref": "https://anchors.co2lab.io/protocols/anchors.workflow.v1.schema.json"
+      }
     }
   }
 }

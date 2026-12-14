@@ -24,3 +24,12 @@ func checkConcerns(cfg *config.Config, g *mapx.Graph) []Finding {
 	}
 	return nil
 }
+
+// checkFlowDeclared tells a project that declares no board flow that it works by Anchors' own,
+// and how to make it its own.
+func checkFlowDeclared(cfg *config.Config) []Finding {
+	if cfg == nil || cfg.FlowsDeclared() {
+		return nil
+	}
+	return []Finding{{"workflow-undeclared", Info, "workflow", i18n.T("health.workflow_undeclared")}}
+}

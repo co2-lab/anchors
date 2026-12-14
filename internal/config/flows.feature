@@ -1,0 +1,45 @@
+# language: en
+# @anchors
+#   code: FLFTE
+#   ref: FLWSO
+#   updated_at: 2026-12-14
+#   layer: feature
+
+@FLWSO
+Feature: Flows — the board's workflows
+
+  @FLWSO-B01 @unit-level
+  Scenario: The declared flows, or Anchors' own
+    Given a project with no flow declared, and one declaring a flow
+    When its flows are read
+    Then the first gets Anchors' own, valid, with its ten columns, and the second its own
+
+  @FLWSO-B02 @unit-level
+  Scenario: A card follows the flow its kind or label picks
+    Given a flow for hotfix labels, a flow for judgments and a default flow
+    When the flow of a hotfix card, a judgment and a spec is read
+    Then each gets its flow, and a judgment is born in the column initial for its kind
+
+  @FLWSO-B03 @unit-level
+  Scenario: The moves that leave a column
+    Given Anchors' own flow
+    When the moves leaving in-review and leaving done are read
+    Then in-review has approve, reject, give-back and discard, and done has none
+
+  @FLWSO-B04 @unit-level
+  Scenario: A requirement is a name or a map
+    Given a flow whose requirements are a check, a gate with its level and a branch
+    When it is loaded and written back
+    Then each requirement keeps its form
+
+  @FLWSO-B05 @unit-level
+  Scenario: A flow a board could not follow is refused
+    Given flows with a repeated column, no final column, an unreachable column, a dead end, a final column left without reopen, an unknown check and a gate pattern matching nothing
+    When each is loaded
+    Then each is refused, naming what is wrong
+
+  @FLWSO-B06 @unit-level
+  Scenario: A column's label
+    Given the column in-review
+    When its label is read
+    Then it is anchors:in-review

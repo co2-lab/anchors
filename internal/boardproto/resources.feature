@@ -2,7 +2,7 @@
 # @anchors
 #   code: RSFTA
 #   ref: RSRCP
-#   updated_at: 2026-12-12
+#   updated_at: 2026-12-14
 #   layer: feature
 
 @RSRCP
@@ -12,7 +12,7 @@ Feature: Resources — the contracts the perspectives share
   Scenario: The board names the resources it carries
     Given a new board
     When it is written
-    Then contracts names plan, phase, ticket and date at v1
+    Then contracts names plan, phase, ticket, date and workflow at v1
 
   @RSRCP-B03 @unit-level
   Scenario: Every contract has its schema

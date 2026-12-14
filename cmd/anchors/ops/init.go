@@ -244,6 +244,9 @@ func runInit(root string) error {
 		cfg.Workflow = &config.Workflow{Mode: config.ModeManual}
 	}
 
+	// The board's flow is written whole, to edit as the project's own.
+	initx.SeedFlows(cfg)
+
 	// 4) GOVERNS — só se houver guides (a régua precisa existir para reger).
 	if len(p.GuideFiles) > 0 {
 		answers := askGovernAnswers(p.GuideFiles, initx.Tags(cfg))

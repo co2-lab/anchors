@@ -32,4 +32,5 @@ func Register(root *cobra.Command) {
 	root.AddCommand(newRadarCmd())
 	root.AddCommand(newModuleCmd())
 	root.AddCommand(newRoadmapCmd())
+	root.AddCommand(newWorkflowCmd())
 }

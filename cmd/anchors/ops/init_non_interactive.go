@@ -234,6 +234,8 @@ func applyAnswers(root string, p *initx.Proposal, status []initx.StatusResposta,
 		}
 	}
 
+	initx.SeedFlows(cfg)
+
 	// GOVERNS — validated and echoed as accepted, and then never written: the success
 	// JSON said the rules were in while the file governed nothing. One rule per tag, the
 	// shape the TUI writes (initx.BuildGovernRules), guides in sorted order.

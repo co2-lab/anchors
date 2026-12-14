@@ -290,5 +290,9 @@
   {
     "label": "anchors work",
     "slug": "docs/cli/commands/work"
+  },
+  {
+    "label": "anchors workflow",
+    "slug": "docs/cli/commands/workflow"
   }
 ]

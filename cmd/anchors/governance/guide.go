@@ -308,6 +308,7 @@ Subcommands print the guides for the specific rulers:
   anchors guide measure  targets, limits and their headroom, triggers and values a record measures
   anchors guide monitor     waiting on a long process: watch 'anchors monitor' and react to each line
   anchors guide disk        what the project writes on disk: the outputs to watch, their importance, the worktrees
+  anchors guide workflow    the board's flow: the columns, their roles, the moves and what each requires
   anchors guide processes   the processes the project starts and may forget: patterns, limits by machine, closing
   anchors guide gates [gate]  the gates: what each one measures, whether it bars here, the ways out
   anchors guide work     how to work a card (the order, and a finding that is not its own)
@@ -347,6 +348,7 @@ Subcommands print the guides for the specific rulers:
 		newGuideSubCmd("measure", "targets, limits and their headroom, triggers and values a record measures", measureGuide),
 		newGuideSubCmd("processes", "the processes the project starts and may forget: patterns, limits by machine, closing", processesGuide),
 		newGuideSubCmd("disk", "what the project writes on disk: the outputs to watch, their importance, the worktrees", diskGuide),
+		newGuideSubCmd("workflow", "the board's flow: the columns by id and name, their roles, the moves and what each requires", workflowGuide),
 		newGuideSubCmd("monitor", "waiting on a long process: watch `anchors monitor` and react to each line", monitorGuide),
 		newGuideGatesCmd(),
 		newGuideSubCmd("changelog", "the technical changelog, and the product one an agent makes from it", changelogGuide),

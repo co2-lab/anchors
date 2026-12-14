@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:4af6dab9cae28140 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:d3a6783dccd98a15 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1500,7 +1500,7 @@ in `layers/`.
 
 - [GVGDG-B01 — `anchors guide` with no subcommand prints the operating playbook.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
-- [GVGDG-B02 — `anchors guide` has its subcommands — changelog, code, feature, flag, flow, gates, guidance, guide, header, journey, measure, monitor, navigation, plan, product, project, report-bug, review, spec, test, work — each with a short description, each printing its own guide.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+- [GVGDG-B02 — `anchors guide` has its subcommands — changelog, code, feature, flag, flow, gates, guidance, guide, header, journey, measure, monitor, navigation, plan, product, project, report-bug, review, spec, test, work, workflow — each with a short description, each printing its own guide.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B03 — `guide review` and `guide work` print their guide followed by the autonomy section of the root given by `--root`; a root that is not a project still prints, with the section for no role declared.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
@@ -1581,6 +1581,8 @@ in `layers/`.
 - [GVGDG-B46 — The Anchors guides are handed to the gates by the name `anchors guide <name>` prints them under, so a judgment whose question names one records it in its ruler. (`EmbeddedGuides`)](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B47 — The plan guide says how a plan writes its dates and release — `@start:`, `@target:`, `@release:`, before the first phase or under a phase —, the precisions a date may have, that the first target is the baseline and `anchors roadmap` shows the slip, and that `roadmap:` declares releases, milestones and the calendar.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+
+- [GVGDG-B48 — `anchors guide workflow` says where the flows live and how to start from Anchors' own, why each column and move has an id and a name, every column role, a move's who, requires — a check, a gate with its level and scope, a branch — and then, several flows and their branches, and what refuses the file.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B21 — The spec guide ties every validation of a visual unit to a State Flow transition (or `@no-state: <reason>`) and every error to the message it shows (or `@no-message: <reason>`), and the test and feature guides ask a visual-regression capture of every message as of every state.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
@@ -2742,7 +2744,7 @@ in `layers/`.
 
 ### [OPRGP — OpsRegister — the operation commands reach the CLI through one registration point](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point)
 
-- [OPRGP-B01 — The root receives the operation commands: board, branch, changelog, code, commit-msg, docs, freeze, generated-paths, init, install-hooks, journey, load, migrate, module, new, pipeline, radar, remote, roadmap, settings, suggest, synthesize, thaw and version.](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point)
+- [OPRGP-B01 — The root receives the operation commands: board, branch, changelog, code, commit-msg, docs, freeze, generated-paths, init, install-hooks, journey, load, migrate, module, new, pipeline, radar, remote, roadmap, settings, suggest, synthesize, thaw, version and workflow.](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point)
 
 - [OPRGP-I01 — Each operation command is registered exactly once.](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point)
 
@@ -2929,6 +2931,16 @@ in `layers/`.
 - [VRRQV-B09 — A key of `released:` the scheme cannot read stops `fresh` naming it and pointing to the listing's `skip:`; skipped, it is no release, and the listing still finds the version.](layers/comando.md#vrrqv--versionrequirement--what-a-stage-asks-of-the-version-its-sha-carries-and-of-the-fixes-it-contains)
 
 - [VRRQV-E01 — `origin` has no such branch, the sources at the sha hold no version or disagree, a listing or a tag cannot be read.](layers/comando.md#vrrqv--versionrequirement--what-a-stage-asks-of-the-version-its-sha-carries-and-of-the-fixes-it-contains)
+
+### [WRCMA — WorkflowCommand — `anchors workflow`](layers/comando.md#wrcma--workflowcommand--anchors-workflow)
+
+- [WRCMA-B01 — It prints each flow with its columns' roles and its moves' who and requirements, and, when the project declares none, that the flow is Anchors' own and how to make it the project's. (`printFlows`, `columnRoles`, `requirementText`)](layers/comando.md#wrcma--workflowcommand--anchors-workflow)
+
+- [WRCMA-B02 — `--json` writes the flows in `anchors.workflow/v1`, saying whether the project declared them. (`newWorkflowCmd`)](layers/comando.md#wrcma--workflowcommand--anchors-workflow)
+
+- [WRCMA-B03 — `--yaml` writes the flows as a `flows:` block that, pasted under `workflow:`, loads as the project's declared flows.](layers/comando.md#wrcma--workflowcommand--anchors-workflow)
+
+- [WRCMA-E01 — The root cannot be resolved or the configuration does not load.](layers/comando.md#wrcma--workflowcommand--anchors-workflow)
 
 ### [AFTSF — AffectedTests — which tests to run for what changed, by rule and region where the project declares them](layers/comando.md#aftsf--affectedtests--which-tests-to-run-for-what-changed-by-rule-and-region-where-the-project-declares-them)
 
@@ -4255,6 +4267,22 @@ in `layers/`.
 - [EXSYX-B01 — Each system declares its name, the pattern of a call to it, the suite layers that reach it, the API version the project speaks, and the days a recording lives. (`ExternalSystem`, `CallsRE`, `MaxAgeDays`)](layers/config.md#exsyx--externalsystems--the-real-systems-the-code-talks-to-and-the-suites-that-reach-them)
 
 - [EXSYX-E01 — A system with no name or a repeated one, an empty or invalid `calls`, no `proven_by`, or a `max_age` that is not a number of days.](layers/config.md#exsyx--externalsystems--the-real-systems-the-code-talks-to-and-the-suites-that-reach-them)
+
+### [FLWSO — Flows — the board's workflows](layers/config.md#flwso--flows--the-boards-workflows)
+
+- [FLWSO-B01 — The project's flows are the declared ones, or Anchors' own when it declares none; Anchors' own is valid by the same rules, with the columns future, to-do, in-progress, ready-to-review, in-review, ready-to-test, in-test, ready-to-release, done and discarded. (`FlowsOf`, `FlowsDeclared`, `DefaultFlow`)](layers/config.md#flwso--flows--the-boards-workflows)
+
+- [FLWSO-B02 — A card follows the first flow whose `applies_to` takes its kind or a label, else the default flow, else the first; it is born in the column initial for its kind, else the initial one. (`FlowFor`, `InitialColumn`, `Column`)](layers/config.md#flwso--flows--the-boards-workflows)
+
+- [FLWSO-B03 — The moves that leave a column are those naming it in `from`, and the `*` moves when the column is not final. (`MovesFrom`)](layers/config.md#flwso--flows--the-boards-workflows)
+
+- [FLWSO-B04 — A requirement is read as a check's name or as a map, and written back the same way. (`FlowRequirement`, `FlowFrom`)](layers/config.md#flwso--flows--the-boards-workflows)
+
+- [FLWSO-B05 — A flow is refused when an id is missing or repeated, a word is out of its vocabulary, a final column has no resolution or a resolution is on a column that is not final, a move cites a column that does not exist or leaves a final one without `reopen`, no column is initial or final, a column is reached from no initial one or leads to no final one, a requirement is not exactly one of a check, a gate or a branch, a gate pattern matches no declared gate, or more than one flow is the default. (`validateFlows`)](layers/config.md#flwso--flows--the-boards-workflows)
+
+- [FLWSO-B06 — A card in a column carries the label `anchors:<id>` in a backend of labels. (`FlowLabel`)](layers/config.md#flwso--flows--the-boards-workflows)
+
+- [FLWSO-E01 — REF[FLWSO-B05]: a flow a board could not follow refuses the file before any command reads it](layers/config.md#flwso--flows--the-boards-workflows)
 
 ### [LMTSI — Limit — a threshold that depends on the machine it runs on](layers/config.md#lmtsi--limit--a-threshold-that-depends-on-the-machine-it-runs-on)
 
@@ -7996,7 +8024,7 @@ in `layers/`.
 
 ### [RSRCP — Resources — the contracts the perspectives share](layers/infra.md#rsrcp--resources--the-contracts-the-perspectives-share)
 
-- [RSRCP-B01 — The board names the resources it carries — plan, phase, ticket, date, each at v1 — in `contracts`. (`BoardContracts`)](layers/infra.md#rsrcp--resources--the-contracts-the-perspectives-share)
+- [RSRCP-B01 — The board names the resources it carries — plan, phase, ticket, date, workflow, each at v1 — in `contracts`, and carries its flows once, under `workflows`. (`BoardContracts`)](layers/infra.md#rsrcp--resources--the-contracts-the-perspectives-share)
 
 - [RSRCP-B03 — Every resource contract and both perspectives have a JSON Schema in `protocols/`, named `<contract>.<version>.schema.json`, whose properties are the fields the resource writes.](layers/infra.md#rsrcp--resources--the-contracts-the-perspectives-share)
 
@@ -8322,6 +8350,8 @@ in `layers/`.
 
 ### [CNHLC — ConcernsHealth — the doctor tells a project with plans that no concern is declared](layers/infra.md#cnhlc--concernshealth--the-doctor-tells-a-project-with-plans-that-no-concern-is-declared)
 
+- [CNHLC-B02 — A project that declares no board flow yields one Info finding `workflow-undeclared`, naming `anchors workflow --yaml` and `anchors guide workflow`; a project that declares one is told nothing. (`checkFlowDeclared`)](layers/infra.md#cnhlc--concernshealth--the-doctor-tells-a-project-with-plans-that-no-concern-is-declared)
+
 - [CNHLC-B01 — A map holding a plan, with no `concerns:` declared, yields one Info finding `concerns-undeclared` showing how to declare them and naming `plan-concerns`; with concerns declared, with no plan or with no map, nothing is said. (`checkConcerns`)](layers/infra.md#cnhlc--concernshealth--the-doctor-tells-a-project-with-plans-that-no-concern-is-declared)
 
 ### [DSHLD — DiskHealth — the doctor says what the project holds on disk past its limits](layers/infra.md#dshld--diskhealth--the-doctor-says-what-the-project-holds-on-disk-past-its-limits)
@@ -8620,7 +8650,11 @@ in `layers/`.
 
 ### [DFCND — DefaultConcerns — the starting list of concerns init offers](layers/infra.md#dfcnd--defaultconcerns--the-starting-list-of-concerns-init-offers)
 
+- [DFCND-B02 — Init writes Anchors' own board flow into the configuration whole, creating the `workflow:` block when there is none and keeping flows already declared. (`SeedFlows`)](layers/infra.md#dfcnd--defaultconcerns--the-starting-list-of-concerns-init-offers)
+
 - [DFCND-B01 — The list is security, performance, privacy, observability and accessibility, in that order, each with a question in the language of the run; every name passes the configuration's grammar. (`DefaultConcerns`)](layers/infra.md#dfcnd--defaultconcerns--the-starting-list-of-concerns-init-offers)
+
+- [DFCND-E01 — REF[DFCND-B02]: a configuration with flows of its own keeps them; seeding never writes over a declared flow](layers/infra.md#dfcnd--defaultconcerns--the-starting-list-of-concerns-init-offers)
 
 ### [DFGTD — DefaultGates — the gates a project is born with, by artifact and by project age, and the canonical gate catalog](layers/infra.md#dfgtd--defaultgates--the-gates-a-project-is-born-with-by-artifact-and-by-project-age-and-the-canonical-gate-catalog)
 

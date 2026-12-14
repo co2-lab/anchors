@@ -24,7 +24,7 @@ func TestRegisterAddsEachOpsCommandOnce(t *testing.T) {
 		names = append(names, c.Name())
 	}
 	sort.Strings(names)
-	want := "board,branch,changelog,code,commit-msg,docs,freeze,generated-paths,init,install-hooks,journey,load,migrate,module,new,pipeline,radar,remote,roadmap,settings,suggest,synthesize,thaw,version"
+	want := "board,branch,changelog,code,commit-msg,docs,freeze,generated-paths,init,install-hooks,journey,load,migrate,module,new,pipeline,radar,remote,roadmap,settings,suggest,synthesize,thaw,version,workflow"
 	if got := strings.Join(names, ","); got != want {
 		t.Errorf("registered = %s\nwant       = %s", got, want)
 	}

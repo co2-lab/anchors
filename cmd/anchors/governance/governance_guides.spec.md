@@ -1,6 +1,6 @@
 <!-- @anchors
   code: GVGDG
-  updated_at: 2026-12-12
+  updated_at: 2026-12-14
   layer: comando
 -->
 # GovernanceGuides — the guides an agent reads to operate Anchors, and the contracts other code relies on
@@ -33,7 +33,7 @@ The review and work guides are also the two that tell an agent what to do with w
 | Effect | Description |
 | --- | --- |
 | `GVGDG-B01` | `anchors guide` with no subcommand prints the operating playbook. |
-| `GVGDG-B02` | `anchors guide` has its subcommands — changelog, code, feature, flag, flow, gates, guidance, guide, header, journey, measure, monitor, navigation, plan, product, project, report-bug, review, spec, test, work — each with a short description, each printing its own guide. |
+| `GVGDG-B02` | `anchors guide` has its subcommands — changelog, code, feature, flag, flow, gates, guidance, guide, header, journey, measure, monitor, navigation, plan, product, project, report-bug, review, spec, test, work, workflow — each with a short description, each printing its own guide. |
 | `GVGDG-B03` | `guide review` and `guide work` print their guide followed by the autonomy section of the root given by `--root`; a root that is not a project still prints, with the section for no role declared. |
 | `GVGDG-B04` | Registering this package adds exactly `guide`, `audit`, `governs` and `compliance` to the root. |
 | `GVGDG-B05` | The review guide teaches that only the reviewer the claim assigned counts, only with a line posted after the assignment, that the last line wins, and that a line inside a code block is an example, not a verdict. |
@@ -74,6 +74,7 @@ The review and work guides are also the two that tell an agent what to do with w
 | `GVGDG-B45` | The guide guide says that a judgment records its ruler — the guide, the question and the Anchors guides it names — that changing the guide asks every target it judged again, saying the ruler changed, a batch of `judgment_batch` at a time, and that `anchors drift <guide>` lists them. |
 | `GVGDG-B46` | The Anchors guides are handed to the gates by the name `anchors guide <name>` prints them under, so a judgment whose question names one records it in its ruler. (`EmbeddedGuides`) |
 | `GVGDG-B47` | The plan guide says how a plan writes its dates and release — `@start:`, `@target:`, `@release:`, before the first phase or under a phase —, the precisions a date may have, that the first target is the baseline and `anchors roadmap` shows the slip, and that `roadmap:` declares releases, milestones and the calendar. |
+| `GVGDG-B48` | `anchors guide workflow` says where the flows live and how to start from Anchors' own, why each column and move has an id and a name, every column role, a move's who, requires — a check, a gate with its level and scope, a branch — and then, several flows and their branches, and what refuses the file. |
 | `GVGDG-B21` | The spec guide ties every validation of a visual unit to a State Flow transition (or `@no-state: <reason>`) and every error to the message it shows (or `@no-message: <reason>`), and the test and feature guides ask a visual-regression capture of every message as of every state. |
 | `GVGDG-B20` | The test guide strongly recommends a contract test for every API unit, validating the API against the OpenAPI compiled from the specs with the language's own tool, named by `{CODE}-CT`, loading the document instead of copying it, and asserting each error response's status, code and message. |
 | `GVGDG-B19` | The test guide strongly recommends a visual-regression test for every state a visual unit's spec registers, tied both ways — a VR scenario per state, a VR test naming `{CODE}-VR-<state>` and a baseline image per scenario, every scenario of a state and every test of a scenario, a state with no visual value exempted by `@no-vr: <reason>` on its line —, the spec guide points every state of a visual unit to it, and the feature guide asks for one VR scenario per state. |

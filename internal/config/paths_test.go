@@ -121,6 +121,7 @@ var notAPath = map[string]string{
 	"TestLevel.exclude":     "regular expressions over rule codes",
 	"Requirement.from":      "a branch pattern",
 	"RoadmapWindow.from":    "a day of the calendar",
+	"FlowTransition.from":   "the board columns a move leaves",
 	"Product.pattern":       "a regular expression over a version",
 	"VersionSource.path":    "a path into a JSON or YAML document, not a file",
 	"Next.from":             "a branch name",

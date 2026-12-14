@@ -469,6 +469,39 @@ workflow:
 would make Anchors write to another repository when someone works on a fork, and
 writing to the wrong place is the mistake a revert doesn't undo.
 
+
+### `flows` — the board's columns and the moves between them
+
+```yaml
+workflow:
+  flows:
+    - id: feature
+      name: Feature
+      default: true
+      branches: { only: ["feat/*", "fix/*"], never: [main] }
+      columns:
+        - { id: to-do, name: To do, category: todo, initial: true }
+        - { id: doing, name: Doing, category: doing, active: true, claims: true, wip: 3, branch: "feat/{card}-*" }
+        - { id: review, name: Review, category: doing, active: true, claims: true, review: true }
+        - { id: done, name: Done, category: done, final: true, resolution: done }
+      transitions:
+        - { id: start, name: Start, from: to-do, to: doing, who: [agent, human] }
+        - { id: submit, name: Submit, from: doing, to: review, requires: [pr-open] }
+        - id: ship
+          name: Ship
+          from: review
+          to: done
+          requires: [pr-approved, { gate: "vr-*", clean: diverge, scope: card }]
+```
+
+Each column and move has an `id` — the `anchors:<id>` label, the protocol, the commands — and a
+`name`, what a person reads. A column's roles (`initial`, `final` with its `resolution`, `active`,
+`claims`, `needs_person`, `review`, `backlog`, `wip`, `branch`) are what Anchors acts on; a
+move's `requires` is a check (`pr-open`, `pr-approved`, `pr-merged`, `ci-green`,
+`blocking-gates-pass`, `comment`, `judged`), a gate clean up to a level on a scope, or the branch
+it is made from. With none declared, Anchors' own flow applies: `anchors workflow --yaml` writes
+it as the block to paste. [`anchors guide workflow`](/docs/cli/commands/guide/) explains it all.
+
 ---
 
 ## `branch_flow` — which branch merges into which

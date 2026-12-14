@@ -385,7 +385,7 @@ type Workflow struct {
 	// check's output ends up with a second copy of the same list to walk through. In manual
 	// mode the check reports and stamps the map, and nothing lands in `issues/` unless the
 	// command is run with `--record-issues`.
-	Mode string `yaml:"mode"`
+	Mode string `yaml:"mode,omitempty"`
 
 	// Repo no formato "owner/nome". Só no modo github, e OBRIGATÓRIO nele: inferir do
 	// remote do git faria o Anchors escrever em outro repositório quando alguém trabalha
@@ -453,6 +453,9 @@ type Workflow struct {
 	// saída de quem tem razão. Quem declara `true` decidiu que, no projeto dele, ingestão
 	// fora do `anchors test` é sempre engano.
 	ManualIngestBlocks bool `yaml:"manual_ingest_blocks,omitempty"`
+	// Flows are the board's workflows: the columns a card passes through, the moves between
+	// them and what each move requires (FLWCF). With none declared, Anchors' own applies.
+	Flows []Flow `yaml:"flows,omitempty"`
 }
 
 // IntegrationBranchOrDefault devolve onde o trabalho chega, com o default aplicado.
@@ -2404,6 +2407,11 @@ func Load(path string) (*Config, error) {
 		c.Gates[i] = mergeCanonical(c.Gates[i])
 	}
 	c.applyImplicitGates()
+	if c.Workflow != nil {
+		if err := validateFlows(c.Workflow.Flows, gateNames(c.Gates)); err != nil {
+			return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
+		}
+	}
 	// O IDIOMA vale a partir da CARGA, e não de cada comando.
 	//
 	// Ligá-lo aqui é o que faz toda mensagem sair no idioma certo sem que cada comando
