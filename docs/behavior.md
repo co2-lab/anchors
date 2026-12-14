@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:4e5f33b02e985e0a — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:4b67f75233605239 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1982,7 +1982,7 @@ is what the test proves.
 
 - [The state is laid over the tickets](layers/comando.md#brstb--boardstate--the-boards-state-laid-over-the-tickets-and-the-sle) `BRSTB-B01`
 
-- [A card waiting for a person shows in the attention column](layers/comando.md#brstb--boardstate--the-boards-state-laid-over-the-tickets-and-the-sle) `BRSTB-B02`
+- [A card waiting for a person stays in its column, marked](layers/comando.md#brstb--boardstate--the-boards-state-laid-over-the-tickets-and-the-sle) `BRSTB-B02`
 
 - [The SLE from the events](layers/comando.md#brstb--boardstate--the-boards-state-laid-over-the-tickets-and-the-sle) `BRSTB-B03`
 
@@ -3947,8 +3947,6 @@ is what the test proves.
 - [A flow a board could not follow is refused](layers/config.md#flwso--flows--the-boards-workflows) `FLWSO-B05`
 
 - [A column's label](layers/config.md#flwso--flows--the-boards-workflows) `FLWSO-B06`
-
-- [One attention column per flow](layers/config.md#flwso--flows--the-boards-workflows) `FLWSO-B07`
 
 - [Where the cards' events go](layers/config.md#flwso--flows--the-boards-workflows) `FLWSO-B08`
 
@@ -7309,6 +7307,8 @@ is what the test proves.
 - [Two reads of the same state are the same document](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it) `BRDPS-B06`
 
 - [An action's answer names the protocol, the action and its ticket](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it) `BRDPS-B07`
+
+- [A queue task says what it is, where it came from and what answers it](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it) `BRDPS-B32`
 
 - [The board names the resources it carries](layers/infra.md#rsrcp--resources--the-contracts-the-perspectives-share) `RSRCP-B01`
 

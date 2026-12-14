@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:e056955008fbd014 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:02e5c73d8a05fc16 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1620,7 +1620,7 @@ in `layers/`.
 
 - [GVGDG-B48 — `anchors guide workflow` says where the flows live and how to start from Anchors' own, why each column and move has an id and a name, every column role, a move's who, requires — a check, a gate with its level and scope, a branch — and then, several flows and their branches, and what refuses the file.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
-- [GVGDG-B49 — `anchors guide workflow` says where the board's state lives and that it is read before moving a card, `anchors move` and its exit, how the queue's claim and close follow the flow, the attention column, `anchors escalate` with `--option` and `anchors answer`, and where `workflow.events` records the events — files, a hook, the trail —, and how github mode follows the flow: a card's column is its label, `anchors move` changes the labels, `anchors doctor --fix` creates them and the guard undoes a move the flow has no transition for.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+- [GVGDG-B49 — `anchors guide workflow` says where the board's state lives and that it is read before moving a card, `anchors move` and its exit, how the queue's claim and close follow the flow, that a card waiting for a person stays in its column, marked, `anchors escalate` with `--option` and `anchors answer`, and where `workflow.events` records the events — files, a hook, the trail —, and how github mode follows the flow: a card's column is its label, `anchors move` changes the labels, `anchors doctor --fix` creates them and the guard undoes a move the flow has no transition for.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B50 — The gates guide says that a gate kept for `when: [ci]` leaves developers' machines, that `anchors check --publish` posts each gate as a commit status of its own and `anchors check --last --ci` reads them back, and that `publish:` says where.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
@@ -2184,7 +2184,7 @@ in `layers/`.
 
 - [BRSTB-B01 — A ticket the state holds takes its flow, column, since, stays, last activity, claimer, question and answer; a final column resolves it; a card only the state holds becomes a ticket. (`applyState`, `flowByID`)](layers/comando.md#brstb--boardstate--the-boards-state-laid-over-the-tickets-and-the-sle)
 
-- [BRSTB-B02 — A card waiting for a person shows in the attention column with its column as origin, blocked by needs-user since its flag, its execution waiting for input.](layers/comando.md#brstb--boardstate--the-boards-state-laid-over-the-tickets-and-the-sle)
+- [BRSTB-B02 — A card waiting for a person stays in its column, blocked by needs-user since its flag, its execution waiting for input.](layers/comando.md#brstb--boardstate--the-boards-state-laid-over-the-tickets-and-the-sle)
 
 - [BRSTB-B03 — The SLE gives, by kind, the 50th, 85th and 95th percentiles of the days from a card's first entry into a doing column to its entry into a final column resolving it as done, and how many cards they read; with no such card there is none. (`sleOf`, `pct`)](layers/comando.md#brstb--boardstate--the-boards-state-laid-over-the-tickets-and-the-sle)
 
@@ -4324,7 +4324,7 @@ in `layers/`.
 
 ### [FLWSO — Flows — the board's workflows](layers/config.md#flwso--flows--the-boards-workflows)
 
-- [FLWSO-B01 — The project's flows are the declared ones, or Anchors' own when it declares none; Anchors' own is valid by the same rules, with the columns future, to-do, in-progress, ready-to-review, in-review, ready-to-test, in-test, ready-to-release, production, needs-user, done and discarded. (`FlowsOf`, `FlowsDeclared`, `DefaultFlow`)](layers/config.md#flwso--flows--the-boards-workflows)
+- [FLWSO-B01 — The project's flows are the declared ones, or Anchors' own when it declares none; Anchors' own is valid by the same rules, with the columns future, to-do, in-progress, ready-to-review, in-review, ready-to-test, in-test, ready-to-release, production, done and discarded. (`FlowsOf`, `FlowsDeclared`, `DefaultFlow`)](layers/config.md#flwso--flows--the-boards-workflows)
 
 - [FLWSO-B02 — A card follows the first flow whose `applies_to` takes its kind or a label, else the default flow, else the first; it is born in the column initial for its kind, else the initial one. (`FlowFor`, `InitialColumn`, `Column`)](layers/config.md#flwso--flows--the-boards-workflows)
 
@@ -4335,8 +4335,6 @@ in `layers/`.
 - [FLWSO-B05 — A flow is refused when an id is missing or repeated, a word is out of its vocabulary, a final column has no resolution or a resolution is on a column that is not final, a move cites a column that does not exist or leaves a final one without `reopen`, no column is initial or final, a column is reached from no initial one or leads to no final one, a requirement is not exactly one of a check, a gate or a branch, a gate pattern matches no declared gate, or more than one flow is the default. (`validateFlows`)](layers/config.md#flwso--flows--the-boards-workflows)
 
 - [FLWSO-B09 — The names of Anchors' own flow — the flow, its columns and its moves — are in the project's language (`lang:`), or English when the catalog has none; the ids never change. A declared flow keeps the names the project wrote. (`flowName`)](layers/config.md#flwso--flows--the-boards-workflows)
-
-- [FLWSO-B07 — A flow may have one column with `attention: true` — where the cards waiting for a person show, whatever column they are in —, which is no initial nor final column and needs no move into it; a second one, or one that is initial or final, refuses the file. Anchors' own flow has it, `needs-user`. (`AttentionColumn`)](layers/config.md#flwso--flows--the-boards-workflows)
 
 - [FLWSO-B08 — `workflow.events` says where the cards' events go — `files`, `hook`, both — and how many stays the state keeps per card (20 by default, 0 for all); a destination of no name, a hook store with no command or URL, a hook with no hook store, or a hook with both a command and a URL refuses the file. (`EventsTo`, `TrailKeep`, `validateEvents`)](layers/config.md#flwso--flows--the-boards-workflows)
 
@@ -8082,7 +8080,9 @@ in `layers/`.
 
 - [BRDPS-B03 — A GitHub card is a ticket `github:#<n>`: its `anchors:` column the state, its owner the assignee and the executing agent, `blocked-by-<n>` a `dependsOn`, `desbloqueia-<n>` a `dependedBy`, each relation mirrored on the other ticket once; its kind is `bug`, `framing`, `decision` (`[decision]`), `plan` (`[plan]`), `finding` (a `[gate] … @ target` title, naming the gate) or `work`. (`FromGitHub`)](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it)
 
-- [BRDPS-B04 — A task of the local queue is a ticket of work `task:<id>`, named by its suggested step and file: pending is `to-do` and submitted, claimed is `in-progress` and worked by whoever claimed it. (`FromTasks`)](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it)
+- [BRDPS-B04 — A task of the local queue is a ticket `task:<id>`, named by its suggested step and file: pending is `to-do` and submitted, claimed is `in-progress` and worked by whoever claimed it; its kind is `judgment` for a gate's judgment and `change` for the next step of a changed file. (`FromTasks`)](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it)
+
+- [BRDPS-B32 — A queue task carries its gate — the longest judgment gate prefixing a `judge-<gate>-<target>` id —, the step it suggests, the command its reason names, the file it is about, its reason capped at 280 characters, since when it waits, and where it came from: a gate and which, a changed file (watch) or a person (manual). (`GateOfTask`, `TicketSource`, `BriefLimit`)](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it)
 
 - [BRDPS-B05 — A local issue is a ticket `issue:<path>`: its folder the state (`future`, `to-do`, `in-progress`, `done`), its title the name, its bullets the kind (`decision`, else `finding`), the gate, the target and the date; an open issue a person owns waits for input. (`FromIssues`)](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it)
 

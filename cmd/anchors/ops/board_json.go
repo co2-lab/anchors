@@ -76,7 +76,8 @@ func buildBoardWith(root string, source func(repo string) ([]byte, error), now t
 		var ts []boardproto.Task
 		for _, t := range tasks {
 			ts = append(ts, boardproto.Task{ID: t.ID, Changed: t.Changed, Kind: t.Kind, SuggestedNext: t.SuggestedNext,
-				State: string(t.State), CreatedAt: t.CreatedAt, ClaimedBy: t.ClaimedBy, ClaimedAt: t.ClaimedAt})
+				State: string(t.State), CreatedAt: t.CreatedAt, ClaimedBy: t.ClaimedBy, ClaimedAt: t.ClaimedAt,
+				Origin: t.Origin, Reason: t.Reason, Gate: boardproto.GateOfTask(t.ID, judgmentGateNames(cfg))})
 		}
 		b.Tickets = append(b.Tickets, boardproto.FromTasks(ts)...)
 		issues, err := boardproto.FromIssues(root)
@@ -162,4 +163,15 @@ func boardProgress(root string) *boardproto.Progress {
 		p.Percent, _ = strconv.ParseFloat(strings.TrimSuffix(progress.Percent(p.Done, p.Total), "%"), 64)
 	}
 	return p
+}
+
+// judgmentGateNames are the project's judgment gates — what a judgment task's id is read by.
+func judgmentGateNames(cfg *config.Config) []string {
+	var out []string
+	for _, g := range cfg.Gates {
+		if g.IsJudgment() {
+			out = append(out, g.Name)
+		}
+	}
+	return out
 }

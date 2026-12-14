@@ -833,7 +833,6 @@
   "flow.name.in-test": "En prueba",
   "flow.name.ready-to-release": "Listo para liberar",
   "flow.name.production": "En producción",
-  "flow.name.needs-user": "Te necesita",
   "flow.name.done": "Hecho",
   "flow.name.discarded": "Descartado",
   "flow.name.plan": "Planificar",

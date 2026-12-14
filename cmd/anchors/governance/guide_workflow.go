@@ -43,8 +43,6 @@ Each role is something Anchors acts on:
 - ` + "`claims`" + `: entering it claims the card for whoever moved it; leaving it releases the claim.
 - ` + "`needs_person`" + `: the card waits for a person; no agent is handed it.
 - ` + "`review`" + `: whoever acts here may not be whoever implemented the card.
-- ` + "`attention`" + `: the column that shows the cards waiting for a person — one per flow. A card
-  flagged needs-user shows here whatever column it is in, and goes back once answered.
 - ` + "`backlog`" + `: the card exists and stays out of the queue.
 - ` + "`wip: <n>`" + `: the most cards the column holds.
 - ` + "`branch: \"feat/{card}-*\"`" + `: the pattern the branch must match to work a card here —
@@ -94,7 +92,8 @@ moves a card when its flow allows it, and says every requirement that does not h
 close the column that resolves the card as done.
 
 A question for a person — ` + "`anchors escalate --for-user`" + ` / ` + "`--unsure`" + `, with ` + "`--option`" + ` for the choices —
-flags the card needs-user: it shows in the attention column and moves only once answered.
+flags the card needs-user: it stays in its column, marked as waiting for a person — how the
+mark is drawn is each reader's —, and moves only once answered.
 
   anchors answer <card> --text "…" [--json]
 

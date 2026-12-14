@@ -11,8 +11,8 @@
 
 Outside github mode, `anchors board --json` lays the board's state (CRDSS) over the tickets of the
 queue and the issue files: each card's flow, column, stays, hold, last activity, question and
-answer, and the cards that exist only in the state. A card waiting for a person shows in its
-flow's attention column, with the column it waits in as its origin. From the events file (CRDEN)
+answer, and the cards that exist only in the state. A card waiting for a person stays in its
+column, marked as blocked by needs-user — how the mark is drawn is each reader's. From the events file (CRDEN)
 the board gives, by kind of card, the percentiles of the days a card takes from its first doing
 column to a final one resolving it as done — the SLE a portal ages cards against.
 
@@ -28,7 +28,7 @@ column to a final one resolving it as done — the SLE a portal ages cards again
 | Effect | Description |
 | --- | --- |
 | `BRSTB-B01` | A ticket the state holds takes its flow, column, since, stays, last activity, claimer, question and answer; a final column resolves it; a card only the state holds becomes a ticket. (`applyState`, `flowByID`) |
-| `BRSTB-B02` | A card waiting for a person shows in the attention column with its column as origin, blocked by needs-user since its flag, its execution waiting for input. |
+| `BRSTB-B02` | A card waiting for a person stays in its column, blocked by needs-user since its flag, its execution waiting for input. |
 | `BRSTB-B03` | The SLE gives, by kind, the 50th, 85th and 95th percentiles of the days from a card's first entry into a doing column to its entry into a final column resolving it as done, and how many cards they read; with no such card there is none. (`sleOf`, `pct`) |
 
 ## Errors

@@ -118,10 +118,6 @@
           },
           "branch": {
             "type": "string"
-          },
-          "attention": {
-            "type": "boolean",
-            "description": "shows the cards waiting for a person; one per flow"
           }
         }
       }

@@ -2,7 +2,7 @@
 # @anchors
 #   code: BRFTC
 #   ref: BRDPS
-#   updated_at: 2026-12-05
+#   updated_at: 2026-12-14
 #   layer: feature
 
 @BRDPS
@@ -49,3 +49,9 @@ Feature: BoardProtocol — the project's work in one shape, whatever backend hol
     Given a claim in local mode with no ticket, a preference asked, and a delivery record
     When the answer is written
     Then it names anchors.board/v1, the action and the mode, a null ticket, the preference, the record and the message
+
+  @BRDPS-B32 @unit-level
+  Scenario: A queue task says what it is, where it came from and what answers it
+    Given a judgment task of guidance-honored on AGENTS.md with a long reason, and a task from a changed spec
+    When they become tickets
+    Then the first is a judgment of guidance-honored from a gate, with its action, command, file, since and a capped brief, and the second a change from watch

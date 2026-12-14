@@ -45,7 +45,7 @@ type cardRef struct {
 }
 
 // findCard is the card of an id: in the state, else among the queue's tasks and the issue files.
-func findCard(root, id string, st *cardstate.File) (cardRef, bool) {
+func findCard(root string, cfg *config.Config, id string, st *cardstate.File) (cardRef, bool) {
 	if c := st.Card(id); c != nil && c.Kind != "" {
 		ref := cardRef{ID: id, Kind: c.Kind, Labels: c.Labels, Column: c.Column}
 		if c.Target != "" {
@@ -57,7 +57,8 @@ func findCard(root, id string, st *cardstate.File) (cardRef, bool) {
 	var ts []boardproto.Task
 	for _, t := range tasks {
 		ts = append(ts, boardproto.Task{ID: t.ID, Changed: t.Changed, Kind: t.Kind, SuggestedNext: t.SuggestedNext,
-			State: string(t.State), CreatedAt: t.CreatedAt, ClaimedBy: t.ClaimedBy, ClaimedAt: t.ClaimedAt})
+			State: string(t.State), CreatedAt: t.CreatedAt, ClaimedBy: t.ClaimedBy, ClaimedAt: t.ClaimedAt,
+			Origin: t.Origin, Reason: t.Reason, Gate: boardproto.GateOfTask(t.ID, judgmentGateNames(cfg))})
 	}
 	tickets := boardproto.FromTasks(ts)
 	issues, _ := boardproto.FromIssues(root)
@@ -145,7 +146,7 @@ says. A card waiting for a person (needs-user) moves only once answered (` + "`a
 			var result transitionResult
 			var refused []flowmove.Unmet
 			err = cardstate.Update(absRoot, func(st *cardstate.File) error {
-				ref, ok := findCard(absRoot, args[0], st)
+				ref, ok := findCard(absRoot, cfg, args[0], st)
 				if !ok {
 					return fmt.Errorf("no card %q — `anchors board --json` lists the cards", args[0])
 				}
@@ -331,7 +332,7 @@ func escalateLocal(absRoot string, cfg *config.Config, reason, cardID string, fo
 	err := cardstate.Update(absRoot, func(st *cardstate.File) error {
 		var c *cardstate.Card
 		if cardID != "" {
-			ref, ok := findCard(absRoot, cardID, st)
+			ref, ok := findCard(absRoot, cfg, cardID, st)
 			if !ok {
 				return fmt.Errorf("no card %q — `anchors board --json` lists the cards", cardID)
 			}
@@ -430,4 +431,18 @@ func flowOf(cfg *config.Config, id string) config.Flow {
 		}
 	}
 	return cfg.FlowFor("", nil)
+}
+
+// judgmentGateNames are the project's judgment gates — what a judgment task's id is read by.
+func judgmentGateNames(cfg *config.Config) []string {
+	var out []string
+	if cfg == nil {
+		return out
+	}
+	for _, g := range cfg.Gates {
+		if g.IsJudgment() {
+			out = append(out, g.Name)
+		}
+	}
+	return out
 }

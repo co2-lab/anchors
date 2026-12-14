@@ -17,8 +17,8 @@ import (
 
 // applyState lays the board's state (anchors.board.yaml) over the tickets of the backend: each
 // card's flow, column, stays, hold, last activity, question and answer, and the cards that exist
-// only in the state. A card waiting for a person shows in its flow's attention column, with the
-// column it waits in as its origin.
+// only in the state. A card waiting for a person stays in its column, marked as blocked by
+// needs-user, and waits for input.
 func applyState(b *boardproto.Board, cfg *config.Config, st *cardstate.File) {
 	if st == nil {
 		return
@@ -53,9 +53,6 @@ func applyState(b *boardproto.Board, cfg *config.Config, st *cardstate.File) {
 		t.IsResolved = col.Final
 		if f := c.Flag; f != nil {
 			t.BlockedSince, t.BlockedBy = f.Since, f.Reason
-			if att := flow.AttentionColumn(); att != "" && f.Reason == "needs-user" {
-				t.Origin, t.State = c.Column, att
-			}
 		}
 		t.Execution.State = boardproto.ExecutionState(t.State, c.Flag != nil && c.Flag.Reason == "needs-user", col.Final, col.Resolution == "discarded")
 	}

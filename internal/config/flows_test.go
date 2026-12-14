@@ -67,8 +67,8 @@ func TestFlows_declaredOrDefault(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if none.FlowsDeclared() || len(none.FlowsOf()) != 1 || len(none.FlowsOf()[0].Columns) != 12 {
-		t.Errorf("Anchors' own flow with twelve columns: %+v", none.FlowsOf())
+	if none.FlowsDeclared() || len(none.FlowsOf()) != 1 || len(none.FlowsOf()[0].Columns) != 11 {
+		t.Errorf("Anchors' own flow with eleven columns: %+v", none.FlowsOf())
 	}
 	if err := validateFlows([]Flow{DefaultFlow()}, nil); err != nil {
 		t.Errorf("Anchors' own flow is valid: %v", err)
@@ -159,25 +159,6 @@ func TestFlows_label(t *testing.T) {
 	labels := (&Config{}).FlowLabels()
 	if slices.Contains(labels, "anchors:done") || !slices.Contains(labels, "anchors:discarded") || !slices.Contains(labels, "anchors:production") {
 		t.Errorf("done is the closed issue, discarded a label: %v", labels)
-	}
-}
-
-func TestFlows_attention(t *testing.T) {
-	t.Run("FLWSO-B07: One attention column per flow", func(t *testing.T) {})
-	if DefaultFlow().AttentionColumn() != "needs-user" {
-		t.Error(DefaultFlow().AttentionColumn())
-	}
-	two := DefaultFlow()
-	two.Columns = append(two.Columns, FlowColumn{ID: "ask", Name: "Ask", Category: "waiting", Attention: true})
-	if err := validateFlows([]Flow{two}, nil); err == nil || !strings.Contains(err.Error(), "one per flow") {
-		t.Errorf("two attention columns refused: %v", err)
-	}
-	final := DefaultFlow()
-	for i := range final.Columns {
-		final.Columns[i].Attention = final.Columns[i].ID == "done"
-	}
-	if err := validateFlows([]Flow{final}, nil); err == nil || !strings.Contains(err.Error(), "attention column") {
-		t.Errorf("a final attention column refused: %v", err)
 	}
 }
 

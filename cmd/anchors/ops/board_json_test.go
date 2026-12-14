@@ -59,7 +59,7 @@ func TestBoardJSON_local(t *testing.T) {
 	for _, tk := range b.Tickets {
 		kinds[strings.SplitN(tk.ID, ":", 2)[0]+"/"+tk.Kind] = true
 	}
-	if !kinds["task/work"] || !kinds["issue/finding"] || len(b.Tickets) != 2 {
+	if !kinds["task/change"] || !kinds["issue/finding"] || len(b.Tickets) != 2 {
 		t.Errorf("the task and the finding: %+v", b.Tickets)
 	}
 	if len(b.Plans) != 1 || b.Plans[0].Title != "Base plan" || strings.Join(b.Plans[0].Needs, ",") != "OTHER-W01" {

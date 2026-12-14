@@ -15,10 +15,10 @@ Feature: BoardState — the board's state laid over the tickets, and the SLE
     Then the first is in in-progress with its stays and claimer, and the second is a resolved ticket
 
   @BRSTB-B02 @unit-level
-  Scenario: A card waiting for a person shows in the attention column
+  Scenario: A card waiting for a person stays in its column, marked
     Given a card in in-review flagged needs-user
     When the state is laid over the board
-    Then it shows in needs-user, from in-review, blocked since its flag, waiting for input
+    Then it stays in in-review, blocked by needs-user since its flag, waiting for input
 
   @BRSTB-B03 @unit-level
   Scenario: The SLE from the events

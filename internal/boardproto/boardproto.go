@@ -136,8 +136,8 @@ type Ticket struct {
 	Labels       []string  `json:"anchors:labels,omitempty"`
 	// What the board's state says of the card (CRDSS): its flow, since when it is in its
 	// column, the stays it passed through, what holds it and since when, the last time it was
-	// worked, the question it asks a person and the answer, and — for a card shown in the
-	// attention column — the column it waits in.
+	// worked, the question it asks a person and the answer. A card waiting for a person stays in
+	// its column, marked: how it is drawn is each reader's.
 	Flow         string          `json:"anchors:flow,omitempty"`
 	Since        string          `json:"anchors:since,omitempty"`
 	Trail        []TrailStay     `json:"anchors:trail,omitempty"`
@@ -146,7 +146,22 @@ type Ticket struct {
 	LastActivity string          `json:"anchors:lastActivity,omitempty"`
 	Question     *TicketQuestion `json:"anchors:question,omitempty"`
 	Answer       *TicketAnswer   `json:"anchors:answer,omitempty"`
-	Origin       string          `json:"anchors:origin,omitempty"`
+	// What a queue task is: the step it suggests, the command that does it, the files it is
+	// about and why it exists, capped.
+	Action  string   `json:"anchors:action,omitempty"`
+	Command string   `json:"anchors:command,omitempty"`
+	Changed []string `json:"anchors:changed,omitempty"`
+	Brief   string   `json:"anchors:brief,omitempty"`
+	// Source is where a queue task came from: a gate (and which), a changed file, a person.
+	Source *TicketSource `json:"anchors:source,omitempty"`
+}
+
+// TicketSource is where a queue task came from.
+type TicketSource struct {
+	// Type is gate (a gate's check asked it), watch (a file changed), seed (a plan seeded it),
+	// or who queued it by hand (manual, human).
+	Type string `json:"type"`
+	Gate string `json:"gate,omitempty"`
 }
 
 // TrailStay is a stay of a card in a column.
@@ -312,6 +327,29 @@ func githubKind(it GitHubItem) string {
 // Task is a task of the local queue, as the board reads it.
 type Task struct {
 	ID, Changed, Kind, SuggestedNext, State, CreatedAt, ClaimedBy, ClaimedAt string
+	// Origin is who queued it: check (a gate asked it), watch (a file changed), manual.
+	Origin string
+	// Reason is why the task exists — a judgment's question and the command that answers it —,
+	// and Gate the gate a judgment task asks, when the caller knows it.
+	Reason, Gate string
+}
+
+// BriefLimit caps a task's brief on the board: the question is long, and a board of hundreds
+// of tasks carries one per card.
+const BriefLimit = 280
+
+var commandRE = regexp.MustCompile("`(anchors [^`]+)`")
+
+// GateOfTask is the gate a judgment task asks, read from its id `judge-<gate>-<target>`: the
+// longest of the judgment gates that prefixes it, so `review-deep` is not read as `review`.
+func GateOfTask(id string, gates []string) string {
+	best := ""
+	for _, g := range gates {
+		if strings.HasPrefix(id, "judge-"+g+"-") && len(g) > len(best) {
+			best = g
+		}
+	}
+	return best
 }
 
 // FromTasks turns the local queue's tasks into tickets: a pending task waits, a claimed one
@@ -324,13 +362,37 @@ func FromTasks(tasks []Task) []Ticket {
 			column = "in-progress"
 		}
 		name := strings.TrimSpace(t.SuggestedNext + " " + t.Changed)
-		out = append(out, Ticket{
+		kind := "change"
+		if t.Kind == "judgment" {
+			kind = "judgment"
+		}
+		tk := Ticket{
 			ID: "task:" + t.ID, Type: "Ticket", Name: name, AssignedTo: t.ClaimedBy,
 			Published: t.CreatedAt, Updated: firstOf(t.ClaimedAt, t.CreatedAt),
 			DependsOn: []string{}, DependedBy: []string{},
 			Execution: Execution{State: ExecutionState(column, false, false, false), Agent: t.ClaimedBy},
-			State:     column, Kind: "work", Target: t.Changed,
-		})
+			State:     column, Kind: kind, Target: t.Changed, Gate: t.Gate,
+			Action: t.SuggestedNext, Since: firstOf(t.ClaimedAt, t.CreatedAt),
+		}
+		if t.Changed != "" {
+			tk.Changed = []string{t.Changed}
+		}
+		switch {
+		case t.Gate != "" || t.Origin == "check":
+			tk.Source = &TicketSource{Type: "gate", Gate: t.Gate}
+		case t.Origin != "":
+			tk.Source = &TicketSource{Type: t.Origin}
+		}
+		if m := commandRE.FindStringSubmatch(t.Reason); m != nil {
+			tk.Command = m[1]
+		}
+		if r := strings.TrimSpace(t.Reason); r != "" {
+			if len([]rune(r)) > BriefLimit {
+				r = string([]rune(r)[:BriefLimit-1]) + "…"
+			}
+			tk.Brief = r
+		}
+		out = append(out, tk)
 	}
 	return out
 }

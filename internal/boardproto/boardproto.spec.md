@@ -1,6 +1,6 @@
 <!-- @anchors
   code: BRDPS
-  updated_at: 2026-12-04
+  updated_at: 2026-12-14
   layer: infra
 -->
 # BoardProtocol — the project's work in one shape, whatever backend holds it
@@ -36,7 +36,8 @@ work, the unit code, the plan phase, the gate — carries the `anchors:` prefix.
 | `BRDPS-B01` | A board names its protocol and version (`anchors.board/v1`), carries the JSON-LD context that maps its terms to ForgeFed and Activity Streams, the time it was made and the workflow mode, and starts with empty lists — never null — of plans, phases and tickets; it is written as indented JSON. (`New`, `Context`, `Write`) |
 | `BRDPS-B02` | An agent's execution of a ticket is an A2A task state: discarded is `canceled`; resolved, or in the `production` or `done` column, `completed`; waiting for a person, `input-required`; in a column someone works (`in-progress`, `in-review`, `in-test`), `working`; any other, `submitted`. (`ExecutionState`) |
 | `BRDPS-B03` | A GitHub card is a ticket `github:#<n>`: its `anchors:` column the state, its owner the assignee and the executing agent, `blocked-by-<n>` a `dependsOn`, `desbloqueia-<n>` a `dependedBy`, each relation mirrored on the other ticket once; its kind is `bug`, `framing`, `decision` (`[decision]`), `plan` (`[plan]`), `finding` (a `[gate] … @ target` title, naming the gate) or `work`. (`FromGitHub`) |
-| `BRDPS-B04` | A task of the local queue is a ticket of work `task:<id>`, named by its suggested step and file: pending is `to-do` and submitted, claimed is `in-progress` and worked by whoever claimed it. (`FromTasks`) |
+| `BRDPS-B04` | A task of the local queue is a ticket `task:<id>`, named by its suggested step and file: pending is `to-do` and submitted, claimed is `in-progress` and worked by whoever claimed it; its kind is `judgment` for a gate's judgment and `change` for the next step of a changed file. (`FromTasks`) |
+| `BRDPS-B32` | A queue task carries its gate — the longest judgment gate prefixing a `judge-<gate>-<target>` id —, the step it suggests, the command its reason names, the file it is about, its reason capped at 280 characters, since when it waits, and where it came from: a gate and which, a changed file (watch) or a person (manual). (`GateOfTask`, `TicketSource`, `BriefLimit`) |
 | `BRDPS-B05` | A local issue is a ticket `issue:<path>`: its folder the state (`future`, `to-do`, `in-progress`, `done`), its title the name, its bullets the kind (`decision`, else `finding`), the gate, the target and the date; an open issue a person owns waits for input. (`FromIssues`) |
 | `BRDPS-B06` | Two reads of the same state are the same document: tickets ordered by id, plans by path, phases by code. (`Sort`) |
 | `BRDPS-B07` | An action's answer names the protocol, the action and the mode, the ticket it acted on — or none —, the preference asked with whether it was honored, where a delivery was recorded, and what the backend said; it is written as indented JSON. (`Action`, `NewAction`, `Preference`) |

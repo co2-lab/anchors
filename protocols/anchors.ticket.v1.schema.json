@@ -77,7 +77,8 @@
       "type": "string"
     },
     "anchors:kind": {
-      "type": "string"
+      "type": "string",
+      "description": "judgment and change for queue tasks; work, decision, finding, bug for the other cards"
     },
     "anchors:code": {
       "type": "string"
@@ -184,9 +185,38 @@
         }
       }
     },
-    "anchors:origin": {
+    "anchors:action": {
       "type": "string",
-      "description": "for a card shown in the attention column, the column it waits in"
+      "description": "the step a queue task suggests"
+    },
+    "anchors:command": {
+      "type": "string",
+      "description": "the command that does it"
+    },
+    "anchors:changed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "anchors:brief": {
+      "type": "string",
+      "maxLength": 280
+    },
+    "anchors:source": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "gate, watch, seed, manual or human"
+        },
+        "gate": {
+          "type": "string"
+        }
+      }
     }
   }
 }

@@ -64,9 +64,6 @@ type FlowColumn struct {
 	NeedsPerson bool `yaml:"needs_person,omitempty" json:"needsPerson,omitempty"`
 	// Review: whoever acts here may not be whoever implemented the card.
 	Review bool `yaml:"review,omitempty" json:"review,omitempty"`
-	// Attention: the column shows the cards that wait for a person — a card flagged needs-user
-	// appears here whatever column it is in, and goes back to it when answered. One per flow.
-	Attention bool `yaml:"attention,omitempty" json:"attention,omitempty"`
 	// Backlog: the card exists and stays out of the queue.
 	Backlog bool `yaml:"backlog,omitempty" json:"backlog,omitempty"`
 	// WIP is the most cards the column holds; 0 is no limit.
@@ -250,7 +247,6 @@ func DefaultFlow() Flow {
 			{ID: "in-test", Name: flowName("in-test", "In test"), Category: "doing", Active: true, Claims: true},
 			{ID: "ready-to-release", Name: flowName("ready-to-release", "Ready to release"), Category: "waiting"},
 			{ID: "production", Name: flowName("production", "In production"), Category: "done"},
-			{ID: "needs-user", Name: flowName("needs-user", "Needs you"), Category: "waiting", Attention: true},
 			{ID: "done", Name: flowName("done", "Done"), Category: "done", Final: true, Resolution: "done"},
 			{ID: "discarded", Name: flowName("discarded", "Discarded"), Category: "done", Final: true, Resolution: "discarded"},
 		},
@@ -325,18 +321,6 @@ func validateFlow(f Flow, gates []string) error {
 			return fmt.Errorf("column %q: branch %w", c.ID, err)
 		}
 		cols[c.ID] = c
-	}
-	attention := 0
-	for _, c := range f.Columns {
-		if c.Attention {
-			attention++
-			if c.Initial || c.Final || len(c.InitialFor) > 0 {
-				return fmt.Errorf("column %q: an attention column shows flagged cards; it is no column a card is born or resolved in", c.ID)
-			}
-		}
-	}
-	if attention > 1 {
-		return fmt.Errorf("%d columns say `attention: true` — one per flow shows the cards that wait for a person", attention)
 	}
 	var initials, finals []string
 	for _, c := range f.Columns {
@@ -419,9 +403,6 @@ func validateFlow(f Flow, gates []string) error {
 		walk(i)
 	}
 	for _, c := range f.Columns {
-		if c.Attention {
-			continue // a flagged card shows here; no move takes it in or out
-		}
 		if !reach[c.ID] && !c.Backlog {
 			return fmt.Errorf("column %q is reached by no move from an initial column", c.ID)
 		}
@@ -500,17 +481,6 @@ func validPattern(p string) error {
 		return fmt.Errorf("%q is no pattern: %v", p, err)
 	}
 	return nil
-}
-
-// AttentionColumn is the flow's column that shows the cards waiting for a person, empty when it
-// has none.
-func (f Flow) AttentionColumn() string {
-	for _, c := range f.Columns {
-		if c.Attention {
-			return c.ID
-		}
-	}
-	return ""
 }
 
 // FlowEvents says where the events of the board's cards go, besides the state Anchors keeps in

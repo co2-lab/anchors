@@ -41,15 +41,15 @@ func TestApplyState(t *testing.T) {
 }
 
 func TestApplyState_attention(t *testing.T) {
-	t.Run("BRSTB-B02: A card waiting for a person shows in the attention column", func(t *testing.T) {})
+	t.Run("BRSTB-B02: A card waiting for a person stays in its column, marked", func(t *testing.T) {})
 	b := &boardproto.Board{}
 	st := &cardstate.File{}
 	c := st.Ensure("q-1", "work", "in-review", bt0)
 	c.Flag = &cardstate.Flag{Reason: "needs-user", Since: cardstate.Stamp(bt0)}
 	applyState(b, &config.Config{}, st)
 	tk := b.Tickets[0]
-	if tk.State != "needs-user" || tk.Origin != "in-review" || tk.BlockedBy != "needs-user" || tk.BlockedSince == "" || tk.Execution.State != "input-required" {
-		t.Errorf("in the attention column: %+v", tk)
+	if tk.State != "in-review" || tk.BlockedBy != "needs-user" || tk.BlockedSince == "" || tk.Execution.State != "input-required" {
+		t.Errorf("in its column, marked: %+v", tk)
 	}
 }
 

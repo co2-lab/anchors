@@ -89,7 +89,7 @@ func TestFromTasks(t *testing.T) {
 	if tks[0].ID != "task:1-spec-a" || tks[0].Name != "code a.spec.md" || tks[0].State != "to-do" || tks[0].Execution.State != "submitted" || tks[0].AssignedTo != "" {
 		t.Errorf("pending: %+v", tks[0])
 	}
-	if tks[1].State != "in-progress" || tks[1].AssignedTo != "w1" || tks[1].Execution.State != "working" || tks[1].Updated != "t1" || tks[1].Kind != "work" {
+	if tks[1].State != "in-progress" || tks[1].AssignedTo != "w1" || tks[1].Execution.State != "working" || tks[1].Updated != "t1" || tks[1].Kind != "change" {
 		t.Errorf("claimed: %+v", tks[1])
 	}
 }
@@ -157,5 +157,26 @@ func TestActionAnswer(t *testing.T) {
 		if !strings.Contains(sb.String(), want) {
 			t.Errorf("the answer lacks %s:\n%s", want, sb.String())
 		}
+	}
+}
+
+func TestFromTasks_meaning(t *testing.T) {
+	t.Run("BRDPS-B32: A queue task says what it is, where it came from and what answers it", func(t *testing.T) {})
+	long := strings.Repeat("x", 400)
+	tks := FromTasks([]Task{
+		{ID: "judge-guidance-honored-AGENTS", Changed: "AGENTS.md", Kind: "judgment", SuggestedNext: "review", State: "pending", CreatedAt: "t0", Origin: "check",
+			Gate: "guidance-honored", Reason: "gate 'guidance-honored' — record the verdict with `anchors judge AGENTS.md --gate guidance-honored --verdict pass|fail|waived --reason ...` " + long},
+		{ID: "3-spec-c", Changed: "c.spec.md", Kind: "spec", SuggestedNext: "code", State: "pending", CreatedAt: "t2", Origin: "watch"},
+	})
+	j := tks[0]
+	if j.Kind != "judgment" || j.Gate != "guidance-honored" || j.Action != "review" || !strings.HasPrefix(j.Command, "anchors judge AGENTS.md --gate guidance-honored") ||
+		len(j.Changed) != 1 || j.Since != "t0" || j.Source == nil || j.Source.Type != "gate" || j.Source.Gate != "guidance-honored" || len([]rune(j.Brief)) != BriefLimit {
+		t.Errorf("a judgment task: %+v %+v", j, j.Source)
+	}
+	if c := tks[1]; c.Kind != "change" || c.Source == nil || c.Source.Type != "watch" || c.Gate != "" {
+		t.Errorf("a change task: %+v", c)
+	}
+	if GateOfTask("judge-review-deep-src-x", []string{"review", "review-deep"}) != "review-deep" || GateOfTask("1-spec-a", []string{"review"}) != "" {
+		t.Error("the longest gate prefixing the id")
 	}
 }
