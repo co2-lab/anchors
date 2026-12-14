@@ -502,6 +502,22 @@ move's `requires` is a check (`pr-open`, `pr-approved`, `pr-merged`, `ci-green`,
 it is made from. With none declared, Anchors' own flow applies: `anchors workflow --yaml` writes
 it as the block to paste. [`anchors guide workflow`](/docs/cli/commands/guide/) explains it all.
 
+
+### `events` — where the cards' events go
+
+```yaml
+workflow:
+  events:
+    store: [files, hook]          # files: anchors.events.jsonl, versioned; hook: handed over
+    hook: { url: https://… }      # or { command: "…" }, the event as JSON on its standard input
+    trail: 20                     # the stays in columns the state keeps per card
+```
+
+Outside github mode the board's current state is `anchors.board.yaml`, kept by Anchors and read
+before moving a card. Each change to a card is an event (`anchors.event/v1`): appended to
+`anchors.events.jsonl`, handed to the hook, or both. A hook that does not answer loses nothing —
+the event waits in `.anchors/outbox` and `anchors doctor` says how many wait.
+
 ---
 
 ## `branch_flow` — which branch merges into which

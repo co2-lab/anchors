@@ -213,6 +213,12 @@ Feature: GovernanceGuides — the guides an agent reads to operate Anchors, and 
     When it is printed
     Then it says to record work the plan does not list with --unplanned, without rewriting the plan
 
+  @GVGDG-B49 @unit-level
+  Scenario: The workflow guide explains the state, the moves and the events
+    Given the workflow guide
+    When it is printed
+    Then it says where the board's state lives, how a card moves and answers, and where the events go
+
   @GVGDG-B48 @unit-level
   Scenario: The workflow guide explains the board's flow
     Given the workflow guide

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anchors.co2lab.io/protocols/anchors.event.v1.schema.json",
+  "title": "anchors.event.v1",
+  "description": "One change to a board's card, as anchors.events.jsonl holds it and a hook receives it.",
+  "type": "object",
+  "required": [
+    "protocol",
+    "type",
+    "at",
+    "card",
+    "project"
+  ],
+  "properties": {
+    "protocol": {
+      "const": "anchors.event/v1"
+    },
+    "type": {
+      "enum": [
+        "card.created",
+        "card.moved",
+        "card.claimed",
+        "card.released",
+        "card.activity",
+        "card.flagged",
+        "card.unflagged",
+        "card.question",
+        "card.answered"
+      ]
+    },
+    "at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "card": {
+      "type": "string"
+    },
+    "flow": {
+      "type": "string"
+    },
+    "from": {
+      "type": "string"
+    },
+    "to": {
+      "type": "string"
+    },
+    "transition": {
+      "type": "string"
+    },
+    "by": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string"
+    },
+    "framing": {
+      "type": "string"
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "kind": {
+      "type": "string"
+    },
+    "project": {
+      "type": "object",
+      "properties": {
+        "remote": {
+          "type": "string"
+        },
+        "branch": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

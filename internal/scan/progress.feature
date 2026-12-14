@@ -2,7 +2,7 @@
 # @anchors
 #   code: PRFTF
 #   ref: PRFLP
-#   updated_at: 2026-10-12
+#   updated_at: 2026-12-14
 #   layer: feature
 
 @PRFLP
@@ -76,3 +76,8 @@ Feature: ProgressFile — a plan's progress companion: how it is named, and how 
     When each is asked whether it is a progress file
     Then the root one is, the other is not
 
+  @PRFLP-B09 @unit-level
+  Scenario: The board's state and events stay out of the map
+    Given anchors.board.yaml and anchors.events.jsonl at the root, and the same names in a folder
+    When each is asked whether it is a state file
+    Then the two at the root are, and the two in the folder are not

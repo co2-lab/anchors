@@ -5,6 +5,7 @@
 package flow
 
 import (
+	"github.com/co2-lab/anchors/internal/cardstate"
 	"strings"
 	"testing"
 
@@ -517,7 +518,7 @@ func TestEscalateCmd_warnsWhenTheTargetAlreadyHasCards(t *testing.T) {
 
 func TestEscalateCmd_refusals(t *testing.T) {
 	t.Run("SCLTE-B02: Contradictory exits are refused before any call", func(t *testing.T) {})
-	t.Run("SCLTE-B03: escalate in local mode is refused", func(t *testing.T) {})
+	t.Run("SCLTE-B03: escalate outside github mode is a card of the board's state", func(t *testing.T) {})
 	t.Run("SCLTE-E01: A card the platform refuses to create fails the command", func(t *testing.T) {})
 	for _, c := range []struct {
 		args []string
@@ -536,11 +537,20 @@ func TestEscalateCmd_refusals(t *testing.T) {
 		}
 	}
 
-	scriptedGH(t)
+	calls := scriptedGH(t)
+	local := localProject(t)
 	cmd := newEscalateCmd()
-	cmd.SetArgs([]string{"--root", localProject(t), "x"})
-	if err := cmd.Execute(); err == nil || !strings.Contains(err.Error(), "github mode") {
-		t.Errorf("local mode must be refused, got %v", err)
+	cmd.SetArgs([]string{"--root", local, "--unsure", "--option", "A", "--option", "B", "x"})
+	if err := cmd.Execute(); err != nil {
+		t.Fatalf("local mode makes a card of the board's state: %v", err)
+	}
+	st, _ := cardstate.Load(local)
+	if len(st.Cards) != 1 || st.Cards[0].Flag == nil || st.Cards[0].Flag.Reason != "needs-user" || st.Cards[0].Question == nil ||
+		st.Cards[0].Question.Framing == "" || len(st.Cards[0].Question.Options) != 2 {
+		t.Errorf("a card waiting for a person, with its question: %+v", st.Cards)
+	}
+	if got := calls(); len(got) != 0 {
+		t.Errorf("no call reaches the platform: %v", got)
 	}
 
 	_, _, err, _ := runEscalate(t, []ghRule{{match: "issue create *", out: "label not found", code: 1}}, "--card", "44", "x")

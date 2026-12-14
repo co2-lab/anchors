@@ -66,8 +66,8 @@ func TestFlows_declaredOrDefault(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if none.FlowsDeclared() || len(none.FlowsOf()) != 1 || len(none.FlowsOf()[0].Columns) != 10 {
-		t.Errorf("Anchors' own flow with ten columns: %+v", none.FlowsOf())
+	if none.FlowsDeclared() || len(none.FlowsOf()) != 1 || len(none.FlowsOf()[0].Columns) != 11 {
+		t.Errorf("Anchors' own flow with eleven columns: %+v", none.FlowsOf())
 	}
 	if err := validateFlows([]Flow{DefaultFlow()}, nil); err != nil {
 		t.Errorf("Anchors' own flow is valid: %v", err)
@@ -154,5 +154,48 @@ func TestFlows_label(t *testing.T) {
 	t.Run("FLWSO-B06: A column's label", func(t *testing.T) {})
 	if FlowLabel("in-review") != "anchors:in-review" {
 		t.Error(FlowLabel("in-review"))
+	}
+}
+
+func TestFlows_attention(t *testing.T) {
+	t.Run("FLWSO-B07: One attention column per flow", func(t *testing.T) {})
+	if DefaultFlow().AttentionColumn() != "needs-user" {
+		t.Error(DefaultFlow().AttentionColumn())
+	}
+	two := DefaultFlow()
+	two.Columns = append(two.Columns, FlowColumn{ID: "ask", Name: "Ask", Category: "waiting", Attention: true})
+	if err := validateFlows([]Flow{two}, nil); err == nil || !strings.Contains(err.Error(), "one per flow") {
+		t.Errorf("two attention columns refused: %v", err)
+	}
+	final := DefaultFlow()
+	for i := range final.Columns {
+		final.Columns[i].Attention = final.Columns[i].ID == "done"
+	}
+	if err := validateFlows([]Flow{final}, nil); err == nil || !strings.Contains(err.Error(), "attention column") {
+		t.Errorf("a final attention column refused: %v", err)
+	}
+}
+
+func TestFlows_events(t *testing.T) {
+	t.Run("FLWSO-B08: Where the cards' events go", func(t *testing.T) {})
+	c, err := loadFlows(t, "workflow:\n  events:\n    store: [files, hook]\n    hook: { command: \"cat\" }\n    trail: 5\n")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !c.EventsTo("files") || !c.EventsTo("hook") || c.TrailKeep() != 5 {
+		t.Errorf("both, 5 stays: %+v", c.Workflow.Events)
+	}
+	if (&Config{}).TrailKeep() != 20 || (&Config{}).EventsTo("files") {
+		t.Error("the default keeps 20 and goes nowhere")
+	}
+	for body, want := range map[string]string{
+		"workflow:\n  events:\n    store: [disk]\n":                                              "none of files, hook",
+		"workflow:\n  events:\n    store: [hook]\n":                                              "go together",
+		"workflow:\n  events:\n    hook: { url: \"http://x\" }\n":                                "go together",
+		"workflow:\n  events:\n    store: [hook]\n    hook: { command: a, url: \"http://x\" }\n": "not both",
+	} {
+		if _, err := loadFlows(t, body); err == nil || !strings.Contains(err.Error(), want) {
+			t.Errorf("refused with %q: %v", want, err)
+		}
 	}
 }

@@ -26,7 +26,7 @@ to share what already exists.
 | `anchors.calendar/v1` | the working weekdays and the blocked windows |
 | `anchors.forecast/v1` | the inputs of a forecast and the linear one |
 | `anchors.date/v1` | a date as precise as it is known: a day, month, quarter, half or year |
-| `anchors.workflow/v1` | a board's flow: columns by id and name, their roles, the moves and what they require (FLWCF) |
+| `anchors.workflow/v1` | a board's flow: columns by id and name, their roles, the moves and what they require (FLWSO) |
 
 The resources keep the shape the board already had — camelCase, the same identifiers —, so the
 board is a composition of them with nothing changed for its readers. A resource grows by optional

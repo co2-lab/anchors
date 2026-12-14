@@ -41,6 +41,8 @@ Each role is something Anchors acts on:
 - ` + "`claims`" + `: entering it claims the card for whoever moved it; leaving it releases the claim.
 - ` + "`needs_person`" + `: the card waits for a person; no agent is handed it.
 - ` + "`review`" + `: whoever acts here may not be whoever implemented the card.
+- ` + "`attention`" + `: the column that shows the cards waiting for a person — one per flow. A card
+  flagged needs-user shows here whatever column it is in, and goes back once answered.
 - ` + "`backlog`" + `: the card exists and stays out of the queue.
 - ` + "`wip: <n>`" + `: the most cards the column holds.
 - ` + "`branch: \"feat/{card}-*\"`" + `: the pattern the branch must match to work a card here —
@@ -72,6 +74,45 @@ commit never authorizes a move. A move that leaves a final column says ` + "`reo
 A flow says which cards it takes — ` + "`applies_to: { kinds: [...], labels: [...] }`" + `, or
 ` + "`default: true`" + ` for the rest — and where they may be worked:
 ` + "`branches: { only: [\"hotfix/*\"], never: [main] }`" + `.
+
+## Where the board's state lives, and how a card moves
+
+Outside github mode the board's current state is ` + "`anchors.board.yaml`" + `, versioned at the root and
+kept by Anchors: each card's flow and column, since when, the columns it passed through, who
+claimed it, what holds it, the question it asks and the answer. Read it — or ` + "`anchors board --json`" + `,
+built from it — before moving a card. Two branches merge it card by card (` + "`anchors install-hooks`" + `
+registers the driver).
+
+  anchors move <card> <column|transition> [--as agent|human] [--comment "…"] [--json]
+
+moves a card when its flow allows it, and says every requirement that does not hold, exiting 5.
+` + "`anchors next`" + ` and ` + "`anchors done`" + ` follow the flow too: a claim enters the first claiming column, a
+close the column that resolves the card as done.
+
+A question for a person — ` + "`anchors escalate --for-user`" + ` / ` + "`--unsure`" + `, with ` + "`--option`" + ` for the choices —
+flags the card needs-user: it shows in the attention column and moves only once answered.
+
+  anchors answer <card> --text "…" [--json]
+
+records the answer; whoever works the card next writes the rule it decides and closes it with
+` + "`anchors decided`" + `.
+
+## Events
+
+Every change to a card — created, moved, claimed, released, flagged, asked, answered — is an
+event (` + "`anchors.event/v1`" + `), recorded where ` + "`workflow.events`" + ` says:
+
+` + "```yaml" + `
+workflow:
+  events:
+    store: [files, hook]          # files: anchors.events.jsonl; hook: handed over
+    hook: { url: https://… }      # or { command: "…" }, the event on its standard input
+    trail: 20                     # the stays the state keeps per card
+` + "```" + `
+
+The state is the board as it is; the events are its history — the cycle times the board's ` + "`sle`" + `
+reads. A hook that does not answer loses nothing: the event waits in .anchors/outbox and is
+handed again, and the doctor says how many wait.
 
 ## What is refused
 

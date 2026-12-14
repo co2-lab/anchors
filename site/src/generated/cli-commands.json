@@ -4,6 +4,10 @@
     "slug": "docs/cli/commands/affected-tests"
   },
   {
+    "label": "anchors answer",
+    "slug": "docs/cli/commands/answer"
+  },
+  {
     "label": "anchors audit",
     "slug": "docs/cli/commands/audit"
   },
@@ -144,6 +148,10 @@
     "slug": "docs/cli/commands/map"
   },
   {
+    "label": "anchors merge-board-state",
+    "slug": "docs/cli/commands/merge-board-state"
+  },
+  {
     "label": "anchors merge-progress",
     "slug": "docs/cli/commands/merge-progress"
   },
@@ -158,6 +166,10 @@
   {
     "label": "anchors monitor",
     "slug": "docs/cli/commands/monitor"
+  },
+  {
+    "label": "anchors move",
+    "slug": "docs/cli/commands/move"
   },
   {
     "label": "anchors mutation",

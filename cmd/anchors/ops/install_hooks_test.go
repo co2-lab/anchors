@@ -93,7 +93,7 @@ func TestInstallHooksOutsideGitExplainsWhy(t *testing.T) {
 // merge drivers: the attribute line and the git config that says how to call them.
 func TestInstallHooksWritesTheHooksAndTheMergeDrivers(t *testing.T) {
 	t.Run("INHKN-B02: A fresh install writes the four managed hooks, executable", func(t *testing.T) {})
-	t.Run("INHKN-B11: The three merge drivers are registered in git config and .gitattributes", func(t *testing.T) {})
+	t.Run("INHKN-B11: The merge drivers are registered in git config and .gitattributes", func(t *testing.T) {})
 	root := hookProject(t)
 	err, out := installHooks(t, root)
 	if err != nil {
@@ -119,15 +119,16 @@ func TestInstallHooksWritesTheHooksAndTheMergeDrivers(t *testing.T) {
 		}
 	}
 	attrs, _ := os.ReadFile(filepath.Join(root, ".gitattributes"))
-	for _, line := range []string{"anchors.graph.yaml merge=anchors-map", "anchors.signals.jsonl merge=anchors-signals", "anchors.progress.md merge=anchors-progress"} {
+	for _, line := range []string{"anchors.graph.yaml merge=anchors-map", "anchors.signals.jsonl merge=anchors-signals", "anchors.progress.md merge=anchors-progress", "anchors.board.yaml merge=anchors-board-state", "anchors.events.jsonl merge=union"} {
 		if strings.Count(string(attrs), line) != 1 {
 			t.Errorf(".gitattributes should hold %q once:\n%s", line, attrs)
 		}
 	}
 	for key, want := range map[string]string{
-		"merge.anchors-map.driver":      "anchors map merge %O %A %B",
-		"merge.anchors-signals.driver":  "anchors map merge-signals %O %A %B",
-		"merge.anchors-progress.driver": "anchors merge-progress %O %A %B",
+		"merge.anchors-map.driver":         "anchors map merge %O %A %B",
+		"merge.anchors-signals.driver":     "anchors map merge-signals %O %A %B",
+		"merge.anchors-progress.driver":    "anchors merge-progress %O %A %B",
+		"merge.anchors-board-state.driver": "anchors merge-board-state %O %A %B",
 	} {
 		if got, _ := runGit(root, "config", "--get", key); got != want {
 			t.Errorf("git config %s = %q, want %q", key, got, want)

@@ -506,6 +506,22 @@ Cada coluna e transição tem um `id` — a label `anchors:<id>`, o protocolo, o
 onde ela é feita. Sem nada declarado vale o fluxo do próprio Anchors: `anchors workflow --yaml` o
 escreve como o bloco a colar. O [`anchors guide workflow`](/pt/docs/cli/comandos/guide/) explica tudo.
 
+
+### `events` — para onde vão os eventos dos cards
+
+```yaml
+workflow:
+  events:
+    store: [files, hook]          # files: anchors.events.jsonl, versionado; hook: entregue
+    hook: { url: https://… }      # ou { command: "…" }, o evento em JSON na entrada padrão
+    trail: 20                     # as passagens por coluna que o estado guarda por card
+```
+
+Fora do modo github, o estado atual do board é o `anchors.board.yaml`, mantido pelo Anchors e
+lido antes de mover um card. Cada mudança de um card é um evento (`anchors.event/v1`): anexado ao
+`anchors.events.jsonl`, entregue ao hook, ou os dois. Um hook que não responde não perde nada —
+o evento espera em `.anchors/outbox` e o `anchors doctor` diz quantos esperam.
+
 ---
 
 ## `branch_flow` — qual branch entra em qual

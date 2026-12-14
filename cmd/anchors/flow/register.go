@@ -16,6 +16,8 @@ func Register(root *cobra.Command) {
 	root.AddCommand(newNextCmd())
 	root.AddCommand(newDoneCmd())
 	root.AddCommand(newDropCmd())
+	root.AddCommand(newTransitionCmd())
+	root.AddCommand(newAnswerCmd())
 	root.AddCommand(newReleaseCmd())
 	root.AddCommand(newEscalateCmd())
 	root.AddCommand(newReportBugCmd())
@@ -27,5 +29,6 @@ func Register(root *cobra.Command) {
 	root.AddCommand(newReclaimCmd())
 	root.AddCommand(newDeliverCmd())
 	root.AddCommand(newProgressMergeCmd())
+	root.AddCommand(newBoardStateMergeCmd())
 	root.AddCommand(newPRBodyCmd())
 }

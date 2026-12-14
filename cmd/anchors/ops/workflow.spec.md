@@ -9,7 +9,7 @@
 
 ## Overview
 
-`anchors workflow` prints the board's flows (FLWCF): each column by id and name with its roles,
+`anchors workflow` prints the board's flows (FLWSO): each column by id and name with its roles,
 each move with who may make it and what it requires. `--json` writes them in
 `anchors.workflow/v1`; `--yaml` writes them as the block to paste under `workflow:` in
 anchors.yaml — how a project makes Anchors' own flow its own.

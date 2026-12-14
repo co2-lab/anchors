@@ -62,6 +62,11 @@ it is an ordinary card: there is no choice to make, only work.
                    never this project's code, names or data; the report carries neither
                    '--about' nor the card. In local mode, it is the only thing done.
 
+OUTSIDE GITHUB MODE (local, manual) the card is one of the board's state, anchors.board.yaml:
+the question is kept on it — '--option' (repeatable) gives the options a person chooses
+between —, a decision waits for a person, and 'anchors answer <card> --text' records the answer.
+'--card' puts the question on that card instead of a new one.
+
 AND IF YOU DO NOT KNOW, use '--unsure' instead of '--for-user'. The cost of
 escalating for safety does not show up for whoever escalates: each card in
 'needs-user' waits for a person, and one person decides more slowly than N agents
@@ -89,6 +94,7 @@ anchors escalate <reason> [flags]
 | `--bug` |  | the PIPELINE or the TOOL is wrong (a seeded workflow, an anchors command, a gate): not a decision |
 | `--card` |  | card number where the need was discovered |
 | `--for-user` |  | you ASSERT the change impacts the project's DIRECTION: it becomes a decision and stops the card |
+| `--option` |  | an option the person chooses between (repeatable): the card carries them structured |
 | `--reviewing-pr` |  | the PR you were reviewing: the card comes out of its Refs/Closes, without you searching |
 | `--root` | `.` | project root |
 | `--unsure` |  | you DO NOT KNOW whether it impacts the direction: it stops the card, and the first question is the framing |
@@ -120,6 +126,8 @@ Comandos da mesma família — o que distingue cada um:
 | [`anchors board`](/pt/docs/cli/commands/board/) | The project board — published by the pipeline, or served live |
 | [`anchors roadmap`](/pt/docs/cli/commands/roadmap/) | Print the roadmap: plans, phases and tasks with planned, baseline and actual dates, and a forecast |
 | [`anchors workflow`](/pt/docs/cli/commands/workflow/) | Print the board's flows: the columns, their roles and the moves between them |
+| [`anchors move`](/pt/docs/cli/commands/move/) | Move a card along its flow — to a column, or by a transition's id — when the flow allows it |
+| [`anchors answer`](/pt/docs/cli/commands/answer/) | Record a person's answer to a card's question; the card no longer waits for a person |
 | [`anchors progress`](/pt/docs/cli/commands/progress/) | Track the project's demands, stages and weighted tasks in anchors.progress.md |
 
 <!-- cli-reference:end -->

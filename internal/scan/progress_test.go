@@ -158,3 +158,12 @@ func TestProgress_projectFile(t *testing.T) {
 		t.Error("only the root anchors.progress.md is the project's progress file")
 	}
 }
+
+func TestBoardStateFilesOutOfTheMap(t *testing.T) {
+	t.Run("PRFLP-B09: The board's state and events stay out of the map", func(t *testing.T) {})
+	for p, want := range map[string]bool{"anchors.board.yaml": true, "anchors.events.jsonl": true, "docs/anchors.board.yaml": false, "x/anchors.events.jsonl": false} {
+		if IsProgressFile(p) != want {
+			t.Errorf("IsProgressFile(%s) = %v", p, !want)
+		}
+	}
+}

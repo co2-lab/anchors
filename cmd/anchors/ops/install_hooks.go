@@ -244,6 +244,26 @@ func installMergeDrivers(root string) {
 			"# an id both created for different work is renumbered on one side.",
 		efeito: "`git merge` now MERGES anchors.progress.md by id; done beats open.",
 	})
+	installMergeDriver(root, mergeDriver{
+		nome:    "anchors-board-state",
+		attr:    scan.BoardStateFile,
+		rotulo:  "anchors: merges the board's state card by card",
+		comando: "anchors merge-board-state %O %A %B",
+		assunto: "board state",
+		porque: "# The BOARD'S STATE is changed by every move of a card, on every branch at once.\n" +
+			"# The driver merges both sides card by card: a card one side changed keeps it, a card\n" +
+			"# both moved keeps the latest move, with the stays of both joined.",
+		efeito: "`git merge` now MERGES anchors.board.yaml card by card.",
+	})
+	installMergeDriver(root, mergeDriver{
+		nome:    "union",
+		attr:    scan.EventsFile,
+		assunto: "board events",
+		builtin: true,
+		porque: "# The board's EVENTS are only ever appended to: git's own union driver keeps the\n" +
+			"# lines of both sides.",
+		efeito: "`git merge` now keeps the events of both sides of anchors.events.jsonl.",
+	})
 }
 
 // mergeDriver descreve um driver: as duas metades do registro, e a prosa que explica ao
@@ -256,6 +276,8 @@ type mergeDriver struct {
 	assunto string // como ele é chamado nas mensagens ("mapa", "progresso")
 	porque  string // o comentário que precede a linha no .gitattributes
 	efeito  string // o que muda, dito a quem acabou de instalar
+	// builtin: the driver is git's own (union), and nothing goes to git config.
+	builtin bool
 }
 
 // installMergeDriver registra um driver no git local e declara o atributo.
@@ -270,13 +292,15 @@ type mergeDriver struct {
 func installMergeDriver(root string, d mergeDriver) {
 	linhaAttr := d.attr + " merge=" + d.nome
 
-	if err := exec.Command("git", "-C", root, "config",
-		"merge."+d.nome+".name", d.rotulo).Run(); err != nil {
-		return
-	}
-	if err := exec.Command("git", "-C", root, "config",
-		"merge."+d.nome+".driver", d.comando).Run(); err != nil {
-		return
+	if !d.builtin {
+		if err := exec.Command("git", "-C", root, "config",
+			"merge."+d.nome+".name", d.rotulo).Run(); err != nil {
+			return
+		}
+		if err := exec.Command("git", "-C", root, "config",
+			"merge."+d.nome+".driver", d.comando).Run(); err != nil {
+			return
+		}
 	}
 
 	attr := filepath.Join(root, ".gitattributes")

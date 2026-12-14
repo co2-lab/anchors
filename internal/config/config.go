@@ -454,8 +454,10 @@ type Workflow struct {
 	// fora do `anchors test` é sempre engano.
 	ManualIngestBlocks bool `yaml:"manual_ingest_blocks,omitempty"`
 	// Flows are the board's workflows: the columns a card passes through, the moves between
-	// them and what each move requires (FLWCF). With none declared, Anchors' own applies.
+	// them and what each move requires (FLWSO). With none declared, Anchors' own applies.
 	Flows []Flow `yaml:"flows,omitempty"`
+	// Events says where the events of the board's cards go (FLWSO).
+	Events *FlowEvents `yaml:"events,omitempty"`
 }
 
 // IntegrationBranchOrDefault devolve onde o trabalho chega, com o default aplicado.
@@ -2409,6 +2411,9 @@ func Load(path string) (*Config, error) {
 	c.applyImplicitGates()
 	if c.Workflow != nil {
 		if err := validateFlows(c.Workflow.Flows, gateNames(c.Gates)); err != nil {
+			return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
+		}
+		if err := validateEvents(c.Workflow.Events); err != nil {
 			return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
 		}
 	}

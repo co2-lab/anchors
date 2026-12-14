@@ -25,7 +25,7 @@ func DefaultConcerns() []config.Concern {
 }
 
 // SeedFlows writes Anchors' own flow into the project's configuration, so the project's
-// anchors.yaml holds the board's flow it works by, to edit as its own (FLWCF).
+// anchors.yaml holds the board's flow it works by, to edit as its own (FLWSO).
 func SeedFlows(cfg *config.Config) {
 	if cfg.Workflow == nil {
 		cfg.Workflow = &config.Workflow{}

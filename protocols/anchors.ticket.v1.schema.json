@@ -102,6 +102,91 @@
       "items": {
         "type": "string"
       }
+    },
+    "anchors:flow": {
+      "type": "string"
+    },
+    "anchors:since": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "anchors:trail": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "column",
+          "enteredAt"
+        ],
+        "properties": {
+          "column": {
+            "type": "string"
+          },
+          "enteredAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "leftAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "anchors:blockedSince": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "anchors:blockedBy": {
+      "type": "string",
+      "description": "needs-user, requirement:<id>, ci"
+    },
+    "anchors:lastActivity": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "anchors:question": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "framing": {
+          "type": "string"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "anchors:answer": {
+      "type": "object",
+      "required": [
+        "text",
+        "at"
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "by": {
+          "type": "string"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "anchors:origin": {
+      "type": "string",
+      "description": "for a card shown in the attention column, the column it waits in"
     }
   }
 }

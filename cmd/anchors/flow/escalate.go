@@ -49,6 +49,7 @@ import (
 func newEscalateCmd() *cobra.Command {
 	var root, sobre, card, revisandoPR string
 	var paraUsuario, incerto, bug, bloqueante, upstream bool
+	var options []string
 	cmd := &cobra.Command{
 		Use:   "escalate <reason>",
 		Short: "Open the issue for a change needed in the plan or the spec",
@@ -106,6 +107,11 @@ it is an ordinary card: there is no choice to make, only work.
                    never this project's code, names or data; the report carries neither
                    '--about' nor the card. In local mode, it is the only thing done.
 
+OUTSIDE GITHUB MODE (local, manual) the card is one of the board's state, anchors.board.yaml:
+the question is kept on it — '--option' (repeatable) gives the options a person chooses
+between —, a decision waits for a person, and 'anchors answer <card> --text' records the answer.
+'--card' puts the question on that card instead of a new one.
+
 AND IF YOU DO NOT KNOW, use '--unsure' instead of '--for-user'. The cost of
 escalating for safety does not show up for whoever escalates: each card in
 'needs-user' waits for a person, and one person decides more slowly than N agents
@@ -159,11 +165,10 @@ card to change one word is bureaucracy.`,
 				reportUpstream(strings.Join(args, " "), projectMarks(root, cfg))
 				return nil
 			}
+			// With no forge, the question is a card of the board's state (anchors.board.yaml):
+			// it waits for a person, and `anchors answer` records the answer.
 			if !cfg.GitHubMode() {
-				cmd.SilenceUsage = true
-				return fmt.Errorf("`escalate` exists in github mode (the card is an issue). " +
-					"In local mode, write the doubt in the plan and stop the work — there is no " +
-					"shared queue to take the card from")
+				return escalateLocal(absRoot, cfg, strings.Join(args, " "), card, paraUsuario, incerto, options)
 			}
 
 			// JÁ HÁ ALGUÉM NESTE ARQUIVO? — a pergunta que faltava.
@@ -498,6 +503,8 @@ card to change one word is bureaucracy.`,
 		"you ASSERT the change impacts the project's DIRECTION: it becomes a decision and stops the card")
 	cmd.Flags().BoolVar(&incerto, "unsure", false,
 		"you DO NOT KNOW whether it impacts the direction: it stops the card, and the first question is the framing")
+	cmd.Flags().StringArrayVar(&options, "option", nil,
+		"an option the person chooses between (repeatable): the card carries them structured")
 	cmd.Flags().BoolVar(&bug, "bug", false,
 		"the PIPELINE or the TOOL is wrong (a seeded workflow, an anchors command, a gate): not a decision")
 	cmd.Flags().BoolVar(&bloqueante, "blocking", false,

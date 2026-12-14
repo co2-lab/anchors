@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:d3a6783dccd98a15 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:33141356e1c896e1 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -828,6 +828,30 @@ in `layers/`.
 
 - [BCLBB-E04 — The state of an origin card cannot be read.](layers/comando.md#bclbb--backfilllabels--write-into-open-cards-the-blocking-and-provenance-links-the-board-already-implies)
 
+### [BRMRB — BoardStateMerge — the merge driver of anchors.board.yaml](layers/comando.md#brmrb--boardstatemerge--the-merge-driver-of-anchorsboardyaml)
+
+- [BRMRB-B01 — The three sides are read — an empty or missing one as an empty state —, merged card by card, and the result written to <ours>. (`newBoardStateMergeCmd`)](layers/comando.md#brmrb--boardstatemerge--the-merge-driver-of-anchorsboardyaml)
+
+- [BRMRB-E01 — A side does not parse.](layers/comando.md#brmrb--boardstatemerge--the-merge-driver-of-anchorsboardyaml)
+
+### [CRDSA — CardCommands — `anchors move`, `anchors answer`, and the queue's steps in the board's state](layers/comando.md#crdsa--cardcommands--anchors-move-anchors-answer-and-the-queues-steps-in-the-boards-state)
+
+- [CRDSA-B01 — A move the flow allows is written into the state — the card's column, its stays, its last activity, the claim a claiming column takes and a move with `release-claim` or a column without claims releases, whoever implemented it — and recorded as events; it prints the move, or writes it as JSON. (`applyTransition`, `printTransition`, `newTransitionCmd`)](layers/comando.md#crdsa--cardcommands--anchors-move-anchors-answer-and-the-queues-steps-in-the-boards-state)
+
+- [CRDSA-B02 — A move the flow refuses changes nothing, prints every requirement that does not hold — or writes them as JSON —, and exits 5. (`ExitTransitionRefused`)](layers/comando.md#crdsa--cardcommands--anchors-move-anchors-answer-and-the-queues-steps-in-the-boards-state)
+
+- [CRDSA-B03 — An answer is kept on the card with who gave it and when, the card no longer waits for a person, and the answer and the end of the wait are recorded as events; `--json` writes the card's answer. (`newAnswerCmd`)](layers/comando.md#crdsa--cardcommands--anchors-move-anchors-answer-and-the-queues-steps-in-the-boards-state)
+
+- [CRDSA-B04 — A card is found in the state, else among the queue's tasks and the issue files; a card the state does not hold yet is written in the column its backend puts it in, or where its flow has cards of its kind born. (`findCard`, `cardState`)](layers/comando.md#crdsa--cardcommands--anchors-move-anchors-answer-and-the-queues-steps-in-the-boards-state)
+
+- [CRDSA-B05 — A task the queue claims enters the column its flow's first claiming move takes it to, claimed by the worker; a task the queue closes moves to the flow's column that resolves it as done. (`recordQueueStep`, `recordDone`, `flowOf`)](layers/comando.md#crdsa--cardcommands--anchors-move-anchors-answer-and-the-queues-steps-in-the-boards-state)
+
+- [CRDSA-B06 — Outside github mode an escalation is a card of the state, or a question on the card named, waiting for a person when it is a decision. (`escalateLocal`)](layers/comando.md#crdsa--cardcommands--anchors-move-anchors-answer-and-the-queues-steps-in-the-boards-state)
+
+- [CRDSA-E01 — The card is none the project holds, `--as` is neither agent nor human, the answer is empty, or the card holds no question.](layers/comando.md#crdsa--cardcommands--anchors-move-anchors-answer-and-the-queues-steps-in-the-boards-state)
+
+- [CRDSA-E02 — The events cannot be recorded (a hook that fails).](layers/comando.md#crdsa--cardcommands--anchors-move-anchors-answer-and-the-queues-steps-in-the-boards-state)
+
 ### [DCDDE — Decided — release the card an escalation stopped for a person, once the decision became a rule](layers/comando.md#dcdde--decided--release-the-card-an-escalation-stopped-for-a-person-once-the-decision-became-a-rule)
 
 - [DCDDE-B01 — Without `--card` the command refuses with an example.](layers/comando.md#dcdde--decided--release-the-card-an-escalation-stopped-for-a-person-once-the-decision-became-a-rule)
@@ -948,7 +972,7 @@ in `layers/`.
 
 - [SCLTE-B02 — `--bug` with `--for-user` or `--unsure` is refused as "not a decision", and `--blocking` without `--bug` is refused; neither makes any call.](layers/comando.md#sclte--escalate--open-the-right-card-for-a-change-the-plan-the-spec-or-the-tool-needs-and-stop-the-work-only-when-it-must)
 
-- [SCLTE-B03 — Outside github mode the command refuses, saying there is no shared queue to take the card from.](layers/comando.md#sclte--escalate--open-the-right-card-for-a-change-the-plan-the-spec-or-the-tool-needs-and-stop-the-work-only-when-it-must)
+- [SCLTE-B03 — Outside github mode the question becomes a card of the board's state (anchors.board.yaml), or a question on the card `--card` names: a decision (`--for-user`, `--unsure`) waits for a person, `--unsure` carries its framing, `--option` the options; the question and the flag are recorded as events, and no call reaches the platform. (`escalateLocal`)](layers/comando.md#sclte--escalate--open-the-right-card-for-a-change-the-plan-the-spec-or-the-tool-needs-and-stop-the-work-only-when-it-must)
 
 - [SCLTE-B04 — Without `--card`, the pull request given with `--reviewing-pr` names the card: the first line of its body that starts with Refs, Closes, Fixes or Resolves followed by `#<n>`, in any case; a number cited mid-sentence does not count. Standard error says which card the pull request declares, or that it declares none.](layers/comando.md#sclte--escalate--open-the-right-card-for-a-change-the-plan-the-spec-or-the-tool-needs-and-stop-the-work-only-when-it-must)
 
@@ -1204,7 +1228,7 @@ in `layers/`.
 
 ### [FLRGF — FlowRegister — attach the flow domain's commands to the root command, once each](layers/comando.md#flrgf--flowregister--attach-the-flow-domains-commands-to-the-root-command-once-each)
 
-- [FLRGF-B01 — After registration the root holds exactly the twenty flow commands: backfill-labels, decided, deliver, discard, done, drop, escalate, merge-progress, monitor, next, pr-body, progress, queue, reclaim, release, report-bug, task-status, unblock, watch and work.](layers/comando.md#flrgf--flowregister--attach-the-flow-domains-commands-to-the-root-command-once-each)
+- [FLRGF-B01 — After registration the root holds exactly the twenty-three flow commands: answer, backfill-labels, decided, deliver, discard, done, drop, escalate, merge-board-state, merge-progress, monitor, move, next, pr-body, progress, queue, reclaim, release, report-bug, task-status, unblock, watch and work.](layers/comando.md#flrgf--flowregister--attach-the-flow-domains-commands-to-the-root-command-once-each)
 
 - [FLRGF-B02 — The watcher's control commands (start, run, status, stop, pause, resume, logs) arrive under `watch`, not at the root.](layers/comando.md#flrgf--flowregister--attach-the-flow-domains-commands-to-the-root-command-once-each)
 
@@ -1583,6 +1607,8 @@ in `layers/`.
 - [GVGDG-B47 — The plan guide says how a plan writes its dates and release — `@start:`, `@target:`, `@release:`, before the first phase or under a phase —, the precisions a date may have, that the first target is the baseline and `anchors roadmap` shows the slip, and that `roadmap:` declares releases, milestones and the calendar.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B48 — `anchors guide workflow` says where the flows live and how to start from Anchors' own, why each column and move has an id and a name, every column role, a move's who, requires — a check, a gate with its level and scope, a branch — and then, several flows and their branches, and what refuses the file.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+
+- [GVGDG-B49 — `anchors guide workflow` says where the board's state lives and that it is read before moving a card, `anchors move` and its exit, how the queue's claim and close follow the flow, the attention column, `anchors escalate` with `--option` and `anchors answer`, and where `workflow.events` records the events — files, a hook, the trail.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B21 — The spec guide ties every validation of a visual unit to a State Flow transition (or `@no-state: <reason>`) and every error to the message it shows (or `@no-message: <reason>`), and the test and feature guides ask a visual-regression capture of every message as of every state.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
@@ -2140,6 +2166,16 @@ in `layers/`.
 
 - [BRSRB-E03 — No `--repo` is given and the repository cannot be discovered from the clone.](layers/comando.md#brsrb--boardserve--the-board-page-served-locally-with-live-state-read-from-the-host-only-when-something-changed)
 
+### [BRSTB — BoardState — the board's state laid over the tickets, and the SLE](layers/comando.md#brstb--boardstate--the-boards-state-laid-over-the-tickets-and-the-sle)
+
+- [BRSTB-B01 — A ticket the state holds takes its flow, column, since, stays, last activity, claimer, question and answer; a final column resolves it; a card only the state holds becomes a ticket. (`applyState`, `flowByID`)](layers/comando.md#brstb--boardstate--the-boards-state-laid-over-the-tickets-and-the-sle)
+
+- [BRSTB-B02 — A card waiting for a person shows in the attention column with its column as origin, blocked by needs-user since its flag, its execution waiting for input.](layers/comando.md#brstb--boardstate--the-boards-state-laid-over-the-tickets-and-the-sle)
+
+- [BRSTB-B03 — The SLE gives, by kind, the 50th, 85th and 95th percentiles of the days from a card's first entry into a doing column to its entry into a final column resolving it as done, and how many cards they read; with no such card there is none. (`sleOf`, `pct`)](layers/comando.md#brstb--boardstate--the-boards-state-laid-over-the-tickets-and-the-sle)
+
+- [BRSTB-E01 — The state file or the events file cannot be read.](layers/comando.md#brstb--boardstate--the-boards-state-laid-over-the-tickets-and-the-sle)
+
 ### [BRNCH — Branch — confront merges and commits with the project's branch flow](layers/comando.md#brnch--branch--confront-merges-and-commits-with-the-projects-branch-flow)
 
 - [BRNCH-B01 — `branch check` with a pull request's sides passes when the flow allows its head into its base, and fails naming the pair and the heads the base takes. (`checkMerge`)](layers/comando.md#brnch--branch--confront-merges-and-commits-with-the-projects-branch-flow)
@@ -2516,7 +2552,7 @@ in `layers/`.
 
 - [INHKN-B10 — The installed pre-push refuses a push when the local binary is older than the minimum version the remote's configuration declares, and lets that exact version through.](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote)
 
-- [INHKN-B11 — The install registers the map, signals and progress merge drivers in the repository's git config and adds their attribute lines to `.gitattributes`.](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote)
+- [INHKN-B11 — The install registers the map, signals, progress and board state merge drivers in the repository's git config and adds their attribute lines to `.gitattributes`, and gives the board's events file git's own union driver, with no git config of its own.](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote)
 
 - [INHKN-B12 — The installed pre-push warns, without refusing, when the map on the remote was written by a version other than the local binary, reading the writer from the map's `generated_by:` key or the legacy `gerado_por:`; the same version is silent.](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote)
 
@@ -4270,7 +4306,7 @@ in `layers/`.
 
 ### [FLWSO — Flows — the board's workflows](layers/config.md#flwso--flows--the-boards-workflows)
 
-- [FLWSO-B01 — The project's flows are the declared ones, or Anchors' own when it declares none; Anchors' own is valid by the same rules, with the columns future, to-do, in-progress, ready-to-review, in-review, ready-to-test, in-test, ready-to-release, done and discarded. (`FlowsOf`, `FlowsDeclared`, `DefaultFlow`)](layers/config.md#flwso--flows--the-boards-workflows)
+- [FLWSO-B01 — The project's flows are the declared ones, or Anchors' own when it declares none; Anchors' own is valid by the same rules, with the columns future, to-do, in-progress, ready-to-review, in-review, ready-to-test, in-test, ready-to-release, needs-user, done and discarded. (`FlowsOf`, `FlowsDeclared`, `DefaultFlow`)](layers/config.md#flwso--flows--the-boards-workflows)
 
 - [FLWSO-B02 — A card follows the first flow whose `applies_to` takes its kind or a label, else the default flow, else the first; it is born in the column initial for its kind, else the initial one. (`FlowFor`, `InitialColumn`, `Column`)](layers/config.md#flwso--flows--the-boards-workflows)
 
@@ -4279,6 +4315,10 @@ in `layers/`.
 - [FLWSO-B04 — A requirement is read as a check's name or as a map, and written back the same way. (`FlowRequirement`, `FlowFrom`)](layers/config.md#flwso--flows--the-boards-workflows)
 
 - [FLWSO-B05 — A flow is refused when an id is missing or repeated, a word is out of its vocabulary, a final column has no resolution or a resolution is on a column that is not final, a move cites a column that does not exist or leaves a final one without `reopen`, no column is initial or final, a column is reached from no initial one or leads to no final one, a requirement is not exactly one of a check, a gate or a branch, a gate pattern matches no declared gate, or more than one flow is the default. (`validateFlows`)](layers/config.md#flwso--flows--the-boards-workflows)
+
+- [FLWSO-B07 — A flow may have one column with `attention: true` — where the cards waiting for a person show, whatever column they are in —, which is no initial nor final column and needs no move into it; a second one, or one that is initial or final, refuses the file. Anchors' own flow has it, `needs-user`. (`AttentionColumn`)](layers/config.md#flwso--flows--the-boards-workflows)
+
+- [FLWSO-B08 — `workflow.events` says where the cards' events go — `files`, `hook`, both — and how many stays the state keeps per card (20 by default, 0 for all); a destination of no name, a hook store with no command or URL, a hook with no hook store, or a hook with both a command and a URL refuses the file. (`EventsTo`, `TrailKeep`, `validateEvents`)](layers/config.md#flwso--flows--the-boards-workflows)
 
 - [FLWSO-B06 — A card in a column carries the label `anchors:<id>` in a backend of labels. (`FlowLabel`)](layers/config.md#flwso--flows--the-boards-workflows)
 
@@ -8030,6 +8070,34 @@ in `layers/`.
 
 - [RSRCP-B02 — A plan or phase with no date writes exactly the fields the board wrote before; its dates, baseline, slip, actual dates and work are written only when known. (`Dates`)](layers/infra.md#rsrcp--resources--the-contracts-the-perspectives-share)
 
+### [CRDEN — CardEvents — what happens to the board's cards, where the project says](layers/infra.md#crden--cardevents--what-happens-to-the-boards-cards-where-the-project-says)
+
+- [CRDEN-B01 — With no destination nothing is recorded; with `files` each event is a JSON line appended to anchors.events.jsonl, carrying its protocol, time and project. (`Emit`, `Path`)](layers/infra.md#crden--cardevents--what-happens-to-the-boards-cards-where-the-project-says)
+
+- [CRDEN-B02 — With `hook` each event is handed to the command's standard input, or POSTed to the URL.](layers/infra.md#crden--cardevents--what-happens-to-the-boards-cards-where-the-project-says)
+
+- [CRDEN-B03 — An event the hook does not take waits in the outbox, and the next emit hands what waits, in order, before the new one; the failure is returned to be said.](layers/infra.md#crden--cardevents--what-happens-to-the-boards-cards-where-the-project-says)
+
+- [CRDEN-B04 — The events file is read oldest first, skipping a line that does not parse; a project with none has none. (`Read`)](layers/infra.md#crden--cardevents--what-happens-to-the-boards-cards-where-the-project-says)
+
+- [CRDEN-E01 — REF[CRDEN-B03]: a hook that fails keeps the events in the outbox and the failure is said](layers/infra.md#crden--cardevents--what-happens-to-the-boards-cards-where-the-project-says)
+
+### [CRDSS — CardState — the board's current state, anchors.board.yaml](layers/infra.md#crdss--cardstate--the-boards-current-state-anchorsboardyaml)
+
+- [CRDSS-B01 — With no file the state is empty; a file is read back as written, and its cards are written sorted by id, so one state is one text. (`Load`, `Parse`, `Render`, `Path`)](layers/infra.md#crdss--cardstate--the-boards-current-state-anchorsboardyaml)
+
+- [CRDSS-B02 — A card is found by id; `Ensure` creates it in the column given, its first stay opened, and returns the existing one untouched. (`Card`, `Ensure`)](layers/infra.md#crdss--cardstate--the-boards-current-state-anchorsboardyaml)
+
+- [CRDSS-B03 — Moving a card closes the stay in the column it leaves, opens one in the column it enters, sets since, and keeps the last N stays when N is not 0. (`Enter`, `Stamp`)](layers/infra.md#crdss--cardstate--the-boards-current-state-anchorsboardyaml)
+
+- [CRDSS-B04 — The cards of a flow in a column are counted. (`CountIn`)](layers/infra.md#crdss--cardstate--the-boards-current-state-anchorsboardyaml)
+
+- [CRDSS-B05 — A change is made under the state's lock, over the file as it is now, and written whole. (`Update`)](layers/infra.md#crdss--cardstate--the-boards-current-state-anchorsboardyaml)
+
+- [CRDSS-B06 — Two sides merge over their base card by card: a card one side added or changed keeps that side; a card both changed keeps the side moved last, with the stays of both joined and in order; a card one side removed and the other left as it was goes. (`Merge`)](layers/infra.md#crdss--cardstate--the-boards-current-state-anchorsboardyaml)
+
+- [CRDSS-E01 — The file is of a format newer than this binary, or does not parse.](layers/infra.md#crdss--cardstate--the-boards-current-state-anchorsboardyaml)
+
 ### [CHRCC — ChangeRecord — the delivery record an agent leaves when it finishes a stage](layers/infra.md#chrcc--changerecord--the-delivery-record-an-agent-leaves-when-it-finishes-a-stage)
 
 - [CHRCC-B01 — The key of a record is its stage, two hyphens, its unit with the extension dropped and every `/`, `\`, space and `.` turned into a hyphen (leading and trailing hyphens trimmed), a hyphen, and the first 8 hex digits of the SHA-256 of the unit with `\` written as `/`.](layers/infra.md#chrcc--changerecord--the-delivery-record-an-agent-leaves-when-it-finishes-a-stage)
@@ -8249,6 +8317,24 @@ in `layers/`.
 - [DSKIX-X01 — Measuring removes nothing: removing is the clearing's alone.](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
 
 - [DSKIX-X02 — Does not know any stack's outputs.](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
+
+### [FLMVE — FlowMove — whether a card may make a move of its flow](layers/infra.md#flmve--flowmove--whether-a-card-may-make-a-move-of-its-flow)
+
+- [FLMVE-B01 — The move is the transition of that id leaving the card's column, else the one move going to that column; none or several is refused, naming the moves from here. (`Resolve`)](layers/infra.md#flmve--flowmove--whether-a-card-may-make-a-move-of-its-flow)
+
+- [FLMVE-B02 — A card waiting for a person moves only once answered. (`Check`)](layers/infra.md#flmve--flowmove--whether-a-card-may-make-a-move-of-its-flow)
+
+- [FLMVE-B03 — Whoever makes the move is one `who` allows; a reviewer is anyone but whoever implemented the card, and a review column refuses whoever implemented it.](layers/infra.md#flmve--flowmove--whether-a-card-may-make-a-move-of-its-flow)
+
+- [FLMVE-B04 — The column entered refuses a card past its WIP limit, and a branch that does not match its pattern — `{card}`, `{kind}`, `{code}` filled from the card —; the flow refuses a branch outside `only` or inside `never`.](layers/infra.md#flmve--flowmove--whether-a-card-may-make-a-move-of-its-flow)
+
+- [FLMVE-B05 — A `comment` requirement needs the reason given; a branch requirement needs the branch to match.](layers/infra.md#flmve--flowmove--whether-a-card-may-make-a-move-of-its-flow)
+
+- [FLMVE-B06 — A gate requirement holds when no finding of a gate the pattern matches is at the level asked or more severe — fail, diverge, pending —, on the card's targets for the card scope and anywhere for the branch and project scopes, in the last check of this commit; `blocking-gates-pass` needs that check passed, and `judged` no target of the card awaiting judgment.](layers/infra.md#flmve--flowmove--whether-a-card-may-make-a-move-of-its-flow)
+
+- [FLMVE-B07 — The pull request checks — open, approved, merged, CI green — read the branch's pull request. (`PRInfo`)](layers/infra.md#flmve--flowmove--whether-a-card-may-make-a-move-of-its-flow)
+
+- [FLMVE-E01 — No check of this commit was kept, or the pull request cannot be read.](layers/infra.md#flmve--flowmove--whether-a-card-may-make-a-move-of-its-flow)
 
 ### [GTAVG — GitAvailability — why a git operation cannot happen, named with its fix](layers/infra.md#gtavg--gitavailability--why-a-git-operation-cannot-happen-named-with-its-fix)
 
@@ -8489,6 +8575,10 @@ in `layers/`.
 - [DCTRO-I01 — A project with nothing wrong gives the doctor no warning: each check that finds nothing adds nothing.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-X01 — Code without a spec is never reported.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
+### [OBHLT — OutboxHealth — the doctor warns of card events the hook did not take](layers/infra.md#obhlt--outboxhealth--the-doctor-warns-of-card-events-the-hook-did-not-take)
+
+- [OBHLT-B01 — With events to a hook and events waiting in the outbox, one Warn finding `events-waiting` says how many and what to check; with none waiting, or no hook, nothing is said. (`checkOutbox`)](layers/infra.md#obhlt--outboxhealth--the-doctor-warns-of-card-events-the-hook-did-not-take)
 
 ### [PNDCP — PendingDecisions — the doctor lists the specs that still hold open decisions, the heaviest first](layers/infra.md#pndcp--pendingdecisions--the-doctor-lists-the-specs-that-still-hold-open-decisions-the-heaviest-first)
 
@@ -10479,6 +10569,8 @@ in `layers/`.
 - [PRFLP-B07 — `ProgressDone`: The done count is the number of items ticked with `x` or `X`, at any indentation.](layers/scan.md#prflp--progressfile--a-plans-progress-companion-how-it-is-named-and-how-two-sides-of-it-merge)
 
 - [PRFLP-B08 — `anchors.progress.md` at the root is a progress file too — kept out of the map, as the per-plan files it replaces were; the same name elsewhere is not. (`ProgressFile`, `IsProgressFile`)](layers/scan.md#prflp--progressfile--a-plans-progress-companion-how-it-is-named-and-how-two-sides-of-it-merge)
+
+- [PRFLP-B09 — `anchors.board.yaml` and `anchors.events.jsonl` at the root — the board's state and its events — are kept out of the map too; the same names elsewhere are not. (`BoardStateFile`, `EventsFile`)](layers/scan.md#prflp--progressfile--a-plans-progress-companion-how-it-is-named-and-how-two-sides-of-it-merge)
 
 - [PRFLP-I01 — Merging a side with itself changes nothing, and the done count is the same before and after.](layers/scan.md#prflp--progressfile--a-plans-progress-companion-how-it-is-named-and-how-two-sides-of-it-merge)
 

@@ -61,6 +61,33 @@
       "items": {
         "$ref": "https://anchors.co2lab.io/protocols/anchors.workflow.v1.schema.json"
       }
+    },
+    "sle": {
+      "type": "object",
+      "description": "by kind of card, the percentiles of the days from the first doing column to a final one resolving it as done",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "p50",
+          "p85",
+          "p95",
+          "cards"
+        ],
+        "properties": {
+          "p50": {
+            "type": "number"
+          },
+          "p85": {
+            "type": "number"
+          },
+          "p95": {
+            "type": "number"
+          },
+          "cards": {
+            "type": "integer"
+          }
+        }
+      }
     }
   }
 }

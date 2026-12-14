@@ -62,6 +62,9 @@ type FlowColumn struct {
 	NeedsPerson bool `yaml:"needs_person,omitempty" json:"needsPerson,omitempty"`
 	// Review: whoever acts here may not be whoever implemented the card.
 	Review bool `yaml:"review,omitempty" json:"review,omitempty"`
+	// Attention: the column shows the cards that wait for a person — a card flagged needs-user
+	// appears here whatever column it is in, and goes back to it when answered. One per flow.
+	Attention bool `yaml:"attention,omitempty" json:"attention,omitempty"`
 	// Backlog: the card exists and stays out of the queue.
 	Backlog bool `yaml:"backlog,omitempty" json:"backlog,omitempty"`
 	// WIP is the most cards the column holds; 0 is no limit.
@@ -242,6 +245,7 @@ func DefaultFlow() Flow {
 			{ID: "ready-to-test", Name: "Ready to test", Category: "waiting"},
 			{ID: "in-test", Name: "In test", Category: "doing", Active: true, Claims: true},
 			{ID: "ready-to-release", Name: "Ready to release", Category: "waiting"},
+			{ID: "needs-user", Name: "Needs you", Category: "waiting", Attention: true},
 			{ID: "done", Name: "Done", Category: "done", Final: true, Resolution: "done"},
 			{ID: "discarded", Name: "Discarded", Category: "done", Final: true, Resolution: "discarded"},
 		},
@@ -315,6 +319,18 @@ func validateFlow(f Flow, gates []string) error {
 			return fmt.Errorf("column %q: branch %w", c.ID, err)
 		}
 		cols[c.ID] = c
+	}
+	attention := 0
+	for _, c := range f.Columns {
+		if c.Attention {
+			attention++
+			if c.Initial || c.Final || len(c.InitialFor) > 0 {
+				return fmt.Errorf("column %q: an attention column shows flagged cards; it is no column a card is born or resolved in", c.ID)
+			}
+		}
+	}
+	if attention > 1 {
+		return fmt.Errorf("%d columns say `attention: true` — one per flow shows the cards that wait for a person", attention)
 	}
 	var initials, finals []string
 	for _, c := range f.Columns {
@@ -397,6 +413,9 @@ func validateFlow(f Flow, gates []string) error {
 		walk(i)
 	}
 	for _, c := range f.Columns {
+		if c.Attention {
+			continue // a flagged card shows here; no move takes it in or out
+		}
 		if !reach[c.ID] && !c.Backlog {
 			return fmt.Errorf("column %q is reached by no move from an initial column", c.ID)
 		}
@@ -473,6 +492,72 @@ func validPattern(p string) error {
 	q := strings.NewReplacer("{card}", "x", "{kind}", "x", "{code}", "x").Replace(p)
 	if _, err := path.Match(q, ""); err != nil {
 		return fmt.Errorf("%q is no pattern: %v", p, err)
+	}
+	return nil
+}
+
+// AttentionColumn is the flow's column that shows the cards waiting for a person, empty when it
+// has none.
+func (f Flow) AttentionColumn() string {
+	for _, c := range f.Columns {
+		if c.Attention {
+			return c.ID
+		}
+	}
+	return ""
+}
+
+// FlowEvents says where the events of the board's cards go, besides the state Anchors keeps in
+// anchors.board.yaml: `files` appends them to anchors.events.jsonl, `hook` hands them to a
+// command or a URL — what a system that keeps the history on its side subscribes to.
+type FlowEvents struct {
+	Store []string        `yaml:"store,omitempty"`
+	Hook  *FlowEventsHook `yaml:"hook,omitempty"`
+	// Trail is how many stays in columns the state keeps per card (default 20, 0 for all).
+	Trail *int `yaml:"trail,omitempty"`
+}
+
+// FlowEventsHook is where `hook` hands each event, as JSON: a command's standard input, or a POST.
+type FlowEventsHook struct {
+	Command string `yaml:"command,omitempty"`
+	URL     string `yaml:"url,omitempty"`
+}
+
+// DefaultTrail is how many stays the state keeps per card when the project says nothing.
+const DefaultTrail = 20
+
+// EventsTo says whether the events go to a store: files or hook.
+func (c *Config) EventsTo(store string) bool {
+	if c == nil || c.Workflow == nil || c.Workflow.Events == nil {
+		return false
+	}
+	return slices.Contains(c.Workflow.Events.Store, store)
+}
+
+// TrailKeep is how many stays the state keeps per card.
+func (c *Config) TrailKeep() int {
+	if c == nil || c.Workflow == nil || c.Workflow.Events == nil || c.Workflow.Events.Trail == nil {
+		return DefaultTrail
+	}
+	return max(0, *c.Workflow.Events.Trail)
+}
+
+// validateEvents refuses a destination Anchors does not know, or a hook with nowhere to go.
+func validateEvents(e *FlowEvents) error {
+	if e == nil {
+		return nil
+	}
+	for _, s := range e.Store {
+		if s != "files" && s != "hook" {
+			return fmt.Errorf("workflow.events.store: %q is none of files, hook", s)
+		}
+	}
+	hook := e.Hook != nil && (e.Hook.Command != "" || e.Hook.URL != "")
+	if slices.Contains(e.Store, "hook") != hook {
+		return fmt.Errorf("workflow.events: `store: [hook]` and `hook: {command | url}` go together")
+	}
+	if e.Hook != nil && e.Hook.Command != "" && e.Hook.URL != "" {
+		return fmt.Errorf("workflow.events.hook: a command or a url, not both")
 	}
 	return nil
 }

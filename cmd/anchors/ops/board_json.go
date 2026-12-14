@@ -14,6 +14,8 @@ import (
 	"time"
 
 	"github.com/co2-lab/anchors/internal/boardproto"
+	"github.com/co2-lab/anchors/internal/cardevents"
+	"github.com/co2-lab/anchors/internal/cardstate"
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/gate"
 	"github.com/co2-lab/anchors/internal/mapx"
@@ -84,6 +86,18 @@ func buildBoardWith(root string, source func(repo string) ([]byte, error), now t
 		b.Tickets = append(b.Tickets, issues...)
 	}
 	b.Workflows = cfg.FlowsOf()
+	if !cfg.GitHubMode() {
+		if st, err := cardstate.Load(root); err == nil {
+			applyState(b, cfg, st)
+			kinds := map[string]string{}
+			for _, t := range b.Tickets {
+				kinds[t.ID] = t.Kind
+			}
+			if evs, err := cardevents.Read(root); err == nil {
+				b.SLE = sleOf(cfg, evs, kinds)
+			}
+		}
+	}
 	plansAndPhases(root, b)
 	b.Progress = boardProgress(root)
 	b.Sort()

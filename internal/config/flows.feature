@@ -12,7 +12,7 @@ Feature: Flows — the board's workflows
   Scenario: The declared flows, or Anchors' own
     Given a project with no flow declared, and one declaring a flow
     When its flows are read
-    Then the first gets Anchors' own, valid, with its ten columns, and the second its own
+    Then the first gets Anchors' own, valid, with its eleven columns, and the second its own
 
   @FLWSO-B02 @unit-level
   Scenario: A card follows the flow its kind or label picks
@@ -43,3 +43,15 @@ Feature: Flows — the board's workflows
     Given the column in-review
     When its label is read
     Then it is anchors:in-review
+
+  @FLWSO-B07 @unit-level
+  Scenario: One attention column per flow
+    Given Anchors' own flow, a flow with two attention columns, and one whose attention column is final
+    When each is validated
+    Then the first has needs-user as its attention column, and the other two are refused
+
+  @FLWSO-B08 @unit-level
+  Scenario: Where the cards' events go
+    Given events to files and a hook command with a trail of 5, and malformed event blocks
+    When each is loaded
+    Then the first goes to both with 5 stays kept, the default keeps 20, and each malformed block is refused

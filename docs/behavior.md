@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:a44f783ac8344145 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:cebefe8cec038696 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -748,6 +748,26 @@ is what the test proves.
 
 - [An origin card whose state cannot be read is skipped](layers/comando.md#bclbb--backfilllabels--write-into-open-cards-the-blocking-and-provenance-links-the-board-already-implies) `BCLBB-E04`
 
+- [The driver merges the state card by card](layers/comando.md#brmrb--boardstatemerge--the-merge-driver-of-anchorsboardyaml) `BRMRB-B01`
+
+- [A broken side fails the merge](layers/comando.md#brmrb--boardstatemerge--the-merge-driver-of-anchorsboardyaml) `BRMRB-E01`
+
+- [A move the flow allows is written and recorded](layers/comando.md#crdsa--cardcommands--anchors-move-anchors-answer-and-the-queues-steps-in-the-boards-state) `CRDSA-B01`
+
+- [A move the flow refuses changes nothing](layers/comando.md#crdsa--cardcommands--anchors-move-anchors-answer-and-the-queues-steps-in-the-boards-state) `CRDSA-B02`
+
+- [An answer lets the card go on](layers/comando.md#crdsa--cardcommands--anchors-move-anchors-answer-and-the-queues-steps-in-the-boards-state) `CRDSA-B03`
+
+- [A card of the queue enters the state where the queue puts it](layers/comando.md#crdsa--cardcommands--anchors-move-anchors-answer-and-the-queues-steps-in-the-boards-state) `CRDSA-B04`
+
+- [The queue's claim and close follow the flow](layers/comando.md#crdsa--cardcommands--anchors-move-anchors-answer-and-the-queues-steps-in-the-boards-state) `CRDSA-B05`
+
+- [An escalation outside github mode is a card of the state](layers/comando.md#crdsa--cardcommands--anchors-move-anchors-answer-and-the-queues-steps-in-the-boards-state) `CRDSA-B06`
+
+- [A card nobody can find, or a bad argument, is refused](layers/comando.md#crdsa--cardcommands--anchors-move-anchors-answer-and-the-queues-steps-in-the-boards-state) `CRDSA-E01`
+
+- [A hook that fails does not undo the move](layers/comando.md#crdsa--cardcommands--anchors-move-anchors-answer-and-the-queues-steps-in-the-boards-state) `CRDSA-E02`
+
 - [decided without a card is refused](layers/comando.md#dcdde--decided--release-the-card-an-escalation-stopped-for-a-person-once-the-decision-became-a-rule) `DCDDE-B01`
 
 - [decided without a resolution is refused and says why](layers/comando.md#dcdde--decided--release-the-card-an-escalation-stopped-for-a-person-once-the-decision-became-a-rule) `DCDDE-B02`
@@ -856,7 +876,7 @@ is what the test proves.
 
 - [Contradictory exits are refused before any call](layers/comando.md#sclte--escalate--open-the-right-card-for-a-change-the-plan-the-spec-or-the-tool-needs-and-stop-the-work-only-when-it-must) `SCLTE-B02`
 
-- [escalate in local mode is refused](layers/comando.md#sclte--escalate--open-the-right-card-for-a-change-the-plan-the-spec-or-the-tool-needs-and-stop-the-work-only-when-it-must) `SCLTE-B03`
+- [escalate outside github mode is a card of the board's state](layers/comando.md#sclte--escalate--open-the-right-card-for-a-change-the-plan-the-spec-or-the-tool-needs-and-stop-the-work-only-when-it-must) `SCLTE-B03`
 
 - [The card of the reviewed pull request is the origin](layers/comando.md#sclte--escalate--open-the-right-card-for-a-change-the-plan-the-spec-or-the-tool-needs-and-stop-the-work-only-when-it-must) `SCLTE-B04`
 
@@ -1426,6 +1446,8 @@ is what the test proves.
 
 - [The plan guide says how to record unplanned work](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B29`
 
+- [The workflow guide explains the state, the moves and the events](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B49`
+
 - [The workflow guide explains the board's flow](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B48`
 
 - [The plan guide says how a plan writes its dates](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B47`
@@ -1946,6 +1968,14 @@ is what the test proves.
 
 - [Without a repository the command points at --repo](layers/comando.md#brsrb--boardserve--the-board-page-served-locally-with-live-state-read-from-the-host-only-when-something-changed) `BRSRB-E03`
 
+- [The state is laid over the tickets](layers/comando.md#brstb--boardstate--the-boards-state-laid-over-the-tickets-and-the-sle) `BRSTB-B01`
+
+- [A card waiting for a person shows in the attention column](layers/comando.md#brstb--boardstate--the-boards-state-laid-over-the-tickets-and-the-sle) `BRSTB-B02`
+
+- [The SLE from the events](layers/comando.md#brstb--boardstate--the-boards-state-laid-over-the-tickets-and-the-sle) `BRSTB-B03`
+
+- [A broken state file does not take the board away](layers/comando.md#brstb--boardstate--the-boards-state-laid-over-the-tickets-and-the-sle) `BRSTB-E01`
+
 - [A pull request is allowed when the flow allows its head into its base, and refused naming what the base takes](layers/comando.md#brnch--branch--confront-merges-and-commits-with-the-projects-branch-flow) `BRNCH-B01`
 
 - [A push to a guarded branch is allowed only as the merge of a pull request the flow allows](layers/comando.md#brnch--branch--confront-merges-and-commits-with-the-projects-branch-flow) `BRNCH-B02`
@@ -2286,7 +2316,7 @@ is what the test proves.
 
 - [The pre-push refuses a binary older than the remote's minimum version](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote) `INHKN-B10`
 
-- [The three merge drivers are registered in git config and .gitattributes](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote) `INHKN-B11`
+- [The merge drivers are registered in git config and .gitattributes](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote) `INHKN-B11`
 
 - [Reinstalling never duplicates an attribute line nor damages the user's lines](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote) `INHKN-I01`
 
@@ -3901,6 +3931,10 @@ is what the test proves.
 - [A flow a board could not follow is refused](layers/config.md#flwso--flows--the-boards-workflows) `FLWSO-B05`
 
 - [A column's label](layers/config.md#flwso--flows--the-boards-workflows) `FLWSO-B06`
+
+- [One attention column per flow](layers/config.md#flwso--flows--the-boards-workflows) `FLWSO-B07`
+
+- [Where the cards' events go](layers/config.md#flwso--flows--the-boards-workflows) `FLWSO-B08`
 
 - [A limit reads as one value or as tiers, and writes back as written](layers/config.md#lmtsi--limit--a-threshold-that-depends-on-the-machine-it-runs-on) `LMTSI-B01`
 
@@ -7260,6 +7294,28 @@ is what the test proves.
 
 - [A plan with no date is written as before](layers/infra.md#rsrcp--resources--the-contracts-the-perspectives-share) `RSRCP-B02`
 
+- [Events appended to the file](layers/infra.md#crden--cardevents--what-happens-to-the-boards-cards-where-the-project-says) `CRDEN-B01`
+
+- [Events handed to a hook](layers/infra.md#crden--cardevents--what-happens-to-the-boards-cards-where-the-project-says) `CRDEN-B02`
+
+- [A hook that fails loses nothing](layers/infra.md#crden--cardevents--what-happens-to-the-boards-cards-where-the-project-says) `CRDEN-B03`
+
+- [The events file is read oldest first](layers/infra.md#crden--cardevents--what-happens-to-the-boards-cards-where-the-project-says) `CRDEN-B04`
+
+- [The state is read back as written, cards by id](layers/infra.md#crdss--cardstate--the-boards-current-state-anchorsboardyaml) `CRDSS-B01`
+
+- [A card is found, or created in a column](layers/infra.md#crdss--cardstate--the-boards-current-state-anchorsboardyaml) `CRDSS-B02`
+
+- [Moving a card records its stays](layers/infra.md#crdss--cardstate--the-boards-current-state-anchorsboardyaml) `CRDSS-B03`
+
+- [The cards in a column are counted](layers/infra.md#crdss--cardstate--the-boards-current-state-anchorsboardyaml) `CRDSS-B04`
+
+- [A change is written whole under the lock](layers/infra.md#crdss--cardstate--the-boards-current-state-anchorsboardyaml) `CRDSS-B05`
+
+- [Two sides merge card by card](layers/infra.md#crdss--cardstate--the-boards-current-state-anchorsboardyaml) `CRDSS-B06`
+
+- [A newer or broken state is refused](layers/infra.md#crdss--cardstate--the-boards-current-state-anchorsboardyaml) `CRDSS-E01`
+
 - [The key joins the stage and the normalised unit](layers/infra.md#chrcc--changerecord--the-delivery-record-an-agent-leaves-when-it-finishes-a-stage) `CHRCC-B01`
 
 - [A pending record lives in the changes folder under its key](layers/infra.md#chrcc--changerecord--the-delivery-record-an-agent-leaves-when-it-finishes-a-stage) `CHRCC-B02`
@@ -7457,6 +7513,22 @@ is what the test proves.
 - [The saved measure forgets what was cleared](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved) `DSKIX-B09`
 
 - [The project's folders are its root and its worktrees](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved) `DSKIX-B10`
+
+- [The move is named by its id or its column](layers/infra.md#flmve--flowmove--whether-a-card-may-make-a-move-of-its-flow) `FLMVE-B01`
+
+- [A card waiting for a person does not move](layers/infra.md#flmve--flowmove--whether-a-card-may-make-a-move-of-its-flow) `FLMVE-B02`
+
+- [Who may move, and a review by whoever implemented](layers/infra.md#flmve--flowmove--whether-a-card-may-make-a-move-of-its-flow) `FLMVE-B03`
+
+- [WIP and branches](layers/infra.md#flmve--flowmove--whether-a-card-may-make-a-move-of-its-flow) `FLMVE-B04`
+
+- [A comment and a branch requirement](layers/infra.md#flmve--flowmove--whether-a-card-may-make-a-move-of-its-flow) `FLMVE-B05`
+
+- [A gate clean up to a level, from the last check of this commit](layers/infra.md#flmve--flowmove--whether-a-card-may-make-a-move-of-its-flow) `FLMVE-B06`
+
+- [The pull request checks read the branch's pull request](layers/infra.md#flmve--flowmove--whether-a-card-may-make-a-move-of-its-flow) `FLMVE-B07`
+
+- [A requirement nobody could measure does not hold](layers/infra.md#flmve--flowmove--whether-a-card-may-make-a-move-of-its-flow) `FLMVE-E01`
 
 - [Without git on the PATH the answer is no binary](layers/infra.md#gtavg--gitavailability--why-a-git-operation-cannot-happen-named-with-its-fix) `GTAVG-B01`
 
@@ -7669,6 +7741,8 @@ is what the test proves.
 - [A configuration with no version floor is noted, with the way to declare it](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B33`
 
 - [A slow gate charged at every commit is noted, with the ways out](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B32`
+
+- [Events waiting for the hook are warned](layers/infra.md#obhlt--outboxhealth--the-doctor-warns-of-card-events-the-hook-did-not-take) `OBHLT-B01`
 
 - [A spec with two open decisions gives one warning carrying the count](layers/infra.md#pndcp--pendingdecisions--the-doctor-lists-the-specs-that-still-hold-open-decisions-the-heaviest-first) `PNDCP-B01`
 
@@ -9483,6 +9557,8 @@ is what the test proves.
 - [An item whose text differs between the sides is kept twice](layers/scan.md#prflp-x01--an-item-whose-text-differs-between-the-sides-is-kept-twice) `PRFLP-X01`
 
 - [The project's progress file stays out of the map](layers/scan.md#prflp-b08--the-projects-progress-file-stays-out-of-the-map) `PRFLP-B08`
+
+- [The board's state and events stay out of the map](layers/scan.md#prflp-b09--the-boards-state-and-events-stay-out-of-the-map) `PRFLP-B09`
 
 - [An ADR's radar block is read, each mean computed, and the winner is the best one no criterion vetoes](layers/scan.md#dcmtd-b01--an-adrs-radar-block-is-read-each-mean-computed-and-the-winner-is-the-best-one-no-criterion-vetoes) `DCMTD-B01`
 

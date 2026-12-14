@@ -31,9 +31,18 @@ const SufixoProgresso = "-progress.md"
 // that exists to change, kept out of the map as the per-plan files it replaces were.
 const ProgressFile = "anchors.progress.md"
 
-// IsProgressFile diz se o caminho é o companheiro de estado de um plano.
+// BoardStateFile is the board's current state, anchors.board.yaml (cardstate.FileName), and
+// EventsFile the record of what happened to its cards, anchors.events.jsonl: state that exists
+// to change, kept out of the map as the progress file is.
+const (
+	BoardStateFile = "anchors.board.yaml"
+	EventsFile     = "anchors.events.jsonl"
+)
+
+// IsProgressFile diz se o caminho é o companheiro de estado de um plano — or one of the state
+// files at the root that exist to change: the progress, the board's state, its events.
 func IsProgressFile(caminho string) bool {
-	return caminho == ProgressFile || strings.HasSuffix(caminho, SufixoProgresso)
+	return caminho == ProgressFile || caminho == BoardStateFile || caminho == EventsFile || strings.HasSuffix(caminho, SufixoProgresso)
 }
 
 // ProgressPathFor devolve o caminho do companheiro de progresso de um plano.

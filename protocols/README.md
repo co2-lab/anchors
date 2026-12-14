@@ -12,6 +12,10 @@ Each **resource** has a contract of its own, versioned on its own: `anchors.plan
 | `anchors.roadmap/v1` | `anchors roadmap --json` | `anchors.roadmap.v1.schema.json` |
 | `anchors.workflow/v1` | `anchors workflow --json` (and the board's `workflows`) | `anchors.workflow.v1.schema.json` |
 
+Each change to a card is an event, `anchors.event/v1` (`anchors.event.v1.schema.json`): a line of
+`anchors.events.jsonl`, or what a hook receives (`workflow.events`). The board's current state is
+kept in `anchors.board.yaml`.
+
 Every document names, in `contracts`, each resource it carries and its version — what a reader
 gates on. A resource grows by optional fields; only a change that breaks a reader gives it a new
 version.

@@ -74,7 +74,7 @@ func TestWorkflowCmd_yaml(t *testing.T) {
 	}
 	other := bareProject(t, "version: 6\nworkflow:\n"+strings.Join(indented, "\n")+"\n")
 	cfg, err := config.Load(filepath.Join(other, "anchors.yaml"))
-	if err != nil || !cfg.FlowsDeclared() || len(cfg.FlowsOf()[0].Columns) != 10 {
+	if err != nil || !cfg.FlowsDeclared() || len(cfg.FlowsOf()[0].Columns) != 11 {
 		t.Errorf("the pasted block loads as the project's flow: %v", err)
 	}
 }

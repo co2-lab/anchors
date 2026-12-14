@@ -1,6 +1,6 @@
 <!-- @anchors
   code: SCLTE
-  updated_at: 2026-10-08
+  updated_at: 2026-12-14
   layer: comando
 -->
 # Escalate — open the right card for a change the plan, the spec or the tool needs, and stop the work only when it must
@@ -39,7 +39,7 @@ day.
 | the exit | none, `--for-user`, `--unsure`, `--bug`, `--bug --blocking` | `--bug` with `--for-user` or `--unsure`; `--blocking` without `--bug` | this unit: refuses before any call |
 | the origin card | `--card <n>`; or the pull request under review; or the agent's cards | two cards in the agent's hands | this unit: refuses to guess |
 | the target | an optional path (`--about`) | — | the caller |
-| the workflow mode | github mode, with at least one workflow label | local mode, where there is no shared queue | this unit refuses local mode; the configuration loader refuses github mode without labels |
+| the workflow mode | github mode, with at least one workflow label; local or manual mode | — | in github mode the card is an issue; outside it, a card of the board's state (CRDSS) |
 
 ## Effects
 
@@ -49,7 +49,7 @@ day.
 | --- | --- |
 | `SCLTE-B01` | Without a reason the command refuses to run. |
 | `SCLTE-B02` | `--bug` with `--for-user` or `--unsure` is refused as "not a decision", and `--blocking` without `--bug` is refused; neither makes any call. |
-| `SCLTE-B03` | Outside github mode the command refuses, saying there is no shared queue to take the card from. |
+| `SCLTE-B03` | Outside github mode the question becomes a card of the board's state (anchors.board.yaml), or a question on the card `--card` names: a decision (`--for-user`, `--unsure`) waits for a person, `--unsure` carries its framing, `--option` the options; the question and the flag are recorded as events, and no call reaches the platform. (`escalateLocal`) |
 
 ### The origin card
 

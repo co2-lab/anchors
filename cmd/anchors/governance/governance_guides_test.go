@@ -800,6 +800,16 @@ func TestWorkflowGuide(t *testing.T) {
 	}
 }
 
+func TestWorkflowGuide_stateAndEvents(t *testing.T) {
+	t.Run("GVGDG-B49: The workflow guide explains the state, the moves and the events", func(t *testing.T) {})
+	g := guideOut(t, "workflow")
+	for _, want := range []string{"`anchors.board.yaml`", "anchors move <card> <column|transition>", "exiting 5", "`anchors next`", "`attention`", "`--option`", "anchors answer <card>", "`anchors decided`", "store: [files, hook]", ".anchors/outbox"} {
+		if !strings.Contains(g, want) {
+			t.Errorf("the workflow guide lacks %q", want)
+		}
+	}
+}
+
 func TestGatesGuide(t *testing.T) {
 	t.Run("GVGDG-B30: The gates guide explains the project's gates", func(t *testing.T) {})
 	root := t.TempDir()

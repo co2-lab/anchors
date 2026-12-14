@@ -65,5 +65,6 @@ Comandos da mesma família — o que distingue cada um:
 | [`anchors renumber`](/pt/docs/cli/commands/renumber/) | Renumber the revisions this branch added when the base already took their number |
 | [`anchors generated-paths`](/pt/docs/cli/commands/generated-paths/) | The paths of DERIVED files — whoever conflicts in them rebuilds |
 | [`anchors merge-progress`](/pt/docs/cli/commands/merge-progress/) | Progress merge driver: unites both sides, `[x]` beats `[ ]` |
+| [`anchors merge-board-state`](/pt/docs/cli/commands/merge-board-state/) | Board state merge driver: a card one side changed keeps it, a card both moved keeps the latest move |
 
 <!-- cli-reference:end -->

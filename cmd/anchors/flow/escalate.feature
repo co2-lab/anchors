@@ -2,7 +2,7 @@
 # @anchors
 #   code: ESFTS
 #   ref: SCLTE
-#   updated_at: 2026-10-03
+#   updated_at: 2026-12-14
 #   layer: feature
 
 @SCLTE
@@ -22,10 +22,10 @@ Feature: Escalate — open the right card for a change the plan, the spec or the
     And no call reaches the platform
 
   @SCLTE-B03 @unit-level
-  Scenario: escalate in local mode is refused
+  Scenario: escalate outside github mode is a card of the board's state
     Given a project in local mode
-    When `anchors escalate x` runs
-    Then the command fails saying the command exists in github mode
+    When `anchors escalate --unsure x` runs with two options
+    Then the board's state holds a card waiting for a person, with the question, its framing and the options, and no call reaches the platform
 
   @SCLTE-B04 @unit-level
   Scenario: The card of the reviewed pull request is the origin

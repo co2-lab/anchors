@@ -65,6 +65,17 @@ type Board struct {
 	// Workflows are the board's flows, once for the whole board (`anchors.workflow/v1`): the
 	// columns by id and name, their roles, and the moves between them.
 	Workflows []config.Flow `json:"workflows,omitempty"`
+	// SLE is, by kind of card, how many days a card takes from its first doing column to a
+	// final one — the 50th, 85th and 95th percentiles of the cards that finished.
+	SLE map[string]SLE `json:"sle,omitempty"`
+}
+
+// SLE are the percentiles of a kind's cycle time, in days, and how many cards they read.
+type SLE struct {
+	P50   float64 `json:"p50"`
+	P85   float64 `json:"p85"`
+	P95   float64 `json:"p95"`
+	Cards int     `json:"cards"`
 }
 
 // Plan is a plan of the project.
@@ -123,6 +134,40 @@ type Ticket struct {
 	Phase        string    `json:"anchors:phase,omitempty"`
 	Needs        []string  `json:"anchors:needs,omitempty"`
 	Labels       []string  `json:"anchors:labels,omitempty"`
+	// What the board's state says of the card (CRDSS): its flow, since when it is in its
+	// column, the stays it passed through, what holds it and since when, the last time it was
+	// worked, the question it asks a person and the answer, and — for a card shown in the
+	// attention column — the column it waits in.
+	Flow         string          `json:"anchors:flow,omitempty"`
+	Since        string          `json:"anchors:since,omitempty"`
+	Trail        []TrailStay     `json:"anchors:trail,omitempty"`
+	BlockedSince string          `json:"anchors:blockedSince,omitempty"`
+	BlockedBy    string          `json:"anchors:blockedBy,omitempty"`
+	LastActivity string          `json:"anchors:lastActivity,omitempty"`
+	Question     *TicketQuestion `json:"anchors:question,omitempty"`
+	Answer       *TicketAnswer   `json:"anchors:answer,omitempty"`
+	Origin       string          `json:"anchors:origin,omitempty"`
+}
+
+// TrailStay is a stay of a card in a column.
+type TrailStay struct {
+	Column    string `json:"column"`
+	EnteredAt string `json:"enteredAt"`
+	LeftAt    string `json:"leftAt,omitempty"`
+}
+
+// TicketQuestion is what a card asks a person.
+type TicketQuestion struct {
+	Text    string   `json:"text"`
+	Framing string   `json:"framing,omitempty"`
+	Options []string `json:"options,omitempty"`
+}
+
+// TicketAnswer is a person's answer to a card's question.
+type TicketAnswer struct {
+	Text string `json:"text"`
+	By   string `json:"by,omitempty"`
+	At   string `json:"at"`
 }
 
 // Progress is the weighted progress of the project's demands.

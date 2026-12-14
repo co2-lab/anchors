@@ -148,6 +148,8 @@ Comandos da mesma família — o que distingue cada um:
 | [`anchors board`](/pt/docs/cli/commands/board/) | The project board — published by the pipeline, or served live |
 | [`anchors roadmap`](/pt/docs/cli/commands/roadmap/) | Print the roadmap: plans, phases and tasks with planned, baseline and actual dates, and a forecast |
 | [`anchors workflow`](/pt/docs/cli/commands/workflow/) | Print the board's flows: the columns, their roles and the moves between them |
+| [`anchors move`](/pt/docs/cli/commands/move/) | Move a card along its flow — to a column, or by a transition's id — when the flow allows it |
+| [`anchors answer`](/pt/docs/cli/commands/answer/) | Record a person's answer to a card's question; the card no longer waits for a person |
 | [`anchors progress`](/pt/docs/cli/commands/progress/) | Track the project's demands, stages and weighted tasks in anchors.progress.md |
 
 <!-- cli-reference:end -->

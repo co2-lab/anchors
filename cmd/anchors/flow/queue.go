@@ -250,6 +250,7 @@ act on it before the card.`,
 			tk := boardproto.FromTasks([]boardproto.Task{{ID: t.ID, Changed: t.Changed, Kind: t.Kind, SuggestedNext: t.SuggestedNext,
 				State: string(t.State), CreatedAt: t.CreatedAt, ClaimedBy: t.ClaimedBy, ClaimedAt: t.ClaimedAt}})[0]
 			act = claimAction(mode, prefer, &tk, prefer != "" && preferredTask(prefer)(*t))
+			recordQueueStep(absRoot, cfg, tk, worker, true)
 			fmt.Printf("task claimed: %s\n\n", t.ID)
 			fmt.Printf("  changed:    %s (%s)\n", t.Changed, t.Kind)
 			fmt.Printf("  origin:     %s\n", t.Origin)
@@ -367,6 +368,7 @@ exists to be.`,
 				if err := queue.MarkDone(absRoot, args[0]); err != nil {
 					return err
 				}
+				recordDone(absRoot, args[0])
 				fmt.Printf("task done: %s → %s\n", args[0], queue.DoneDir)
 				return nil
 			}
@@ -390,6 +392,7 @@ exists to be.`,
 					fmt.Printf("  ✗ %s: %v\n", t.ID, err)
 					continue
 				}
+				recordDone(absRoot, t.ID)
 				fechadas++
 			}
 			if fechadas == 0 {
