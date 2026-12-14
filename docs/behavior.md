@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:944f93fe626fd43d — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:91f6de91bef1fab5 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -3945,6 +3945,8 @@ is what the test proves.
 - [One attention column per flow](layers/config.md#flwso--flows--the-boards-workflows) `FLWSO-B07`
 
 - [Where the cards' events go](layers/config.md#flwso--flows--the-boards-workflows) `FLWSO-B08`
+
+- [Anchors' own flow speaks the project's language](layers/config.md#flwso--flows--the-boards-workflows) `FLWSO-B09`
 
 - [A limit reads as one value or as tiers, and writes back as written](layers/config.md#lmtsi--limit--a-threshold-that-depends-on-the-machine-it-runs-on) `LMTSI-B01`
 

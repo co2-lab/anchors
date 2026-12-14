@@ -2553,7 +2553,7 @@ nodes:
       kept_lines: 4-6,14-271
     - id: cmd/anchors/governance/guide_workflow.go
       kind: code
-      rev: 12ffe1cc3638
+      rev: 2add43c5b91f
       updated_at: "2026-12-14"
       code: GVGDG
       file_code: GWCGA
@@ -2561,9 +2561,9 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: 02ff3899a7e3
-      line_rev: 25679bd4c2e8
-      kept_lines: 4-6,9-134
+      evidence_rev: 5a0c7cd5eb3e
+      line_rev: 4d7323c1cd95
+      kept_lines: 4-6,9-136
     - id: cmd/anchors/governance/register.go
       kind: code
       rev: 7b816f5556d4
@@ -8057,7 +8057,7 @@ nodes:
       kept_lines: 4-51
     - id: internal/config/flows.feature
       kind: feature
-      rev: 721e6d0844e1
+      rev: c7cf32d92616
       updated_at: "2026-12-14"
       code: FLWSO
       file_code: FLFTE
@@ -8065,12 +8065,12 @@ nodes:
       tags:
         - feature
         - config
-      evidence_rev: fbefc972c109
-      line_rev: 49f2ff598ef2
-      kept_lines: 7-58
+      evidence_rev: 6b240e0f7a42
+      line_rev: 7d3448116f2a
+      kept_lines: 7-64
     - id: internal/config/flows.go
       kind: code
-      rev: 53b554244134
+      rev: ca58c1a171b0
       updated_at: "2026-12-14"
       code: FLWSO
       file_code: FLCNF
@@ -8078,12 +8078,12 @@ nodes:
       tags:
         - nucleo
         - config
-      evidence_rev: 42d5b58609ca
-      line_rev: bd22d41d59c8
-      kept_lines: 4-13,21-30,32-36,39-43,45-47,50,52-53,55-56,58,60,62,64,67,69,71,73-75,77-79,81-82,84-85,87,89-91,93-94,96-109,112-113,117-122,124-138,140-147,149-158,161-167,169-172,175-196,198-206,209-222,224-234,237-269,274-401,403-487,490-500,503-511,515-517,519-521,523-527,529-530,532-538,540-546,548-566,569-579,581-594,596-597,599-606
+      evidence_rev: 0b782e803969
+      line_rev: e996f14249c8
+      kept_lines: 4-15,23-32,34-38,41-45,47-49,52,54-55,57-58,60,62,64,66,69,71,73,75-77,79-81,83-84,86-87,89,91-93,95-96,98-111,114-115,119-124,126-140,142-149,151-160,163-169,171-174,177-198,200-208,211-224,226-236,241-273,278-405,407-491,494-504,507-515,519-521,523-525,527-531,533-534,536-542,544-550,552-570,573-583,585-598,601-607,609-610,612-619
     - id: internal/config/flows.spec.md
       kind: spec
-      rev: f0b559022be3
+      rev: 4a012f3c5c54
       updated_at: "2026-12-14"
       code: FLWSO
       file_code: FLWSO
@@ -8092,21 +8092,21 @@ nodes:
       tags:
         - spec
         - config
-      evidence_rev: c87840ea0d9a
-      rule_revs: {FLWSO-B01: c1ccfcba2d9d, FLWSO-B02: 2b6a54dce1e6, FLWSO-B03: fb90e2b08133, FLWSO-B04: 88ab8365bc27, FLWSO-B05: 25be824553ba, FLWSO-B06: 0f6078882e40, FLWSO-B07: 9d9aadeaadcc, FLWSO-B08: 2b2840c7929b, FLWSO-E01: ae0ab985e0e8}
+      evidence_rev: d5d8ce91b2bb
+      rule_revs: {FLWSO-B01: c1ccfcba2d9d, FLWSO-B02: 2b6a54dce1e6, FLWSO-B03: fb90e2b08133, FLWSO-B04: 88ab8365bc27, FLWSO-B05: 25be824553ba, FLWSO-B06: 0f6078882e40, FLWSO-B07: 9d9aadeaadcc, FLWSO-B08: 2b2840c7929b, FLWSO-B09: 4979dc368de6, FLWSO-E01: ae0ab985e0e8}
       rest_rev: ba3e66922ab5
     - id: internal/config/flows_test.go
       kind: test
-      rev: e33ba5ff4a03
+      rev: 776c7f2ef888
       updated_at: "2026-12-14"
       code: FLWSO
       file_code: FLTSE
       layer: teste
       tags:
         - test
-      evidence_rev: 10e8cca984fe
-      line_rev: e59de93e7479
-      kept_lines: 4-206
+      evidence_rev: f2afd18613ea
+      line_rev: 8d6fee989f25
+      kept_lines: 4-224
     - id: internal/config/limits.feature
       kind: feature
       rev: 396c42e11e0a

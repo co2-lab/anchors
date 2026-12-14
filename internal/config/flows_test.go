@@ -5,6 +5,7 @@
 package config
 
 import (
+	"github.com/co2-lab/anchors/internal/i18n"
 	"os"
 	"path/filepath"
 	"slices"
@@ -200,6 +201,23 @@ func TestFlows_events(t *testing.T) {
 	} {
 		if _, err := loadFlows(t, body); err == nil || !strings.Contains(err.Error(), want) {
 			t.Errorf("refused with %q: %v", want, err)
+		}
+	}
+}
+
+func TestFlows_namesInTheLanguage(t *testing.T) {
+	t.Run("FLWSO-B09: Anchors' own flow speaks the project's language", func(t *testing.T) {})
+	t.Cleanup(func() { _ = i18n.Set(i18n.Default) })
+	_ = i18n.Set("pt-BR")
+	pt := DefaultFlow()
+	_ = i18n.Set("en")
+	en := DefaultFlow()
+	if pt.Name != "Trabalho" || pt.Columns[1].Name != "A fazer" || en.Columns[1].Name != "To do" || pt.Columns[1].ID != en.Columns[1].ID {
+		t.Errorf("pt %q %q, en %q", pt.Name, pt.Columns[1].Name, en.Columns[1].Name)
+	}
+	for i, c := range pt.Columns {
+		if c.Name == "" || c.ID != en.Columns[i].ID {
+			t.Errorf("column %d: %+v", i, c)
 		}
 	}
 }

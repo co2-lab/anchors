@@ -27,7 +27,9 @@ Every flow, column and move has an ` + "`id`" + ` and a ` + "`name`" + `. The id
 behind the scenes — the label ` + "`anchors:<id>`" + `, the protocol, the commands —: lower case, words
 joined by hyphens, and stable. The name is what a person reads, in the project's own words.
 Renaming a name changes nothing; changing an id moves every card that carries it, so it is a
-migration, not an edit.
+migration, not an edit. Anchors' own flow names its columns in the project's language
+(` + "`lang:`" + `); the names a project wants are written in anchors.yaml — ` + "`anchors workflow --yaml`" + ` gives
+the block to start from, already in that language.
 
 ## A column's roles
 

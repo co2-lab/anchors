@@ -55,3 +55,9 @@ Feature: Flows — the board's workflows
     Given events to files and a hook command with a trail of 5, and malformed event blocks
     When each is loaded
     Then the first goes to both with 5 stays kept, the default keeps 20, and each malformed block is refused
+
+  @FLWSO-B09 @unit-level
+  Scenario: Anchors' own flow speaks the project's language
+    Given a run in Portuguese and a run in English
+    When Anchors' own flow is read in each
+    Then its names are Portuguese in the first and English in the second, with the same ids

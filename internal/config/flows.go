@@ -6,6 +6,8 @@ package config
 
 import (
 	"fmt"
+
+	"github.com/co2-lab/anchors/internal/i18n"
 	"path"
 	"slices"
 	"strings"
@@ -233,36 +235,38 @@ func (f Flow) MovesFrom(column string) []FlowTransition {
 }
 
 // DefaultFlow is the flow Anchors works by when a project declares none: the columns and moves
-// its commands and pipelines have always used.
+// its commands and pipelines have always used. Its names are in the project's language
+// (`lang:`) — what `anchors init` and `anchors workflow --yaml` write into anchors.yaml, where
+// the project's own names then live.
 func DefaultFlow() Flow {
-	return Flow{ID: "work", Name: "Work", Default: true,
+	return Flow{ID: "work", Name: flowName("work", "Work"), Default: true,
 		Columns: []FlowColumn{
-			{ID: "future", Name: "Future", Category: "todo", Backlog: true},
-			{ID: "to-do", Name: "To do", Category: "todo", Initial: true},
-			{ID: "in-progress", Name: "In progress", Category: "doing", Active: true, Claims: true},
-			{ID: "ready-to-review", Name: "Ready to review", Category: "waiting"},
-			{ID: "in-review", Name: "In review", Category: "doing", Active: true, Claims: true, Review: true},
-			{ID: "ready-to-test", Name: "Ready to test", Category: "waiting"},
-			{ID: "in-test", Name: "In test", Category: "doing", Active: true, Claims: true},
-			{ID: "ready-to-release", Name: "Ready to release", Category: "waiting"},
-			{ID: "production", Name: "In production", Category: "done"},
-			{ID: "needs-user", Name: "Needs you", Category: "waiting", Attention: true},
-			{ID: "done", Name: "Done", Category: "done", Final: true, Resolution: "done"},
-			{ID: "discarded", Name: "Discarded", Category: "done", Final: true, Resolution: "discarded"},
+			{ID: "future", Name: flowName("future", "Future"), Category: "todo", Backlog: true},
+			{ID: "to-do", Name: flowName("to-do", "To do"), Category: "todo", Initial: true},
+			{ID: "in-progress", Name: flowName("in-progress", "In progress"), Category: "doing", Active: true, Claims: true},
+			{ID: "ready-to-review", Name: flowName("ready-to-review", "Ready to review"), Category: "waiting"},
+			{ID: "in-review", Name: flowName("in-review", "In review"), Category: "doing", Active: true, Claims: true, Review: true},
+			{ID: "ready-to-test", Name: flowName("ready-to-test", "Ready to test"), Category: "waiting"},
+			{ID: "in-test", Name: flowName("in-test", "In test"), Category: "doing", Active: true, Claims: true},
+			{ID: "ready-to-release", Name: flowName("ready-to-release", "Ready to release"), Category: "waiting"},
+			{ID: "production", Name: flowName("production", "In production"), Category: "done"},
+			{ID: "needs-user", Name: flowName("needs-user", "Needs you"), Category: "waiting", Attention: true},
+			{ID: "done", Name: flowName("done", "Done"), Category: "done", Final: true, Resolution: "done"},
+			{ID: "discarded", Name: flowName("discarded", "Discarded"), Category: "done", Final: true, Resolution: "discarded"},
 		},
 		Moves: []FlowTransition{
-			{ID: "plan", Name: "Plan", From: FlowFrom{"future"}, To: "to-do"},
-			{ID: "start", Name: "Start", From: FlowFrom{"to-do"}, To: "in-progress", Who: []string{"agent", "human"}},
-			{ID: "give-back", Name: "Give back", From: FlowFrom{"in-progress", "in-review", "in-test"}, To: "to-do", Then: []string{"release-claim"}},
-			{ID: "submit", Name: "Submit for review", From: FlowFrom{"in-progress"}, To: "ready-to-review", Requires: []FlowRequirement{{Check: "pr-open"}}, Then: []string{"release-claim"}},
-			{ID: "review", Name: "Review", From: FlowFrom{"ready-to-review"}, To: "in-review", Who: []string{"reviewer"}},
-			{ID: "approve", Name: "Approve", From: FlowFrom{"in-review"}, To: "ready-to-test", Requires: []FlowRequirement{{Check: "pr-approved"}}, Then: []string{"release-claim"}},
-			{ID: "reject", Name: "Send back", From: FlowFrom{"in-review", "in-test"}, To: "in-progress", Requires: []FlowRequirement{{Check: "comment"}}},
-			{ID: "test", Name: "Test", From: FlowFrom{"ready-to-test"}, To: "in-test"},
-			{ID: "pass", Name: "Pass the test", From: FlowFrom{"in-test"}, To: "ready-to-release", Then: []string{"release-claim"}},
-			{ID: "ship", Name: "Ship", From: FlowFrom{"ready-to-release"}, To: "production"},
-			{ID: "close", Name: "Close", From: FlowFrom{"production", "ready-to-test"}, To: "done"},
-			{ID: "discard", Name: "Discard", From: FlowFrom{"*"}, To: "discarded", Who: []string{"human"}, Requires: []FlowRequirement{{Check: "comment"}}},
+			{ID: "plan", Name: flowName("plan", "Plan"), From: FlowFrom{"future"}, To: "to-do"},
+			{ID: "start", Name: flowName("start", "Start"), From: FlowFrom{"to-do"}, To: "in-progress", Who: []string{"agent", "human"}},
+			{ID: "give-back", Name: flowName("give-back", "Give back"), From: FlowFrom{"in-progress", "in-review", "in-test"}, To: "to-do", Then: []string{"release-claim"}},
+			{ID: "submit", Name: flowName("submit", "Submit for review"), From: FlowFrom{"in-progress"}, To: "ready-to-review", Requires: []FlowRequirement{{Check: "pr-open"}}, Then: []string{"release-claim"}},
+			{ID: "review", Name: flowName("review", "Review"), From: FlowFrom{"ready-to-review"}, To: "in-review", Who: []string{"reviewer"}},
+			{ID: "approve", Name: flowName("approve", "Approve"), From: FlowFrom{"in-review"}, To: "ready-to-test", Requires: []FlowRequirement{{Check: "pr-approved"}}, Then: []string{"release-claim"}},
+			{ID: "reject", Name: flowName("reject", "Send back"), From: FlowFrom{"in-review", "in-test"}, To: "in-progress", Requires: []FlowRequirement{{Check: "comment"}}},
+			{ID: "test", Name: flowName("test", "Test"), From: FlowFrom{"ready-to-test"}, To: "in-test"},
+			{ID: "pass", Name: flowName("pass", "Pass the test"), From: FlowFrom{"in-test"}, To: "ready-to-release", Then: []string{"release-claim"}},
+			{ID: "ship", Name: flowName("ship", "Ship"), From: FlowFrom{"ready-to-release"}, To: "production"},
+			{ID: "close", Name: flowName("close", "Close"), From: FlowFrom{"production", "ready-to-test"}, To: "done"},
+			{ID: "discard", Name: flowName("discard", "Discard"), From: FlowFrom{"*"}, To: "discarded", Who: []string{"human"}, Requires: []FlowRequirement{{Check: "comment"}}},
 		},
 	}
 }
@@ -590,6 +594,15 @@ func (c *Config) FlowLabels() []string {
 		}
 	}
 	return out
+}
+
+// flowName is the name of a part of Anchors' own flow in the language of the run, or its English
+// name when the catalog has none.
+func flowName(id, english string) string {
+	if t := i18n.T("flow.name." + id); t != "" && t != "flow.name."+id {
+		return t
+	}
+	return english
 }
 
 // FlowLabel is the label a card in a column carries in a backend of labels: `anchors:<id>`.

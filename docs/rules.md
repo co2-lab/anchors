@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:2a332686a39cb23f — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:650bb85da4d247f7 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -4327,6 +4327,8 @@ in `layers/`.
 - [FLWSO-B04 — A requirement is read as a check's name or as a map, and written back the same way. (`FlowRequirement`, `FlowFrom`)](layers/config.md#flwso--flows--the-boards-workflows)
 
 - [FLWSO-B05 — A flow is refused when an id is missing or repeated, a word is out of its vocabulary, a final column has no resolution or a resolution is on a column that is not final, a move cites a column that does not exist or leaves a final one without `reopen`, no column is initial or final, a column is reached from no initial one or leads to no final one, a requirement is not exactly one of a check, a gate or a branch, a gate pattern matches no declared gate, or more than one flow is the default. (`validateFlows`)](layers/config.md#flwso--flows--the-boards-workflows)
+
+- [FLWSO-B09 — The names of Anchors' own flow — the flow, its columns and its moves — are in the project's language (`lang:`), or English when the catalog has none; the ids never change. A declared flow keeps the names the project wrote. (`flowName`)](layers/config.md#flwso--flows--the-boards-workflows)
 
 - [FLWSO-B07 — A flow may have one column with `attention: true` — where the cards waiting for a person show, whatever column they are in —, which is no initial nor final column and needs no move into it; a second one, or one that is initial or final, refuses the file. Anchors' own flow has it, `needs-user`. (`AttentionColumn`)](layers/config.md#flwso--flows--the-boards-workflows)
 
