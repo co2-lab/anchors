@@ -14,8 +14,8 @@ card is in, whoever makes it is allowed, every requirement holds, the column it 
 and the branch the flow and the column ask for. Every requirement that does not hold is said with
 what would make it hold; the command that moves the card writes the state and the events.
 
-A gate requirement and `blocking-gates-pass` read the last check kept OF THIS COMMIT: a result of
-another commit never authorizes a move.
+A gate requirement and `blocking-gates-pass` read the result OF THIS COMMIT — what the CI published
+for it, else the last check kept here: a result of another commit never authorizes a move.
 
 ## Domain
 
@@ -36,6 +36,7 @@ another commit never authorizes a move.
 | `FLMVE-B05` | A `comment` requirement needs the reason given; a branch requirement needs the branch to match. |
 | `FLMVE-B06` | A gate requirement holds when no finding of a gate the pattern matches is at the level asked or more severe — fail, diverge, pending —, on the card's targets for the card scope and anywhere for the branch and project scopes, in the last check of this commit; `blocking-gates-pass` needs that check passed, and `judged` no target of the card awaiting judgment. |
 | `FLMVE-B07` | The pull request checks — open, approved, merged, CI green — read the branch's pull request. (`PRInfo`) |
+| `FLMVE-B08` | A gate requirement, `blocking-gates-pass` and `judged` read first what the CI published for this commit — its commit statuses (CMSTC), where `publish:` or the CI's environment names the repository —, and the last check kept here only when the CI published none; read from the CI, a card's scope is the gate as a whole, since a status counts verdicts and names no target, and the refusal says so. (`ciCheck`, `CIStatuses`) |
 
 ## Errors
 

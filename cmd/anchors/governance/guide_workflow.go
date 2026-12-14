@@ -68,8 +68,10 @@ Each role is something Anchors acts on:
 ` + "```" + `
 
 The checks are pr-open, pr-approved, pr-merged, ci-green, blocking-gates-pass, comment and
-judged. A gate requirement reads the last check of the current commit; a result of another
-commit never authorizes a move. A move that leaves a final column says ` + "`reopen: true`" + `.
+judged. A gate requirement reads the result of the current commit: the commit statuses the CI
+published for it (` + "`anchors check --publish`" + `, when ` + "`publish:`" + ` or the CI names the repository) —
+which count each gate as a whole, so a card's scope reads all of it —, else the last check kept
+here. A result of another commit never authorizes a move. A move that leaves a final column says ` + "`reopen: true`" + `.
 
 ## Several flows, and branches
 

@@ -13,6 +13,7 @@ import (
 
 	"github.com/co2-lab/anchors/internal/cardstate"
 	"github.com/co2-lab/anchors/internal/checklog"
+	"github.com/co2-lab/anchors/internal/cistatus"
 	"github.com/co2-lab/anchors/internal/config"
 )
 
@@ -180,3 +181,24 @@ func TestCheck_unmeasurable(t *testing.T) {
 }
 
 func t0() (z time.Time) { return time.Date(2026, 12, 14, 10, 0, 0, 0, time.UTC) }
+
+func TestCheck_ciFirst(t *testing.T) {
+	t.Run("FLMVE-B08: The CI's result of the commit comes first", func(t *testing.T) {})
+	old := CIStatuses
+	t.Cleanup(func() { CIStatuses = old })
+	f := only(config.FlowTransition{ID: "m", Name: "M", From: config.FlowFrom{"a"}, To: "z",
+		Requires: []config.FlowRequirement{{Gate: "vr-*", Clean: "diverge", Scope: "card"}}})
+	r := req(t, f, "a", "z")
+	r.Cfg = &config.Config{}
+	keepCheck(t, r.Root, "abc", true)
+	CIStatuses = func(*config.Config, string, string) ([]cistatus.Status, error) {
+		return []cistatus.Status{{Context: "anchors/vr-states-covered", State: "success", Description: "informs · pass 3 · fail 0 · diverge 1 · pending 0 · judge 0"}}, nil
+	}
+	if _, unmet, _ := Check(r); len(unmet) != 1 || !strings.Contains(unmet[0].Why, "gate as a whole") {
+		t.Errorf("the CI's divergence refuses: %+v", unmet)
+	}
+	CIStatuses = func(*config.Config, string, string) ([]cistatus.Status, error) { return nil, nil }
+	if _, unmet, _ := Check(r); len(unmet) != 0 {
+		t.Errorf("with no CI status the local clean check decides: %+v", unmet)
+	}
+}

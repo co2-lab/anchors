@@ -14,6 +14,7 @@ package flowmove
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"os/exec"
 	"path"
@@ -22,6 +23,7 @@ import (
 
 	"github.com/co2-lab/anchors/internal/cardstate"
 	"github.com/co2-lab/anchors/internal/checklog"
+	"github.com/co2-lab/anchors/internal/cistatus"
 	"github.com/co2-lab/anchors/internal/config"
 )
 
@@ -179,7 +181,7 @@ func requirement(r Request, req config.FlowRequirement) (Unmet, bool) {
 		}
 		return Unmet{}, true
 	case "blocking-gates-pass", "judged":
-		last, err := lastCheck(r.Root, r.Head)
+		last, err := lastCheck(r)
 		if err != nil {
 			return Unmet{req.Check, err.Error()}, false
 		}
@@ -188,7 +190,7 @@ func requirement(r Request, req config.FlowRequirement) (Unmet, bool) {
 		}
 		if req.Check == "judged" {
 			for _, f := range last.Findings {
-				if f.Verdict == "judge" && onCard(r, f.Target) {
+				if f.Verdict == "judge" && (last.FromCI || onCard(r, f.Target)) {
 					return Unmet{req.Check, fmt.Sprintf("%s awaits judgment by %s — `anchors judge --pending`", f.Target, f.Gate)}, false
 				}
 			}
@@ -220,7 +222,7 @@ func gateClean(r Request, req config.FlowRequirement) (Unmet, bool) {
 		scope = "card"
 	}
 	name := fmt.Sprintf("gate:%s@%s", req.Gate, clean)
-	last, err := lastCheck(r.Root, r.Head)
+	last, err := lastCheck(r)
 	if err != nil {
 		return Unmet{name, err.Error()}, false
 	}
@@ -228,8 +230,11 @@ func gateClean(r Request, req config.FlowRequirement) (Unmet, bool) {
 		if ok, _ := path.Match(req.Gate, f.Gate); !ok || rank[f.Verdict] < rank[clean] {
 			continue
 		}
-		if scope == "card" && !onCard(r, f.Target) {
+		if scope == "card" && !last.FromCI && !onCard(r, f.Target) {
 			continue
+		}
+		if last.FromCI {
+			return Unmet{name, fmt.Sprintf("the CI's status of %s has a %s, and the move asks %q clean up to %s — a commit status counts the gate as a whole, so a card's scope reads all of it", f.Gate, f.Verdict, req.Gate, clean)}, false
 		}
 		return Unmet{name, fmt.Sprintf("%s is %s on %s, and the move asks %q clean up to %s", f.Gate, f.Verdict, f.Target, req.Gate, clean)}, false
 	}
@@ -241,16 +246,67 @@ func onCard(r Request, target string) bool {
 }
 
 type lastReport struct {
-	Commit   string `json:"commit"`
-	Passed   bool   `json:"passed"`
-	Findings []struct {
-		Gate, Target, Verdict string
-	} `json:"findings"`
+	Commit   string    `json:"commit"`
+	Passed   bool      `json:"passed"`
+	Findings []finding `json:"findings"`
+	// FromCI: the result is the CI's commit statuses, which count each gate's verdicts and name
+	// no target — a card's scope is the gate as a whole.
+	FromCI bool `json:"-"`
 }
 
-// lastCheck is the last check kept of this commit — the whole project's, else the incremental
-// one. A check of another commit never authorizes a move.
-func lastCheck(root, head string) (*lastReport, error) {
+type finding struct {
+	Gate, Target, Verdict string
+}
+
+// CIStatuses reads the statuses the CI published for a commit; a test replaces it.
+var CIStatuses = func(cfg *config.Config, root, head string) ([]cistatus.Status, error) {
+	t := cistatus.Resolve(cfg.Publish)
+	if t.Repo == "" {
+		return nil, errors.New("no repository to read the CI's statuses of")
+	}
+	prefix := strings.SplitN(cfg.Publish.StatusContext("\x00"), "\x00", 2)[0]
+	return cistatus.Read(t, head, prefix)
+}
+
+// ciCheck is the CI's result of a commit, as the statuses it published say; none when it published
+// none, or they cannot be read.
+func ciCheck(cfg *config.Config, root, head string) *lastReport {
+	if cfg == nil || head == "" {
+		return nil
+	}
+	sts, err := CIStatuses(cfg, root, head)
+	if err != nil || len(sts) == 0 {
+		return nil
+	}
+	prefix := strings.SplitN(cfg.Publish.StatusContext("\x00"), "\x00", 2)[0]
+	lr := &lastReport{Commit: head, Passed: true, FromCI: true}
+	for _, s := range sts {
+		name := strings.TrimPrefix(s.Context, prefix)
+		if name == "check" {
+			lr.Passed = s.State == "success" || s.State == "warning"
+			continue
+		}
+		c := cistatus.Parse(name, s.Description)
+		for verdict, n := range map[string]int{"fail": c.Fail, "diverge": c.Diverge, "pending": c.Pending, "judge": c.Judge} {
+			if n > 0 {
+				lr.Findings = append(lr.Findings, finding{Gate: name, Verdict: verdict})
+			}
+		}
+	}
+	return lr
+}
+
+// lastCheck is the result of this commit: what the CI published for it, else the last check kept
+// here — the whole project's, else the incremental one. A check of another commit never
+// authorizes a move.
+func lastCheck(r Request) (*lastReport, error) {
+	if lr := ciCheck(r.Cfg, r.Root, r.Head); lr != nil {
+		return lr, nil
+	}
+	return localCheck(r.Root, r.Head)
+}
+
+func localCheck(root, head string) (*lastReport, error) {
 	for _, all := range []bool{true, false} {
 		b, err := checklog.ReadLast(root, all)
 		if err != nil {

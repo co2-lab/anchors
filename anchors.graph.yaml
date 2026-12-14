@@ -2553,7 +2553,7 @@ nodes:
       kept_lines: 4-6,14-271
     - id: cmd/anchors/governance/guide_workflow.go
       kind: code
-      rev: 2add43c5b91f
+      rev: aa77dbcf312d
       updated_at: "2026-12-14"
       code: GVGDG
       file_code: GWCGA
@@ -2561,9 +2561,9 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: 5a0c7cd5eb3e
-      line_rev: 4d7323c1cd95
-      kept_lines: 4-6,9-136
+      evidence_rev: 4700878c2454
+      line_rev: ec5c308a1b04
+      kept_lines: 4-6,9-138
     - id: cmd/anchors/governance/register.go
       kind: code
       rev: 7b816f5556d4
@@ -9836,7 +9836,7 @@ nodes:
       kept_lines: 4-50,52-62,65-77,80-91,94-105,108-154,156-161,163-174
     - id: internal/flowmove/flowmove.feature
       kind: feature
-      rev: d5ec93523f15
+      rev: b42b42674544
       updated_at: "2026-12-14"
       code: FLMVE
       file_code: FLFTG
@@ -9844,12 +9844,12 @@ nodes:
       tags:
         - feature
         - infra
-      evidence_rev: 290b09500b36
-      line_rev: 0ba81e97e1d3
-      kept_lines: 7-58
+      evidence_rev: 11dcc494693a
+      line_rev: 635ee29cd0e5
+      kept_lines: 7-64
     - id: internal/flowmove/flowmove.go
       kind: code
-      rev: eed99d0400d8
+      rev: 9a7be8d82958
       updated_at: "2026-12-14"
       code: FLMVE
       file_code: FLINF
@@ -9857,12 +9857,12 @@ nodes:
       tags:
         - infra
       regime: comportamental
-      evidence_rev: 6f528c774e17
-      line_rev: 5b047d45c0d6
-      kept_lines: 4,13-27,29-33,35-40,43-48,50-53,55-59,61-64,66-67,70-99,101-208,210-211,214-250,253-273,275-300,302-328
+      evidence_rev: 1b5d8bd02764
+      line_rev: 35965f2cb86e
+      kept_lines: 4,13-29,31-35,37-42,45-50,52-55,57-61,63-66,68-69,72-101,103-210,212-213,216-251,254-260,262-270,273-298,302-329,331-356,358-384
     - id: internal/flowmove/flowmove.spec.md
       kind: spec
-      rev: b322673c645d
+      rev: 112f192e03e1
       updated_at: "2026-12-14"
       code: FLMVE
       file_code: FLMVE
@@ -9871,21 +9871,21 @@ nodes:
       tags:
         - spec
         - infra
-      evidence_rev: 95142af53fda
-      rule_revs: {FLMVE-B01: 20c56c3ece25, FLMVE-B02: 9ccbe32f9809, FLMVE-B03: c41be24d4077, FLMVE-B04: c7a760725753, FLMVE-B05: 01086f2215d9, FLMVE-B06: da9f35277225, FLMVE-B07: 45971887e774, FLMVE-E01: 1fb4ddffcfe9}
-      rest_rev: 0379af793184
+      evidence_rev: 58638f1027cd
+      rule_revs: {FLMVE-B01: 20c56c3ece25, FLMVE-B02: 9ccbe32f9809, FLMVE-B03: c41be24d4077, FLMVE-B04: c7a760725753, FLMVE-B05: 01086f2215d9, FLMVE-B06: da9f35277225, FLMVE-B07: 45971887e774, FLMVE-B08: aa37da8a0d40, FLMVE-E01: 1fb4ddffcfe9}
+      rest_rev: cbeebcc13e56
     - id: internal/flowmove/flowmove_test.go
       kind: test
-      rev: 096225da26e9
+      rev: 13293bff6d4c
       updated_at: "2026-12-14"
       code: FLMVE
       file_code: FLTSG
       layer: teste
       tags:
         - test
-      evidence_rev: c96b7688a324
-      line_rev: 7ad0b53c54d8
-      kept_lines: 4-183
+      evidence_rev: 042f3592e082
+      line_rev: 6c32b6ce7876
+      kept_lines: 4-205
     - id: internal/flowx/build.feature
       kind: feature
       rev: 2e3e62e83060

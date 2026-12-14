@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:2ef44de85c0eca43 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:4e5f33b02e985e0a — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -7559,6 +7559,8 @@ is what the test proves.
 - [A gate clean up to a level, from the last check of this commit](layers/infra.md#flmve--flowmove--whether-a-card-may-make-a-move-of-its-flow) `FLMVE-B06`
 
 - [The pull request checks read the branch's pull request](layers/infra.md#flmve--flowmove--whether-a-card-may-make-a-move-of-its-flow) `FLMVE-B07`
+
+- [The CI's result of the commit comes first](layers/infra.md#flmve--flowmove--whether-a-card-may-make-a-move-of-its-flow) `FLMVE-B08`
 
 - [A requirement nobody could measure does not hold](layers/infra.md#flmve--flowmove--whether-a-card-may-make-a-move-of-its-flow) `FLMVE-E01`
 

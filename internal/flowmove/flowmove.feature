@@ -50,6 +50,12 @@ Feature: FlowMove — whether a card may make a move of its flow
     When moves require pr-open and pr-approved
     Then the first holds and the second does not
 
+  @FLMVE-B08 @unit-level
+  Scenario: The CI's result of the commit comes first
+    Given the CI published, for this commit, a divergence of vr-states-covered, and a local check is clean
+    When a move requires vr-* clean to diverge on the card, and the CI published nothing for another commit
+    Then the CI's divergence refuses it, saying a status counts the gate as a whole, and with no CI status the local check decides
+
   @FLMVE-E01 @unit-level
   Scenario: A requirement nobody could measure does not hold
     Given no check kept and no pull request

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:7eab27ff4b8e42e3 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:e056955008fbd014 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -8373,6 +8373,8 @@ in `layers/`.
 - [FLMVE-B06 — A gate requirement holds when no finding of a gate the pattern matches is at the level asked or more severe — fail, diverge, pending —, on the card's targets for the card scope and anywhere for the branch and project scopes, in the last check of this commit; `blocking-gates-pass` needs that check passed, and `judged` no target of the card awaiting judgment.](layers/infra.md#flmve--flowmove--whether-a-card-may-make-a-move-of-its-flow)
 
 - [FLMVE-B07 — The pull request checks — open, approved, merged, CI green — read the branch's pull request. (`PRInfo`)](layers/infra.md#flmve--flowmove--whether-a-card-may-make-a-move-of-its-flow)
+
+- [FLMVE-B08 — A gate requirement, `blocking-gates-pass` and `judged` read first what the CI published for this commit — its commit statuses (CMSTC), where `publish:` or the CI's environment names the repository —, and the last check kept here only when the CI published none; read from the CI, a card's scope is the gate as a whole, since a status counts verdicts and names no target, and the refusal says so. (`ciCheck`, `CIStatuses`)](layers/infra.md#flmve--flowmove--whether-a-card-may-make-a-move-of-its-flow)
 
 - [FLMVE-E01 — No check of this commit was kept, or the pull request cannot be read.](layers/infra.md#flmve--flowmove--whether-a-card-may-make-a-move-of-its-flow)
 
