@@ -9,7 +9,7 @@ No spelling mistake in the text or the identifiers.
 
 | Property | Value |
 | --- | --- |
-| Command | `typos` |
+| Command | `typos --exclude anchors.graph.yaml --exclude anchors.signals.jsonl --exclude anchors.signals.d/` |
 | Confronts | `code` `test` `spec` |
 | Blocking by default — new project | no — informs |
 | Blocking by default — existing project | no — informs |
@@ -20,7 +20,7 @@ No spelling mistake in the text or the identifiers.
 gates:
   - name: spellcheck
     on: [code, test, spec]
-    run: "typos"
+    run: "typos --exclude anchors.graph.yaml --exclude anchors.signals.jsonl --exclude anchors.signals.d/"
 ```
 
 <!-- gate-reference:end -->

@@ -114,6 +114,7 @@ same diagnosis and sorted into the same report.
 | `DCTRO-B29` | A `core.hooksPath` left in the configuration that points to a folder with no Anchors pre-commit, while the repository's own hooks folder holds the ones Anchors installed, is a warning `hooks-desviados` naming where it points: every commit skips the gates on the machine. The ways out are unsetting it or installing the hooks there. Hooks where git runs them, Anchors' hooks installed where it points, no Anchors hook anywhere, or no git give nothing. A one-off `git -c core.hooksPath=…` leaves nothing to read: the CI confronts that commit. (`checkHooksPathAway`) @realizes DWODC-R07 |
 | `DCTRO-B25` | Code with no mutation signal is an informational `sinal-ausente`; code where only some files have it is an informational `sinal-ausente` on the partial mutation, carrying how many of how many. |
 | `DCTRO-B36` | A signal delta git does not track, where git tracks the map, is a `signals-untracked` warning with the `git add` to run; more than 50 deltas is an informational `signals-to-compact`, saying to run `anchors map compact-signals` on the default branch and never on a feature branch. (`checkSignalsUntracked`, `SignalDeltasToCompact`) |
+| `DCTRO-B37` | A gate whose command is typos and names no signal deltas folder is a `spellcheck-reads-anchors` warning carrying the seeded line and the `_typos.toml` way out, unless the project's typos configuration names the folder. (`checkSpellcheckExcludes`) |
 
 ## Invariants
 

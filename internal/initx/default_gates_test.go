@@ -639,3 +639,26 @@ func TestRuleTestCoherentIsJudgedOnSpecs(t *testing.T) {
 		t.Errorf("rule-test-coherent should judge each spec against what its tests assert: %+v %v", g, ok)
 	}
 }
+
+func TestSpellcheckLeavesAnchorsFilesOut(t *testing.T) {
+	t.Run("DFGTD-B23: The seeded spellcheck leaves out the map, its signals and their deltas", func(t *testing.T) {})
+	offered := map[string]bool{}
+	for _, n := range ArtifactNames() {
+		offered[n] = true
+	}
+	for _, g := range DefaultGates(offered, true) {
+		if g.Name != "spellcheck" {
+			continue
+		}
+		for _, f := range []string{"--exclude anchors.graph.yaml", "--exclude anchors.signals.jsonl", "--exclude anchors.signals.d/"} {
+			if !strings.Contains(g.Run, f) {
+				t.Errorf("%q lacks %q", g.Run, f)
+			}
+		}
+		if g.Run != TyposRun() {
+			t.Errorf("the seed is the line the doctor proposes: %q", g.Run)
+		}
+		return
+	}
+	t.Fatal("no spellcheck seeded")
+}

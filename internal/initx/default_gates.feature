@@ -2,7 +2,7 @@
 # @anchors
 #   code: DGFDF
 #   ref: DFGTD
-#   updated_at: 2026-12-12
+#   updated_at: 2026-12-17
 #   layer: feature
 
 @DFGTD
@@ -190,3 +190,9 @@ Feature: DefaultGates — the gates a project is born with, by artifact and by p
     Given the default gates of a project with specs and tests
     When rule-test-coherent is inspected
     Then it measures each spec by judgment, asking to compare what the tests assert with the rule's text
+
+  @DFGTD-B23 @unit-level
+  Scenario: The seeded spellcheck leaves out the map, its signals and their deltas
+    Given every artifact init offers chosen
+    When the gates are seeded
+    Then the spellcheck's command excludes the map, the signals file and the deltas folder, as the doctor's line does

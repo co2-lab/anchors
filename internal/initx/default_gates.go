@@ -4,7 +4,10 @@
 
 package initx
 
-import "github.com/co2-lab/anchors/internal/config"
+import (
+	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/mapx"
+)
 
 // dependOnIngestedSignal são os gates que só têm o que medir depois de `anchors ingest`
 // receber um relatório de teste, cobertura ou mutação. Bloquear com base num sinal que
@@ -976,7 +979,7 @@ func DefaultGates(chosen map[string]bool, projetoNovo bool) []config.Gate {
 			config.Gate{
 				Name: "spellcheck", ID: "spellcheck", On: []string{"code", "test", "spec"},
 				Scope: config.ScopeBatch, ScopeFull: config.ScopeProject,
-				Run:       "typos",
+				Run:       TyposRun(),
 				NeedsTool: "typos", InstallHint: "brew install typos",
 				Blocking: config.Bool(false), When: []string{"pre-commit", "ci"}, Cost: "fast",
 				Category: "style",
@@ -1397,4 +1400,11 @@ func init() {
 		}
 		return out
 	})
+}
+
+// TyposRun is the spellcheck gate's command: typos over the project, less the files Anchors
+// writes — the map, its signals and their deltas —, whose keys and hashes typos reads as
+// misspellings (measured: 1,723 false errors on Anchors' own repository, every one there).
+func TyposRun() string {
+	return "typos --exclude " + mapx.DefaultPath + " --exclude " + mapx.SignalsFile + " --exclude " + mapx.SignalsDir + "/"
 }

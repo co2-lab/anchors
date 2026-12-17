@@ -14,6 +14,7 @@ import (
 
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/i18n"
+	"github.com/co2-lab/anchors/internal/initx"
 	"github.com/co2-lab/anchors/internal/mapx"
 	"github.com/co2-lab/anchors/internal/progress"
 	"github.com/co2-lab/anchors/internal/shell"
@@ -920,6 +921,28 @@ func TestCheckSlowOnCommit(t *testing.T) {
 		t.Errorf("the slow gates charged at the commit are noted, with the ways out: %+v", got)
 	}
 	if got := checkSlowOnCommit(nil); len(got) != 0 {
+		t.Errorf("no configuration, nothing: %+v", got)
+	}
+}
+
+func TestCheckSpellcheckExcludes(t *testing.T) {
+	t.Run("DCTRO-B37: A typos gate that reads the files Anchors writes is a warning with the line to run", func(t *testing.T) {})
+	root := t.TempDir()
+	cfg := &config.Config{Gates: []config.Gate{{Name: "spellcheck", ID: "spellcheck", Run: "typos"}, {Name: "lint", Run: "eslint ."}}}
+	got := checkSpellcheckExcludes(cfg, root)
+	if len(got) != 1 || got[0].Check != "spellcheck-reads-anchors" || got[0].Severity != Warn || !strings.Contains(got[0].Detail, initx.TyposRun()) {
+		t.Errorf("bare typos is a warning with the seeded line: %+v", got)
+	}
+	cfg.Gates[0].Run = initx.TyposRun()
+	if got := checkSpellcheckExcludes(cfg, root); len(got) != 0 {
+		t.Errorf("the excludes in the command, nothing: %+v", got)
+	}
+	cfg.Gates[0].Run = "typos"
+	os.WriteFile(filepath.Join(root, "_typos.toml"), []byte("[files]\nextend-exclude = [\"anchors.signals.jsonl\", \"anchors.signals.d/\"]\n"), 0o644)
+	if got := checkSpellcheckExcludes(cfg, root); len(got) != 0 {
+		t.Errorf("the project's typos configuration names them, nothing: %+v", got)
+	}
+	if got := checkSpellcheckExcludes(nil, root); len(got) != 0 {
 		t.Errorf("no configuration, nothing: %+v", got)
 	}
 }

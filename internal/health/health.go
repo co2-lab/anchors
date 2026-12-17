@@ -22,6 +22,7 @@ import (
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/gitmeta"
 	"github.com/co2-lab/anchors/internal/i18n"
+	"github.com/co2-lab/anchors/internal/initx"
 	"github.com/co2-lab/anchors/internal/mapx"
 	"github.com/co2-lab/anchors/internal/progress"
 )
@@ -88,6 +89,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkSlowOnCommit(cfg)...)
 	r.Findings = append(r.Findings, checkMinVersion(cfg)...)
 	r.Findings = append(r.Findings, checkSignalsUntracked(root)...)
+	r.Findings = append(r.Findings, checkSpellcheckExcludes(cfg, root)...)
 	r.Findings = append(r.Findings, checkPropagationPending(cfg, root)...)
 	r.Findings = append(r.Findings, checkConcerns(cfg, g)...)
 	r.Findings = append(r.Findings, checkFlowDeclared(cfg)...)
@@ -291,6 +293,34 @@ func checkSignalsUntracked(root string) []Finding {
 	// Many deltas cost a read each at every load: the default branch folds them into the base.
 	if entries, err := os.ReadDir(filepath.Join(root, mapx.SignalsDir)); err == nil && len(entries) > SignalDeltasToCompact {
 		out = append(out, Finding{"signals-to-compact", Info, mapx.SignalsDir, i18n.T("health.signals_to_compact", len(entries), SignalDeltasToCompact)})
+	}
+	return out
+}
+
+// checkSpellcheckExcludes warns of a gate that runs typos over the project with the files Anchors
+// writes left in — the map, its signals and their deltas —: their keys and hashes read as
+// misspellings, a thousand false errors on a project, and a seed before v0.2.107 ran it so. A
+// typos configuration of the project that names the signals is the other way out.
+func checkSpellcheckExcludes(cfg *config.Config, root string) []Finding {
+	if cfg == nil {
+		return nil
+	}
+	for _, name := range []string{"_typos.toml", "typos.toml", ".typos.toml"} {
+		if b, err := os.ReadFile(filepath.Join(root, name)); err == nil && strings.Contains(string(b), mapx.SignalsDir) {
+			return nil
+		}
+	}
+	var out []Finding
+	for _, g := range cfg.Gates {
+		fields := strings.Fields(g.Run)
+		if len(fields) == 0 || fields[0] != "typos" || strings.Contains(g.Run, mapx.SignalsDir) {
+			continue
+		}
+		name := g.ID
+		if name == "" {
+			name = g.Name
+		}
+		out = append(out, Finding{"spellcheck-reads-anchors", Warn, name, i18n.T("health.spellcheck_reads_anchors", name, initx.TyposRun(), mapx.SignalsDir)})
 	}
 	return out
 }

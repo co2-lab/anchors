@@ -237,3 +237,9 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     Given a tracked map and an untracked delta, then more deltas than the limit, tracked
     When the doctor reads the signals
     Then the untracked delta is a warning with the command, and past the limit compaction is suggested
+
+  @DCTRO-B37 @unit-level
+  Scenario: A typos gate that reads the files Anchors writes is a warning with the line to run
+    Given a spellcheck gate running bare typos
+    When the doctor reads it, then with the seeded line, then with a typos configuration naming the deltas
+    Then the first is a warning with the line, the others nothing
