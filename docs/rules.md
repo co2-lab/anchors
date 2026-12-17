@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:fe45abc7f0bfd487 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:36bdcdac2fffc37f — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -3274,6 +3274,8 @@ in `layers/`.
 
 - [CGPCH-B118 — `--last --ci` reads the CI's note of the commit first, fetched from origin, findings included; with none, or one it cannot read, it reads the statuses. (`ciNote`, `printCIResult`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
+- [CGPCH-B119 — With `ledger:`, the note goes to the ledger and `--last --ci` reads it from there; origin holds none. After the push the old notes are pruned as the ledger keeps them, and a prune that fails is said and changes nothing. (`publishNote`, `ciNote`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
 - [CGPCH-I01 — The filtering axes are independent: declaring a perspective to skip does not change what phase, category or cost do.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-I02 — The version warning compares by equality, never by order: two different names always warn and two equal names never do.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
@@ -3433,6 +3435,22 @@ in `layers/`.
 - [DRFTC-E02 — REF[DRFTC-B05]: a subject that is no judgment gate, guide, doctrine nor `concerns` is refused naming what is accepted](layers/comando.md#drftc--drift--the-work-done-under-a-directive-that-changed-since)
 
 - [DRFTC-E03 — A plan that cannot be read, a target the map does not hold, or a progress file that does not parse.](layers/comando.md#drftc--drift--the-work-done-under-a-directive-that-changed-since)
+
+### [HSTRY — History — the CI's results commit by commit](layers/comando.md#hstry--history--the-cis-results-commit-by-commit)
+
+- [HSTRY-B01 — The history is the notes of the last `--limit` first-parent commits of `--ref`, newest first; a commit with no note is left out. (`readHistory`)](layers/comando.md#hstry--history--the-cis-results-commit-by-commit)
+
+- [HSTRY-B02 — With `--gate`, each entry holds that gate's counts alone, and with `--findings` its findings at that commit and how many the note left out.](layers/comando.md#hstry--history--the-cis-results-commit-by-commit)
+
+- [HSTRY-B03 — The notes are fetched from the ledger, or origin, before they are read. (`newHistoryCmd`)](layers/comando.md#hstry--history--the-cis-results-commit-by-commit)
+
+- [HSTRY-B04 — Printed, each commit is a line — its short hash, when it was checked, passed or not, and the failures, divergences and pendings —, the gate's findings under it; with no note at all it says how the CI keeps them. `--json` writes the contract `anchors.history/v1`. (`printHistory`)](layers/comando.md#hstry--history--the-cis-results-commit-by-commit)
+
+- [HSTRY-E01 — A `--ref` that names no commit.](layers/comando.md#hstry--history--the-cis-results-commit-by-commit)
+
+- [HSTRY-E02 — The configuration does not load.](layers/comando.md#hstry--history--the-cis-results-commit-by-commit)
+
+- [HSTRY-E03 — A note that does not read as a check's result.](layers/comando.md#hstry--history--the-cis-results-commit-by-commit)
 
 ### [KPEVD — KeepEvidence — a change that proves nothing new keeps the files' evidence](layers/comando.md#kpevd--keepevidence--a-change-that-proves-nothing-new-keeps-the-files-evidence)
 
@@ -4459,6 +4477,8 @@ in `layers/`.
 - [PBCNP-B02 — A forge Anchors does not speak, a context with no `{gate}` or a repository that is not owner/name refuses the file. (`validatePublish`)](layers/config.md#pbcnp--publishconfig--where-each-gates-commit-status-goes)
 
 - [PBCNP-B03 — `notes` says whether the check's whole result also goes to a git note of the commit — on unless `false` —, and `note_findings` how many findings per gate it keeps, 200 when absent; a negative count is refused. (`NotesOn`, `NoteFindingsCap`)](layers/config.md#pbcnp--publishconfig--where-each-gates-commit-status-goes)
+
+- [PBCNP-B04 — `ledger:` names the repository apart where the CI's notes live — `remote`, a git URL or a path, required —, the environment variable of a token to reach it over https, and how many days a note is kept (`90d`; absent, forever); a keep that is no count of days is refused. (`Ledger`, `KeepDays`, `validateLedger`)](layers/config.md#pbcnp--publishconfig--where-each-gates-commit-status-goes)
 
 - [PBCNP-E01 — REF[PBCNP-B02]: a `publish:` no forge could take refuses the file before any status is posted](layers/config.md#pbcnp--publishconfig--where-each-gates-commit-status-goes)
 
@@ -8260,6 +8280,10 @@ in `layers/`.
 
 - [CMSTC-B05 — The check's result is kept as the note of its commit under `refs/notes/anchors`, replacing the one it had, by a neutral author; pushing it, a push refused because another job pushed notes fetches theirs, merges keeping ours for a commit both noted, and tries again, three times in all; a reader fetches the remote's notes over its own and reads the note of a commit, none when it has none. (`WriteNote`, `PushNote`, `FetchNotes`, `ReadNote`)](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo)
 
+- [CMSTC-B06 — The notes go to and come from the ledger the project declares, else origin; with a token over https, the header for the ledger's host is replaced by one carrying it, passed by the environment — the runner's own token reaches its repository alone, and no process's arguments show the token —, and an error never shows it. (`Remote`, `LedgerRemote`, `redact`)](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo)
+
+- [CMSTC-B07 — With a keep, once the notes' history holds 50 writes, the notes of commits older than the keep — or that the repository no longer has — are dropped, the notes' history rewritten as one commit holding the rest, and pushed with a lease on what the remote held, so a note another job pushed meanwhile is never lost. (`PruneNotes`, `commitTimes`)](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo)
+
 - [CMSTC-E01 — No repository, API, commit or token to publish with, or a forge that does not answer 2xx.](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo)
 
 ### [CDGNC — CodeGenerator — the short, stable identity code suggested for a unit's name](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name)
@@ -8639,6 +8663,8 @@ in `layers/`.
 - [DCTRO-B36 — A signal delta git does not track, where git tracks the map, is a `signals-untracked` warning with the `git add` to run; more than 50 deltas is an informational `signals-to-compact`, saying to run `anchors map compact-signals` on the default branch and never on a feature branch. (`checkSignalsUntracked`, `SignalDeltasToCompact`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-B37 — A gate whose command is typos and names no signal deltas folder is a `spellcheck-reads-anchors` warning carrying the seeded line and the `_typos.toml` way out, unless the project's typos configuration names the folder. (`checkSpellcheckExcludes`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
+- [DCTRO-B38 — The CI's notes in the project's own repository with no `ledger:` are an informational `ledger-undeclared` saying how to declare one; a ledger with no `keep` an informational `ledger-keeps-forever` saying how to keep days. (`checkLedger`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-I01 — A project with nothing wrong gives the doctor no warning: each check that finds nothing adds nothing.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 

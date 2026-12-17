@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:7d1ddc5767db4fa3 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:4f6feefed65ddd05 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -3008,6 +3008,8 @@ is what the test proves.
 
 - [--last --ci reads the CI's note of the commit first, findings included](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B118`
 
+- [With a ledger, the note goes to it and is read from it, and origin holds none](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B119`
+
 - [The scenarios of one spec are listed as proven or not](layers/comando.md#cvcmc--coveragecommand--answers-the-confidence-questions-from-the-ingested-signals-by-scenario-by-line-of-the-diff-and-the-delta) `CVCMC-B01`
 
 - [A code another unit owns, cited in prose, is not a declared scenario](layers/comando.md#cvcmc--coveragecommand--answers-the-confidence-questions-from-the-ingested-signals-by-scenario-by-line-of-the-diff-and-the-delta) `CVCMC-B02`
@@ -3129,6 +3131,20 @@ is what the test proves.
 - [With no map the drift says how to build it](layers/comando.md#drftc--drift--the-work-done-under-a-directive-that-changed-since) `DRFTC-E01`
 
 - [An unreadable plan is skipped and the rest is listed](layers/comando.md#drftc--drift--the-work-done-under-a-directive-that-changed-since) `DRFTC-E03`
+
+- [The history is the notes of the branch's commits, newest first](layers/comando.md#hstry--history--the-cis-results-commit-by-commit) `HSTRY-B01`
+
+- [A gate's history holds its counts and, when asked, its findings](layers/comando.md#hstry--history--the-cis-results-commit-by-commit) `HSTRY-B02`
+
+- [The notes are fetched before they are read](layers/comando.md#hstry--history--the-cis-results-commit-by-commit) `HSTRY-B03`
+
+- [Each commit is a line, and no note says how to keep them](layers/comando.md#hstry--history--the-cis-results-commit-by-commit) `HSTRY-B04`
+
+- [A ref that names no commit is refused](layers/comando.md#hstry--history--the-cis-results-commit-by-commit) `HSTRY-E01`
+
+- [A configuration that does not load fails the command](layers/comando.md#hstry--history--the-cis-results-commit-by-commit) `HSTRY-E02`
+
+- [A note that does not read as a check's result is left out](layers/comando.md#hstry--history--the-cis-results-commit-by-commit) `HSTRY-E03`
 
 - [The evidence moves to the current content with the reason](layers/comando.md#kpevd--keepevidence--a-change-that-proves-nothing-new-keeps-the-files-evidence) `KPEVD-B01`
 
@@ -4045,6 +4061,8 @@ is what the test proves.
 - [A publish block no forge could take is refused](layers/config.md#pbcnp--publishconfig--where-each-gates-commit-status-goes) `PBCNP-B02`
 
 - [The result goes to a git note unless notes is false, with 200 findings per gate unless note_findings says](layers/config.md#pbcnp--publishconfig--where-each-gates-commit-status-goes) `PBCNP-B03`
+
+- [A ledger names its remote, and keeps notes a count of days or forever](layers/config.md#pbcnp--publishconfig--where-each-gates-commit-status-goes) `PBCNP-B04`
 
 - [The section declares the review, the judgments, the file and the retention](layers/config.md#psrva--pushreview--the-evidence-each-push-carries-a-review-of-its-commits-and-the-judgments-they-reach) `PSRVA-B01`
 
@@ -7462,6 +7480,10 @@ is what the test proves.
 
 - [The result is a git note of the commit, pushed past another job's notes and fetched over the local ones](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo) `CMSTC-B05`
 
+- [The notes go to the ledger the project declares, authenticated by its token over https, else to origin](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo) `CMSTC-B06`
+
+- [Notes older than the ledger keeps, or of commits gone, are dropped and the notes' history rewritten](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo) `CMSTC-B07`
+
 - [Generic suffixes are dropped unless they are the whole name](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name) `CDGNC-B01`
 
 - [Words are split at separators, camel case and acronyms](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name) `CDGNC-B02`
@@ -7801,6 +7823,8 @@ is what the test proves.
 - [A signal delta git does not track is a warning, and deltas past the limit ask to be compacted](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B36`
 
 - [A typos gate that reads the files Anchors writes is a warning with the line to run](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B37`
+
+- [Notes in the project's own repository suggest a ledger, and a ledger with no keep a keep](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B38`
 
 - [Events waiting for the hook are warned](layers/infra.md#obhlt--outboxhealth--the-doctor-warns-of-card-events-the-hook-did-not-take) `OBHLT-B01`
 

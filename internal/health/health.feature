@@ -243,3 +243,9 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     Given a spellcheck gate running bare typos
     When the doctor reads it, then with the seeded line, then with a typos configuration naming the deltas
     Then the first is a warning with the line, the others nothing
+
+  @DCTRO-B38 @unit-level
+  Scenario: Notes in the project's own repository suggest a ledger, and a ledger with no keep a keep
+    Given a repository with no notes, then with a CI note
+    When the doctor reads it with no ledger, a ledger keeping forever and one keeping 90 days
+    Then it notes nothing, then suggests a ledger, then a keep, then nothing

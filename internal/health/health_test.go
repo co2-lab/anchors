@@ -946,3 +946,32 @@ func TestCheckSpellcheckExcludes(t *testing.T) {
 		t.Errorf("no configuration, nothing: %+v", got)
 	}
 }
+
+func TestCheckLedger(t *testing.T) {
+	t.Run("DCTRO-B38: Notes in the project's own repository suggest a ledger, and a ledger with no keep a keep", func(t *testing.T) {})
+	root := t.TempDir()
+	run := func(args ...string) {
+		t.Helper()
+		if out, err := exec.Command("git", append([]string{"-C", root, "-c", "user.email=t@t", "-c", "user.name=t"}, args...)...).CombinedOutput(); err != nil {
+			t.Skipf("git %v: %v %s", args, err, out)
+		}
+	}
+	run("init", "-q")
+	run("commit", "-q", "--allow-empty", "-m", "x")
+	cfg := &config.Config{}
+	if got := checkLedger(cfg, root); len(got) != 0 {
+		t.Errorf("no notes, nothing: %+v", got)
+	}
+	run("notes", "--ref=anchors", "add", "-m", "{}", "HEAD")
+	if got := checkLedger(cfg, root); len(got) != 1 || got[0].Check != "ledger-undeclared" || got[0].Severity != Info || !strings.Contains(got[0].Detail, "ledger: {remote:") {
+		t.Errorf("notes in the project suggest a ledger: %+v", got)
+	}
+	cfg.Ledger = &config.Ledger{Remote: "x"}
+	if got := checkLedger(cfg, root); len(got) != 1 || got[0].Check != "ledger-keeps-forever" || !strings.Contains(got[0].Detail, "keep: 90d") {
+		t.Errorf("a ledger with no keep suggests one: %+v", got)
+	}
+	cfg.Ledger.Keep = "90d"
+	if got := checkLedger(cfg, root); len(got) != 0 {
+		t.Errorf("a ledger that keeps 90 days, nothing: %+v", got)
+	}
+}

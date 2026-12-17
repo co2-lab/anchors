@@ -50,6 +50,7 @@ Commands of the same family — what tells each apart:
 | [`anchors coverage`](/docs/cli/commands/coverage/) | Show coverage by scenario, by line, of the DIFF and the delta |
 | [`anchors stale`](/docs/cli/commands/stale/) | List stale edges — what changed and has not been reconfronted |
 | [`anchors drift`](/docs/cli/commands/drift/) | List the work done under a directive that changed since |
+| [`anchors history`](/docs/cli/commands/history/) | The CI's results commit by commit along a branch, or one gate's — read from the notes the CI keeps |
 | **`anchors affected-tests`** | List the tests a change can break — by rule and region where the project declares them |
 | [`anchors impact`](/docs/cli/commands/impact/) | Impact analysis: who depends on these files, and the tests to run again |
 | [`anchors dependencies`](/docs/cli/commands/dependencies/) | What these files depend on — impact the other way |

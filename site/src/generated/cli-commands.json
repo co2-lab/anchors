@@ -112,6 +112,10 @@
     "slug": "docs/cli/commands/guide"
   },
   {
+    "label": "anchors history",
+    "slug": "docs/cli/commands/history"
+  },
+  {
     "label": "anchors impact",
     "slug": "docs/cli/commands/impact"
   },

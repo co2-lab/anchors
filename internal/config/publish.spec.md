@@ -37,6 +37,7 @@ publish:
 | `PBCNP-B01` | A gate's status is named by `context` with `{gate}` for the gate — `anchors/{gate}` when undeclared. (`StatusContext`) |
 | `PBCNP-B02` | A forge Anchors does not speak, a context with no `{gate}` or a repository that is not owner/name refuses the file. (`validatePublish`) |
 | `PBCNP-B03` | `notes` says whether the check's whole result also goes to a git note of the commit — on unless `false` —, and `note_findings` how many findings per gate it keeps, 200 when absent; a negative count is refused. (`NotesOn`, `NoteFindingsCap`) |
+| `PBCNP-B04` | `ledger:` names the repository apart where the CI's notes live — `remote`, a git URL or a path, required —, the environment variable of a token to reach it over https, and how many days a note is kept (`90d`; absent, forever); a keep that is no count of days is refused. (`Ledger`, `KeepDays`, `validateLedger`) |
 
 ## Errors
 

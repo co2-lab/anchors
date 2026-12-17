@@ -421,6 +421,34 @@ statuses still go.
 
 ---
 
+## `ledger` — a repository apart for the CI's results
+
+```yaml
+ledger:
+  remote: https://github.com/acme/app-ledger.git   # a git URL or a path
+  token_env: ANCHORS_LEDGER_TOKEN                  # a token that can push there, over https
+  keep: 90d                                        # days a note is kept; absent, forever
+```
+
+The CI's notes — the whole result of each commit — go to this repository instead of the
+project's origin, and `anchors check --last --ci` and `anchors history` read them from there.
+The notes name commits by hash, so the ledger holds no code, and the project's repository does
+not grow with them. Create an empty repository for it. The CI's own token reaches only the
+project's repository, so give the job a token that can push to the ledger — a GitHub App's or a
+personal one — in the variable `token_env` names: the workflow `anchors init` writes passes the secret `ANCHORS_LEDGER_TOKEN` as that variable. Every reader needs read access to it.
+
+With `keep`, once the notes' history holds 50 writes, the CI drops the notes of commits older
+than the keep, or that the repository no longer has, and rewrites the notes' history so they
+are gone for good. Git keeps a removed note in that history otherwise. The rewrite is pushed
+with a lease, so a note another job pushed meanwhile is never lost.
+
+`anchors history` reads the notes along a branch: every commit's result, or one gate's counts
+commit by commit (`--gate`), with its findings (`--findings`), or as JSON (`anchors.history/v1`).
+The history needs no merge: a merge brings the other branch's commits, and their notes with
+them.
+
+---
+
 ## `test_bypass` — what the code skips while a test runs
 
 ```yaml

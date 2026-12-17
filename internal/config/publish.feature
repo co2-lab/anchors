@@ -25,3 +25,9 @@ Feature: PublishConfig — where each gate's commit status goes
     Given no publish block, an empty one, one with notes false and one with note_findings 5 or -1
     When each is read
     Then the note is on but for false, the cap is 200 or 5, and -1 is refused
+
+  @PBCNP-B04 @unit-level
+  Scenario: A ledger names its remote, and keeps notes a count of days or forever
+    Given ledger blocks with no remote, with a keep in months or a bare number, and a valid one
+    When each is read
+    Then the first three are refused naming the key, the valid one is taken and keeps 90 days

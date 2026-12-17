@@ -292,6 +292,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          # The token of the ledger (`ledger:` in anchors.yaml, `token_env: ANCHORS_LEDGER_TOKEN`):
+          # a repository apart where the CI's notes live. GITHUB_TOKEN reaches this repository
+          # alone, so the ledger needs one of its own; with no such secret it is empty and unused.
+          ANCHORS_LEDGER_TOKEN: ${{ secrets.ANCHORS_LEDGER_TOKEN }}
         run: |
           set -euo pipefail
           # `--no-record` porque este pipeline NÃO escreve: ele reporta. Registrar daqui

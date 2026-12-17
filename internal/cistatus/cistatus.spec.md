@@ -31,6 +31,8 @@ from `publish:` in anchors.yaml, else from the CI's environment.
 | `CMSTC-B03` | Each status is POSTed on the commit with the forge's authorization — a bearer token on GitHub, `token` on gitea. (`Publish`) |
 | `CMSTC-B04` | A commit's statuses are read — through `gh api` on GitHub with no token —, keeping the latest of each context starting with the prefix. (`Read`, `GH`) |
 | `CMSTC-B05` | The check's result is kept as the note of its commit under `refs/notes/anchors`, replacing the one it had, by a neutral author; pushing it, a push refused because another job pushed notes fetches theirs, merges keeping ours for a commit both noted, and tries again, three times in all; a reader fetches the remote's notes over its own and reads the note of a commit, none when it has none. (`WriteNote`, `PushNote`, `FetchNotes`, `ReadNote`) |
+| `CMSTC-B06` | The notes go to and come from the ledger the project declares, else origin; with a token over https, the header for the ledger's host is replaced by one carrying it, passed by the environment — the runner's own token reaches its repository alone, and no process's arguments show the token —, and an error never shows it. (`Remote`, `LedgerRemote`, `redact`) |
+| `CMSTC-B07` | With a keep, once the notes' history holds 50 writes, the notes of commits older than the keep — or that the repository no longer has — are dropped, the notes' history rewritten as one commit holding the rest, and pushed with a lease on what the remote held, so a note another job pushed meanwhile is never lost. (`PruneNotes`, `commitTimes`) |
 
 ## Errors
 

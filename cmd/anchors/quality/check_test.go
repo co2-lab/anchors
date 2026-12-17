@@ -3671,3 +3671,47 @@ func TestCINote(t *testing.T) {
 		}
 	})
 }
+
+func TestCINote_goesToTheLedger(t *testing.T) {
+	t.Run("CGPCH-B119: With a ledger, the note goes to it and is read from it, and origin holds none", func(t *testing.T) {})
+	dir := t.TempDir()
+	run := func(root string, args ...string) string {
+		t.Helper()
+		out, err := exec.Command("git", append([]string{"-C", root, "-c", "user.email=t@t", "-c", "user.name=t"}, args...)...).CombinedOutput()
+		if err != nil {
+			t.Skipf("git %v: %v %s", args, err, out)
+		}
+		return strings.TrimSpace(string(out))
+	}
+	origin, ledger := filepath.Join(dir, "origin.git"), filepath.Join(dir, "ledger.git")
+	run(dir, "init", "-q", "--bare", origin)
+	run(dir, "init", "-q", "--bare", ledger)
+	ci := filepath.Join(dir, "ci")
+	run(dir, "clone", "-q", origin, ci)
+	run(ci, "commit", "-q", "--allow-empty", "-m", "x")
+	sha := run(ci, "rev-parse", "HEAD")
+	run(ci, "push", "-q", "origin", "HEAD:main")
+	cfg := &config.Config{Ledger: &config.Ledger{Remote: ledger}}
+	r := CheckReport{Protocol: CheckProtocol, Scope: "all", Passed: true, Gates: []GateCounts{{Name: "heavy", Pending: 1}},
+		Findings: []CheckFinding{{Gate: "heavy", Target: "a.ts", Verdict: "pending"}}}
+	_ = captureStdout(t, func() {
+		if err := publishNote(ci, cfg, r, sha); err != nil {
+			t.Error(err)
+		}
+	})
+	if out, _ := exec.Command("git", "-C", origin, "show-ref", cistatus.NotesRef).Output(); len(out) != 0 {
+		t.Errorf("origin holds no note: %s", out)
+	}
+	dev := filepath.Join(dir, "dev")
+	run(dir, "clone", "-q", "-b", "main", origin, dev)
+	_ = os.WriteFile(filepath.Join(dev, "anchors.yaml"), []byte("version: 6\nledger:\n  remote: "+ledger+"\n"), 0o644)
+	js := captureStdout(t, func() {
+		if err := printCICheck(dev, true); err != nil {
+			t.Error(err)
+		}
+	})
+	var lc LastCheck
+	if err := json.Unmarshal([]byte(js), &lc); err != nil || len(lc.Findings) != 1 || lc.Commit != sha {
+		t.Errorf("the ledger's note, read from another clone: %v %s", err, js)
+	}
+}

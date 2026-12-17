@@ -195,6 +195,10 @@ type Config struct {
 	Roadmap *Roadmap `yaml:"roadmap,omitempty"`
 	// Publish is where each gate's outcome is posted as a commit status (`check --publish`).
 	Publish *Publish `yaml:"publish,omitempty"`
+	// Ledger is the repository apart where the CI's results live — the notes `check --publish`
+	// writes, which `check --last --ci` and `anchors history` read —, so the project's own does
+	// not grow with them.
+	Ledger *Ledger `yaml:"ledger,omitempty"`
 	// TestBypass is how the code skips an effect while a test runs, and the suites whose
 	// proofs run the path it skips.
 	TestBypass *TestBypass `yaml:"test_bypass,omitempty"`
@@ -2480,6 +2484,9 @@ func Load(path string) (*Config, error) {
 		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
 	}
 	if err := validateRoadmap(c.Roadmap); err != nil {
+		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
+	}
+	if err := validateLedger(c.Ledger); err != nil {
 		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
 	}
 	if err := validatePublish(c.Publish); err != nil {

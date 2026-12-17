@@ -44,3 +44,23 @@ func TestPublishNotes(t *testing.T) {
 		t.Errorf("a negative count is refused: %v", err)
 	}
 }
+
+func TestLedger(t *testing.T) {
+	t.Run("PBCNP-B04: A ledger names its remote, and keeps notes a count of days or forever", func(t *testing.T) {})
+	var none *Ledger
+	if none.KeepDays() != 0 || (&Ledger{Remote: "x"}).KeepDays() != 0 || (&Ledger{Remote: "x", Keep: "90d"}).KeepDays() != 90 {
+		t.Error("forever unless keep says days")
+	}
+	for body, want := range map[string]string{
+		"ledger:\n  token_env: T\n":                "ledger.remote is empty",
+		"ledger:\n  remote: x\n  keep: 3 months\n": "no count of days",
+		"ledger:\n  remote: x\n  keep: 90\n":       "no count of days",
+	} {
+		if _, err := loadFlows(t, body); err == nil || !strings.Contains(err.Error(), want) {
+			t.Errorf("refused with %q: %v", want, err)
+		}
+	}
+	if _, err := loadFlows(t, "ledger:\n  remote: git@host:o/l.git\n  keep: 90d\n"); err != nil {
+		t.Errorf("a remote and a keep in days are taken: %v", err)
+	}
+}

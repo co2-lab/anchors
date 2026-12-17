@@ -6,6 +6,7 @@ package config
 
 import (
 	"fmt"
+	"strconv"
 	"strings"
 )
 
@@ -76,6 +77,49 @@ func validatePublish(p *Publish) error {
 	}
 	if p.Repo != "" && strings.Count(p.Repo, "/") != 1 {
 		return fmt.Errorf("publish.repo %q is not owner/name", p.Repo)
+	}
+	return nil
+}
+
+// Ledger is a repository apart for what the CI records and only a reader asks for: the check's
+// whole result of each commit, kept as git notes. The notes name commits by hash, so the
+// ledger holds no code and the project's repository does not grow with them. With no ledger,
+// the notes live in the project's own origin.
+type Ledger struct {
+	// Remote is the ledger's git URL, or a path.
+	Remote string `yaml:"remote"`
+	// TokenEnv is the environment variable holding a token to push and fetch over https — the
+	// CI's own token reaches its repository alone. Empty: git's own credentials.
+	TokenEnv string `yaml:"token_env,omitempty"`
+	// Keep is how long a note is kept, in days (`90d`); empty keeps every note.
+	Keep string `yaml:"keep,omitempty"`
+}
+
+// KeepDays is how many days a note is kept; 0 keeps every note.
+func (l *Ledger) KeepDays() int {
+	if l == nil || l.Keep == "" {
+		return 0
+	}
+	n, err := strconv.Atoi(strings.TrimSuffix(l.Keep, "d"))
+	if err != nil {
+		return 0
+	}
+	return n
+}
+
+// validateLedger refuses a ledger with no remote, or a keep that is no count of days.
+func validateLedger(l *Ledger) error {
+	if l == nil {
+		return nil
+	}
+	if strings.TrimSpace(l.Remote) == "" {
+		return fmt.Errorf("ledger.remote is empty: name the repository the CI's results go to (a git URL or a path), or remove the ledger block to keep them in origin")
+	}
+	if l.Keep != "" {
+		n, err := strconv.Atoi(strings.TrimSuffix(l.Keep, "d"))
+		if err != nil || n <= 0 || !strings.HasSuffix(l.Keep, "d") {
+			return fmt.Errorf("ledger.keep %q is no count of days: write it as 90d, or leave it out to keep every note", l.Keep)
+		}
 	}
 	return nil
 }

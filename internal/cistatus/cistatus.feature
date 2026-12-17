@@ -43,3 +43,15 @@ Feature: CommitStatus — each gate's outcome as a commit status, on GitHub, Git
     Given two clones of a remote noting two commits, and a third clone reading
     When both push their notes, the second after the first, and the reader fetches
     Then the reader reads both notes, and a rewritten note replaces the old one
+
+  @CMSTC-B06 @unit-level
+  Scenario: The notes go to the ledger the project declares, authenticated by its token over https, else to origin
+    Given no ledger, an https ledger with a token, and an ssh ledger
+    When the remote and its options are resolved
+    Then origin uses git's credentials, the https ledger replaces its host's header with the token by the environment, never shown in an error, and ssh uses no token
+
+  @CMSTC-B07 @unit-level
+  Scenario: Notes older than the ledger keeps, or of commits gone, are dropped and the notes' history rewritten
+    Given fifty writes of notes on an old and a recent commit, and a note of a commit since collected
+    When the notes are pruned with no keep, then keeping 90 days
+    Then nothing goes with no keep; then the old and the gone notes go, the recent stays, and the notes' history is one commit

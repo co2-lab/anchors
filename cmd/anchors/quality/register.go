@@ -14,6 +14,7 @@ func Register(root *cobra.Command) {
 	root.AddCommand(newStatusCmd())
 	root.AddCommand(newStaleCmd())
 	root.AddCommand(newDriftCmd())
+	root.AddCommand(newHistoryCmd())
 	root.AddCommand(newAffectedTestsCmd())
 	root.AddCommand(newCoverageCmd())
 	root.AddCommand(newReportCmd())

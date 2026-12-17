@@ -804,3 +804,9 @@ Feature: CheckGatePipeline — confronts the map's nodes against the declared ga
     Given a CI clone that published a note with a divergence, and another clone of the same commit
     When the other clone reads the CI's last check as JSON
     Then it gets the note, the divergence included
+
+  @CGPCH-B119 @unit-level
+  Scenario: With a ledger, the note goes to it and is read from it, and origin holds none
+    Given a project with a ledger apart, and a CI clone that published a note
+    When another clone reads the CI's last check
+    Then origin holds no note and the reader gets the ledger's, its finding included

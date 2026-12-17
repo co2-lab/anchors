@@ -90,6 +90,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkMinVersion(cfg)...)
 	r.Findings = append(r.Findings, checkSignalsUntracked(root)...)
 	r.Findings = append(r.Findings, checkSpellcheckExcludes(cfg, root)...)
+	r.Findings = append(r.Findings, checkLedger(cfg, root)...)
 	r.Findings = append(r.Findings, checkPropagationPending(cfg, root)...)
 	r.Findings = append(r.Findings, checkConcerns(cfg, g)...)
 	r.Findings = append(r.Findings, checkFlowDeclared(cfg)...)
@@ -323,6 +324,24 @@ func checkSpellcheckExcludes(cfg *config.Config, root string) []Finding {
 		out = append(out, Finding{"spellcheck-reads-anchors", Warn, name, i18n.T("health.spellcheck_reads_anchors", name, initx.TyposRun(), mapx.SignalsDir)})
 	}
 	return out
+}
+
+// checkLedger notes where the CI's notes grow: in the project's own repository when it has
+// them and declares no ledger, or forever in a ledger with no keep.
+func checkLedger(cfg *config.Config, root string) []Finding {
+	if cfg == nil {
+		return nil
+	}
+	if cfg.Ledger == nil {
+		if exec.Command("git", "-C", root, "rev-parse", "-q", "--verify", "refs/notes/anchors").Run() != nil {
+			return nil
+		}
+		return []Finding{{"ledger-undeclared", Info, "ledger", i18n.T("health.ledger_undeclared")}}
+	}
+	if cfg.Ledger.KeepDays() == 0 {
+		return []Finding{{"ledger-keeps-forever", Info, "ledger", i18n.T("health.ledger_keeps_forever")}}
+	}
+	return nil
 }
 
 // SignalDeltasToCompact is how many signal deltas the doctor lets pile up before it suggests

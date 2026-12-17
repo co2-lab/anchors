@@ -206,6 +206,7 @@ timing-metrics flag's own spec; what the measurement shows is stated here.
 | `CGPCH-B81` | Times are rounded to what a decision needs: to ten milliseconds from one second up, to a tenth of a millisecond from one millisecond up, and to the microsecond below. |
 | `CGPCH-B117` | With `--publish` and `publish.notes` on, the check's whole result — the last check's shape, `source: ci`, the commit, every gate's counts and at most `note_findings` findings per gate, the rest counted in `findingsOmitted` — is kept as the commit's git note and pushed; a note that cannot be kept or pushed is said, with the permission the job needs, and changes no verdict. (`noteOf`, `publishNote`) |
 | `CGPCH-B118` | `--last --ci` reads the CI's note of the commit first, fetched from origin, findings included; with none, or one it cannot read, it reads the statuses. (`ciNote`, `printCIResult`) |
+| `CGPCH-B119` | With `ledger:`, the note goes to the ledger and `--last --ci` reads it from there; origin holds none. After the push the old notes are pruned as the ledger keeps them, and a prune that fails is said and changes nothing. (`publishNote`, `ciNote`) |
 
 ## Invariants
 

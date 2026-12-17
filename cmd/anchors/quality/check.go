@@ -2857,16 +2857,23 @@ func publishNote(root string, cfg *config.Config, r CheckReport, sha string) err
 	if err := cistatus.WriteNote(root, sha, b); err != nil {
 		return err
 	}
-	if err := cistatus.PushNote(root, "origin"); err != nil {
+	remote := cistatus.LedgerRemote(cfg.Ledger)
+	if err := cistatus.PushNote(root, remote); err != nil {
 		return err
 	}
-	fmt.Println(i18n.T("check.note_published", len(lc.Findings), shortSHA(sha), cistatus.NotesRef))
+	fmt.Println(i18n.T("check.note_published", len(lc.Findings), shortSHA(sha), remote.URL))
+	if n, err := cistatus.PruneNotes(root, remote, cfg.Ledger.KeepDays(), time.Now()); err != nil {
+		fmt.Fprintln(os.Stderr, i18n.T("check.note_prune_failed", err))
+	} else if n > 0 {
+		fmt.Println(i18n.T("check.note_pruned", n, cfg.Ledger.KeepDays()))
+	}
 	return nil
 }
 
-// ciNote is the CI's note of the commit, fetched from origin: nil when there is none.
-func ciNote(root, sha string) *LastCheck {
-	_ = cistatus.FetchNotes(root, "origin") // @resilient: no remote notes yet — the local ones, or the statuses, answer
+// ciNote is the CI's note of the commit, fetched from the ledger — origin when the project
+// declares none —: nil when there is none.
+func ciNote(root string, cfg *config.Config, sha string) *LastCheck {
+	_ = cistatus.FetchNotes(root, cistatus.LedgerRemote(cfg.Ledger)) // @resilient: no remote notes yet — the local ones, or the statuses, answer
 	b, ok := cistatus.ReadNote(root, sha)
 	if !ok {
 		return nil
@@ -2896,7 +2903,7 @@ func printCICheck(root string, asJSON bool) error {
 	}
 	sha := gitHead(root)
 	// The note first: the whole result, findings included. The statuses carry the counts alone.
-	if lc := ciNote(root, sha); lc != nil {
+	if lc := ciNote(root, cfg, sha); lc != nil {
 		return printCIResult(*lc, sha, asJSON)
 	}
 	t := cistatus.Resolve(cfg.Publish)

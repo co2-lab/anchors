@@ -425,6 +425,35 @@ um fork recebe um token só de leitura: a nota não é enviada, o check avisa, e
 
 ---
 
+## `ledger` — um repositório à parte para os resultados do CI
+
+```yaml
+ledger:
+  remote: https://github.com/acme/app-ledger.git   # uma URL git ou um caminho
+  token_env: ANCHORS_LEDGER_TOKEN                  # um token que pode enviar para lá, por https
+  keep: 90d                                        # dias que uma nota fica; sem isso, para sempre
+```
+
+As notas do CI — o resultado inteiro de cada commit — vão para este repositório em vez do origin
+do projeto, e o `anchors check --last --ci` e o `anchors history` as leem de lá. As notas nomeiam
+commits pelo hash, então o ledger não guarda código, e o repositório do projeto não cresce com
+elas. Crie um repositório vazio para ele. O token do próprio CI só alcança o repositório do
+projeto: dê ao job um token que possa enviar para o ledger — de um GitHub App ou pessoal — na
+variável que `token_env` nomeia: o workflow que o `anchors init` escreve passa o secret
+`ANCHORS_LEDGER_TOKEN` nessa variável. Quem lê precisa de acesso de leitura a ele.
+
+Com `keep`, quando o histórico das notas passa de 50 gravações, o CI tira as notas de commits
+mais antigos que o prazo, ou que o repositório já não tem, e reescreve o histórico das notas para
+que saiam de vez — senão o git guarda a nota removida nesse histórico. A reescrita é enviada com
+lease, então uma nota que outro job enviou no meio do caminho nunca se perde.
+
+O `anchors history` lê as notas ao longo de uma branch: o resultado de cada commit, ou as
+contagens de um gate commit a commit (`--gate`), com os achados (`--findings`), ou em JSON
+(`anchors.history/v1`). O histórico não precisa de merge: um merge traz os commits da outra
+branch, e as notas deles junto.
+
+---
+
 ## `test_bypass` — o que o código pula enquanto um teste roda
 
 ```yaml

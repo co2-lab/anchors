@@ -9,10 +9,13 @@
 package cistatus
 
 import (
+	"bufio"
 	"bytes"
+	"encoding/base64"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"net/http"
 	"os"
 	"os/exec"
@@ -257,20 +260,78 @@ const NotesRef = "refs/notes/anchors"
 // notesName is the ref as `git notes --ref` takes it.
 const notesName = "anchors"
 
+// Remote is where the notes go and come from: the ledger — a repository apart —, or origin.
+// Token, when set, authenticates over https: the CI's own token reaches its repository alone.
+type Remote struct {
+	URL   string
+	Token string
+}
+
+// Origin is the project's own remote.
+var Origin = Remote{URL: "origin"}
+
+// LedgerRemote is the ledger the project declares, else origin.
+func LedgerRemote(l *config.Ledger) Remote {
+	if l == nil || l.Remote == "" {
+		return Origin
+	}
+	r := Remote{URL: l.Remote}
+	if l.TokenEnv != "" {
+		r.Token = Env(l.TokenEnv)
+	}
+	return r
+}
+
+// env is what git needs to reach the remote: with a token over https, a header of its own for
+// the remote's host, replacing what the runner set for it (actions/checkout sets the token of
+// the project's repository, which another repository refuses). It goes by GIT_CONFIG_* in the
+// environment, so the token is in no process's arguments.
+func (r Remote) env() []string {
+	if r.Token == "" || !strings.HasPrefix(r.URL, "https://") {
+		return nil
+	}
+	host := r.URL
+	if i := strings.Index(host[len("https://"):], "/"); i >= 0 {
+		host = host[:len("https://")+i+1]
+	}
+	auth := base64.StdEncoding.EncodeToString([]byte("x-access-token:" + r.Token))
+	key := "http." + host + ".extraheader"
+	return []string{"GIT_CONFIG_COUNT=2",
+		"GIT_CONFIG_KEY_0=" + key, "GIT_CONFIG_VALUE_0=",
+		"GIT_CONFIG_KEY_1=" + key, "GIT_CONFIG_VALUE_1=AUTHORIZATION: basic " + auth}
+}
+
 // git runs git in root as a neutral author: a CI runner has none configured, and a note's
 // commit names no person.
 func git(root string, stdin []byte, args ...string) ([]byte, error) {
+	return gitEnv(root, nil, stdin, args...)
+}
+
+func gitEnv(root string, env []string, stdin []byte, args ...string) ([]byte, error) {
 	cmd := exec.Command("git", append([]string{"-C", root, "-c", "user.name=anchors", "-c", "user.email=anchors@localhost"}, args...)...)
 	if stdin != nil {
 		cmd.Stdin = bytes.NewReader(stdin)
+	}
+	if env != nil {
+		cmd.Env = append(os.Environ(), env...)
 	}
 	var stderr bytes.Buffer
 	cmd.Stderr = &stderr
 	out, err := cmd.Output()
 	if err != nil {
-		return out, fmt.Errorf("git %s: %w: %s", strings.Join(args, " "), err, strings.TrimSpace(stderr.String()))
+		return out, fmt.Errorf("git %s: %w: %s", strings.Join(args, " "), err, redact(strings.TrimSpace(stderr.String())))
 	}
 	return out, nil
+}
+
+var basicAuthRE = regexp.MustCompile(`(?i)basic [A-Za-z0-9+/=]+`)
+
+// redact keeps a token out of an error.
+func redact(s string) string { return basicAuthRE.ReplaceAllString(s, "basic ***") }
+
+// remoteGit runs git with what reaching the remote needs.
+func remoteGit(root string, r Remote, args ...string) ([]byte, error) {
+	return gitEnv(root, r.env(), nil, args...)
 }
 
 // WriteNote keeps content as the note of commit sha, replacing the one it had.
@@ -279,19 +340,32 @@ func WriteNote(root, sha string, content []byte) error {
 	return err
 }
 
+// fetchRemoteNotes brings the remote's notes to refs/notes/anchors-remote and returns the
+// commit they are at; empty when the remote has none.
+func fetchRemoteNotes(root string, r Remote) string {
+	if _, err := remoteGit(root, r, "fetch", "-q", r.URL, "+"+NotesRef+":refs/notes/anchors-remote"); err != nil {
+		return "" // @resilient: the remote holds no notes yet
+	}
+	out, err := git(root, nil, "rev-parse", "refs/notes/anchors-remote")
+	if err != nil {
+		return ""
+	}
+	return strings.TrimSpace(string(out))
+}
+
 // PushNote sends the notes to the remote. Another job may have pushed notes meanwhile: the
 // push is then refused, theirs are fetched and merged — a commit both noted keeps ours, the
 // latest run — and the push tried again, three times in all.
-func PushNote(root, remote string) error {
+func PushNote(root string, r Remote) error {
 	var err error
 	for try := 0; try < 3; try++ {
-		if _, err = git(root, nil, "push", remote, NotesRef+":"+NotesRef); err == nil {
+		if _, err = remoteGit(root, r, "push", "-q", r.URL, NotesRef+":"+NotesRef); err == nil {
 			return nil
 		}
-		if _, ferr := git(root, nil, "fetch", remote, "+"+NotesRef+":refs/notes/anchors-remote"); ferr != nil {
-			continue // @resilient: the remote has no notes yet, or cannot be read — the next push says why
+		if fetchRemoteNotes(root, r) == "" {
+			continue
 		}
-		if _, merr := git(root, nil, "notes", "--ref="+notesName, "merge", "-s", "ours", "anchors-remote"); merr != nil {
+		if _, merr := git(root, nil, "notes", "--ref="+notesName, "merge", "-q", "-s", "ours", "anchors-remote"); merr != nil {
 			return merr
 		}
 	}
@@ -300,9 +374,120 @@ func PushNote(root, remote string) error {
 
 // FetchNotes brings the remote's notes over the local ones: on a reader's machine they are the
 // CI's, never written there.
-func FetchNotes(root, remote string) error {
-	_, err := git(root, nil, "fetch", "-q", remote, "+"+NotesRef+":"+NotesRef)
+func FetchNotes(root string, r Remote) error {
+	_, err := remoteGit(root, r, "fetch", "-q", r.URL, "+"+NotesRef+":"+NotesRef)
 	return err
+}
+
+// PruneEvery is how many writes the notes' history takes before a prune looks at it: a prune
+// reads the date of every noted commit, and doing it at every run would cost more than the
+// notes it saves.
+const PruneEvery = 50
+
+// PruneNotes drops the notes of commits older than keepDays, or that the repository no longer
+// has, and rewrites the notes' history as one commit holding the rest: git keeps a removed
+// note in the history otherwise, and the ledger would grow forever. It pushes with a lease, so
+// a note another job pushed meanwhile is never lost — that prune waits for the next run.
+// Nothing is done before the history holds PruneEvery writes.
+func PruneNotes(root string, r Remote, keepDays int, now time.Time) (removed int, err error) {
+	if keepDays <= 0 {
+		return 0, nil
+	}
+	if out, err := git(root, nil, "rev-list", "--count", NotesRef); err != nil {
+		return 0, nil // @resilient: no notes yet
+	} else if n, _ := strconv.Atoi(strings.TrimSpace(string(out))); n < PruneEvery {
+		return 0, nil
+	}
+	lease := fetchRemoteNotes(root, r)
+	if lease != "" {
+		if _, err := git(root, nil, "notes", "--ref="+notesName, "merge", "-q", "-s", "ours", "anchors-remote"); err != nil {
+			return 0, err
+		}
+	}
+	list, err := git(root, nil, "notes", "--ref="+notesName, "list")
+	if err != nil {
+		return 0, err
+	}
+	var commits []string
+	for _, line := range strings.Split(strings.TrimSpace(string(list)), "\n") {
+		if f := strings.Fields(line); len(f) == 2 {
+			commits = append(commits, f[1])
+		}
+	}
+	dates := commitTimes(root, commits)
+	cutoff := now.AddDate(0, 0, -keepDays).Unix()
+	var old []string
+	for _, c := range commits {
+		if t, ok := dates[c]; !ok || t < cutoff {
+			old = append(old, c)
+		}
+	}
+	if len(old) == 0 {
+		return 0, nil
+	}
+	if _, err := git(root, nil, append([]string{"notes", "--ref=" + notesName, "remove", "--ignore-missing"}, old...)...); err != nil {
+		return 0, err
+	}
+	tree, err := git(root, nil, "rev-parse", NotesRef+"^{tree}")
+	if err != nil {
+		return 0, err
+	}
+	root1, err := git(root, nil, "commit-tree", strings.TrimSpace(string(tree)), "-m", fmt.Sprintf("anchors: notes of the last %d days", keepDays))
+	if err != nil {
+		return 0, err
+	}
+	if _, err := git(root, nil, "update-ref", NotesRef, strings.TrimSpace(string(root1))); err != nil {
+		return 0, err
+	}
+	if _, err := remoteGit(root, r, "push", "-q", "--force-with-lease="+NotesRef+":"+lease, r.URL, NotesRef+":"+NotesRef); err != nil {
+		return 0, err
+	}
+	return len(old), nil
+}
+
+// commitTimes is the committer time of each commit the repository has, read in one process; a
+// commit it lacks has none.
+func commitTimes(root string, commits []string) map[string]int64 {
+	out := map[string]int64{}
+	if len(commits) == 0 {
+		return out
+	}
+	cmd := exec.Command("git", "-C", root, "cat-file", "--batch")
+	cmd.Stdin = strings.NewReader(strings.Join(commits, "\n") + "\n")
+	b, err := cmd.Output()
+	if err != nil {
+		return out
+	}
+	rd := bufio.NewReader(bytes.NewReader(b))
+	for _, c := range commits {
+		header, err := rd.ReadString('\n')
+		if err != nil {
+			break
+		}
+		f := strings.Fields(header)
+		if len(f) != 3 {
+			continue // "<sha> missing"
+		}
+		size, _ := strconv.Atoi(f[2])
+		body := make([]byte, size+1)
+		if _, err := io.ReadFull(rd, body); err != nil {
+			break
+		}
+		if f[1] != "commit" {
+			continue
+		}
+		for _, line := range strings.Split(string(body), "\n") {
+			if strings.HasPrefix(line, "committer ") {
+				parts := strings.Fields(line)
+				if len(parts) >= 2 {
+					t, _ := strconv.ParseInt(parts[len(parts)-2], 10, 64)
+					out[c] = t
+				}
+				break
+			}
+		}
+	}
+	return out
 }
 
 // ReadNote is the note of commit sha; ok=false when it has none.

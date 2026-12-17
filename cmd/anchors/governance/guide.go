@@ -259,6 +259,7 @@ while the fix does not come.
   anchors check --all               runs the gates over everything
   anchors guide gates [<gate>]      the gates: what each measures, whether it bars, the ways out
   anchors ingest --junit/--lcov     ingests test signals from the runner (execution/coverage)
+  anchors history [--gate <g>]      the CI's results commit by commit (the notes in the ledger/origin)
   anchors map compact-signals       folds the signal deltas (anchors.signals.d/, one per commit
                                     that measured) into anchors.signals.jsonl — default branch only
   anchors coverage [<spec>]         coverage by scenario (requirement proven?) and by line

@@ -5,7 +5,9 @@
 package cistatus
 
 import (
+	"encoding/base64"
 	"encoding/json"
+	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -14,6 +16,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/shell"
@@ -163,15 +166,15 @@ func TestNotes(t *testing.T) {
 	if err := WriteNote(b, two, []byte(`{"n":2}`)); err != nil {
 		t.Fatal(err)
 	}
-	if err := PushNote(a, "origin"); err != nil {
+	if err := PushNote(a, Origin); err != nil {
 		t.Fatal(err)
 	}
-	if err := PushNote(b, "origin"); err != nil {
+	if err := PushNote(b, Origin); err != nil {
 		t.Fatalf("the second job's push merges the first's notes: %v", err)
 	}
 	reader := filepath.Join(dir, "reader")
 	run(dir, "clone", "-q", remote, reader)
-	if err := FetchNotes(reader, "origin"); err != nil {
+	if err := FetchNotes(reader, Origin); err != nil {
 		t.Fatal(err)
 	}
 	for sha, want := range map[string]string{one: `{"n":1}`, two: `{"n":2}`} {
@@ -185,5 +188,106 @@ func TestNotes(t *testing.T) {
 	}
 	if got, _ := ReadNote(a, one); strings.TrimSpace(string(got)) != `{"n":3}` {
 		t.Errorf("the note is replaced: %q", got)
+	}
+}
+
+func TestLedgerRemote(t *testing.T) {
+	t.Run("CMSTC-B06: The notes go to the ledger the project declares, authenticated by its token over https, else to origin", func(t *testing.T) {})
+	env(t, map[string]string{"LEDGER_TOKEN": "s3cret"})
+	if r := LedgerRemote(nil); r != Origin || r.env() != nil {
+		t.Errorf("no ledger: origin, git's own credentials: %+v", r)
+	}
+	r := LedgerRemote(&config.Ledger{Remote: "https://github.com/acme/ledger.git", TokenEnv: "LEDGER_TOKEN"})
+	env := strings.Join(r.env(), "\n")
+	if r.Token != "s3cret" || !strings.Contains(env, "GIT_CONFIG_KEY_0=http.https://github.com/.extraheader\nGIT_CONFIG_VALUE_0=\n") ||
+		!strings.Contains(env, "GIT_CONFIG_VALUE_1=AUTHORIZATION: basic "+base64Of("x-access-token:s3cret")) {
+		t.Errorf("the host's header replaced by the ledger's token, by the environment: %s", env)
+	}
+	if got := redact("fatal: AUTHORIZATION: basic " + base64Of("x-access-token:s3cret")); strings.Contains(got, base64Of("x-access-token:s3cret")) {
+		t.Errorf("an error never carries the token: %s", got)
+	}
+	if (Remote{URL: "git@github.com:acme/ledger.git", Token: "t"}).env() != nil {
+		t.Error("over ssh the token is not used")
+	}
+	// the header reaches git: a push to an https remote that does not exist fails, and its
+	// error never shows the token
+	_, err := remoteGit(t.TempDir(), Remote{URL: "https://127.0.0.1:1/x.git", Token: "s3cret"}, "ls-remote", "https://127.0.0.1:1/x.git")
+	if err == nil || strings.Contains(err.Error(), "s3cret") || strings.Contains(err.Error(), base64Of("x-access-token:s3cret")) {
+		t.Errorf("a failed reach names no token: %v", err)
+	}
+}
+
+func base64Of(s string) string { return base64.StdEncoding.EncodeToString([]byte(s)) }
+
+func TestPruneNotes(t *testing.T) {
+	t.Run("CMSTC-B07: Notes older than the ledger keeps, or of commits gone, are dropped and the notes' history rewritten", func(t *testing.T) {})
+	dir := t.TempDir()
+	run := func(root string, date string, args ...string) string {
+		t.Helper()
+		c := exec.Command("git", append([]string{"-C", root, "-c", "user.email=t@t", "-c", "user.name=t"}, args...)...)
+		c.Env = append(shell.WithoutRepoEnv(os.Environ()), "GIT_CONFIG_GLOBAL=/dev/null", "GIT_AUTHOR_DATE="+date, "GIT_COMMITTER_DATE="+date)
+		out, err := c.CombinedOutput()
+		if err != nil {
+			t.Skipf("git %v: %v %s", args, err, out)
+		}
+		return strings.TrimSpace(string(out))
+	}
+	ledger := filepath.Join(dir, "ledger.git")
+	run(dir, "2026-01-01T00:00:00Z", "init", "-q", "--bare", ledger)
+	ci := filepath.Join(dir, "ci")
+	run(dir, "2026-01-01T00:00:00Z", "init", "-q", ci)
+	run(ci, "2026-01-01T00:00:00Z", "commit", "-q", "--allow-empty", "-m", "old")
+	old := run(ci, "2026-01-01T00:00:00Z", "rev-parse", "HEAD")
+	run(ci, "2026-12-10T00:00:00Z", "commit", "-q", "--allow-empty", "-m", "new")
+	recent := run(ci, "2026-12-10T00:00:00Z", "rev-parse", "HEAD")
+	r := Remote{URL: ledger}
+	now := time.Date(2026, 12, 17, 0, 0, 0, 0, time.UTC)
+	if n, err := PruneNotes(ci, r, 90, now); n != 0 || err != nil {
+		t.Fatalf("no notes, nothing: %d %v", n, err)
+	}
+	for i := 0; i < PruneEvery; i++ {
+		for _, sha := range []string{old, recent} {
+			if err := WriteNote(ci, sha, []byte(fmt.Sprintf(`{"run":%d}`, i))); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	// a note of a commit the repository no longer has: a branch noted, then deleted and collected
+	run(ci, "2026-12-12T00:00:00Z", "checkout", "-q", "-b", "gone")
+	run(ci, "2026-12-12T00:00:00Z", "commit", "-q", "--allow-empty", "-m", "gone")
+	gone := run(ci, "2026-12-12T00:00:00Z", "rev-parse", "HEAD")
+	if err := WriteNote(ci, gone, []byte(`{}`)); err != nil {
+		t.Fatal(err)
+	}
+	run(ci, "2026-12-12T00:00:00Z", "checkout", "-q", "-")
+	run(ci, "2026-12-12T00:00:00Z", "branch", "-q", "-D", "gone")
+	run(ci, "2026-12-12T00:00:00Z", "reflog", "expire", "--expire=now", "--all")
+	run(ci, "2026-12-12T00:00:00Z", "gc", "-q", "--prune=now")
+	if err := PushNote(ci, r); err != nil {
+		t.Fatal(err)
+	}
+	if n, err := PruneNotes(ci, r, 0, now); n != 0 || err != nil {
+		t.Errorf("no keep, nothing dropped: %d %v", n, err)
+	}
+	n, err := PruneNotes(ci, r, 90, now)
+	if err != nil || n != 2 {
+		t.Fatalf("the old commit's note and the gone commit's dropped: %d %v", n, err)
+	}
+	reader := filepath.Join(dir, "reader")
+	run(dir, "2026-12-17T00:00:00Z", "clone", "-q", ci, reader)
+	if err := FetchNotes(reader, r); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := ReadNote(reader, old); ok {
+		t.Error("the old note is gone from the ledger")
+	}
+	if _, ok := ReadNote(reader, recent); !ok {
+		t.Error("the recent note stays")
+	}
+	if count := run(reader, "2026-12-17T00:00:00Z", "rev-list", "--count", NotesRef); count != "1" {
+		t.Errorf("the notes' history is one commit, so the dropped note is gone for good: %s", count)
+	}
+	if _, ok := ReadNote(reader, gone); ok {
+		t.Error("the gone commit's note is gone")
 	}
 }
