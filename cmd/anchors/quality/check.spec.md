@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CGPCH
-  updated_at: 2026-12-14
+  updated_at: 2026-12-17
   layer: comando
 -->
 # CheckGatePipeline — confronts the map's nodes against the declared gates, records the verdicts and reports the profile
@@ -71,6 +71,7 @@ timing-metrics flag's own spec; what the measurement shows is stated here.
 | `CGPCH-B113` | Judgments asked again only because their ruler changed are queued at most `judgment_batch` per gate per check, the first by target; the rest wait for a later check, and the check says how many wait and how to change the batch. Judgments asked because the target changed are always queued. (`heldRejudgments`, `enqueueJudgmentsBatched`) |
 | `CGPCH-B114` | `--publish` posts each gate's outcome, and the check's as a whole (`check`), as commit statuses on `--sha` or HEAD, where `publish:` or the CI's environment says (CMSTC); a failure to post is said and changes no verdict. (`publishStatuses`, `gitHead`) |
 | `CGPCH-B115` | `--last --ci` reads the statuses the CI published for this commit — the latest of each gate, its counts read back, passed while none failed and the check's own passed — and prints them as the last check, `source: ci`; with none published it says so and exits 4. (`printCICheck`, `repoFromRemote`) |
+| `CGPCH-B116` | The scope of many changed files is resolved over one index of the map's edges, one index of the tests' stamps and one reader of the base, built once for all of them, and selects the same nodes as each file resolved alone. Built per file, the selection grew with the change times the map: 18 minutes over 4,600 files of a large project, before any gate ran. (`selection`, `newSelection`) |
 
 ### Gate selection — which gates are charged
 

@@ -823,7 +823,7 @@ func TestImpactOfBringsTheTestsThatStampTheChangedFile(t *testing.T) {
 		g.Nodes = append(g.Nodes, mapx.Node{ID: name, Kind: kind})
 	}
 
-	ids, err := impactOf(g, &config.Config{}, filepath.Join(root, "src/hooks/balance.ts"), root)
+	ids, err := impactOf(g, &config.Config{}, filepath.Join(root, "src/hooks/balance.ts"), root, newSelection(g, root))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -837,6 +837,34 @@ func TestImpactOfBringsTheTestsThatStampTheChangedFile(t *testing.T) {
 	if has["src/screens/Other.test.tsx"] {
 		t.Errorf("a test with no stamp on the module entered its impact: %v", ids)
 	}
+
+	t.Run("CGPCH-B116: The scope of many changed files shares one selection", func(t *testing.T) {
+		changed := []string{filepath.Join(root, "src/hooks/balance.ts"), filepath.Join(root, "src/screens/Other.test.tsx")}
+		nodes, scope, err := selectNodes(g, &config.Config{}, false, changed, root)
+		if err != nil {
+			t.Fatal(err)
+		}
+		got := map[string]bool{}
+		for _, n := range nodes {
+			got[n.ID] = true
+		}
+		alone := map[string]bool{}
+		for _, c := range changed {
+			ids, err := impactOf(g, &config.Config{}, c, root, newSelection(g, root))
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, id := range ids {
+				alone[id] = true
+			}
+		}
+		if !got["src/screens/Home.test.tsx"] || len(got) != len(alone) {
+			t.Errorf("the shared selection picked %v; each file alone %v", got, alone)
+		}
+		if scope != "--changed (2 files)" {
+			t.Errorf("scope %q", scope)
+		}
+	})
 }
 
 // ── gate selection ──────────────────────────────────────────────────────────────────
@@ -2121,7 +2149,7 @@ func TestImpactOfBringsTheUnitsPiecesOfAGoUnit(t *testing.T) {
 		"py/baz.py":      {"py/baz_test.py"},
 	}
 	for changed, want := range cases {
-		ids, err := impactOf(g, goTSPy, filepath.Join(root, changed), root)
+		ids, err := impactOf(g, goTSPy, filepath.Join(root, changed), root, newSelection(g, root))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -3053,7 +3081,7 @@ func TestImpactOfAHeaderLayerSpecBringsItsOverriddenPieces(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(root, "svc", "id", "get.spec.md"), []byte("<!-- @anchors\n  code: GTPRF\n  layer: handler\n-->\n# Get\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	ids, err := impactOf(g, cfg, filepath.Join(root, "svc", "id", "get.spec.md"), root)
+	ids, err := impactOf(g, cfg, filepath.Join(root, "svc", "id", "get.spec.md"), root, newSelection(g, root))
 	if err != nil {
 		t.Fatal(err)
 	}

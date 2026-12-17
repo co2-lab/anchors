@@ -7,6 +7,7 @@ package mapx
 import (
 	"reflect"
 	"slices"
+	"strings"
 	"testing"
 )
 
@@ -287,3 +288,38 @@ func TestAnalyzeImpactHeld_climbsOneStep(t *testing.T) {
 		t.Errorf("what it depends on is as before: %v", held.Propagate)
 	}
 }
+
+func TestImpactAnalyzer_answersAsTheOneOff(t *testing.T) {
+	t.Run("IMANM-B12: An analyzer built once answers the impact of every node as the one-off analysis does", func(t *testing.T) {})
+	g := &Graph{
+		Nodes: []Node{{ID: "fmt.ts"}, {ID: "Screen.tsx"}, {ID: "Screen.VR.yaml"}, {ID: "dep.ts"}},
+		Edges: []Edge{
+			{From: "Screen.tsx", To: "fmt.ts", Type: EdgeDependsOn},
+			{From: "Screen.VR.yaml", To: "Screen.tsx", Type: EdgeDependsOn},
+			{From: "fmt.ts", To: "dep.ts", Type: EdgeDependsOn},
+		},
+	}
+	a := g.Analyzer()
+	want := map[string][3]string{ // propagate | whole validation | held validation
+		"fmt.ts":         {"[dep.ts]", "[Screen.VR.yaml Screen.tsx]", "[Screen.tsx]"},
+		"Screen.tsx":     {"[dep.ts fmt.ts]", "[Screen.VR.yaml]", "[Screen.VR.yaml]"},
+		"Screen.VR.yaml": {"[Screen.tsx dep.ts fmt.ts]", "[]", "[]"},
+		"dep.ts":         {"[]", "[Screen.VR.yaml Screen.tsx fmt.ts]", "[fmt.ts]"},
+	}
+	for id, w := range want {
+		whole, held := a.Impact(id), a.Held(id)
+		got := [3]string{show(whole.Propagate), show(whole.Validate), show(held.Validate)}
+		if got != w {
+			t.Errorf("%s: %v, want %v", id, got, w)
+		}
+		if show(held.Propagate) != w[0] {
+			t.Errorf("%s held propagates as whole: %v", id, held.Propagate)
+		}
+	}
+	// asked again, the same index answers the same
+	if show(a.Impact("fmt.ts").Validate) != want["fmt.ts"][1] {
+		t.Error("a second question changed the answer")
+	}
+}
+
+func show(ids []string) string { return "[" + strings.Join(ids, " ") + "]" }

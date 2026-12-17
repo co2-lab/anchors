@@ -2,7 +2,7 @@
 # @anchors
 #   code: CHFTA
 #   ref: CGPCH
-#   updated_at: 2026-12-14
+#   updated_at: 2026-12-17
 #   layer: feature
 
 @CGPCH
@@ -786,3 +786,9 @@ Feature: CheckGatePipeline — confronts the map's nodes against the declared ga
     Given a queue with judgments for a confronted target and for one an earlier sweep left
     When the pending judgments of the check are counted
     Then only the confronted target's judgment counts
+
+  @CGPCH-B116 @unit-level
+  Scenario: The scope of many changed files shares one selection
+    Given a map whose changed module is stamped by a test
+    When the scope of the change is resolved through the shared selection
+    Then the test stamping the module is among the selected nodes, as when the file is resolved alone

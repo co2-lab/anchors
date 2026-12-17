@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:4b67f75233605239 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:2169d45155514295 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -3000,6 +3000,8 @@ is what the test proves.
 
 - [An incremental check is barred only by its own targets' judgments](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B111`
 
+- [The scope of many changed files shares one selection](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B116`
+
 - [The scenarios of one spec are listed as proven or not](layers/comando.md#cvcmc--coveragecommand--answers-the-confidence-questions-from-the-ingested-signals-by-scenario-by-line-of-the-diff-and-the-delta) `CVCMC-B01`
 
 - [A code another unit owns, cited in prose, is not a declared scenario](layers/comando.md#cvcmc--coveragecommand--answers-the-confidence-questions-from-the-ingested-signals-by-scenario-by-line-of-the-diff-and-the-delta) `CVCMC-B02`
@@ -5590,6 +5592,8 @@ is what the test proves.
 
 - [A stamp holds in the merge that brings its branch in](layers/gate.md#mcstm--mockstamped--the-double-carries-the-mark-of-the-snippet-it-replaces-and-the-gate-recomputes-it) `MCSTM-B25`
 
+- [The stamp index reads each test once and answers every module](layers/gate.md#mcstm--mockstamped--the-double-carries-the-mark-of-the-snippet-it-replaces-and-the-gate-recomputes-it) `MCSTM-B26`
+
 - [A double with no tie fails and the verdict names the loose module](layers/gate.md#mctym--mocktyped--every-test-double-must-derive-from-the-module-it-replaces) `MCTYM-B01`
 
 - [A double whose factory carries the declared tie passes](layers/gate.md#mctym--mocktyped--every-test-double-must-derive-from-the-module-it-replaces) `MCTYM-B02`
@@ -7626,6 +7630,8 @@ is what the test proves.
 
 - [The paths a file had before are read from the history and the moves since HEAD](layers/infra.md#gtmtg--gitmeta--what-git-knows-about-the-files-last-commit-dates-pending-changes-head-dirty-count) `GTMTG-B19`
 
+- [Many files are read as a commit has them through one process](layers/infra.md#gtmtg--gitmeta--what-git-knows-about-the-files-last-commit-dates-pending-changes-head-dirty-count) `GTMTG-B24`
+
 - [Only an administrator whose protection spares administrators can bypass it](layers/infra.md#aprcp--approvalreachable--the-doctor-says-when-the-required-approval-can-never-be-given-and-how-to-get-out) `APRCP-B01`
 
 - [Each refusal of the bypass names its reason](layers/infra.md#aprcp--approvalreachable--the-doctor-says-when-the-required-approval-can-never-be-given-and-how-to-get-out) `APRCP-B02`
@@ -9161,6 +9167,8 @@ is what the test proves.
 - [A parent that imports only types is validated and not climbed past](layers/mapa.md#imanm-b10--a-parent-that-imports-only-types-is-validated-and-not-climbed-past) `IMANM-B10`
 
 - [A change that left the file's evidence as it was confronts its dependents, and the climb stops there](layers/mapa.md#imanm-b11--a-change-that-left-the-files-evidence-as-it-was-confronts-its-dependents-and-the-climb-stops-there) `IMANM-B11`
+
+- [An analyzer built once answers the impact of every node as the one-off analysis does](layers/mapa.md#imanm-b12--an-analyzer-built-once-answers-the-impact-of-every-node-as-the-one-off-analysis-does) `IMANM-B12`
 
 - [A new file enters with the same nodes and edges the full build gives](layers/mapa.md#ncrmn-b01--a-new-file-enters-with-the-same-nodes-and-edges-the-full-build-gives) `NCRMN-B01`
 

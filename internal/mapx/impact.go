@@ -49,28 +49,45 @@ func (g *Graph) noPropSet() map[string]bool {
 }
 
 // AnalyzeImpact computa as duas dimensões do impacto de alterar `start`.
-func (g *Graph) AnalyzeImpact(start string) Impact {
-	adj := g.adjacency()
-	noProp := g.noPropSet()
-
-	return Impact{
-		Origin:    start,
-		Propagate: g.propagateDown(start, adj, noProp),
-		Validate:  g.validateUp(start, adj, false),
-	}
-}
+func (g *Graph) AnalyzeImpact(start string) Impact { return g.Analyzer().Impact(start) }
 
 // AnalyzeImpactHeld is AnalyzeImpact for a change that left the file's evidence as it was —
 // a header's date, a chain flag, a comment —: its dependents are confronted, and the climb
 // stops there, as it does past an import of types. A dependent cannot change with a file
 // whose evidence held; climbing on brought every test above into a change that touched none
 // of them (reported from a project: 324 visual tests over two headers' dates).
-func (g *Graph) AnalyzeImpactHeld(start string) Impact {
-	adj := g.adjacency()
+func (g *Graph) AnalyzeImpactHeld(start string) Impact { return g.Analyzer().Held(start) }
+
+// ImpactAnalyzer answers the impact of many nodes over one map, indexing its edges once: a
+// check over a large change asks it for every changed file, and building the index again for
+// each one grew with the change times the map.
+type ImpactAnalyzer struct {
+	g      *Graph
+	adj    adjacency
+	noProp map[string]bool
+}
+
+// Analyzer indexes the map's edges for impact questions; the map must not change while it is
+// used.
+func (g *Graph) Analyzer() *ImpactAnalyzer {
+	return &ImpactAnalyzer{g: g, adj: g.adjacency(), noProp: g.noPropSet()}
+}
+
+// Impact is AnalyzeImpact over the indexed map.
+func (a *ImpactAnalyzer) Impact(start string) Impact {
 	return Impact{
 		Origin:    start,
-		Propagate: g.propagateDown(start, adj, g.noPropSet()),
-		Validate:  g.validateUp(start, adj, true),
+		Propagate: a.g.propagateDown(start, a.adj, a.noProp),
+		Validate:  a.g.validateUp(start, a.adj, false),
+	}
+}
+
+// Held is AnalyzeImpactHeld over the indexed map.
+func (a *ImpactAnalyzer) Held(start string) Impact {
+	return Impact{
+		Origin:    start,
+		Propagate: a.g.propagateDown(start, a.adj, a.noProp),
+		Validate:  a.g.validateUp(start, a.adj, true),
 	}
 }
 

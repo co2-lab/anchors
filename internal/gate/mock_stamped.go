@@ -447,7 +447,21 @@ func TestsStamping(g *mapx.Graph, root, file string) []string {
 	if g == nil || file == "" {
 		return nil
 	}
-	var out []string
+	return StampIndex(g, root).Tests(file)
+}
+
+// Stamps is every `@contract` stamp of the map's tests, by the module it points at: each test
+// read once. Asking it for many modules is what a check over a large change does — reading
+// every test again for each changed file made the selection grow with the change times the
+// map (reported from a project: 18 minutes over 4,600 changed files, before any gate ran).
+type Stamps map[string][]string
+
+// StampIndex reads the map's tests once and indexes their stamps by module.
+func StampIndex(g *mapx.Graph, root string) Stamps {
+	idx := Stamps{}
+	if g == nil {
+		return idx
+	}
 	for _, n := range g.Nodes {
 		if n.Kind != mapx.KindTest {
 			continue
@@ -456,14 +470,24 @@ func TestsStamping(g *mapx.Graph, root, file string) []string {
 		if err != nil || !strings.Contains(string(b), "@contract:") {
 			continue
 		}
+		seen := map[string]bool{}
 		for _, c := range declaredStamps(string(b)) {
-			if filepath.ToSlash(c.file) == filepath.ToSlash(file) {
-				out = append(out, n.ID)
-				break
+			f := filepath.ToSlash(c.file)
+			if !seen[f] {
+				seen[f] = true
+				idx[f] = append(idx[f], n.ID)
 			}
 		}
 	}
-	return out
+	return idx
+}
+
+// Tests are the tests whose stamps point at file, in the map's order.
+func (s Stamps) Tests(file string) []string {
+	if file == "" {
+		return nil
+	}
+	return s[filepath.ToSlash(file)]
 }
 
 // StampRefresh is one `@contract` stamp that `RefreshStamps` found diverging from the
@@ -490,6 +514,7 @@ type StampRefresh struct {
 //
 // With write=false it only reports.
 func RefreshStamps(g *mapx.Graph, root, file string, write bool, cfg *config.Config) ([]StampRefresh, error) {
+	// @no-guard: a nil map or an empty file reach TestsStamping, which guards both and lists none
 	var out []StampRefresh
 	for _, t := range TestsStamping(g, root, file) {
 		path := filepath.Join(root, t)

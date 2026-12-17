@@ -713,3 +713,48 @@ func TestPastPaths(t *testing.T) {
 		t.Errorf("the paths d.ts had, newest first: %v", got)
 	}
 }
+
+func TestCommitReader(t *testing.T) {
+	t.Run("GTMTG-B24: Many files are read as a commit has them through one process", func(t *testing.T) {})
+	dir := t.TempDir()
+	run := func(args ...string) string {
+		t.Helper()
+		c := exec.Command("git", append([]string{"-C", dir}, args...)...)
+		c.Env = append(shell.WithoutRepoEnv(os.Environ()), "GIT_AUTHOR_NAME=t", "GIT_AUTHOR_EMAIL=t@t", "GIT_COMMITTER_NAME=t", "GIT_COMMITTER_EMAIL=t@t", "GIT_CONFIG_GLOBAL=/dev/null")
+		out, err := c.CombinedOutput()
+		if err != nil {
+			t.Skipf("git: %v %s", err, out)
+		}
+		return strings.TrimSpace(string(out))
+	}
+	run("init", "-q")
+	if err := os.MkdirAll(filepath.Join(dir, "sub"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "sub", "a.md"), []byte("v1\nno newline at end"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	run("add", ".")
+	run("commit", "-q", "-m", "one")
+	first := run("rev-parse", "HEAD")
+	if err := os.WriteFile(filepath.Join(dir, "sub", "a.md"), []byte("v2\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	run("commit", "-q", "-am", "two")
+
+	r := NewCommitReader(dir, first)
+	defer r.Close()
+	for i := 0; i < 2; i++ {
+		if b, ok := r.Read("sub/a.md"); !ok || string(b) != "v1\nno newline at end" {
+			t.Errorf("read %d: the file as the first commit has it: %q %v", i, b, ok)
+		}
+		if _, ok := r.Read("b.md"); ok {
+			t.Errorf("read %d: a file the commit lacks has none", i)
+		}
+	}
+	broken := NewCommitReader(dir, first)
+	broken.broken = true
+	if b, ok := broken.Read("sub/a.md"); !ok || string(b) != "v1\nno newline at end" {
+		t.Errorf("a broken reader answers as AtCommit: %q %v", b, ok)
+	}
+}

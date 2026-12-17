@@ -2,7 +2,7 @@
 # @anchors
 #   code: IMFTA
 #   ref: IMANM
-#   updated_at: 2026-11-30
+#   updated_at: 2026-12-17
 #   layer: feature
 
 @IMANM
@@ -85,3 +85,9 @@ Feature: ImpactAnalysis — what changing one file propagates to, and what it mu
     Given a formatter a screen depends on, a visual test of the screen, and a file the formatter depends on
     When the impact of the formatter is taken whole, and as held
     Then whole reaches the screen and the test; held, the screen alone, and the file below either way
+
+  @IMANM-B12 @unit-level
+  Scenario: An analyzer built once answers the impact of every node as the one-off analysis does
+    Given a map of a screen, its formatter, a test of the screen and a file the formatter depends on
+    When the analyzer is asked the impact of each node, whole and held
+    Then every answer is the one the one-off analysis gives

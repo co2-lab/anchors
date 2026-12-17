@@ -517,6 +517,18 @@ func TestTestsStamping_findsTheDoublesOfAChangedModule(t *testing.T) {
 	if len(got) != 1 || got[0] != testID {
 		t.Fatalf("the test stamping balance.ts should be found, and only it: %v", got)
 	}
+	t.Run("MCSTM-B26: The stamp index reads each test once and answers every module", func(t *testing.T) {
+		idx := StampIndex(g, root)
+		if got := idx.Tests("apps/mobile/src/hooks/balance.ts"); len(got) != 1 || got[0] != testID {
+			t.Errorf("the index names the stamping test: %v", got)
+		}
+		if got := idx.Tests("apps/mobile/src/hooks/other.ts"); len(got) != 0 {
+			t.Errorf("no stamp points at other.ts: %v", got)
+		}
+		if got := idx.Tests(""); got != nil {
+			t.Errorf("no file, no tests: %v", got)
+		}
+	})
 	if got := TestsStamping(g, root, "apps/mobile/src/hooks/other.ts"); len(got) != 0 {
 		t.Errorf("no stamp points at other.ts (its double is unstamped): %v", got)
 	}

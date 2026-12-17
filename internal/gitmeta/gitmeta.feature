@@ -2,7 +2,7 @@
 # @anchors
 #   code: GTFTA
 #   ref: GTMTG
-#   updated_at: 2026-12-08
+#   updated_at: 2026-12-17
 #   layer: feature
 
 @GTMTG
@@ -157,3 +157,9 @@ Feature: GitMeta — what git knows about the files: last commit dates, pending 
     Given a file committed, renamed in a commit, renamed again in another, then moved and not committed
     When the past paths are read
     Then the file's path now lists the three it had, newest first, and nothing is read before a first commit
+
+  @GTMTG-B24 @unit-level
+  Scenario: Many files are read as a commit has them through one process
+    Given a repository whose first commit has a file and lacks another
+    When a commit reader of the first commit reads both, the first twice
+    Then the file comes as the commit has it each time, and the one it lacks has none

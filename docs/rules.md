@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:02e5c73d8a05fc16 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:9c94d8b622ced600 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -3071,6 +3071,8 @@ in `layers/`.
 - [CGPCH-B114 — `--publish` posts each gate's outcome, and the check's as a whole (`check`), as commit statuses on `--sha` or HEAD, where `publish:` or the CI's environment says (CMSTC); a failure to post is said and changes no verdict. (`publishStatuses`, `gitHead`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-B115 — `--last --ci` reads the statuses the CI published for this commit — the latest of each gate, its counts read back, passed while none failed and the check's own passed — and prints them as the last check, `source: ci`; with none published it says so and exits 4. (`printCICheck`, `repoFromRemote`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
+- [CGPCH-B116 — The scope of many changed files is resolved over one index of the map's edges, one index of the tests' stamps and one reader of the base, built once for all of them, and selects the same nodes as each file resolved alone. Built per file, the selection grew with the change times the map: 18 minutes over 4,600 files of a large project, before any gate ran. (`selection`, `newSelection`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-B07 — Only the gates of the requested phase and category are charged; when none is left, the check says so and runs nothing.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
@@ -6178,6 +6180,8 @@ in `layers/`.
 
 - [MCSTM-B25 — The version a stamp was taken at is looked for in the history of HEAD and of the other side of a merge, cherry-pick, revert or rebase in progress: a tree that holds on its own branch holds in the merge that brings it in, where HEAD is the branch being merged into. (`historyHeads`)](layers/gate.md#mcstm--mockstamped--the-double-carries-the-mark-of-the-snippet-it-replaces-and-the-gate-recomputes-it)
 
+- [MCSTM-B26 — The stamp index reads each test of the map once and gives, for any module, the tests whose stamps point at it, in the map's order, as `TestsStamping` gives them; reading every test again for each changed file made a large change's selection grow with the change times the map. (`StampIndex`, `Stamps`)](layers/gate.md#mcstm--mockstamped--the-double-carries-the-mark-of-the-snippet-it-replaces-and-the-gate-recomputes-it)
+
 - [MCSTM-I01 — The gate RECOMPUTES the hash against the real module; it never validates the stamp's format alone. A stamp nobody confronts would certify itself, because whoever edits the test regenerates it to match their own mock.](layers/gate.md#mcstm--mockstamped--the-double-carries-the-mark-of-the-snippet-it-replaces-and-the-gate-recomputes-it)
 
 - [MCSTM-I02 — The double and the stamp are tied by the FILE the stamp names: the double's specifier is resolved as `anchors stamp` resolves it — the project's aliases and extensions, then the tail —, so what the writer stamped is what the gate finds.](layers/gate.md#mcstm--mockstamped--the-double-carries-the-mark-of-the-snippet-it-replaces-and-the-gate-recomputes-it)
@@ -8428,6 +8432,8 @@ in `layers/`.
 
 - [GTMTG-B23 — The worktrees of a repository are listed each at the place the given folder holds in its own tree; outside a repository, or with no git, the folder alone. (`Worktrees`)](layers/infra.md#gtmtg--gitmeta--what-git-knows-about-the-files-last-commit-dates-pending-changes-head-dirty-count)
 
+- [GTMTG-B24 — A commit reader gives many files as one commit has them through a single `git cat-file --batch`, each answered as `AtCommit` answers it — the content, or none for a file the commit lacks —; a reader whose process cannot run or breaks answers through `AtCommit`. A `git show` per file cost a process for each file of a large change. (`CommitReader`, `NewCommitReader`)](layers/infra.md#gtmtg--gitmeta--what-git-knows-about-the-files-last-commit-dates-pending-changes-head-dirty-count)
+
 - [GTMTG-B13 — The folder git shares between a repository's worktrees is the same, absolute, from the main tree and from a worktree; outside a repository there is none. (`CommonDir`)](layers/infra.md#gtmtg--gitmeta--what-git-knows-about-the-files-last-commit-dates-pending-changes-head-dirty-count)
 
 - [GTMTG-B14 — The folder git runs a repository's hooks from is given absolute — the shared `.git/hooks`, from a worktree too; outside a repository there is none. (`HooksDir`)](layers/infra.md#gtmtg--gitmeta--what-git-knows-about-the-files-last-commit-dates-pending-changes-head-dirty-count)
@@ -10141,6 +10147,8 @@ in `layers/`.
 - [IMANM-B10 — Climbing for validation lists a parent tied by an import the project marks with no side effect on the tests (types alone), and does not climb past it: what imports that parent is not reached through it.](layers/mapa.md#imanm--impactanalysis--what-changing-one-file-propagates-to-and-what-it-must-be-confronted-against)
 
 - [IMANM-B11 — The impact of a change that left the file's evidence as it was confronts the file's direct dependents and climbs no further, as past an import of types; what the file depends on is reached as before. (`AnalyzeImpactHeld`)](layers/mapa.md#imanm--impactanalysis--what-changing-one-file-propagates-to-and-what-it-must-be-confronted-against)
+
+- [IMANM-B12 — An analyzer indexes the map's edges once and answers the impact of any node, whole or held, as `AnalyzeImpact` and `AnalyzeImpactHeld` answer it; a check over a large change asks it for every changed file. (`Analyzer`, `ImpactAnalyzer`)](layers/mapa.md#imanm--impactanalysis--what-changing-one-file-propagates-to-and-what-it-must-be-confronted-against)
 
 - [IMANM-I01 — The changed node never appears in its own lists, even when a cycle leads back to it.](layers/mapa.md#imanm--impactanalysis--what-changing-one-file-propagates-to-and-what-it-must-be-confronted-against)
 

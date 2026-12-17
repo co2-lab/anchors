@@ -1069,8 +1069,10 @@ func selectNodes(g *mapx.Graph, cfg *config.Config, all bool, changed []string, 
 	vistos := map[string]bool{}
 	var ordem []string
 	var naoRegidos, own int
+	sel := newSelection(g, root)
+	defer sel.close()
 	for _, c := range changed {
-		ids, err := impactOf(g, cfg, c, root)
+		ids, err := impactOf(g, cfg, c, root, sel)
 		if err != nil {
 			var nr errNotGoverned
 			if errors.As(err, &nr) {
@@ -1112,9 +1114,33 @@ func selectNodes(g *mapx.Graph, cfg *config.Config, all bool, changed []string, 
 	return nodes, fmt.Sprintf("--changed (%d files)", len(changed)), nil
 }
 
+// selection is what the impact of many changed files shares, built once for all of them: the
+// map's edges indexed, the tests' stamps indexed, and one reader of the base. Built per file,
+// the selection grew with the change times the map (reported from a project: 18 minutes over
+// 4,600 changed files, before any gate ran).
+type selection struct {
+	impact *mapx.ImpactAnalyzer
+	stamps gate.Stamps
+	base   *gitmeta.CommitReader
+}
+
+func newSelection(g *mapx.Graph, root string) *selection {
+	s := &selection{impact: g.Analyzer(), stamps: gate.StampIndex(g, root)}
+	if scopeBase != "" {
+		s.base = gitmeta.NewCommitReader(root, scopeBase)
+	}
+	return s
+}
+
+func (s *selection) close() {
+	if s.base != nil {
+		s.base.Close()
+	}
+}
+
 // impactOf resolve UM arquivo alterado nos ids de nó que ele arrasta (o alvo, o que
 // propaga a partir dele, o que o valida, e as peças da mesma unidade).
-func impactOf(g *mapx.Graph, cfg *config.Config, changed, root string) ([]string, error) {
+func impactOf(g *mapx.Graph, cfg *config.Config, changed, root string, sel *selection) ([]string, error) {
 	target := common.RelTo(root, changed)
 	// Anchors' own files: the map and the progress file are written by its commands and
 	// confronted by them, never by a gate over a change. Committing them alone answered
@@ -1179,9 +1205,9 @@ func impactOf(g *mapx.Graph, cfg *config.Config, changed, root string) ([]string
 			"While it stays out of the map, NO gate confronts it: the unit is not "+
 			"enforced and the pipeline certifies work that was never verified", target)
 	}
-	imp := g.AnalyzeImpact(target)
-	if evidenceHeld(g, cfg, root, target) {
-		imp = g.AnalyzeImpactHeld(target)
+	imp := sel.impact.Impact(target)
+	if evidenceHeld(g, cfg, root, target, sel.base) {
+		imp = sel.impact.Held(target)
 	}
 	// o alvo + o que propaga a partir dele (os filhos a refazer). A validação
 	// (subir) é confronto contra os pais — entra como alvos também, para os gates
@@ -1211,7 +1237,7 @@ func impactOf(g *mapx.Graph, cfg *config.Config, changed, root string) ([]string
 	// sees it when the TEST is checked. Without them the drift reached whoever touched the
 	// test next, far from the change; with them, the commit that changes the module lists
 	// every double to update.
-	for _, t := range gate.TestsStamping(g, root, target) {
+	for _, t := range sel.stamps.Tests(target) {
 		ids[t] = true
 	}
 	out := make([]string, 0, len(ids))
@@ -2579,15 +2605,15 @@ func setScopeBase(base string) (restore func()) {
 // nothing. Anything that cannot be read — no base, a file new to it, an unreadable content —
 // is a change, and the scope stays whole. The file is read at the base, not the base's map:
 // a large map took two seconds to load, on every commit.
-func evidenceHeld(g *mapx.Graph, cfg *config.Config, root, target string) bool {
-	if scopeBase == "" || cfg == nil {
+func evidenceHeld(g *mapx.Graph, cfg *config.Config, root, target string, base *gitmeta.CommitReader) bool {
+	if scopeBase == "" || cfg == nil || base == nil {
 		return false
 	}
 	n := g.Node(target)
 	if n == nil {
 		return false
 	}
-	before, ok := gitmeta.AtCommit(root, scopeBase, target)
+	before, ok := base.Read(target)
 	if !ok {
 		return false
 	}

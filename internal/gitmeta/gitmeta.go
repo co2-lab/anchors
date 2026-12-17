@@ -8,11 +8,14 @@
 package gitmeta
 
 import (
+	"bufio"
 	"encoding/json"
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -341,6 +344,90 @@ func AtCommit(root, sha, rel string) (content []byte, ok bool) {
 		return nil, false
 	}
 	return out, true
+}
+
+// CommitReader reads many files as one commit has them through a single `git cat-file
+// --batch`: a check over a large change reads the base of every changed file, and a `git show`
+// for each one cost a process per file.
+type CommitReader struct {
+	root, sha string
+	cmd       *exec.Cmd
+	in        io.WriteCloser
+	out       *bufio.Reader
+	broken    bool
+}
+
+// NewCommitReader is a reader of the commit sha; the process starts on the first read.
+func NewCommitReader(root, sha string) *CommitReader { return &CommitReader{root: root, sha: sha} }
+
+// Read is the file's content at the commit, as AtCommit; ok=false when the commit has no such
+// file. A reader whose process failed falls back to AtCommit.
+func (r *CommitReader) Read(rel string) (content []byte, ok bool) {
+	if r.broken || strings.ContainsAny(rel, "\n\r") {
+		return AtCommit(r.root, r.sha, rel)
+	}
+	if r.cmd == nil && !r.start() {
+		return AtCommit(r.root, r.sha, rel)
+	}
+	if _, err := io.WriteString(r.in, r.sha+":./"+rel+"\n"); err != nil {
+		r.fail()
+		return AtCommit(r.root, r.sha, rel)
+	}
+	header, err := r.out.ReadString('\n')
+	if err != nil {
+		r.fail()
+		return AtCommit(r.root, r.sha, rel)
+	}
+	fields := strings.Fields(header)
+	if len(fields) != 3 || fields[1] != "blob" {
+		return nil, false // "<name> missing", or not a file
+	}
+	size, err := strconv.Atoi(fields[2])
+	if err != nil {
+		r.fail()
+		return AtCommit(r.root, r.sha, rel)
+	}
+	buf := make([]byte, size+1) // the content and its closing newline
+	if _, err := io.ReadFull(r.out, buf); err != nil {
+		r.fail()
+		return AtCommit(r.root, r.sha, rel)
+	}
+	return buf[:size], true
+}
+
+func (r *CommitReader) start() bool {
+	cmd := exec.Command("git", "-C", r.root, "cat-file", "--batch")
+	in, err := cmd.StdinPipe()
+	if err != nil {
+		r.broken = true
+		return false
+	}
+	out, err := cmd.StdoutPipe()
+	if err != nil {
+		r.broken = true
+		return false
+	}
+	if err := cmd.Start(); err != nil {
+		r.broken = true
+		return false
+	}
+	r.cmd, r.in, r.out = cmd, in, bufio.NewReader(out)
+	return true
+}
+
+func (r *CommitReader) fail() {
+	r.broken = true
+	r.Close()
+}
+
+// Close ends the reader's process.
+func (r *CommitReader) Close() {
+	if r.cmd == nil {
+		return
+	}
+	_ = r.in.Close()
+	_ = r.cmd.Wait()
+	r.cmd = nil
 }
 
 // ProjectFiles are the project's files as git sees them — tracked, and new ones it does not

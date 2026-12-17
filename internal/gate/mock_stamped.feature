@@ -2,7 +2,7 @@
 # @anchors
 #   code: MSFMC
 #   ref: MCSTM
-#   updated_at: 2026-12-09
+#   updated_at: 2026-12-17
 #   layer: feature
 
 @MCSTM
@@ -244,3 +244,9 @@ Feature: MockStamped — the double carries the mark of the snippet it replaces,
     Given a stamp taken on a branch whose block later changed only in comments
     When that branch is merged into a base that never had the module, the merge still open
     Then the stamp holds as it does on the branch
+
+  @MCSTM-B26 @unit-level
+  Scenario: The stamp index reads each test once and answers every module
+    Given a test stamped against one module and a test with no stamp
+    When the index of the map is asked for both modules
+    Then the stamped module names the test, the other none, as the one-file question answers
