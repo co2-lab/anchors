@@ -5,6 +5,7 @@
 package mapx
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"os"
@@ -411,18 +412,18 @@ func TestSignalLayers_overlayPlanAndCompact(t *testing.T) {
 
 	t.Run("GRPRG-B18: A save writes the base for a project with none, and a delta of what changed otherwise", func(t *testing.T) {
 		never := func(string) bool { return false }
-		if p := PlanSignals(base, nil, nil, never); !p.Changed || !p.Whole || string(p.Base) != string(base) {
+		if p := PlanSignals(base, nil, nil, never, nil); !p.Changed || !p.Whole || string(p.Base) != string(base) {
 			t.Errorf("no layers: the base whole, got %+v", p)
 		}
-		if p := PlanSignals(base, base, nil, never); p.Changed {
+		if p := PlanSignals(base, base, nil, never, nil); p.Changed {
 			t.Error("the layers already hold it: nothing to write")
 		}
 		reordered := []byte(line("ccc", 1) + "\n" + line("aaa", 1) + "\n" + line("bbb", 1) + "\n")
-		if p := PlanSignals(reordered, base, nil, never); p.Changed {
+		if p := PlanSignals(reordered, base, nil, never, nil); p.Changed {
 			t.Error("the same lines in another order: nothing to write")
 		}
 		want := []byte(line("aaa", 1) + "\n" + line("bbb", 5) + "\n" + line("eee", 1) + "\n")
-		p := PlanSignals(want, base, nil, never)
+		p := PlanSignals(want, base, nil, never, nil)
 		if !p.Changed || p.Whole || !strings.HasSuffix(p.Delta.Name, ".jsonl") {
 			t.Fatalf("a new delta, got %+v", p)
 		}
@@ -436,11 +437,11 @@ func TestSignalLayers_overlayPlanAndCompact(t *testing.T) {
 		// a second save while the delta is open rewrites it; once committed, a new one
 		open := []SignalLayer{{Name: "20260101T000000Z-00.jsonl", Content: p.Delta.Content}}
 		want2 := []byte(line("aaa", 9) + "\n" + line("bbb", 5) + "\n" + line("eee", 1) + "\n")
-		p2 := PlanSignals(want2, base, open, func(string) bool { return true })
+		p2 := PlanSignals(want2, base, open, func(string) bool { return true }, nil)
 		if p2.Delta.Name != open[0].Name || !sameLines(OverlaySignals(base, []SignalLayer{p2.Delta}), want2) {
 			t.Errorf("the open delta takes the change: %+v", p2)
 		}
-		p3 := PlanSignals(want2, base, open, never)
+		p3 := PlanSignals(want2, base, open, never, nil)
 		if p3.Delta.Name == open[0].Name || string(p3.Delta.Content) != line("aaa", 9)+"\n" {
 			t.Errorf("a committed delta stays; the change goes to a new one: %+v", p3)
 		}
@@ -483,6 +484,32 @@ func TestSignalLayers_overlayPlanAndCompact(t *testing.T) {
 		}
 		if SignalsDirFor("sub/"+DefaultPath) != "sub/"+SignalsDir {
 			t.Error("the folder sits beside the map")
+		}
+	})
+
+	t.Run("GRPRG-B21: A save keeps only what the evidence changed", func(t *testing.T) {
+		line := func(k, at string, failed int, secs float64) string {
+			b, _ := json.Marshal(signalLine{Node: k, Signal: &TestSignal{Failed: failed, IngestedAt: at, SecondsBySuite: map[string]float64{"go": secs}}})
+			return string(b) + "\n"
+		}
+		have := line("a", "T0", 0, 1.0) + line("b", "T0", 0, 1.0) + line("c", "T0", 0, 1.0) + line("d", "T0", 0, 1.0) + line("e", "T0", 0, 1.0)
+		want := line("a", "T1", 0, 1.9) + // only the time of ingestion, and a time within 2×
+			line("b", "T1", 0, 2.5) + // a time beyond 2×
+			line("c", "T1", 1, 1.0) + // the evidence changed
+			line("d", "T1", 0, 0.4) + // a time below half
+			line("e", "T1", 0, 1.0) + // a capture test: its time of ingestion is when it last ran
+			line("f", "T1", 0, 1.0) // a node have lacks
+		got := string(SettleSignals([]byte(have), []byte(want), map[string]bool{"e": true}))
+		wantSettled := line("a", "T0", 0, 1.0) + line("b", "T1", 0, 2.5) + line("c", "T1", 1, 1.0) + line("d", "T1", 0, 0.4) + line("e", "T1", 0, 1.0) + line("f", "T1", 0, 1.0)
+		if got != wantSettled {
+			t.Errorf("settled:\n%s\nwant:\n%s", got, wantSettled)
+		}
+		same := line("a", "T0", 0, 1.0)
+		if p := PlanSignals([]byte(line("a", "T9", 0, 1.5)), []byte(same), nil, func(string) bool { return false }, nil); p.Changed {
+			t.Errorf("a save that only ingested again writes nothing: %+v", p)
+		}
+		if string(SettleSignals([]byte(same), []byte(same), nil)) != same {
+			t.Error("the same lines stay")
 		}
 	})
 }

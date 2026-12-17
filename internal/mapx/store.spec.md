@@ -55,6 +55,7 @@ understood.
 | `GRPRG-B18` | A save writes nothing when the layers already hold its signals, in any order; the base whole for a project with neither base nor delta; otherwise only the lines that changed, and a `gone` for each node whose evidence went, into the newest delta while git's HEAD does not have it, or into a new delta named by its UTC time and a random tail. Two branches never write the same file: the base every branch reads stays as it was. (`PlanSignals`, `DeltaOpen`, `SignalsOf`) |
 | `GRPRG-B19` | Compacting folds the deltas into the base, removes them and the emptied folder, and says how many it folded; with none it folds nothing. (`CompactSignals`) |
 | `GRPRG-B20` | The base and every file under the deltas folder are the map's signals; the folder of a map elsewhere sits beside it. (`IsSignalsPath`, `SignalsDirFor`) |
+| `GRPRG-B21` | A save keeps only what the evidence changed: a node whose line differs from what the layers hold only in when it was ingested keeps the held line, and a suite's time that moved less than twice or half keeps the held time; any other change keeps the new line and its time — so `ingested_at` reads as when the node's evidence last changed. A capture test keeps its new time of ingestion, read as when it last ran. A save that only ingested again writes nothing. (`SettleSignals`, `FreshSignals`) |
 
 ## Invariants
 

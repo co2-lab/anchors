@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:36bdcdac2fffc37f — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:ba28d6328134c566 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -10491,6 +10491,8 @@ in `layers/`.
 - [GRPRG-B19 — Compacting folds the deltas into the base, removes them and the emptied folder, and says how many it folded; with none it folds nothing. (`CompactSignals`)](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
 
 - [GRPRG-B20 — The base and every file under the deltas folder are the map's signals; the folder of a map elsewhere sits beside it. (`IsSignalsPath`, `SignalsDirFor`)](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
+
+- [GRPRG-B21 — A save keeps only what the evidence changed: a node whose line differs from what the layers hold only in when it was ingested keeps the held line, and a suite's time that moved less than twice or half keeps the held time; any other change keeps the new line and its time — so `ingested_at` reads as when the node's evidence last changed. A capture test keeps its new time of ingestion, read as when it last ran. A save that only ingested again writes nothing. (`SettleSignals`, `FreshSignals`)](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
 
 - [GRPRG-I01 — A graph saved and loaded back has the same nodes, edges, stamps, judgments and signals it was saved with.](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
 

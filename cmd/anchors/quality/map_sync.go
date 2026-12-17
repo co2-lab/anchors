@@ -172,7 +172,7 @@ func stageMapBlob(absRoot string, g *mapx.Graph) error {
 	base, deltas := signalLayersAtGit(absRoot, ":", mapx.DefaultPath)
 	plan := mapx.PlanSignals(want, base, deltas, func(name string) bool {
 		return exec.Command("git", "-C", absRoot, "cat-file", "-e", "HEAD:./"+mapx.SignalsDir+"/"+name).Run() != nil
-	})
+	}, mapx.FreshSignals(g))
 	switch {
 	case !plan.Changed:
 		return nil

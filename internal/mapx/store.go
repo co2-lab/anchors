@@ -57,7 +57,7 @@ func Save(g *Graph, path string) error {
 	if err != nil {
 		return err
 	}
-	if err := saveSignals(path, signals); err != nil {
+	if err := saveSignals(path, signals, FreshSignals(g)); err != nil {
 		return err
 	}
 	// SE SÓ O `gerado_por` MUDOU, não reescreve. Sem isto o campo causaria justamente a
@@ -579,6 +579,78 @@ func signalsDiff(have, want []byte) []byte {
 	return d.bytes(true)
 }
 
+// SecondsDrift is how far a test file's time may move before the move is kept: a run on a
+// busy machine takes several times as long as on an idle one, and a time is read only to
+// order the tests by cost (`--budget`).
+const SecondsDrift = 2.0
+
+// SettleSignals keeps, of want, only what the evidence changed: a node whose line differs from
+// have's only in when it was ingested keeps have's line, and a suite's time that moved less
+// than SecondsDrift either way keeps have's. Every full ingestion stamps every node it reads
+// with its time, and the delta of a commit was nearly the whole file (reported from a project);
+// `ingested_at` reads now as when the node's evidence last changed. The nodes in fresh — the
+// capture tests, whose ingestion time is read as when they last ran (`divergedParts`) — keep
+// want's time.
+func SettleSignals(have, want []byte, fresh map[string]bool) []byte {
+	h, w := newSignalSet(), newSignalSet()
+	h.lay(have)
+	w.lay(want)
+	changed := false
+	for _, k := range w.order {
+		old, cur := h.line[k], w.line[k]
+		if old == nil || bytes.Equal(old, cur) {
+			continue
+		}
+		var o, c signalLine
+		if json.Unmarshal(old, &o) != nil || json.Unmarshal(cur, &c) != nil || o.Signal == nil || c.Signal == nil {
+			continue
+		}
+		settleSeconds(o.Signal, c.Signal)
+		at := c.Signal.IngestedAt
+		if !fresh[k] {
+			c.Signal.IngestedAt = o.Signal.IngestedAt
+		}
+		b, err := json.Marshal(c)
+		if err != nil {
+			continue
+		}
+		if !bytes.Equal(b, old) && c.Signal.IngestedAt != at {
+			c.Signal.IngestedAt = at // the evidence changed: it was ingested now
+			if b, err = json.Marshal(c); err != nil {
+				continue
+			}
+		}
+		w.line[k] = b
+		changed = true
+	}
+	if !changed {
+		return want
+	}
+	return w.bytes(false)
+}
+
+// settleSeconds puts back the time each suite had when the new one is within SecondsDrift of it.
+func settleSeconds(old, cur *TestSignal) {
+	for suite, s := range cur.SecondsBySuite {
+		was, ok := old.SecondsBySuite[suite]
+		if ok && was > 0 && s > 0 && s <= was*SecondsDrift && was <= s*SecondsDrift {
+			cur.SecondsBySuite[suite] = was
+		}
+	}
+}
+
+// FreshSignals are the nodes whose ingestion time is read as when they last ran — the capture
+// tests —, which SettleSignals leaves with the time of their last ingestion.
+func FreshSignals(g *Graph) map[string]bool {
+	out := map[string]bool{}
+	for _, e := range g.Edges {
+		if e.Type == EdgeCaptures {
+			out[nodeKey(e.From)] = true
+		}
+	}
+	return out
+}
+
 // SignalsPlan is what a save writes to keep the signals: the base whole — a project with no
 // signals yet —, or one delta, new or the open one rewritten.
 type SignalsPlan struct {
@@ -596,12 +668,14 @@ var newDeltaName = func() string {
 	return time.Now().UTC().Format("20060102T150405Z") + "-" + hex.EncodeToString(r[:]) + ".jsonl"
 }
 
-// PlanSignals decides how to keep want over the layers there are. Nothing is written when they
+// PlanSignals decides how to keep want, settled over what the layers hold (SettleSignals), over
+// the layers there are. Nothing is written when they
 // already make want. A project with neither a base nor a delta gets the base. Otherwise the
 // difference goes to the newest delta when open says it is not committed yet — one delta per
 // commit, however many saves made it —, or to a new delta.
-func PlanSignals(want, base []byte, deltas []SignalLayer, open func(name string) bool) SignalsPlan {
+func PlanSignals(want, base []byte, deltas []SignalLayer, open func(name string) bool, fresh map[string]bool) SignalsPlan {
 	have := OverlaySignals(base, deltas)
+	want = SettleSignals(have, want, fresh)
 	if bytes.Equal(have, want) {
 		return SignalsPlan{}
 	}
@@ -629,13 +703,13 @@ var DeltaOpen = func(dir, name string) bool {
 
 // saveSignals keeps the map's signals as its layers say: nothing when they already hold
 // these, the base for a project with none, a delta otherwise.
-func saveSignals(graphPath string, want []byte) error {
+func saveSignals(graphPath string, want []byte, fresh map[string]bool) error {
 	base, deltas, err := ReadSignalLayers(graphPath)
 	if err != nil {
 		return err
 	}
 	dir := SignalsDirFor(graphPath)
-	plan := PlanSignals(want, base, deltas, func(name string) bool { return DeltaOpen(dir, name) })
+	plan := PlanSignals(want, base, deltas, func(name string) bool { return DeltaOpen(dir, name) }, fresh)
 	switch {
 	case !plan.Changed:
 		return nil

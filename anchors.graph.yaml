@@ -6085,7 +6085,7 @@ nodes:
       kept_lines: 7-88
     - id: cmd/anchors/quality/map_sync.go
       kind: code
-      rev: 1987d3786f15
+      rev: 84a220ed7b93
       updated_at: "2026-12-17"
       code: MPSYN
       file_code: MSCMA
@@ -6093,8 +6093,8 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: 8cef6a7edcdf
-      line_rev: 5002014361be
+      evidence_rev: d17bca66b7ef
+      line_rev: d5ebd0407a16
       kept_lines: 4-21,36-65,67-74,80-88,92-117,121-125,129-147,149-165,168-184,187-196,202-243
     - id: cmd/anchors/quality/map_sync.spec.md
       kind: spec
@@ -18924,7 +18924,7 @@ nodes:
       kept_lines: 4-17,19-36,38-75,77-80,82-90,92-100,102-108,110-112,114-143,150-158,160-164,166-171,173-178,184-194,196-201,203-207,213-218,220-227,230-243,247-256,258-261,263-270,272-275,277-282,286-296,298-305,308-322,324-330,333-355,358-376,380-385,387-397,399-403,405-413,415-566,568-586,589-610,612-634,636-641,643-648,651-671,673-742,744-812,816-917
     - id: internal/mapx/store.feature
       kind: feature
-      rev: 8fb2aaf26630
+      rev: 21093248dee1
       updated_at: "2026-12-17"
       code: GRPRG
       file_code: STFTF
@@ -18932,12 +18932,12 @@ nodes:
       tags:
         - feature
         - mapa
-      evidence_rev: 250865e49b8e
-      line_rev: 74cd4c784db7
-      kept_lines: 7-160
+      evidence_rev: 53a399c387d8
+      line_rev: 5611b0ab2f3a
+      kept_lines: 7-166
     - id: internal/mapx/store.go
       kind: code
-      rev: 4e9defad6f9a
+      rev: fd0c75f9ffc6
       updated_at: "2026-12-17"
       code: GRPRG
       file_code: STMPA
@@ -18945,12 +18945,12 @@ nodes:
       tags:
         - nucleo
         - mapa
-      evidence_rev: 7edabd8e6861
-      line_rev: 771fdaa3cda1
-      kept_lines: 4-27,29-30,40-41,43,50-62,69,83-89,95-131,134-153,156-161,163-169,171-182,189-200,203-210,212-225,229-232,234-239,247-257,259-263,265-272,274-282,285-289,294-301,318,320-321,323-337,339-340,342-348,350-355,358-406,408-412,414-428,438,440-441,443-446,449-453,455-459,462-485,487-490,492-501,504-529,531-544,548-559,562-581,584-590,593-598,603-623,626-629,632-650,654-671,675-690,695-734,739-796,798-809
+      evidence_rev: a010b7d6b654
+      line_rev: 12ce9718c7ce
+      kept_lines: 4-27,29-30,40-41,43,50-62,69,83-89,95-131,134-153,156-161,163-169,171-182,189-200,203-210,212-225,229-232,234-239,247-257,259-263,265-272,274-282,285-289,294-301,318,320-321,323-337,339-340,342-348,350-355,358-406,408-412,414-428,438,440-441,443-446,449-453,455-459,462-485,487-490,492-501,504-529,531-544,548-559,562-581,585-586,594-631,633-641,644-653,656-662,665-670,676-697,700-703,706-724,728-745,749-764,769-808,813-870,872-883
     - id: internal/mapx/store.spec.md
       kind: spec
-      rev: 01279c1315df
+      rev: 6cdb73c1ab62
       updated_at: "2026-12-17"
       code: GRPRG
       file_code: GRPRG
@@ -18959,21 +18959,21 @@ nodes:
       tags:
         - spec
         - mapa
-      evidence_rev: 77f14aadbb10
-      rule_revs: {GRPRG-B01: 4d08ab6c400c, GRPRG-B02: 3be1abbf9c5c, GRPRG-B03: 9e90f73fde22, GRPRG-B04: 49a986bd632e, GRPRG-B05: a522fdb5438f, GRPRG-B06: 558f4cfb388b, GRPRG-B07: 1e29e6bd2f76, GRPRG-B08: 2479a1374b5e, GRPRG-B09: 99b650eab6e4, GRPRG-B10: 6dd03ea7dc45, GRPRG-B11: 28752e795c3b, GRPRG-B12: 30b821cbad2e, GRPRG-B13: 7b17cefa717d, GRPRG-B14: ca93a0b4e3ce, GRPRG-B15: 50c2ea61c9b0, GRPRG-B16: 7b258423fb27, GRPRG-B17: ca99f22237a2, GRPRG-B18: 42dd41a24391, GRPRG-B19: 07df087dd2a2, GRPRG-B20: 6a6a28b51053, GRPRG-E01: 2b5edbd411e5, GRPRG-E02: fa55000d3260, GRPRG-E03: 2def2dbe702d, GRPRG-E04: 3789e2c071aa, GRPRG-I01: 6b6528344d02, GRPRG-X01: 7e0a32ab7d41}
+      evidence_rev: 28ee37b1e2a2
+      rule_revs: {GRPRG-B01: 4d08ab6c400c, GRPRG-B02: 3be1abbf9c5c, GRPRG-B03: 9e90f73fde22, GRPRG-B04: 49a986bd632e, GRPRG-B05: a522fdb5438f, GRPRG-B06: 558f4cfb388b, GRPRG-B07: 1e29e6bd2f76, GRPRG-B08: 2479a1374b5e, GRPRG-B09: 99b650eab6e4, GRPRG-B10: 6dd03ea7dc45, GRPRG-B11: 28752e795c3b, GRPRG-B12: 30b821cbad2e, GRPRG-B13: 7b17cefa717d, GRPRG-B14: ca93a0b4e3ce, GRPRG-B15: 50c2ea61c9b0, GRPRG-B16: 7b258423fb27, GRPRG-B17: ca99f22237a2, GRPRG-B18: 42dd41a24391, GRPRG-B19: 07df087dd2a2, GRPRG-B20: 6a6a28b51053, GRPRG-B21: bce6e60ca929, GRPRG-E01: 2b5edbd411e5, GRPRG-E02: fa55000d3260, GRPRG-E03: 2def2dbe702d, GRPRG-E04: 3789e2c071aa, GRPRG-I01: 6b6528344d02, GRPRG-X01: 7e0a32ab7d41}
       rest_rev: 4cc7c5bdb667
     - id: internal/mapx/store_test.go
       kind: test
-      rev: 416458439f6c
+      rev: e08a5c675b14
       updated_at: "2026-12-17"
       code: GRPRG
       file_code: STTSF
       layer: teste
       tags:
         - test
-      evidence_rev: 430b3926d9b8
-      line_rev: 4d8984c8f103
-      kept_lines: 4-19,28-41,43-52,54-63,67-83,87-136,139-205,208-236,239-435,437-496
+      evidence_rev: 86c8b89ee8a7
+      line_rev: 8588bfa157a8
+      kept_lines: 4-20,29-42,44-53,55-64,68-84,88-137,140-206,209-237,240-436,438-523
     - id: internal/mapx/tested_units.feature
       kind: feature
       rev: 0b0173266197

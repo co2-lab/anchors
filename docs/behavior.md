@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:4f6feefed65ddd05 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:174a64c51aba68d4 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -9499,6 +9499,8 @@ is what the test proves.
 - [Compacting folds the deltas into the base and removes them](layers/mapa.md#grprg-b19--compacting-folds-the-deltas-into-the-base-and-removes-them) `GRPRG-B19`
 
 - [The base and every delta are the map's signals](layers/mapa.md#grprg-b20--the-base-and-every-delta-are-the-maps-signals) `GRPRG-B20`
+
+- [A save keeps only what the evidence changed](layers/mapa.md#grprg-b21--a-save-keeps-only-what-the-evidence-changed) `GRPRG-B21`
 
 - [With code as the anchor a code file tests through its own name](layers/mapa.md#tsunt-b01--with-code-as-the-anchor-a-code-file-tests-through-its-own-name) `TSUNT-B01`
 

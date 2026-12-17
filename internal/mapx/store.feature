@@ -157,3 +157,9 @@ Feature: GraphPersistence — saving and loading the map file without churn and 
     Given the base file, a delta, a lookalike name and the map
     When each is asked whether it is the map's signals
     Then the base and the delta are, the others not
+
+  @GRPRG-B21 @unit-level
+  Scenario: A save keeps only what the evidence changed
+    Given held signals, and new ones where one node changed only its time of ingestion and a time within twice, one a time beyond twice, one its evidence, one a time below half, one a capture test, and one is new
+    When the new signals are settled over the held ones
+    Then the first keeps the held line, the times beyond the drift, the changed evidence and the capture test keep the new line and time, and a save that only ingested again writes nothing
