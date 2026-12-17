@@ -43,6 +43,9 @@ type LastCheck struct {
 	// Source is where the result comes from: empty for a check run here, `ci` for the commit
 	// statuses a CI run published (`check --last --ci`).
 	Source string `json:"source,omitempty"`
+	// FindingsOmitted counts, by gate, the findings a CI note left out past its cap
+	// (`publish.note_findings`).
+	FindingsOmitted map[string]int `json:"findingsOmitted,omitempty"`
 }
 
 // GateCounts are a gate's verdicts by level.

@@ -3615,3 +3615,59 @@ func TestPrintCICheck(t *testing.T) {
 		t.Errorf("none published exits 4: %v", err)
 	}
 }
+
+func TestCINote(t *testing.T) {
+	t.Run("CGPCH-B117: A CI note keeps the check's whole result, its findings capped per gate and the rest counted", func(t *testing.T) {
+		r := CheckReport{Protocol: CheckProtocol, Scope: "all", Gates: []GateCounts{{Name: "a"}, {Name: "b"}}}
+		for i := 0; i < 3; i++ {
+			r.Findings = append(r.Findings, CheckFinding{Gate: "a", Target: fmt.Sprint(i), Verdict: "diverge"})
+		}
+		r.Findings = append(r.Findings, CheckFinding{Gate: "b", Target: "x", Verdict: "pending"})
+		lc := noteOf(r, "abc", 2, time.Date(2026, 12, 17, 10, 0, 0, 0, time.UTC))
+		if len(lc.Findings) != 3 || lc.FindingsOmitted["a"] != 1 || lc.FindingsOmitted["b"] != 0 || lc.Source != "ci" || lc.Commit != "abc" || lc.CheckedAt != "2026-12-17T10:00:00Z" {
+			t.Errorf("two of a, one of b, one of a counted: %+v", lc)
+		}
+	})
+
+	t.Run("CGPCH-B118: --last --ci reads the CI's note of the commit first, findings included", func(t *testing.T) {
+		dir := t.TempDir()
+		run := func(root string, args ...string) string {
+			t.Helper()
+			out, err := exec.Command("git", append([]string{"-C", root, "-c", "user.email=t@t", "-c", "user.name=t"}, args...)...).CombinedOutput()
+			if err != nil {
+				t.Skipf("git %v: %v %s", args, err, out)
+			}
+			return strings.TrimSpace(string(out))
+		}
+		remote := filepath.Join(dir, "remote.git")
+		run(dir, "init", "-q", "--bare", remote)
+		ci, dev := filepath.Join(dir, "ci"), filepath.Join(dir, "dev")
+		run(dir, "clone", "-q", remote, ci)
+		run(ci, "commit", "-q", "--allow-empty", "-m", "x")
+		sha := run(ci, "rev-parse", "HEAD")
+		run(ci, "push", "-q", "origin", "HEAD:main")
+		_ = os.WriteFile(filepath.Join(ci, "anchors.yaml"), []byte("version: 6\n"), 0o644)
+		r := CheckReport{Protocol: CheckProtocol, Scope: "all", Passed: true, Gates: []GateCounts{{Name: "heavy", Diverge: 1}},
+			Findings: []CheckFinding{{Gate: "heavy", Target: "src/a.ts", Verdict: "diverge", Detail: "drift"}}}
+		cfg := &config.Config{}
+		out := captureStdout(t, func() {
+			if err := publishNote(ci, cfg, r, sha); err != nil {
+				t.Error(err)
+			}
+		})
+		if !strings.Contains(out, "1 finding(s)") {
+			t.Errorf("the note is said: %s", out)
+		}
+		run(dir, "clone", "-q", "-b", "main", remote, dev)
+		_ = os.WriteFile(filepath.Join(dev, "anchors.yaml"), []byte("version: 6\n"), 0o644)
+		js := captureStdout(t, func() {
+			if err := printCICheck(dev, true); err != nil {
+				t.Error(err)
+			}
+		})
+		var lc LastCheck
+		if err := json.Unmarshal([]byte(js), &lc); err != nil || lc.Source != "ci" || len(lc.Findings) != 1 || lc.Findings[0].Verdict != "diverge" || lc.Commit != sha {
+			t.Errorf("the note, with its finding, from another clone: %v %s", err, js)
+		}
+	})
+}

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:d261960c5aa88530 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:bc403d3709b67f1f — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -3004,6 +3004,10 @@ is what the test proves.
 
 - [The scope of many changed files shares one selection](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B116`
 
+- [A CI note keeps the check's whole result, its findings capped per gate and the rest counted](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B117`
+
+- [--last --ci reads the CI's note of the commit first, findings included](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B118`
+
 - [The scenarios of one spec are listed as proven or not](layers/comando.md#cvcmc--coveragecommand--answers-the-confidence-questions-from-the-ingested-signals-by-scenario-by-line-of-the-diff-and-the-delta) `CVCMC-B01`
 
 - [A code another unit owns, cited in prose, is not a declared scenario](layers/comando.md#cvcmc--coveragecommand--answers-the-confidence-questions-from-the-ingested-signals-by-scenario-by-line-of-the-diff-and-the-delta) `CVCMC-B02`
@@ -4039,6 +4043,8 @@ is what the test proves.
 - [A gate's status is named by the context](layers/config.md#pbcnp--publishconfig--where-each-gates-commit-status-goes) `PBCNP-B01`
 
 - [A publish block no forge could take is refused](layers/config.md#pbcnp--publishconfig--where-each-gates-commit-status-goes) `PBCNP-B02`
+
+- [The result goes to a git note unless notes is false, with 200 findings per gate unless note_findings says](layers/config.md#pbcnp--publishconfig--where-each-gates-commit-status-goes) `PBCNP-B03`
 
 - [The section declares the review, the judgments, the file and the retention](layers/config.md#psrva--pushreview--the-evidence-each-push-carries-a-review-of-its-commits-and-the-judgments-they-reach) `PSRVA-B01`
 
@@ -7453,6 +7459,8 @@ is what the test proves.
 - [The latest status of each gate is read back](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo) `CMSTC-B04`
 
 - [Nothing to publish on, or a forge that refuses](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo) `CMSTC-E01`
+
+- [The result is a git note of the commit, pushed past another job's notes and fetched over the local ones](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo) `CMSTC-B05`
 
 - [Generic suffixes are dropped unless they are the whole name](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name) `CDGNC-B01`
 

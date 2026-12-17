@@ -2815,11 +2815,68 @@ func publishStatuses(root string, cfg *config.Config, r CheckReport, sha string)
 		overall.State = "failure"
 	}
 	statuses = append(statuses, overall)
-	if err := cistatus.Publish(t, sha, statuses); err != nil {
+	err := cistatus.Publish(t, sha, statuses)
+	if err == nil {
+		fmt.Println(i18n.T("check.published", len(statuses), shortSHA(sha), t.Repo))
+	}
+	if cfg.Publish.NotesOn() {
+		if nerr := publishNote(root, cfg, r, sha); nerr != nil {
+			fmt.Fprintln(os.Stderr, i18n.T("check.note_failed", nerr))
+		}
+	}
+	return err
+}
+
+// noteOf is the check as a CI note keeps it: the last check's shape, `source: ci`, with at most
+// max findings per gate and the ones left out counted.
+func noteOf(r CheckReport, sha string, max int, now time.Time) LastCheck {
+	lc := LastCheck{CheckReport: r, CheckedAt: now.UTC().Format(time.RFC3339), Commit: sha, Source: "ci"}
+	kept := map[string]int{}
+	lc.Findings = make([]CheckFinding, 0, len(r.Findings))
+	for _, f := range r.Findings {
+		if kept[f.Gate] >= max {
+			if lc.FindingsOmitted == nil {
+				lc.FindingsOmitted = map[string]int{}
+			}
+			lc.FindingsOmitted[f.Gate]++
+			continue
+		}
+		kept[f.Gate]++
+		lc.Findings = append(lc.Findings, f)
+	}
+	return lc
+}
+
+// publishNote keeps the check's whole result as the git note of the commit and pushes it.
+func publishNote(root string, cfg *config.Config, r CheckReport, sha string) error {
+	lc := noteOf(r, sha, cfg.Publish.NoteFindingsCap(), time.Now())
+	b, err := json.Marshal(lc)
+	if err != nil {
 		return err
 	}
-	fmt.Println(i18n.T("check.published", len(statuses), shortSHA(sha), t.Repo))
+	if err := cistatus.WriteNote(root, sha, b); err != nil {
+		return err
+	}
+	if err := cistatus.PushNote(root, "origin"); err != nil {
+		return err
+	}
+	fmt.Println(i18n.T("check.note_published", len(lc.Findings), shortSHA(sha), cistatus.NotesRef))
 	return nil
+}
+
+// ciNote is the CI's note of the commit, fetched from origin: nil when there is none.
+func ciNote(root, sha string) *LastCheck {
+	_ = cistatus.FetchNotes(root, "origin") // @resilient: no remote notes yet — the local ones, or the statuses, answer
+	b, ok := cistatus.ReadNote(root, sha)
+	if !ok {
+		return nil
+	}
+	var lc LastCheck
+	if err := json.Unmarshal(b, &lc); err != nil || lc.Protocol == "" {
+		return nil // @resilient: a note this binary cannot read leaves the statuses to answer
+	}
+	lc.Source = "ci"
+	return &lc
 }
 
 func gitHead(root string) string {
@@ -2838,6 +2895,10 @@ func printCICheck(root string, asJSON bool) error {
 		return fmt.Errorf("load config: %w", err)
 	}
 	sha := gitHead(root)
+	// The note first: the whole result, findings included. The statuses carry the counts alone.
+	if lc := ciNote(root, sha); lc != nil {
+		return printCIResult(*lc, sha, asJSON)
+	}
 	t := cistatus.Resolve(cfg.Publish)
 	if t.Repo == "" {
 		t.Repo = repoFromRemote(root)
@@ -2869,12 +2930,20 @@ func printCICheck(root string, asJSON bool) error {
 		}
 	}
 	lc.GeneratedAt = lc.CheckedAt
+	return printCIResult(lc, sha, asJSON)
+}
+
+// printCIResult prints the CI's result of a commit: the JSON, or a summary line.
+func printCIResult(lc LastCheck, sha string, asJSON bool) error {
 	if asJSON {
 		enc := json.NewEncoder(os.Stdout)
 		enc.SetIndent("", "  ")
 		return enc.Encode(lc)
 	}
 	fmt.Println(i18n.T("check.ci_summary", shortSHA(sha), lc.CheckedAt, lc.Passed, len(lc.Gates)))
+	if len(lc.Findings) > 0 {
+		fmt.Println(i18n.T("check.ci_findings", len(lc.Findings)))
+	}
 	return nil
 }
 

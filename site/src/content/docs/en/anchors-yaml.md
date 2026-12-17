@@ -399,6 +399,8 @@ publish:                          # every field optional: a CI run gives them
   repo: acme/app
   token_env: FORGE_TOKEN          # default GITHUB_TOKEN, else GITEA_TOKEN on gitea
   context: "anchors/{gate}"
+  notes: true                     # the whole result as a git note too (default true)
+  note_findings: 200              # findings kept per gate in the note (default 200)
 ```
 
 `anchors check --publish [--sha <commit>]` posts each gate's outcome, and the check's as a whole
@@ -406,7 +408,16 @@ publish:                          # every field optional: a CI run gives them
 while a target awaits judgment, success otherwise — warning on Gitea for what only informs. A
 branch protection or a required check then points at a gate by name, and the heavy gates leave
 developers' machines: declare them `when: [ci]`, and the seeded gates pipeline publishes them.
-`anchors check --last --ci` reads the CI's statuses of the current commit back as the last check.
+`anchors check --last --ci` reads the CI's result of the current commit back as the last check.
+
+The statuses carry counts alone. With `notes` on, the check also keeps its whole result as a git
+note of the commit, under `refs/notes/anchors`: every gate's counts and its findings — failures,
+divergences, pendings — with at most `note_findings` per gate, and the rest counted in
+`findingsOmitted`. It pushes the note to origin. `--last --ci` fetches the notes and reads the
+commit's note first, in the same JSON as a local `--last`, then falls back to the statuses. The
+job needs `permissions: contents: write` to push the note; the seeded gates pipeline has it. A
+fork's pull request gets a read-only token: the note is not pushed, the check says so, and the
+statuses still go.
 
 ---
 

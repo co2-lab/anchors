@@ -204,6 +204,8 @@ timing-metrics flag's own spec; what the measurement shows is stated here.
 | `CGPCH-B87` | Under `--index` a file's date is judged by what the commit records, in every state: an edit left unstaged does not make it changed, a staged change with an old date fails whatever the tree holds, with `--changed` or `--all`, and in a project below the repository's top. |
 | `CGPCH-B88` | Under `--index` the commit is judged with the commit's map — the one staged, when the index has one — and a node whose file the index does not have (untracked, or removed from the index) leaves the map with its edges, so no gate is asked about it and no impact reaches it. (`stagedMap`, `dropAbsentFromIndex`) |
 | `CGPCH-B81` | Times are rounded to what a decision needs: to ten milliseconds from one second up, to a tenth of a millisecond from one millisecond up, and to the microsecond below. |
+| `CGPCH-B117` | With `--publish` and `publish.notes` on, the check's whole result — the last check's shape, `source: ci`, the commit, every gate's counts and at most `note_findings` findings per gate, the rest counted in `findingsOmitted` — is kept as the commit's git note and pushed; a note that cannot be kept or pushed is said, with the permission the job needs, and changes no verdict. (`noteOf`, `publishNote`) |
+| `CGPCH-B118` | `--last --ci` reads the CI's note of the commit first, fetched from origin, findings included; with none, or one it cannot read, it reads the statuses. (`ciNote`, `printCIResult`) |
 
 ## Invariants
 

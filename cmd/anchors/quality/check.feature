@@ -792,3 +792,15 @@ Feature: CheckGatePipeline — confronts the map's nodes against the declared ga
     Given a map whose changed module is stamped by a test
     When the scope of the change is resolved through the shared selection
     Then the test stamping the module is among the selected nodes, as when the file is resolved alone
+
+  @CGPCH-B117 @unit-level
+  Scenario: A CI note keeps the check's whole result, its findings capped per gate and the rest counted
+    Given a check with three findings of one gate and one of another, and a cap of two
+    When its note is made
+    Then it keeps two and one, counts the one left out, and says the commit and the time
+
+  @CGPCH-B118 @unit-level
+  Scenario: --last --ci reads the CI's note of the commit first, findings included
+    Given a CI clone that published a note with a divergence, and another clone of the same commit
+    When the other clone reads the CI's last check as JSON
+    Then it gets the note, the divergence included

@@ -2,7 +2,7 @@
 # @anchors
 #   code: CSFTC
 #   ref: CMSTC
-#   updated_at: 2026-12-14
+#   updated_at: 2026-12-17
 #   layer: feature
 
 @CMSTC
@@ -37,3 +37,9 @@ Feature: CommitStatus — each gate's outcome as a commit status, on GitHub, Git
     Given no repository, no token, and a forge answering 403
     When statuses are published
     Then each fails saying what is missing or what the forge answered
+
+  @CMSTC-B05 @unit-level
+  Scenario: The result is a git note of the commit, pushed past another job's notes and fetched over the local ones
+    Given two clones of a remote noting two commits, and a third clone reading
+    When both push their notes, the second after the first, and the reader fetches
+    Then the reader reads both notes, and a rewritten note replaces the old one

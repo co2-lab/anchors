@@ -403,6 +403,8 @@ publish:                          # todo campo é opcional: um job de CI os dá
   repo: acme/app
   token_env: FORGE_TOKEN          # padrão GITHUB_TOKEN, senão GITEA_TOKEN no gitea
   context: "anchors/{gate}"
+  notes: true                     # o resultado inteiro numa nota git também (padrão true)
+  note_findings: 200              # achados guardados por gate na nota (padrão 200)
 ```
 
 `anchors check --publish [--sha <commit>]` publica o resultado de cada gate, e o do check inteiro
@@ -410,8 +412,16 @@ publish:                          # todo campo é opcional: um job de CI os dá
 pending enquanto um alvo aguarda julgamento, success nos demais — warning no Gitea para o que só
 informa. Uma proteção de branch ou um check obrigatório passa a apontar para um gate pelo nome, e
 os gates pesados saem da máquina de quem desenvolve: declare-os `when: [ci]`, e o pipeline de
-gates semeado os publica. `anchors check --last --ci` lê de volta os status do CI do commit atual
+gates semeado os publica. `anchors check --last --ci` lê de volta o resultado do CI do commit atual
 como o último check.
+
+Os status levam só contagens. Com `notes` ligado, o check também guarda o resultado inteiro como
+uma nota git do commit, em `refs/notes/anchors`: as contagens de cada gate e seus achados —
+falhas, divergências, pendências —, no máximo `note_findings` por gate, e o resto contado em
+`findingsOmitted`. A nota é enviada para o origin. O `--last --ci` busca as notas e lê primeiro a
+do commit, no mesmo JSON de um `--last` local; sem nota, volta para os status. O job precisa de
+`permissions: contents: write` para enviar a nota, e o pipeline de gates semeado já tem. O PR de
+um fork recebe um token só de leitura: a nota não é enviada, o check avisa, e os status continuam.
 
 ---
 

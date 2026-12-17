@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CMSTC
-  updated_at: 2026-12-14
+  updated_at: 2026-12-17
   layer: infra
 -->
 # CommitStatus — each gate's outcome as a commit status, on GitHub, Gitea and Forgejo
@@ -30,6 +30,7 @@ from `publish:` in anchors.yaml, else from the CI's environment.
 | `CMSTC-B02` | A gate's status is failure when a blocking gate failed, pending while a target awaits judgment, warning on gitea when it found something it only informs of, else success; its description carries the counts, which read back into them. (`FromCounts`, `Describe`, `Parse`) |
 | `CMSTC-B03` | Each status is POSTed on the commit with the forge's authorization — a bearer token on GitHub, `token` on gitea. (`Publish`) |
 | `CMSTC-B04` | A commit's statuses are read — through `gh api` on GitHub with no token —, keeping the latest of each context starting with the prefix. (`Read`, `GH`) |
+| `CMSTC-B05` | The check's result is kept as the note of its commit under `refs/notes/anchors`, replacing the one it had, by a neutral author; pushing it, a push refused because another job pushed notes fetches theirs, merges keeping ours for a commit both noted, and tries again, three times in all; a reader fetches the remote's notes over its own and reads the note of a commit, none when it has none. (`WriteNote`, `PushNote`, `FetchNotes`, `ReadNote`) |
 
 ## Errors
 

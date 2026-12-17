@@ -9,10 +9,14 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"os/exec"
+	"path/filepath"
 	"strings"
 	"testing"
 
 	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/shell"
 )
 
 func env(t *testing.T, vars map[string]string) {
@@ -122,5 +126,64 @@ func TestPublish_refused(t *testing.T) {
 	defer srv.Close()
 	if err := Publish(Target{API: srv.URL, Repo: "o/r", Token: "t"}, "abc", st); err == nil || !strings.Contains(err.Error(), "anchors/a: the forge answered 403") {
 		t.Errorf("the forge refuses: %v", err)
+	}
+}
+
+func TestNotes(t *testing.T) {
+	t.Run("CMSTC-B05: The result is a git note of the commit, pushed past another job's notes and fetched over the local ones", func(t *testing.T) {})
+	dir := t.TempDir()
+	run := func(root string, args ...string) string {
+		t.Helper()
+		c := exec.Command("git", append([]string{"-C", root, "-c", "user.email=t@t", "-c", "user.name=t"}, args...)...)
+		c.Env = append(shell.WithoutRepoEnv(os.Environ()), "GIT_CONFIG_GLOBAL=/dev/null")
+		out, err := c.CombinedOutput()
+		if err != nil {
+			t.Skipf("git %v: %v %s", args, err, out)
+		}
+		return strings.TrimSpace(string(out))
+	}
+	remote := filepath.Join(dir, "remote.git")
+	run(dir, "init", "-q", "--bare", remote)
+	a, b := filepath.Join(dir, "a"), filepath.Join(dir, "b")
+	run(dir, "clone", "-q", remote, a)
+	run(a, "commit", "-q", "--allow-empty", "-m", "one")
+	one := run(a, "rev-parse", "HEAD")
+	run(a, "commit", "-q", "--allow-empty", "-m", "two")
+	two := run(a, "rev-parse", "HEAD")
+	run(a, "push", "-q", "origin", "HEAD:main")
+	run(dir, "clone", "-q", remote, b)
+
+	if _, ok := ReadNote(a, one); ok {
+		t.Fatal("no note yet")
+	}
+	// two jobs note two commits; the second push meets the first's notes and merges them
+	if err := WriteNote(a, one, []byte(`{"n":1}`)); err != nil {
+		t.Fatal(err)
+	}
+	if err := WriteNote(b, two, []byte(`{"n":2}`)); err != nil {
+		t.Fatal(err)
+	}
+	if err := PushNote(a, "origin"); err != nil {
+		t.Fatal(err)
+	}
+	if err := PushNote(b, "origin"); err != nil {
+		t.Fatalf("the second job's push merges the first's notes: %v", err)
+	}
+	reader := filepath.Join(dir, "reader")
+	run(dir, "clone", "-q", remote, reader)
+	if err := FetchNotes(reader, "origin"); err != nil {
+		t.Fatal(err)
+	}
+	for sha, want := range map[string]string{one: `{"n":1}`, two: `{"n":2}`} {
+		if got, ok := ReadNote(reader, sha); !ok || strings.TrimSpace(string(got)) != want {
+			t.Errorf("the reader sees both jobs' notes: %s %q %v", sha[:7], got, ok)
+		}
+	}
+	// a rerun replaces its commit's note
+	if err := WriteNote(a, one, []byte(`{"n":3}`)); err != nil {
+		t.Fatal(err)
+	}
+	if got, _ := ReadNote(a, one); strings.TrimSpace(string(got)) != `{"n":3}` {
+		t.Errorf("the note is replaced: %q", got)
 	}
 }

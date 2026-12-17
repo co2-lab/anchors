@@ -25,6 +25,27 @@ type Publish struct {
 	TokenEnv string `yaml:"token_env,omitempty"`
 	// Context is the name of each gate's status, with {gate} for the gate (default anchors/{gate}).
 	Context string `yaml:"context,omitempty"`
+	// Notes says whether the check's whole result — every gate's counts and its findings — is
+	// also kept as a git note of the commit (refs/notes/anchors) and pushed, for `check --last
+	// --ci` to read on any machine. On unless false.
+	Notes *bool `yaml:"notes,omitempty"`
+	// NoteFindings caps the findings a note keeps per gate (default 200); the ones left out are
+	// counted.
+	NoteFindings int `yaml:"note_findings,omitempty"`
+}
+
+// DefaultNoteFindings is how many findings per gate a note keeps when the project says nothing.
+const DefaultNoteFindings = 200
+
+// NotesOn says whether the check's result goes to a git note too.
+func (p *Publish) NotesOn() bool { return p == nil || p.Notes == nil || *p.Notes }
+
+// NoteFindingsCap is how many findings per gate a note keeps.
+func (p *Publish) NoteFindingsCap() int {
+	if p == nil || p.NoteFindings <= 0 {
+		return DefaultNoteFindings
+	}
+	return p.NoteFindings
 }
 
 // DefaultStatusContext names a gate's status when the project says nothing.
@@ -49,6 +70,9 @@ func validatePublish(p *Publish) error {
 	}
 	if p.Context != "" && !strings.Contains(p.Context, "{gate}") {
 		return fmt.Errorf("publish.context %q holds no {gate}: every gate's status would have one name", p.Context)
+	}
+	if p.NoteFindings < 0 {
+		return fmt.Errorf("publish.note_findings %d: a count of findings is 0 (the default, %d) or more", p.NoteFindings, DefaultNoteFindings)
 	}
 	if p.Repo != "" && strings.Count(p.Repo, "/") != 1 {
 		return fmt.Errorf("publish.repo %q is not owner/name", p.Repo)

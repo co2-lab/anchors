@@ -33,7 +33,11 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  # WRITE, for one ref alone: `--publish` keeps the check's whole result — every gate's counts
+  # and its findings — as a git note of the commit (refs/notes/anchors) and pushes it, for
+  # `anchors check --last --ci --json` to read on any machine. A fork's PR gets a read-only
+  # token: the note is not pushed, and the check says so. `publish: {notes: false}` turns it off.
+  contents: write
   # LER O PR exige permissão própria: com `contents: read` sozinho, o `gh pr view`
   # devolve VAZIO em vez de erro, e a conferência da palavra-chave concluía "o PR não
   # cita card" em todo PR. Medido na primeira execução do passo.

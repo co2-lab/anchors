@@ -247,3 +247,69 @@ func trim(s string, n int) string {
 	}
 	return s[:n-1] + "…"
 }
+
+// NotesRef is where the check's whole result lives, one note per commit: the statuses carry the
+// counts alone, and a reader on another machine wants the findings too — the divergences and the
+// pendings of gates that run only in the CI. A note travels with git, on any forge, and needs
+// no artifact API.
+const NotesRef = "refs/notes/anchors"
+
+// notesName is the ref as `git notes --ref` takes it.
+const notesName = "anchors"
+
+// git runs git in root as a neutral author: a CI runner has none configured, and a note's
+// commit names no person.
+func git(root string, stdin []byte, args ...string) ([]byte, error) {
+	cmd := exec.Command("git", append([]string{"-C", root, "-c", "user.name=anchors", "-c", "user.email=anchors@localhost"}, args...)...)
+	if stdin != nil {
+		cmd.Stdin = bytes.NewReader(stdin)
+	}
+	var stderr bytes.Buffer
+	cmd.Stderr = &stderr
+	out, err := cmd.Output()
+	if err != nil {
+		return out, fmt.Errorf("git %s: %w: %s", strings.Join(args, " "), err, strings.TrimSpace(stderr.String()))
+	}
+	return out, nil
+}
+
+// WriteNote keeps content as the note of commit sha, replacing the one it had.
+func WriteNote(root, sha string, content []byte) error {
+	_, err := git(root, content, "notes", "--ref="+notesName, "add", "-f", "-F", "-", sha)
+	return err
+}
+
+// PushNote sends the notes to the remote. Another job may have pushed notes meanwhile: the
+// push is then refused, theirs are fetched and merged — a commit both noted keeps ours, the
+// latest run — and the push tried again, three times in all.
+func PushNote(root, remote string) error {
+	var err error
+	for try := 0; try < 3; try++ {
+		if _, err = git(root, nil, "push", remote, NotesRef+":"+NotesRef); err == nil {
+			return nil
+		}
+		if _, ferr := git(root, nil, "fetch", remote, "+"+NotesRef+":refs/notes/anchors-remote"); ferr != nil {
+			continue // @resilient: the remote has no notes yet, or cannot be read — the next push says why
+		}
+		if _, merr := git(root, nil, "notes", "--ref="+notesName, "merge", "-s", "ours", "anchors-remote"); merr != nil {
+			return merr
+		}
+	}
+	return err
+}
+
+// FetchNotes brings the remote's notes over the local ones: on a reader's machine they are the
+// CI's, never written there.
+func FetchNotes(root, remote string) error {
+	_, err := git(root, nil, "fetch", "-q", remote, "+"+NotesRef+":"+NotesRef)
+	return err
+}
+
+// ReadNote is the note of commit sha; ok=false when it has none.
+func ReadNote(root, sha string) ([]byte, bool) {
+	out, err := git(root, nil, "notes", "--ref="+notesName, "show", sha)
+	if err != nil {
+		return nil, false
+	}
+	return out, true
+}

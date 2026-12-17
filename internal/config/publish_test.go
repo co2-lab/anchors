@@ -29,3 +29,18 @@ func TestPublishRefused(t *testing.T) {
 		}
 	}
 }
+
+func TestPublishNotes(t *testing.T) {
+	t.Run("PBCNP-B03: The result goes to a git note unless notes is false, with 200 findings per gate unless note_findings says", func(t *testing.T) {})
+	var none *Publish
+	off := false
+	if !none.NotesOn() || !(&Publish{}).NotesOn() || (&Publish{Notes: &off}).NotesOn() {
+		t.Error("on unless false")
+	}
+	if none.NoteFindingsCap() != DefaultNoteFindings || (&Publish{NoteFindings: 5}).NoteFindingsCap() != 5 {
+		t.Error("200 per gate by default, the declared count otherwise")
+	}
+	if _, err := loadFlows(t, "publish:\n  note_findings: -1\n"); err == nil || !strings.Contains(err.Error(), "note_findings") {
+		t.Errorf("a negative count is refused: %v", err)
+	}
+}

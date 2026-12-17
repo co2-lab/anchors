@@ -1,6 +1,6 @@
 <!-- @anchors
   code: PBCNP
-  updated_at: 2026-12-14
+  updated_at: 2026-12-17
   layer: config
 -->
 # PublishConfig — where each gate's commit status goes
@@ -36,6 +36,7 @@ publish:
 | --- | --- |
 | `PBCNP-B01` | A gate's status is named by `context` with `{gate}` for the gate — `anchors/{gate}` when undeclared. (`StatusContext`) |
 | `PBCNP-B02` | A forge Anchors does not speak, a context with no `{gate}` or a repository that is not owner/name refuses the file. (`validatePublish`) |
+| `PBCNP-B03` | `notes` says whether the check's whole result also goes to a git note of the commit — on unless `false` —, and `note_findings` how many findings per gate it keeps, 200 when absent; a negative count is refused. (`NotesOn`, `NoteFindingsCap`) |
 
 ## Errors
 

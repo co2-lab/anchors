@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:373c98c8792d8917 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:684ae8a134230ac5 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -3270,6 +3270,10 @@ in `layers/`.
 
 - [CGPCH-B81 — Times are rounded to what a decision needs: to ten milliseconds from one second up, to a tenth of a millisecond from one millisecond up, and to the microsecond below.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
+- [CGPCH-B117 — With `--publish` and `publish.notes` on, the check's whole result — the last check's shape, `source: ci`, the commit, every gate's counts and at most `note_findings` findings per gate, the rest counted in `findingsOmitted` — is kept as the commit's git note and pushed; a note that cannot be kept or pushed is said, with the permission the job needs, and changes no verdict. (`noteOf`, `publishNote`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
+- [CGPCH-B118 — `--last --ci` reads the CI's note of the commit first, fetched from origin, findings included; with none, or one it cannot read, it reads the statuses. (`ciNote`, `printCIResult`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
 - [CGPCH-I01 — The filtering axes are independent: declaring a perspective to skip does not change what phase, category or cost do.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-I02 — The version warning compares by equality, never by order: two different names always warn and two equal names never do.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
@@ -4453,6 +4457,8 @@ in `layers/`.
 - [PBCNP-B01 — A gate's status is named by `context` with `{gate}` for the gate — `anchors/{gate}` when undeclared. (`StatusContext`)](layers/config.md#pbcnp--publishconfig--where-each-gates-commit-status-goes)
 
 - [PBCNP-B02 — A forge Anchors does not speak, a context with no `{gate}` or a repository that is not owner/name refuses the file. (`validatePublish`)](layers/config.md#pbcnp--publishconfig--where-each-gates-commit-status-goes)
+
+- [PBCNP-B03 — `notes` says whether the check's whole result also goes to a git note of the commit — on unless `false` —, and `note_findings` how many findings per gate it keeps, 200 when absent; a negative count is refused. (`NotesOn`, `NoteFindingsCap`)](layers/config.md#pbcnp--publishconfig--where-each-gates-commit-status-goes)
 
 - [PBCNP-E01 — REF[PBCNP-B02]: a `publish:` no forge could take refuses the file before any status is posted](layers/config.md#pbcnp--publishconfig--where-each-gates-commit-status-goes)
 
@@ -8251,6 +8257,8 @@ in `layers/`.
 - [CMSTC-B03 — Each status is POSTed on the commit with the forge's authorization — a bearer token on GitHub, `token` on gitea. (`Publish`)](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo)
 
 - [CMSTC-B04 — A commit's statuses are read — through `gh api` on GitHub with no token —, keeping the latest of each context starting with the prefix. (`Read`, `GH`)](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo)
+
+- [CMSTC-B05 — The check's result is kept as the note of its commit under `refs/notes/anchors`, replacing the one it had, by a neutral author; pushing it, a push refused because another job pushed notes fetches theirs, merges keeping ours for a commit both noted, and tries again, three times in all; a reader fetches the remote's notes over its own and reads the note of a commit, none when it has none. (`WriteNote`, `PushNote`, `FetchNotes`, `ReadNote`)](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo)
 
 - [CMSTC-E01 — No repository, API, commit or token to publish with, or a forge that does not answer 2xx.](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo)
 
