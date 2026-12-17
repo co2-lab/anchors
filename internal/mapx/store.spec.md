@@ -1,6 +1,6 @@
 <!-- @anchors
   code: GRPRG
-  updated_at: 2026-12-08
+  updated_at: 2026-12-17
   layer: mapa
 -->
 # GraphPersistence — saving and loading the map file without churn and without partial reads
@@ -51,6 +51,10 @@ understood.
 | `GRPRG-B14` | A map that still holds its evidence inline and its edges by path — written before format 9 — is read whole, and the next save moves the evidence to the signals file. |
 | `GRPRG-B15` | The map alone is read and written with no signals file (`LoadGraphOnly`, `SaveGraphOnly`): the merge driver's sides are temporary files, and the signals file is merged by its own driver. |
 | `GRPRG-B16` | The map a rebuild starts from is read as it is; none, or one that does not read, gives none and the rebuild starts afresh; one in a format this binary does not read is refused with the format error, which names `anchors migrate`: rebuilt over, it was a migration that left the evidence behind in silence. (`LoadPrevious`) |
+| `GRPRG-B17` | The signals are a base file and the deltas under `anchors.signals.d/` beside it: a load lays the deltas over the base in the order of their names, a delta's line replacing its node's and a `{"n": <key>, "gone": true}` removing it; nodes only the deltas have come after the base's. (`ReadSignalLayers`, `OverlaySignals`, `SortSignalLayers`) |
+| `GRPRG-B18` | A save writes nothing when the layers already hold its signals, in any order; the base whole for a project with neither base nor delta; otherwise only the lines that changed, and a `gone` for each node whose evidence went, into the newest delta while git's HEAD does not have it, or into a new delta named by its UTC time and a random tail. Two branches never write the same file: the base every branch reads stays as it was. (`PlanSignals`, `DeltaOpen`, `SignalsOf`) |
+| `GRPRG-B19` | Compacting folds the deltas into the base, removes them and the emptied folder, and says how many it folded; with none it folds nothing. (`CompactSignals`) |
+| `GRPRG-B20` | The base and every file under the deltas folder are the map's signals; the folder of a map elsewhere sits beside it. (`IsSignalsPath`, `SignalsDirFor`) |
 
 ## Invariants
 

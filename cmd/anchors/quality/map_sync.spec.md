@@ -1,6 +1,6 @@
 <!-- @anchors
   code: MPSYN
-  updated_at: 2026-12-07
+  updated_at: 2026-12-17
   layer: comando
 -->
 # MapSyncForCommit — the commit carries the map a build of the commit makes
@@ -38,6 +38,7 @@ stages it.
 | `MPSYN-B10` | With the tree ahead of the commit, what the commit's map takes from the map on disk is read from a copy: a file edited in the tree and not staged — comments alone included — keeps on disk its revision, its line revision and what was measured of it; only the dates the hook wrote move there too. |
 | `MPSYN-B11` | A plan the commit moves (`git mv`, staged) takes the demand that develops it along: the progress file points it at the new path, and is staged when it has no other unstaged change; otherwise the hook says to stage it. A failure warns and does not block. (`syncProgressForCommit`) |
 | `MPSYN-B04` | A map git does not track, or no map, is left alone and nothing is staged. |
+| `MPSYN-B12` | The map a commit records carries what it measured as a signal delta over the index's layers — the open delta rewritten, else a new one —, and leaves the base as HEAD has it; staged apart, the map's own delta goes straight into the index. The map's files to stage are the map, the base and the deltas folder, those there are. (`stageMapBlob`, `mapFiles`) |
 
 ## Errors
 

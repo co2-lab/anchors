@@ -2,7 +2,7 @@
 # @anchors
 #   code: STFTF
 #   ref: GRPRG
-#   updated_at: 2026-12-08
+#   updated_at: 2026-12-17
 #   layer: feature
 
 @GRPRG
@@ -133,3 +133,27 @@ Feature: GraphPersistence — saving and loading the map file without churn and 
     Given no map, a map with merge markers, a map in format 8, and a map in the current format
     When the map a rebuild starts from is read
     Then none, none, the format error naming anchors migrate, and the map
+
+  @GRPRG-B17 @unit-level
+  Scenario: The deltas are laid over the base in the order of their names
+    Given a base and two deltas, one replacing a node, removing another and adding a third
+    When they are laid over the base
+    Then the later delta's line wins, the removed node is gone and the new one follows the base's
+
+  @GRPRG-B18 @unit-level
+  Scenario: A save writes the base for a project with none, and a delta of what changed otherwise
+    Given a project with no signals, then one with a base
+    When signals are saved, the same lines reordered, then changed, then changed again
+    Then the first writes the base, the reorder writes nothing, the change writes a delta of only what changed, and the next change rewrites that delta while it is uncommitted
+
+  @GRPRG-B19 @unit-level
+  Scenario: Compacting folds the deltas into the base and removes them
+    Given a base and a delta removing one of its nodes
+    When the signals are compacted twice
+    Then the base loses that node, the folder goes, and the second time folds nothing
+
+  @GRPRG-B20 @unit-level
+  Scenario: The base and every delta are the map's signals
+    Given the base file, a delta, a lookalike name and the map
+    When each is asked whether it is the map's signals
+    Then the base and the delta are, the others not

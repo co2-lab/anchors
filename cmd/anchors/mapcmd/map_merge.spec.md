@@ -1,6 +1,6 @@
 <!-- @anchors
   code: MPMRM
-  updated_at: 2026-12-07
+  updated_at: 2026-12-17
   layer: comando
 -->
 # MapMerge — the git merge driver that unites two versions of the map instead of merging text
@@ -49,6 +49,7 @@ keeps and how many came from the other side.
 | `MPMRM-B08` | A node both sides have gets the other side's observed failures joined by rule (the latest last occurrence wins, ours on a tie), and its declarations of kept evidence, when ours has none and both carry the same revision (the test signals are the signals file's, MPMRM-B09); the flow graph is the union of both sides' states, by code, and transitions. |
 | `MPMRM-B09` | The two sides are read and the result written as the map alone, no signals file read or written beside the temporary files git hands over; `anchors map merge-signals` merges the signals file (GRPRG-B13), and writes its result to our side. (`newSignalsMergeCmd`) |
 | `MPMRM-B06` | After writing, the error stream reports how many judgments the result keeps and, when there are more than our side had, how many came from the other side. |
+| `MPMRM-B10` | `anchors map compact-signals` folds the signal deltas into the base and prints how many and the `git add` to commit them; with none it says the base is already whole. (`newSignalsCompactCmd`) |
 
 ## Invariants
 

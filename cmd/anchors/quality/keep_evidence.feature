@@ -2,7 +2,7 @@
 # @anchors
 #   code: KEFKP
 #   ref: KPEVD
-#   updated_at: 2026-11-02
+#   updated_at: 2026-12-17
 #   layer: feature
 
 @KPEVD
@@ -67,3 +67,9 @@ Feature: KeepEvidence — a change that proves nothing new keeps the files' evid
     Given a spec proven at HEAD, moved with git mv, and the map rebuilt with nothing kept
     When keep-evidence runs on the spec at its new path
     Then the proof HEAD holds at the old path is at the new one
+
+  @KPEVD-B10 @unit-level
+  Scenario: The map git holds at a commit or in the index reads its signal deltas over the base
+    Given a committed map whose base proves a spec, and a delta measuring a module
+    When the map is read from the index, then from HEAD once the delta is committed
+    Then both read the module's measurement and keep the spec's proof

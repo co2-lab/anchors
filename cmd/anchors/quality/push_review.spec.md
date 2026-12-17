@@ -1,6 +1,6 @@
 <!-- @anchors
   code: PSRVP
-  updated_at: 2026-12-05
+  updated_at: 2026-12-17
   layer: comando
 -->
 # PushReview — the review of what a push sends, recorded by whoever pushes and confronted by the pre-push hook
@@ -53,6 +53,7 @@ map owes no review, so the review's own commit, and the map's judgments, push wi
 | `PSRVP-B11` | When the gates over a push meet stale proofs, the refusal also says how many more tests of the map have a stale proof beyond what the push reaches, and that `anchors check --all --no-record` lists every one at once: a push confronts what it reaches, and the rest showed up push after push. (`staleBeyond`) |
 | `PSRVP-B12` | The refusal says, for each failing gate, how it is let through on purpose as that gate reads it: `no_signal:` on the gate for every one, the artifact waiver its catalog line names only where it has one, and a floor of its own only for `line-coverage` (`coverage_floors:`) and `branch-coverage` (`min_percent:`) — never an artifact waiver a gate does not read. (`wayOut`) |
 | `PSRVP-B13` | With `push_review.dir`, a review is written to a file of its own in the folder, named by the time and the last commit it covers; writing one removes the files whose reviews are all past the retention, and the commit takes the folder, removals too. The hook reads every file of the folder as the pushed tip holds it. Two branches off the same base, each reviewed, merge without conflict. (`writeReview`, `reviewsAt`) |
+| `PSRVP-B14` | The map's signals — the base and every delta — leave a commit's files before it is asked whether it owes a review: a commit of signals alone is the map's own. (`withoutSignals`) |
 
 ## Errors
 

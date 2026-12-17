@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:e57c4a842eda1b63 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:f51855ddd9e896ee — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate

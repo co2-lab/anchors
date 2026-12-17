@@ -156,26 +156,40 @@ func stageMapBlob(absRoot string, g *mapx.Graph) error {
 	if err := mapx.Save(g, tmp); err != nil {
 		return err
 	}
-	for _, rel := range []string{mapx.DefaultPath, mapx.SignalsFile} {
-		b, err := os.ReadFile(filepath.Join(dir, rel))
-		if os.IsNotExist(err) && rel == mapx.SignalsFile {
-			continue // nothing measured: no signals file to stage
-		}
-		if err != nil {
-			return err
-		}
-		if err := stageBlob(absRoot, rel, b); err != nil {
-			return err
-		}
+	b, err := os.ReadFile(tmp)
+	if err != nil {
+		return err
 	}
-	return nil
+	if err := stageBlob(absRoot, mapx.DefaultPath, b); err != nil {
+		return err
+	}
+	// The signals go as layers over what the index holds: the base for a project with none, a
+	// delta otherwise — the open one, still to be committed, or a new one.
+	want, err := mapx.SignalsOf(g)
+	if err != nil {
+		return err
+	}
+	base, deltas := signalLayersAtGit(absRoot, ":", mapx.DefaultPath)
+	plan := mapx.PlanSignals(want, base, deltas, func(name string) bool {
+		return exec.Command("git", "-C", absRoot, "cat-file", "-e", "HEAD:./"+mapx.SignalsDir+"/"+name).Run() != nil
+	})
+	switch {
+	case !plan.Changed:
+		return nil
+	case plan.Whole:
+		return stageBlob(absRoot, mapx.SignalsFile, plan.Base)
+	}
+	return stageBlob(absRoot, mapx.SignalsDir+"/"+plan.Delta.Name, plan.Delta.Content)
 }
 
-// mapFiles are the map's files to stage: the map, and its signals file when there is one.
+// mapFiles are the map's files to stage: the map, its signals file and its signal deltas,
+// those there are.
 func mapFiles(absRoot string) []string {
 	files := []string{mapx.DefaultPath}
-	if _, err := os.Stat(filepath.Join(absRoot, mapx.SignalsFile)); err == nil {
-		files = append(files, mapx.SignalsFile)
+	for _, rel := range []string{mapx.SignalsFile, mapx.SignalsDir} {
+		if _, err := os.Stat(filepath.Join(absRoot, rel)); err == nil {
+			files = append(files, rel)
+		}
 	}
 	return files
 }

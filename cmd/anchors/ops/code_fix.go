@@ -318,7 +318,7 @@ func sweepUngoverned(root string, cfg *config.Config, pairs [][2]string) error {
 	}
 	governed[config.DefaultFile] = true
 	for _, rel := range trackedFiles(root) {
-		if governed[rel] {
+		if governed[rel] || mapx.IsSignalsPath(rel) {
 			continue
 		}
 		abs := filepath.Join(root, filepath.FromSlash(rel))

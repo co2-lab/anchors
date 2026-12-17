@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"sort"
 	"strings"
 	"testing"
 
@@ -386,4 +387,109 @@ func TestLoadPrevious(t *testing.T) {
 			t.Errorf("the current format is read: %v %v", g, err)
 		}
 	})
+}
+
+func TestSignalLayers_overlayPlanAndCompact(t *testing.T) {
+	line := func(k string, n int) string { return fmt.Sprintf(`{"n":%q,"signal":{"passed":%d}}`, k, n) }
+	base := []byte(line("aaa", 1) + "\n" + line("bbb", 1) + "\n" + line("ccc", 1) + "\n")
+
+	t.Run("GRPRG-B17: The deltas are laid over the base in the order of their names", func(t *testing.T) {
+		deltas := []SignalLayer{
+			{Name: "2-b.jsonl", Content: []byte(line("bbb", 3) + "\n")},
+			{Name: "1-a.jsonl", Content: []byte(line("bbb", 2) + "\n" + `{"n":"ccc","gone":true}` + "\n" + line("ddd", 1) + "\n")},
+		}
+		SortSignalLayers(deltas)
+		got := string(OverlaySignals(base, deltas))
+		want := line("aaa", 1) + "\n" + line("bbb", 3) + "\n" + line("ddd", 1) + "\n"
+		if got != want {
+			t.Errorf("overlay:\n%s\nwant:\n%s", got, want)
+		}
+		if string(OverlaySignals(base, nil)) != string(base) {
+			t.Error("with no delta the base is read as it is")
+		}
+	})
+
+	t.Run("GRPRG-B18: A save writes the base for a project with none, and a delta of what changed otherwise", func(t *testing.T) {
+		never := func(string) bool { return false }
+		if p := PlanSignals(base, nil, nil, never); !p.Changed || !p.Whole || string(p.Base) != string(base) {
+			t.Errorf("no layers: the base whole, got %+v", p)
+		}
+		if p := PlanSignals(base, base, nil, never); p.Changed {
+			t.Error("the layers already hold it: nothing to write")
+		}
+		reordered := []byte(line("ccc", 1) + "\n" + line("aaa", 1) + "\n" + line("bbb", 1) + "\n")
+		if p := PlanSignals(reordered, base, nil, never); p.Changed {
+			t.Error("the same lines in another order: nothing to write")
+		}
+		want := []byte(line("aaa", 1) + "\n" + line("bbb", 5) + "\n" + line("eee", 1) + "\n")
+		p := PlanSignals(want, base, nil, never)
+		if !p.Changed || p.Whole || !strings.HasSuffix(p.Delta.Name, ".jsonl") {
+			t.Fatalf("a new delta, got %+v", p)
+		}
+		wantDelta := line("bbb", 5) + "\n" + line("eee", 1) + "\n" + `{"n":"ccc","gone":true}` + "\n"
+		if string(p.Delta.Content) != wantDelta {
+			t.Errorf("the delta holds only what changed and what went:\n%s", p.Delta.Content)
+		}
+		if got := OverlaySignals(base, []SignalLayer{p.Delta}); !sameLines(got, want) {
+			t.Errorf("base and delta make what was saved:\n%s", got)
+		}
+		// a second save while the delta is open rewrites it; once committed, a new one
+		open := []SignalLayer{{Name: "20260101T000000Z-00.jsonl", Content: p.Delta.Content}}
+		want2 := []byte(line("aaa", 9) + "\n" + line("bbb", 5) + "\n" + line("eee", 1) + "\n")
+		p2 := PlanSignals(want2, base, open, func(string) bool { return true })
+		if p2.Delta.Name != open[0].Name || !sameLines(OverlaySignals(base, []SignalLayer{p2.Delta}), want2) {
+			t.Errorf("the open delta takes the change: %+v", p2)
+		}
+		p3 := PlanSignals(want2, base, open, never)
+		if p3.Delta.Name == open[0].Name || string(p3.Delta.Content) != line("aaa", 9)+"\n" {
+			t.Errorf("a committed delta stays; the change goes to a new one: %+v", p3)
+		}
+	})
+
+	t.Run("GRPRG-B19: Compacting folds the deltas into the base and removes them", func(t *testing.T) {
+		dir := t.TempDir()
+		mapPath := filepath.Join(dir, DefaultPath)
+		if err := os.WriteFile(SignalsFileFor(mapPath), base, 0o644); err != nil {
+			t.Fatal(err)
+		}
+		deltaDir := SignalsDirFor(mapPath)
+		if err := os.MkdirAll(deltaDir, 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(deltaDir, "1-a.jsonl"), []byte(`{"n":"aaa","gone":true}`+"\n"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		n, err := CompactSignals(mapPath)
+		if err != nil || n != 1 {
+			t.Fatalf("folded %d, %v", n, err)
+		}
+		got, _ := os.ReadFile(SignalsFileFor(mapPath))
+		if string(got) != line("bbb", 1)+"\n"+line("ccc", 1)+"\n" {
+			t.Errorf("the base after folding:\n%s", got)
+		}
+		if _, err := os.Stat(deltaDir); !os.IsNotExist(err) {
+			t.Error("the emptied folder goes")
+		}
+		if n, err := CompactSignals(mapPath); n != 0 || err != nil {
+			t.Errorf("nothing left to fold: %d %v", n, err)
+		}
+	})
+
+	t.Run("GRPRG-B20: The base and every delta are the map's signals", func(t *testing.T) {
+		for p, want := range map[string]bool{SignalsFile: true, SignalsDir + "/x.jsonl": true, "anchors.signals.dx": false, DefaultPath: false} {
+			if IsSignalsPath(p) != want {
+				t.Errorf("%s: %v", p, !want)
+			}
+		}
+		if SignalsDirFor("sub/"+DefaultPath) != "sub/"+SignalsDir {
+			t.Error("the folder sits beside the map")
+		}
+	})
+}
+
+func sameLines(a, b []byte) bool {
+	x, y := strings.Fields(string(a)), strings.Fields(string(b))
+	sort.Strings(x)
+	sort.Strings(y)
+	return strings.Join(x, "\n") == strings.Join(y, "\n")
 }

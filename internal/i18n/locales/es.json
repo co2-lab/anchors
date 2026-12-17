@@ -758,6 +758,8 @@
   "health.missing_signal.mutation_partial": "%d de %d archivo(s) con señal de mutación — el resto del código carece de esta prueba",
   "health.demand_plan_missing": "el plan %s de %s no está en el disco — `anchors progress replan` apunta la demanda a la ruta del plan, o `anchors progress drop` la quita cuando no tiene tareas",
   "health.demand_plan_shared": "el plan %s lo desarrolla %s y de nuevo %s — mueva las tareas de la segunda (`anchors progress move`) y quítela con `anchors progress drop`",
+  "health.signal_deltas_untracked": "%s tiene deltas de señales que git no versiona: cada uno es la evidencia que midió un commit, y fuera de git se queda solo en esta máquina — `git add %[1]s` y commitéalos con el mapa",
+  "health.signals_to_compact": "%d deltas de señales esperan ser compactados en la base (más de %d): cada carga lee cada uno — en la rama por defecto, ejecuta `anchors map compact-signals` y haz commit; nunca en una rama de feature, que reescribiría la base que leen las demás ramas",
   "health.signals_untracked": "git versiona el mapa y no su archivo de señales: la evidencia medida en el mapa vive allí desde el formato 9, y un commit solo del mapa deja a los otros clones y al CI sin las pruebas — `git add anchors.signals.jsonl` y commitéalo con el mapa",
   "health.min_version_missing": "no declara `min_version` — una máquina con un Anchors más viejo rechaza el archivo que usa una clave nueva (\"field … not found\"); `min_version: <la versión que usas>` hace que pida la actualización (la referencia de anchors.yaml)",
   "health.propagation_pending": "%s — `anchors branch propagation` dice cada par",

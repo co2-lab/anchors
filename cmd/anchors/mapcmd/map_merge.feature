@@ -2,7 +2,7 @@
 # @anchors
 #   code: MMFMP
 #   ref: MPMRM
-#   updated_at: 2026-12-07
+#   updated_at: 2026-12-17
 #   layer: feature
 
 @MPMRM
@@ -88,3 +88,9 @@ Feature: MapMerge — the git merge driver that unites two versions of the map i
     Given two temporary sides of the map, and two sides of the signals file measuring one node at different times
     When the map's driver and the signals' driver run
     Then nothing is written beside the map's temporary files, and our side of the signals file holds the side that ingested last
+
+  @MPMRM-B10 @unit-level
+  Scenario: compact-signals folds the deltas into the base and says how to commit them
+    Given a base, first with no delta, then with one
+    When the command runs each time
+    Then first it says there is nothing to fold, then the base holds the delta's line and the command says how to commit

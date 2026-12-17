@@ -5,6 +5,7 @@
 package health
 
 import (
+	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -870,6 +871,25 @@ func TestCheckSignalsUntracked(t *testing.T) {
 	if got := checkSignalsUntracked(root); len(got) != 0 {
 		t.Errorf("both tracked, nothing: %+v", got)
 	}
+
+	t.Run("DCTRO-B36: A signal delta git does not track is a warning, and deltas past the limit ask to be compacted", func(t *testing.T) {
+		dir := filepath.Join(root, mapx.SignalsDir)
+		os.MkdirAll(dir, 0o755)
+		os.WriteFile(filepath.Join(dir, "1-a.jsonl"), []byte("{}\n"), 0o644)
+		got := checkSignalsUntracked(root)
+		if len(got) != 1 || got[0].Severity != Warn || got[0].Subject != mapx.SignalsDir || !strings.Contains(got[0].Detail, "git add "+mapx.SignalsDir) {
+			t.Errorf("an untracked delta is a warning with the command: %+v", got)
+		}
+		git("add", mapx.SignalsDir)
+		for i := 0; i < SignalDeltasToCompact; i++ {
+			os.WriteFile(filepath.Join(dir, fmt.Sprintf("2-%03d.jsonl", i)), []byte("{}\n"), 0o644)
+		}
+		git("add", mapx.SignalsDir)
+		got = checkSignalsUntracked(root)
+		if len(got) != 1 || got[0].Check != "signals-to-compact" || got[0].Severity != Info || !strings.Contains(got[0].Detail, "anchors map compact-signals") {
+			t.Errorf("past the limit, compaction is suggested: %+v", got)
+		}
+	})
 }
 
 func TestCheckMinVersion(t *testing.T) {

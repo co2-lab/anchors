@@ -7,7 +7,9 @@ package mapcmd
 import (
 	"fmt"
 	"os"
+	"path/filepath"
 
+	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/mapx"
 	"github.com/spf13/cobra"
 )
@@ -368,4 +370,45 @@ The result is written to <ours>, which is what git expects.`,
 			return nil
 		},
 	}
+}
+
+// newSignalsCompactCmd folds the signal deltas into the base. Each commit that measured left
+// a delta of its own, so that branches never touch one file; the default branch folds them,
+// and a branch that did would rewrite the base every other branch reads.
+func newSignalsCompactCmd() *cobra.Command {
+	var root string
+	cmd := &cobra.Command{
+		Use:   "compact-signals",
+		Short: "Fold the signal deltas (" + mapx.SignalsDir + "/) into " + mapx.SignalsFile + " — on the default branch",
+		Long: `Each commit that measured evidence writes it to a delta of its own under ` + "`" + mapx.SignalsDir + "/`" + `: only the
+nodes it changed. Two branches never write the same file, so pull requests that ingest at
+the same time do not conflict — not even on a host that merges with no merge driver.
+
+Every load lays the deltas over ` + "`" + mapx.SignalsFile + "`" + `, in the order of their names. This command
+folds them into it and removes them; commit the result.
+
+Run it on the default branch only — by hand, or in the CI after a merge. On a feature branch it
+rewrites the base, the one file every other branch reads, and brings the conflicts back.
+` + "`anchors doctor`" + ` says when the deltas pile up.`,
+		Args: cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			absRoot, err := config.AbsRoot(root)
+			if err != nil {
+				return err
+			}
+			n, err := mapx.CompactSignals(filepath.Join(absRoot, mapx.DefaultPath))
+			if err != nil {
+				return err
+			}
+			if n == 0 {
+				fmt.Println("· no signal delta to fold — " + mapx.SignalsFile + " is already whole")
+				return nil
+			}
+			fmt.Printf("✓ %d signal delta(s) folded into %s — commit it with the removed deltas:\n", n, mapx.SignalsFile)
+			fmt.Printf("  git add %s %s && git commit -m \"chore(map): compact signals\"\n", mapx.SignalsFile, mapx.SignalsDir)
+			return nil
+		},
+	}
+	cmd.Flags().StringVar(&root, "root", ".", "project root")
+	return cmd
 }

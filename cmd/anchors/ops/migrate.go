@@ -568,7 +568,7 @@ func migrateToFileCodes(absRoot string, cfg *config.Config, dryRun bool) (bool, 
 		others, _ := versionedFiles(absRoot)
 		swept, files := 0, 0
 		for _, rel := range others {
-			if governed[rel] {
+			if governed[rel] || mapx.IsSignalsPath(rel) {
 				continue
 			}
 			abs := filepath.Join(absRoot, filepath.FromSlash(rel))

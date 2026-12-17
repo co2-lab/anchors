@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"path"
 	"path/filepath"
 	"strings"
 
@@ -165,10 +166,37 @@ func mapAtGit(absRoot, at string) *mapx.Graph {
 	if err != nil {
 		return nil // @resilient: no commit or no committed map — there is no earlier evidence to recover
 	}
-	signals, _ := exec.Command("git", "-C", absRoot, "show", at+"./"+mapx.SignalsFile).Output() // @resilient: a map with no signals file measured nothing
-	g, err := mapx.LoadBytesWithSignals(out, signals, at+mapx.DefaultPath)
+	base, deltas := signalLayersAtGit(absRoot, at, mapx.DefaultPath)
+	g, err := mapx.LoadBytesWithSignals(out, mapx.OverlaySignals(base, deltas), at+mapx.DefaultPath)
 	if err != nil {
 		return nil // @resilient: a committed map this binary cannot read has no evidence to offer
 	}
 	return g
+}
+
+// signalLayersAtGit is a map's signals as git holds them at `at` — `HEAD:`, `<sha>:`, or `:`
+// for the index —: the base file and each delta, in order. What git does not hold is empty:
+// a map with no signals measured nothing.
+func signalLayersAtGit(absRoot, at, mapRel string) (base []byte, deltas []mapx.SignalLayer) {
+	show := func(rel string) []byte {
+		b, _ := exec.Command("git", "-C", absRoot, "show", at+"./"+filepath.ToSlash(rel)).Output() // @resilient: a file git does not hold there is empty
+		return b
+	}
+	base = show(mapx.SignalsFileFor(mapRel))
+	dir := filepath.ToSlash(mapx.SignalsDirFor(mapRel))
+	var list []byte
+	if at == ":" {
+		list, _ = exec.Command("git", "-C", absRoot, "ls-files", "--", "./"+dir+"/").Output() // @resilient: no deltas staged
+	} else {
+		list, _ = exec.Command("git", "-C", absRoot, "ls-tree", "-r", "--name-only", "--full-name", strings.TrimSuffix(at, ":"), "--", "./"+dir+"/").Output() // @resilient: no deltas committed
+	}
+	for _, line := range strings.Split(strings.TrimSpace(string(list)), "\n") {
+		name := path.Base(strings.TrimSpace(line))
+		if line == "" || !strings.HasSuffix(name, ".jsonl") {
+			continue
+		}
+		deltas = append(deltas, mapx.SignalLayer{Name: name, Content: show(path.Join(dir, name))})
+	}
+	mapx.SortSignalLayers(deltas)
+	return base, deltas
 }

@@ -2,7 +2,7 @@
 # @anchors
 #   code: MSFMA
 #   ref: MPSYN
-#   updated_at: 2026-12-07
+#   updated_at: 2026-12-17
 #   layer: feature
 
 @MPSYN
@@ -79,3 +79,9 @@ Feature: MapSyncForCommit — the commit carries the map a build of the commit m
     Given a committed plan plans/review/videos.md developed by a demand of the committed progress file
     When the plan is moved with git mv to plans/videos.md and the hook syncs the progress
     Then the demand points at plans/videos.md, the hook says so, and the progress file is staged
+
+  @MPSYN-B12 @unit-level
+  Scenario: What a commit measured goes to a delta of its own, and the base the branches share stays as HEAD has it
+    Given a committed map and base, and a module measured since
+    When the commit's map is staged, then staged apart with another measurement
+    Then the index holds one delta with the latest measurement and the base as HEAD has it

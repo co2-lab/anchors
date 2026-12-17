@@ -152,7 +152,7 @@ jobs:
           comuns=$(comm -12 <(printf '%s\n' "$meus") <(printf '%s\n' "$outros") | grep -v '^$' || true)
 
           # O mapa e o seu arquivo de sinais (formato 9) são os dois gerados.
-          gerados=$(printf '%s\n' "$comuns" | grep -vxE 'anchors\.graph\.yaml|anchors\.signals\.jsonl' || true)
+          gerados=$(printf '%s\n' "$comuns" | grep -vxE 'anchors\.graph\.yaml|anchors\.signals\.jsonl|anchors\.signals\.d/.*' || true)
           if [ -n "$comuns" ] && [ -z "$gerados" ]; then
             echo "::warning::#$PR conflita SÓ no mapa (\`anchors.graph.yaml\`, \`anchors.signals.jsonl\`) — arquivos gerados. O merge driver do Anchors resolve, mas ele vive no seu clone: rode \`git rebase origin/$base\` e suba de novo."
             {
@@ -168,7 +168,7 @@ jobs:
               echo '```console'
               echo "\$ git fetch origin $base"
               echo "\$ git rebase origin/$base     # o driver resolve o mapa"
-              echo "\$ anchors map build && git add anchors.graph.yaml anchors.signals.jsonl"
+              echo "\$ anchors map build && git add anchors.graph.yaml anchors.signals.jsonl anchors.signals.d"
               echo "\$ git push --force-with-lease"
               echo '```'
               echo ""

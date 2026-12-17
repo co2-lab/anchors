@@ -299,12 +299,12 @@ func owedCommits(root, file string, revs []string) ([]pushreview.Commit, []strin
 	var files []string
 	for _, c := range all {
 		fs := pushreview.Files(root, c.Hash)
-		if pushreview.Exempt(fs, file, mapx.DefaultPath, mapx.SignalsFile) {
+		if pushreview.Exempt(withoutSignals(fs), file, mapx.DefaultPath) {
 			continue
 		}
 		owed = append(owed, c)
 		for _, f := range fs {
-			if !seen[f] && !pushreview.IsReview(f, file) && f != mapx.DefaultPath && f != mapx.SignalsFile {
+			if !seen[f] && !pushreview.IsReview(f, file) && f != mapx.DefaultPath && !mapx.IsSignalsPath(f) {
 				seen[f] = true
 				files = append(files, f)
 			}
@@ -635,4 +635,20 @@ func reviewsAt(root, tip, reviews string) []pushreview.Entry {
 		}
 	}
 	return pushreview.Newest(entries)
+}
+
+// withoutSignals is the files less the map's signals — the base and its deltas —, which a
+// commit carries with the map; a list of signals alone stays as it is, so the map's own commit
+// is still told apart.
+func withoutSignals(files []string) []string {
+	var out []string
+	for _, f := range files {
+		if !mapx.IsSignalsPath(f) {
+			out = append(out, f)
+		}
+	}
+	if len(out) == 0 && len(files) > 0 {
+		return []string{mapx.DefaultPath}
+	}
+	return out
 }

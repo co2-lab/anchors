@@ -423,3 +423,55 @@ func TestSignalsMergeDriver(t *testing.T) {
 		t.Errorf("the signals driver writes the merge to our side, the side that ingested last: %s", got)
 	}
 }
+
+func TestSignalsCompactCmd(t *testing.T) {
+	t.Run("MPMRM-B10: compact-signals folds the deltas into the base and says how to commit them", func(t *testing.T) {})
+	root := t.TempDir()
+	if err := os.WriteFile(filepath.Join(root, mapx.SignalsFile), []byte(`{"n":"aaa","signal":{"passed":1}}`+"\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	run := func() string {
+		t.Helper()
+		cmd := newSignalsCompactCmd()
+		cmd.SetArgs([]string{"--root", root})
+		var out string
+		var err error
+		out = captureStdout(t, func() { err = cmd.Execute() })
+		if err != nil {
+			t.Fatal(err)
+		}
+		return out
+	}
+	if out := run(); !strings.Contains(out, "no signal delta") {
+		t.Errorf("nothing to fold: %s", out)
+	}
+	dir := filepath.Join(root, mapx.SignalsDir)
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "1-a.jsonl"), []byte(`{"n":"aaa","signal":{"passed":2}}`+"\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	out := run()
+	if !strings.Contains(out, "1 signal delta(s) folded") || !strings.Contains(out, "git add "+mapx.SignalsFile+" "+mapx.SignalsDir) {
+		t.Errorf("says what it folded and how to commit: %s", out)
+	}
+	if b, _ := os.ReadFile(filepath.Join(root, mapx.SignalsFile)); !strings.Contains(string(b), `"passed":2`) {
+		t.Errorf("the base holds the delta's line: %s", b)
+	}
+}
+
+func captureStdout(t *testing.T, fn func()) string {
+	t.Helper()
+	r, w, err := os.Pipe()
+	if err != nil {
+		t.Fatal(err)
+	}
+	prev := os.Stdout
+	os.Stdout = w
+	fn()
+	os.Stdout = prev
+	w.Close()
+	b, _ := io.ReadAll(r)
+	return string(b)
+}

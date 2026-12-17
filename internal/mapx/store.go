@@ -6,16 +6,20 @@ package mapx
 
 import (
 	"bytes"
+	"crypto/rand"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"reflect"
 	"regexp"
+	"sort"
 	"strings"
+	"time"
 
 	"github.com/co2-lab/anchors/internal/config"
 	"gopkg.in/yaml.v3"
@@ -53,7 +57,7 @@ func Save(g *Graph, path string) error {
 	if err != nil {
 		return err
 	}
-	if err := saveSignals(SignalsFileFor(path), signals); err != nil {
+	if err := saveSignals(path, signals); err != nil {
 		return err
 	}
 	// SE SÓ O `gerado_por` MUDOU, não reescreve. Sem isto o campo causaria justamente a
@@ -169,11 +173,11 @@ func Load(path string) (*Graph, error) {
 	if err != nil {
 		return nil, err
 	}
-	signals, err := os.ReadFile(SignalsFileFor(path))
-	if err != nil && !os.IsNotExist(err) {
+	base, deltas, err := ReadSignalLayers(path)
+	if err != nil {
 		return nil, err
 	}
-	return LoadBytesWithSignals(data, signals, path)
+	return LoadBytesWithSignals(data, OverlaySignals(base, deltas), path)
 }
 
 // LoadPrevious reads the map a rebuild starts from: what it keeps — stamps, judgments,
@@ -400,6 +404,12 @@ func storedForm(g *Graph) (*Graph, []byte, error) {
 	return &out, signals.Bytes(), nil
 }
 
+// SignalsOf is the signals file the graph's evidence makes, as a save writes it whole.
+func SignalsOf(g *Graph) ([]byte, error) {
+	_, signals, err := storedForm(g)
+	return signals, err
+}
+
 // keyedClosure is the signal with the files its closure read named by key.
 func keyedClosure(s *TestSignal, keyOf map[string]string) *TestSignal {
 	if s == nil || len(s.ClosureRev) == 0 {
@@ -416,17 +426,247 @@ func keyedClosure(s *TestSignal, keyOf map[string]string) *TestSignal {
 	return &c
 }
 
-// saveSignals writes the signals file, unless it already holds these bytes; with nothing to
-// keep and no file, it writes none.
-func saveSignals(path string, b []byte) error {
-	old, err := os.ReadFile(path)
-	if err != nil && len(b) == 0 {
-		return nil
+// SIGNAL LAYERS. The signals file is a snapshot, one line per node, and every ingestion
+// rewrote it: two pull requests that ingested touched the same file, and a host that merges on
+// its side — with no merge driver — called each of them conflicting as soon as the other landed
+// (reported from a project). The snapshot is now the BASE, and what a commit measures is written
+// beside it, in a file of its own under `anchors.signals.d/`: only the lines that changed, and a
+// `{"n": <key>, "gone": true}` for a node whose evidence went. Two branches never write the same
+// file, so they never conflict. A reader lays the deltas over the base in the order of their
+// names (UTC time first); `anchors map compact-signals`, on the default branch, folds them back
+// into the base.
+
+// SignalsDir is the folder of the signal deltas beside the default map.
+const SignalsDir = "anchors.signals.d"
+
+// SignalsDirFor is the folder of signal deltas that goes with a map file.
+func SignalsDirFor(graphPath string) string {
+	return strings.TrimSuffix(SignalsFileFor(graphPath), ".jsonl") + ".d"
+}
+
+// IsSignalsPath says whether a path, relative to the root, is the default map's signals: the
+// base file or a delta.
+func IsSignalsPath(rel string) bool {
+	rel = filepath.ToSlash(rel)
+	return rel == SignalsFile || strings.HasPrefix(rel, SignalsDir+"/")
+}
+
+// SignalLayer is one delta: its file name and its content.
+type SignalLayer struct {
+	Name    string
+	Content []byte
+}
+
+// ReadSignalLayers reads the base signals file of a map and its deltas, in order; a missing
+// base or folder is empty.
+func ReadSignalLayers(graphPath string) (base []byte, deltas []SignalLayer, err error) {
+	base, err = os.ReadFile(SignalsFileFor(graphPath))
+	if err != nil && !os.IsNotExist(err) {
+		return nil, nil, err
 	}
-	if err == nil && bytes.Equal(old, b) {
-		return nil
+	dir := SignalsDirFor(graphPath)
+	entries, err := os.ReadDir(dir)
+	if err != nil && !os.IsNotExist(err) {
+		return nil, nil, err
 	}
-	return os.WriteFile(path, b, 0o644)
+	for _, e := range entries {
+		if e.IsDir() || !strings.HasSuffix(e.Name(), ".jsonl") {
+			continue
+		}
+		b, err := os.ReadFile(filepath.Join(dir, e.Name()))
+		if err != nil {
+			return nil, nil, err
+		}
+		deltas = append(deltas, SignalLayer{Name: e.Name(), Content: b})
+	}
+	SortSignalLayers(deltas)
+	return base, deltas, nil
+}
+
+// SortSignalLayers puts deltas in the order they are laid: by name.
+func SortSignalLayers(deltas []SignalLayer) {
+	sort.Slice(deltas, func(i, j int) bool { return deltas[i].Name < deltas[j].Name })
+}
+
+// signalSet is the lines of a layer by node key, in the order the keys first came.
+type signalSet struct {
+	order []string
+	line  map[string][]byte
+	gone  map[string]bool
+}
+
+func newSignalSet() *signalSet {
+	return &signalSet{line: map[string][]byte{}, gone: map[string]bool{}}
+}
+
+// lay puts a layer's lines over the set: a line replaces its node's, a `gone` removes it —
+// and is kept as `gone` when the set is a delta itself.
+func (s *signalSet) lay(b []byte) {
+	for _, raw := range bytes.Split(b, []byte("\n")) {
+		raw = bytes.TrimSpace(raw)
+		if len(raw) == 0 {
+			continue
+		}
+		var head struct {
+			N    string `json:"n"`
+			Gone bool   `json:"gone"`
+		}
+		if err := json.Unmarshal(raw, &head); err != nil || head.N == "" {
+			continue // @resilient: a line that does not read is left to attachSignals' own report when it is in the base
+		}
+		if _, seen := s.line[head.N]; !seen && !s.gone[head.N] {
+			s.order = append(s.order, head.N)
+		}
+		if head.Gone {
+			delete(s.line, head.N)
+			s.gone[head.N] = true
+			continue
+		}
+		delete(s.gone, head.N)
+		s.line[head.N] = append([]byte(nil), raw...)
+	}
+}
+
+// bytes is the set as a file: its lines in order, and its `gone` marks when keepGone.
+func (s *signalSet) bytes(keepGone bool) []byte {
+	var out bytes.Buffer
+	for _, k := range s.order {
+		switch {
+		case s.line[k] != nil:
+			out.Write(s.line[k])
+			out.WriteByte('\n')
+		case keepGone && s.gone[k]:
+			fmt.Fprintf(&out, "{\"n\":%q,\"gone\":true}\n", k)
+		}
+	}
+	return out.Bytes()
+}
+
+// OverlaySignals is the signals a base and its deltas make together: the base's lines in its
+// order, each replaced or removed by the deltas in theirs, and the nodes only the deltas have
+// after them.
+func OverlaySignals(base []byte, deltas []SignalLayer) []byte {
+	if len(deltas) == 0 {
+		return base
+	}
+	s := newSignalSet()
+	s.lay(base)
+	for _, d := range deltas {
+		s.lay(d.Content)
+	}
+	return s.bytes(false)
+}
+
+// signalsDiff is the delta from have to want: want's lines that have lacks or holds otherwise,
+// and a `gone` for each node have has and want does not.
+func signalsDiff(have, want []byte) []byte {
+	h, w := newSignalSet(), newSignalSet()
+	h.lay(have)
+	w.lay(want)
+	d := newSignalSet()
+	for _, k := range w.order {
+		if !bytes.Equal(h.line[k], w.line[k]) {
+			d.order = append(d.order, k)
+			d.line[k] = w.line[k]
+		}
+	}
+	for _, k := range h.order {
+		if h.line[k] != nil && w.line[k] == nil {
+			d.order = append(d.order, k)
+			d.gone[k] = true
+		}
+	}
+	return d.bytes(true)
+}
+
+// SignalsPlan is what a save writes to keep the signals: the base whole — a project with no
+// signals yet —, or one delta, new or the open one rewritten.
+type SignalsPlan struct {
+	Changed bool
+	Whole   bool // the base is written whole: Base
+	Base    []byte
+	Delta   SignalLayer // the delta to write, otherwise
+}
+
+// newDeltaName is a delta's name: its UTC time first, so names sort as they were made, and a
+// random tail, so two machines never make the same.
+var newDeltaName = func() string {
+	var r [4]byte
+	_, _ = rand.Read(r[:])
+	return time.Now().UTC().Format("20060102T150405Z") + "-" + hex.EncodeToString(r[:]) + ".jsonl"
+}
+
+// PlanSignals decides how to keep want over the layers there are. Nothing is written when they
+// already make want. A project with neither a base nor a delta gets the base. Otherwise the
+// difference goes to the newest delta when open says it is not committed yet — one delta per
+// commit, however many saves made it —, or to a new delta.
+func PlanSignals(want, base []byte, deltas []SignalLayer, open func(name string) bool) SignalsPlan {
+	have := OverlaySignals(base, deltas)
+	if bytes.Equal(have, want) {
+		return SignalsPlan{}
+	}
+	if len(base) == 0 && len(deltas) == 0 {
+		return SignalsPlan{Changed: true, Whole: true, Base: want}
+	}
+	diff := signalsDiff(have, want)
+	if len(diff) == 0 {
+		return SignalsPlan{} // the same lines, in another order: the layers already hold want
+	}
+	if n := len(deltas); n > 0 && open(deltas[n-1].Name) {
+		s := newSignalSet()
+		s.lay(deltas[n-1].Content)
+		s.lay(diff)
+		return SignalsPlan{Changed: true, Delta: SignalLayer{Name: deltas[n-1].Name, Content: s.bytes(true)}}
+	}
+	return SignalsPlan{Changed: true, Delta: SignalLayer{Name: newDeltaName(), Content: diff}}
+}
+
+// DeltaOpen says whether a delta file is still to be committed: HEAD of the repository that
+// holds it does not have it. Outside git every delta is open.
+var DeltaOpen = func(dir, name string) bool {
+	return exec.Command("git", "-C", dir, "cat-file", "-e", "HEAD:./"+name).Run() != nil
+}
+
+// saveSignals keeps the map's signals as its layers say: nothing when they already hold
+// these, the base for a project with none, a delta otherwise.
+func saveSignals(graphPath string, want []byte) error {
+	base, deltas, err := ReadSignalLayers(graphPath)
+	if err != nil {
+		return err
+	}
+	dir := SignalsDirFor(graphPath)
+	plan := PlanSignals(want, base, deltas, func(name string) bool { return DeltaOpen(dir, name) })
+	switch {
+	case !plan.Changed:
+		return nil
+	case plan.Whole:
+		return os.WriteFile(SignalsFileFor(graphPath), plan.Base, 0o644)
+	}
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return err
+	}
+	return os.WriteFile(filepath.Join(dir, plan.Delta.Name), plan.Delta.Content, 0o644)
+}
+
+// CompactSignals folds a map's deltas into its base and removes them, returning how many it
+// folded. It belongs to the default branch: a branch that compacts rewrites the base, the file
+// every other branch reads.
+func CompactSignals(graphPath string) (int, error) {
+	base, deltas, err := ReadSignalLayers(graphPath)
+	if err != nil || len(deltas) == 0 {
+		return 0, err
+	}
+	if err := os.WriteFile(SignalsFileFor(graphPath), OverlaySignals(base, deltas), 0o644); err != nil {
+		return 0, err
+	}
+	dir := SignalsDirFor(graphPath)
+	for _, d := range deltas {
+		if err := os.Remove(filepath.Join(dir, d.Name)); err != nil {
+			return 0, err
+		}
+	}
+	_ = os.Remove(dir) // @resilient: a folder that still holds something else stays
+	return len(deltas), nil
 }
 
 // resolveKeys turns the edges' keys back into paths, and returns each key's path. An end

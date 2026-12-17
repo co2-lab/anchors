@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:2169d45155514295 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:d261960c5aa88530 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1844,6 +1844,8 @@ is what the test proves.
 
 - [The map merges alone, and the signals file by its own driver](layers/comando.md#mpmrm--mapmerge--the-git-merge-driver-that-unites-two-versions-of-the-map-instead-of-merging-text) `MPMRM-B09`
 
+- [compact-signals folds the deltas into the base and says how to commit them](layers/comando.md#mpmrm--mapmerge--the-git-merge-driver-that-unites-two-versions-of-the-map-instead-of-merging-text) `MPMRM-B10`
+
 - [The navigation is printed screen by screen, each with where it leads, sorted](layers/comando.md#mncmp--mapnav--the-apps-navigation-screen-by-screen) `MNCMP-B01`
 
 - [One screen shows where it comes from and where it leads; a name that is no screen is refused](layers/comando.md#mncmp--mapnav--the-apps-navigation-screen-by-screen) `MNCMP-B02`
@@ -3144,6 +3146,8 @@ is what the test proves.
 
 - [A moved file's evidence comes from HEAD at its old path](layers/comando.md#kpevd--keepevidence--a-change-that-proves-nothing-new-keeps-the-files-evidence) `KPEVD-B09`
 
+- [The map git holds at a commit or in the index reads its signal deltas over the base](layers/comando.md#kpevd--keepevidence--a-change-that-proves-nothing-new-keeps-the-files-evidence) `KPEVD-B10`
+
 - [A suite's run holds a lease at the level its files' scope costs, released after; with no load: or with the queue off it holds none](layers/comando.md#ldoax--suiteload--a-suites-run-waits-for-the-load-queue-and-the-commit-hook-jumps-it) `LDOAX-B01`
 
 - [The issues in todo and doing are counted, with the user-owned ones apart](layers/comando.md#lcbcl--localbacklog--what-is-still-open-locally-after-a-full-check-said-in-two-lines) `LCBCL-B01`
@@ -3184,6 +3188,8 @@ is what the test proves.
 
 - [A plan the commit moves takes its demand along, and the progress file is staged when nothing else of it is unstaged](layers/comando.md#mpsyn--mapsyncforcommit--the-commit-carries-the-map-a-build-of-the-commit-makes) `MPSYN-B11`
 
+- [What a commit measured goes to a delta of its own, and the base the branches share stays as HEAD has it](layers/comando.md#mpsyn--mapsyncforcommit--the-commit-carries-the-map-a-build-of-the-commit-makes) `MPSYN-B12`
+
 - [A check's report holds the counts and the findings](layers/comando.md#msjsm--measurejson--what-check-and-doctor-found-as-versioned-contracts) `MSJSM-B01`
 
 - [The doctor's report holds the map's size and the findings](layers/comando.md#msjsm--measurejson--what-check-and-doctor-found-as-versioned-contracts) `MSJSM-B02`
@@ -3211,6 +3217,8 @@ is what the test proves.
 - [The refusal says each failing gate's own way through](layers/comando.md#psrvp--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook) `PSRVP-B12`
 
 - [With push_review.dir each review is a file of its own and parallel branches merge](layers/comando.md#psrvp--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook) `PSRVP-B13`
+
+- [The map's signals never make a commit owe a review](layers/comando.md#psrvp--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook) `PSRVP-B14`
 
 - [The quality domain registers exactly its fifteen commands](layers/comando.md#qlcmq--qualitycommands--the-quality-domain-puts-its-thirteen-commands-under-the-root-command) `QLCMQ-B01`
 
@@ -7782,6 +7790,8 @@ is what the test proves.
 
 - [A slow gate charged at every commit is noted, with the ways out](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B32`
 
+- [A signal delta git does not track is a warning, and deltas past the limit ask to be compacted](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B36`
+
 - [Events waiting for the hook are warned](layers/infra.md#obhlt--outboxhealth--the-doctor-warns-of-card-events-the-hook-did-not-take) `OBHLT-B01`
 
 - [A spec with two open decisions gives one warning carrying the count](layers/infra.md#pndcp--pendingdecisions--the-doctor-lists-the-specs-that-still-hold-open-decisions-the-heaviest-first) `PNDCP-B01`
@@ -9445,6 +9455,14 @@ is what the test proves.
 - [The map alone is read and written with no signals file, for the merge driver's temporary sides](layers/mapa.md#grprg-b15--the-map-alone-is-read-and-written-with-no-signals-file-for-the-merge-drivers-temporary-sides) `GRPRG-B15`
 
 - [A rebuild refuses a map in a format it does not read](layers/mapa.md#grprg-b16--a-rebuild-refuses-a-map-in-a-format-it-does-not-read) `GRPRG-B16`
+
+- [The deltas are laid over the base in the order of their names](layers/mapa.md#grprg-b17--the-deltas-are-laid-over-the-base-in-the-order-of-their-names) `GRPRG-B17`
+
+- [A save writes the base for a project with none, and a delta of what changed otherwise](layers/mapa.md#grprg-b18--a-save-writes-the-base-for-a-project-with-none-and-a-delta-of-what-changed-otherwise) `GRPRG-B18`
+
+- [Compacting folds the deltas into the base and removes them](layers/mapa.md#grprg-b19--compacting-folds-the-deltas-into-the-base-and-removes-them) `GRPRG-B19`
+
+- [The base and every delta are the map's signals](layers/mapa.md#grprg-b20--the-base-and-every-delta-are-the-maps-signals) `GRPRG-B20`
 
 - [With code as the anchor a code file tests through its own name](layers/mapa.md#tsunt-b01--with-code-as-the-anchor-a-code-file-tests-through-its-own-name) `TSUNT-B01`
 

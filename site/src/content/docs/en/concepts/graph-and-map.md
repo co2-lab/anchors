@@ -69,16 +69,21 @@ anchors inspect BILL-B01
 
 ## 4. Where the Graph Lives
 
-The graph is versioned in two files at the project's root, both written by Anchors and committed by the team:
+The graph is versioned in two files and a folder of deltas at the project's root, all written by Anchors and committed by the team:
 
 | File | Holds | Changes when |
 | --- | --- | --- |
 | `anchors.graph.yaml` | the structure: nodes, layers, edges, stamps and judgments | the code, the specs or the configuration change |
-| `anchors.signals.jsonl` | the evidence measured on the nodes: proofs, coverage, mutation, run times, the proofs set aside | a test run is ingested (`anchors test`, `anchors ingest`) |
+| `anchors.signals.jsonl` | the evidence measured on the nodes: proofs, coverage, mutation, run times, the proofs set aside — the base | `anchors map compact-signals` folds the deltas into it |
+| `anchors.signals.d/` | the deltas: what each commit measured, only the nodes it changed | a test run is ingested (`anchors test`, `anchors ingest`) |
 
 The evidence changes at every ingestion with no line of code changed, so it lives apart: the map's diff stays about structure, and neither file grows past what a git host accepts. The signals file has one compact JSON line per measured node, so a merge and a diff deal with the nodes that changed. Neither file is compressed: git stores text as deltas, and a compressed file would change whole at every write.
 
 Inside both files a node is named by a **key** — the first twelve hex digits of the sha256 of its path —, and its path is written once, as the node's `id:`. The edges' ends and the files a test's closure read carry the key. `anchors map show <file>` reads them back as paths.
+
+**Signals in layers.** A commit that measured writes a delta of its own under `anchors.signals.d/`: the lines of the nodes it changed, and `{"n": <key>, "gone": true}` for a node whose evidence went. The name begins with the UTC time, so the deltas sort as they were made, and ends in a random tail. While the delta is not committed, later saves rewrite it, so a commit carries one. Two branches never write the same file, so pull requests that ingest at the same time do not conflict, even on a host that merges with no merge driver. Every load lays the deltas over the base in name order.
+
+Fold them back with `anchors map compact-signals` on the default branch, by hand or in a CI job after a merge, and commit the base with the removed deltas. Never compact on a feature branch: it rewrites the base every other branch reads. `anchors doctor` suggests compacting once more than 50 deltas pile up, and warns about a delta git does not track.
 
 `anchors install-hooks` registers a merge driver for each file: the map's unites the stamps of both sides, and the signals file's keeps, for each node, the side that ingested last. Commit the two files together; a map written by an Anchors before format 9 is converted by `anchors migrate`.
 

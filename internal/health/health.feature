@@ -2,7 +2,7 @@
 # @anchors
 #   code: HLFTH
 #   ref: DCTRO
-#   updated_at: 2026-12-08
+#   updated_at: 2026-12-17
 #   layer: feature
 
 @DCTRO
@@ -231,3 +231,9 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     Given a slow gate with no phase, a slow one charged at the pre-commit and in CI, a slow one kept for the push and CI, and an own check
     When the doctor runs, and with no configuration
     Then the first two are noted with the ways out, and nothing else; and nothing with no configuration
+
+  @DCTRO-B36 @unit-level
+  Scenario: A signal delta git does not track is a warning, and deltas past the limit ask to be compacted
+    Given a tracked map and an untracked delta, then more deltas than the limit, tracked
+    When the doctor reads the signals
+    Then the untracked delta is a warning with the command, and past the limit compaction is suggested

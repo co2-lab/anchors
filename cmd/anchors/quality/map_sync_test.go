@@ -435,3 +435,52 @@ func TestSyncProgress_aMovedPlanTakesItsDemandAlong(t *testing.T) {
 		t.Errorf("the progress file goes with the commit, got %q", staged)
 	}
 }
+
+func TestSyncMap_signalsGoToADeltaOfTheirOwn(t *testing.T) {
+	t.Run("MPSYN-B12: What a commit measured goes to a delta of its own, and the base the branches share stays as HEAD has it", func(t *testing.T) {})
+	r := newSyncRepo(t, true)
+	mapPath := filepath.Join(r.root, mapx.DefaultPath)
+	headBase := r.git("show", "HEAD:"+mapx.SignalsFile)
+	g := loadedMap(t, mapPath)
+	for i := range g.Nodes {
+		if g.Nodes[i].ID == "src/other.ts" {
+			g.Nodes[i].Signal = &mapx.TestSignal{CoveredLines: 1, TotalLines: 1, LineCoverage: 100, AtRev: g.Nodes[i].Rev, CoverageRev: g.Nodes[i].Rev}
+		}
+	}
+	if err := mapx.Save(g, mapPath); err != nil {
+		t.Fatal(err)
+	}
+	r.git("add", "src/other.ts")
+	if _, err := syncMapForCommit(r.root, r.cfg, nil); err != nil {
+		t.Fatal(err)
+	}
+	staged := r.git("diff", "--cached", "--name-only")
+	if strings.Contains(staged, mapx.SignalsFile) || !strings.Contains(staged, mapx.SignalsDir+"/") {
+		t.Errorf("the commit carries a delta and leaves the base alone, staged:\n%s", staged)
+	}
+	if got := r.git("show", ":"+mapx.SignalsFile); got != headBase {
+		t.Error("the base in the index changed")
+	}
+	if n := nodeOf(r.stagedMap(t), "src/other.ts"); n == nil || n.Signal == nil || n.Signal.TotalLines != 1 {
+		t.Errorf("the staged map reads the delta over the base: %+v", n)
+	}
+
+	// The map staged apart writes its own delta over the index.
+	for i := range g.Nodes {
+		if g.Nodes[i].ID == "src/other.ts" {
+			g.Nodes[i].Signal.TotalLines = 2
+		}
+	}
+	if err := stageMapBlob(r.root, g); err != nil {
+		t.Fatal(err)
+	}
+	if got := r.git("show", ":"+mapx.SignalsFile); got != headBase {
+		t.Error("staged apart, the base in the index changed")
+	}
+	if n := nodeOf(r.stagedMap(t), "src/other.ts"); n == nil || n.Signal == nil || n.Signal.TotalLines != 2 {
+		t.Errorf("staged apart, the delta holds the new measurement: %+v", n)
+	}
+	if deltas := strings.Fields(r.git("ls-files", "--", mapx.SignalsDir)); len(deltas) != 1 {
+		t.Errorf("the open delta is rewritten, not doubled: %v", deltas)
+	}
+}

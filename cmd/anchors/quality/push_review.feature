@@ -2,7 +2,7 @@
 # @anchors
 #   code: PRFPS
 #   ref: PSRVP
-#   updated_at: 2026-12-05
+#   updated_at: 2026-12-17
 #   layer: feature
 
 @PSRVP
@@ -73,3 +73,9 @@ Feature: PushReview — the review of what a push sends, recorded by whoever pus
     Given push_review with dir reviews and a retention of 30 days, and a review file from January
     When a branch is reviewed, and another branch off the same base is reviewed too
     Then the first review is a file of its own, the old one is removed, the hook reads the folder, and the two branches merge without conflict
+
+  @PSRVP-B14 @unit-level
+  Scenario: The map's signals never make a commit owe a review
+    Given a commit of a module, the base and a delta, and a commit of a delta alone
+    When their files are cleared of the signals
+    Then the first keeps the module, the second is the map's own

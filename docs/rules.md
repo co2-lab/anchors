@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:9c94d8b622ced600 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:373c98c8792d8917 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2018,6 +2018,8 @@ in `layers/`.
 
 - [MPMRM-B06 — After writing, the error stream reports how many judgments the result keeps and, when there are more than our side had, how many came from the other side.](layers/comando.md#mpmrm--mapmerge--the-git-merge-driver-that-unites-two-versions-of-the-map-instead-of-merging-text)
 
+- [MPMRM-B10 — `anchors map compact-signals` folds the signal deltas into the base and prints how many and the `git add` to commit them; with none it says the base is already whole. (`newSignalsCompactCmd`)](layers/comando.md#mpmrm--mapmerge--the-git-merge-driver-that-unites-two-versions-of-the-map-instead-of-merging-text)
+
 - [MPMRM-I01 — Every node and every edge of either side is in the result: the merge only adds to our side, never removes from it.](layers/comando.md#mpmrm--mapmerge--the-git-merge-driver-that-unites-two-versions-of-the-map-instead-of-merging-text)
 
 - [MPMRM-X01 — Does not read the base version.](layers/comando.md#mpmrm--mapmerge--the-git-merge-driver-that-unites-two-versions-of-the-map-instead-of-merging-text)
@@ -2430,7 +2432,7 @@ in `layers/`.
 
 ### [GNPTG — GeneratedPaths — the product names the files it derives, so a conflict in them is rebuilt, not merged](layers/comando.md#gnptg--generatedpaths--the-product-names-the-files-it-derives-so-a-conflict-in-them-is-rebuilt-not-merged)
 
-- [GNPTG-B01 — The patterns name exactly the map at the root, its signals file at the root (`anchors.signals.jsonl`), the compiled documentation directory at the root, the progress file at the root (`anchors.progress.md`), and any path ending in the legacy plan progress suffix; nothing else matches them.](layers/comando.md#gnptg--generatedpaths--the-product-names-the-files-it-derives-so-a-conflict-in-them-is-rebuilt-not-merged)
+- [GNPTG-B01 — The patterns name exactly the map at the root, its signals file at the root (`anchors.signals.jsonl`) and any file under its signal deltas folder (`anchors.signals.d/`), the compiled documentation directory at the root, the progress file at the root (`anchors.progress.md`), and any path ending in the legacy plan progress suffix; nothing else matches them.](layers/comando.md#gnptg--generatedpaths--the-product-names-the-files-it-derives-so-a-conflict-in-them-is-rebuilt-not-merged)
 
 - [GNPTG-B02 — By default the command prints one pattern per line.](layers/comando.md#gnptg--generatedpaths--the-product-names-the-files-it-derives-so-a-conflict-in-them-is-rebuilt-not-merged)
 
@@ -3448,6 +3450,8 @@ in `layers/`.
 
 - [KPEVD-B09 — A file git moved since HEAD is found in HEAD's map at its old path: its evidence comes back from there as a file's at its own path does.](layers/comando.md#kpevd--keepevidence--a-change-that-proves-nothing-new-keeps-the-files-evidence)
 
+- [KPEVD-B10 — The map git holds at a commit, or in the index, reads the signal deltas git holds there over the base, as a load from disk does. (`signalLayersAtGit`)](layers/comando.md#kpevd--keepevidence--a-change-that-proves-nothing-new-keeps-the-files-evidence)
+
 - [KPEVD-E01 — The reason is missing or blank, a file is not in the map or cannot be read, or there is no map](layers/comando.md#kpevd--keepevidence--a-change-that-proves-nothing-new-keeps-the-files-evidence)
 
 ### [LDOAX — SuiteLoad — a suite's run waits for the load queue, and the commit hook jumps it](layers/comando.md#ldoax--suiteload--a-suites-run-waits-for-the-load-queue-and-the-commit-hook-jumps-it)
@@ -3494,6 +3498,8 @@ in `layers/`.
 
 - [MPSYN-B04 — A map git does not track, or no map, is left alone and nothing is staged.](layers/comando.md#mpsyn--mapsyncforcommit--the-commit-carries-the-map-a-build-of-the-commit-makes)
 
+- [MPSYN-B12 — The map a commit records carries what it measured as a signal delta over the index's layers — the open delta rewritten, else a new one —, and leaves the base as HEAD has it; staged apart, the map's own delta goes straight into the index. The map's files to stage are the map, the base and the deltas folder, those there are. (`stageMapBlob`, `mapFiles`)](layers/comando.md#mpsyn--mapsyncforcommit--the-commit-carries-the-map-a-build-of-the-commit-makes)
+
 - [MPSYN-E01 — The index cannot be read or the map cannot be written or staged.](layers/comando.md#mpsyn--mapsyncforcommit--the-commit-carries-the-map-a-build-of-the-commit-makes)
 
 ### [MSJSM — MeasureJSON — what check and doctor found, as versioned contracts](layers/comando.md#msjsm--measurejson--what-check-and-doctor-found-as-versioned-contracts)
@@ -3531,6 +3537,8 @@ in `layers/`.
 - [PSRVP-B12 — The refusal says, for each failing gate, how it is let through on purpose as that gate reads it: `no_signal:` on the gate for every one, the artifact waiver its catalog line names only where it has one, and a floor of its own only for `line-coverage` (`coverage_floors:`) and `branch-coverage` (`min_percent:`) — never an artifact waiver a gate does not read. (`wayOut`)](layers/comando.md#psrvp--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
 
 - [PSRVP-B13 — With `push_review.dir`, a review is written to a file of its own in the folder, named by the time and the last commit it covers; writing one removes the files whose reviews are all past the retention, and the commit takes the folder, removals too. The hook reads every file of the folder as the pushed tip holds it. Two branches off the same base, each reviewed, merge without conflict. (`writeReview`, `reviewsAt`)](layers/comando.md#psrvp--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
+
+- [PSRVP-B14 — The map's signals — the base and every delta — leave a commit's files before it is asked whether it owes a review: a commit of signals alone is the map's own. (`withoutSignals`)](layers/comando.md#psrvp--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
 
 - [PSRVP-E01 — No verdict, both verdicts, no `--by`, or a range with no commit that owes a review.](layers/comando.md#psrvp--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
 
@@ -8620,6 +8628,8 @@ in `layers/`.
 
 - [DCTRO-B25 — Code with no mutation signal is an informational `sinal-ausente`; code where only some files have it is an informational `sinal-ausente` on the partial mutation, carrying how many of how many.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
+- [DCTRO-B36 — A signal delta git does not track, where git tracks the map, is a `signals-untracked` warning with the `git add` to run; more than 50 deltas is an informational `signals-to-compact`, saying to run `anchors map compact-signals` on the default branch and never on a feature branch. (`checkSignalsUntracked`, `SignalDeltasToCompact`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
 - [DCTRO-I01 — A project with nothing wrong gives the doctor no warning: each check that finds nothing adds nothing.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-X01 — Code without a spec is never reported.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
@@ -10435,6 +10445,14 @@ in `layers/`.
 - [GRPRG-B15 — The map alone is read and written with no signals file (`LoadGraphOnly`, `SaveGraphOnly`): the merge driver's sides are temporary files, and the signals file is merged by its own driver.](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
 
 - [GRPRG-B16 — The map a rebuild starts from is read as it is; none, or one that does not read, gives none and the rebuild starts afresh; one in a format this binary does not read is refused with the format error, which names `anchors migrate`: rebuilt over, it was a migration that left the evidence behind in silence. (`LoadPrevious`)](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
+
+- [GRPRG-B17 — The signals are a base file and the deltas under `anchors.signals.d/` beside it: a load lays the deltas over the base in the order of their names, a delta's line replacing its node's and a `{"n": <key>, "gone": true}` removing it; nodes only the deltas have come after the base's. (`ReadSignalLayers`, `OverlaySignals`, `SortSignalLayers`)](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
+
+- [GRPRG-B18 — A save writes nothing when the layers already hold its signals, in any order; the base whole for a project with neither base nor delta; otherwise only the lines that changed, and a `gone` for each node whose evidence went, into the newest delta while git's HEAD does not have it, or into a new delta named by its UTC time and a random tail. Two branches never write the same file: the base every branch reads stays as it was. (`PlanSignals`, `DeltaOpen`, `SignalsOf`)](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
+
+- [GRPRG-B19 — Compacting folds the deltas into the base, removes them and the emptied folder, and says how many it folded; with none it folds nothing. (`CompactSignals`)](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
+
+- [GRPRG-B20 — The base and every file under the deltas folder are the map's signals; the folder of a map elsewhere sits beside it. (`IsSignalsPath`, `SignalsDirFor`)](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
 
 - [GRPRG-I01 — A graph saved and loaded back has the same nodes, edges, stamps, judgments and signals it was saved with.](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
 

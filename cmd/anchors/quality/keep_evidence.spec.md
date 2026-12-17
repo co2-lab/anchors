@@ -1,6 +1,6 @@
 <!-- @anchors
   code: KPEVD
-  updated_at: 2026-11-02
+  updated_at: 2026-12-17
   layer: comando
 -->
 # KeepEvidence — a change that proves nothing new keeps the files' evidence
@@ -37,6 +37,7 @@ they say it, with the reason recorded.
 | `KPEVD-B07` | The node takes the evidence revisions of the content kept, with its revision: a later change that proves nothing — a header's date — carries what was kept, as it carries any evidence. |
 | `KPEVD-B08` | When the file's signal holds no mutation and the map at HEAD holds one for it — a coverage run at the new content started a new signal —, that mutation comes back from HEAD and is carried with the rest under `--lines`; a mutation measured again at the new content stays its own. |
 | `KPEVD-B09` | A file git moved since HEAD is found in HEAD's map at its old path: its evidence comes back from there as a file's at its own path does. |
+| `KPEVD-B10` | The map git holds at a commit, or in the index, reads the signal deltas git holds there over the base, as a load from disk does. (`signalLayersAtGit`) |
 
 ## Errors
 

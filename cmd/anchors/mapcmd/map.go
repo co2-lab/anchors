@@ -31,6 +31,7 @@ func newMapCmd() *cobra.Command {
 	// O merge driver: o git chama isto em vez de mesclar o mapa como texto (#12).
 	cmd.AddCommand(newMapMergeCmd())
 	cmd.AddCommand(newSignalsMergeCmd())
+	cmd.AddCommand(newSignalsCompactCmd())
 	return cmd
 }
 

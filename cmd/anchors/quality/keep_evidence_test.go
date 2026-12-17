@@ -5,6 +5,7 @@
 package quality
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -286,5 +287,36 @@ func TestKeepEvidence_aMovedFileFromHead(t *testing.T) {
 	}
 	if n := g.Node("src/payment.spec.md"); n == nil || n.Signal == nil || n.Signal.AtRev != scan.ShortHash(before) || len(n.Signal.ProvenCodes) != 1 {
 		t.Errorf("the proof HEAD holds at the old path comes to the new one, got %+v", n)
+	}
+}
+
+func TestMapAtGit_readsTheSignalDeltas(t *testing.T) {
+	t.Run("KPEVD-B10: The map git holds at a commit or in the index reads its signal deltas over the base", func(t *testing.T) {})
+	r := newSyncRepo(t, true)
+	g := loadedMap(t, filepath.Join(r.root, mapx.DefaultPath))
+	key := mapx.NodeKey("src/other.ts")
+	var rev string
+	for _, n := range g.Nodes {
+		if n.ID == "src/other.ts" {
+			rev = n.Rev
+		}
+	}
+	delta := fmt.Sprintf(`{"n":%q,"signal":{"covered_lines":1,"total_lines":1,"line_coverage":100,"at_rev":%q,"coverage_rev":%q}}`+"\n", key, rev, rev)
+	touchWrite(t, r.root, mapx.SignalsDir+"/20260101T000000Z-aa.jsonl", delta)
+	r.git("add", mapx.SignalsDir)
+	for _, at := range []string{":", "HEAD:"} {
+		if at == "HEAD:" {
+			r.git("commit", "-qm", "delta")
+		}
+		m := mapAtGit(r.root, at)
+		if m == nil {
+			t.Fatalf("%s: no map", at)
+		}
+		if n := nodeOf(m, "src/other.ts"); n == nil || n.Signal == nil || n.Signal.TotalLines != 1 {
+			t.Errorf("%s: the delta's evidence is on its node: %+v", at, n)
+		}
+		if n := nodeOf(m, "src/pay.spec.md"); n == nil || n.Signal == nil || len(n.Signal.ProvenCodes) != 1 {
+			t.Errorf("%s: the base's evidence stays: %+v", at, n)
+		}
 	}
 }

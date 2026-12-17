@@ -38,6 +38,35 @@ anchors map build [flags]
 | `--out` |  | output path (default: <root>/anchors.graph.yaml) |
 | `--root` | `.` | project root to scan |
 
+### `anchors map compact-signals`
+
+Fold the signal deltas (anchors.signals.d/) into anchors.signals.jsonl — on the default branch.
+
+```text
+Each commit that measured evidence writes it to a delta of its own under `anchors.signals.d/`: only the
+nodes it changed. Two branches never write the same file, so pull requests that ingest at
+the same time do not conflict — not even on a host that merges with no merge driver.
+
+Every load lays the deltas over `anchors.signals.jsonl`, in the order of their names. This command
+folds them into it and removes them; commit the result.
+
+Run it on the default branch only — by hand, or in the CI after a merge. On a feature branch it
+rewrites the base, the one file every other branch reads, and brings the conflicts back.
+`anchors doctor` says when the deltas pile up.
+```
+
+#### Uso
+
+```bash
+anchors map compact-signals [flags]
+```
+
+#### Flags
+
+| Flag | Padrão | O que faz |
+| --- | --- | --- |
+| `--root` | `.` | project root |
+
 ### `anchors map deps`
 
 The dependency tree of a file: what it uses, or who uses it (--up).

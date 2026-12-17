@@ -259,6 +259,8 @@ while the fix does not come.
   anchors check --all               runs the gates over everything
   anchors guide gates [<gate>]      the gates: what each measures, whether it bars, the ways out
   anchors ingest --junit/--lcov     ingests test signals from the runner (execution/coverage)
+  anchors map compact-signals       folds the signal deltas (anchors.signals.d/, one per commit
+                                    that measured) into anchors.signals.jsonl — default branch only
   anchors coverage [<spec>]         coverage by scenario (requirement proven?) and by line
   anchors coverage --diff <base> --lcov <c>   is what I CHANGED covered? (patch coverage)
   anchors coverage --delta          did coverage DROP since the last ingestion?

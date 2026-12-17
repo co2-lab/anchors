@@ -273,17 +273,31 @@ func checkCommitMsgHook(root string) []Finding {
 // the evidence measured on the map lives there since format 9, and a commit of the map alone
 // leaves the other clones and the CI with the structure and none of the proofs.
 func checkSignalsUntracked(root string) []Finding {
-	if _, err := os.Stat(filepath.Join(root, mapx.SignalsFile)); err != nil {
-		return nil
-	}
 	tracked := func(rel string) bool {
 		return exec.Command("git", "-C", root, "ls-files", "--error-unmatch", "--", rel).Run() == nil
 	}
-	if !tracked(mapx.DefaultPath) || tracked(mapx.SignalsFile) {
+	if !tracked(mapx.DefaultPath) {
 		return nil
 	}
-	return []Finding{{"signals-untracked", Warn, mapx.SignalsFile, i18n.T("health.signals_untracked")}}
+	var out []Finding
+	if _, err := os.Stat(filepath.Join(root, mapx.SignalsFile)); err == nil && !tracked(mapx.SignalsFile) {
+		out = append(out, Finding{"signals-untracked", Warn, mapx.SignalsFile, i18n.T("health.signals_untracked")})
+	}
+	// The deltas are new files at every commit that measured: one the commit left behind keeps
+	// its evidence on this machine alone.
+	if b, err := exec.Command("git", "-C", root, "ls-files", "--others", "--exclude-standard", "--", mapx.SignalsDir).Output(); err == nil && len(strings.TrimSpace(string(b))) > 0 {
+		out = append(out, Finding{"signals-untracked", Warn, mapx.SignalsDir, i18n.T("health.signal_deltas_untracked", mapx.SignalsDir)})
+	}
+	// Many deltas cost a read each at every load: the default branch folds them into the base.
+	if entries, err := os.ReadDir(filepath.Join(root, mapx.SignalsDir)); err == nil && len(entries) > SignalDeltasToCompact {
+		out = append(out, Finding{"signals-to-compact", Info, mapx.SignalsDir, i18n.T("health.signals_to_compact", len(entries), SignalDeltasToCompact)})
+	}
+	return out
 }
+
+// SignalDeltasToCompact is how many signal deltas the doctor lets pile up before it suggests
+// folding them into the base.
+const SignalDeltasToCompact = 50
 
 // PropagationPending lists, one line each, the propagation pairs whose source has not come
 // back to its destination (`branch_flow.propagate`). The branch commands own the

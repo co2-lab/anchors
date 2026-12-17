@@ -338,3 +338,17 @@ func TestPushReview_aFolderOfReviews(t *testing.T) {
 	gitIn(t, root, "checkout", "-q", main)
 	gitIn(t, root, "merge", "-q", "--no-edit", "other")
 }
+
+func TestWithoutSignals(t *testing.T) {
+	t.Run("PSRVP-B14: The map's signals — the base and its deltas — never make a commit owe a review", func(t *testing.T) {})
+	got := withoutSignals([]string{"src/a.ts", mapx.SignalsFile, mapx.SignalsDir + "/1-a.jsonl"})
+	if len(got) != 1 || got[0] != "src/a.ts" {
+		t.Errorf("the signals leave the list: %v", got)
+	}
+	if got := withoutSignals([]string{mapx.SignalsDir + "/1-a.jsonl"}); len(got) != 1 || got[0] != mapx.DefaultPath {
+		t.Errorf("a commit of signals alone is the map's own: %v", got)
+	}
+	if got := withoutSignals(nil); got != nil {
+		t.Errorf("no files, none: %v", got)
+	}
+}
