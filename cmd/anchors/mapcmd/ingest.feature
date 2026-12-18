@@ -2,7 +2,7 @@
 # @anchors
 #   code: INFTN
 #   ref: NGSTI
-#   updated_at: 2026-12-08
+#   updated_at: 2026-12-17
 #   layer: feature
 
 @NGSTI
@@ -255,3 +255,9 @@ Feature: Ingest — binds the test and log signals the project produced to the n
     Given a lister naming tests::envelope in two crates' files and tests::other once, and cases with and without a file
     When the cases are bound
     Then a case naming its file takes that file's title, an exact name wins, an ambiguous one and a case already carrying a code are left as they came
+
+  @NGSTI-B33 @unit-level
+  Scenario: A rule cited only in a sentence is not declared, and the features' scenarios reach the map
+    Given a spec declaring two rules on rule lines, citing an old rule in a sentence and naming a data state; a spec with no rule line; and a feature tagging a rule and a variant
+    When the declared codes and the features' scenarios are read
+    Then the cited rule leaves, the declared ones and the data state stay, the spec with no rule line keeps its code, and the scenarios are the feature's tags

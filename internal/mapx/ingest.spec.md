@@ -1,6 +1,6 @@
 <!-- @anchors
   code: SGINA
-  updated_at: 2026-12-08
+  updated_at: 2026-12-17
   layer: mapa
 -->
 # SignalIngestion — hanging the runner's results on the map's nodes: executions, proven rules, coverage and mutation
@@ -107,6 +107,7 @@ instead — an under-estimate, never a double count.
 | `SGINA-B38` | A mutation ingested under the `isolated` scope does not replace the uncovered lines a wider run — `full` or no scope — measured at the node's revision; any other ingestion replaces them and keeps the scope they came from — `unscoped` for a run with none —, and an adopted signal carries it. Lines a map kept before their scope was recorded are not taken as wider. (`NoCoverageScope`) |
 | `SGINA-B39` | A mutation ingested under a scope keeps, on that scope, the lines where its mutants survived. (`MutationScope.SurvivedAt`) |
 | `SGINA-B33` | Each ingestion drops, from a spec's proof, the scenarios whose rule the spec no longer declares — from every suite, the ones this ingestion did not run included —, a suite left with none leaves with its revision, and what the spec proves and the revision it was proven at are recomputed: a suite nobody runs again keeps no spec stale through a scenario the spec renamed or removed. (`dropUndeclared`) |
+| `SGINA-B41` | When the features declare scenarios of a rule, a proof of that rule's code that is none of them — a variant removed while the rule stays — leaves every suite's proof as a rule the spec no longer declares does, and a report proving it adds nothing; a scenario still declared that only an old suite proves keeps the spec stale. (`currentCode`, `SetScenarios`) |
 | `SGINA-B34` | A suite that measured an earlier revision holds the union back only for what it alone proves: when every code it proves is proven again by a suite at the current revision, the node reads fresh; a code it alone proves keeps the node stale. (`unionRev`) |
 | `SGINA-B35` | A file's static survivors — out of the tool's reach — are kept on its signal and on the scope ingested, apart from the survivors. (`MutantsStatic`) |
 | `SGINA-B24` | The revs the tree has now replace the map's, by path; a node the tree does not give keeps its rev, and the count of changed nodes is returned. A node whose evidence revisions held carries its evidence, as a rebuild does — the tests reaching it stay fresh. (`RefreshRevs`) |

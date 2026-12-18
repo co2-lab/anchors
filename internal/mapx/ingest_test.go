@@ -1042,6 +1042,44 @@ func TestIngest_dropsScenariosTheSpecNoLongerDeclares(t *testing.T) {
 	}
 }
 
+func TestIngest_dropsVariantsTheFeaturesNoLongerDeclare(t *testing.T) {
+	t.Run("SGINA-B41: A variant the features no longer declare leaves the proof, and the spec is fresh", func(t *testing.T) {})
+	g := &Graph{Nodes: []Node{
+		{ID: "r.spec.md", Kind: KindSpec, Code: "RORHH", Rev: "now", Signal: &TestSignal{
+			ProvenBySuite:    map[string][]string{"new.xml": {"RORHH-B04#01"}, "old.xml": {"RORHH-B04#01", "RORHH-B04#02", "RORHH-B04#03"}, "e2e.xml": {"RORHH-B05"}},
+			ProvenRevBySuite: map[string]string{"new.xml": "now", "old.xml": "before", "e2e.xml": "before"},
+			ProvenCodes:      []string{"RORHH-B04#01", "RORHH-B04#02", "RORHH-B04#03", "RORHH-B05"}, AtRev: "before",
+		}},
+	}}
+	g.SetScenarios(map[string][]string{"r.spec.md": {"RORHH-B04#01"}})
+	g.IngestExecutionSuite(map[string]ExecByFile{}, map[string]bool{"RORHH-B04#01": true, "RORHH-B04#02": true}, nil,
+		map[string][]string{"r.spec.md": {"RORHH-B04"}}, "unit", "new.xml", "now")
+	s := g.node("r.spec.md").Signal
+	if strings.Join(s.ProvenBySuite["old.xml"], ",") != "RORHH-B04#01" {
+		t.Errorf("the old suite keeps only the variant still declared: %v", s.ProvenBySuite["old.xml"])
+	}
+	if strings.Join(s.ProvenBySuite["new.xml"], ",") != "RORHH-B04#01" {
+		t.Errorf("a report proving a variant no longer declared does not keep it: %v", s.ProvenBySuite["new.xml"])
+	}
+	if _, ok := s.ProvenBySuite["e2e.xml"]; ok {
+		t.Errorf("a rule the spec no longer declares leaves with its suite: %+v", s.ProvenBySuite)
+	}
+	if strings.Join(s.ProvenCodes, ",") != "RORHH-B04#01" || s.AtRev != "now" {
+		t.Errorf("the spec is fresh, its old suite reproven: %v %s", s.ProvenCodes, s.AtRev)
+	}
+
+	kept := &Graph{Nodes: []Node{{ID: "k.spec.md", Kind: KindSpec, Code: "KPTDK", Rev: "now", Signal: &TestSignal{
+		ProvenBySuite:    map[string][]string{"e2e.xml": {"KPTDK-A01#02"}},
+		ProvenRevBySuite: map[string]string{"e2e.xml": "before"}, ProvenCodes: []string{"KPTDK-A01#02"}, AtRev: "before",
+	}}}}
+	kept.SetScenarios(map[string][]string{"k.spec.md": {"KPTDK-A01", "KPTDK-A01#02"}})
+	kept.IngestExecutionSuite(map[string]ExecByFile{}, map[string]bool{"KPTDK-A01": true}, nil,
+		map[string][]string{"k.spec.md": {"KPTDK-A01"}}, "unit", "unit.xml", "now")
+	if s := kept.node("k.spec.md").Signal; s.AtRev != "before" || s.ProvenRevBySuite["e2e.xml"] != "before" {
+		t.Errorf("a scenario still declared, proven only by an old suite, keeps the spec stale: %+v", s)
+	}
+}
+
 func TestIngestMutation_keepsTheStaticSurvivors(t *testing.T) {
 	t.Run("SGINA-B35: The static survivors of a file are kept on its signal and its scope", func(t *testing.T) {})
 	g := &Graph{Nodes: []Node{{ID: "src/h.ts", Kind: KindCode, Rev: "r1"}}}

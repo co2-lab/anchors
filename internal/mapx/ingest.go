@@ -189,10 +189,11 @@ func (g *Graph) IngestExecutionSuite(byFile map[string]ExecByFile, proven, seen 
 			// removed since a suite ran stays in that suite's proof, and a suite nobody runs
 			// again kept the node stale for good (reported from a project: an aggregate VR report
 			// proving `IVCHI-VR`, whose flow became `IVCHI-VR-S0N`).
-			dropUndeclared(n, rules)
+			byRule := scenariosByRule(g.scenarios[n.ID])
+			dropUndeclared(n, rules, byRule)
 			var pc []string
 			for code := range proven {
-				if rules[scenarioRoot(code)] {
+				if currentCode(code, rules, byRule) {
 					pc = append(pc, code)
 				}
 			}
@@ -703,10 +704,41 @@ func decodeRanges(s string) []int {
 	return out
 }
 
-// dropUndeclared removes, from a node's proof, the scenarios whose rule it no longer
-// declares — from each suite, and a suite left with none —, and recomputes what it proves and
-// the revision it was proven at.
-func dropUndeclared(n *Node, rules map[string]bool) {
+// SetScenarios gives the ingestion the scenarios each spec's features declare, with their
+// variants: a proof of a variant the features no longer declare is dropped with the rest of
+// what the spec no longer asks (see currentCode). The map reads no file; the caller does.
+func (g *Graph) SetScenarios(bySpec map[string][]string) { g.scenarios = bySpec }
+
+// currentCode says whether a proven code is one the spec still asks: its rule is declared and,
+// when the features declare scenarios of that rule, the code is one of them. A variant removed
+// from a rule that stays (`#02` and `#03` gone, `#01` kept) is no longer asked, and an old suite
+// proving it kept the spec at that suite's revision for good (reported from a project).
+func currentCode(c string, rules map[string]bool, byRule map[string]map[string]bool) bool {
+	r := scenarioRoot(c)
+	if !rules[r] {
+		return false
+	}
+	scenarios := byRule[r]
+	return len(scenarios) == 0 || scenarios[c]
+}
+
+// scenariosByRule groups a spec's feature scenarios by their rule.
+func scenariosByRule(scenarios []string) map[string]map[string]bool {
+	out := map[string]map[string]bool{}
+	for _, c := range scenarios {
+		r := scenarioRoot(c)
+		if out[r] == nil {
+			out[r] = map[string]bool{}
+		}
+		out[r][c] = true
+	}
+	return out
+}
+
+// dropUndeclared removes, from a node's proof, the scenarios it no longer asks (currentCode)
+// — from each suite, and a suite left with none —, and recomputes what it proves and the
+// revision it was proven at.
+func dropUndeclared(n *Node, rules map[string]bool, byRule map[string]map[string]bool) {
 	s := n.Signal
 	if s == nil {
 		return
@@ -714,7 +746,7 @@ func dropUndeclared(n *Node, rules map[string]bool) {
 	keep := func(codes []string) []string {
 		var out []string
 		for _, c := range codes {
-			if rules[scenarioRoot(c)] {
+			if currentCode(c, rules, byRule) {
 				out = append(out, c)
 			}
 		}

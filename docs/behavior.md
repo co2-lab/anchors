@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:174a64c51aba68d4 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:f1481ab539b43ae1 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1723,6 +1723,8 @@ is what the test proves.
 - [A mutation path is cut at src/ only when it names no node](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B29`
 
 - [A JUnit case is bound to its test by the name the lister gives](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B30`
+
+- [A rule cited only in a sentence is not declared, and the features' scenarios reach the map](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B33`
 
 - [The legacy spelling of the waiver is a waiver all the way to the stamp](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate) `JDGUE-B01`
 
@@ -9319,6 +9321,8 @@ is what the test proves.
 - [An isolated mutation keeps the uncovered lines of a wider run](layers/mapa.md#sgina-b38--an-isolated-mutation-keeps-the-uncovered-lines-of-a-wider-run) `SGINA-B38`
 
 - [Each scope keeps its survivors' lines](layers/mapa.md#sgina-b39--each-scope-keeps-its-survivors-lines) `SGINA-B39`
+
+- [A variant the features no longer declare leaves the proof, and the spec is fresh](layers/mapa.md#sgina-b41--a-variant-the-features-no-longer-declare-leaves-the-proof-and-the-spec-is-fresh) `SGINA-B41`
 
 - [The lock is a file beside the map with its owner](layers/mapa.md#mplck-b01--the-lock-is-a-file-beside-the-map-with-its-owner) `MPLCK-B01`
 

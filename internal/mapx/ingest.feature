@@ -2,7 +2,7 @@
 # @anchors
 #   code: INFTD
 #   ref: SGINA
-#   updated_at: 2026-12-08
+#   updated_at: 2026-12-17
 #   layer: feature
 
 @SGINA
@@ -260,3 +260,9 @@ Feature: SignalIngestion — hanging the runner's results on the map's nodes
     Given an isolated run with survivors on two lines and a full run with one
     When both are ingested
     Then each scope reads back its own lines
+
+  @SGINA-B41 @unit-level
+  Scenario: A variant the features no longer declare leaves the proof, and the spec is fresh
+    Given a spec whose features declare one variant of a rule, an old suite proving three, and an old e2e suite proving a rule the spec dropped; and another spec whose declared variant only an old suite proves
+    When a run proving the declared variant and a removed one is ingested
+    Then the old suite keeps only the declared variant, the report adds nothing removed, the dropped rule's suite leaves and the spec is fresh; the other spec stays stale

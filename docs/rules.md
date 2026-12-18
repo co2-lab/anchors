@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:ba28d6328134c566 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:a79eac6a9e7380c8 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1857,6 +1857,8 @@ in `layers/`.
 - [NGSTI-B24 — A report outside the repository but inside another working copy — a worktree or a clone, the nearest folder above it holding a `.git` — is keyed by the external prefix and its path in that copy: two workspaces' reports of one run with the same file name keep each other's proof. (`relToWorkingCopy`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
 - [NGSTI-B32 — A manual ingestion places its run — `--ran-at` (a time, or the commit it measured), else the report's timestamp, else the report file's modification time — and stamps each file its proofs stand on as that run found it: a file not modified since is the same; another is confronted, by the map's evidence, with its content at the last commit at or before the run. The same evidence keeps the proof fresh; another, or a file that commit lacks, stales it. A run `anchors test` just made is ingested as it ended. (`IngestArtifactsLate`, `unchangedSince`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
+
+- [NGSTI-B33 — A rule's code the spec names only in a sentence, and declares on no rule line, is not one it declares; a spec with no rule line keeps every code it names, and a code of another shape — a data state — is kept. The scenarios the spec's features declare, with their variants, are given to the map, which drops what none of them asks. (`withoutCitedRules`, `featureScenarios`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
 - [NGSTI-B25 — `--alias OLD=NEW` (repeatable) and `--alias-file` read the report and each file's content at the run's commit with a code renamed since — a unit's, and each of its scenarios, or one scenario's —, in one pass, a whole code at a time: a file whose only change is the rename keeps its proof fresh, and the signal records the aliases. (`remap`, `readReport`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
@@ -10295,6 +10297,8 @@ in `layers/`.
 - [SGINA-B39 — A mutation ingested under a scope keeps, on that scope, the lines where its mutants survived. (`MutationScope.SurvivedAt`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
 
 - [SGINA-B33 — Each ingestion drops, from a spec's proof, the scenarios whose rule the spec no longer declares — from every suite, the ones this ingestion did not run included —, a suite left with none leaves with its revision, and what the spec proves and the revision it was proven at are recomputed: a suite nobody runs again keeps no spec stale through a scenario the spec renamed or removed. (`dropUndeclared`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
+
+- [SGINA-B41 — When the features declare scenarios of a rule, a proof of that rule's code that is none of them — a variant removed while the rule stays — leaves every suite's proof as a rule the spec no longer declares does, and a report proving it adds nothing; a scenario still declared that only an old suite proves keeps the spec stale. (`currentCode`, `SetScenarios`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
 
 - [SGINA-B34 — A suite that measured an earlier revision holds the union back only for what it alone proves: when every code it proves is proven again by a suite at the current revision, the node reads fresh; a code it alone proves keeps the node stale. (`unionRev`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
 

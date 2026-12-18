@@ -304,9 +304,10 @@ func IngestArtifactsLate(absRoot, mapPath, junit, lcov, mutation, layer, scope, 
 						continue
 					}
 					if codes, err := common.CodesInFileOfUnit(filepath.Join(absRoot, n.ID), n.Code); err == nil && len(codes) > 0 {
-						declaredByNode[n.ID] = codes
+						declaredByNode[n.ID] = withoutCitedRules(filepath.Join(absRoot, n.ID), n.Code, codes)
 					}
 				}
+				g.SetScenarios(featureScenarios(g, absRoot))
 				byFile = resolveByFile(g, mapx.KindTest, byFile, absRoot, junit)
 				// The suite is the REPORT: in a monorepo each workspace ingests its own, and
 				// without the key one suite's proof erased the others' (see ProvenBySuite).
@@ -1013,4 +1014,58 @@ func suiteOfLcov(absRoot, lcov string) (config.Suite, bool) {
 		}
 	}
 	return config.Suite{}, false
+}
+
+// ruleCodeShape is a rule's code — `UNIT-B01`, a letter or two and a number —, the codes a
+// spec declares as a rule's line; a data state (`UNIT-DS-…`) or a flow is not one.
+func ruleCodeShape(unit string) *regexp.Regexp {
+	return regexp.MustCompile(`^` + regexp.QuoteMeta(unit) + `-[A-Z]{1,2}` + config.RuleNumber + `$`)
+}
+
+// withoutCitedRules keeps, of the codes a spec's file names, the rules it declares as a rule's
+// line, and every code of another shape. A rule cited only in a sentence — "the old
+// `UNIT-B01`" in the rule that replaced it — is not declared: it kept the old suites' proof
+// of it in the map, and the spec at their revision for good (reported from a project). A spec
+// with no rule line at all keeps every code, as before.
+func withoutCitedRules(path, unit string, codes []string) []string {
+	b, err := os.ReadFile(path)
+	if err != nil {
+		return codes
+	}
+	defined := map[string]bool{}
+	re := scan.RuleDefinitionRE()
+	for _, line := range strings.Split(string(b), "\n") {
+		if m := re.FindStringSubmatch(line); m != nil {
+			defined[m[1]] = true
+		}
+	}
+	if len(defined) == 0 {
+		return codes
+	}
+	shape := ruleCodeShape(unit)
+	var out []string
+	for _, c := range codes {
+		if r := testsig.ScenarioRoot(c); shape.MatchString(r) && !defined[r] {
+			continue
+		}
+		out = append(out, c)
+	}
+	return out
+}
+
+// featureScenarios are the scenarios the features of each spec declare (`covered_by`), with
+// their variants — what the ingestion keeps of a proof (mapx.SetScenarios).
+func featureScenarios(g *mapx.Graph, absRoot string) map[string][]string {
+	out := map[string][]string{}
+	for _, e := range g.Edges {
+		if e.Type != mapx.EdgeCoveredBy {
+			continue
+		}
+		b, err := os.ReadFile(filepath.Join(absRoot, e.To))
+		if err != nil {
+			continue // @resilient: an unreadable feature declares nothing; the map notices a missing file
+		}
+		out[e.From] = append(out[e.From], testsig.FeatureScenarios(string(b))...)
+	}
+	return out
 }

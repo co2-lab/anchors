@@ -647,6 +647,9 @@ type Graph struct {
 	Edges     []Edge `yaml:"edges"`
 	// runAsOf places a late ingestion's run (SetRunAsOf); never written.
 	runAsOf *RunAsOf
+	// scenarios are the scenarios each spec's features declare, with their variants
+	// (SetScenarios); never written.
+	scenarios map[string][]string
 	// unplaced holds the signals file's lines whose node this map does not have, by node key:
 	// a rebuild gives them to the node it creates for that file (preservarSinais); never written.
 	unplaced map[string]signalLine
