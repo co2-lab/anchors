@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:f1481ab539b43ae1 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:1d319f21cd0e4cf7 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1725,6 +1725,8 @@ is what the test proves.
 - [A JUnit case is bound to its test by the name the lister gives](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B30`
 
 - [A rule cited only in a sentence is not declared, and the features' scenarios reach the map](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B33`
+
+- [A rule a feature tags is declared whatever the form of its line](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B34`
 
 - [The legacy spelling of the waiver is a waiver all the way to the stamp](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate) `JDGUE-B01`
 

@@ -2,7 +2,7 @@
 # @anchors
 #   code: INFTN
 #   ref: NGSTI
-#   updated_at: 2026-12-17
+#   updated_at: 2026-12-19
 #   layer: feature
 
 @NGSTI
@@ -261,3 +261,9 @@ Feature: Ingest — binds the test and log signals the project produced to the n
     Given a spec declaring two rules on rule lines, citing an old rule in a sentence and naming a data state; a spec with no rule line; and a feature tagging a rule and a variant
     When the declared codes and the features' scenarios are read
     Then the cited rule leaves, the declared ones and the data state stay, the spec with no rule line keeps its code, and the scenarios are the feature's tags
+
+  @NGSTI-B34 @unit-level
+  Scenario: A rule a feature tags is declared whatever the form of its line
+    Given a spec declaring one rule on a table row, one as a plain list item and citing an old one in a sentence, and features tagging the first two
+    When the declared codes are read
+    Then the table row and the list item are declared, and the sentence is not

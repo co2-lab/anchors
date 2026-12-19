@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:a79eac6a9e7380c8 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:0d6e16a4d72b4194 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1858,7 +1858,9 @@ in `layers/`.
 
 - [NGSTI-B32 — A manual ingestion places its run — `--ran-at` (a time, or the commit it measured), else the report's timestamp, else the report file's modification time — and stamps each file its proofs stand on as that run found it: a file not modified since is the same; another is confronted, by the map's evidence, with its content at the last commit at or before the run. The same evidence keeps the proof fresh; another, or a file that commit lacks, stales it. A run `anchors test` just made is ingested as it ended. (`IngestArtifactsLate`, `unchangedSince`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
-- [NGSTI-B33 — A rule's code the spec names only in a sentence, and declares on no rule line, is not one it declares; a spec with no rule line keeps every code it names, and a code of another shape — a data state — is kept. The scenarios the spec's features declare, with their variants, are given to the map, which drops what none of them asks. (`withoutCitedRules`, `featureScenarios`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
+- [NGSTI-B33 — A rule's code the spec names only in a sentence, declares on no rule line and no feature tags a scenario of, is not one it declares; a spec with no rule line keeps every code it names, and a code of another shape — a data state — is kept. The scenarios the spec's features declare, with their variants, are given to the map, which drops what none of them asks. (`withoutCitedRules`, `featureScenarios`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
+
+- [NGSTI-B34 — A rule a feature of the spec tags a scenario of is declared whatever the form of the spec's line for it — a plain list item that opens with the code is one. (`withoutCitedRules`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
 - [NGSTI-B25 — `--alias OLD=NEW` (repeatable) and `--alias-file` read the report and each file's content at the run's commit with a code renamed since — a unit's, and each of its scenarios, or one scenario's —, in one pass, a whole code at a time: a file whose only change is the rename keeps its proof fresh, and the signal records the aliases. (`remap`, `readReport`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 

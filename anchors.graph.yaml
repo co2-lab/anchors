@@ -2906,34 +2906,34 @@ nodes:
       kept_lines: 4-15,19-64,67-84,91-103,107-261
     - id: cmd/anchors/mapcmd/ingest.feature
       kind: feature
-      rev: 3ec0f8addb91
-      updated_at: "2026-12-17"
+      rev: 98865e398deb
+      updated_at: "2026-12-19"
       code: NGSTI
       file_code: INFTN
       layer: feature
       tags:
         - feature
         - comando
-      evidence_rev: 430aa6019ba2
-      line_rev: 952eeef8132e
-      kept_lines: 7-264
+      evidence_rev: 871ce90bfd97
+      line_rev: 47d1b670346a
+      kept_lines: 7-270
     - id: cmd/anchors/mapcmd/ingest.go
       kind: code
-      rev: 9b5b77bf4605
-      updated_at: "2026-12-17"
+      rev: 51870cd7d8e5
+      updated_at: "2026-12-19"
       code: NGSTI
       file_code: INCMN
       layer: comando
       tags:
         - cli
         - comando
-      evidence_rev: 9350aff08d75
-      line_rev: 3240d4d16398
-      kept_lines: 4-28,40-41,47-48,54-93,97-135,140-143,147-168,172-180,187,190-193,197-200,207,212-229,233-250,253-292,295-296,303-311,314-362,365-371,375-433,447,449-489,493-530,535-540,545-583,590-633,636-640,645-667,669-681,696-699,703-711,715-732,739-742,747-766,770-777,779-794,796-805,812-819,822-840,847-874,877-897,900-912,916-929,938-958,963-983,985-1018,1021-1024,1030-1055,1058-1072
+      evidence_rev: ce909bb1405a
+      line_rev: 1cda49a7d8c9
+      kept_lines: 4-28,40-41,47-48,54-93,97-135,140-143,147-168,172-180,187,190-193,197-200,207,212-229,233-250,253-292,295-297,304-312,315-363,366-372,376-434,448,450-490,494-531,536-541,546-584,591-634,637-641,646-668,670-682,697-700,704-712,716-733,740-743,748-767,771-778,780-795,797-806,813-820,823-841,848-875,878-898,901-913,917-930,939-959,964-984,986-1019,1022-1025,1033-1061,1064-1078
     - id: cmd/anchors/mapcmd/ingest.spec.md
       kind: spec
-      rev: f9f7c53e90f2
-      updated_at: "2026-12-17"
+      rev: f9e30143f40b
+      updated_at: "2026-12-19"
       code: NGSTI
       file_code: NGSTI
       layer: spec
@@ -2941,21 +2941,21 @@ nodes:
       tags:
         - spec
         - comando
-      evidence_rev: 8aa33f09c380
-      rule_revs: {NGSTI-B01: ff6a1b2005ca, NGSTI-B02: f2b473667c99, NGSTI-B03: 9607076cceed, NGSTI-B04: 3db9e050312d, NGSTI-B05: 4a384de4e56e, NGSTI-B06: 38fc0a8fc2ca, NGSTI-B07: 4c10f2a157b0, NGSTI-B08: 395aa97ed065, NGSTI-B09: 8a76b7caf180, NGSTI-B10: 87261936d201, NGSTI-B11: 61a27d21d16a, NGSTI-B12: 4bcaf1cf6ea9, NGSTI-B13: 8e3c62cebab6, NGSTI-B14: 27d83baa32a1, NGSTI-B15: dea51fcac801, NGSTI-B16: e6b5a1d94ca1, NGSTI-B17: 6cb6fb59ea41, NGSTI-B18: 5c45698119d9, NGSTI-B19: 6c50b053da94, NGSTI-B20: 4e95aac2a2f4, NGSTI-B21: 4a30acd8527d, NGSTI-B22: 4858f85af2e4, NGSTI-B23: 16a3ea8bbcfa, NGSTI-B24: 887b572ab317, NGSTI-B25: 2a4987cdef00, NGSTI-B26: 8a36d391afb9, NGSTI-B27: 2cd7af693bcb, NGSTI-B28: a1e406453d49, NGSTI-B29: 39acd4f1812b, NGSTI-B30: 06fde881cf5c, NGSTI-B31: 80af59594269, NGSTI-B32: e5e57ab8dcae, NGSTI-B33: 786bb40256d0, NGSTI-E01: 808875411fc1, NGSTI-E02: e0e94cf796e6, NGSTI-E03: 392712d2acf8, NGSTI-E04: 1942ad7059e7, NGSTI-E05: 737f7f6980e3, NGSTI-E06: 28c5b64b3676, NGSTI-E07: 72c0e27682b6, NGSTI-I01: 00414f78569e, NGSTI-X01: b9a618f47253}
+      evidence_rev: 11b763f7e0bd
+      rule_revs: {NGSTI-B01: ff6a1b2005ca, NGSTI-B02: f2b473667c99, NGSTI-B03: 9607076cceed, NGSTI-B04: 3db9e050312d, NGSTI-B05: 4a384de4e56e, NGSTI-B06: 38fc0a8fc2ca, NGSTI-B07: 4c10f2a157b0, NGSTI-B08: 395aa97ed065, NGSTI-B09: 8a76b7caf180, NGSTI-B10: 87261936d201, NGSTI-B11: 61a27d21d16a, NGSTI-B12: 4bcaf1cf6ea9, NGSTI-B13: 8e3c62cebab6, NGSTI-B14: 27d83baa32a1, NGSTI-B15: dea51fcac801, NGSTI-B16: e6b5a1d94ca1, NGSTI-B17: 6cb6fb59ea41, NGSTI-B18: 5c45698119d9, NGSTI-B19: 6c50b053da94, NGSTI-B20: 4e95aac2a2f4, NGSTI-B21: 4a30acd8527d, NGSTI-B22: 4858f85af2e4, NGSTI-B23: 16a3ea8bbcfa, NGSTI-B24: 887b572ab317, NGSTI-B25: 2a4987cdef00, NGSTI-B26: 8a36d391afb9, NGSTI-B27: 2cd7af693bcb, NGSTI-B28: a1e406453d49, NGSTI-B29: 39acd4f1812b, NGSTI-B30: 06fde881cf5c, NGSTI-B31: 80af59594269, NGSTI-B32: e5e57ab8dcae, NGSTI-B33: c2a772771f1f, NGSTI-B34: d73db1b231cc, NGSTI-E01: 808875411fc1, NGSTI-E02: e0e94cf796e6, NGSTI-E03: 392712d2acf8, NGSTI-E04: 1942ad7059e7, NGSTI-E05: 737f7f6980e3, NGSTI-E06: 28c5b64b3676, NGSTI-E07: 72c0e27682b6, NGSTI-I01: 00414f78569e, NGSTI-X01: b9a618f47253}
       rest_rev: 117fe73ec714
     - id: cmd/anchors/mapcmd/ingest_test.go
       kind: test
-      rev: a20fd0fbf64c
-      updated_at: "2026-12-17"
+      rev: 7ff70fb283f8
+      updated_at: "2026-12-19"
       code: NGSTI
       file_code: INTSN
       layer: teste
       tags:
         - test
-      evidence_rev: c7acf1cf983e
-      line_rev: 08b6f47863d6
-      kept_lines: 4-54,57-95,97-106,109-130,133-154,158-197,201-248,254-275,278-290,294-303,307-318,322-355,360-377,379-380,383-395,398-424,427-462,465-517,521-544,547-570,574-594,597-628,632-685,688-727,730-764,766-780,782-855,859-920,922-1020
+      evidence_rev: 1b7b0b03a893
+      line_rev: 0c6452824460
+      kept_lines: 4-54,57-95,97-106,109-130,133-154,158-197,201-248,254-275,278-290,294-303,307-318,322-355,360-377,379-380,383-395,398-424,427-462,465-517,521-544,547-570,574-594,597-628,632-685,688-727,730-764,766-780,782-855,859-920,922-1031
     - id: cmd/anchors/mapcmd/judge.feature
       kind: feature
       rev: 8efb8ac9f08a

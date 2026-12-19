@@ -1003,17 +1003,28 @@ func TestIngest_citedRulesAndFeatureScenarios(t *testing.T) {
 	spec := "| Code | Rule |\n| --- | --- |\n| `RSOFR-B02` | kept |\n| `RSOFR-B03` | built from the offer; the old `RSOFR-B01` left with the banner |\n\nData state `RSOFR-DS-empty` is named in prose.\n"
 	_ = os.WriteFile(filepath.Join(root, "r.spec.md"), []byte(spec), 0o644)
 	codes := []string{"RSOFR-B01", "RSOFR-B02", "RSOFR-B03", "RSOFR-DS-empty"}
-	got := withoutCitedRules(filepath.Join(root, "r.spec.md"), "RSOFR", codes)
+	got := withoutCitedRules(filepath.Join(root, "r.spec.md"), "RSOFR", codes, nil)
 	if strings.Join(got, ",") != "RSOFR-B02,RSOFR-B03,RSOFR-DS-empty" {
 		t.Errorf("the cited rule leaves, the declared rules and the data state stay: %v", got)
 	}
 	_ = os.WriteFile(filepath.Join(root, "bare.spec.md"), []byte("Mentions `RSOFR-B01` and nothing else.\n"), 0o644)
-	if got := withoutCitedRules(filepath.Join(root, "bare.spec.md"), "RSOFR", []string{"RSOFR-B01"}); len(got) != 1 {
+	if got := withoutCitedRules(filepath.Join(root, "bare.spec.md"), "RSOFR", []string{"RSOFR-B01"}, nil); len(got) != 1 {
 		t.Errorf("a spec with no rule line keeps every code: %v", got)
 	}
 	_ = os.WriteFile(filepath.Join(root, "r.feature"), []byte("@RSOFR\nFeature: x\n\n  @RSOFR-B02 @unit-level\n  Scenario: a\n\n  @RSOFR-B03#02 @unit-level\n  Scenario: b\n"), 0o644)
 	g := &mapx.Graph{Edges: []mapx.Edge{{From: "r.spec.md", To: "r.feature", Type: mapx.EdgeCoveredBy}, {From: "r.spec.md", To: "gone.feature", Type: mapx.EdgeCoveredBy}}}
 	if sc := featureScenarios(g, root); strings.Join(sc["r.spec.md"], ",") != "RSOFR-B02,RSOFR-B03#02" {
 		t.Errorf("the scenarios the features declare, a missing feature skipped: %v", sc)
+	}
+}
+
+func TestIngest_aRuleAFeatureTagsIsDeclared(t *testing.T) {
+	t.Run("NGSTI-B34: A rule a feature tags is declared whatever the form of its line", func(t *testing.T) {})
+	root := t.TempDir()
+	spec := "| Code | Rule |\n| --- | --- |\n| `CRETC-B05` | closes |\n\n- `CRETC-B06`: the form is hydrated when the card shown changes.\n- The old `CRETC-B01` left.\n"
+	_ = os.WriteFile(filepath.Join(root, "c.spec.md"), []byte(spec), 0o644)
+	got := withoutCitedRules(filepath.Join(root, "c.spec.md"), "CRETC", []string{"CRETC-B01", "CRETC-B05", "CRETC-B06"}, []string{"CRETC-B05", "CRETC-B06#02"})
+	if strings.Join(got, ",") != "CRETC-B05,CRETC-B06" {
+		t.Errorf("the list item a feature tags is declared, the sentence no feature tags is not: %v", got)
 	}
 }

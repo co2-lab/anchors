@@ -293,6 +293,7 @@ func IngestArtifactsLate(absRoot, mapPath, junit, lcov, mutation, layer, scope, 
 				// monta os cenários DECLARADOS por cada spec (lendo o arquivo — o
 				// mapx não toca disco), para o cruzamento de cobertura semântica.
 				declaredByNode := map[string][]string{}
+				scenarios := featureScenarios(g, absRoot)
 				for _, n := range g.Nodes {
 					// SPEC e FLAG: os dois declaram cenarios que um teste pode provar.
 					//
@@ -304,10 +305,10 @@ func IngestArtifactsLate(absRoot, mapPath, junit, lcov, mutation, layer, scope, 
 						continue
 					}
 					if codes, err := common.CodesInFileOfUnit(filepath.Join(absRoot, n.ID), n.Code); err == nil && len(codes) > 0 {
-						declaredByNode[n.ID] = withoutCitedRules(filepath.Join(absRoot, n.ID), n.Code, codes)
+						declaredByNode[n.ID] = withoutCitedRules(filepath.Join(absRoot, n.ID), n.Code, codes, scenarios[n.ID])
 					}
 				}
-				g.SetScenarios(featureScenarios(g, absRoot))
+				g.SetScenarios(scenarios)
 				byFile = resolveByFile(g, mapx.KindTest, byFile, absRoot, junit)
 				// The suite is the REPORT: in a monorepo each workspace ingests its own, and
 				// without the key one suite's proof erased the others' (see ProvenBySuite).
@@ -1023,11 +1024,13 @@ func ruleCodeShape(unit string) *regexp.Regexp {
 }
 
 // withoutCitedRules keeps, of the codes a spec's file names, the rules it declares as a rule's
-// line, and every code of another shape. A rule cited only in a sentence — "the old
-// `UNIT-B01`" in the rule that replaced it — is not declared: it kept the old suites' proof
-// of it in the map, and the spec at their revision for good (reported from a project). A spec
-// with no rule line at all keeps every code, as before.
-func withoutCitedRules(path, unit string, codes []string) []string {
+// line or that its features tag a scenario of, and every code of another shape. A rule cited
+// only in a sentence and tagged by no feature — "the old `UNIT-B01`" in the rule that replaced
+// it — is not declared: it kept the old suites' proof of it in the map, and the spec at their
+// revision for good (reported from a project). A rule a feature tags is declared whatever the
+// form of its line — a plain list item (“ - `UNIT-B06`: … “) is one (reported from a
+// project: its green test stopped counting). A spec with no rule line keeps every code.
+func withoutCitedRules(path, unit string, codes, scenarios []string) []string {
 	b, err := os.ReadFile(path)
 	if err != nil {
 		return codes
@@ -1041,6 +1044,9 @@ func withoutCitedRules(path, unit string, codes []string) []string {
 	}
 	if len(defined) == 0 {
 		return codes
+	}
+	for _, c := range scenarios {
+		defined[testsig.ScenarioRoot(c)] = true
 	}
 	shape := ruleCodeShape(unit)
 	var out []string
