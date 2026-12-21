@@ -2094,21 +2094,21 @@ nodes:
       kept_lines: 4-15,19-79,82-88,91-97,99-110,112-162,165-196,198-215,218-229,231-241,245-289
     - id: cmd/anchors/governance/governance_guides.feature
       kind: feature
-      rev: c58a23f370b9
-      updated_at: "2026-12-14"
+      rev: fa2e8dc975bc
+      updated_at: "2026-12-21"
       code: GVGDG
       file_code: GGFGV
       layer: feature
       tags:
         - feature
         - comando
-      evidence_rev: 2ab23b1918ff
-      line_rev: d3d119b4a79b
-      kept_lines: 7-344
+      evidence_rev: 35ffe8dc67fa
+      line_rev: 225d5b71d347
+      kept_lines: 7-350
     - id: cmd/anchors/governance/governance_guides.spec.md
       kind: spec
-      rev: f08d6809ae2b
-      updated_at: "2026-12-14"
+      rev: 8354ec2bf63b
+      updated_at: "2026-12-21"
       code: GVGDG
       file_code: GVGDG
       layer: spec
@@ -2116,21 +2116,21 @@ nodes:
       tags:
         - spec
         - comando
-      evidence_rev: f0230b426ce1
-      rule_revs: {GVGDG-B01: b349ae1187eb, GVGDG-B02: d2938a17dc3a, GVGDG-B03: 14cc4b3f4e30, GVGDG-B04: 2c2f605d33bd, GVGDG-B05: ceb29be3ff34, GVGDG-B06: 2a462b279ae2, GVGDG-B07: 1beb0468d7c8, GVGDG-B08: db6ae66ea9ff, GVGDG-B09: d612c8455228, GVGDG-B10: ff7cc96b36dc, GVGDG-B11: a802a82acce0, GVGDG-B12: 2efd749cd5f3, GVGDG-B13: 0cdb8e335cb3, GVGDG-B14: ebe804e9edd1, GVGDG-B15: 1fb79e76f896, GVGDG-B16: 4196a21e2b7a, GVGDG-B17: 48f3f0723c0e, GVGDG-B18: 0c0759427f38, GVGDG-B19: 28de7e86bd73, GVGDG-B20: caa6a6d4ef90, GVGDG-B21: ad6dd1fc0a38, GVGDG-B22: a7a8a3c00c58, GVGDG-B23: 18e26967ae6c, GVGDG-B24: c7cd358215e9, GVGDG-B25: 8a4d5a07ef64, GVGDG-B26: e8511f526cda, GVGDG-B27: e668bfbdcdbb, GVGDG-B28: 3e822a87f2cf, GVGDG-B29: a9ed7cc52bfe, GVGDG-B30: 536ee266e91a, GVGDG-B31: c1fa7b8e4ca4, GVGDG-B32: 268728b110f4, GVGDG-B33: 01fb8de2ab49, GVGDG-B34: ccbea348a9c0, GVGDG-B35: 5ee43707e50d, GVGDG-B36: 1ec2ea38ac38, GVGDG-B37: c9d0367f95e4, GVGDG-B38: 9a57a604334f, GVGDG-B39: 116a2131a415, GVGDG-B40: 878a88ee7478, GVGDG-B41: 6a2c24a56e86, GVGDG-B42: 87bf04044f4b, GVGDG-B43: 9c114b89fcc2, GVGDG-B44: 6a7c2d435290, GVGDG-B45: de0d55fa166f, GVGDG-B46: 5e78ed1f60a5, GVGDG-B47: a7f0f0f61317, GVGDG-B48: b6df139c9215, GVGDG-B49: ea78f3c6d153, GVGDG-B50: f3cc58cc1fe5, GVGDG-I01: 03775ebc5a32, GVGDG-I02: e2124ac26647, GVGDG-I03: 60c4c1e54a5a, GVGDG-X01: 32af7bca9b32}
+      evidence_rev: 3f5a623af8f8
+      rule_revs: {GVGDG-B01: b349ae1187eb, GVGDG-B02: d15feaa16d02, GVGDG-B03: 14cc4b3f4e30, GVGDG-B04: 2c2f605d33bd, GVGDG-B05: ceb29be3ff34, GVGDG-B06: 2a462b279ae2, GVGDG-B07: 1beb0468d7c8, GVGDG-B08: db6ae66ea9ff, GVGDG-B09: d612c8455228, GVGDG-B10: ff7cc96b36dc, GVGDG-B11: a802a82acce0, GVGDG-B12: 2efd749cd5f3, GVGDG-B13: 0cdb8e335cb3, GVGDG-B14: ebe804e9edd1, GVGDG-B15: 1fb79e76f896, GVGDG-B16: 4196a21e2b7a, GVGDG-B17: 48f3f0723c0e, GVGDG-B18: 0c0759427f38, GVGDG-B19: 28de7e86bd73, GVGDG-B20: caa6a6d4ef90, GVGDG-B21: ad6dd1fc0a38, GVGDG-B22: a7a8a3c00c58, GVGDG-B23: 18e26967ae6c, GVGDG-B24: c7cd358215e9, GVGDG-B25: 8a4d5a07ef64, GVGDG-B26: e8511f526cda, GVGDG-B27: e668bfbdcdbb, GVGDG-B28: 3e822a87f2cf, GVGDG-B29: a9ed7cc52bfe, GVGDG-B30: 536ee266e91a, GVGDG-B31: c1fa7b8e4ca4, GVGDG-B32: 268728b110f4, GVGDG-B33: 01fb8de2ab49, GVGDG-B34: ccbea348a9c0, GVGDG-B35: 5ee43707e50d, GVGDG-B36: 1ec2ea38ac38, GVGDG-B37: c9d0367f95e4, GVGDG-B38: 9a57a604334f, GVGDG-B39: 116a2131a415, GVGDG-B40: 878a88ee7478, GVGDG-B41: 6a2c24a56e86, GVGDG-B42: 87bf04044f4b, GVGDG-B43: 9c114b89fcc2, GVGDG-B44: 6a7c2d435290, GVGDG-B45: de0d55fa166f, GVGDG-B46: 5e78ed1f60a5, GVGDG-B47: a7f0f0f61317, GVGDG-B48: b6df139c9215, GVGDG-B49: ea78f3c6d153, GVGDG-B50: f3cc58cc1fe5, GVGDG-B51: 289cf49f0728, GVGDG-I01: 03775ebc5a32, GVGDG-I02: e2124ac26647, GVGDG-I03: 60c4c1e54a5a, GVGDG-X01: 32af7bca9b32}
       rest_rev: b92ecd39ae8f
     - id: cmd/anchors/governance/governance_guides_test.go
       kind: test
-      rev: d20e73d12e1b
-      updated_at: "2026-12-14"
+      rev: dce95763206d
+      updated_at: "2026-12-21"
       code: GVGDG
       file_code: GGTGV
       layer: teste
       tags:
         - test
-      evidence_rev: d5b4ee6b4350
-      line_rev: b05740f98597
-      kept_lines: 4-27,31,33-59,61-65,67-72,74-85,87-142,144-183,186-225,227-245,249-273,277-289,294-319,322-336,341-346,348-350,352-356,360-367,369-403,405-416,420-433,435-439,443-460,464-473,477-491,495-524,527-1025
+      evidence_rev: 5cc073927f91
+      line_rev: a2993514516c
+      kept_lines: 4-27,31,33-64,66-70,72-77,79-90,92-147,149-188,191-230,232-250,254-278,282-294,299-324,327-341,346-351,353-355,357-361,365-372,374-408,410-421,425-438,440-444,448-465,469-478,482-496,500-529,532-1048
       resources:
         - db:transactions"
     - id: cmd/anchors/governance/governs.feature
@@ -2187,7 +2187,7 @@ nodes:
       kept_lines: 4-19,22-26,28-50,52-61,64-81,83-164,167-182
     - id: cmd/anchors/governance/guide.go
       kind: code
-      rev: a831ba1935d6
+      rev: 47c6a759521e
       updated_at: "2026-12-21"
       code: GVGDG
       file_code: GDCMG
@@ -2195,9 +2195,9 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: c1b9ba6f35e0
-      line_rev: eea70a84ba7c
-      kept_lines: 4-13,17-290,294-326,328-333,341-368,373-449,455-462,465-476
+      evidence_rev: 53e2a9fe64aa
+      line_rev: 983bfee96891
+      kept_lines: 4-13,17-290,294-331,333-338,346-378,383-459,465-472,475-486
     - id: cmd/anchors/governance/guide_autonomy.feature
       kind: feature
       rev: f150a39e6d70
@@ -2434,6 +2434,19 @@ nodes:
       evidence_rev: 587f14afdeda
       line_rev: d4b5bd6595cf
       kept_lines: 4-6,10-93
+    - id: cmd/anchors/governance/guide_operations.go
+      kind: code
+      rev: 956790458b22
+      updated_at: "2026-12-21"
+      code: GVGDG
+      file_code: GOCGD
+      layer: comando
+      tags:
+        - cli
+        - comando
+      evidence_rev: 44c6eab7d7eb
+      line_rev: 8f31349ce5a3
+      kept_lines: 4-6,11,13-58,60-84,86-104,106-136,138-171
     - id: cmd/anchors/governance/guide_plan.go
       kind: code
       rev: cc01ccdd41c7
@@ -2566,17 +2579,17 @@ nodes:
       kept_lines: 4-6,9-137
     - id: cmd/anchors/governance/register.go
       kind: code
-      rev: 7b816f5556d4
-      updated_at: "2026-12-14"
+      rev: 6c5b23b61bed
+      updated_at: "2026-12-21"
       code: GVGDG
       file_code: RGCMA
       layer: comando
       tags:
         - cli
         - comando
-      evidence_rev: 951ccab1f83a
-      line_rev: f70294aca03c
-      kept_lines: 4-11,13-20,23-33
+      evidence_rev: 3b9bc5955b8d
+      line_rev: b3e811850781
+      kept_lines: 4-11,13-20,23-34
     - id: cmd/anchors/governance/spec_guide.feature
       kind: feature
       rev: 5ee7b4c247cb
@@ -10400,54 +10413,54 @@ nodes:
       kept_lines: 4-32,35-48,51-55,58-69,71-82,84-95,97-104,106-115,125-145,149-164,166-178,187-188,190-203,205-232,235-250,253-254,256-264,267-269,271-281,284-294,296-303,306-320,324-380,382-390,394-419,421-426
     - id: internal/gate/code_conforms.feature
       kind: feature
-      rev: ae0221d2dc94
-      updated_at: "2026-12-06"
+      rev: dcd99b1c3f5c
+      updated_at: "2026-12-21"
       code: CDCNC
       file_code: CCFCA
       layer: feature
       tags:
         - feature
-      evidence_rev: a050f7403062
-      line_rev: d019c33fb493
-      kept_lines: 6-113
+      evidence_rev: 23dcfaf02ab9
+      line_rev: 5e959a76702f
+      kept_lines: 6-119
     - id: internal/gate/code_conforms.go
       kind: code
-      rev: 33256176c80d
-      updated_at: "2026-12-06"
+      rev: c366208b4776
+      updated_at: "2026-12-21"
       code: CDCNC
       file_code: CCGCA
       layer: gate
       tags:
         - regra
         - gate
-      evidence_rev: 6504784fe9de
-      line_rev: f2e0f945a851
-      kept_lines: 4-26,37,39-40,42-43,46-47,50-53,55-60,63-65,70-74,78-127,131-142,144-152,155-168,173-189,192-208,211-222,224-232,237-250,252-261,263-275,279-283,286-299,303-304,306-309,311-314,316-332,335-338,343-379,381-385,388-400,404-410,412-414,423-434,436-471,474-482,485-489,492-493,496-545,549-554,557-561,563-570,574-585
+      evidence_rev: be98a826917f
+      line_rev: 428a8f3a9225
+      kept_lines: 4-26,37,39-40,42-43,46-47,50-53,55-60,63-65,70-74,78-128,132-143,145-153,156-169,174-190,193-209,214-243,246-257,259-267,272-285,287-296,298-310,314-318,321-334,338-339,341-344,346-349,351-367,370-373,378-414,416-420,423-435,439-445,447-449,458-469,471-506,509-517,520-524,527-528,531-580,584-589,592-596,598-605,609-620
     - id: internal/gate/code_conforms.spec.md
       kind: spec
-      rev: 274d7cf56e8a
-      updated_at: "2026-12-06"
+      rev: 9c8c0f607778
+      updated_at: "2026-12-21"
       code: CDCNC
       file_code: CDCNC
       layer: spec
       code_declared: true
       tags:
         - spec
-      evidence_rev: e348bc140581
-      rule_revs: {CDCNC-B01: 88d210533dc9, CDCNC-B02: dd182b14ada5, CDCNC-B03: ea8206b6d3fc, CDCNC-B04: 5c75cb306826, CDCNC-B05: ce5d7c70d0bf, CDCNC-B06: 7f943f744758, CDCNC-B07: 18e23a1c8d09, CDCNC-B08: 7475bb9cf14d, CDCNC-B09: 06c77a0ed196, CDCNC-B10: 977c4aa31d57, CDCNC-B11: cd37bd29a103, CDCNC-B12: ca9c05f5315d, CDCNC-B13: 27944db86d74, CDCNC-B14: b5eae74de552, CDCNC-B15: dafbc3daab23, CDCNC-B16: 27a7c7755c6f, CDCNC-B17: f00468e9928a}
+      evidence_rev: a93cac31b186
+      rule_revs: {CDCNC-B01: 88d210533dc9, CDCNC-B02: dd182b14ada5, CDCNC-B03: ea8206b6d3fc, CDCNC-B04: 5c75cb306826, CDCNC-B05: ce5d7c70d0bf, CDCNC-B06: 7f943f744758, CDCNC-B07: 18e23a1c8d09, CDCNC-B08: 7475bb9cf14d, CDCNC-B09: 06c77a0ed196, CDCNC-B10: 977c4aa31d57, CDCNC-B11: cd37bd29a103, CDCNC-B12: ca9c05f5315d, CDCNC-B13: 27944db86d74, CDCNC-B14: b5eae74de552, CDCNC-B15: dafbc3daab23, CDCNC-B16: 27a7c7755c6f, CDCNC-B17: f00468e9928a, CDCNC-B18: "293467531076"}
       rest_rev: 66e5be840be4
     - id: internal/gate/code_conforms_test.go
       kind: test
-      rev: 0c3ce7f1e6ee
-      updated_at: "2026-12-06"
+      rev: 61f988aeb4f6
+      updated_at: "2026-12-21"
       code: CDCNC
       file_code: CCTCA
       layer: teste
       tags:
         - test
-      evidence_rev: 3d6a51941528
-      line_rev: a48fb56e5f15
-      kept_lines: 4-360
+      evidence_rev: e983027d3332
+      line_rev: 07eaf57b8d52
+      kept_lines: 4-382
     - id: internal/gate/code_language.feature
       kind: feature
       rev: a72152edc69b

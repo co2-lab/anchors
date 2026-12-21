@@ -35,6 +35,11 @@ Subcommands print the guides for the specific rulers:
   anchors guide gates [gate]  the gates: what each one measures, whether it bars here, the ways out
   anchors guide work     how to work a card (the order, and a finding that is not its own)
   anchors guide review   how to review a PR (what is yours and what check already measured)
+  anchors guide waivers  sparing a gate on the record: the form, where it counts, checking it first
+  anchors guide evidence the order of the proofs, and what stales one
+  anchors guide codes    identity without collision: code, recode, code-conforms
+  anchors guide merge    from a branch to where it lands: ready, brief, the files that conflict
+  anchors guide units    what makes a unit whole: derived.files, another language, @no-code
   anchors guide changelog  the technical changelog, and the product one an agent makes from it
   anchors guide report-bug  when Anchors itself is wrong: how to tell, report it, and go on
 ```
@@ -67,6 +72,16 @@ how to implement the code guided by the spec.
 anchors guide code
 ```
 
+### `anchors guide codes`
+
+identity without collision: code, code --check, recode, code-conforms, @code-chosen.
+
+#### Usage
+
+```bash
+anchors guide codes
+```
+
 ### `anchors guide disk`
 
 what the project writes on disk: the outputs to watch, their importance, the worktrees.
@@ -75,6 +90,16 @@ what the project writes on disk: the outputs to watch, their importance, the wor
 
 ```bash
 anchors guide disk
+```
+
+### `anchors guide evidence`
+
+the order of the proofs: touch, stamp, map build, tests and ingest, and what stales one.
+
+#### Usage
+
+```bash
+anchors guide evidence
 ```
 
 ### `anchors guide feature`
@@ -198,6 +223,16 @@ targets, limits and their headroom, triggers and values a record measures.
 anchors guide measure
 ```
 
+### `anchors guide merge`
+
+from a branch to where it lands: ready, brief, the files that conflict and why.
+
+#### Usage
+
+```bash
+anchors guide merge
+```
+
 ### `anchors guide monitor`
 
 waiting on a long process: watch `anchors monitor` and react to each line.
@@ -312,6 +347,26 @@ how to write the tests (the executable ruler).
 
 ```bash
 anchors guide test
+```
+
+### `anchors guide units`
+
+what makes a unit whole: derived.files, a file in another language, @no-code.
+
+#### Usage
+
+```bash
+anchors guide units
+```
+
+### `anchors guide waivers`
+
+sparing a gate on the record: the form, where it counts, checking it before the commit.
+
+#### Usage
+
+```bash
+anchors guide waivers
 ```
 
 ### `anchors guide work`

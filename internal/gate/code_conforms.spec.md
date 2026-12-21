@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CDCNC
-  updated_at: 2026-12-06
+  updated_at: 2026-12-21
   layer: spec
 -->
 # CodeConforms — every code is one Anchors' rules give
@@ -73,6 +73,7 @@ cannot be told, or would merge two rules.
 | `CDCNC-B15` | A markdown link's destination — `](target)` — and a reference definition's — `[label]: target` — are not read for sub-codes: a fragment is the slug markdown makes of a heading, not a code; the link's text still is. (`withoutLinkTargets`) |
 | `CDCNC-B16` | A file whose name the project calls generic (`dialect.generic_basenames`) also passes with any code the generator gives climbing its folders (`CFPCD-B05`), at its path or a past one; `PlanCodeFixes` gives it the first of them free, as `new` and `code` do. (`genericCandidate`, `code.GenericCandidates`) |
 | `CDCNC-B17` | In an incremental check, what the file held at the base the change is measured from is inherited: its own code is judged only when the change wrote it — a new file, or a `code:` that differs from the base's —, and a malformed sub-code or a foreign definition only as many times as the change added it. A file renamed in the change is read at its past path; `--all` has no base and judges what every file holds. (`contentAtBase`, `Config.ChangedBase`) |
+| `CDCNC-B18` | The codes a failure offers are free: none another node of the map carries as its file code, or as the code of another unit; and a file that is not the spec of a unit that has one is not offered the code of the unit's name, which is the spec's. The acceptance is unchanged: only what is offered. (`freeCandidates`) |
 
 ## Errors
 

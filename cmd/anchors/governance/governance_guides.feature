@@ -2,7 +2,7 @@
 # @anchors
 #   code: GGFGV
 #   ref: GVGDG
-#   updated_at: 2026-12-14
+#   updated_at: 2026-12-21
 #   layer: feature
 
 @GVGDG
@@ -341,3 +341,9 @@ Feature: GovernanceGuides — the guides an agent reads to operate Anchors, and 
     Given a project declaring a costly tool gate charged in the CI with no cache, and one keeping its verdict on its inputs alone
     When the gates guide is read, and each gate is explained
     Then the guide teaches the phases, the cost, the cache and its fields, and the tool that declares no cache; the first gate says its phase and points to the cache, the second what keeps its verdict
+
+  @GVGDG-B51 @unit-level
+  Scenario: The operation guides answer what agents rediscovered on every branch
+    Given the guides waivers, evidence, codes, merge and units
+    When each is printed
+    Then each names the commands and forms of its subject

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:61915c5469d9cf6f — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:6847a2a8591702ac — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1499,6 +1499,8 @@ is what the test proves.
 - [The work guide teaches what to do when propagation refuses](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B41`
 
 - [The gates guide teaches how a costly gate runs only where it is needed](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B42`
+
+- [The operation guides answer what agents rediscovered on every branch](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on) `GVGDG-B51`
 
 - [The board ranks each guide by how many files it governs](layers/comando.md#gvrns--governs--who-each-guide-governs-and-how-many-read-from-the-map) `GVRNS-B01`
 
@@ -10011,6 +10013,8 @@ is what the test proves.
 - [A generic file name passes with a code of the climb, and the fix climbs too](layers/spec.md#cdcnc-b16--a-generic-file-name-passes-with-a-code-of-the-climb-and-the-fix-climbs-too) `CDCNC-B16`
 
 - [A changed file is charged only for the codes the change wrote](layers/spec.md#cdcnc-b17--a-changed-file-is-charged-only-for-the-codes-the-change-wrote) `CDCNC-B17`
+
+- [The codes offered are free: not another file's, and not the unit's to a file of a unit with a spec](layers/spec.md#cdcnc-b18--the-codes-offered-are-free-not-another-files-and-not-the-units-to-a-file-of-a-unit-with-a-spec) `CDCNC-B18`
 
 - [An outcome with no answer fails, named with its provider](layers/spec.md#flotf-b01--an-outcome-with-no-answer-fails-named-with-its-provider) `FLOTF-B01`
 

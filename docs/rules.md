@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:f4f0cc8152889877 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:bcf47d951c327c87 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1538,7 +1538,9 @@ in `layers/`.
 
 - [GVGDG-B01 — `anchors guide` with no subcommand prints the operating playbook.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
-- [GVGDG-B02 — `anchors guide` has its subcommands — changelog, code, feature, flag, flow, gates, guidance, guide, header, journey, measure, monitor, navigation, plan, product, project, report-bug, review, spec, test, work, workflow — each with a short description, each printing its own guide.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+- [GVGDG-B02 — `anchors guide` has its subcommands — changelog, code, codes, evidence, feature, flag, flow, gates, guidance, guide, header, journey, measure, merge, monitor, navigation, plan, product, project, report-bug, review, spec, test, units, waivers, work, workflow — each with a short description, each printing its own guide.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+
+- [GVGDG-B51 — The operation guides answer what agents rediscovered on every branch: `waivers` — the marker's form, that the reason is mandatory, where it counts (the commit-msg hook, the branch's commits under `--base` and the push, the CI with `--branch-waivers`, one run with `--skip-rule`) and `commit-msg -m` to check it first; `evidence` — touch, stamp, map build, then the tests and their ingestion, and what stales a proof; `codes` — `code`, `code --check`, `code list`, `recode`, `code-conforms`, `@code-chosen`; `merge` — `brief` and `ready` before merging, the merge drivers and, where a forge does not run them, how to resolve the map and the progress; `units` — `derived.files` ties a file of another language to its spec, `@no-code` waives code, feature and test together.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B03 — `guide review` and `guide work` print their guide followed by the autonomy section of the root given by `--root`; a root that is not a project still prints, with the section for no role declared.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
@@ -11061,6 +11063,8 @@ in `layers/`.
 - [CDCNC-B16 — A file whose name the project calls generic (`dialect.generic_basenames`) also passes with any code the generator gives climbing its folders (`CFPCD-B05`), at its path or a past one; `PlanCodeFixes` gives it the first of them free, as `new` and `code` do. (`genericCandidate`, `code.GenericCandidates`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
 
 - [CDCNC-B17 — In an incremental check, what the file held at the base the change is measured from is inherited: its own code is judged only when the change wrote it — a new file, or a `code:` that differs from the base's —, and a malformed sub-code or a foreign definition only as many times as the change added it. A file renamed in the change is read at its past path; `--all` has no base and judges what every file holds. (`contentAtBase`, `Config.ChangedBase`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
+
+- [CDCNC-B18 — The codes a failure offers are free: none another node of the map carries as its file code, or as the code of another unit; and a file that is not the spec of a unit that has one is not offered the code of the unit's name, which is the spec's. The acceptance is unchanged: only what is offered. (`freeCandidates`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
 
 ### [FLOTF — FailureOutcomes — each failure a provider declares is answered by who imports it](layers/spec.md#flotf--failureoutcomes--each-failure-a-provider-declares-is-answered-by-who-imports-it)
 

@@ -54,6 +54,11 @@ var guideTitles = map[string]string{
 	"work":       "# Work guide",
 	"workflow":   "# Workflow guide",
 	"report-bug": "# Report-bug guide",
+	"waivers":    "# Waivers guide",
+	"evidence":   "# Evidence guide",
+	"codes":      "# Codes guide",
+	"merge":      "# Merge guide",
+	"units":      "# Units guide",
 	"gates":      "# Gates guide",
 }
 
@@ -1020,5 +1025,23 @@ func TestGatesGuide_cost(t *testing.T) {
 	}
 	if one := guideOut(t, "gates", "inventory", "--root", root); !strings.Contains(one, "inputs' content alone") || !strings.Contains(one, "go.sum") {
 		t.Errorf("a gate keeping its verdict says what keeps it:\n%s", one)
+	}
+}
+
+func TestGuide_operations(t *testing.T) {
+	t.Run("GVGDG-B51: The operation guides answer what agents rediscovered on every branch", func(t *testing.T) {})
+	for name, wants := range map[string][]string{
+		"waivers":  {"[skip-<gate>@<CODE>: reason]", "commit-msg -m", "--branch-waivers", "--skip-rule"},
+		"evidence": {"anchors touch", "anchors stamp", "anchors map build", "anchors test", "keep-evidence"},
+		"codes":    {"anchors code <Name>", "--check", "anchors recode", "@code-chosen"},
+		"merge":    {"anchors ready", "anchors brief", "merge drivers", "anchors.progress.md"},
+		"units":    {"derived.files", "kind: code", "@no-code", "anchors map show"},
+	} {
+		out := guideOut(t, name)
+		for _, w := range wants {
+			if !strings.Contains(out, w) {
+				t.Errorf("guide %s lacks %q", name, w)
+			}
+		}
 	}
 }

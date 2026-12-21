@@ -110,3 +110,9 @@ Feature: CodeConforms — every code is one Anchors' rules give
     Given a committed file with a code by hand and a malformed sub-code
     When a change edits a word in it, then adds another malformed sub-code, then changes its own code
     Then the edit passes, the added sub-code is charged alone, and the written own code is charged
+
+  @CDCNC-B18 @unit-level
+  Scenario: The codes offered are free: not another file's, and not the unit's to a file of a unit with a spec
+    Given a code file with a code by hand, in a unit whose spec carries the unit's code, then another file carrying the code its name gives, then a unit with no spec
+    When the gate confronts the code file each time
+    Then the unit's code is not offered while the unit has a spec, the code another file carries is not offered, and a unit with no spec is offered its name's code

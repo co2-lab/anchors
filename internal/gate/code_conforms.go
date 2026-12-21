@@ -81,6 +81,7 @@ func checkCodeConforms(content string, n mapx.Node, root string, g *mapx.Graph, 
 		beforeBlock = headerBlock(before, n, cfg)
 	}
 	if own, want, bare, bad := ownCodeOff(block, content, n, root, cfg); bad && !(inherited && headerCode(beforeBlock) == own) {
+		want = freeCandidates(want, own, n, g, cfg)
 		gives := "—"
 		if len(want) > 0 {
 			gives = "`" + strings.Join(want, "`, `") + "`"
@@ -204,6 +205,40 @@ func ownCodeOff(block, content string, n mapx.Node, root string, cfg *config.Con
 		}
 	}
 	return own, want, codeChosenBareRE.MatchString(block), true
+}
+
+// freeCandidates are the codes worth offering a file: not one another file of the map already
+// carries, and, for a file of a unit that has a spec, not the unit's name — that code is the
+// spec's. Each file of a unit was offered the unit's code, two of them took it, and the second
+// header collided with the first (reported from a project).
+func freeCandidates(want []string, own string, n mapx.Node, g *mapx.Graph, cfg *config.Config) []string {
+	if g == nil {
+		return want
+	}
+	taken := map[string]bool{}
+	unitHasSpec := false
+	for _, m := range g.Nodes {
+		if m.ID == n.ID {
+			continue
+		}
+		taken[m.FileCode] = true
+		if m.Code != n.Code {
+			taken[m.Code] = true
+		}
+		if m.Kind == mapx.KindSpec && n.Code != "" && m.Code == n.Code {
+			unitHasSpec = true
+		}
+	}
+	if n.Kind != mapx.KindSpec && unitHasSpec {
+		taken[code.GenerateAt(cfg.UnitName(n.ID), layerPrefix(n, cfg), len(own))] = true
+	}
+	var out []string
+	for _, w := range want {
+		if !taken[w] {
+			out = append(out, w)
+		}
+	}
+	return out
 }
 
 // genericCandidate says the code is one the generator gives a file whose name is generic at

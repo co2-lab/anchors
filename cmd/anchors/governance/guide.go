@@ -322,6 +322,11 @@ Subcommands print the guides for the specific rulers:
   anchors guide gates [gate]  the gates: what each one measures, whether it bars here, the ways out
   anchors guide work     how to work a card (the order, and a finding that is not its own)
   anchors guide review   how to review a PR (what is yours and what check already measured)
+  anchors guide waivers  sparing a gate on the record: the form, where it counts, checking it first
+  anchors guide evidence the order of the proofs, and what stales one
+  anchors guide codes    identity without collision: code, recode, code-conforms
+  anchors guide merge    from a branch to where it lands: ready, brief, the files that conflict
+  anchors guide units    what makes a unit whole: derived.files, another language, @no-code
   anchors guide changelog  the technical changelog, and the product one an agent makes from it
   anchors guide report-bug  when Anchors itself is wrong: how to tell, report it, and go on`,
 		// sem subcomando → o playbook de operação
@@ -360,6 +365,11 @@ Subcommands print the guides for the specific rulers:
 		newGuideSubCmd("workflow", "the board's flow: the columns by id and name, their roles, the moves and what each requires", workflowGuide),
 		newGuideSubCmd("monitor", "waiting on a long process: watch `anchors monitor` and react to each line", monitorGuide),
 		newGuideGatesCmd(),
+		newGuideSubCmd("waivers", "sparing a gate on the record: the form, where it counts, checking it before the commit", waiversGuide),
+		newGuideSubCmd("evidence", "the order of the proofs: touch, stamp, map build, tests and ingest, and what stales one", evidenceGuide),
+		newGuideSubCmd("codes", "identity without collision: code, code --check, recode, code-conforms, @code-chosen", codesGuide),
+		newGuideSubCmd("merge", "from a branch to where it lands: ready, brief, the files that conflict and why", mergeGuide),
+		newGuideSubCmd("units", "what makes a unit whole: derived.files, a file in another language, @no-code", unitsGuide),
 		newGuideSubCmd("changelog", "the technical changelog, and the product one an agent makes from it", changelogGuide),
 		newGuideSubCmd("report-bug", "when Anchors itself is wrong: how to tell, report it, and go on", reportBugGuide),
 	)

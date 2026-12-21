@@ -357,3 +357,25 @@ func TestPlanCodeFixes(t *testing.T) {
 		}
 	})
 }
+
+func TestCodeConforms_offersFreeCodes(t *testing.T) {
+	t.Run("CDCNC-B18: The codes offered are free: not another file's, and not the unit's to a file of a unit with a spec", func(t *testing.T) {})
+	cfg := testkit.WithComments(nil)
+	unitCode := code.Generate("pay_flow")
+	node := mapx.Node{ID: "src/pay_flow.go", Kind: mapx.KindCode, Layer: "code", Code: "ZZQQX"}
+	g := &mapx.Graph{Nodes: []mapx.Node{node,
+		{ID: "src/pay_flow.spec.md", Kind: mapx.KindSpec, Layer: "spec", Code: "ZZQQX", FileCode: "ZZQQX"}}}
+	_, msg := checkCodeConforms(goHeader("ZZQQK", "ZZQQX"), node, "", g, cfg)
+	if strings.Contains(msg, "`"+unitCode+"`") || !strings.Contains(msg, "`"+code.Generate("pay_flow code")+"`") {
+		t.Errorf("a code file of a unit with a spec is not offered the unit's code: %s", msg)
+	}
+	taken := code.Generate("pay_flow code")
+	g.Nodes = append(g.Nodes, mapx.Node{ID: "src/other.go", Kind: mapx.KindCode, FileCode: taken})
+	if _, msg := checkCodeConforms(goHeader("ZZQQK", "ZZQQX"), node, "", g, cfg); strings.Contains(msg, "`"+taken+"`") {
+		t.Errorf("a code another file carries is not offered: %s", msg)
+	}
+	alone := mapx.Node{ID: "src/pay_flow.go", Kind: mapx.KindCode, Layer: "code"}
+	if _, msg := checkCodeConforms(goHeader("ZZQQK", ""), alone, "", &mapx.Graph{Nodes: []mapx.Node{alone}}, cfg); !strings.Contains(msg, "`"+unitCode+"`") {
+		t.Errorf("a unit with no spec is still offered its name's code: %s", msg)
+	}
+}
