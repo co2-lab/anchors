@@ -971,6 +971,31 @@ senão todo projeto que nunca declarou o campo nasceria parado.
 
 ---
 
+## `dialect.comments` — o que é comentário nos seus arquivos
+
+Os gates leem o código sem os comentários, então uma flag ou um nome dentro de comentário não
+conta como código. Cada entrada diz, para um glob de arquivos, o que abre um comentário e o que
+abre uma string:
+
+```yaml
+dialect:
+  comments:
+    - files: '**/*.rs'
+      line: [//]
+      block: [[/*, '*/']]
+      strings: ['"']          # dentro de uma string, o marcador é texto
+      multiline: ['"']        # os delimitadores de string que podem ocupar várias linhas
+```
+
+Declare sempre o `strings:`. Sem ele, um marcador dentro de string — o glob `"**/*.pem"` tem
+`/*` — abre um comentário que não existe, e o código depois dele some para todos os gates: um
+parâmetro que uma regra usa é lido como ausente. O `anchors doctor` avisa dessa entrada
+(`comments-without-strings`). Acrescente `'` só onde a aspa simples abre string, não lifetime
+(`&'a str`) nem caractere. O `anchors init` e o `anchors doctor` oferecem as entradas das
+famílias conhecidas.
+
+---
+
 ## `dialect.tests` — como os seus testes são escritos
 
 Os gates que leem o título de um teste ([`feature-test-match`](/pt/docs/gates///feature-test-match/), [`test-traceable`](/pt/docs/gates///test-traceable/),

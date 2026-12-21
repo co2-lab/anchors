@@ -2,7 +2,7 @@
 # @anchors
 #   code: HLFTH
 #   ref: DCTRO
-#   updated_at: 2026-12-17
+#   updated_at: 2026-12-21
 #   layer: feature
 
 @DCTRO
@@ -249,3 +249,9 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     Given a repository with no notes, then with a CI note
     When the doctor reads it with no ledger, a ledger keeping forever and one keeping 90 days
     Then it notes nothing, then suggests a ledger, then a keep, then nothing
+
+  @DCTRO-B39 @unit-level
+  Scenario: A comments entry with markers and no strings is warned of
+    Given a dialect whose comments declare line and block markers and no strings, a named dialect that declares strings, and one with no markers
+    When the doctor reads the configuration
+    Then only the first is a comments-without-strings warning, naming the entry and how to declare strings

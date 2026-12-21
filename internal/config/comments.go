@@ -418,7 +418,11 @@ func FamilyComments(family string) []Comments {
 		ext := map[string]string{"java": "java", "kotlin": "{kt,kts}", "csharp": "cs", "scala": "scala", "swift": "swift"}[strings.ToLower(family)]
 		return []Comments{cLike("**/*." + ext), hash}
 	case "rust":
-		return []Comments{cLike("**/*.rs"), hash}
+		// A quote opens a lifetime (`&'a str`, `'static`), not a string; a string may span
+		// lines.
+		rs := cLike("**/*.rs")
+		rs.Strings, rs.Multiline = []string{`"`}, []string{`"`}
+		return []Comments{rs, hash}
 	case "php":
 		php := cLike("**/*.php")
 		php.Line = []string{"//", "#"}

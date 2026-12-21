@@ -99,7 +99,11 @@ func TestComments_validation(t *testing.T) {
 
 func TestFamilyComments(t *testing.T) {
 	t.Run("CMMNT-B06: The families have an example of their comments, never applied by itself", func(t *testing.T) {})
-	c := withComments("ts", "python", "ocaml")
+	c := withComments("ts", "python", "ocaml", "rust")
+	src := "fn f<'a>(x: &'a str) { let g = \"**/*.pem\"; } // c\nfn under(policy_never: &[D]) {}"
+	if got := c.CommentsFor("src/scope.rs").Code(src); !strings.Contains(got, "policy_never") || strings.Contains(got, "// c") {
+		t.Errorf("rust: a glob in a string opens no comment, a lifetime no string: %q", got)
+	}
 	if got := c.CommentsFor("a.tsx").Blank("<A>{/* x */}</A>"); got != "<A>         </A>" {
 		t.Errorf("ts reads JSX's comment: %q", got)
 	}

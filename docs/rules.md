@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:f259a33b15ad10e7 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:cd263c74a7d86055 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -3986,7 +3986,7 @@ in `layers/`.
 
 - [CMMNT-B05 — An entry with no marker, an empty marker, a glob that is no glob, or a `no_line_after` that does not compile refuses the config, naming it; a block is written `[open, close]`. (`Delims`)](layers/config.md#cmmnt--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
 
-- [CMMNT-B06 — Each family has an example of the entries for its stack and the configuration and scripts beside it — `ts` with `//`, `{/* */}` and `/* */`, a template literal across lines and no comment after a JSX tag; `python` with `#` and triple-quoted strings; `ocaml` with `(* *)` and dune's `;` —, and every family's together for migrating a project; none is applied by itself. These comment examples are the only thing of a language the binary knows, since it finds its own header by them; the families that have one are listed (`CommentFamilies`). (`FamilyComments`, `AllComments`)](layers/config.md#cmmnt--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
+- [CMMNT-B06 — Each family has an example of the entries for its stack and the configuration and scripts beside it — `ts` with `//`, `{/* */}` and `/* */`, a template literal across lines and no comment after a JSX tag; `python` with `#` and triple-quoted strings; `rust` with `"` strings across lines and no quote string, since a quote opens a lifetime; `ocaml` with `(* *)` and dune's `;` —, and every family's together for migrating a project; none is applied by itself. These comment examples are the only thing of a language the binary knows, since it finds its own header by them; the families that have one are listed (`CommentFamilies`). (`FamilyComments`, `AllComments`)](layers/config.md#cmmnt--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
 
 - [CMMNT-B07 — The entries of the examples that cover a set of files are those of every family whose glob matches one of them, in the examples' order, Anchors' own formats needing none; the extensions no example covers — a file's name when it has none — are given sorted, for `init` and `migrate` to write and name. (`CommentsCovering`)](layers/config.md#cmmnt--comments--how-the-projects-files-write-a-comment-declared-in-the-dialect)
 
@@ -8673,6 +8673,8 @@ in `layers/`.
 - [DCTRO-B37 — A gate whose command is typos and names no signal deltas folder is a `spellcheck-reads-anchors` warning carrying the seeded line and the `_typos.toml` way out, unless the project's typos configuration names the folder. (`checkSpellcheckExcludes`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-B38 — The CI's notes in the project's own repository with no `ledger:` are an informational `ledger-undeclared` saying how to declare one; a ledger with no `keep` an informational `ledger-keeps-forever` saying how to keep days. (`checkLedger`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
+- [DCTRO-B39 — A `comments` entry of `dialect:` or of a named dialect that declares a line or block marker and no `strings:` is a `comments-without-strings` warning naming the entry and its files: a marker inside a string opens a comment that is not one and hides the code after it from the gates; it says how to declare the strings. (`checkCommentsWithoutStrings`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-I01 — A project with nothing wrong gives the doctor no warning: each check that finds nothing adds nothing.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 

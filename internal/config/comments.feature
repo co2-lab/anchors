@@ -2,7 +2,7 @@
 # @anchors
 #   code: CMFTA
 #   ref: CMMNT
-#   updated_at: 2026-12-05
+#   updated_at: 2026-12-21
 #   layer: feature
 
 @CMMNT
@@ -40,9 +40,9 @@ Feature: Comments — how the project's files write a comment, declared in the d
 
   @CMMNT-B06 @unit-level
   Scenario: The families have an example of their comments, never applied by itself
-    Given the ts, python and ocaml examples and every family's together
+    Given the ts, python, rust and ocaml examples and every family's together
     When they read their files and a project that declared none is asked
-    Then ts reads JSX's comment and its template literals, python its triple-quoted strings, ocaml its blocks and dune's files, and the project has no syntax for its code
+    Then ts reads JSX's comment and its template literals, python its triple-quoted strings, rust a glob in a string as no comment past a lifetime, ocaml its blocks and dune's files, and the project has no syntax for its code
 
   @CMMNT-I01 @unit-level
   Scenario: Blanking never moves a line

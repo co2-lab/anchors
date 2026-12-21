@@ -1,6 +1,6 @@
 <!-- @anchors
   code: DCTRO
-  updated_at: 2026-12-17
+  updated_at: 2026-12-21
   layer: infra
 -->
 # Doctor — the global health check that hunts the systemic loose ends of a project
@@ -116,6 +116,7 @@ same diagnosis and sorted into the same report.
 | `DCTRO-B36` | A signal delta git does not track, where git tracks the map, is a `signals-untracked` warning with the `git add` to run; more than 50 deltas is an informational `signals-to-compact`, saying to run `anchors map compact-signals` on the default branch and never on a feature branch. (`checkSignalsUntracked`, `SignalDeltasToCompact`) |
 | `DCTRO-B37` | A gate whose command is typos and names no signal deltas folder is a `spellcheck-reads-anchors` warning carrying the seeded line and the `_typos.toml` way out, unless the project's typos configuration names the folder. (`checkSpellcheckExcludes`) |
 | `DCTRO-B38` | The CI's notes in the project's own repository with no `ledger:` are an informational `ledger-undeclared` saying how to declare one; a ledger with no `keep` an informational `ledger-keeps-forever` saying how to keep days. (`checkLedger`) |
+| `DCTRO-B39` | A `comments` entry of `dialect:` or of a named dialect that declares a line or block marker and no `strings:` is a `comments-without-strings` warning naming the entry and its files: a marker inside a string opens a comment that is not one and hides the code after it from the gates; it says how to declare the strings. (`checkCommentsWithoutStrings`) |
 
 ## Invariants
 

@@ -975,3 +975,22 @@ func TestCheckLedger(t *testing.T) {
 		t.Errorf("a ledger that keeps 90 days, nothing: %+v", got)
 	}
 }
+
+func TestCheckCommentsWithoutStrings(t *testing.T) {
+	t.Run("DCTRO-B39: A comments entry with markers and no strings is warned of", func(t *testing.T) {})
+	cfg := &config.Config{
+		Dialect: &config.Dialect{Comments: []config.Comments{{Files: "**/*.rs", Line: []string{"//"}, Block: []config.Delims{{Open: "/*", Close: "*/"}}}}},
+		Dialects: map[string]*config.Dialect{
+			"ts":   {Comments: []config.Comments{{Files: "**/*.ts", Line: []string{"//"}, Strings: []string{`"`}}}},
+			"none": {Comments: []config.Comments{{Files: "**/*.txt"}}},
+		},
+	}
+	got := checkCommentsWithoutStrings(cfg)
+	if len(got) != 1 || got[0].Check != "comments-without-strings" || got[0].Severity != Warn ||
+		got[0].Subject != "dialect.comments[0]" || !strings.Contains(got[0].Detail, "strings:") || !strings.Contains(got[0].Detail, "**/*.rs") {
+		t.Errorf("only the entry with markers and no strings, saying how: %+v", got)
+	}
+	if checkCommentsWithoutStrings(nil) != nil {
+		t.Error("no configuration, nothing to say")
+	}
+}

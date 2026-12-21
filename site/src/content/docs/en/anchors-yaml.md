@@ -965,6 +965,30 @@ every project that never declared the field would be born stopped.
 
 ---
 
+## `dialect.comments` — what a comment is in your files
+
+Gates read code without its comments, so a flag or a name in a comment does not count as
+code. Each entry says, for a glob of files, what opens a comment and what opens a string:
+
+```yaml
+dialect:
+  comments:
+    - files: '**/*.rs'
+      line: [//]
+      block: [[/*, '*/']]
+      strings: ['"']          # inside a string, a marker is text
+      multiline: ['"']        # the string delimiters that may span lines
+```
+
+Always declare `strings:`. Without it, a marker inside a string — a glob `"**/*.pem"` holds
+`/*` — opens a comment that is not one, and the code after it is hidden from every gate: a
+parameter a rule uses reads as absent. `anchors doctor` warns of such an entry
+(`comments-without-strings`). Add `'` only where a quote opens a string, not a lifetime
+(`&'a str`) or a character. `anchors init` and `anchors doctor` offer the entries of the
+known families.
+
+---
+
 ## `dialect.tests` — how your tests are written
 
 The gates that read a test's title (`feature-test-match`, `test-traceable`,

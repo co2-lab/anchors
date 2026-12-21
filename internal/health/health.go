@@ -11,6 +11,7 @@
 package health
 
 import (
+	"fmt"
 	"os"
 	"os/exec"
 	"path"
@@ -91,6 +92,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkSignalsUntracked(root)...)
 	r.Findings = append(r.Findings, checkSpellcheckExcludes(cfg, root)...)
 	r.Findings = append(r.Findings, checkLedger(cfg, root)...)
+	r.Findings = append(r.Findings, checkCommentsWithoutStrings(cfg)...)
 	r.Findings = append(r.Findings, checkPropagationPending(cfg, root)...)
 	r.Findings = append(r.Findings, checkConcerns(cfg, g)...)
 	r.Findings = append(r.Findings, checkFlowDeclared(cfg)...)
@@ -342,6 +344,38 @@ func checkLedger(cfg *config.Config, root string) []Finding {
 		return []Finding{{"ledger-keeps-forever", Info, "ledger", i18n.T("health.ledger_keeps_forever")}}
 	}
 	return nil
+}
+
+// checkCommentsWithoutStrings warns of a comments entry with markers and no strings: a marker
+// inside a string — a glob "**/*.pem" holds `/*` — opens a comment that is not one, and the
+// code after it is hidden from every gate that reads the code without its comments (reported
+// from a project: a parameter a rule uses, read as absent).
+func checkCommentsWithoutStrings(cfg *config.Config) []Finding {
+	if cfg == nil {
+		return nil
+	}
+	var out []Finding
+	look := func(where string, d *config.Dialect) {
+		if d == nil {
+			return
+		}
+		for i, c := range d.Comments {
+			if len(c.Strings) == 0 && (len(c.Line) > 0 || len(c.Block) > 0) {
+				subject := fmt.Sprintf("%s.comments[%d]", where, i)
+				out = append(out, Finding{"comments-without-strings", Warn, subject, i18n.T("health.comments_without_strings", c.Files)})
+			}
+		}
+	}
+	look("dialect", cfg.Dialect)
+	names := make([]string, 0, len(cfg.Dialects))
+	for n := range cfg.Dialects {
+		names = append(names, n)
+	}
+	sort.Strings(names)
+	for _, n := range names {
+		look("dialects."+n, cfg.Dialects[n])
+	}
+	return out
 }
 
 // SignalDeltasToCompact is how many signal deltas the doctor lets pile up before it suggests
