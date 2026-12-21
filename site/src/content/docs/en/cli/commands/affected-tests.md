@@ -36,6 +36,7 @@ anchors affected-tests [file...] [flags]
 | Flag | Default | What it does |
 | --- | --- | --- |
 | `--format` | `lines` | lines \| regex \| files \| json |
+| `--from-file` |  | also read the files from this list, one per line (- reads the standard input; blank and # lines skipped) |
 | `--map` |  | path to the map |
 | `--root` | `.` | project root |
 

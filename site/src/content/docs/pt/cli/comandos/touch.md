@@ -43,6 +43,7 @@ anchors touch [files or folders...] [flags]
 | `--date` |  | the date to write (YYYY-MM-DD; default: today) |
 | `--dry-run` |  | say what would be bumped, without writing |
 | `--exclude` |  | glob of files never to bump (repeatable; adds to `touch.exclude`) |
+| `--from-file` |  | also read the files from this list, one per line (- reads the standard input; blank and # lines skipped) |
 | `--root` | `.` | project root |
 | `--staged` |  | the files in the index (vs HEAD), re-staged after rewriting |
 

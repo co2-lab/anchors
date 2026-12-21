@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:0d6e16a4d72b4194 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:f259a33b15ad10e7 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -705,6 +705,8 @@ in `layers/`.
 - [CMCLC-B10 — The project's configuration is loaded once for the commands that read it: none answers nil and no error, one that exists and does not load answers its error — no command goes on as if a broken configuration were absent. (`LoadConfig`)](layers/comando.md#cmclc--commoncli--the-contract-every-command-shares-how-a-path-becomes-a-node-how-not-governed-is-signalled-what-the-binary-says-it-is)
 
 - [CMCLC-B11 — `ExpandFolders`: a folder argument — relative to the root, or from where the command runs — is replaced by the map's files inside it, sorted; a file, or an argument that names nothing, is kept for the command to judge. `check`, `impact` and `keep-evidence` read their arguments through it.](layers/comando.md#cmclc--commoncli--the-contract-every-command-shares-how-a-path-becomes-a-node-how-not-governed-is-signalled-what-the-binary-says-it-is)
+
+- [CMCLC-B12 — A command that takes files also reads them from `--from-file <list>`, one per line, after its arguments: `-` reads the standard input, lines are trimmed, blank lines and lines starting with `#` are skipped, and the arguments' count check sees the listed files; a list that cannot be read fails naming it. (`ReadFileList`, `TakesFiles`)](layers/comando.md#cmclc--commoncli--the-contract-every-command-shares-how-a-path-becomes-a-node-how-not-governed-is-signalled-what-the-binary-says-it-is)
 
 - [CMCLC-I01 — The same file named root-relative or absolute resolves to the same node identifier.](layers/comando.md#cmclc--commoncli--the-contract-every-command-shares-how-a-path-becomes-a-node-how-not-governed-is-signalled-what-the-binary-says-it-is)
 
@@ -1800,11 +1802,13 @@ in `layers/`.
 
 - [MPCTI-B09 — More than one file is asked about at once: the dependents, tests and rulers of all of them, none of the files among the results.](layers/comando.md#mpcti--impact--who-depends-on-a-file-the-tests-to-run-again-and-what-it-is-confronted-with)
 
+- [MPCTI-B10 — A file asked about that is not a node of the map is set aside and the others are answered: the error stream says it was ignored, names for each the gates whose `cache.inputs` match it — its kept verdict no longer holds, the gate runs again — and says how to bring it in (`anchors map build`, or the gate's `cache.inputs`); `--format json` lists it under `outside` with those gates. `dependencies` does the same. (`outsideFiles`, `warnOutside`)](layers/comando.md#mpcti--impact--who-depends-on-a-file-the-tests-to-run-again-and-what-it-is-confronted-with)
+
 - [MPCTI-I01 — The resolved node id always uses forward slashes, even when the argument names nothing on disk.](layers/comando.md#mpcti--impact--who-depends-on-a-file-the-tests-to-run-again-and-what-it-is-confronted-with)
 
 - [MPCTI-X01 — The query leaves the map unchanged and opens no issue.](layers/comando.md#mpcti--impact--who-depends-on-a-file-the-tests-to-run-again-and-what-it-is-confronted-with)
 
-- [MPCTI-E01 — The resolved file is not a node of the map.](layers/comando.md#mpcti--impact--who-depends-on-a-file-the-tests-to-run-again-and-what-it-is-confronted-with)
+- [MPCTI-E01 — None of the files asked about is a node of the map.](layers/comando.md#mpcti--impact--who-depends-on-a-file-the-tests-to-run-again-and-what-it-is-confronted-with)
 
 - [MPCTI-E02 — The map cannot be loaded.](layers/comando.md#mpcti--impact--who-depends-on-a-file-the-tests-to-run-again-and-what-it-is-confronted-with)
 

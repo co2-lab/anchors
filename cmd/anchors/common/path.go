@@ -5,7 +5,10 @@
 package common
 
 import (
+	"bufio"
 	"errors"
+	"fmt"
+	"io"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -75,16 +78,72 @@ func FileArgs(args []string) []string {
 
 // TakesFiles makes the command read its arguments through FileArgs, and marks it: a list
 // of files is taken the same way by every command, and the root's test finds a command
-// that takes several files without it.
+// that takes several files without it. It also gives the command `--from-file <list>`: the
+// files read from a list, one per line (`-` reads the standard input), added to the
+// arguments — hundreds of paths need no `$(cat list)` in the shell.
 func TakesFiles(cmd *cobra.Command) *cobra.Command {
-	if run := cmd.RunE; run != nil {
-		cmd.RunE = func(c *cobra.Command, args []string) error { return run(c, FileArgs(args)) }
+	var fromFile string
+	var listed []string
+	var read bool
+	load := func(c *cobra.Command) ([]string, error) {
+		if fromFile == "" || read {
+			return listed, nil
+		}
+		read = true
+		var err error
+		listed, err = ReadFileList(fromFile, c.InOrStdin())
+		return listed, err
 	}
+	if valid := cmd.Args; valid != nil {
+		cmd.Args = func(c *cobra.Command, args []string) error {
+			more, err := load(c)
+			if err != nil {
+				return err
+			}
+			return valid(c, append(append([]string{}, args...), more...))
+		}
+	}
+	if run := cmd.RunE; run != nil {
+		cmd.RunE = func(c *cobra.Command, args []string) error {
+			more, err := load(c)
+			if err != nil {
+				return err
+			}
+			return run(c, FileArgs(append(append([]string{}, args...), more...)))
+		}
+	}
+	cmd.Flags().StringVar(&fromFile, "from-file", "", "also read the files from this list, one per line (- reads the standard input; blank and # lines skipped)")
 	if cmd.Annotations == nil {
 		cmd.Annotations = map[string]string{}
 	}
 	cmd.Annotations[FilesAnnotation] = "true"
 	return cmd
+}
+
+// ReadFileList reads a list of files, one per line, from the file at path, or from stdin when
+// path is "-". Lines are trimmed; blank lines and lines starting with # are skipped.
+func ReadFileList(path string, stdin io.Reader) ([]string, error) {
+	var r io.Reader = stdin
+	if path != "-" {
+		f, err := os.Open(path)
+		if err != nil {
+			return nil, fmt.Errorf("--from-file: %w", err)
+		}
+		defer f.Close()
+		r = f
+	}
+	var out []string
+	sc := bufio.NewScanner(r)
+	sc.Buffer(make([]byte, 64*1024), 1024*1024)
+	for sc.Scan() {
+		if l := strings.TrimSpace(sc.Text()); l != "" && !strings.HasPrefix(l, "#") {
+			out = append(out, l)
+		}
+	}
+	if err := sc.Err(); err != nil {
+		return nil, fmt.Errorf("--from-file %s: %w", path, err)
+	}
+	return out, nil
 }
 
 // LoadConfig reads the project's anchors.yaml at root. A project with none answers nil and no

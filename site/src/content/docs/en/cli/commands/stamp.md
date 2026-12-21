@@ -46,6 +46,7 @@ anchors stamp [test files...] [flags]
 | Flag | Default | What it does |
 | --- | --- | --- |
 | `--dry-run` |  | say what would be written, without writing |
+| `--from-file` |  | also read the files from this list, one per line (- reads the standard input; blank and # lines skipped) |
 | `--map` |  | path to the map |
 | `--refresh` |  | after changing this file: list the doubles stamped against its previous version and update their stamps |
 | `--root` | `.` | project root |

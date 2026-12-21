@@ -2,7 +2,7 @@
 # @anchors
 #   code: IMFTM
 #   ref: MPCTI
-#   updated_at: 2026-11-15
+#   updated_at: 2026-12-21
 #   layer: feature
 
 @MPCTI
@@ -51,10 +51,16 @@ Feature: Impact — what a change to one file reaches, in both directions of the
     Then the map is byte for byte what it was
 
   @MPCTI-E01 @unit-level
-  Scenario: A file that is not a node of the map is refused
-    Given a project whose map has no node for src/ghost.ts
-    When the impact of src/ghost.ts is asked
-    Then it fails saying the file is not in the map
+  Scenario: When none of the files is a node of the map the query is refused
+    Given a project whose map has no node for src/ghost.ts nor src/other-ghost.ts
+    When the impact of src/ghost.ts alone, and then of both, is asked
+    Then it fails saying the file is not in the map, and then that none of the 2 files is
+
+  @MPCTI-B10 @unit-level
+  Scenario: A file outside the map is set aside with a warning and the others are answered
+    Given a project with a built map, a config file it has no node for, and a gate whose cache inputs match it
+    When the impact of the login spec and the config file is asked
+    Then the spec is answered, the config is listed apart as outside, and the warning names the gate whose cached verdict it reaches
 
   @MPCTI-E02 @unit-level
   Scenario: Without a map the impact query fails and asks for the map build

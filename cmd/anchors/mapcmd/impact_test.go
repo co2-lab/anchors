@@ -10,6 +10,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/mapx"
 )
 
@@ -49,16 +50,60 @@ func TestImpact_bothDirections(t *testing.T) {
 }
 
 func TestImpact_errors(t *testing.T) {
-	t.Run("MPCTI-E01: A file that is not a node of the map is refused", func(t *testing.T) {})
+	t.Run("MPCTI-E01: When none of the files is a node of the map the query is refused", func(t *testing.T) {})
 	t.Run("MPCTI-E02: Without a map the impact query fails and asks for the map build", func(t *testing.T) {})
 	root := fixtureProject(t)
 	if _, err := runCmdErr(newImpactCmd(), t, "src/ghost.ts", "--root", root); err == nil ||
 		!strings.Contains(err.Error(), "is not in the map") {
 		t.Errorf("a file outside the map: got %v", err)
 	}
+	if _, err := runCmdErr(newImpactCmd(), t, "src/ghost.ts", "src/other-ghost.ts", "--root", root); err == nil ||
+		!strings.Contains(err.Error(), "none of the 2 files is in the map") {
+		t.Errorf("no file in the map: got %v", err)
+	}
 	if _, err := runCmdErr(newImpactCmd(), t, "src/login.ts", "--root", t.TempDir()); err == nil ||
 		!strings.Contains(err.Error(), "anchors map build") {
 		t.Errorf("no map: got %v", err)
+	}
+}
+
+// A file outside the map is set aside, named on the error stream with the gates whose cache
+// inputs match it, and the others are answered.
+func TestImpact_aFileOutsideTheMapIsSetAside(t *testing.T) {
+	t.Run("MPCTI-B10: A file outside the map is set aside with a warning and the others are answered", func(t *testing.T) {})
+	root := fixtureProject(t)
+	if err := os.WriteFile(filepath.Join(root, "eslint.config.mjs"), []byte("export default []\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	out, err := runCmdErr(newImpactCmd(), t, "src/login.spec.md", "eslint.config.mjs", "--root", root, "--format", "json")
+	if err != nil {
+		t.Fatalf("one file outside the map took the answer away: %v", err)
+	}
+	if !strings.Contains(out, `"origins": [
+    "src/login.spec.md"
+  ]`) || !strings.Contains(out, `"file": "eslint.config.mjs"`) || !strings.Contains(out, "src/login.ts") {
+		t.Errorf("the spec answered and the config set aside:\n%s", out)
+	}
+	cfg := &config.Config{Gates: []config.Gate{
+		{Name: "eslint", Cache: &config.ToolCache{Inputs: []string{"packages/*/eslint.config.mjs"}}},
+		{Name: "tsc", Cache: &config.ToolCache{Inputs: []string{"tsconfig.json"}}},
+		{Name: "plain"},
+	}}
+	got := outsideFiles(cfg, []string{"packages/ui/eslint.config.mjs", "scripts/x.sh"})
+	if len(got) != 2 || strings.Join(got[0].InputsOf, ",") != "eslint" || len(got[1].InputsOf) != 0 {
+		t.Errorf("the gates whose cache inputs match: %+v", got)
+	}
+	var w strings.Builder
+	warnOutside(&w, got)
+	for _, want := range []string{"Ignored (2)", "packages/ui/eslint.config.mjs — a cache input of gate eslint", "scripts/x.sh", "anchors map build", "cache.inputs"} {
+		if !strings.Contains(w.String(), want) {
+			t.Errorf("the warning lacks %q:\n%s", want, w.String())
+		}
+	}
+	var none strings.Builder
+	warnOutside(&none, nil)
+	if none.Len() != 0 {
+		t.Errorf("nothing set aside, nothing said: %q", none.String())
 	}
 }
 

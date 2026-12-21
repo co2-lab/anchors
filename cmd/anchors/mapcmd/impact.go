@@ -7,6 +7,7 @@ package mapcmd
 import (
 	"encoding/json"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"slices"
@@ -46,6 +47,10 @@ layer of the suite that runs them.
   --format files   the tests to run again, one per line (with --layer, one layer's)
   --format json    levels, paths, tests and rulers
 
+A long list goes in --from-file <list> (one path per line; - reads stdin). A file the map
+holds no node of is set aside with a warning on stderr, naming the gates whose cache.inputs
+match it, and the others are answered; it fails only when none is in the map.
+
 Query only — it opens no issue and changes nothing.`,
 		Args: cobra.MinimumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -57,6 +62,8 @@ Query only — it opens no issue and changes nothing.`,
 			// gets the dependents, with the tests unassigned.
 			cfg, _ := config.Load(filepath.Join(q.absRoot, config.DefaultFile))
 			rep := impactReport(q.g, cfg, q.targets, q.maxLevel, q.stop)
+			rep.Outside = outsideFiles(cfg, q.outside)
+			warnOutside(cmd.ErrOrStderr(), rep.Outside)
 			switch format {
 			case "files":
 				for _, t := range rep.Tests {
@@ -96,6 +103,7 @@ type tiesQuery struct {
 	absRoot  string
 	g        *mapx.Graph
 	targets  []string
+	outside  []string // the files asked about that are not nodes of the map
 	maxLevel int
 	stop     func(string) bool
 }
@@ -136,11 +144,23 @@ func readTiesQuery(root, mapPath, propagate, format string, stopAt, args []strin
 	for _, a := range common.ExpandFolders(absRoot, args, g) {
 		target := relTo(absRoot, a)
 		if !nodeExists(g, target) {
-			return q, fmt.Errorf("file %q is not in the map", target)
+			if !slices.Contains(q.outside, target) {
+				q.outside = append(q.outside, target)
+			}
+			continue
 		}
 		if !slices.Contains(q.targets, target) {
 			q.targets = append(q.targets, target)
 		}
+	}
+	// A file outside the map is set aside and the others answered: one config file in a list
+	// of hundreds took the whole answer away (reported from a project). Only when none of the
+	// files is in the map is there nothing to answer.
+	if len(q.targets) == 0 && len(q.outside) == 1 {
+		return q, fmt.Errorf("file %q is not in the map", q.outside[0])
+	}
+	if len(q.targets) == 0 && len(q.outside) > 1 {
+		return q, fmt.Errorf("none of the %d files is in the map (%s)", len(q.outside), strings.Join(q.outside, ", "))
 	}
 	q.stop = func(id string) bool {
 		for _, p := range stopAt {
@@ -205,12 +225,61 @@ type impactTest struct {
 	Layers []string `json:"layers"`
 }
 
+// outsideFile is a file asked about that the map does not hold, set aside from the answer, with
+// the gates whose cache inputs name it: a config the map holds no edge of can still change a
+// gate's verdict.
+type outsideFile struct {
+	File     string   `json:"file"`
+	InputsOf []string `json:"inputs_of,omitempty"`
+}
+
+// outsideFiles says, for each file outside the map, the gates whose `cache.inputs` match it.
+func outsideFiles(cfg *config.Config, files []string) []outsideFile {
+	var out []outsideFile
+	for _, f := range files {
+		o := outsideFile{File: f}
+		if cfg != nil {
+			for _, gt := range cfg.Gates {
+				if gt.Cache == nil {
+					continue
+				}
+				for _, p := range gt.Cache.Inputs {
+					if ok, _ := doublestar.Match(p, f); ok {
+						o.InputsOf = append(o.InputsOf, gt.Name)
+						break
+					}
+				}
+			}
+		}
+		out = append(out, o)
+	}
+	return out
+}
+
+// warnOutside tells, on the error stream, which files were set aside, so the answer on the
+// standard output stays the one asked for in every format.
+func warnOutside(w io.Writer, outside []outsideFile) {
+	if len(outside) == 0 {
+		return
+	}
+	fmt.Fprintf(w, "⚠ Ignored (%d) — not in the map, no tie to follow; the others are answered:\n", len(outside))
+	for _, o := range outside {
+		if len(o.InputsOf) > 0 {
+			fmt.Fprintf(w, "   %s — a cache input of gate %s: its kept verdict no longer holds, the gate runs again\n", o.File, strings.Join(o.InputsOf, ", "))
+			continue
+		}
+		fmt.Fprintf(w, "   %s\n", o.File)
+	}
+	fmt.Fprintln(w, "   (a file the map should hold: `anchors map build`; a config a gate's tool reads: list it in that gate's `cache.inputs`)")
+}
+
 // impactOut is the whole answer for the files asked about.
 type impactOut struct {
-	Origins    []string     `json:"origins"`
-	Dependents []impactItem `json:"dependents"`
-	Tests      []impactTest `json:"tests"`
-	Validates  []string     `json:"validates"`
+	Origins    []string      `json:"origins"`
+	Outside    []outsideFile `json:"outside,omitempty"`
+	Dependents []impactItem  `json:"dependents"`
+	Tests      []impactTest  `json:"tests"`
+	Validates  []string      `json:"validates"`
 }
 
 // relations say how an item depends on the one it was reached from, by edge type.

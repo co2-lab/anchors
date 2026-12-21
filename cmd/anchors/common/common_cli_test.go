@@ -6,6 +6,7 @@ package common
 
 import (
 	"errors"
+	"io"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -146,6 +147,34 @@ func TestFileArgs_theListOfFiles(t *testing.T) {
 	}
 	if cmd.Annotations[FilesAnnotation] != "true" {
 		t.Error("the command is marked as taking files")
+	}
+}
+
+func TestTakesFiles_fromFile(t *testing.T) {
+	t.Run("CMCLC-B12: A command that takes files reads them from a list too", func(t *testing.T) {})
+	list := filepath.Join(t.TempDir(), "list.txt")
+	if err := os.WriteFile(list, []byte("  a.ts \n\n# skipped\nb.ts\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	run := func(stdin string, args ...string) ([]string, error) {
+		var seen []string
+		cmd := TakesFiles(&cobra.Command{Use: "x <file>...", Args: cobra.MinimumNArgs(1),
+			RunE: func(_ *cobra.Command, args []string) error { seen = args; return nil }})
+		cmd.SetArgs(args)
+		cmd.SetIn(strings.NewReader(stdin))
+		cmd.SetOut(io.Discard)
+		cmd.SetErr(io.Discard)
+		err := cmd.Execute()
+		return seen, err
+	}
+	if got, err := run("", "--from-file", list); err != nil || strings.Join(got, "|") != "a.ts|b.ts" {
+		t.Errorf("the list alone passes the count check and gives its paths, got %v %v", got, err)
+	}
+	if got, err := run("a.ts\nb.ts\n", "c.ts", "--from-file", "-"); err != nil || strings.Join(got, "|") != "c.ts|a.ts|b.ts" {
+		t.Errorf("stdin after the arguments, got %v %v", got, err)
+	}
+	if _, err := run("", "--from-file", list+".gone"); err == nil || !strings.Contains(err.Error(), "--from-file") {
+		t.Errorf("a missing list fails naming it, got %v", err)
 	}
 }
 

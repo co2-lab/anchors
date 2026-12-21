@@ -28,6 +28,10 @@ layer of the suite that runs them.
   --format files   the tests to run again, one per line (with --layer, one layer's)
   --format json    levels, paths, tests and rulers
 
+A long list goes in --from-file <list> (one path per line; - reads stdin). A file the map
+holds no node of is set aside with a warning on stderr, naming the gates whose cache.inputs
+match it, and the others are answered; it fails only when none is in the map.
+
 Query only — it opens no issue and changes nothing.
 ```
 
@@ -42,6 +46,7 @@ anchors impact <file>... [flags]
 | Flag | Default | What it does |
 | --- | --- | --- |
 | `--format` | `text` | text \| files \| json |
+| `--from-file` |  | also read the files from this list, one per line (- reads the standard input; blank and # lines skipped) |
 | `--layer` |  | only the tests of this layer (the `layer:` of a suite in `tests:`) |
 | `--map` |  | path to the map (default: <root>/anchors.graph.yaml) |
 | `--propagate` |  | past the direct level: indirect (one level more) or cascade (the whole chain) |

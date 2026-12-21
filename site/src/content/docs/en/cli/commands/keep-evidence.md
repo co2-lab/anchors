@@ -43,6 +43,7 @@ anchors keep-evidence <file>... [flags]
 
 | Flag | Default | What it does |
 | --- | --- | --- |
+| `--from-file` |  | also read the files from this list, one per line (- reads the standard input; blank and # lines skipped) |
 | `--lines` |  | also keep coverage and mutation: no line moved |
 | `--reason` |  | why the change proves nothing new (required) |
 | `--root` | `.` | project root |

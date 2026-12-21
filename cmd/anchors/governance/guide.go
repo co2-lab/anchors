@@ -97,7 +97,8 @@ From the plan on, the work flows through the queue. A WORKER's cycle is always t
   a) anchors next               pulls and claims the next task (atomic)
   b) anchors map build          incorporate into the map the file the task cites (if it
                                 is NEW, it is not in the map yet — without this step,
-                                'impact' and 'check' answer "is not in the map")
+                                'impact' sets it aside as "not in the map" and
+                                'check' answers "is not in the map")
   c) anchors impact <file>      now yes: the fine detail of what to propagate/validate
   d) execute the step, reading the right GUIDE before writing:
        • task "specify"   → write the .spec.md (spec guide). Give each requirement
@@ -254,6 +255,7 @@ while the fix does not come.
   anchors map build                 (re)builds the dependency map
   anchors map show <file>           a node's neighbourhood (↑governed / ↓propagates)
   anchors impact <file>             who depends on it, the tests to run again, what it validates against
+                                    (a long list: --from-file <list>, - for stdin; files outside the map are set aside)
   anchors dependencies <file>       what it depends on (impact the other way)
   anchors check --changed <file>    runs the gates over the impact path
   anchors check --all               runs the gates over everything

@@ -2,7 +2,7 @@
 # @anchors
 #   code: CCFCM
 #   ref: CMCLC
-#   updated_at: 2026-11-30
+#   updated_at: 2026-12-21
 #   layer: feature
 
 @CMCLC
@@ -85,3 +85,9 @@ Feature: CommonCLI — the contract every command shares: how a path becomes a n
     Given a map with two flows under apps/mobile/.maestro and a file elsewhere
     When the folder, the file and a name of nothing are expanded
     Then the two flows come sorted, then the file and the name as they were
+
+  @CMCLC-B12 @unit-level
+  Scenario: A command that takes files reads them from a list too
+    Given a list file with two paths, a blank line and a comment, and a command that asks for one file at least
+    When the command runs with the list alone, with the list from the standard input, and with a list that does not exist
+    Then it gets the two paths in both readings, and fails naming the missing list

@@ -42,6 +42,7 @@ anchors renumber [spec files...] [flags]
 | --- | --- | --- |
 | `--base` |  | the ref the branch merges into (default: origin/<integration_branch>) |
 | `--dry-run` |  | show what would be renumbered, without writing |
+| `--from-file` |  | also read the files from this list, one per line (- reads the standard input; blank and # lines skipped) |
 | `--root` | `.` | project root |
 
 ## The map and its signals — family

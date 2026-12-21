@@ -7,9 +7,11 @@ package mapcmd
 import (
 	"encoding/json"
 	"fmt"
+	"path/filepath"
 	"strings"
 
 	"github.com/co2-lab/anchors/cmd/anchors/common"
+	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/mapx"
 	"github.com/spf13/cobra"
 )
@@ -25,8 +27,9 @@ var dependsRelations = map[mapx.EdgeType]string{
 
 // dependenciesOut is the answer for the files asked about: what they depend on.
 type dependenciesOut struct {
-	Origins      []string     `json:"origins"`
-	Dependencies []impactItem `json:"dependencies"`
+	Origins      []string      `json:"origins"`
+	Outside      []outsideFile `json:"outside,omitempty"`
+	Dependencies []impactItem  `json:"dependencies"`
 }
 
 // newDependenciesCmd is `impact` the other way: not who depends on the files, but everything
@@ -55,6 +58,9 @@ further from it).
   --format files   the dependencies, one per line
   --format json    levels and paths
 
+A long list goes in --from-file <list> (one path per line; - reads stdin). A file the map
+holds no node of is set aside with a warning, as in 'impact'.
+
 Query only — it opens no issue and changes nothing.`,
 		Args: cobra.MinimumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -63,7 +69,9 @@ Query only — it opens no issue and changes nothing.`,
 				return err
 			}
 			ties := q.g.Dependencies(q.targets, q.maxLevel, q.stop)
-			rep := dependenciesOut{Origins: q.targets, Dependencies: tieItems(q.g, q.targets, ties, dependsRelations, q.g.DependencyCount)}
+			cfg, _ := config.Load(filepath.Join(q.absRoot, config.DefaultFile))
+			rep := dependenciesOut{Origins: q.targets, Outside: outsideFiles(cfg, q.outside), Dependencies: tieItems(q.g, q.targets, ties, dependsRelations, q.g.DependencyCount)}
+			warnOutside(cmd.ErrOrStderr(), rep.Outside)
 			switch format {
 			case "files":
 				for _, it := range rep.Dependencies {

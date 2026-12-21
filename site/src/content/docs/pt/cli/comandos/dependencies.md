@@ -25,6 +25,9 @@ further from it).
   --format files   the dependencies, one per line
   --format json    levels and paths
 
+A long list goes in --from-file <list> (one path per line; - reads stdin). A file the map
+holds no node of is set aside with a warning, as in 'impact'.
+
 Query only — it opens no issue and changes nothing.
 ```
 
@@ -39,6 +42,7 @@ anchors dependencies <file>... [flags]
 | Flag | Padrão | O que faz |
 | --- | --- | --- |
 | `--format` | `text` | text \| files \| json |
+| `--from-file` |  | also read the files from this list, one per line (- reads the standard input; blank and # lines skipped) |
 | `--map` |  | path to the map (default: <root>/anchors.graph.yaml) |
 | `--propagate` |  | past the direct level: indirect (one level more) or cascade (the whole chain) |
 | `--root` | `.` | project root |

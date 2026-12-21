@@ -1,6 +1,6 @@
 <!-- @anchors
   code: DPNDS
-  updated_at: 2026-11-15
+  updated_at: 2026-12-21
   layer: comando
 -->
 # Dependencies — everything a file depends on, the other way of impact
@@ -43,7 +43,7 @@ The command is a query: it opens no issue and changes nothing.
 
 ## Errors
 
-none — what the command cannot answer (a file outside the map, a missing map, an unknown flag value) is refused by the query reading it shares with `impact` (MPCTI-E01, MPCTI-E02, MPCTI-E03)
+none — what the command cannot answer (no file in the map, a missing map, an unknown flag value) is refused by the query reading it shares with `impact` (MPCTI-E01, MPCTI-E02, MPCTI-E03); a file outside the map among others is set aside with a warning, as `impact` does (MPCTI-B10)
 
 ## Open Decisions
 
