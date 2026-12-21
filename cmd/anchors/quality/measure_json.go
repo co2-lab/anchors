@@ -46,6 +46,9 @@ type LastCheck struct {
 	// FindingsOmitted counts, by gate, the findings a CI note left out past its cap
 	// (`publish.note_findings`).
 	FindingsOmitted map[string]int `json:"findingsOmitted,omitempty"`
+	// AnchorsVersion is the binary that ran the check: read back from a CI note, it says which
+	// version the CI runs (`anchors brief`).
+	AnchorsVersion string `json:"anchorsVersion,omitempty"`
 }
 
 // GateCounts are a gate's verdicts by level.

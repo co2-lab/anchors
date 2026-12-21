@@ -219,6 +219,10 @@ func ParseWaiver(bruto string) (Waiver, []string) {
 	return d, erros
 }
 
+// WaiverMarkerRE is the pattern of a waiver in a commit message, for whoever checks a message
+// before the commit: what it matches is what the check reads.
+func WaiverMarkerRE() *regexp.Regexp { return markerInMessage }
+
 // markerInMessage casa `[skip-<regra>@<CODIGO>: motivo]` na mensagem de commit.
 //
 // O motivo vem depois de `:` e é obrigatório, como na forma por variável — uma dispensa

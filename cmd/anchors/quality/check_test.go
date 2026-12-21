@@ -413,7 +413,9 @@ func TestCheckWarnsAboutRevStaleMapNodesOnChangedOnly(t *testing.T) {
 func TestPrintProfileFooterSaysWhatIsStillOpen(t *testing.T) {
 	t.Run("CGPCH-B58: The verdict line says what is still open", func(t *testing.T) {})
 	englishOutput(t)
-	footer := func(p gate.Profile) string { return captureStdout(t, func() { printProfile(p, false, false, false) }) }
+	footer := func(p gate.Profile) string {
+		return captureStdout(t, func() { printProfile(p, false, false, false, false) })
+	}
 	info := gate.Result{Gate: "g", Target: "a", Verdict: gate.Fail}
 	cases := []struct {
 		name string
@@ -453,7 +455,7 @@ func TestSkipReasonsShownOnASmallScan(t *testing.T) {
 	englishOutput(t)
 	p := profileOf(gate.GateSummary{Gate: "g", Pass: 1, Skip: 1})
 	p.Results = []gate.Result{{Gate: "g", Verdict: gate.Skip, Detail: "not a screen", Target: "n.ts"}}
-	out := captureStdout(t, func() { printProfile(p, false, false, false) })
+	out := captureStdout(t, func() { printProfile(p, false, false, false, false) })
 	if !strings.Contains(out, "~ 1 indeterminate — not a failure") || !strings.Contains(out, "  ~ g @ n.ts\n      not a screen\n") {
 		t.Errorf("a small scan lists the reason of each ~:\n%s", out)
 	}
@@ -462,7 +464,7 @@ func TestSkipReasonsShownOnASmallScan(t *testing.T) {
 	for len(p.Results) < maxResultsForSkipDetail {
 		p.Results = append(p.Results, gate.Result{Gate: "g", Verdict: gate.Pass, Target: "p.ts"})
 	}
-	out = captureStdout(t, func() { printProfile(p, false, false, false) })
+	out = captureStdout(t, func() { printProfile(p, false, false, false, false) })
 	if !strings.Contains(out, "  ~ g @ n.ts\n      not a screen\n") {
 		t.Errorf("a scan of exactly forty results lists the reasons:\n%s", out)
 	}
@@ -470,7 +472,7 @@ func TestSkipReasonsShownOnASmallScan(t *testing.T) {
 	// no skip with a reason, nothing to list
 	clean := profileOf(gate.GateSummary{Gate: "g", Pass: 1})
 	clean.Results = []gate.Result{{Gate: "g", Verdict: gate.Pass, Target: "n.ts"}}
-	if out := captureStdout(t, func() { printProfile(clean, false, false, false) }); strings.Contains(out, "indeterminate — not a failure") {
+	if out := captureStdout(t, func() { printProfile(clean, false, false, false, false) }); strings.Contains(out, "indeterminate — not a failure") {
 		t.Errorf("with no reason to list, no indeterminate block:\n%s", out)
 	}
 }
@@ -1483,7 +1485,7 @@ func TestFindingsSummaryCountsEveryKind(t *testing.T) {
 	drift := gate.Result{Gate: "g3", Target: "c", Verdict: gate.Diverge, Detail: "diverged"}
 	p := gate.Profile{Results: []gate.Result{block, info, info, drift}, Failures: []gate.Result{block, info, info}}
 
-	out := captureStdout(t, func() { printProfile(p, false, false, false) })
+	out := captureStdout(t, func() { printProfile(p, false, false, false, false) })
 	for _, want := range []string{"3 failure(s) — 1 blocking, 2 informative — plus 1 divergence(s)", "--show-drift"} {
 		if !strings.Contains(out, want) {
 			t.Errorf("the summary should say %q:\n%s", want, out)
@@ -1492,7 +1494,7 @@ func TestFindingsSummaryCountsEveryKind(t *testing.T) {
 
 	// Only failures: the heading is printed all the same.
 	out = captureStdout(t, func() {
-		printProfile(gate.Profile{Results: []gate.Result{info}, Failures: []gate.Result{info}}, false, false, false)
+		printProfile(gate.Profile{Results: []gate.Result{info}, Failures: []gate.Result{info}}, false, false, false, false)
 	})
 	if !strings.Contains(out, "1 failure(s) — 0 blocking, 1 informative — plus 0 divergence(s)") {
 		t.Errorf("failures alone must still be counted:\n%s", out)
@@ -1502,7 +1504,7 @@ func TestFindingsSummaryCountsEveryKind(t *testing.T) {
 	}
 
 	// Only divergences: still counted, with no failure list.
-	out = captureStdout(t, func() { printProfile(gate.Profile{Results: []gate.Result{drift}}, false, false, false) })
+	out = captureStdout(t, func() { printProfile(gate.Profile{Results: []gate.Result{drift}}, false, false, false, false) })
 	if !strings.Contains(out, "0 failure(s)") || !strings.Contains(out, "1 divergence(s)") {
 		t.Errorf("pending items alone must still be counted:\n%s", out)
 	}
@@ -1603,7 +1605,7 @@ func TestWithNoDriftTheColumnDoesNotExist(t *testing.T) {
 		gate.GateSummary{Gate: "one", Pass: 1},
 		gate.GateSummary{Gate: "two", Pass: 583, Skip: 12},
 	)
-	out := captureProfile(t, func() { printProfile(p, false, false, false) })
+	out := captureProfile(t, func() { printProfile(p, false, false, false, false) })
 
 	for _, line := range gateLines(out) {
 		// Between the `✗` counter and the `~` there can only be the 2-space separator.
@@ -1652,7 +1654,7 @@ func TestDefaultShowsACleanGate(t *testing.T) {
 		gate.GateSummary{Gate: "clean", Pass: 5},
 		gate.GateSummary{Gate: "dirty", Pass: 1, Fail: 1},
 	)
-	out := captureProfile(t, func() { printProfile(p, false, false, false) })
+	out := captureProfile(t, func() { printProfile(p, false, false, false, false) })
 
 	if !strings.Contains(out, "clean") {
 		t.Errorf("the clean gate vanished from the default:\n%s", out)
@@ -1669,7 +1671,7 @@ func TestOnlyIssuesOmitsCleanButCountsInTheFooter(t *testing.T) {
 		gate.GateSummary{Gate: "clean-two", Pass: 7},
 		gate.GateSummary{Gate: "dirty", Pass: 1, Fail: 1},
 	)
-	out := captureProfile(t, func() { printProfile(p, true, false, false) })
+	out := captureProfile(t, func() { printProfile(p, true, false, false, false) })
 
 	if strings.Contains(out, "clean-one") || strings.Contains(out, "clean-two") {
 		t.Errorf("--only-issues did not omit the clean gate:\n%s", out)
@@ -1702,7 +1704,7 @@ func TestSkipColumnDoesNotMoveWithOrWithoutDrift(t *testing.T) {
 			len([]rune(without)), len([]rune(with)), without, with)
 	}
 
-	out := captureProfile(t, func() { printProfile(p, false, false, false) })
+	out := captureProfile(t, func() { printProfile(p, false, false, false, false) })
 	var positions []int
 	// `TrimSpace` over the whole block would eat the indentation of the FIRST line only —
 	// exactly the column being measured. The cut is per line.
@@ -1773,7 +1775,7 @@ func TestShowDriftDoesNotInheritTheSkipCut(t *testing.T) {
 		Detail: "boundary being migrated", Target: "AlertSheet.tsx",
 	})
 
-	out := captureProfile(t, func() { printProfile(p, false, true, false) })
+	out := captureProfile(t, func() { printProfile(p, false, true, false, false) })
 
 	if !strings.Contains(out, "pending item(s)") {
 		t.Errorf("the drift block is missing on a large scan:\n%s", out)
@@ -1793,7 +1795,7 @@ func TestSkipStaysSuppressedOnALargeScan(t *testing.T) {
 			Gate: "g", Verdict: gate.Skip, Detail: "not a screen", Target: "n",
 		})
 	}
-	out := captureProfile(t, func() { printProfile(p, false, false, false) })
+	out := captureProfile(t, func() { printProfile(p, false, false, false, false) })
 
 	if strings.Contains(out, "indeterminate — not a failure") {
 		t.Errorf("the ~ detail should be suppressed on a large volume:\n%s", out)
@@ -1813,7 +1815,7 @@ func TestShowDriftListsAllWithNoCap(t *testing.T) {
 			Target: fmt.Sprintf("target-%03d", i),
 		})
 	}
-	out := captureProfile(t, func() { printProfile(p, false, true, false) })
+	out := captureProfile(t, func() { printProfile(p, false, true, false, false) })
 
 	for _, i := range []int{0, n / 2, n - 1} {
 		target := fmt.Sprintf("target-%03d", i)
@@ -1834,7 +1836,7 @@ func TestWithoutShowDriftNoDetailIsListed(t *testing.T) {
 	p.Results = append(p.Results, gate.Result{
 		Gate: "g", Verdict: gate.Diverge, Detail: "diverged", Target: "single-target",
 	})
-	out := captureProfile(t, func() { printProfile(p, false, false, false) })
+	out := captureProfile(t, func() { printProfile(p, false, false, false, false) })
 
 	if strings.Contains(out, "single-target") {
 		t.Errorf("detail listed without the flag:\n%s", out)
@@ -1850,7 +1852,7 @@ func TestWithoutShowDriftNoDetailIsListed(t *testing.T) {
 func TestLegendShowsOnlyTheSymbolsUsed(t *testing.T) {
 	t.Run("CGPCH-B53: The legend explains only the symbols used", func(t *testing.T) {})
 	noDrift := captureProfile(t, func() {
-		printProfile(profileOf(gate.GateSummary{Gate: "g", Pass: 1}), false, false, false)
+		printProfile(profileOf(gate.GateSummary{Gate: "g", Pass: 1}), false, false, false, false)
 	})
 	if strings.Contains(noDrift, "⚠  diverged") {
 		t.Errorf("the legend explained ⚠ on a table with no drift:\n%s", noDrift)
@@ -1863,7 +1865,7 @@ func TestLegendShowsOnlyTheSymbolsUsed(t *testing.T) {
 	}
 
 	withJudge := captureProfile(t, func() {
-		printProfile(profileOf(gate.GateSummary{Gate: "g", Judge: 2}), false, false, false)
+		printProfile(profileOf(gate.GateSummary{Gate: "g", Judge: 2}), false, false, false, false)
 	})
 	if !strings.Contains(withJudge, "⏳ awaiting AI judgment") {
 		t.Errorf("a legend without ⏳ on a table that uses it:\n%s", withJudge)
@@ -2348,7 +2350,7 @@ func TestTableIndeterminateCounterLeavesTheDriftOut(t *testing.T) {
 	t.Run("CGPCH-B78: The indeterminate counter is the skipped and pending less the drift", func(t *testing.T) {})
 	p := profileOf(gate.GateSummary{Gate: "g", Pass: 1, Skip: 1, Pending: 1, Diverge: 1})
 	p.Results = []gate.Result{{Gate: "g", Verdict: gate.Diverge, Detail: "diverged", Target: "x"}}
-	out := captureProfile(t, func() { printProfile(p, false, false, false) })
+	out := captureProfile(t, func() { printProfile(p, false, false, false, false) })
 	if !strings.Contains(out, "⚠1  ~2\n") {
 		t.Errorf("one skip, one pending with no reason and one divergence: ⚠1 and ~2:\n%s", out)
 	}
@@ -2359,14 +2361,14 @@ func TestFindingsListEachFailureWithItsDetail(t *testing.T) {
 	block := gate.Result{Gate: "g1", Target: "a.go", Verdict: gate.Fail, Blocking: true, Detail: "broken on line 3"}
 	info := gate.Result{Gate: "g2", Target: "b.go", Verdict: gate.Fail}
 	p := gate.Profile{Results: []gate.Result{block, info}, Failures: []gate.Result{block, info}}
-	out := captureProfile(t, func() { printProfile(p, false, false, false) })
+	out := captureProfile(t, func() { printProfile(p, false, false, false, false) })
 	if !strings.Contains(out, "  ✗ [BLOCKS] g1 @ a.go\n      broken on line 3\n  ✗ [informative] g2 @ b.go\n") {
 		t.Errorf("each failure with its mark, and the detail under the one that has it:\n%s", out)
 	}
 
 	pass := gate.Result{Gate: "g", Target: "a.go", Verdict: gate.Pass}
 	out = captureProfile(t, func() {
-		printProfile(gate.Profile{Passed: true, Results: []gate.Result{pass}}, false, false, false)
+		printProfile(gate.Profile{Passed: true, Results: []gate.Result{pass}}, false, false, false, false)
 	})
 	if strings.Contains(out, "failure(s)") {
 		t.Errorf("with no failure and no divergence there is no findings heading:\n%s", out)
@@ -3002,13 +3004,15 @@ func TestFindingsPointToTheGateGuide(t *testing.T) {
 	t.Run("CGPCH-B96: The findings point to the gate's guide", func(t *testing.T) {})
 	block := gate.Result{Gate: "g1", Target: "a.go", Verdict: gate.Fail, Blocking: true, Detail: "broken"}
 	out := captureProfile(t, func() {
-		printProfile(gate.Profile{Results: []gate.Result{block}, Failures: []gate.Result{block}}, false, false, false)
+		printProfile(gate.Profile{Results: []gate.Result{block}, Failures: []gate.Result{block}}, false, false, false, false)
 	})
 	if !strings.Contains(out, "→ `anchors guide gates g1` explains a gate") {
 		t.Errorf("the findings point to the gate's guide:\n%s", out)
 	}
 	pass := gate.Result{Gate: "g", Target: "a.go", Verdict: gate.Pass}
-	out = captureProfile(t, func() { printProfile(gate.Profile{Passed: true, Results: []gate.Result{pass}}, false, false, false) })
+	out = captureProfile(t, func() {
+		printProfile(gate.Profile{Passed: true, Results: []gate.Result{pass}}, false, false, false, false)
+	})
 	if strings.Contains(out, "anchors guide gates") {
 		t.Errorf("no finding, no line:\n%s", out)
 	}
@@ -3026,12 +3030,12 @@ func TestPrintSkips_byGateAndReason(t *testing.T) {
 		gate.Result{Gate: "testid-consistent", Target: "c.spec.md", Verdict: gate.Skip},
 	)
 	p := gate.Profile{Results: results, ByGate: map[string]gate.GateSummary{"testid-consistent": {Gate: "testid-consistent", Skip: 3}}, Passed: true}
-	out := captureProfile(t, func() { printProfile(p, false, false, true) })
+	out := captureProfile(t, func() { printProfile(p, false, false, true, false) })
 	want := "  ~ testid-consistent\n      2 × the unit exposes no handle\n          a.spec.md\n          b.spec.md\n      1 × (no reason given by the gate)\n          c.spec.md\n"
 	if !strings.Contains(out, want) || !strings.Contains(out, "3 indeterminate (~), by gate and reason") {
 		t.Errorf("by gate, by reason, commonest first, every address:\n%s", out)
 	}
-	if out := captureProfile(t, func() { printProfile(p, false, false, false) }); strings.Contains(out, "a.spec.md") {
+	if out := captureProfile(t, func() { printProfile(p, false, false, false, false) }); strings.Contains(out, "a.spec.md") {
 		t.Errorf("without the flag a large scan lists no indeterminate:\n%s", out)
 	}
 }
@@ -3713,5 +3717,115 @@ func TestCINote_goesToTheLedger(t *testing.T) {
 	var lc LastCheck
 	if err := json.Unmarshal([]byte(js), &lc); err != nil || len(lc.Findings) != 1 || lc.Commit != sha {
 		t.Errorf("the ledger's note, read from another clone: %v %s", err, js)
+	}
+}
+
+// asRepo is a branch hotfix/x off production, whose override runs only `present`, and a
+// blocking gate `flagged` that fails everywhere; the branch's first commit waives it, and its
+// top commit does not.
+func asRepo(t *testing.T) string {
+	t.Helper()
+	englishOutput(t)
+	for _, k := range []string{"GITHUB_BASE_REF", "GITHUB_HEAD_REF", "GITHUB_REF_NAME", "ANCHORS_BRANCH", "ANCHORS_SKIP_RULES"} {
+		t.Setenv(k, "")
+	}
+	yaml := "version: 2\nlayers:\n  code:\n    kind: code\n    pattern: \"*.go\"\ngates:\n  - name: present\n    on: [code]\n    run: \"true\"\n" +
+		"  - name: flagged\n    on: [code]\n    run: \"exit 1\"\n    blocking: true\n" +
+		"branch_overrides:\n  \"hotfix/*\":\n    only_gates: [present]\n" +
+		"branch_flow:\n  merges:\n    production: [\"hotfix/*\"]\n    develop: [production, \"hotfix/*\"]\n"
+	files := map[string]string{"a.go": "package a\n", "b.go": "package a\n"}
+	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "a.go", Kind: mapx.KindCode}, {ID: "b.go", Kind: mapx.KindCode}}}
+	dir := qProject(t, yaml, files, g)
+	gitIn(t, dir, "init", "-q", "-b", "production")
+	gitIn(t, dir, "add", ".")
+	gitIn(t, dir, "commit", "-q", "-m", "first")
+	gitIn(t, dir, "checkout", "-q", "-b", "hotfix/x")
+	writeQ(t, dir, "a.go", "package a\n\nconst A = 1\n")
+	gitIn(t, dir, "commit", "-qam", "fix a [skip-flagged: the tool is being replaced]")
+	writeQ(t, dir, "b.go", "package a\n\nconst B = 1\n")
+	gitIn(t, dir, "commit", "-qam", "fix b")
+	return dir
+}
+
+func TestCheckAs(t *testing.T) {
+	t.Run("CGPCH-B120: --as judges with another branch's gates, and --as base with the base's", func(t *testing.T) {})
+	t.Run("CGPCH-E12: --as base without --base is refused", func(t *testing.T) {})
+	dir := asRepo(t)
+	if out, err := runQ(t, newCheckCmd(), "--root", dir, "--all", "--no-record"); err != nil || !strings.Contains(out, "1 gates") {
+		t.Errorf("the branch's own override runs one gate: %v\n%s", err, out)
+	}
+	if out, err := runQ(t, newCheckCmd(), "--root", dir, "--all", "--no-record", "--as", "production"); err == nil || !strings.Contains(out, "flagged") {
+		t.Errorf("as production, the failing gate runs and bars: %v\n%s", err, out)
+	}
+	if _, err := runQ(t, newCheckCmd(), "--root", dir, "--all", "--no-record", "--as", "base"); err == nil || !strings.Contains(err.Error(), "--as base") {
+		t.Errorf("--as base needs --base: %v", err)
+	}
+}
+
+func TestCheckGateFilter(t *testing.T) {
+	t.Run("CGPCH-B121: --gate runs only the gates named, and lists their findings", func(t *testing.T) {})
+	t.Run("CGPCH-E11: --gate naming no gate of the run is refused", func(t *testing.T) {})
+	dir := asRepo(t)
+	out, err := runQ(t, newCheckCmd(), "--root", dir, "--all", "--no-record", "--as", "production", "--gate", "flagged")
+	if err == nil || !strings.Contains(out, "1 gates") || !strings.Contains(out, "✗ [BLOCKS] flagged @") {
+		t.Errorf("only flagged runs, its findings listed: %v\n%s", err, out)
+	}
+	if _, err := runQ(t, newCheckCmd(), "--root", dir, "--all", "--no-record", "--gate", "nope"); err == nil || !strings.Contains(err.Error(), "nope is no gate of this run") {
+		t.Errorf("an unknown gate: %v", err)
+	}
+}
+
+func TestCheckBranchWaivers(t *testing.T) {
+	t.Run("CGPCH-B124: --branch-waivers reads the waivers of every commit of the branch, not only the top one's", func(t *testing.T) {})
+	dir := asRepo(t)
+	if _, err := runQ(t, newCheckCmd(), "--root", dir, "--all", "--no-record", "--as", "production"); err == nil {
+		t.Error("without it, a waiver below the top does not count")
+	}
+	if out, err := runQ(t, newCheckCmd(), "--root", dir, "--all", "--no-record", "--as", "production", "--branch-waivers"); err != nil {
+		t.Errorf("with it, the first commit's waiver spares the gate: %v\n%s", err, out)
+	}
+}
+
+func TestReady(t *testing.T) {
+	t.Run("CGPCH-B125: ready judges what the branch changed with its target's gates, counted", func(t *testing.T) {})
+	dir := asRepo(t)
+	out, err := runQ(t, newReadyCmd(), "--root", dir)
+	if err != nil || !strings.Contains(out, "waived: flagged") || !strings.Contains(out, "2 files") {
+		t.Errorf("ready runs production's gates over the branch, waived by its commits: %v\n%s", err, out)
+	}
+	gitIn(t, dir, "rebase", "-q", "--exec", "git commit -q --amend -m plain", "production")
+	out, err = runQ(t, newReadyCmd(), "--root", dir, "production")
+	if err == nil || !strings.Contains(out, "✗ [BLOCKS] flagged — ") || strings.Contains(out, "@ a.go") {
+		t.Errorf("unwaived, the target's gate bars and the findings are counted, not listed: %v\n%s", err, out)
+	}
+}
+
+func TestCheckSummaryAndOnlyBlocking(t *testing.T) {
+	t.Run("CGPCH-B122: --summary counts the findings by gate and by file instead of listing each", func(t *testing.T) {})
+	t.Run("CGPCH-B123: --only-blocking lists only what bars", func(t *testing.T) {})
+	var results, failures []gate.Result
+	block := gate.Result{Gate: "header", Target: "a.go", Verdict: gate.Fail, Blocking: true, Detail: "no header"}
+	results, failures = append(results, block, block), append(failures, block, block)
+	for i := 0; i < 7; i++ {
+		r := gate.Result{Gate: "tokens", Target: fmt.Sprintf("f%d.go", i), Verdict: gate.Fail, Detail: "raw color"}
+		results, failures = append(results, r), append(failures, r)
+	}
+	p := gate.Profile{Results: results, Failures: failures, ByGate: map[string]gate.GateSummary{
+		"header": {Gate: "header", Fail: 2, Blocking: true}, "tokens": {Gate: "tokens", Fail: 7}}}
+	out := captureProfile(t, func() { printSummary(p, false) })
+	for _, want := range []string{"✗ [BLOCKS] header — 2", "a.go (2)", "✗ [informative] tokens — 7", "… and 2 more file(s)", "anchors check --gate header"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("the summary lacks %q:\n%s", want, out)
+		}
+	}
+	if strings.Contains(out, "no header") || strings.Index(out, "header") > strings.Index(out, "tokens") {
+		t.Errorf("counted, not detailed, what bars first:\n%s", out)
+	}
+	if out := captureProfile(t, func() { printSummary(p, true) }); strings.Contains(out, "tokens") {
+		t.Errorf("only what bars:\n%s", out)
+	}
+	full := captureProfile(t, func() { printProfile(p, false, false, false, true) })
+	if strings.Contains(full, "raw color") || !strings.Contains(full, "no header") {
+		t.Errorf("--only-blocking lists only what bars:\n%s", full)
 	}
 }

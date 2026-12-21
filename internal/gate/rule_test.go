@@ -295,6 +295,15 @@ func TestMarcadorSemMotivoEhRecusado(t *testing.T) {
 	}
 }
 
+func TestWaiverMarkerRE(t *testing.T) {
+	t.Run("RLUEX-B18: The marker's pattern is the one the message is read by", func(t *testing.T) {})
+	msg := "fix: x\n\n[skip-unit-complete@WRKSP: new spec] [skip-unit-complete@wrksp: lower]"
+	d, _ := WaiverFromMessage(msg)
+	if got := WaiverMarkerRE().FindAllString(msg, -1); len(got) != 1 || len(d.Alvos["unit-complete"]) != 1 {
+		t.Errorf("what the pattern matches is what is read: %v %v", got, d.Alvos)
+	}
+}
+
 // A MESMA garantia nas DUAS formas. Uma valendo e a outra não daria uma porta lateral:
 // quem quisesse fugir do gate usaria a forma permissiva.
 func TestAsDuasFormasExigemMotivoEscrito(t *testing.T) {

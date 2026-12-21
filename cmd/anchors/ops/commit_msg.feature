@@ -2,7 +2,7 @@
 # @anchors
 #   code: CMFCM
 #   ref: CMMSC
-#   updated_at: 2026-10-03
+#   updated_at: 2026-12-21
 #   layer: feature
 
 @CMMSC
@@ -115,3 +115,15 @@ Feature: CommitMsg — the commit subject is confronted with the format the chan
     Given fix commits with a Bug footer, without one, with an empty one, with a misspelled one, a feat with a Bug footer, and a body sentence starting with "Bug:"
     When each message is confronted
     Then the fix with a filled Bug footer and the ones without a footer pass, and the empty, misspelled and non-fix footers are refused saying why
+
+  @CMMSC-B17 @unit-level
+  Scenario: The message is read from a file, from the standard input with -, or from --message
+    Given a good subject in --message, a subject with an uppercase type on the standard input, and nothing
+    When each is confronted
+    Then the first passes, the second is refused for its type, the third is refused
+
+  @CMMSC-B18 @unit-level
+  Scenario: The waivers are confronted with what the check will read: the marker's form, the gate, the code
+    Given a project declaring unit-complete and spec-complete (id spec-full), and a map with the unit ABCDX
+    When messages with well-formed waivers, then with a swapped marker, one without a reason, an unknown gate and an unknown code, then with no project, are confronted
+    Then the first pass, each defect of the second is named, and with no project neither gate nor code is judged

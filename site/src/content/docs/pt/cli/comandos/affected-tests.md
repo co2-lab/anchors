@@ -46,7 +46,9 @@ Comandos da mesma família — o que distingue cada um:
 
 | Comando | O que faz |
 | --- | --- |
+| [`anchors brief`](/pt/docs/cli/commands/brief/) | Where this session stands: the branch's gates, where it merges, the versions |
 | [`anchors check`](/pt/docs/cli/commands/check/) | Run the quality gates (the pipeline) |
+| [`anchors ready`](/pt/docs/cli/commands/ready/) | Would this branch pass its merge? The check of what it changed, with the target's gates |
 | [`anchors verify`](/pt/docs/cli/commands/verify/) | Run EVERYTHING the phase requires: Anchors gates + external tools |
 | [`anchors coverage`](/pt/docs/cli/commands/coverage/) | Show coverage by scenario, by line, of the DIFF and the delta |
 | [`anchors stale`](/pt/docs/cli/commands/stale/) | List stale edges — what changed and has not been reconfronted |

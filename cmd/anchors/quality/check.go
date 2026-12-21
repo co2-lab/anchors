@@ -50,6 +50,9 @@ func newCheckCmd() *cobra.Command {
 	var last string
 	var publish, fromCI bool
 	var publishSHA string
+	var asBranch string
+	var onlyGates []string
+	var summary, onlyBlocking, branchWaivers bool
 	cmd := &cobra.Command{
 		Use:   "check",
 		Short: "Run the quality gates (the pipeline)",
@@ -71,7 +74,18 @@ promotion. Informative gates enter the profile but do not bar (maturation, §7).
 --deterministic SKIPS the AI judgment gates (measures: judgment) and runs only
 the computable ones. It is the PRE-COMMIT mode: a judge gate cannot bar a commit
 (there is no waiting for the AI) nor should it queue judgment on every commit (repeated
-garbage). Without that mode, judge becomes invisible (it neither bars nor records).`,
+garbage). Without that mode, judge becomes invisible (it neither bars nor records).
+
+--as <branch> judges with that branch's gates (its branch_overrides entry, or none): a
+feature branch that runs few gates is checked as the branch it merges into. With --base,
+--as base takes the base's name. 'anchors ready' is the short form of both.
+
+--summary counts the findings by gate and by file instead of listing each; --gate <name>
+runs only that gate and lists its findings in full; --only-blocking lists only what bars.
+
+--branch-waivers reads the [skip-<gate>@<CODE>: reason] markers of every commit the branch
+made since its base, not only the top one: a merge commit on top of a pull request keeps
+the waivers its commits wrote.`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			absRoot, err := config.AbsRoot(root)
 			if err != nil {
@@ -124,6 +138,21 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 					return nil
 				}
 				changed, baseCommit, baseMsgs = bs.files, bs.commit, bs.messages
+				if asBranch == "base" {
+					asBranch = strings.TrimPrefix(bs.ref, "origin/")
+				}
+			} else if asBranch == "base" {
+				return errors.New(i18n.T("check.as_base_needs_base"))
+			}
+			if branchWaivers && baseMsgs == "" && msgPath == "" {
+				// The CI checks the tip with --all; the waivers are those the branch's commits
+				// wrote, not only the top one's — a merge on top kept none (reported from a
+				// project).
+				if bs, err := scopeFromBase(absRoot, cfg.BranchFlow, "auto", headFlag); err == nil {
+					baseMsgs = bs.messages
+				} else {
+					fmt.Fprintln(os.Stderr, "⚠ "+i18n.T("check.branch_waivers_unresolved", err))
+				}
 			}
 			// A judgment gate's guide read from a URL that answers nothing fails the check
 			// here, before any gate runs, rather than pointing the reviewer nowhere.
@@ -234,11 +263,22 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 			declared.Gates = append([]config.Gate(nil), cfg.Gates...)
 			// The branch's override (`branch_overrides:`) after the copy: a gate it leaves
 			// out of the run is still declared.
-			override, err := cfg.ApplyBranch(RunBranch(absRoot))
+			runBranch := RunBranch(absRoot)
+			if asBranch != "" {
+				runBranch = asBranch
+			}
+			override, err := cfg.ApplyBranch(runBranch)
 			if err != nil {
 				return err
 			}
 			cfg.Gates = filterGates(cfg.Gates, phase, category, skipSlow, perspective, dispensa)
+			if len(onlyGates) > 0 {
+				kept, unknown := keepGates(cfg.Gates, onlyGates)
+				if len(unknown) > 0 {
+					return errors.New(i18n.T("check.gate_unknown", strings.Join(unknown, ", ")))
+				}
+				cfg.Gates = kept
+			}
 			if len(cfg.Gates) == 0 {
 				fmt.Println(i18n.T("check.no_gate_for_slice", phase, category))
 				return nil
@@ -355,11 +395,17 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 					fmt.Fprintln(os.Stderr, "⚠ "+i18n.T("check.publish_failed", err))
 				}
 			}
-			printProfile(profile, onlyIssues, showDrift, showSkips)
+			if summary {
+				printSummary(profile, onlyBlocking)
+			} else {
+				printProfile(profile, onlyIssues || onlyBlocking, showDrift, showSkips, onlyBlocking)
+			}
 			printIdleWaivers(dispensa, results, cfg.Gates)
 			reportTiming(showTiming, profile)
-			warnGatesWithoutTarget(cfg.Gates, profile, g, all)
-			printReviewsDue(cfg, g, absRoot, nodes)
+			if !summary {
+				warnGatesWithoutTarget(cfg.Gates, profile, g, all)
+				printReviewsDue(cfg, g, absRoot, nodes)
+			}
 
 			// THE JUDGMENT BRIEF IS A REPORT, NOT A RECORD — which is why it comes BEFORE
 			// `!noRecord`.
@@ -560,7 +606,53 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 	cmd.Flags().BoolVar(&noCache, "no-cache", false, "runs every project tool, even one whose gate keeps its verdict over the same inputs (`cache:`)")
 	cmd.Flags().BoolVar(&sequential, "sequential", false, "confronts one gate after another instead of side by side — slower; to rule the parallel run out when a result looks wrong")
 	cmd.Flags().BoolVar(&failFast, "fail-fast", false, "confronts Anchors' own checks, then the fast tools, then the slow ones, and stops at the first group with a failure that blocks")
+	cmd.Flags().StringVar(&asBranch, "as", "", "judge with this branch's gates (its branch_overrides entry), not the current branch's; with --base, `--as base` is the base's")
+	cmd.Flags().StringSliceVar(&onlyGates, "gate", nil, "run only these gates (name or id; repeatable or comma-separated), and list their findings")
+	cmd.Flags().BoolVar(&summary, "summary", false, "count the findings by gate and by file instead of listing each one (--gate <name> for the detail)")
+	cmd.Flags().BoolVar(&onlyBlocking, "only-blocking", false, "list only the findings that bar, and only the gates that have them")
+	cmd.Flags().BoolVar(&branchWaivers, "branch-waivers", false, "read the waivers of every commit the branch made since its base (the pull request's, else the branch_flow's), not only the top one's — for a CI that checks the tip")
 	cmd.Flags().BoolVar(&showTiming, "timing", false, "measures how long each gate took, and names the slowest targets — to find what makes a scan expensive")
+	return cmd
+}
+
+// newReadyCmd is the check a branch must pass to merge, asked before the merge: what the branch
+// changed since its target, judged with the target's gates, counted by gate and file. A feature
+// branch whose override runs few gates committed green and its merge barred hundreds of findings
+// (reported from a project); `ready` is that merge's check, run beforehand.
+func newReadyCmd() *cobra.Command {
+	var root string
+	var onlyBlocking bool
+	cmd := &cobra.Command{
+		Use:   "ready [target]",
+		Short: "Would this branch pass its merge? The check of what it changed, with the target's gates",
+		Long: `Judges what the branch changed since it left its target, with the target's gates —
+its branch_overrides entry, or none — and counts the findings by gate and by file.
+
+  anchors ready            the target the branch_flow sends this branch to
+  anchors ready develop    a target named
+
+It is 'anchors check --base <target> --as base --summary --no-record --deterministic':
+'anchors check --base <target> --as base --gate <name>' lists one gate's findings in full.
+It records nothing and opens no issue.`,
+		Args: cobra.MaximumNArgs(1),
+		RunE: func(cmd *cobra.Command, args []string) error {
+			target := "auto"
+			if len(args) == 1 {
+				target = args[0]
+			}
+			c := newCheckCmd()
+			flags := []string{"--root", root, "--base", target, "--as", "base", "--summary", "--no-record", "--deterministic"}
+			if onlyBlocking {
+				flags = append(flags, "--only-blocking")
+			}
+			c.SetArgs(flags)
+			c.SilenceUsage = true
+			c.SilenceErrors = true
+			return c.ExecuteContext(cmd.Context())
+		},
+	}
+	cmd.Flags().StringVar(&root, "root", ".", "project root")
+	cmd.Flags().BoolVar(&onlyBlocking, "only-blocking", false, "count only the findings that bar")
 	return cmd
 }
 
@@ -1790,7 +1882,7 @@ func arredonda(d time.Duration) string {
 	return d.Round(time.Microsecond).String()
 }
 
-func printProfile(p gate.Profile, onlyIssues, showDrift, showSkips bool) {
+func printProfile(p gate.Profile, onlyIssues, showDrift, showSkips, onlyBlocking bool) {
 	nomes := p.GateNames()
 	wn := nameWidth(nomes)
 	w := computeWidths(p)
@@ -1814,7 +1906,7 @@ func printProfile(p gate.Profile, onlyIssues, showDrift, showSkips bool) {
 		// o oposto: é a única categoria acionável do balde. Separamos em ⚠.
 		drift := driftCount(p, name)
 		pend := pendingCount(p, name)
-		if onlyIssues && cleanGate(s, drift+pend) {
+		if onlyIssues && cleanGate(s, drift+pend) || onlyBlocking && !gateBlocks(p, name) {
 			limpos++
 			continue
 		}
@@ -1878,13 +1970,7 @@ func printProfile(p gate.Profile, onlyIssues, showDrift, showSkips bool) {
 	// and pending items that only inform are counted, and `--show-drift` lists them.
 	drifts, pendings := len(driftResults(p)), len(pendingResults(p))
 	if len(p.Failures) > 0 || drifts > 0 || pendings > 0 {
-		var listed []gate.Result
-		listed = append(listed, p.Failures...)
-		for _, r := range p.Results {
-			if (r.Verdict == gate.Diverge || r.Verdict == gate.Pending) && r.Blocks() {
-				listed = append(listed, r)
-			}
-		}
+		listed := listedFindings(p, onlyBlocking)
 		bloqueiam := 0
 		for _, r := range listed {
 			if r.Blocks() {
@@ -1914,7 +2000,129 @@ func printProfile(p gate.Profile, onlyIssues, showDrift, showSkips bool) {
 		}
 	}
 	printAwaiting(p.Awaiting)
+	printVerdict(p, onlyIssues, true)
+}
 
+// listedFindings are the findings the report lists: every failure, and the divergences and
+// pending items that bar; with onlyBlocking, only what bars.
+func listedFindings(p gate.Profile, onlyBlocking bool) []gate.Result {
+	var listed []gate.Result
+	for _, r := range p.Failures {
+		if !onlyBlocking || r.Blocks() {
+			listed = append(listed, r)
+		}
+	}
+	for _, r := range p.Results {
+		if (r.Verdict == gate.Diverge || r.Verdict == gate.Pending) && r.Blocks() {
+			listed = append(listed, r)
+		}
+	}
+	return listed
+}
+
+// gateBlocks says whether a gate has a finding that bars.
+func gateBlocks(p gate.Profile, name string) bool {
+	for _, r := range listedFindings(p, true) {
+		if r.Gate == name {
+			return true
+		}
+	}
+	return false
+}
+
+// keepGates keeps the gates named (by name or id), and says the names that are no gate of
+// the run.
+func keepGates(gates []config.Gate, names []string) ([]config.Gate, []string) {
+	want := map[string]bool{}
+	for _, n := range names {
+		want[n] = true
+	}
+	found := map[string]bool{}
+	var kept []config.Gate
+	for _, g := range gates {
+		if want[g.Name] || (g.ID != "" && want[g.ID]) {
+			kept = append(kept, g)
+			found[g.Name], found[g.ID] = true, true
+		}
+	}
+	var unknown []string
+	for _, n := range names {
+		if !found[n] {
+			unknown = append(unknown, n)
+		}
+	}
+	return kept, unknown
+}
+
+// printSummary is the report counted instead of listed: each gate with findings, the ones
+// that bar first, with how many and in which files (the five with most), and the verdict. A
+// report of hundreds of findings fits a screen, and `--gate <name>` lists one gate's.
+func printSummary(p gate.Profile, onlyBlocking bool) {
+	type group struct {
+		gate   string
+		blocks bool
+		total  int
+		files  map[string]int
+	}
+	byGate := map[string]*group{}
+	var order []string
+	for _, r := range listedFindings(p, onlyBlocking) {
+		gr := byGate[r.Gate]
+		if gr == nil {
+			gr = &group{gate: r.Gate, files: map[string]int{}}
+			byGate[r.Gate] = gr
+			order = append(order, r.Gate)
+		}
+		gr.blocks = gr.blocks || r.Blocks()
+		gr.total++
+		gr.files[r.Target]++
+	}
+	sort.SliceStable(order, func(i, j int) bool {
+		a, b := byGate[order[i]], byGate[order[j]]
+		if a.blocks != b.blocks {
+			return a.blocks
+		}
+		if a.total != b.total {
+			return a.total > b.total
+		}
+		return a.gate < b.gate
+	})
+	if len(order) == 0 {
+		fmt.Println(i18n.T("check.summary_none"))
+	}
+	for _, name := range order {
+		gr := byGate[name]
+		mark := i18n.T("check.tag.informative")
+		if gr.blocks {
+			mark = i18n.T("check.tag.blocks_mark")
+		}
+		files := make([]string, 0, len(gr.files))
+		for f := range gr.files {
+			files = append(files, f)
+		}
+		sort.Slice(files, func(i, j int) bool {
+			if gr.files[files[i]] != gr.files[files[j]] {
+				return gr.files[files[i]] > gr.files[files[j]]
+			}
+			return files[i] < files[j]
+		})
+		fmt.Printf("  ✗ [%s] %s — %d\n", mark, name, gr.total)
+		for i, f := range files {
+			if i == 5 {
+				fmt.Println("      " + i18n.T("check.summary_more_files", len(files)-5))
+				break
+			}
+			fmt.Printf("      %s (%d)\n", f, gr.files[f])
+		}
+	}
+	if len(order) > 0 {
+		fmt.Println(i18n.T("check.summary_detail_hint", order[0]))
+	}
+	printVerdict(p, true, false)
+}
+
+// printVerdict is the report's last lines: whether the check bars, and what informs.
+func printVerdict(p gate.Profile, onlyIssues, awaitingListed bool) {
 	fmt.Println()
 	// O ACHADO INFORMATIVO precisa sobreviver ao veredito.
 	//
@@ -1926,8 +2134,10 @@ func printProfile(p gate.Profile, onlyIssues, showDrift, showSkips bool) {
 	//
 	// Informativo não barra, e não deve barrar: é a maturação (QUALITY §7). Mas "não
 	// barra" é diferente de "não aconteceu", e o veredito precisa dizer as duas coisas.
-	if n := len(p.Awaiting); n > 0 {
+	if n := len(p.Awaiting); n > 0 && awaitingListed {
 		fmt.Println(i18n.T("check.awaiting_note", n))
+	} else if n > 0 {
+		fmt.Println(i18n.T("check.awaiting_counted", n))
 	}
 	informativos := 0
 	// DRIFT é `Pending` COM motivo: o gate olhou, algo divergiu, e ele não barra. Contá-lo
@@ -2733,7 +2943,7 @@ func gitOut(root string, args ...string) string {
 // commit and the branch, for whoever reads it later without running the gates
 // (`anchors check --last`). Every check keeps it — the commit hook's too.
 func keepLastCheck(root string, all bool, r CheckReport, now time.Time) {
-	lc := LastCheck{CheckReport: r, CheckedAt: now.UTC().Format(time.RFC3339)}
+	lc := LastCheck{CheckReport: r, CheckedAt: now.UTC().Format(time.RFC3339), AnchorsVersion: common.Version}
 	if out, err := exec.Command("git", "-C", root, "rev-parse", "HEAD").Output(); err == nil {
 		lc.Commit = strings.TrimSpace(string(out))
 	}
@@ -2830,7 +3040,7 @@ func publishStatuses(root string, cfg *config.Config, r CheckReport, sha string)
 // noteOf is the check as a CI note keeps it: the last check's shape, `source: ci`, with at most
 // max findings per gate and the ones left out counted.
 func noteOf(r CheckReport, sha string, max int, now time.Time) LastCheck {
-	lc := LastCheck{CheckReport: r, CheckedAt: now.UTC().Format(time.RFC3339), Commit: sha, Source: "ci"}
+	lc := LastCheck{CheckReport: r, CheckedAt: now.UTC().Format(time.RFC3339), Commit: sha, Source: "ci", AnchorsVersion: common.Version}
 	kept := map[string]int{}
 	lc.Findings = make([]CheckFinding, 0, len(r.Findings))
 	for _, f := range r.Findings {

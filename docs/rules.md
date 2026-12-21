@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:cd263c74a7d86055 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:f4f0cc8152889877 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2350,6 +2350,10 @@ in `layers/`.
 
 - [CMMSC-B16 — A `Bug:` footer — in the trailing paragraphs made only of `Key: value` lines, so a `Co-Authored-By:` block after it does not hide it — marks a fix of a defect that shipped: it is refused when empty, when spelled other than `Bug:`, or on a commit that is not a `fix`; a message without it, or with a body paragraph of prose starting with "Bug:", passes.](layers/comando.md#cmmsc--commitmsg--the-commit-subject-is-confronted-with-the-format-the-changelog-will-read-before-the-commit-exists)
 
+- [CMMSC-B17 — The message is read from the file named, from the standard input when the argument is `-`, or from `--message`; a file and `--message` together, or neither, is refused. Checking the message this way before committing answers in a second, with no gate run. (`readMessage`)](layers/comando.md#cmmsc--commitmsg--the-commit-subject-is-confronted-with-the-format-the-changelog-will-read-before-the-commit-exists)
+
+- [CMMSC-B18 — A message that writes `[skip` is confronted with what the check will read, before the subject: a marker the check's pattern does not match (no reason, the gate and code swapped, a lowercase code) is read as no waiver; a gate the project does not declare, by name or id, spares nothing; a code no node of the map carries, as its code or file code, or as the unit of a rule code, matches no target. Each is named with how to fix it; with no configuration or no map, that part is not judged, and a message with no `[skip` reads neither. (`waiverProblems`)](layers/comando.md#cmmsc--commitmsg--the-commit-subject-is-confronted-with-the-format-the-changelog-will-read-before-the-commit-exists)
+
 - [CMMSC-I01 — REF[CMMSC-B03]: every subject commitlint accepts in the confronted cases, except the empty scope, passes here — the ruler never diverges to the looser side](layers/comando.md#cmmsc--commitmsg--the-commit-subject-is-confronted-with-the-format-the-changelog-will-read-before-the-commit-exists)
 
 - [CMMSC-X01 — The command does not refuse an empty message and does not rewrite the message: it only accepts or refuses.](layers/comando.md#cmmsc--commitmsg--the-commit-subject-is-confronted-with-the-format-the-changelog-will-read-before-the-commit-exists)
@@ -3020,6 +3024,18 @@ in `layers/`.
 
 - [AFTSF-E01 — A format outside the four.](layers/comando.md#aftsf--affectedtests--which-tests-to-run-for-what-changed-by-rule-and-region-where-the-project-declares-them)
 
+### [BRFIE — Brief — where a session stands, in a few lines](layers/comando.md#brfie--brief--where-a-session-stands-in-a-few-lines)
+
+- [BRFIE-B01 — The branch is the one the check would take (CGPCH-B103); with a `branch_overrides` entry for it, the brief says the pattern and how many of the declared gates run there, else that all of them do; a detached HEAD is said as such. (`briefOf`, `printBrief`)](layers/comando.md#brfie--brief--where-a-session-stands-in-a-few-lines)
+
+- [BRFIE-B02 — The branches the `branch_flow` merges the branch into are named, with `anchors ready <the first>` as the command that checks it as the merge will.](layers/comando.md#brfie--brief--where-a-session-stands-in-a-few-lines)
+
+- [BRFIE-B03 — The versions are this binary's, the map header's `generated_by`, the project's `min_version` and the CI's — the `anchorsVersion` of the newest CI note along the last 50 first-parent commits, read locally, with its commit; one unknown is said as `?`. When the binary, the map and the CI name more than one release, a dev build left out, the brief warns that the map oscillates and how to align them. (`mapWriter`, `ciVersion`, `versionsDiffer`)](layers/comando.md#brfie--brief--where-a-session-stands-in-a-few-lines)
+
+- [BRFIE-B04 — With `$ANCHORS_SESSION` unset, the brief says to name each agent.](layers/comando.md#brfie--brief--where-a-session-stands-in-a-few-lines)
+
+- [BRFIE-B05 — `--json` writes the same in the contract `anchors.brief/v1`.](layers/comando.md#brfie--brief--where-a-session-stands-in-a-few-lines)
+
 ### [BDGTU — BudgetRun — run a suite's files fastest first until a time budget is spent](layers/comando.md#bdgtu--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent)
 
 - [BDGTU-B01 — The plan is the suite's timed files, fastest first with ties by path, then the files no suite has timed, by path; a file only other suites timed, a support file, and a file of another kind are left out.](layers/comando.md#bdgtu--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent)
@@ -3284,6 +3300,18 @@ in `layers/`.
 
 - [CGPCH-B119 — With `ledger:`, the note goes to the ledger and `--last --ci` reads it from there; origin holds none. After the push the old notes are pruned as the ledger keeps them, and a prune that fails is said and changes nothing. (`publishNote`, `ciNote`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
+- [CGPCH-B120 — `--as <branch>` judges with that branch's gates — its `branch_overrides` entry, or none — instead of the branch the run would take (CGPCH-B103); with `--base`, `--as base` takes the base's name, without its remote. A feature branch whose override runs few gates is checked as the branch it merges into.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
+- [CGPCH-B121 — `--gate <name>` (repeatable, by name or id) runs only those gates of the run's, and the report lists their findings in full. (`keepGates`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
+- [CGPCH-B122 — `--summary` counts the listed findings by gate — the ones that bar first, then by how many — and under each gate by file, the five with most and how many more, then says how to list one gate's findings in full and gives the verdict; no finding's detail is printed, and the notes past the verdict (gates to promote, gates with nothing to measure, reviews due) are left out. (`printSummary`, `printVerdict`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
+- [CGPCH-B123 — `--only-blocking` lists only the findings that bar, and in the table only the gates that have one; with `--summary` it counts only those. (`listedFindings`, `gateBlocks`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
+- [CGPCH-B124 — `--branch-waivers`, with no `--commit-msg` and no `--base`, reads the waivers of every commit the branch made since its base — the pull request's, else the branch_flow's —, not only the top one's: a merge on top of a pull request keeps what its commits waived. A base not found is said, and only the waivers given otherwise apply. The seeded CI workflow passes it.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
+- [CGPCH-B125 — `anchors ready [target]` is the check of the merge, asked before it: what the branch changed since the target (the branch_flow's when none is named), with the target's gates, counted (`--summary`), deterministic, recording nothing. (`newReadyCmd`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
 - [CGPCH-I01 — The filtering axes are independent: declaring a perspective to skip does not change what phase, category or cost do.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-I02 — The version warning compares by equality, never by order: two different names always warn and two equal names never do.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
@@ -3311,6 +3339,10 @@ in `layers/`.
 - [CGPCH-E09 — An argument after the flags names no file of the project — from the root or from where the command runs.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-E10 — `--base` beside `--changed`, `--all`, `--index` or files after the flags; or a base the clone has neither as given nor under origin, or with no commit in common with HEAD.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
+- [CGPCH-E11 — `--gate` names no gate of the run.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
+- [CGPCH-E12 — `--as base` without `--base`.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 ### [CVCMC — CoverageCommand — answers the confidence questions from the ingested signals: by scenario, by line, of the diff and the delta](layers/comando.md#cvcmc--coveragecommand--answers-the-confidence-questions-from-the-ingested-signals-by-scenario-by-line-of-the-diff-and-the-delta)
 
@@ -7253,6 +7285,8 @@ in `layers/`.
 - [RLUEX-B15 — `WaiverFromMessage` reads the waivers declared in the commit message, which is the form that survives in the history beside the why of the change.](layers/gate.md#rluex--rule--the-identity-of-a-verification-inside-a-gate-and-the-waiver-that-names-it)
 
 - [RLUEX-B16 — `WaiverFromMessage` refuses a marker whose reason is blank, by the same guarantee as the textual form.](layers/gate.md#rluex--rule--the-identity-of-a-verification-inside-a-gate-and-the-waiver-that-names-it)
+
+- [RLUEX-B18 — `WaiverMarkerRE` is the pattern `WaiverFromMessage` reads a marker by, for whoever confronts a message before the commit: what it matches is what the check reads.](layers/gate.md#rluex--rule--the-identity-of-a-verification-inside-a-gate-and-the-waiver-that-names-it)
 
 - [RLUEX-B17 — `Merge` joins two waivers, so a pipeline hook using the environment variable and an author writing the marker can coexist.](layers/gate.md#rluex--rule--the-identity-of-a-verification-inside-a-gate-and-the-waiver-that-names-it)
 

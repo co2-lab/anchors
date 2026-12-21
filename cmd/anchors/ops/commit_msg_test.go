@@ -11,6 +11,9 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/mapx"
 )
 
 func TestAssuntoAceitaOFormatoQueOChangelogLe(t *testing.T) {
@@ -298,5 +301,47 @@ func TestCommitMsg_BugFooter(t *testing.T) {
 	cmd.SetErr(io.Discard)
 	if err := cmd.Execute(); err == nil || !strings.Contains(err.Error(), "SHIPPED") {
 		t.Fatalf("the command must refuse and explain, got %v", err)
+	}
+}
+
+func TestCommitMsg_fromTheFlagOrStdin(t *testing.T) {
+	t.Run("CMMSC-B17: The message is read from a file, from the standard input with -, or from --message", func(t *testing.T) {})
+	run := func(stdin string, args ...string) error {
+		cmd := newCommitMsgCmd()
+		cmd.SetArgs(args)
+		cmd.SetIn(strings.NewReader(stdin))
+		cmd.SetOut(io.Discard)
+		cmd.SetErr(io.Discard)
+		return cmd.Execute()
+	}
+	if err := run("", "--message", "feat: ok", "--root", t.TempDir()); err != nil {
+		t.Errorf("--message: %v", err)
+	}
+	if err := run("Feat: no\n", "-", "--root", t.TempDir()); err == nil || !strings.Contains(err.Error(), "uppercase") {
+		t.Errorf("stdin is confronted: %v", err)
+	}
+	if err := run("", "--root", t.TempDir()); err == nil {
+		t.Error("no message at all is refused")
+	}
+}
+
+func TestCommitMsg_waivers(t *testing.T) {
+	t.Run("CMMSC-B18: The waivers are confronted with what the check will read: the marker's form, the gate, the code", func(t *testing.T) {})
+	cfg := &config.Config{Gates: []config.Gate{{Name: "unit-complete"}, {Name: "spec-complete", ID: "spec-full"}}}
+	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "a.spec.md", Code: "ABCDX", FileCode: "ABCDX"}, {ID: "a.go", Code: "ABCDX", FileCode: "ABCDG"}}}
+	ok := "feat: x\n\n[skip-unit-complete@ABCDX: new spec] [skip-spec-full@ABCDX-B01: later] [skip-unit-complete@ABCDG: code] [skip-spec-complete: all]"
+	if p := waiverProblems(ok, cfg, g); len(p) != 0 {
+		t.Errorf("well-formed waivers of declared gates and mapped codes pass: %v", p)
+	}
+	bad := "feat: x\n\n[skip-evidence-fresh@vr-tested: swapped] [skip-unit-complete@ABCDX] [skip-nope@ABCDX: a] [skip-unit-complete@ZZZZZ: b]"
+	p := waiverProblems(bad, cfg, g)
+	joined := strings.Join(p, "\n")
+	for _, want := range []string{"`[skip-evidence-fresh@vr-tested: swapped]` is read as no waiver", "`[skip-unit-complete@ABCDX]` is read as no waiver", "waives `nope`, which is no gate", "the code `ZZZZZ`, which no file of the map carries"} {
+		if !strings.Contains(joined, want) {
+			t.Errorf("lacks %q:\n%s", want, joined)
+		}
+	}
+	if p := waiverProblems("feat: x [skip-nope@ZZZZZ: a]", nil, nil); len(p) != 0 {
+		t.Errorf("with no configuration and no map, the gate and the code are not judged: %v", p)
 	}
 }

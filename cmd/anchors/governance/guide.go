@@ -259,6 +259,10 @@ while the fix does not come.
   anchors dependencies <file>       what it depends on (impact the other way)
   anchors check --changed <file>    runs the gates over the impact path
   anchors check --all               runs the gates over everything
+  anchors check --summary ...       counts the findings by gate and file (--gate <name>: one in full)
+  anchors ready [target]            would the branch pass its merge? its changes, the target's gates
+  anchors brief                     the branch's gates, where it merges, the versions (runs nothing)
+  anchors commit-msg -m "<msg>"     the subject and the [skip-<gate>@<CODE>: why] waivers, pre-commit
   anchors guide gates [<gate>]      the gates: what each measures, whether it bars, the ways out
   anchors ingest --junit/--lcov     ingests test signals from the runner (execution/coverage)
   anchors history [--gate <g>]      the CI's results commit by commit (the notes in the ledger/origin)

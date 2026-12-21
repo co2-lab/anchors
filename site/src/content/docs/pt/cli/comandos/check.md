@@ -27,6 +27,17 @@ promotion. Informative gates enter the profile but do not bar (maturation, §7).
 the computable ones. It is the PRE-COMMIT mode: a judge gate cannot bar a commit
 (there is no waiting for the AI) nor should it queue judgment on every commit (repeated
 garbage). Without that mode, judge becomes invisible (it neither bars nor records).
+
+--as <branch> judges with that branch's gates (its branch_overrides entry, or none): a
+feature branch that runs few gates is checked as the branch it merges into. With --base,
+--as base takes the base's name. 'anchors ready' is the short form of both.
+
+--summary counts the findings by gate and by file instead of listing each; --gate <name>
+runs only that gate and lists its findings in full; --only-blocking lists only what bars.
+
+--branch-waivers reads the [skip-<gate>@<CODE>: reason] markers of every commit the branch
+made since its base, not only the top one: a merge commit on top of a pull request keeps
+the waivers its commits wrote.
 ```
 
 ## Uso
@@ -40,7 +51,9 @@ anchors check [flags]
 | Flag | Padrão | O que faz |
 | --- | --- | --- |
 | `--all` |  | scan every node (the full picture; expensive) |
+| `--as` |  | judge with this branch's gates (its branch_overrides entry), not the current branch's; with --base, `--as base` is the base's |
 | `--base` |  | judge what the branch changed since it left this base (a ref), or `auto`: the base the pull request names, else the one the branch_flow sends the branch to |
+| `--branch-waivers` |  | read the waivers of every commit the branch made since its base (the pull request's, else the branch_flow's), not only the top one's — for a CI that checks the tip |
 | `--category` |  | enforces only the gates of this nature (types\|style\|traceability…) |
 | `--changed` |  | changed file(s) — repeatable, comma-separated, or listed after the flags; the gates run ONCE over the union of the impact paths |
 | `--ci` |  | with --last: read the result the CI published for this commit — its commit statuses — instead of the local run |
@@ -48,6 +61,7 @@ anchors check [flags]
 | `--deterministic` |  | runs only the computable gates (skips the AI-judgment ones) — the pre-commit mode |
 | `--fail-fast` |  | confronts Anchors' own checks, then the fast tools, then the slow ones, and stops at the first group with a failure that blocks |
 | `--fix` |  | self-healer: applies the automatic repairs (e.g. fixes updated_at) before confronting |
+| `--gate` |  | run only these gates (name or id; repeatable or comma-separated), and list their findings |
 | `--head` |  | with --base auto: the branch being judged (default $GITHUB_HEAD_REF, $GITHUB_REF_NAME, the branch checked out) |
 | `--index` |  | the gates read the files as the git index has them — what the commit records (the pre-commit mode) |
 | `--json` |  | write the result in the contract anchors.check/v1 (the scope, whether the blocking gates passed, each gate's counts and every finding); the table goes to stderr |
@@ -55,6 +69,7 @@ anchors check [flags]
 | `--map` |  | path to the map |
 | `--no-cache` |  | runs every project tool, even one whose gate keeps its verdict over the same inputs (`cache:`) |
 | `--no-record` |  | report only: neither stamps the map nor opens issues |
+| `--only-blocking` |  | list only the findings that bar, and only the gates that have them |
 | `--only-issues` |  | omits from the table the gates that passed everything and left no pending item (the total remains in the footer) |
 | `--phase` |  | enforces only the gates of this phase (pre-commit\|pre-push\|ci\|manual) |
 | `--publish` |  | post each gate's outcome as a commit status of its own (`anchors/<gate>`) on GitHub, Gitea or Forgejo — what a branch protection or a flow's requirement points at; `publish:` in anchors.yaml, else the CI's environment, says where |
@@ -66,6 +81,7 @@ anchors check [flags]
 | `--show-skips` |  | lists ALL the indeterminate (~) by gate and reason, with the address of each one: what does not apply, told from what could not be confronted |
 | `--skip-rule` |  | waives rules in this run: `id=reason[,id=reason]`. The reason is mandatory |
 | `--skip-slow` |  | skip gates declared `cost: slow` |
+| `--summary` |  | count the findings by gate and by file instead of listing each one (--gate <name> for the detail) |
 | `--timing` |  | measures how long each gate took, and names the slowest targets — to find what makes a scan expensive |
 
 ## Confronto do projeto — família
@@ -74,7 +90,9 @@ Comandos da mesma família — o que distingue cada um:
 
 | Comando | O que faz |
 | --- | --- |
+| [`anchors brief`](/pt/docs/cli/commands/brief/) | Where this session stands: the branch's gates, where it merges, the versions |
 | **`anchors check`** | Run the quality gates (the pipeline) |
+| [`anchors ready`](/pt/docs/cli/commands/ready/) | Would this branch pass its merge? The check of what it changed, with the target's gates |
 | [`anchors verify`](/pt/docs/cli/commands/verify/) | Run EVERYTHING the phase requires: Anchors gates + external tools |
 | [`anchors coverage`](/pt/docs/cli/commands/coverage/) | Show coverage by scenario, by line, of the DIFF and the delta |
 | [`anchors stale`](/pt/docs/cli/commands/stale/) | List stale edges — what changed and has not been reconfronted |

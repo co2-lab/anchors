@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CMMSC
-  updated_at: 2026-10-08
+  updated_at: 2026-12-21
   layer: comando
 -->
 # CommitMsg — the commit subject is confronted with the format the changelog will read, before the commit exists
@@ -33,7 +33,7 @@ does a message with no subject, which git refuses on its own with a better messa
 
 | Input | Accepts | Outside the domain | Who guarantees |
 | --- | --- | --- | --- |
-| the message file | a readable file, possibly with git's `#` comment lines and blank lines | a path that cannot be read | this unit: fails naming the read |
+| the message file | a readable file, possibly with git's `#` comment lines and blank lines; `-` for the standard input; or the text of `--message` | a path that cannot be read; a file and `--message` together, or neither | this unit: fails naming the read or what to give |
 | the subject | any single line of text | — | this unit: every line is either accepted or refused with a diagnosis |
 
 ## Effects
@@ -56,6 +56,8 @@ does a message with no subject, which git refuses on its own with a better messa
 | `CMMSC-B14` | The subject limit counts characters, not bytes: a subject of 100 accented letters passes, and the diagnosis of a longer one gives its length in characters. |
 | `CMMSC-B15` | A subject with no space after the colon (`feat:x`) is refused with its own diagnosis, as commitlint refuses it. |
 | `CMMSC-B16` | A `Bug:` footer — in the trailing paragraphs made only of `Key: value` lines, so a `Co-Authored-By:` block after it does not hide it — marks a fix of a defect that shipped: it is refused when empty, when spelled other than `Bug:`, or on a commit that is not a `fix`; a message without it, or with a body paragraph of prose starting with "Bug:", passes. |
+| `CMMSC-B17` | The message is read from the file named, from the standard input when the argument is `-`, or from `--message`; a file and `--message` together, or neither, is refused. Checking the message this way before committing answers in a second, with no gate run. (`readMessage`) |
+| `CMMSC-B18` | A message that writes `[skip` is confronted with what the check will read, before the subject: a marker the check's pattern does not match (no reason, the gate and code swapped, a lowercase code) is read as no waiver; a gate the project does not declare, by name or id, spares nothing; a code no node of the map carries, as its code or file code, or as the unit of a rule code, matches no target. Each is named with how to fix it; with no configuration or no map, that part is not judged, and a message with no `[skip` reads neither. (`waiverProblems`) |
 
 ## Invariants
 

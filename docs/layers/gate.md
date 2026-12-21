@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:4e0c9f9dcf26de0c — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:2a0fdd6c3dced36e — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 112 units and 1616 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 112 units and 1617 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APSPP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -4244,6 +4244,8 @@ list entirely, and waiving four new specs would erase the gate for the whole rep
 - **RLUEX-B15** — `WaiverFromMessage` reads the waivers declared in the commit message, which is the form that survives in the history beside the why of the change.
 
 - **RLUEX-B16** — `WaiverFromMessage` refuses a marker whose reason is blank, by the same guarantee as the textual form.
+
+- **RLUEX-B18** — `WaiverMarkerRE` is the pattern `WaiverFromMessage` reads a marker by, for whoever confronts a message before the commit: what it matches is what the check reads.
 
 - **RLUEX-B17** — `Merge` joins two waivers, so a pipeline hook using the environment variable and an author writing the marker can coexist.
 

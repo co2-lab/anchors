@@ -2,7 +2,7 @@
 # @anchors
 #   code: CHFTA
 #   ref: CGPCH
-#   updated_at: 2026-12-17
+#   updated_at: 2026-12-21
 #   layer: feature
 
 @CGPCH
@@ -810,3 +810,51 @@ Feature: CheckGatePipeline — confronts the map's nodes against the declared ga
     Given a project with a ledger apart, and a CI clone that published a note
     When another clone reads the CI's last check
     Then origin holds no note and the reader gets the ledger's, its finding included
+
+  @CGPCH-B120 @unit-level
+  Scenario: --as judges with another branch's gates, and --as base with the base's
+    Given a branch whose override runs one gate, and a blocking gate that fails, off production
+    When the check runs on the branch, then as production
+    Then the first runs one gate, the second runs the failing one and bars
+
+  @CGPCH-E12 @unit-level
+  Scenario: --as base without --base is refused
+    Given the same branch
+    When the check runs with --as base and no --base
+    Then it fails saying --as base needs --base
+
+  @CGPCH-B121 @unit-level
+  Scenario: --gate runs only the gates named, and lists their findings
+    Given the same branch checked as production
+    When the check runs with --gate flagged
+    Then one gate runs and its finding is listed
+
+  @CGPCH-E11 @unit-level
+  Scenario: --gate naming no gate of the run is refused
+    Given the same branch
+    When the check runs with --gate nope
+    Then it fails saying nope is no gate of this run
+
+  @CGPCH-B122 @unit-level
+  Scenario: --summary counts the findings by gate and by file instead of listing each
+    Given two blocking findings in one file and seven informative ones in seven files
+    When the summary is printed
+    Then the blocking gate comes first with its file and count, the other with five files and how many more, the hint to list one gate, and no detail
+
+  @CGPCH-B123 @unit-level
+  Scenario: --only-blocking lists only what bars
+    Given the same findings
+    When the summary and the full report are printed with only-blocking
+    Then neither shows the informative gate's findings
+
+  @CGPCH-B124 @unit-level
+  Scenario: --branch-waivers reads the waivers of every commit of the branch, not only the top one's
+    Given the branch's first commit waives the failing gate and its top commit does not
+    When the check runs as production, without and with --branch-waivers
+    Then the first bars and the second passes
+
+  @CGPCH-B125 @unit-level
+  Scenario: ready judges what the branch changed with its target's gates, counted
+    Given the same branch, then with the waiver taken out of its messages
+    When ready runs with no target, then naming production
+    Then the first passes with the gate waived over the two files changed, the second bars and counts the finding without listing it

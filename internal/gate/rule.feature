@@ -2,7 +2,7 @@
 # @anchors
 #   code: RLFTA
 #   ref: RLUEX
-#   updated_at: 2026-10-03
+#   updated_at: 2026-12-21
 #   layer: feature
 
 @RLUEX
@@ -98,6 +98,12 @@ Feature: Rule — the identity of a verification inside a gate, and the waiver t
     Given a commit message carrying two waiver markers with codes and reasons
     When the message is read
     Then the named codes are waived and an unnamed code is still confronted
+
+  @RLUEX-B18 @unit-level
+  Scenario: The marker's pattern is the one the message is read by
+    Given a message with a well-formed marker and one with a lowercase code
+    When the pattern and the reading are applied
+    Then both find the first alone
 
   @RLUEX-B16 @unit-level
   Scenario: A commit marker whose reason is blank is refused

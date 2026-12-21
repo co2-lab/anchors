@@ -305,4 +305,6 @@ jobs:
           # for another moment — a check with no phase runs every gate but the manual ones.
           # `--publish`: each gate's outcome as a commit status on the PR's head — a failure to
           # post is said and does not change the check's verdict.
-          anchors check --all --no-record --phase ci --publish --sha "$HEAD_SHA"
+          # `--branch-waivers`: the `[skip-<gate>@<CODE>: reason]` of every commit of the branch,
+          # not only the top one's — a merge on top of the PR keeps what its commits waived.
+          anchors check --all --no-record --phase ci --publish --branch-waivers --sha "$HEAD_SHA"

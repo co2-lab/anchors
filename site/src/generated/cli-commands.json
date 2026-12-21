@@ -24,6 +24,10 @@
     "slug": "docs/cli/commands/branch"
   },
   {
+    "label": "anchors brief",
+    "slug": "docs/cli/commands/brief"
+  },
+  {
     "label": "anchors changelog",
     "slug": "docs/cli/commands/changelog"
   },
@@ -210,6 +214,10 @@
   {
     "label": "anchors radar",
     "slug": "docs/cli/commands/radar"
+  },
+  {
+    "label": "anchors ready",
+    "slug": "docs/cli/commands/ready"
   },
   {
     "label": "anchors reclaim",

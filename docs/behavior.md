@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:a39294d74dd796ed — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:61915c5469d9cf6f — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -2138,6 +2138,10 @@ is what the test proves.
 
 - [The Bug footer marks a fix of a defect that shipped](layers/comando.md#cmmsc--commitmsg--the-commit-subject-is-confronted-with-the-format-the-changelog-will-read-before-the-commit-exists) `CMMSC-B16`
 
+- [The message is read from a file, from the standard input with -, or from --message](layers/comando.md#cmmsc--commitmsg--the-commit-subject-is-confronted-with-the-format-the-changelog-will-read-before-the-commit-exists) `CMMSC-B17`
+
+- [The waivers are confronted with what the check will read: the marker's form, the gate, the code](layers/comando.md#cmmsc--commitmsg--the-commit-subject-is-confronted-with-the-format-the-changelog-will-read-before-the-commit-exists) `CMMSC-B18`
+
 - [Build compiles from the tree, even what the map on disk does not know](layers/comando.md#dccmd--docscommand--the-documentation-is-compiled-from-the-specs-through-templates-against-a-map-rebuilt-from-the-tree) `DCCMD-B01`
 
 - [No-map-rebuild compiles against the map on disk and warns](layers/comando.md#dccmd--docscommand--the-documentation-is-compiled-from-the-specs-through-templates-against-a-map-rebuilt-from-the-tree) `DCCMD-B02`
@@ -2732,6 +2736,16 @@ is what the test proves.
 
 - [A test file reached whole whose titles cannot be read is still listed](layers/comando.md#aftsf--affectedtests--which-tests-to-run-for-what-changed-by-rule-and-region-where-the-project-declares-them) `AFTSF-B07`
 
+- [The brief says the branch and how many gates run there](layers/comando.md#brfie--brief--where-a-session-stands-in-a-few-lines) `BRFIE-B01`
+
+- [The brief names where the branch merges and how to check it as the merge will](layers/comando.md#brfie--brief--where-a-session-stands-in-a-few-lines) `BRFIE-B02`
+
+- [The brief says the versions and warns when they differ](layers/comando.md#brfie--brief--where-a-session-stands-in-a-few-lines) `BRFIE-B03`
+
+- [The brief asks to name the session](layers/comando.md#brfie--brief--where-a-session-stands-in-a-few-lines) `BRFIE-B04`
+
+- [The brief in JSON](layers/comando.md#brfie--brief--where-a-session-stands-in-a-few-lines) `BRFIE-B05`
+
 - [The plan is the timed files fastest first, then the untimed](layers/comando.md#bdgtu--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent) `BDGTU-B01`
 
 - [Batches take what fits and then the untimed one by one](layers/comando.md#bdgtu--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent) `BDGTU-B02`
@@ -3017,6 +3031,22 @@ is what the test proves.
 - [--last --ci reads the CI's note of the commit first, findings included](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B118`
 
 - [With a ledger, the note goes to it and is read from it, and origin holds none](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B119`
+
+- [--as judges with another branch's gates, and --as base with the base's](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B120`
+
+- [--as base without --base is refused](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-E12`
+
+- [--gate runs only the gates named, and lists their findings](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B121`
+
+- [--gate naming no gate of the run is refused](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-E11`
+
+- [--summary counts the findings by gate and by file instead of listing each](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B122`
+
+- [--only-blocking lists only what bars](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B123`
+
+- [--branch-waivers reads the waivers of every commit of the branch, not only the top one's](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B124`
+
+- [ready judges what the branch changed with its target's gates, counted](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B125`
 
 - [The scenarios of one spec are listed as proven or not](layers/comando.md#cvcmc--coveragecommand--answers-the-confidence-questions-from-the-ingested-signals-by-scenario-by-line-of-the-diff-and-the-delta) `CVCMC-B01`
 
@@ -6543,6 +6573,8 @@ is what the test proves.
 - [Each target carries its own reason](layers/gate.md#rluex--rule--the-identity-of-a-verification-inside-a-gate-and-the-waiver-that-names-it) `RLUEX-B14`
 
 - [The commit message declares waivers that survive in the history](layers/gate.md#rluex--rule--the-identity-of-a-verification-inside-a-gate-and-the-waiver-that-names-it) `RLUEX-B15`
+
+- [The marker's pattern is the one the message is read by](layers/gate.md#rluex--rule--the-identity-of-a-verification-inside-a-gate-and-the-waiver-that-names-it) `RLUEX-B18`
 
 - [A commit marker whose reason is blank is refused](layers/gate.md#rluex--rule--the-identity-of-a-verification-inside-a-gate-and-the-waiver-that-names-it) `RLUEX-B16`
 

@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CGPCH
-  updated_at: 2026-12-17
+  updated_at: 2026-12-21
   layer: comando
 -->
 # CheckGatePipeline — confronts the map's nodes against the declared gates, records the verdicts and reports the profile
@@ -207,6 +207,12 @@ timing-metrics flag's own spec; what the measurement shows is stated here.
 | `CGPCH-B117` | With `--publish` and `publish.notes` on, the check's whole result — the last check's shape, `source: ci`, the commit, every gate's counts and at most `note_findings` findings per gate, the rest counted in `findingsOmitted` — is kept as the commit's git note and pushed; a note that cannot be kept or pushed is said, with the permission the job needs, and changes no verdict. (`noteOf`, `publishNote`) |
 | `CGPCH-B118` | `--last --ci` reads the CI's note of the commit first, fetched from origin, findings included; with none, or one it cannot read, it reads the statuses. (`ciNote`, `printCIResult`) |
 | `CGPCH-B119` | With `ledger:`, the note goes to the ledger and `--last --ci` reads it from there; origin holds none. After the push the old notes are pruned as the ledger keeps them, and a prune that fails is said and changes nothing. (`publishNote`, `ciNote`) |
+| `CGPCH-B120` | `--as <branch>` judges with that branch's gates — its `branch_overrides` entry, or none — instead of the branch the run would take (CGPCH-B103); with `--base`, `--as base` takes the base's name, without its remote. A feature branch whose override runs few gates is checked as the branch it merges into. |
+| `CGPCH-B121` | `--gate <name>` (repeatable, by name or id) runs only those gates of the run's, and the report lists their findings in full. (`keepGates`) |
+| `CGPCH-B122` | `--summary` counts the listed findings by gate — the ones that bar first, then by how many — and under each gate by file, the five with most and how many more, then says how to list one gate's findings in full and gives the verdict; no finding's detail is printed, and the notes past the verdict (gates to promote, gates with nothing to measure, reviews due) are left out. (`printSummary`, `printVerdict`) |
+| `CGPCH-B123` | `--only-blocking` lists only the findings that bar, and in the table only the gates that have one; with `--summary` it counts only those. (`listedFindings`, `gateBlocks`) |
+| `CGPCH-B124` | `--branch-waivers`, with no `--commit-msg` and no `--base`, reads the waivers of every commit the branch made since its base — the pull request's, else the branch_flow's —, not only the top one's: a merge on top of a pull request keeps what its commits waived. A base not found is said, and only the waivers given otherwise apply. The seeded CI workflow passes it. |
+| `CGPCH-B125` | `anchors ready [target]` is the check of the merge, asked before it: what the branch changed since the target (the branch_flow's when none is named), with the target's gates, counted (`--summary`), deterministic, recording nothing. (`newReadyCmd`) |
 
 ## Invariants
 
@@ -236,6 +242,8 @@ timing-metrics flag's own spec; what the measurement shows is stated here.
 | `CGPCH-E08` | A judgment gate's guide is a URL that answers nothing (PTRFS-E01). | Error naming the gate and the URLs tried, before any gate runs. | A judgment pointed at no ruler would be answered from nothing. |
 | `CGPCH-E09` | An argument after the flags names no file of the project — from the root or from where the command runs. | Error before anything runs, naming the arguments. | A file asked for and dropped would be judged by nobody, and the check would read green over files it never read (measured on a project: 1 of 1728). |
 | `CGPCH-E10` | `--base` beside `--changed`, `--all`, `--index` or files after the flags; or a base the clone has neither as given nor under origin, or with no commit in common with HEAD. | Error before any gate runs; the second names the ref and asks for the history (`fetch-depth: 0`). | Two scopes would judge neither, and a shallow clone measured from nothing would read green. |
+| `CGPCH-E11` | `--gate` names no gate of the run. | Error before any gate runs, naming it and pointing to `anchors guide gates`. | A filter that matched nothing would run nothing and read green. |
+| `CGPCH-E12` | `--as base` without `--base`. | Error before any gate runs, saying to pass `--base` or name the branch. | With no base there is no base's branch to judge as. |
 
 ## Open Decisions
 

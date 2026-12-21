@@ -42,7 +42,7 @@ type family struct {
 }
 
 var families = []family{
-	{"verify", "Confronting the project", "Confronto do projeto", []string{"check", "verify", "coverage", "stale", "drift", "history", "affected-tests", "impact", "dependencies", "failures"}},
+	{"verify", "Confronting the project", "Confronto do projeto", []string{"brief", "check", "ready", "verify", "coverage", "stale", "drift", "history", "affected-tests", "impact", "dependencies", "failures"}},
 	{"health", "Project health", "Saúde do projeto", []string{"doctor", "audit", "status", "task-status", "compliance", "governs", "load", "remote", "radar", "module"}},
 	{"map", "The map and its signals", "O mapa e seus sinais", []string{"map", "ingest", "test", "mutation", "keep-evidence", "stamp", "recode", "renumber", "generated-paths", "merge-progress", "merge-board-state"}},
 	{"judgment", "Judgment and review", "Julgamento e review", []string{"judge", "review", "push-review", "suggest"}},
