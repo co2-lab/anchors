@@ -11,6 +11,7 @@
 package health
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"os/exec"
@@ -93,6 +94,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkSpellcheckExcludes(cfg, root)...)
 	r.Findings = append(r.Findings, checkLedger(cfg, root)...)
 	r.Findings = append(r.Findings, checkCommentsWithoutStrings(cfg)...)
+	r.Findings = append(r.Findings, checkPluginOffered(root)...)
 	r.Findings = append(r.Findings, checkPropagationPending(cfg, root)...)
 	r.Findings = append(r.Findings, checkConcerns(cfg, g)...)
 	r.Findings = append(r.Findings, checkFlowDeclared(cfg)...)
@@ -376,6 +378,32 @@ func checkCommentsWithoutStrings(cfg *config.Config) []Finding {
 		look("dialects."+n, cfg.Dialects[n])
 	}
 	return out
+}
+
+// checkPluginOffered informs a project that works with Claude Code — it keeps .claude/ or a
+// CLAUDE.md — and does not recommend the Anchors plugin in its settings: the plugin shows the
+// branch's brief at a session's start and refuses a bad commit message before the gates run.
+// A plugin the team turned off (false) is a decision, and nothing is said.
+func checkPluginOffered(root string) []Finding {
+	if root == "" {
+		return nil
+	}
+	_, dir := os.Stat(filepath.Join(root, ".claude"))
+	_, md := os.Stat(filepath.Join(root, "CLAUDE.md"))
+	if dir != nil && md != nil {
+		return nil
+	}
+	if b, err := os.ReadFile(filepath.Join(root, ".claude", "settings.json")); err == nil {
+		var s struct {
+			Enabled map[string]any `json:"enabledPlugins"`
+		}
+		if json.Unmarshal(b, &s) == nil {
+			if _, ok := s.Enabled["anchors@anchors"]; ok {
+				return nil
+			}
+		}
+	}
+	return []Finding{{"plugin-not-offered", Info, ".claude/settings.json", i18n.T("health.plugin_not_offered")}}
 }
 
 // SignalDeltasToCompact is how many signal deltas the doctor lets pile up before it suggests

@@ -75,6 +75,56 @@ func installAgentHook(path string) (string, error) {
 	return fmt.Sprintf("✓ agent hook written to %s — the agent's long commands are recorded for `anchors monitor`, and an edit of a frozen file is told", filepath.ToSlash(path)), nil
 }
 
+// The plugin's marketplace and its key in enabledPlugins (<plugin>@<marketplace>).
+const (
+	pluginMarketplace = "anchors"
+	pluginRepo        = "co2-lab/anchors"
+	pluginKey         = "anchors@anchors"
+)
+
+// installPlugin recommends the Anchors plugin in the Claude Code settings at path: the
+// marketplace it comes from and the plugin enabled. Everything else in the settings is kept, and
+// a plugin already there — enabled or turned off by the team — is left as it is.
+func installPlugin(path string) (string, error) {
+	settings := map[string]any{}
+	if b, err := os.ReadFile(path); err == nil {
+		if err := json.Unmarshal(b, &settings); err != nil {
+			return "", fmt.Errorf("%s is not valid JSON (%v) — fix it, then install again", path, err)
+		}
+	}
+	markets, _ := settings["extraKnownMarketplaces"].(map[string]any)
+	if markets == nil {
+		markets = map[string]any{}
+	}
+	enabled, _ := settings["enabledPlugins"].(map[string]any)
+	if enabled == nil {
+		enabled = map[string]any{}
+	}
+	_, hasMarket := markets[pluginMarketplace]
+	_, hasPlugin := enabled[pluginKey]
+	if hasMarket && hasPlugin {
+		return fmt.Sprintf("✓ the Anchors plugin is already in %s", filepath.ToSlash(path)), nil
+	}
+	if !hasMarket {
+		markets[pluginMarketplace] = map[string]any{"source": map[string]any{"source": "github", "repo": pluginRepo}}
+	}
+	if !hasPlugin {
+		enabled[pluginKey] = true
+	}
+	settings["extraKnownMarketplaces"], settings["enabledPlugins"] = markets, enabled
+	b, err := json.MarshalIndent(settings, "", "  ")
+	if err != nil {
+		return "", err
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return "", err
+	}
+	if err := os.WriteFile(path, append(b, '\n'), 0o644); err != nil {
+		return "", err
+	}
+	return fmt.Sprintf("✓ the Anchors plugin is recommended in %s — commit it; each collaborator is offered it when trusting the folder (it needs the anchors CLI on PATH)", filepath.ToSlash(path)), nil
+}
+
 // agentHooks are the hooks `install-hooks --agent` writes: the monitor's, before and after
 // each command and when a subagent starts and stops, and the freeze's, before each edit — a file a freeze covers is told to the
 // agent with the freeze's reason, and the edit goes on.

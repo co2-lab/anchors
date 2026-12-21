@@ -1,0 +1,13 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "command -v anchors >/dev/null 2>&1 && anchors agent-guard || true", "timeout": 20 } ] }
+    ],
+    "PreToolUse": [
+      { "matcher": "Bash", "hooks": [ { "type": "command", "command": "command -v anchors >/dev/null 2>&1 && anchors agent-guard || true", "timeout": 15 } ] }
+    ],
+    "PostToolUse": [
+      { "matcher": "Bash", "hooks": [ { "type": "command", "command": "command -v anchors >/dev/null 2>&1 && anchors agent-guard || true", "timeout": 15 } ] }
+    ]
+  }
+}

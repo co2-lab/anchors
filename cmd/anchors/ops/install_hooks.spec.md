@@ -1,6 +1,6 @@
 <!-- @anchors
   code: INHKN
-  updated_at: 2026-12-14
+  updated_at: 2026-12-21
   layer: comando
 -->
 # InstallHooks — the git hooks that confront every commit and push with the gates and the freeze, installed without taking a hook the user wrote
@@ -60,6 +60,7 @@ theirs and is not replaced without `--force`.
 | `INHKN-B17` | The pre-commit and the pre-merge-commit refuse a commit, and a merge commit, on a branch `branch_flow.protected` names (`anchors branch guard`); another branch, or a detached HEAD, commits. |
 | `INHKN-B18` | The installed pre-push hands the refs the push sends to `anchors push-review verify` before it reaches the network, and a refusal there stops the push; an accepted one lets it go on. |
 | `INHKN-B19` | The installed pre-commit looks for the commit-msg, and for `pre-commit.d`, where git runs hooks from (`git rev-parse --git-path hooks`): in a worktree, whose git dir holds no hooks, it defers a gate failure to the commit-msg as in the main tree. |
+| `INHKN-B20` | With `--plugin`, in a project with an anchors.yaml, the project's Claude Code settings get the Anchors marketplace (`extraKnownMarketplaces.anchors`, github `co2-lab/anchors`) and the plugin enabled (`enabledPlugins["anchors@anchors"]`); the rest of the settings is kept, an entry already there — enabled or turned off — is left as it is, and installing again writes nothing. (`installPlugin`) |
 
 ## Invariants
 

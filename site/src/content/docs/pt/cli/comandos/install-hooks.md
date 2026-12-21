@@ -28,6 +28,12 @@ ones, so 'anchors monitor' follows them and says how they ended. The rest of the
 kept, and installing again adds nothing. With --agent --user it goes into the user's own
 settings (~/.claude/settings.json) instead — for a project whose settings are not to be
 written —, and records nothing outside a project with an anchors.yaml.
+
+With --plugin it recommends the Anchors plugin for Claude Code in the project's settings
+(.claude/settings.json): the marketplace (github co2-lab/anchors) and the plugin enabled, so
+each collaborator who trusts the folder is offered it. The plugin shows the branch's brief at a
+session's start, refuses a commit message the commit-msg hook would refuse before the gates
+run, and brings skills for the usual questions. 'anchors guide plugin' explains it.
 ```
 
 ## Uso
@@ -42,6 +48,7 @@ anchors install-hooks [flags]
 | --- | --- | --- |
 | `--agent` |  | install the agent's hook (Claude Code) that records its long commands for `anchors monitor` |
 | `--force` |  | overwrite an existing pre-commit not managed by anchors |
+| `--plugin` |  | recommend the Anchors plugin for Claude Code in the project's settings (marketplace and enabledPlugins) |
 | `--root` | `.` | project root |
 | `--user` |  | with --agent: write the hook into the user's own Claude Code settings, not the project's |
 

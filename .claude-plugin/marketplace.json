@@ -1,0 +1,14 @@
+{
+  "name": "anchors",
+  "description": "The Anchors plugin for Claude Code.",
+  "owner": {
+    "name": "co2-lab"
+  },
+  "plugins": [
+    {
+      "name": "anchors",
+      "source": "./plugin",
+      "description": "Anchors for Claude Code: the branch's brief at the start of a session, a commit message checked before the gates run, and skills for the usual questions."
+    }
+  ]
+}

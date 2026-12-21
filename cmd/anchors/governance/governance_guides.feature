@@ -344,6 +344,6 @@ Feature: GovernanceGuides — the guides an agent reads to operate Anchors, and 
 
   @GVGDG-B51 @unit-level
   Scenario: The operation guides answer what agents rediscovered on every branch
-    Given the guides waivers, evidence, codes, merge and units
+    Given the guides waivers, evidence, codes, merge, units and plugin
     When each is printed
     Then each names the commands and forms of its subject

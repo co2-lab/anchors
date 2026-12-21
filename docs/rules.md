@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:bcf47d951c327c87 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:048ae92b2465e401 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1538,9 +1538,9 @@ in `layers/`.
 
 - [GVGDG-B01 — `anchors guide` with no subcommand prints the operating playbook.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
-- [GVGDG-B02 — `anchors guide` has its subcommands — changelog, code, codes, evidence, feature, flag, flow, gates, guidance, guide, header, journey, measure, merge, monitor, navigation, plan, product, project, report-bug, review, spec, test, units, waivers, work, workflow — each with a short description, each printing its own guide.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+- [GVGDG-B02 — `anchors guide` has its subcommands — changelog, code, codes, evidence, feature, flag, flow, gates, guidance, guide, header, journey, measure, merge, monitor, navigation, plugin, plan, product, project, report-bug, review, spec, test, units, waivers, work, workflow — each with a short description, each printing its own guide.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
-- [GVGDG-B51 — The operation guides answer what agents rediscovered on every branch: `waivers` — the marker's form, that the reason is mandatory, where it counts (the commit-msg hook, the branch's commits under `--base` and the push, the CI with `--branch-waivers`, one run with `--skip-rule`) and `commit-msg -m` to check it first; `evidence` — touch, stamp, map build, then the tests and their ingestion, and what stales a proof; `codes` — `code`, `code --check`, `code list`, `recode`, `code-conforms`, `@code-chosen`; `merge` — `brief` and `ready` before merging, the merge drivers and, where a forge does not run them, how to resolve the map and the progress; `units` — `derived.files` ties a file of another language to its spec, `@no-code` waives code, feature and test together.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+- [GVGDG-B51 — The operation guides answer what agents rediscovered on every branch: `waivers` — the marker's form, that the reason is mandatory, where it counts (the commit-msg hook, the branch's commits under `--base` and the push, the CI with `--branch-waivers`, one run with `--skip-rule`) and `commit-msg -m` to check it first; `evidence` — touch, stamp, map build, then the tests and their ingestion, and what stales a proof; `codes` — `code`, `code --check`, `code list`, `recode`, `code-conforms`, `@code-chosen`; `merge` — `brief` and `ready` before merging, the merge drivers and, where a forge does not run them, how to resolve the map and the progress; `units` — `derived.files` ties a file of another language to its spec, `@no-code` waives code, feature and test together; `plugin` — what the Claude Code plugin's hooks and skills do, that they call `anchors agent-guard`, and `install-hooks --plugin` to recommend it to a project.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B03 — `guide review` and `guide work` print their guide followed by the autonomy section of the root given by `--root`; a root that is not a project still prints, with the section for no role declared.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
@@ -2152,6 +2152,24 @@ in `layers/`.
 
 - [RVCMR-E01 — The target is not in the map, the gate declares no `review:`, or no reviewer is given.](layers/comando.md#rvcmr--reviewcommand--record-a-review-with-who-looked-and-what-they-found-or-list-what-is-to-review)
 
+### [AGGRG — AgentGuard — an agent harness's hook answered before the gates spend minutes](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
+
+- [AGGRG-B01 — Outside a project (no `anchors.yaml` from cwd up) the guard gives no answer, whatever the event. (`guard`, `guardRoot`)](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
+
+- [AGGRG-B02 — At `SessionStart` the answer is context: the brief of the project, and the commands that answer the usual questions (`ready`, `commit-msg -m`, the guides). (`sessionContext`)](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
+
+- [AGGRG-B07 — At `SessionStart`, with the harness's environment file named (`CLAUDE_ENV_FILE`) and no `ANCHORS_SESSION`, the guard appends `export ANCHORS_SESSION=claude-<first 8 letters and digits of the session id>` to it, and the brief it shows already sees that name; a session already named keeps its name. (`nameSession`)](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
+
+- [AGGRG-B03 — Before a `git commit` whose message is on the line (`-m` parts joined by a blank line, `-F` file, a heredoc's body), the guard denies it when the commit-msg hook would refuse the message — its subject, its Bug footer, its waivers (CMMSC-B17) — naming each problem; a message it cannot read is never denied. (`commitMessage`, `messageProblems`)](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
+
+- [AGGRG-B04 — Before a `git push` run neither in the background nor with a timeout of at least 600000 ms, the guard denies it, the reason saying to run the same push again with that timeout or in the background: the pre-push runs the gates, and a context would reach the agent only with the result, after the call timed out. Before a `git stash` that stashes, context saying the stash ran and that a check then judges the tree without the stashed changes. (`guard`)](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
+
+- [AGGRG-B05 — After a `git merge` or `git pull` the answer is context, saying the command ran: `anchors map build`, and the map committed if it changed, never edited by hand. (`guard`)](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
+
+- [AGGRG-B06 — The shell line is read loosely: environment assignments before the command, `-C` and `-c` before the subcommand, quotes, chained commands; a command that is not git is not spoken of. (`gitCommands`, `shellWords`)](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
+
+- [AGGRG-E01 — stdin is not the hook's JSON](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
+
 ### [BRJSB — BoardJSON — `anchors board --json`, the board in the protocol anchors.board/v1](layers/comando.md#brjsb--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1)
 
 - [BRJSB-B01 — In local or manual mode — or with no mode — the board holds the local queue's tasks and the issue folders' findings, each plan of the map with its title and `needs:`, the phases each plan catalogs with their titles and dependencies, and the weighted progress of the demands the progress file counts, with each demand's own. (`buildBoard`, `plansAndPhases`, `boardProgress`)](layers/comando.md#brjsb--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1)
@@ -2599,6 +2617,8 @@ in `layers/`.
 - [INHKN-B18 — The installed pre-push hands the refs the push sends to `anchors push-review verify` before it reaches the network, and a refusal there stops the push; an accepted one lets it go on.](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote)
 
 - [INHKN-B19 — The installed pre-commit looks for the commit-msg, and for `pre-commit.d`, where git runs hooks from (`git rev-parse --git-path hooks`): in a worktree, whose git dir holds no hooks, it defers a gate failure to the commit-msg as in the main tree.](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote)
+
+- [INHKN-B20 — With `--plugin`, in a project with an anchors.yaml, the project's Claude Code settings get the Anchors marketplace (`extraKnownMarketplaces.anchors`, github `co2-lab/anchors`) and the plugin enabled (`enabledPlugins["anchors@anchors"]`); the rest of the settings is kept, an entry already there — enabled or turned off — is left as it is, and installing again writes nothing. (`installPlugin`)](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote)
 
 - [INHKN-I01 — However many times the install runs, each merge attribute line appears once in `.gitattributes` and the user's own lines are kept intact.](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote)
 
@@ -3967,6 +3987,8 @@ in `layers/`.
 - [CLRTC-B09 — A hidden command — called by a machine: the agent's hook, the watcher's loop — shows no telemetry notice, for nobody reads its output to see it.](layers/comando.md#clrtc--cliroot--every-command-passes-through-one-root-that-speaks-the-projects-language-and-honours-the-freeze)
 
 - [CLRTC-I01 — Every `anchors <command>` that the work guide and the pipeline workflows teach is a registered command.](layers/comando.md#clrtc--cliroot--every-command-passes-through-one-root-that-speaks-the-projects-language-and-honours-the-freeze)
+
+- [CLRTC-I03 — The Claude Code plugin in the repository is whole and cites only what exists: its manifest and the marketplace's parse and name it, its hooks call `anchors agent-guard`, each skill has a name and a description, and every `anchors <command>` a skill or a hook cites is a registered command.](layers/comando.md#clrtc--cliroot--every-command-passes-through-one-root-that-speaks-the-projects-language-and-honours-the-freeze)
 
 - [CLRTC-I02 — Every command that takes several files — a usage that names files and repeats them, such as `<file>...` — reads them as every other does, through `TakesFiles`: separate arguments or a comma-separated list.](layers/comando.md#clrtc--cliroot--every-command-passes-through-one-root-that-speaks-the-projects-language-and-honours-the-freeze)
 
@@ -8711,6 +8733,8 @@ in `layers/`.
 - [DCTRO-B38 — The CI's notes in the project's own repository with no `ledger:` are an informational `ledger-undeclared` saying how to declare one; a ledger with no `keep` an informational `ledger-keeps-forever` saying how to keep days. (`checkLedger`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-B39 — A `comments` entry of `dialect:` or of a named dialect that declares a line or block marker and no `strings:` is a `comments-without-strings` warning naming the entry and its files: a marker inside a string opens a comment that is not one and hides the code after it from the gates; it says how to declare the strings. (`checkCommentsWithoutStrings`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
+- [DCTRO-B40 — A project that works with Claude Code — it keeps `.claude/` or a `CLAUDE.md` — and whose `.claude/settings.json` has no `anchors@anchors` in `enabledPlugins` is informed (`plugin-not-offered`, info) that `anchors install-hooks --plugin` recommends the Anchors plugin; a plugin the team turned off is a decision and is not spoken of, nor is a project with no sign of Claude Code. (`checkPluginOffered`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-I01 — A project with nothing wrong gives the doctor no warning: each check that finds nothing adds nothing.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 

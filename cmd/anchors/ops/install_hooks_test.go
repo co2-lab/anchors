@@ -706,3 +706,43 @@ func TestHooksRefuseACommitOnAProtectedBranch(t *testing.T) {
 		t.Fatalf("a merge commit on a protected branch is refused, got %v:\n%s", err, out)
 	}
 }
+
+func TestInstallHooks_plugin(t *testing.T) {
+	t.Run("INHKN-B20: The Anchors plugin is recommended in the project's settings", func(t *testing.T) {})
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, config.DefaultFile), []byte("version: 8\nlayers: {}\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	settings := filepath.Join(dir, ".claude", "settings.json")
+	_ = os.MkdirAll(filepath.Dir(settings), 0o755)
+	_ = os.WriteFile(settings, []byte(`{"permissions":{"allow":["Bash(ls:*)"]}}`), 0o644)
+	var outs []string
+	for i := 0; i < 2; i++ {
+		var out strings.Builder
+		c := newInstallHooksCmd()
+		c.SetOut(&out)
+		c.SetArgs([]string{"--root", dir, "--plugin"})
+		if err := c.Execute(); err != nil {
+			t.Fatal(err)
+		}
+		outs = append(outs, out.String())
+	}
+	b, _ := os.ReadFile(settings)
+	got := string(b)
+	if !strings.Contains(got, `"anchors@anchors": true`) || !strings.Contains(got, `"repo": "co2-lab/anchors"`) || !strings.Contains(got, "Bash(ls:*)") {
+		t.Errorf("the marketplace and the plugin, theirs kept:\n%s", got)
+	}
+	if !strings.Contains(outs[1], "already") {
+		t.Errorf("the second run writes nothing: %q", outs[1])
+	}
+	_ = os.WriteFile(settings, []byte(`{"enabledPlugins":{"anchors@anchors":false}}`), 0o644)
+	c := newInstallHooksCmd()
+	c.SetOut(io.Discard)
+	c.SetArgs([]string{"--root", dir, "--plugin"})
+	if err := c.Execute(); err != nil {
+		t.Fatal(err)
+	}
+	if b, _ := os.ReadFile(settings); !strings.Contains(string(b), `"anchors@anchors": false`) {
+		t.Errorf("a plugin the team turned off stays off:\n%s", b)
+	}
+}

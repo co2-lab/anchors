@@ -101,6 +101,15 @@ go install ./cmd/anchors
 > nenhum — nem pelo caminho declarado, nem com o `cli/`. Se você bateu nesse erro, atualize:
 > `@latest` já resolve.
 
+**Plugin do Claude Code** (com a CLI no `PATH`): o resumo da branch no início da sessão, a
+mensagem de commit ruim recusada antes de os gates rodarem, e skills para as perguntas de sempre.
+
+```sh
+/plugin install anchors --marketplace co2-lab/anchors
+```
+
+Para recomendar a todos de um projeto: `anchors install-hooks --plugin`. Veja `anchors guide plugin`.
+
 ## Começando
 
 Num projeto qualquer:

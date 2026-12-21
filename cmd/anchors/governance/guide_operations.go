@@ -168,3 +168,39 @@ elsewhere.
 Spec, then feature, then test, then code: the spec is the source the others are confronted with.
 Codes come from ` + "`anchors code`" + ` (` + "`anchors guide codes`" + `); proofs follow ` + "`anchors guide evidence`" + `.
 `
+
+// pluginGuide is the Anchors plugin for Claude Code: what it does and how a project adopts it.
+const pluginGuide = `# Plugin guide (Anchors in Claude Code)
+
+The Anchors plugin brings to a Claude Code session what an agent otherwise learns after paying
+for it. It needs the anchors CLI on PATH; without it, the plugin does nothing.
+
+## What it does
+
+- At a session's start: the branch's brief (` + "`anchors brief`" + `): how many gates run here, where the
+  branch merges, the versions; and the commands that answer the usual questions. A session with
+  no ` + "`ANCHORS_SESSION`" + ` gets one of its own (claude-<id>), which its subagents share.
+- Before ` + "`git commit`" + `: a message the commit-msg hook would refuse — its subject, its waivers — is
+  refused at once, naming what to fix, instead of after the gates ran.
+- Before ` + "`git push`" + `: a push with a short timeout is refused, asking for timeout 600000 or the
+  background: the pre-push runs the gates, and the call would end before the push.
+- After ` + "`git merge`" + ` or ` + "`git pull`" + `: a reminder to run ` + "`anchors map build`" + ` and commit the map.
+- Skills: ` + "`/anchors:ready`" + `, ` + "`/anchors:why`" + `, ` + "`/anchors:msg`" + `, ` + "`/anchors:retest`" + `, ` + "`/anchors:evidence`" + `,
+  ` + "`/anchors:next`" + `, ` + "`/anchors:unit`" + `.
+
+The hooks call ` + "`anchors agent-guard`" + `; nothing of the project's is in the plugin.
+
+## Adopting it
+
+For one person:
+
+    claude plugin marketplace add co2-lab/anchors
+    claude plugin install anchors@anchors
+
+For the whole project, recommended to everyone who opens it:
+
+    anchors install-hooks --plugin
+
+writes the marketplace and ` + "`enabledPlugins`" + ` into .claude/settings.json: commit it. Each collaborator
+is offered the plugin when trusting the folder.
+`

@@ -111,6 +111,7 @@
   "brief.versions": "anchors %s here · map written by %s · min_version %s · CI ran %s",
   "brief.versions_differ": "⚠ the versions differ: an older binary undoes what a newer wrote and the map oscillates — align the machine, the CI and the map (`anchors map build` with the newest, and commit)",
   "brief.no_session": "ANCHORS_SESSION is not set — give each agent a name of its own, or two of them share an identity and take each other's cards",
+  "health.plugin_not_offered": "the project works with Claude Code and does not recommend the Anchors plugin: `anchors install-hooks --plugin` adds it to .claude/settings.json — the branch's brief at a session's start, a bad commit message refused before the gates run (`anchors guide plugin`)",
   "check.base_nothing": "nothing changed since %s — nothing to check.",
   "check.base_scope": "base %s (merge base %s): %d file(s) changed",
   "check.base_chosen": "  %s merges into %s; %s is the one it left (the fewest commits since the merge base)",

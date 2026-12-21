@@ -97,6 +97,7 @@ export default defineConfig({
 						{ label: 'The Workflow', translations: { 'pt-BR': 'O fluxo de trabalho', pt: 'O fluxo de trabalho' }, slug: 'docs/workflow' },
 						{ label: 'The anchors.yaml', translations: { 'pt-BR': 'O anchors.yaml', pt: 'O anchors.yaml' }, slug: 'docs/anchors-yaml' },
 						{ label: 'Freezing the Project', translations: { 'pt-BR': 'Congelar o projeto', pt: 'Congelar o projeto' }, slug: 'docs/freeze' },
+						{ label: 'Claude Code Plugin', translations: { 'pt-BR': 'Plugin do Claude Code', pt: 'Plugin do Claude Code' }, slug: 'docs/claude-code-plugin' },
 					],
 				},
 				{

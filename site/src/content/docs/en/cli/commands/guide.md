@@ -39,6 +39,7 @@ Subcommands print the guides for the specific rulers:
   anchors guide evidence the order of the proofs, and what stales one
   anchors guide codes    identity without collision: code, recode, code-conforms
   anchors guide merge    from a branch to where it lands: ready, brief, the files that conflict
+  anchors guide plugin   the Anchors plugin for Claude Code, and how a project adopts it
   anchors guide units    what makes a unit whole: derived.files, another language, @no-code
   anchors guide changelog  the technical changelog, and the product one an agent makes from it
   anchors guide report-bug  when Anchors itself is wrong: how to tell, report it, and go on
@@ -266,6 +267,16 @@ write a plan that decides WHICH specs are born or change — never code directly
 
 ```bash
 anchors guide plan
+```
+
+### `anchors guide plugin`
+
+the Anchors plugin for Claude Code: what its hooks and skills do, and how a project adopts it.
+
+#### Usage
+
+```bash
+anchors guide plugin
 ```
 
 ### `anchors guide processes`

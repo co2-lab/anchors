@@ -59,6 +59,7 @@ var guideTitles = map[string]string{
 	"codes":      "# Codes guide",
 	"merge":      "# Merge guide",
 	"units":      "# Units guide",
+	"plugin":     "# Plugin guide",
 	"gates":      "# Gates guide",
 }
 
@@ -1036,6 +1037,7 @@ func TestGuide_operations(t *testing.T) {
 		"codes":    {"anchors code <Name>", "--check", "anchors recode", "@code-chosen"},
 		"merge":    {"anchors ready", "anchors brief", "merge drivers", "anchors.progress.md"},
 		"units":    {"derived.files", "kind: code", "@no-code", "anchors map show"},
+		"plugin":   {"anchors agent-guard", "install-hooks --plugin", "anchors@anchors", "ANCHORS_SESSION"},
 	} {
 		out := guideOut(t, name)
 		for _, w := range wants {

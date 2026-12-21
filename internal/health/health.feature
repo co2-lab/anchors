@@ -255,3 +255,9 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     Given a dialect whose comments declare line and block markers and no strings, a named dialect that declares strings, and one with no markers
     When the doctor reads the configuration
     Then only the first is a comments-without-strings warning, naming the entry and how to declare strings
+
+  @DCTRO-B40 @unit-level
+  Scenario: A project with Claude Code and no Anchors plugin recommended is informed
+    Given a project with no sign of Claude Code, then one with a CLAUDE.md, then its settings with the plugin turned off
+    When the doctor diagnoses each
+    Then only the project with a CLAUDE.md and no plugin entry is informed, naming install-hooks --plugin

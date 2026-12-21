@@ -2,7 +2,7 @@
 # @anchors
 #   code: IHFNS
 #   ref: INHKN
-#   updated_at: 2026-12-14
+#   updated_at: 2026-12-21
 #   layer: feature
 
 @INHKN
@@ -159,3 +159,8 @@ Feature: InstallHooks — the git hooks that confront every commit and push with
     When a commit with a failing gate is made in the worktree
     Then the pre-commit reports and defers to the commit-msg, as in the main tree
 
+  @INHKN-B20 @unit-level
+  Scenario: The Anchors plugin is recommended in the project's settings
+    Given a project whose Claude Code settings have other keys, and then one whose team turned the plugin off
+    When install-hooks runs with --plugin, twice
+    Then the marketplace and the plugin are added keeping the other keys, the second run writes nothing, and a plugin turned off stays off

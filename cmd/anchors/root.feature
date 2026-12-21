@@ -2,7 +2,7 @@
 # @anchors
 #   code: RTFTR
 #   ref: CLRTC
-#   updated_at: 2026-10-09
+#   updated_at: 2026-12-21
 #   layer: feature
 
 @CLRTC
@@ -56,6 +56,12 @@ Feature: CliRoot — every command passes through one root that speaks the proje
     Given the registered commands
     When the work guide and every pipeline workflow are read
     Then every `anchors <command>` they cite is registered
+
+  @CLRTC-I03 @unit-level
+  Scenario: The Claude Code plugin is whole and cites only commands that exist
+    Given the plugin folder and the marketplace in the repository
+    When their manifests, hooks and skills are read
+    Then each parses and names the plugin, the hooks call agent-guard, and every command a skill cites is registered
 
   @CLRTC-X01 @unit-level
   Scenario: The freeze refusal is written in the project language

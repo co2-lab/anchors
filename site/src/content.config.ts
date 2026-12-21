@@ -14,6 +14,7 @@ const ROOT_LOCALE = 'en';
 const ptToCanonical: Record<string, string> = {
 	conceito: 'concept',
 	congelar: 'freeze',
+	'plugin-claude-code': 'claude-code-plugin',
 	estrutura: 'structure',
 	'fluxo-de-trabalho': 'workflow',
 	planejamento: 'planning',

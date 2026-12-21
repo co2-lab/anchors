@@ -111,6 +111,7 @@
   "brief.versions": "anchors %s aquí · mapa escrito por %s · min_version %s · CI corrió %s",
   "brief.versions_differ": "⚠ las versiones difieren: el binario más viejo deshace lo que escribió el más nuevo y el mapa oscila — alinea la máquina, el CI y el mapa (`anchors map build` con el más nuevo, y commit)",
   "brief.no_session": "ANCHORS_SESSION no está definido — da a cada agente un nombre propio, o dos comparten identidad y se toman las tarjetas",
+  "health.plugin_not_offered": "el proyecto trabaja con Claude Code y no recomienda el plugin de Anchors: `anchors install-hooks --plugin` lo agrega a .claude/settings.json — el resumen de la rama al inicio de la sesión, un mensaje de commit malo rechazado antes de que corran los gates (`anchors guide plugin`)",
   "check.base_nothing": "nada cambió desde %s — nada que verificar.",
   "check.base_scope": "base %s (merge base %s): %d archivo(s) cambiado(s)",
   "check.base_chosen": "  %s entra en %s; %s es la que dejó (menos commits desde el merge base)",

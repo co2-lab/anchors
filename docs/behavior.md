@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:6847a2a8591702ac — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:bd479c2ba2d2dc15 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1956,6 +1956,22 @@ is what the test proves.
 
 - [A wrong target, gate or no reviewer refuses the record](layers/comando.md#rvcmr--reviewcommand--record-a-review-with-who-looked-and-what-they-found-or-list-what-is-to-review) `RVCMR-E01`
 
+- [Outside a project the guard gives no answer](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes) `AGGRG-B01`
+
+- [The session starts with the brief and where the answers are](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes) `AGGRG-B02`
+
+- [A commit whose message the commit-msg hook would refuse is denied before the gates](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes) `AGGRG-B03`
+
+- [A push that would time out is refused, and a stash is told of the tree it leaves](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes) `AGGRG-B04`
+
+- [After a merge the map build is recalled](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes) `AGGRG-B05`
+
+- [The shell line is read loosely](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes) `AGGRG-B06`
+
+- [Input that is not the hook's JSON gets no answer](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes) `AGGRG-E01`
+
+- [A session with no Anchors identity gets one of its own](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes) `AGGRG-B07`
+
 - [In local or manual mode the board holds the local work, the plans and the progress](layers/comando.md#brjsb--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1) `BRJSB-B01`
 
 - [In github mode the board holds the repository's cards](layers/comando.md#brjsb--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1) `BRJSB-B02`
@@ -2369,6 +2385,8 @@ is what the test proves.
 - [The pre-push confronts the push's review](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote) `INHKN-B18`
 
 - [In a worktree the pre-commit defers to the commit-msg](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote) `INHKN-B19`
+
+- [The Anchors plugin is recommended in the project's settings](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote) `INHKN-B20`
 
 - [anchors load shows the capacity, what is in use, the runs holding the machine and the runs waiting, and which waited past their limit](layers/comando.md#ldcms--loadcommand--what-the-machine-lends-its-runs-and-who-holds-it) `LDCMS-B01`
 
@@ -3617,6 +3635,8 @@ is what the test proves.
 - [The root prints neither the error nor the usage](layers/comando.md#clrtc--cliroot--every-command-passes-through-one-root-that-speaks-the-projects-language-and-honours-the-freeze) `CLRTC-B07`
 
 - [Every command the work guide and the pipelines teach is registered](layers/comando.md#clrtc--cliroot--every-command-passes-through-one-root-that-speaks-the-projects-language-and-honours-the-freeze) `CLRTC-I01`
+
+- [The Claude Code plugin is whole and cites only commands that exist](layers/comando.md#clrtc--cliroot--every-command-passes-through-one-root-that-speaks-the-projects-language-and-honours-the-freeze) `CLRTC-I03`
 
 - [The freeze refusal is written in the project language](layers/comando.md#clrtc--cliroot--every-command-passes-through-one-root-that-speaks-the-projects-language-and-honours-the-freeze) `CLRTC-X01`
 
@@ -7869,6 +7889,8 @@ is what the test proves.
 - [Notes in the project's own repository suggest a ledger, and a ledger with no keep a keep](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B38`
 
 - [A comments entry with markers and no strings is warned of](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B39`
+
+- [A project with Claude Code and no Anchors plugin recommended is informed](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B40`
 
 - [Events waiting for the hook are warned](layers/infra.md#obhlt--outboxhealth--the-doctor-warns-of-card-events-the-hook-did-not-take) `OBHLT-B01`
 

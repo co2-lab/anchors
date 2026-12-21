@@ -1,0 +1,10 @@
+{
+  "name": "anchors",
+  "description": "Anchors for Claude Code: the branch's brief at the start of a session, a commit message checked before the gates run, and skills for the usual questions. Needs the anchors CLI on PATH.",
+  "author": {
+    "name": "co2-lab"
+  },
+  "homepage": "https://github.com/co2-lab/anchors",
+  "repository": "https://github.com/co2-lab/anchors",
+  "license": "BUSL-1.1"
+}

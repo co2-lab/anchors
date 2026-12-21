@@ -6,6 +6,7 @@ package main
 
 import (
 	"bytes"
+	"encoding/json"
 	"github.com/co2-lab/anchors/cmd/anchors/common"
 	"os"
 	"path/filepath"
@@ -276,5 +277,72 @@ func TestHiddenCommandShowsNoNotice(t *testing.T) {
 	}
 	if _, err := os.Stat(filepath.Join(dir, ".anchors", "telemetry-noticed")); err == nil {
 		t.Error("the hook showed the notice")
+	}
+}
+
+func TestPluginCitesOnlyCommandsThatExist(t *testing.T) {
+	t.Run("CLRTC-I03: The Claude Code plugin is whole and cites only commands that exist", func(t *testing.T) {})
+	repo := filepath.Join("..", "..")
+	var market struct {
+		Name    string `json:"name"`
+		Plugins []struct {
+			Name   string `json:"name"`
+			Source string `json:"source"`
+		} `json:"plugins"`
+	}
+	readJSON(t, filepath.Join(repo, ".claude-plugin", "marketplace.json"), &market)
+	if market.Name != "anchors" || len(market.Plugins) != 1 || market.Plugins[0].Name != "anchors" || market.Plugins[0].Source != "./plugin" {
+		t.Errorf("the marketplace names the plugin at ./plugin: %+v", market)
+	}
+	var manifest struct {
+		Name string `json:"name"`
+	}
+	readJSON(t, filepath.Join(repo, "plugin", ".claude-plugin", "plugin.json"), &manifest)
+	if manifest.Name != "anchors" {
+		t.Errorf("the plugin's name: %q", manifest.Name)
+	}
+	hooks, err := os.ReadFile(filepath.Join(repo, "plugin", "hooks", "hooks.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var anyHooks map[string]any
+	if err := json.Unmarshal(hooks, &anyHooks); err != nil {
+		t.Fatalf("hooks.json: %v", err)
+	}
+	if !strings.Contains(string(hooks), "anchors agent-guard") {
+		t.Error("the hooks call anchors agent-guard")
+	}
+	registered := registeredNames()
+	re := regexp.MustCompile("anchors ([a-z][a-z-]*)")
+	texts := []string{string(hooks)}
+	skills, _ := filepath.Glob(filepath.Join(repo, "plugin", "skills", "*", "SKILL.md"))
+	if len(skills) == 0 {
+		t.Fatal("no skill read: the glob broke and the test would pass empty")
+	}
+	for _, p := range skills {
+		b, _ := os.ReadFile(p)
+		s := string(b)
+		if !strings.HasPrefix(s, "---\n") || !regexp.MustCompile(`(?m)^name: \S`).MatchString(s) || !regexp.MustCompile(`(?m)^description: \S`).MatchString(s) {
+			t.Errorf("%s has no frontmatter with name and description", p)
+		}
+		texts = append(texts, s)
+	}
+	for _, s := range texts {
+		for _, m := range re.FindAllStringSubmatch(s, -1) {
+			if !registered[m[1]] {
+				t.Errorf("the plugin cites `anchors %s`, which is no command", m[1])
+			}
+		}
+	}
+}
+
+func readJSON(t *testing.T, path string, v any) {
+	t.Helper()
+	b, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(b, v); err != nil {
+		t.Fatalf("%s: %v", path, err)
 	}
 }

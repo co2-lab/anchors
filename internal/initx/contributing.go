@@ -99,6 +99,8 @@ func ContributingSection(cfg *config.Config, guideDir string) string {
 	b.WriteString("  React to each line instead of waiting blind.\n")
 	b.WriteString("- Working with a coding agent: `anchors install-hooks --agent` records the long commands\n")
 	b.WriteString("  it sends to the background, so the monitor sees them too.\n")
+	b.WriteString("- With Claude Code, the Anchors plugin (`anchors install-hooks --plugin`, `anchors guide plugin`)\n")
+	b.WriteString("  shows the branch's brief at a session's start and refuses a bad commit message before the gates run.\n")
 	b.WriteString("- An agent that watches the monitor runs it with `--level action`: only what calls for a\n")
 	b.WriteString("  reaction goes out, and each line it sends wakes a turn. No `| grep` of your own.\n")
 	b.WriteString("- With `--summary` (or `monitor.summary: true`) the monitor also posts the progress summary\n")

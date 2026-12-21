@@ -33,4 +33,5 @@ func Register(root *cobra.Command) {
 	root.AddCommand(newModuleCmd())
 	root.AddCommand(newRoadmapCmd())
 	root.AddCommand(newWorkflowCmd())
+	root.AddCommand(newAgentGuardCmd())
 }

@@ -994,3 +994,21 @@ func TestCheckCommentsWithoutStrings(t *testing.T) {
 		t.Error("no configuration, nothing to say")
 	}
 }
+
+func TestCheckPluginOffered(t *testing.T) {
+	t.Run("DCTRO-B40: A project with Claude Code and no Anchors plugin recommended is informed", func(t *testing.T) {})
+	root := t.TempDir()
+	if got := checkPluginOffered(root); got != nil {
+		t.Errorf("no sign of Claude Code, nothing: %+v", got)
+	}
+	_ = os.WriteFile(filepath.Join(root, "CLAUDE.md"), []byte("x"), 0o644)
+	got := checkPluginOffered(root)
+	if len(got) != 1 || got[0].Check != "plugin-not-offered" || got[0].Severity != Info || !strings.Contains(got[0].Detail, "install-hooks --plugin") {
+		t.Errorf("CLAUDE.md and no plugin, informed: %+v", got)
+	}
+	_ = os.MkdirAll(filepath.Join(root, ".claude"), 0o755)
+	_ = os.WriteFile(filepath.Join(root, ".claude", "settings.json"), []byte(`{"enabledPlugins":{"anchors@anchors":false}}`), 0o644)
+	if got := checkPluginOffered(root); got != nil {
+		t.Errorf("a plugin turned off is a decision: %+v", got)
+	}
+}
