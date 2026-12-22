@@ -1,6 +1,6 @@
 <!-- @anchors
   code: FLWOX
-  updated_at: 2026-10-08
+  updated_at: 2026-12-22
   layer: comando
 -->
 # Flow — build, draw and navigate the work flows kept in the map
@@ -30,15 +30,17 @@ as a mermaid diagram. It is never stored, so it cannot age against the flow it d
 
 | Effect | Description |
 | --- | --- |
-| `FLWOX-B01` | Building a project with no flow declared says so and is not an error. |
-| `FLWOX-B02` | Building writes the flow graph into the existing map, keeps the map's nodes, and reports how many steps, results and links it has. |
+| `FLWOX-B01` | A project with no flows of its own follows the flows Anchors carries in the binary: building, drawing and navigating work on them, and the drawing marks each file Anchors' own by its `anchors:` path. |
+| `FLWOX-B02` | Building writes the flow graph — Anchors' flows with the project's — into the existing map, keeps the map's nodes, and reports how many steps, results and links it has. |
 | `FLWOX-B03` | Building names every result no flow routes, as a warning: the build still succeeds. |
 | `FLWOX-B04` | Navigating a step (its code is matched regardless of case) prints the step, the action it fits, and each valid exit with its destination's title, its condition, and the suggestion carried by the result. An exit with no result is labelled with a dash. |
 | `FLWOX-B05` | Navigating a step that fits an action no action file declares flags it. |
 | `FLWOX-B06` | Navigating a step with no exit says the work ends when the step is terminal, and says whoever arrives is stuck when it is not. |
-| `FLWOX-B07` | The text drawing lists the steps in the file's order, never draws a result as a step, marks the terminal steps, and lists each step's exits sorted by result; an exit that no result triggers is labelled `sempre`, followed by its condition. |
+| `FLWOX-B07` | The text drawing lists the steps in the file's order, never draws a result as a step, marks the terminal steps, and lists each step's exits sorted by result; an exit that no result triggers is labelled `always`, followed by its condition. |
 | `FLWOX-B08` | The mermaid drawing turns step codes into valid identifiers, replaces double quotes in labels, puts the fitted action on a second line with a native line break, draws terminals in the stadium shape, labels each exit with the short name of its result (or its condition), and highlights the entry and the terminals. |
 | `FLWOX-B09` | The mermaid direction accepts top-down, left-right, right-left and bottom-top in any case; any other value falls back to top-down. |
+| `FLWOX-B10` | Navigating a step that fits a flow names the flow and says its end steps lead on below; building names, as a warning, each end of a fitted flow its step leads nowhere. |
+| `FLWOX-B11` | `show --json` prints the whole definition and `next <step> --json` one step, both as `anchors.flow/v1` (`FLDCF`). |
 
 ## Domain
 
@@ -54,7 +56,7 @@ as a mermaid diagram. It is never stored, so it cannot age against the flow it d
 
 | Rule | Always holds | How it is proven |
 | --- | --- | --- |
-| `FLWOX-I01` | What the build writes into the map is what drawing and navigating read: the drawing is derived from the stored graph, never from a stored picture. | closed cycle: build a flow, then show and navigate it and find the declared steps and exits |
+| `FLWOX-I01` | Drawing and navigating read the flows at the moment — Anchors' own and the project's, with `process.before_plan` placed —, never a stored copy: a project that never built them follows them all the same, and an edited flow file is read at once. | closed cycle: write a flow, then show and navigate it without building, and find the declared steps and exits |
 
 ## Constraints
 
@@ -69,7 +71,7 @@ as a mermaid diagram. It is never stored, so it cannot age against the flow it d
 | `FLWOX-E01` | Building a declared flow when the project has no map. | The build is refused, asking for the map to be built first, and no map is created. | A map created only to hold the flow would have no nodes, and the relational gates would confront a void. |
 | `FLWOX-E02` | Navigating a step that is not in the flow graph. | The command fails naming the step. | There is no exit to answer for a step the graph does not have. |
 | `FLWOX-E03` | Showing a flow when no flow name contains the given text. | The command fails listing the available flows. | The reader needs the names to ask again. |
-| `FLWOX-E04` | Showing or navigating when the map holds no flow. | The command fails asking for the flow build. | The flow is read from the map, and nothing was built into it yet. |
+| `FLWOX-E04` | Building, drawing or navigating when `process.before_plan` names a code no flow declares. | Building warns naming the code and how to fix it; drawing and navigating follow the process without it. | The slot falls back to its own exit; the warning is where the author learns the code is wrong. |
 
 ## Open Decisions
 

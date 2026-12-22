@@ -1012,3 +1012,23 @@ func TestCheckPluginOffered(t *testing.T) {
 		t.Errorf("a plugin turned off is a decision: %+v", got)
 	}
 }
+
+func TestCheckProcessFlows(t *testing.T) {
+	t.Run("DCTRO-B41: A process flow no flow declares is warned", func(t *testing.T) {})
+	root := t.TempDir()
+	if got := checkProcessFlows(&config.Config{}, root); got != nil {
+		t.Errorf("no process block, nothing said: %v", got)
+	}
+	if err := os.MkdirAll(filepath.Join(root, "flows"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	flow := "<!-- @anchors\n  code: PROTO\n-->\n# Prototype\n\n### PROTO-T01 — approved\n\n> @terminal\n"
+	if err := os.WriteFile(filepath.Join(root, "flows", "proto.flow.md"), []byte(flow), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	cfg := &config.Config{Process: &config.Process{BeforePlan: []string{"PROTO", "NOPEX"}}}
+	got := checkProcessFlows(cfg, root)
+	if len(got) != 1 || got[0].Check != "process-flow-unknown" || got[0].Severity != Warn || !strings.Contains(got[0].Detail, "NOPEX") {
+		t.Errorf("only NOPEX is unknown, as a warning: %+v", got)
+	}
+}

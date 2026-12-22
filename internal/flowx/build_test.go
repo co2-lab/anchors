@@ -275,3 +275,107 @@ func TestBuild_aReadFailureIsAnError(t *testing.T) {
 		t.Errorf("Build with an unreadable action file = %+v, nil; want the error", g)
 	}
 }
+
+// miniFlow is a flow file of code `code` with the steps given as raw markdown.
+func miniFlow(code, body string) string {
+	return "<!-- @anchors\n  code: " + code + "\n-->\n# " + code + "\n\n" + body
+}
+
+// A project file with an Anchors file's code replaces it in its place; the others add.
+func TestLoad_projectOverridesByCode(t *testing.T) {
+	t.Run("FLBLF-B09: The project's flows replace Anchors' by code and add to them", func(t *testing.T) {})
+	base := []source{
+		{DefaultPrefix + "flows/a.flow.md", miniFlow("AAAAA", "### AAAAA-T01 — from Anchors\n\n> @terminal\n")},
+		{DefaultPrefix + "flows/b.flow.md", miniFlow("BBBBB", "### BBBBB-T01 — b\n\n> @terminal\n")},
+	}
+	project := []source{
+		{"flows/mine.flow.md", miniFlow("AAAAA", "### AAAAA-T01 — from the project\n\n> @terminal\n")},
+		{"flows/c.flow.md", miniFlow("CCCCC", "### CCCCC-T01 — c\n\n> @terminal\n")},
+	}
+	out := overlay(base, project)
+	if len(out) != 3 || out[0].rel != "flows/mine.flow.md" || out[1].rel != DefaultPrefix+"flows/b.flow.md" || out[2].rel != "flows/c.flow.md" {
+		t.Fatalf("the project's AAAAA replaces Anchors' in place and CCCCC comes after: %+v", out)
+	}
+	g := assemble(nil, out, Options{})
+	if st, _ := StateByCode(g, "AAAAA-T01"); st.Title != "from the project" {
+		t.Errorf("the replaced flow is the project's: %+v", st)
+	}
+	// The binary's own flows load with the Anchors prefix.
+	if g, err := Load(t.TempDir(), Options{}); err != nil {
+		t.Fatal(err)
+	} else {
+		for _, s := range g.States {
+			if !strings.HasPrefix(s.Flow, DefaultPrefix) {
+				t.Errorf("a project with no flows follows only Anchors' own, marked as such: %s", s.Flow)
+			}
+		}
+	}
+}
+
+// `@slot: <name>` marks the step a project fills.
+func TestBuild_readsTheSlot(t *testing.T) {
+	t.Run("FLBLF-B10: A step's slot is read from its section", func(t *testing.T) {})
+	states, _ := parse(miniFlow("PRCSS", "### PRCSS-T01 — before the plan\n\n> @slot: before_plan\n\n- `PRCSS-T02` when the project declares none\n\n### PRCSS-T02 — plan\n\n> @terminal\n"), "x.flow.md")
+	if len(states) != 2 || states[0].Slot != "before_plan" || states[1].Slot != "" {
+		t.Errorf("only the step that declares it has the slot: %+v", states)
+	}
+}
+
+// The project's flows before the plan are chained into the slot.
+func TestLoad_fillsTheSlotWithTheProjectsFlows(t *testing.T) {
+	t.Run("FLBLF-B11: The project's flows before the plan fill the slot in order", func(t *testing.T) {})
+	procs := source{"flows/p.flow.md", miniFlow("PRCSS", "### PRCSS-T01 — before the plan\n\n> @slot: before_plan\n\n- `PRCSS-T02` when the project declares none\n\n### PRCSS-T02 — plan\n\n> @terminal\n")}
+	proto := source{"flows/proto.flow.md", miniFlow("PROTO", "### PROTO-T01 — sketch\n\n- `PROTO-T02` always\n\n### PROTO-T02 — approved\n\n> @terminal\n")}
+	valid := source{"flows/valid.flow.md", miniFlow("VALID", "### VALID-T01 — with users\n\n> @terminal\n")}
+	has := func(g []string, want string) bool {
+		for _, x := range g {
+			if x == want {
+				return true
+			}
+		}
+		return false
+	}
+	links := func(opt Options) []string {
+		g := assemble(nil, []source{procs, proto, valid}, opt)
+		var out []string
+		for _, tr := range g.Transitions {
+			out = append(out, tr.From+">"+tr.To)
+		}
+		return out
+	}
+	none := links(Options{})
+	if !has(none, "PRCSS-T01>PRCSS-T02") {
+		t.Errorf("with no project flows the slot leads where it says: %v", none)
+	}
+	got := links(Options{BeforePlan: []string{"PROTO", "NOPEX", "VALID"}})
+	for _, want := range []string{"PRCSS-T01>PROTO-T01", "PROTO-T02>VALID-T01", "VALID-T01>PRCSS-T02"} {
+		if !has(got, want) {
+			t.Errorf("the chain should have %s: %v", want, got)
+		}
+	}
+	if has(got, "PRCSS-T01>PRCSS-T02") {
+		t.Errorf("a filled slot no longer skips the project's flows: %v", got)
+	}
+}
+
+// The flows the binary carries are whole: every link lands, every step is reached, every
+// fitted flow's ends lead on.
+func TestLoad_defaultFlowsAreWhole(t *testing.T) {
+	t.Run("FLBLF-B12: The flows the binary carries have no dangling link, unreachable step or end leading nowhere", func(t *testing.T) {})
+	g, err := Load(t.TempDir(), Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(g.States) == 0 {
+		t.Skip("no default flows yet")
+	}
+	for _, d := range Dangling(g) {
+		t.Errorf("%s leads to %s, which no flow declares", d.From, d.To)
+	}
+	for _, u := range Unreachable(g) {
+		t.Errorf("%s (%s) is reached by no link", u.Code, u.Flow)
+	}
+	for _, u := range Uncovered(g) {
+		t.Errorf("%s fits a flow whose end %s it leads nowhere", u.Step, u.Terminal.Code)
+	}
+}

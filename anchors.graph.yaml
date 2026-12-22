@@ -2317,17 +2317,17 @@ nodes:
       kept_lines: 4-6,10-138
     - id: cmd/anchors/governance/guide_flow.go
       kind: code
-      rev: e88f0bad518e
-      updated_at: "2026-11-18"
+      rev: 17b0fd0a7b81
+      updated_at: "2026-12-22"
       code: GVGDG
       file_code: GFCGB
       layer: comando
       tags:
         - cli
         - comando
-      evidence_rev: 8c2d627566b4
-      line_rev: c1cfb35887f0
-      kept_lines: 4-6,9-122
+      evidence_rev: 204e23218f71
+      line_rev: fec5907218a5
+      kept_lines: 4-6,9-163
     - id: cmd/anchors/governance/guide_gates.go
       kind: code
       rev: a4f5ee3fbc17
@@ -2814,34 +2814,34 @@ nodes:
       kept_lines: 4-17,21-46,48-52,54-82,85-93,95-103,105-124
     - id: cmd/anchors/mapcmd/flow.feature
       kind: feature
-      rev: 0cf610b4a540
-      updated_at: "2026-11-18"
+      rev: 6ca52149e46d
+      updated_at: "2026-12-22"
       code: FLWOX
       file_code: FLFTA
       layer: feature
       tags:
         - feature
         - comando
-      evidence_rev: 02dd3737a5ba
-      line_rev: 27912b4d7beb
-      kept_lines: 7-105
+      evidence_rev: d88ab6f84e99
+      line_rev: 526f05a2f3f6
+      kept_lines: 7-117
     - id: cmd/anchors/mapcmd/flow.go
       kind: code
-      rev: a2872c3ed407
-      updated_at: "2026-11-18"
+      rev: 83cef2e4c042
+      updated_at: "2026-12-22"
       code: FLWOX
       file_code: FLCMA
       layer: comando
       tags:
         - cli
         - comando
-      evidence_rev: c51ddf2df820
-      line_rev: 12dd9d841d0f
-      kept_lines: 4-55,58-59,62-77,81-171,174-182,185-201,209-234,242-290,296-310,319-322,326-343,347-351,355-366,369-376,379-386,388-391,393-396
+      evidence_rev: cb6fda456e04
+      line_rev: 2427e9a8c58d
+      kept_lines: 4-59,62-63,66-81,85-209,212-231,234-250,258-269,272-286,294-342,348-362,371-374,378-395,399-403,407-418,421-428,431-438,440-443,445-448
     - id: cmd/anchors/mapcmd/flow.spec.md
       kind: spec
-      rev: ba7bb1105463
-      updated_at: "2026-11-18"
+      rev: 2647f8e9fda9
+      updated_at: "2026-12-22"
       code: FLWOX
       file_code: FLWOX
       layer: spec
@@ -2849,21 +2849,21 @@ nodes:
       tags:
         - spec
         - comando
-      evidence_rev: aa5739163472
-      rule_revs: {FLWOX-B01: 11a741c21db4, FLWOX-B02: 3845ea05897a, FLWOX-B03: d91554a9c8c9, FLWOX-B04: 92dcfc68dd0f, FLWOX-B05: 0915cf8397ff, FLWOX-B06: 5214e0a68b95, FLWOX-B07: 0c6c3bc272cd, FLWOX-B08: 3be1c34a4b3f, FLWOX-B09: 85434fb4cf72, FLWOX-E01: 66b1bf6fe41a, FLWOX-E02: 86fc70c72351, FLWOX-E03: 229b0c243e7d, FLWOX-E04: 692f5abf2d29, FLWOX-I01: 6ef257136b29, FLWOX-X01: 800b84594991}
+      evidence_rev: 5226f3e58a2f
+      rule_revs: {FLWOX-B01: db249858d0dc, FLWOX-B02: 9f22377d0171, FLWOX-B03: d91554a9c8c9, FLWOX-B04: 92dcfc68dd0f, FLWOX-B05: 0915cf8397ff, FLWOX-B06: 5214e0a68b95, FLWOX-B07: d90b817b9d7c, FLWOX-B08: 3be1c34a4b3f, FLWOX-B09: 85434fb4cf72, FLWOX-B10: 8d2f787e1773, FLWOX-B11: 1300545b8a42, FLWOX-E01: 66b1bf6fe41a, FLWOX-E02: 86fc70c72351, FLWOX-E03: 229b0c243e7d, FLWOX-E04: 90c9b98aa929, FLWOX-I01: 8ab8c6ebbe3c, FLWOX-X01: 800b84594991}
       rest_rev: 0e0ce6f34551
     - id: cmd/anchors/mapcmd/flow_test.go
       kind: test
-      rev: ff27ed0f6715
-      updated_at: "2026-11-18"
+      rev: d64dcfe97ae5
+      updated_at: "2026-12-22"
       code: FLWOX
       file_code: FLTSA
       layer: teste
       tags:
         - test
-      evidence_rev: 8887b6169020
-      line_rev: 5ea656bd94f4
-      kept_lines: 4-15,19-39,42-57,59-83,85-125,127-170,173-194,196-207,209-226
+      evidence_rev: 3c0e73ccf765
+      line_rev: 459abb753803
+      kept_lines: 4-18,22-42,45-69,71-98,100-140,142-175,178-199,201-212,214-231,234-271
     - id: cmd/anchors/mapcmd/impact.feature
       kind: feature
       rev: 57567fa898a3
@@ -7937,37 +7937,37 @@ nodes:
       kept_lines: 4-53
     - id: internal/config/config.feature
       kind: feature
-      rev: ad2093425287
-      updated_at: "2026-12-12"
+      rev: 2cac28f6b733
+      updated_at: "2026-12-22"
       code: CNFGO
       file_code: CNFTC
       layer: feature
       tags:
         - feature
         - config
-      evidence_rev: 6623ca029105
-      line_rev: 0bab3a77df01
-      kept_lines: 7-711
+      evidence_rev: e8dc4fa1db34
+      line_rev: e8a067e827a2
+      kept_lines: 7-717
     - id: internal/config/config.go
       kind: code
-      rev: f7b833c923ec
-      updated_at: "2026-12-17"
+      rev: b08335f69058
+      updated_at: "2026-12-22"
       code: CNFGO
       file_code: CNCNC
       layer: config
       tags:
         - nucleo
         - config
-      evidence_rev: 437bcfa1c391
-      line_rev: 05c0f4050669
-      kept_lines: 4-29,31-32,36,45,49-50,68-69,80-81,95-96,102-103,120-124,126,129,131,133,136-139,143,146,150,153,159,162,165-168,174,180-182,185,188,192,195,197,201,204,208,219,223,227,231,235,240,244,250,253,257,261,264,267,270,274,277,279,281,283,286,289,292,299,303,315-316,321-322,324-325,328-329,331-333,335,341-343,345-346,356-357,364-366,384,394-395,399-400,404-405,416-417,426,435,445,461,464,466-468,474-480,486-492,498-501,503-506,508-518,522-524,531-534,540-553,555-564,575,578,581,585,589,594-596,615-616,619,621,626,632,636-638,652-653,661-677,680-703,706-707,709-723,728-731,743-744,755-757,770-784,786-794,797-800,833-834,840-841,863-864,866-867,876-879,883-888,896-904,910-918,921-940,943,949,953,958-960,967-968,982-984,997-999,1011,1015,1018,1022,1027-1029,1032-1033,1044-1045,1052-1053,1062-1063,1075-1076,1080-1081,1093-1096,1103-1104,1115-1116,1121-1122,1126-1127,1131-1132,1138-1139,1143-1144,1162-1163,1182-1183,1190-1191,1197-1198,1204,1209-1210,1217-1218,1223-1224,1231,1234-1235,1241-1242,1247-1248,1252-1253,1264-1265,1270-1271,1275-1277,1279-1281,1284-1286,1288-1291,1296,1299-1301,1304-1314,1317-1364,1366-1369,1374-1376,1378-1383,1385-1391,1393-1404,1408-1441,1443-1459,1464-1478,1480,1482-1484,1487-1497,1499-1510,1512-1516,1519-1520,1523-1539,1541-1555,1558-1559,1561-1567,1569-1573,1576-1589,1593-1606,1609-1612,1614,1618,1621-1623,1630-1641,1643-1644,1647-1648,1652-1653,1656-1657,1660-1661,1663,1666,1670,1675-1677,1679-1687,1692-1703,1709,1711,1713-1715,1723-1731,1733-1739,1750-1764,1767-1778,1780-1784,1787-1788,1791-1792,1795-1796,1800,1803-1804,1807,1810,1814,1817,1820,1823,1826,1830-1831,1835,1838,1840,1842,1845,1848,1851-1854,1862,1868,1872,1875,1878,1881,1886,1894,1907,1912,1916-1918,1927,1939,1945-1946,1952,1956,1959,1969-1970,1996,2000,2003-2004,2036,2055-2056,2085-2086,2101-2102,2106-2107,2125-2127,2130-2136,2147-2148,2154-2169,2172,2175,2186,2188-2190,2196-2199,2206-2210,2216-2217,2219-2220,2226-2227,2230-2231,2233-2237,2242-2249,2252-2266,2269-2280,2284-2308,2315-2330,2335-2336,2339-2371,2373-2374,2376-2381,2404-2408,2411-2425,2438-2530,2533-2537,2544-2549,2551-2552,2558-2578,2582-2588,2590-2591,2593-2594,2616-2641,2646-2677,2684-2690,2693-2712,2727-2942,2964-2993,2995-2997,3000-3005,3010-3018,3022-3045,3048-3081,3083,3086-3092,3095-3105,3109-3116,3118-3124,3128,3130,3136,3152,3158,3162-3164,3179,3188,3192,3195,3207,3214,3220,3225-3226,3229,3233,3236,3239,3245-3247,3249,3251,3253,3256-3258,3261-3272,3274-3280,3292-3316,3321-3346,3350-3357,3362-3379,3381-3382,3395-3401,3418-3432,3439-3440,3446-3447,3453-3454,3459-3470,3474,3476,3478-3480,3484-3498,3502-3519,3521,3524,3527,3531,3534-3536,3538-3539,3541-3547,3549-3558,3560,3562-3564,3566-3569,3571-3574,3578-3582,3585-3586,3589-3595,3599-3605,3608-3612,3615-3616,3619,3622,3625,3628,3631,3633-3636,3639-3648,3653-3671,3673,3675-3677,3684,3686-3687,3690-3691,3694-3695,3697-3701,3705-3717,3720-3724,3731-3733,3737-3741,3744-3782,3784-3790,3797-3813,3815-3846,3852-3886,3889-3907,3911-3934,3937-3943,3945-3957,3960-3966,3970-3982,3984,3986-3988,3990-3996,4000-4004,4006-4012,4017-4022,4024,4026,4029,4032-4034,4037-4078,4081-4092,4096-4101,4104-4109,4111-4121,4125-4148,4150-4151,4153-4161,4164-4184,4187-4191,4193-4207,4209-4219,4221-4235,4239-4242,4245-4251,4254-4264,4267-4268,4270-4279
+      evidence_rev: e8e9c0719b57
+      line_rev: fa493fcb7f66
+      kept_lines: 4-29,31-32,36,45,49-50,68-69,80-81,95-96,102-103,120-124,126,129,131,133,136-139,143,146,150,153,159,162,165-168,174,180-182,185,188,192,195,197,201,204,208,219,223,227,231,235,240,244,250,253,257,261,264,267,270,274,277,279,281,283,286,289,292,299,303,315-316,321-322,324,328-329,332-333,335-337,339,345-347,349-350,360-361,368-370,388,398-399,403-404,408-409,420-421,430,439,449,465,468,470-472,478-484,490-496,502-505,507-510,512-522,526-528,535-538,544-557,559-568,579,582,585,589,593,598-600,619-620,623,625,630,636,640-642,656-657,665-681,684-707,710-711,713-727,732-735,747-748,759-761,774-788,790-798,801-804,837-838,844-845,867-868,870-871,880-883,887-892,900-908,914-922,925-944,947,953,957,962-964,971-972,986-988,1001-1003,1015,1019,1022,1026,1031-1033,1036-1037,1048-1049,1056-1057,1066-1067,1079-1080,1084-1085,1097-1100,1107-1108,1119-1120,1125-1126,1130-1131,1135-1136,1142-1143,1147-1148,1166-1167,1186-1187,1194-1195,1201-1202,1208,1213-1214,1221-1222,1227-1228,1235,1238-1239,1245-1246,1251-1252,1256-1257,1268-1269,1274-1275,1279-1281,1283-1285,1288-1290,1292-1295,1300,1303-1305,1308-1318,1321-1368,1370-1373,1378-1380,1382-1387,1389-1395,1397-1408,1412-1445,1447-1463,1468-1482,1484,1486-1488,1491-1501,1503-1514,1516-1520,1523-1524,1527-1543,1545-1559,1562-1563,1565-1571,1573-1577,1580-1593,1597-1610,1613-1616,1618,1622,1625-1627,1634-1645,1647-1648,1651-1652,1656-1657,1660-1661,1664-1665,1667,1670,1674,1679-1681,1683-1691,1696-1707,1713,1715,1717-1719,1727-1735,1737-1743,1754-1768,1771-1782,1784-1788,1791-1792,1795-1796,1799-1800,1804,1807-1808,1811,1814,1818,1821,1824,1827,1830,1834-1835,1839,1842,1844,1846,1849,1852,1855-1858,1866,1872,1876,1879,1882,1885,1890,1898,1911,1916,1920-1922,1931,1943,1949-1950,1956,1960,1963,1973-1974,2000,2004,2007-2008,2040,2059-2060,2089-2090,2105-2106,2110-2111,2129-2131,2134-2140,2151-2152,2158-2173,2176,2179,2190,2192-2194,2200-2203,2210-2214,2220-2221,2223-2224,2230-2231,2234-2235,2237-2241,2246-2253,2256-2270,2273-2284,2288-2312,2319-2334,2339-2340,2343-2375,2377-2378,2380-2385,2408-2412,2415-2429,2442-2534,2537-2541,2548-2553,2555-2556,2562-2582,2586-2592,2594-2595,2597-2598,2620-2645,2650-2681,2688-2694,2697-2716,2731-2946,2968-2997,2999-3001,3004-3009,3014-3022,3026-3049,3052-3085,3087,3090-3096,3099-3109,3113-3120,3122-3128,3132,3134,3140,3156,3162,3166-3168,3183,3192,3196,3199,3211,3218,3224,3229-3230,3233,3237,3240,3243,3249-3251,3253,3255,3257,3260-3262,3265-3276,3278-3284,3296-3320,3325-3350,3354-3361,3366-3383,3385-3386,3399-3405,3422-3436,3443-3444,3450-3451,3457-3458,3463-3474,3478,3480,3482-3484,3488-3502,3506-3523,3525,3528,3531,3535,3538-3540,3542-3543,3545-3551,3553-3562,3564,3566-3568,3570-3573,3575-3578,3582-3586,3589-3590,3593-3599,3603-3609,3612-3616,3619-3620,3623,3626,3629,3632,3635,3637-3640,3643-3652,3657-3675,3677,3679-3681,3688,3690-3691,3694-3695,3698-3699,3701-3705,3709-3721,3724-3728,3735-3737,3741-3745,3748-3786,3788-3794,3801-3817,3819-3850,3856-3890,3893-3911,3915-3938,3941-3947,3949-3961,3964-3970,3974-3986,3988,3990-3992,3994-4000,4004-4008,4010-4016,4021-4026,4028,4030,4033,4036-4038,4041-4082,4085-4096,4100-4105,4108-4113,4115-4125,4129-4152,4154-4155,4157-4165,4168-4188,4191-4195,4197-4211,4213-4223,4225-4239,4243-4246,4249-4255,4258-4268,4271-4272,4274-4283,4285,4287-4289,4292-4298
       coverage_directives: 1d9440f3725f
       resources:
         - db:transactions`).
     - id: internal/config/config.spec.md
       kind: spec
-      rev: e0d2329b0d7c
-      updated_at: "2026-12-12"
+      rev: 15a82cfc3e34
+      updated_at: "2026-12-22"
       code: CNFGO
       file_code: CNFGO
       layer: spec
@@ -7975,21 +7975,21 @@ nodes:
       tags:
         - spec
         - config
-      evidence_rev: "545113680647"
-      rule_revs: {CNFGO-B01: d9f456b53192, CNFGO-B02: 8026f937c0db, CNFGO-B03: 0575531a04d7, CNFGO-B04: cccd774b4108, CNFGO-B05: 5a963110e716, CNFGO-B06: 6fe46cdc8bb0, CNFGO-B07: 9ba51525122c, CNFGO-B08: 99e5ecd4941e, CNFGO-B09: 2cf92c9f360e, CNFGO-B10: 86640b798e66, CNFGO-B11: 6b51d120e4a1, CNFGO-B12: 785797d30776, CNFGO-B13: deca57c7f9b6, CNFGO-B14: 9758df72fe40, CNFGO-B15: ff35fdbb49d0, CNFGO-B16: a7bf8dde36ec, CNFGO-B17: e33cdd1ff388, CNFGO-B18: 78b523b23bdc, CNFGO-B19: b8674063da3e, CNFGO-B20: f4ab3848b746, CNFGO-B21: 91aac2ebce6a, CNFGO-B22: 892a8e757f67, CNFGO-B23: e907598e07ad, CNFGO-B24: 383d128289bd, CNFGO-B25: 26a47d38ce22, CNFGO-B26: b41c652b378d, CNFGO-B27: 0a18f4374b06, CNFGO-B28: bd413ca87600, CNFGO-B29: 714ff8e84e81, CNFGO-B30: 0c904a7eb563, CNFGO-B31: a4ac98075ea2, CNFGO-B32: 986d9758b001, CNFGO-B33: ded5bde50507, CNFGO-B34: 94c031ae2a23, CNFGO-B35: 8ce8b1145862, CNFGO-B36: f94beb507ea5, CNFGO-B37: dd0007c5504c, CNFGO-B38: 99cf00953418, CNFGO-B39: 743c337ba236, CNFGO-B40: 468b3c19f48f, CNFGO-B41: 9dfcc5352633, CNFGO-B42: cfb0f41ac605, CNFGO-B43: 5aa7baf6375c, CNFGO-B44: f7b569d63d41, CNFGO-B45: 151ef21d8c4f, CNFGO-B46: 41eb56f65057, CNFGO-B47: b884bd1d4c81, CNFGO-B48: 12b09ed3aa92, CNFGO-B49: 39e0d7714ec8, CNFGO-B50: fba10997b9b3, CNFGO-B51: 23a3b343aef6, CNFGO-B52: "432019972769", CNFGO-B53: 6f185c679781, CNFGO-B54: c61ecac14dae, CNFGO-B55: 1c4e6db2d05e, CNFGO-B56: 8ea3b3824b73, CNFGO-B57: 140996514f72, CNFGO-B58: 78a4d454f973, CNFGO-B59: da5bf473ef58, CNFGO-B60: 1f0f4f675bfa, CNFGO-B61: eb505c9f7c07, CNFGO-B62: e89dbce42131, CNFGO-B63: 6cd5ae89f1e8, CNFGO-B64: 6d511558ab36, CNFGO-B65: 9a61e3da7352, CNFGO-B66: 84bcbe7e10b3, CNFGO-B67: c35dcb47d8c5, CNFGO-B68: 663baec6672a, CNFGO-B69: a669b39e0af3, CNFGO-B70: ee85f7f77d9e, CNFGO-B71: 74fb940a22df, CNFGO-B72: 7e33c0d79c2d, CNFGO-B73: c69d9597d5d3, CNFGO-B74: 5e8a61eee494, CNFGO-B75: 765dcad0270a, CNFGO-B76: d8970283a579, CNFGO-B77: 8d5dd8b13cca, CNFGO-B78: 121e78737b9c, CNFGO-B79: 883a8e6e91af, CNFGO-B80: 3eb313de02ad, CNFGO-B81: ac06a066f13a, CNFGO-B82: b4cee5005758, CNFGO-B83: 637fded59296, CNFGO-B84: af218317b4d8, CNFGO-B85: 8230e66093b0, CNFGO-B86: 725a01a585d1, CNFGO-B87: d5bd61917cdb, CNFGO-B88: 58c8e7702681, CNFGO-B89: 5f482085e4c8, CNFGO-B90: b5c163f02b47, CNFGO-B91: b48877ebe9ec, CNFGO-B92: 3a8f5ca4fc71, CNFGO-B93: ae91b5210e5f, CNFGO-B94: 6895cc55a736, CNFGO-B95: c34e7cd33f6b, CNFGO-B96: 782e9b084488, CNFGO-B97: e938aa4727c0, CNFGO-E01: dd74371c8159, CNFGO-E02: 30938fe13f6c, CNFGO-E03: 9ab5fc80a9ac, CNFGO-E04: c24a3a7183e4, CNFGO-E05: aa2025f79a71, CNFGO-E06: 62f8f9e3ba3d, CNFGO-E07: 2a12b32f60cf, CNFGO-E08: 6dc6d91d624a, CNFGO-E09: 9034c82943a5, CNFGO-E10: e5513d068619, CNFGO-E11: 5ba58ad7fc46, CNFGO-E12: 2867da4c8d2b, CNFGO-E13: 4df6f767d805, CNFGO-E14: 48a4d97c78ba, CNFGO-E15: 022f18f52c7c, CNFGO-E16: ad145fe19331, CNFGO-E17: 77a898b376aa, CNFGO-E18: 6c5a08886ce6, CNFGO-E19: 090b7012bf4b, CNFGO-E20: c25492a25ccc, CNFGO-E21: 1f48378665f7, CNFGO-I01: 958d6708d567, CNFGO-I02: 155c2bd16cdd, CNFGO-I03: a3376440a918, CNFGO-X01: 654cf93d7231, CNFGO-X02: 428fe4f1cb4c}
+      evidence_rev: b7e56a53a70c
+      rule_revs: {CNFGO-B01: d9f456b53192, CNFGO-B02: 8026f937c0db, CNFGO-B03: 0575531a04d7, CNFGO-B04: cccd774b4108, CNFGO-B05: 5a963110e716, CNFGO-B06: 6fe46cdc8bb0, CNFGO-B07: 9ba51525122c, CNFGO-B08: 99e5ecd4941e, CNFGO-B09: 2cf92c9f360e, CNFGO-B10: 86640b798e66, CNFGO-B11: 6b51d120e4a1, CNFGO-B12: 785797d30776, CNFGO-B13: deca57c7f9b6, CNFGO-B14: 9758df72fe40, CNFGO-B15: ff35fdbb49d0, CNFGO-B16: a7bf8dde36ec, CNFGO-B17: e33cdd1ff388, CNFGO-B18: 78b523b23bdc, CNFGO-B19: b8674063da3e, CNFGO-B20: f4ab3848b746, CNFGO-B21: 91aac2ebce6a, CNFGO-B22: 892a8e757f67, CNFGO-B23: e907598e07ad, CNFGO-B24: 383d128289bd, CNFGO-B25: 26a47d38ce22, CNFGO-B26: b41c652b378d, CNFGO-B27: 0a18f4374b06, CNFGO-B28: bd413ca87600, CNFGO-B29: 714ff8e84e81, CNFGO-B30: 0c904a7eb563, CNFGO-B31: a4ac98075ea2, CNFGO-B32: 986d9758b001, CNFGO-B33: ded5bde50507, CNFGO-B34: 94c031ae2a23, CNFGO-B35: 8ce8b1145862, CNFGO-B36: f94beb507ea5, CNFGO-B37: dd0007c5504c, CNFGO-B38: 99cf00953418, CNFGO-B39: 743c337ba236, CNFGO-B40: 468b3c19f48f, CNFGO-B41: 9dfcc5352633, CNFGO-B42: cfb0f41ac605, CNFGO-B43: 5aa7baf6375c, CNFGO-B44: f7b569d63d41, CNFGO-B45: 151ef21d8c4f, CNFGO-B46: 41eb56f65057, CNFGO-B47: b884bd1d4c81, CNFGO-B48: 12b09ed3aa92, CNFGO-B49: 39e0d7714ec8, CNFGO-B50: fba10997b9b3, CNFGO-B51: 23a3b343aef6, CNFGO-B52: "432019972769", CNFGO-B53: 6f185c679781, CNFGO-B54: c61ecac14dae, CNFGO-B55: 1c4e6db2d05e, CNFGO-B56: 8ea3b3824b73, CNFGO-B57: 140996514f72, CNFGO-B58: 78a4d454f973, CNFGO-B59: da5bf473ef58, CNFGO-B60: 1f0f4f675bfa, CNFGO-B61: eb505c9f7c07, CNFGO-B62: e89dbce42131, CNFGO-B63: 6cd5ae89f1e8, CNFGO-B64: 6d511558ab36, CNFGO-B65: 9a61e3da7352, CNFGO-B66: 84bcbe7e10b3, CNFGO-B67: c35dcb47d8c5, CNFGO-B68: 663baec6672a, CNFGO-B69: a669b39e0af3, CNFGO-B70: ee85f7f77d9e, CNFGO-B71: 74fb940a22df, CNFGO-B72: 7e33c0d79c2d, CNFGO-B73: c69d9597d5d3, CNFGO-B74: 5e8a61eee494, CNFGO-B75: 765dcad0270a, CNFGO-B76: d8970283a579, CNFGO-B77: 8d5dd8b13cca, CNFGO-B78: 121e78737b9c, CNFGO-B79: 883a8e6e91af, CNFGO-B80: 3eb313de02ad, CNFGO-B81: ac06a066f13a, CNFGO-B82: b4cee5005758, CNFGO-B83: 637fded59296, CNFGO-B84: af218317b4d8, CNFGO-B85: 8230e66093b0, CNFGO-B86: 725a01a585d1, CNFGO-B87: d5bd61917cdb, CNFGO-B88: 58c8e7702681, CNFGO-B89: 5f482085e4c8, CNFGO-B90: b5c163f02b47, CNFGO-B91: b48877ebe9ec, CNFGO-B92: 3a8f5ca4fc71, CNFGO-B93: ae91b5210e5f, CNFGO-B94: 6895cc55a736, CNFGO-B95: c34e7cd33f6b, CNFGO-B96: 782e9b084488, CNFGO-B97: e938aa4727c0, CNFGO-B98: 940b196f2bc2, CNFGO-E01: dd74371c8159, CNFGO-E02: 30938fe13f6c, CNFGO-E03: 9ab5fc80a9ac, CNFGO-E04: c24a3a7183e4, CNFGO-E05: aa2025f79a71, CNFGO-E06: 62f8f9e3ba3d, CNFGO-E07: 2a12b32f60cf, CNFGO-E08: 6dc6d91d624a, CNFGO-E09: 9034c82943a5, CNFGO-E10: e5513d068619, CNFGO-E11: 5ba58ad7fc46, CNFGO-E12: 2867da4c8d2b, CNFGO-E13: 4df6f767d805, CNFGO-E14: 48a4d97c78ba, CNFGO-E15: 022f18f52c7c, CNFGO-E16: ad145fe19331, CNFGO-E17: 77a898b376aa, CNFGO-E18: 6c5a08886ce6, CNFGO-E19: 090b7012bf4b, CNFGO-E20: c25492a25ccc, CNFGO-E21: 1f48378665f7, CNFGO-I01: 958d6708d567, CNFGO-I02: 155c2bd16cdd, CNFGO-I03: a3376440a918, CNFGO-X01: 654cf93d7231, CNFGO-X02: 428fe4f1cb4c}
       rest_rev: 2e20c200af35
     - id: internal/config/config_test.go
       kind: test
-      rev: 91ec0968a4cf
-      updated_at: "2026-12-12"
+      rev: 6e751e2522a6
+      updated_at: "2026-12-22"
       code: CNFGO
       file_code: CNTSC
       layer: teste
       tags:
         - test
-      evidence_rev: 36372e374b6a
-      line_rev: 88ba3a62e3e4
-      kept_lines: 4-20,22-30,32,36-46,48-58,61-81,83-93,97-116,118-136,138-152,154-159,161-167,169-174,177-192,195-208,211-229,233-254,256-281,283-293,295-302,305-318,320-328,330-356,358-368,371-383,385-621,625-650,652,654-668,670-685,687-705,707-720,723-738,740-755,758-798,800,802-878,881-902,904-911,913-930,932,934-944,946-959,961-982,985-1000,1002,1005-1022,1024-1034,1036-1051,1053-1057,1059-1066,1068-1141,1144-1175,1177,1180-1196,1198-1205,1207-1214,1216-1223,1225-1240,1242-1249,1251-1264,1267-1285,1287-1299,1302-1313,1315-1324,1327-1334,1336-1351,1353-1360,1363-1381,1383-1390,1392-1425,1427-1446,1451-1465,1467-1503,1506-1529,1531-2316,2319-2446
+      evidence_rev: e90311a1af14
+      line_rev: 4de97606b955
+      kept_lines: 4-20,22-30,32,36-46,48-58,61-81,83-93,97-116,118-136,138-152,154-159,161-167,169-174,177-192,195-208,211-229,233-254,256-281,283-293,295-302,305-318,320-328,330-356,358-368,371-383,385-621,625-650,652,654-668,670-685,687-705,707-720,723-738,740-755,758-798,800,802-878,881-902,904-911,913-930,932,934-944,946-959,961-982,985-1000,1002,1005-1022,1024-1034,1036-1051,1053-1057,1059-1066,1068-1141,1144-1175,1177,1180-1196,1198-1205,1207-1214,1216-1223,1225-1240,1242-1249,1251-1264,1267-1285,1287-1299,1302-1313,1315-1324,1327-1334,1336-1351,1353-1360,1363-1381,1383-1390,1392-1425,1427-1446,1451-1465,1467-1503,1506-1529,1531-2316,2319-2461
     - id: internal/config/containers.feature
       kind: feature
       rev: 7ee953bb5229
@@ -10051,33 +10051,33 @@ nodes:
       kept_lines: 4-205
     - id: internal/flowx/build.feature
       kind: feature
-      rev: 2e3e62e83060
-      updated_at: "2026-11-18"
+      rev: b5787936db9d
+      updated_at: "2026-12-22"
       code: FLBLF
       file_code: BLFTB
       layer: feature
       tags:
         - feature
         - apoio
-      evidence_rev: 43aa7f53d70e
-      line_rev: 660974da545b
-      kept_lines: 7-64
+      evidence_rev: 89e64e9b4b95
+      line_rev: c1cd1a97cfac
+      kept_lines: 7-88
     - id: internal/flowx/build.go
       kind: code
-      rev: 263ba624eb86
-      updated_at: "2026-12-05"
+      rev: 8c97646ad80a
+      updated_at: "2026-12-22"
       code: FLBLF
       file_code: BLAPB
       layer: apoio
       tags:
         - apoio
-      evidence_rev: 239910113ba3
-      line_rev: d10b256dcb13
-      kept_lines: 4-18,23-24,32-33,35-44,55-58,64-65,82-85,90-91,96-99,103-113,116-117,121-137,140-161,167-188,193-209,217-218,220-236,238-249,252-263,266-277
+      evidence_rev: 8209de6d639a
+      line_rev: 1634dc6f0a4a
+      kept_lines: 4-18,23-24,32-33,35-44,55-58,64-65,82-85,90-91,93-94,99-102,106-116,119-120,124-140,143-164,170-192,197-213,221-222,224-240,242-253,256-267,270-281,283-294
     - id: internal/flowx/build.spec.md
       kind: spec
-      rev: b2940a8c20d9
-      updated_at: "2026-11-18"
+      rev: 78436ea529db
+      updated_at: "2026-12-22"
       code: FLBLF
       file_code: FLBLF
       layer: spec
@@ -10085,50 +10085,113 @@ nodes:
       tags:
         - spec
         - apoio
-      evidence_rev: 78fa7c7cedd0
-      rule_revs: {FLBLF-B01: 48922f372b5e, FLBLF-B02: b2447d1dc2c4, FLBLF-B03: cfd55c811a5a, FLBLF-B04: 60b8bc24b04e, FLBLF-B05: f3f733c28c93, FLBLF-B06: 79bb0bb26f41, FLBLF-B07: e71081124218, FLBLF-B08: 2dad8fa7ed6b, FLBLF-E01: 3eb115fa5c36}
-      rest_rev: 5c72a179aaa0
+      evidence_rev: fc19f5a4f181
+      rule_revs: {FLBLF-B01: 48922f372b5e, FLBLF-B02: b2447d1dc2c4, FLBLF-B03: cfd55c811a5a, FLBLF-B04: 60b8bc24b04e, FLBLF-B05: f3f733c28c93, FLBLF-B06: 79bb0bb26f41, FLBLF-B07: e71081124218, FLBLF-B08: 2dad8fa7ed6b, FLBLF-B09: f46ba35434b2, FLBLF-B10: e28cc3bd85b1, FLBLF-B11: 54cb71a3bd18, FLBLF-B12: 5c78e57dfdde, FLBLF-E01: 3eb115fa5c36}
+      rest_rev: 115e003c0f7e
     - id: internal/flowx/build_test.go
       kind: test
-      rev: a03d427558d3
-      updated_at: "2026-11-18"
+      rev: d479ceed3c1f
+      updated_at: "2026-12-22"
       code: FLBLF
       file_code: BLTSB
       layer: teste
       tags:
         - test
-      evidence_rev: 0796a3d88345
-      line_rev: d4bdc84b9874
-      kept_lines: 4-15,17-60,63-76,78-82,85-96,98-105,109-124,131-148,151-155,161-163,165-231,234-244,246-251,253-258,260-269,271-278
+      evidence_rev: e0ecf0eeca07
+      line_rev: fa07ceb32177
+      kept_lines: 4-15,17-60,63-76,78-82,85-96,98-105,109-124,131-148,151-155,161-163,165-231,234-244,246-251,253-258,260-269,271-278,280-283,285-302,304-314,316-323,325-360,363-382
+    - id: internal/flowx/defaults.go
+      kind: code
+      rev: ad24e39d08c8
+      updated_at: "2026-12-22"
+      code: FLBLF
+      file_code: DFLTS
+      layer: apoio
+      tags:
+        - apoio
+      evidence_rev: 3e0e625ab4ce
+      line_rev: cf443b610b83
+      kept_lines: 4-21,28-29,32-33,35,37-41,44-59,63-70,72-79,83-91,93-128,130-163,166-191,194-211,216-264
+    - id: internal/flowx/document.feature
+      kind: feature
+      rev: 1d1c693afcb5
+      updated_at: "2026-12-22"
+      code: FLDCF
+      file_code: DCMNC
+      layer: feature
+      tags:
+        - feature
+        - apoio
+      evidence_rev: 60756c0ef2a8
+      line_rev: 16bc3ce37c30
+      kept_lines: 7-53
+    - id: internal/flowx/document.go
+      kind: code
+      rev: 5ef4f11140d2
+      updated_at: "2026-12-22"
+      code: FLDCF
+      file_code: DCMNT
+      layer: apoio
+      tags:
+        - apoio
+      evidence_rev: 08b71cfbe20e
+      line_rev: f22a13c7bc40
+      kept_lines: 4-12,14-15,17-18,21-29,31-40,42-51,54-62,64-73,75-80,83-95,97-157,159-164,167-169,171-191
+    - id: internal/flowx/document.spec.md
+      kind: spec
+      rev: 3dc64dc0f6e5
+      updated_at: "2026-12-22"
+      code: FLDCF
+      file_code: FLDCF
+      layer: spec
+      code_declared: true
+      tags:
+        - spec
+        - apoio
+      evidence_rev: 25c963c88319
+      rule_revs: {FLDCF-B01: 58b73dcc0ce1, FLDCF-B02: 2b22252f887c, FLDCF-B03: ae3590822281, FLDCF-B04: deb0c06105b3, FLDCF-B05: c023b7dcf7b9, FLDCF-B06: 6222a89ac170, FLDCF-B07: ba9fb283c06b}
+      rest_rev: c2bfae8619cc
+    - id: internal/flowx/document_test.go
+      kind: test
+      rev: 2481381cf0af
+      updated_at: "2026-12-22"
+      code: FLDCF
+      file_code: DCMND
+      layer: teste
+      tags:
+        - test
+      evidence_rev: 84823df53d2f
+      line_rev: 4ac672cf6db3
+      kept_lines: 4-126
     - id: internal/flowx/model.feature
       kind: feature
-      rev: eccd519c0a8c
-      updated_at: "2026-11-18"
+      rev: 2ddf3b3ed054
+      updated_at: "2026-12-22"
       code: FLMDF
       file_code: MDFTM
       layer: feature
       tags:
         - feature
         - apoio
-      evidence_rev: d46d14270724
-      line_rev: ea03269f319f
-      kept_lines: 7-70
+      evidence_rev: 2fb0f42df0d9
+      line_rev: ecd0dade6e02
+      kept_lines: 7-94
     - id: internal/flowx/model.go
       kind: code
-      rev: a8eaca580b59
-      updated_at: "2026-11-18"
+      rev: b77d752524f7
+      updated_at: "2026-12-22"
       code: FLMDF
       file_code: MDAPM
       layer: apoio
       tags:
         - apoio
-      evidence_rev: b86b42870c86
-      line_rev: 66eb3693284a
-      kept_lines: 4,25-33,43-44,46-47,49-50,52-53,58-70,72-83,88-100,103-117,123-128,131-140,146,148-155,161-165,175-200,213-231,237-253
+      evidence_rev: 3c09a35e7057
+      line_rev: 2bb8ffec1af7
+      kept_lines: 4,25-33,43-44,46-47,49-50,52-53,58-70,72-83,88-100,103-117,123-128,131-140,146,148-155,161-165,175-200,213-231,237-253,257-271,274-281,284-296,298-302,306-330,332-344,348-364
     - id: internal/flowx/model.spec.md
       kind: spec
-      rev: c3188a12e3fe
-      updated_at: "2026-11-18"
+      rev: 0c046c432b05
+      updated_at: "2026-12-22"
       code: FLMDF
       file_code: FLMDF
       layer: spec
@@ -10136,21 +10199,21 @@ nodes:
       tags:
         - spec
         - apoio
-      evidence_rev: 06aa2994eb9b
-      rule_revs: {FLMDF-B01: a5e8e8b6c8cd, FLMDF-B02: b087f8e9c003, FLMDF-B03: de0a7ef9f041, FLMDF-B04: 66e50cfb1c8f, FLMDF-B05: 8dfa5feaea94, FLMDF-B06: 05dbe42dcfd6, FLMDF-B07: 16aaa0460e42, FLMDF-B08: 51da7293ea85, FLMDF-B09: 5bbeae136822, FLMDF-X01: 32f7bbfc9f83}
+      evidence_rev: 14d49c841f68
+      rule_revs: {FLMDF-B01: a5e8e8b6c8cd, FLMDF-B02: b087f8e9c003, FLMDF-B03: de0a7ef9f041, FLMDF-B04: 66e50cfb1c8f, FLMDF-B05: 8dfa5feaea94, FLMDF-B06: 05dbe42dcfd6, FLMDF-B07: 16aaa0460e42, FLMDF-B08: 51da7293ea85, FLMDF-B09: 5bbeae136822, FLMDF-B10: f2a6607cdee6, FLMDF-B11: f7f79cd7c531, FLMDF-B12: 55bbecafc8f1, FLMDF-B13: d4e1ef997d88, FLMDF-X01: 32f7bbfc9f83}
       rest_rev: c6afd33d6d59
     - id: internal/flowx/model_test.go
       kind: test
-      rev: 6030188e5b25
-      updated_at: "2026-11-18"
+      rev: 12dffbd15a89
+      updated_at: "2026-12-22"
       code: FLMDF
       file_code: MDTSM
       layer: teste
       tags:
         - test
-      evidence_rev: 8525f04d31bb
-      line_rev: e41dee29e05e
-      kept_lines: 4-15,18-28,31-40,43-52,56-74,77-83,85-171
+      evidence_rev: 617bc1eb6964
+      line_rev: 0dd7dbfe3331
+      kept_lines: 4-15,18-28,31-40,43-52,56-74,77-83,85-171,173-227
     - id: internal/gate/api_spec.feature
       kind: feature
       rev: 9b9c343cbbb6
@@ -16782,21 +16845,21 @@ nodes:
       kept_lines: 4-26,28-55,57-79,81-96,98-107,109-131,133-151,153-308
     - id: internal/health/health.feature
       kind: feature
-      rev: 4f26580ca349
-      updated_at: "2026-12-21"
+      rev: 4792ffde7d33
+      updated_at: "2026-12-22"
       code: DCTRO
       file_code: HLFTH
       layer: feature
       tags:
         - feature
         - infra
-      evidence_rev: 9086a1d4d09e
-      line_rev: 527aef245067
-      kept_lines: 7-264
+      evidence_rev: cdc4505f4096
+      line_rev: 8dd1fd5f7e1a
+      kept_lines: 7-270
     - id: internal/health/health.go
       kind: code
-      rev: bcb6e8b68873
-      updated_at: "2026-12-21"
+      rev: 585f2f167d7f
+      updated_at: "2026-12-22"
       code: DCTRO
       file_code: HLINH
       layer: infra
@@ -16804,13 +16867,13 @@ nodes:
         - infra
       regime: comportamental
       shared_code: true
-      evidence_rev: 88b0af474086
-      line_rev: 828ae4d5ad31
-      kept_lines: 4,11-31,33-39,41-47,49-55,57-66,69-108,116,119-125,130-134,137-154,160-170,173-191,196-199,201-207,209-215,217-224,226-229,231-237,243,245-247,249-256,258-259,264-278,282-292,295-297,299-304,309-332,335-350,355-382,387-408,411-412,416-417,421-431,438-456,458-460,462-465,467-471,473-480,484-489,491-493,495-498,500-501,505-517,519-525,542-544,547-569,574-603,610-629,643-663,667-683,691-704,719-722,727-739,742-747,751-764,777-787,789-797,801-805,807-813,815-822,825-837,841-856,864-885,896-916
+      evidence_rev: 0c1774417681
+      line_rev: 3513ddef9b1f
+      kept_lines: 4,11-32,34-40,42-48,50-56,58-67,70-110,118,121-127,132-136,139-156,162-172,175-193,198-201,203-209,211-217,219-226,228-231,233-239,245,247-249,251-258,260-261,266-280,284-294,297-299,301-306,311-334,337-352,357-384,389-410,413-428,431-432,436-437,441-451,458-476,478-480,482-485,487-491,493-500,504-509,511-513,515-518,520-521,525-537,539-545,562-564,567-589,594-623,630-649,663-683,687-703,711-724,739-742,747-759,762-767,771-784,797-807,809-817,821-825,827-833,835-842,845-857,861-876,884-905,916-936
     - id: internal/health/health.spec.md
       kind: spec
-      rev: bd9e2e190b10
-      updated_at: "2026-12-21"
+      rev: 5f7676b2e8dc
+      updated_at: "2026-12-22"
       code: DCTRO
       file_code: DCTRO
       layer: spec
@@ -16819,21 +16882,21 @@ nodes:
         - spec
         - infra
       shared_code: true
-      evidence_rev: c26cedd26678
-      rule_revs: {DCTRO-B01: 7a5baa822c01, DCTRO-B02: c5079ac075f8, DCTRO-B03: 7f663503753c, DCTRO-B04: 202eaa953752, DCTRO-B05: bcfd67692c96, DCTRO-B06: 76a2c09130b5, DCTRO-B07: 7d92f3e1623f, DCTRO-B08: 91a8f8e1ae3e, DCTRO-B09: 8a133a327be6, DCTRO-B10: 43d9b87ee0a6, DCTRO-B11: c4527cb0e14c, DCTRO-B12: 503c1b10fa11, DCTRO-B13: 8c0dbab1cb19, DCTRO-B14: 56a97d228fb3, DCTRO-B15: a77109d53043, DCTRO-B16: b4c95c27e314, DCTRO-B17: 12f8158733e6, DCTRO-B18: fe86113670c4, DCTRO-B19: 05f9223ff9fc, DCTRO-B20: 56ae3989b642, DCTRO-B21: 327c3de4028d, DCTRO-B22: c2f35e3accb7, DCTRO-B23: eb8130f44080, DCTRO-B24: 656db926c337, DCTRO-B25: bfb4245cc867, DCTRO-B26: 5dfb4f908c36, DCTRO-B27: ca8fd500292a, DCTRO-B28: f86a299fded8, DCTRO-B29: 191b83b0573a, DCTRO-B30: f80129bd0491, DCTRO-B31: b48adaa0f243, DCTRO-B32: a6188aa68c63, DCTRO-B33: d1c19589da0d, DCTRO-B34: 480fcf18c72e, DCTRO-B35: 474bbcb98535, DCTRO-B36: 7519cf974adf, DCTRO-B37: 66e9968d93c8, DCTRO-B38: 3ded3268de75, DCTRO-B39: 522e2537ae8b, DCTRO-B40: 947e4f4b80cd, DCTRO-I01: 0aa5c917b4cd, DCTRO-X01: 9f04eeed00b9}
+      evidence_rev: 8c7127c2e740
+      rule_revs: {DCTRO-B01: 7a5baa822c01, DCTRO-B02: c5079ac075f8, DCTRO-B03: 7f663503753c, DCTRO-B04: 202eaa953752, DCTRO-B05: bcfd67692c96, DCTRO-B06: 76a2c09130b5, DCTRO-B07: 7d92f3e1623f, DCTRO-B08: 91a8f8e1ae3e, DCTRO-B09: 8a133a327be6, DCTRO-B10: 43d9b87ee0a6, DCTRO-B11: c4527cb0e14c, DCTRO-B12: 503c1b10fa11, DCTRO-B13: 8c0dbab1cb19, DCTRO-B14: 56a97d228fb3, DCTRO-B15: a77109d53043, DCTRO-B16: b4c95c27e314, DCTRO-B17: 12f8158733e6, DCTRO-B18: fe86113670c4, DCTRO-B19: 05f9223ff9fc, DCTRO-B20: 56ae3989b642, DCTRO-B21: 327c3de4028d, DCTRO-B22: c2f35e3accb7, DCTRO-B23: eb8130f44080, DCTRO-B24: 656db926c337, DCTRO-B25: bfb4245cc867, DCTRO-B26: 5dfb4f908c36, DCTRO-B27: ca8fd500292a, DCTRO-B28: f86a299fded8, DCTRO-B29: 191b83b0573a, DCTRO-B30: f80129bd0491, DCTRO-B31: b48adaa0f243, DCTRO-B32: a6188aa68c63, DCTRO-B33: d1c19589da0d, DCTRO-B34: 480fcf18c72e, DCTRO-B35: 474bbcb98535, DCTRO-B36: 7519cf974adf, DCTRO-B37: 66e9968d93c8, DCTRO-B38: 3ded3268de75, DCTRO-B39: 522e2537ae8b, DCTRO-B40: 947e4f4b80cd, DCTRO-B41: 099f8e446f39, DCTRO-I01: 0aa5c917b4cd, DCTRO-X01: 9f04eeed00b9}
       rest_rev: 14a61c0b147c
     - id: internal/health/health_test.go
       kind: test
-      rev: a50758cc8754
-      updated_at: "2026-12-21"
+      rev: 62b8cc3e051c
+      updated_at: "2026-12-22"
       code: DCTRO
       file_code: HLTSA
       layer: teste
       tags:
         - test
-      evidence_rev: 33a2f7e992f7
-      line_rev: c6c879d63390
-      kept_lines: 4-31,34-36,38-91,93-101,103-107,109-174,176-177,179-180,182-183,185,187-193,196-198,200-213,216-263,267-286,291-308,311-315,317,320-328,331-345,347-354,356-370,372-389,392-405,408-429,433-434,437-446,448-454,456-469,472-488,491-502,504-508,511-523,525-530,532-584,586-616,619-648,652-711,713-736,738-796,799-846,848-1015
+      evidence_rev: 85c1e9400fdc
+      line_rev: d2ecdeff61fd
+      kept_lines: 4-31,34-36,38-91,93-101,103-107,109-174,176-177,179-180,182-183,185,187-193,196-198,200-213,216-263,267-286,291-308,311-315,317,320-328,331-345,347-354,356-370,372-389,392-405,408-429,433-434,437-446,448-454,456-469,472-488,491-502,504-508,511-523,525-530,532-584,586-616,619-648,652-711,713-736,738-796,799-846,848-1035
     - id: internal/health/outbox.feature
       kind: feature
       rev: e31ac14ab4ae
@@ -18831,8 +18894,8 @@ nodes:
       kept_lines: 7-58
     - id: internal/mapx/model.go
       kind: code
-      rev: e517dc7320c3
-      updated_at: "2026-12-17"
+      rev: bd33556802fd
+      updated_at: "2026-12-22"
       code: GRMDG
       file_code: MDMPM
       layer: mapa
@@ -18841,9 +18904,9 @@ nodes:
         - mapa
       no_propagation: true
       shared_code: true
-      evidence_rev: 5c26ea4d4bf6
-      line_rev: 07a6e83e0a91
-      kept_lines: 4,11-14,16-25,37-38,49-51,54-61,65,69,77-78,86-87,99-100,110-111,117-118,123-124,128-130,134-136,139-140,145-147,151-153,155-162,164-169,174,182,197-198,203,206,209-210,214,220,225,229,232,234,237,241,252,257,262,265,268-269,273,276,279-280,284,287,290,292,298-301,306,309,313,316,321-323,328,330,332,335-336,340-342,344-349,353,357-359,363,365-367,370,373,381,385,389,393-394,404-406,410,413,418,422,427,430,434,438,452,462-463,466,473,480,482,488,495,500-501,504,507-509,512-518,526,530-532,534-535,540-549,552-554,561-563,567-569,580-581,583,586-587,589-597,600,605-607,609-611,614-616,620,624,629,632-635,637-638,642,645-647,649,652,655,657,660,677-679,685-689,691-695,701,710-712,714-716,721-725,729-746
+      evidence_rev: e95bccd5cca3
+      line_rev: fb00a6718422
+      kept_lines: 4,11-14,16-25,37-38,49-51,54-61,65,69,77-78,86-87,99-100,110-111,117-118,123-124,128-130,134-136,139-140,145-147,151-153,155-162,164-169,174,182,197-198,203,206,209-210,214,220,225,229,232,234,237,241,252,257,262,265,268-269,273,276,279-280,284,287,290,292,298-301,306,309,313,316,321-323,328,330,332,335-336,340-342,344-349,353,357-359,363,365-367,370,373,381,385,389,393-394,404-406,410,413,418,422,427,430,434,438,452,462-463,466,473,480,482,488,495,500-501,504,507-509,512-518,526,530-532,534-535,540-549,552-554,561-563,567-569,580-581,583,586-587,589-597,600,605-607,609-611,614-616,620,624,629,632-635,637-638,642,645-647,649,652,655,657,660,677-679,685-689,691-695,701,710,713-715,717-719,724-728,732-749
     - id: internal/mapx/model.spec.md
       kind: spec
       rev: 012295cb4c1a
@@ -23760,7 +23823,7 @@ edges:
       origin: declared
       stamp:
         validated_from_rev: 83fdad85c2e3
-        validated_to_rev: ba7bb1105463
+        validated_to_rev: 2647f8e9fda9
         changed_at: "2026-09-28"
         verdict: ok
     - from: 7426c9e3a694
@@ -24668,12 +24731,16 @@ edges:
         changed_at: "2026-09-28"
         verdict: ok
     - from: 7426c9e3a694
+      to: e4c38b2cfda8
+      type: governs
+      origin: declared
+    - from: 7426c9e3a694
       to: 332218d94712
       type: governs
       origin: declared
       stamp:
         validated_from_rev: 83fdad85c2e3
-        validated_to_rev: c3188a12e3fe
+        validated_to_rev: 0c046c432b05
         changed_at: "2026-09-28"
         verdict: ok
     - from: 7426c9e3a694
@@ -26609,7 +26676,7 @@ edges:
       origin: declared
       stamp:
         validated_from_rev: 2ba0ba1e8da9
-        validated_to_rev: ba7bb1105463
+        validated_to_rev: 2647f8e9fda9
         changed_at: "2026-09-28"
         verdict: ok
     - from: 79e1907e9981
@@ -27517,12 +27584,16 @@ edges:
         changed_at: "2026-09-28"
         verdict: ok
     - from: 79e1907e9981
+      to: e4c38b2cfda8
+      type: governs
+      origin: declared
+    - from: 79e1907e9981
       to: 332218d94712
       type: governs
       origin: declared
       stamp:
         validated_from_rev: 2ba0ba1e8da9
-        validated_to_rev: c3188a12e3fe
+        validated_to_rev: 0c046c432b05
         changed_at: "2026-09-28"
         verdict: ok
     - from: 79e1907e9981
@@ -31235,7 +31306,7 @@ edges:
       type: covered-by
       origin: convention
       stamp:
-        validated_from_rev: ba7bb1105463
+        validated_from_rev: 2647f8e9fda9
         validated_to_rev: ccd95c09ff05
         changed_at: "2026-09-28"
         verdict: ok
@@ -31244,7 +31315,7 @@ edges:
       type: specifies
       origin: convention
       stamp:
-        validated_from_rev: ba7bb1105463
+        validated_from_rev: 2647f8e9fda9
         validated_to_rev: 02c65204b38c
         changed_at: "2026-09-28"
         verdict: ok
@@ -34004,6 +34075,18 @@ edges:
         validated_to_rev: 32c1155178dd
         changed_at: "2026-09-28"
         verdict: ok
+    - from: b2965f167440
+      to: 2ea54233639c
+      type: tested-by
+      origin: convention
+    - from: e4c38b2cfda8
+      to: b2965f167440
+      type: covered-by
+      origin: convention
+    - from: e4c38b2cfda8
+      to: 43a436f9600e
+      type: specifies
+      origin: convention
     - from: 364ebefb5ac8
       to: ca3515202096
       type: tested-by
@@ -34018,7 +34101,7 @@ edges:
       type: covered-by
       origin: convention
       stamp:
-        validated_from_rev: c3188a12e3fe
+        validated_from_rev: 0c046c432b05
         validated_to_rev: eb7cd2ffac25
         changed_at: "2026-09-28"
         verdict: ok
@@ -34027,7 +34110,7 @@ edges:
       type: specifies
       origin: convention
       stamp:
-        validated_from_rev: c3188a12e3fe
+        validated_from_rev: 0c046c432b05
         validated_to_rev: 5629a7a4cc1e
         changed_at: "2026-09-28"
         verdict: ok
@@ -38888,707 +38971,1179 @@ edges:
 flow:
     states:
         - code: ACAUD-O01
-          title: 'HÁ PENDÊNCIA: o dossiê lista o que está aberto'
-          flow: flows/actions/audit.action.md
+          title: 'SOMETHING OPEN: the dossier lists what is open'
+          flow: anchors:flows/actions/audit.action.md
         - code: ACAUD-O02
-          title: 'NADA ABERTO: o arquivo não tem pendência'
-          flow: flows/actions/audit.action.md
+          title: 'NOTHING OPEN: the file has no pending item'
+          flow: anchors:flows/actions/audit.action.md
         - code: ACHCK-O01
-          title: 'PROMOVÍVEL: nenhum gate bloqueante reprovou'
-          flow: flows/actions/check.action.md
+          title: 'PROMOTABLE: no blocking gate failed'
+          flow: anchors:flows/actions/check.action.md
         - code: ACHCK-O02
-          title: 'BARRADO: um gate bloqueante reprovou'
-          flow: flows/actions/check.action.md
-          suggests: corrigir o que o veredito aponta, ou declarar a dispensa com razão escrita.
+          title: 'BARRED: a blocking gate failed'
+          flow: anchors:flows/actions/check.action.md
+          suggests: fix what the verdict points at, or declare a waiver with its reason written down.
         - code: ACHCK-O03
-          title: 'JULGAMENTO PENDENTE: há gate que nenhum script computa'
-          flow: flows/actions/check.action.md
+          title: 'JUDGMENT PENDING: a gate no script computes'
+          flow: anchors:flows/actions/check.action.md
         - code: ACHCK-O04
-          title: 'FORA DA ESTRUTURA: o alvo não casa camada nenhuma'
-          flow: flows/actions/check.action.md
+          title: 'OUTSIDE THE STRUCTURE: the target matches no layer'
+          flow: anchors:flows/actions/check.action.md
         - code: ACHCK-O05
-          title: 'MAPA DESATUALIZADO: o mapa é mais velho que os arquivos'
-          flow: flows/actions/check.action.md
-          suggests: '`anchors map build`, e confrontar de novo.'
+          title: 'STALE MAP: the map is older than the files'
+          flow: anchors:flows/actions/check.action.md
+          suggests: '`anchors map build`, then confront again.'
         - code: ACCIP-O01
-          title: 'PR VERDE: compila, testa, e os gates passam'
-          flow: flows/actions/ci.action.md
+          title: 'PR GREEN: it builds, the tests pass, the gates pass'
+          flow: anchors:flows/actions/ci.action.md
         - code: ACCIP-O02
-          title: 'MAPA VELHO: o mapa não reflete o que o PR traz'
-          flow: flows/actions/ci.action.md
-          suggests: '`anchors map build`, e commitar o mapa junto.'
+          title: 'STALE MAP: the map does not reflect what the PR brings'
+          flow: anchors:flows/actions/ci.action.md
+          suggests: '`anchors map build`, and commit the map with the change.'
         - code: ACCIP-O03
-          title: 'GATE REPROVOU: um bloqueante falhou no confronto completo'
-          flow: flows/actions/ci.action.md
+          title: 'GATE FAILED: a blocking gate failed in the full confrontation'
+          flow: anchors:flows/actions/ci.action.md
         - code: ACCIP-O04
-          title: 'ISSUE PARA TRÁS: o check abriu achado que o PR não fechou'
-          flow: flows/actions/ci.action.md
-          suggests: tratar o que ficou, ou declarar por que fica.
+          title: 'ISSUE LEFT BEHIND: the check opened a finding the PR did not close'
+          flow: anchors:flows/actions/ci.action.md
+          suggests: treat what stayed, or say why it stays.
         - code: ACDEC-O01
-          title: 'CARD LIBERADO: volta à fila com a resolução escrita'
-          flow: flows/actions/decided.action.md
+          title: 'CARD RELEASED: back to the queue with the resolution written'
+          flow: anchors:flows/actions/decided.action.md
+        - code: ACDLV-O01
+          title: 'DELIVERY RECORDED: the record is in `changes/`, and the review is queued'
+          flow: anchors:flows/actions/deliver.action.md
         - code: ACDIS-O01
-          title: 'CARD DESCARTADO: fora do quadro, com a razão registrada'
-          flow: flows/actions/discard.action.md
+          title: 'CARD DISCARDED: off the board, with the reason recorded'
+          flow: anchors:flows/actions/discard.action.md
         - code: ACDON-O01
-          title: 'FECHADA: a tarefa foi para o histórico'
-          flow: flows/actions/done.action.md
+          title: 'CLOSED: the task went to the history'
+          flow: anchors:flows/actions/done.action.md
         - code: ACDON-O02
-          title: 'SEM ID: a ação não sabe o que fechar'
-          flow: flows/actions/done.action.md
+          title: 'NO ID: the action does not know what to close'
+          flow: anchors:flows/actions/done.action.md
         - code: ACESC-O01
-          title: 'CARD COMUM: não impacta a direção'
-          flow: flows/actions/escalate.action.md
+          title: 'ORDINARY CARD: it does not change the direction'
+          flow: anchors:flows/actions/escalate.action.md
         - code: ACESC-O02
-          title: 'AGUARDANDO O USUÁRIO: impacta a direção'
-          flow: flows/actions/escalate.action.md
+          title: 'WAITING FOR THE USER: it changes the direction'
+          flow: anchors:flows/actions/escalate.action.md
         - code: ACESC-O03
-          title: 'AGUARDANDO ENQUADRAMENTO: não se sabe se impacta'
-          flow: flows/actions/escalate.action.md
+          title: 'WAITING FOR FRAMING: unknown whether it changes the direction'
+          flow: anchors:flows/actions/escalate.action.md
         - code: ACGPJ-O01
-          title: 'DESCOBERTA FEITA: PROJECT.md e INSIGHTS.md escritos'
-          flow: flows/actions/guide-project.action.md
+          title: 'DISCOVERY DONE: PROJECT.md and INSIGHTS.md written'
+          flow: anchors:flows/actions/guide-project.action.md
         - code: ACGDE-O01
-          title: 'RÉGUA LIDA: quem vai escrever sabe o critério'
-          flow: flows/actions/guide.action.md
+          title: 'RULER READ: whoever writes knows the criteria'
+          flow: anchors:flows/actions/guide.action.md
         - code: ACGDE-O02
-          title: 'GUIA SEM PONTOS DE CONFORMIDADE: só há prosa a interpretar'
-          flow: flows/actions/guide.action.md
+          title: 'GUIDE WITH NO CONFORMANCE POINTS: only prose to interpret'
+          flow: anchors:flows/actions/guide.action.md
+        - code: ACING-O01
+          title: 'SIGNALS WRITTEN: the run''s proofs are in the map'
+          flow: anchors:flows/actions/ingest.action.md
+        - code: ACING-O02
+          title: 'REPORT REFUSED: the report could not be read'
+          flow: anchors:flows/actions/ingest.action.md
         - code: ACINI-O01
-          title: 'ESTRUTURA INFERIDA: o projeto tem código e o disco respondeu'
-          flow: flows/actions/init.action.md
+          title: 'STRUCTURE INFERRED: the project has code and the disk answered'
+          flow: anchors:flows/actions/init.action.md
         - code: ACINI-O02
-          title: 'DIRETÓRIO VAZIO: não há de onde inferir'
-          flow: flows/actions/init.action.md
+          title: 'EMPTY FOLDER: nothing to infer from'
+          flow: anchors:flows/actions/init.action.md
         - code: ACJPN-O01
-          title: 'HÁ ALVO AGUARDANDO: o guia e a pergunta vêm junto'
-          flow: flows/actions/judge-pending.action.md
+          title: 'TARGETS WAITING: each comes with its guide and question'
+          flow: anchors:flows/actions/judge-pending.action.md
         - code: ACJPN-O02
-          title: 'NADA AGUARDANDO: nenhum gate de julgamento pendente'
-          flow: flows/actions/judge-pending.action.md
+          title: 'NOTHING WAITING: no judgment gate pending'
+          flow: anchors:flows/actions/judge-pending.action.md
         - code: ACJVD-O01
-          title: 'APROVADO: o alvo cumpre os pontos de conformidade'
-          flow: flows/actions/judge-verdict.action.md
+          title: 'PASSED: the target meets the conformance points'
+          flow: anchors:flows/actions/judge-verdict.action.md
         - code: ACJVD-O02
-          title: 'REPROVADO: o alvo viola um ou mais pontos'
-          flow: flows/actions/judge-verdict.action.md
+          title: 'FAILED: the target breaks one or more points'
+          flow: anchors:flows/actions/judge-verdict.action.md
         - code: ACJVD-O03
-          title: 'DISPENSADO: o ponto não se aplica a este alvo'
-          flow: flows/actions/judge-verdict.action.md
+          title: 'WAIVED: the point does not apply to this target'
+          flow: anchors:flows/actions/judge-verdict.action.md
         - code: ACMAP-O01
-          title: 'MAPA EM DIA: o grafo reflete o disco'
-          flow: flows/actions/map-build.action.md
+          title: 'MAP UP TO DATE: the graph reflects the disk'
+          flow: anchors:flows/actions/map-build.action.md
         - code: ACMAP-O02
-          title: 'CARIMBO PERDIDO: o rebuild não achou um nó que tinha validação'
-          flow: flows/actions/map-build.action.md
+          title: 'STAMP LOST: the rebuild did not find a node that had a validation'
+          flow: anchors:flows/actions/map-build.action.md
+        - code: ACMRG-O01
+          title: 'MERGED CLEANLY: git found no conflict'
+          flow: anchors:flows/actions/merge-in.action.md
+        - code: ACMRG-O02
+          title: 'CONFLICT: git stopped on files both sides changed'
+          flow: anchors:flows/actions/merge-in.action.md
         - code: ACNPL-O01
-          title: 'PLANO SEMEADO: o arquivo existe e a esteira partiu'
-          flow: flows/actions/new-plan.action.md
+          title: 'PLAN SEEDED: the file exists and the line started'
+          flow: anchors:flows/actions/new-plan.action.md
         - code: ACNXT-O01
-          title: 'TAREFA PUXADA: reivindicada, e é só desta sessão'
-          flow: flows/actions/next.action.md
+          title: 'TASK PULLED: claimed, and only this session''s'
+          flow: anchors:flows/actions/next.action.md
         - code: ACNXT-O02
-          title: 'FILA VAZIA: não há trabalho pendente'
-          flow: flows/actions/next.action.md
+          title: 'QUEUE EMPTY: no pending work'
+          flow: anchors:flows/actions/next.action.md
         - code: ACPRC-O01
-          title: 'COMMIT PASSOU: nenhum bloqueante vermelho'
-          flow: flows/actions/pre-commit.action.md
+          title: 'COMMIT PASSED: no blocking gate red'
+          flow: anchors:flows/actions/pre-commit.action.md
         - code: ACPRC-O02
-          title: 'BARRADO POR GATE: um bloqueante reprovou no que está em stage'
-          flow: flows/actions/pre-commit.action.md
-          suggests: 'corrigir, ou declarar a dispensa na mensagem do commit com `[skip-<regra>@<CÓDIGO>: por quê]`.'
+          title: 'BARRED BY A GATE: a blocking gate failed on what is staged'
+          flow: anchors:flows/actions/pre-commit.action.md
+          suggests: 'fix it, or declare a waiver in the commit message with `[skip-<gate>@<CODE>: why]`'
         - code: ACPRC-O03
-          title: 'BARRADO POR FALTA DE MAPA: arquivo REGIDO e fora do mapa'
-          flow: flows/actions/pre-commit.action.md
-          suggests: '`anchors map build`, e commitar de novo.'
+          title: 'BARRED FOR A MISSING MAP: a GOVERNED file outside the map'
+          flow: anchors:flows/actions/pre-commit.action.md
+          suggests: '`anchors map build`, and commit again.'
         - code: ACPRC-O04
-          title: 'IGNORADO: arquivo não regido pela Estrutura'
-          flow: flows/actions/pre-commit.action.md
+          title: 'IGNORED: a file the Structure does not govern'
+          flow: anchors:flows/actions/pre-commit.action.md
+        - code: ACPSR-O01
+          title: 'APPROVED: the review covers the commits, and the push may go'
+          flow: anchors:flows/actions/push-review.action.md
+        - code: ACPSR-O02
+          title: 'FAILED: the review is recorded as failed, and the push is refused while it is the latest'
+          flow: anchors:flows/actions/push-review.action.md
         - code: ACRCL-O01
-          title: 'TAREFAS DEVOLVIDAS: a fila volta a alcançá-las'
-          flow: flows/actions/reclaim.action.md
+          title: 'TASKS RETURNED: the queue reaches them again'
+          flow: anchors:flows/actions/reclaim.action.md
         - code: ACRCL-O02
-          title: 'NADA PRESO: nenhuma reivindicação órfã'
-          flow: flows/actions/reclaim.action.md
+          title: 'NOTHING STUCK: no orphan claim'
+          flow: anchors:flows/actions/reclaim.action.md
         - code: ACREL-O01
-          title: 'PUBLICADO: os binários estão disponíveis'
-          flow: flows/actions/release.action.md
+          title: 'PUBLISHED: the artifacts are available'
+          flow: anchors:flows/actions/release.action.md
         - code: ACREL-O02
-          title: 'FALHOU: o build da release quebrou'
-          flow: flows/actions/release.action.md
+          title: 'FAILED: the release build broke'
+          flow: anchors:flows/actions/release.action.md
+        - code: ACRVP-O01
+          title: 'TARGETS TO REVIEW: each comes with the gate and the question'
+          flow: anchors:flows/actions/review-pending.action.md
+        - code: ACRVP-O02
+          title: 'NOTHING TO REVIEW: every target has a review at its current revision'
+          flow: anchors:flows/actions/review-pending.action.md
+        - code: ACRVW-O01
+          title: 'REVIEWED, NOTHING FOUND: the review holds until the target changes'
+          flow: anchors:flows/actions/review.action.md
+        - code: ACRVW-O02
+          title: 'REVIEWED WITH FINDINGS: the issue is open with the report'
+          flow: anchors:flows/actions/review.action.md
+        - code: ACTSR-O01
+          title: 'PASSED AND INGESTED: the run''s reports are in the map'
+          flow: anchors:flows/actions/test.action.md
+        - code: ACTSR-O02
+          title: 'FAILED: a suite failed, and what it reported was ingested'
+          flow: anchors:flows/actions/test.action.md
+        - code: ACTSR-O03
+          title: 'NOTHING TO RUN: the impact path reaches no test'
+          flow: anchors:flows/actions/test.action.md
+        - code: ACTSR-O04
+          title: 'NO SUITE DECLARED: `tests:` names nothing to run'
+          flow: anchors:flows/actions/test.action.md
+        - code: ACTSR-O05
+          title: 'PASSED, NOTHING INGESTED: the suite declares no report'
+          flow: anchors:flows/actions/test.action.md
+          suggests: declare `junit:` (and `lcov:`) on the suite, or ingest the reports by hand.
         - code: ACUNB-O01
-          title: 'CARD DE DESBLOQUEIO ABERTO: o bloqueado espera trabalho, não pessoa'
-          flow: flows/actions/unblock.action.md
+          title: 'UNBLOCKING CARD OPENED: the blocked card waits for work, not for a person'
+          flow: anchors:flows/actions/unblock.action.md
+        - code: ACWVR-O01
+          title: 'WAIVER ACCEPTED: the marker names a declared gate and a code the map carries'
+          flow: anchors:flows/actions/waiver.action.md
+        - code: ACWVR-O02
+          title: 'WAIVER REFUSED: the marker would spare nothing'
+          flow: anchors:flows/actions/waiver.action.md
+          suggests: '`anchors guide waivers`, and fix the marker.'
         - code: ACWCH-O01
-          title: 'VIGIA NO AR: as mudanças viram tarefa'
-          flow: flows/actions/watch-start.action.md
+          title: 'WATCHER RUNNING: changes become tasks'
+          flow: anchors:flows/actions/watch-start.action.md
         - code: ACWCH-O02
-          title: 'JÁ ESTAVA RODANDO: nada a fazer'
-          flow: flows/actions/watch-start.action.md
+          title: 'ALREADY RUNNING: nothing to do'
+          flow: anchors:flows/actions/watch-start.action.md
         - code: ACWTC-O01
-          title: 'TAREFA ENFILEIRADA: a mudança virou trabalho pendente'
-          flow: flows/actions/watch.action.md
+          title: 'TASK QUEUED: the change became pending work'
+          flow: anchors:flows/actions/watch.action.md
         - code: ACWTC-O02
-          title: 'IGNORADO: a mudança não pede trabalho'
-          flow: flows/actions/watch.action.md
+          title: 'IGNORED: the change asks for no work'
+          flow: anchors:flows/actions/watch.action.md
         - code: ACWRK-O01
-          title: 'PROCEDIMENTO COMPOSTO: quem trabalha sabe o que fazer'
-          flow: flows/actions/work.action.md
+          title: 'PROCEDURE COMPOSED: whoever works knows what to do'
+          flow: anchors:flows/actions/work.action.md
         - code: ACWRK-O02
-          title: 'ALVO FORA DA ESTRUTURA: o procedimento sai genérico'
-          flow: flows/actions/work.action.md
+          title: 'TARGET OUTSIDE THE STRUCTURE: the procedure comes out generic'
+          flow: anchors:flows/actions/work.action.md
         - code: ADOCA-T01
-          title: configurar o projeto
-          flow: flows/adocao.flow.md
+          title: configure the project
+          flow: anchors:flows/adoption.flow.md
           fits: ACINI
         - code: ADOCA-T02
-          title: descobrir o que o projeto É
-          flow: flows/adocao.flow.md
+          title: discover what the project IS
+          flow: anchors:flows/adoption.flow.md
           fits: ACGPJ
         - code: ADOCA-T03
-          title: construir o mapa
-          flow: flows/adocao.flow.md
+          title: build the map
+          flow: anchors:flows/adoption.flow.md
           fits: ACMAP
         - code: ADOCA-T04
-          title: pôr a esteira no ar
-          flow: flows/adocao.flow.md
+          title: put the line in motion
+          flow: anchors:flows/adoption.flow.md
           fits: ACWCH
         - code: ADOCA-T05
-          title: pronto para planejar
-          flow: flows/adocao.flow.md
+          title: ready to plan
+          flow: anchors:flows/adoption.flow.md
           terminal: true
         - code: ENTRG-T01
-          title: commitar o trabalho
-          flow: flows/entrega.flow.md
+          title: commit the work
+          flow: anchors:flows/delivery.flow.md
           fits: ACPRC
         - code: ENTRG-T02
-          title: corrigir o que o gate apontou
-          flow: flows/entrega.flow.md
+          title: fix what the gate pointed at
+          flow: anchors:flows/delivery.flow.md
           fits: ACHCK
         - code: ENTRG-T03
-          title: abrir o PR
-          flow: flows/entrega.flow.md
+          title: fix it, or declare the waiver
+          flow: anchors:flows/delivery.flow.md
+          fits: ACWVR
         - code: ENTRG-T04
-          title: pôr o arquivo novo no mapa
-          flow: flows/entrega.flow.md
+          title: put the new file in the map
+          flow: anchors:flows/delivery.flow.md
           fits: ACMAP
         - code: ENTRG-T05
-          title: a bola está com o pipeline
-          flow: flows/entrega.flow.md
+          title: merge the target branch in
+          flow: anchors:flows/delivery.flow.md
+          fits: ACMRG
+        - code: ENTRG-T06
+          title: resolve the conflict
+          flow: anchors:flows/delivery.flow.md
+        - code: ENTRG-T07
+          title: run the tests the merge can break
+          flow: anchors:flows/delivery.flow.md
+          fits: ACTSR
+        - code: ENTRG-T08
+          title: confront the branch with the target's gates
+          flow: anchors:flows/delivery.flow.md
+          fits: ACHCK
+        - code: ENTRG-T09
+          title: review what the push sends
+          flow: anchors:flows/delivery.flow.md
+          fits: ACPSR
+        - code: ENTRG-T10
+          title: push and open the pull request
+          flow: anchors:flows/delivery.flow.md
+        - code: ENTRG-T11
+          title: the ball is with the pipeline
+          flow: anchors:flows/delivery.flow.md
           terminal: true
         - code: ISSUE-T01
-          title: detectada, ninguém pegou
-          flow: flows/issue.flow.md
+          title: detected, nobody took it
+          flow: anchors:flows/issue.flow.md
         - code: ISSUE-T02
-          title: alguém está resolvendo
-          flow: flows/issue.flow.md
+          title: someone is resolving it
+          flow: anchors:flows/issue.flow.md
           fits: ACAUD
         - code: ISSUE-T03
-          title: corrigir, e confrontar de novo
-          flow: flows/issue.flow.md
+          title: fix, and confront again
+          flow: anchors:flows/issue.flow.md
           fits: ACHCK
         - code: ISSUE-T04
-          title: tratada
-          flow: flows/issue.flow.md
+          title: treated
+          flow: anchors:flows/issue.flow.md
           terminal: true
         - code: ISSUE-T05
-          title: dívida assumida, com prazo
-          flow: flows/issue.flow.md
+          title: debt assumed, with a deadline
+          flow: anchors:flows/issue.flow.md
           terminal: true
         - code: JUDGE-T01
-          title: ver o que aguarda julgamento
-          flow: flows/judge.flow.md
+          title: see what awaits judgment
+          flow: anchors:flows/judge.flow.md
           fits: ACJPN
         - code: JUDGE-T02
-          title: ler a régua do que rege este alvo
-          flow: flows/judge.flow.md
+          title: read the ruler that governs this target
+          flow: anchors:flows/judge.flow.md
           fits: ACGDE
         - code: JUDGE-T03
-          title: julgar o alvo contra CADA ponto
-          flow: flows/judge.flow.md
+          title: judge the target against EACH point
+          flow: anchors:flows/judge.flow.md
         - code: JUDGE-T04
-          title: registrar o veredito
-          flow: flows/judge.flow.md
+          title: record the verdict
+          flow: anchors:flows/judge.flow.md
           fits: ACJVD
         - code: JUDGE-T05
-          title: nada a julgar
-          flow: flows/judge.flow.md
+          title: nothing to judge
+          flow: anchors:flows/judge.flow.md
           terminal: true
         - code: JUDGE-T06
-          title: veredito registrado
-          flow: flows/judge.flow.md
+          title: verdict recorded
+          flow: anchors:flows/judge.flow.md
           terminal: true
         - code: PIPEL-T01
-          title: o CI confronta o PR
-          flow: flows/pipeline.flow.md
+          title: CI confronts the pull request
+          flow: anchors:flows/pipeline.flow.md
           fits: ACCIP
         - code: PIPEL-T02
-          title: o PR está pronto para revisão
-          flow: flows/pipeline.flow.md
+          title: the pull request is ready for review
+          flow: anchors:flows/pipeline.flow.md
         - code: PIPEL-T03
-          title: mergeado na main
-          flow: flows/pipeline.flow.md
+          title: merged into the target branch
+          flow: anchors:flows/pipeline.flow.md
         - code: PIPEL-T04
-          title: publicar
-          flow: flows/pipeline.flow.md
+          title: publish
+          flow: anchors:flows/pipeline.flow.md
           fits: ACREL
         - code: PIPEL-T05
-          title: a bola voltou para quem trabalha
-          flow: flows/pipeline.flow.md
+          title: the ball is back with whoever works
+          flow: anchors:flows/pipeline.flow.md
           terminal: true
         - code: PIPEL-T06
-          title: versão publicada
-          flow: flows/pipeline.flow.md
+          title: version published
+          flow: anchors:flows/pipeline.flow.md
           terminal: true
         - code: PIPEL-T07
-          title: a tag existe e a release não
-          flow: flows/pipeline.flow.md
+          title: the tag exists and the release does not
+          flow: anchors:flows/pipeline.flow.md
           terminal: true
         - code: PLANO-T01
-          title: rascunhar o escopo NA CONVERSA
-          flow: flows/plano.flow.md
+          title: draft the scope IN THE CONVERSATION
+          flow: anchors:flows/plan.flow.md
           fits: ACGDE
         - code: PLANO-T02
-          title: iterar até o usuário APROVAR
-          flow: flows/plano.flow.md
+          title: iterate until the user APPROVES
+          flow: anchors:flows/plan.flow.md
         - code: PLANO-T03
-          title: escrever o arquivo do plano
-          flow: flows/plano.flow.md
+          title: write the plan file
+          flow: anchors:flows/plan.flow.md
           fits: ACNPL
         - code: PLANO-T04
-          title: a esteira partiu
-          flow: flows/plano.flow.md
+          title: the line started
+          flow: anchors:flows/plan.flow.md
+          terminal: true
+        - code: PROCS-T01
+          title: adopt the project
+          flow: anchors:flows/process.flow.md
+          fits: ADOCA
+        - code: PROCS-T02
+          title: the project's own steps before the plan
+          flow: anchors:flows/process.flow.md
+          slot: before_plan
+        - code: PROCS-T03
+          title: plan
+          flow: anchors:flows/process.flow.md
+          fits: PLANO
+        - code: PROCS-T04
+          title: work the queue
+          flow: anchors:flows/process.flow.md
+          fits: WORKR
+        - code: PROCS-T05
+          title: deliver
+          flow: anchors:flows/process.flow.md
+          fits: ENTRG
+        - code: PROCS-T06
+          title: the pipeline confronts and publishes
+          flow: anchors:flows/process.flow.md
+          fits: PIPEL
+        - code: PROCS-T07
+          title: the work stopped
+          flow: anchors:flows/process.flow.md
+          fits: TRAVA
+        - code: PROCS-T08
+          title: version published
+          flow: anchors:flows/process.flow.md
+          terminal: true
+        - code: REVIS-T01
+          title: see what is to review
+          flow: anchors:flows/review.flow.md
+          fits: ACRVP
+        - code: REVIS-T02
+          title: read the delivery and the ruler
+          flow: anchors:flows/review.flow.md
+          fits: ACGDE
+        - code: REVIS-T03
+          title: attack the target
+          flow: anchors:flows/review.flow.md
+        - code: REVIS-T04
+          title: record the review
+          flow: anchors:flows/review.flow.md
+          fits: ACRVW
+        - code: REVIS-T05
+          title: reviewed, nothing found
+          flow: anchors:flows/review.flow.md
+          terminal: true
+        - code: REVIS-T06
+          title: nothing to review
+          flow: anchors:flows/review.flow.md
+          terminal: true
+        - code: REVIS-T07
+          title: reviewed with findings
+          flow: anchors:flows/review.flow.md
           terminal: true
         - code: TRAVA-T01
-          title: 'o trabalho parou: por quê?'
-          flow: flows/travado.flow.md
+          title: 'the work stopped: why?'
+          flow: anchors:flows/stalled.flow.md
         - code: TRAVA-T02
-          title: abrir a questão, escolhendo a saída
-          flow: flows/travado.flow.md
+          title: open the question, choosing the exit
+          flow: anchors:flows/stalled.flow.md
           fits: ACESC
         - code: TRAVA-T03
-          title: o card espera uma pessoa
-          flow: flows/travado.flow.md
+          title: the card waits for a person
+          flow: anchors:flows/stalled.flow.md
         - code: TRAVA-T04
-          title: soltar o card com a resolução escrita
-          flow: flows/travado.flow.md
+          title: release the card with the resolution written
+          flow: anchors:flows/stalled.flow.md
           fits: ACDEC
         - code: TRAVA-T05
-          title: abrir o card que desbloqueia
-          flow: flows/travado.flow.md
+          title: open the card that unblocks it
+          flow: anchors:flows/stalled.flow.md
           fits: ACUNB
         - code: TRAVA-T06
-          title: de volta à fila
-          flow: flows/travado.flow.md
+          title: back in the queue
+          flow: anchors:flows/stalled.flow.md
           terminal: true
         - code: TRAVA-T07
-          title: tirar do quadro
-          flow: flows/travado.flow.md
+          title: take it off the board
+          flow: anchors:flows/stalled.flow.md
           fits: ACDIS
         - code: TRAVA-T08
-          title: devolver as tarefas do worker morto
-          flow: flows/travado.flow.md
+          title: hand back the dead worker's tasks
+          flow: anchors:flows/stalled.flow.md
           fits: ACRCL
-        - code: TRAVA-T10
-          title: não era isso
-          flow: flows/travado.flow.md
         - code: TRAVA-T09
-          title: encerrado sem entrega
-          flow: flows/travado.flow.md
+          title: closed without delivery
+          flow: anchors:flows/stalled.flow.md
           terminal: true
+        - code: TRAVA-T10
+          title: that was not it
+          flow: anchors:flows/stalled.flow.md
         - code: WORKR-T01
-          title: puxar a próxima tarefa
-          flow: flows/worker.flow.md
+          title: pull the next task
+          flow: anchors:flows/worker.flow.md
           fits: ACNXT
         - code: WORKR-T02
-          title: pôr no mapa o arquivo que a tarefa cita
-          flow: flows/worker.flow.md
+          title: put in the map the file the task names
+          flow: anchors:flows/worker.flow.md
           fits: ACMAP
         - code: WORKR-T03
-          title: escrever o artefato da etapa
-          flow: flows/worker.flow.md
+          title: compose the step's procedure
+          flow: anchors:flows/worker.flow.md
           fits: ACWRK
         - code: WORKR-T04
-          title: confrontar
-          flow: flows/worker.flow.md
-          fits: ACHCK
+          title: write the step's artifact
+          flow: anchors:flows/worker.flow.md
         - code: WORKR-T05
-          title: julgar o que nenhum script computa
-          flow: flows/worker.flow.md
+          title: run the tests the change can break
+          flow: anchors:flows/worker.flow.md
+          fits: ACTSR
         - code: WORKR-T06
-          title: fechar a tarefa
-          flow: flows/worker.flow.md
-          fits: ACDON
-        - code: WORKR-T09
-          title: o vigia já enfileirou a próxima etapa
-          flow: flows/worker.flow.md
-          fits: ACWTC
+          title: ingest the reports by hand
+          flow: anchors:flows/worker.flow.md
+          fits: ACING
         - code: WORKR-T07
-          title: nada a fazer
-          flow: flows/worker.flow.md
-          terminal: true
+          title: confront
+          flow: anchors:flows/worker.flow.md
+          fits: ACHCK
         - code: WORKR-T08
-          title: o alvo não é regido pela Estrutura
-          flow: flows/worker.flow.md
+          title: 'barred: choose the way out'
+          flow: anchors:flows/worker.flow.md
+        - code: WORKR-T09
+          title: declare the waiver
+          flow: anchors:flows/worker.flow.md
+          fits: ACWVR
+        - code: WORKR-T10
+          title: nothing to do
+          flow: anchors:flows/worker.flow.md
+          terminal: true
+        - code: WORKR-T11
+          title: the target is not governed by the Structure
+          flow: anchors:flows/worker.flow.md
+          terminal: true
+        - code: WORKR-T12
+          title: record what was delivered
+          flow: anchors:flows/worker.flow.md
+          fits: ACDLV
+        - code: WORKR-T13
+          title: judge what no script computes
+          flow: anchors:flows/worker.flow.md
+          fits: JUDGE
+        - code: WORKR-T14
+          title: treat the issue the gate opened
+          flow: anchors:flows/worker.flow.md
+          fits: ISSUE
+        - code: WORKR-T15
+          title: close the task
+          flow: anchors:flows/worker.flow.md
+          fits: ACDON
+        - code: WORKR-T16
+          title: the watcher already queued the next step
+          flow: anchors:flows/worker.flow.md
+          fits: ACWTC
+        - code: WORKR-T17
+          title: review what was delivered
+          flow: anchors:flows/worker.flow.md
+          fits: REVIS
+        - code: WORKR-T18
+          title: the work stopped
+          flow: anchors:flows/worker.flow.md
           terminal: true
     transitions:
         - from: ADOCA-T01
           to: ADOCA-T03
           "on": ACINI-O01
-          when: ESTRUTURA INFERIDA
-          flow: flows/adocao.flow.md
+          when: STRUCTURE INFERRED
+          flow: anchors:flows/adoption.flow.md
         - from: ADOCA-T01
           to: ADOCA-T02
           "on": ACINI-O02
-          when: DIRETÓRIO VAZIO
-          flow: flows/adocao.flow.md
+          when: EMPTY FOLDER
+          flow: anchors:flows/adoption.flow.md
         - from: ADOCA-T02
           to: ADOCA-T01
           "on": ACGPJ-O01
-          when: DESCOBERTA FEITA (agora o init tem de onde inferir)
-          flow: flows/adocao.flow.md
+          when: DISCOVERY DONE (now init has something to infer from)
+          flow: anchors:flows/adoption.flow.md
         - from: ADOCA-T03
           to: ADOCA-T04
           "on": ACMAP-O01
-          when: MAPA EM DIA
-          flow: flows/adocao.flow.md
+          when: MAP UP TO DATE
+          flow: anchors:flows/adoption.flow.md
+        - from: ADOCA-T03
+          to: ADOCA-T04
+          "on": ACMAP-O02
+          when: STAMP LOST
+          flow: anchors:flows/adoption.flow.md
         - from: ADOCA-T04
           to: ADOCA-T05
           "on": ACWCH-O01
-          when: VIGIA NO AR
-          flow: flows/adocao.flow.md
+          when: WATCHER RUNNING
+          flow: anchors:flows/adoption.flow.md
         - from: ADOCA-T04
           to: ADOCA-T05
           "on": ACWCH-O02
-          when: JÁ ESTAVA RODANDO
-          flow: flows/adocao.flow.md
+          when: ALREADY RUNNING
+          flow: anchors:flows/adoption.flow.md
         - from: ENTRG-T01
-          to: ENTRG-T03
+          to: ENTRG-T05
           "on": ACPRC-O01
-          when: COMMIT PASSOU
-          flow: flows/entrega.flow.md
+          when: COMMIT PASSED
+          flow: anchors:flows/delivery.flow.md
         - from: ENTRG-T01
-          to: ENTRG-T03
+          to: ENTRG-T05
           "on": ACPRC-O04
-          when: IGNORADO
-          flow: flows/entrega.flow.md
+          when: IGNORED
+          flow: anchors:flows/delivery.flow.md
         - from: ENTRG-T01
           to: ENTRG-T02
           "on": ACPRC-O02
-          when: BARRADO POR GATE
-          flow: flows/entrega.flow.md
+          when: BARRED BY A GATE
+          flow: anchors:flows/delivery.flow.md
         - from: ENTRG-T01
           to: ENTRG-T04
           "on": ACPRC-O03
-          when: BARRADO POR FALTA DE MAPA
-          flow: flows/entrega.flow.md
+          when: BARRED FOR A MISSING MAP
+          flow: anchors:flows/delivery.flow.md
         - from: ENTRG-T02
           to: ENTRG-T01
           "on": ACHCK-O01
-          when: PROMOVÍVEL
-          flow: flows/entrega.flow.md
+          when: PROMOTABLE
+          flow: anchors:flows/delivery.flow.md
         - from: ENTRG-T02
-          to: ENTRG-T02
+          to: ENTRG-T03
           "on": ACHCK-O02
-          when: BARRADO
-          flow: flows/entrega.flow.md
+          when: BARRED
+          flow: anchors:flows/delivery.flow.md
+        - from: ENTRG-T02
+          to: ENTRG-T01
+          "on": ACHCK-O03
+          when: JUDGMENT PENDING (the judgment informs here; the worker flow judges it)
+          flow: anchors:flows/delivery.flow.md
+        - from: ENTRG-T02
+          to: ENTRG-T01
+          "on": ACHCK-O04
+          when: OUTSIDE THE STRUCTURE
+          flow: anchors:flows/delivery.flow.md
+        - from: ENTRG-T02
+          to: ENTRG-T04
+          "on": ACHCK-O05
+          when: STALE MAP
+          flow: anchors:flows/delivery.flow.md
         - from: ENTRG-T03
-          to: ENTRG-T05
-          "on": ENTRG-T05
-          when: (o PR está aberto)
-          flow: flows/entrega.flow.md
+          to: ENTRG-T01
+          "on": ACWVR-O01
+          when: WAIVER ACCEPTED
+          flow: anchors:flows/delivery.flow.md
+        - from: ENTRG-T03
+          to: ENTRG-T02
+          "on": ACWVR-O02
+          when: WAIVER REFUSED
+          flow: anchors:flows/delivery.flow.md
         - from: ENTRG-T04
           to: ENTRG-T01
           "on": ACMAP-O01
-          when: MAPA EM DIA
-          flow: flows/entrega.flow.md
+          when: MAP UP TO DATE
+          flow: anchors:flows/delivery.flow.md
         - from: ENTRG-T04
           to: ENTRG-T01
           "on": ACMAP-O02
-          when: CARIMBO PERDIDO
-          flow: flows/entrega.flow.md
+          when: STAMP LOST
+          flow: anchors:flows/delivery.flow.md
+        - from: ENTRG-T05
+          to: ENTRG-T07
+          "on": ACMRG-O01
+          when: MERGED CLEANLY
+          flow: anchors:flows/delivery.flow.md
+        - from: ENTRG-T05
+          to: ENTRG-T06
+          "on": ACMRG-O02
+          when: CONFLICT
+          flow: anchors:flows/delivery.flow.md
+        - from: ENTRG-T06
+          to: ENTRG-T07
+          when: (every file resolved and the merge committed)
+          flow: anchors:flows/delivery.flow.md
+        - from: ENTRG-T07
+          to: ENTRG-T08
+          "on": ACTSR-O01
+          when: PASSED AND INGESTED
+          flow: anchors:flows/delivery.flow.md
+        - from: ENTRG-T07
+          to: ENTRG-T02
+          "on": ACTSR-O02
+          when: FAILED
+          flow: anchors:flows/delivery.flow.md
+        - from: ENTRG-T07
+          to: ENTRG-T08
+          "on": ACTSR-O03
+          when: NOTHING TO RUN
+          flow: anchors:flows/delivery.flow.md
+        - from: ENTRG-T07
+          to: ENTRG-T08
+          "on": ACTSR-O04
+          when: NO SUITE DECLARED
+          flow: anchors:flows/delivery.flow.md
+        - from: ENTRG-T07
+          to: ENTRG-T08
+          "on": ACTSR-O05
+          when: PASSED, NOTHING INGESTED
+          flow: anchors:flows/delivery.flow.md
+        - from: ENTRG-T08
+          to: ENTRG-T09
+          "on": ACHCK-O01
+          when: PROMOTABLE
+          flow: anchors:flows/delivery.flow.md
+        - from: ENTRG-T08
+          to: ENTRG-T02
+          "on": ACHCK-O02
+          when: BARRED
+          flow: anchors:flows/delivery.flow.md
+        - from: ENTRG-T08
+          to: ENTRG-T09
+          "on": ACHCK-O03
+          when: JUDGMENT PENDING
+          flow: anchors:flows/delivery.flow.md
+        - from: ENTRG-T08
+          to: ENTRG-T09
+          "on": ACHCK-O04
+          when: OUTSIDE THE STRUCTURE
+          flow: anchors:flows/delivery.flow.md
+        - from: ENTRG-T08
+          to: ENTRG-T04
+          "on": ACHCK-O05
+          when: STALE MAP
+          flow: anchors:flows/delivery.flow.md
+        - from: ENTRG-T09
+          to: ENTRG-T10
+          "on": ACPSR-O01
+          when: APPROVED
+          flow: anchors:flows/delivery.flow.md
+        - from: ENTRG-T09
+          to: ENTRG-T02
+          "on": ACPSR-O02
+          when: FAILED
+          flow: anchors:flows/delivery.flow.md
+        - from: ENTRG-T10
+          to: ENTRG-T11
+          when: (the pull request is open)
+          flow: anchors:flows/delivery.flow.md
         - from: ISSUE-T01
           to: ISSUE-T02
-          "on": ISSUE-T02
-          when: (alguém vai resolver agora)
-          flow: flows/issue.flow.md
+          when: (someone resolves it now)
+          flow: anchors:flows/issue.flow.md
         - from: ISSUE-T01
           to: ISSUE-T05
-          "on": ISSUE-T05
-          when: (é dívida com prazo, não vence agora)
-          flow: flows/issue.flow.md
+          when: (it is debt with a deadline, not due now)
+          flow: anchors:flows/issue.flow.md
         - from: ISSUE-T02
           to: ISSUE-T03
           "on": ACAUD-O01
-          when: HÁ PENDÊNCIA
-          flow: flows/issue.flow.md
+          when: SOMETHING OPEN
+          flow: anchors:flows/issue.flow.md
         - from: ISSUE-T02
           to: ISSUE-T04
           "on": ACAUD-O02
-          when: NADA ABERTO
-          flow: flows/issue.flow.md
+          when: NOTHING OPEN
+          flow: anchors:flows/issue.flow.md
         - from: ISSUE-T03
           to: ISSUE-T04
           "on": ACHCK-O01
-          when: PROMOVÍVEL
-          flow: flows/issue.flow.md
+          when: PROMOTABLE
+          flow: anchors:flows/issue.flow.md
         - from: ISSUE-T03
           to: ISSUE-T03
           "on": ACHCK-O02
-          when: BARRADO (ainda não)
-          flow: flows/issue.flow.md
+          when: BARRED (not yet)
+          flow: anchors:flows/issue.flow.md
         - from: ISSUE-T05
           to: ISSUE-T01
-          "on": ISSUE-T01
-          when: '(o prazo venceu: vira trabalho de agora)'
-          flow: flows/issue.flow.md
+          when: (the deadline came)
+          flow: anchors:flows/issue.flow.md
         - from: JUDGE-T01
           to: JUDGE-T02
           "on": ACJPN-O01
-          when: HÁ ALVO AGUARDANDO
-          flow: flows/judge.flow.md
+          when: TARGETS WAITING
+          flow: anchors:flows/judge.flow.md
         - from: JUDGE-T01
           to: JUDGE-T05
           "on": ACJPN-O02
-          when: NADA AGUARDANDO
-          flow: flows/judge.flow.md
+          when: NOTHING WAITING
+          flow: anchors:flows/judge.flow.md
         - from: JUDGE-T02
           to: JUDGE-T03
           "on": ACGDE-O01
-          when: RÉGUA LIDA
-          flow: flows/judge.flow.md
+          when: RULER READ
+          flow: anchors:flows/judge.flow.md
         - from: JUDGE-T02
           to: JUDGE-T03
           "on": ACGDE-O02
-          when: GUIA SEM PONTOS DE CONFORMIDADE
-          flow: flows/judge.flow.md
+          when: GUIDE WITH NO CONFORMANCE POINTS
+          flow: anchors:flows/judge.flow.md
         - from: JUDGE-T03
           to: JUDGE-T04
-          "on": JUDGE-T03
-          when: (a decisão é de quem julga)
-          flow: flows/judge.flow.md
+          when: (the report is written)
+          flow: anchors:flows/judge.flow.md
         - from: JUDGE-T04
           to: JUDGE-T06
           "on": ACJVD-O01
-          when: APROVADO
-          flow: flows/judge.flow.md
+          when: PASSED
+          flow: anchors:flows/judge.flow.md
         - from: JUDGE-T04
           to: JUDGE-T06
           "on": ACJVD-O02
-          when: REPROVADO
-          flow: flows/judge.flow.md
+          when: FAILED
+          flow: anchors:flows/judge.flow.md
         - from: JUDGE-T04
           to: JUDGE-T06
           "on": ACJVD-O03
-          when: DISPENSADO
-          flow: flows/judge.flow.md
+          when: WAIVED
+          flow: anchors:flows/judge.flow.md
         - from: PIPEL-T01
           to: PIPEL-T02
           "on": ACCIP-O01
-          when: PR VERDE
-          flow: flows/pipeline.flow.md
+          when: PR GREEN
+          flow: anchors:flows/pipeline.flow.md
         - from: PIPEL-T01
           to: PIPEL-T05
           "on": ACCIP-O02
-          when: MAPA VELHO
-          flow: flows/pipeline.flow.md
+          when: STALE MAP
+          flow: anchors:flows/pipeline.flow.md
         - from: PIPEL-T01
           to: PIPEL-T05
           "on": ACCIP-O03
-          when: GATE REPROVOU
-          flow: flows/pipeline.flow.md
+          when: GATE FAILED
+          flow: anchors:flows/pipeline.flow.md
         - from: PIPEL-T01
           to: PIPEL-T05
           "on": ACCIP-O04
-          when: ISSUE PARA TRÁS
-          flow: flows/pipeline.flow.md
+          when: ISSUE LEFT BEHIND
+          flow: anchors:flows/pipeline.flow.md
         - from: PIPEL-T02
           to: PIPEL-T03
-          "on": PIPEL-T03
-          when: (o PR foi aprovado e mergeado)
-          flow: flows/pipeline.flow.md
+          when: (the pull request was approved and merged)
+          flow: anchors:flows/pipeline.flow.md
         - from: PIPEL-T03
           to: PIPEL-T04
-          "on": PIPEL-T04
-          when: (a tag de versão foi empurrada)
-          flow: flows/pipeline.flow.md
+          when: (the version tag was pushed)
+          flow: anchors:flows/pipeline.flow.md
         - from: PIPEL-T04
           to: PIPEL-T06
           "on": ACREL-O01
-          when: PUBLICADO
-          flow: flows/pipeline.flow.md
+          when: PUBLISHED
+          flow: anchors:flows/pipeline.flow.md
         - from: PIPEL-T04
           to: PIPEL-T07
           "on": ACREL-O02
-          when: FALHOU
-          flow: flows/pipeline.flow.md
+          when: FAILED
+          flow: anchors:flows/pipeline.flow.md
         - from: PLANO-T01
           to: PLANO-T02
           "on": ACGDE-O01
-          when: RÉGUA LIDA
-          flow: flows/plano.flow.md
+          when: RULER READ
+          flow: anchors:flows/plan.flow.md
+        - from: PLANO-T01
+          to: PLANO-T02
+          "on": ACGDE-O02
+          when: GUIDE WITH NO CONFORMANCE POINTS
+          flow: anchors:flows/plan.flow.md
         - from: PLANO-T02
           to: PLANO-T01
-          "on": PLANO-T02
-          when: (o usuário pediu ajuste)
-          flow: flows/plano.flow.md
+          when: (the user asked for a change)
+          flow: anchors:flows/plan.flow.md
         - from: PLANO-T02
           to: PLANO-T03
-          "on": PLANO-T03
-          when: (o usuário APROVOU o escopo)
-          flow: flows/plano.flow.md
+          when: (the user APPROVED the scope)
+          flow: anchors:flows/plan.flow.md
         - from: PLANO-T03
           to: PLANO-T04
           "on": ACNPL-O01
-          when: PLANO SEMEADO
-          flow: flows/plano.flow.md
+          when: PLAN SEEDED
+          flow: anchors:flows/plan.flow.md
+        - from: PROCS-T01
+          to: PROCS-T02
+          "on": ADOCA-T05
+          when: READY TO PLAN
+          flow: anchors:flows/process.flow.md
+        - from: PROCS-T02
+          to: PROCS-T03
+          when: (no step of the project's left before the plan)
+          flow: anchors:flows/process.flow.md
+        - from: PROCS-T03
+          to: PROCS-T04
+          "on": PLANO-T04
+          when: THE LINE STARTED
+          flow: anchors:flows/process.flow.md
+        - from: PROCS-T04
+          to: PROCS-T05
+          "on": WORKR-T10
+          when: QUEUE EMPTY
+          flow: anchors:flows/process.flow.md
+        - from: PROCS-T04
+          to: PROCS-T07
+          "on": WORKR-T11
+          when: OUTSIDE THE STRUCTURE
+          flow: anchors:flows/process.flow.md
+        - from: PROCS-T04
+          to: PROCS-T07
+          "on": WORKR-T18
+          when: THE WORK STOPPED
+          flow: anchors:flows/process.flow.md
+        - from: PROCS-T05
+          to: PROCS-T06
+          "on": ENTRG-T11
+          when: WITH THE PIPELINE
+          flow: anchors:flows/process.flow.md
+        - from: PROCS-T06
+          to: PROCS-T05
+          "on": PIPEL-T05
+          when: BACK TO WHOEVER WORKS
+          flow: anchors:flows/process.flow.md
+        - from: PROCS-T06
+          to: PROCS-T08
+          "on": PIPEL-T06
+          when: PUBLISHED
+          flow: anchors:flows/process.flow.md
+        - from: PROCS-T06
+          to: PROCS-T06
+          "on": PIPEL-T07
+          when: TAG WITHOUT RELEASE (fix, tag again, and the pipeline runs again)
+          flow: anchors:flows/process.flow.md
+        - from: PROCS-T07
+          to: PROCS-T04
+          "on": TRAVA-T06
+          when: BACK IN THE QUEUE
+          flow: anchors:flows/process.flow.md
+        - from: PROCS-T07
+          to: PROCS-T04
+          "on": TRAVA-T09
+          when: CLOSED WITHOUT DELIVERY
+          flow: anchors:flows/process.flow.md
+        - from: REVIS-T01
+          to: REVIS-T02
+          "on": ACRVP-O01
+          when: TARGETS TO REVIEW
+          flow: anchors:flows/review.flow.md
+        - from: REVIS-T01
+          to: REVIS-T06
+          "on": ACRVP-O02
+          when: NOTHING TO REVIEW
+          flow: anchors:flows/review.flow.md
+        - from: REVIS-T02
+          to: REVIS-T03
+          "on": ACGDE-O01
+          when: RULER READ
+          flow: anchors:flows/review.flow.md
+        - from: REVIS-T02
+          to: REVIS-T03
+          "on": ACGDE-O02
+          when: GUIDE WITH NO CONFORMANCE POINTS
+          flow: anchors:flows/review.flow.md
+        - from: REVIS-T03
+          to: REVIS-T04
+          when: (the attack is done and its report written)
+          flow: anchors:flows/review.flow.md
+        - from: REVIS-T04
+          to: REVIS-T05
+          "on": ACRVW-O01
+          when: REVIEWED, NOTHING FOUND
+          flow: anchors:flows/review.flow.md
+        - from: REVIS-T04
+          to: REVIS-T07
+          "on": ACRVW-O02
+          when: REVIEWED WITH FINDINGS
+          flow: anchors:flows/review.flow.md
         - from: TRAVA-T01
           to: TRAVA-T02
-          "on": TRAVA-T02
-          when: (divergência no plano ou na spec)
-          flow: flows/travado.flow.md
+          when: (a divergence, or a target outside the Structure)
+          flow: anchors:flows/stalled.flow.md
         - from: TRAVA-T01
           to: TRAVA-T07
-          "on": TRAVA-T07
-          when: (o card não faz mais sentido)
-          flow: flows/travado.flow.md
+          when: (the card no longer makes sense)
+          flow: anchors:flows/stalled.flow.md
         - from: TRAVA-T01
           to: TRAVA-T08
-          "on": TRAVA-T08
-          when: (o worker morreu sem fechar)
-          flow: flows/travado.flow.md
+          when: (the worker died without closing)
+          flow: anchors:flows/stalled.flow.md
         - from: TRAVA-T02
           to: TRAVA-T06
           "on": ACESC-O01
-          when: CARD COMUM
-          flow: flows/travado.flow.md
+          when: ORDINARY CARD
+          flow: anchors:flows/stalled.flow.md
         - from: TRAVA-T02
           to: TRAVA-T03
           "on": ACESC-O02
-          when: AGUARDANDO O USUÁRIO
-          flow: flows/travado.flow.md
+          when: WAITING FOR THE USER
+          flow: anchors:flows/stalled.flow.md
         - from: TRAVA-T02
           to: TRAVA-T03
           "on": ACESC-O03
-          when: AGUARDANDO ENQUADRAMENTO
-          flow: flows/travado.flow.md
+          when: WAITING FOR FRAMING
+          flow: anchors:flows/stalled.flow.md
         - from: TRAVA-T03
           to: TRAVA-T04
-          "on": TRAVA-T04
-          when: (a decisão saiu e LIBERA o card)
-          flow: flows/travado.flow.md
+          when: (the decision came and RELEASES the card)
+          flow: anchors:flows/stalled.flow.md
         - from: TRAVA-T03
           to: TRAVA-T05
-          "on": TRAVA-T05
-          when: (a decisão saiu e GERA trabalho antes)
-          flow: flows/travado.flow.md
+          when: (the decision came and CREATES work first)
+          flow: anchors:flows/stalled.flow.md
         - from: TRAVA-T03
           to: TRAVA-T07
-          "on": TRAVA-T07
-          when: '(a decisão foi: isto não faz mais sentido)'
-          flow: flows/travado.flow.md
+          when: '(the decision was: this no longer makes sense)'
+          flow: anchors:flows/stalled.flow.md
         - from: TRAVA-T04
           to: TRAVA-T06
           "on": ACDEC-O01
-          when: CARD LIBERADO
-          flow: flows/travado.flow.md
+          when: CARD RELEASED
+          flow: anchors:flows/stalled.flow.md
         - from: TRAVA-T05
           to: TRAVA-T06
           "on": ACUNB-O01
-          when: CARD DE DESBLOQUEIO ABERTO
-          flow: flows/travado.flow.md
+          when: UNBLOCKING CARD OPENED
+          flow: anchors:flows/stalled.flow.md
         - from: TRAVA-T07
           to: TRAVA-T09
           "on": ACDIS-O01
-          when: CARD DESCARTADO
-          flow: flows/travado.flow.md
+          when: CARD DISCARDED
+          flow: anchors:flows/stalled.flow.md
         - from: TRAVA-T08
           to: TRAVA-T06
           "on": ACRCL-O01
-          when: TAREFAS DEVOLVIDAS
-          flow: flows/travado.flow.md
+          when: TASKS RETURNED
+          flow: anchors:flows/stalled.flow.md
         - from: TRAVA-T08
           to: TRAVA-T10
           "on": ACRCL-O02
-          when: NADA PRESO
-          flow: flows/travado.flow.md
+          when: NOTHING STUCK
+          flow: anchors:flows/stalled.flow.md
         - from: TRAVA-T10
           to: TRAVA-T01
-          "on": TRAVA-T01
-          when: (reenquadrar com o que se descobriu)
-          flow: flows/travado.flow.md
+          when: (frame again with what was found)
+          flow: anchors:flows/stalled.flow.md
         - from: WORKR-T01
           to: WORKR-T02
           "on": ACNXT-O01
-          when: TAREFA PUXADA
-          flow: flows/worker.flow.md
+          when: TASK PULLED
+          flow: anchors:flows/worker.flow.md
         - from: WORKR-T01
-          to: WORKR-T07
+          to: WORKR-T10
           "on": ACNXT-O02
-          when: FILA VAZIA
-          flow: flows/worker.flow.md
+          when: QUEUE EMPTY
+          flow: anchors:flows/worker.flow.md
         - from: WORKR-T02
           to: WORKR-T03
           "on": ACMAP-O01
-          when: MAPA EM DIA
-          flow: flows/worker.flow.md
+          when: MAP UP TO DATE
+          flow: anchors:flows/worker.flow.md
+        - from: WORKR-T02
+          to: WORKR-T03
+          "on": ACMAP-O02
+          when: STAMP LOST
+          flow: anchors:flows/worker.flow.md
         - from: WORKR-T03
           to: WORKR-T04
           "on": ACWRK-O01
-          when: ARTEFATO ESCRITO
-          flow: flows/worker.flow.md
+          when: PROCEDURE COMPOSED
+          flow: anchors:flows/worker.flow.md
         - from: WORKR-T03
-          to: WORKR-T08
+          to: WORKR-T11
           "on": ACWRK-O02
-          when: ALVO FORA DA ESTRUTURA
-          flow: flows/worker.flow.md
-        - from: WORKR-T04
-          to: WORKR-T06
-          "on": ACHCK-O01
-          when: PROMOVÍVEL
-          flow: flows/worker.flow.md
-        - from: WORKR-T04
-          to: WORKR-T03
-          "on": ACHCK-O02
-          when: BARRADO (volta a escrever — e a issue aberta segue no fluxo `ISSUE`)
-          flow: flows/worker.flow.md
+          when: TARGET OUTSIDE THE STRUCTURE
+          flow: anchors:flows/worker.flow.md
         - from: WORKR-T04
           to: WORKR-T05
-          "on": ACHCK-O03
-          when: JULGAMENTO PENDENTE
-          flow: flows/worker.flow.md
+          when: (the artifact is written)
+          flow: anchors:flows/worker.flow.md
         - from: WORKR-T04
-          to: WORKR-T08
-          "on": ACHCK-O04
-          when: FORA DA ESTRUTURA
-          flow: flows/worker.flow.md
+          to: WORKR-T09
+          when: '(the spec comes after the code: declare it)'
+          flow: anchors:flows/worker.flow.md
         - from: WORKR-T04
-          to: WORKR-T02
-          "on": ACHCK-O05
-          when: MAPA DESATUALIZADO (refaz o mapa e confronta de novo)
-          flow: flows/worker.flow.md
+          to: WORKR-T17
+          when: (the task is a review)
+          flow: anchors:flows/worker.flow.md
+        - from: WORKR-T04
+          to: WORKR-T18
+          when: (the plan or the spec contradicts itself, or did not cover this)
+          flow: anchors:flows/worker.flow.md
+        - from: WORKR-T05
+          to: WORKR-T07
+          "on": ACTSR-O01
+          when: PASSED AND INGESTED
+          flow: anchors:flows/worker.flow.md
         - from: WORKR-T05
           to: WORKR-T04
-          "on": JUDGE-O01
-          when: VEREDITO DADO (confronta de novo)
-          flow: flows/worker.flow.md
-        - from: WORKR-T06
-          to: WORKR-T09
-          "on": ACDON-O01
-          when: FECHADA
-          flow: flows/worker.flow.md
-        - from: WORKR-T06
+          "on": ACTSR-O02
+          when: FAILED (back to writing)
+          flow: anchors:flows/worker.flow.md
+        - from: WORKR-T05
+          to: WORKR-T07
+          "on": ACTSR-O03
+          when: NOTHING TO RUN
+          flow: anchors:flows/worker.flow.md
+        - from: WORKR-T05
           to: WORKR-T06
-          "on": ACDON-O02
-          when: SEM ID (a tarefa puxada tem id; use o dele)
-          flow: flows/worker.flow.md
+          "on": ACTSR-O04
+          when: NO SUITE DECLARED
+          flow: anchors:flows/worker.flow.md
+        - from: WORKR-T05
+          to: WORKR-T06
+          "on": ACTSR-O05
+          when: PASSED, NOTHING INGESTED
+          flow: anchors:flows/worker.flow.md
+        - from: WORKR-T06
+          to: WORKR-T07
+          "on": ACING-O01
+          when: SIGNALS WRITTEN
+          flow: anchors:flows/worker.flow.md
+        - from: WORKR-T06
+          to: WORKR-T05
+          "on": ACING-O02
+          when: REPORT REFUSED (run again, so the report is fresh)
+          flow: anchors:flows/worker.flow.md
+        - from: WORKR-T07
+          to: WORKR-T12
+          "on": ACHCK-O01
+          when: PROMOTABLE
+          flow: anchors:flows/worker.flow.md
+        - from: WORKR-T07
+          to: WORKR-T08
+          "on": ACHCK-O02
+          when: BARRED
+          flow: anchors:flows/worker.flow.md
+        - from: WORKR-T07
+          to: WORKR-T13
+          "on": ACHCK-O03
+          when: JUDGMENT PENDING
+          flow: anchors:flows/worker.flow.md
+        - from: WORKR-T07
+          to: WORKR-T11
+          "on": ACHCK-O04
+          when: OUTSIDE THE STRUCTURE
+          flow: anchors:flows/worker.flow.md
+        - from: WORKR-T07
+          to: WORKR-T02
+          "on": ACHCK-O05
+          when: STALE MAP (rebuild the map and confront again)
+          flow: anchors:flows/worker.flow.md
+        - from: WORKR-T08
+          to: WORKR-T04
+          when: (fix what the verdict points at)
+          flow: anchors:flows/worker.flow.md
+        - from: WORKR-T08
+          to: WORKR-T09
+          when: '(the gate cannot be met here: declare a waiver)'
+          flow: anchors:flows/worker.flow.md
+        - from: WORKR-T08
+          to: WORKR-T14
+          when: (treat the issue the gate opened, now or as debt)
+          flow: anchors:flows/worker.flow.md
         - from: WORKR-T09
+          to: WORKR-T12
+          "on": ACWVR-O01
+          when: WAIVER ACCEPTED
+          flow: anchors:flows/worker.flow.md
+        - from: WORKR-T09
+          to: WORKR-T08
+          "on": ACWVR-O02
+          when: WAIVER REFUSED
+          flow: anchors:flows/worker.flow.md
+        - from: WORKR-T12
+          to: WORKR-T15
+          "on": ACDLV-O01
+          when: DELIVERY RECORDED
+          flow: anchors:flows/worker.flow.md
+        - from: WORKR-T13
+          to: WORKR-T07
+          "on": JUDGE-T05
+          when: NOTHING TO JUDGE
+          flow: anchors:flows/worker.flow.md
+        - from: WORKR-T13
+          to: WORKR-T07
+          "on": JUDGE-T06
+          when: VERDICT RECORDED (confront again)
+          flow: anchors:flows/worker.flow.md
+        - from: WORKR-T14
+          to: WORKR-T07
+          "on": ISSUE-T04
+          when: TREATED (confront again)
+          flow: anchors:flows/worker.flow.md
+        - from: WORKR-T14
+          to: WORKR-T12
+          "on": ISSUE-T05
+          when: DEBT ASSUMED (deliver, naming the debt in `--uncovered`)
+          flow: anchors:flows/worker.flow.md
+        - from: WORKR-T15
+          to: WORKR-T16
+          "on": ACDON-O01
+          when: CLOSED
+          flow: anchors:flows/worker.flow.md
+        - from: WORKR-T15
+          to: WORKR-T15
+          "on": ACDON-O02
+          when: NO ID (the pulled task has an id; use it)
+          flow: anchors:flows/worker.flow.md
+        - from: WORKR-T16
           to: WORKR-T01
           "on": ACWTC-O01
-          when: TAREFA ENFILEIRADA (volta a puxar)
-          flow: flows/worker.flow.md
-        - from: WORKR-T09
+          when: TASK QUEUED (pull again)
+          flow: anchors:flows/worker.flow.md
+        - from: WORKR-T16
           to: WORKR-T01
           "on": ACWTC-O02
-          when: IGNORADO (a mudança não pedia trabalho; a fila decide)
-          flow: flows/worker.flow.md
+          when: IGNORED (the change asked for no work; the queue decides)
+          flow: anchors:flows/worker.flow.md
+        - from: WORKR-T17
+          to: WORKR-T15
+          "on": REVIS-T05
+          when: REVIEWED, NOTHING FOUND
+          flow: anchors:flows/worker.flow.md
+        - from: WORKR-T17
+          to: WORKR-T15
+          "on": REVIS-T06
+          when: NOTHING TO REVIEW
+          flow: anchors:flows/worker.flow.md
+        - from: WORKR-T17
+          to: WORKR-T14
+          "on": REVIS-T07
+          when: REVIEWED WITH FINDINGS
+          flow: anchors:flows/worker.flow.md

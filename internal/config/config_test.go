@@ -2443,3 +2443,18 @@ func TestJudgmentBatchSize(t *testing.T) {
 		}
 	}
 }
+
+func TestBeforePlanFlows(t *testing.T) {
+	t.Run("CNFGO-B98: process.before_plan lists the project's flows before the plan", func(t *testing.T) {})
+	var none *Config
+	if none.BeforePlanFlows() != nil || (&Config{}).BeforePlanFlows() != nil {
+		t.Error("no process block, no flows")
+	}
+	var c Config
+	if err := yaml.Unmarshal([]byte("process:\n  before_plan: [PROTO, VALID]\n"), &c); err != nil {
+		t.Fatal(err)
+	}
+	if got := c.BeforePlanFlows(); len(got) != 2 || got[0] != "PROTO" || got[1] != "VALID" {
+		t.Errorf("the codes, in order: %v", got)
+	}
+}

@@ -2,7 +2,7 @@
 # @anchors
 #   code: MDFTM
 #   ref: FLMDF
-#   updated_at: 2026-10-03
+#   updated_at: 2026-12-22
 #   layer: feature
 
 @FLMDF
@@ -67,3 +67,27 @@ Feature: FlowModel — the questions a work-flow graph answers: what comes next,
     Given no flow graph
     When every question is asked of it
     Then each answers nothing
+
+  @FLMDF-B10 @unit-level
+  Scenario: A code names a flow when a flow file's steps carry it
+    Given an action ACTNX and flows INNER and OUTER
+    When the codes are looked up
+    Then INNER names its flow file and ACTNX names no flow
+
+  @FLMDF-B11 @unit-level
+  Scenario: A step fitting a flow must lead each of the flow's ends onward
+    Given OUTER-T01 fits INNER, whose ends are INNER-T02 and INNER-T03, and leads only INNER-T02 on
+    When the fitted flows are checked
+    Then INNER-T03 is reported uncovered at OUTER-T01
+
+  @FLMDF-B12 @unit-level
+  Scenario: A slot code that names no flow is unknown
+    When the codes INNER and NOPEX are checked against the flows
+    Then only NOPEX is unknown
+
+  @FLMDF-B13 @unit-level
+  Scenario: The end of a fitted flow returns where it was fitted
+    Given OUTER-T01 fits INNER and leads INNER-T01 to OUTER-T02
+    When the returns of INNER-T01 and OUTER-T02 are asked
+    Then INNER-T01 returns to OUTER-T02 and OUTER-T02 returns nowhere
+

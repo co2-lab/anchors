@@ -168,3 +168,59 @@ func TestNilGraphAnswersNothing(t *testing.T) {
 		t.Error("a nil graph has no action")
 	}
 }
+
+// A code names a flow when a flow file's steps carry it; an action's code is not a flow.
+func TestFlowFile_andUncovered(t *testing.T) {
+	t.Run("FLMDF-B10: A code names a flow when a flow file's steps carry it", func(t *testing.T) {})
+	t.Run("FLMDF-B11: A step fitting a flow must lead each of the flow's ends onward", func(t *testing.T) {})
+	t.Run("FLMDF-B12: A slot code that names no flow is unknown", func(t *testing.T) {})
+	g := &mapx.FlowGraph{
+		States: []mapx.FlowState{
+			{Code: "ACTNX-O01", Title: "done", Flow: "flows/actions/a.action.md"},
+			{Code: "INNER-T01", Title: "work", Flow: "flows/inner.flow.md"},
+			{Code: "INNER-T02", Title: "closed", Flow: "flows/inner.flow.md", Terminal: true},
+			{Code: "INNER-T03", Title: "dropped", Flow: "flows/inner.flow.md", Terminal: true},
+			{Code: "OUTER-T01", Title: "do the inner work", Flow: "flows/outer.flow.md", Fits: "INNER"},
+			{Code: "OUTER-T02", Title: "end", Flow: "flows/outer.flow.md", Terminal: true},
+		},
+		Transitions: []mapx.FlowTransition{
+			{From: "INNER-T01", To: "INNER-T02"},
+			{From: "OUTER-T01", To: "OUTER-T02", On: "INNER-T02"},
+		},
+	}
+	if f, ok := FlowFile(g, "INNER"); !ok || f != "flows/inner.flow.md" {
+		t.Errorf("INNER is a flow: %q %v", f, ok)
+	}
+	if _, ok := FlowFile(g, "ACTNX"); ok {
+		t.Error("an action's code is not a flow")
+	}
+	un := Uncovered(g)
+	if len(un) != 1 || un[0].Step != "OUTER-T01" || un[0].Terminal.Code != "INNER-T03" {
+		t.Errorf("OUTER-T01 leads INNER-T02 on and not INNER-T03: %+v", un)
+	}
+	if got := UnknownSlotFlows(g, []string{"INNER", "NOPEX"}); !reflect.DeepEqual(got, []string{"NOPEX"}) {
+		t.Errorf("only NOPEX is unknown: %v", got)
+	}
+	if FlowName("anchors:flows/worker.flow.md") != "worker" || FlowName("flows/actions/check.action.md") != "check" {
+		t.Error("the short name drops the folder and the suffix")
+	}
+}
+
+func TestReturns(t *testing.T) {
+	t.Run("FLMDF-B13: The end of a fitted flow returns where it was fitted", func(t *testing.T) {})
+	g := &mapx.FlowGraph{
+		States: []mapx.FlowState{
+			{Code: "INNER-T01", Title: "closed", Flow: "flows/inner.flow.md", Terminal: true},
+			{Code: "OUTER-T01", Title: "do it", Flow: "flows/outer.flow.md", Fits: "INNER"},
+			{Code: "OUTER-T02", Title: "end", Flow: "flows/outer.flow.md", Terminal: true},
+			{Code: "ACTNX-O01", Title: "done", Flow: "flows/actions/a.action.md"},
+		},
+		Transitions: []mapx.FlowTransition{{From: "OUTER-T01", To: "OUTER-T02", On: "INNER-T01"}},
+	}
+	if got := Returns(g, "INNER-T01"); len(got) != 1 || got[0].To != "OUTER-T02" {
+		t.Errorf("INNER-T01 returns to OUTER-T02: %+v", got)
+	}
+	if got := Returns(g, "OUTER-T02"); got != nil {
+		t.Errorf("an end no step fits returns nowhere: %+v", got)
+	}
+}

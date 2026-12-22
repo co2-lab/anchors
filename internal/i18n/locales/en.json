@@ -115,6 +115,7 @@
   "gate.unit.waiver_scenarios_conflict": "spec declares `%s` (line %d), which waives the test, but linked feature (`%s`) has %d scenario(s). Contradictory statements: waiver says nothing to prove, scenario says otherwise.\n\nPick one: write the test scenarios require, or remove scenarios (and feature, with `@no-feature: <reason>`) if behavior is not observable",
   "gate.unit.no_code_with_code": "spec declares `@no-code` (line %d), but `%s` is tied to it as its code (specifies): the waiver says the unit has no module, and the map says it has one",
   "gate.unit.no_code_waives_all": "`@no-code` waives the code, the feature and the test together. To waive one piece only, declare that one alone: `@no-test: <where it is proven>` or `@no-feature: <reason>`; a waiver for one rule goes on the rule's line (`anchors guide units`)",
+  "health.process_flow_unknown": "`process.before_plan` names %s, which no flow declares: the process skips it. Write flows/<name>.flow.md with that code in its header, or take it out of anchors.yaml (`anchors guide flow`)",
   "check.base_nothing": "nothing changed since %s — nothing to check.",
   "check.base_scope": "base %s (merge base %s): %d file(s) changed",
   "check.base_chosen": "  %s merges into %s; %s is the one it left (the fewest commits since the merge base)",

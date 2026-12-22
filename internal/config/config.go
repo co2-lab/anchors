@@ -322,6 +322,10 @@ type Config struct {
 
 	// Workflow — ONDE a fila de trabalho mora. Ver o tipo.
 	Workflow *Workflow `yaml:"workflow,omitempty"`
+	// Process says where the project's own flows enter Anchors' process: `before_plan` lists
+	// the codes of the flows a project runs between adoption and the plan (a prototype, a
+	// validation with users), in order. See `anchors guide flow`.
+	Process *Process `yaml:"process,omitempty"`
 
 	// Touch configures `anchors touch`, the command that bumps `updated_at` on changed
 	// files. See the type.
@@ -4275,4 +4279,19 @@ func (c *Config) JudgmentBatchSize() int {
 		return 0
 	}
 	return *c.JudgmentBatch
+}
+
+// Process is where the project's own flows enter the process Anchors' flows define.
+type Process struct {
+	// BeforePlan are the codes of the project's flows run before the plan, in order.
+	BeforePlan []string `yaml:"before_plan,omitempty"`
+}
+
+// BeforePlanFlows are the codes of the project's flows before the plan; none without a
+// `process:` block.
+func (c *Config) BeforePlanFlows() []string {
+	if c == nil || c.Process == nil {
+		return nil
+	}
+	return c.Process.BeforePlan
 }

@@ -95,9 +95,48 @@ A rule that used to be prose becomes topology:
   "do NOT judge by the whole prose by eye"
       → reading the guide is the only path to the verdict.
 
+## The process: Anchors' flows, in the binary
+
+Anchors carries its own flows and actions in the binary: the process every project
+follows, from an empty folder to a release.
+
+  PROCS  the process: each step fits a whole flow, in order
+  ADOCA  adoption — configure, discover what the project is, build the map
+  PLANO  the plan — the scope agreed, then the file
+  WORKR  the worker — pull a task, write, test, ingest, confront, close
+  JUDGE  judgment — what no script computes
+  ISSUE  what a failed gate leaves behind
+  TRAVA  work that stops — the question, the person, the unblock
+  REVIS  review — what was delivered, seen by someone else
+  ENTRG  delivery — commit, fix what the gate said, open the PR
+  PIPEL  the pipeline — CI, merge, release
+
+A step can fit a FLOW as it fits an action: its results are the fitted flow's end steps
+(the ones that declare ` + "`> @terminal`" + `), and the step must lead each of them on —
+'flow build' names an end left without a way on.
+
+A project REPLACES one of Anchors' flows or actions by writing its own file with the same
+code in the header under 'flows/', and ADDS flows of its own beside them. A new version of
+Anchors improves the flows it carries in every project at once; a project's own file
+stays its own.
+
+## Steps of the project's own, before the plan
+
+Between adoption and the plan, each project has steps Anchors does not know: a prototype,
+a validation with the people who will use it. Write each as a flow of the project, and
+name them in 'anchors.yaml', in order:
+
+    process:
+      before_plan: [PROTO, VALID]    # the codes in the flows' headers
+
+The process step that waits for them (` + "`@slot: before_plan`" + `) leads to the first
+one's entry, each one's end steps to the next, and the last one's ends to the plan.
+With no 'process:' block the process goes straight from adoption to the plan. A code no
+flow declares is skipped, and 'anchors doctor' warns of it (process-flow-unknown).
+
 ## The commands
 
-    anchors flow build                    scan flows/ and write the graph into the map
+    anchors flow build                    check Anchors' flows and the project's, and write the graph into the map
     anchors flow show <flow>              draw it (--mermaid for boxes and arrows)
     anchors flow next <step>              the VALID exits from here — the one that drives
 
@@ -111,8 +150,10 @@ What it must not do is not know.
 
 ## Where the flow lives
 
-In the map ('anchors.graph.yaml'), under its own 'flow:' key — one graph, two contents
-that do not mix. The map links ARTIFACTS and is what 'impact' walks; a process state is
+'flow show' and 'flow next' read the flows at the moment — Anchors' own and the
+project's — so a project that never ran 'flow build' follows the process all the same.
+'flow build' also writes the graph into the map ('anchors.graph.yaml'), under its own
+'flow:' key — one graph, two contents that do not mix. The map links ARTIFACTS and is what 'impact' walks; a process state is
 nobody's artifact, and crossing it would have 'impact' answer that changing a file
 affects a decision.
 

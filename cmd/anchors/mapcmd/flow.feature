@@ -2,24 +2,24 @@
 # @anchors
 #   code: FLFTA
 #   ref: FLWOX
-#   updated_at: 2026-10-03
+#   updated_at: 2026-12-22
 #   layer: feature
 
 @FLWOX
 Feature: Flow — build, draw and navigate the work flows kept in the map
 
   @FLWOX-B01 @unit-level
-  Scenario: A project with no flow declared is told so and the build is not an error
+  Scenario: A project with no flows of its own follows Anchors' flows
     Given a project with a map and no flow file
-    When the flow build runs
-    Then it prints that no flow is declared and succeeds
+    When the flow build runs and the process is shown
+    Then the build succeeds and the process is drawn from Anchors' own files
 
   @FLWOX-B02 @unit-level
   Scenario: Building the flow writes it into the map and keeps the map nodes
-    Given a project with a map of five nodes, a worker flow of four steps and a pull action of three results
+    Given a project with a map of five nodes, a flow of four steps and a pull action of three results
     When the flow build runs
-    Then it reports four steps and three results
-    And the map holds the seven flow states and still its five nodes
+    Then it reports Anchors' steps and results plus the project's four and three
+    And the map holds all those flow states and still its five nodes
 
   @FLWOX-B03 @unit-level
   Scenario: A result no flow routes is named as a warning and the build still succeeds
@@ -51,7 +51,7 @@ Feature: Flow — build, draw and navigate the work flows kept in the map
     Given a built worker flow
     When the worker flow is shown as text
     Then the steps appear in the file order with the terminal marked
-    And the exits of each step are sorted by result, no result is drawn as a step, and an exit with no result reads sempre with its condition
+    And the exits of each step are sorted by result, no result is drawn as a step, and an exit with no result reads always with its condition
 
   @FLWOX-B08 @unit-level
   Scenario: The mermaid drawing emits valid identifiers, native line breaks, the stadium shape for terminals and highlights the entry and the ends
@@ -67,10 +67,10 @@ Feature: Flow — build, draw and navigate the work flows kept in the map
     Then sideways yields a top-down diagram and rl and BT are kept in upper case
 
   @FLWOX-I01 @unit-level
-  Scenario: What the flow build writes is what show and next read
-    Given a worker flow built into the map
+  Scenario: Show and next read the flows at the moment, without a build
+    Given a project flow that was never built into the map
     When the flow is shown and a step is navigated
-    Then the declared steps and exits appear as they were built
+    Then the declared steps and exits appear
 
   @FLWOX-X01 @unit-level
   Scenario: Showing and navigating the flow leave the map unchanged
@@ -98,7 +98,19 @@ Feature: Flow — build, draw and navigate the work flows kept in the map
     Then it fails listing the available flows
 
   @FLWOX-E04 @unit-level
-  Scenario: Showing or navigating a map with no flow asks for the flow build
-    Given a project whose map holds no flow
-    When the flow is shown, or a step is navigated
-    Then it fails asking to run the flow build
+  Scenario: A flow before the plan no flow declares is warned by the build
+    Given a project whose process.before_plan names NOPEX
+    When the flow build runs
+    Then it warns that NOPEX names no flow and says how to fix it
+
+  @FLWOX-B10 @unit-level
+  Scenario: A step that fits a flow names it, and its ends return there
+    Given Anchors' process, whose work step fits the worker flow
+    When the work step and an end of the judge flow are navigated
+    Then the first names the worker flow and the second says where the work goes on
+
+  @FLWOX-B11 @unit-level
+  Scenario: show --json and next --json print anchors.flow/v1
+    Given Anchors' flows
+    When the definition and a step are asked as JSON
+    Then both name anchors.flow/v1, and the step says it fits a flow

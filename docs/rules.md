@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:427432f86da4e55b — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:784fbe07c8a3645a — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -320,7 +320,31 @@ in `layers/`.
 
 - [FLBLF-B08 — The condition of a routed result is the prose of its line before, between and after the two codes, without the codes, their backticks, the arrow (`→` or `->`), the bullet and trailing punctuation.](layers/apoio.md#flblf--flowbuild--assembling-the-work-flow-graph-from-the-projects-flow-and-action-files)
 
+- [FLBLF-B09 — The flows a project follows (`Load`) are Anchors' own, carried in the binary with paths marked `anchors:`, each replaced in its place by the project's file under `flows/` whose header declares the same code, and then the project's other flows and actions. A project with no `flows/` follows Anchors' own.](layers/apoio.md#flblf--flowbuild--assembling-the-work-flow-graph-from-the-projects-flow-and-action-files)
+
+- [FLBLF-B10 — A step's slot is read from its section's `@slot: <name>` line; a step without one has no slot.](layers/apoio.md#flblf--flowbuild--assembling-the-work-flow-graph-from-the-projects-flow-and-action-files)
+
+- [FLBLF-B11 — The project's flows before the plan (`process.before_plan`, in order) fill the step whose slot is `before_plan`: the step leads to the first flow's entry, each flow's terminal steps lead to the next one's entry, and the last flow's terminal steps lead where the step's plain exits led, which the step no longer has. A code that names no flow is skipped; with none, the step is unchanged.](layers/apoio.md#flblf--flowbuild--assembling-the-work-flow-graph-from-the-projects-flow-and-action-files)
+
+- [FLBLF-B12 — The flows the binary carries have no link to a state that does not exist, no step that no link reaches, and no step fitting a flow that leads one of its ends nowhere.](layers/apoio.md#flblf--flowbuild--assembling-the-work-flow-graph-from-the-projects-flow-and-action-files)
+
 - [FLBLF-E01 — `flows/` or `flows/actions/` exists but cannot be read as a folder, or a flow or action file in them cannot be read.](layers/apoio.md#flblf--flowbuild--assembling-the-work-flow-graph-from-the-projects-flow-and-action-files)
+
+### [FLDCF — FlowDocument — the flows as a contract, `anchors.flow/v1`](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsflowv1)
+
+- [FLDCF-B01 — The document names its protocol (`anchors.flow/v1`) and the reading's fingerprint, and names the process flow (`PROCS`) when the reading has it. (`Describe`)](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsflowv1)
+
+- [FLDCF-B02 — Each flow carries its code, short name, title, path, source (`anchors` for the binary's, `project` for the project's), entry step and steps in written order; each action carries the same, its command and its results with what each suggests.](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsflowv1)
+
+- [FLDCF-B03 — Each step says what it fits and whether that is an `action`, a `flow` or `missing` (no file declares it), its slot, and its exits, each with destination and its title, the result that takes it and its title, the condition, and what the result suggests.](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsflowv1)
+
+- [FLDCF-B04 — The document maps each action's command to the steps that fit the action, so a reader that saw the command run knows the steps it may be at; an action no step fits is not mapped. (`Commands`)](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsflowv1)
+
+- [FLDCF-B05 — The document of one step names the protocol, fingerprint and flow, the step as in B03, and whether it is stuck: no exit and not terminal. A code no flow has gives no document. (`DescribeStep`) The end of a flow another one fits names where the work returns (`returns`), each with the fitting step.](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsflowv1)
+
+- [FLDCF-B06 — The fingerprint changes when a flow's content or the project's flows before the plan change, and is the same for the same reading.](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsflowv1)
+
+- [FLDCF-B07 — `protocols/anchors.flow.v1.schema.json` names every field the documents write, and no other.](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsflowv1)
 
 ### [FLMDF — FlowModel — the questions a work-flow graph answers: what comes next, and what is broken](layers/apoio.md#flmdf--flowmodel--the-questions-a-work-flow-graph-answers-what-comes-next-and-what-is-broken)
 
@@ -341,6 +365,14 @@ in `layers/`.
 - [FLMDF-B08 — A result that no transition routes is unhandled. (`Unhandled`)](layers/apoio.md#flmdf--flowmodel--the-questions-a-work-flow-graph-answers-what-comes-next-and-what-is-broken)
 
 - [FLMDF-B09 — A transition to a state that does not exist is dangling. (`Dangling`)](layers/apoio.md#flmdf--flowmodel--the-questions-a-work-flow-graph-answers-what-comes-next-and-what-is-broken)
+
+- [FLMDF-B10 — A code names a flow (`FlowFile`) when the steps of a flow file carry it as their prefix; an action's code names no flow. A step can fit a flow as it fits an action.](layers/apoio.md#flmdf--flowmodel--the-questions-a-work-flow-graph-answers-what-comes-next-and-what-is-broken)
+
+- [FLMDF-B11 — A step that fits a flow leaves uncovered (`Uncovered`) each terminal step of that flow it routes nowhere: whoever ends the inner flow there would not know where the outer one goes. The ends of a flow are its terminal steps (`Terminals`), and a flow is named by its file's short name (`FlowName`).](layers/apoio.md#flmdf--flowmodel--the-questions-a-work-flow-graph-answers-what-comes-next-and-what-is-broken)
+
+- [FLMDF-B12 — A code of the project's flows before the plan that names no flow is unknown (`UnknownSlotFlows`).](layers/apoio.md#flmdf--flowmodel--the-questions-a-work-flow-graph-answers-what-comes-next-and-what-is-broken)
+
+- [FLMDF-B13 — The end step of a flow another step fits returns (`Returns`) along that step's exits this end takes; an end no step fits returns nowhere, and the work ends there.](layers/apoio.md#flmdf--flowmodel--the-questions-a-work-flow-graph-answers-what-comes-next-and-what-is-broken)
 
 - [FLMDF-X01 — A project without flows answers nothing to every question, and none of them fails.](layers/apoio.md#flmdf--flowmodel--the-questions-a-work-flow-graph-answers-what-comes-next-and-what-is-broken)
 
@@ -1754,9 +1786,9 @@ in `layers/`.
 
 ### [FLWOX — Flow — build, draw and navigate the work flows kept in the map](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
 
-- [FLWOX-B01 — Building a project with no flow declared says so and is not an error.](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
+- [FLWOX-B01 — A project with no flows of its own follows the flows Anchors carries in the binary: building, drawing and navigating work on them, and the drawing marks each file Anchors' own by its `anchors:` path.](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
 
-- [FLWOX-B02 — Building writes the flow graph into the existing map, keeps the map's nodes, and reports how many steps, results and links it has.](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
+- [FLWOX-B02 — Building writes the flow graph — Anchors' flows with the project's — into the existing map, keeps the map's nodes, and reports how many steps, results and links it has.](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
 
 - [FLWOX-B03 — Building names every result no flow routes, as a warning: the build still succeeds.](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
 
@@ -1766,13 +1798,17 @@ in `layers/`.
 
 - [FLWOX-B06 — Navigating a step with no exit says the work ends when the step is terminal, and says whoever arrives is stuck when it is not.](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
 
-- [FLWOX-B07 — The text drawing lists the steps in the file's order, never draws a result as a step, marks the terminal steps, and lists each step's exits sorted by result; an exit that no result triggers is labelled `sempre`, followed by its condition.](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
+- [FLWOX-B07 — The text drawing lists the steps in the file's order, never draws a result as a step, marks the terminal steps, and lists each step's exits sorted by result; an exit that no result triggers is labelled `always`, followed by its condition.](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
 
 - [FLWOX-B08 — The mermaid drawing turns step codes into valid identifiers, replaces double quotes in labels, puts the fitted action on a second line with a native line break, draws terminals in the stadium shape, labels each exit with the short name of its result (or its condition), and highlights the entry and the terminals.](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
 
 - [FLWOX-B09 — The mermaid direction accepts top-down, left-right, right-left and bottom-top in any case; any other value falls back to top-down.](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
 
-- [FLWOX-I01 — What the build writes into the map is what drawing and navigating read: the drawing is derived from the stored graph, never from a stored picture.](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
+- [FLWOX-B10 — Navigating a step that fits a flow names the flow and says its end steps lead on below; building names, as a warning, each end of a fitted flow its step leads nowhere.](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
+
+- [FLWOX-B11 — `show --json` prints the whole definition and `next <step> --json` one step, both as `anchors.flow/v1` (`FLDCF`).](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
+
+- [FLWOX-I01 — Drawing and navigating read the flows at the moment — Anchors' own and the project's, with `process.before_plan` placed —, never a stored copy: a project that never built them follows them all the same, and an edited flow file is read at once.](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
 
 - [FLWOX-X01 — Only building writes the map; drawing and navigating leave it unchanged.](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
 
@@ -1782,7 +1818,7 @@ in `layers/`.
 
 - [FLWOX-E03 — Showing a flow when no flow name contains the given text.](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
 
-- [FLWOX-E04 — Showing or navigating when the map holds no flow.](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
+- [FLWOX-E04 — Building, drawing or navigating when `process.before_plan` names a code no flow declares.](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
 
 ### [MPCTI — Impact — who depends on a file, the tests to run again, and what it is confronted with](layers/comando.md#mpcti--impact--who-depends-on-a-file-the-tests-to-run-again-and-what-it-is-confronted-with)
 
@@ -4261,6 +4297,8 @@ in `layers/`.
 - [CNFGO-B96 — `verify.fail_fast: true` turns fail-fast on for the automatic phases; off unless declared. (`Verify`, `VerifyFailFast`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-B97 — `judgment_batch` is how many judgments asked again because their ruler changed a check queues per gate: 20 when undeclared, no limit at 0 or below. (`JudgmentBatchSize`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+
+- [CNFGO-B98 — `process.before_plan` lists, in order, the codes of the project's flows that run between adoption and the plan; with no `process:` block there are none. (`BeforePlanFlows`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-I01 — What the configuration writer saves, the loader reads back with the same layers and gates (`Save`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
@@ -8745,6 +8783,8 @@ in `layers/`.
 - [DCTRO-B39 — A `comments` entry of `dialect:` or of a named dialect that declares a line or block marker and no `strings:` is a `comments-without-strings` warning naming the entry and its files: a marker inside a string opens a comment that is not one and hides the code after it from the gates; it says how to declare the strings. (`checkCommentsWithoutStrings`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-B40 — A project that works with Claude Code — it keeps `.claude/` or a `CLAUDE.md` — and whose `.claude/settings.json` has no `anchors@anchors` in `enabledPlugins` is informed (`plugin-not-offered`, info) that `anchors install-hooks --plugin` recommends the Anchors plugin; a plugin the team turned off is a decision and is not spoken of, nor is a project with no sign of Claude Code. (`checkPluginOffered`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
+- [DCTRO-B41 — A code in `process.before_plan` that no flow declares — neither Anchors' own nor one under the project's `flows/` — is warned (`process-flow-unknown`, warn) with the way out: write the flow with that code, or take the code out. A project with no `process:` block is not spoken of. (`checkProcessFlows`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-I01 — A project with nothing wrong gives the doctor no warning: each check that finds nothing adds nothing.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 

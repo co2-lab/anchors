@@ -1,6 +1,6 @@
 <!-- @anchors
   code: FLMDF
-  updated_at: 2026-10-08
+  updated_at: 2026-12-22
   layer: apoio
 -->
 # FlowModel — the questions a work-flow graph answers: what comes next, and what is broken
@@ -42,6 +42,10 @@ result is never asked "who reaches you?".
 | `FLMDF-B07` | A step no transition reaches is unreachable, except the first state of each flow; results are never unreachable. (`Unreachable`) |
 | `FLMDF-B08` | A result that no transition routes is unhandled. (`Unhandled`) |
 | `FLMDF-B09` | A transition to a state that does not exist is dangling. (`Dangling`) |
+| `FLMDF-B10` | A code names a flow (`FlowFile`) when the steps of a flow file carry it as their prefix; an action's code names no flow. A step can fit a flow as it fits an action. |
+| `FLMDF-B11` | A step that fits a flow leaves uncovered (`Uncovered`) each terminal step of that flow it routes nowhere: whoever ends the inner flow there would not know where the outer one goes. The ends of a flow are its terminal steps (`Terminals`), and a flow is named by its file's short name (`FlowName`). |
+| `FLMDF-B12` | A code of the project's flows before the plan that names no flow is unknown (`UnknownSlotFlows`). |
+| `FLMDF-B13` | The end step of a flow another step fits returns (`Returns`) along that step's exits this end takes; an end no step fits returns nowhere, and the work ends there. |
 
 ## Constraints
 

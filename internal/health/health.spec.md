@@ -1,6 +1,6 @@
 <!-- @anchors
   code: DCTRO
-  updated_at: 2026-12-21
+  updated_at: 2026-12-22
   layer: infra
 -->
 # Doctor — the global health check that hunts the systemic loose ends of a project
@@ -118,6 +118,7 @@ same diagnosis and sorted into the same report.
 | `DCTRO-B38` | The CI's notes in the project's own repository with no `ledger:` are an informational `ledger-undeclared` saying how to declare one; a ledger with no `keep` an informational `ledger-keeps-forever` saying how to keep days. (`checkLedger`) |
 | `DCTRO-B39` | A `comments` entry of `dialect:` or of a named dialect that declares a line or block marker and no `strings:` is a `comments-without-strings` warning naming the entry and its files: a marker inside a string opens a comment that is not one and hides the code after it from the gates; it says how to declare the strings. (`checkCommentsWithoutStrings`) |
 | `DCTRO-B40` | A project that works with Claude Code — it keeps `.claude/` or a `CLAUDE.md` — and whose `.claude/settings.json` has no `anchors@anchors` in `enabledPlugins` is informed (`plugin-not-offered`, info) that `anchors install-hooks --plugin` recommends the Anchors plugin; a plugin the team turned off is a decision and is not spoken of, nor is a project with no sign of Claude Code. (`checkPluginOffered`) |
+| `DCTRO-B41` | A code in `process.before_plan` that no flow declares — neither Anchors' own nor one under the project's `flows/` — is warned (`process-flow-unknown`, warn) with the way out: write the flow with that code, or take the code out. A project with no `process:` block is not spoken of. (`checkProcessFlows`) |
 
 ## Invariants
 

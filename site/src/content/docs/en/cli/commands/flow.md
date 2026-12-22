@@ -14,6 +14,12 @@ An ACTION (flows/actions/*.action.md) declares what it does and which RESULTS it
 offers. A FLOW (flows/*.flow.md) fits actions together and says where each result
 goes. What used to be a rule to remember ("NEVER close with a blocking gate red")
 becomes the absence of a fitting: the BARRED result has no link to `done`.
+
+Anchors carries its own flows in the binary — the process every project follows,
+from adoption to a release (`anchors flow show process`). A project replaces one
+by writing a file with the same code under flows/, adds its own beside them, and
+places its own steps before the plan with `process.before_plan` in anchors.yaml
+(`anchors guide flow`).
 ```
 
 ## Usage
@@ -26,7 +32,7 @@ anchors flow
 
 ### `anchors flow build`
 
-Scan flows/ and write the flow graph into the map.
+Check Anchors' flows with the project's and write the flow graph into the map.
 
 #### Usage
 
@@ -48,6 +54,9 @@ The VALID exits of a step — the command that drives.
 Answers "from here, where can I go", instead of listing everything and
 asking someone to choose. It is what separates having a flow from having one more
 document.
+
+--json prints the step as anchors.flow/v1: its piece, its exits with their titles and
+suggestions, and whether it is stuck.
 ```
 
 #### Usage
@@ -60,6 +69,7 @@ anchors flow next <step> [flags]
 
 | Flag | Default | What it does |
 | --- | --- | --- |
+| `--json` |  | print the step as anchors.flow/v1 |
 | `--root` | `.` | project root |
 
 ### `anchors flow show`
@@ -72,6 +82,10 @@ Draws the flow from the graph, never from a stored diagram.
 A versioned diagram ages against the flow it describes, and the repository already
 measured what that costs (see the docs-fresh gate). Here the drawing is derived,
 so it cannot diverge.
+
+--json prints the whole definition as anchors.flow/v1 (protocols/anchors.flow.v1.schema.json):
+every flow and action, where it came from, each step's piece and exits, which steps
+each command is the work of, and a fingerprint that changes with the definition.
 ```
 
 #### Usage
@@ -85,6 +99,7 @@ anchors flow show [flow] [flags]
 | Flag | Default | What it does |
 | --- | --- | --- |
 | `--direction` | `TD` | diagram direction: TD (top-down, tree-like) or LR (left to right) |
+| `--json` |  | print the whole definition as anchors.flow/v1, for a reader that draws it |
 | `--mermaid` |  | emit the diagram as mermaid (boxes and arrows, for rendering) |
 | `--root` | `.` | project root |
 

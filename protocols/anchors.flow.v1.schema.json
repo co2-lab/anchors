@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anchors.co2lab.io/protocols/anchors.flow.v1.schema.json",
+  "title": "anchors.flow.v1",
+  "description": "The process a project follows: its flows and the actions they fit, each step's piece and exits, which steps each command is the work of, and a fingerprint that changes with the definition. `anchors flow show --json` prints the whole document; `anchors flow next <step> --json` prints one step (the StepDocument).",
+  "oneOf": [
+    { "$ref": "#/$defs/Document" },
+    { "$ref": "#/$defs/StepDocument" }
+  ],
+  "$defs": {
+    "Document": {
+      "type": "object",
+      "required": ["protocol", "fingerprint", "flows", "actions", "commands"],
+      "properties": {
+        "protocol": { "const": "anchors.flow/v1" },
+        "fingerprint": { "type": "string" },
+        "process": { "type": "string", "description": "The code of the flow whose steps fit whole flows, in order: PROCS." },
+        "flows": { "type": "array", "items": { "$ref": "#/$defs/Flow" } },
+        "actions": { "type": "array", "items": { "$ref": "#/$defs/Action" } },
+        "commands": { "type": "array", "items": { "$ref": "#/$defs/CommandStep" } }
+      }
+    },
+    "StepDocument": {
+      "type": "object",
+      "required": ["protocol", "fingerprint", "flow", "step"],
+      "properties": {
+        "protocol": { "const": "anchors.flow/v1" },
+        "fingerprint": { "type": "string" },
+        "flow": { "type": "string" },
+        "step": { "$ref": "#/$defs/Step" },
+        "stuck": { "type": "boolean", "description": "No exit, and the step does not declare @terminal." },
+        "returns": { "type": "array", "items": { "$ref": "#/$defs/Exit" }, "description": "For the end of a flow another one fits: where the work goes on. Each exit's `on` is the fitting step." }
+      }
+    },
+    "Flow": {
+      "type": "object",
+      "required": ["code", "name", "title", "path", "source", "steps"],
+      "properties": {
+        "code": { "type": "string" },
+        "name": { "type": "string" },
+        "title": { "type": "string" },
+        "path": { "type": "string", "description": "anchors:flows/<name>.flow.md for the binary's own, flows/<name>.flow.md for the project's." },
+        "source": { "enum": ["anchors", "project"] },
+        "entry": { "type": "string" },
+        "steps": { "type": "array", "items": { "$ref": "#/$defs/Step" } }
+      }
+    },
+    "Step": {
+      "type": "object",
+      "required": ["code", "title", "exits"],
+      "properties": {
+        "code": { "type": "string" },
+        "title": { "type": "string" },
+        "terminal": { "type": "boolean" },
+        "fits": { "type": "string" },
+        "fitsKind": { "enum": ["action", "flow", "missing"] },
+        "slot": { "type": "string", "description": "The place a project fills with flows of its own: before_plan." },
+        "exits": { "type": "array", "items": { "$ref": "#/$defs/Exit" } }
+      }
+    },
+    "Exit": {
+      "type": "object",
+      "required": ["to"],
+      "properties": {
+        "to": { "type": "string" },
+        "toTitle": { "type": "string" },
+        "on": { "type": "string", "description": "The result, or the fitted flow's end step, that takes this exit." },
+        "onTitle": { "type": "string" },
+        "when": { "type": "string" },
+        "suggests": { "type": "string" }
+      }
+    },
+    "Action": {
+      "type": "object",
+      "required": ["code", "name", "title", "path", "source", "results"],
+      "properties": {
+        "code": { "type": "string" },
+        "name": { "type": "string" },
+        "title": { "type": "string" },
+        "path": { "type": "string" },
+        "source": { "enum": ["anchors", "project"] },
+        "command": { "type": "string" },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["code", "title"],
+            "properties": {
+              "code": { "type": "string" },
+              "title": { "type": "string" },
+              "suggests": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "CommandStep": {
+      "type": "object",
+      "required": ["command", "action", "steps"],
+      "properties": {
+        "command": { "type": "string" },
+        "action": { "type": "string" },
+        "steps": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

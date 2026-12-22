@@ -2,7 +2,7 @@
 # @anchors
 #   code: CNFTC
 #   ref: CNFGO
-#   updated_at: 2026-12-12
+#   updated_at: 2026-12-22
 #   layer: feature
 
 @CNFGO
@@ -702,6 +702,12 @@ Feature: Config — loads the project's anchors.yaml, refuses what it cannot hon
     Given configurations with no judgment_batch, with 5, with 0 and with a negative value
     When the batch size is read
     Then it is 20, 5, and no limit for the last two
+
+  @CNFGO-B98 @unit-level
+  Scenario: process.before_plan lists the project's flows before the plan
+    Given a configuration with no process block and one with before_plan PROTO and VALID
+    When the flows before the plan are read
+    Then the first has none and the second has PROTO then VALID
 
   @CNFGO-B96 @unit-level
   Scenario: verify.fail_fast turns fail-fast on for the automatic phases

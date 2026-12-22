@@ -2,7 +2,7 @@
 # @anchors
 #   code: HLFTH
 #   ref: DCTRO
-#   updated_at: 2026-12-21
+#   updated_at: 2026-12-22
 #   layer: feature
 
 @DCTRO
@@ -261,3 +261,9 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     Given a project with no sign of Claude Code, then one with a CLAUDE.md, then its settings with the plugin turned off
     When the doctor diagnoses each
     Then only the project with a CLAUDE.md and no plugin entry is informed, naming install-hooks --plugin
+
+  @DCTRO-B41 @unit-level
+  Scenario: A process flow no flow declares is warned
+    Given a project with no process block, then one whose before_plan names its flow PROTO and NOPEX
+    When the doctor diagnoses each
+    Then only NOPEX is warned, as process-flow-unknown

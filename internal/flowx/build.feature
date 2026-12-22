@@ -2,7 +2,7 @@
 # @anchors
 #   code: BLFTB
 #   ref: FLBLF
-#   updated_at: 2026-10-03
+#   updated_at: 2026-12-22
 #   layer: feature
 
 @FLBLF
@@ -61,3 +61,27 @@ Feature: FlowBuild — assembling the work-flow graph from the project's flow an
     Given a project whose "flows" is a file, one whose "flows/actions" is a file, and ones with a flow file and an action file that cannot be read
     When each is built
     Then each build returns an error
+
+  @FLBLF-B09 @unit-level
+  Scenario: The project's flows replace Anchors' by code and add to them
+    Given Anchors' flows AAAAA and BBBBB, and a project with its own AAAAA and a CCCCC
+    When the flows are loaded
+    Then the project's AAAAA stands in Anchors' place, BBBBB stays, CCCCC comes after, and a project with no flows follows only Anchors' own
+
+  @FLBLF-B10 @unit-level
+  Scenario: A step's slot is read from its section
+    Given a step that declares "@slot: before_plan" and one that declares nothing
+    When the flow is built
+    Then only the first has the slot
+
+  @FLBLF-B11 @unit-level
+  Scenario: The project's flows before the plan fill the slot in order
+    Given a process whose slot step leads to the plan, and the project's flows PROTO and VALID
+    When the flows are loaded with before_plan PROTO, NOPEX and VALID
+    Then the slot leads to PROTO, PROTO's end to VALID, VALID's end to the plan, and without project flows the slot still leads to the plan
+
+  @FLBLF-B12 @unit-level
+  Scenario: The flows the binary carries have no dangling link, unreachable step or end leading nowhere
+    When Anchors' own flows are loaded
+    Then no link is dangling, no step is unreached, and no fitted flow's end is left without a way on
+

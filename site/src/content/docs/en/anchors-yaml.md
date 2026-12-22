@@ -579,6 +579,26 @@ the event waits in `.anchors/outbox` and `anchors doctor` says how many wait.
 
 ---
 
+## `process` — your own steps before the plan
+
+Anchors carries the process every project follows as flows in the binary: adoption, the plan,
+the worker cycle, review, delivery and the pipeline (`anchors guide flow`, `anchors flow show
+process`). Between adoption and the plan each project has steps Anchors does not know — a
+prototype, a validation with the people who will use it. Write each as a flow of yours under
+`flows/`, and say where they go:
+
+```yaml
+process:
+  before_plan: [PROTO, VALID]   # the codes in your flows' headers, in order
+```
+
+The process leads from adoption to the first one, from each one's end steps to the next, and
+from the last one's to the plan. Without this block it goes straight from adoption to the plan.
+A code no flow declares is skipped, and `anchors doctor` warns of it.
+
+To change one of Anchors' own flows, write a file with the same code in its header under
+`flows/`: yours replaces it.
+
 ## `branch_flow` — which branch merges into which
 
 ```yaml

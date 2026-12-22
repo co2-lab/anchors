@@ -250,3 +250,114 @@ func Dangling(g *mapx.FlowGraph) []mapx.FlowTransition {
 	}
 	return out
 }
+
+// FlowFile is the file of the flow whose code is `code`: the flow whose steps carry it as
+// their prefix. A step can fit a flow, not only an action, and this is how the fitting
+// knows which.
+func FlowFile(g *mapx.FlowGraph, code string) (string, bool) {
+	if g == nil || code == "" {
+		return "", false
+	}
+	for _, s := range g.States {
+		if !strings.HasSuffix(s.Flow, FlowSuffix) {
+			continue
+		}
+		if pre, _, ok := strings.Cut(s.Code, "-"); ok && pre == code {
+			return s.Flow, true
+		}
+	}
+	return "", false
+}
+
+// FlowName is the short name of a flow or action file: `worker` for
+// `anchors:flows/worker.flow.md`.
+func FlowName(path string) string {
+	base := path
+	if i := strings.LastIndex(base, "/"); i >= 0 {
+		base = base[i+1:]
+	}
+	return strings.TrimSuffix(strings.TrimSuffix(base, FlowSuffix), ActionSuffix)
+}
+
+// Terminals are the terminal steps of a flow file: what a step fitting that flow must lead
+// onward.
+func Terminals(g *mapx.FlowGraph, file string) []mapx.FlowState {
+	if g == nil {
+		return nil
+	}
+	var out []mapx.FlowState
+	for _, s := range StatesOf(g, file) {
+		if s.Terminal {
+			out = append(out, s)
+		}
+	}
+	return out
+}
+
+// UncoveredTerminal is a terminal of a fitted flow that the fitting step leads nowhere.
+type UncoveredTerminal struct {
+	Step     string // the step that fits the flow
+	Terminal mapx.FlowState
+}
+
+// Uncovered are, for each step that fits a flow, the fitted flow's terminal steps that the
+// step does not lead anywhere: whoever finishes the inner flow there would not know where
+// the outer one goes.
+func Uncovered(g *mapx.FlowGraph) []UncoveredTerminal {
+	if g == nil {
+		return nil
+	}
+	var out []UncoveredTerminal
+	for _, s := range g.States {
+		file, ok := FlowFile(g, s.Fits)
+		if !ok {
+			continue
+		}
+		led := map[string]bool{}
+		for _, t := range Next(g, s.Code) {
+			if t.On != "" {
+				led[t.On] = true
+			}
+		}
+		for _, term := range Terminals(g, file) {
+			if !led[term.Code] {
+				out = append(out, UncoveredTerminal{Step: s.Code, Terminal: term})
+			}
+		}
+	}
+	return out
+}
+
+// UnknownSlotFlows are the codes a slot names that no flow declares.
+func UnknownSlotFlows(g *mapx.FlowGraph, codes []string) []string {
+	if g == nil {
+		return codes
+	}
+	var out []string
+	for _, c := range codes {
+		if _, ok := FlowFile(g, c); !ok {
+			out = append(out, c)
+		}
+	}
+	return out
+}
+
+// Returns are where the work goes after an end step of a flow fitted by another: the
+// transitions of the fitting steps that this end takes. An end no step fits leads nowhere
+// further, and the work ends there.
+func Returns(g *mapx.FlowGraph, end string) []mapx.FlowTransition {
+	if g == nil {
+		return nil
+	}
+	var out []mapx.FlowTransition
+	for _, t := range g.Transitions {
+		if t.On == end {
+			if s, ok := StateByCode(g, t.From); ok && s.Fits != "" {
+				if _, isFlow := FlowFile(g, s.Fits); isFlow {
+					out = append(out, t)
+				}
+			}
+		}
+	}
+	return out
+}

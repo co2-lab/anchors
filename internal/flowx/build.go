@@ -89,6 +89,9 @@ var suggestsRE = regexp.MustCompile("(?im)^\\s*(?:" +
 // work OR an oversight, and the gate has to tell the two apart. Whoever writes asserts.
 var terminalRE = regexp.MustCompile(`(?im)^\s*>?\s*@terminal\b`)
 
+// slotRE reads `@slot: <name>`: the step a project fills with flows of its own.
+var slotRE = regexp.MustCompile(`(?im)^\s*>?\s*@slot:\s*([a-z_]+)`)
+
 // Build scans the project's `flows/*.flow.md` and assembles the flow graph.
 //
 // Separate from `mapx.Build` because it scans other files and produces other content — but
@@ -180,6 +183,7 @@ func parse(content, flowPath string) ([]mapx.FlowState, []mapx.FlowTransition) {
 				Terminal: terminalDeclaredAfter(lines, i),
 				Fits:     fitsDeclaredAfter(lines, i),
 				Suggests: suggestsDeclaredAfter(lines, i),
+				Slot:     slotDeclaredAfter(lines, i),
 			})
 			continue
 		}
@@ -273,4 +277,17 @@ func terminalDeclaredAfter(lines []string, start int) bool {
 		}
 	}
 	return false
+}
+
+// slotDeclaredAfter reads the `@slot:` of the state that starts at line `start`.
+func slotDeclaredAfter(lines []string, start int) string {
+	for i := start + 1; i < len(lines); i++ {
+		if stateRE.MatchString(lines[i]) {
+			return ""
+		}
+		if m := slotRE.FindStringSubmatch(lines[i]); m != nil {
+			return m[1]
+		}
+	}
+	return ""
 }

@@ -584,6 +584,26 @@ o evento espera em `.anchors/outbox` e o `anchors doctor` diz quantos esperam.
 
 ---
 
+## `process` — os seus passos antes do plano
+
+O Anchors traz no binário o processo que todo projeto segue, em flows: adoção, plano, o ciclo
+do worker, revisão, entrega e pipeline (`anchors guide flow`, `anchors flow show process`).
+Entre a adoção e o plano, cada projeto tem passos que o Anchors não conhece — um protótipo,
+uma validação com quem vai usar. Escreva cada um como um flow seu em `flows/` e diga onde
+entram:
+
+```yaml
+process:
+  before_plan: [PROTO, VALID]   # os códigos no cabeçalho dos seus flows, em ordem
+```
+
+O processo leva da adoção ao primeiro, do fim de cada um ao seguinte, e do fim do último ao
+plano. Sem este bloco, vai direto da adoção ao plano. Um código que nenhum flow declara é
+pulado, e o `anchors doctor` avisa.
+
+Para mudar um flow do próprio Anchors, escreva em `flows/` um arquivo com o mesmo código no
+cabeçalho: o seu o substitui.
+
 ## `branch_flow` — qual branch entra em qual
 
 ```yaml

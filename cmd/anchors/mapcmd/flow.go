@@ -5,6 +5,7 @@
 package mapcmd
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -27,7 +28,13 @@ func newFlowCmd() *cobra.Command {
 An ACTION (flows/actions/*.action.md) declares what it does and which RESULTS it
 offers. A FLOW (flows/*.flow.md) fits actions together and says where each result
 goes. What used to be a rule to remember ("NEVER close with a blocking gate red")
-becomes the absence of a fitting: the BARRED result has no link to ` + "`done`" + `.`,
+becomes the absence of a fitting: the BARRED result has no link to ` + "`done`" + `.
+
+Anchors carries its own flows in the binary — the process every project follows,
+from adoption to a release (` + "`anchors flow show process`" + `). A project replaces one
+by writing a file with the same code under flows/, adds its own beside them, and
+places its own steps before the plan with ` + "`process.before_plan`" + ` in anchors.yaml
+(` + "`anchors guide flow`" + `).`,
 	}
 	cmd.AddCommand(newFlowBuildCmd(), newFlowShowCmd(), newFlowNextCmd())
 	return cmd
@@ -37,19 +44,16 @@ func newFlowBuildCmd() *cobra.Command {
 	var root string
 	cmd := &cobra.Command{
 		Use:   "build",
-		Short: "Scan flows/ and write the flow graph into the map",
+		Short: "Check Anchors' flows with the project's and write the flow graph into the map",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			absRoot, err := config.AbsRoot(root)
 			if err != nil {
 				return err
 			}
-			fg, err := flowx.Build(absRoot)
+			cfg, _ := config.Load(filepath.Join(absRoot, config.DefaultFile))
+			fg, err := flowx.Load(absRoot, flowx.Options{BeforePlan: cfg.BeforePlanFlows()})
 			if err != nil {
 				return err
-			}
-			if fg == nil {
-				fmt.Println("no flow declared — create flows/<name>.flow.md")
-				return nil
 			}
 			path := filepath.Join(absRoot, mapx.DefaultPath)
 			if _, err := os.Stat(path); err != nil {
@@ -86,6 +90,16 @@ func newFlowBuildCmd() *cobra.Command {
 				fmt.Println("  Not a failure: a project may legitimately not cover every branch.")
 				fmt.Println("  What it must not do is not know.")
 			}
+			if un := flowx.Uncovered(fg); len(un) > 0 {
+				fmt.Printf("\n⚠ %d end(s) of a fitted flow lead nowhere:\n", len(un))
+				for _, u := range un {
+					fmt.Printf("    %-12s fits it, and %s (%s) has no link from it\n", u.Step, u.Terminal.Code, u.Terminal.Title)
+				}
+			}
+			if unk := flowx.UnknownSlotFlows(fg, cfg.BeforePlanFlows()); len(unk) > 0 {
+				fmt.Printf("\n✗ process.before_plan names flow(s) that do not exist: %s\n", strings.Join(unk, ", "))
+				fmt.Println("  Write flows/<name>.flow.md with that code in its header, or take the code out of anchors.yaml.")
+			}
 			return nil
 		},
 	}
@@ -95,7 +109,7 @@ func newFlowBuildCmd() *cobra.Command {
 
 func newFlowShowCmd() *cobra.Command {
 	var root string
-	var asMermaid bool
+	var asMermaid, asJSON bool
 	var direction string
 	cmd := &cobra.Command{
 		Use:   "show [flow]",
@@ -104,12 +118,20 @@ func newFlowShowCmd() *cobra.Command {
 
 A versioned diagram ages against the flow it describes, and the repository already
 measured what that costs (see the docs-fresh gate). Here the drawing is derived,
-so it cannot diverge.`,
+so it cannot diverge.
+
+--json prints the whole definition as anchors.flow/v1 (protocols/anchors.flow.v1.schema.json):
+every flow and action, where it came from, each step's piece and exits, which steps
+each command is the work of, and a fingerprint that changes with the definition.`,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			fg, err := loadFlowGraph(root)
+			r, err := readFlows(root)
 			if err != nil {
 				return err
 			}
+			if asJSON {
+				return printFlowJSON(cmd, flowx.Describe(r))
+			}
+			fg := r.Graph
 			names := flowx.Flows(fg)
 			var wanted []string
 			if len(args) > 0 {
@@ -138,6 +160,8 @@ so it cannot diverge.`,
 		},
 	}
 	cmd.Flags().StringVar(&root, "root", ".", "project root")
+	cmd.Flags().BoolVar(&asJSON, "json", false,
+		"print the whole definition as anchors.flow/v1, for a reader that draws it")
 	cmd.Flags().BoolVar(&asMermaid, "mermaid", false,
 		"emit the diagram as mermaid (boxes and arrows, for rendering)")
 	cmd.Flags().StringVar(&direction, "direction", "TD",
@@ -147,25 +171,39 @@ so it cannot diverge.`,
 
 func newFlowNextCmd() *cobra.Command {
 	var root string
+	var asJSON bool
 	cmd := &cobra.Command{
 		Use:   "next <step>",
 		Short: "The VALID exits of a step — the command that drives",
 		Long: `Answers "from here, where can I go", instead of listing everything and
 asking someone to choose. It is what separates having a flow from having one more
-document.`,
+document.
+
+--json prints the step as anchors.flow/v1: its piece, its exits with their titles and
+suggestions, and whether it is stuck.`,
 		Args: cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			fg, err := loadFlowGraph(root)
+			r, err := readFlows(root)
 			if err != nil {
 				return err
 			}
+			fg := r.Graph
 			code := strings.ToUpper(args[0])
+			if asJSON {
+				sd, ok := flowx.DescribeStep(r, code)
+				if !ok {
+					return fmt.Errorf("step %q is not in the flow graph", code)
+				}
+				return printFlowJSON(cmd, sd)
+			}
 			st, ok := flowx.StateByCode(fg, code)
 			if !ok {
 				return fmt.Errorf("step %q is not in the flow graph", code)
 			}
 			fmt.Printf("%s — %s\n", st.Code, st.Title)
-			if st.Fits != "" {
+			if file, ok := flowx.FlowFile(fg, st.Fits); ok {
+				fmt.Printf("  fits the flow %s (%s): its end steps lead on below\n", st.Fits, flowx.FlowName(file))
+			} else if st.Fits != "" {
 				if nome, ok := flowx.ActionTitle(fg, st.Fits); ok {
 					fmt.Printf("  fits: %s (anchors %s)\n", st.Fits, nome)
 				} else {
@@ -177,6 +215,17 @@ document.`,
 			exits := flowx.Next(fg, code)
 			if len(exits) == 0 {
 				if st.Terminal {
+					if back := flowx.Returns(fg, code); len(back) > 0 {
+						fmt.Printf("\n▣ end of this flow — the work goes on where it was fitted (%d):\n", len(back))
+						for _, t := range back {
+							dest := t.To
+							if d, ok := flowx.StateByCode(fg, t.To); ok {
+								dest = fmt.Sprintf("%s (%s)", d.Code, d.Title)
+							}
+							fmt.Printf("  from %-12s → %s\n", t.From, dest)
+						}
+						return nil
+					}
 					fmt.Println("\n▣ terminal — the work ends here")
 					return nil
 				}
@@ -213,23 +262,26 @@ document.`,
 			return nil
 		},
 	}
+	cmd.Flags().BoolVar(&asJSON, "json", false, "print the step as anchors.flow/v1")
 	cmd.Flags().StringVar(&root, "root", ".", "project root")
 	return cmd
 }
 
-func loadFlowGraph(root string) (*mapx.FlowGraph, error) {
+// readFlows reads the flows at the moment, never from a stored copy: Anchors' own travel in
+// the binary, and a project that never ran `flow build` follows them all the same.
+func readFlows(root string) (*flowx.Reading, error) {
 	absRoot, err := config.AbsRoot(root)
 	if err != nil {
 		return nil, err
 	}
-	g, err := mapx.Load(filepath.Join(absRoot, mapx.DefaultPath))
-	if err != nil {
-		return nil, err
-	}
-	if g.Flow == nil || len(g.Flow.States) == 0 {
-		return nil, fmt.Errorf("no flow in the map — run `anchors flow build`")
-	}
-	return g.Flow, nil
+	cfg, _ := config.Load(filepath.Join(absRoot, config.DefaultFile))
+	return flowx.Read(absRoot, flowx.Options{BeforePlan: cfg.BeforePlanFlows()})
+}
+
+func printFlowJSON(cmd *cobra.Command, v any) error {
+	enc := json.NewEncoder(os.Stdout)
+	enc.SetIndent("", "  ")
+	return enc.Encode(v)
 }
 
 // drawFlow draws ONE flow: the steps in file order, each with the piece it fits and the
@@ -277,7 +329,7 @@ func drawFlow(fg *mapx.FlowGraph, flow string) {
 			}
 			label := t.On
 			if label == "" {
-				label = "sempre"
+				label = "always"
 			}
 			fmt.Printf("  %s %-12s → %s", branch, label, t.To)
 			if t.When != "" {
@@ -371,7 +423,7 @@ func exitLabel(fg *mapx.FlowGraph, t mapx.FlowTransition) string {
 		if t.When != "" {
 			return t.When
 		}
-		return "sempre"
+		return "always"
 	}
 	if r, ok := flowx.StateByCode(fg, t.On); ok {
 		// The result's title reads "BARRED: a blocking gate failed" — the arrow fits the

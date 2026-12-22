@@ -5,11 +5,14 @@
 package mapcmd
 
 import (
+	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 
+	"github.com/co2-lab/anchors/internal/flowx"
 	"github.com/co2-lab/anchors/internal/mapx"
 )
 
@@ -17,22 +20,22 @@ import (
 // results, a step with a conditional exit, a terminal, a step stuck with no exit, and a
 // step that fits an action nobody wrote.
 const workerFlow = "# Worker\n\n" +
-	"### WORKR-T01 — PULL: take the next card\n\nFits: `ACPUL`\n\nResults:\n" +
-	"- `ACPUL-O01` GOT → `WORKR-T02`\n- `ACPUL-O02` EMPTY → `WORKR-T03`\n\n" +
-	"### WORKR-T02 — WORK: do the \"card\"\n\nFits: `ACGHO`\n\nExits:\n" +
-	"- `WORKR-T03` when the gates are green\n- `WORKR-T04` when a gate is red\n\n" +
-	"### WORKR-T03 — DONE: the work ends\n\n> @terminal\n\n" +
-	"### WORKR-T04 — STUCK: nobody knows where to go\n"
+	"### TOYWK-T01 — PULL: take the next card\n\nFits: `TOYPL`\n\nResults:\n" +
+	"- `TOYPL-O01` GOT → `TOYWK-T02`\n- `TOYPL-O02` EMPTY → `TOYWK-T03`\n\n" +
+	"### TOYWK-T02 — WORK: do the \"card\"\n\nFits: `ACGHO`\n\nExits:\n" +
+	"- `TOYWK-T03` when the gates are green\n- `TOYWK-T04` when a gate is red\n\n" +
+	"### TOYWK-T03 — DONE: the work ends\n\n> @terminal\n\n" +
+	"### TOYWK-T04 — STUCK: nobody knows where to go\n"
 
 const pullAction = "# pull\n\n" +
-	"### ACPUL-O01 — GOT: a card was served\n\nSugere: `anchors work`, and read the card.\n\n" +
-	"### ACPUL-O02 — EMPTY: the queue is empty\n\n" +
-	"### ACPUL-O03 — BROKEN: nobody routes this one\n"
+	"### TOYPL-O01 — GOT: a card was served\n\nSugere: `anchors work`, and read the card.\n\n" +
+	"### TOYPL-O02 — EMPTY: the queue is empty\n\n" +
+	"### TOYPL-O03 — BROKEN: nobody routes this one\n"
 
 func flowProject(t *testing.T) string {
 	t.Helper()
 	root := fixtureProject(t)
-	writeProjectFile(t, root, "flows/worker.flow.md", workerFlow)
+	writeProjectFile(t, root, "flows/toy.flow.md", workerFlow)
 	writeProjectFile(t, root, "flows/actions/pull.action.md", pullAction)
 	return root
 }
@@ -45,14 +48,23 @@ func TestFlowBuild_writesTheFlowAndNamesTheHole(t *testing.T) {
 	root := flowProject(t)
 	out := runCmd(t, newFlowCmd(), "build", "--root", root)
 
-	if !strings.Contains(out, "flow built: 4 step(s), 3 result(s)") {
-		t.Errorf("unexpected counts:\n%s", out)
+	base, _ := flowx.Load(t.TempDir(), flowx.Options{})
+	steps, results := 0, 0
+	for _, s := range base.States {
+		if flowx.IsResult(s.Code) {
+			results++
+		} else {
+			steps++
+		}
 	}
-	if !strings.Contains(out, "1 result(s) no flow handles") || !strings.Contains(out, "ACPUL-O03") {
+	if want := fmt.Sprintf("flow built: %d step(s), %d result(s)", steps+4, results+3); !strings.Contains(out, want) {
+		t.Errorf("Anchors' flows and the project's four steps and three results, %q:\n%s", want, out)
+	}
+	if !strings.Contains(out, "1 result(s) no flow handles") || !strings.Contains(out, "TOYPL-O03") {
 		t.Errorf("the unrouted result was not named:\n%s", out)
 	}
 	g := loadMap(t, root)
-	if g.Flow == nil || len(g.Flow.States) != 7 {
+	if g.Flow == nil || len(g.Flow.States) != len(base.States)+7 {
 		t.Errorf("the flow graph did not reach the map: %+v", g.Flow)
 	}
 	// The map's own nodes survive: the flow is added, nothing replaced.
@@ -62,16 +74,19 @@ func TestFlowBuild_writesTheFlowAndNamesTheHole(t *testing.T) {
 }
 
 func TestFlowBuild_withoutFlowsOrMap(t *testing.T) {
-	t.Run("FLWOX-B01: A project with no flow declared is told so and the build is not an error", func(t *testing.T) {})
+	t.Run("FLWOX-B01: A project with no flows of its own follows Anchors' flows", func(t *testing.T) {})
 	t.Run("FLWOX-E01: Building a flow without a map is refused and no map is created", func(t *testing.T) {})
 	root := fixtureProject(t)
 	out := runCmd(t, newFlowCmd(), "build", "--root", root)
-	if !strings.Contains(out, "no flow declared") {
-		t.Errorf("a project with no flows/ is not an error, and says so:\n%s", out)
+	if !strings.Contains(out, "flow built:") {
+		t.Errorf("a project with no flows/ builds Anchors' own:\n%s", out)
+	}
+	if show := runCmd(t, newFlowCmd(), "show", "process", "--root", root); !strings.Contains(show, "anchors:flows/process.flow.md") || !strings.Contains(show, "PROCS-T01") {
+		t.Errorf("Anchors' process is drawn, marked as Anchors' own:\n%s", show)
 	}
 
 	bare := t.TempDir()
-	writeProjectFile(t, bare, "flows/worker.flow.md", workerFlow)
+	writeProjectFile(t, bare, "flows/toy.flow.md", workerFlow)
 	if _, err := runCmdErr(newFlowCmd(), t, "build", "--root", bare); err == nil ||
 		!strings.Contains(err.Error(), "build the map first") {
 		t.Errorf("a flow with no map must ask for the map first, got %v", err)
@@ -90,12 +105,12 @@ func TestFlowNext_theValidExits(t *testing.T) {
 	root := flowProject(t)
 	runCmd(t, newFlowCmd(), "build", "--root", root)
 
-	out := runCmd(t, newFlowCmd(), "next", "workr-t01", "--root", root)
+	out := runCmd(t, newFlowCmd(), "next", "toywk-t01", "--root", root)
 	for _, want := range []string{
-		"WORKR-T01 — PULL: take the next card",
-		"fits: ACPUL (anchors pull)",
+		"TOYWK-T01 — PULL: take the next card",
+		"fits: TOYPL (anchors pull)",
 		"valid exits (2):",
-		"ACPUL-O01    → WORKR-T02 (WORK: do the \"card\")",
+		"TOYPL-O01    → TOYWK-T02 (WORK: do the \"card\")",
 		"↳ `anchors work`",
 	} {
 		if !strings.Contains(out, want) {
@@ -103,21 +118,21 @@ func TestFlowNext_theValidExits(t *testing.T) {
 		}
 	}
 
-	work := runCmd(t, newFlowCmd(), "next", "WORKR-T02", "--root", root)
+	work := runCmd(t, newFlowCmd(), "next", "TOYWK-T02", "--root", root)
 	if !strings.Contains(work, "⚠ no action file declares it") {
 		t.Errorf("a step fitting an unwritten action must say so:\n%s", work)
 	}
-	if !strings.Contains(work, "—            → WORKR-T03") || !strings.Contains(work, "when the gates are green") {
+	if !strings.Contains(work, "—            → TOYWK-T03") || !strings.Contains(work, "when the gates are green") {
 		t.Errorf("a conditional exit shows the dash label and its condition:\n%s", work)
 	}
 
-	if done := runCmd(t, newFlowCmd(), "next", "WORKR-T03", "--root", root); !strings.Contains(done, "▣ terminal") {
+	if done := runCmd(t, newFlowCmd(), "next", "TOYWK-T03", "--root", root); !strings.Contains(done, "▣ terminal") {
 		t.Errorf("the terminal step must say the work ends:\n%s", done)
 	}
-	if stuck := runCmd(t, newFlowCmd(), "next", "WORKR-T04", "--root", root); !strings.Contains(stuck, "whoever arrives here is stuck") {
+	if stuck := runCmd(t, newFlowCmd(), "next", "TOYWK-T04", "--root", root); !strings.Contains(stuck, "whoever arrives here is stuck") {
 		t.Errorf("a step with no exit and no @terminal is the defect to show:\n%s", stuck)
 	}
-	if _, err := runCmdErr(newFlowCmd(), t, "next", "WORKR-T99", "--root", root); err == nil ||
+	if _, err := runCmdErr(newFlowCmd(), t, "next", "TOYWK-T99", "--root", root); err == nil ||
 		!strings.Contains(err.Error(), "not in the flow graph") {
 		t.Errorf("an unknown step: got %v", err)
 	}
@@ -127,27 +142,25 @@ func TestFlowNext_theValidExits(t *testing.T) {
 func TestFlowShow_drawsTheFlow(t *testing.T) {
 	t.Run("FLWOX-B07: The text drawing keeps the file order, hides the results and sorts each step exits", func(t *testing.T) {})
 	t.Run("FLWOX-E03: Showing a flow no name matches fails listing the available flows", func(t *testing.T) {})
-	t.Run("FLWOX-E04: Showing or navigating a map with no flow asks for the flow build", func(t *testing.T) {})
-	t.Run("FLWOX-I01: What the flow build writes is what show and next read", func(t *testing.T) {})
+	t.Run("FLWOX-I01: Show and next read the flows at the moment, without a build", func(t *testing.T) {})
 	root := flowProject(t)
-	runCmd(t, newFlowCmd(), "build", "--root", root)
 
-	out := runCmd(t, newFlowCmd(), "show", "worker", "--root", root)
+	out := runCmd(t, newFlowCmd(), "show", "toy", "--root", root)
 	for _, want := range []string{
-		"● WORKR-T01  PULL: take the next card   [ACPUL]",
-		"├─ ACPUL-O01    → WORKR-T02",
-		"└─ ACPUL-O02    → WORKR-T03",
-		"└─ sempre       → WORKR-T04  when a gate is red",
-		"▣ WORKR-T03  DONE: the work ends",
+		"● TOYWK-T01  PULL: take the next card   [TOYPL]",
+		"├─ TOYPL-O01    → TOYWK-T02",
+		"└─ TOYPL-O02    → TOYWK-T03",
+		"└─ always       → TOYWK-T04  when a gate is red",
+		"▣ TOYWK-T03  DONE: the work ends",
 	} {
 		if !strings.Contains(out, want) {
 			t.Errorf("missing %q in:\n%s", want, out)
 		}
 	}
-	if strings.Index(out, "WORKR-T01") > strings.Index(out, "WORKR-T04") {
+	if strings.Index(out, "TOYWK-T01") > strings.Index(out, "TOYWK-T04") {
 		t.Errorf("the steps must keep the file's order:\n%s", out)
 	}
-	if strings.Contains(out, "● ACPUL") {
+	if strings.Contains(out, "● TOYPL") {
 		t.Errorf("results are not steps, and must not be drawn as one:\n%s", out)
 	}
 
@@ -155,15 +168,7 @@ func TestFlowShow_drawsTheFlow(t *testing.T) {
 		!strings.Contains(err.Error(), "available:") {
 		t.Errorf("an unknown flow must list the available ones, got %v", err)
 	}
-	if _, err := runCmdErr(newFlowCmd(), t, "show", "--root", fixtureProject(t)); err == nil ||
-		!strings.Contains(err.Error(), "anchors flow build") {
-		t.Errorf("a map without a flow must ask for `flow build`, got %v", err)
-	}
-	if _, err := runCmdErr(newFlowCmd(), t, "next", "WORKR-T01", "--root", fixtureProject(t)); err == nil ||
-		!strings.Contains(err.Error(), "anchors flow build") {
-		t.Errorf("navigating a map without a flow must ask for `flow build`, got %v", err)
-	}
-	if part := runCmd(t, newFlowCmd(), "show", "ork", "--root", root); !strings.Contains(part, "WORKR-T01") {
+	if part := runCmd(t, newFlowCmd(), "show", "oy", "--root", root); !strings.Contains(part, "TOYWK-T01") {
 		t.Errorf("a part of the flow's name must select it:\n%s", part)
 	}
 }
@@ -179,14 +184,14 @@ func TestFlowShow_mermaid(t *testing.T) {
 	out := runCmd(t, newFlowCmd(), "show", "--mermaid", "--direction", "lr", "--root", root)
 	for _, want := range []string{
 		"flowchart LR",
-		`WORKR_T01["PULL: take the next card\nACPUL"]`,
-		`WORKR_T02["WORK: do the 'card'\nACGHO"]`,
-		`WORKR_T03(["DONE: the work ends"])`,
-		"WORKR_T01 -->|GOT| WORKR_T02",
-		"WORKR_T01 -->|EMPTY| WORKR_T03",
-		"WORKR_T02 -->|when a gate is red| WORKR_T04",
-		"class WORKR_T01 inicio",
-		"class WORKR_T03 fim",
+		`TOYWK_T01["PULL: take the next card\nTOYPL"]`,
+		`TOYWK_T02["WORK: do the 'card'\nACGHO"]`,
+		`TOYWK_T03(["DONE: the work ends"])`,
+		"TOYWK_T01 -->|GOT| TOYWK_T02",
+		"TOYWK_T01 -->|EMPTY| TOYWK_T03",
+		"TOYWK_T02 -->|when a gate is red| TOYWK_T04",
+		"class TOYWK_T01 inicio",
+		"class TOYWK_T03 fim",
 	} {
 		if !strings.Contains(out, want) {
 			t.Errorf("missing %q in:\n%s", want, out)
@@ -217,9 +222,49 @@ func TestFlow_showAndNextWriteNothing(t *testing.T) {
 	}
 	runCmd(t, newFlowCmd(), "show", "--root", root)
 	runCmd(t, newFlowCmd(), "show", "--mermaid", "--root", root)
-	runCmd(t, newFlowCmd(), "next", "WORKR-T01", "--root", root)
+	runCmd(t, newFlowCmd(), "next", "TOYWK-T01", "--root", root)
 	after, _ := os.ReadFile(path)
 	if string(before) != string(after) {
 		t.Error("show or next changed the map")
 	}
+}
+
+// A step that fits a flow names it; the end of the fitted flow says where the work returns;
+// --json prints anchors.flow/v1; a code in process.before_plan no flow declares is warned.
+func TestFlow_fitsAFlowAndPrintsTheContract(t *testing.T) {
+	t.Run("FLWOX-B10: A step that fits a flow names it, and its ends return there", func(t *testing.T) {})
+	t.Run("FLWOX-B11: show --json and next --json print anchors.flow/v1", func(t *testing.T) {})
+	t.Run("FLWOX-E04: A flow before the plan no flow declares is warned by the build", func(t *testing.T) {})
+	root := fixtureProjectWith(t, "\nprocess:\n  before_plan: [NOPEX]\n", fixtureSpec)
+	if out := runCmd(t, newFlowCmd(), "next", "PROCS-T04", "--root", root); !strings.Contains(out, "fits the flow WORKR (worker)") {
+		t.Errorf("PROCS-T04 fits the worker flow:\n%s", out)
+	}
+	ends := flowx.Terminals(mustLoad(t, root), "anchors:flows/judge.flow.md")
+	if len(ends) == 0 {
+		t.Fatal("the judge flow has ends")
+	}
+	if out := runCmd(t, newFlowCmd(), "next", ends[0].Code, "--root", root); !strings.Contains(out, "end of this flow — the work goes on where it was fitted") {
+		t.Errorf("the end of a fitted flow says where the work returns:\n%s", out)
+	}
+	doc := runCmd(t, newFlowCmd(), "show", "--json", "--root", root)
+	var d flowx.Document
+	if err := json.Unmarshal([]byte(doc), &d); err != nil || d.Protocol != flowx.Protocol || d.Process != flowx.ProcessCode || d.Fingerprint == "" {
+		t.Errorf("show --json is the contract: %v %+v", err, d.Protocol)
+	}
+	var sd flowx.StepDocument
+	if err := json.Unmarshal([]byte(runCmd(t, newFlowCmd(), "next", "PROCS-T04", "--json", "--root", root)), &sd); err != nil || sd.Step.FitsKind != "flow" {
+		t.Errorf("next --json names the step and its piece: %v %+v", err, sd.Step)
+	}
+	if out := runCmd(t, newFlowCmd(), "build", "--root", root); !strings.Contains(out, "process.before_plan names flow(s) that do not exist: NOPEX") {
+		t.Errorf("an unknown flow before the plan is warned:\n%s", out)
+	}
+}
+
+func mustLoad(t *testing.T, root string) *mapx.FlowGraph {
+	t.Helper()
+	g, err := flowx.Load(root, flowx.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return g
 }

@@ -708,6 +708,9 @@ type FlowState struct {
 	// É sugestão e não transição de propósito: apresentá-la como saída comum faria o
 	// fluxo mentir sobre quem manda.
 	Suggests string `yaml:"suggests,omitempty"`
+	// Slot names the place a project fills with flows of its own (`@slot: before_plan`): the
+	// step's plain exits are what follows when the project declares none.
+	Slot string `yaml:"slot,omitempty"`
 }
 
 // FlowTransition é a saída de um estado para outro, com a condição que a torna válida.

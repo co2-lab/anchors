@@ -1,6 +1,6 @@
 <!-- @anchors
   code: FLBLF
-  updated_at: 2026-10-08
+  updated_at: 2026-12-22
   layer: apoio
 -->
 # FlowBuild — assembling the work-flow graph from the project's flow and action files
@@ -31,7 +31,8 @@ simply not declared any, and files are read in a stable order.
 
 | Input | Accepts | Outside the domain | Who guarantees |
 | --- | --- | --- | --- |
-| the project root | a folder with or without `flows/` | — | this unit: no flows means no graph |
+| the project root | a folder with or without `flows/` | — | this unit: no flows means no graph in `Build`, and Anchors' own flows in `Load` |
+| the project's flows before the plan | flow codes, in order | a code no flow declares | this unit skips it; `UnknownSlotFlows` names it |
 | the flow and action files | markdown with coded headings, bullet exits and keyword lines | exits written before any state | this unit: an exit with no state above it is ignored |
 
 ## Effects
@@ -46,6 +47,10 @@ simply not declared any, and files are read in a stable order.
 | `FLBLF-B06` | The piece a step fits is read from its section's "fits" line, written with the keyword of any supported language; a step without one fits nothing. |
 | `FLBLF-B07` | The reaction a result suggests is read from its section's "suggests" line and recorded on the state, never as a transition; a result without one suggests nothing. |
 | `FLBLF-B08` | The condition of a routed result is the prose of its line before, between and after the two codes, without the codes, their backticks, the arrow (`→` or `->`), the bullet and trailing punctuation. |
+| `FLBLF-B09` | The flows a project follows (`Load`) are Anchors' own, carried in the binary with paths marked `anchors:`, each replaced in its place by the project's file under `flows/` whose header declares the same code, and then the project's other flows and actions. A project with no `flows/` follows Anchors' own. |
+| `FLBLF-B10` | A step's slot is read from its section's `@slot: <name>` line; a step without one has no slot. |
+| `FLBLF-B11` | The project's flows before the plan (`process.before_plan`, in order) fill the step whose slot is `before_plan`: the step leads to the first flow's entry, each flow's terminal steps lead to the next one's entry, and the last flow's terminal steps lead where the step's plain exits led, which the step no longer has. A code that names no flow is skipped; with none, the step is unchanged. |
+| `FLBLF-B12` | The flows the binary carries have no link to a state that does not exist, no step that no link reaches, and no step fitting a flow that leads one of its ends nowhere. |
 
 ## Errors
 

@@ -13,6 +13,7 @@ package health
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/co2-lab/anchors/internal/flowx"
 	"os"
 	"os/exec"
 	"path"
@@ -95,6 +96,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkLedger(cfg, root)...)
 	r.Findings = append(r.Findings, checkCommentsWithoutStrings(cfg)...)
 	r.Findings = append(r.Findings, checkPluginOffered(root)...)
+	r.Findings = append(r.Findings, checkProcessFlows(cfg, root)...)
 	r.Findings = append(r.Findings, checkPropagationPending(cfg, root)...)
 	r.Findings = append(r.Findings, checkConcerns(cfg, g)...)
 	r.Findings = append(r.Findings, checkFlowDeclared(cfg)...)
@@ -404,6 +406,24 @@ func checkPluginOffered(root string) []Finding {
 		}
 	}
 	return []Finding{{"plugin-not-offered", Info, ".claude/settings.json", i18n.T("health.plugin_not_offered")}}
+}
+
+// checkProcessFlows warns of a code in `process.before_plan` that no flow declares: the
+// project meant a step of its own before the plan, and the process skips it in silence.
+func checkProcessFlows(cfg *config.Config, root string) []Finding {
+	codes := cfg.BeforePlanFlows()
+	if len(codes) == 0 || root == "" {
+		return nil
+	}
+	g, err := flowx.Load(root, flowx.Options{BeforePlan: codes})
+	if err != nil {
+		return nil
+	}
+	var out []Finding
+	for _, c := range flowx.UnknownSlotFlows(g, codes) {
+		out = append(out, Finding{"process-flow-unknown", Warn, config.DefaultFile, i18n.T("health.process_flow_unknown", c)})
+	}
+	return out
 }
 
 // SignalDeltasToCompact is how many signal deltas the doctor lets pile up before it suggests
