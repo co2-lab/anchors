@@ -2,7 +2,7 @@
 # @anchors
 #   code: QUFTA
 #   ref: TSQUT
-#   updated_at: 2026-12-04
+#   updated_at: 2026-12-22
 #   layer: feature
 
 @TSQUT
@@ -152,3 +152,9 @@ Feature: TaskQueue — the file-backed queue between "something changed" and "so
     Given a task claimed by w1
     When w2 releases it, w1 releases it, and it is released again, and an unknown id is released
     Then w2 is refused, w1 leaves it pending and of no one, and the other two are refused
+
+  @TSQUT-B19 @unit-level
+  Scenario: A task whose holder process is gone is handed back by anyone
+    Given tasks claimed by an ended process of this machine, by this live process, by a process of another machine, and by w1
+    When another worker releases each
+    Then only the ended process's task comes back

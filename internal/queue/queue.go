@@ -15,9 +15,11 @@ package queue
 
 import (
 	"fmt"
+	"github.com/co2-lab/anchors/internal/runs"
 	"os"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 
@@ -470,8 +472,11 @@ func reclaim(root string, force bool) (int, error) {
 }
 
 // Release hands a claimed task back to the queue: it becomes pending, of no one, for whoever
-// claims next. Only its holder releases it — a worker given, and another holds it, is refused.
-// A task that is not claimed is an error naming it.
+// claims next. Only its holder releases it — a worker given, and another holds it, is refused —
+// unless the holder is a process of this machine that no longer exists: the default holder is
+// the pid of the `anchors next` that claimed, which ends as soon as it prints, and a holder
+// nobody can be would keep the task until its claim grows old. A task that is not claimed is an
+// error naming it.
 func Release(root, id, worker string) (*Task, error) {
 	tasks, err := List(root)
 	if err != nil {
@@ -484,7 +489,7 @@ func Release(root, id, worker string) (*Task, error) {
 		if t.State != Claimed {
 			return nil, fmt.Errorf("%s", i18n.T("queue.release.not_claimed", id))
 		}
-		if worker != "" && t.ClaimedBy != "" && t.ClaimedBy != worker {
+		if worker != "" && t.ClaimedBy != "" && t.ClaimedBy != worker && !holderGone(t.ClaimedBy) {
 			return nil, fmt.Errorf("%s", i18n.T("queue.release.not_yours", id, t.ClaimedBy))
 		}
 		d := dirFor(root)
@@ -500,6 +505,25 @@ func Release(root, id, worker string) (*Task, error) {
 		return &t, nil
 	}
 	return nil, fmt.Errorf("%s", i18n.T("queue.release.unknown", id))
+}
+
+// holderGone says whether a holder written as pid@host names a process of this machine that
+// no longer exists. A holder of another machine, or not in that form, is never gone: nothing
+// here can tell.
+func holderGone(holder string) bool {
+	pid, host, ok := strings.Cut(holder, "@")
+	if !ok {
+		return false
+	}
+	n, err := strconv.Atoi(pid)
+	if err != nil || n <= 0 {
+		return false
+	}
+	here, _ := os.Hostname()
+	if here == "" {
+		here = "local"
+	}
+	return host == here && !runs.Alive(n)
 }
 
 // PendingCount conta as tasks ainda não concluídas (pending + claimed).

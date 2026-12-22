@@ -1560,7 +1560,7 @@
   "recode.target_in_use": "the target code %s is already used by %s — choose another",
   "code.check.apply_hint": "  Apply each with `anchors recode <old> <new>` — a dry-run first; `--apply` writes, propagates and rebuilds the map:",
   "queue.release.unknown": "no task %s in the queue",
-  "queue.release.not_yours": "the task %s is held by %s, not by you — only its holder releases it",
+  "queue.release.not_yours": "the task %[1]s is held by %[2]s, alive, not by you — only its holder releases it (`anchors release %[1]s --worker %[2]s` if you are it; `anchors reclaim --force` if you know it stopped)",
   "queue.release.not_claimed": "the task %s is not claimed — nothing to release",
   "queue.enqueue.id_taken": "task id %s is already held by a live task in the queue — enqueue it under another id, or finish or drop the one holding it",
   "queue.corrupt_task.reason": "the task file %s is not valid YAML (%v) — fix it by hand, or discard it with `anchors drop %s`",

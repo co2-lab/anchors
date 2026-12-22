@@ -5,7 +5,9 @@
 package queue
 
 import (
+	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"sync"
@@ -652,5 +654,39 @@ func TestRelease(t *testing.T) {
 	}
 	if _, err := Release(root, "nope", ""); err == nil {
 		t.Error("an unknown id")
+	}
+}
+
+func TestRelease_holderGone(t *testing.T) {
+	t.Run("TSQUT-B19: A task whose holder process is gone is handed back by anyone", func(t *testing.T) {})
+	host, _ := os.Hostname()
+	if host == "" {
+		host = "local"
+	}
+	// A child that has ended: its pid names no process any more.
+	cmd := exec.Command(os.Args[0], "-test.run=^$")
+	if err := cmd.Run(); err != nil {
+		t.Fatal(err)
+	}
+	dead := fmt.Sprintf("%d@%s", cmd.Process.Pid, host)
+	for _, c := range []struct {
+		holder string
+		frees  bool
+	}{
+		{dead, true},
+		{fmt.Sprintf("%d@%s", os.Getpid(), host), false},
+		{fmt.Sprintf("%d@another-machine", cmd.Process.Pid), false},
+		{"w1", false},
+	} {
+		root := t.TempDir()
+		withTarget(t, root, "A.spec.md")
+		_, _ = Enqueue(root, task("1-spec-a", "A.spec.md", "spec", "implement"))
+		if _, err := Claim(root, c.holder, "2026-12-04T00:00:00Z"); err != nil {
+			t.Fatal(err)
+		}
+		_, err := Release(root, "1-spec-a", "999999@"+host)
+		if (err == nil) != c.frees {
+			t.Errorf("holder %s: frees=%v, err=%v", c.holder, c.frees, err)
+		}
 	}
 }

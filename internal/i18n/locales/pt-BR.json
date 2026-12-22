@@ -1560,7 +1560,7 @@
   "recode.target_in_use": "o código de destino %s já é usado por %s — escolha outro",
   "code.check.apply_hint": "  Aplique cada um com `anchors recode <antigo> <novo>` — primeiro o dry-run; `--apply` grava, propaga e reconstrói o mapa:",
   "queue.release.unknown": "não há tarefa %s na fila",
-  "queue.release.not_yours": "a tarefa %s está com %s, não com você — só quem a tem a devolve",
+  "queue.release.not_yours": "a tarefa %[1]s está com %[2]s, vivo, não com você — só quem a tem a devolve (`anchors release %[1]s --worker %[2]s` se for você; `anchors reclaim --force` se sabe que parou)",
   "queue.release.not_claimed": "a tarefa %s não está reivindicada — nada a devolver",
   "queue.enqueue.id_taken": "o id de task %s já pertence a uma task viva da fila — enfileire com outro id, ou conclua ou descarte a que o ocupa",
   "queue.corrupt_task.reason": "o arquivo de task %s não é YAML válido (%v) — corrija à mão, ou descarte com `anchors drop %s`",

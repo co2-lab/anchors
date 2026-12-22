@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:f9c0f1e314df7f37 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:1e790c7abc145a1d — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -9643,6 +9643,8 @@ in `layers/`.
 - [TSQUT-B17 — A claim may try first the pending tasks a preference names — the task an agent asked for —, then the others in their order; the preference never takes a task the filter leaves, nor one another worker holds. (`ClaimPreferring`)](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it)
 
 - [TSQUT-B18 — A claimed task is handed back by its holder: it becomes pending, of no one; another worker's task, a task not claimed, and an unknown id are refused, each naming why. (`Release`)](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it)
+
+- [TSQUT-B19 — A task whose holder is `pid@host` of this machine and that process no longer exists is handed back by anyone: the `anchors next` that claimed has already ended; a holder of another machine, or alive, still refuses. (`Release`)](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it)
 
 - [TSQUT-I01 — A task is never claimed twice, however many workers claim at once.](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it)
 

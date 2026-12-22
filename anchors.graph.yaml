@@ -20191,34 +20191,34 @@ nodes:
       kept_lines: 4-175
     - id: internal/queue/queue.feature
       kind: feature
-      rev: 22e085f16df1
-      updated_at: "2026-12-04"
+      rev: 9a9f6c57274a
+      updated_at: "2026-12-22"
       code: TSQUT
       file_code: QUFTA
       layer: feature
       tags:
         - feature
         - infra
-      evidence_rev: 43ff9573c9f7
-      line_rev: 3b5dcbdebf62
-      kept_lines: 7-155
+      evidence_rev: ba1c83cafbdf
+      line_rev: a56071801f57
+      kept_lines: 7-161
     - id: internal/queue/queue.go
       kind: code
-      rev: 53ee91d03e80
-      updated_at: "2026-12-04"
+      rev: 5bd614c5e159
+      updated_at: "2026-12-22"
       code: TSQUT
       file_code: QUINQ
       layer: infra
       tags:
         - infra
       regime: comportamental
-      evidence_rev: 971fbc2fbd36
-      line_rev: e0c5ab9eec4f
-      kept_lines: 4,14-28,31-35,38-45,49-53,55-58,68-73,78-80,88-91,93-101,105-107,122-126,131-138,143-145,155-158,162-168,170-173,176-191,196-200,202-206,211-215,220-230,232-249,251-274,279-284,293-302,317-320,323-326,330-344,346-347,350-360,363-371,375-389,394-404,419-420,423-424,431-461,463-471,475-504,506-519,531-543,548-556,559-560
+      evidence_rev: f0508fb38fe2
+      line_rev: 767f98379756
+      kept_lines: 4,14-30,33-37,40-47,51-55,57-60,70-75,80-82,90-93,95-103,107-109,124-128,133-140,145-147,157-160,164-170,172-175,178-193,198-202,204-208,213-217,222-232,234-251,253-276,281-286,295-304,319-322,325-328,332-346,348-349,352-362,365-373,377-391,396-406,421-422,425-426,433-463,465-473,480-509,513-528,530-543,555-567,572-580,583-584
     - id: internal/queue/queue.spec.md
       kind: spec
-      rev: d3c16a8507e8
-      updated_at: "2026-12-04"
+      rev: aa3407092a6e
+      updated_at: "2026-12-22"
       code: TSQUT
       file_code: TSQUT
       layer: spec
@@ -20226,21 +20226,21 @@ nodes:
       tags:
         - spec
         - infra
-      evidence_rev: 3d93b98e95d3
-      rule_revs: {TSQUT-B01: 3e07492e8cb9, TSQUT-B02: 5d41b69831e5, TSQUT-B03: 887e0ef1f35b, TSQUT-B04: ea58ecee293c, TSQUT-B05: b5615567ba68, TSQUT-B06: 4c67bf20f83b, TSQUT-B07: 5b959ba121b4, TSQUT-B08: 3f022003ea7a, TSQUT-B09: 474a9612352b, TSQUT-B10: f3ea322dff4e, TSQUT-B11: c60735be230d, TSQUT-B12: c8621530fcdd, TSQUT-B13: 8573b0537c37, TSQUT-B14: 8046c98f827d, TSQUT-B15: 85d82aef4c7b, TSQUT-B16: 5d5346fec959, TSQUT-B17: 72431a55d710, TSQUT-B18: 651434dc34f6, TSQUT-E01: e06f9107487d, TSQUT-E02: 67df0eed242b, TSQUT-E03: 7d929eeb5f26, TSQUT-E04: 083e3d872988, TSQUT-I01: b64c1b3da93a, TSQUT-X01: afd65b459074}
+      evidence_rev: a1a92b528956
+      rule_revs: {TSQUT-B01: 3e07492e8cb9, TSQUT-B02: 5d41b69831e5, TSQUT-B03: 887e0ef1f35b, TSQUT-B04: ea58ecee293c, TSQUT-B05: b5615567ba68, TSQUT-B06: 4c67bf20f83b, TSQUT-B07: 5b959ba121b4, TSQUT-B08: 3f022003ea7a, TSQUT-B09: 474a9612352b, TSQUT-B10: f3ea322dff4e, TSQUT-B11: c60735be230d, TSQUT-B12: c8621530fcdd, TSQUT-B13: 8573b0537c37, TSQUT-B14: 8046c98f827d, TSQUT-B15: 85d82aef4c7b, TSQUT-B16: 5d5346fec959, TSQUT-B17: 72431a55d710, TSQUT-B18: 651434dc34f6, TSQUT-B19: 906cfcd70a11, TSQUT-E01: e06f9107487d, TSQUT-E02: 67df0eed242b, TSQUT-E03: 7d929eeb5f26, TSQUT-E04: 083e3d872988, TSQUT-I01: b64c1b3da93a, TSQUT-X01: afd65b459074}
       rest_rev: c71b9fea7ff3
     - id: internal/queue/queue_test.go
       kind: test
-      rev: 160316a71629
-      updated_at: "2026-12-04"
+      rev: 01705a63687e
+      updated_at: "2026-12-22"
       code: TSQUT
       file_code: QUTSA
       layer: teste
       tags:
         - test
-      evidence_rev: 4491f644eaa3
-      line_rev: e85e0cd1595f
-      kept_lines: 4-21,24-75,77-87,90-126,128-136,139-177,181-188,190-206,209-222,224-226,228-231,233-261,263-265,267-278,281-287,289-297,299-307,314-315,319-332,337-357,359-363,365-386,391-392,396-410,414-431,434-441,445-447,449-455,458-483,485-495,497-525,527-554,557-586,588-657
+      evidence_rev: c411e3f995a1
+      line_rev: 3ba9149846da
+      kept_lines: 4-23,26-77,79-89,92-128,130-138,141-179,183-190,192-208,211-224,226-228,230-233,235-263,265-267,269-280,283-289,291-299,301-309,316-317,321-334,339-359,361-365,367-388,393-394,398-412,416-433,436-443,447-449,451-457,460-485,487-497,499-527,529-556,559-588,590-665,667-693
     - id: internal/recode/dialect.feature
       kind: feature
       rev: fe81143e5d6b
@@ -26374,7 +26374,7 @@ edges:
       origin: declared
       stamp:
         validated_from_rev: 83fdad85c2e3
-        validated_to_rev: d3c16a8507e8
+        validated_to_rev: aa3407092a6e
         changed_at: "2026-09-28"
         verdict: ok
     - from: 7426c9e3a694
@@ -29252,7 +29252,7 @@ edges:
       origin: declared
       stamp:
         validated_from_rev: 2ba0ba1e8da9
-        validated_to_rev: d3c16a8507e8
+        validated_to_rev: aa3407092a6e
         changed_at: "2026-09-28"
         verdict: ok
     - from: 79e1907e9981
@@ -38558,7 +38558,7 @@ edges:
       type: covered-by
       origin: convention
       stamp:
-        validated_from_rev: d3c16a8507e8
+        validated_from_rev: aa3407092a6e
         validated_to_rev: aaad0e78ef1f
         changed_at: "2026-09-28"
         verdict: ok
@@ -38567,7 +38567,7 @@ edges:
       type: specifies
       origin: convention
       stamp:
-        validated_from_rev: d3c16a8507e8
+        validated_from_rev: aa3407092a6e
         validated_to_rev: 7dbec17061cf
         changed_at: "2026-09-28"
         verdict: ok
