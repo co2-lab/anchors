@@ -2,7 +2,7 @@
 # @anchors
 #   code: CHFTA
 #   ref: CGPCH
-#   updated_at: 2026-12-21
+#   updated_at: 2026-12-22
 #   layer: feature
 
 @CGPCH
@@ -306,7 +306,7 @@ Feature: CheckGatePipeline — confronts the map's nodes against the declared ga
   Scenario: A blocking failure exits 1 with the mirror complete
     Given a blocking gate that fails on a.go
     When the check runs over everything
-    Then it exits 1 and the mirror holds "✗ blocked — 1 blocking gate(s) failed"
+    Then it exits 1 and the mirror holds "✗ blocked — 1 blocking finding(s) in 1 gate(s)"
 
   @CGPCH-B40 @unit-level
   Scenario: The name column fits the longest name
@@ -420,7 +420,13 @@ Feature: CheckGatePipeline — confronts the map's nodes against the declared ga
   Scenario: The findings heading counts every kind
     Given one blocking failure, two informative failures and one divergence
     When the profile table is printed
-    Then it counts 3 failure(s), 1 blocking, 2 informative and 1 divergence(s), pointing at show-drift
+    Then it counts 3 finding(s) listed, 3 failure(s), 1 blocking, 2 informative and 1 divergence(s), pointing at show-drift
+
+  @CGPCH-B57 @unit-level
+  Scenario: The findings heading adds the pending items that bar to the listed count
+    Given one blocking failure, one informative failure and two blocking pending items of another gate
+    When the profile table is printed
+    Then it counts 4 finding(s) listed, 2 failure(s) and 2 pending item(s) that bar, 3 block, 1 inform, and the verdict names both gates with their counts
 
   @CGPCH-B82 @unit-level
   Scenario: Each failure is listed with its detail, and no finding means no findings heading
@@ -432,7 +438,7 @@ Feature: CheckGatePipeline — confronts the map's nodes against the declared ga
   Scenario: The verdict line says what is still open
     Given profiles with an informative failure, a divergence, a skip, only passes, and a blocking failure
     When the profile table is printed
-    Then each verdict line names what is open, and the blocked one reads "✗ blocked — 1 blocking gate(s) failed (+1 informative finding(s))"
+    Then each verdict line names what is open, and the blocked one reads "✗ blocked — 1 blocking finding(s) in 1 gate(s): g 1 (+1 informative finding(s))"
 
   @CGPCH-B83 @unit-level
   Scenario: A clean informative gate is named as ready to become blocking

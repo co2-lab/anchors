@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CGPCH
-  updated_at: 2026-12-21
+  updated_at: 2026-12-22
   layer: comando
 -->
 # CheckGatePipeline — confronts the map's nodes against the declared gates, records the verdicts and reports the profile
@@ -179,9 +179,9 @@ timing-metrics flag's own spec; what the measurement shows is stated here.
 | `CGPCH-B54` | In the drift listing, a reason shared by several targets is written once, followed by the count and one target per line. |
 | `CGPCH-B55` | In the drift listing, targets with distinct reasons are listed one by one, each with its reason. |
 | `CGPCH-B56` | The drift listing's heading counts the items and the gates they are in. |
-| `CGPCH-B57` | The findings heading counts the failures, split into blocking and informative, the divergences and the pending items, lists every finding that bars the promotion whatever its level, and says how to list the others. |
+| `CGPCH-B57` | The findings heading counts the findings it lists, split into failures and the divergences or pending items that bar, and into blocking and informative (the two splits add up to the listed count), then the divergences and pending items of the whole run, lists every finding that bars the promotion whatever its level, and says how to list the others. |
 | `CGPCH-B82` | Under the findings heading each failure is listed with its blocking or informative mark, its gate and its target, and its detail indented below when it has one; with neither failure nor divergence there is no findings heading. |
-| `CGPCH-B58` | The last line says what is still open even when the check passes: informative findings, pending items, confrontations that did not happen, or nothing; a failed check says how many blocking gates failed and how many informative findings came with them. |
+| `CGPCH-B58` | The last line says what is still open even when the check passes: informative findings, pending items, confrontations that did not happen, or nothing; a failed check says how many blocking findings it has, from how many gates, each gate with its count (most first, five at most), and how many informative findings came with them. |
 | `CGPCH-B83` | An informative gate that passed and failed nothing is named as ready to become blocking; when no gate is, nothing is said. |
 | `CGPCH-B59` | A detail with occurrences joined by a semicolon and a space is printed one occurrence per line, every line indented. |
 | `CGPCH-B60` | One separator is enough to break a detail. |

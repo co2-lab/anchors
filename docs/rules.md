@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:5ed8bbc7bad241e7 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:427432f86da4e55b — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2330,6 +2330,10 @@ in `layers/`.
 
 - [CDCMC-B17 — A code `anchors code` suggests is reserved for 7 days, under a lock, in the folder git shares between the repository's worktrees (in `.anchors/` outside git): the same name asked again, here or in another worktree, gets another code, and `--check` says the reserved one is taken — suggested for what, and when — until the map knows it.](layers/comando.md#cdcmc--codecommand--a-new-unit-gets-an-identity-code-that-no-other-unit-in-the-map-already-owns-and-the-codes-in-use-are-listed-from-the-map)
 
+- [CDCMC-B18 — `--dry-run` suggests the code without reserving it, and the plain suggestion says it is reserved for 7 days and how to drop it.](layers/comando.md#cdcmc--codecommand--a-new-unit-gets-an-identity-code-that-no-other-unit-in-the-map-already-owns-and-the-codes-in-use-are-listed-from-the-map)
+
+- [CDCMC-B19 — `anchors code release <CODE>...` drops the reservations named, says which were not reserved, and refuses (exiting non-zero) a code the map already uses.](layers/comando.md#cdcmc--codecommand--a-new-unit-gets-an-identity-code-that-no-other-unit-in-the-map-already-owns-and-the-codes-in-use-are-listed-from-the-map)
+
 - [CDCMC-I01 — REF[CDCMC-B02]: a suggested code is never one the map already holds — the taken canonical is always adjusted](layers/comando.md#cdcmc--codecommand--a-new-unit-gets-an-identity-code-that-no-other-unit-in-the-map-already-owns-and-the-codes-in-use-are-listed-from-the-map)
 
 - [CDCMC-X01 — The codes come only from the map's identity field; no file is searched for a code pattern.](layers/comando.md#cdcmc--codecommand--a-new-unit-gets-an-identity-code-that-no-other-unit-in-the-map-already-owns-and-the-codes-in-use-are-listed-from-the-map)
@@ -3278,11 +3282,11 @@ in `layers/`.
 
 - [CGPCH-B56 — The drift listing's heading counts the items and the gates they are in.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
-- [CGPCH-B57 — The findings heading counts the failures, split into blocking and informative, the divergences and the pending items, lists every finding that bars the promotion whatever its level, and says how to list the others.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+- [CGPCH-B57 — The findings heading counts the findings it lists, split into failures and the divergences or pending items that bar, and into blocking and informative (the two splits add up to the listed count), then the divergences and pending items of the whole run, lists every finding that bars the promotion whatever its level, and says how to list the others.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-B82 — Under the findings heading each failure is listed with its blocking or informative mark, its gate and its target, and its detail indented below when it has one; with neither failure nor divergence there is no findings heading.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
-- [CGPCH-B58 — The last line says what is still open even when the check passes: informative findings, pending items, confrontations that did not happen, or nothing; a failed check says how many blocking gates failed and how many informative findings came with them.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+- [CGPCH-B58 — The last line says what is still open even when the check passes: informative findings, pending items, confrontations that did not happen, or nothing; a failed check says how many blocking findings it has, from how many gates, each gate with its count (most first, five at most), and how many informative findings came with them.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-B83 — An informative gate that passed and failed nothing is named as ready to become blocking; when no gate is, nothing is said.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 

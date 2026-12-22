@@ -89,7 +89,9 @@ Every governed file carries its own code in its header (` + "`code:`" + `), and 
 the unit's code (` + "`ref:`" + `). The unit's code is its spec's. The rule codes (` + "`ABCDX-B01`" + `) are the
 unit's code with a letter and a number.
 
-- A new unit: ` + "`anchors code <Name>`" + ` gives a free code, checked against the map.
+- A new unit: ` + "`anchors code <Name>`" + ` gives a free code, checked against the map, and reserves it
+  for 7 days in every worktree. To look at candidates first, add ` + "`--dry-run`" + `: nothing is
+  reserved. A reserved code you will not use: ` + "`anchors code release <CODE>...`" + `.
 - A code you thought of: ` + "`anchors code --check <CODE>`" + ` says whether it is free.
 - Every code in use: ` + "`anchors code list`" + ` (` + "`--in <folder>`" + ` for one part).
 - A code to change everywhere (headers, rule codes, citations, file names, testIDs):

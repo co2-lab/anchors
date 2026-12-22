@@ -1971,10 +1971,13 @@ func printProfile(p gate.Profile, onlyIssues, showDrift, showSkips, onlyBlocking
 	drifts, pendings := len(driftResults(p)), len(pendingResults(p))
 	if len(p.Failures) > 0 || drifts > 0 || pendings > 0 {
 		listed := listedFindings(p, onlyBlocking)
-		bloqueiam := 0
+		bloqueiam, reprovacoes := 0, 0
 		for _, r := range listed {
 			if r.Blocks() {
 				bloqueiam++
+			}
+			if r.Verdict == gate.Fail {
+				reprovacoes++
 			}
 		}
 		dica := i18n.T("check.drift_hint_flag")
@@ -1982,7 +1985,7 @@ func printProfile(p gate.Profile, onlyIssues, showDrift, showSkips, onlyBlocking
 			dica = i18n.T("check.drift_hint_above")
 		}
 		fmt.Println()
-		fmt.Println(i18n.T("check.findings_summary", len(p.Failures), bloqueiam, len(listed)-bloqueiam, drifts, pendings, dica))
+		fmt.Println(i18n.T("check.findings_summary", len(listed), reprovacoes, len(listed)-reprovacoes, bloqueiam, len(listed)-bloqueiam, drifts, pendings, dica))
 		for _, r := range listed {
 			mark := i18n.T("check.tag.informative")
 			if r.Blocks() {
@@ -2001,6 +2004,30 @@ func printProfile(p gate.Profile, onlyIssues, showDrift, showSkips, onlyBlocking
 	}
 	printAwaiting(p.Awaiting)
 	printVerdict(p, onlyIssues, true)
+}
+
+// blockedPerGate says how many gates the barring findings come from, and each one's count,
+// most first ("coverage-delta 302, code-conforms 1"; past five, "…"). The verdict said
+// "303 blocking gate(s) failed" over 303 findings of two gates (reported from a project).
+func blockedPerGate(p gate.Profile) (int, string) {
+	count := map[string]int{}
+	var names []string
+	for _, r := range p.Blocked {
+		if count[r.Gate] == 0 {
+			names = append(names, r.Gate)
+		}
+		count[r.Gate]++
+	}
+	sort.SliceStable(names, func(i, j int) bool { return count[names[i]] > count[names[j]] })
+	var parts []string
+	for i, n := range names {
+		if i == 5 {
+			parts = append(parts, "…")
+			break
+		}
+		parts = append(parts, fmt.Sprintf("%s %d", n, count[n]))
+	}
+	return len(names), strings.Join(parts, ", ")
 }
 
 // listedFindings are the findings the report lists: every failure, and the divergences and
@@ -2186,7 +2213,8 @@ func printVerdict(p gate.Profile, onlyIssues, awaitingListed bool) {
 			fmt.Println(i18n.T("check.can_promote_all_clean"))
 		}
 	} else {
-		msg := i18n.T("check.blocked_by_gates", len(p.Blocked))
+		gates, perGate := blockedPerGate(p)
+		msg := i18n.T("check.blocked_by_gates", len(p.Blocked), gates, perGate)
 		if informativos > 0 {
 			msg += i18n.T("check.blocked_extra_info", informativos)
 		}

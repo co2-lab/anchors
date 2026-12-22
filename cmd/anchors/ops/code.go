@@ -30,6 +30,7 @@ import (
 // SPCR. Agora o CLI é o autor+juiz da identidade, lendo os códigos já em uso no mapa.
 func newCodeCmd() *cobra.Command {
 	var root, mapPath, check string
+	var dryRun bool
 	cmd := &cobra.Command{
 		Use:   "code <name>",
 		Short: "Generate a unique identity code for a new unit",
@@ -37,7 +38,9 @@ func newCodeCmd() *cobra.Command {
 GUARANTEEING uniqueness against the codes already in use in the map. Use it BEFORE writing the
 spec, so as not to collide with another unit (which would generate wrong cross propagation).
 
-  anchors code Spacer            → suggests a free code for "Spacer"
+  anchors code Spacer            → suggests a free code for "Spacer" and reserves it for 7 days
+  anchors code Spacer --dry-run  → suggests without reserving (to look at candidates)
+  anchors code release SPCR      → drops a reservation that will not be used
   anchors code --check SPCR      → says whether SPCR is free or already belongs to someone
   anchors code list              → lists ALL the codes in use, with who uses them
   anchors code list --in apps/mobile     → only those of the workspace
@@ -140,11 +143,17 @@ uses them, choose the code by hand, validate it with --check, and say why in its
 				unique = code.GenerateUnique(name, taken)
 			}
 
-			reserved = append(reserved, reservation{Code: unique, Name: args[0], At: time.Now()})
-			if err := saveReservations(resPath, reserved); err != nil {
-				fmt.Printf("· the code could not be reserved (%v): call `anchors map build` before the next one\n", err)
+			// A look is not a claim: an agent asked for nine candidate names to pick two, and every
+			// answer was reserved for a week (reported from a project).
+			if dryRun {
+				fmt.Printf("✓ free code: %s (not reserved: --dry-run; call again without it to reserve)\n", unique)
+			} else {
+				reserved = append(reserved, reservation{Code: unique, Name: args[0], At: time.Now()})
+				if err := saveReservations(resPath, reserved); err != nil {
+					fmt.Printf("· the code could not be reserved (%v): call `anchors map build` before the next one\n", err)
+				}
+				fmt.Printf("✓ free code: %s (reserved for 7 days; `anchors code release %s` drops it)\n", unique, unique)
 			}
-			fmt.Printf("✓ free code: %s\n", unique)
 			// An argument shaped like a code is often a check asked the wrong way: an agent
 			// ran `anchors code ABCD` to learn whether ABCD was free and read the suggestion as
 			// the answer. The answer comes too — the name may also be an acronym, so the
@@ -174,8 +183,92 @@ uses them, choose the code by hand, validate it with --check, and say why in its
 	cmd.Flags().StringVar(&root, "root", ".", "project root")
 	cmd.Flags().StringVar(&mapPath, "map", "", "path to the map")
 	cmd.Flags().StringVar(&check, "check", "", "validate whether a proposed code is free")
+	cmd.Flags().BoolVar(&dryRun, "dry-run", false, "suggest the code without reserving it")
 	cmd.AddCommand(newCodeListCmd())
+	cmd.AddCommand(newCodeReleaseCmd())
 	cmd.AddCommand(newCodeFixCmd())
+	return cmd
+}
+
+// newCodeReleaseCmd — `anchors code release <CODE>...` drops reservations that will not be
+// used. Before it, the way out was editing the shared JSON by hand (reported from a project).
+// A code the map already uses is not released: the map, not the reservation, holds it.
+func newCodeReleaseCmd() *cobra.Command {
+	var root, mapPath string
+	cmd := &cobra.Command{
+		Use:   "release <CODE>...",
+		Short: "Drop codes reserved by `anchors code` that will not be used",
+		Long: `Drops reservations ` + "`anchors code <name>`" + ` made (they last 7 days, shared by every
+worktree of the repository). A code the map already uses stays taken, and the command says so
+and exits non-zero; a code that was not reserved is said as such.
+
+  anchors code release FRMSC ACCLY`,
+		Args: cobra.MinimumNArgs(1),
+		RunE: func(cmd *cobra.Command, args []string) error {
+			absRoot, err := config.AbsRoot(root)
+			if err != nil {
+				return err
+			}
+			if mapPath == "" {
+				mapPath = filepath.Join(absRoot, mapx.DefaultPath)
+			}
+			_, owners, err := takenCodes(mapPath)
+			if err != nil {
+				return fmt.Errorf("read the map: %w (run `anchors map build`)", err)
+			}
+			resPath := reservationsPath(absRoot)
+			if err := os.MkdirAll(filepath.Dir(resPath), 0o755); err != nil {
+				return fmt.Errorf("the folder of the reserved codes: %w", err)
+			}
+			unlock, lerr := mapx.LockNamed(resPath, "the reserved codes")
+			if lerr != nil {
+				return lerr
+			}
+			defer unlock()
+			reserved := loadReservations(resPath, time.Now())
+			drop := map[string]bool{}
+			inMap := false
+			for _, a := range args {
+				c := strings.ToUpper(a)
+				if who, ok := owners[c]; ok {
+					fmt.Printf("✗ %s is used in the map by %s — release drops only a reservation\n", c, strings.Join(who, ", "))
+					inMap = true
+					continue
+				}
+				drop[c] = true
+			}
+			var kept []reservation
+			found := map[string]bool{}
+			for _, r := range reserved {
+				if drop[r.Code] {
+					found[r.Code] = true
+					continue
+				}
+				kept = append(kept, r)
+			}
+			for _, a := range args {
+				c := strings.ToUpper(a)
+				switch {
+				case !drop[c]:
+				case found[c]:
+					fmt.Printf("✓ %s released\n", c)
+				default:
+					fmt.Printf("· %s was not reserved\n", c)
+				}
+			}
+			if len(found) > 0 {
+				if err := saveReservations(resPath, kept); err != nil {
+					return fmt.Errorf("write the reserved codes: %w", err)
+				}
+			}
+			if inMap {
+				return errCollision
+			}
+			return nil
+		},
+	}
+	cmd.Flags().StringVar(&root, "root", ".", "project root")
+	cmd.Flags().StringVar(&mapPath, "map", "", "path to the map")
 	return cmd
 }
 

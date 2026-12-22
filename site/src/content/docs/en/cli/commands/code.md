@@ -12,7 +12,9 @@ Generates the scenario code (the identity, TRACEABILITY §3) of a unit,
 GUARANTEEING uniqueness against the codes already in use in the map. Use it BEFORE writing the
 spec, so as not to collide with another unit (which would generate wrong cross propagation).
 
-  anchors code Spacer            → suggests a free code for "Spacer"
+  anchors code Spacer            → suggests a free code for "Spacer" and reserves it for 7 days
+  anchors code Spacer --dry-run  → suggests without reserving (to look at candidates)
+  anchors code release SPCR      → drops a reservation that will not be used
   anchors code --check SPCR      → says whether SPCR is free or already belongs to someone
   anchors code list              → lists ALL the codes in use, with who uses them
   anchors code list --in apps/mobile     → only those of the workspace
@@ -40,6 +42,7 @@ anchors code <name> [flags]
 | Flag | Default | What it does |
 | --- | --- | --- |
 | `--check` |  | validate whether a proposed code is free |
+| `--dry-run` |  | suggest the code without reserving it |
 | `--map` |  | path to the map |
 | `--root` | `.` | project root |
 
@@ -119,6 +122,31 @@ anchors code list [flags]
 | `--check` |  | check the LENGTH of each code against code_lengths and show the fix |
 | `--in` |  | only the codes under this path prefix (e.g.: apps/mobile) |
 | `--json` |  | emit the list as JSON (for script/pipeline consumption) |
+| `--map` |  | path to the map |
+| `--root` | `.` | project root |
+
+### `anchors code release`
+
+Drop codes reserved by `anchors code` that will not be used.
+
+```text
+Drops reservations `anchors code <name>` made (they last 7 days, shared by every
+worktree of the repository). A code the map already uses stays taken, and the command says so
+and exits non-zero; a code that was not reserved is said as such.
+
+  anchors code release FRMSC ACCLY
+```
+
+#### Usage
+
+```bash
+anchors code release <CODE>... [flags]
+```
+
+#### Flags
+
+| Flag | Default | What it does |
+| --- | --- | --- |
 | `--map` |  | path to the map |
 | `--root` | `.` | project root |
 

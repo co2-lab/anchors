@@ -2,7 +2,7 @@
 # @anchors
 #   code: CDFTC
 #   ref: CDCMC
-#   updated_at: 2026-10-16
+#   updated_at: 2026-12-22
 #   layer: feature
 
 @CDCMC
@@ -138,3 +138,15 @@ Feature: CodeCommand — a new unit gets an identity code that no other unit in 
     Given a repository with a worktree and an empty map, and a reservation 8 days old
     When the same name is asked twice in the main tree and once in the worktree, and the first code and the old one are checked
     Then the three codes differ, the first is said reserved, and the old one is free
+
+  @CDCMC-B18 @unit-level
+  Scenario: A dry run suggests without reserving
+    Given an empty map
+    When a code is asked twice for the same name with --dry-run
+    Then both answers are the same code, said as not reserved, and --check says it is free
+
+  @CDCMC-B19 @unit-level
+  Scenario: A reservation is released
+    Given a code reserved by a suggestion and a code the map uses
+    When both are released, with a code never reserved
+    Then the reserved one is free again, the unreserved one is said so, and the map's one is refused

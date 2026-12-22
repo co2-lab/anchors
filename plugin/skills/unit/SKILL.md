@@ -12,4 +12,6 @@ Read `anchors guide units` and `anchors guide codes` first.
 3. The code file, with its own code in its header (`code-conforms` names the ones the generator gives) and `ref:` to the unit's code.
 4. `anchors map build`, then `anchors map show <spec>`: the code must appear tied to the spec.
 
+To compare candidate names, ask with `anchors code <Name> --dry-run`: it reserves nothing. A code reserved and not used is dropped with `anchors code release <CODE>`.
+
 Spec first, then feature, test and code.

@@ -74,7 +74,7 @@ func TestCodeGenerateAvoidsATakenCanonical(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if strings.Contains(out, "free code: "+canonical+"\n") {
+	if strings.Contains(out, "free code: "+canonical+" ") {
 		t.Errorf("suggested the taken canonical %s:\n%s", canonical, out)
 	}
 	if !strings.Contains(out, "the canonical "+canonical+" already belongs to ui") {
@@ -82,7 +82,7 @@ func TestCodeGenerateAvoidsATakenCanonical(t *testing.T) {
 	}
 
 	err, out = runCode(t, "--root", codeProject(t, "version: 1\n", ""), "Spacer")
-	if err != nil || !strings.Contains(out, "free code: "+canonical+"\n") {
+	if err != nil || !strings.Contains(out, "free code: "+canonical+" ") {
 		t.Errorf("with nothing taken the canonical is the answer: %v\n%s", err, out)
 	}
 }
@@ -108,7 +108,7 @@ func TestCodeGenerateFromAPath(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(out, "generic basename") || strings.Contains(out, "free code: "+code.Generate("index")+"\n") {
+	if !strings.Contains(out, "generic basename") || strings.Contains(out, "free code: "+code.Generate("index")+" ") {
 		t.Errorf("a generic basename must take the parent dir's identity:\n%s", out)
 	}
 }
@@ -533,5 +533,63 @@ func TestCodeReservesItsSuggestion(t *testing.T) {
 	}
 	if err, out := runCode(t, "--root", main, "--check", "OLDCD"); err != nil || !strings.Contains(out, "OLDCD is free") {
 		t.Errorf("a reservation older than 7 days is gone: %v\n%s", err, out)
+	}
+}
+
+// A look is not a claim: --dry-run answers without reserving, so asking for candidates
+// leaves nothing to clean.
+func TestCodeDryRunDoesNotReserve(t *testing.T) {
+	t.Run("CDCMC-B18: A dry run suggests without reserving", func(t *testing.T) {})
+	root := codeProject(t, "version: 1\n", "")
+	codeOf := func(args ...string) (string, string) {
+		t.Helper()
+		err, out := runCode(t, append([]string{"--root", root}, args...)...)
+		if err != nil {
+			t.Fatalf("%v\n%s", err, out)
+		}
+		m := regexp.MustCompile(`free code: (\S+)`).FindStringSubmatch(out)
+		if m == nil {
+			t.Fatalf("no code in:\n%s", out)
+		}
+		return m[1], out
+	}
+	a, out := codeOf("BalanceFlow", "--dry-run")
+	b, _ := codeOf("BalanceFlow", "--dry-run")
+	if a != b || !strings.Contains(out, "not reserved: --dry-run") {
+		t.Errorf("a dry run reserves nothing, so it answers the same: %s %s\n%s", a, b, out)
+	}
+	if err, out := runCode(t, "--root", root, "--check", a); err != nil || !strings.Contains(out, a+" is free") {
+		t.Errorf("a dry-run code stays free: %v\n%s", err, out)
+	}
+	c, out := codeOf("BalanceFlow")
+	if c != a || !strings.Contains(out, "reserved for 7 days; `anchors code release "+c+"` drops it") {
+		t.Errorf("the plain suggestion reserves and says how to drop it:\n%s", out)
+	}
+}
+
+// A reservation that will not be used is dropped by name; the map's codes are not.
+func TestCodeReleaseDropsAReservation(t *testing.T) {
+	t.Run("CDCMC-B19: A reservation is released", func(t *testing.T) {})
+	root := codeProject(t, "version: 1\n", `    - id: src/auth/Login.spec.md
+      kind: spec
+      code: LOGNS
+`)
+	err, out := runCode(t, "--root", root, "BalanceFlow")
+	m := regexp.MustCompile(`free code: (\S+)`).FindStringSubmatch(out)
+	if err != nil || m == nil {
+		t.Fatalf("%v\n%s", err, out)
+	}
+	got := m[1]
+	err, out = runCode(t, "--root", root, "release", strings.ToLower(got), "NOPEX", "LOGNS")
+	if !errors.Is(err, errCollision) {
+		t.Errorf("a code the map uses is refused, non-zero: %v\n%s", err, out)
+	}
+	for _, want := range []string{got + " released", "NOPEX was not reserved", "LOGNS is used in the map"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("release should say %q:\n%s", want, out)
+		}
+	}
+	if err, out := runCode(t, "--root", root, "--check", got); err != nil || !strings.Contains(out, got+" is free") {
+		t.Errorf("a released code is free again: %v\n%s", err, out)
 	}
 }

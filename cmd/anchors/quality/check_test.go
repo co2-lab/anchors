@@ -100,7 +100,7 @@ func TestCheckBlockingFailureExitsOne(t *testing.T) {
 	if err != nil || len(mirror) == 0 {
 		t.Fatalf("no output mirror: %v %v", mirror, err)
 	}
-	if body := readQ(t, mirror[0]); !strings.Contains(body, "✗ blocked — 1 blocking gate(s) failed") {
+	if body := readQ(t, mirror[0]); !strings.Contains(body, "✗ blocked — 1 blocking finding(s) in 1 gate(s)") {
 		t.Errorf("the mirror must hold the end of the report, the verdict included:\n%s", body)
 	}
 }
@@ -426,7 +426,7 @@ func TestPrintProfileFooterSaysWhatIsStillOpen(t *testing.T) {
 		{"divergence", gate.Profile{Passed: true, Results: []gate.Result{{Gate: "g", Target: "a", Verdict: gate.Diverge, Detail: "x"}}}, "1 DIVERGENCE(S) open"},
 		{"not confronted", gate.Profile{Passed: true, Results: []gate.Result{{Gate: "g", Target: "a", Verdict: gate.Skip}}}, "1 confrontation(s) DID NOT HAPPEN"},
 		{"clean", gate.Profile{Passed: true, Results: []gate.Result{{Gate: "g", Target: "a", Verdict: gate.Pass}}}, "all gates passed, no open findings"},
-		{"blocked", gate.Profile{Blocked: []gate.Result{{Gate: "g"}}, Results: []gate.Result{info}, Failures: []gate.Result{info}}, "✗ blocked — 1 blocking gate(s) failed (+1 informative finding(s))"},
+		{"blocked", gate.Profile{Blocked: []gate.Result{{Gate: "g"}}, Results: []gate.Result{info}, Failures: []gate.Result{info}}, "✗ blocked — 1 blocking finding(s) in 1 gate(s): g 1 (+1 informative finding(s))"},
 	}
 	for _, c := range cases {
 		if out := footer(c.p); !strings.Contains(out, c.want) {
@@ -445,7 +445,7 @@ func TestPrintProfileFooterSaysWhatIsStillOpen(t *testing.T) {
 	}
 	// a failed check with no informative finding says only the blocking count
 	block := gate.Result{Gate: "g", Target: "a", Verdict: gate.Fail, Blocking: true}
-	if out := footer(gate.Profile{Blocked: []gate.Result{block}, Results: []gate.Result{block}, Failures: []gate.Result{block}}); !strings.Contains(out, "✗ blocked — 1 blocking gate(s) failed\n") {
+	if out := footer(gate.Profile{Blocked: []gate.Result{block}, Results: []gate.Result{block}, Failures: []gate.Result{block}}); !strings.Contains(out, "✗ blocked — 1 blocking finding(s) in 1 gate(s): g 1\n") {
 		t.Errorf("a failed check with no informative finding must not add a count of them:\n%s", out)
 	}
 }
@@ -1486,7 +1486,7 @@ func TestFindingsSummaryCountsEveryKind(t *testing.T) {
 	p := gate.Profile{Results: []gate.Result{block, info, info, drift}, Failures: []gate.Result{block, info, info}}
 
 	out := captureStdout(t, func() { printProfile(p, false, false, false, false) })
-	for _, want := range []string{"3 failure(s) — 1 blocking, 2 informative — plus 1 divergence(s)", "--show-drift"} {
+	for _, want := range []string{"3 finding(s) listed — 3 failure(s) and 0 divergence(s)/pending item(s) that block; 1 block, 2 inform — in all, 1 divergence(s)", "--show-drift"} {
 		if !strings.Contains(out, want) {
 			t.Errorf("the summary should say %q:\n%s", want, out)
 		}
@@ -1496,11 +1496,25 @@ func TestFindingsSummaryCountsEveryKind(t *testing.T) {
 	out = captureStdout(t, func() {
 		printProfile(gate.Profile{Results: []gate.Result{info}, Failures: []gate.Result{info}}, false, false, false, false)
 	})
-	if !strings.Contains(out, "1 failure(s) — 0 blocking, 1 informative — plus 0 divergence(s)") {
+	if !strings.Contains(out, "1 finding(s) listed — 1 failure(s) and 0 divergence(s)/pending item(s) that block; 0 block, 1 inform — in all, 0 divergence(s)") {
 		t.Errorf("failures alone must still be counted:\n%s", out)
 	}
 	if strings.Contains(out, "issue(s) — divergences recorded") {
 		t.Errorf("the old ambiguous header is back:\n%s", out)
+	}
+
+	// Pending items that bar are listed, so the listed count and both splits take them in: it
+	// said "333 failure(s) — 303 blocking, 332 informative" over 333 failures and 302 pending
+	// items that bar, and the verdict "303 blocking gate(s)" over two gates.
+	pend := gate.Result{Gate: "cov", Target: "c", Verdict: gate.Pending, Blocking: true, Impede: true, Detail: "no coverage"}
+	pend2 := pend
+	pend2.Target = "d"
+	mixed := gate.Aggregate([]gate.Result{block, info, pend, pend2})
+	out = captureStdout(t, func() { printProfile(mixed, false, false, false, false) })
+	for _, want := range []string{"4 finding(s) listed — 2 failure(s) and 2 divergence(s)/pending item(s) that block; 3 block, 1 inform", "✗ blocked — 3 blocking finding(s) in 2 gate(s): cov 2, g1 1"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("the report should say %q:\n%s", want, out)
+		}
 	}
 
 	// Only divergences: still counted, with no failure list.

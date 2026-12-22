@@ -46,7 +46,8 @@ func renderQuality(ctx reportCtx) string {
 	if prof.Passed {
 		b.WriteString("✓ **Promotable** — every blocking gate passes.\n\n")
 	} else {
-		fmt.Fprintf(&b, "✗ **Barred** — %d blocking gate(s) failed.\n\n", len(prof.Blocked))
+		gates, perGate := blockedPerGate(prof)
+		fmt.Fprintf(&b, "✗ **Barred** — %d blocking finding(s) in %d gate(s): %s.\n\n", len(prof.Blocked), gates, perGate)
 	}
 
 	if len(prof.Failures) > 0 {

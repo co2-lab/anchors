@@ -23,7 +23,7 @@ Every unit gets a short code, and every rule, scenario and revision of the unit 
               └────────────── the unit's code: what `anchors code Login` gives for the unit's name
 ```
 
-- **The unit's code** has the length the project declares (`code_lengths`, 5 by default) and is the one the generator gives for the unit's name: `anchors code <name>`. A code chosen by hand says why in its header, `@code-chosen: <why>`.
+- **The unit's code** has the length the project declares (`code_lengths`, 5 by default) and is the one the generator gives for the unit's name: `anchors code <name>`. A code chosen by hand says why in its header, `@code-chosen: <why>`. The suggestion is reserved for 7 days, in every worktree of the repository, so two agents asking at once get different codes; `--dry-run` suggests without reserving, and `anchors code release <CODE>` drops a reservation that will not be used.
 - **The letter** is the rule's category, from the vocabulary the project declares (`rule_types`); with none, the canonical letters are `S R V A X B N M D E I Q W G P F J`. The [`rule-types`](/docs/gates/rule-types/) gate refuses a letter outside it.
 - **The number** is two digits up to 99 and three from 100: `LGNOI-B01` … `LGNOI-B999`. `LGNOI-B1` and `LGNOI-B001` are no codes, and no gate would read them.
 - **A scenario** of a rule is `LGNOI-B01`, or `LGNOI-B01#02` when the rule has several. **A revision** is `LGNOI-R0001`.
