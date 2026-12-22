@@ -42,6 +42,7 @@ Comandos da mesma família — o que distingue cada um:
 | [`anchors status`](/pt/docs/cli/commands/status/) | Where the project stands in the cycle, and what the next step is |
 | [`anchors task-status`](/pt/docs/cli/commands/task-status/) | The round's report: what is delivered, what remains, and what comes next |
 | [`anchors journal`](/pt/docs/cli/commands/journal/) | The runs of Anchors' commands here, one event each: command, step, files, result, session |
+| [`anchors position`](/pt/docs/cli/commands/position/) | Where the work on these files stands now: the step, what bars, what was waived, what waits |
 | [`anchors compliance`](/pt/docs/cli/commands/compliance/) | The state of each regulatory duty: how many nodes subject, how many comply |
 | **`anchors governs`** | Show who each guide governs (and how many) — sizes the audit per guide |
 | [`anchors load`](/pt/docs/cli/commands/load/) | Show what the machine lends its runs, the runs holding it and the runs waiting (`load:`) |

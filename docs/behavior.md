@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:4425e36cac208cb2 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:f67f820d55efd0b4 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -539,6 +539,20 @@ is what the test proves.
 - [With the server unreachable, the last copy kept answers](layers/apoio.md#ptrfs--pathref--the-file-a-path-of-anchorsyaml-names-in-the-project-or-at-a-url) `PTRFS-B03`
 
 - [A URL that answers nothing, with or without the default, or unreachable with no copy, fails naming what was tried](layers/apoio.md#ptrfs--pathref--the-file-a-path-of-anchorsyaml-names-in-the-project-or-at-a-url) `PTRFS-E01`
+
+- [Files fall into their units, or outside the map](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed) `PSTNA-B01`
+
+- [The map is behind on a file that changed](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed) `PSTNA-B02`
+
+- [What the last check said of a unit](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed) `PSTNA-B03`
+
+- [A spec committed after its code](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed) `PSTNA-B04`
+
+- [The step of the newest run on the files](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed) `PSTNA-B05`
+
+- [The schema names every field a position writes](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed) `PSTNA-B06`
+
+- [A missing map or missing commit dates leave their part out](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed) `PSTNA-E01`
 
 - [Every known role presents itself](layers/apoio.md#agrlg--agentroles--who-is-who-in-a-project-and-the-capabilities-each-role-carries) `AGRLG-B01`
 
@@ -3341,6 +3355,14 @@ is what the test proves.
 - [The doctor's report holds the map's size and the findings](layers/comando.md#msjsm--measurejson--what-check-and-doctor-found-as-versioned-contracts) `MSJSM-B02`
 
 - [check --json and doctor --json write the report alone on stdout](layers/comando.md#msjsm--measurejson--what-check-and-doctor-found-as-versioned-contracts) `MSJSM-B03`
+
+- [The branch's files when none is named](layers/comando.md#pstne--positioncommand--anchors-position-where-the-work-on-these-files-stands-now) `PSTNE-B01`
+
+- [The position read from the project's map and last check](layers/comando.md#pstne--positioncommand--anchors-position-where-the-work-on-these-files-stands-now) `PSTNE-B02`
+
+- [The position in text](layers/comando.md#pstne--positioncommand--anchors-position-where-the-work-on-these-files-stands-now) `PSTNE-B03`
+
+- [A root that cannot be resolved fails](layers/comando.md#pstne--positioncommand--anchors-position-where-the-work-on-these-files-stands-now) `PSTNE-E01`
 
 - [A review is written to the reviews' file and committed alone](layers/comando.md#psrvp--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook) `PSRVP-B01`
 

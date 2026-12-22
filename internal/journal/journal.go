@@ -38,9 +38,10 @@ type Run struct {
 	ID         string         `json:"id"`               // also the cursor: ids sort in the order the runs started
 	Parent     string         `json:"parent,omitempty"` // the run that started this one: a hook's verify, for its check
 	Command    string         `json:"command"`
-	Flags      []string       `json:"flags,omitempty"` // the flags given, by name, never their values
-	Files      []string       `json:"files,omitempty"` // the arguments that name a file of the project
-	Steps      []string       `json:"steps,omitempty"` // the process steps this command is the work of
+	Worktree   string         `json:"worktree,omitempty"` // the root the command ran in: worktrees share one journal
+	Flags      []string       `json:"flags,omitempty"`    // the flags given, by name, never their values
+	Files      []string       `json:"files,omitempty"`    // the arguments that name a file of the project
+	Steps      []string       `json:"steps,omitempty"`    // the process steps this command is the work of
 	Ref        string         `json:"ref,omitempty"`
 	Commit     string         `json:"commit,omitempty"`
 	Exit       int            `json:"exit"`
@@ -147,6 +148,7 @@ func Begin(root, command string, flags, files, steps []string, set Settings, now
 	}
 	current = &Run{Protocol: Protocol, ID: newID(now), Parent: strings.TrimSpace(os.Getenv(ParentEnv)), Command: command, Flags: flags, Files: files, Steps: steps,
 		StartedAt: now.UTC(), Session: s}
+	current.Worktree = root
 	curRoot, curSet = root, set
 }
 

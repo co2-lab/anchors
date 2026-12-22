@@ -17,6 +17,7 @@ down each step it was asked for.
 ## What an event holds
 
     command     anchors check
+    worktree    the root it ran in — the worktrees of a repository share one journal
     steps       the process steps this command is the work of (anchors flow show --json)
     files       the arguments and flag values that name a file of the project
     flags       the flags given, by NAME — never their values

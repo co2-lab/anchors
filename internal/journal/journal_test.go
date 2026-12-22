@@ -48,7 +48,8 @@ func TestBeginAddEnd(t *testing.T) {
 	t.Setenv(ParentEnv, "p0")
 	AddFindings(GateFindings{Gate: "x", Failures: 1}) // no run under way: nothing
 	now := time.Date(2026, 12, 22, 10, 0, 0, 0, time.UTC)
-	Begin(t.TempDir(), "anchors check", []string{"changed"}, []string{"a.go"}, []string{"WORKR-T07"}, Settings{SessionEnv: "HOST_SID"}, now)
+	wt := t.TempDir()
+	Begin(wt, "anchors check", []string{"changed"}, []string{"a.go"}, []string{"WORKR-T07"}, Settings{SessionEnv: "HOST_SID"}, now)
 	if CurrentID() == "" {
 		t.Fatal("a run is under way")
 	}
@@ -66,6 +67,9 @@ func TestBeginAddEnd(t *testing.T) {
 	r := l.Runs[0]
 	if r.Protocol != Protocol || r.Command != "anchors check" || r.Result != "failed" || r.Exit != 1 || r.DurationMs != 1500 || r.Parent != "p0" {
 		t.Errorf("the run: %+v", r)
+	}
+	if r.Worktree != wt {
+		t.Errorf("the worktree it ran in: %q", r.Worktree)
 	}
 	if r.Session.Anchors != "s1" || r.Session.External != "h1" {
 		t.Errorf("the session: %+v", r.Session)

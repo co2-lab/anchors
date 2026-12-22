@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:463878747a148e0a — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:89d55ff813945d41 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -402,7 +402,7 @@ in `layers/`.
 
 - [JRNLA-B01 — The journal of a project in git lives in `anchors/journal` under git's common folder, shared by every worktree and outside the tree; outside git, under the user's cache, by a hash of the project's path; `ANCHORS_JOURNAL_DIR` names another folder in place of both. (`Dir`)](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree)
 
-- [JRNLA-B02 — A run is opened with its command, flags by name, files, steps and session — `ANCHORS_SESSION`, the variable `journal.session_env` names, the machine — and the parent run `ANCHORS_JOURNAL_PARENT` names; nothing is written until it ends. (`Begin`, `CurrentID`)](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree)
+- [JRNLA-B02 — A run is opened with its command, the root it runs in (`worktree`: the worktrees of a repository share one journal), flags by name, files, steps and session — `ANCHORS_SESSION`, the variable `journal.session_env` names, the machine — and the parent run `ANCHORS_JOURNAL_PARENT` names; nothing is written until it ends. (`Begin`, `CurrentID`)](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree)
 
 - [JRNLA-B03 — What a gate found is added to the run under way, summed per gate; the waivers by `<gate>@<CODE>`; with no run under way, nothing. (`AddFindings`, `AddWaivers`)](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree)
 
@@ -593,6 +593,22 @@ in `layers/`.
 - [PTRFS-B03 — With the server unreachable, the last copy kept of the URL answers — the branch's, else the default's. (`Read`)](layers/apoio.md#ptrfs--pathref--the-file-a-path-of-anchorsyaml-names-in-the-project-or-at-a-url)
 
 - [PTRFS-E01 — The server answers that neither the branch's nor the default's file exists; the URL asks for the branch with none checked out and no default; the server is unreachable and no copy is kept.](layers/apoio.md#ptrfs--pathref--the-file-a-path-of-anchorsyaml-names-in-the-project-or-at-a-url)
+
+### [PSTNA — Position — where the work on some files stands now, computed](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed)
+
+- [PSTNA-B01 — The position names its protocol, when it was computed, the files and the flows' fingerprint; each file the map has a node with a code for belongs to that code's unit, in the order the files came, and the rest are outside the map. (`Compute`)](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed)
+
+- [PSTNA-B02 — A unit's file whose content's revision differs from its node's is one the map is behind on.](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed)
+
+- [PSTNA-B03 — With a last check, a unit says when it ran, whether one of its files changed after it, and of the check's findings on its files: those a waiver spared, with the gate, file and who; how many judgments wait; how many bar and how many inform, by gate, most first; passes and skips count for nothing. With no check, nothing is said of it.](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed)
+
+- [PSTNA-B04 — A unit whose newest spec was last committed after its newest code says so, naming both and their dates; with either missing or undated, nothing.](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed)
+
+- [PSTNA-B05 — The step is the one of the newest journal run that names steps and was given one of the files: each candidate with its title, flow and exits, and the run, command, result and time; with no such run, no step.](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed)
+
+- [PSTNA-B06 — `protocols/anchors.position.v1.schema.json` names every field a position writes.](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed)
+
+- [PSTNA-E01 — The map or the commit dates are missing.](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed)
 
 ### [AGRLG — AgentRoles — who is who in a project, and the capabilities each role carries](layers/apoio.md#agrlg--agentroles--who-is-who-in-a-project-and-the-capabilities-each-role-carries)
 
@@ -3665,6 +3681,16 @@ in `layers/`.
 - [MSJSM-B02 — The doctor's report names `anchors.doctor/v1`, the time, the map's nodes, edges and layers, and every finding with its check, severity, subject and detail; no finding is an empty list. (`doctorReport`)](layers/comando.md#msjsm--measurejson--what-check-and-doctor-found-as-versioned-contracts)
 
 - [MSJSM-B03 — `check --json` and `doctor --json` write their report on stdout, and the table, the notes and what a repair says go to stderr. (`writeJSON`)](layers/comando.md#msjsm--measurejson--what-check-and-doctor-found-as-versioned-contracts)
+
+### [PSTNE — PositionCommand — `anchors position`, where the work on these files stands now](layers/comando.md#pstne--positioncommand--anchors-position-where-the-work-on-these-files-stands-now)
+
+- [PSTNE-B01 — The files given, made relative to the root with forward slashes; with none, the files the branch changed since it left `--base` (the remote's default branch, else `main`) and those not yet tracked. (`branchFiles`)](layers/comando.md#pstne--positioncommand--anchors-position-where-the-work-on-these-files-stands-now)
+
+- [PSTNE-B02 — The position is computed from the map, the newer of the two last checks, the commit dates, the journal and the flows, and carries `--card`, the branch and the commit. (`positionInputs`)](layers/comando.md#pstne--positioncommand--anchors-position-where-the-work-on-these-files-stands-now)
+
+- [PSTNE-B03 — With `--json`, `anchors.position/v1`; in text, the step with its exits (only the steps' names when several share the command), and per unit what the map is behind on, a check older than a change, what bars, what was waived, what waits, a spec after its code, and the files outside the map; with no file, it says how to name them. (`printPosition`)](layers/comando.md#pstne--positioncommand--anchors-position-where-the-work-on-these-files-stands-now)
+
+- [PSTNE-E01 — The project root cannot be resolved.](layers/comando.md#pstne--positioncommand--anchors-position-where-the-work-on-these-files-stands-now)
 
 ### [PSRVP — PushReview — the review of what a push sends, recorded by whoever pushes and confronted by the pre-push hook](layers/comando.md#psrvp--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
 

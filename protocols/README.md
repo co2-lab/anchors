@@ -13,6 +13,7 @@ Each **resource** has a contract of its own, versioned on its own: `anchors.plan
 | `anchors.workflow/v1` | `anchors workflow --json` (and the board's `workflows`) | `anchors.workflow.v1.schema.json` |
 | `anchors.flow/v1` | `anchors flow show --json`, `anchors flow next <step> --json` | `anchors.flow.v1.schema.json` |
 | `anchors.journal/v1` | `anchors journal --json --since <cursor>` | `anchors.journal.v1.schema.json` |
+| `anchors.position/v1` | `anchors position [file...] --json` | `anchors.position.v1.schema.json` |
 
 Each change to a card is an event, `anchors.event/v1` (`anchors.event.v1.schema.json`): a line of
 `anchors.events.jsonl`, or what a hook receives (`workflow.events`). The board's current state is

@@ -11,6 +11,7 @@ func Register(root *cobra.Command) {
 	root.AddCommand(newCheckCmd())
 	root.AddCommand(newReadyCmd())
 	root.AddCommand(newBriefCmd())
+	root.AddCommand(newPositionCmd())
 	root.AddCommand(newVerifyCmd())
 	root.AddCommand(newDoctorCmd())
 	root.AddCommand(newStatusCmd())

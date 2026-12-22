@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anchors.co2lab.io/protocols/anchors.position.v1.schema.json",
+  "title": "anchors.position.v1",
+  "description": "Where the work on some files stands now, computed on each call (`anchors position --json`): the step the latest journal run on them was the work of, and for each unit what the map and the last check say. Nothing is stored.",
+  "type": "object",
+  "required": ["protocol", "computedAt", "files", "units"],
+  "properties": {
+    "protocol": { "const": "anchors.position/v1" },
+    "computedAt": { "type": "string", "format": "date-time" },
+    "ref": { "type": "string" },
+    "commit": { "type": "string" },
+    "card": { "type": "integer" },
+    "flowFingerprint": { "type": "string", "description": "The anchors.flow/v1 fingerprint the step was read against." },
+    "files": { "type": "array", "items": { "type": "string" } },
+    "step": {
+      "type": "object",
+      "required": ["candidates", "run", "command", "result", "at"],
+      "properties": {
+        "candidates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["code", "title", "flow", "exits"],
+            "properties": {
+              "code": { "type": "string" },
+              "title": { "type": "string" },
+              "flow": { "type": "string" },
+              "exits": { "type": "array", "items": { "$ref": "anchors.flow.v1.schema.json#/$defs/Exit" } }
+            }
+          }
+        },
+        "run": { "type": "string", "description": "The anchors.run/v1 id it comes from." },
+        "command": { "type": "string" },
+        "result": { "type": "string" },
+        "at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "files"],
+        "properties": {
+          "code": { "type": "string" },
+          "files": { "type": "array", "items": { "type": "object", "required": ["path", "kind"], "properties": { "path": { "type": "string" }, "kind": { "type": "string" } } } },
+          "mapBehind": { "type": "array", "items": { "type": "string" } },
+          "check": {
+            "type": "object",
+            "required": ["at"],
+            "properties": {
+              "at": { "type": "string" },
+              "behind": { "type": "boolean" },
+              "blocking": { "type": "array", "items": { "$ref": "#/$defs/GateCount" } },
+              "informing": { "type": "array", "items": { "$ref": "#/$defs/GateCount" } },
+              "waived": { "type": "array", "items": { "type": "object", "required": ["gate", "target", "by"], "properties": { "gate": { "type": "string" }, "target": { "type": "string" }, "by": { "type": "string" } } } },
+              "pendingJudgments": { "type": "integer" }
+            }
+          },
+          "specAfterCode": {
+            "type": "object",
+            "required": ["spec", "specAt", "code", "codeAt"],
+            "properties": { "spec": { "type": "string" }, "specAt": { "type": "string" }, "code": { "type": "string" }, "codeAt": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "outsideMap": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "GateCount": { "type": "object", "required": ["gate", "count"], "properties": { "gate": { "type": "string" }, "count": { "type": "integer" } } }
+  }
+}

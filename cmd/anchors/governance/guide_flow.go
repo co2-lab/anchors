@@ -134,6 +134,16 @@ one's entry, each one's end steps to the next, and the last one's ends to the pl
 With no 'process:' block the process goes straight from adoption to the plan. A code no
 flow declares is skipped, and 'anchors doctor' warns of it (process-flow-unknown).
 
+## Where the work stands
+
+    anchors position [file...]            the step the latest run on these files was at,
+                                          its ways out, and per unit what bars, what was
+                                          waived, what waits, what is stale
+
+It is computed on each call from the map, the last check, git and the journal
+(` + "`anchors guide journal`" + `), and stores nothing. With no file, the branch's files.
+` + "`--json`" + ` prints anchors.position/v1 for whoever shows the work.
+
 ## The commands
 
     anchors flow build                    check Anchors' flows and the project's, and write the graph into the map

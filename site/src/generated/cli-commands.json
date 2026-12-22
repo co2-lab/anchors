@@ -200,6 +200,10 @@
     "slug": "docs/cli/commands/pipeline"
   },
   {
+    "label": "anchors position",
+    "slug": "docs/cli/commands/position"
+  },
+  {
     "label": "anchors pr-body",
     "slug": "docs/cli/commands/pr-body"
   },

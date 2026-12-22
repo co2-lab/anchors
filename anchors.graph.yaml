@@ -2,7 +2,7 @@
 # Material e versionado. Fonte de verdade do grafo; índices em memória são cache.
 version: 9
 generated_by: dev
-config_rev: d338bb763265
+config_rev: 01ba95cd28e6
 nodes:
     - id: BOOTSTRAP.md
       kind: doc
@@ -2317,7 +2317,7 @@ nodes:
       kept_lines: 4-6,10-138
     - id: cmd/anchors/governance/guide_flow.go
       kind: code
-      rev: 17b0fd0a7b81
+      rev: df7cfa47b88e
       updated_at: "2026-12-22"
       code: GVGDG
       file_code: GFCGB
@@ -2325,9 +2325,9 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: 204e23218f71
-      line_rev: fec5907218a5
-      kept_lines: 4-6,9-163
+      evidence_rev: af4dd9e56836
+      line_rev: 7729d2a7bfed
+      kept_lines: 4-6,9-173
     - id: cmd/anchors/governance/guide_gates.go
       kind: code
       rev: a4f5ee3fbc17
@@ -2384,7 +2384,7 @@ nodes:
       kept_lines: 4-6,14-283
     - id: cmd/anchors/governance/guide_journal.go
       kind: code
-      rev: 3e7d4360baba
+      rev: 8bf73bde604a
       updated_at: "2026-12-22"
       code: GVGDG
       file_code: GDJRG
@@ -2392,9 +2392,9 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: 9213f12943ba
-      line_rev: fab0696bd66b
-      kept_lines: 4-6,9-61
+      evidence_rev: 50f1e9fc27a7
+      line_rev: 176fe7b998c6
+      kept_lines: 4-6,9-62
     - id: cmd/anchors/governance/guide_journey.go
       kind: code
       rev: ee91277ab0f4
@@ -6356,6 +6356,58 @@ nodes:
       evidence_rev: 89be79a35e7f
       line_rev: f40811b17941
       kept_lines: 4-71
+    - id: cmd/anchors/quality/position.feature
+      kind: feature
+      rev: b3de4cb01cb3
+      updated_at: "2026-12-22"
+      code: PSTNE
+      file_code: PSTNG
+      layer: feature
+      tags:
+        - feature
+        - comando
+      evidence_rev: 23c37ac28f03
+      line_rev: 7ab732db670c
+      kept_lines: 7-34
+    - id: cmd/anchors/quality/position.go
+      kind: code
+      rev: 2d44f26accb9
+      updated_at: "2026-12-22"
+      code: PSTNE
+      file_code: PSTND
+      layer: comando
+      tags:
+        - cli
+        - comando
+      evidence_rev: 6c1ab4f8913a
+      line_rev: 916b06d62f4a
+      kept_lines: 4-92,94-112,114-140,142-230
+    - id: cmd/anchors/quality/position.spec.md
+      kind: spec
+      rev: 5ccbf2b97733
+      updated_at: "2026-12-22"
+      code: PSTNE
+      file_code: PSTNE
+      layer: spec
+      code_declared: true
+      tags:
+        - spec
+        - comando
+      evidence_rev: 01d0873360a9
+      rule_revs: {PSTNE-B01: 5eeb2b75b47f, PSTNE-B02: 8925ea3c4682, PSTNE-B03: f1dbb38f8b36, PSTNE-E01: 82bb12a96346}
+      rest_rev: f0e520fdb13a
+    - id: cmd/anchors/quality/position_test.go
+      kind: test
+      rev: 9ee2fc7f4a71
+      updated_at: "2026-12-22"
+      code: PSTNE
+      file_code: PSTNF
+      layer: teste
+      tags:
+        - test
+      evidence_rev: e2c18a3bdb9e
+      line_rev: 87f1d802c275
+      kept_lines: 4-111
     - id: cmd/anchors/quality/push_review.feature
       kind: feature
       rev: 20ddf2b6a82b
@@ -6423,17 +6475,17 @@ nodes:
       kept_lines: 7-34
     - id: cmd/anchors/quality/register.go
       kind: code
-      rev: 898a00403510
-      updated_at: "2026-12-21"
+      rev: 8ddc91e76059
+      updated_at: "2026-12-22"
       code: QLCMQ
       file_code: RGCMD
       layer: comando
       tags:
         - cli
         - comando
-      evidence_rev: efc7b2013c1b
-      line_rev: 5e2f4a17d115
-      kept_lines: 4-8,10-30
+      evidence_rev: 3c039a56d4ea
+      line_rev: fa1bc392e4f4
+      kept_lines: 4-8,10-31
     - id: cmd/anchors/quality/register.spec.md
       kind: spec
       rev: d5baacd79a82
@@ -6450,15 +6502,15 @@ nodes:
       rest_rev: 9305b1b979da
     - id: cmd/anchors/quality/register_test.go
       kind: test
-      rev: bbe414af1f8a
-      updated_at: "2026-12-21"
+      rev: eb46d185dff3
+      updated_at: "2026-12-22"
       code: QLCMQ
       file_code: RGTSC
       layer: teste
       tags:
         - test
-      evidence_rev: 7a4e1366fbf4
-      line_rev: 1ab3f2502f77
+      evidence_rev: 91a0e2078a2a
+      line_rev: f6e289b4c10c
       kept_lines: 4-56
     - id: cmd/anchors/quality/report.go
       kind: code
@@ -18244,19 +18296,19 @@ nodes:
       kept_lines: 7-64
     - id: internal/journal/journal.go
       kind: code
-      rev: 52fee4527ec9
+      rev: 2e2699b6062d
       updated_at: "2026-12-22"
       code: JRNLA
       file_code: JRNLO
       layer: apoio
       tags:
         - apoio
-      evidence_rev: 5b6679c34f0d
-      line_rev: 16ee8b41d36c
-      kept_lines: 4,10-28,30-31,33-34,36-54,56-63,66-71,73-79,81-85,89-108,111-112,115-116,118-126,128-134,136-152,154-172,174-182,186-200,203-217,220-234,236-251,254-273,277-280,283-286,288-319,324-354,356-372,375-388,390-400
+      evidence_rev: b7e526186239
+      line_rev: 9a7c518c99e2
+      kept_lines: 4,10-28,30-31,33-34,36-55,57-64,67-72,74-80,82-86,90-109,112-113,116-117,119-127,129-135,137-154,156-174,176-184,188-202,205-219,222-236,238-253,256-275,279-282,285-288,290-321,326-356,358-374,377-390,392-402
     - id: internal/journal/journal.spec.md
       kind: spec
-      rev: f54bf6c1176f
+      rev: 44bd7133e150
       updated_at: "2026-12-22"
       code: JRNLA
       file_code: JRNLA
@@ -18265,21 +18317,21 @@ nodes:
       tags:
         - spec
         - apoio
-      evidence_rev: 7567eb7a11ad
-      rule_revs: {JRNLA-B01: f9fa1564b785, JRNLA-B02: 46a61ff588a8, JRNLA-B03: f9a210b9e4e8, JRNLA-B04: 8f70bae56c62, JRNLA-B05: 0f734a5b1361, JRNLA-B06: 666abb6e90ad, JRNLA-B07: c99d9a37ba9b, JRNLA-B08: 3b3e2858187f, JRNLA-E01: 9fd0ad8edbcc}
+      evidence_rev: 8d768b6c20eb
+      rule_revs: {JRNLA-B01: f9fa1564b785, JRNLA-B02: 259ee6ea5484, JRNLA-B03: f9a210b9e4e8, JRNLA-B04: 8f70bae56c62, JRNLA-B05: 0f734a5b1361, JRNLA-B06: 666abb6e90ad, JRNLA-B07: c99d9a37ba9b, JRNLA-B08: 3b3e2858187f, JRNLA-E01: 9fd0ad8edbcc}
       rest_rev: 33054b72e076
     - id: internal/journal/journal_test.go
       kind: test
-      rev: f1d06ccdce47
+      rev: c0db6f50c5c9
       updated_at: "2026-12-22"
       code: JRNLA
       file_code: JRNLB
       layer: teste
       tags:
         - test
-      evidence_rev: 4297727cb15a
-      line_rev: c2a577a9b94d
-      kept_lines: 4-227
+      evidence_rev: afa0d9d76967
+      line_rev: f01a584e7865
+      kept_lines: 4-231
     - id: internal/load/load.feature
       kind: feature
       rev: 316f1aacc073
@@ -19918,6 +19970,57 @@ nodes:
       evidence_rev: 33ed06c335d3
       line_rev: bf93cdb47ab2
       kept_lines: 4-17,20-169
+    - id: internal/position/position.feature
+      kind: feature
+      rev: 308e2cbb803f
+      updated_at: "2026-12-22"
+      code: PSTNA
+      file_code: PSTNC
+      layer: feature
+      tags:
+        - feature
+        - apoio
+      evidence_rev: 2f8a8574c760
+      line_rev: 66cb7a72308b
+      kept_lines: 7-53
+    - id: internal/position/position.go
+      kind: code
+      rev: 81ac128258cd
+      updated_at: "2026-12-22"
+      code: PSTNA
+      file_code: PSTNO
+      layer: apoio
+      tags:
+        - apoio
+      evidence_rev: 524b8387c2ba
+      line_rev: 9c66311a2890
+      kept_lines: 4,10-20,22-23,25-34,36-38,40-47,49-55,57-59,62-66,68-72,74-75,77-83,85-89,91-96,99-105,107-111,113-125,127-218,221-246,249-283
+    - id: internal/position/position.spec.md
+      kind: spec
+      rev: 364070b164ec
+      updated_at: "2026-12-22"
+      code: PSTNA
+      file_code: PSTNA
+      layer: spec
+      code_declared: true
+      tags:
+        - spec
+        - apoio
+      evidence_rev: 4095686135cb
+      rule_revs: {PSTNA-B01: 503093ec4ec3, PSTNA-B02: 81e33f269faf, PSTNA-B03: bd18ee050e53, PSTNA-B04: 5bbc2c01f962, PSTNA-B05: b1914a60b85f, PSTNA-B06: f94d7b568527, PSTNA-E01: 8678bf434af1}
+      rest_rev: 89057cb953cc
+    - id: internal/position/position_test.go
+      kind: test
+      rev: 4a51c27712cd
+      updated_at: "2026-12-22"
+      code: PSTNA
+      file_code: PSTNB
+      layer: teste
+      tags:
+        - test
+      evidence_rev: a6cf42dcdf13
+      line_rev: 07f77445ba6a
+      kept_lines: 4-177
     - id: internal/progress/plans.go
       kind: code
       rev: 3c5fd45fdc97
@@ -24374,6 +24477,10 @@ edges:
       type: governs
       origin: declared
     - from: 7426c9e3a694
+      to: b3c161407145
+      type: governs
+      origin: declared
+    - from: 7426c9e3a694
       to: 2ccb5c9d2c86
       type: governs
       origin: declared
@@ -26187,6 +26294,10 @@ edges:
         verdict: ok
     - from: 7426c9e3a694
       to: 75169f25462c
+      type: governs
+      origin: declared
+    - from: 7426c9e3a694
+      to: 35e10cd62899
       type: governs
       origin: declared
     - from: 7426c9e3a694
@@ -27235,6 +27346,10 @@ edges:
       type: governs
       origin: declared
     - from: 79e1907e9981
+      to: b3c161407145
+      type: governs
+      origin: declared
+    - from: 79e1907e9981
       to: 2ccb5c9d2c86
       type: governs
       origin: declared
@@ -29048,6 +29163,10 @@ edges:
         verdict: ok
     - from: 79e1907e9981
       to: 75169f25462c
+      type: governs
+      origin: declared
+    - from: 79e1907e9981
+      to: 35e10cd62899
       type: governs
       origin: declared
     - from: 79e1907e9981
@@ -32768,6 +32887,18 @@ edges:
       origin: convention
     - from: 0801a6483ac5
       to: 803666ac8ff9
+      type: specifies
+      origin: convention
+    - from: cf8315344dd4
+      to: 418fa9b8938e
+      type: tested-by
+      origin: convention
+    - from: b3c161407145
+      to: cf8315344dd4
+      type: covered-by
+      origin: convention
+    - from: b3c161407145
+      to: 78a318614be2
       type: specifies
       origin: convention
     - from: 47829f162d51
@@ -38279,6 +38410,18 @@ edges:
       origin: convention
     - from: 75169f25462c
       to: 8745cfbfd74a
+      type: specifies
+      origin: convention
+    - from: f2d5d8b275c3
+      to: 6f416c7902ca
+      type: tested-by
+      origin: convention
+    - from: 35e10cd62899
+      to: f2d5d8b275c3
+      type: covered-by
+      origin: convention
+    - from: 35e10cd62899
+      to: a30f79b30559
       type: specifies
       origin: convention
     - from: 0774e3796321
