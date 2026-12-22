@@ -65,7 +65,7 @@ anchors judge <target> [flags]
 | `--reason` |  | the full REPORT (multi-line markdown) — becomes the issue body; mandatory on fail |
 | `--record-issues` |  | mode: manual — write the issue (on fail) and close it (on pass); by default none is written |
 | `--root` | `.` | project root |
-| `--verdict` |  | pass \| fail |
+| `--verdict` |  | pass \| fail \| waived (the target of the question does not exist) |
 
 ## Judgment and review — family
 

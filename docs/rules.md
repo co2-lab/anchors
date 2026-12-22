@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:1e790c7abc145a1d — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:f8315441d65a4911 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -3310,7 +3310,7 @@ in `layers/`.
 
 - [CGPCH-B69 — A judge task is of the judgment kind and suggests the review stage, a verb the work command composes; its reason names the command that records the verdict with the task's own gate, and the guide and question when the gate declares them. A queued task with the legacy judge verb still counts as a judgment.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
-- [CGPCH-B22 — Judgments waiting in the queue bar an incremental check with exit 1, and never the full sweep.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+- [CGPCH-B22 — Judgments of blocking gates waiting in the queue bar an incremental check with exit 1, and never the full sweep.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-B73 — After recording, the check says how many judge tasks this run queued, and says nothing when it queued none.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
@@ -3449,6 +3449,8 @@ in `layers/`.
 - [CGPCH-B125 — `anchors ready [target]` is the check of the merge, asked before it: what the branch changed since the target (the branch_flow's when none is named), with the target's gates, counted (`--summary`), deterministic, recording nothing. (`newReadyCmd`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-B126 — In text, a check ends naming where its result takes the work in the process: the check action's result — 01 promotable, 02 barred, 03 judgment pending — from the steps the check is the work of, in the flow the work was last in, to the next step, and the command that gives its exits; with no flows or no move, nothing. (`printProcessAdvance`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
+- [CGPCH-B127 — An incremental check is barred only by the pending judgments of BLOCKING gates; a non-blocking gate's pending judgment waits in the queue and is counted, and bars nothing, as its failure would not. (`blockingJudged`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-I01 — The filtering axes are independent: declaring a perspective to skip does not change what phase, category or cost do.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 

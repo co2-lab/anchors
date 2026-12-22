@@ -156,11 +156,17 @@ fix and not a bug.
 
 ## Before committing
 
-` + "`anchors check`" + ` blocks while there is a pending judgment — it is work for THIS
-commit, and whoever touched the file is the one with the context to answer:
+` + "`anchors check`" + ` blocks while a BLOCKING gate has a pending judgment on what this
+commit touched — it is work for THIS commit, and whoever touched the file is the one with
+the context to answer. A non-blocking gate's pending judgment waits in the queue and bars
+nothing, as its failure would not:
 
     anchors judge --pending
-    anchors judge <target> --gate <g> --verdict pass|fail --reason "..."
+    anchors judge <target> --gate <g> --verdict pass|fail|waived --reason "..."
+
+` + "`waived`" + ` is for a question whose target does not exist. A file the question cannot apply to
+— an image under a gate that reads test code — is the project's to declare, on the gate:
+` + "`no_signal: {\"<glob>\": \"<why>\"}`" + `.
 
 ## When a push or a PR is refused for propagation
 

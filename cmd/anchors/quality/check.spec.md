@@ -124,7 +124,7 @@ timing-metrics flag's own spec; what the measurement shows is stated here.
 | --- | --- |
 | `CGPCH-B21` | In the local modes, each target a judgment gate left pending becomes one judge task in the queue, named after the gate and the target. |
 | `CGPCH-B69` | A judge task is of the judgment kind and suggests the review stage, a verb the work command composes; its reason names the command that records the verdict with the task's own gate, and the guide and question when the gate declares them. A queued task with the legacy judge verb still counts as a judgment. |
-| `CGPCH-B22` | Judgments waiting in the queue bar an incremental check with exit 1, and never the full sweep. |
+| `CGPCH-B22` | Judgments of blocking gates waiting in the queue bar an incremental check with exit 1, and never the full sweep. |
 | `CGPCH-B73` | After recording, the check says how many judge tasks this run queued, and says nothing when it queued none. |
 | `CGPCH-B23` | On a full sweep, a judge task that came from the check, for a gate that ran, whose target this run did not enqueue, is dropped from the queue; tasks of another origin stay. |
 | `CGPCH-B68` | A judge task is read back as the gate whose name and the task's target rebuild its exact name, so a gate whose name prefixes another's never takes the other's tasks. |
@@ -214,6 +214,7 @@ timing-metrics flag's own spec; what the measurement shows is stated here.
 | `CGPCH-B124` | `--branch-waivers`, with no `--commit-msg` and no `--base`, reads the waivers of every commit the branch made since its base — the pull request's, else the branch_flow's —, not only the top one's: a merge on top of a pull request keeps what its commits waived. A base not found is said, and only the waivers given otherwise apply. The seeded CI workflow passes it. |
 | `CGPCH-B125` | `anchors ready [target]` is the check of the merge, asked before it: what the branch changed since the target (the branch_flow's when none is named), with the target's gates, counted (`--summary`), deterministic, recording nothing. (`newReadyCmd`) |
 | `CGPCH-B126` | In text, a check ends naming where its result takes the work in the process: the check action's result — 01 promotable, 02 barred, 03 judgment pending — from the steps the check is the work of, in the flow the work was last in, to the next step, and the command that gives its exits; with no flows or no move, nothing. (`printProcessAdvance`) |
+| `CGPCH-B127` | An incremental check is barred only by the pending judgments of BLOCKING gates; a non-blocking gate's pending judgment waits in the queue and is counted, and bars nothing, as its failure would not. (`blockingJudged`) |
 
 ## Invariants
 

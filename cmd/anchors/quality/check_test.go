@@ -114,6 +114,7 @@ layers:
 gates:
   - name: rule-kept
     on: [code]
+    blocking: true
     measures: judgment
     guide: SPEC.md
     ask: "Does the code do what the rule says?"
@@ -3857,5 +3858,13 @@ func TestPrintProcessAdvance(t *testing.T) {
 	out := captureStdout(t, func() { printProcessAdvance(root, &config.Config{}, gate.Profile{Passed: false}) })
 	if !strings.Contains(out, "BARRED") || !strings.Contains(out, "WORKR-T07") || !strings.Contains(out, "WORKR-T08") || strings.Contains(out, "ENTRG-") {
 		t.Errorf("barred at WORKR-T07 → WORKR-T08, in the worker flow only:\n%s", out)
+	}
+}
+
+func TestBlockingJudged(t *testing.T) {
+	t.Run("CGPCH-B127: Only a blocking gate's pending judgment bars the commit", func(t *testing.T) {})
+	got := blockingJudged([]gate.Result{{Gate: "a", Target: "x", Blocking: true}, {Gate: "b", Target: "y.png"}})
+	if len(got) != 1 || got[0].Gate != "a" {
+		t.Errorf("only the blocking gate's: %+v", got)
 	}
 }

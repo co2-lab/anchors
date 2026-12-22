@@ -265,7 +265,7 @@ it is declared.`,
 	cmd.Flags().StringVar(&root, "root", ".", "project root")
 	cmd.Flags().StringVar(&mapPath, "map", "", "path to the map")
 	cmd.Flags().StringVar(&gateName, "gate", "", "the judgment gate being evaluated")
-	cmd.Flags().StringVar(&verdict, "verdict", "", "pass | fail")
+	cmd.Flags().StringVar(&verdict, "verdict", "", "pass | fail | waived (the target of the question does not exist)")
 	cmd.Flags().StringVar(&reason, "reason", "", "the full REPORT (multi-line markdown) — becomes the issue body; mandatory on fail")
 	cmd.Flags().StringVar(&patchFile, "patch", "", "file with the diff that FIXES the finding — opens an applicable suggestion (`anchors suggest`)")
 	cmd.Flags().BoolVar(&pending, "pending", false, "lists the targets awaiting judgment")

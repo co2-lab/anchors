@@ -463,7 +463,11 @@ the waivers its commits wrote.`,
 				if all {
 					pendentes = queuedJudgments(absRoot)
 				} else {
-					pendentes = queuedJudgmentsOf(absRoot, profile.Judged)
+					// Only a BLOCKING gate's pending judgment bars: a non-blocking gate's
+					// failure does not bar, and its pending judgment barring would weigh more
+					// than its answer could (reported from a project). Those still wait in the
+					// queue and are counted above.
+					pendentes = queuedJudgmentsOf(absRoot, blockingJudged(profile.Judged))
 				}
 			}
 			// THE LOCAL BACKLOG, on the full sweep only — see local_backlog.go.
@@ -2729,6 +2733,17 @@ func queuedJudgmentsOf(root string, judged []gate.Result) int {
 		}
 	}
 	return n
+}
+
+// blockingJudged are the pending judgments of the gates that bar: the ones whose answer could.
+func blockingJudged(judged []gate.Result) []gate.Result {
+	var out []gate.Result
+	for _, r := range judged {
+		if r.Blocking {
+			out = append(out, r)
+		}
+	}
+	return out
 }
 
 // queuedJudgments conta os julgamentos que AGUARDAM resposta.

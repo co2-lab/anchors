@@ -870,3 +870,9 @@ Feature: CheckGatePipeline — confronts the map's nodes against the declared ga
     Given a journal whose last run was a test in the worker flow
     When a check bars
     Then it ends naming BARRED at WORKR-T07 and the move to WORKR-T08
+
+  @CGPCH-B127 @unit-level
+  Scenario: Only a blocking gate's pending judgment bars the commit
+    Given pending judgments of a blocking gate and of a non-blocking gate
+    When the ones that bar are taken
+    Then only the blocking gate's remains
