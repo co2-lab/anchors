@@ -48,6 +48,7 @@ Commands of the same family — what tells each apart:
 | [`anchors audit`](/docs/cli/commands/audit/) | Dossier of one file's pending items (gates + doctor), for batch fixing |
 | [`anchors status`](/docs/cli/commands/status/) | Where the project stands in the cycle, and what the next step is |
 | **`anchors task-status`** | The round's report: what is delivered, what remains, and what comes next |
+| [`anchors journal`](/docs/cli/commands/journal/) | The runs of Anchors' commands here, one event each: command, step, files, result, session |
 | [`anchors compliance`](/docs/cli/commands/compliance/) | The state of each regulatory duty: how many nodes subject, how many comply |
 | [`anchors governs`](/docs/cli/commands/governs/) | Show who each guide governs (and how many) — sizes the audit per guide |
 | [`anchors load`](/docs/cli/commands/load/) | Show what the machine lends its runs, the runs holding it and the runs waiting (`load:`) |

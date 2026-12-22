@@ -136,6 +136,10 @@
     "slug": "docs/cli/commands/install-hooks"
   },
   {
+    "label": "anchors journal",
+    "slug": "docs/cli/commands/journal"
+  },
+  {
     "label": "anchors journey",
     "slug": "docs/cli/commands/journey"
   },
