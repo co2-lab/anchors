@@ -56,6 +56,10 @@ cursor to ask from next time. A cursor older than the oldest run kept answers
       max_age: 720h                  # a run older than this goes
       enabled: false                 # keeps no journal
 
+With no session_env, or when its variable is empty, the hosting session's id is read
+from ANCHORS_EXTERNAL_SESSION: a host that opens an agent's session sets it there, and
+no repository needs to change.
+
 Not journaled: help, version, the journal itself, and the hidden commands a machine
 calls on every tool call or tick — the agent's hook, the watcher's loop.
 `

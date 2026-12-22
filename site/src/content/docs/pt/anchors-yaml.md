@@ -621,7 +621,7 @@ journal:
   # enabled: false               # não mantém journal
 ```
 
-O `anchors doctor` avisa quando `session_env` cita uma variável que o ambiente não tem.
+O `anchors doctor` avisa quando `session_env` cita uma variável que o ambiente não tem. Sem `session_env`, ou com a variável vazia, o id vem de `ANCHORS_EXTERNAL_SESSION`: quem abre a sessão do agente a define, e o repositório não precisa mudar.
 
 ## `branch_flow` — qual branch entra em qual
 

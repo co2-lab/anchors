@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:f8315441d65a4911 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:a1ecc8a1ee8227ef — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -414,7 +414,7 @@ in `layers/`.
 
 - [JRNLA-B01 — The journal of a project in git lives in `anchors/journal` under git's common folder, shared by every worktree and outside the tree; outside git, under the user's cache, by a hash of the project's path; `ANCHORS_JOURNAL_DIR` names another folder in place of both. (`Dir`)](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree)
 
-- [JRNLA-B02 — A run is opened with its command, the root it runs in (`worktree`: the worktrees of a repository share one journal), flags by name, files, steps and session — `ANCHORS_SESSION`, the variable `journal.session_env` names, the machine — and the parent run `ANCHORS_JOURNAL_PARENT` names; nothing is written until it ends. (`Begin`, `CurrentID`)](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree)
+- [JRNLA-B02 — A run is opened with its command, the root it runs in (`worktree`: the worktrees of a repository share one journal), flags by name, files, steps and session — `ANCHORS_SESSION`, the variable `journal.session_env` names or, without it, `ANCHORS_EXTERNAL_SESSION`, the machine — and the parent run `ANCHORS_JOURNAL_PARENT` names; nothing is written until it ends. (`Begin`, `CurrentID`)](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree)
 
 - [JRNLA-B03 — What a gate found is added to the run under way, summed per gate; the waivers by `<gate>@<CODE>`, the declarations by kind and code; with no run under way, nothing. (`AddFindings`, `AddWaivers`, `AddMarks`)](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree)
 

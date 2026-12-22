@@ -75,6 +75,22 @@ func TestBeginAddEnd(t *testing.T) {
 	if r.Session.Anchors != "s1" || r.Session.External != "h1" {
 		t.Errorf("the session: %+v", r.Session)
 	}
+	// Without session_env, or with its variable empty, the id comes from ANCHORS_EXTERNAL_SESSION.
+	t.Setenv(ExternalSessionEnv, "x9")
+	for _, set := range []Settings{{}, {SessionEnv: "UNSET_SID"}} {
+		Begin(wt, "anchors test", nil, nil, nil, set, now)
+		End(0, now.Add(time.Second))
+	}
+	l2, _ := Read(dir, "", 0)
+	fixed := 0
+	for _, x := range l2.Runs {
+		if x.Command == "anchors test" && x.Session.External == "x9" {
+			fixed++
+		}
+	}
+	if fixed != 2 {
+		t.Errorf("the fixed variable: %+v", l2.Runs)
+	}
 	if len(r.Findings) != 1 || r.Findings[0].Failures != 1 || r.Findings[0].Pending != 2 || r.Findings[0].Blocking != 1 {
 		t.Errorf("findings summed per gate: %+v", r.Findings)
 	}

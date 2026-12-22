@@ -2384,7 +2384,7 @@ nodes:
       kept_lines: 4-6,14-283
     - id: cmd/anchors/governance/guide_journal.go
       kind: code
-      rev: 8bf73bde604a
+      rev: 37baead0a5c4
       updated_at: "2026-12-22"
       code: GVGDG
       file_code: GDJRG
@@ -2392,9 +2392,9 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: 50f1e9fc27a7
-      line_rev: 176fe7b998c6
-      kept_lines: 4-6,9-62
+      evidence_rev: 1b2f6ee0d4d5
+      line_rev: 62260e5cd120
+      kept_lines: 4-6,9-66
     - id: cmd/anchors/governance/guide_journey.go
       kind: code
       rev: ee91277ab0f4
@@ -4527,7 +4527,7 @@ nodes:
       kept_lines: 7-34
     - id: cmd/anchors/ops/journal.go
       kind: code
-      rev: f431132a5d51
+      rev: d3231eee339c
       updated_at: "2026-12-22"
       code: JRNLE
       file_code: JRNLD
@@ -4535,8 +4535,8 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: 656b46bd684d
-      line_rev: f68e0a98e1c2
+      evidence_rev: f53ee95eef00
+      line_rev: 8ed99cdcdabd
       kept_lines: 4-106
     - id: cmd/anchors/ops/journal.spec.md
       kind: spec
@@ -18347,19 +18347,19 @@ nodes:
       kept_lines: 7-64
     - id: internal/journal/journal.go
       kind: code
-      rev: a58c33723962
+      rev: 23234b915e7d
       updated_at: "2026-12-22"
       code: JRNLA
       file_code: JRNLO
       layer: apoio
       tags:
         - apoio
-      evidence_rev: eb77703bed38
-      line_rev: b064f673b3a2
-      kept_lines: 4,10-28,30-31,33-34,36-56,58-65,68-73,75-81,83-87,91-110,113-114,117-118,120-128,130-136,138-155,157-175,177-185,187-195,199-213,216-230,233-247,249-264,267-286,290-293,296-299,301-332,337-367,369-385,388-401,403-413
+      evidence_rev: af8523e7d6b7
+      line_rev: 45c12485cc69
+      kept_lines: 4,10-28,30-31,33-34,36-56,58-65,68-73,75-81,83-87,91-110,114-115,118-119,122-123,125-133,135-141,143-163,165-183,185-193,195-203,207-221,224-238,241-255,257-272,275-294,298-301,304-307,309-340,345-375,377-393,396-409,411-421
     - id: internal/journal/journal.spec.md
       kind: spec
-      rev: c92db8bb83f6
+      rev: 150d33b054f8
       updated_at: "2026-12-22"
       code: JRNLA
       file_code: JRNLA
@@ -18368,21 +18368,21 @@ nodes:
       tags:
         - spec
         - apoio
-      evidence_rev: 3d1f0b2b003c
-      rule_revs: {JRNLA-B01: f9fa1564b785, JRNLA-B02: 259ee6ea5484, JRNLA-B03: 53abc66bfdce, JRNLA-B04: 8f70bae56c62, JRNLA-B05: 0f734a5b1361, JRNLA-B06: 666abb6e90ad, JRNLA-B07: c99d9a37ba9b, JRNLA-B08: 3b3e2858187f, JRNLA-E01: 9fd0ad8edbcc}
+      evidence_rev: 968d882b1a78
+      rule_revs: {JRNLA-B01: f9fa1564b785, JRNLA-B02: 766f1e0c7683, JRNLA-B03: 53abc66bfdce, JRNLA-B04: 8f70bae56c62, JRNLA-B05: 0f734a5b1361, JRNLA-B06: 666abb6e90ad, JRNLA-B07: c99d9a37ba9b, JRNLA-B08: 3b3e2858187f, JRNLA-E01: 9fd0ad8edbcc}
       rest_rev: 33054b72e076
     - id: internal/journal/journal_test.go
       kind: test
-      rev: cf39ef4154d2
+      rev: af4ce793fd20
       updated_at: "2026-12-22"
       code: JRNLA
       file_code: JRNLB
       layer: teste
       tags:
         - test
-      evidence_rev: 6ae8de5c831f
-      line_rev: aede82e3f2f7
-      kept_lines: 4-235
+      evidence_rev: 0c76a0d629cd
+      line_rev: a73aeca5b0fa
+      kept_lines: 4-77,79-251
     - id: internal/load/load.feature
       kind: feature
       rev: 316f1aacc073

@@ -108,6 +108,11 @@ func Dir(root string) string {
 	return filepath.Join(base, "anchors", "journal", hex.EncodeToString(sum[:8]))
 }
 
+// ExternalSessionEnv holds the hosting session's id itself, read when `journal.session_env`
+// names no variable or one this environment lacks: a host that opens the agent's session sets it,
+// and the repositories need no change.
+const ExternalSessionEnv = "ANCHORS_EXTERNAL_SESSION"
+
 // DirEnv names a folder for the journal in place of the usual one: a test, or a machine
 // whose git folder is read-only.
 const DirEnv = "ANCHORS_JOURNAL_DIR"
@@ -146,6 +151,9 @@ func Begin(root, command string, flags, files, steps []string, set Settings, now
 	s := Session{Anchors: strings.TrimSpace(os.Getenv("ANCHORS_SESSION")), Host: host}
 	if set.SessionEnv != "" {
 		s.External = strings.TrimSpace(os.Getenv(set.SessionEnv))
+	}
+	if s.External == "" {
+		s.External = strings.TrimSpace(os.Getenv(ExternalSessionEnv))
 	}
 	current = &Run{Protocol: Protocol, ID: newID(now), Parent: strings.TrimSpace(os.Getenv(ParentEnv)), Command: command, Flags: flags, Files: files, Steps: steps,
 		StartedAt: now.UTC(), Session: s}

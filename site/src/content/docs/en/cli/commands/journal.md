@@ -12,7 +12,7 @@ Each Anchors command run in this project leaves one event: the command, the proc
 steps it is the work of, the files it was given, the flags by name (never their values),
 the branch and commit, the exit and result, what each gate found, the waivers, when it
 started and how long it took, and the session — ANCHORS_SESSION, the hosting session's
-id from the variable journal.session_env names, and the machine.
+id from the variable journal.session_env names (else ANCHORS_EXTERNAL_SESSION), and the machine.
 
 The journal lives in git's common folder (every worktree writes to the same one, and
 none of it is in the tree), one file per run, and keeps the newest 2000 runs of the

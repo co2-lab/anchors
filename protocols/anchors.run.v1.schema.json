@@ -40,7 +40,7 @@
       "type": "object",
       "properties": {
         "anchors": { "type": "string", "description": "ANCHORS_SESSION." },
-        "external": { "type": "string", "description": "The hosting session's id, from the variable journal.session_env names." },
+        "external": { "type": "string", "description": "The hosting session's id, from the variable journal.session_env names, else ANCHORS_EXTERNAL_SESSION." },
         "host": { "type": "string" }
       }
     }

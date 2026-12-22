@@ -616,7 +616,7 @@ journal:
   # enabled: false               # keeps no journal
 ```
 
-`anchors doctor` says when `session_env` names a variable the environment does not have.
+`anchors doctor` says when `session_env` names a variable the environment does not have. Without `session_env`, or when its variable is empty, the id comes from `ANCHORS_EXTERNAL_SESSION`: a host that opens the agent's session sets it, and the repository needs no change.
 
 ## `branch_flow` — which branch merges into which
 
