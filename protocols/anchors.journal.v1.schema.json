@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anchors.co2lab.io/protocols/anchors.journal.v1.schema.json",
+  "title": "anchors.journal.v1",
+  "description": "What `anchors journal --json [--since <cursor>]` prints: the runs after the cursor, oldest first, and the cursor to ask from next time.",
+  "type": "object",
+  "required": ["protocol", "cursor", "runs"],
+  "properties": {
+    "protocol": { "const": "anchors.journal/v1" },
+    "cursor": { "type": "string" },
+    "gap": { "type": "boolean", "description": "The cursor is older than the oldest run kept: some runs were trimmed before this read." },
+    "unreadable": { "type": "array", "items": { "type": "string" }, "description": "Runs whose file does not read as a run, passed over." },
+    "runs": { "type": "array", "items": { "$ref": "anchors.run.v1.schema.json" } }
+  }
+}

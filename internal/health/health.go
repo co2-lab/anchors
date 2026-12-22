@@ -97,6 +97,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkCommentsWithoutStrings(cfg)...)
 	r.Findings = append(r.Findings, checkPluginOffered(root)...)
 	r.Findings = append(r.Findings, checkProcessFlows(cfg, root)...)
+	r.Findings = append(r.Findings, checkJournalSession(cfg)...)
 	r.Findings = append(r.Findings, checkPropagationPending(cfg, root)...)
 	r.Findings = append(r.Findings, checkConcerns(cfg, g)...)
 	r.Findings = append(r.Findings, checkFlowDeclared(cfg)...)
@@ -424,6 +425,20 @@ func checkProcessFlows(cfg *config.Config, root string) []Finding {
 		out = append(out, Finding{"process-flow-unknown", Warn, config.DefaultFile, i18n.T("health.process_flow_unknown", c)})
 	}
 	return out
+}
+
+// checkJournalSession informs that `journal.session_env` names a variable this environment
+// does not have: the runs here go to the journal without the hosting session, and whoever
+// shows the work cannot tell which session ran them. It is a note: a person's terminal has
+// no hosting session, and that is no fault.
+func checkJournalSession(cfg *config.Config) []Finding {
+	if cfg == nil || cfg.Journal == nil || cfg.Journal.SessionEnv == "" || cfg.JournalOff() {
+		return nil
+	}
+	if strings.TrimSpace(os.Getenv(cfg.Journal.SessionEnv)) != "" {
+		return nil
+	}
+	return []Finding{{"journal-session-unset", Info, config.DefaultFile, i18n.T("health.journal_session_unset", cfg.Journal.SessionEnv)}}
 }
 
 // SignalDeltasToCompact is how many signal deltas the doctor lets pile up before it suggests

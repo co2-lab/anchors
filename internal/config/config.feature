@@ -709,6 +709,12 @@ Feature: Config — loads the project's anchors.yaml, refuses what it cannot hon
     When the flows before the plan are read
     Then the first has none and the second has PROTO then VALID
 
+  @CNFGO-B99 @unit-level
+  Scenario: journal: is kept by default, off only when enabled is false, and its age and keep are checked
+    Given configurations with no journal block, with enabled false, and with a good, a bad max_age and a negative keep
+    When they are loaded
+    Then only enabled false keeps none, and the bad max_age and negative keep are refused
+
   @CNFGO-B96 @unit-level
   Scenario: verify.fail_fast turns fail-fast on for the automatic phases
     Given a configuration with no verify block, one with an empty one, and one declaring fail_fast

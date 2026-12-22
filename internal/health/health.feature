@@ -267,3 +267,9 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     Given a project with no process block, then one whose before_plan names its flow PROTO and NOPEX
     When the doctor diagnoses each
     Then only NOPEX is warned, as process-flow-unknown
+
+  @DCTRO-B42 @unit-level
+  Scenario: A journal session variable the environment lacks is informed
+    Given a project whose journal.session_env names a variable, unset and then set
+    When the doctor diagnoses each
+    Then only the unset one is informed, as journal-session-unset

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:784fbe07c8a3645a — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:463878747a148e0a — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -397,6 +397,26 @@ in `layers/`.
 - [INCTA-I01 — Every supported language has a non-empty catalog, and all catalogs hold exactly the same keys. (`Keys`)](layers/apoio.md#incta--i18ncatalog--every-message-a-person-reads-in-the-projects-language-with-a-fallback-that-never-goes-blank)
 
 - [INCTA-E01 — A language outside the supported list is set.](layers/apoio.md#incta--i18ncatalog--every-message-a-person-reads-in-the-projects-language-with-a-fallback-that-never-goes-blank)
+
+### [JRNLA — Journal — one event for each command run, kept outside the tree](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree)
+
+- [JRNLA-B01 — The journal of a project in git lives in `anchors/journal` under git's common folder, shared by every worktree and outside the tree; outside git, under the user's cache, by a hash of the project's path; `ANCHORS_JOURNAL_DIR` names another folder in place of both. (`Dir`)](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree)
+
+- [JRNLA-B02 — A run is opened with its command, flags by name, files, steps and session — `ANCHORS_SESSION`, the variable `journal.session_env` names, the machine — and the parent run `ANCHORS_JOURNAL_PARENT` names; nothing is written until it ends. (`Begin`, `CurrentID`)](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree)
+
+- [JRNLA-B03 — What a gate found is added to the run under way, summed per gate; the waivers by `<gate>@<CODE>`; with no run under way, nothing. (`AddFindings`, `AddWaivers`)](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree)
+
+- [JRNLA-B04 — Ending a run sets its exit, its result (`ok` for 0, `failed` otherwise), its duration, its branch and commit, writes it as one file of its own, and trims the journal. (`End`, `Write`)](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree)
+
+- [JRNLA-B05 — The journal keeps the newest runs up to `keep` (2000) and none older than `max_age` (30 days). (`Trim`, `SettingsOf`)](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree)
+
+- [JRNLA-B06 — Reading lists the runs after the cursor, oldest first, up to a limit, with the cursor to ask from next; a cursor older than the oldest run kept answers a gap; a file that does not read as a run is named unreadable and passed over. (`Read`)](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree)
+
+- [JRNLA-B07 — Opening a run in a project keeps as files only the arguments and flag values that name an existing file inside it, once each, relative and with forward slashes, and the steps whose action's command is this one up to its first flag or placeholder; a folder with no `anchors.yaml`, or `journal.enabled: false`, opens no run. (`Open`, `StepsOf`)](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree)
+
+- [JRNLA-B08 — The schemas in `protocols/` name every field a run and a listing write.](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree)
+
+- [JRNLA-E01 — The journal folder cannot be created or written.](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree)
 
 ### [LGSCL — LogScan — finding the occurrences of declared failures in the project's logs](layers/apoio.md#lgscl--logscan--finding-the-occurrences-of-declared-failures-in-the-projects-logs)
 
@@ -2672,6 +2692,16 @@ in `layers/`.
 
 - [INHKN-E03 — REF[INHKN-B03]: a pre-commit the user wrote is the failure this command handles, by refusing and pointing at `--force`](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote)
 
+### [JRNLE — JournalCommand — `anchors journal`, the runs of Anchors' commands here](layers/comando.md#jrnle--journalcommand--anchors-journal-the-runs-of-anchors-commands-here)
+
+- [JRNLE-B01 — In text, the newest runs up to the limit, oldest first, each with ✓ or ✗, its time, command, duration, steps and session, each gate that blocked under it, and the cursor; with no run, it says so and names the folder.](layers/comando.md#jrnle--journalcommand--anchors-journal-the-runs-of-anchors-commands-here)
+
+- [JRNLE-B02 — With `--json`, `anchors.journal/v1`: the runs after `--since`, the oldest up to the limit, and the cursor of the last one listed.](layers/comando.md#jrnle--journalcommand--anchors-journal-the-runs-of-anchors-commands-here)
+
+- [JRNLE-B03 — With `--where`, only the journal's folder.](layers/comando.md#jrnle--journalcommand--anchors-journal-the-runs-of-anchors-commands-here)
+
+- [JRNLE-E01 — The project root cannot be resolved, or a run file in the journal exists and cannot be read.](layers/comando.md#jrnle--journalcommand--anchors-journal-the-runs-of-anchors-commands-here)
+
 ### [LDCMS — LoadCommand — what the machine lends its runs, and who holds it](layers/comando.md#ldcms--loadcommand--what-the-machine-lends-its-runs-and-who-holds-it)
 
 - [LDCMS-B01 — The command shows the capacity and what is in use, each run holding the machine — project, task, level, cost, for how long, pid — and each run waiting, oldest first, marking those that waited past their limit; an idle machine shows a dash for each. (`printLoad`)](layers/comando.md#ldcms--loadcommand--what-the-machine-lends-its-runs-and-who-holds-it)
@@ -4299,6 +4329,8 @@ in `layers/`.
 - [CNFGO-B97 — `judgment_batch` is how many judgments asked again because their ruler changed a check queues per gate: 20 when undeclared, no limit at 0 or below. (`JudgmentBatchSize`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-B98 — `process.before_plan` lists, in order, the codes of the project's flows that run between adoption and the plan; with no `process:` block there are none. (`BeforePlanFlows`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+
+- [CNFGO-B99 — `journal:` keeps the journal of command runs by default and none only with `enabled: false`; it names the variable holding the hosting session's id (`session_env`), how many runs are kept (`keep`, 1 or more) and the oldest kept (`max_age`, a duration); a `max_age` that is no duration or a negative `keep` is refused naming the key. (`JournalOff`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-I01 — What the configuration writer saves, the loader reads back with the same layers and gates (`Save`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
@@ -8785,6 +8817,8 @@ in `layers/`.
 - [DCTRO-B40 — A project that works with Claude Code — it keeps `.claude/` or a `CLAUDE.md` — and whose `.claude/settings.json` has no `anchors@anchors` in `enabledPlugins` is informed (`plugin-not-offered`, info) that `anchors install-hooks --plugin` recommends the Anchors plugin; a plugin the team turned off is a decision and is not spoken of, nor is a project with no sign of Claude Code. (`checkPluginOffered`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-B41 — A code in `process.before_plan` that no flow declares — neither Anchors' own nor one under the project's `flows/` — is warned (`process-flow-unknown`, warn) with the way out: write the flow with that code, or take the code out. A project with no `process:` block is not spoken of. (`checkProcessFlows`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
+- [DCTRO-B42 — A project whose `journal.session_env` names a variable the environment does not have is informed (`journal-session-unset`, info) that its runs go to the journal without the hosting session; a journal turned off, no `session_env`, or the variable set, is not spoken of. (`checkJournalSession`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-I01 — A project with nothing wrong gives the doctor no warning: each check that finds nothing adds nothing.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 

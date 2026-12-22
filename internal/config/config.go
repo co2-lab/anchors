@@ -326,6 +326,10 @@ type Config struct {
 	// the codes of the flows a project runs between adoption and the plan (a prototype, a
 	// validation with users), in order. See `anchors guide flow`.
 	Process *Process `yaml:"process,omitempty"`
+	// Journal is what the project says of the journal of its command runs (`anchors journal`):
+	// whether it is kept, the variable holding the id of the session that hosts the agent,
+	// and how much is kept. Kept by default. See `anchors guide journal`.
+	Journal *Journal `yaml:"journal,omitempty"`
 
 	// Touch configures `anchors touch`, the command that bumps `updated_at` on changed
 	// files. See the type.
@@ -2469,6 +2473,14 @@ func Load(path string) (*Config, error) {
 	if err := validateLoad(c.Load); err != nil {
 		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
 	}
+	if c.Journal != nil {
+		if err := validDuration("journal.max_age", c.Journal.MaxAge); err != nil {
+			return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
+		}
+		if c.Journal.Keep < 0 {
+			return nil, fmt.Errorf("%s: journal.keep: %d — how many runs to keep, 1 or more", filepath.Base(path), c.Journal.Keep)
+		}
+	}
 	if err := validateDisk(c.Disk); err != nil {
 		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
 	}
@@ -4294,4 +4306,22 @@ func (c *Config) BeforePlanFlows() []string {
 		return nil
 	}
 	return c.Process.BeforePlan
+}
+
+// Journal is what the project says of the journal of its command runs.
+type Journal struct {
+	// Enabled false keeps no journal; unset or true keeps one.
+	Enabled *bool `yaml:"enabled,omitempty"`
+	// SessionEnv names the environment variable that holds the id of the session hosting the
+	// agent, recorded with each run beside ANCHORS_SESSION.
+	SessionEnv string `yaml:"session_env,omitempty"`
+	// Keep is how many runs are kept, the newest; 0 for the default, 2000.
+	Keep int `yaml:"keep,omitempty"`
+	// MaxAge drops a run older than this (`720h`); empty for the default, 30 days.
+	MaxAge string `yaml:"max_age,omitempty"`
+}
+
+// JournalOff is whether the project keeps no journal of its command runs.
+func (c *Config) JournalOff() bool {
+	return c != nil && c.Journal != nil && c.Journal.Enabled != nil && !*c.Journal.Enabled
 }

@@ -599,6 +599,25 @@ A code no flow declares is skipped, and `anchors doctor` warns of it.
 To change one of Anchors' own flows, write a file with the same code in its header under
 `flows/`: yours replaces it.
 
+## `journal` — one event for each command run
+
+Each Anchors command run here leaves one event in the project's journal: the command, the process
+steps it is the work of, the files it was given, the flags by name, the branch and commit, the
+result, what each gate found, the waivers, the duration and the session. Summaries only — no file
+content, no message, no flag value. The journal lives in git's common folder, outside the tree, and
+whoever shows the work reads it with `anchors journal --json --since <cursor>` (`anchors guide
+journal`). It is kept with no configuration; the block only tunes it:
+
+```yaml
+journal:
+  session_env: HOST_SESSION_ID   # the variable holding the id of the session that hosts the agent
+  keep: 2000                     # the newest runs kept
+  max_age: 720h                  # a run older than this goes
+  # enabled: false               # keeps no journal
+```
+
+`anchors doctor` says when `session_env` names a variable the environment does not have.
+
 ## `branch_flow` — which branch merges into which
 
 ```yaml

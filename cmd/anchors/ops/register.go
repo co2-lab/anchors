@@ -13,6 +13,7 @@ func Register(root *cobra.Command) {
 	root.AddCommand(newMigrateCmd())
 	root.AddCommand(newFreezeCmd())
 	root.AddCommand(newThawCmd())
+	root.AddCommand(newJournalCmd())
 	root.AddCommand(newSettingsCmd())
 	root.AddCommand(newInstallHooksCmd())
 	root.AddCommand(newCommitMsgCmd())

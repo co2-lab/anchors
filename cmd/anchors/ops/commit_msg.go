@@ -6,6 +6,7 @@ package ops
 
 import (
 	"fmt"
+	"github.com/co2-lab/anchors/internal/journal"
 	"io"
 	"os"
 	"path/filepath"
@@ -243,6 +244,15 @@ Before committing, the same answer in a second, with no gate run:
 				return err
 			}
 			b := []byte(text)
+			// The waivers go to the run's event in the journal as `<gate>@<CODE>`, never their
+			// reasons: the reason is free text, and the journal keeps none.
+			for _, m := range gate.WaiverMarkerRE().FindAllStringSubmatch(text, -1) {
+				w := m[1]
+				if m[2] != "" {
+					w += "@" + m[2]
+				}
+				journal.AddWaivers(w)
+			}
 			// Only a message that writes a waiver pays for reading the project.
 			if skipOpenRE.MatchString(text) {
 				if probs := waiverProblems(text, loadedConfig(root), loadedMap(root)); len(probs) > 0 {

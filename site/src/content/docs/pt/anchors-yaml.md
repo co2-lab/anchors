@@ -604,6 +604,25 @@ pulado, e o `anchors doctor` avisa.
 Para mudar um flow do próprio Anchors, escreva em `flows/` um arquivo com o mesmo código no
 cabeçalho: o seu o substitui.
 
+## `journal` — um evento para cada execução de comando
+
+Cada comando do Anchors rodado aqui deixa um evento no journal do projeto: o comando, os passos do
+processo de que ele é o trabalho, os arquivos que recebeu, as flags pelo nome, a branch e o commit,
+o resultado, o que cada gate achou, as dispensas, a duração e a sessão. Só resumos — nada de conteúdo
+de arquivo, mensagem ou valor de flag. O journal fica na pasta comum do git, fora da árvore, e quem
+mostra o trabalho o lê com `anchors journal --json --since <cursor>` (`anchors guide journal`). Ele
+existe sem configuração; o bloco só o ajusta:
+
+```yaml
+journal:
+  session_env: HOST_SESSION_ID   # a variável com o id da sessão que hospeda o agente
+  keep: 2000                     # as execuções mais novas mantidas
+  max_age: 720h                  # uma execução mais velha que isso sai
+  # enabled: false               # não mantém journal
+```
+
+O `anchors doctor` avisa quando `session_env` cita uma variável que o ambiente não tem.
+
 ## `branch_flow` — qual branch entra em qual
 
 ```yaml

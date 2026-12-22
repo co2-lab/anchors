@@ -1032,3 +1032,20 @@ func TestCheckProcessFlows(t *testing.T) {
 		t.Errorf("only NOPEX is unknown, as a warning: %+v", got)
 	}
 }
+
+func TestCheckJournalSession(t *testing.T) {
+	t.Run("DCTRO-B42: A journal session variable the environment lacks is informed", func(t *testing.T) {})
+	if checkJournalSession(&config.Config{}) != nil {
+		t.Error("no journal block, nothing said")
+	}
+	cfg := &config.Config{Journal: &config.Journal{SessionEnv: "ANCHORS_TEST_HOST_SID"}}
+	t.Setenv("ANCHORS_TEST_HOST_SID", "")
+	got := checkJournalSession(cfg)
+	if len(got) != 1 || got[0].Check != "journal-session-unset" || got[0].Severity != Info || !strings.Contains(got[0].Detail, "ANCHORS_TEST_HOST_SID") {
+		t.Errorf("the unset variable is informed: %+v", got)
+	}
+	t.Setenv("ANCHORS_TEST_HOST_SID", "h1")
+	if checkJournalSession(cfg) != nil {
+		t.Error("set, nothing said")
+	}
+}

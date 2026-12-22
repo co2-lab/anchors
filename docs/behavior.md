@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:73c09f0ff0651f47 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:4425e36cac208cb2 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -359,6 +359,24 @@ is what the test proves.
 - [Every language has a catalog with the same keys](layers/apoio.md#incta--i18ncatalog--every-message-a-person-reads-in-the-projects-language-with-a-fallback-that-never-goes-blank) `INCTA-I01`
 
 - [An unsupported language is refused with the options](layers/apoio.md#incta--i18ncatalog--every-message-a-person-reads-in-the-projects-language-with-a-fallback-that-never-goes-blank) `INCTA-E01`
+
+- [The journal lives in git's common folder, or in the user's cache](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree) `JRNLA-B01`
+
+- [A run is opened with its command, session and parent](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree) `JRNLA-B02`
+
+- [Findings sum per gate, waivers are kept by name](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree) `JRNLA-B03`
+
+- [Ending a run writes it with its result](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree) `JRNLA-B04`
+
+- [The journal keeps the newest runs and none too old](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree) `JRNLA-B05`
+
+- [Reading after a cursor](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree) `JRNLA-B06`
+
+- [Opening keeps only the project's files and the command's steps](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree) `JRNLA-B07`
+
+- [The schemas name every field written](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree) `JRNLA-B08`
+
+- [A journal that cannot be written costs the command nothing](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree) `JRNLA-E01`
 
 - [Without a declared log path nothing is scanned](layers/apoio.md#lgscl--logscan--finding-the-occurrences-of-declared-failures-in-the-projects-logs) `LGSCL-B01`
 
@@ -2428,6 +2446,14 @@ is what the test proves.
 
 - [The Anchors plugin is recommended in the project's settings](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote) `INHKN-B20`
 
+- [The latest runs in text](layers/comando.md#jrnle--journalcommand--anchors-journal-the-runs-of-anchors-commands-here) `JRNLE-B01`
+
+- [The runs after a cursor as anchors.journal/v1](layers/comando.md#jrnle--journalcommand--anchors-journal-the-runs-of-anchors-commands-here) `JRNLE-B02`
+
+- [The journal's folder](layers/comando.md#jrnle--journalcommand--anchors-journal-the-runs-of-anchors-commands-here) `JRNLE-B03`
+
+- [A run file that cannot be read fails the listing](layers/comando.md#jrnle--journalcommand--anchors-journal-the-runs-of-anchors-commands-here) `JRNLE-E01`
+
 - [anchors load shows the capacity, what is in use, the runs holding the machine and the runs waiting, and which waited past their limit](layers/comando.md#ldcms--loadcommand--what-the-machine-lends-its-runs-and-who-holds-it) `LDCMS-B01`
 
 - [The load as JSON, for another machine to read](layers/comando.md#ldcms--loadcommand--what-the-machine-lends-its-runs-and-who-holds-it) `LDCMS-B02`
@@ -3969,6 +3995,8 @@ is what the test proves.
 - [judgment_batch sizes the re-asked judgments a check queues](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B97`
 
 - [process.before_plan lists the project's flows before the plan](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B98`
+
+- [journal: is kept by default, off only when enabled is false, and its age and keep are checked](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B99`
 
 - [verify.fail_fast turns fail-fast on for the automatic phases](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B96`
 
@@ -7941,6 +7969,8 @@ is what the test proves.
 - [A project with Claude Code and no Anchors plugin recommended is informed](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B40`
 
 - [A process flow no flow declares is warned](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B41`
+
+- [A journal session variable the environment lacks is informed](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B42`
 
 - [Events waiting for the hook are warned](layers/infra.md#obhlt--outboxhealth--the-doctor-warns-of-card-events-the-hook-did-not-take) `OBHLT-B01`
 

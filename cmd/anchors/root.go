@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
+	"time"
 
 	"github.com/co2-lab/anchors/cmd/anchors/common"
 	"github.com/co2-lab/anchors/cmd/anchors/flow"
@@ -19,7 +20,9 @@ import (
 	"github.com/co2-lab/anchors/cmd/anchors/quality"
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/i18n"
+	"github.com/co2-lab/anchors/internal/journal"
 	"github.com/spf13/cobra"
+	"github.com/spf13/pflag"
 )
 
 func newRootCmd() *cobra.Command {
@@ -76,6 +79,7 @@ propagates changes, runs the quality gates and reports the project's health.`,
 			}
 			// A long command records its run, for the monitor.
 			flow.BeginOwnRun(cmd)
+			openJournal(cmd, args)
 			return nil
 		},
 	}
@@ -179,3 +183,33 @@ func applyProjectLang(cmd *cobra.Command) {
 // chave. O `^` exige coluna zero, então um `lang:` aninhado noutro bloco não conta.
 // A line may end in `\r\n` (a CRLF checkout on Windows).
 var langNoYAML = regexp.MustCompile(`(?m)^lang:[ \t]*["']?([A-Za-z-]+)["']?[ \t\r]*$`)
+
+// notJournaled are the commands whose run is no step of the work: help and version, and the
+// journal itself, which a reader polls. A hidden command is called by a machine — the agent's
+// hook on every tool call, the watcher's loop — and is not journaled either.
+var notJournaled = map[string]bool{"help": true, "completion": true, "version": true, "journal": true, "__complete": true}
+
+// openJournal starts the journal's event for this command: its path, the flags given by name,
+// and the arguments and flag values that name a file of the project. `main` closes it.
+func openJournal(cmd *cobra.Command, args []string) {
+	if cmd.Hidden || notJournaled[cmd.Name()] {
+		return
+	}
+	root := "."
+	if f := cmd.Flags().Lookup("root"); f != nil && f.Value.String() != "" {
+		root = f.Value.String()
+	}
+	abs, err := config.AbsRoot(root)
+	if err != nil {
+		return
+	}
+	var flags []string
+	values := append([]string(nil), args...)
+	cmd.Flags().Visit(func(f *pflag.Flag) {
+		flags = append(flags, f.Name)
+		if f.Value.Type() == "string" || f.Value.Type() == "stringSlice" || f.Value.Type() == "stringArray" {
+			values = append(values, strings.Split(strings.Trim(f.Value.String(), "[]"), ",")...)
+		}
+	})
+	journal.Open(abs, cmd.CommandPath(), flags, values, time.Now())
+}

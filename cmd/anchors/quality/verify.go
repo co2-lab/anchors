@@ -15,6 +15,7 @@ import (
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/gitmeta"
 	"github.com/co2-lab/anchors/internal/i18n"
+	"github.com/co2-lab/anchors/internal/journal"
 	"github.com/spf13/cobra"
 )
 
@@ -289,6 +290,9 @@ func runSubcommand(args []string) error {
 	}
 	c := exec.Command(exe, args...)
 	c.Stdout, c.Stderr, c.Stdin = os.Stdout, os.Stderr, os.Stdin
+	// The check's event in the journal names this run as its parent: a hook's run reads as
+	// one, with its gates inside.
+	c.Env = append(os.Environ(), journal.ParentEnv+"="+journal.CurrentID())
 	return translateChildOutput(c.Run())
 }
 

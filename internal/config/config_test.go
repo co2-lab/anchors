@@ -2458,3 +2458,29 @@ func TestBeforePlanFlows(t *testing.T) {
 		t.Errorf("the codes, in order: %v", got)
 	}
 }
+
+func TestJournalBlock(t *testing.T) {
+	t.Run("CNFGO-B99: journal: is kept by default, off only when enabled is false, and its age and keep are checked", func(t *testing.T) {})
+	var none *Config
+	if none.JournalOff() || (&Config{}).JournalOff() {
+		t.Error("kept by default")
+	}
+	off := false
+	if !(&Config{Journal: &Journal{Enabled: &off}}).JournalOff() {
+		t.Error("enabled: false keeps none")
+	}
+	dir := t.TempDir()
+	for yml, bad := range map[string]bool{
+		"version: 1\nlayers: {}\njournal:\n  max_age: 720h\n  keep: 10\n  session_env: HOST_SID\n": false,
+		"version: 1\nlayers: {}\njournal:\n  max_age: soon\n":                                      true,
+		"version: 1\nlayers: {}\njournal:\n  keep: -1\n":                                           true,
+	} {
+		p := filepath.Join(dir, "anchors.yaml")
+		if err := os.WriteFile(p, []byte(yml), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := Load(p); (err != nil) != bad {
+			t.Errorf("%q: error %v, want error %v", yml, err, bad)
+		}
+	}
+}

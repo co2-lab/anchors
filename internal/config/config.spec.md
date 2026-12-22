@@ -182,6 +182,7 @@ patterns a spec governs.
 | `CNFGO-B96` | `verify.fail_fast: true` turns fail-fast on for the automatic phases; off unless declared. (`Verify`, `VerifyFailFast`) |
 | `CNFGO-B97` | `judgment_batch` is how many judgments asked again because their ruler changed a check queues per gate: 20 when undeclared, no limit at 0 or below. (`JudgmentBatchSize`) |
 | `CNFGO-B98` | `process.before_plan` lists, in order, the codes of the project's flows that run between adoption and the plan; with no `process:` block there are none. (`BeforePlanFlows`) |
+| `CNFGO-B99` | `journal:` keeps the journal of command runs by default and none only with `enabled: false`; it names the variable holding the hosting session's id (`session_env`), how many runs are kept (`keep`, 1 or more) and the oldest kept (`max_age`, a duration); a `max_age` that is no duration or a negative `keep` is refused naming the key. (`JournalOff`) |
 
 ## Invariants
 

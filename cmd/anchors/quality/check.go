@@ -20,6 +20,7 @@ import (
 	"time"
 
 	"github.com/co2-lab/anchors/internal/i18n"
+	"github.com/co2-lab/anchors/internal/journal"
 	"github.com/co2-lab/anchors/internal/pathref"
 
 	"github.com/co2-lab/anchors/cmd/anchors/common"
@@ -384,6 +385,7 @@ the waivers its commits wrote.`,
 				return gate.RunWithWaiver(gs, nodes, absRoot, g, cfg, all, dispensa)
 			})
 			profile := gate.Aggregate(results)
+			journalFindings(profile)
 			now := time.Now()
 			r := checkReport(profile, scope, now)
 			if asJSON {
@@ -2028,6 +2030,30 @@ func blockedPerGate(p gate.Profile) (int, string) {
 		parts = append(parts, fmt.Sprintf("%s %d", n, count[n]))
 	}
 	return len(names), strings.Join(parts, ", ")
+}
+
+// journalFindings adds to the run's event in the journal what each gate found: failures,
+// divergences, pending items, and how many of them block. A gate that found nothing is left
+// out.
+func journalFindings(p gate.Profile) {
+	blocking := map[string]int{}
+	for _, r := range p.Results {
+		if r.Blocks() {
+			blocking[r.Gate]++
+		}
+	}
+	names := make([]string, 0, len(p.ByGate))
+	for n := range p.ByGate {
+		names = append(names, n)
+	}
+	sort.Strings(names)
+	for _, n := range names {
+		s := p.ByGate[n]
+		if s.Fail+s.Diverge+s.Pending+blocking[n] == 0 {
+			continue
+		}
+		journal.AddFindings(journal.GateFindings{Gate: n, Failures: s.Fail, Divergences: s.Diverge, Pending: s.Pending, Blocking: blocking[n]})
+	}
 }
 
 // listedFindings are the findings the report lists: every failure, and the divergences and

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anchors.co2lab.io/protocols/anchors.run.v1.schema.json",
+  "title": "anchors.run.v1",
+  "description": "One Anchors command run in a project, as its journal keeps it: summaries only — no file content, no message, no flag value.",
+  "type": "object",
+  "required": ["protocol", "id", "command", "exit", "result", "startedAt", "durationMs", "session"],
+  "properties": {
+    "protocol": { "const": "anchors.run/v1" },
+    "id": { "type": "string", "description": "Also the cursor: ids sort in the order the runs started." },
+    "parent": { "type": "string", "description": "The run that started this one: a hook's verify, for its check." },
+    "command": { "type": "string" },
+    "flags": { "type": "array", "items": { "type": "string" }, "description": "The flags given, by name." },
+    "files": { "type": "array", "items": { "type": "string" }, "description": "The arguments and flag values that name a file of the project." },
+    "steps": { "type": "array", "items": { "type": "string" }, "description": "The process steps this command is the work of (anchors.flow/v1 commands)." },
+    "ref": { "type": "string" },
+    "commit": { "type": "string" },
+    "exit": { "type": "integer" },
+    "result": { "enum": ["ok", "failed"] },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["gate"],
+        "properties": {
+          "gate": { "type": "string" },
+          "failures": { "type": "integer" },
+          "divergences": { "type": "integer" },
+          "pending": { "type": "integer" },
+          "blocking": { "type": "integer" }
+        }
+      }
+    },
+    "waivers": { "type": "array", "items": { "type": "string" }, "description": "<gate>@<CODE>, never the reason." },
+    "startedAt": { "type": "string", "format": "date-time" },
+    "durationMs": { "type": "integer" },
+    "session": {
+      "type": "object",
+      "properties": {
+        "anchors": { "type": "string", "description": "ANCHORS_SESSION." },
+        "external": { "type": "string", "description": "The hosting session's id, from the variable journal.session_env names." },
+        "host": { "type": "string" }
+      }
+    }
+  }
+}

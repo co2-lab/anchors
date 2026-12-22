@@ -9,11 +9,13 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"time"
 
 	"github.com/co2-lab/anchors/cmd/anchors/common"
 	"github.com/co2-lab/anchors/cmd/anchors/flow"
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/i18n"
+	"github.com/co2-lab/anchors/internal/journal"
 	"github.com/co2-lab/anchors/internal/mapx"
 	"github.com/co2-lab/anchors/internal/migra"
 )
@@ -53,6 +55,8 @@ func main() {
 	exit := exitCodeOf(err)
 	// The run of a long command is recorded for the monitor, with how it ended.
 	flow.EndOwnRun(exit)
+	// And its event in the journal, with how it ended (`anchors journal`).
+	journal.End(exit, time.Now())
 	if err == nil {
 		return
 	}

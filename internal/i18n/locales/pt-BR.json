@@ -115,6 +115,7 @@
   "gate.unit.waiver_scenarios_conflict": "a spec declara `%s` (linha %d), que dispensa o teste, mas a feature ligada (`%s`) tem %d cenário(s). São afirmações contraditórias: a dispensa diz que não há o que provar, e o cenário diz o contrário.\n\nEscolha uma: escreva o teste que os cenários pedem, ou remova os cenários (e a feature, com `@no-feature: <razão>`) se o comportamento não é observável",
   "gate.unit.no_code_with_code": "a spec declara `@no-code` (linha %d), mas `%s` está ligado a ela como seu código (specifies): a dispensa diz que a unidade não tem módulo, e o mapa diz que tem",
   "gate.unit.no_code_waives_all": "`@no-code` dispensa o código, a feature e o teste juntos. Para dispensar uma peça só, declare só ela: `@no-test: <onde se prova>` ou `@no-feature: <razão>`; a dispensa de uma regra vai na linha da regra (`anchors guide units`)",
+  "health.journal_session_unset": "journal.session_env cita %s, que este ambiente não tem: as execuções daqui vão ao journal sem a sessão que hospeda. Tudo bem num terminal seu; numa sessão de agente, quem hospeda precisa exportá-la (`anchors guide journal`)",
   "health.process_flow_unknown": "`process.before_plan` cita %s, que nenhum flow declara: o processo o pula. Escreva flows/<nome>.flow.md com esse código no cabeçalho, ou tire-o do anchors.yaml (`anchors guide flow`)",
   "check.base_nothing": "nada mudou desde %s — nada a checar.",
   "check.base_scope": "base %s (merge base %s): %d arquivo(s) mudado(s)",

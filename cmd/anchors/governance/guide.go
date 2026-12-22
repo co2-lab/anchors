@@ -316,6 +316,7 @@ Subcommands print the guides for the specific rulers:
   anchors guide journey  the combinations no single unit decides (dimensions, each decided by a rule)
   anchors guide measure  targets, limits and their headroom, triggers and values a record measures
   anchors guide monitor     waiting on a long process: watch 'anchors monitor' and react to each line
+  anchors guide journal     the journal of command runs: what each event holds, reading it with a cursor
   anchors guide disk        what the project writes on disk: the outputs to watch, their importance, the worktrees
   anchors guide workflow    the board's flow: the columns, their roles, the moves and what each requires
   anchors guide processes   the processes the project starts and may forget: patterns, limits by machine, closing
@@ -365,6 +366,7 @@ Subcommands print the guides for the specific rulers:
 		newGuideSubCmd("disk", "what the project writes on disk: the outputs to watch, their importance, the worktrees", diskGuide),
 		newGuideSubCmd("workflow", "the board's flow: the columns by id and name, their roles, the moves and what each requires", workflowGuide),
 		newGuideSubCmd("monitor", "waiting on a long process: watch `anchors monitor` and react to each line", monitorGuide),
+		newGuideSubCmd("journal", "the journal of command runs: what each event holds, where it lives, reading it with a cursor", journalGuide),
 		newGuideGatesCmd(),
 		newGuideSubCmd("waivers", "sparing a gate on the record: the form, where it counts, checking it before the commit", waiversGuide),
 		newGuideSubCmd("evidence", "the order of the proofs: touch, stamp, map build, tests and ingest, and what stales one", evidenceGuide),
