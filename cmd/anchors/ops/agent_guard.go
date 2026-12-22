@@ -69,21 +69,27 @@ func guardRoot(cwd string) string {
 // pushTimeout is the shortest timeout, in milliseconds, a push is let through with.
 const pushTimeout = 600000
 
-// guard answers one hook call; nil is no answer.
+// guard answers one hook call; nil is no answer. A command is judged in the project of the
+// folder it runs in — the one a leading `cd` or git's `-C` takes it to —, not the session's:
+// a commit in a worktree had its codes judged by the main tree's map (reported from a project).
 func guard(in guardInput, brief func(root string) string) *guardOutput {
-	root := guardRoot(in.Cwd)
-	if root == "" {
-		return nil
-	}
 	switch in.Event {
 	case "SessionStart":
+		root := guardRoot(in.Cwd)
+		if root == "" {
+			return nil
+		}
 		nameSession(in.SessionID)
 		return &guardOutput{guardSpecific{Event: in.Event, Context: sessionContext(brief(root))}}
 	case "PreToolUse":
-		for _, git := range gitCommands(in.Input.Command) {
+		for _, git := range gitCommands(in.Input.Command, in.Cwd) {
+			root := guardRoot(git.dir)
+			if root == "" {
+				continue
+			}
 			switch git.sub {
 			case "commit":
-				msg, ok := commitMessage(git.args, in.Cwd)
+				msg, ok := commitMessage(git.args, git.dir)
 				if !ok {
 					continue
 				}
@@ -105,8 +111,8 @@ func guard(in guardInput, brief func(root string) string) *guardOutput {
 			}
 		}
 	case "PostToolUse":
-		for _, git := range gitCommands(in.Input.Command) {
-			if git.sub == "merge" || git.sub == "pull" {
+		for _, git := range gitCommands(in.Input.Command, in.Cwd) {
+			if (git.sub == "merge" || git.sub == "pull") && guardRoot(git.dir) != "" {
 				return &guardOutput{guardSpecific{Event: in.Event, Context: "The command ran. The merge brought files the map may not hold yet: run `anchors map build` and commit the map if it changed. Do not edit anchors.graph.yaml or the signals by hand; `anchors guide merge` explains a conflict in them."}}
 			}
 		}
@@ -152,54 +158,130 @@ func sessionContext(brief string) string {
 		"`anchors check --summary` counts the findings, `--gate <name>` lists one gate's."
 }
 
-// gitCall is one git command found in a shell line: its subcommand and the words after it.
+// gitCall is one git command found in a shell line: its subcommand, the words after it, and
+// the folder it runs in.
 type gitCall struct {
 	sub  string
 	args []string
+	dir  string
 }
 
-// shellSplitRE cuts a shell line into its commands, at the operators that chain them.
-var shellSplitRE = regexp.MustCompile(`&&|\|\||;|\n|\|`)
+// shellCommand is one command of a shell line: its text, and the heredoc that feeds it.
+type shellCommand struct {
+	text, heredoc string
+}
+
+// shellCommands cuts a shell line into its commands at the operators that chain them —
+// `&&`, `||`, `;`, `|`, a new line — outside quotes: a `git commit` written inside an echo's
+// string is text, not a command. A heredoc's opening ends the cut: what follows is its body,
+// kept whole for the command it feeds.
+func shellCommands(line string) []shellCommand {
+	var out []shellCommand
+	var cur strings.Builder
+	var quote byte
+	flush := func(heredoc string) {
+		if t := strings.TrimSpace(cur.String()); t != "" || heredoc != "" {
+			out = append(out, shellCommand{t, heredoc})
+		}
+		cur.Reset()
+	}
+	for i := 0; i < len(line); i++ {
+		c := line[i]
+		switch {
+		case quote != 0:
+			if c == quote {
+				quote = 0
+			} else if c == '\\' && quote == '"' && i+1 < len(line) {
+				cur.WriteByte(c)
+				i++
+				c = line[i]
+			}
+			cur.WriteByte(c)
+		case c == '\'' || c == '"':
+			quote = c
+			cur.WriteByte(c)
+		case c == '\\' && i+1 < len(line):
+			cur.WriteByte(c)
+			cur.WriteByte(line[i+1])
+			i++
+		case c == '<' && heredocAt(line, i):
+			flush(line[i:])
+			return out
+		case strings.HasPrefix(line[i:], "&&") || strings.HasPrefix(line[i:], "||"):
+			flush("")
+			i++
+		case c == ';' || c == '|' || c == '\n':
+			flush("")
+		default:
+			cur.WriteByte(c)
+		}
+	}
+	flush("")
+	return out
+}
+
+// heredocAt says a heredoc opens at line[i].
+func heredocAt(line string, i int) bool {
+	loc := heredocRE.FindStringIndex(line[i:])
+	return loc != nil && loc[0] == 0
+}
 
 // gitCommands are the git commands a shell line runs, read loosely: `git [-C dir] [-c k=v]
-// <sub> args…` at the start of a chained command. A heredoc's body is kept whole, so a commit
-// message written with one is read with its lines.
-func gitCommands(line string) []gitCall {
+// <sub> args…` at the start of a chained command, each with the folder it runs in — the
+// session's, the one an earlier `cd` of the line moved to, or its own `-C`. A heredoc's body
+// is kept whole, so a commit message written with one is read with its lines.
+func gitCommands(line, cwd string) []gitCall {
 	var out []gitCall
-	if hd := heredocRE.FindStringIndex(line); hd != nil {
-		// What follows the heredoc's opening is its body: split only what precedes it.
-		head := line[:hd[0]]
-		for _, c := range gitCallsIn(head) {
-			if c.sub == "commit" {
-				c.args = append(c.args, "\x00heredoc", line[hd[0]:])
-			}
-			out = append(out, c)
-		}
-		return out
-	}
-	return gitCallsIn(line)
-}
-
-func gitCallsIn(line string) []gitCall {
-	var out []gitCall
-	for _, part := range shellSplitRE.Split(line, -1) {
-		words := shellWords(strings.TrimSpace(part))
+	dir := cwd
+	for _, sc := range shellCommands(line) {
+		words := shellWords(sc.text)
 		for len(words) > 0 && strings.Contains(words[0], "=") && !strings.HasPrefix(words[0], "-") {
 			words = words[1:] // VAR=value before the command
+		}
+		if len(words) == 0 {
+			continue
+		}
+		if words[0] == "cd" {
+			if len(words) > 1 && words[1] != "-" {
+				dir = within(dir, words[1])
+			}
+			continue
 		}
 		if len(words) < 2 || words[0] != "git" {
 			continue
 		}
+		at := dir
 		i := 1
-		for i < len(words) && (words[i] == "-C" || words[i] == "-c") {
+		for i+1 < len(words) && (words[i] == "-C" || words[i] == "-c") {
+			if words[i] == "-C" {
+				at = within(at, words[i+1])
+			}
 			i += 2
 		}
 		if i >= len(words) {
 			continue
 		}
-		out = append(out, gitCall{sub: words[i], args: words[i+1:]})
+		c := gitCall{sub: words[i], args: words[i+1:], dir: at}
+		if c.sub == "commit" && sc.heredoc != "" {
+			c.args = append(append([]string(nil), c.args...), "\x00heredoc", sc.heredoc)
+		}
+		out = append(out, c)
 	}
 	return out
+}
+
+// within is a folder named from another: as it is when absolute, else joined to it; `~` is
+// the home folder.
+func within(from, p string) string {
+	if p == "~" || strings.HasPrefix(p, "~/") {
+		if home, err := os.UserHomeDir(); err == nil {
+			p = filepath.Join(home, strings.TrimPrefix(p, "~"))
+		}
+	}
+	if filepath.IsAbs(p) {
+		return filepath.Clean(p)
+	}
+	return filepath.Join(from, p)
 }
 
 // shellWords splits a command into words, honouring single and double quotes.

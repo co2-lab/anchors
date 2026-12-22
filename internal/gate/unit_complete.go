@@ -125,9 +125,25 @@ func checkUnitComplete(content string, n mapx.Node, root string, g *mapx.Graph, 
 		}
 	}
 
+	// The contradiction names the marker the spec wrote, at its line: `@no-code` and
+	// `@no-feature` waive the test too, and the message said `@no-test` of a spec that had
+	// none — finding the real marker cost a merge (reported from a project).
 	if waived[string(mapx.EdgeTestedBy)] {
 		if qtd, feat := linkedFeatureScenarios(n, root, g); qtd > 0 {
-			return Fail, i18n.T("gate.unit.no_test_conflict", feat, qtd)
+			marker, line := testWaiverMarker(content)
+			msg := i18n.T("gate.unit.waiver_scenarios_conflict", marker, line, feat, qtd)
+			if marker == "@no-code" {
+				msg += "\n\n" + i18n.T("gate.unit.no_code_waives_all")
+			}
+			return Fail, msg
+		}
+	}
+	// `@no-code` says the unit has no module, and a module tied to the spec says it has one.
+	if line := unitWaiverLine(noCodeRE, content); line > 0 {
+		for _, e := range g.Neighbors(n.ID).Out {
+			if e.Type == mapx.EdgeSpecifies {
+				return Fail, i18n.T("gate.unit.no_code_with_code", line, e.To) + "\n\n" + i18n.T("gate.unit.no_code_waives_all")
+			}
 		}
 	}
 
@@ -365,6 +381,12 @@ func provingTest(codigo, root string, g *mapx.Graph) (arquivo string, achou bool
 // `@no-code:` into a waiver of code, feature and test for the unit: measured in the reference app, 293 of
 // 308 unit failures were table rows, and 7 of the rest were rule headings.
 func unitWaiver(re *regexp.Regexp, content string) bool {
+	return unitWaiverLine(re, content) > 0
+}
+
+// unitWaiverLine is the line (from 1) of the first unit-level waiver the expression finds, 0
+// with none (`unitWaiver`).
+func unitWaiverLine(re *regexp.Regexp, content string) int {
 	defines := definesRuleRE()
 	code := ruleCodeRE()
 	// ruleDepth is the depth of the heading of the rule whose body the line is in; 0 outside
@@ -372,7 +394,7 @@ func unitWaiver(re *regexp.Regexp, content string) bool {
 	// `@no-code` waived the unit's code, feature and test, and its feature's scenarios were
 	// charged as a contradiction (reported from a project).
 	ruleDepth := 0
-	for _, line := range strings.Split(content, "\n") {
+	for i, line := range strings.Split(content, "\n") {
 		if m := headingRE.FindStringSubmatch(line); m != nil {
 			depth := len(m[1])
 			if ruleDepth > 0 && depth <= ruleDepth {
@@ -388,10 +410,24 @@ func unitWaiver(re *regexp.Regexp, content string) bool {
 			continue
 		}
 		if re.MatchString(line) {
-			return true
+			return i + 1
 		}
 	}
-	return false
+	return 0
+}
+
+// testWaiverMarker is the unit waiver that waives the test, and its line: `@no-test`, else
+// `@no-feature`, else `@no-code` — each of the last two waives the test with its own piece.
+func testWaiverMarker(content string) (string, int) {
+	for _, w := range []struct {
+		marker string
+		re     *regexp.Regexp
+	}{{"@no-test", noTestRE}, {"@no-feature", noFeatureRE}, {"@no-code", noCodeRE}} {
+		if line := unitWaiverLine(w.re, content); line > 0 {
+			return w.marker, line
+		}
+	}
+	return "@no-test", 0
 }
 
 func specWaivers(content string) map[string]bool {

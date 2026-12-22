@@ -2436,7 +2436,7 @@ nodes:
       kept_lines: 4-6,10-93
     - id: cmd/anchors/governance/guide_operations.go
       kind: code
-      rev: 9e952a5bd58b
+      rev: d4bfe7ab978d
       updated_at: "2026-12-21"
       code: GVGDG
       file_code: GOCGD
@@ -2444,9 +2444,9 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: fba7fc8e09b6
-      line_rev: 6603d922a476
-      kept_lines: 4-6,11,13-58,60-84,86-104,106-136,138-171,173-207
+      evidence_rev: 9960ba0b9297
+      line_rev: 111479d02699
+      kept_lines: 4-6,11,13-58,60-84,86-104,106-136,138-172,174-208
     - id: cmd/anchors/governance/guide_plan.go
       kind: code
       rev: cc01ccdd41c7
@@ -3506,7 +3506,7 @@ nodes:
       kept_lines: 4-15,17-120
     - id: cmd/anchors/ops/agent_guard.feature
       kind: feature
-      rev: 440d37f3880d
+      rev: 4aca7b1279b1
       updated_at: "2026-12-21"
       code: AGGRG
       file_code: AGGRX
@@ -3514,12 +3514,12 @@ nodes:
       tags:
         - feature
         - comando
-      evidence_rev: fb576e2b048c
-      line_rev: 622c34486e2d
-      kept_lines: 7-58
+      evidence_rev: 1ac096fed9d5
+      line_rev: 5010021170f1
+      kept_lines: 7-64
     - id: cmd/anchors/ops/agent_guard.go
       kind: code
-      rev: 64f3028a463e
+      rev: 4900180e0872
       updated_at: "2026-12-21"
       code: AGGRG
       file_code: AGGRC
@@ -3527,12 +3527,12 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: e446f265b609
-      line_rev: c06993c300dd
-      kept_lines: 4-21,27,29-39,41-51,54-68,70-71,73-94,97-116,120-142,144-145,147-154,156-160,162-163,167-169,171-204,206-235,237-238,242-292,295-311,313-344,346-362
+      evidence_rev: c7a286e44877
+      line_rev: 0c57d434decf
+      kept_lines: 4-21,27,29-39,41-51,54-68,70-71,75-100,103-122,126-148,150-151,153-160,163-168,170-173,178-222,224-228,233-272,275-286,288-317,319-320,324-374,377-393,395-426,428-444
     - id: cmd/anchors/ops/agent_guard.spec.md
       kind: spec
-      rev: 86bb08c6a6fb
+      rev: 38788c6c1b70
       updated_at: "2026-12-21"
       code: AGGRG
       file_code: AGGRG
@@ -3541,21 +3541,21 @@ nodes:
       tags:
         - spec
         - comando
-      evidence_rev: 725f785ea5a3
-      rule_revs: {AGGRG-B01: e068801c446b, AGGRG-B02: 5a7696109f65, AGGRG-B03: b51eaea21538, AGGRG-B04: e85d8f71ffca, AGGRG-B05: "719145387040", AGGRG-B06: e3dbca20ba9e, AGGRG-B07: a86c6a0d18ea, AGGRG-E01: 86d35c42c5eb}
-      rest_rev: 8225e6763447
+      evidence_rev: 4a3b3f8884cd
+      rule_revs: {AGGRG-B01: 4923f0244c85, AGGRG-B02: 5a7696109f65, AGGRG-B03: b51eaea21538, AGGRG-B04: e85d8f71ffca, AGGRG-B05: "719145387040", AGGRG-B06: 7678c37cf3e0, AGGRG-B07: a86c6a0d18ea, AGGRG-B08: ca85f84cb6fe, AGGRG-E01: 86d35c42c5eb}
+      rest_rev: a61a23c313c9
     - id: cmd/anchors/ops/agent_guard_test.go
       kind: test
-      rev: fd3c15bcb246
+      rev: 8a26e7e7c4eb
       updated_at: "2026-12-21"
       code: AGGRG
       file_code: AGGRT
       layer: teste
       tags:
         - test
-      evidence_rev: 665e9fbce197
-      line_rev: ba38423b9d24
-      kept_lines: 4-133
+      evidence_rev: d337d7130985
+      line_rev: 84030b57de4e
+      kept_lines: 4-158
     - id: cmd/anchors/ops/agent_hook.go
       kind: code
       rev: 7f9db7e981a1
@@ -16056,34 +16056,34 @@ nodes:
       kept_lines: 4-166,176-182,185-189,191-204,206-248,250-262
     - id: internal/gate/unit_complete.feature
       kind: feature
-      rev: 2e2378f8503b
-      updated_at: "2026-12-09"
+      rev: 42dc9b50f4c2
+      updated_at: "2026-12-21"
       code: UNCMA
       file_code: UCFNT
       layer: feature
       tags:
         - feature
         - gate
-      evidence_rev: 00cb5aedc351
-      line_rev: 9998db6bb50f
-      kept_lines: 7-134
+      evidence_rev: a899b06272e0
+      line_rev: 0a713af6b8ba
+      kept_lines: 7-146
     - id: internal/gate/unit_complete.go
       kind: code
-      rev: 55a36ae3ef68
-      updated_at: "2026-12-09"
+      rev: a38af35b27f8
+      updated_at: "2026-12-21"
       code: UNCMA
       file_code: UCGNT
       layer: gate
       tags:
         - regra
         - gate
-      evidence_rev: e862d421bd96
-      line_rev: 480e40b5865f
-      kept_lines: 4-17,36-42,44-47,52-63,65-74,85-88,101-102,118-156,160-164,168-188,196-197,200-216,226-228,239-240,267-269,285-293,296-297,301-302,316-323,341-359,367-369,374-402,405-408,416-422,425-436,439-443,452-454,459-464,466-478
+      evidence_rev: e6fadb6ebb91
+      line_rev: ea00aa18b4ed
+      kept_lines: 4-17,36-42,44-47,52-63,65-74,85-88,101-102,118-127,131-140,142-172,176-180,184-204,212-213,216-232,242-244,255-256,283-285,301-309,312-313,317-318,332-339,357-375,383-386,389-391,396-418,421-438,441-444,452-458,461-472,475-479,488-490,495-500,502-514
     - id: internal/gate/unit_complete.spec.md
       kind: spec
-      rev: 2f80280f9cea
-      updated_at: "2026-12-09"
+      rev: 5fa81e5839b4
+      updated_at: "2026-12-21"
       code: UNCMA
       file_code: UNCMA
       layer: spec
@@ -16091,21 +16091,21 @@ nodes:
       tags:
         - spec
         - gate
-      evidence_rev: 648f7b0287b6
-      rule_revs: {UNCMA-B01: 50d8da6577dc, UNCMA-B02: 96d6e372fc44, UNCMA-B03: 8121ed623694, UNCMA-B04: 830e08afec2d, UNCMA-B05: 466cc0c178ce, UNCMA-B06: 5f13b599c60d, UNCMA-B07: 81021f33fa1f, UNCMA-B08: 4c4508304ec2, UNCMA-B09: f085c0ebaf5e, UNCMA-B10: ea178d330cfc, UNCMA-E01: 69e19056ff7a, UNCMA-E02: 878b1aa08879, UNCMA-I01: 33a701c4fc73, UNCMA-I02: f8867aef97a3, UNCMA-I03: 62a789fad0ad, UNCMA-I04: 1ac314723108, UNCMA-X01: 95c36707c508, UNCMA-X02: 701bb28cc863}
+      evidence_rev: c7c21b6a8529
+      rule_revs: {UNCMA-B01: 50d8da6577dc, UNCMA-B02: 96d6e372fc44, UNCMA-B03: 8121ed623694, UNCMA-B04: 830e08afec2d, UNCMA-B05: 466cc0c178ce, UNCMA-B06: 5f13b599c60d, UNCMA-B07: 81021f33fa1f, UNCMA-B08: 4c4508304ec2, UNCMA-B09: f085c0ebaf5e, UNCMA-B10: ea178d330cfc, UNCMA-B11: 27b4c8ad2843, UNCMA-B12: 74eef9a10d10, UNCMA-E01: 69e19056ff7a, UNCMA-E02: 878b1aa08879, UNCMA-I01: 33a701c4fc73, UNCMA-I02: f8867aef97a3, UNCMA-I03: 62a789fad0ad, UNCMA-I04: 1ac314723108, UNCMA-X01: 95c36707c508, UNCMA-X02: 701bb28cc863}
       rest_rev: 3f5af9f61fd3
     - id: internal/gate/unit_complete_test.go
       kind: test
-      rev: 0a01fc1a3350
-      updated_at: "2026-12-09"
+      rev: 0e90fffd7b9c
+      updated_at: "2026-12-21"
       code: UNCMA
       file_code: UCTNT
       layer: teste
       tags:
         - test
-      evidence_rev: 30c95e6df253
-      line_rev: 032455a3fc4f
-      kept_lines: 4-18,21-43,47-66,69-88,90-112,114-133,138-146,149-157,160-168,171-179,184-201,204-215,219-233,236-245,249-257,264-293,295-298,301-305,315-335,338-344,358-369,372-374,376-378,380-384,392,394-398,400-406,410-416,420-421,423-428,432-439,449-470,473-563,565-613
+      evidence_rev: b142318822d2
+      line_rev: 1d707a17fa29
+      kept_lines: 4-18,21-43,47-66,69-88,90-112,114-133,138-146,149-157,160-168,171-179,184-201,204-215,219-233,236-245,249-257,264-293,295-298,301-305,315-335,338-344,358-369,372-374,376-378,380-384,392,394-398,400-406,410-416,420-421,423-428,432-439,449-470,473-563,565-648
     - id: internal/gate/value_anchored.feature
       kind: feature
       rev: 498071766ab7

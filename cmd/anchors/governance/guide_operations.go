@@ -159,8 +159,9 @@ A file in another language — a script, a worker, infrastructure — joins its 
 ## When there is no code to write
 
 ` + "`@no-code: <why>`" + ` in the spec's header says the unit has no module: it waives the code, the feature
-and the test together. It contradicts a feature with scenarios, and ` + "`unit-complete`" + ` says so;
-keep one or the other. ` + "`@no-test: <where it is proven>`" + ` names the scenario that proves the unit
+and the test together. It contradicts a feature with scenarios and a module tied to the spec as
+its code, and ` + "`unit-complete`" + ` says so, naming the line: keep one or the other. To waive one
+piece only, declare that one alone. ` + "`@no-test: <where it is proven>`" + ` names the scenario that proves the unit
 elsewhere.
 
 ## The order

@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:93f094e4325d571f — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:24fa4e2afef0196f — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 112 units and 1617 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 112 units and 1619 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APSPP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -5461,6 +5461,10 @@ requires that they exist —, it asks "do the pieces exist?".
 - **UNCMA-B09** — A waiver written on a line that DEFINES a rule — its table row, its heading (`### CODE-S01: …`) or its bullet — is that rule's, not the unit's: only a marker on a line of its own waives a piece of the unit. Measured before the fix: the reference app had 308 unit failures, 293 of them per-rule `@no-code:` in table rows read as a unit waiver of code, feature and test.
 
 - **UNCMA-B10** — A waiver written in a rule's body — under the heading that is the rule's code, up to the next heading of its level or above — is that rule's, and waives nothing of the unit; the unit's waivers are the ones written outside any rule, its table rows and its definition lines. (`unitWaiver`)
+
+- **UNCMA-B11** — The contradiction between a waived test and the feature's scenarios (UNCMA-I02) names the marker the spec wrote and its line — `@no-test`, else `@no-feature`, else `@no-code`, each of the last two waiving the test with its own piece —; with `@no-code` it adds that the marker waives code, feature and test together, and how to waive one piece alone. (`testWaiverMarker`, `unitWaiverLine`)
+
+- **UNCMA-B12** — A spec that declares `@no-code` at unit level while a module is tied to it as its code (`specifies`) fails, naming the line and the module: the waiver says the unit has no module, the map says it has one. (`checkUnitComplete`)
 
 - **UNCMA-I01** — The test is reached in TWO hops — spec → feature → test —, because the one that points at the test is the feature. Checking the test directly on the spec would accuse the whole project of missing tests.
 

@@ -610,3 +610,38 @@ func TestSpecWaivers_aRulesOwnWaiver(t *testing.T) {
 		}
 	})
 }
+
+func TestUnitComplete_waiverMarkerNamed(t *testing.T) {
+	t.Run("UNCMA-B11: The contradiction with the feature's scenarios names the marker the spec wrote, at its line", func(t *testing.T) {})
+	root := t.TempDir()
+	if err := os.WriteFile(filepath.Join(root, "x.feature"),
+		[]byte("Feature: X\n\n  Scenario: does it\n    Given a\n    When b\n    Then c\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	cfg := testkit.WithComments(&config.Config{})
+	spec := "# X\n\n<!-- @no-code: the VR scenarios are waived -->\n"
+	v, msg := checkUnitComplete(spec, specNode(), root, unitGraph(false, true, false), cfg)
+	if v != Fail || !strings.Contains(msg, "`@no-code` (line 3)") || strings.Contains(msg, "@no-test`") && !strings.Contains(msg, "@no-test: <") {
+		t.Errorf("names @no-code at line 3, not @no-test: %v %s", v, msg)
+	}
+	if !strings.Contains(msg, "waives the code, the feature and the test together") {
+		t.Errorf("says what @no-code waives: %s", msg)
+	}
+	v, msg = checkUnitComplete("# X\n@no-feature: nothing observable\n", specNode(), root, unitGraph(true, true, false), cfg)
+	if v != Fail || !strings.Contains(msg, "`@no-feature` (line 2)") {
+		t.Errorf("names @no-feature at line 2: %v %s", v, msg)
+	}
+}
+
+func TestUnitComplete_noCodeWithCode(t *testing.T) {
+	t.Run("UNCMA-B12: A spec that waives its code while a module is tied to it as its code fails, naming the module", func(t *testing.T) {})
+	cfg := testkit.WithComments(&config.Config{})
+	spec := "# X\n\n@no-code: the unit is configuration\n"
+	v, msg := checkUnitComplete(spec, specNode(), t.TempDir(), unitGraph(true, false, false), cfg)
+	if v != Fail || !strings.Contains(msg, "`@no-code` (line 3)") || !strings.Contains(msg, "`x.ts`") {
+		t.Errorf("@no-code with x.ts tied fails naming it: %v %s", v, msg)
+	}
+	if v, msg := checkUnitComplete(spec, specNode(), t.TempDir(), unitGraph(false, false, false), cfg); v == Fail {
+		t.Errorf("@no-code with no module tied stays a waiver: %s", msg)
+	}
+}

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:048ae92b2465e401 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:5ed8bbc7bad241e7 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2154,7 +2154,7 @@ in `layers/`.
 
 ### [AGGRG — AgentGuard — an agent harness's hook answered before the gates spend minutes](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
 
-- [AGGRG-B01 — Outside a project (no `anchors.yaml` from cwd up) the guard gives no answer, whatever the event. (`guard`, `guardRoot`)](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
+- [AGGRG-B01 — Outside a project (no `anchors.yaml` from the folder up — the session's at its start, the command's folder for a command, AGGRG-B08) the guard gives no answer. (`guard`, `guardRoot`)](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
 
 - [AGGRG-B02 — At `SessionStart` the answer is context: the brief of the project, and the commands that answer the usual questions (`ready`, `commit-msg -m`, the guides). (`sessionContext`)](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
 
@@ -2166,7 +2166,9 @@ in `layers/`.
 
 - [AGGRG-B05 — After a `git merge` or `git pull` the answer is context, saying the command ran: `anchors map build`, and the map committed if it changed, never edited by hand. (`guard`)](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
 
-- [AGGRG-B06 — The shell line is read loosely: environment assignments before the command, `-C` and `-c` before the subcommand, quotes, chained commands; a command that is not git is not spoken of. (`gitCommands`, `shellWords`)](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
+- [AGGRG-B06 — The shell line is read loosely: environment assignments before the command, `-C` and `-c` before the subcommand, quotes, chained commands; it is cut at `&&`, `\](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
+
+- [AGGRG-B08 — A git command is judged in the project of the folder it runs in: the session's, the one an earlier `cd` of the line moved to, or its own `-C`; a `-F` file is read from there. A session outside any project is answered for a command that runs inside one. (`gitCommands`, `within`, `guard`)](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
 
 - [AGGRG-E01 — stdin is not the hook's JSON](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
 
@@ -8027,6 +8029,10 @@ in `layers/`.
 - [UNCMA-B09 — A waiver written on a line that DEFINES a rule — its table row, its heading (`### CODE-S01: …`) or its bullet — is that rule's, not the unit's: only a marker on a line of its own waives a piece of the unit. Measured before the fix: the reference app had 308 unit failures, 293 of them per-rule `@no-code:` in table rows read as a unit waiver of code, feature and test.](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist)
 
 - [UNCMA-B10 — A waiver written in a rule's body — under the heading that is the rule's code, up to the next heading of its level or above — is that rule's, and waives nothing of the unit; the unit's waivers are the ones written outside any rule, its table rows and its definition lines. (`unitWaiver`)](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist)
+
+- [UNCMA-B11 — The contradiction between a waived test and the feature's scenarios (UNCMA-I02) names the marker the spec wrote and its line — `@no-test`, else `@no-feature`, else `@no-code`, each of the last two waiving the test with its own piece —; with `@no-code` it adds that the marker waives code, feature and test together, and how to waive one piece alone. (`testWaiverMarker`, `unitWaiverLine`)](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist)
+
+- [UNCMA-B12 — A spec that declares `@no-code` at unit level while a module is tied to it as its code (`specifies`) fails, naming the line and the module: the waiver says the unit has no module, the map says it has one. (`checkUnitComplete`)](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist)
 
 - [UNCMA-I01 — The test is reached in TWO hops — spec → feature → test —, because the one that points at the test is the feature. Checking the test directly on the spec would accuse the whole project of missing tests.](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist)
 

@@ -39,10 +39,16 @@ Feature: AgentGuard — an agent harness's hook answered before the gates spend 
     Then the answer's context says anchors map build
 
   @AGGRG-B06 @unit-level
-  Scenario: The shell line is read loosely
-    Given lines with assignments, -C, quotes and chained commands
+  Scenario: The shell line is read loosely, and text in quotes is not a command
+    Given lines with assignments, -C, quotes, chained commands, a git command inside a string and a heredoc
     When the git commands are read
-    Then each git subcommand is found with its words, and other commands are not
+    Then each git subcommand is found with its words and folder, the one inside a string is not, and the heredoc feeds the commit
+
+  @AGGRG-B08 @unit-level
+  Scenario: A command is judged in the project of the folder it runs in
+    Given a session in a tree whose map lacks a code, and a worktree whose map has it
+    When a commit waiving that code is announced plainly, after cd into the worktree, and with git -C
+    Then only the plain one is denied, and a session outside any project is answered for a commit inside one
 
   @AGGRG-E01 @unit-level
   Scenario: Input that is not the hook's JSON gets no answer

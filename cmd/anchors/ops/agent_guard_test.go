@@ -93,13 +93,38 @@ func TestAgentGuard(t *testing.T) {
 			t.Errorf("status says nothing: %+v", out)
 		}
 	})
-	t.Run("AGGRG-B06: The shell line is read loosely", func(t *testing.T) {
-		got := gitCommands(`cd x && PATH=/b:$PATH git -C /r -c a=b commit -q -m "a b; c" ; echo git push | cat`)
-		if len(got) != 1 || got[0].sub != "commit" || got[0].args[2] != "a b" {
+	t.Run("AGGRG-B06: The shell line is read loosely, and text in quotes is not a command", func(t *testing.T) {
+		got := gitCommands(`PATH=/b:$PATH git -C /r -c a=b commit -q -m "a b; c" ; echo git push | cat`, "/s")
+		if len(got) != 1 || got[0].sub != "commit" || got[0].args[2] != "a b; c" || got[0].dir != "/r" {
 			t.Errorf("read: %+v", got)
 		}
-		if got := gitCommands("ls -la"); len(got) != 0 {
+		if got := gitCommands("ls -la", "/s"); len(got) != 0 {
 			t.Errorf("not git: %+v", got)
+		}
+		if got := gitCommands(`echo 'a && git commit -m bad' > x; printf "%s" "x | git push"`, "/s"); len(got) != 0 {
+			t.Errorf("a git command inside quotes is text: %+v", got)
+		}
+		got = gitCommands("cd wt && git add . && git commit -F - <<'EOF'\nfix(x): y; z && w\nEOF", "/s")
+		if len(got) != 2 || got[1].sub != "commit" || got[1].dir != "/s/wt" || got[1].args[len(got[1].args)-2] != "\x00heredoc" {
+			t.Errorf("cd and a heredoc: %+v", got)
+		}
+	})
+	t.Run("AGGRG-B08: A command is judged in the project of the folder it runs in", func(t *testing.T) {
+		wt := guardProject(t)
+		_ = os.WriteFile(filepath.Join(wt, "anchors.graph.yaml"), []byte("version: 9\nnodes:\n    - id: src/b.go\n      kind: code\n      code: NEWCD\n      file_code: NEWCD\nedges: []\n"), 0o644)
+		_ = os.WriteFile(filepath.Join(root, "anchors.graph.yaml"), []byte("version: 9\nnodes: []\nedges: []\n"), 0o644)
+		defer os.Remove(filepath.Join(root, "anchors.graph.yaml"))
+		msg := ` commit -m "fix(x): y [skip-flagged@NEWCD: why]"`
+		if out := guard(guardCall("PreToolUse", root, "git"+msg), noBrief); out == nil || !strings.Contains(out.Specific.Reason, "NEWCD") {
+			t.Errorf("in the session's folder the code is unknown: %+v", out)
+		}
+		for _, line := range []string{"cd " + wt + " && git" + msg, "git -C " + wt + msg} {
+			if out := guard(guardCall("PreToolUse", root, line), noBrief); out != nil {
+				t.Errorf("judged in the worktree, the code is known: %s → %+v", line, out)
+			}
+		}
+		if out := guard(guardCall("PreToolUse", t.TempDir(), "cd "+wt+` && git commit -m "bad"`), noBrief); out == nil || out.Specific.Decision != "deny" {
+			t.Errorf("a session outside any project, a commit inside one: %+v", out)
 		}
 	})
 	t.Run("AGGRG-E01: Input that is not the hook's JSON gets no answer", func(t *testing.T) {

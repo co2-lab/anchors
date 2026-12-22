@@ -2,7 +2,7 @@
 # @anchors
 #   code: UCFNT
 #   ref: UNCMA
-#   updated_at: 2026-12-09
+#   updated_at: 2026-12-21
 #   layer: feature
 
 @UNCMA
@@ -131,3 +131,15 @@ Feature: UnitComplete — the pieces that realise a spec EXIST
     Given a spec whose rule XXXXX-B01 ends its body with @no-code, then the same spec with @no-code outside any rule
     When the unit's waivers are read
     Then the first waives nothing of the unit, and the second waives its code
+
+  @UNCMA-B11 @unit-level
+  Scenario: The contradiction with the feature's scenarios names the marker the spec wrote, at its line
+    Given a spec with `@no-code` on its third line and a feature with a scenario, then a spec with `@no-feature` on its second line
+    When the gate confronts each
+    Then each fails naming its own marker and line, and the `@no-code` one says what the marker waives
+
+  @UNCMA-B12 @unit-level
+  Scenario: A spec that waives its code while a module is tied to it fails
+    Given a spec with `@no-code`, once with a module tied to it as its code and once with none
+    When the gate confronts each
+    Then the first fails naming the line and the module, and the second keeps the waiver

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:bd479c2ba2d2dc15 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:259fa4c8005982d6 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1966,7 +1966,9 @@ is what the test proves.
 
 - [After a merge the map build is recalled](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes) `AGGRG-B05`
 
-- [The shell line is read loosely](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes) `AGGRG-B06`
+- [The shell line is read loosely, and text in quotes is not a command](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes) `AGGRG-B06`
+
+- [A command is judged in the project of the folder it runs in](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes) `AGGRG-B08`
 
 - [Input that is not the hook's JSON gets no answer](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes) `AGGRG-E01`
 
@@ -7271,6 +7273,10 @@ is what the test proves.
 - [A feature missing from disk does not hide the scenario of the covered feature](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist) `UNCMA-E02`
 
 - [A waiver in a rule's body is the rule's, not the unit's](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist) `UNCMA-B10`
+
+- [The contradiction with the feature's scenarios names the marker the spec wrote, at its line](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist) `UNCMA-B11`
+
+- [A spec that waives its code while a module is tied to it fails](layers/gate.md#uncma--unitcomplete--the-pieces-that-realize-a-spec-exist) `UNCMA-B12`
 
 - [A declaration matching its code line passes](layers/gate.md#vlanv--valueanchored--a-replicated-key-is-declared-where-it-is-used-and-every-copy-carries-the-same-value) `VLANV-B01`
 
