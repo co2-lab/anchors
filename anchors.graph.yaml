@@ -3546,15 +3546,15 @@ nodes:
       rest_rev: a61a23c313c9
     - id: cmd/anchors/ops/agent_guard_test.go
       kind: test
-      rev: 8a26e7e7c4eb
+      rev: 36e10be7cc41
       updated_at: "2026-12-21"
       code: AGGRG
       file_code: AGGRT
       layer: teste
       tags:
         - test
-      evidence_rev: d337d7130985
-      line_rev: 84030b57de4e
+      evidence_rev: e64462d86f98
+      line_rev: 0caee6acfa04
       kept_lines: 4-158
     - id: cmd/anchors/ops/agent_hook.go
       kind: code

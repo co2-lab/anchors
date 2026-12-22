@@ -95,7 +95,7 @@ func TestAgentGuard(t *testing.T) {
 	})
 	t.Run("AGGRG-B06: The shell line is read loosely, and text in quotes is not a command", func(t *testing.T) {
 		got := gitCommands(`PATH=/b:$PATH git -C /r -c a=b commit -q -m "a b; c" ; echo git push | cat`, "/s")
-		if len(got) != 1 || got[0].sub != "commit" || got[0].args[2] != "a b; c" || got[0].dir != "/r" {
+		if len(got) != 1 || got[0].sub != "commit" || got[0].args[2] != "a b; c" || got[0].dir != within("/s", "/r") {
 			t.Errorf("read: %+v", got)
 		}
 		if got := gitCommands("ls -la", "/s"); len(got) != 0 {
@@ -105,7 +105,7 @@ func TestAgentGuard(t *testing.T) {
 			t.Errorf("a git command inside quotes is text: %+v", got)
 		}
 		got = gitCommands("cd wt && git add . && git commit -F - <<'EOF'\nfix(x): y; z && w\nEOF", "/s")
-		if len(got) != 2 || got[1].sub != "commit" || got[1].dir != "/s/wt" || got[1].args[len(got[1].args)-2] != "\x00heredoc" {
+		if len(got) != 2 || got[1].sub != "commit" || got[1].dir != filepath.Join("/s", "wt") || got[1].args[len(got[1].args)-2] != "\x00heredoc" {
 			t.Errorf("cd and a heredoc: %+v", got)
 		}
 	})
