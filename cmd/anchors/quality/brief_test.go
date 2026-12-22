@@ -5,6 +5,7 @@
 package quality
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -13,6 +14,7 @@ import (
 	"github.com/co2-lab/anchors/cmd/anchors/common"
 	"github.com/co2-lab/anchors/internal/cistatus"
 	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/journal"
 )
 
 func TestBrief(t *testing.T) {
@@ -66,5 +68,30 @@ func TestBrief(t *testing.T) {
 	js, err := runQ(t, newBriefCmd(), "--root", dir, "--json")
 	if err != nil || !strings.Contains(js, `"protocol": "anchors.brief/v1"`) || !strings.Contains(js, `"branch": "hotfix/x"`) {
 		t.Errorf("the JSON: %v\n%s", err, js)
+	}
+}
+
+func TestBriefSaysWhereTheWorkWas(t *testing.T) {
+	t.Run("BRFIE-B06: The brief says where the work was", func(t *testing.T) {})
+	root := t.TempDir()
+	dir := t.TempDir()
+	t.Setenv(journal.DirEnv, dir)
+	for i, r := range []journal.Run{
+		{Command: "anchors test", Steps: []string{"WORKR-T05"}},
+		{Command: "anchors check", Steps: []string{"ENTRG-T02", "WORKR-T07"}, Result: "failed"},
+	} {
+		r.Protocol, r.Worktree = journal.Protocol, root
+		r.ID = fmt.Sprintf("20261222T10000%d.000000000Z-0000000%d", i, i)
+		if err := journal.Write(dir, &r); err != nil {
+			t.Fatal(err)
+		}
+	}
+	b := briefOf(root, &config.Config{})
+	if b.Step == nil || len(b.Step.Candidates) != 1 || b.Step.Candidates[0].Code != "WORKR-T07" || b.Step.Command != "anchors check" {
+		t.Fatalf("the check's step in the worker flow: %+v", b.Step)
+	}
+	out := captureStdout(t, func() { printBrief(b) })
+	if !strings.Contains(out, "WORKR-T07") || !strings.Contains(out, "anchors check") {
+		t.Errorf("the brief names it:\n%s", out)
 	}
 }

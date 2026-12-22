@@ -2,7 +2,7 @@
 # @anchors
 #   code: BRFIX
 #   ref: BRFIE
-#   updated_at: 2026-12-21
+#   updated_at: 2026-12-22
 #   layer: feature
 
 @BRFIE
@@ -37,3 +37,9 @@ Feature: Brief — where a session stands, in a few lines
     Given the same project
     When the brief runs with --json
     Then it writes the protocol anchors.brief/v1 with the branch and the versions
+
+  @BRFIE-B06 @unit-level
+  Scenario: The brief says where the work was
+    Given a journal whose newest run here was a check in the worker flow
+    When the brief is printed
+    Then it names WORKR-T07 and the check that put the work there

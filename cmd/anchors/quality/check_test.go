@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/co2-lab/anchors/internal/journal"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -3841,5 +3842,20 @@ func TestCheckSummaryAndOnlyBlocking(t *testing.T) {
 	full := captureProfile(t, func() { printProfile(p, false, false, false, true) })
 	if strings.Contains(full, "raw color") || !strings.Contains(full, "no header") {
 		t.Errorf("--only-blocking lists only what bars:\n%s", full)
+	}
+}
+
+func TestPrintProcessAdvance(t *testing.T) {
+	t.Run("CGPCH-B126: A check names where its result takes the work", func(t *testing.T) {})
+	root := t.TempDir()
+	dir := t.TempDir()
+	t.Setenv(journal.DirEnv, dir)
+	if err := journal.Write(dir, &journal.Run{Protocol: journal.Protocol, ID: "20261222T100000.000000000Z-00000001", Worktree: root,
+		Command: "anchors test", Steps: []string{"WORKR-T05"}, Result: "ok"}); err != nil {
+		t.Fatal(err)
+	}
+	out := captureStdout(t, func() { printProcessAdvance(root, &config.Config{}, gate.Profile{Passed: false}) })
+	if !strings.Contains(out, "BARRED") || !strings.Contains(out, "WORKR-T07") || !strings.Contains(out, "WORKR-T08") || strings.Contains(out, "ENTRG-") {
+		t.Errorf("barred at WORKR-T07 → WORKR-T08, in the worker flow only:\n%s", out)
 	}
 }

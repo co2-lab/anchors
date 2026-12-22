@@ -50,3 +50,14 @@ Feature: Position — where the work on some files stands now, computed
     When the position is computed
     Then with no map every file is outside it, and with no dates no spec is said to come after
 
+  @PSTNA-B07 @unit-level
+  Scenario: Where the work in a worktree was
+    Given a test run in the worker flow and then a check, in one worktree, and a run in another
+    When where the work was is asked for the first worktree
+    Then it is the check's step in the worker flow only
+
+  @PSTNA-B08 @unit-level
+  Scenario: Where a result takes the work
+    Given the work last in the worker flow
+    When a check bars
+    Then the move is from WORKR-T07 to WORKR-T08

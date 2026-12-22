@@ -19,9 +19,11 @@ import (
 	"strings"
 	"time"
 
+	"github.com/co2-lab/anchors/internal/flowx"
 	"github.com/co2-lab/anchors/internal/i18n"
 	"github.com/co2-lab/anchors/internal/journal"
 	"github.com/co2-lab/anchors/internal/pathref"
+	"github.com/co2-lab/anchors/internal/position"
 
 	"github.com/co2-lab/anchors/cmd/anchors/common"
 	"github.com/co2-lab/anchors/cmd/anchors/mapcmd"
@@ -403,6 +405,9 @@ the waivers its commits wrote.`,
 				printProfile(profile, onlyIssues || onlyBlocking, showDrift, showSkips, onlyBlocking)
 			}
 			printIdleWaivers(dispensa, results, cfg.Gates)
+			if !asJSON {
+				printProcessAdvance(absRoot, cfg, profile)
+			}
 			reportTiming(showTiming, profile)
 			if !summary {
 				warnGatesWithoutTarget(cfg.Gates, profile, g, all)
@@ -2053,6 +2058,46 @@ func journalFindings(p gate.Profile) {
 			continue
 		}
 		journal.AddFindings(journal.GateFindings{Gate: n, Failures: s.Fail, Divergences: s.Diverge, Pending: s.Pending, Blocking: blocking[n]})
+	}
+}
+
+// printProcessAdvance names where the check's result takes the work in the process: the result of
+// the check action — promotable, barred, judgment pending — and, from the steps the check is the
+// work of in the flow the work was last in, the next step. Without flows or a step, nothing.
+func printProcessAdvance(root string, cfg *config.Config, p gate.Profile) {
+	r, err := flowx.Read(root, flowx.Options{BeforePlan: cfg.BeforePlanFlows()})
+	if err != nil {
+		return
+	}
+	action := ""
+	for _, c := range flowx.Describe(r).Commands {
+		if strings.HasPrefix(c.Command, "anchors check") {
+			action = c.Action
+			break
+		}
+	}
+	if action == "" {
+		return
+	}
+	// The check action's results by number: 01 promotable, 02 barred, 03 judgment pending.
+	on := action + "-O01"
+	switch {
+	case !p.Passed:
+		on = action + "-O02"
+	case len(p.Judged) > 0:
+		on = action + "-O03"
+	}
+	var runs []journal.Run
+	if l, err := journal.Read(journal.Dir(root), "", 0); err == nil {
+		runs = l.Runs
+	}
+	moves := position.Next(r, runs, root, journal.StepsOf(root, cfg, "anchors check"), on)
+	if len(moves) == 0 {
+		return
+	}
+	fmt.Println()
+	for _, m := range moves {
+		fmt.Println(i18n.T("check.process_move", m.OnTitle, m.From, m.FromTitle, m.To, m.ToTitle, m.To))
 	}
 }
 

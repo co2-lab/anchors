@@ -213,6 +213,7 @@ timing-metrics flag's own spec; what the measurement shows is stated here.
 | `CGPCH-B123` | `--only-blocking` lists only the findings that bar, and in the table only the gates that have one; with `--summary` it counts only those. (`listedFindings`, `gateBlocks`) |
 | `CGPCH-B124` | `--branch-waivers`, with no `--commit-msg` and no `--base`, reads the waivers of every commit the branch made since its base — the pull request's, else the branch_flow's —, not only the top one's: a merge on top of a pull request keeps what its commits waived. A base not found is said, and only the waivers given otherwise apply. The seeded CI workflow passes it. |
 | `CGPCH-B125` | `anchors ready [target]` is the check of the merge, asked before it: what the branch changed since the target (the branch_flow's when none is named), with the target's gates, counted (`--summary`), deterministic, recording nothing. (`newReadyCmd`) |
+| `CGPCH-B126` | In text, a check ends naming where its result takes the work in the process: the check action's result — 01 promotable, 02 barred, 03 judgment pending — from the steps the check is the work of, in the flow the work was last in, to the next step, and the command that gives its exits; with no flows or no move, nothing. (`printProcessAdvance`) |
 
 ## Invariants
 

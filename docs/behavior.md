@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:f67f820d55efd0b4 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:ec5095a4d5921729 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -553,6 +553,10 @@ is what the test proves.
 - [The schema names every field a position writes](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed) `PSTNA-B06`
 
 - [A missing map or missing commit dates leave their part out](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed) `PSTNA-E01`
+
+- [Where the work in a worktree was](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed) `PSTNA-B07`
+
+- [Where a result takes the work](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed) `PSTNA-B08`
 
 - [Every known role presents itself](layers/apoio.md#agrlg--agentroles--who-is-who-in-a-project-and-the-capabilities-each-role-carries) `AGRLG-B01`
 
@@ -2846,6 +2850,8 @@ is what the test proves.
 
 - [The brief in JSON](layers/comando.md#brfie--brief--where-a-session-stands-in-a-few-lines) `BRFIE-B05`
 
+- [The brief says where the work was](layers/comando.md#brfie--brief--where-a-session-stands-in-a-few-lines) `BRFIE-B06`
+
 - [The plan is the timed files fastest first, then the untimed](layers/comando.md#bdgtu--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent) `BDGTU-B01`
 
 - [Batches take what fits and then the untimed one by one](layers/comando.md#bdgtu--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent) `BDGTU-B02`
@@ -3149,6 +3155,8 @@ is what the test proves.
 - [--branch-waivers reads the waivers of every commit of the branch, not only the top one's](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B124`
 
 - [ready judges what the branch changed with its target's gates, counted](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B125`
+
+- [A check names where its result takes the work](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B126`
 
 - [The scenarios of one spec are listed as proven or not](layers/comando.md#cvcmc--coveragecommand--answers-the-confidence-questions-from-the-ingested-signals-by-scenario-by-line-of-the-diff-and-the-delta) `CVCMC-B01`
 

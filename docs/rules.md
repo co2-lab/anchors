@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:89d55ff813945d41 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:3d88ee4bd78610b4 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -607,6 +607,10 @@ in `layers/`.
 - [PSTNA-B05 — The step is the one of the newest journal run that names steps and was given one of the files: each candidate with its title, flow and exits, and the run, command, result and time; with no such run, no step.](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed)
 
 - [PSTNA-B06 — `protocols/anchors.position.v1.schema.json` names every field a position writes.](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed)
+
+- [PSTNA-B07 — Where the work in a worktree was is the step of its newest journal run that names steps; when the same command serves several flows, only the candidates in the flow the newest earlier run there was in are kept; with no run, nothing. (`Where`)](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed)
+
+- [PSTNA-B08 — Where a result of a command takes the work is, from each step the command is the work of — only those in the flow the work was last in, when an earlier run tells —, the exit that result takes, with the titles. (`Next`)](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed)
 
 - [PSTNA-E01 — The map or the commit dates are missing.](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed)
 
@@ -3146,6 +3150,8 @@ in `layers/`.
 
 - [BRFIE-B05 — `--json` writes the same in the contract `anchors.brief/v1`.](layers/comando.md#brfie--brief--where-a-session-stands-in-a-few-lines)
 
+- [BRFIE-B06 — The brief says where the work in this worktree last was — the step of the newest journaled run here, narrowed to the flow the work was in —, after which command, with what result and when, and where to ask what bars and the ways out; with no run, nothing.](layers/comando.md#brfie--brief--where-a-session-stands-in-a-few-lines)
+
 ### [BDGTU — BudgetRun — run a suite's files fastest first until a time budget is spent](layers/comando.md#bdgtu--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent)
 
 - [BDGTU-B01 — The plan is the suite's timed files, fastest first with ties by path, then the files no suite has timed, by path; a file only other suites timed, a support file, and a file of another kind are left out.](layers/comando.md#bdgtu--budgetrun--run-a-suites-files-fastest-first-until-a-time-budget-is-spent)
@@ -3421,6 +3427,8 @@ in `layers/`.
 - [CGPCH-B124 — `--branch-waivers`, with no `--commit-msg` and no `--base`, reads the waivers of every commit the branch made since its base — the pull request's, else the branch_flow's —, not only the top one's: a merge on top of a pull request keeps what its commits waived. A base not found is said, and only the waivers given otherwise apply. The seeded CI workflow passes it.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-B125 — `anchors ready [target]` is the check of the merge, asked before it: what the branch changed since the target (the branch_flow's when none is named), with the target's gates, counted (`--summary`), deterministic, recording nothing. (`newReadyCmd`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
+- [CGPCH-B126 — In text, a check ends naming where its result takes the work in the process: the check action's result — 01 promotable, 02 barred, 03 judgment pending — from the steps the check is the work of, in the flow the work was last in, to the next step, and the command that gives its exits; with no flows or no move, nothing. (`printProcessAdvance`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-I01 — The filtering axes are independent: declaring a perspective to skip does not change what phase, category or cost do.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 

@@ -174,3 +174,29 @@ func TestCompute_missingInputs(t *testing.T) {
 		t.Errorf("with no dates, nothing is said: %+v", u.SpecAfter)
 	}
 }
+
+func TestWhereAndNext(t *testing.T) {
+	t.Run("PSTNA-B07: Where the work in a worktree was", func(t *testing.T) {})
+	t.Run("PSTNA-B08: Where a result takes the work", func(t *testing.T) {})
+	flows, err := flowx.Read(t.TempDir(), flowx.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	checkSteps := []string{"ENTRG-T02", "WORKR-T07"}
+	runs := []journal.Run{
+		{ID: "1", Worktree: "/a", Command: "anchors test", Steps: []string{"WORKR-T05"}},
+		{ID: "2", Worktree: "/a", Command: "anchors check", Steps: checkSteps, Result: "failed"},
+		{ID: "3", Worktree: "/b", Command: "anchors next", Steps: []string{"WORKR-T01"}},
+	}
+	s := Where(runs, "/a", flows)
+	if s == nil || s.Run != "2" || len(s.Candidates) != 1 || s.Candidates[0].Code != "WORKR-T07" {
+		t.Errorf("the check's step in the worker flow: %+v", s)
+	}
+	if Where(nil, "/a", flows) != nil {
+		t.Error("no run, nothing")
+	}
+	m := Next(flows, runs[:1], "/a", checkSteps, "ACHCK-O02")
+	if len(m) != 1 || m[0].From != "WORKR-T07" || m[0].To != "WORKR-T08" || m[0].OnTitle == "" {
+		t.Errorf("barred in the worker flow goes to WORKR-T08: %+v", m)
+	}
+}

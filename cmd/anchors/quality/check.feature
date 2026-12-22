@@ -864,3 +864,9 @@ Feature: CheckGatePipeline — confronts the map's nodes against the declared ga
     Given the same branch, then with the waiver taken out of its messages
     When ready runs with no target, then naming production
     Then the first passes with the gate waived over the two files changed, the second bars and counts the finding without listing it
+
+  @CGPCH-B126 @unit-level
+  Scenario: A check names where its result takes the work
+    Given a journal whose last run was a test in the worker flow
+    When a check bars
+    Then it ends naming BARRED at WORKR-T07 and the move to WORKR-T08

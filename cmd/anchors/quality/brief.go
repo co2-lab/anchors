@@ -7,6 +7,9 @@ package quality
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/co2-lab/anchors/internal/flowx"
+	"github.com/co2-lab/anchors/internal/journal"
+	"github.com/co2-lab/anchors/internal/position"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -33,6 +36,9 @@ type briefOut struct {
 	Versions versions `json:"versions"`
 	// Session is $ANCHORS_SESSION, empty when unset.
 	Session string `json:"session,omitempty"`
+	// Step is where the work in this worktree last was: the step the newest journaled run here
+	// was the work of, with its exits (anchors.position/v1's step); nil with none.
+	Step *position.Step `json:"step,omitempty"`
 }
 
 // versions are the Anchors versions a project meets: the binary here, the one that wrote the
@@ -62,6 +68,15 @@ func briefOf(root string, cfg *config.Config) briefOut {
 	}
 	b.Versions.Map = mapWriter(filepath.Join(root, mapx.DefaultPath))
 	b.Versions.CI, b.Versions.CICommit = ciVersion(root)
+	if l, err := journal.Read(journal.Dir(root), "", 0); err == nil && len(l.Runs) > 0 {
+		var opt flowx.Options
+		if cfg != nil {
+			opt.BeforePlan = cfg.BeforePlanFlows()
+		}
+		if r, err := flowx.Read(root, opt); err == nil {
+			b.Step = position.Where(l.Runs, root, r)
+		}
+	}
 	return b
 }
 
@@ -123,6 +138,13 @@ func printBrief(b briefOut) {
 	}
 	if b.Session == "" {
 		fmt.Println(i18n.T("brief.no_session"))
+	}
+	if s := b.Step; s != nil {
+		var codes []string
+		for _, c := range s.Candidates {
+			codes = append(codes, strings.TrimSpace(c.Code+" "+c.Title))
+		}
+		fmt.Println(i18n.T("brief.where", strings.Join(codes, " | "), s.Command, s.Result, s.At.Local().Format("01-02 15:04")))
 	}
 }
 

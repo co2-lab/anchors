@@ -1,6 +1,6 @@
 <!-- @anchors
   code: BRFIE
-  updated_at: 2026-12-21
+  updated_at: 2026-12-22
   layer: comando
 -->
 # Brief — where a session stands, in a few lines
@@ -32,6 +32,7 @@ It is what a session hook shows at the start, and `--json` gives the same to a t
 | `BRFIE-B03` | The versions are this binary's, the map header's `generated_by`, the project's `min_version` and the CI's — the `anchorsVersion` of the newest CI note along the last 50 first-parent commits, read locally, with its commit; one unknown is said as `?`. When the binary, the map and the CI name more than one release, a dev build left out, the brief warns that the map oscillates and how to align them. (`mapWriter`, `ciVersion`, `versionsDiffer`) |
 | `BRFIE-B04` | With `$ANCHORS_SESSION` unset, the brief says to name each agent. |
 | `BRFIE-B05` | `--json` writes the same in the contract `anchors.brief/v1`. |
+| `BRFIE-B06` | The brief says where the work in this worktree last was — the step of the newest journaled run here, narrowed to the flow the work was in —, after which command, with what result and when, and where to ask what bars and the ways out; with no run, nothing. |
 
 ## Errors
 

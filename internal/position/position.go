@@ -266,17 +266,117 @@ func latestStep(in Inputs) *Step {
 		if !touched {
 			continue
 		}
-		s := &Step{Run: r.ID, Command: r.Command, Result: r.Result, At: r.StartedAt, Candidates: []StepAt{}}
-		for _, code := range r.Steps {
-			at := StepAt{Code: code, Exits: []flowx.DocExit{}}
-			if in.Flows != nil {
-				if d, ok := flowx.DescribeStep(in.Flows, code); ok {
-					at.Title, at.Flow, at.Exits = d.Step.Title, d.Flow, d.Step.Exits
+		return stepOf(r, in.Flows)
+	}
+	return nil
+}
+
+// Where is the latest step of the work in one worktree: the newest journal run there that
+// names steps, with its candidates; nil with none. It is what a session reads as it starts.
+func Where(runs []journal.Run, worktree string, flows *flowx.Reading) *Step {
+	for i := len(runs) - 1; i >= 0; i-- {
+		r := runs[i]
+		if len(r.Steps) == 0 || (worktree != "" && r.Worktree != worktree) {
+			continue
+		}
+		s := stepOf(r, flows)
+		if keep := lastFlows(runs[:i], worktree, flows, s.Candidates); len(keep) > 0 {
+			var narrowed []StepAt
+			for _, c := range s.Candidates {
+				if keep[c.Flow] {
+					narrowed = append(narrowed, c)
 				}
 			}
-			s.Candidates = append(s.Candidates, at)
+			s.Candidates = narrowed
 		}
 		return s
 	}
 	return nil
+}
+
+// lastFlows are, of the candidates' flows, the ones the newest earlier run in the worktree that
+// names a step in one of them was in: the same command serves several flows, and the work is in
+// one of them. None when no earlier run tells.
+func lastFlows(runs []journal.Run, worktree string, flows *flowx.Reading, candidates []StepAt) map[string]bool {
+	if flows == nil || len(candidates) < 2 {
+		return nil
+	}
+	of := map[string]bool{}
+	for _, c := range candidates {
+		of[c.Flow] = true
+	}
+	for i := len(runs) - 1; i >= 0; i-- {
+		r := runs[i]
+		if worktree != "" && r.Worktree != worktree {
+			continue
+		}
+		keep := map[string]bool{}
+		for _, code := range r.Steps {
+			if d, ok := flowx.DescribeStep(flows, code); ok && of[d.Flow] {
+				keep[d.Flow] = true
+			}
+		}
+		if len(keep) > 0 {
+			return keep
+		}
+	}
+	return nil
+}
+
+func stepOf(r journal.Run, flows *flowx.Reading) *Step {
+	s := &Step{Run: r.ID, Command: r.Command, Result: r.Result, At: r.StartedAt, Candidates: []StepAt{}}
+	for _, code := range r.Steps {
+		at := StepAt{Code: code, Exits: []flowx.DocExit{}}
+		if flows != nil {
+			if d, ok := flowx.DescribeStep(flows, code); ok {
+				at.Title, at.Flow, at.Exits = d.Step.Title, d.Flow, d.Step.Exits
+			}
+		}
+		s.Candidates = append(s.Candidates, at)
+	}
+	return s
+}
+
+// Advance is where a result takes the work: from a step, on a result, to the next step.
+type Advance struct {
+	From, FromTitle string
+	On, OnTitle     string
+	To, ToTitle     string
+}
+
+// Next is where the result `on` of a command takes the work: from each step the command is the
+// work of, the exit that result takes. When the work was last in one flow — the newest earlier
+// run in the worktree that names steps of one of those flows —, only that flow's steps are
+// kept: the same command serves several flows, and the work is in one of them.
+func Next(flows *flowx.Reading, runs []journal.Run, worktree string, steps []string, on string) []Advance {
+	if flows == nil {
+		return nil
+	}
+	flowOf := map[string]string{}
+	for _, code := range steps {
+		if d, ok := flowx.DescribeStep(flows, code); ok {
+			flowOf[code] = d.Flow
+		}
+	}
+	var cands []StepAt
+	for code, f := range flowOf {
+		cands = append(cands, StepAt{Code: code, Flow: f})
+	}
+	keep := lastFlows(runs, worktree, flows, cands)
+	var out []Advance
+	for _, code := range steps {
+		if len(keep) > 0 && !keep[flowOf[code]] {
+			continue
+		}
+		d, ok := flowx.DescribeStep(flows, code)
+		if !ok {
+			continue
+		}
+		for _, e := range d.Step.Exits {
+			if e.On == on {
+				out = append(out, Advance{From: code, FromTitle: d.Step.Title, On: on, OnTitle: e.OnTitle, To: e.To, ToTitle: e.ToTitle})
+			}
+		}
+	}
+	return out
 }

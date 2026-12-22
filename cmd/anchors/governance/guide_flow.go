@@ -140,6 +140,14 @@ flow declares is skipped, and 'anchors doctor' warns of it (process-flow-unknown
                                           its ways out, and per unit what bars, what was
                                           waived, what waits, what is stale
 
+A check ends naming where its result takes the work:
+
+    ▸ process: BARRED: a blocking gate failed at WORKR-T07 (confront) → WORKR-T08 …
+
+and ` + "`anchors brief`" + ` — what a session reads as it starts — says where the work in this
+worktree last was. Both read the step from the journal: the same command serves several
+flows, and the flow the work was last in picks the one.
+
 It is computed on each call from the map, the last check, git and the journal
 (` + "`anchors guide journal`" + `), and stores nothing. With no file, the branch's files.
 ` + "`--json`" + ` prints anchors.position/v1 for whoever shows the work.
