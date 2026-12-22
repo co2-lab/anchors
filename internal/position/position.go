@@ -13,6 +13,7 @@ import (
 	"sort"
 	"time"
 
+	"github.com/co2-lab/anchors/internal/declare"
 	"github.com/co2-lab/anchors/internal/flowx"
 	"github.com/co2-lab/anchors/internal/journal"
 	"github.com/co2-lab/anchors/internal/mapx"
@@ -34,6 +35,9 @@ type Position struct {
 	Units           []Unit    `json:"units"`
 	// OutsideMap are the files the map has no node for: new, or in no layer.
 	OutsideMap []string `json:"outsideMap,omitempty"`
+	// Marks are the newest mark of each step of the card (`anchors flow mark`): what a person
+	// declared of steps with no machine evidence.
+	Marks []declare.Mark `json:"marks,omitempty"`
 }
 
 // Step is the step the latest run on these files was the work of, and the ways out of it.
@@ -101,6 +105,9 @@ type SpecAfter struct {
 	SpecAt string `json:"specAt"`
 	Code   string `json:"code"`
 	CodeAt string `json:"codeAt"`
+	// Declared: the spec's last commit says, with spec-follows-code, that it changed to match
+	// the code on purpose.
+	Declared bool `json:"declared,omitempty"`
 }
 
 // Finding is one finding of the last check, as the position reads it.
@@ -119,8 +126,11 @@ type Inputs struct {
 	Findings   []Finding
 	Commits    map[string]string // the last commit date of each path (RFC 3339 or ISO)
 	Runs       []journal.Run     // the journal, oldest first
-	Flows      *flowx.Reading
-	Now        time.Time
+	Marks      []declare.Mark    // the card's marks, oldest first
+	// LastMessage is the message of the last commit that touched a path; nil or "" for none.
+	LastMessage func(path string) string
+	Flows       *flowx.Reading
+	Now         time.Time
 }
 
 // Compute is the position of the files.
@@ -163,6 +173,7 @@ func Compute(in Inputs) Position {
 		p.Units = append(p.Units, *u)
 	}
 	p.Step = latestStep(in)
+	p.Marks = declare.Latest(in.Marks)
 	return p
 }
 
@@ -241,7 +252,11 @@ func specAfter(code string, in Inputs) *SpecAfter {
 	if spec == "" || impl == "" || in.Commits[spec] == "" || in.Commits[impl] == "" || in.Commits[spec] <= in.Commits[impl] {
 		return nil
 	}
-	return &SpecAfter{Spec: spec, SpecAt: in.Commits[spec], Code: impl, CodeAt: in.Commits[impl]}
+	a := &SpecAfter{Spec: spec, SpecAt: in.Commits[spec], Code: impl, CodeAt: in.Commits[impl]}
+	if in.LastMessage != nil {
+		a.Declared = declare.Declares(in.LastMessage(spec), code)
+	}
+	return a
 }
 
 // latestStep is the step of the newest run that names a step and touched one of the files;

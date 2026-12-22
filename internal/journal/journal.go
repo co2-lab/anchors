@@ -48,6 +48,7 @@ type Run struct {
 	Result     string         `json:"result"` // ok | failed
 	Findings   []GateFindings `json:"findings,omitempty"`
 	Waivers    []string       `json:"waivers,omitempty"`
+	Marks      []string       `json:"marks,omitempty"` // what a commit message declared: spec-follows-code@<CODE>, fix-turn
 	StartedAt  time.Time      `json:"startedAt"`
 	DurationMs int64          `json:"durationMs"`
 	Session    Session        `json:"session"`
@@ -180,6 +181,16 @@ func AddWaivers(gates ...string) {
 		return
 	}
 	current.Waivers = append(current.Waivers, gates...)
+}
+
+// AddMarks records what the run's commit message declared, by kind and code.
+func AddMarks(marks ...string) {
+	mu.Lock()
+	defer mu.Unlock()
+	if current == nil {
+		return
+	}
+	current.Marks = append(current.Marks, marks...)
 }
 
 // End closes the run under way with its exit code and writes it; the journal is then

@@ -33,6 +33,7 @@
       }
     },
     "waivers": { "type": "array", "items": { "type": "string" }, "description": "<gate>@<CODE>, never the reason." },
+    "marks": { "type": "array", "items": { "type": "string" }, "description": "What a commit message declared: spec-follows-code@<CODE>, fix-turn — never the reason." },
     "startedAt": { "type": "string", "format": "date-time" },
     "durationMs": { "type": "integer" },
     "session": {

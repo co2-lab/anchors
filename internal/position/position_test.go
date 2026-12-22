@@ -13,6 +13,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/co2-lab/anchors/internal/declare"
 	"github.com/co2-lab/anchors/internal/flowx"
 	"github.com/co2-lab/anchors/internal/journal"
 	"github.com/co2-lab/anchors/internal/mapx"
@@ -198,5 +199,27 @@ func TestWhereAndNext(t *testing.T) {
 	m := Next(flows, runs[:1], "/a", checkSteps, "ACHCK-O02")
 	if len(m) != 1 || m[0].From != "WORKR-T07" || m[0].To != "WORKR-T08" || m[0].OnTitle == "" {
 		t.Errorf("barred in the worker flow goes to WORKR-T08: %+v", m)
+	}
+}
+
+func TestCompute_marksAndDeclared(t *testing.T) {
+	t.Run("PSTNA-B09: Marks, and a spec after its code declared", func(t *testing.T) {})
+	marks := []declare.Mark{
+		{ID: "1", Card: "303", Step: "PROTO-T02", State: "approved"},
+		{ID: "2", Card: "303", Step: "PROTO-T02", State: "reopen"},
+	}
+	p := Compute(Inputs{Files: []string{"src/login.ts"}, Graph: graph(), Now: now, Marks: marks,
+		Commits: map[string]string{"src/login.ts": "2026-12-01T10:00:00Z", "src/login.spec.md": "2026-12-02T10:00:00Z"},
+		LastMessage: func(p string) string {
+			if p == "src/login.spec.md" {
+				return "fix: x\n\n[spec-follows-code@LOGIN-B01: the code was right]"
+			}
+			return ""
+		}})
+	if len(p.Marks) != 1 || p.Marks[0].State != "reopen" {
+		t.Errorf("the newest mark: %+v", p.Marks)
+	}
+	if s := p.Units[0].SpecAfter; s == nil || !s.Declared {
+		t.Errorf("declared: %+v", s)
 	}
 }

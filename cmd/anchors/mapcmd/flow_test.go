@@ -12,6 +12,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/co2-lab/anchors/internal/declare"
 	"github.com/co2-lab/anchors/internal/flowx"
 	"github.com/co2-lab/anchors/internal/mapx"
 )
@@ -267,4 +268,41 @@ func mustLoad(t *testing.T, root string) *mapx.FlowGraph {
 		t.Fatal(err)
 	}
 	return g
+}
+
+func TestFlowMarkAndMarks(t *testing.T) {
+	t.Run("FLWOX-B12: A step of a card is marked", func(t *testing.T) {})
+	t.Run("FLWOX-B13: The marks are listed", func(t *testing.T) {})
+	root := fixtureProject(t)
+	if out := runCmd(t, newFlowCmd(), "mark", "303", "procs-t02", "--approved", "--by", "ana", "--evidence", "doc", "--root", root); !strings.Contains(out, "303 PROCS-T02 approved by ana") {
+		t.Errorf("the mark is written:\n%s", out)
+	}
+	for _, args := range [][]string{
+		{"mark", "303", "NOPEX-T01", "--done", "--by", "x"},
+		{"mark", "303", "PROCS-T02", "--by", "x"},
+		{"mark", "303", "PROCS-T02", "--done", "--blocked", "--by", "x"},
+		{"mark", "303", "PROCS-T02", "--done"},
+		{"mark", "303", "ACHCK-O01", "--done", "--by", "x"},
+	} {
+		if _, err := runCmdErr(newFlowCmd(), t, append(args, "--root", root)...); err == nil {
+			t.Errorf("%v is refused", args)
+		}
+	}
+	runCmd(t, newFlowCmd(), "mark", "303", "PROCS-T02", "--reopen", "--by", "bo", "--root", root)
+	if out := runCmd(t, newFlowCmd(), "marks", "303", "--root", root); !strings.Contains(out, "reopen") || strings.Contains(out, "approved") {
+		t.Errorf("the newest only:\n%s", out)
+	}
+	if out := runCmd(t, newFlowCmd(), "marks", "--all", "--root", root); !strings.Contains(out, "reopen") || !strings.Contains(out, "approved") {
+		t.Errorf("--all lists both:\n%s", out)
+	}
+	var doc struct {
+		Protocol string         `json:"protocol"`
+		Marks    []declare.Mark `json:"marks"`
+	}
+	if err := json.Unmarshal([]byte(runCmd(t, newFlowCmd(), "marks", "--json", "--root", root)), &doc); err != nil || doc.Protocol != "anchors.marks/v1" || len(doc.Marks) != 1 {
+		t.Errorf("json: %v %+v", err, doc)
+	}
+	if out := runCmd(t, newFlowCmd(), "marks", "--root", fixtureProject(t)); !strings.Contains(out, "no mark declared") {
+		t.Errorf("none, how to mark:\n%s", out)
+	}
 }

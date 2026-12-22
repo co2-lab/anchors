@@ -10,12 +10,14 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"time"
 
 	"github.com/co2-lab/anchors/cmd/anchors/common"
 	"github.com/co2-lab/anchors/internal/checklog"
 	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/declare"
 	"github.com/co2-lab/anchors/internal/flowx"
 	"github.com/co2-lab/anchors/internal/gitmeta"
 	"github.com/co2-lab/anchors/internal/journal"
@@ -67,7 +69,15 @@ count, no durations: whoever keeps the journal's history derives those.`,
 				}
 				files[i] = filepath.ToSlash(filepath.Clean(f))
 			}
-			p := position.Compute(positionInputs(absRoot, cfg, files))
+			in := positionInputs(absRoot, cfg, files)
+			if card != 0 {
+				marks, err := declare.Read(absRoot, strconv.Itoa(card))
+				if err != nil {
+					return err
+				}
+				in.Marks = marks
+			}
+			p := position.Compute(in)
 			p.Card = card
 			if out, err := exec.Command("git", "-C", absRoot, "rev-parse", "HEAD", "--abbrev-ref", "HEAD").Output(); err == nil {
 				if l := strings.Fields(string(out)); len(l) == 2 {
@@ -131,6 +141,13 @@ func positionInputs(root string, cfg *config.Config, files []string) position.In
 	}
 	if l, err := journal.Read(journal.Dir(root), "", 0); err == nil {
 		in.Runs = l.Runs
+	}
+	in.LastMessage = func(p string) string {
+		out, err := exec.Command("git", "-C", root, "log", "-1", "--format=%B", "--", p).Output()
+		if err != nil {
+			return ""
+		}
+		return string(out)
 	}
 	if r, err := flowx.Read(root, flowx.Options{BeforePlan: cfg.BeforePlanFlows()}); err == nil {
 		in.Flows = r
@@ -220,8 +237,15 @@ func printPosition(p position.Position) {
 			fmt.Println("  · no check kept yet — anchors check --changed <file>")
 		}
 		if s := u.SpecAfter; s != nil {
-			fmt.Printf("  ↺ the spec %s was committed after its code %s — on purpose?\n", s.Spec, s.Code)
+			if s.Declared {
+				fmt.Printf("  ↺ the spec %s was committed after its code %s, declared on purpose (spec-follows-code)\n", s.Spec, s.Code)
+			} else {
+				fmt.Printf("  ↺ the spec %s was committed after its code %s — on purpose? say it: [spec-follows-code@%s: why]\n", s.Spec, s.Code, u.Code)
+			}
 		}
+	}
+	for _, m := range p.Marks {
+		fmt.Printf("\nmark: %s %s by %s %s %s\n", m.Step, m.State, m.By, m.At.Local().Format("01-02 15:04"), m.Evidence)
 	}
 	if len(p.OutsideMap) > 0 {
 		fmt.Printf("\noutside the map: %s\n", strings.Join(p.OutsideMap, ", "))

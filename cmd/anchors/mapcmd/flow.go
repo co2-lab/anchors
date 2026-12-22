@@ -5,8 +5,11 @@
 package mapcmd
 
 import (
+	"time"
+
 	"encoding/json"
 	"fmt"
+	"github.com/co2-lab/anchors/internal/declare"
 	"os"
 	"path/filepath"
 	"sort"
@@ -36,7 +39,7 @@ by writing a file with the same code under flows/, adds its own beside them, and
 places its own steps before the plan with ` + "`process.before_plan`" + ` in anchors.yaml
 (` + "`anchors guide flow`" + `).`,
 	}
-	cmd.AddCommand(newFlowBuildCmd(), newFlowShowCmd(), newFlowNextCmd())
+	cmd.AddCommand(newFlowBuildCmd(), newFlowShowCmd(), newFlowNextCmd(), newFlowMarkCmd(), newFlowMarksCmd())
 	return cmd
 }
 
@@ -444,4 +447,113 @@ func mermaidID(code string) string {
 // escapeMermaid protects the quotes in a label.
 func escapeMermaid(s string) string {
 	return strings.ReplaceAll(s, `"`, "'")
+}
+
+func newFlowMarkCmd() *cobra.Command {
+	var root, by, evidence string
+	var done, approved, blocked, reopen bool
+	cmd := &cobra.Command{
+		Use:   "mark <card> <step>",
+		Short: "Declare that a step of a card's work with no machine evidence was done, approved, blocked or reopened",
+		Long: `Some steps leave nothing a command can read: a prototype a person approved, a
+review done in a meeting, a step of the project's own flow before the plan. The mark
+says it, with who and the evidence (a link, a document):
+
+    anchors flow mark 303 PROTO-T02 --approved --by ana --evidence https://…
+
+Each mark is one file under anchors.marks.d/, committed with the work: two branches
+that mark at once never conflict. The newest mark of a card's step is its state;
+` + "`anchors flow marks [card]`" + ` lists them, and ` + "`anchors position --card`" + ` carries them.
+The step must be one the process knows (` + "`anchors flow show`" + `).`,
+		Args: cobra.ExactArgs(2),
+		RunE: func(cmd *cobra.Command, args []string) error {
+			absRoot, err := config.AbsRoot(root)
+			if err != nil {
+				return err
+			}
+			var states []string
+			for name, on := range map[string]bool{"done": done, "approved": approved, "blocked": blocked, "reopen": reopen} {
+				if on {
+					states = append(states, name)
+				}
+			}
+			if len(states) != 1 {
+				return fmt.Errorf("say one state: --done, --approved, --blocked or --reopen")
+			}
+			if strings.TrimSpace(by) == "" {
+				return fmt.Errorf("--by is required: a mark says who declares it")
+			}
+			r, err := readFlows(absRoot)
+			if err != nil {
+				return err
+			}
+			step := strings.ToUpper(args[1])
+			if st, ok := flowx.StateByCode(r.Graph, step); !ok || flowx.IsResult(st.Code) {
+				return fmt.Errorf("%s is no step of the process — `anchors flow show` lists them", step)
+			}
+			m, err := declare.Write(absRoot, declare.Mark{Card: args[0], Step: step, State: states[0], By: by, Evidence: evidence}, time.Now())
+			if err != nil {
+				return err
+			}
+			fmt.Printf("✓ %s %s %s by %s — %s/%s.json (commit it with the work)\n", m.Card, m.Step, m.State, m.By, declare.MarksDir, m.ID)
+			return nil
+		},
+	}
+	cmd.Flags().StringVar(&root, "root", ".", "project root")
+	cmd.Flags().StringVar(&by, "by", "", "who declares it")
+	cmd.Flags().StringVar(&evidence, "evidence", "", "what shows it: a link, a document")
+	cmd.Flags().BoolVar(&done, "done", false, "the step was done")
+	cmd.Flags().BoolVar(&approved, "approved", false, "the step was approved")
+	cmd.Flags().BoolVar(&blocked, "blocked", false, "the step is blocked")
+	cmd.Flags().BoolVar(&reopen, "reopen", false, "the step is open again")
+	return cmd
+}
+
+func newFlowMarksCmd() *cobra.Command {
+	var root string
+	var asJSON, all bool
+	cmd := &cobra.Command{
+		Use:   "marks [card]",
+		Short: "The marks declared on the cards' steps: the newest of each step, or --all",
+		Args:  cobra.MaximumNArgs(1),
+		RunE: func(cmd *cobra.Command, args []string) error {
+			absRoot, err := config.AbsRoot(root)
+			if err != nil {
+				return err
+			}
+			card := ""
+			if len(args) == 1 {
+				card = args[0]
+			}
+			marks, err := declare.Read(absRoot, card)
+			if err != nil {
+				return err
+			}
+			if !all {
+				marks = declare.Latest(marks)
+			}
+			if asJSON {
+				if marks == nil {
+					marks = []declare.Mark{}
+				}
+				return printFlowJSON(cmd, map[string]any{"protocol": "anchors.marks/v1", "marks": marks})
+			}
+			if len(marks) == 0 {
+				fmt.Println("no mark declared — `anchors flow mark <card> <step> --done --by <who>`")
+				return nil
+			}
+			for _, m := range marks {
+				line := fmt.Sprintf("%-6s %-11s %-9s by %s  %s", m.Card, m.Step, m.State, m.By, m.At.Local().Format("01-02 15:04"))
+				if m.Evidence != "" {
+					line += "  " + m.Evidence
+				}
+				fmt.Println(line)
+			}
+			return nil
+		},
+	}
+	cmd.Flags().StringVar(&root, "root", ".", "project root")
+	cmd.Flags().BoolVar(&all, "all", false, "every mark, not only the newest of each step")
+	cmd.Flags().BoolVar(&asJSON, "json", false, "print anchors.marks/v1: {protocol, marks: [anchors.mark/v1]}")
+	return cmd
 }

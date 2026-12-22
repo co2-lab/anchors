@@ -10,4 +10,5 @@ With no message given, write one for the staged change and check it.
 
 - The subject: `type(scope): what changed`, in the project's format.
 - A waiver: `[skip-<gate>@<CODE>: reason]`, the reason mandatory (`anchors guide waivers`).
+- A spec rule changed to match the code on purpose: `[spec-follows-code@<CODE>: why]`. A turn that fixes what a check said: `[fix-turn: what it said]`.
 - Fix every problem it names, then commit with that same message.

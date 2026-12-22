@@ -152,6 +152,20 @@ It is computed on each call from the map, the last check, git and the journal
 (` + "`anchors guide journal`" + `), and stores nothing. With no file, the branch's files.
 ` + "`--json`" + ` prints anchors.position/v1 for whoever shows the work.
 
+## What the agent declares
+
+What nothing can deduce is declared, and nothing else:
+
+    [spec-follows-code@<CODE>: why]   in the commit message: a rule changed to match the code
+    [fix-turn: what the check said]   in the commit message: fixing, not new work
+    anchors flow mark <card> <step> --done|--approved|--blocked|--reopen --by <who> [--evidence <link>]
+                                      a step with no machine evidence: a prototype approved
+
+A mark is one file under anchors.marks.d/, committed with the work, so two branches never
+conflict on it; the newest of a card's step is its state (` + "`anchors flow marks`" + `), and
+` + "`anchors position --card`" + ` carries it. A pause waiting for a person or another machine is
+the stalled flow's (TRAVA): escalate, decided, unblock.
+
 ## The commands
 
     anchors flow build                    check Anchors' flows and the project's, and write the graph into the map

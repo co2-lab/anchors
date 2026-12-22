@@ -114,3 +114,15 @@ Feature: Flow — build, draw and navigate the work flows kept in the map
     Given Anchors' flows
     When the definition and a step are asked as JSON
     Then both name anchors.flow/v1, and the step says it fits a flow
+
+  @FLWOX-B12 @unit-level
+  Scenario: A step of a card is marked
+    Given Anchors' process
+    When PROCS-T02 of card 303 is marked approved by ana, then a step that does not exist, then with no state or no --by
+    Then the first is written and the others are refused
+
+  @FLWOX-B13 @unit-level
+  Scenario: The marks are listed
+    Given card 303 marked approved and then reopened
+    When its marks are listed, and as JSON
+    Then the newest, reopen, is listed; --all lists both

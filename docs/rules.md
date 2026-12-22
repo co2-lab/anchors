@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:3d88ee4bd78610b4 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:f9c0f1e314df7f37 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -75,6 +75,18 @@ in `layers/`.
 - [GHRNG-B03 — Any other failure, another exit code or a command that could not start, carries no authentication hint.](layers/apoio.md#ghrng--ghrunner--running-gh-for-the-board-so-that-a-failure-names-its-cause-and-never-waits-for-input)
 
 - [GHRNG-E01 — REF[GHRNG-B02]: `gh` without credentials is the failure B02 explains with its fix](layers/apoio.md#ghrng--ghrunner--running-gh-for-the-board-so-that-a-failure-names-its-cause-and-never-waits-for-input)
+
+### [DCLRA — Declare — what the agent declares because nothing can deduce it](layers/apoio.md#dclra--declare--what-the-agent-declares-because-nothing-can-deduce-it)
+
+- [DCLRA-B01 — A message's markers are `[spec-follows-code@<CODE>: why]`, the code a unit's or a rule's, and `[fix-turn]` or `[fix-turn: what the check said]`; the journal keeps each as `kind@CODE` or `kind`, never the reason. (`Markers`, `Marker.String`, `Writes`)](layers/apoio.md#dclra--declare--what-the-agent-declares-because-nothing-can-deduce-it)
+
+- [DCLRA-B02 — A message's markers that would not do what they say are named: one that reads as a marker and is not, a spec-follows-code with no why, and one whose code — or its unit's — no file of the map carries, when the map is known. (`Problems`)](layers/apoio.md#dclra--declare--what-the-agent-declares-because-nothing-can-deduce-it)
+
+- [DCLRA-B03 — A message declares that a unit's spec follows its code when a spec-follows-code names the unit or one of its rules. (`Declares`)](layers/apoio.md#dclra--declare--what-the-agent-declares-because-nothing-can-deduce-it)
+
+- [DCLRA-B04 — A mark is written as one file of its own under `anchors.marks.d/`, with its protocol, an id that sorts in the order marks were made, and when; marks are read oldest first, of one card or all, and the newest of each card's step is its state. (`Write`, `Read`, `Latest`)](layers/apoio.md#dclra--declare--what-the-agent-declares-because-nothing-can-deduce-it)
+
+- [DCLRA-E01 — A file under `anchors.marks.d/` does not read as a mark, or cannot be read.](layers/apoio.md#dclra--declare--what-the-agent-declares-because-nothing-can-deduce-it)
 
 ### [DCLND — DocLinks — the anchors, links, sizes and layer arrows the documentation templates are given](layers/apoio.md#dclnd--doclinks--the-anchors-links-sizes-and-layer-arrows-the-documentation-templates-are-given)
 
@@ -404,7 +416,7 @@ in `layers/`.
 
 - [JRNLA-B02 — A run is opened with its command, the root it runs in (`worktree`: the worktrees of a repository share one journal), flags by name, files, steps and session — `ANCHORS_SESSION`, the variable `journal.session_env` names, the machine — and the parent run `ANCHORS_JOURNAL_PARENT` names; nothing is written until it ends. (`Begin`, `CurrentID`)](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree)
 
-- [JRNLA-B03 — What a gate found is added to the run under way, summed per gate; the waivers by `<gate>@<CODE>`; with no run under way, nothing. (`AddFindings`, `AddWaivers`)](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree)
+- [JRNLA-B03 — What a gate found is added to the run under way, summed per gate; the waivers by `<gate>@<CODE>`, the declarations by kind and code; with no run under way, nothing. (`AddFindings`, `AddWaivers`, `AddMarks`)](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree)
 
 - [JRNLA-B04 — Ending a run sets its exit, its result (`ok` for 0, `failed` otherwise), its duration, its branch and commit, writes it as one file of its own, and trims the journal. (`End`, `Write`)](layers/apoio.md#jrnla--journal--one-event-for-each-command-run-kept-outside-the-tree)
 
@@ -611,6 +623,8 @@ in `layers/`.
 - [PSTNA-B07 — Where the work in a worktree was is the step of its newest journal run that names steps; when the same command serves several flows, only the candidates in the flow the newest earlier run there was in are kept; with no run, nothing. (`Where`)](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed)
 
 - [PSTNA-B08 — Where a result of a command takes the work is, from each step the command is the work of — only those in the flow the work was last in, when an earlier run tells —, the exit that result takes, with the titles. (`Next`)](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed)
+
+- [PSTNA-B09 — A position carries the newest mark of each of the card's steps; a spec after its code is declared when the spec's last commit message says spec-follows-code for the unit.](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed)
 
 - [PSTNA-E01 — The map or the commit dates are missing.](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed)
 
@@ -1848,6 +1862,10 @@ in `layers/`.
 
 - [FLWOX-B11 — `show --json` prints the whole definition and `next <step> --json` one step, both as `anchors.flow/v1` (`FLDCF`).](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
 
+- [FLWOX-B12 — `flow mark <card> <step>` writes a mark (`DCLRA-B04`) with exactly one of `--done`, `--approved`, `--blocked`, `--reopen`, `--by` and `--evidence`; a step the process does not know, a result, no state or two, or no `--by` is refused.](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
+
+- [FLWOX-B13 — `flow marks [card]` lists the newest mark of each step, of one card or all, or every mark with `--all`; `--json` prints `anchors.marks/v1`; with none, it says how to mark.](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
+
 - [FLWOX-I01 — Drawing and navigating read the flows at the moment — Anchors' own and the project's, with `process.before_plan` placed —, never a stored copy: a project that never built them follows them all the same, and an edited flow file is read at once.](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
 
 - [FLWOX-X01 — Only building writes the map; drawing and navigating leave it unchanged.](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
@@ -2455,6 +2473,8 @@ in `layers/`.
 - [CMMSC-B17 — The message is read from the file named, from the standard input when the argument is `-`, or from `--message`; a file and `--message` together, or neither, is refused. Checking the message this way before committing answers in a second, with no gate run. (`readMessage`)](layers/comando.md#cmmsc--commitmsg--the-commit-subject-is-confronted-with-the-format-the-changelog-will-read-before-the-commit-exists)
 
 - [CMMSC-B18 — A message that writes `[skip` is confronted with what the check will read, before the subject: a marker the check's pattern does not match (no reason, the gate and code swapped, a lowercase code) is read as no waiver; a gate the project does not declare, by name or id, spares nothing; a code no node of the map carries, as its code or file code, or as the unit of a rule code, matches no target. Each is named with how to fix it; with no configuration or no map, that part is not judged, and a message with no `[skip` reads neither. (`waiverProblems`)](layers/comando.md#cmmsc--commitmsg--the-commit-subject-is-confronted-with-the-format-the-changelog-will-read-before-the-commit-exists)
+
+- [CMMSC-B19 — The declaration markers a message writes — `[spec-follows-code@<CODE>: why]`, `[fix-turn: …]` — go to the run's journal event by kind and code, and the message is refused when one would not do what it says (`DCLRA-B02`); the map is read only when the message writes a marker. (`markerCodeKnown`)](layers/comando.md#cmmsc--commitmsg--the-commit-subject-is-confronted-with-the-format-the-changelog-will-read-before-the-commit-exists)
 
 - [CMMSC-I01 — REF[CMMSC-B03]: every subject commitlint accepts in the confronted cases, except the empty scope, passes here — the ruler never diverges to the looser side](layers/comando.md#cmmsc--commitmsg--the-commit-subject-is-confronted-with-the-format-the-changelog-will-read-before-the-commit-exists)
 
@@ -3697,6 +3717,8 @@ in `layers/`.
 - [PSTNE-B02 — The position is computed from the map, the newer of the two last checks, the commit dates, the journal and the flows, and carries `--card`, the branch and the commit. (`positionInputs`)](layers/comando.md#pstne--positioncommand--anchors-position-where-the-work-on-these-files-stands-now)
 
 - [PSTNE-B03 — With `--json`, `anchors.position/v1`; in text, the step with its exits (only the steps' names when several share the command), and per unit what the map is behind on, a check older than a change, what bars, what was waived, what waits, a spec after its code, and the files outside the map; with no file, it says how to name them. (`printPosition`)](layers/comando.md#pstne--positioncommand--anchors-position-where-the-work-on-these-files-stands-now)
+
+- [PSTNE-B04 — With `--card`, the card's marks are read and carried; the spec's last commit message is read to say whether a spec after its code was declared, and the text asks for the marker when it was not.](layers/comando.md#pstne--positioncommand--anchors-position-where-the-work-on-these-files-stands-now)
 
 - [PSTNE-E01 — The project root cannot be resolved.](layers/comando.md#pstne--positioncommand--anchors-position-where-the-work-on-these-files-stands-now)
 

@@ -59,6 +59,7 @@ func TestBeginAddEnd(t *testing.T) {
 	AddFindings(GateFindings{Gate: "tests-green", Failures: 1, Blocking: 1})
 	AddFindings(GateFindings{Gate: "tests-green", Pending: 2})
 	AddWaivers("gofmt@ABCDE")
+	AddMarks("fix-turn")
 	End(1, now.Add(1500*time.Millisecond))
 	l, err := Read(dir, "", 0)
 	if err != nil || len(l.Runs) != 1 {
@@ -76,6 +77,9 @@ func TestBeginAddEnd(t *testing.T) {
 	}
 	if len(r.Findings) != 1 || r.Findings[0].Failures != 1 || r.Findings[0].Pending != 2 || r.Findings[0].Blocking != 1 {
 		t.Errorf("findings summed per gate: %+v", r.Findings)
+	}
+	if !reflect.DeepEqual(r.Marks, []string{"fix-turn"}) {
+		t.Errorf("marks: %v", r.Marks)
 	}
 	if !reflect.DeepEqual(r.Waivers, []string{"gofmt@ABCDE"}) {
 		t.Errorf("waivers: %v", r.Waivers)

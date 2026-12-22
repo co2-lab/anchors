@@ -49,6 +49,17 @@ Some decisions belong to the file, not to one change: ` + "`@no-test: <why>`" + 
 ` + "`@no-feature: <why>`" + `, ` + "`@no-uses: <why>`" + `, ` + "`@code-chosen: <why>`" + ` in the header or on the rule's line.
 They hold until removed, and each gate that reads one says so.
 
+## Declarations beside the waivers
+
+Two things only the one who works knows, written in the same message and checked the same way:
+
+    [spec-follows-code@<CODE>: why]   a spec rule changed to match the code, on purpose
+    [fix-turn: what the check said]   this turn fixes what a check said, it is not new work
+
+` + "`anchors commit-msg`" + ` refuses one it would read as nothing, a spec-follows-code with no why, or a
+code no file of the map carries. The journal keeps them by kind and code, and ` + "`anchors position`" + `
+says a spec committed after its code was declared when its last commit carries the marker.
+
 ## When not to waive
 
 A waiver records a decision someone can defend later. A failing gate that found a real defect is

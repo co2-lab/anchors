@@ -12,8 +12,11 @@ import (
 	"sort"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/co2-lab/anchors/internal/checklog"
+	"github.com/co2-lab/anchors/internal/declare"
+	"github.com/co2-lab/anchors/internal/flowx"
 	"github.com/co2-lab/anchors/internal/journal"
 	"github.com/co2-lab/anchors/internal/mapx"
 	"github.com/co2-lab/anchors/internal/position"
@@ -106,5 +109,50 @@ func TestPositionCmd_badRoot(t *testing.T) {
 	}
 	if _, err := runQ(t, newPositionCmd(), "--root", "rel"); err == nil {
 		t.Error("a root that cannot be made absolute fails")
+	}
+}
+
+func TestPositionCmd_cardMarks(t *testing.T) {
+	t.Run("PSTNE-B04: The card's marks in the position", func(t *testing.T) {})
+	root := positionProject(t)
+	if _, err := declare.Write(root, declare.Mark{Card: "303", Step: "PROCS-T02", State: "approved", By: "ana"}, time.Now()); err != nil {
+		t.Fatal(err)
+	}
+	out, err := runQ(t, newPositionCmd(), "src/a.go", "--root", root, "--card", "303", "--json")
+	var p position.Position
+	if err != nil || json.Unmarshal([]byte(out), &p) != nil || len(p.Marks) != 1 || p.Marks[0].By != "ana" {
+		t.Errorf("the card's mark: %v %+v", err, p.Marks)
+	}
+}
+
+func TestPrintPosition_everyPart(t *testing.T) {
+	t.Run("PSTNE-B03: The position in text", func(t *testing.T) {})
+	p := position.Position{Files: []string{"a.go"},
+		Step: &position.Step{Command: "anchors check", Result: "failed", Candidates: []position.StepAt{
+			{Code: "WORKR-T07", Title: "confront", Flow: "worker", Exits: []flowx.DocExit{{To: "WORKR-T08", ToTitle: "barred"}, {On: "X-O01", To: "WORKR-T12"}}}}},
+		Units: []position.Unit{
+			{Code: "AAAAA", Files: []position.UnitFile{{Path: "a.go"}}, MapBehind: []string{"a.go"},
+				Check:     &position.UnitCheck{At: "t", Behind: true, Blocking: []position.GateCount{{Gate: "g", Count: 1}}, Waived: []position.Waived{{Gate: "w", Target: "a.go", By: "abc"}}, Judgments: 2},
+				SpecAfter: &position.SpecAfter{Spec: "a.spec.md", Code: "a.go"}},
+			{Code: "BBBBB", Files: []position.UnitFile{{Path: "b.go"}}, SpecAfter: &position.SpecAfter{Spec: "b.spec.md", Code: "b.go", Declared: true}},
+			{Code: "CCCCC", Files: []position.UnitFile{{Path: "c.go"}}, Check: &position.UnitCheck{At: "t"}},
+		},
+		Marks:      []declare.Mark{{Step: "PROCS-T02", State: "approved", By: "ana"}},
+		OutsideMap: []string{"new.go"},
+	}
+	out := captureStdout(t, func() { printPosition(p) })
+	for _, want := range []string{"WORKR-T07", "always", "the map is behind", "changed after the last check", "✗ g: 1 blocking", "⏭ w waived", "2 judgment(s) wait",
+		"say it: [spec-follows-code@AAAAA", "declared on purpose", "no check kept yet", "✓ nothing bars", "mark: PROCS-T02 approved by ana", "outside the map: new.go"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("lacks %q:\n%s", want, out)
+		}
+	}
+	p.Step.Candidates = append(p.Step.Candidates, position.StepAt{Code: "ENTRG-T02"})
+	if out := captureStdout(t, func() { printPosition(p) }); !strings.Contains(out, "the same command is the work of each") {
+		t.Errorf("several candidates:\n%s", out)
+	}
+	p.Step = nil
+	if out := captureStdout(t, func() { printPosition(p) }); !strings.Contains(out, "no journaled run") {
+		t.Errorf("no step:\n%s", out)
 	}
 }

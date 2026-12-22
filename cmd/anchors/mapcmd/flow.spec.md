@@ -41,6 +41,8 @@ as a mermaid diagram. It is never stored, so it cannot age against the flow it d
 | `FLWOX-B09` | The mermaid direction accepts top-down, left-right, right-left and bottom-top in any case; any other value falls back to top-down. |
 | `FLWOX-B10` | Navigating a step that fits a flow names the flow and says its end steps lead on below; building names, as a warning, each end of a fitted flow its step leads nowhere. |
 | `FLWOX-B11` | `show --json` prints the whole definition and `next <step> --json` one step, both as `anchors.flow/v1` (`FLDCF`). |
+| `FLWOX-B12` | `flow mark <card> <step>` writes a mark (`DCLRA-B04`) with exactly one of `--done`, `--approved`, `--blocked`, `--reopen`, `--by` and `--evidence`; a step the process does not know, a result, no state or two, or no `--by` is refused. |
+| `FLWOX-B13` | `flow marks [card]` lists the newest mark of each step, of one card or all, or every mark with `--all`; `--json` prints `anchors.marks/v1`; with none, it says how to mark. |
 
 ## Domain
 

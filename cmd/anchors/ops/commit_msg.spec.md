@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CMMSC
-  updated_at: 2026-12-21
+  updated_at: 2026-12-22
   layer: comando
 -->
 # CommitMsg — the commit subject is confronted with the format the changelog will read, before the commit exists
@@ -58,6 +58,7 @@ does a message with no subject, which git refuses on its own with a better messa
 | `CMMSC-B16` | A `Bug:` footer — in the trailing paragraphs made only of `Key: value` lines, so a `Co-Authored-By:` block after it does not hide it — marks a fix of a defect that shipped: it is refused when empty, when spelled other than `Bug:`, or on a commit that is not a `fix`; a message without it, or with a body paragraph of prose starting with "Bug:", passes. |
 | `CMMSC-B17` | The message is read from the file named, from the standard input when the argument is `-`, or from `--message`; a file and `--message` together, or neither, is refused. Checking the message this way before committing answers in a second, with no gate run. (`readMessage`) |
 | `CMMSC-B18` | A message that writes `[skip` is confronted with what the check will read, before the subject: a marker the check's pattern does not match (no reason, the gate and code swapped, a lowercase code) is read as no waiver; a gate the project does not declare, by name or id, spares nothing; a code no node of the map carries, as its code or file code, or as the unit of a rule code, matches no target. Each is named with how to fix it; with no configuration or no map, that part is not judged, and a message with no `[skip` reads neither. (`waiverProblems`) |
+| `CMMSC-B19` | The declaration markers a message writes — `[spec-follows-code@<CODE>: why]`, `[fix-turn: …]` — go to the run's journal event by kind and code, and the message is refused when one would not do what it says (`DCLRA-B02`); the map is read only when the message writes a marker. (`markerCodeKnown`) |
 
 ## Invariants
 

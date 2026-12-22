@@ -60,12 +60,13 @@
           "specAfterCode": {
             "type": "object",
             "required": ["spec", "specAt", "code", "codeAt"],
-            "properties": { "spec": { "type": "string" }, "specAt": { "type": "string" }, "code": { "type": "string" }, "codeAt": { "type": "string" } }
+            "properties": { "spec": { "type": "string" }, "specAt": { "type": "string" }, "code": { "type": "string" }, "codeAt": { "type": "string" }, "declared": { "type": "boolean", "description": "The spec's last commit declares spec-follows-code for the unit." } }
           }
         }
       }
     },
-    "outsideMap": { "type": "array", "items": { "type": "string" } }
+    "outsideMap": { "type": "array", "items": { "type": "string" } },
+    "marks": { "type": "array", "items": { "$ref": "anchors.mark.v1.schema.json" }, "description": "The newest mark of each step of the card." }
   },
   "$defs": {
     "GateCount": { "type": "object", "required": ["gate", "count"], "properties": { "gate": { "type": "string" }, "count": { "type": "integer" } } }

@@ -31,3 +31,9 @@ Feature: PositionCommand — where the work on these files stands now
     Given a root whose path cannot be made absolute
     When the position is asked
     Then the command fails
+
+  @PSTNE-B04 @unit-level
+  Scenario: The card's marks in the position
+    Given a project with a mark on card 303
+    When its position is asked with --card 303
+    Then the mark comes in the answer

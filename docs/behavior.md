@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:ec5095a4d5921729 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:db3588688db3655f — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -67,6 +67,16 @@ is what the test proves.
 - [Exit code 4 is explained as not authenticated](layers/apoio.md#ghrng--ghrunner--running-gh-for-the-board-so-that-a-failure-names-its-cause-and-never-waits-for-input) `GHRNG-B02`
 
 - [Other failures get no authentication hint](layers/apoio.md#ghrng--ghrunner--running-gh-for-the-board-so-that-a-failure-names-its-cause-and-never-waits-for-input) `GHRNG-B03`
+
+- [The markers a message writes](layers/apoio.md#dclra--declare--what-the-agent-declares-because-nothing-can-deduce-it) `DCLRA-B01`
+
+- [Markers that would not do what they say](layers/apoio.md#dclra--declare--what-the-agent-declares-because-nothing-can-deduce-it) `DCLRA-B02`
+
+- [A message declares a unit's spec follows its code](layers/apoio.md#dclra--declare--what-the-agent-declares-because-nothing-can-deduce-it) `DCLRA-B03`
+
+- [Marks, one file each, the newest is the state](layers/apoio.md#dclra--declare--what-the-agent-declares-because-nothing-can-deduce-it) `DCLRA-B04`
+
+- [A mark file that does not read fails](layers/apoio.md#dclra--declare--what-the-agent-declares-because-nothing-can-deduce-it) `DCLRA-E01`
 
 - [A heading's anchor follows the GitHub convention and keeps accents](layers/apoio.md#dclnd--doclinks--the-anchors-links-sizes-and-layer-arrows-the-documentation-templates-are-given) `DCLND-B01`
 
@@ -557,6 +567,8 @@ is what the test proves.
 - [Where the work in a worktree was](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed) `PSTNA-B07`
 
 - [Where a result takes the work](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed) `PSTNA-B08`
+
+- [Marks, and a spec after its code declared](layers/apoio.md#pstna--position--where-the-work-on-some-files-stands-now-computed) `PSTNA-B09`
 
 - [Every known role presents itself](layers/apoio.md#agrlg--agentroles--who-is-who-in-a-project-and-the-capabilities-each-role-carries) `AGRLG-B01`
 
@@ -1688,6 +1700,10 @@ is what the test proves.
 
 - [show --json and next --json print anchors.flow/v1](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map) `FLWOX-B11`
 
+- [A step of a card is marked](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map) `FLWOX-B12`
+
+- [The marks are listed](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map) `FLWOX-B13`
+
 - [A change to a spec propagates down to the code and the test it specifies](layers/comando.md#mpcti--impact--who-depends-on-a-file-the-tests-to-run-again-and-what-it-is-confronted-with) `MPCTI-B01`
 
 - [A change to the code is validated up against its spec and its guide](layers/comando.md#mpcti--impact--who-depends-on-a-file-the-tests-to-run-again-and-what-it-is-confronted-with) `MPCTI-B02`
@@ -2235,6 +2251,8 @@ is what the test proves.
 - [The message is read from a file, from the standard input with -, or from --message](layers/comando.md#cmmsc--commitmsg--the-commit-subject-is-confronted-with-the-format-the-changelog-will-read-before-the-commit-exists) `CMMSC-B17`
 
 - [The waivers are confronted with what the check will read: the marker's form, the gate, the code](layers/comando.md#cmmsc--commitmsg--the-commit-subject-is-confronted-with-the-format-the-changelog-will-read-before-the-commit-exists) `CMMSC-B18`
+
+- [The declaration markers are confronted with the map and refuse a malformed one](layers/comando.md#cmmsc--commitmsg--the-commit-subject-is-confronted-with-the-format-the-changelog-will-read-before-the-commit-exists) `CMMSC-B19`
 
 - [Build compiles from the tree, even what the map on disk does not know](layers/comando.md#dccmd--docscommand--the-documentation-is-compiled-from-the-specs-through-templates-against-a-map-rebuilt-from-the-tree) `DCCMD-B01`
 
@@ -3371,6 +3389,8 @@ is what the test proves.
 - [The position in text](layers/comando.md#pstne--positioncommand--anchors-position-where-the-work-on-these-files-stands-now) `PSTNE-B03`
 
 - [A root that cannot be resolved fails](layers/comando.md#pstne--positioncommand--anchors-position-where-the-work-on-these-files-stands-now) `PSTNE-E01`
+
+- [The card's marks in the position](layers/comando.md#pstne--positioncommand--anchors-position-where-the-work-on-these-files-stands-now) `PSTNE-B04`
 
 - [A review is written to the reviews' file and committed alone](layers/comando.md#psrvp--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook) `PSRVP-B01`
 

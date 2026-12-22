@@ -46,6 +46,59 @@ anchors flow build [flags]
 | --- | --- | --- |
 | `--root` | `.` | project root |
 
+### `anchors flow mark`
+
+Declare that a step of a card's work with no machine evidence was done, approved, blocked or reopened.
+
+```text
+Some steps leave nothing a command can read: a prototype a person approved, a
+review done in a meeting, a step of the project's own flow before the plan. The mark
+says it, with who and the evidence (a link, a document):
+
+    anchors flow mark 303 PROTO-T02 --approved --by ana --evidence https://…
+
+Each mark is one file under anchors.marks.d/, committed with the work: two branches
+that mark at once never conflict. The newest mark of a card's step is its state;
+`anchors flow marks [card]` lists them, and `anchors position --card` carries them.
+The step must be one the process knows (`anchors flow show`).
+```
+
+#### Usage
+
+```bash
+anchors flow mark <card> <step> [flags]
+```
+
+#### Flags
+
+| Flag | Default | What it does |
+| --- | --- | --- |
+| `--approved` |  | the step was approved |
+| `--blocked` |  | the step is blocked |
+| `--by` |  | who declares it |
+| `--done` |  | the step was done |
+| `--evidence` |  | what shows it: a link, a document |
+| `--reopen` |  | the step is open again |
+| `--root` | `.` | project root |
+
+### `anchors flow marks`
+
+The marks declared on the cards' steps: the newest of each step, or --all.
+
+#### Usage
+
+```bash
+anchors flow marks [card] [flags]
+```
+
+#### Flags
+
+| Flag | Default | What it does |
+| --- | --- | --- |
+| `--all` |  | every mark, not only the newest of each step |
+| `--json` |  | print anchors.marks/v1: {protocol, marks: [anchors.mark/v1]} |
+| `--root` | `.` | project root |
+
 ### `anchors flow next`
 
 The VALID exits of a step — the command that drives.

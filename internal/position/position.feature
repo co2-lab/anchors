@@ -61,3 +61,9 @@ Feature: Position — where the work on some files stands now, computed
     Given the work last in the worker flow
     When a check bars
     Then the move is from WORKR-T07 to WORKR-T08
+
+  @PSTNA-B09 @unit-level
+  Scenario: Marks, and a spec after its code declared
+    Given the card marked approved then reopened, and the spec's last commit declaring spec-follows-code
+    When the position is computed
+    Then the mark is reopen and the spec after its code is declared

@@ -345,3 +345,22 @@ func TestCommitMsg_waivers(t *testing.T) {
 		t.Errorf("with no configuration and no map, the gate and the code are not judged: %v", p)
 	}
 }
+
+func TestCommitMsg_markers(t *testing.T) {
+	t.Run("CMMSC-B19: The declaration markers are confronted with the map and refuse a malformed one", func(t *testing.T) {})
+	root := t.TempDir()
+	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "a.spec.md", Code: "ABCDX", FileCode: "ABCDX"}}}
+	if err := mapx.Save(g, filepath.Join(root, mapx.DefaultPath)); err != nil {
+		t.Fatal(err)
+	}
+	if err, _ := runCmd(t, newCommitMsgCmd(), "--root", root, "-m", "fix: x\n\n[spec-follows-code@ABCDX-B01: the code was right] [fix-turn]"); err != nil {
+		t.Errorf("well-formed markers pass: %v", err)
+	}
+	err, _ := runCmd(t, newCommitMsgCmd(), "--root", root, "-m", "fix: x\n\n[spec-follows-code@ZZZZZ: why]")
+	if err == nil || !strings.Contains(err.Error(), "markers would not do what they say") || !strings.Contains(err.Error(), "ZZZZZ") {
+		t.Errorf("an unknown code is refused: %v", err)
+	}
+	if markerCodeKnown(root, false) != nil {
+		t.Error("a message with no marker reads no map")
+	}
+}

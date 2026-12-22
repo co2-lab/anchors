@@ -2,7 +2,7 @@
 # Material e versionado. Fonte de verdade do grafo; índices em memória são cache.
 version: 9
 generated_by: dev
-config_rev: 01ba95cd28e6
+config_rev: 4db6fa6a7f0b
 nodes:
     - id: BOOTSTRAP.md
       kind: doc
@@ -2317,7 +2317,7 @@ nodes:
       kept_lines: 4-6,10-138
     - id: cmd/anchors/governance/guide_flow.go
       kind: code
-      rev: bcefcdef07e3
+      rev: 033afedabb70
       updated_at: "2026-12-22"
       code: GVGDG
       file_code: GFCGB
@@ -2325,9 +2325,9 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: 7ea3b80b41cd
-      line_rev: b6390503c7e6
-      kept_lines: 4-6,9-181
+      evidence_rev: 4e6baedcc883
+      line_rev: 9b821b822b94
+      kept_lines: 4-6,9-195
     - id: cmd/anchors/governance/guide_gates.go
       kind: code
       rev: a4f5ee3fbc17
@@ -2449,7 +2449,7 @@ nodes:
       kept_lines: 4-6,10-93
     - id: cmd/anchors/governance/guide_operations.go
       kind: code
-      rev: 4b52ffa4a16c
+      rev: 97a440402f95
       updated_at: "2026-12-22"
       code: GVGDG
       file_code: GOCGD
@@ -2457,9 +2457,9 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: 232e88fb463a
-      line_rev: 535c933b21f4
-      kept_lines: 4-6,11,13-58,60-84,86-106,108-138,140-174,176-210
+      evidence_rev: dd00c4adf269
+      line_rev: 3a36ee12a70e
+      kept_lines: 4-6,11,13-69,71-95,97-117,119-149,151-185,187-221
     - id: cmd/anchors/governance/guide_plan.go
       kind: code
       rev: cc01ccdd41c7
@@ -2827,7 +2827,7 @@ nodes:
       kept_lines: 4-17,21-46,48-52,54-82,85-93,95-103,105-124
     - id: cmd/anchors/mapcmd/flow.feature
       kind: feature
-      rev: 6ca52149e46d
+      rev: 6b1538827d04
       updated_at: "2026-12-22"
       code: FLWOX
       file_code: FLFTA
@@ -2835,12 +2835,12 @@ nodes:
       tags:
         - feature
         - comando
-      evidence_rev: d88ab6f84e99
-      line_rev: 526f05a2f3f6
-      kept_lines: 7-117
+      evidence_rev: 85132256cf53
+      line_rev: 3b93ce2e6047
+      kept_lines: 7-129
     - id: cmd/anchors/mapcmd/flow.go
       kind: code
-      rev: 83cef2e4c042
+      rev: e3462e055c5f
       updated_at: "2026-12-22"
       code: FLWOX
       file_code: FLCMA
@@ -2848,12 +2848,12 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: cb6fda456e04
-      line_rev: 2427e9a8c58d
-      kept_lines: 4-59,62-63,66-81,85-209,212-231,234-250,258-269,272-286,294-342,348-362,371-374,378-395,399-403,407-418,421-428,431-438,440-443,445-448
+      evidence_rev: 383663e0704e
+      line_rev: 6607b291661d
+      kept_lines: 4-62,65-66,69-84,88-212,215-234,237-253,261-272,275-289,297-345,351-365,374-377,381-398,402-406,410-421,424-431,434-441,443-446,448-560
     - id: cmd/anchors/mapcmd/flow.spec.md
       kind: spec
-      rev: 2647f8e9fda9
+      rev: 5c017010d835
       updated_at: "2026-12-22"
       code: FLWOX
       file_code: FLWOX
@@ -2862,21 +2862,21 @@ nodes:
       tags:
         - spec
         - comando
-      evidence_rev: 5226f3e58a2f
-      rule_revs: {FLWOX-B01: db249858d0dc, FLWOX-B02: 9f22377d0171, FLWOX-B03: d91554a9c8c9, FLWOX-B04: 92dcfc68dd0f, FLWOX-B05: 0915cf8397ff, FLWOX-B06: 5214e0a68b95, FLWOX-B07: d90b817b9d7c, FLWOX-B08: 3be1c34a4b3f, FLWOX-B09: 85434fb4cf72, FLWOX-B10: 8d2f787e1773, FLWOX-B11: 1300545b8a42, FLWOX-E01: 66b1bf6fe41a, FLWOX-E02: 86fc70c72351, FLWOX-E03: 229b0c243e7d, FLWOX-E04: 90c9b98aa929, FLWOX-I01: 8ab8c6ebbe3c, FLWOX-X01: 800b84594991}
+      evidence_rev: 1e77b2261e42
+      rule_revs: {FLWOX-B01: db249858d0dc, FLWOX-B02: 9f22377d0171, FLWOX-B03: d91554a9c8c9, FLWOX-B04: 92dcfc68dd0f, FLWOX-B05: 0915cf8397ff, FLWOX-B06: 5214e0a68b95, FLWOX-B07: d90b817b9d7c, FLWOX-B08: 3be1c34a4b3f, FLWOX-B09: 85434fb4cf72, FLWOX-B10: 8d2f787e1773, FLWOX-B11: 1300545b8a42, FLWOX-B12: 7629a3148338, FLWOX-B13: f0956b7b070c, FLWOX-E01: 66b1bf6fe41a, FLWOX-E02: 86fc70c72351, FLWOX-E03: 229b0c243e7d, FLWOX-E04: 90c9b98aa929, FLWOX-I01: 8ab8c6ebbe3c, FLWOX-X01: 800b84594991}
       rest_rev: 0e0ce6f34551
     - id: cmd/anchors/mapcmd/flow_test.go
       kind: test
-      rev: d64dcfe97ae5
+      rev: c9ebebacd3a2
       updated_at: "2026-12-22"
       code: FLWOX
       file_code: FLTSA
       layer: teste
       tags:
         - test
-      evidence_rev: 3c0e73ccf765
-      line_rev: 459abb753803
-      kept_lines: 4-18,22-42,45-69,71-98,100-140,142-175,178-199,201-212,214-231,234-271
+      evidence_rev: 42cdc06c1cd8
+      line_rev: 8881d019e6e4
+      kept_lines: 4-19,23-43,46-70,72-99,101-141,143-176,179-200,202-213,215-232,235-309
     - id: cmd/anchors/mapcmd/impact.feature
       kind: feature
       rev: 57567fa898a3
@@ -4098,20 +4098,20 @@ nodes:
       kept_lines: 4-25,27-34,37-43,45-63,65-89,92-126,129-157,159-180,182-233,235-267,269-294,296-302,304-320,324-329,331-333,335-341,344-351,353-365,368-373,377-394,396-400,404-421,423-428,432-467,470-486,489-538,541-569,571-596
     - id: cmd/anchors/ops/commit_msg.feature
       kind: feature
-      rev: f754d8c70937
-      updated_at: "2026-12-21"
+      rev: fc7756de79f3
+      updated_at: "2026-12-22"
       code: CMMSC
       file_code: CMFCM
       layer: feature
       tags:
         - feature
         - comando
-      evidence_rev: 7349bf02f37a
-      line_rev: baf4ed3cecf7
-      kept_lines: 7-130
+      evidence_rev: 0cc63519c75f
+      line_rev: 13ae23a59a8d
+      kept_lines: 7-136
     - id: cmd/anchors/ops/commit_msg.go
       kind: code
-      rev: 1e7b83939b2d
+      rev: e3ad5af666c9
       updated_at: "2026-12-22"
       code: CMMSC
       file_code: CMCCM
@@ -4119,13 +4119,13 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: dd36280fae0c
-      line_rev: b911976fc36f
-      kept_lines: 4-23,37,54,60-63,70-71,74-77,82,86-91,94-101,106-111,115-118,121-125,128-142,145-153,155-156,163-197,200-246,249-255,257-302,304-315,317-328,330-340,342-343,357,360-398
+      evidence_rev: ea140f522cc8
+      line_rev: 59a4f419f56e
+      kept_lines: 4-24,38,55,61-64,71-72,75-78,83,87-92,95-102,107-112,116-119,122-126,129-143,146-154,156-157,164-198,201-215,218-266,269-275,277-279,281-284,286-331,333-344,346-357,359-369,371-372,386,389-427
     - id: cmd/anchors/ops/commit_msg.spec.md
       kind: spec
-      rev: 9a334af04b1c
-      updated_at: "2026-12-21"
+      rev: f64be03a75c8
+      updated_at: "2026-12-22"
       code: CMMSC
       file_code: CMMSC
       layer: spec
@@ -4133,21 +4133,21 @@ nodes:
       tags:
         - spec
         - comando
-      evidence_rev: 049050f81723
-      rule_revs: {CMMSC-B01: 7c7dfb84de2f, CMMSC-B02: 481ad7c87f36, CMMSC-B03: c0326055176a, CMMSC-B04: 664824d640c7, CMMSC-B05: e4f00ecc05ab, CMMSC-B06: 2e126cc888cc, CMMSC-B07: 6e37eb2efbe1, CMMSC-B08: d132b0160464, CMMSC-B09: b259b65d06e4, CMMSC-B10: 3c40408d5ea0, CMMSC-B11: 8b2070ba0ae6, CMMSC-B12: 1b4555566903, CMMSC-B13: e3ad0b2519f3, CMMSC-B14: 9b4c9020d712, CMMSC-B15: fe7ec84674c2, CMMSC-B16: 61bb505eb860, CMMSC-B17: 3cbce96a7b22, CMMSC-B18: 3568a60fd982, CMMSC-E01: 975c5b7cf69b, CMMSC-I01: ac653880e66c, CMMSC-X01: 49dfc1180d67}
+      evidence_rev: a8d4ee89a70b
+      rule_revs: {CMMSC-B01: 7c7dfb84de2f, CMMSC-B02: 481ad7c87f36, CMMSC-B03: c0326055176a, CMMSC-B04: 664824d640c7, CMMSC-B05: e4f00ecc05ab, CMMSC-B06: 2e126cc888cc, CMMSC-B07: 6e37eb2efbe1, CMMSC-B08: d132b0160464, CMMSC-B09: b259b65d06e4, CMMSC-B10: 3c40408d5ea0, CMMSC-B11: 8b2070ba0ae6, CMMSC-B12: 1b4555566903, CMMSC-B13: e3ad0b2519f3, CMMSC-B14: 9b4c9020d712, CMMSC-B15: fe7ec84674c2, CMMSC-B16: 61bb505eb860, CMMSC-B17: 3cbce96a7b22, CMMSC-B18: 3568a60fd982, CMMSC-B19: 16121d7a89ad, CMMSC-E01: 975c5b7cf69b, CMMSC-I01: ac653880e66c, CMMSC-X01: 49dfc1180d67}
       rest_rev: a3bc57be816f
     - id: cmd/anchors/ops/commit_msg_test.go
       kind: test
-      rev: f85461fa1311
-      updated_at: "2026-12-21"
+      rev: e01732ac4621
+      updated_at: "2026-12-22"
       code: CMMSC
       file_code: CMTCM
       layer: teste
       tags:
         - test
-      evidence_rev: c643b1f9b070
-      line_rev: 72944edf219c
-      kept_lines: 4-31,36-51,54-67,70-74,77-83,85-89,93-99,103-120,124-137,141-150,152-157,160-171,174-192,199-203,206-212,216-253,255-273,276-281,283,285-292,294-348
+      evidence_rev: 59c5be5db05e
+      line_rev: 423789ba90d4
+      kept_lines: 4-31,36-51,54-67,70-74,77-83,85-89,93-99,103-120,124-137,141-150,152-157,160-171,174-192,199-203,206-212,216-253,255-273,276-281,283,285-292,294-367
     - id: cmd/anchors/ops/docs.feature
       kind: feature
       rev: 9bb0f8d7b52f
@@ -6358,7 +6358,7 @@ nodes:
       kept_lines: 4-71
     - id: cmd/anchors/quality/position.feature
       kind: feature
-      rev: b3de4cb01cb3
+      rev: 39a556c79674
       updated_at: "2026-12-22"
       code: PSTNE
       file_code: PSTNG
@@ -6366,12 +6366,12 @@ nodes:
       tags:
         - feature
         - comando
-      evidence_rev: 23c37ac28f03
-      line_rev: 7ab732db670c
-      kept_lines: 7-34
+      evidence_rev: 2e675acf09a0
+      line_rev: 8b27c70550fa
+      kept_lines: 7-40
     - id: cmd/anchors/quality/position.go
       kind: code
-      rev: 2d44f26accb9
+      rev: 580f9bf91bfd
       updated_at: "2026-12-22"
       code: PSTNE
       file_code: PSTND
@@ -6379,12 +6379,12 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: 6c1ab4f8913a
-      line_rev: 916b06d62f4a
-      kept_lines: 4-92,94-112,114-140,142-230
+      evidence_rev: 847f663b7fce
+      line_rev: 135436c74437
+      kept_lines: 4-102,104-122,124-157,159-254
     - id: cmd/anchors/quality/position.spec.md
       kind: spec
-      rev: 5ccbf2b97733
+      rev: f6aa996caf68
       updated_at: "2026-12-22"
       code: PSTNE
       file_code: PSTNE
@@ -6393,21 +6393,21 @@ nodes:
       tags:
         - spec
         - comando
-      evidence_rev: 01d0873360a9
-      rule_revs: {PSTNE-B01: 5eeb2b75b47f, PSTNE-B02: 8925ea3c4682, PSTNE-B03: f1dbb38f8b36, PSTNE-E01: 82bb12a96346}
+      evidence_rev: 10ba4c7f742f
+      rule_revs: {PSTNE-B01: 5eeb2b75b47f, PSTNE-B02: 8925ea3c4682, PSTNE-B03: f1dbb38f8b36, PSTNE-B04: 28537b43c4e0, PSTNE-E01: 82bb12a96346}
       rest_rev: f0e520fdb13a
     - id: cmd/anchors/quality/position_test.go
       kind: test
-      rev: 9ee2fc7f4a71
+      rev: 76dc7c832d93
       updated_at: "2026-12-22"
       code: PSTNE
       file_code: PSTNF
       layer: teste
       tags:
         - test
-      evidence_rev: e2c18a3bdb9e
-      line_rev: 87f1d802c275
-      kept_lines: 4-111
+      evidence_rev: eee61a90bae7
+      line_rev: 373f199edfe5
+      kept_lines: 4-159
     - id: cmd/anchors/quality/push_review.feature
       kind: feature
       rev: 20ddf2b6a82b
@@ -9391,6 +9391,57 @@ nodes:
       evidence_rev: 85d185ec1274
       line_rev: 5ef69061005c
       kept_lines: 4,6-13,15-16,21-33,37-40
+    - id: internal/declare/declare.feature
+      kind: feature
+      rev: 78333847ef70
+      updated_at: "2026-12-22"
+      code: DCLRA
+      file_code: DCLRC
+      layer: feature
+      tags:
+        - feature
+        - apoio
+      evidence_rev: f8a5e569f898
+      line_rev: d091c9f7deb7
+      kept_lines: 7-40
+    - id: internal/declare/declare.go
+      kind: code
+      rev: abdb0a2b81ea
+      updated_at: "2026-12-22"
+      code: DCLRA
+      file_code: DCLRE
+      layer: apoio
+      tags:
+        - apoio
+      evidence_rev: bec369ec890d
+      line_rev: 08d7f1c47573
+      kept_lines: 4,9-23,25-30,32-38,40-47,49-51,53-54,56-66,70-90,93-101,103-104,107-108,110-111,113-123,125-141,145-174,176-192
+    - id: internal/declare/declare.spec.md
+      kind: spec
+      rev: 44ced935fc40
+      updated_at: "2026-12-22"
+      code: DCLRA
+      file_code: DCLRA
+      layer: spec
+      code_declared: true
+      tags:
+        - spec
+        - apoio
+      evidence_rev: e2cfbff46e63
+      rule_revs: {DCLRA-B01: 99c11047c4c1, DCLRA-B02: f431972f1724, DCLRA-B03: 87af307b115f, DCLRA-B04: 5a7cf1e75372, DCLRA-E01: b79d8ad37588}
+      rest_rev: 321a625f4389
+    - id: internal/declare/declare_test.go
+      kind: test
+      rev: d0a1fed555ec
+      updated_at: "2026-12-22"
+      code: DCLRA
+      file_code: DCLRB
+      layer: teste
+      tags:
+        - test
+      evidence_rev: 199dcf5e5d3a
+      line_rev: 9ab7a523e808
+      kept_lines: 4-96
     - id: internal/disk/clear.go
       kind: code
       rev: ee211ba306e5
@@ -18296,19 +18347,19 @@ nodes:
       kept_lines: 7-64
     - id: internal/journal/journal.go
       kind: code
-      rev: 2e2699b6062d
+      rev: a58c33723962
       updated_at: "2026-12-22"
       code: JRNLA
       file_code: JRNLO
       layer: apoio
       tags:
         - apoio
-      evidence_rev: b7e526186239
-      line_rev: 9a7c518c99e2
-      kept_lines: 4,10-28,30-31,33-34,36-55,57-64,67-72,74-80,82-86,90-109,112-113,116-117,119-127,129-135,137-154,156-174,176-184,188-202,205-219,222-236,238-253,256-275,279-282,285-288,290-321,326-356,358-374,377-390,392-402
+      evidence_rev: eb77703bed38
+      line_rev: b064f673b3a2
+      kept_lines: 4,10-28,30-31,33-34,36-56,58-65,68-73,75-81,83-87,91-110,113-114,117-118,120-128,130-136,138-155,157-175,177-185,187-195,199-213,216-230,233-247,249-264,267-286,290-293,296-299,301-332,337-367,369-385,388-401,403-413
     - id: internal/journal/journal.spec.md
       kind: spec
-      rev: 44bd7133e150
+      rev: c92db8bb83f6
       updated_at: "2026-12-22"
       code: JRNLA
       file_code: JRNLA
@@ -18317,21 +18368,21 @@ nodes:
       tags:
         - spec
         - apoio
-      evidence_rev: 8d768b6c20eb
-      rule_revs: {JRNLA-B01: f9fa1564b785, JRNLA-B02: 259ee6ea5484, JRNLA-B03: f9a210b9e4e8, JRNLA-B04: 8f70bae56c62, JRNLA-B05: 0f734a5b1361, JRNLA-B06: 666abb6e90ad, JRNLA-B07: c99d9a37ba9b, JRNLA-B08: 3b3e2858187f, JRNLA-E01: 9fd0ad8edbcc}
+      evidence_rev: 3d1f0b2b003c
+      rule_revs: {JRNLA-B01: f9fa1564b785, JRNLA-B02: 259ee6ea5484, JRNLA-B03: 53abc66bfdce, JRNLA-B04: 8f70bae56c62, JRNLA-B05: 0f734a5b1361, JRNLA-B06: 666abb6e90ad, JRNLA-B07: c99d9a37ba9b, JRNLA-B08: 3b3e2858187f, JRNLA-E01: 9fd0ad8edbcc}
       rest_rev: 33054b72e076
     - id: internal/journal/journal_test.go
       kind: test
-      rev: c0db6f50c5c9
+      rev: cf39ef4154d2
       updated_at: "2026-12-22"
       code: JRNLA
       file_code: JRNLB
       layer: teste
       tags:
         - test
-      evidence_rev: afa0d9d76967
-      line_rev: f01a584e7865
-      kept_lines: 4-231
+      evidence_rev: 6ae8de5c831f
+      line_rev: aede82e3f2f7
+      kept_lines: 4-235
     - id: internal/load/load.feature
       kind: feature
       rev: 316f1aacc073
@@ -19972,7 +20023,7 @@ nodes:
       kept_lines: 4-17,20-169
     - id: internal/position/position.feature
       kind: feature
-      rev: 65bb3e5de897
+      rev: 1a674056c2ac
       updated_at: "2026-12-22"
       code: PSTNA
       file_code: PSTNC
@@ -19980,24 +20031,24 @@ nodes:
       tags:
         - feature
         - apoio
-      evidence_rev: caba43f96fe5
-      line_rev: 3b437cf2dc02
-      kept_lines: 7-64
+      evidence_rev: c04c5c2beaac
+      line_rev: 9f2a325b2a8a
+      kept_lines: 7-70
     - id: internal/position/position.go
       kind: code
-      rev: b9307d7c34bd
+      rev: 7e2f9bc7f28e
       updated_at: "2026-12-22"
       code: PSTNA
       file_code: PSTNO
       layer: apoio
       tags:
         - apoio
-      evidence_rev: 57e8cc7ec860
-      line_rev: f12ac57412e5
-      kept_lines: 4,10-20,22-23,25-34,36-38,40-47,49-55,57-59,62-66,68-72,74-75,77-83,85-89,91-96,99-105,107-111,113-125,127-218,221-246,249-273,276-296,300-339,341-346,351-383
+      evidence_rev: e4a0729425ba
+      line_rev: 2b41614ac125
+      kept_lines: 4,10-21,23-24,26-35,37,40-42,44-51,53-59,61-63,66-70,72-76,78-79,81-87,89-93,95-100,103-107,110-112,114-118,120-129,131-135,137-229,232-261,264-288,291-311,315-354,356-361,366-398
     - id: internal/position/position.spec.md
       kind: spec
-      rev: 65c36aebdab8
+      rev: f3750e8ad771
       updated_at: "2026-12-22"
       code: PSTNA
       file_code: PSTNA
@@ -20006,21 +20057,21 @@ nodes:
       tags:
         - spec
         - apoio
-      evidence_rev: "282254956924"
-      rule_revs: {PSTNA-B01: 503093ec4ec3, PSTNA-B02: 81e33f269faf, PSTNA-B03: bd18ee050e53, PSTNA-B04: 5bbc2c01f962, PSTNA-B05: b1914a60b85f, PSTNA-B06: f94d7b568527, PSTNA-B07: ca4f3079a73b, PSTNA-B08: d95739b75411, PSTNA-E01: 8678bf434af1}
+      evidence_rev: b480c9133be3
+      rule_revs: {PSTNA-B01: 503093ec4ec3, PSTNA-B02: 81e33f269faf, PSTNA-B03: bd18ee050e53, PSTNA-B04: 5bbc2c01f962, PSTNA-B05: b1914a60b85f, PSTNA-B06: f94d7b568527, PSTNA-B07: ca4f3079a73b, PSTNA-B08: d95739b75411, PSTNA-B09: 98568da12683, PSTNA-E01: 8678bf434af1}
       rest_rev: 89057cb953cc
     - id: internal/position/position_test.go
       kind: test
-      rev: 44ddfed88402
+      rev: d641a0ce065f
       updated_at: "2026-12-22"
       code: PSTNA
       file_code: PSTNB
       layer: teste
       tags:
         - test
-      evidence_rev: 993f4e8b7aad
-      line_rev: db3ba3483c63
-      kept_lines: 4-203
+      evidence_rev: a2240124b421
+      line_rev: bbcd2a3e31b4
+      kept_lines: 4-226
     - id: internal/progress/plans.go
       kind: code
       rev: 3c5fd45fdc97
@@ -24042,7 +24093,7 @@ edges:
       origin: declared
       stamp:
         validated_from_rev: 83fdad85c2e3
-        validated_to_rev: 2647f8e9fda9
+        validated_to_rev: 5c017010d835
         changed_at: "2026-09-28"
         verdict: ok
     - from: 7426c9e3a694
@@ -24842,6 +24893,10 @@ edges:
         validated_to_rev: ab31fe9f662c
         changed_at: "2026-09-28"
         verdict: ok
+    - from: 7426c9e3a694
+      to: c325af6229e8
+      type: governs
+      origin: declared
     - from: 7426c9e3a694
       to: eb0813ec3631
       type: governs
@@ -26302,7 +26357,7 @@ edges:
       origin: declared
       stamp:
         validated_from_rev: 9a378c69749d
-        validated_to_rev: 65c36aebdab8
+        validated_to_rev: f3750e8ad771
         changed_at: "2026-12-22"
         verdict: issue
     - from: 7426c9e3a694
@@ -26916,7 +26971,7 @@ edges:
       origin: declared
       stamp:
         validated_from_rev: 2ba0ba1e8da9
-        validated_to_rev: 2647f8e9fda9
+        validated_to_rev: 5c017010d835
         changed_at: "2026-09-28"
         verdict: ok
     - from: 79e1907e9981
@@ -27716,6 +27771,10 @@ edges:
         validated_to_rev: ab31fe9f662c
         changed_at: "2026-09-28"
         verdict: ok
+    - from: 79e1907e9981
+      to: c325af6229e8
+      type: governs
+      origin: declared
     - from: 79e1907e9981
       to: eb0813ec3631
       type: governs
@@ -29176,7 +29235,7 @@ edges:
       origin: declared
       stamp:
         validated_from_rev: ca7d862cb004
-        validated_to_rev: 65c36aebdab8
+        validated_to_rev: f3750e8ad771
         changed_at: "2026-12-22"
         verdict: issue
     - from: 79e1907e9981
@@ -31567,7 +31626,7 @@ edges:
       type: covered-by
       origin: convention
       stamp:
-        validated_from_rev: 2647f8e9fda9
+        validated_from_rev: 5c017010d835
         validated_to_rev: ccd95c09ff05
         changed_at: "2026-09-28"
         verdict: ok
@@ -31576,7 +31635,7 @@ edges:
       type: specifies
       origin: convention
       stamp:
-        validated_from_rev: 2647f8e9fda9
+        validated_from_rev: 5c017010d835
         validated_to_rev: 02c65204b38c
         changed_at: "2026-09-28"
         verdict: ok
@@ -34015,6 +34074,18 @@ edges:
         validated_to_rev: 8354b85bcf7a
         changed_at: "2026-09-28"
         verdict: ok
+    - from: 8b4ccab5e0fc
+      to: 99aba7ba34ff
+      type: tested-by
+      origin: convention
+    - from: c325af6229e8
+      to: 8b4ccab5e0fc
+      type: covered-by
+      origin: convention
+    - from: c325af6229e8
+      to: 605d3d605f21
+      type: specifies
+      origin: convention
     - from: 5bbeae000efa
       to: ad824882b595
       type: tested-by
@@ -38436,7 +38507,7 @@ edges:
       type: covered-by
       origin: convention
       stamp:
-        validated_from_rev: 65c36aebdab8
+        validated_from_rev: f3750e8ad771
         validated_to_rev: 308e2cbb803f
         changed_at: "2026-12-22"
         verdict: issue
@@ -38445,7 +38516,7 @@ edges:
       type: specifies
       origin: convention
       stamp:
-        validated_from_rev: 65c36aebdab8
+        validated_from_rev: f3750e8ad771
         validated_to_rev: 3c1b771611f7
         changed_at: "2026-12-22"
         verdict: issue

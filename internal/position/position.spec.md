@@ -34,6 +34,7 @@ code. `anchors.position/v1`.
 | `PSTNA-B06` | `protocols/anchors.position.v1.schema.json` names every field a position writes. |
 | `PSTNA-B07` | Where the work in a worktree was is the step of its newest journal run that names steps; when the same command serves several flows, only the candidates in the flow the newest earlier run there was in are kept; with no run, nothing. (`Where`) |
 | `PSTNA-B08` | Where a result of a command takes the work is, from each step the command is the work of — only those in the flow the work was last in, when an earlier run tells —, the exit that result takes, with the titles. (`Next`) |
+| `PSTNA-B09` | A position carries the newest mark of each of the card's steps; a spec after its code is declared when the spec's last commit message says spec-follows-code for the unit. |
 
 ## Errors
 

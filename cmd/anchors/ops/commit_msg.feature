@@ -2,7 +2,7 @@
 # @anchors
 #   code: CMFCM
 #   ref: CMMSC
-#   updated_at: 2026-12-21
+#   updated_at: 2026-12-22
 #   layer: feature
 
 @CMMSC
@@ -127,3 +127,9 @@ Feature: CommitMsg — the commit subject is confronted with the format the chan
     Given a project declaring unit-complete and spec-complete (id spec-full), and a map with the unit ABCDX
     When messages with well-formed waivers, then with a swapped marker, one without a reason, an unknown gate and an unknown code, then with no project, are confronted
     Then the first pass, each defect of the second is named, and with no project neither gate nor code is judged
+
+  @CMMSC-B19 @unit-level
+  Scenario: The declaration markers are confronted with the map and refuse a malformed one
+    Given a map with the unit ABCDX
+    When messages with a spec-follows-code for ABCDX and a fix-turn, and one naming ZZZZZ, are checked
+    Then the first passes and the second is refused naming ZZZZZ

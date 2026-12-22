@@ -29,7 +29,7 @@ own history; the journal keeps only the latest, and only summaries.
 | --- | --- |
 | `JRNLA-B01` | The journal of a project in git lives in `anchors/journal` under git's common folder, shared by every worktree and outside the tree; outside git, under the user's cache, by a hash of the project's path; `ANCHORS_JOURNAL_DIR` names another folder in place of both. (`Dir`) |
 | `JRNLA-B02` | A run is opened with its command, the root it runs in (`worktree`: the worktrees of a repository share one journal), flags by name, files, steps and session — `ANCHORS_SESSION`, the variable `journal.session_env` names, the machine — and the parent run `ANCHORS_JOURNAL_PARENT` names; nothing is written until it ends. (`Begin`, `CurrentID`) |
-| `JRNLA-B03` | What a gate found is added to the run under way, summed per gate; the waivers by `<gate>@<CODE>`; with no run under way, nothing. (`AddFindings`, `AddWaivers`) |
+| `JRNLA-B03` | What a gate found is added to the run under way, summed per gate; the waivers by `<gate>@<CODE>`, the declarations by kind and code; with no run under way, nothing. (`AddFindings`, `AddWaivers`, `AddMarks`) |
 | `JRNLA-B04` | Ending a run sets its exit, its result (`ok` for 0, `failed` otherwise), its duration, its branch and commit, writes it as one file of its own, and trims the journal. (`End`, `Write`) |
 | `JRNLA-B05` | The journal keeps the newest runs up to `keep` (2000) and none older than `max_age` (30 days). (`Trim`, `SettingsOf`) |
 | `JRNLA-B06` | Reading lists the runs after the cursor, oldest first, up to a limit, with the cursor to ask from next; a cursor older than the oldest run kept answers a gap; a file that does not read as a run is named unreadable and passed over. (`Read`) |
