@@ -196,11 +196,12 @@ func mcpTools() []mcpTool {
 		},
 		{
 			Name: "progress", Toolset: "progress",
-			Description: "The progress file: summary, groups or tasks; start or done marks a task.",
+			Description: "The progress file: summary, groups, the whole tree or what lacks progress.require; start or done marks a task.",
 			When:        "instead of reading anchors.progress.md, which is never edited by hand",
 			Params: []mcpParam{
-				{Name: "action", Type: "string", Description: "what to do", Required: true, Enum: []string{"summary", "groups", "show", "start", "done"}},
+				{Name: "action", Type: "string", Description: "what to do", Required: true, Enum: []string{"summary", "groups", "tree", "show", "missing", "start", "done"}},
 				{Name: "id", Type: "string", Description: "a demand (show), a group (groups) or a task (start, done)"},
+				{Name: "spent", Type: "number", Description: "done: the effort it took, in progress.unit"},
 			},
 			Argv: func(a map[string]any) ([]string, error) {
 				act, err := need(a, "action")
@@ -211,6 +212,10 @@ func mcpTools() []mcpTool {
 				switch act {
 				case "summary":
 					return []string{"progress", "summary"}, nil
+				case "tree":
+					return []string{"progress", "--json"}, nil
+				case "missing":
+					return []string{"progress", "missing", "--json"}, nil
 				case "groups", "show":
 					argv := []string{"progress", act}
 					if id != "" {
@@ -221,9 +226,13 @@ func mcpTools() []mcpTool {
 					if id == "" {
 						return nil, fmt.Errorf("%s needs the task's id", act)
 					}
-					return []string{"progress", act, id}, nil
+					argv := []string{"progress", act, id}
+					if v, ok := a["spent"]; ok && act == "done" {
+						argv = append(argv, "--spent", fmt.Sprint(v))
+					}
+					return argv, nil
 				}
-				return nil, fmt.Errorf("action is one of summary, groups, show, start, done — not %q", act)
+				return nil, fmt.Errorf("action is one of summary, groups, tree, show, missing, start, done — not %q", act)
 			},
 		},
 		{

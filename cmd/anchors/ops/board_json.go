@@ -101,6 +101,7 @@ func buildBoardWith(root string, source func(repo string) ([]byte, error), now t
 	}
 	plansAndPhases(root, b)
 	b.Progress = boardProgress(root)
+	boardGroups(root, b)
 	b.Sort()
 	return b, nil
 }
@@ -127,6 +128,36 @@ func plansAndPhases(root string, b *boardproto.Board) {
 		for _, p := range gate.PlanPhaseInfos(string(content)) {
 			b.Phases = append(b.Phases, boardproto.Phase{Code: p.Code, Plan: n.ID, Title: p.Title, DependsOn: p.DependsOn})
 		}
+	}
+}
+
+// boardGroups gives the phases, the demands and the cards that work a phase the progress groups
+// they fall in, inherited ones counted (progress.File.GroupsOf), for a board that filters by
+// the groups the progress tree (anchors.progress/v1) shows.
+func boardGroups(root string, b *boardproto.Board) {
+	f, err := progress.Load(root)
+	if err != nil || f == nil || len(f.Groups) == 0 {
+		return
+	}
+	in := f.GroupsOf()
+	byPhase := map[string][]string{}
+	for _, dm := range f.Demands {
+		for _, st := range dm.Stages {
+			if ph := st.Phase(); ph != "" && len(in[st.ID]) > 0 {
+				byPhase[ph] = in[st.ID]
+			}
+		}
+	}
+	for i := range b.Phases {
+		b.Phases[i].Groups = byPhase[b.Phases[i].Code]
+	}
+	if b.Progress != nil {
+		for i := range b.Progress.Demands {
+			b.Progress.Demands[i].Groups = in[b.Progress.Demands[i].ID]
+		}
+	}
+	for i := range b.Tickets {
+		b.Tickets[i].Groups = byPhase[b.Tickets[i].Phase]
 	}
 }
 

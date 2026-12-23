@@ -2,7 +2,7 @@
 # @anchors
 #   code: RDFTD
 #   ref: RDMPO
-#   updated_at: 2026-12-12
+#   updated_at: 2026-12-23
 #   layer: feature
 
 @RDMPO
@@ -73,3 +73,9 @@ Feature: Roadmap — the roadmap perspective, anchors.roadmap/v1
     Given a plan outside git, a plan of the map whose file is gone, and a revision git does not have
     When the roadmap is built
     Then the first goes out with its target and no baseline, the gone one is skipped, and the unknown revision gives no baseline
+
+  @RDMPO-B10 @unit-level
+  Scenario: A release reads its work through its group, and tasks and phases carry their groups
+    Given a declared release, a group tied to it holding a plan's first stage, and a done task of the stage with its effort
+    When the roadmap is built
+    Then the release names the group with its work, effort and real start, the task carries its effort and group, and only the first phase carries the group

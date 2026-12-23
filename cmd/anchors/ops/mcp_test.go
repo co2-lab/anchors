@@ -111,7 +111,7 @@ func TestMCP_tools(t *testing.T) {
 		if !known || (w == "") != (len(req) == 0) || (w != "" && req[0] != w) || len(d) > 130 || strings.Count(d, ". ") > 0 {
 			t.Errorf("one sentence, the required arguments: %v", tool)
 		}
-		if a, ok := schema["properties"].(map[string]any)["action"].(map[string]any); ok && len(a["enum"].([]any)) != 5 {
+		if a, ok := schema["properties"].(map[string]any)["action"].(map[string]any); ok && len(a["enum"].([]any)) != 7 {
 			t.Errorf("an argument of few values lists them: %v", a)
 		}
 		if f, ok := schema["properties"].(map[string]any)["files"].(map[string]any); ok && f["items"] == nil {
@@ -134,6 +134,9 @@ func TestMCP_call(t *testing.T) {
 		`"close","arguments":{"message":"fix: x","dry_run":true}`,
 		`"progress","arguments":{"action":"show","id":"CHKOP"}`,
 		`"progress","arguments":{"action":"done","id":"CHKOP-K04"}`,
+		`"progress","arguments":{"action":"done","id":"CHKOP-K05","spent":2.5}`,
+		`"progress","arguments":{"action":"tree"}`,
+		`"progress","arguments":{"action":"missing"}`,
 		`"progress","arguments":{"action":"start"}`,
 		`"ready","arguments":{"target":"main","only_blocking":true}`,
 		`"judge_pending","arguments":{}`,
@@ -152,7 +155,7 @@ func TestMCP_call(t *testing.T) {
 	sort.Strings(joined)
 	want := []string{"where LOGIN-B01 --json", "refs Check --json --context 1", "unit show src/a.go --json",
 		"check --changed a.go b.go --gate code-conforms", "check --changed", "test --changed a.go --json", "close -m fix: x --dry-run",
-		"progress show CHKOP --json", "progress done CHKOP-K04", "ready main --only-blocking", "judge --pending",
+		"progress show CHKOP --json", "progress done CHKOP-K04", "progress done CHKOP-K05 --spent 2.5", "progress --json", "progress missing --json", "ready main --only-blocking", "judge --pending",
 		"judge src/a.go --gate spec-clear --verdict fail --reason line one\nline \"two\""}
 	sort.Strings(want)
 	if strings.Join(joined, "|") != strings.Join(want, "|") {
@@ -162,7 +165,7 @@ func TestMCP_call(t *testing.T) {
 	if res["isError"] != false || res["content"].([]any)[0].(map[string]any)["text"] != `{"ok":true}` {
 		t.Errorf("the output as text: %v", res)
 	}
-	for _, i := range []int{3, 10, 14} {
+	for _, i := range []int{3, 13, 17} {
 		if r := got[i]["result"].(map[string]any); r["isError"] != true {
 			t.Errorf("call %d runs nothing and is a tool error: %v", i, r)
 		}

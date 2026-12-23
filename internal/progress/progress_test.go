@@ -32,10 +32,10 @@ func sample(t *testing.T) *File {
 	must(f.AddTask(s, "payment provider", 8, false))
 	must(f.AddTask(s, "refund rules", 5, false))
 	must(f.AddTask(s, "legacy docs", 1, true))
-	if err := f.Done("CHCKT-K02", "agent-a", "2026-10-12"); err != nil {
+	if err := f.Done("CHCKT-K02", "agent-a", "2026-10-12", 0); err != nil {
 		t.Fatal(err)
 	}
-	if err := f.Done("CHCKT-K03", "agent-b", "2026-10-12"); err != nil {
+	if err := f.Done("CHCKT-K03", "agent-b", "2026-10-12", 0); err != nil {
 		t.Fatal(err)
 	}
 	if err := f.Start("CHCKT-K04", "agent-c", "2026-10-12", false); err != nil {
@@ -136,7 +136,7 @@ func TestTask_states(t *testing.T) {
 	if err := f.Start(id, "a2", "2026-10-13", true); err != nil || f.Task(id).By != "a2" {
 		t.Errorf("taken over: %v", err)
 	}
-	if err := f.Done(id, "a2", "2026-10-14"); err != nil || f.Task(id).State != Done || f.Task(id).At != "2026-10-14" {
+	if err := f.Done(id, "a2", "2026-10-14", 0); err != nil || f.Task(id).State != Done || f.Task(id).At != "2026-10-14" {
 		t.Errorf("done: %v %+v", err, f.Task(id))
 	}
 	if err := f.Reopen(id); err != nil || f.Task(id).State != Todo || f.Task(id).By != "" {
@@ -145,7 +145,7 @@ func TestTask_states(t *testing.T) {
 	if err := f.Cancel(id, "out of scope"); err != nil || f.Task(id).Reason != "out of scope" {
 		t.Errorf("cancelled: %+v", f.Task(id))
 	}
-	if err := f.Done(id, "a", "x"); err == nil {
+	if err := f.Done(id, "a", "x", 0); err == nil {
 		t.Error("a cancelled task is reopened before it is done")
 	}
 	if err := f.Weigh(id, 5); err != nil || f.Task(id).Weight != 5 || f.Task(id).Estimate {
@@ -208,7 +208,7 @@ func TestMerge_byID(t *testing.T) {
 	_, _ = base.AddTask(d, "first", 1, false)
 	clone := func() *File { f, _ := Parse(Render(base)); return f }
 	ours, theirs := clone(), clone()
-	_ = ours.Done("AXXXX-K01", "a", "2026-10-12")
+	_ = ours.Done("AXXXX-K01", "a", "2026-10-12", 0)
 	_, _ = ours.AddTask(d, "ours", 2, false)
 	_, _ = theirs.AddTask(d, "theirs", 3, false)
 	s, _ := theirs.AddStage(d, "later")
@@ -320,7 +320,7 @@ func TestChanges_refused(t *testing.T) {
 	if err := f.Cancel(id, " "); err == nil {
 		t.Error("an empty reason is refused")
 	}
-	if err := f.Done("ZZZZZ-K01", "a", "x"); err == nil || !strings.Contains(err.Error(), "no task ZZZZZ-K01") {
+	if err := f.Done("ZZZZZ-K01", "a", "x", 0); err == nil || !strings.Contains(err.Error(), "no task ZZZZZ-K01") {
 		t.Errorf("an unknown task: %v", err)
 	}
 }
@@ -364,7 +364,7 @@ func TestRename(t *testing.T) {
 	id, _ := f.AddDemand("A", "")
 	sid, _ := f.AddStage(id, "Sob demanda")
 	tid, _ := f.AddTask(sid, "x", 1, false)
-	if err := f.Done(tid, "a", "2026-10-13"); err != nil {
+	if err := f.Done(tid, "a", "2026-10-13", 0); err != nil {
 		t.Fatal(err)
 	}
 	for _, c := range [][2]string{{id, "Checkout"}, {sid, "Não planejadas"}, {tid, "y"}} {
@@ -446,7 +446,7 @@ func TestMoveAndDropStage(t *testing.T) {
 	found, _ := f.AddStage(id, "Found on the way")
 	tid, _ := f.AddTask(found, "fix the parser", 2, false)
 	_ = f.MarkUnplanned(tid, true)
-	_ = f.Done(tid, "a", "2026-10-13")
+	_ = f.Done(tid, "a", "2026-10-13", 0)
 	other, _ := f.AddDemand("B", "")
 	if err := f.Relocate(tid, s1); err != nil {
 		t.Fatal(err)
@@ -680,12 +680,12 @@ func TestPlanClosed(t *testing.T) {
 	done, _ := f.AddDemand("Done", "plans/done.md")
 	a, _ := f.AddTask(done, "first", 1, false)
 	b, _ := f.AddTask(done, "dropped", 2, false)
-	_ = f.Done(a, "agent:x", "2026-12-12")
+	_ = f.Done(a, "agent:x", "2026-12-12", 0)
 	_ = f.Cancel(b, "not needed")
 	open, _ := f.AddDemand("Open", "plans/open.md")
 	c, _ := f.AddTask(open, "first", 1, false)
 	d, _ := f.AddTask(open, "second", 1, false)
-	_ = f.Done(c, "agent:x", "2026-12-12")
+	_ = f.Done(c, "agent:x", "2026-12-12", 0)
 	_ = d
 	_, _ = f.AddDemand("Empty", "plans/empty.md")
 	frozen, _ := f.AddDemand("Frozen", "plans/frozen.md")
@@ -798,7 +798,7 @@ func grouped(t *testing.T) (*File, string, string) {
 	a, _ := f.AddTask(s1, "a", 2, false)
 	_, _ = f.AddTask(s1, "b", 2, false)
 	_, _ = f.AddTask(s2, "c", 4, false)
-	_ = f.Done(a, "x", "2026-12-23")
+	_ = f.Done(a, "x", "2026-12-23", 0)
 	b, _ := f.AddDemand("Bugs", "")
 	_, _ = f.AddTask(b, "flaky", 1, false)
 	outer, err := f.AddGroup("Portal", "")
@@ -1010,4 +1010,110 @@ func mustJSON(t *testing.T, v any) []byte {
 		t.Fatal(err)
 	}
 	return b
+}
+
+func TestSpent(t *testing.T) {
+	t.Run("DMLDD-B26: A done task records the effort it took beside its estimate", func(t *testing.T) {})
+	f := &File{Unit: "hours"}
+	d, _ := f.AddDemand("Checkout", "")
+	a, _ := f.AddTask(d, "a", 4, false)
+	b, _ := f.AddTask(d, "b", 2, false)
+	if err := f.Done(a, "x", "2026-12-23", 5); err != nil {
+		t.Fatal(err)
+	}
+	if err := f.SetSpent(b, 1); err == nil || !strings.Contains(err.Error(), "--spent") {
+		t.Errorf("a task not done records no effort: %v", err)
+	}
+	_ = f.Done(b, "x", "2026-12-23", 0)
+	if err := f.SetSpent(b, 0); err == nil {
+		t.Error("the effort must be positive")
+	}
+	back, err := Parse(Render(f))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if back.Task(a).Spent != 5 || back.Task(b).Spent != 0 || !strings.Contains(Render(f), " · done 2026-12-23 by x · spent 5\n") {
+		t.Errorf("written and read back:\n%s", Render(f))
+	}
+	rows := Summary(back)
+	if rows[0].Spent != 5 || rows[0].SpentEstimate != 4 {
+		t.Errorf("estimate against spent over the tasks that say both: %+v", rows[0])
+	}
+	_ = back.Reopen(a)
+	if back.Task(a).Spent != 0 {
+		t.Error("a reopened task keeps no effort")
+	}
+	// Across a merge, the side that recorded the effort is kept.
+	base, _ := Parse(Render(f))
+	ours, _ := Parse(Render(f))
+	theirs, _ := Parse(Render(f))
+	_ = theirs.SetSpent(a, 6)
+	if m := Merge(base, ours, theirs); m.Task(a).Spent != 6 {
+		t.Errorf("the merge keeps the effort one side corrected: %v", m.Task(a).Spent)
+	}
+}
+
+func TestSetRelease(t *testing.T) {
+	t.Run("DMLDD-B27: A group is tied to the release its work ships in", func(t *testing.T) {})
+	f := &File{Unit: "hours"}
+	a, _ := f.AddGroup("1.0.1", "")
+	b, _ := f.AddGroup("1.0.2", "")
+	if err := f.SetRelease(a, "1.0.1"); err != nil {
+		t.Fatal(err)
+	}
+	if err := f.SetRelease(b, "1.0.1"); err == nil || !strings.Contains(err.Error(), a) {
+		t.Errorf("a release ties to one group: %v", err)
+	}
+	if err := f.SetRelease(b, "two words"); err == nil {
+		t.Error("a release is named without spaces")
+	}
+	if err := f.SetRelease("G-09", "x"); err == nil {
+		t.Error("no such group")
+	}
+	out := Render(f)
+	if !strings.Contains(out, "- G-01 — 1.0.1 — — (0/0) · release: 1.0.1\n") {
+		t.Errorf("written on the group's line:\n%s", out)
+	}
+	back, err := Parse(out)
+	if err != nil || back.ReleaseGroup("1.0.1") == nil || back.ReleaseGroup("1.0.1").ID != a {
+		t.Fatalf("read back: %v", err)
+	}
+	theirs, _ := Parse(out)
+	_ = theirs.SetRelease(a, "1.1")
+	if m := Merge(back, back, theirs); m.Group(a).Release != "1.1" {
+		t.Errorf("the merge keeps the release one side changed: %+v", m.Group(a))
+	}
+	_ = back.SetRelease(a, "")
+	if back.Group(a).Release != "" {
+		t.Error("an empty release unties it")
+	}
+}
+
+func TestMissing(t *testing.T) {
+	t.Run("DMLDD-B28: The items that lack what the project requires of new ones are listed", func(t *testing.T) {})
+	f := &File{Unit: "hours"}
+	d, _ := f.AddDemand("Loose", "")
+	a, _ := f.AddTask(d, "a", 1, true)
+	b, _ := f.AddTask(d, "b", 1, false)
+	c, _ := f.AddTask(d, "c", 1, false)
+	_ = f.Done(b, "x", "2026-12-23", 0)
+	_ = f.Cancel(c, "dropped")
+	all := func(string, string) bool { return true }
+	got := map[string]bool{}
+	for _, it := range Missing(f, all, nil) {
+		got[it.ID+" "+it.Need] = it.Fix != ""
+	}
+	for _, want := range []string{d + " add_demand.plan_dates", a + " add_task.weight", a + " add_task.group", b + " add_task.group", b + " done.spent"} {
+		if !got[want] {
+			t.Errorf("%s is listed with its fix: %v", want, got)
+		}
+	}
+	for k := range got {
+		if strings.HasPrefix(k, c+" ") {
+			t.Errorf("a cancelled task is history: %s", k)
+		}
+	}
+	if n := Missing(f, func(string, string) bool { return false }, nil); len(n) != 0 {
+		t.Errorf("nothing required, nothing listed: %v", n)
+	}
 }

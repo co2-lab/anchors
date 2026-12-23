@@ -30,6 +30,9 @@ type Group struct {
 	// Members are the demands, stages and tasks put in the group — each brings the tasks it
 	// holds.
 	Members []string `json:"members,omitempty"`
+	// Release is the release of `roadmap.releases` the group's work ships in: the roadmap
+	// places the release's tasks, its effort and its real dates through it.
+	Release string `json:"release,omitempty"`
 }
 
 // groupsHeading opens the section of the groups, above the demands.
@@ -37,7 +40,7 @@ const groupsHeading = "## Groups"
 
 // groupRE is a group's line: indented two spaces for each group it sits in, its members after
 // the progress.
-var groupRE = regexp.MustCompile(`^((?:  )*)- G-(\d+) — (.+?) — (?:\d+%|—) \([0-9.]+/[0-9.]+\)(?: · (.+))?$`)
+var groupRE = regexp.MustCompile(`^((?:  )*)- G-(\d+) — (.+?) — (?:\d+%|—) \([0-9.]+/[0-9.]+\)(?: · release: (\S+))?(?: · (.+))?$`)
 
 var groupIDRE = regexp.MustCompile(`^G-\d+$`)
 
@@ -74,6 +77,36 @@ func (f *File) AddGroup(title, parent string) (string, error) {
 	g := &Group{ID: groupID(n + 1), num: n + 1, Title: strings.TrimSpace(title), Parent: parent}
 	f.Groups = append(f.Groups, g)
 	return g.ID, nil
+}
+
+// SetRelease ties a group to the release its work ships in, or, with release empty, unties it.
+// A release ties to one group: the roadmap would not know which one's work it is.
+func (f *File) SetRelease(group, release string) error {
+	g := f.Group(group)
+	if g == nil {
+		return fmt.Errorf("no group %s", group)
+	}
+	release = strings.TrimSpace(release)
+	if strings.ContainsAny(release, " \t") {
+		return fmt.Errorf("a release is named without spaces: %q", release)
+	}
+	for _, o := range f.Groups {
+		if release != "" && o.ID != g.ID && o.Release == release {
+			return fmt.Errorf("release %s is %s's already — one group holds a release's work", release, o.ID)
+		}
+	}
+	g.Release = release
+	return nil
+}
+
+// ReleaseGroup is the group tied to a release, or nil.
+func (f *File) ReleaseGroup(release string) *Group {
+	for _, g := range f.Groups {
+		if g.Release == release {
+			return g
+		}
+	}
+	return nil
 }
 
 // itemExists says whether an id is a demand, a stage or a task of the file.
@@ -289,6 +322,9 @@ func renderGroups(b *strings.Builder, f *File) {
 	for _, g := range f.groupTree() {
 		done, total := Totals(f.GroupTasks(g.ID, false))
 		line := strings.Repeat("  ", f.Depth(g.ID)) + "- " + g.ID + " — " + g.Title + " — " + ratio(done, total) + ")"
+		if g.Release != "" {
+			line += " · release: " + g.Release
+		}
 		if len(g.Members) > 0 {
 			line += " · " + strings.Join(g.Members, ", ")
 		}
@@ -305,12 +341,12 @@ func parseGroup(line string, stack []string) (*Group, []string, error) {
 		return nil, stack, fmt.Errorf("group G-%s is indented under no group", m[2])
 	}
 	num, _ := strconv.Atoi(m[2])
-	g := &Group{ID: groupID(num), num: num, Title: m[3]}
+	g := &Group{ID: groupID(num), num: num, Title: m[3], Release: m[4]}
 	if depth > 0 {
 		g.Parent = stack[depth-1]
 	}
-	if m[4] != "" {
-		for _, id := range strings.Split(m[4], ", ") {
+	if m[5] != "" {
+		for _, id := range strings.Split(m[5], ", ") {
 			g.Members = append(g.Members, strings.TrimSpace(id))
 		}
 	}
@@ -351,6 +387,9 @@ type GroupRow struct {
 	// Unplanned is the weight of the work no plan listed, among the group's tasks.
 	Unplanned float64     `json:"unplanned,omitempty"`
 	Demands   []GroupPart `json:"demands,omitempty"`
+	// Spent and SpentEstimate are estimate against spent over the group's done tasks that say both.
+	Spent         float64 `json:"spent,omitempty"`
+	SpentEstimate float64 `json:"spent_estimate,omitempty"`
 }
 
 // GroupPart is a demand as a group holds it: its local progress — the tasks of it that fall in
@@ -380,6 +419,7 @@ func GroupView(f *File, only string) []GroupRow {
 		tasks := f.GroupTasks(g.ID, true)
 		done, total := Totals(tasks)
 		r := GroupRow{ID: g.ID, Title: g.Title, Parent: g.Parent, Depth: f.Depth(g.ID), Done: done, Total: total, Percent: Percent(done, total)}
+		r.Spent, r.SpentEstimate = SpentTotals(tasks)
 		for _, t := range tasks {
 			switch t.State {
 			case Todo:
@@ -445,7 +485,7 @@ func mergeGroups(base, out, theirs *File) {
 			if bg != nil && sameGroup(bg, tg) {
 				continue
 			}
-			out.Groups = append(out.Groups, &Group{ID: tg.ID, num: tg.num, Title: tg.Title, Parent: tg.Parent, Members: append([]string(nil), tg.Members...)})
+			out.Groups = append(out.Groups, &Group{ID: tg.ID, num: tg.num, Title: tg.Title, Parent: tg.Parent, Release: tg.Release, Members: append([]string(nil), tg.Members...)})
 			continue
 		}
 		var bm []string
@@ -455,6 +495,9 @@ func mergeGroups(base, out, theirs *File) {
 			}
 			if tg.Parent != bg.Parent && og.Parent == bg.Parent {
 				og.Parent = tg.Parent
+			}
+			if tg.Release != bg.Release && og.Release == bg.Release {
+				og.Release = tg.Release
 			}
 			bm = bg.Members
 		}
@@ -473,7 +516,7 @@ func mergeGroups(base, out, theirs *File) {
 
 // sameGroup says whether a group is as the base had it.
 func sameGroup(a, b *Group) bool {
-	return a.Title == b.Title && a.Parent == b.Parent && strings.Join(a.Members, ",") == strings.Join(b.Members, ",")
+	return a.Title == b.Title && a.Parent == b.Parent && a.Release == b.Release && strings.Join(a.Members, ",") == strings.Join(b.Members, ",")
 }
 
 // mergeSet is the three-way merge of two sides' members over the base's.
@@ -645,20 +688,22 @@ func treeTotal(tasks []*Task) TreeTotal {
 // stages that hold its part here, local beside global; the tasks put in it directly; its
 // members by kind; and the groups it holds — the plans before the subgroups.
 type TreeGroup struct {
-	ID        string            `json:"id"`
-	Title     string            `json:"title"`
-	Parent    string            `json:"parent,omitempty"`
-	Depth     int               `json:"depth"`
-	Done      float64           `json:"done"`
-	Total     float64           `json:"total"`
-	Percent   string            `json:"percent"`
-	Open      int               `json:"open"`
-	Doing     int               `json:"doing"`
-	Unplanned float64           `json:"unplanned,omitempty"`
-	Demands   []TreeGroupDemand `json:"demands"`
-	Tasks     []TreeTask        `json:"tasks"`
-	Members   []TreeMember      `json:"members"`
-	Groups    []*TreeGroup      `json:"groups"`
+	ID            string            `json:"id"`
+	Title         string            `json:"title"`
+	Parent        string            `json:"parent,omitempty"`
+	Depth         int               `json:"depth"`
+	Done          float64           `json:"done"`
+	Total         float64           `json:"total"`
+	Percent       string            `json:"percent"`
+	Open          int               `json:"open"`
+	Doing         int               `json:"doing"`
+	Unplanned     float64           `json:"unplanned,omitempty"`
+	Spent         float64           `json:"spent,omitempty"`
+	SpentEstimate float64           `json:"spent_estimate,omitempty"`
+	Demands       []TreeGroupDemand `json:"demands"`
+	Tasks         []TreeTask        `json:"tasks"`
+	Members       []TreeMember      `json:"members"`
+	Groups        []*TreeGroup      `json:"groups"`
 }
 
 // TreeGroupDemand is a demand as a group holds it, with its stages that hold work here.
@@ -672,6 +717,7 @@ type TreeTask struct {
 	ID     string  `json:"id"`
 	Title  string  `json:"title"`
 	Weight float64 `json:"weight"`
+	Spent  float64 `json:"spent,omitempty"`
 	State  State   `json:"state"`
 	Demand string  `json:"demand"`
 	Stage  string  `json:"stage,omitempty"`
@@ -715,7 +761,7 @@ func Tree(f *File) TreeView {
 	byID := map[string]*TreeGroup{}
 	for _, r := range GroupView(f, "") {
 		g := &TreeGroup{ID: r.ID, Title: r.Title, Parent: r.Parent, Depth: r.Depth, Done: r.Done, Total: r.Total, Percent: r.Percent,
-			Open: r.Open, Doing: r.Doing, Unplanned: r.Unplanned, Demands: []TreeGroupDemand{}, Tasks: []TreeTask{}, Members: []TreeMember{}, Groups: []*TreeGroup{}}
+			Open: r.Open, Doing: r.Doing, Unplanned: r.Unplanned, Spent: r.Spent, SpentEstimate: r.SpentEstimate, Demands: []TreeGroupDemand{}, Tasks: []TreeTask{}, Members: []TreeMember{}, Groups: []*TreeGroup{}}
 		own := map[*Task]bool{}
 		for _, m := range f.Group(r.ID).Members {
 			kind := f.kindOf(m)
@@ -726,7 +772,7 @@ func Tree(f *File) TreeView {
 			if kind == "task" {
 				if t := f.Task(m); t != nil {
 					d, st := f.placeOf(t)
-					g.Tasks = append(g.Tasks, TreeTask{ID: t.ID, Title: t.Title, Weight: t.Weight, State: t.State, Demand: d, Stage: st})
+					g.Tasks = append(g.Tasks, TreeTask{ID: t.ID, Title: t.Title, Weight: t.Weight, Spent: t.Spent, State: t.State, Demand: d, Stage: st})
 				}
 			}
 		}
@@ -777,6 +823,10 @@ func Tree(f *File) TreeView {
 	}
 	return v
 }
+
+// GroupsOf gives each demand, stage and task that falls in a group every group it is in, in
+// tree order (see itemGroups), for the views that filter by group: the roadmap, the board.
+func (f *File) GroupsOf() map[string][]string { return f.itemGroups() }
 
 // itemGroups gives each demand, stage and task the groups it is in, in tree order: a member's
 // own groups, the groups of the demand or stage that holds it, and every group above those.

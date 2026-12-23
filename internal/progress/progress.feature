@@ -175,3 +175,21 @@ Feature: DemandLedger — the project's progress file
     Given nested groups, the inner holding a stage and the outer a demand, then a task put in the inner and taken out
     When the tree is read
     Then the groups nest with their members, stages and loose task, each item lists its groups with the inherited ones, and the task taken out counts in ungrouped
+
+  @DMLDD-B26 @unit-level
+  Scenario: A done task records the effort it took beside its estimate
+    Given a task done with an effort and one done without, then a correction on one side of a merge
+    When the file is written, read, summarized, reopened and merged
+    Then the effort is on the line and read back, the summary gives estimate against spent, a reopened task keeps none, and the merge keeps the correction
+
+  @DMLDD-B27 @unit-level
+  Scenario: A group is tied to the release its work ships in
+    Given two groups
+    When the first is tied to a release, the second to the same one, to a name with spaces, and a missing group to any
+    Then only the first holds, it is written on the group's line and read back, a merge keeps the side that changed it, and an empty release unties it
+
+  @DMLDD-B28 @unit-level
+  Scenario: The items that lack what the project requires of new ones are listed
+    Given a demand with no plan, a task still estimated, a task in no group, a done task without its effort and a cancelled one
+    When the missing items are listed with every requirement, then with none
+    Then each is listed with its requirement and its fix, the cancelled task is not, and with nothing required nothing is

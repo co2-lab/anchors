@@ -437,3 +437,125 @@ func TestProgressCmd_tree(t *testing.T) {
 		t.Errorf("with no flag, the help: %s", out)
 	}
 }
+
+func TestProgressCmd_spent(t *testing.T) {
+	t.Run("LDCML-B16: done --spent and spent record the effort, and the summary shows it", func(t *testing.T) {})
+	root := progressProject(t, "hours")
+	mustProg(t, root, "add", "demand", "--plan", "plans/0012.md")
+	mustProg(t, root, "add", "task", "CHKPL-W01", "cart", "--weight", "3")
+	if out := mustProg(t, root, "done", "CHKPL-K01", "--by", "a", "--spent", "4"); !strings.Contains(out, "✓ CHKPL-K01 done by a · spent 4 hours") {
+		t.Errorf("done --spent: %s", out)
+	}
+	if out := mustProg(t, root, "summary"); !strings.Contains(out, "· spent 4 hours on work estimated at 3") {
+		t.Errorf("the summary: %s", out)
+	}
+	if out := mustProg(t, root, "spent", "CHKPL-K01", "2.5"); !strings.Contains(out, "✓ CHKPL-K01 spent 2.5 hours") {
+		t.Errorf("spent corrects it: %s", out)
+	}
+	if _, err := prog(t, root, "spent", "CHKPL-K01", "lots"); err == nil {
+		t.Error("an effort that is not a number is refused")
+	}
+}
+
+func TestProgressCmd_require(t *testing.T) {
+	t.Run("LDCML-B17: progress.require refuses a change that lacks what it asks, and missing lists the older items", func(t *testing.T) {})
+	root := progressProject(t, "hours")
+	mustProg(t, root, "add", "demand", "--plan", "plans/0012.md")
+	mustProg(t, root, "add", "task", "CHKPL-W01", "old", "--weight", "2", "--estimate")
+	mustProg(t, root, "done", "CHKPL-K01", "--by", "a")
+	yaml := "version: 8\nlayers: {}\nprogress:\n  unit: hours\n  require:\n    add_task: [weight, group]\n    done: [spent]\n    add_demand: [plan_dates]\n"
+	if err := os.WriteFile(filepath.Join(root, "anchors.yaml"), []byte(yaml), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct {
+		args []string
+		want string
+	}{
+		{[]string{"add", "task", "CHKPL-W01", "new", "--weight", "1"}, "needs --group <G-nn>"},
+		{[]string{"add", "task", "CHKPL-W01", "new", "--weight", "1", "--estimate", "--group", "G-01"}, "real --weight"},
+		{[]string{"done", "CHKPL-K01", "--by", "a"}, "--spent <n>"},
+		{[]string{"add", "demand", "loose"}, "needs --plan"},
+		{[]string{"add", "demand", "--plan", "plans/0012.md"}, "@start:"},
+	} {
+		_, err := prog(t, root, c.args...)
+		if err == nil || !strings.Contains(err.Error(), c.want) || !strings.Contains(err.Error(), "progress.require.") {
+			t.Errorf("%v is refused naming %q and the requirement: %v", c.args, c.want, err)
+		}
+	}
+	mustProg(t, root, "add", "group", "1.0.1")
+	if out := mustProg(t, root, "add", "task", "CHKPL-W01", "new", "--weight", "1", "--group", "G-01"); !strings.Contains(out, "(in G-01)") {
+		t.Errorf("--group puts the task in as it is born: %s", out)
+	}
+	out := mustProg(t, root, "missing")
+	for _, want := range []string{"add_task.weight", "anchors progress weigh CHKPL-K01", "add_task.group", "anchors progress put <G-nn> CHKPL-K01",
+		"done.spent", "anchors progress spent CHKPL-K01", "add_demand.plan_dates", "@start:"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("missing lists %q:\n%s", want, out)
+		}
+	}
+	if strings.Contains(out, "CHKPL-K02") {
+		t.Errorf("the task born with what is required is not listed:\n%s", out)
+	}
+	if out := mustProg(t, root, "missing", "--json"); !strings.Contains(out, `"need": "done.spent"`) {
+		t.Errorf("missing --json: %s", out)
+	}
+	if err := os.WriteFile(filepath.Join(root, "anchors.yaml"), []byte("version: 8\nlayers: {}\nprogress:\n  require:\n    done: [hours]\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := prog(t, root, "missing"); err == nil || !strings.Contains(err.Error(), `"hours" is not one of spent`) {
+		t.Errorf("an unknown requirement refuses the file: %v", err)
+	}
+}
+
+func TestProgressCmd_release(t *testing.T) {
+	t.Run("LDCML-B18: A group ships in a release roadmap.releases declares", func(t *testing.T) {})
+	root := progressProject(t, "hours")
+	if _, err := prog(t, root, "add", "group", "1.0.1", "--release", "1.0.1"); err == nil || !strings.Contains(err.Error(), "declares none") {
+		t.Errorf("with no release declared, it says where to declare it: %v", err)
+	}
+	yaml := "version: 8\nlayers: {}\nprogress:\n  unit: hours\nroadmap:\n  releases:\n    - name: 1.0.1\n      target: 2027-01\n    - name: 1.0.2\n"
+	if err := os.WriteFile(filepath.Join(root, "anchors.yaml"), []byte(yaml), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if out := mustProg(t, root, "add", "group", "1.0.1", "--release", "1.0.1"); !strings.Contains(out, "✓ group G-01 — 1.0.1 · release 1.0.1") {
+		t.Errorf("add group --release: %s", out)
+	}
+	if _, err := prog(t, root, "release", "G-01", "2.0"); err == nil || !strings.Contains(err.Error(), "declared: 1.0.1, 1.0.2") {
+		t.Errorf("an undeclared release names the declared: %v", err)
+	}
+	if out := mustProg(t, root, "release", "G-01", "1.0.2"); !strings.Contains(out, "✓ G-01 ships in 1.0.2") {
+		t.Errorf("release: %s", out)
+	}
+	if out := mustProg(t, root, "release", "G-01", "-"); !strings.Contains(out, "tied to no release") {
+		t.Errorf("release -: %s", out)
+	}
+}
+
+func TestProgressCmd_weighFromFile(t *testing.T) {
+	t.Run("LDCML-B19: weigh --from-file weighs many tasks at once, or none", func(t *testing.T) {})
+	root := progressProject(t, "hours")
+	mustProg(t, root, "add", "demand", "--plan", "plans/0012.md")
+	mustProg(t, root, "add", "task", "CHKPL-W01", "a", "--weight", "1", "--estimate")
+	mustProg(t, root, "add", "task", "CHKPL-W01", "b", "--weight", "1")
+	mustProg(t, root, "done", "CHKPL-K02", "--by", "x")
+	csv := filepath.Join(t.TempDir(), "w.csv")
+	os.WriteFile(csv, []byte("task,weight,spent\n# converted from points\nCHKPL-K01, 6\nCHKPL-K02,3,4\n"), 0o644)
+	if out := mustProg(t, root, "weigh", "--from-file", csv); !strings.Contains(out, "⚖ 2 task(s) weighed, 1 with the effort spent") {
+		t.Errorf("weigh --from-file: %s", out)
+	}
+	body, _ := os.ReadFile(filepath.Join(root, progress.FileName))
+	if !strings.Contains(string(body), "— a · 6\n") || !strings.Contains(string(body), "— b · 3 · done") || !strings.Contains(string(body), "· spent 4") {
+		t.Errorf("the weights and the effort written:\n%s", body)
+	}
+	os.WriteFile(csv, []byte("CHKPL-K01,9\nCHKPL-K01,2,5\n"), 0o644)
+	if _, err := prog(t, root, "weigh", "--from-file", csv); err == nil || !strings.Contains(err.Error(), "line 2") || !strings.Contains(err.Error(), "nothing was written") {
+		t.Errorf("a line that fails refuses the whole file: %v", err)
+	}
+	if body2, _ := os.ReadFile(filepath.Join(root, progress.FileName)); string(body2) != string(body) {
+		t.Error("nothing was written")
+	}
+	os.WriteFile(csv, []byte("CHKPL-K01;9\n"), 0o644)
+	if _, err := prog(t, root, "weigh", "--from-file", csv); err == nil || !strings.Contains(err.Error(), "line 1") {
+		t.Errorf("a line that does not read is refused with its number: %v", err)
+	}
+}

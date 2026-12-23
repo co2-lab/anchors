@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CNFGO
-  updated_at: 2026-12-22
+  updated_at: 2026-12-23
   layer: config
 -->
 # Config — loads the project's anchors.yaml, refuses what it cannot honour, and answers every setting with its default
@@ -88,6 +88,7 @@ patterns a spec governs.
 | `CNFGO-B67` | `evidence.no_side_effect` names, as the project writes them, what changes nothing a test observes: its `flags` — `@navigates` and `@dep[type]` when not given — and its spec `sections`; a list given replaces its default. (`NoSideEffectFlags`, `NoSideEffectSections`) |
 | `CNFGO-B68` | Every loaded configuration has the canonical `guidance` layer — `{README,CONTRIBUTING,AGENTS,CLAUDE}.md`, kind `doc`, regime `declarativo`, tag `guidance`, headless, with a priority above any declared pattern —, unless the project declares a layer of that name, which replaces it, or `guidance: false`; it is never written back by a save, it is not counted among the declared layers, and a catalog gate relates to it only when the gate carries its tag. (`CanonicalGuidance`, `IsCanonicalLayer`, `DeclaredLayers`, `LayerHeadless`) |
 | `CNFGO-B69` | A loaded configuration has the revision of its file (`Rev`), the same on every platform's line endings; a gate may declare `stale_on_config` — its judgment is about the configuration too —, and a project declaring a canonical gate keeps that from the catalog. (`Rev`) |
+| `CNFGO-B101` | `progress.require` names, per `anchors progress` command, what a change must carry. `add_task` takes `weight` (a real weight, not `--estimate`) and `group` (`--group`). `done` takes `spent` (`--spent`). `add_demand` takes `plan_dates` (a plan whose header declares `@start:` and `@target:`). A fact a command cannot carry refuses the file, naming the ones it can. Without the block, nothing is required. (`ProgressRequire`, `Requires`, `validateProgressRequire`) |
 | `CNFGO-B70` | `progress.unit` names what a task's weight measures; with none declared the unit is empty, and the progress file counts in `points`. (`ProgressUnit`, `ProgressConfig`) |
 | `CNFGO-B71` | A suite's `retry_on_load` reads its threshold as a multiple of the CPUs — `2x` when absent —, refusing a value that is not one, and its retries as `max` — 1 when absent. (`RetryOnLoad`, `Factor`, `Retries`) |
 | `CNFGO-B72` | A file's unit name is its basename without the longest suffix a layer adds to a unit's name — the part after `{{name}}` in a `derived.files` template, `{{ext}}` standing for any extension, or Anchors' `.spec.md` and `.feature` —, else without its last extension; the core knows no language's way to name a test. (`UnitName`) |

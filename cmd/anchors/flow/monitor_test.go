@@ -254,7 +254,7 @@ func TestMonitor_saysTheProgressSummary(t *testing.T) {
 	if out := run("--summary", "--summary-every", "1ns"); !strings.Contains(out, "▸ Progress — 0% (0/2 points)\n") {
 		t.Errorf("with summary_every past, the same summary again, with no was:\n%s", out)
 	}
-	if err := progress.Update(dir, "", func(f *progress.File) error { return f.Done("CHCKT-K01", "a", "2026-10-12") }); err != nil {
+	if err := progress.Update(dir, "", func(f *progress.File) error { return f.Done("CHCKT-K01", "a", "2026-10-12", 0) }); err != nil {
 		t.Fatal(err)
 	}
 	if out := run("--summary"); !strings.Contains(out, "▸ Progress — 100% (2/2 points) — was 0% (0/2)") {

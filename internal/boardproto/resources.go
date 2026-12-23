@@ -76,6 +76,10 @@ type Actual struct {
 type WorkTotal struct {
 	Done  float64 `json:"done"`
 	Total float64 `json:"total"`
+	// Spent is the effort the done tasks recorded, and SpentEstimate what those same tasks
+	// were estimated at: estimate against spent.
+	Spent         float64 `json:"spent,omitempty"`
+	SpentEstimate float64 `json:"spentEstimate,omitempty"`
 }
 
 // WorkTask is a piece of work of the progress (`anchors.task/v1`): its weight in the progress unit,
@@ -95,6 +99,10 @@ type WorkTask struct {
 	StartedAt string `json:"startedAt,omitempty"`
 	DoneAt    string `json:"doneAt,omitempty"`
 	By        string `json:"by,omitempty"`
+	// Spent is the effort a done task took, in the progress unit.
+	Spent float64 `json:"spent,omitempty"`
+	// Groups are the progress groups the task falls in, inherited ones counted, in tree order.
+	Groups []string `json:"groups,omitempty"`
 }
 
 // Dependency is an edge of the schedule (`anchors.dependency/v1`): to waits on from — FS,
@@ -113,6 +121,11 @@ type Release struct {
 	Target  string   `json:"target,omitempty"`
 	Shipped string   `json:"shipped,omitempty"`
 	Plans   []string `json:"plans"`
+	// Group is the progress group whose work ships in the release; Work and Actual are that
+	// work's weight, effort and real dates (the first task started, the last done).
+	Group  string     `json:"group,omitempty"`
+	Work   *WorkTotal `json:"work,omitempty"`
+	Actual *Actual    `json:"actual,omitempty"`
 }
 
 // Milestone is a point of the timeline (`anchors.milestone/v1`).

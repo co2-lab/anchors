@@ -2512,6 +2512,9 @@ func Load(path string) (*Config, error) {
 	if err := validateConcerns(c.Concerns); err != nil {
 		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
 	}
+	if err := validateProgressRequire(c.Progress); err != nil {
+		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
+	}
 	if err := validateMCP(c.MCP); err != nil {
 		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
 	}
@@ -4021,6 +4024,80 @@ func (c *Config) WithCanonicalLayers() *Config {
 type ProgressConfig struct {
 	// Unit names the weight of a task — points, hours, files —; empty is `points`.
 	Unit string `yaml:"unit,omitempty"`
+	// Require says what each change of `anchors progress` must carry, for the views the
+	// progress feeds (the roadmap, the board). See the type.
+	Require *ProgressRequire `yaml:"require,omitempty"`
+}
+
+// ProgressRequire names, per `anchors progress` command, the flags or facts a change must
+// carry; a change missing one is refused, saying what to add. Old items are not refused: the
+// doctor and `anchors progress missing` list them.
+type ProgressRequire struct {
+	// AddTask: `weight` — a real weight, not `--estimate`; `group` — `--group <G-nn>`, the
+	// group (a release) the task serves.
+	AddTask []string `yaml:"add_task,omitempty"`
+	// Done: `spent` — `--spent <n>`, the effort it took in progress.unit.
+	Done []string `yaml:"done,omitempty"`
+	// AddDemand: `plan_dates` — the demand develops a plan whose header declares `@start:` and
+	// `@target:`.
+	AddDemand []string `yaml:"add_demand,omitempty"`
+}
+
+// ProgressRequires are the facts each command can be required to carry.
+var ProgressRequires = map[string][]string{
+	"add_task":   {"weight", "group"},
+	"done":       {"spent"},
+	"add_demand": {"plan_dates"},
+}
+
+// Requires says whether the project requires the fact of the command (`add_task`, `done`,
+// `add_demand`).
+func (c *Config) Requires(command, fact string) bool {
+	if c == nil || c.Progress == nil || c.Progress.Require == nil {
+		return false
+	}
+	r := c.Progress.Require
+	var list []string
+	switch command {
+	case "add_task":
+		list = r.AddTask
+	case "done":
+		list = r.Done
+	case "add_demand":
+		list = r.AddDemand
+	}
+	for _, x := range list {
+		if x == fact {
+			return true
+		}
+	}
+	return false
+}
+
+// validateProgressRequire refuses a fact a command cannot be required to carry.
+func validateProgressRequire(p *ProgressConfig) error {
+	if p == nil || p.Require == nil {
+		return nil
+	}
+	check := func(cmd string, got []string) error {
+		ok := map[string]bool{}
+		for _, x := range ProgressRequires[cmd] {
+			ok[x] = true
+		}
+		for _, x := range got {
+			if !ok[x] {
+				return fmt.Errorf("progress.require.%s: %q is not one of %s", cmd, x, strings.Join(ProgressRequires[cmd], ", "))
+			}
+		}
+		return nil
+	}
+	if err := check("add_task", p.Require.AddTask); err != nil {
+		return err
+	}
+	if err := check("done", p.Require.Done); err != nil {
+		return err
+	}
+	return check("add_demand", p.Require.AddDemand)
 }
 
 // ProgressUnit is the unit of the tasks' weights the project names, or empty.

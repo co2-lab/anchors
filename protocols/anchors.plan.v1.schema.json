@@ -77,6 +77,14 @@
         },
         "total": {
           "type": "number"
+        },
+        "spent": {
+          "type": "number",
+          "description": "The effort the done tasks recorded, in the progress unit."
+        },
+        "spentEstimate": {
+          "type": "number",
+          "description": "The weight those same done tasks were estimated at."
         }
       },
       "required": [

@@ -103,3 +103,27 @@ Feature: LedgerCommand — anchors progress
     Given a demand with a stage put in a group
     When progress runs with --json, then with no flag
     Then the tree names its protocol, its unit, the group with the stage and the task's group, and with no flag the help
+
+  @LDCML-B16 @unit-level
+  Scenario: done --spent and spent record the effort, and the summary shows it
+    Given a task of 3 hours
+    When it is done with --spent 4, the summary printed, and spent corrects it, then with an effort that is no number
+    Then each says the effort, the summary gives 4 hours against 3 estimated, and the bad effort is refused
+
+  @LDCML-B17 @unit-level
+  Scenario: progress.require refuses a change that lacks what it asks, and missing lists the older items
+    Given a task added with an estimate and done without its effort, then anchors.yaml requiring a weight, a group, the effort and plan dates
+    When a task, a demand and a done are tried without them, then a task with its group, then missing
+    Then each is refused naming what to add, the task with its group goes in, and missing lists the old task and the plan with their commands
+
+  @LDCML-B18 @unit-level
+  Scenario: A group ships in a release roadmap.releases declares
+    Given a project that declares no release, then one that declares two
+    When a group is added with a release, then tied to an undeclared one, to the second, and untied
+    Then with none declared it says where to declare it, the undeclared one names the declared, and each change says what it did
+
+  @LDCML-B19 @unit-level
+  Scenario: weigh --from-file weighs many tasks at once, or none
+    Given a task with an estimate and a done task, and a file with a header, a comment and a line for each
+    When the file is applied, then a file whose second line fails, then one whose line does not read
+    Then both tasks take their weights and the done one its effort, the failing file writes nothing naming its line, and the bad line is refused

@@ -1,6 +1,6 @@
 <!-- @anchors
   code: BRJSB
-  updated_at: 2026-12-05
+  updated_at: 2026-12-23
   layer: comando
 -->
 # BoardJSON — `anchors board --json`, the board in the protocol anchors.board/v1
@@ -31,6 +31,7 @@ the progress file. Without `--json` the command shows its help.
 | `BRJSB-B02` | In github mode the board names the repository and holds its cards, as the GitHub collection reads them, in place of the local queue. (`collectGitHub`) |
 | `BRJSB-B03` | With `--from <board.json>`, github mode reads the cards of a board the collection already wrote — the pipeline's — and collects nothing. (`buildBoardFrom`, `buildBoardWith`) |
 | `BRJSB-B04` | `anchors board serve` serves the same live read in the protocol at `/board.v1.json`, with the project's plans, phases and progress; a read that fails is the error, given to the client. (`boardV1Handler`) |
+| `BRJSB-B05` | With progress groups, each phase carries the groups of the stage that develops it, each demand the groups it falls in, and each card that works a phase (`anchors:phase`) that phase's groups as `anchors:groups`, inherited ones counted, in tree order: a board filters its cards by the groups the progress tree (`anchors.progress/v1`) shows. What falls in no group carries none. (`boardGroups`) |
 
 ## Errors
 

@@ -2,7 +2,7 @@
 # @anchors
 #   code: BJFBR
 #   ref: BRJSB
-#   updated_at: 2026-12-05
+#   updated_at: 2026-12-23
 #   layer: feature
 
 @BRJSB
@@ -37,3 +37,9 @@ Feature: BoardJSON — anchors board --json, the board in the protocol anchors.b
     Given a live read with one card, and one that fails
     When /board.v1.json is asked
     Then the first answers the board in the protocol, and the second the error
+
+  @BRJSB-B05 @unit-level
+  Scenario: The phases, the demands and the cards that work a phase carry their progress groups
+    Given a plan's demand whose first stage is in a group inside another, and a card working each phase
+    When the board's groups are filled
+    Then the first phase and its card carry both groups in tree order, the second phase and its card none, and the demand none

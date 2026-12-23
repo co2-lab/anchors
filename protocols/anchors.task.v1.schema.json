@@ -54,6 +54,17 @@
     },
     "by": {
       "type": "string"
+    },
+    "spent": {
+      "type": "number",
+      "description": "The effort a done task took, in the progress unit."
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "The progress groups it falls in, inherited ones counted, in tree order."
     }
   }
 }

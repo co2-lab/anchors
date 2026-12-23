@@ -51,6 +51,9 @@ type Document struct {
 	Warnings     []string                `json:"warnings"`
 	// frozen are the demands a freeze covers: their work leaves the forecast.
 	frozen map[string]bool
+	// releaseGroup is the progress group each release's work is, and groupWork that work.
+	releaseGroup map[string]string
+	groupWork    func(group string) (*boardproto.WorkTotal, *boardproto.Actual)
 }
 
 // Contracts are the resources the roadmap carries.
@@ -306,10 +309,12 @@ func dateCommits(root string, plans []string) map[string][]string {
 // work: the first task started or done, the last one done once every task is.
 func (d *Document) tasksAndActuals(f *progress.File) {
 	type span struct {
-		start, end string
-		open       bool
-		done, all  float64
+		start, end         string
+		open               bool
+		done, all          float64
+		spent, spentWeight float64
 	}
+	in := f.GroupsOf()
 	spans := map[string]*span{}
 	note := func(key string, t *progress.Task, at string) {
 		s := spans[key]
@@ -324,6 +329,10 @@ func (d *Document) tasksAndActuals(f *progress.File) {
 		switch t.State {
 		case progress.Done:
 			s.done += t.Weight
+			if t.Spent > 0 {
+				s.spent += t.Spent
+				s.spentWeight += t.Weight
+			}
 			if at > s.end {
 				s.end = at
 			}
@@ -341,7 +350,7 @@ func (d *Document) tasksAndActuals(f *progress.File) {
 				at = t.At[:min(10, len(t.At))]
 			}
 			wt := boardproto.WorkTask{ID: t.ID, Demand: dm.ID, Plan: dm.Plan, Phase: phase, Title: t.Title, Weight: t.Weight,
-				Estimate: t.Estimate, Unplanned: t.Unplanned, State: stateName(t.State), By: t.By}
+				Estimate: t.Estimate, Unplanned: t.Unplanned, State: stateName(t.State), By: t.By, Spent: t.Spent, Groups: in[t.ID]}
 			switch t.State {
 			case progress.Doing:
 				wt.StartedAt = at
@@ -355,6 +364,9 @@ func (d *Document) tasksAndActuals(f *progress.File) {
 				}
 				d.frozen[dm.ID] = true
 				return
+			}
+			for _, g := range in[t.ID] {
+				note("group:"+g, t, at)
 			}
 			if dm.Plan != "" {
 				note(dm.Plan, t, at)
@@ -373,20 +385,42 @@ func (d *Document) tasksAndActuals(f *progress.File) {
 			}
 		}
 	}
-	apply := func(key string, dt *boardproto.Dates) {
+	measure := func(key string) (*boardproto.WorkTotal, *boardproto.Actual) {
 		s := spans[key]
 		if s == nil {
-			return
+			return nil, nil
 		}
-		dt.Work = &boardproto.WorkTotal{Done: s.done, Total: s.all}
+		w := &boardproto.WorkTotal{Done: s.done, Total: s.all, Spent: s.spent, SpentEstimate: s.spentWeight}
 		if s.start == "" && s.end == "" {
-			return
+			return w, nil
 		}
 		a := &boardproto.Actual{Start: s.start}
 		if !s.open && s.all > 0 {
 			a.End = s.end
 		}
-		dt.Actual = a
+		return w, a
+	}
+	apply := func(key string, dt *boardproto.Dates) {
+		dt.Work, dt.Actual = measure(key)
+	}
+	d.groupWork = func(group string) (*boardproto.WorkTotal, *boardproto.Actual) { return measure("group:" + group) }
+	d.releaseGroup = map[string]string{}
+	for _, g := range f.Groups {
+		if g.Release != "" {
+			d.releaseGroup[g.Release] = g.ID
+		}
+	}
+	// A phase falls in the groups of the stage that develops it.
+	stageOf := map[string]string{}
+	for _, dm := range f.Demands {
+		for _, st := range dm.Stages {
+			if dm.Plan != "" && st.Phase() != "" {
+				stageOf[dm.Plan+"#"+st.Phase()] = st.ID
+			}
+		}
+	}
+	for i := range d.Phases {
+		d.Phases[i].Groups = in[stageOf[d.Phases[i].Plan+"#"+d.Phases[i].Code]]
 	}
 	for i := range d.Plans {
 		apply(d.Plans[i].Path, &d.Plans[i].Dates)
@@ -420,7 +454,12 @@ func (d *Document) releases(cfg *config.Config, plans map[string][]string) {
 				ps = []string{}
 			}
 			sort.Strings(ps)
-			d.Releases = append(d.Releases, boardproto.Release{Name: r.Name, Start: r.Start, Target: r.Target, Shipped: r.Shipped, Plans: ps})
+			rel := boardproto.Release{Name: r.Name, Start: r.Start, Target: r.Target, Shipped: r.Shipped, Plans: ps}
+			if g := d.releaseGroup[r.Name]; g != "" {
+				rel.Group = g
+				rel.Work, rel.Actual = d.groupWork(g)
+			}
+			d.Releases = append(d.Releases, rel)
 		}
 	}
 	var names []string

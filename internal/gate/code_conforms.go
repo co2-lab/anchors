@@ -188,6 +188,13 @@ func ownCodeOff(block, content string, n mapx.Node, root string, cfg *config.Con
 	if ok || genericCandidate(own, n.ID, prefix, cfg) {
 		return own, nil, false, false
 	}
+	// A name too short to fill the code takes the letters of its folders (`code.FilledFromPath`):
+	// that code is the generator's, and the one to offer before the X-padded one.
+	if ok, filled := code.DerivableFromPath(own, names, n.ID, prefix); ok {
+		return own, nil, false, false
+	} else if len(filled) > 0 {
+		want = append(filled, want...)
+	}
 	// The history is read only for a code the file's names now do not give: a renamed file
 	// keeps the code it was born with, and asking git for every file would cost a process each.
 	if root != "" {
@@ -246,6 +253,11 @@ func freeCandidates(want []string, own string, n mapx.Node, g *mapx.Graph, cfg *
 func genericCandidate(own, p, prefix string, cfg *config.Config) bool {
 	if !cfg.DialectAt(p).IsGenericBasename(cfg.UnitName(p)) {
 		return false
+	}
+	if d := path.Dir(p); d != "." && d != "/" {
+		if c, ok := code.FilledFromPath(path.Base(d), d, prefix, len(own)); ok && c == own {
+			return true
+		}
 	}
 	for _, c := range code.GenericCandidates(p, prefix, len(own)) {
 		if c == own {

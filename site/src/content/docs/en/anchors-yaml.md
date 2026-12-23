@@ -381,6 +381,28 @@ default) and says how many wait; each later check takes the next batch.
 
 ---
 
+## `progress` — the unit of the weights, and what each change must carry
+
+```yaml
+progress:
+  unit: hours                     # what a task's weight measures; default points
+  require:                        # optional: what each `anchors progress` change must carry
+    add_task: [weight, group]     # a real --weight (not --estimate); --group <G-nn>
+    done: [spent]                 # --spent <n>, the effort it took, in the unit
+    add_demand: [plan_dates]      # a --plan whose header declares @start: and @target:
+```
+
+`unit` names what the weights measure: estimate (`--weight`) and effort spent (`done --spent`)
+are in it, one scale. `require` is for a project whose progress feeds the roadmap and the
+board: a change missing what it lists is refused, saying what to add. Items older than the
+requirement are not refused: `anchors doctor` warns of them (`progress-required-missing`) and
+`anchors progress missing` lists each with the command that fills it; `anchors progress weigh
+--from-file <csv>` (`task,weight[,spent]`) fills many at once. A group ships in a release of
+`roadmap.releases` with `anchors progress add group <title> --release <name>` or `anchors
+progress release <group> <name>`.
+
+---
+
 ## `roadmap` — releases, milestones and the working calendar
 
 ```yaml
@@ -405,7 +427,9 @@ their planned dates (`@start:`, `@target:`, `@release:` in the plan), the baseli
 git and the slip in days, the actual dates from the progress, the releases and milestones,
 and a linear forecast on the velocity of the last `forecast_weeks` weeks, walked over the
 working days and around the blocked windows. A date is a day, a month (2027-03), a quarter
-(2027-Q1), a half (2027-H1) or a year. Every field is optional.
+(2027-Q1), a half (2027-H1) or a year. Every field is optional. A release a progress group
+ships (`progress.require`, above) reads its work through the group: the weight done, the
+effort spent against the estimate, and the real start and end.
 
 ---
 

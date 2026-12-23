@@ -77,12 +77,27 @@
         },
         "total": {
           "type": "number"
+        },
+        "spent": {
+          "type": "number",
+          "description": "The effort the done tasks recorded, in the progress unit."
+        },
+        "spentEstimate": {
+          "type": "number",
+          "description": "The weight those same done tasks were estimated at."
         }
       },
       "required": [
         "done",
         "total"
       ]
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "The progress groups it falls in, inherited ones counted, in tree order."
     }
   }
 }

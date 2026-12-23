@@ -205,7 +205,7 @@ func (f *File) MigrateLegacy(rel, content, who, date string) (Migrated, error) {
 		}
 		m.Tasks++
 		if strings.ToLower(it[1]) == "x" {
-			if err := f.Done(tid, who, date); err != nil {
+			if err := f.Done(tid, who, date, 0); err != nil {
 				return m, err
 			}
 			m.Done++

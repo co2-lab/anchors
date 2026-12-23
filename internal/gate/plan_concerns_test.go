@@ -76,7 +76,7 @@ func TestPlanConcerns_skipsTheClosedPlan(t *testing.T) {
 	err := progress.Update(root, "", func(f *progress.File) error {
 		d, _ := f.AddDemand("Done", "plans/done.md")
 		task, _ := f.AddTask(d, "all of it", 1, false)
-		return f.Done(task, "agent:x", "2026-12-12")
+		return f.Done(task, "agent:x", "2026-12-12", 0)
 	})
 	if err != nil {
 		t.Fatal(err)

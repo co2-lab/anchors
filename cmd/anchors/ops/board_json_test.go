@@ -13,6 +13,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/co2-lab/anchors/internal/boardproto"
 	"github.com/co2-lab/anchors/internal/mapx"
 	"github.com/co2-lab/anchors/internal/progress"
 	"github.com/co2-lab/anchors/internal/queue"
@@ -38,7 +39,7 @@ func boardProject(t *testing.T, yaml string) string {
 	d, _ := f.AddDemand("Base", "plans/01-base.md")
 	a, _ := f.AddTask(d, "first", 2, false)
 	_, _ = f.AddTask(d, "second", 2, false)
-	_ = f.Done(a, "w", "2026-12-03")
+	_ = f.Done(a, "w", "2026-12-03", 0)
 	if err := os.WriteFile(progress.Path(root), []byte(progress.Render(f)), 0o644); err != nil {
 		t.Fatal(err)
 	}
@@ -144,5 +145,38 @@ func TestBoardServe_protocol(t *testing.T) {
 	bad(rec, httptest.NewRequest("GET", "/board.v1.json", nil))
 	if rec.Code != 502 || !strings.Contains(rec.Body.String(), "rate limited") {
 		t.Errorf("a failed read: %d %s", rec.Code, rec.Body.String())
+	}
+}
+
+func TestBoardJSON_groups(t *testing.T) {
+	t.Run("BRJSB-B05: The phases, the demands and the cards that work a phase carry their progress groups", func(t *testing.T) {})
+	root := t.TempDir()
+	plan := "<!-- @anchors\n  code: PLANX\n-->\n# Base plan\n\n## PLANX-W01 — The tree\n\n## PLANX-W02 — The ruler\n"
+	f := &progress.File{Unit: "points"}
+	d, err := f.PlanDemand("plans/01-base.md", plan, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	outer, _ := f.AddGroup("Portal", "")
+	inner, _ := f.AddGroup("1.0.1", outer)
+	if _, err := f.Put(inner, d+"-W01"); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(progress.Path(root), []byte(progress.Render(f)), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	b := &boardproto.Board{
+		Phases:   []boardproto.Phase{{Code: "PLANX-W01"}, {Code: "PLANX-W02"}},
+		Progress: &boardproto.Progress{Demands: []boardproto.Demand{{ID: d}}},
+		Tickets:  []boardproto.Ticket{{ID: "github:#1", Phase: "PLANX-W01"}, {ID: "github:#2", Phase: "PLANX-W02"}},
+	}
+	boardGroups(root, b)
+	want := outer + "," + inner // in tree order
+	if strings.Join(b.Phases[0].Groups, ",") != want || len(b.Phases[1].Groups) != 0 ||
+		strings.Join(b.Tickets[0].Groups, ",") != want || len(b.Tickets[1].Groups) != 0 {
+		t.Errorf("the phase in the inner group and the card that works it carry both groups, the other none: %+v %+v", b.Phases, b.Tickets)
+	}
+	if len(b.Progress.Demands[0].Groups) != 0 {
+		t.Errorf("a demand only one of whose stages is grouped falls in no group: %+v", b.Progress.Demands[0])
 	}
 }

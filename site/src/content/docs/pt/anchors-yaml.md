@@ -385,6 +385,28 @@ esperam; cada check seguinte pega o próximo lote.
 
 ---
 
+## `progress` — a unidade dos pesos, e o que cada mudança precisa levar
+
+```yaml
+progress:
+  unit: hours                     # o que o peso de uma tarefa mede; padrão points
+  require:                        # opcional: o que cada mudança do `anchors progress` leva
+    add_task: [weight, group]     # um --weight de verdade (não --estimate); --group <G-nn>
+    done: [spent]                 # --spent <n>, o esforço que levou, na unidade
+    add_demand: [plan_dates]      # um --plan cujo cabeçalho declara @start: e @target:
+```
+
+`unit` diz o que os pesos medem: a estimativa (`--weight`) e o esforço gasto (`done --spent`)
+ficam nela, numa régua só. `require` é para o projeto cujo progresso alimenta o roadmap e o
+board: a mudança que não traz o que ele lista é recusada, dizendo o que falta. Itens mais
+antigos que a exigência não são recusados: o `anchors doctor` avisa deles
+(`progress-required-missing`) e o `anchors progress missing` lista cada um com o comando que o
+preenche; o `anchors progress weigh --from-file <csv>` (`task,weight[,spent]`) preenche muitos
+de uma vez. Um grupo é entregue numa versão do `roadmap.releases` com `anchors progress add
+group <título> --release <nome>` ou `anchors progress release <grupo> <nome>`.
+
+---
+
 ## `roadmap` — versões, marcos e o calendário de trabalho
 
 ```yaml
@@ -409,7 +431,9 @@ as datas planejadas (`@start:`, `@target:`, `@release:` no plano), a linha de ba
 git e o desvio em dias, as datas realizadas do progresso, as versões e marcos, e uma
 previsão linear pela velocidade das últimas `forecast_weeks` semanas, contada nos dias úteis
 e contornando as janelas bloqueadas. Uma data é um dia, um mês (2027-03), um trimestre
-(2027-Q1), um semestre (2027-H1) ou um ano. Todo campo é opcional.
+(2027-Q1), um semestre (2027-H1) ou um ano. Todo campo é opcional. Uma versão que um grupo
+do progresso entrega (`progress`, acima) lê o seu trabalho pelo grupo: o peso feito, o
+esforço gasto contra o estimado, e o início e o fim reais.
 
 ---
 

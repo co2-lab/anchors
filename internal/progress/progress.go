@@ -60,6 +60,9 @@ type Task struct {
 	At        string `json:"at,omitempty"`     // when it was started or done
 	By        string `json:"by,omitempty"`     // who started or did it
 	Reason    string `json:"reason,omitempty"` // why it was cancelled
+	// Spent is the effort a done task took, in the file's unit, beside its weight — the
+	// estimate. Zero: not recorded.
+	Spent float64 `json:"spent,omitempty"`
 }
 
 // Stage is an optional step of a demand, holding some of its tasks.
@@ -109,7 +112,7 @@ var (
 	stageRE  = regexp.MustCompile(`^### (` + idCode + `)-` + config.PhaseLetter + `(\d{2,}) — (.+) — (?:\d+%|—) \([0-9.]+/[0-9.]+\)$`)
 	taskRE   = regexp.MustCompile(`^- \[([ ~x-])\] (` + idCode + `)-` + config.TaskLetter + `(\d{2,}) — (.+)$`)
 	doingRE  = regexp.MustCompile(`^doing since (\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2})?) by (\S+)$`)
-	doneRE   = regexp.MustCompile(`^done (\S+) by (\S+)$`)
+	doneRE   = regexp.MustCompile(`^done (\S+) by (\S+)(?: · spent ([0-9.]+))?$`)
 )
 
 // sumOf is the sum the file carries of its content.
@@ -255,6 +258,13 @@ func parseTask(line string, legacy bool) (*Task, string, error) {
 		case t.State == Done && doneRE.MatchString(rest):
 			mm := doneRE.FindStringSubmatch(rest)
 			t.At, t.By = mm[1], mm[2]
+			if mm[3] != "" {
+				sp, err := strconv.ParseFloat(mm[3], 64)
+				if err != nil || sp <= 0 {
+					return nil, "", fmt.Errorf("task %s: spent %q is not a positive number", t.ID, mm[3])
+				}
+				t.Spent = sp
+			}
 		case t.State == Cancelled && strings.HasPrefix(rest, "cancelled: "):
 			t.Reason = strings.TrimPrefix(rest, "cancelled: ")
 		default:
@@ -366,6 +376,9 @@ func taskLine(t *Task) string {
 		line += " · doing since " + t.At + " by " + t.By
 	case Done:
 		line += " · done " + t.At + " by " + t.By
+		if t.Spent > 0 {
+			line += " · spent " + weightText(t.Spent)
+		}
 	case Cancelled:
 		line += " · cancelled: " + t.Reason
 	}
@@ -627,8 +640,8 @@ func (f *File) Start(id, who, date string, take bool) error {
 	return nil
 }
 
-// Done marks a task done by who.
-func (f *File) Done(id, who, date string) error {
+// Done marks a task done by who; spent, when positive, is the effort it took, in the file's unit.
+func (f *File) Done(id, who, date string, spent float64) error {
 	t, err := f.task(id)
 	if err != nil {
 		return err
@@ -636,8 +649,39 @@ func (f *File) Done(id, who, date string) error {
 	if t.State == Cancelled {
 		return fmt.Errorf("%s is cancelled — reopen it first", id)
 	}
-	t.State, t.By, t.At, t.Reason = Done, who, date, ""
+	if spent < 0 {
+		return fmt.Errorf("the effort spent must be positive")
+	}
+	t.State, t.By, t.At, t.Reason, t.Spent = Done, who, date, "", spent
 	return nil
+}
+
+// SetSpent records, or corrects, the effort a done task took, in the file's unit.
+func (f *File) SetSpent(id string, spent float64) error {
+	t, err := f.task(id)
+	if err != nil {
+		return err
+	}
+	if t.State != Done {
+		return fmt.Errorf("%s is not done — the effort spent is recorded when it is: `anchors progress done %s --spent <n>`", id, id)
+	}
+	if spent <= 0 {
+		return fmt.Errorf("the effort spent must be positive")
+	}
+	t.Spent = spent
+	return nil
+}
+
+// SpentTotals are the effort spent on the done tasks and the weight those tasks were
+// estimated at, over the tasks whose effort was recorded.
+func SpentTotals(tasks []*Task) (spent, estimated float64) {
+	for _, t := range tasks {
+		if t.State == Done && t.Spent > 0 {
+			spent += t.Spent
+			estimated += t.Weight
+		}
+	}
+	return spent, estimated
 }
 
 // Reopen puts a task back to do.
@@ -646,7 +690,7 @@ func (f *File) Reopen(id string) error {
 	if err != nil {
 		return err
 	}
-	t.State, t.By, t.At, t.Reason = Todo, "", "", ""
+	t.State, t.By, t.At, t.Reason, t.Spent = Todo, "", "", "", 0
 	return nil
 }
 
@@ -659,7 +703,7 @@ func (f *File) Cancel(id, reason string) error {
 	if err := checkText("reason", reason); err != nil {
 		return err
 	}
-	t.State, t.By, t.At, t.Reason = Cancelled, "", "", strings.TrimSpace(reason)
+	t.State, t.By, t.At, t.Reason, t.Spent = Cancelled, "", "", strings.TrimSpace(reason), 0
 	return nil
 }
 
@@ -924,6 +968,10 @@ type Row struct {
 	Unplanned float64 `json:"unplanned,omitempty"`
 	// Frozen is the freeze that covers the demand's plan: the row is out of the counted total.
 	Frozen string `json:"frozen,omitempty"`
+	// Spent is the effort recorded on its done tasks, and SpentEstimate the weight those same
+	// tasks were estimated at: estimate against spent, over the tasks that say both.
+	Spent         float64 `json:"spent,omitempty"`
+	SpentEstimate float64 `json:"spent_estimate,omitempty"`
 }
 
 // Settled says whether a row has nothing in motion to detail: all of it done, or none of it
@@ -971,6 +1019,7 @@ func Summary(f *File) []Row {
 	row := func(id, title, plan, frozen string, stage bool, tasks []*Task) Row {
 		done, total := Totals(tasks)
 		r := Row{ID: id, Title: title, Plan: plan, Stage: stage, Done: done, Total: total, Percent: Percent(done, total), Frozen: frozen}
+		r.Spent, r.SpentEstimate = SpentTotals(tasks)
 		for _, t := range tasks {
 			switch t.State {
 			case Todo:
@@ -1168,10 +1217,10 @@ func mergeDemand(bd, od, td *Demand) {
 
 // mergeTask brings their change of one task into ours.
 func mergeTask(bt, ot, tt *Task) {
-	theirsMoved := bt == nil || tt.State != bt.State || tt.By != bt.By || tt.Reason != bt.Reason
-	oursMoved := bt == nil || ot.State != bt.State || ot.By != bt.By || ot.Reason != bt.Reason
+	theirsMoved := bt == nil || tt.State != bt.State || tt.By != bt.By || tt.Reason != bt.Reason || tt.Spent != bt.Spent
+	oursMoved := bt == nil || ot.State != bt.State || ot.By != bt.By || ot.Reason != bt.Reason || ot.Spent != bt.Spent
 	if theirsMoved && (!oursMoved || stateRank(tt.State) > stateRank(ot.State)) {
-		ot.State, ot.By, ot.At, ot.Reason = tt.State, tt.By, tt.At, tt.Reason
+		ot.State, ot.By, ot.At, ot.Reason, ot.Spent = tt.State, tt.By, tt.At, tt.Reason, tt.Spent
 	}
 	if bt != nil && (tt.Weight != bt.Weight || tt.Estimate != bt.Estimate) && ot.Weight == bt.Weight && ot.Estimate == bt.Estimate {
 		ot.Weight, ot.Estimate = tt.Weight, tt.Estimate
@@ -1184,4 +1233,50 @@ func mergeTask(bt, ot, tt *Task) {
 // IsFile says whether a text is a progress file Anchors wrote: it opens with its header.
 func IsFile(text string) bool {
 	return strings.HasPrefix(strings.ReplaceAll(text, "\r\n", "\n"), headerLine+"\n") || IsLegacyFile(text)
+}
+
+// --- what the project's requirements find missing ---
+
+// MissingItem is an item of the file that lacks a fact the project requires of new ones: the
+// item, what it lacks, and the command that fills it.
+type MissingItem struct {
+	ID   string `json:"id"`
+	Need string `json:"need"` // the requirement, as progress.require names it: add_task.weight, done.spent…
+	Fix  string `json:"fix"`
+}
+
+// Missing lists the items that predate the project's requirements: requires says whether a
+// command's fact is required, dated whether a plan's path declares its start and target. A
+// cancelled task and a frozen demand are history, and are left alone.
+func Missing(f *File, requires func(command, fact string) bool, dated func(string) bool) []MissingItem {
+	var out []MissingItem
+	in := f.itemGroups()
+	for _, d := range f.Demands {
+		if d.Frozen != "" {
+			continue
+		}
+		if requires("add_demand", "plan_dates") {
+			switch {
+			case d.Plan == "":
+				out = append(out, MissingItem{d.ID, "add_demand.plan_dates", "anchors progress replan " + d.ID + " <plan with @start: and @target:>"})
+			case dated != nil && !dated(d.Plan):
+				out = append(out, MissingItem{d.ID, "add_demand.plan_dates", "add `@start: <date>` and `@target: <date>` before the first phase of " + d.Plan})
+			}
+		}
+		for _, t := range d.AllTasks() {
+			if t.State == Cancelled {
+				continue
+			}
+			if requires("add_task", "weight") && t.Estimate {
+				out = append(out, MissingItem{t.ID, "add_task.weight", "anchors progress weigh " + t.ID + " <n>"})
+			}
+			if requires("add_task", "group") && len(in[t.ID]) == 0 {
+				out = append(out, MissingItem{t.ID, "add_task.group", "anchors progress put <G-nn> " + t.ID})
+			}
+			if requires("done", "spent") && t.State == Done && t.Spent <= 0 {
+				out = append(out, MissingItem{t.ID, "done.spent", "anchors progress spent " + t.ID + " <n>"})
+			}
+		}
+	}
+	return out
 }

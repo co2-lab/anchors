@@ -1908,6 +1908,22 @@ func TestProgressUnit(t *testing.T) {
 	}
 }
 
+func TestProgressRequire(t *testing.T) {
+	t.Run("CNFGO-B101: progress.require names what each progress command must carry", func(t *testing.T) {})
+	c := &Config{Progress: &ProgressConfig{Require: &ProgressRequire{AddTask: []string{"group"}, Done: []string{"spent"}}}}
+	if !c.Requires("add_task", "group") || c.Requires("add_task", "weight") || !c.Requires("done", "spent") ||
+		c.Requires("add_demand", "plan_dates") || (&Config{}).Requires("done", "spent") || (*Config)(nil).Requires("done", "spent") {
+		t.Error("each command requires what it lists, and nothing without progress.require")
+	}
+	if err := validateProgressRequire(c.Progress); err != nil {
+		t.Error(err)
+	}
+	err := validateProgressRequire(&ProgressConfig{Require: &ProgressRequire{AddTask: []string{"weight", "owner"}}})
+	if err == nil || !strings.Contains(err.Error(), `progress.require.add_task: "owner" is not one of weight, group`) {
+		t.Errorf("an unknown fact refuses the file, naming the known: %v", err)
+	}
+}
+
 func TestRetryOnLoad(t *testing.T) {
 	t.Run("CNFGO-B71: A suite's retry on load reads its threshold and its retries", func(t *testing.T) {})
 	if f, err := (RetryOnLoad{}).Factor(); err != nil || f != 2 || (RetryOnLoad{}).Retries() != 1 {

@@ -26,7 +26,8 @@ it, and anchors.renames.yaml keeps the way from each old id.
   anchors progress add stage CHKOP "Payment"
   anchors progress add task CHKOP-W01 "refund rules" --weight 5
   anchors progress start CHKOP-K04      (held by you; --take to take another agent's)
-  anchors progress done CHKOP-K04
+  anchors progress done CHKOP-K04 [--spent 6]   the effort it took, beside its weight
+  anchors progress spent CHKOP-K04 6    record or correct it later
   anchors progress reopen CHKOP-K04 | cancel CHKOP-K04 --reason "…" | weigh CHKOP-K04 8
   anchors progress rename CHKOP-W02 "Payment"  a new title; the id and the history stay
 
@@ -54,6 +55,15 @@ across groups, and the project's total is still its demands'.
   anchors progress groups [G-01] [--json]   each group with its progress, and each demand in it
                                             with its local progress beside its global one
   anchors progress rename G-02 "…" | drop G-02  (its groups go up a level; its work stays)
+
+What a project needs of each change, for the views its progress feeds (the roadmap, the
+board), it requires in anchors.yaml — a change missing it is refused, saying what to add:
+  progress:
+    require:
+      add_task: [weight, group]   # a real --weight, not --estimate; --group <G-nn>
+      done: [spent]               # --spent <n>
+      add_demand: [plan_dates]    # a --plan whose header declares @start: and @target:
+  anchors progress missing [--json]   the items older than the requirement, each with its fix
 
 Only these commands write the file: it is never edited by hand, and a hand edit is refused.
 Each change takes the file's lock, so agents working at once lose nothing.
@@ -102,12 +112,12 @@ anchors progress cancel <task> --reason <why> [flags]
 
 ### `anchors progress done`
 
-Mark a task done.
+Mark a task done, with the effort it took.
 
 #### Uso
 
 ```bash
-anchors progress done <task> [flags]
+anchors progress done <task> [--spent <n>] [flags]
 ```
 
 #### Flags
@@ -115,6 +125,7 @@ anchors progress done <task> [flags]
 | Flag | Padrão | O que faz |
 | --- | --- | --- |
 | `--by` |  | who (default: this agent's identity) |
+| `--spent` | `0` | the effort it took, in progress.unit — beside its weight, the estimate |
 
 ### `anchors progress drop`
 
@@ -142,6 +153,22 @@ anchors progress groups [group] [flags]
 | --- | --- | --- |
 | `--json` |  | print JSON |
 
+### `anchors progress missing`
+
+The items that lack what progress.require asks of new ones, each with the command that fills it.
+
+#### Uso
+
+```bash
+anchors progress missing [--json] [flags]
+```
+
+#### Flags
+
+| Flag | Padrão | O que faz |
+| --- | --- | --- |
+| `--json` |  | print JSON |
+
 ### `anchors progress move`
 
 Take a task to another stage of its demand; its id and history stay.
@@ -160,6 +187,16 @@ Put work in a group — as many groups as it serves; a group put in moves inside
 
 ```bash
 anchors progress put <group> <demand|stage|task|group>... [flags]
+```
+
+### `anchors progress release`
+
+Tie a group to the release its work ships in (- unties it).
+
+#### Uso
+
+```bash
+anchors progress release <group> <release|-> [flags]
 ```
 
 ### `anchors progress rename`
@@ -207,6 +244,16 @@ anchors progress show [demand] [flags]
 | Flag | Padrão | O que faz |
 | --- | --- | --- |
 | `--json` |  | print JSON |
+
+### `anchors progress spent`
+
+Record or correct the effort a done task took, in progress.unit.
+
+#### Uso
+
+```bash
+anchors progress spent <task> <n> [flags]
+```
 
 ### `anchors progress start`
 
@@ -269,13 +316,19 @@ anchors progress unplanned <task> [--undo] [flags]
 
 ### `anchors progress weigh`
 
-Set a task's weight.
+Set a task's weight, or many at once from a file.
 
 #### Uso
 
 ```bash
-anchors progress weigh <task> <weight> [flags]
+anchors progress weigh <task> <weight> | --from-file <csv> [flags]
 ```
+
+#### Flags
+
+| Flag | Padrão | O que faz |
+| --- | --- | --- |
+| `--from-file` |  | a CSV of task,weight[,spent] — one task a line, `#` a comment —, applied at once or not at all |
 
 ## A fila de trabalho — família
 

@@ -15,7 +15,7 @@ The plugin's MCP server (`anchors mcp`) offers each tool below. Each one answers
 | run `anchors check` with a file list, or read `.anchors/check-changed.txt` | `check` | `anchors check --changed` |
 | pick the next rule code and edit the spec, the feature and the test | `rule_add` | `anchors rule add <unit> "<rule>"` |
 | `git mv` a unit's files one by one | `unit_move`, `unit_rename` | `anchors unit move\|rename` |
-| read or edit `anchors.progress.md` | `progress` | `anchors progress summary\|show\|start\|done` |
+| read or edit `anchors.progress.md` | `progress` | `anchors progress summary\|show\|start\|done [--spent n]`; `progress --json` (the tree), `progress missing` (what progress.require lacks) |
 | check the message, run the tests, the check and `git commit` one by one | `close` | `anchors close -m "<message>"` |
 | ask whether the branch would pass its merge | `ready` | `anchors ready` |
 | answer a pending judgment with a multi-line report | `judge_pending`, `judge` | `anchors judge --pending`, `anchors judge <target> …` |

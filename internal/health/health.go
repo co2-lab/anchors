@@ -30,6 +30,7 @@ import (
 	"github.com/co2-lab/anchors/internal/initx"
 	"github.com/co2-lab/anchors/internal/mapx"
 	"github.com/co2-lab/anchors/internal/progress"
+	"github.com/co2-lab/anchors/internal/roadmap"
 	"github.com/co2-lab/anchors/internal/scan"
 )
 
@@ -92,6 +93,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkGovernanceOpportunities(g, cfg)...)
 	r.Findings = append(r.Findings, checkSpecSections(g, cfg, root)...)
 	r.Findings = append(r.Findings, checkLooseDemands(root)...)
+	r.Findings = append(r.Findings, checkProgressRequired(cfg, root)...)
 	r.Findings = append(r.Findings, checkSlowOnCommit(cfg)...)
 	r.Findings = append(r.Findings, checkMinVersion(cfg)...)
 	r.Findings = append(r.Findings, checkSignalsUntracked(root)...)
@@ -973,6 +975,48 @@ func checkPlanNeeds(g *mapx.Graph) []Finding {
 // counted against nothing, or split in two counts. No gate sees it, since the progress file is
 // confronted only for being intact; the doctor says it once, with the way out. Warn: the
 // progress the project reads is not the one it has.
+// checkProgressRequired warns, per requirement of progress.require, of the items older than it
+// that lack what it asks: how many, the first ones, and where the commands that fill them are.
+func checkProgressRequired(cfg *config.Config, root string) []Finding {
+	if root == "" || cfg == nil || cfg.Progress == nil || cfg.Progress.Require == nil {
+		return nil
+	}
+	if _, err := os.Stat(progress.Path(root)); err != nil {
+		return nil
+	}
+	f, err := progress.Load(root)
+	if err != nil {
+		return nil
+	}
+	dated := func(plan string) bool {
+		b, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(plan)))
+		if err != nil {
+			return false
+		}
+		m, _ := roadmap.PlanMarks(string(b))
+		return m.Start != "" && m.Target != ""
+	}
+	by := map[string][]string{}
+	var needs []string
+	for _, it := range progress.Missing(f, cfg.Requires, dated) {
+		if by[it.Need] == nil {
+			needs = append(needs, it.Need)
+		}
+		by[it.Need] = append(by[it.Need], it.ID)
+	}
+	var out []Finding
+	for _, n := range needs {
+		ids := by[n]
+		first := ids
+		if len(first) > 3 {
+			first = first[:3]
+		}
+		out = append(out, Finding{"progress-required-missing", Warn, "progress.require." + n,
+			i18n.T("health.progress_required_missing", len(ids), n, strings.Join(first, ", "))})
+	}
+	return out
+}
+
 func checkLooseDemands(root string) []Finding {
 	if root == "" {
 		return nil

@@ -26,6 +26,46 @@
       "items": {
         "type": "string"
       }
+    },
+    "group": {
+      "type": "string",
+      "description": "The progress group whose work ships in the release."
+    },
+    "work": {
+      "type": "object",
+      "properties": {
+        "done": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "spent": {
+          "type": "number",
+          "description": "The effort the done tasks recorded, in the progress unit."
+        },
+        "spentEstimate": {
+          "type": "number",
+          "description": "The weight those same done tasks were estimated at."
+        }
+      },
+      "required": [
+        "done",
+        "total"
+      ]
+    },
+    "actual": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date"
+        },
+        "end": {
+          "type": "string",
+          "format": "date"
+        }
+      }
     }
   }
 }

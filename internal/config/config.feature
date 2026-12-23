@@ -2,7 +2,7 @@
 # @anchors
 #   code: CNFTC
 #   ref: CNFGO
-#   updated_at: 2026-12-22
+#   updated_at: 2026-12-23
 #   layer: feature
 
 @CNFGO
@@ -477,6 +477,12 @@ Feature: Config — loads the project's anchors.yaml, refuses what it cannot hon
     Given the same anchors.yaml with LF and with CRLF line endings, and one changed
     When each is loaded
     Then the first two have the same revision, the third another
+
+  @CNFGO-B101 @unit-level
+  Scenario: progress.require names what each progress command must carry
+    Given a configuration requiring the group of a new task and the effort of a done one
+    When each command's facts are asked, and a fact no command carries is declared
+    Then only the listed facts are required, and the unknown one refuses the file naming the known ones
 
   @CNFGO-B70 @unit-level
   Scenario: The progress unit

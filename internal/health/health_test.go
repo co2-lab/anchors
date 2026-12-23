@@ -1184,3 +1184,26 @@ func TestProgressFormatV1(t *testing.T) {
 		t.Errorf("a file of the codes: nothing: %+v", got)
 	}
 }
+
+func TestCheckProgressRequired(t *testing.T) {
+	t.Run("DCTRO-B49: Items older than progress.require that lack what it asks are reported", func(t *testing.T) {})
+	root := t.TempDir()
+	f := &progress.File{Unit: "hours"}
+	d, _ := f.AddDemand("Loose", "")
+	a, _ := f.AddTask(d, "a", 2, false)
+	b, _ := f.AddTask(d, "b", 1, false)
+	_ = f.Done(a, "x", "2026-12-23", 0)
+	_ = f.Done(b, "x", "2026-12-23", 3)
+	if err := os.WriteFile(progress.Path(root), []byte(progress.Render(f)), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	cfg := &config.Config{Progress: &config.ProgressConfig{Require: &config.ProgressRequire{Done: []string{"spent"}}}}
+	got := checkProgressRequired(cfg, root)
+	if len(got) != 1 || got[0].Check != "progress-required-missing" || got[0].Subject != "progress.require.done.spent" ||
+		got[0].Severity != Warn || !strings.Contains(got[0].Detail, a) || strings.Contains(got[0].Detail, b) {
+		t.Errorf("the done task without its effort is reported: %+v", got)
+	}
+	if got := checkProgressRequired(&config.Config{}, root); len(got) != 0 {
+		t.Errorf("without progress.require, nothing: %+v", got)
+	}
+}

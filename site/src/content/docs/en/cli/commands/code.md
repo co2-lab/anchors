@@ -71,7 +71,10 @@ with `@code-chosen: <why>` in its header is no fix.
   anchors code fix --skip WDGTX-B1000          # fix everything else
 
 --only and --skip take codes (the wrong one as written), paths and path globs; --skip wins.
-The map is rebuilt after writing.
+A renamed code follows its mentions across the project, except into a file --skip names and
+the history — the progress file and the push reviews, which say what was, under the code of
+the time: those are left as written and listed, with the bare mentions, file:line, in --dry
+too. The map is rebuilt after writing.
 ```
 
 #### Usage

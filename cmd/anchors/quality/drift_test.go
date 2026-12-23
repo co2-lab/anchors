@@ -58,7 +58,7 @@ func driftFixture(t *testing.T) (string, *mapx.Graph, *config.Config) {
 	if err := progress.Update(root, "", func(f *progress.File) error {
 		d, _ := f.AddDemand("Closed", "plans/closed.md")
 		tk, _ := f.AddTask(d, "all", 1, false)
-		return f.Done(tk, "agent:x", "2026-12-12")
+		return f.Done(tk, "agent:x", "2026-12-12", 0)
 	}); err != nil {
 		t.Fatal(err)
 	}

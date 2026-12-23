@@ -256,6 +256,12 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     When the doctor reads the configuration
     Then only the first is a comments-without-strings warning, naming the entry and how to declare strings
 
+  @DCTRO-B49 @unit-level
+  Scenario: Items older than progress.require that lack what it asks are reported
+    Given a project requiring the effort spent on done tasks, with one done task that recorded it and one that did not
+    When the doctor runs, then without the requirement
+    Then the task without its effort is warned under progress.require.done.spent, and without the requirement nothing is
+
   @DCTRO-B48 @unit-level
   Scenario: An agents' setup with MCP servers and not Anchors' is noted
     Given an .mcp.json with another server, then with anchors mcp, then the plugin recommended

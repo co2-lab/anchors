@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:9158c289cfc25d19 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:2211a55b753cbe94 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1176,6 +1176,14 @@ is what the test proves.
 
 - [progress --json answers anchors.progress/v1](layers/comando.md#ldcml--ledgercommand--anchors-progress-the-only-writer-of-the-projects-progress-file) `LDCML-B15`
 
+- [done --spent and spent record the effort, and the summary shows it](layers/comando.md#ldcml--ledgercommand--anchors-progress-the-only-writer-of-the-projects-progress-file) `LDCML-B16`
+
+- [progress.require refuses a change that lacks what it asks, and missing lists the older items](layers/comando.md#ldcml--ledgercommand--anchors-progress-the-only-writer-of-the-projects-progress-file) `LDCML-B17`
+
+- [A group ships in a release roadmap.releases declares](layers/comando.md#ldcml--ledgercommand--anchors-progress-the-only-writer-of-the-projects-progress-file) `LDCML-B18`
+
+- [weigh --from-file weighs many tasks at once, or none](layers/comando.md#ldcml--ledgercommand--anchors-progress-the-only-writer-of-the-projects-progress-file) `LDCML-B19`
+
 - [queue lists the live tasks with the hygiene hints](layers/comando.md#wrquw--workqueue--list-pull-close-and-discard-the-work-from-the-local-queue-or-from-the-board) `WRQUW-B01`
 
 - [next claims the next task in local mode](layers/comando.md#wrquw--workqueue--list-pull-close-and-discard-the-work-from-the-local-queue-or-from-the-board) `WRQUW-B02`
@@ -2103,6 +2111,8 @@ is what the test proves.
 - [--from reads the board the collection already wrote](layers/comando.md#brjsb--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1) `BRJSB-B03`
 
 - [board serve serves the protocol beside the page](layers/comando.md#brjsb--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1) `BRJSB-B04`
+
+- [The phases, the demands and the cards that work a phase carry their progress groups](layers/comando.md#brjsb--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1) `BRJSB-B05`
 
 - [The live payload says it is live and stamps the read time](layers/comando.md#brsrb--boardserve--the-board-page-served-locally-with-live-state-read-from-the-host-only-when-something-changed) `BRSRB-B01`
 
@@ -4081,6 +4091,8 @@ is what the test proves.
 - [The canonical guidance layer](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B68`
 
 - [The configuration's revision](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B69`
+
+- [progress.require names what each progress command must carry](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B101`
 
 - [The progress unit](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B70`
 
@@ -8142,6 +8154,8 @@ is what the test proves.
 
 - [A comments entry with markers and no strings is warned of](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B39`
 
+- [Items older than progress.require that lack what it asks are reported](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B49`
+
 - [An agents' setup with MCP servers and not Anchors' is noted](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B48`
 
 - [A dialect with tests and no case template is noted](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B47`
@@ -8806,6 +8820,12 @@ is what the test proves.
 
 - [The tree is the whole progress as anchors.progress/v1](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B25`
 
+- [A done task records the effort it took beside its estimate](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B26`
+
+- [A group is tied to the release its work ships in](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B27`
+
+- [The items that lack what the project requires of new ones are listed](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B28`
+
 - [A review is written as an entry](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them) `PSHRV-B01`
 
 - [The file is read back into its entries](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them) `PSHRV-B02`
@@ -8995,6 +9015,8 @@ is what the test proves.
 - [A progress file edited by hand leaves the roadmap with no task and a warning](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1) `RDMPO-E01`
 
 - [A plan with no history has no baseline, an unreadable one is skipped](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1) `RDMPO-E02`
+
+- [A release reads its work through its group, and tasks and phases carry their groups](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1) `RDMPO-B10`
 
 - [A runner under the project that no record accounts for is a run found running](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs) `MNTRS-B01`
 

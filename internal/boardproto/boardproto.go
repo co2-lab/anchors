@@ -93,6 +93,8 @@ type Phase struct {
 	Plan      string   `json:"plan"`
 	Title     string   `json:"title"`
 	DependsOn []string `json:"dependsOn"`
+	// Groups are the progress groups the phase's stage falls in, inherited ones counted.
+	Groups []string `json:"groups,omitempty"`
 	Dates
 }
 
@@ -134,6 +136,9 @@ type Ticket struct {
 	Phase        string    `json:"anchors:phase,omitempty"`
 	Needs        []string  `json:"anchors:needs,omitempty"`
 	Labels       []string  `json:"anchors:labels,omitempty"`
+	// Groups are the progress groups of the phase the card works (anchors:phase), inherited
+	// ones counted: a board filters its cards by the groups the progress tree shows.
+	Groups []string `json:"anchors:groups,omitempty"`
 	// What the board's state says of the card (CRDSS): its flow, since when it is in its
 	// column, the stays it passed through, what holds it and since when, the last time it was
 	// worked, the question it asks a person and the answer. A card waiting for a person stays in
@@ -202,6 +207,8 @@ type Demand struct {
 	Done    float64 `json:"done"`
 	Total   float64 `json:"total"`
 	Percent float64 `json:"percent"`
+	// Groups are the progress groups the demand falls in, inherited ones counted.
+	Groups []string `json:"groups,omitempty"`
 }
 
 // New is an empty board of the mode.

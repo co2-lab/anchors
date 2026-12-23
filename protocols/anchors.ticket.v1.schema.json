@@ -217,6 +217,13 @@
           "type": "string"
         }
       }
+    },
+    "anchors:groups": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "The progress groups of the phase the card works, inherited ones counted, in tree order."
     }
   }
 }

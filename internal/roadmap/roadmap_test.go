@@ -79,7 +79,7 @@ func project(t *testing.T) (string, *mapx.Graph, string) {
 		b, _ := f.AddTask(stage, "invoice api", 2, false)
 		c, _ := f.AddTask(stage, "fix a helper", 1, false)
 		_ = f.MarkUnplanned(c, true)
-		if err := f.Done(a, "agent:x", "2026-12-01"); err != nil {
+		if err := f.Done(a, "agent:x", "2026-12-01", 0); err != nil {
 			return err
 		}
 		return f.Start(b, "agent:y", "2026-12-03", false)
@@ -282,5 +282,46 @@ func TestBuild_noHistory(t *testing.T) {
 	r2, g2, _ := project(t)
 	if p := planOf(build(t, r2, g2, &config.Config{}, "no-such-rev"), "plans/billing.md"); p.Baseline != nil {
 		t.Errorf("an unknown revision gives no baseline: %+v", p.Baseline)
+	}
+}
+
+func TestBuild_releaseGroup(t *testing.T) {
+	t.Run("RDMPO-B10: A release reads its work through its group, and tasks and phases carry their groups", func(t *testing.T) {})
+	root, g, _ := project(t)
+	if err := progress.Update(root, "", func(f *progress.File) error {
+		gid, err := f.AddGroup("1.0.1", "")
+		if err != nil {
+			return err
+		}
+		if err := f.SetRelease(gid, "v2"); err != nil {
+			return err
+		}
+		d := f.Demands[0]
+		if _, err := f.Put(gid, d.ID+"-W01"); err != nil {
+			return err
+		}
+		return f.SetSpent(d.Stages[0].Tasks[0].ID, 4)
+	}); err != nil {
+		t.Fatal(err)
+	}
+	cfg := &config.Config{Roadmap: &config.Roadmap{Releases: []config.RoadmapRelease{{Name: "v2", Target: "2027-03"}}}}
+	d := build(t, root, g, cfg, "")
+	r := d.Releases[0]
+	if r.Group != "G-01" || r.Work == nil || r.Work.Done != 3 || r.Work.Total != 6 || r.Work.Spent != 4 || r.Work.SpentEstimate != 3 ||
+		r.Actual == nil || r.Actual.Start != "2026-12-01" || r.Actual.End != "" {
+		t.Errorf("the release's work, effort and real dates through its group: %+v %+v %+v", r, r.Work, r.Actual)
+	}
+	for _, tk := range d.Tasks {
+		if tk.Title == "invoice model" && (tk.Spent != 4 || len(tk.Groups) != 1 || tk.Groups[0] != "G-01") {
+			t.Errorf("the task carries its effort and its group: %+v", tk)
+		}
+	}
+	for _, ph := range d.Phases {
+		if ph.Code == "BLLNG-W01" && (len(ph.Groups) != 1 || ph.Groups[0] != "G-01") {
+			t.Errorf("the phase carries its stage's group: %+v", ph)
+		}
+		if ph.Code == "BLLNG-W02" && len(ph.Groups) != 0 {
+			t.Errorf("a phase in no group carries none: %+v", ph)
+		}
 	}
 }

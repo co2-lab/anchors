@@ -47,7 +47,7 @@ func trackPlan(t *testing.T, root, plan, legacy string) {
 				return err
 			}
 			if strings.ToLower(m[1]) == "x" {
-				if err := f.Done(id, "agent", "2026-10-12"); err != nil {
+				if err := f.Done(id, "agent", "2026-10-12", 0); err != nil {
 					return err
 				}
 			}

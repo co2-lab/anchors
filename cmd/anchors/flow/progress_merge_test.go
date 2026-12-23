@@ -144,7 +144,7 @@ func TestProgressMergeCmd_mergesTheProgressFileByID(t *testing.T) {
 	d, _ := base.AddDemand("A", "")
 	_, _ = base.AddTask(d, "first", 1, false)
 	ours, _ := progress.Parse(progress.Render(base))
-	_ = ours.Done("AXXXX-K01", "a", "2026-10-12")
+	_ = ours.Done("AXXXX-K01", "a", "2026-10-12", 0)
 	theirs, _ := progress.Parse(progress.Render(base))
 	_, _ = theirs.AddTask(d, "second", 2, false)
 	writeFile(t, dir, "base", progress.Render(base))

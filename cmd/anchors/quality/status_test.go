@@ -472,7 +472,7 @@ func TestStatus_showsProgress(t *testing.T) {
 		d, _ := f.AddDemand("Checkout", "")
 		_, _ = f.AddTask(d, "a", 1, false)
 		_, _ = f.AddTask(d, "b", 1, false)
-		return f.Done("CHCKT-K01", "x", "2026-10-12")
+		return f.Done("CHCKT-K01", "x", "2026-10-12", 0)
 	}); err != nil {
 		t.Fatal(err)
 	}

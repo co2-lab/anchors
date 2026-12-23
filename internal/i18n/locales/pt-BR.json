@@ -787,6 +787,7 @@
   "health.missing_signal.lcov": "%d arquivo(s) de código e NENHUMA cobertura ingerida — sem ela não se distingue código exercitado de código nunca executado. Rode `anchors ingest --lcov <arquivo>`",
   "health.missing_signal.mutation": "nenhum sinal de mutação ingerido. É o único sinal que responde se o teste PROVA a linha. Rode a ferramenta de mutação e `anchors ingest --mutation <relatório>`",
   "health.missing_signal.mutation_partial": "%d de %d arquivo(s) com sinal de mutação — o resto do código não tem essa prova",
+  "health.progress_required_missing": "%d item(ns) são anteriores a progress.require.%s e não o têm (%s…) — `anchors progress missing` lista cada um com o comando que o preenche",
   "health.progress_format_v1": "%s está no formato v1 (D13, D13.S1, D13.T310): ainda é lido, convertido ao carregar, mas `anchors migrate` o grava com os códigos (CHKOP, CHKOP-W01, CHKOP-K310) e registra velho → novo em anchors.renames.yaml",
   "health.demand_plan_missing": "o plano %s de %s não está no disco — `anchors progress replan` aponta a demanda para o caminho do plano, ou `anchors progress drop` a remove quando não tem tarefa",
   "health.demand_plan_shared": "o plano %s é desenvolvido por %s e de novo por %s — mova as tarefas da segunda (`anchors progress move`) e remova-a com `anchors progress drop`",
