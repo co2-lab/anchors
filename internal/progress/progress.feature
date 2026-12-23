@@ -169,3 +169,9 @@ Feature: DemandLedger — the project's progress file
     Given a group holding another
     When the outer is put inside the inner, an unknown item is put in, a member not in the group is taken out, and a file whose group holds an unknown item is read
     Then each is refused, naming the cause
+
+  @DMLDD-B25 @unit-level
+  Scenario: The tree is the whole progress as anchors.progress/v1
+    Given nested groups, the inner holding a stage and the outer a demand, then a task put in the inner and taken out
+    When the tree is read
+    Then the groups nest with their members, stages and loose task, each item lists its groups with the inherited ones, and the task taken out counts in ungrouped

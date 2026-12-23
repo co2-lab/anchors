@@ -38,6 +38,8 @@ marked so it is seen:
   anchors progress drop CHKOP-W08               remove a stage left with no task
   anchors progress drop CHKOP                   remove a demand with no task — born by mistake
   anchors progress replan CHKOP plans/x.md      point a demand at another plan (one plan, one demand)
+  anchors progress --json               the whole progress as anchors.progress/v1: the total, the
+                                        groups as a tree, the demands with their stages
   anchors progress summary              the demands and their stages, with their progress
   anchors progress show [CHKOP] [--json]  every task
 Both warn of a demand whose plan is gone or developed by another demand, with the way out.
@@ -67,6 +69,7 @@ anchors progress [flags]
 
 | Flag | Default | What it does |
 | --- | --- | --- |
+| `--json` |  | print the whole progress as anchors.progress/v1: the total, the groups as a tree, the demands with their stages |
 | `--root` | `.` | project root |
 
 ## Subcommands

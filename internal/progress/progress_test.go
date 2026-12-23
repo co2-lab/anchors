@@ -5,6 +5,7 @@
 package progress
 
 import (
+	"encoding/json"
 	"errors"
 	"os"
 	"path/filepath"
@@ -941,4 +942,72 @@ func TestGroups_refused(t *testing.T) {
 	if _, err := Parse(body + "<!-- anchors:progress sum=" + sumOf(body) + " -->\n"); err == nil || !strings.Contains(err.Error(), "holds ZZZZZ") {
 		t.Errorf("a file whose group names nothing: %v", err)
 	}
+}
+
+func TestTree(t *testing.T) {
+	t.Run("DMLDD-B25: The tree is the whole progress as anchors.progress/v1", func(t *testing.T) {})
+	f, outer, inner := grouped(t)
+	if _, err := f.Put(inner, "CHCKT-W01"); err != nil {
+		t.Fatal(err)
+	}
+	bugs := f.Demands[1].ID
+	if _, err := f.Put(outer, bugs); err != nil {
+		t.Fatal(err)
+	}
+	v := Tree(f)
+	if v.Protocol != "anchors.progress/v1" || v.Total.Done != 2 || v.Total.Total != 9 || v.Total.Open != 3 {
+		t.Fatalf("the total: %+v", v.Total)
+	}
+	if len(v.Groups) != 1 || v.Groups[0].ID != outer || len(v.Groups[0].Groups) != 1 || v.Groups[0].Groups[0].ID != inner {
+		t.Fatalf("the groups nest: %+v", v.Groups)
+	}
+	o, i := v.Groups[0], v.Groups[0].Groups[0]
+	if len(o.Members) != 1 || o.Members[0] != (TreeMember{bugs, "demand"}) || o.Total != 5 {
+		t.Errorf("the outer holds the demand and the inner's work: %+v", o)
+	}
+	if len(i.Members) != 1 || i.Members[0] != (TreeMember{"CHCKT-W01", "stage"}) || i.Percent != "50%" || i.Parent != outer || len(i.Groups) != 0 {
+		t.Errorf("the inner holds the stage: %+v", i)
+	}
+	if len(v.Demands) != 2 || len(v.Demands[0].Stages) != 2 || strings.Join(v.Demands[0].Stages[0].In, ",") != outer+","+inner || len(v.Demands[0].In) != 0 || v.Demands[1].In[0] != outer {
+		t.Errorf("the demands with their stages and groups, the inherited ones counted: %+v", v.Demands)
+	}
+	if strings.Contains(string(mustJSON(t, v.Demands)), `"tasks"`) {
+		t.Error("the demands carry no tasks")
+	}
+	// A stage's part in a group, beside the whole stage's.
+	if gd := i.Demands; len(gd) != 1 || len(gd[0].Stages) != 1 || gd[0].Stages[0].ID != "CHCKT-W01" || gd[0].Stages[0].Total != 4 || gd[0].GlobalTotal != 8 {
+		t.Errorf("the group's stages of each demand: %+v", gd)
+	}
+	// A task put in a group directly; what falls in no group.
+	task := f.Demands[0].Stages[1].Tasks[0]
+	if _, err := f.Put(inner, task.ID); err != nil {
+		t.Fatal(err)
+	}
+	v = Tree(f)
+	i = v.Groups[0].Groups[0]
+	if len(i.Tasks) != 1 || i.Tasks[0].ID != task.ID || i.Tasks[0].Stage != "CHCKT-W02" || i.Tasks[0].Demand != "CHCKT" {
+		t.Errorf("the loose task: %+v", i.Tasks)
+	}
+	if strings.Join(v.In[task.ID], ",") != outer+","+inner || v.Ungrouped.Total != 0 {
+		t.Errorf("the task's groups, and nothing left out: %v %+v", v.In[task.ID], v.Ungrouped)
+	}
+	if _, err := f.Take(inner, task.ID); err != nil {
+		t.Fatal(err)
+	}
+	if v = Tree(f); v.Ungrouped.Total != 4 || v.Ungrouped.Open != 1 || v.In[task.ID] != nil {
+		t.Errorf("a task in no group counts in ungrouped: %+v", v.Ungrouped)
+	}
+	b, _ := json.Marshal(Tree(&File{}))
+	if !strings.Contains(string(b), `"groups":[]`) || !strings.Contains(string(b), `"demands":[]`) || !strings.Contains(string(b), `"in":{}`) {
+		t.Errorf("an empty file answers empty lists, never null: %s", b)
+	}
+}
+
+func mustJSON(t *testing.T, v any) []byte {
+	t.Helper()
+	b, err := json.Marshal(v)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return b
 }

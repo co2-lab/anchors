@@ -595,3 +595,269 @@ func sortIDs(ids []string) {
 		return num(a) < num(b)
 	})
 }
+
+// --- the tree, anchors.progress/v1 ---
+
+// TreeProtocol names the shape of Tree, for a reader that checks it before using it.
+const TreeProtocol = "anchors.progress/v1"
+
+// TreeView is the whole progress as one versioned answer: the project's total and what falls
+// in no group, the groups as a tree, the demands with their stages, and the groups each item
+// is in.
+type TreeView struct {
+	Protocol  string       `json:"protocol"`
+	Unit      string       `json:"unit"`
+	Total     TreeTotal    `json:"total"`
+	Ungrouped TreeTotal    `json:"ungrouped"`
+	Groups    []*TreeGroup `json:"groups"`
+	Demands   []TreeDemand `json:"demands"`
+	// In gives each demand, stage and task that falls in a group the groups it is in, in tree
+	// order: those it is put in, those its demand or stage is put in, and the groups above them.
+	In map[string][]string `json:"in"`
+}
+
+// TreeTotal is a counted progress: frozen demands left out.
+type TreeTotal struct {
+	Done    float64 `json:"done"`
+	Total   float64 `json:"total"`
+	Percent string  `json:"percent"`
+	Open    int     `json:"open"`
+	Doing   int     `json:"doing"`
+}
+
+func treeTotal(tasks []*Task) TreeTotal {
+	var t TreeTotal
+	t.Done, t.Total = Totals(tasks)
+	t.Percent = Percent(t.Done, t.Total)
+	for _, x := range tasks {
+		switch x.State {
+		case Todo:
+			t.Open++
+		case Doing:
+			t.Open++
+			t.Doing++
+		}
+	}
+	return t
+}
+
+// TreeGroup is a group with its progress; the demands its own members fall in, each with the
+// stages that hold its part here, local beside global; the tasks put in it directly; its
+// members by kind; and the groups it holds — the plans before the subgroups.
+type TreeGroup struct {
+	ID        string            `json:"id"`
+	Title     string            `json:"title"`
+	Parent    string            `json:"parent,omitempty"`
+	Depth     int               `json:"depth"`
+	Done      float64           `json:"done"`
+	Total     float64           `json:"total"`
+	Percent   string            `json:"percent"`
+	Open      int               `json:"open"`
+	Doing     int               `json:"doing"`
+	Unplanned float64           `json:"unplanned,omitempty"`
+	Demands   []TreeGroupDemand `json:"demands"`
+	Tasks     []TreeTask        `json:"tasks"`
+	Members   []TreeMember      `json:"members"`
+	Groups    []*TreeGroup      `json:"groups"`
+}
+
+// TreeGroupDemand is a demand as a group holds it, with its stages that hold work here.
+type TreeGroupDemand struct {
+	GroupPart
+	Stages []GroupPart `json:"stages"`
+}
+
+// TreeTask is a task put in a group directly, with where it lives.
+type TreeTask struct {
+	ID     string  `json:"id"`
+	Title  string  `json:"title"`
+	Weight float64 `json:"weight"`
+	State  State   `json:"state"`
+	Demand string  `json:"demand"`
+	Stage  string  `json:"stage,omitempty"`
+}
+
+// TreeMember is a member of a group: its id, and whether it is a demand, a stage or a task.
+type TreeMember struct {
+	ID   string `json:"id"`
+	Kind string `json:"kind"`
+}
+
+// TreeDemand is a demand's summary row, the groups it is in, and its stages.
+type TreeDemand struct {
+	Row
+	In     []string    `json:"groups"`
+	Stages []TreeStage `json:"stages"`
+}
+
+// TreeStage is a stage's summary row and the groups it is in.
+type TreeStage struct {
+	Row
+	In []string `json:"groups"`
+}
+
+// Tree is the whole progress as anchors.progress/v1.
+func Tree(f *File) TreeView {
+	v := TreeView{Protocol: TreeProtocol, Unit: f.Unit, Groups: []*TreeGroup{}, Demands: []TreeDemand{}, In: map[string][]string{}}
+	counted := f.CountedTasks()
+	v.Total = treeTotal(counted)
+	in := f.itemGroups()
+	var loose []*Task
+	for _, t := range counted {
+		if len(in[t.ID]) == 0 {
+			loose = append(loose, t)
+		}
+	}
+	v.Ungrouped = treeTotal(loose)
+	for id, gs := range in {
+		v.In[id] = gs
+	}
+	byID := map[string]*TreeGroup{}
+	for _, r := range GroupView(f, "") {
+		g := &TreeGroup{ID: r.ID, Title: r.Title, Parent: r.Parent, Depth: r.Depth, Done: r.Done, Total: r.Total, Percent: r.Percent,
+			Open: r.Open, Doing: r.Doing, Unplanned: r.Unplanned, Demands: []TreeGroupDemand{}, Tasks: []TreeTask{}, Members: []TreeMember{}, Groups: []*TreeGroup{}}
+		own := map[*Task]bool{}
+		for _, m := range f.Group(r.ID).Members {
+			kind := f.kindOf(m)
+			g.Members = append(g.Members, TreeMember{m, kind})
+			for _, t := range f.memberTasks(m) {
+				own[t] = true
+			}
+			if kind == "task" {
+				if t := f.Task(m); t != nil {
+					d, st := f.placeOf(t)
+					g.Tasks = append(g.Tasks, TreeTask{ID: t.ID, Title: t.Title, Weight: t.Weight, State: t.State, Demand: d, Stage: st})
+				}
+			}
+		}
+		for _, part := range r.Demands {
+			gd := TreeGroupDemand{GroupPart: part, Stages: []GroupPart{}}
+			if d := f.Demand(part.ID); d != nil {
+				for _, st := range d.Stages {
+					var local []*Task
+					for _, t := range st.Tasks {
+						if own[t] {
+							local = append(local, t)
+						}
+					}
+					if len(local) == 0 {
+						continue
+					}
+					ld, lt := Totals(local)
+					sd, stt := Totals(st.Tasks)
+					gd.Stages = append(gd.Stages, GroupPart{ID: st.ID, Title: st.Title, Done: ld, Total: lt, Percent: Percent(ld, lt),
+						GlobalDone: sd, GlobalTotal: stt, GlobalPercent: Percent(sd, stt), Frozen: d.Frozen})
+				}
+			}
+			g.Demands = append(g.Demands, gd)
+		}
+		byID[r.ID] = g
+		if p := byID[r.Parent]; r.Parent != "" && p != nil {
+			p.Groups = append(p.Groups, g)
+		} else {
+			v.Groups = append(v.Groups, g)
+		}
+	}
+	groupsOf := func(id string) []string {
+		if in[id] == nil {
+			return []string{}
+		}
+		return in[id]
+	}
+	var cur *TreeDemand
+	for _, r := range Summary(f) {
+		if !r.Stage {
+			v.Demands = append(v.Demands, TreeDemand{Row: r, In: groupsOf(r.ID), Stages: []TreeStage{}})
+			cur = &v.Demands[len(v.Demands)-1]
+			continue
+		}
+		if cur != nil {
+			cur.Stages = append(cur.Stages, TreeStage{Row: r, In: groupsOf(r.ID)})
+		}
+	}
+	return v
+}
+
+// itemGroups gives each demand, stage and task the groups it is in, in tree order: a member's
+// own groups, the groups of the demand or stage that holds it, and every group above those.
+func (f *File) itemGroups() map[string][]string {
+	direct := map[string]map[string]bool{}
+	mark := func(id, g string) {
+		if direct[id] == nil {
+			direct[id] = map[string]bool{}
+		}
+		for x := f.Group(g); x != nil; x = f.Group(x.Parent) {
+			direct[id][x.ID] = true
+			if x.Parent == "" {
+				break
+			}
+		}
+	}
+	for _, g := range f.Groups {
+		for _, m := range g.Members {
+			mark(m, g.ID)
+		}
+	}
+	order := f.groupTree()
+	out := map[string][]string{}
+	put := func(id string, from ...string) {
+		set := map[string]bool{}
+		for _, s := range from {
+			for g := range direct[s] {
+				set[g] = true
+			}
+		}
+		for _, g := range order {
+			if set[g.ID] {
+				out[id] = append(out[id], g.ID)
+			}
+		}
+	}
+	for _, d := range f.Demands {
+		put(d.ID, d.ID)
+		for _, t := range d.Tasks {
+			put(t.ID, t.ID, d.ID)
+		}
+		for _, st := range d.Stages {
+			put(st.ID, st.ID, d.ID)
+			for _, t := range st.Tasks {
+				put(t.ID, t.ID, st.ID, d.ID)
+			}
+		}
+	}
+	return out
+}
+
+// placeOf is the demand and, when it has one, the stage that hold a task.
+func (f *File) placeOf(t *Task) (string, string) {
+	for _, d := range f.Demands {
+		for _, x := range d.Tasks {
+			if x == t {
+				return d.ID, ""
+			}
+		}
+		for _, st := range d.Stages {
+			for _, x := range st.Tasks {
+				if x == t {
+					return d.ID, st.ID
+				}
+			}
+		}
+	}
+	return "", ""
+}
+
+// kindOf says what an item of the file is: a demand, a stage or a task.
+func (f *File) kindOf(id string) string {
+	if f.Demand(id) != nil {
+		return "demand"
+	}
+	for _, d := range f.Demands {
+		for _, s := range d.Stages {
+			if s.ID == id {
+				return "stage"
+			}
+		}
+	}
+	return "task"
+}

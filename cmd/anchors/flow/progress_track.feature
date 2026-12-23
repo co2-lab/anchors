@@ -97,3 +97,9 @@ Feature: LedgerCommand — anchors progress
     Given a project whose progress file is of format v1
     When a command is given an old task id
     Then the change is made on the task it names now, and the new id is said
+
+  @LDCML-B15 @unit-level
+  Scenario: progress --json answers anchors.progress/v1
+    Given a demand with a stage put in a group
+    When progress runs with --json, then with no flag
+    Then the tree names its protocol, its unit, the group with the stage and the task's group, and with no flag the help

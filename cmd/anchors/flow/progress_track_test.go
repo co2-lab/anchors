@@ -408,3 +408,32 @@ func TestProgressCmd_oldID(t *testing.T) {
 		t.Errorf("said: %s", out)
 	}
 }
+
+func TestProgressCmd_tree(t *testing.T) {
+	t.Run("LDCML-B15: progress --json answers anchors.progress/v1", func(t *testing.T) {})
+	root := progressProject(t, "hours")
+	mustProg(t, root, "add", "demand", "--plan", "plans/0012.md")
+	mustProg(t, root, "add", "task", "CHKPL-W01", "cart", "--weight", "3")
+	mustProg(t, root, "add", "group", "Portal")
+	mustProg(t, root, "put", "G-01", "CHKPL-W01")
+	out := mustProg(t, root, "--json")
+	var v struct {
+		Protocol string `json:"protocol"`
+		Unit     string `json:"unit"`
+		Groups   []struct {
+			ID      string `json:"id"`
+			Demands []struct {
+				ID     string                `json:"id"`
+				Stages []struct{ ID string } `json:"stages"`
+			} `json:"demands"`
+		} `json:"groups"`
+		In map[string][]string `json:"in"`
+	}
+	if err := json.Unmarshal([]byte(out), &v); err != nil || v.Protocol != "anchors.progress/v1" || v.Unit != "hours" ||
+		len(v.Groups) != 1 || v.Groups[0].Demands[0].Stages[0].ID != "CHKPL-W01" || v.In["CHKPL-K01"][0] != "G-01" {
+		t.Errorf("anchors.progress/v1: %v\n%s", err, out)
+	}
+	if out := mustProg(t, root); !strings.Contains(out, "Usage:") {
+		t.Errorf("with no flag, the help: %s", out)
+	}
+}

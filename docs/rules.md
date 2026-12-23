@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:bb3aa41e2e415118 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:e9f15e5c2466e653 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1289,6 +1289,8 @@ in `layers/`.
 - [LDCML-B11 — `progress replan <demand> <plan>` points the demand at the plan, a path from the root or from where the command runs, which must be a file; its stages and tasks stay.](layers/comando.md#ldcml--ledgercommand--anchors-progress-the-only-writer-of-the-projects-progress-file)
 
 - [LDCML-B13 — `add group <title> [--in <group>]` adds a group; `put <group> <item>...` puts demands, stages, tasks or groups in it, and `take <group> <item>...` takes them out; `rename` and `drop` take a group too; `groups [<group>]` prints each group indented by depth with its progress, and under it each demand in it with its progress here beside its whole progress, and `--json` the rows; the summary ends with the groups when the file has any. (`printGroups`)](layers/comando.md#ldcml--ledgercommand--anchors-progress-the-only-writer-of-the-projects-progress-file)
+
+- [LDCML-B15 — `progress --json` prints the tree, `anchors.progress/v1` (DMLDD-B25), for a reader that checks the protocol before using it. With no flag, the command prints its help.](layers/comando.md#ldcml--ledgercommand--anchors-progress-the-only-writer-of-the-projects-progress-file)
 
 - [LDCML-B14 — An id of the old format (`D13`, `D13.S1`, `D13.T310`) given to a command resolves to the one it names now, said on the error stream, and the change goes on with it; a file of format v1 is written back in v1 until `anchors migrate` converts it. (`resolveArgs`, `resolveArg`)](layers/comando.md#ldcml--ledgercommand--anchors-progress-the-only-writer-of-the-projects-progress-file)
 
@@ -9733,6 +9735,8 @@ in `layers/`.
 - [DMLDD-B23 — The grouped view gives each group, in tree order with its depth, its progress over its tasks, its open and in-progress tasks and its unplanned weight, and each demand its own members fall in with its local progress — its tasks in the group — beside its global one — the whole demand. (`GroupView`, `GroupRow`, `GroupPart`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 - [DMLDD-B24 — Groups are written above the demands, indented by depth, each with its progress and its members, and read back the same; across a merge, a group or a member one side added is kept, one a side removed from the base stays removed while the other did not change it, a title or a parent changed on one side takes that side's, a group id both sides created for different groups is renumbered on their side, and a member left with no item, or a group left in a loop, is settled. (`renderGroups`, `parseGroup`, `mergeGroups`, `settleGroups`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+
+- [DMLDD-B25 — The tree (`anchors.progress/v1`) is the whole progress in one answer. It holds the protocol, the unit, and the counted total (frozen demands left out). It holds `ungrouped`, the counted tasks that fall in no group. It holds the groups as a tree, in the grouped view's order, each with: its progress; the demands its own members fall in, local beside global, each with the stages that hold its work there, local beside the whole stage's; the tasks put in it directly, with their demand and stage; its members by kind (`demand`, `stage`, `task`); and the groups it holds, after its plans. It holds the demands with their summary rows, their stages and the groups each is in, never the tasks. Finally `in` gives each demand, stage and task that falls in a group every group it is in, in tree order: the ones it was put in, those of its demand or stage, and every group above them. The lists are empty, never null. (`Tree`, `itemGroups`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 - [DMLDD-E01 — The file's content does not match its sum, or holds a line this unit does not write.](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 

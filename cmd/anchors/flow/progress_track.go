@@ -61,6 +61,8 @@ marked so it is seen:
   anchors progress drop CHKOP-W08               remove a stage left with no task
   anchors progress drop CHKOP                   remove a demand with no task — born by mistake
   anchors progress replan CHKOP plans/x.md      point a demand at another plan (one plan, one demand)
+  anchors progress --json               the whole progress as anchors.progress/v1: the total, the
+                                        groups as a tree, the demands with their stages
   anchors progress summary              the demands and their stages, with their progress
   anchors progress show [CHKOP] [--json]  every task
 Both warn of a demand whose plan is gone or developed by another demand, with the way out.
@@ -432,6 +434,21 @@ Each change takes the file's lock, so agents working at once lose nothing.`,
 		c.Flags().BoolVar(&asJSON, "json", false, "print JSON")
 	}
 	cmd.AddCommand(add, start, done, reopen, cancel, weigh, rename, replan, move, drop, put, takeOut, markUnplanned, summary, show, groups)
+	// The whole progress as one versioned answer, for a reader that checks the protocol.
+	var tree bool
+	cmd.Flags().BoolVar(&tree, "json", false, "print the whole progress as anchors.progress/v1: the total, the groups as a tree, the demands with their stages")
+	cmd.Args = cobra.NoArgs
+	cmd.RunE = func(c *cobra.Command, args []string) error {
+		if !tree {
+			return c.Help()
+		}
+		c.SilenceUsage = true
+		f, err := read()
+		if err != nil {
+			return err
+		}
+		return writeJSON(c.OutOrStdout(), progress.Tree(f))
+	}
 	return cmd
 }
 
