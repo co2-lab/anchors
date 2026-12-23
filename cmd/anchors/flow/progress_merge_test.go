@@ -144,7 +144,7 @@ func TestProgressMergeCmd_mergesTheProgressFileByID(t *testing.T) {
 	d, _ := base.AddDemand("A", "")
 	_, _ = base.AddTask(d, "first", 1, false)
 	ours, _ := progress.Parse(progress.Render(base))
-	_ = ours.Done("D01.T1", "a", "2026-10-12")
+	_ = ours.Done("AXXXX-K01", "a", "2026-10-12")
 	theirs, _ := progress.Parse(progress.Render(base))
 	_, _ = theirs.AddTask(d, "second", 2, false)
 	writeFile(t, dir, "base", progress.Render(base))
@@ -156,7 +156,7 @@ func TestProgressMergeCmd_mergesTheProgressFileByID(t *testing.T) {
 	}
 	b, _ := os.ReadFile(oursPath)
 	merged, err := progress.Parse(string(b))
-	if err != nil || merged.Task("D01.T1").State != progress.Done || merged.Task("D01.T2") == nil {
+	if err != nil || merged.Task("AXXXX-K01").State != progress.Done || merged.Task("AXXXX-K02") == nil {
 		t.Errorf("merged: %v\n%s", err, b)
 	}
 	writeFile(t, dir, "theirs", progress.Render(theirs)+"hand edit\n")

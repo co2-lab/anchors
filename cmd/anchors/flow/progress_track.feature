@@ -2,7 +2,7 @@
 # @anchors
 #   code: PCFPR
 #   ref: LDCML
-#   updated_at: 2026-12-07
+#   updated_at: 2026-12-23
 #   layer: feature
 
 @LDCML
@@ -76,8 +76,8 @@ Feature: LedgerCommand — anchors progress
 
   @LDCML-B11 @unit-level
   Scenario: replan points a demand at another plan file
-    Given a progress file with demand D01 and a plan file plans/videos.md
-    When progress replan D01 plans/videos.md runs, and again with plans/ghost.md
+    Given a progress file with a demand and a plan file plans/videos.md
+    When progress replan runs for the demand with plans/videos.md, and again with plans/ghost.md
     Then the demand points at plans/videos.md, and the missing file is refused
 
   @LDCML-B12 @unit-level
@@ -85,3 +85,15 @@ Feature: LedgerCommand — anchors progress
     Given a project with a plan tracked by one demand, a demand replanned to it, and a demand whose plan is deleted
     When the second is replanned to the tracked plan, the summary and the show are read, and the empty demand is dropped
     Then the replan is refused naming the first demand, both reads warn of the gone plan with the way out, and the drop says it removed the demand
+
+  @LDCML-B13 @unit-level
+  Scenario: Groups are managed by command
+    Given a project with a plan tracked as a demand
+    When a group is added with a group inside it, a stage and a task are put in, one is taken out, and the groups are printed
+    Then each command says what it did, the groups show their progress with each demand's local and whole progress, the summary ends with the groups, and --json gives the rows
+
+  @LDCML-B14 @unit-level
+  Scenario: An old id still works
+    Given a project whose progress file is of format v1
+    When a command is given an old task id
+    Then the change is made on the task it names now, and the new id is said

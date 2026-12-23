@@ -11,6 +11,7 @@ import (
 	"path"
 	"path/filepath"
 	"regexp"
+	"strconv"
 	"strings"
 
 	"github.com/co2-lab/anchors/internal/config"
@@ -49,7 +50,7 @@ func (f *File) PlanDemand(plan, content, title string) (string, error) {
 			title = strings.TrimSuffix(path.Base(plan), path.Ext(plan))
 		}
 	}
-	id, err := f.AddDemand(title, plan)
+	id, err := f.addDemand(planCode(content, plan, f.root), title, plan)
 	if err != nil {
 		return "", err
 	}
@@ -58,11 +59,52 @@ func (f *File) PlanDemand(plan, content, title string) (string, error) {
 		if t := cleanText(m[2]); t != "" {
 			stage += " — " + t
 		}
-		if _, err := f.AddStage(id, stage); err != nil {
+		if _, err := f.addPhaseStage(id, stage); err != nil {
 			return "", err
 		}
 	}
 	return id, nil
+}
+
+// addPhaseStage adds a stage from a phase's heading: a phase of the demand's own code is the
+// stage of that code, titled by the rest — one identity, not two —; any other heading is a
+// stage of the next number, titled by the whole heading.
+func (f *File) addPhaseStage(demand, heading string) (string, error) {
+	d := f.Demand(demand)
+	if d == nil {
+		return "", fmt.Errorf("no demand %s", demand)
+	}
+	if m := leadingPhaseRE.FindStringSubmatch(heading); m != nil {
+		if n, ok := phaseNumber(m[1], demand); ok && !d.hasStage(n) {
+			t := cleanText(m[3])
+			if t == "" {
+				t = m[1]
+			}
+			d.Stages = append(d.Stages, &Stage{ID: m[1], num: n, Title: t})
+			return m[1], nil
+		}
+	}
+	return f.AddStage(demand, heading)
+}
+
+// phaseNumber is the number of a phase code under a demand's code.
+func phaseNumber(phase, demand string) (int, bool) {
+	m := stageIDRE.FindStringSubmatch(phase)
+	if m == nil || m[1] != demand {
+		return 0, false
+	}
+	n, _ := strconv.Atoi(m[2])
+	return n, true
+}
+
+// hasStage says whether the demand holds a stage of that number.
+func (d *Demand) hasStage(n int) bool {
+	for _, s := range d.Stages {
+		if s.num == n {
+			return true
+		}
+	}
+	return false
 }
 
 // LegacySuffix is the suffix of the per-plan progress files anchors.progress.md replaces.
@@ -127,7 +169,16 @@ func (f *File) MigrateLegacy(rel, content, who, date string) (Migrated, error) {
 	if t := titleRE.FindStringSubmatch(content); t != nil {
 		title = cleanText(strings.TrimPrefix(t[1], "Progress — "))
 	}
-	id, err := f.AddDemand(title, plan)
+	// The demand takes the plan's code: its header's, else the one its phases carry here.
+	want := planCode(content, rel, "")
+	if f.root != "" {
+		if b, err := os.ReadFile(filepath.Join(f.root, filepath.FromSlash(plan))); err == nil {
+			if c := planCode(string(b), plan, f.root); c != "" {
+				want = c
+			}
+		}
+	}
+	id, err := f.addDemand(want, title, plan)
 	if err != nil {
 		return m, err
 	}
@@ -138,7 +189,7 @@ func (f *File) MigrateLegacy(rel, content, who, date string) (Migrated, error) {
 			continue
 		}
 		if s := legacyStageRE.FindStringSubmatch(line); s != nil {
-			parent, err = f.AddStage(id, cleanText(s[1]))
+			parent, err = f.addPhaseStage(id, cleanText(s[1]))
 			if err != nil {
 				return m, err
 			}

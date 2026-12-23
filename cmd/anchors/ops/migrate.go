@@ -194,6 +194,24 @@ running it again changes nothing.
 				fmt.Printf("✓ %s %s into %s: %d task(s), %d done%s\n", m.File, verb, into, m.Tasks, m.Done, revise)
 			}
 			mudou = mudou || len(moved) > 0
+			// The progress file of format v1: no format step either — converted to the codes
+			// when it is written, its old → new recorded in anchors.renames.yaml.
+			if b, err := os.ReadFile(progress.Path(absRoot)); err == nil && progress.IsLegacyFile(string(b)) {
+				f, err := progress.Load(absRoot)
+				if err != nil {
+					return err
+				}
+				n := len(f.Demands)
+				if dryRun {
+					fmt.Printf("✓ %s would be converted to the codes: %d demand(s), their stages and tasks, old → new in %s\n", progress.FileName, n, progress.RenamesFile)
+				} else {
+					if err := progress.Update(absRoot, cfg.ProgressUnit(), func(*progress.File) error { return nil }); err != nil {
+						return err
+					}
+					fmt.Printf("✓ %s converted to the codes: %d demand(s), their stages and tasks — old → new recorded in %s\n", progress.FileName, n, progress.RenamesFile)
+				}
+				mudou = true
+			}
 			reports, err := migrateSpecDependencies(absRoot, cfg, dryRun)
 			if err != nil {
 				return err

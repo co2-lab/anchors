@@ -83,6 +83,9 @@ const (
 	// OutcomeLetter is the letter of a result, of an action (`ACHCK-O01`) or of a flow
 	// fitted as a piece (`JUDGE-O01`).
 	OutcomeLetter = "O"
+	// TaskLetter is the letter of a task of the progress file, under its demand's code:
+	// `CHKOP-K12`. `T` was taken — a flow's step —, and `K` is no spec's letter.
+	TaskLetter = "K"
 	// FreezeLetter is the letter of a freeze, an entry of a doctrine document that keeps a
 	// part of the project as it is until someone thaws it: `QLDTQ-F01`.
 	// It is canonical, since specs and files cite it in their

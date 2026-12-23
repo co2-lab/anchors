@@ -2,7 +2,7 @@
 # @anchors
 #   code: CDFTC
 #   ref: CDCMC
-#   updated_at: 2026-12-22
+#   updated_at: 2026-12-23
 #   layer: feature
 
 @CDCMC
@@ -150,3 +150,9 @@ Feature: CodeCommand — a new unit gets an identity code that no other unit in 
     Given a code reserved by a suggestion and a code the map uses
     When both are released, with a code never reserved
     Then the reserved one is free again, the unreserved one is said so, and the map's one is refused
+
+  @CDCMC-B20 @unit-level
+  Scenario: A demand's code is taken
+    Given a project whose progress file has a demand of a code no file holds
+    When the codes taken are read
+    Then the demand's code is among them, owned by the progress file

@@ -2,7 +2,7 @@
 # @anchors
 #   code: PRFTP
 #   ref: DMLDD
-#   updated_at: 2026-12-12
+#   updated_at: 2026-12-23
 #   layer: feature
 
 @DMLDD
@@ -139,3 +139,33 @@ Feature: DemandLedger — the project's progress file
     Given demands on a plan with every counted task done, on a plan with a task still to do, on a plan with no task, and on a frozen plan
     When each plan is asked whether it is closed
     Then the done one and the frozen one are closed, and the plan with work left, the one with no task and a plan with no demand are open
+
+  @DMLDD-B21 @unit-level
+  Scenario: A file of format v1 is converted to the codes
+    Given a file of format v1 with a demand on a plan with a code, its stage of the plan's first phase and a stage of no phase, and a demand of no plan
+    When the project loads it and writes it
+    Then the demands take the plan's code and a generated one, the stages the phase's code and the next free number, the tasks their numbers under the codes, the renames file records each old demand and stage, and an old task id resolves to its new one
+
+  @DMLDD-B22 @unit-level
+  Scenario: A group gathers work at any level and counts each task once
+    Given a demand with two stages and a group holding a group
+    When a demand, a stage and one of its tasks are put in the groups, one is taken out, and a group is moved and removed
+    Then each group counts its tasks and its groups' once, the file's total is unchanged, and the removed group's groups go up a level
+
+  @DMLDD-B23 @unit-level
+  Scenario: The grouped view gives local beside global
+    Given a group holding one stage of a demand with work in two stages
+    When the grouped view is read
+    Then the group's progress is the stage's, and the demand shows its progress in the group beside the whole demand's
+
+  @DMLDD-B24 @unit-level
+  Scenario: Groups are written, read back and merged
+    Given a file with nested groups and members, and two sides that change them
+    When it is rendered and read back, and the sides are merged over their base
+    Then the groups read back the same, each side's additions are kept, a member one side took out stays out, and a group id both created is renumbered
+
+  @DMLDD-E03 @unit-level
+  Scenario: A group in a loop or a member that names nothing is refused
+    Given a group holding another
+    When the outer is put inside the inner, an unknown item is put in, a member not in the group is taken out, and a file whose group holds an unknown item is read
+    Then each is refused, naming the cause

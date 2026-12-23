@@ -784,6 +784,7 @@
   "health.missing_signal.lcov": "%d code file(s) and NO ingested coverage — without it exercised code cannot be distinguished from unexercised code. Run `anchors ingest --lcov <file>`",
   "health.missing_signal.mutation": "no mutation signal ingested. Only signal answering if tests PROVE the line. Run mutation tool and `anchors ingest --mutation <report>`",
   "health.missing_signal.mutation_partial": "%d of %d file(s) with mutation signal — rest of code lacks this proof",
+  "health.progress_format_v1": "%s is of format v1 (D13, D13.S1, D13.T310): it reads, converted when loaded, but `anchors migrate` writes it with the codes (CHKOP, CHKOP-W01, CHKOP-K310) and records old → new in anchors.renames.yaml",
   "health.demand_plan_missing": "the plan %s of %s is not on disk — `anchors progress replan` points it at the plan's path, or `anchors progress drop` removes it when it holds no task",
   "health.demand_plan_shared": "the plan %s is developed by %s and again by %s — move the second one's tasks (`anchors progress move`) and `anchors progress drop` it",
   "health.signal_deltas_untracked": "%s holds signal deltas git does not track: each is the evidence a commit measured, and left out it stays on this machine alone — `git add %[1]s` and commit them with the map",

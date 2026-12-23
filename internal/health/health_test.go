@@ -5,6 +5,8 @@
 package health
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"fmt"
 	"os"
 	"os/exec"
@@ -1113,5 +1115,25 @@ func TestCheckHeaderKeys(t *testing.T) {
 	}
 	if !strings.Contains(got[1].Detail, "`note:`") {
 		t.Errorf("a key line right after the keys is read as one: %+v", got[1])
+	}
+}
+
+func TestProgressFormatV1(t *testing.T) {
+	t.Run("DCTRO-B46: A progress file of format v1 is warned", func(t *testing.T) {})
+	root := t.TempDir()
+	content := "<!-- anchors:progress v1 — written by `anchors progress`; never edit by hand -->\n# Progress — — (0/0 points)\n\n## D01 — Bugs — — (0/0)\n\n"
+	h := sha256.Sum256([]byte(content))
+	if err := os.WriteFile(progress.Path(root), []byte(content+"<!-- anchors:progress sum="+hex.EncodeToString(h[:])[:12]+" -->\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	got := checkLooseDemands(root)
+	if len(got) != 1 || got[0].Check != "progress-format-v1" || got[0].Severity != Warn || !strings.Contains(got[0].Detail, "anchors migrate") {
+		t.Errorf("warned with the way out: %+v", got)
+	}
+	f := &progress.File{}
+	_, _ = f.AddDemand("Bugs", "")
+	_ = os.WriteFile(progress.Path(root), []byte(progress.Render(f)), 0o644)
+	if got := checkLooseDemands(root); len(got) != 0 {
+		t.Errorf("a file of the codes: nothing: %+v", got)
 	}
 }

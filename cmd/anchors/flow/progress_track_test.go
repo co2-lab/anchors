@@ -5,6 +5,8 @@
 package flow
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"io"
 	"os"
@@ -60,18 +62,18 @@ func mustProg(t *testing.T, root string, args ...string) string {
 func TestProgressCmd_adds(t *testing.T) {
 	t.Run("LDCML-B01: Demands, stages and tasks are added", func(t *testing.T) {})
 	root := progressProject(t, "hours")
-	if out := mustProg(t, root, "add", "demand", "Bug triage"); !strings.Contains(out, "demand D01 — Bug triage") {
+	if out := mustProg(t, root, "add", "demand", "Bug triage"); !strings.Contains(out, "demand BGTRB — Bug triage") {
 		t.Errorf("%q", out)
 	}
-	if out := mustProg(t, root, "add", "demand", "--plan", "plans/0012.md"); !strings.Contains(out, "demand D02 — the plan plans/0012.md") {
+	if out := mustProg(t, root, "add", "demand", "--plan", "plans/0012.md"); !strings.Contains(out, "demand CHKPL — the plan plans/0012.md") {
 		t.Errorf("%q", out)
 	}
-	mustProg(t, root, "add", "stage", "D01", "Triage")
-	if out := mustProg(t, root, "add", "task", "D01.S1", "flaky login", "--weight", "2"); !strings.Contains(out, "task D01.T1 — flaky login") {
+	mustProg(t, root, "add", "stage", "BGTRB", "Triage")
+	if out := mustProg(t, root, "add", "task", "BGTRB-W01", "flaky login", "--weight", "2"); !strings.Contains(out, "task BGTRB-K01 — flaky login") {
 		t.Errorf("%q", out)
 	}
 	f, _ := progress.Load(root)
-	if d := f.Demand("D02"); d == nil || d.Title != "Checkout" || len(d.Stages) != 2 {
+	if d := f.Demand("CHKPL"); d == nil || d.Title != "Checkout" || len(d.Stages) != 2 {
 		t.Errorf("the plan's demand: %+v", d)
 	}
 }
@@ -80,22 +82,22 @@ func TestProgressCmd_moves(t *testing.T) {
 	t.Run("LDCML-B02: Tasks move by command", func(t *testing.T) {})
 	root := progressProject(t, "")
 	mustProg(t, root, "add", "demand", "A")
-	mustProg(t, root, "add", "task", "D01", "x", "--weight", "3")
-	mustProg(t, root, "start", "D01.T1", "--by", "a1")
-	if _, err := prog(t, root, "start", "D01.T1", "--by", "a2"); err == nil || !strings.Contains(err.Error(), "held by a1") {
+	mustProg(t, root, "add", "task", "AXXXX", "x", "--weight", "3")
+	mustProg(t, root, "start", "AXXXX-K01", "--by", "a1")
+	if _, err := prog(t, root, "start", "AXXXX-K01", "--by", "a2"); err == nil || !strings.Contains(err.Error(), "held by a1") {
 		t.Errorf("another agent: %v", err)
 	}
-	mustProg(t, root, "start", "D01.T1", "--by", "a2", "--take")
-	mustProg(t, root, "done", "D01.T1", "--by", "a2")
+	mustProg(t, root, "start", "AXXXX-K01", "--by", "a2", "--take")
+	mustProg(t, root, "done", "AXXXX-K01", "--by", "a2")
 	f, _ := progress.Load(root)
-	if task := f.Task("D01.T1"); task.State != progress.Done || task.By != "a2" || task.At == "" {
+	if task := f.Task("AXXXX-K01"); task.State != progress.Done || task.By != "a2" || task.At == "" {
 		t.Errorf("done: %+v", task)
 	}
-	mustProg(t, root, "reopen", "D01.T1")
-	mustProg(t, root, "cancel", "D01.T1", "--reason", "dropped")
-	mustProg(t, root, "weigh", "D01.T1", "5")
+	mustProg(t, root, "reopen", "AXXXX-K01")
+	mustProg(t, root, "cancel", "AXXXX-K01", "--reason", "dropped")
+	mustProg(t, root, "weigh", "AXXXX-K01", "5")
 	f, _ = progress.Load(root)
-	if task := f.Task("D01.T1"); task.State != progress.Cancelled || task.Reason != "dropped" || task.Weight != 5 {
+	if task := f.Task("AXXXX-K01"); task.State != progress.Cancelled || task.Reason != "dropped" || task.Weight != 5 {
 		t.Errorf("after: %+v", task)
 	}
 }
@@ -107,15 +109,15 @@ func TestProgressCmd_summary(t *testing.T) {
 		t.Errorf("empty: %q", out)
 	}
 	mustProg(t, root, "add", "demand", "--plan", "plans/0012.md")
-	mustProg(t, root, "add", "task", "D01.S1", "cart", "--weight", "3")
-	mustProg(t, root, "add", "task", "D01.S2", "provider", "--weight", "5", "--estimate")
-	mustProg(t, root, "done", "D01.T1", "--by", "a")
+	mustProg(t, root, "add", "task", "CHKPL-W01", "cart", "--weight", "3")
+	mustProg(t, root, "add", "task", "CHKPL-W02", "provider", "--weight", "5", "--estimate")
+	mustProg(t, root, "done", "CHKPL-K01", "--by", "a")
 	out := mustProg(t, root, "summary")
 	for _, want := range []string{
 		"Progress — 37% (3/8 hours)",
-		"  D01 Checkout (plans/0012.md) — 37% (3/8) · 1 open, 1 weight(s) still estimates",
-		"      D01.S1 CHKPL-W01 — Foundation — 100% (3/3) · 0 open",
-		"      D01.S2 CHKPL-W02 — Payment — 0% (0/5) · 1 open",
+		"  CHKPL Checkout (plans/0012.md) — 37% (3/8) · 1 open, 1 weight(s) still estimates",
+		"      CHKPL-W01 Foundation — 100% (3/3) · 0 open",
+		"      CHKPL-W02 Payment — 0% (0/5) · 1 open",
 	} {
 		if !strings.Contains(out, want) {
 			t.Errorf("missing %q in:\n%s", want, out)
@@ -134,16 +136,16 @@ func TestProgressCmd_show(t *testing.T) {
 	t.Run("LDCML-B04: Show prints the tasks", func(t *testing.T) {})
 	root := progressProject(t, "")
 	mustProg(t, root, "add", "demand", "A")
-	mustProg(t, root, "add", "task", "D01", "alpha", "--weight", "1")
+	mustProg(t, root, "add", "task", "AXXXX", "alpha", "--weight", "1")
 	mustProg(t, root, "add", "demand", "B")
-	mustProg(t, root, "add", "task", "D02", "beta", "--weight", "1")
-	mustProg(t, root, "start", "D01.T1", "--by", "a")
+	mustProg(t, root, "add", "task", "BXXXX", "beta", "--weight", "1")
+	mustProg(t, root, "start", "AXXXX-K01", "--by", "a")
 	all := mustProg(t, root, "show")
-	// D01 is in motion, and shows its tasks; D02 is settled (none started), its line alone.
-	if !strings.Contains(all, "D01.T1 — alpha · 1") || !strings.Contains(all, "## D02 — B") || strings.Contains(all, "beta") || strings.Contains(all, "anchors:progress") {
+	// AXXXX is in motion, and shows its tasks; BXXXX is settled (none started), its line alone.
+	if !strings.Contains(all, "AXXXX-K01 — alpha · 1") || !strings.Contains(all, "## BXXXX — B") || strings.Contains(all, "beta") || strings.Contains(all, "anchors:progress") {
 		t.Errorf("all:\n%s", all)
 	}
-	if one := mustProg(t, root, "show", "D02"); strings.Contains(one, "alpha") || !strings.Contains(one, "beta") {
+	if one := mustProg(t, root, "show", "BXXXX"); strings.Contains(one, "alpha") || !strings.Contains(one, "beta") {
 		t.Errorf("one demand:\n%s", one)
 	}
 }
@@ -162,7 +164,7 @@ func TestProgressCmd_refused(t *testing.T) {
 	root := progressProject(t, "")
 	mustProg(t, root, "add", "demand", "A")
 	before, _ := os.ReadFile(progress.Path(root))
-	if _, err := prog(t, root, "done", "D01.T9"); err == nil || !strings.Contains(err.Error(), "no task D01.T9") {
+	if _, err := prog(t, root, "done", "AXXXX-K09"); err == nil || !strings.Contains(err.Error(), "no task AXXXX-K09") {
 		t.Errorf("unknown task: %v", err)
 	}
 	if _, err := prog(t, root, "add", "demand"); err == nil || !strings.Contains(err.Error(), "needs a title, or --plan") {
@@ -177,13 +179,13 @@ func TestProgressCmd_rename(t *testing.T) {
 	t.Run("LDCML-B06: A stage is renamed by command", func(t *testing.T) {})
 	root := progressProject(t, "")
 	mustProg(t, root, "add", "demand", "Checkout")
-	mustProg(t, root, "add", "stage", "D01", "Sob demanda")
-	mustProg(t, root, "add", "task", "D01.S1", "x", "--weight", "2")
-	if out := mustProg(t, root, "rename", "D01.S1", "Não planejadas"); !strings.Contains(out, "✎ D01.S1 — Não planejadas") {
+	mustProg(t, root, "add", "stage", "CHCKT", "Sob demanda")
+	mustProg(t, root, "add", "task", "CHCKT-W01", "x", "--weight", "2")
+	if out := mustProg(t, root, "rename", "CHCKT-W01", "Não planejadas"); !strings.Contains(out, "✎ CHCKT-W01 — Não planejadas") {
 		t.Errorf("said: %s", out)
 	}
-	mustProg(t, root, "start", "D01.T1", "--by", "a") // in motion: its stages show
-	if out := mustProg(t, root, "summary"); !strings.Contains(out, "D01.S1 Não planejadas — 0% (0/2)") {
+	mustProg(t, root, "start", "CHCKT-K01", "--by", "a") // in motion: its stages show
+	if out := mustProg(t, root, "summary"); !strings.Contains(out, "CHCKT-W01 Não planejadas — 0% (0/2)") {
 		t.Errorf("the new title, the same id and task: %s", out)
 	}
 }
@@ -192,18 +194,18 @@ func TestProgressCmd_unplanned(t *testing.T) {
 	t.Run("LDCML-B07: Unplanned work is marked and shown", func(t *testing.T) {})
 	root := progressProject(t, "")
 	mustProg(t, root, "add", "demand", "Checkout")
-	mustProg(t, root, "add", "stage", "D01", "Payment")
-	mustProg(t, root, "add", "task", "D01.S1", "refunds", "--weight", "8")
-	mustProg(t, root, "add", "task", "D01.S1", "fix the date parser", "--weight", "2", "--unplanned")
-	if out := mustProg(t, root, "unplanned", "D01.T1"); !strings.Contains(out, "◇ D01.T1 unplanned") {
+	mustProg(t, root, "add", "stage", "CHCKT", "Payment")
+	mustProg(t, root, "add", "task", "CHCKT-W01", "refunds", "--weight", "8")
+	mustProg(t, root, "add", "task", "CHCKT-W01", "fix the date parser", "--weight", "2", "--unplanned")
+	if out := mustProg(t, root, "unplanned", "CHCKT-K01"); !strings.Contains(out, "◇ CHCKT-K01 unplanned") {
 		t.Errorf("said: %s", out)
 	}
-	if out := mustProg(t, root, "unplanned", "D01.T1", "--undo"); !strings.Contains(out, "◇ D01.T1 planned") {
+	if out := mustProg(t, root, "unplanned", "CHCKT-K01", "--undo"); !strings.Contains(out, "◇ CHCKT-K01 planned") {
 		t.Errorf("said: %s", out)
 	}
-	mustProg(t, root, "start", "D01.T1", "--by", "a") // in motion: its stages show
+	mustProg(t, root, "start", "CHCKT-K01", "--by", "a") // in motion: its stages show
 	out := mustProg(t, root, "summary")
-	if !strings.Contains(out, "D01 Checkout — 0% (0/10) · 2 open, 1 in progress · 2 of 10 points unplanned") || !strings.Contains(out, "D01.S1 Payment — 0% (0/10) · 2 open, 1 in progress · 2 of 10 points unplanned") {
+	if !strings.Contains(out, "CHCKT Checkout — 0% (0/10) · 2 open, 1 in progress · 2 of 10 points unplanned") || !strings.Contains(out, "CHCKT-W01 Payment — 0% (0/10) · 2 open, 1 in progress · 2 of 10 points unplanned") {
 		t.Errorf("the unplanned weight of the demand and the stage:\n%s", out)
 	}
 	if show := mustProg(t, root, "show"); !strings.Contains(show, "fix the date parser · 2 (unplanned)") || strings.Contains(show, "refunds · 8 (unplanned)") {
@@ -215,19 +217,19 @@ func TestProgressCmd_moveAndDrop(t *testing.T) {
 	t.Run("LDCML-B08: Found work moves into the stage it arose in", func(t *testing.T) {})
 	root := progressProject(t, "")
 	mustProg(t, root, "add", "demand", "Checkout")
-	mustProg(t, root, "add", "stage", "D01", "Payment")
-	mustProg(t, root, "add", "task", "D01.S1", "refunds", "--weight", "8")
-	mustProg(t, root, "add", "stage", "D01", "Não planejadas")
-	mustProg(t, root, "add", "task", "D01.S2", "fix the parser", "--weight", "2", "--unplanned")
-	if out := mustProg(t, root, "move", "D01.T2", "D01.S1"); !strings.Contains(out, "→ D01.T2 now in D01.S1") {
+	mustProg(t, root, "add", "stage", "CHCKT", "Payment")
+	mustProg(t, root, "add", "task", "CHCKT-W01", "refunds", "--weight", "8")
+	mustProg(t, root, "add", "stage", "CHCKT", "Não planejadas")
+	mustProg(t, root, "add", "task", "CHCKT-W02", "fix the parser", "--weight", "2", "--unplanned")
+	if out := mustProg(t, root, "move", "CHCKT-K02", "CHCKT-W01"); !strings.Contains(out, "→ CHCKT-K02 now in CHCKT-W01") {
 		t.Errorf("said: %s", out)
 	}
-	if out := mustProg(t, root, "drop", "D01.S2"); !strings.Contains(out, "✗ stage D01.S2 removed") {
+	if out := mustProg(t, root, "drop", "CHCKT-W02"); !strings.Contains(out, "✗ stage CHCKT-W02 removed") {
 		t.Errorf("said: %s", out)
 	}
-	mustProg(t, root, "start", "D01.T1", "--by", "a") // in motion: its stages show
+	mustProg(t, root, "start", "CHCKT-K01", "--by", "a") // in motion: its stages show
 	out := mustProg(t, root, "summary")
-	if !strings.Contains(out, "D01.S1 Payment — 0% (0/10) · 2 open, 1 in progress · 2 of 10 points unplanned") || strings.Contains(out, "Não planejadas") {
+	if !strings.Contains(out, "CHCKT-W01 Payment — 0% (0/10) · 2 open, 1 in progress · 2 of 10 points unplanned") || strings.Contains(out, "Não planejadas") {
 		t.Errorf("the found work inside its stage, the separate one gone:\n%s", out)
 	}
 }
@@ -240,10 +242,10 @@ func TestProgressCmd_frozenPlanOutOfTheTotal(t *testing.T) {
 		t.Fatal(err)
 	}
 	mustProg(t, root, "add", "demand", "--plan", "plans/0012.md")
-	mustProg(t, root, "add", "task", "D01.S1", "cart", "--weight", "3")
-	mustProg(t, root, "done", "D01.T1", "--by", "a")
+	mustProg(t, root, "add", "task", "CHKPL-W01", "cart", "--weight", "3")
+	mustProg(t, root, "done", "CHKPL-K01", "--by", "a")
 	mustProg(t, root, "add", "demand", "Later", "--plan", "plans/later.md")
-	mustProg(t, root, "add", "task", "D02", "provider", "--weight", "5")
+	mustProg(t, root, "add", "task", "LATRP", "provider", "--weight", "5")
 	out := mustProg(t, root, "summary")
 	if !strings.Contains(out, "Progress — 100% (3/3 hours)") || !strings.Contains(out, "❄ frozen (the provider is not chosen), out of the total") {
 		t.Errorf("the frozen plan is out of the total:\n%s", out)
@@ -254,25 +256,25 @@ func TestProgressCmd_settledDemandIsOneLine(t *testing.T) {
 	t.Run("LDCML-B10: A settled demand is one line", func(t *testing.T) {})
 	root := progressProject(t, "")
 	mustProg(t, root, "add", "demand", "Shipped")
-	mustProg(t, root, "add", "stage", "D01", "Done stage")
-	mustProg(t, root, "add", "task", "D01.S1", "built", "--weight", "1")
-	mustProg(t, root, "done", "D01.T1", "--by", "a")
+	mustProg(t, root, "add", "stage", "SHPPD", "Done stage")
+	mustProg(t, root, "add", "task", "SHPPD-W01", "built", "--weight", "1")
+	mustProg(t, root, "done", "SHPPD-K01", "--by", "a")
 	mustProg(t, root, "add", "demand", "Later")
-	mustProg(t, root, "add", "stage", "D02", "Idle stage")
-	mustProg(t, root, "add", "task", "D02.S1", "waiting", "--weight", "1")
+	mustProg(t, root, "add", "stage", "LTRAE", "Idle stage")
+	mustProg(t, root, "add", "task", "LTRAE-W01", "waiting", "--weight", "1")
 	mustProg(t, root, "add", "demand", "Now")
-	mustProg(t, root, "add", "stage", "D03", "Busy stage")
-	mustProg(t, root, "add", "task", "D03.S1", "working", "--weight", "1")
-	mustProg(t, root, "start", "D03.T1", "--by", "a")
+	mustProg(t, root, "add", "stage", "NWOXX", "Busy stage")
+	mustProg(t, root, "add", "task", "NWOXX-W01", "working", "--weight", "1")
+	mustProg(t, root, "start", "NWOXX-K01", "--by", "a")
 	sum := mustProg(t, root, "summary")
-	if !strings.Contains(sum, "D01 Shipped") || !strings.Contains(sum, "D02 Later") || strings.Contains(sum, "Done stage") || strings.Contains(sum, "Idle stage") || !strings.Contains(sum, "Busy stage") {
+	if !strings.Contains(sum, "SHPPD Shipped") || !strings.Contains(sum, "LTRAE Later") || strings.Contains(sum, "Done stage") || strings.Contains(sum, "Idle stage") || !strings.Contains(sum, "Busy stage") {
 		t.Errorf("the summary:\n%s", sum)
 	}
 	show := mustProg(t, root, "show")
-	if strings.Contains(show, "built") || strings.Contains(show, "waiting") || !strings.Contains(show, "working") || !strings.Contains(show, "## D02 — Later") {
+	if strings.Contains(show, "built") || strings.Contains(show, "waiting") || !strings.Contains(show, "working") || !strings.Contains(show, "## LTRAE — Later") {
 		t.Errorf("show of the file:\n%s", show)
 	}
-	if one := mustProg(t, root, "show", "D02"); !strings.Contains(one, "waiting") {
+	if one := mustProg(t, root, "show", "LTRAE"); !strings.Contains(one, "waiting") {
 		t.Errorf("show of a settled demand details it:\n%s", one)
 	}
 }
@@ -287,10 +289,10 @@ func TestProgressCmd_replan(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(root, "plans", "videos.md"), []byte("# Videos\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if out := mustProg(t, root, "replan", "D01", "plans/videos.md"); !strings.Contains(out, "D01 plan: plans/videos.md") {
+	if out := mustProg(t, root, "replan", "VDSIE", "plans/videos.md"); !strings.Contains(out, "VDSIE plan: plans/videos.md") {
 		t.Errorf("replan says the new plan: %s", out)
 	}
-	if _, err := prog(t, root, "replan", "D01", "plans/ghost.md"); err == nil || !strings.Contains(err.Error(), "no plan file plans/ghost.md") {
+	if _, err := prog(t, root, "replan", "VDSIE", "plans/ghost.md"); err == nil || !strings.Contains(err.Error(), "no plan file plans/ghost.md") {
 		t.Errorf("a plan that is no file is refused: %v", err)
 	}
 }
@@ -300,7 +302,7 @@ func TestProgressCmd_dropDemandAndLoose(t *testing.T) {
 	root := progressProject(t, "")
 	mustProg(t, root, "add", "demand", "--plan", "plans/0012.md")
 	mustProg(t, root, "add", "demand", "Again")
-	if _, err := prog(t, root, "replan", "D02", "plans/0012.md"); err == nil || !strings.Contains(err.Error(), "D01") {
+	if _, err := prog(t, root, "replan", "GNAIX", "plans/0012.md"); err == nil || !strings.Contains(err.Error(), "CHKPL") {
 		t.Errorf("a plan another demand develops is refused, naming it: %v", err)
 	}
 	if err := os.WriteFile(filepath.Join(root, "plans", "gone.md"), []byte("# Gone\n"), 0o644); err != nil {
@@ -319,14 +321,88 @@ func TestProgressCmd_dropDemandAndLoose(t *testing.T) {
 		if err := c.Execute(); err != nil {
 			t.Fatal(err)
 		}
-		if w := errs.String(); !strings.Contains(w, "D03 develops plans/gone.md, which does not exist") || !strings.Contains(w, "progress drop D03") {
+		if w := errs.String(); !strings.Contains(w, "GNOEX develops plans/gone.md, which does not exist") || !strings.Contains(w, "progress drop GNOEX") {
 			t.Errorf("%s warns of the gone plan with the way out: %q", read, w)
 		}
 	}
-	if out := mustProg(t, root, "drop", "D03"); !strings.Contains(out, "✗ demand D03 removed") {
+	if out := mustProg(t, root, "drop", "GNOEX"); !strings.Contains(out, "✗ demand GNOEX removed") {
 		t.Errorf("said: %s", out)
 	}
-	if out := mustProg(t, root, "show"); strings.Contains(out, "D03") {
+	if out := mustProg(t, root, "show"); strings.Contains(out, "GNOEX") {
 		t.Errorf("the demand is gone:\n%s", out)
+	}
+}
+
+func TestProgressCmd_groups(t *testing.T) {
+	t.Run("LDCML-B13: Groups are managed by command", func(t *testing.T) {})
+	root := progressProject(t, "")
+	mustProg(t, root, "add", "demand", "--plan", "plans/0012.md")
+	mustProg(t, root, "add", "task", "CHKPL-W01", "cart", "--weight", "3")
+	mustProg(t, root, "add", "task", "CHKPL-W02", "provider", "--weight", "5")
+	mustProg(t, root, "done", "CHKPL-K01", "--by", "a")
+	if out := mustProg(t, root, "add", "group", "Reseller portal"); !strings.Contains(out, "✓ group G-01 — Reseller portal") {
+		t.Errorf("said: %s", out)
+	}
+	if out := mustProg(t, root, "add", "group", "1.0.6", "--in", "G-01"); !strings.Contains(out, "✓ group G-02 — 1.0.6 (in G-01)") {
+		t.Errorf("said: %s", out)
+	}
+	if out := mustProg(t, root, "put", "G-02", "CHKPL-W01", "CHKPL-K02"); !strings.Contains(out, "⊕ CHKPL-W01, CHKPL-K02 in G-02") {
+		t.Errorf("said: %s", out)
+	}
+	if out := mustProg(t, root, "take", "G-02", "CHKPL-K02"); !strings.Contains(out, "⊖ CHKPL-K02 out of G-02") {
+		t.Errorf("said: %s", out)
+	}
+	out := mustProg(t, root, "groups")
+	for _, want := range []string{
+		"G-01 Reseller portal — 100% (3/3) · 0 open",
+		"  G-02 1.0.6 — 100% (3/3) · 0 open",
+		"      CHKPL Checkout — here 100% (3/3) · whole 37% (3/8)",
+	} {
+		if !strings.Contains(out, want) {
+			t.Errorf("missing %q in:\n%s", want, out)
+		}
+	}
+	if sum := mustProg(t, root, "summary"); !strings.Contains(sum, "Groups:\nG-01 Reseller portal") {
+		t.Errorf("the summary ends with the groups:\n%s", sum)
+	}
+	var rows []progress.GroupRow
+	if err := json.Unmarshal([]byte(mustProg(t, root, "groups", "G-02", "--json")), &rows); err != nil || len(rows) != 1 || rows[0].Demands[0].GlobalTotal != 8 {
+		t.Errorf("json rows: %v %+v", err, rows)
+	}
+	mustProg(t, root, "rename", "G-02", "1.0.7")
+	if out := mustProg(t, root, "drop", "G-01"); !strings.Contains(out, "✗ group G-01 removed") {
+		t.Errorf("said: %s", out)
+	}
+	if out := mustProg(t, root, "groups"); !strings.HasPrefix(out, "G-02 1.0.7") {
+		t.Errorf("the inner group went up a level:\n%s", out)
+	}
+}
+
+func TestProgressCmd_oldID(t *testing.T) {
+	t.Run("LDCML-B14: An old id still works", func(t *testing.T) {})
+	root := progressProject(t, "")
+	content := "<!-- anchors:progress v1 — written by `anchors progress`; never edit by hand -->\n# Progress — 0% (0/1 points)\n\n" +
+		"## D01 — Bugs — 0% (0/1)\n- [ ] D01.T1 — flaky · 1\n\n"
+	h := sha256.Sum256([]byte(content))
+	if err := os.WriteFile(progress.Path(root), []byte(content+"<!-- anchors:progress sum="+hex.EncodeToString(h[:])[:12]+" -->\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	var out, errs strings.Builder
+	c := newProgressTrackCmd()
+	c.SetArgs([]string{"done", "D01.T1", "--by", "a", "--root", root})
+	c.SetOut(&out)
+	c.SetErr(&errs)
+	if err := c.Execute(); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(errs.String(), "D01.T1 is now BGSUX-K01") || !strings.Contains(out.String(), "✓ BGSUX-K01 done") {
+		t.Errorf("said: %q %q", out.String(), errs.String())
+	}
+	if f, _ := progress.Load(root); f.Task("BGSUX-K01").State != progress.Done {
+		t.Error("the task it names now is done")
+	}
+	// Once written, the old id resolves through the record.
+	if out := mustProg(t, root, "reopen", "D01.T1"); !strings.Contains(out, "BGSUX-K01 reopened") {
+		t.Errorf("said: %s", out)
 	}
 }

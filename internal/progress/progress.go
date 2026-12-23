@@ -20,6 +20,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/co2-lab/anchors/internal/code"
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/mapx"
 	"github.com/co2-lab/anchors/internal/scan"
@@ -33,7 +34,7 @@ const FileName = scan.ProgressFile
 const DefaultUnit = "points"
 
 // headerLine opens the file and says who writes it.
-const headerLine = "<!-- anchors:progress v1 — written by `anchors progress`; never edit by hand -->"
+const headerLine = "<!-- anchors:progress v2 — written by `anchors progress`; never edit by hand -->"
 
 // State is where a task stands, written as the mark inside its box.
 type State string
@@ -72,7 +73,6 @@ type Stage struct {
 // Demand is a piece of work the project tracks — a plan in development, or any other.
 type Demand struct {
 	ID     string   `json:"id"`
-	num    int      // its number in the file
 	Title  string   `json:"title"`
 	Plan   string   `json:"plan,omitempty"`
 	Tasks  []*Task  `json:"tasks"` // the tasks of no stage
@@ -86,7 +86,13 @@ type Demand struct {
 // File is the whole progress file.
 type File struct {
 	Unit    string    `json:"unit"`
+	Groups  []*Group  `json:"groups,omitempty"`
 	Demands []*Demand `json:"demands"`
+
+	root    string            // the project it was loaded from; empty when parsed alone
+	taken   map[string]bool   // the codes the project's files hold, read when a code is generated
+	legacy  bool              // read in format v1, not converted yet
+	renamed map[string]string // the conversion's old → new, when Load converted it
 }
 
 // ErrEdited is the error of a progress file whose content does not match its sum: it was
@@ -97,9 +103,9 @@ var ErrEdited = errors.New(FileName + " was edited by hand (its sum does not mat
 var (
 	sumRE    = regexp.MustCompile(`^<!-- anchors:progress sum=([0-9a-f]{12}) -->$`)
 	totalRE  = regexp.MustCompile(`^# Progress — (?:\d+%|—) \([0-9.]+/[0-9.]+ (.+)\)$`)
-	demandRE = regexp.MustCompile(`^## D(\d+) — (.+?)(?: \(plan: ([^)]+)\))? — (?:\d+%|—) \([0-9.]+/[0-9.]+\)$`)
-	stageRE  = regexp.MustCompile(`^### D(\d+)\.S(\d+) — (.+) — (?:\d+%|—) \([0-9.]+/[0-9.]+\)$`)
-	taskRE   = regexp.MustCompile(`^- \[([ ~x-])\] D(\d+)\.T(\d+) — (.+)$`)
+	demandRE = regexp.MustCompile(`^## (` + idCode + `) — (.+?)(?: \(plan: ([^)]+)\))? — (?:\d+%|—) \([0-9.]+/[0-9.]+\)$`)
+	stageRE  = regexp.MustCompile(`^### (` + idCode + `)-` + config.PhaseLetter + `(\d{2,}) — (.+) — (?:\d+%|—) \([0-9.]+/[0-9.]+\)$`)
+	taskRE   = regexp.MustCompile(`^- \[([ ~x-])\] (` + idCode + `)-` + config.TaskLetter + `(\d{2,}) — (.+)$`)
 	doingRE  = regexp.MustCompile(`^doing since (\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2})?) by (\S+)$`)
 	doneRE   = regexp.MustCompile(`^done (\S+) by (\S+)$`)
 )
@@ -130,33 +136,59 @@ func Parse(text string) (*File, error) {
 	f := &File{Unit: DefaultUnit}
 	var d *Demand
 	var st *Stage
+	inGroups := false
+	var stack []string
 	for i, line := range strings.Split(strings.TrimRight(content, "\n"), "\n") {
 		n := i + 1
 		switch {
 		case line == "" || (n == 1 && line == headerLine):
+		case n == 1 && line == headerLineV1:
+			f.legacy = true
 		case totalRE.MatchString(line):
 			f.Unit = totalRE.FindStringSubmatch(line)[1]
-		case demandRE.MatchString(line):
-			m := demandRE.FindStringSubmatch(line)
-			num, _ := strconv.Atoi(m[1])
-			d = &Demand{ID: demandID(num), num: num, Title: m[2], Plan: m[3]}
-			st = nil
-			f.Demands = append(f.Demands, d)
-		case stageRE.MatchString(line):
-			m := stageRE.FindStringSubmatch(line)
-			dn, _ := strconv.Atoi(m[1])
-			sn, _ := strconv.Atoi(m[2])
-			if d == nil || d.num != dn {
-				return nil, fmt.Errorf("%s:%d: stage %s outside its demand", FileName, n, m[0])
-			}
-			st = &Stage{ID: stageID(dn, sn), num: sn, Title: m[3]}
-			d.Stages = append(d.Stages, st)
-		case taskRE.MatchString(line):
-			t, dn, err := parseTask(line)
+		case line == groupsHeading && d == nil && !inGroups:
+			inGroups = true
+		case inGroups && d == nil && groupRE.MatchString(line):
+			g, next, err := parseGroup(line, stack)
 			if err != nil {
 				return nil, fmt.Errorf("%s:%d: %w", FileName, n, err)
 			}
-			if d == nil || d.num != dn {
+			stack = next
+			f.Groups = append(f.Groups, g)
+		case !f.legacy && demandRE.MatchString(line):
+			m := demandRE.FindStringSubmatch(line)
+			d = &Demand{ID: m[1], Title: m[2], Plan: m[3]}
+			st = nil
+			f.Demands = append(f.Demands, d)
+		case f.legacy && v1DemandRE.MatchString(line):
+			m := v1DemandRE.FindStringSubmatch(line)
+			num, _ := strconv.Atoi(m[1])
+			d = &Demand{ID: fmt.Sprintf("D%02d", num), Title: m[2], Plan: m[3]}
+			st = nil
+			f.Demands = append(f.Demands, d)
+		case !f.legacy && stageRE.MatchString(line):
+			m := stageRE.FindStringSubmatch(line)
+			sn, _ := strconv.Atoi(m[2])
+			if d == nil || d.ID != m[1] {
+				return nil, fmt.Errorf("%s:%d: stage %s outside its demand", FileName, n, m[0])
+			}
+			st = &Stage{ID: stageID(m[1], sn), num: sn, Title: m[3]}
+			d.Stages = append(d.Stages, st)
+		case f.legacy && v1StageRE.MatchString(line):
+			m := v1StageRE.FindStringSubmatch(line)
+			dn, _ := strconv.Atoi(m[1])
+			sn, _ := strconv.Atoi(m[2])
+			if d == nil || d.ID != fmt.Sprintf("D%02d", dn) {
+				return nil, fmt.Errorf("%s:%d: stage %s outside its demand", FileName, n, m[0])
+			}
+			st = &Stage{ID: fmt.Sprintf("D%02d.S%d", dn, sn), num: sn, Title: m[3]}
+			d.Stages = append(d.Stages, st)
+		case (!f.legacy && taskRE.MatchString(line)) || (f.legacy && v1TaskRE.MatchString(line)):
+			t, dn, err := parseTask(line, f.legacy)
+			if err != nil {
+				return nil, fmt.Errorf("%s:%d: %w", FileName, n, err)
+			}
+			if d == nil || d.ID != dn {
 				return nil, fmt.Errorf("%s:%d: task %s outside its demand", FileName, n, t.ID)
 			}
 			if st != nil {
@@ -168,18 +200,30 @@ func Parse(text string) (*File, error) {
 			return nil, fmt.Errorf("%s:%d: a line Anchors does not write: %q", FileName, n, line)
 		}
 	}
+	if err := checkGroups(f); err != nil {
+		return nil, err
+	}
 	return f, nil
 }
 
-func parseTask(line string) (*Task, int, error) {
-	m := taskRE.FindStringSubmatch(line)
-	dn, _ := strconv.Atoi(m[2])
+// parseTask reads a task's line, and gives the demand its id names.
+func parseTask(line string, legacy bool) (*Task, string, error) {
+	re := taskRE
+	if legacy {
+		re = v1TaskRE
+	}
+	m := re.FindStringSubmatch(line)
+	dn := m[2]
 	tn, _ := strconv.Atoi(m[3])
+	id := taskID(dn, tn)
+	if legacy {
+		id = fmt.Sprintf("%s.T%d", dn, tn)
+	}
 	parts := strings.Split(m[4], " · ")
 	if len(parts) < 2 {
-		return nil, 0, fmt.Errorf("task D%02d.T%d has no weight", dn, tn)
+		return nil, "", fmt.Errorf("task %s has no weight", id)
 	}
-	t := &Task{ID: taskID(dn, tn), num: tn, Title: parts[0], State: State(m[1])}
+	t := &Task{ID: id, num: tn, Title: parts[0], State: State(m[1])}
 	w := parts[1]
 	// The weight's marks, in parentheses: `2 (estimate)`, `2 (unplanned)`, `2 (estimate, unplanned)`.
 	if i := strings.Index(w, " ("); i >= 0 && strings.HasSuffix(w, ")") {
@@ -190,14 +234,14 @@ func parseTask(line string) (*Task, int, error) {
 			case "unplanned":
 				t.Unplanned = true
 			default:
-				return nil, 0, fmt.Errorf("task %s: the weight's mark %q is neither estimate nor unplanned", t.ID, mark)
+				return nil, "", fmt.Errorf("task %s: the weight's mark %q is neither estimate nor unplanned", t.ID, mark)
 			}
 		}
 		w = w[:i]
 	}
 	weight, err := strconv.ParseFloat(w, 64)
 	if err != nil || weight <= 0 {
-		return nil, 0, fmt.Errorf("task %s: weight %q is not a positive number", t.ID, w)
+		return nil, "", fmt.Errorf("task %s: weight %q is not a positive number", t.ID, w)
 	}
 	t.Weight = weight
 	if len(parts) > 2 {
@@ -212,15 +256,12 @@ func parseTask(line string) (*Task, int, error) {
 		case t.State == Cancelled && strings.HasPrefix(rest, "cancelled: "):
 			t.Reason = strings.TrimPrefix(rest, "cancelled: ")
 		default:
-			return nil, 0, fmt.Errorf("task %s: %q does not match its state", t.ID, rest)
+			return nil, "", fmt.Errorf("task %s: %q does not match its state", t.ID, rest)
 		}
 	}
 	return t, dn, nil
 }
 
-func demandID(d int) string       { return fmt.Sprintf("D%02d", d) }
-func stageID(d, s int) string     { return fmt.Sprintf("D%02d.S%d", d, s) }
-func taskID(d, t int) string      { return fmt.Sprintf("D%02d.T%d", d, t) }
 func weightText(w float64) string { return strconv.FormatFloat(w, 'f', -1, 64) }
 
 // Totals are the done weight and the weight that counts — every task not cancelled.
@@ -278,6 +319,7 @@ func Render(f *File) string {
 	b.WriteString(headerLine + "\n")
 	done, total := Totals(f.AllTasks())
 	b.WriteString("# Progress — " + ratio(done, total) + " " + unit + ")\n")
+	renderGroups(&b, f)
 	for _, d := range f.Demands {
 		b.WriteString("\n")
 		dd, dt := Totals(d.AllTasks())
@@ -343,6 +385,8 @@ func Load(root string) (*File, error) {
 	if err != nil {
 		return nil, err
 	}
+	f.root = root
+	f.Upgrade(root)
 	markFrozen(root, f)
 	return f, nil
 }
@@ -408,7 +452,11 @@ func Update(root, unit string, change func(*File) error) error {
 	if err := os.WriteFile(tmp, []byte(Render(f)), 0o644); err != nil {
 		return err
 	}
-	return os.Rename(tmp, Path(root))
+	if err := os.Rename(tmp, Path(root)); err != nil {
+		return err
+	}
+	// The first write after the conversion records the way from the old ids to the new.
+	return recordRenames(root, f.renamed)
 }
 
 // --- the changes ---
@@ -426,19 +474,25 @@ func checkText(what, s string) error {
 	return nil
 }
 
-// AddDemand adds a demand, optionally tied to a plan, and gives its id.
+// AddDemand adds a demand, optionally tied to a plan, and gives its id: a code generated
+// from its title, free in the file and in the project.
 func (f *File) AddDemand(title, plan string) (string, error) {
+	return f.addDemand("", title, plan)
+}
+
+// addDemand adds a demand under the code wanted (its plan's) when it is free, else under one
+// generated from its title.
+func (f *File) addDemand(want, title, plan string) (string, error) {
 	if err := checkText("title", title); err != nil {
 		return "", err
 	}
 	if strings.ContainsAny(plan, "()") {
 		return "", fmt.Errorf("the plan path holds a parenthesis")
 	}
-	n := 0
-	for _, d := range f.Demands {
-		n = max(n, d.num)
+	if f.taken == nil && f.root != "" {
+		f.taken = projectCodes(f.root)
 	}
-	d := &Demand{ID: demandID(n + 1), num: n + 1, Title: strings.TrimSpace(title), Plan: plan}
+	d := &Demand{ID: f.newDemandCode(want, title), Title: strings.TrimSpace(title), Plan: plan}
 	f.Demands = append(f.Demands, d)
 	return d.ID, nil
 }
@@ -466,7 +520,7 @@ func (f *File) AddStage(demand, title string) (string, error) {
 	for _, s := range d.Stages {
 		n = max(n, s.num)
 	}
-	s := &Stage{ID: stageID(d.num, n+1), num: n + 1, Title: strings.TrimSpace(title)}
+	s := &Stage{ID: stageID(d.ID, n+1), num: n + 1, Title: strings.TrimSpace(title)}
 	d.Stages = append(d.Stages, s)
 	return s.ID, nil
 }
@@ -479,7 +533,7 @@ func (f *File) AddTask(parent, title string, weight float64, estimate bool) (str
 	if weight <= 0 {
 		return "", fmt.Errorf("a task needs a positive weight, even a rough estimate")
 	}
-	demand, stage, _ := strings.Cut(parent, ".")
+	demand := demandPart(parent)
 	d := f.Demand(demand)
 	if d == nil {
 		return "", fmt.Errorf("no demand %s", demand)
@@ -488,8 +542,8 @@ func (f *File) AddTask(parent, title string, weight float64, estimate bool) (str
 	for _, t := range d.AllTasks() {
 		n = max(n, t.num)
 	}
-	t := &Task{ID: taskID(d.num, n+1), num: n + 1, Title: strings.TrimSpace(title), Weight: weight, Estimate: estimate, State: Todo}
-	if stage == "" {
+	t := &Task{ID: taskID(d.ID, n+1), num: n + 1, Title: strings.TrimSpace(title), Weight: weight, Estimate: estimate, State: Todo}
+	if parent == demand {
 		d.Tasks = append(d.Tasks, t)
 		return t.ID, nil
 	}
@@ -628,8 +682,8 @@ func (f *File) Relocate(id, to string) error {
 	if err != nil {
 		return err
 	}
-	demand, _, _ := strings.Cut(id, ".")
-	if d, _, _ := strings.Cut(to, "."); d != demand {
+	demand := demandPart(id)
+	if demandPart(to) != demand {
 		return fmt.Errorf("%s belongs to %s: a task moves within its demand only", id, demand)
 	}
 	d := f.Demand(demand)
@@ -664,8 +718,7 @@ func (f *File) Relocate(id, to string) error {
 // DropStage removes a stage left with no task; one that still holds a task is refused, so
 // no work is lost with it.
 func (f *File) DropStage(id string) error {
-	demand, _, _ := strings.Cut(id, ".")
-	d := f.Demand(demand)
+	d := f.Demand(demandPart(id))
 	if d == nil {
 		return fmt.Errorf("no stage %s", id)
 	}
@@ -677,12 +730,13 @@ func (f *File) DropStage(id string) error {
 			return fmt.Errorf("%s still holds %d task(s) — move them first (`anchors progress move`)", id, len(s.Tasks))
 		}
 		d.Stages = append(d.Stages[:i:i], d.Stages[i+1:]...)
+		f.forget(id)
 		return nil
 	}
 	return fmt.Errorf("no stage %s", id)
 }
 
-// Rename gives a demand, a stage or a task a new title; its id, its tasks and their history
+// Rename gives a group, a demand, a stage or a task a new title; its id, its tasks and their history
 // stay. Without it, the only way to change a name was to cancel the tasks and add them again
 // (reported from a project).
 func (f *File) Rename(id, title string) error {
@@ -692,6 +746,10 @@ func (f *File) Rename(id, title string) error {
 	title = strings.TrimSpace(title)
 	if d := f.Demand(id); d != nil {
 		d.Title = title
+		return nil
+	}
+	if g := f.Group(id); g != nil {
+		g.Title = title
 		return nil
 	}
 	for _, d := range f.Demands {
@@ -706,7 +764,7 @@ func (f *File) Rename(id, title string) error {
 		t.Title = title
 		return nil
 	}
-	return fmt.Errorf("no demand, stage or task %s", id)
+	return fmt.Errorf("no group, demand, stage or task %s", id)
 }
 
 // DropDemand removes a demand that holds no task, its empty stages with it: one born by
@@ -722,6 +780,7 @@ func (f *File) DropDemand(id string) error {
 			return fmt.Errorf("%s still holds %d task(s) — move them first (`anchors progress move`), or cancel them", id, n)
 		}
 		f.Demands = append(f.Demands[:i:i], f.Demands[i+1:]...)
+		f.forget(id)
 		return nil
 	}
 	return fmt.Errorf("no demand %s", id)
@@ -941,16 +1000,22 @@ func Merge(base, ours, theirs *File) *File {
 		base = &File{}
 	}
 	out := ours
+	renamed := map[string]string{}
 	for _, td := range theirs.Demands {
 		od := out.Demand(td.ID)
 		bd := base.Demand(td.ID)
-		if od != nil && bd == nil && od.Title != td.Title {
-			// Both sides created this id for different demands: theirs takes the next one.
-			n := 0
+		if od != nil && bd == nil && od.Title != td.Title && (od.Plan == "" || cleanPlan(od.Plan) != cleanPlan(td.Plan)) {
+			// Both sides gave this code to different demands: theirs takes another.
+			used := map[string]bool{}
 			for _, d := range out.Demands {
-				n = max(n, d.num)
+				used[d.ID] = true
 			}
-			renumberDemand(td, n+1)
+			for _, d := range theirs.Demands {
+				used[d.ID] = true
+			}
+			old := td.ID
+			renumberDemand(td, code.GenerateUnique(td.Title, used))
+			renamed[old] = td.ID
 			od = nil
 		}
 		if od == nil {
@@ -976,16 +1041,20 @@ func Merge(base, ours, theirs *File) *File {
 	if theirs.Unit != "" && ours.Unit == "" {
 		out.Unit = theirs.Unit
 	}
+	renameMembers(theirs, renamed)
+	mergeGroups(base, out, theirs)
+	settleGroups(out)
 	return out
 }
 
-func renumberDemand(d *Demand, n int) {
-	d.num, d.ID = n, demandID(n)
+// renumberDemand gives a demand of one side another code; its stages and tasks keep their numbers.
+func renumberDemand(d *Demand, id string) {
+	d.ID = id
 	for _, s := range d.Stages {
-		s.ID = stageID(n, s.num)
+		s.ID = stageID(id, s.num)
 	}
 	for _, t := range d.AllTasks() {
-		t.ID = taskID(n, t.num)
+		t.ID = taskID(id, t.num)
 	}
 }
 
@@ -1037,7 +1106,7 @@ func mergeDemand(bd, od, td *Demand) {
 				return s
 			}
 		}
-		ns := &Stage{ID: stageID(od.num, n+1), num: n + 1, Title: ts.Title}
+		ns := &Stage{ID: stageID(od.ID, n+1), num: n + 1, Title: ts.Title}
 		od.Stages = append(od.Stages, ns)
 		return ns
 	}
@@ -1057,7 +1126,7 @@ func mergeDemand(bd, od, td *Demand) {
 		case bt == nil && ot.Title != tt.Title:
 			// Both sides created this id for different tasks: theirs takes the next one.
 			tt.num = nextTask()
-			tt.ID = taskID(od.num, tt.num)
+			tt.ID = taskID(od.ID, tt.num)
 			add(ts, tt)
 		default:
 			mergeTask(bt, ot, tt)
@@ -1091,5 +1160,5 @@ func mergeTask(bt, ot, tt *Task) {
 
 // IsFile says whether a text is a progress file Anchors wrote: it opens with its header.
 func IsFile(text string) bool {
-	return strings.HasPrefix(strings.ReplaceAll(text, "\r\n", "\n"), headerLine+"\n")
+	return strings.HasPrefix(strings.ReplaceAll(text, "\r\n", "\n"), headerLine+"\n") || IsLegacyFile(text)
 }

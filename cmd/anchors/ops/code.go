@@ -21,6 +21,7 @@ import (
 	"github.com/co2-lab/anchors/internal/gitmeta"
 	"github.com/co2-lab/anchors/internal/i18n"
 	"github.com/co2-lab/anchors/internal/mapx"
+	"github.com/co2-lab/anchors/internal/progress"
 	"github.com/co2-lab/anchors/internal/scan"
 	"github.com/spf13/cobra"
 )
@@ -682,6 +683,16 @@ func takenCodes(mapPath string) (taken map[string]bool, owners map[string][]stri
 	idx, err := readCodes(mapPath)
 	if err != nil {
 		return nil, nil, err
+	}
+	// A demand of the progress file is named by a code too — its plan's, or one generated for
+	// it —: offered to a new file, it would name two things.
+	if f, err := progress.Load(filepath.Dir(mapPath)); err == nil {
+		for _, d := range f.Demands {
+			if !idx.taken[d.ID] {
+				idx.taken[d.ID] = true
+				idx.owners[d.ID] = append(idx.owners[d.ID], progress.FileName)
+			}
+		}
 	}
 	return idx.taken, idx.owners, nil
 }

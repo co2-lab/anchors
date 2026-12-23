@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"math"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -35,25 +36,44 @@ other piece of work), their optional stages, and their tasks, each with a weight
 of its effort in the unit anchors.yaml names (progress.unit, default points). Progress is the
 done weight over the weight not cancelled.
 
+Each item is named by the codes the project already uses, its kind in the id's shape:
+  CHKOP       a demand — its plan's code (a demand of no plan gets one, as a file does)
+  CHKOP-W01   a stage — the plan's phase
+  CHKOP-K12   a task, under its demand's code
+  G-01        a group
+An id of the old format (D13, D13.S1, D13.T310) is still accepted, said with its new one: the
+file is converted when it is read, and anchors.renames.yaml keeps the way from each old id.
+
   anchors progress add demand "Checkout" --plan plans/0012-checkout.md
-  anchors progress add stage D01 "Payment"
-  anchors progress add task D01.S1 "refund rules" --weight 5
-  anchors progress start D01.T4         (held by you; --take to take another agent's)
-  anchors progress done D01.T4
-  anchors progress reopen D01.T4 | cancel D01.T4 --reason "…" | weigh D01.T4 8
-  anchors progress rename D01.S2 "Payment"     a new title; the id and the history stay
+  anchors progress add stage CHKOP "Payment"
+  anchors progress add task CHKOP-W01 "refund rules" --weight 5
+  anchors progress start CHKOP-K04      (held by you; --take to take another agent's)
+  anchors progress done CHKOP-K04
+  anchors progress reopen CHKOP-K04 | cancel CHKOP-K04 --reason "…" | weigh CHKOP-K04 8
+  anchors progress rename CHKOP-W02 "Payment"  a new title; the id and the history stay
 
 Work the plan does not list, done for it, is recorded before it is done — where it arises,
 marked so it is seen:
-  anchors progress add task D01.S2 "fix the date parser" --weight 2 --unplanned
-  anchors progress unplanned D01.T31 [--undo]   mark a task already added
-  anchors progress move D01.T31 D01.S2         take a task to the stage it arose in
-  anchors progress drop D01.S8                 remove a stage left with no task
-  anchors progress drop D07                    remove a demand with no task — born by mistake
-  anchors progress replan D07 plans/x.md       point a demand at another plan (one plan, one demand)
+  anchors progress add task CHKOP-W02 "fix the date parser" --weight 2 --unplanned
+  anchors progress unplanned CHKOP-K31 [--undo]  mark a task already added
+  anchors progress move CHKOP-K31 CHKOP-W02     take a task to the stage it arose in
+  anchors progress drop CHKOP-W08               remove a stage left with no task
+  anchors progress drop CHKOP                   remove a demand with no task — born by mistake
+  anchors progress replan CHKOP plans/x.md      point a demand at another plan (one plan, one demand)
   anchors progress summary              the demands and their stages, with their progress
-  anchors progress show [D01] [--json]  every task
+  anchors progress show [CHKOP] [--json]  every task
 Both warn of a demand whose plan is gone or developed by another demand, with the way out.
+
+Groups are views the project organizes its work in — a product of a monorepo, a version,
+anything, at any level. A group sits in one group; a demand, a stage or a task is put in as
+many groups as it serves. Each group counts the tasks that fall in it, each once; no sum runs
+across groups, and the project's total is still its demands'.
+  anchors progress add group "Reseller portal" [--in G-01]
+  anchors progress put G-02 CHKOP CHKOP-W02 BLLNG-K07   put work in a group (a group: moved inside)
+  anchors progress take G-02 BLLNG-K07                  take it out; the work stays in its plan
+  anchors progress groups [G-01] [--json]   each group with its progress, and each demand in it
+                                            with its local progress beside its global one
+  anchors progress rename G-02 "…" | drop G-02  (its groups go up a level; its work stays)
 
 Only these commands write the file: it is never edited by hand, and a hand edit is refused.
 Each change takes the file's lock, so agents working at once lose nothing.`,
@@ -70,13 +90,16 @@ Each change takes the file's lock, so agents working at once lose nothing.`,
 		}
 		return abs, cfg.ProgressUnit(), nil
 	}
-	change := func(c *cobra.Command, fn func(*progress.File) (string, error)) error {
+	// change makes one change under the file's lock. An id of the old format among the args is
+	// replaced by the one it names now, and said.
+	change := func(c *cobra.Command, args []string, fn func(*progress.File) (string, error)) error {
 		abs, unit, err := rootOf()
 		if err != nil {
 			return err
 		}
 		var said string
 		if err := progress.Update(abs, unit, func(f *progress.File) error {
+			resolveArgs(c, f, abs, args)
 			var e error
 			said, e = fn(f)
 			return e
@@ -101,7 +124,7 @@ Each change takes the file's lock, so agents working at once lose nothing.`,
 				if title == "" {
 					return fmt.Errorf("a demand needs a title, or --plan for the plan it develops")
 				}
-				return change(c, func(f *progress.File) (string, error) {
+				return change(c, args, func(f *progress.File) (string, error) {
 					id, err := f.AddDemand(title, "")
 					return "✓ demand " + id + " — " + title, err
 				})
@@ -116,7 +139,7 @@ Each change takes the file's lock, so agents working at once lose nothing.`,
 			if err != nil {
 				return fmt.Errorf("read the plan: %w", err)
 			}
-			return change(c, func(f *progress.File) (string, error) {
+			return change(c, args, func(f *progress.File) (string, error) {
 				id, err := f.PlanDemand(rel, string(content), title)
 				return "✓ demand " + id + " — the plan " + rel, err
 			})
@@ -127,7 +150,7 @@ Each change takes the file's lock, so agents working at once lose nothing.`,
 		Use: "stage <demand> <title>", Short: "Add a stage to a demand", Args: cobra.ExactArgs(2),
 		RunE: func(c *cobra.Command, args []string) error {
 			c.SilenceUsage = true
-			return change(c, func(f *progress.File) (string, error) {
+			return change(c, args, func(f *progress.File) (string, error) {
 				id, err := f.AddStage(args[0], args[1])
 				return "✓ stage " + id + " — " + args[1], err
 			})
@@ -139,7 +162,7 @@ Each change takes the file's lock, so agents working at once lose nothing.`,
 		Use: "task <demand|stage> <title> --weight <n>", Short: "Add a task, with its weight", Args: cobra.ExactArgs(2),
 		RunE: func(c *cobra.Command, args []string) error {
 			c.SilenceUsage = true
-			return change(c, func(f *progress.File) (string, error) {
+			return change(c, args, func(f *progress.File) (string, error) {
 				id, err := f.AddTask(args[0], args[1], weight, estimate)
 				if err == nil && unplanned {
 					err = f.MarkUnplanned(id, true)
@@ -151,7 +174,23 @@ Each change takes the file's lock, so agents working at once lose nothing.`,
 	addTask.Flags().Float64Var(&weight, "weight", 0, "the task's weight — an estimate of its effort (required)")
 	addTask.Flags().BoolVar(&estimate, "estimate", false, "the weight is a placeholder still to be estimated")
 	addTask.Flags().BoolVar(&unplanned, "unplanned", false, "work the plan did not list, found on the way: kept where it arose, marked so it is seen")
-	add.AddCommand(addDemand, addStage, addTask)
+	var in string
+	addGroup := &cobra.Command{
+		Use: "group <title> [--in <group>]", Short: "Add a group — a view the project organizes its work in, at any level", Args: cobra.ExactArgs(1),
+		RunE: func(c *cobra.Command, args []string) error {
+			c.SilenceUsage = true
+			return change(c, args, func(f *progress.File) (string, error) {
+				id, err := f.AddGroup(args[0], in)
+				where := ""
+				if in != "" {
+					where = " (in " + in + ")"
+				}
+				return "✓ group " + id + " — " + args[0] + where, err
+			})
+		},
+	}
+	addGroup.Flags().StringVar(&in, "in", "", "the group it sits in")
+	add.AddCommand(addDemand, addStage, addTask, addGroup)
 
 	var by string
 	var take bool
@@ -165,7 +204,7 @@ Each change takes the file's lock, so agents working at once lose nothing.`,
 		Use: "start <task>", Short: "Mark a task in progress, held by you", Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			c.SilenceUsage = true
-			return change(c, func(f *progress.File) (string, error) {
+			return change(c, args, func(f *progress.File) (string, error) {
 				return "~ " + args[0] + " in progress, held by " + who(), f.Start(args[0], who(), time.Now().Format(progress.StartedAt), take)
 			})
 		},
@@ -175,7 +214,7 @@ Each change takes the file's lock, so agents working at once lose nothing.`,
 		Use: "done <task>", Short: "Mark a task done", Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			c.SilenceUsage = true
-			return change(c, func(f *progress.File) (string, error) {
+			return change(c, args, func(f *progress.File) (string, error) {
 				return "✓ " + args[0] + " done by " + who(), f.Done(args[0], who(), gitmeta.Today())
 			})
 		},
@@ -187,7 +226,7 @@ Each change takes the file's lock, so agents working at once lose nothing.`,
 		Use: "reopen <task>", Short: "Put a task back to do", Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			c.SilenceUsage = true
-			return change(c, func(f *progress.File) (string, error) {
+			return change(c, args, func(f *progress.File) (string, error) {
 				return "↺ " + args[0] + " reopened", f.Reopen(args[0])
 			})
 		},
@@ -197,7 +236,7 @@ Each change takes the file's lock, so agents working at once lose nothing.`,
 		Use: "cancel <task> --reason <why>", Short: "Take a task out of the count, with the reason", Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			c.SilenceUsage = true
-			return change(c, func(f *progress.File) (string, error) {
+			return change(c, args, func(f *progress.File) (string, error) {
 				return "− " + args[0] + " cancelled", f.Cancel(args[0], reason)
 			})
 		},
@@ -211,17 +250,17 @@ Each change takes the file's lock, so agents working at once lose nothing.`,
 			if err != nil {
 				return fmt.Errorf("the weight %q is not a number", args[1])
 			}
-			return change(c, func(f *progress.File) (string, error) {
+			return change(c, args, func(f *progress.File) (string, error) {
 				return "⚖ " + args[0] + " weighs " + args[1], f.Weigh(args[0], w)
 			})
 		},
 	}
 
 	rename := &cobra.Command{
-		Use: "rename <demand|stage|task> <title>", Short: "Give a demand, a stage or a task a new title; its id and history stay", Args: cobra.ExactArgs(2),
+		Use: "rename <demand|stage|task|group> <title>", Short: "Give a demand, a stage, a task or a group a new title; its id and history stay", Args: cobra.ExactArgs(2),
 		RunE: func(c *cobra.Command, args []string) error {
 			c.SilenceUsage = true
-			return change(c, func(f *progress.File) (string, error) {
+			return change(c, args, func(f *progress.File) (string, error) {
 				return "✎ " + args[0] + " — " + args[1], f.Rename(args[0], args[1])
 			})
 		},
@@ -239,7 +278,7 @@ Each change takes the file's lock, so agents working at once lose nothing.`,
 			if st, err := os.Stat(filepath.Join(abs, filepath.FromSlash(rel))); err != nil || st.IsDir() {
 				return fmt.Errorf("no plan file %s", args[1])
 			}
-			return change(c, func(f *progress.File) (string, error) {
+			return change(c, args, func(f *progress.File) (string, error) {
 				return "📎 " + args[0] + " plan: " + rel, f.Replan(args[0], rel)
 			})
 		},
@@ -249,22 +288,46 @@ Each change takes the file's lock, so agents working at once lose nothing.`,
 		Use: "move <task> <demand|stage>", Short: "Take a task to another stage of its demand; its id and history stay", Args: cobra.ExactArgs(2),
 		RunE: func(c *cobra.Command, args []string) error {
 			c.SilenceUsage = true
-			return change(c, func(f *progress.File) (string, error) {
+			return change(c, args, func(f *progress.File) (string, error) {
 				return "→ " + args[0] + " now in " + args[1], f.Relocate(args[0], args[1])
 			})
 		},
 	}
 	drop := &cobra.Command{
-		Use: "drop <demand|stage>", Short: "Remove a demand or a stage left with no task — a demand born by mistake, a plan tracked twice or deleted", Args: cobra.ExactArgs(1),
+		Use: "drop <demand|stage|group>", Short: "Remove a demand or a stage left with no task — a demand born by mistake, a plan tracked twice or deleted —, or a group", Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			c.SilenceUsage = true
-			if !strings.Contains(args[0], ".") {
-				return change(c, func(f *progress.File) (string, error) {
-					return "✗ demand " + args[0] + " removed", f.DropDemand(args[0])
-				})
-			}
-			return change(c, func(f *progress.File) (string, error) {
-				return "✗ stage " + args[0] + " removed", f.DropStage(args[0])
+			return change(c, args, func(f *progress.File) (string, error) {
+				switch progress.Kind(args[0]) {
+				case progress.KindGroup:
+					return "✗ group " + args[0] + " removed — its groups went up a level, its work stays", f.DropGroup(args[0])
+				case progress.KindStage:
+					return "✗ stage " + args[0] + " removed", f.DropStage(args[0])
+				}
+				return "✗ demand " + args[0] + " removed", f.DropDemand(args[0])
+			})
+		},
+	}
+	put := &cobra.Command{
+		Use: "put <group> <demand|stage|task|group>...", Short: "Put work in a group — as many groups as it serves; a group put in moves inside", Args: cobra.MinimumNArgs(2),
+		RunE: func(c *cobra.Command, args []string) error {
+			c.SilenceUsage = true
+			return change(c, args, func(f *progress.File) (string, error) {
+				changed, err := f.Put(args[0], args[1:]...)
+				if len(changed) == 0 && err == nil {
+					return "· nothing to put: already in " + args[0], nil
+				}
+				return "⊕ " + strings.Join(changed, ", ") + " in " + args[0], err
+			})
+		},
+	}
+	takeOut := &cobra.Command{
+		Use: "take <group> <demand|stage|task|group>...", Short: "Take work out of a group; the work stays in its plan, a group goes up a level", Args: cobra.MinimumNArgs(2),
+		RunE: func(c *cobra.Command, args []string) error {
+			c.SilenceUsage = true
+			return change(c, args, func(f *progress.File) (string, error) {
+				changed, err := f.Take(args[0], args[1:]...)
+				return "⊖ " + strings.Join(changed, ", ") + " out of " + args[0], err
 			})
 		},
 	}
@@ -274,7 +337,7 @@ Each change takes the file's lock, so agents working at once lose nothing.`,
 		Use: "unplanned <task> [--undo]", Short: "Mark a task as work the plan did not list (--undo takes the mark off)", Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			c.SilenceUsage = true
-			return change(c, func(f *progress.File) (string, error) {
+			return change(c, args, func(f *progress.File) (string, error) {
 				said := "◇ " + args[0] + " unplanned"
 				if undo {
 					said = "◇ " + args[0] + " planned"
@@ -304,10 +367,34 @@ Each change takes the file's lock, so agents working at once lose nothing.`,
 			if err := printSummary(c.OutOrStdout(), f, asJSON); err != nil {
 				return err
 			}
+			if !asJSON && len(f.Groups) > 0 {
+				fmt.Fprintln(c.OutOrStdout(), "\nGroups:")
+				if err := printGroups(c.OutOrStdout(), f, "", false); err != nil {
+					return err
+				}
+			}
 			if !asJSON {
 				sayLoose(c, f, root)
 			}
 			return nil
+		},
+	}
+	groups := &cobra.Command{
+		Use: "groups [group]", Short: "Each group with its progress, and each demand in it with its local progress beside its global one", Args: cobra.MaximumNArgs(1),
+		RunE: func(c *cobra.Command, args []string) error {
+			c.SilenceUsage = true
+			f, err := read()
+			if err != nil {
+				return err
+			}
+			only := ""
+			if len(args) == 1 {
+				only = resolveArg(c, f, root, args[0])
+				if f.Group(only) == nil {
+					return fmt.Errorf("no group %s", only)
+				}
+			}
+			return printGroups(c.OutOrStdout(), f, only, asJSON)
 		},
 	}
 	show := &cobra.Command{
@@ -319,6 +406,7 @@ Each change takes the file's lock, so agents working at once lose nothing.`,
 				return err
 			}
 			if len(args) == 1 {
+				args[0] = resolveArg(c, f, root, args[0])
 				d := f.Demand(args[0])
 				if d == nil {
 					return fmt.Errorf("no demand %s", args[0])
@@ -339,11 +427,69 @@ Each change takes the file's lock, so agents working at once lose nothing.`,
 			return nil
 		},
 	}
-	for _, c := range []*cobra.Command{summary, show} {
+	for _, c := range []*cobra.Command{summary, show, groups} {
 		c.Flags().BoolVar(&asJSON, "json", false, "print JSON")
 	}
-	cmd.AddCommand(add, start, done, reopen, cancel, weigh, rename, replan, move, drop, markUnplanned, summary, show)
+	cmd.AddCommand(add, start, done, reopen, cancel, weigh, rename, replan, move, drop, put, takeOut, markUnplanned, summary, show, groups)
 	return cmd
+}
+
+// resolveArgs replaces each id of the old format among the args by the one it names now, and
+// says so.
+func resolveArgs(c *cobra.Command, f *progress.File, root string, args []string) {
+	for i, a := range args {
+		if to, ok := f.Resolve(root, a); ok {
+			fmt.Fprintf(c.ErrOrStderr(), "· %s is now %s\n", a, to)
+			args[i] = to
+		}
+	}
+}
+
+// resolveArg is one id as it is named now.
+func resolveArg(c *cobra.Command, f *progress.File, root, id string) string {
+	abs, err := config.AbsRoot(root)
+	if err != nil {
+		return id
+	}
+	args := []string{id}
+	resolveArgs(c, f, abs, args)
+	return args[0]
+}
+
+// printGroups prints the groups in tree order: each with its progress — the tasks that fall in
+// it, each once —, and under it each demand its own members fall in, local beside global.
+func printGroups(w io.Writer, f *progress.File, only string, asJSON bool) error {
+	rows := progress.GroupView(f, only)
+	if asJSON {
+		if rows == nil {
+			rows = []progress.GroupRow{}
+		}
+		return writeJSON(w, rows)
+	}
+	if len(rows) == 0 {
+		fmt.Fprintln(w, "no group — `anchors progress add group \"<title>\"` makes one, `anchors progress put <group> <item>` fills it")
+		return nil
+	}
+	for _, r := range rows {
+		indent := strings.Repeat("  ", r.Depth)
+		extra := fmt.Sprintf("%d open", r.Open)
+		if r.Doing > 0 {
+			extra += fmt.Sprintf(", %d in progress", r.Doing)
+		}
+		if r.Unplanned > 0 {
+			extra += fmt.Sprintf(" · %s of %s %s unplanned", num(r.Unplanned), num(r.Total), f.Unit)
+		}
+		fmt.Fprintf(w, "%s%s %s — %s (%s/%s) · %s\n", indent, r.ID, r.Title, r.Percent, num(r.Done), num(r.Total), extra)
+		for _, d := range r.Demands {
+			frozen := ""
+			if d.Frozen != "" {
+				frozen = " · ❄ frozen"
+			}
+			fmt.Fprintf(w, "%s    %s %s — here %s (%s/%s) · whole %s (%s/%s)%s\n", indent, d.ID, d.Title,
+				d.Percent, num(d.Done), num(d.Total), d.GlobalPercent, num(d.GlobalDone), num(d.GlobalTotal), frozen)
+		}
+	}
+	return nil
 }
 
 // sayLoose warns of each demand whose plan does not hold — gone, or developed by another
@@ -442,7 +588,9 @@ func printSummary(w io.Writer, f *progress.File, asJSON bool) error {
 	return nil
 }
 
-func num(v float64) string { return strconv.FormatFloat(v, 'f', -1, 64) }
+// num is a weight for a person: a sum of decimal weights carries the float's error
+// (`473.95000000000005`, measured on a project's summary), rounded off here.
+func num(v float64) string { return strconv.FormatFloat(math.Round(v*1e6)/1e6, 'f', -1, 64) }
 
 func writeJSON(w io.Writer, v any) error {
 	b, err := json.MarshalIndent(v, "", "  ")

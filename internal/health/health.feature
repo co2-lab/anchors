@@ -291,3 +291,9 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     Given headers with an unknown key in two files, a trigger key, a flag, a project's obligation key, and prose after a blank comment line
     When the doctor reads them
     Then the unknown keys are warned once each with their file counts, and the rest is not
+
+  @DCTRO-B46 @unit-level
+  Scenario: A progress file of format v1 is warned
+    Given a project whose progress file is of format v1
+    When the doctor runs
+    Then it warns progress-format-v1 with the way out

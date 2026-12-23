@@ -412,14 +412,14 @@ func TestMigrateMovesThePlanProgressFiles(t *testing.T) {
 	writeFile(t, root, "plans/0001-x.md", "# X\n")
 	writeFile(t, root, "plans/0001-x-progress.md", "# Progress — XXXXX\n\n## XXXXX-W01 — Base\n\n- [x] `a.spec.md`\n- [ ] `b.spec.md`\n")
 	err, out := runCmd(t, newMigrateCmd(), "--root", root, "--dry-run")
-	if err != nil || !strings.Contains(out, "plans/0001-x-progress.md would be moved into demand D01: 2 task(s), 1 done") {
+	if err != nil || !strings.Contains(out, "plans/0001-x-progress.md would be moved into demand XXXXX: 2 task(s), 1 done") {
 		t.Fatalf("dry run: %v\n%s", err, out)
 	}
 	if _, serr := os.Stat(filepath.Join(root, "anchors.progress.md")); serr == nil {
 		t.Error("the dry run wrote the progress file")
 	}
 	err, out = runCmd(t, newMigrateCmd(), "--root", root)
-	if err != nil || !strings.Contains(out, "plans/0001-x-progress.md moved into demand D01") {
+	if err != nil || !strings.Contains(out, "plans/0001-x-progress.md moved into demand XXXXX") {
 		t.Fatalf("migrate: %v\n%s", err, out)
 	}
 	if _, serr := os.Stat(filepath.Join(root, "plans", "0001-x-progress.md")); serr == nil {
@@ -501,5 +501,37 @@ func TestMigrateSplitsTheMap(t *testing.T) {
 	}
 	if g, err := mapx.Load(mapPath); err != nil || g.Nodes[0].Signal == nil || g.Edges[0].To != "b.go" {
 		t.Errorf("the migrated map reads back whole: %+v %v", g, err)
+	}
+}
+
+func TestMigrateConvertsTheProgressFile(t *testing.T) {
+	t.Run("MGCMM-B22: A progress file of format v1 is converted", func(t *testing.T) {})
+	root := t.TempDir()
+	writeFile(t, root, config.DefaultFile, "version: 9\nlayers: {}\n")
+	writeFile(t, root, "plans/chk.md", "<!-- @anchors\n  code: CHKOP\n-->\n# Checkout\n")
+	content := "<!-- anchors:progress v1 — written by `anchors progress`; never edit by hand -->\n# Progress — 0% (0/1 points)\n\n" +
+		"## D01 — Checkout (plan: plans/chk.md) — 0% (0/1)\n- [ ] D01.T1 — cart · 1\n\n"
+	h := sha256.Sum256([]byte(content))
+	writeFile(t, root, "anchors.progress.md", content+"<!-- anchors:progress sum="+hex.EncodeToString(h[:])[:12]+" -->\n")
+	err, out := runCmd(t, newMigrateCmd(), "--root", root, "--dry-run")
+	if err != nil || !strings.Contains(out, "anchors.progress.md would be converted to the codes: 1 demand(s)") {
+		t.Fatalf("dry run: %v\n%s", err, out)
+	}
+	if b, _ := os.ReadFile(filepath.Join(root, "anchors.progress.md")); !strings.Contains(string(b), "D01") {
+		t.Error("the dry run wrote nothing")
+	}
+	err, out = runCmd(t, newMigrateCmd(), "--root", root)
+	if err != nil || !strings.Contains(out, "anchors.progress.md converted to the codes: 1 demand(s)") || !strings.Contains(out, "anchors.renames.yaml") {
+		t.Fatalf("migrate: %v\n%s", err, out)
+	}
+	b, _ := os.ReadFile(filepath.Join(root, "anchors.progress.md"))
+	if !strings.Contains(string(b), "- [ ] CHKOP-K01 — cart · 1") {
+		t.Errorf("converted:\n%s", b)
+	}
+	if r, _ := os.ReadFile(filepath.Join(root, "anchors.renames.yaml")); !strings.Contains(string(r), `"D01": CHKOP`) {
+		t.Errorf("recorded:\n%s", r)
+	}
+	if _, out = runCmd(t, newMigrateCmd(), "--root", root); strings.Contains(out, "converted to the codes") {
+		t.Errorf("a file of the codes is left alone:\n%s", out)
 	}
 }

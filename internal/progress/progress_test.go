@@ -31,16 +31,16 @@ func sample(t *testing.T) *File {
 	must(f.AddTask(s, "payment provider", 8, false))
 	must(f.AddTask(s, "refund rules", 5, false))
 	must(f.AddTask(s, "legacy docs", 1, true))
-	if err := f.Done("D01.T2", "agent-a", "2026-10-12"); err != nil {
+	if err := f.Done("CHCKT-K02", "agent-a", "2026-10-12"); err != nil {
 		t.Fatal(err)
 	}
-	if err := f.Done("D01.T3", "agent-b", "2026-10-12"); err != nil {
+	if err := f.Done("CHCKT-K03", "agent-b", "2026-10-12"); err != nil {
 		t.Fatal(err)
 	}
-	if err := f.Start("D01.T4", "agent-c", "2026-10-12", false); err != nil {
+	if err := f.Start("CHCKT-K04", "agent-c", "2026-10-12", false); err != nil {
 		t.Fatal(err)
 	}
-	if err := f.Cancel("D01.T5", "the provider covers it"); err != nil {
+	if err := f.Cancel("CHCKT-K05", "the provider covers it"); err != nil {
 		t.Fatal(err)
 	}
 	return f
@@ -51,11 +51,11 @@ func TestRender_readsBack(t *testing.T) {
 	out := Render(sample(t))
 	for _, want := range []string{
 		headerLine + "\n# Progress — 33% (5/15 hours)\n",
-		"## D01 — Checkout (plan: plans/0012-checkout.md) — 33% (5/15)\n- [ ] D01.T1 — kick-off · 1\n### D01.S1 — Payment — 35% (5/14)\n",
-		"- [x] D01.T2 — cart spec · 3 · done 2026-10-12 by agent-a\n",
-		"- [~] D01.T4 — payment provider · 8 · doing since 2026-10-12 by agent-c\n",
-		"- [-] D01.T5 — refund rules · 5 · cancelled: the provider covers it\n",
-		"- [ ] D01.T6 — legacy docs · 1 (estimate)\n",
+		"## CHCKT — Checkout (plan: plans/0012-checkout.md) — 33% (5/15)\n- [ ] CHCKT-K01 — kick-off · 1\n### CHCKT-W01 — Payment — 35% (5/14)\n",
+		"- [x] CHCKT-K02 — cart spec · 3 · done 2026-10-12 by agent-a\n",
+		"- [~] CHCKT-K04 — payment provider · 8 · doing since 2026-10-12 by agent-c\n",
+		"- [-] CHCKT-K05 — refund rules · 5 · cancelled: the provider covers it\n",
+		"- [ ] CHCKT-K06 — legacy docs · 1 (estimate)\n",
 	} {
 		if !strings.Contains(out, want) {
 			t.Errorf("missing %q in:\n%s", want, out)
@@ -89,7 +89,7 @@ func TestTotals_weights(t *testing.T) {
 }
 
 func TestIDs_inOrder(t *testing.T) {
-	t.Run("DMLDD-B03: Records are numbered in order", func(t *testing.T) {})
+	t.Run("DMLDD-B03: Records are numbered in order, under the demand's code", func(t *testing.T) {})
 	f := &File{}
 	d, _ := f.AddDemand("A", "")
 	s1, _ := f.AddStage(d, "one")
@@ -97,14 +97,27 @@ func TestIDs_inOrder(t *testing.T) {
 	t1, _ := f.AddTask(s1, "a", 1, false)
 	t2, _ := f.AddTask(d, "b", 1, false)
 	t3, _ := f.AddTask(s2, "c", 1, false)
-	if got := []string{d, s1, s2, t1, t2, t3}; !reflect.DeepEqual(got, []string{"D01", "D01.S1", "D01.S2", "D01.T1", "D01.T2", "D01.T3"}) {
+	if got := []string{d, s1, s2, t1, t2, t3}; !reflect.DeepEqual(got, []string{"AXXXX", "AXXXX-W01", "AXXXX-W02", "AXXXX-K01", "AXXXX-K02", "AXXXX-K03"}) {
 		t.Errorf("ids %v", got)
 	}
 	if _, err := f.AddTask(d, "zero", 0, false); err == nil {
 		t.Error("a task needs a positive weight")
 	}
-	if d2, _ := f.AddDemand("B", ""); d2 != "D02" {
+	if d2, _ := f.AddDemand("B", ""); d2 != "BXXXX" {
 		t.Errorf("second demand %s", d2)
+	}
+	if d3, _ := f.AddDemand("A", ""); d3 == d || Kind(d3) != KindDemand {
+		t.Errorf("a code the file holds is not given again: %s", d3)
+	}
+	for _, title := range []string{"(duplicate of another, opened by mistake)", "— · —", "ção"} {
+		if id, _ := f.AddDemand(strings.ReplaceAll(title, " · ", " "), ""); Kind(id) != KindDemand {
+			t.Errorf("a code from %q reads back: %q", title, id)
+		}
+	}
+	for id, want := range map[string]string{"G-01": KindGroup, "CHKOP": KindDemand, "CHKOP-W01": KindStage, "CHKOP-K12": KindTask, "D01.T1": "", "chkop": ""} {
+		if Kind(id) != want {
+			t.Errorf("Kind(%s) = %q, want %q", id, Kind(id), want)
+		}
 	}
 }
 
@@ -154,7 +167,7 @@ func TestUpdate_concurrentChangesAreKept(t *testing.T) {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			errs <- Update(root, "points", func(f *File) error { _, err := f.AddTask("D01", "task", 1, false); return err })
+			errs <- Update(root, "points", func(f *File) error { _, err := f.AddTask("AXXXX", "task", 1, false); return err })
 		}()
 	}
 	wg.Wait()
@@ -179,7 +192,7 @@ func TestSummary_demandsAndStages(t *testing.T) {
 	b, _ := f.AddDemand("Bugs", "")
 	_, _ = f.AddTask(b, "flaky", 1, false)
 	rows := Summary(f)
-	if len(rows) != 3 || rows[0].ID != "D01" || rows[1].ID != "D01.S1" || !rows[1].Stage || rows[2].ID != "D02" {
+	if len(rows) != 3 || rows[0].ID != "CHCKT" || rows[1].ID != "CHCKT-W01" || !rows[1].Stage || rows[2].ID != b {
 		t.Fatalf("rows %+v", rows)
 	}
 	if rows[0].Percent != "33%" || rows[0].Open != 3 || rows[0].Doing != 1 || rows[0].Estimate != 1 || rows[2].Open != 1 {
@@ -194,20 +207,20 @@ func TestMerge_byID(t *testing.T) {
 	_, _ = base.AddTask(d, "first", 1, false)
 	clone := func() *File { f, _ := Parse(Render(base)); return f }
 	ours, theirs := clone(), clone()
-	_ = ours.Done("D01.T1", "a", "2026-10-12")
+	_ = ours.Done("AXXXX-K01", "a", "2026-10-12")
 	_, _ = ours.AddTask(d, "ours", 2, false)
 	_, _ = theirs.AddTask(d, "theirs", 3, false)
 	s, _ := theirs.AddStage(d, "later")
 	_, _ = theirs.AddTask(s, "staged", 1, false)
 	m := Merge(base, ours, theirs)
-	if m.Task("D01.T1").State != Done {
+	if m.Task("AXXXX-K01").State != Done {
 		t.Error("done beats open")
 	}
 	titles := map[string]string{}
 	for _, task := range m.AllTasks() {
 		titles[task.ID] = task.Title
 	}
-	if titles["D01.T2"] != "ours" || titles["D01.T3"] != "theirs" || len(m.Demand("D01").Stages) != 1 {
+	if titles["AXXXX-K02"] != "ours" || titles["AXXXX-K03"] != "theirs" || len(m.Demand("AXXXX").Stages) != 1 {
 		t.Errorf("both kept, theirs renumbered, their stage joined: %v", titles)
 	}
 	if _, err := Parse(Render(m)); err != nil {
@@ -219,7 +232,7 @@ func TestMerge_byID(t *testing.T) {
 }
 
 func TestPlanDemand(t *testing.T) {
-	t.Run("DMLDD-B08: A plan becomes a demand", func(t *testing.T) {})
+	t.Run("DMLDD-B08: A plan becomes a demand, under its code and its phases' codes", func(t *testing.T) {})
 	f := &File{}
 	plan := "<!-- @anchors\n  code: CHKPL\n-->\n# Checkout\n\n## CHKPL-W01 — Foundation\n\n## CHKPL-W02 — Payment\n"
 	id, err := f.PlanDemand("plans/0012.md", plan, "")
@@ -227,8 +240,19 @@ func TestPlanDemand(t *testing.T) {
 		t.Fatal(err)
 	}
 	d := f.Demand(id)
-	if d.Title != "Checkout" || d.Plan != "plans/0012.md" || len(d.Stages) != 2 || d.Stages[1].Title != "CHKPL-W02 — Payment" {
-		t.Errorf("demand %+v", d)
+	if id != "CHKPL" || d.Title != "Checkout" || d.Plan != "plans/0012.md" || len(d.Stages) != 2 || d.Stages[1].ID != "CHKPL-W02" || d.Stages[1].Title != "Payment" {
+		t.Errorf("demand %s %+v %+v", id, d, d.Stages[1])
+	}
+	if s, _ := f.AddStage(id, "later"); s != "CHKPL-W03" {
+		t.Errorf("a stage the plan does not declare takes the next number: %s", s)
+	}
+	if t1, _ := f.AddTask("CHKPL-W01", "x", 1, false); t1 != "CHKPL-K01" {
+		t.Errorf("a task: %s", t1)
+	}
+	// A plan with no header code takes the code its phases carry.
+	g := &File{}
+	if id, _ := g.PlanDemand("plans/x.md", "# X\n\n## FNDTN-W01 — Base\n", ""); id != "FNDTN" || g.Demand(id).Stages[0].ID != "FNDTN-W01" {
+		t.Errorf("phases' code: %s %+v", id, g.Demand(id))
 	}
 	if _, err := f.PlanDemand("plans/0012.md", plan, ""); err == nil {
 		t.Error("a tracked plan is refused")
@@ -271,7 +295,7 @@ func TestParse_handEditRefused(t *testing.T) {
 		t.Fatal(err)
 	}
 	b, _ := os.ReadFile(Path(root))
-	edited := strings.Replace(string(b), "## D01 — A", "## D01 — B", 1)
+	edited := strings.Replace(string(b), "## AXXXX — A", "## AXXXX — B", 1)
 	_ = os.WriteFile(Path(root), []byte(edited), 0o644)
 	if _, err := Load(root); !errors.Is(err, ErrEdited) {
 		t.Errorf("read: %v", err)
@@ -295,7 +319,7 @@ func TestChanges_refused(t *testing.T) {
 	if err := f.Cancel(id, " "); err == nil {
 		t.Error("an empty reason is refused")
 	}
-	if err := f.Done("D09.T1", "a", "x"); err == nil || !strings.Contains(err.Error(), "no task D09.T1") {
+	if err := f.Done("ZZZZZ-K01", "a", "x"); err == nil || !strings.Contains(err.Error(), "no task ZZZZZ-K01") {
 		t.Errorf("an unknown task: %v", err)
 	}
 }
@@ -356,7 +380,7 @@ func TestRename(t *testing.T) {
 	if d.Title != "Checkout" || d.Stages[0].Title != "Não planejadas" || d.Stages[0].ID != sid || task.Title != "y" || task.State != Done || task.By != "a" {
 		t.Errorf("renamed, the rest kept: %+v %+v", d, task)
 	}
-	if err := f.Rename("D09", "z"); err == nil {
+	if err := f.Rename("ZZZZZ", "z"); err == nil {
 		t.Error("an id that names nothing is refused")
 	}
 	if err := f.Rename(tid, "a · b"); err == nil {
@@ -546,7 +570,7 @@ func TestReplanAndFollowMoves(t *testing.T) {
 	if err := f.Replan(id, "plans/videos-v2.md"); err != nil || f.Demand(id).Plan != "plans/videos-v2.md" || len(f.Demand(id).Stages) != 1 {
 		t.Errorf("replan points at the new plan and keeps the stages: %v %+v", err, f.Demand(id))
 	}
-	if err := f.Replan("D99", "plans/x.md"); err == nil {
+	if err := f.Replan("ZZZZZ", "plans/x.md"); err == nil {
 		t.Error("an unknown demand is refused")
 	}
 	if err := f.Replan(id, " "); err == nil {
@@ -572,7 +596,7 @@ func TestDropDemand(t *testing.T) {
 	if err := f.DropDemand(kept); err == nil || !strings.Contains(err.Error(), "task") {
 		t.Errorf("a demand holding a task is refused, saying why: %v", err)
 	}
-	if err := f.DropDemand("D99"); err == nil {
+	if err := f.DropDemand("ZZZZZ"); err == nil {
 		t.Error("an unknown demand is refused")
 	}
 	if err := f.DropDemand(empty); err != nil || f.Demand(empty) != nil || f.Demand(kept) == nil {
@@ -677,5 +701,216 @@ func TestPlanClosed(t *testing.T) {
 	var none *File
 	if none.PlanClosed("plans/done.md") {
 		t.Error("no progress file closes no plan")
+	}
+}
+
+func TestUpgrade_v1ToCodes(t *testing.T) {
+	t.Run("DMLDD-B21: A file of format v1 is converted to the codes", func(t *testing.T) {})
+	root := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(root, "plans"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	plan := "<!-- @anchors\n  code: CHKOP\n-->\n# Checkout\n\n## CHKOP-W01 — Foundation\n"
+	if err := os.WriteFile(filepath.Join(root, "plans", "chk.md"), []byte(plan), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	content := headerLineV1 + "\n# Progress — 50% (1/2 points)\n\n" +
+		"## D01 — Checkout (plan: plans/chk.md) — 50% (1/2)\n" +
+		"### D01.S1 — CHKOP-W01 — Foundation — 100% (1/1)\n- [x] D01.T1 — cart · 1 · done 2026-10-12 by a\n" +
+		"### D01.S2 — Extra — 0% (0/1)\n- [ ] D01.T2 — more · 1\n" +
+		"### D01.S3 — W04 — By number — — (0/0)\n\n" +
+		"## D02 — Bugs — — (0/0)\n\n"
+	if err := os.WriteFile(Path(root), []byte(content+"<!-- anchors:progress sum="+sumOf(content)+" -->\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	f, err := Load(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if f.Legacy() || f.Demands[0].ID != "CHKOP" || f.Demands[1].ID != "BGSUX" {
+		t.Fatalf("demands %s %s", f.Demands[0].ID, f.Demands[1].ID)
+	}
+	st := f.Demands[0].Stages
+	if st[0].ID != "CHKOP-W01" || st[0].Title != "Foundation" || st[1].ID != "CHKOP-W02" || st[2].ID != "CHKOP-W04" || st[2].Title != "By number" || st[1].Tasks[0].ID != "CHKOP-K02" || f.Task("CHKOP-K01").State != Done {
+		t.Errorf("stages %+v %+v", st[0], st[1])
+	}
+	if err := Update(root, "", func(*File) error { return nil }); err != nil {
+		t.Fatal(err)
+	}
+	b, _ := os.ReadFile(Path(root))
+	if !strings.HasPrefix(string(b), headerLine) || strings.Contains(string(b), "D01") {
+		t.Errorf("written in v2:\n%s", b)
+	}
+	rec := RecordedRenames(root)
+	if rec["D01"] != "CHKOP" || rec["D01.S2"] != "CHKOP-W02" || rec["D02"] != "BGSUX" {
+		t.Errorf("recorded %v", rec)
+	}
+	g, _ := Load(root)
+	if id, ok := g.Resolve(root, "D01.T2"); !ok || id != "CHKOP-K02" {
+		t.Errorf("an old task id resolves: %s %v", id, ok)
+	}
+	if id, ok := g.Resolve(root, "CHKOP-K02"); ok || id != "CHKOP-K02" {
+		t.Errorf("a new id is left as it is: %s", id)
+	}
+	// The code renames of the same file never read the progress ids as codes.
+	if s, _ := os.ReadFile(filepath.Join(root, RenamesFile)); !strings.Contains(string(s), `"D01": CHKOP`) {
+		t.Errorf("quoted: %s", s)
+	}
+}
+
+// grouped is a file with a demand of two stages and a demand of one task, and a group
+// holding a group.
+func grouped(t *testing.T) (*File, string, string) {
+	t.Helper()
+	f := &File{}
+	d, _ := f.AddDemand("Checkout", "")
+	s1, _ := f.AddStage(d, "one")
+	s2, _ := f.AddStage(d, "two")
+	a, _ := f.AddTask(s1, "a", 2, false)
+	_, _ = f.AddTask(s1, "b", 2, false)
+	_, _ = f.AddTask(s2, "c", 4, false)
+	_ = f.Done(a, "x", "2026-12-23")
+	b, _ := f.AddDemand("Bugs", "")
+	_, _ = f.AddTask(b, "flaky", 1, false)
+	outer, err := f.AddGroup("Portal", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	inner, _ := f.AddGroup("v1.0.6", outer)
+	return f, outer, inner
+}
+
+func TestGroups_countEachTaskOnce(t *testing.T) {
+	t.Run("DMLDD-B22: A group gathers work at any level and counts each task once", func(t *testing.T) {})
+	f, outer, inner := grouped(t)
+	if outer != "G-01" || inner != "G-02" || f.Group(inner).Parent != outer || Kind(outer) != KindGroup {
+		t.Fatalf("groups %s %s", outer, inner)
+	}
+	before, _ := Totals(f.AllTasks())
+	if ch, err := f.Put(inner, "CHCKT-W01", "CHCKT-K01"); err != nil || len(ch) != 2 {
+		t.Fatalf("put %v %v", ch, err)
+	}
+	if _, err := f.Put(outer, "CHCKT", "BGSUX-K01"); err != nil {
+		t.Fatal(err)
+	}
+	// The outer holds the whole demand and the inner's stage: each task once.
+	if done, total := Totals(f.GroupTasks(outer, true)); done != 2 || total != 9 {
+		t.Errorf("outer %v/%v", done, total)
+	}
+	if done, total := Totals(f.GroupTasks(inner, true)); done != 2 || total != 4 {
+		t.Errorf("inner %v/%v", done, total)
+	}
+	if after, _ := Totals(f.AllTasks()); after != before {
+		t.Error("no sum across groups: the file's total stays")
+	}
+	if _, err := f.Take(outer, "BGSUX-K01"); err != nil || f.Task("BGSUX-K01") == nil {
+		t.Errorf("taken out, the task stays: %v", err)
+	}
+	top, _ := f.AddGroup("App", "")
+	if _, err := f.Put(top, inner); err != nil || f.Group(inner).Parent != top {
+		t.Errorf("a group put in moves inside: %v", err)
+	}
+	if _, err := f.Take(top, inner); err != nil || f.Group(inner).Parent != "" {
+		t.Errorf("a group taken out goes up a level: %+v", f.Group(inner))
+	}
+	_, _ = f.Put(outer, inner)
+	if err := f.DropGroup(outer); err != nil || f.Group(inner).Parent != "" || f.Group(outer) != nil {
+		t.Errorf("a removed group's groups go up: %v", err)
+	}
+	_ = f.Relocate("CHCKT-K03", "CHCKT-W01")
+	if err := f.DropStage("CHCKT-W02"); err != nil {
+		t.Fatal(err)
+	}
+	_, _ = f.Put(inner, "BGSUX")
+	_ = f.Cancel("BGSUX-K01", "gone")
+	if err := f.DropDemand("BGSUX"); err == nil {
+		t.Error("a demand with a task is not dropped")
+	}
+	if err := f.Rename(inner, "v1.0.7"); err != nil || f.Group(inner).Title != "v1.0.7" {
+		t.Errorf("a group is renamed: %v", err)
+	}
+}
+
+func TestGroups_localBesideGlobal(t *testing.T) {
+	t.Run("DMLDD-B23: The grouped view gives local beside global", func(t *testing.T) {})
+	f, outer, inner := grouped(t)
+	_, _ = f.Put(inner, "CHCKT-W01")
+	rows := GroupView(f, "")
+	if len(rows) != 2 || rows[0].ID != outer || rows[1].ID != inner || rows[1].Depth != 1 {
+		t.Fatalf("rows %+v", rows)
+	}
+	r := rows[1]
+	if r.Percent != "50%" || r.Done != 2 || r.Total != 4 || r.Open != 1 || len(r.Demands) != 1 {
+		t.Fatalf("inner %+v", r)
+	}
+	p := r.Demands[0]
+	if p.ID != "CHCKT" || p.Percent != "50%" || p.Total != 4 || p.GlobalPercent != "25%" || p.GlobalTotal != 8 {
+		t.Errorf("local beside global %+v", p)
+	}
+	// The outer holds no member of its own: its progress is its group's, with no demand line.
+	if rows[0].Total != 4 || len(rows[0].Demands) != 0 {
+		t.Errorf("outer %+v", rows[0])
+	}
+	if only := GroupView(f, inner); len(only) != 1 || only[0].ID != inner {
+		t.Errorf("one group: %+v", only)
+	}
+}
+
+func TestGroups_renderAndMerge(t *testing.T) {
+	t.Run("DMLDD-B24: Groups are written, read back and merged", func(t *testing.T) {})
+	base, outer, inner := grouped(t)
+	_, _ = base.Put(inner, "CHCKT-W01", "BGSUX")
+	out := Render(base)
+	for _, want := range []string{"\n## Groups\n- G-01 — Portal — 40% (2/5)\n  - G-02 — v1.0.6 — 40% (2/5) · BGSUX, CHCKT-W01\n"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("missing %q in:\n%s", want, out)
+		}
+	}
+	back, err := Parse(out)
+	if err != nil || Render(back) != out {
+		t.Fatalf("read back: %v\n%s", err, Render(back))
+	}
+	clone := func() *File { f, _ := Parse(out); return f }
+	ours, theirs := clone(), clone()
+	_, _ = ours.Put(outer, "CHCKT-K03")
+	_, _ = theirs.Take(inner, "BGSUX")
+	theirsNew, _ := theirs.AddGroup("App", "")
+	oursNew, _ := ours.AddGroup("Admin", "")
+	_ = theirs.Rename(outer, "Reseller portal")
+	m := Merge(base, ours, theirs)
+	if g := m.Group(outer); g == nil || g.Title != "Reseller portal" || !reflect.DeepEqual(g.Members, []string{"CHCKT-K03"}) {
+		t.Errorf("outer %+v", g)
+	}
+	if g := m.Group(inner); g == nil || !reflect.DeepEqual(g.Members, []string{"CHCKT-W01"}) {
+		t.Errorf("a member one side took out stays out: %+v", g)
+	}
+	if theirsNew != oursNew || len(m.Groups) != 4 || m.Group("G-03").Title != "Admin" || m.Group("G-04").Title != "App" {
+		t.Errorf("both created G-03: theirs renumbered: %+v", m.Groups)
+	}
+	if _, err := Parse(Render(m)); err != nil {
+		t.Errorf("the merge reads back: %v", err)
+	}
+}
+
+func TestGroups_refused(t *testing.T) {
+	t.Run("DMLDD-E03: A group in a loop or a member that names nothing is refused", func(t *testing.T) {})
+	f, outer, inner := grouped(t)
+	if _, err := f.Put(inner, outer); err == nil || !strings.Contains(err.Error(), "inside itself") {
+		t.Errorf("a loop: %v", err)
+	}
+	if _, err := f.Put(inner, "ZZZZZ-K09"); err == nil || !strings.Contains(err.Error(), "no demand, stage, task or group ZZZZZ-K09") {
+		t.Errorf("an unknown item: %v", err)
+	}
+	if _, err := f.Take(inner, "CHCKT"); err == nil || !strings.Contains(err.Error(), "is not in") {
+		t.Errorf("not a member: %v", err)
+	}
+	if _, err := f.AddGroup("x", "G-09"); err == nil {
+		t.Error("an unknown parent")
+	}
+	_, _ = f.Put(inner, "BGSUX")
+	bad := strings.Replace(Render(f), "· BGSUX", "· ZZZZZ", 1)
+	body := bad[:strings.LastIndex(strings.TrimRight(bad, "\n"), "\n")+1]
+	if _, err := Parse(body + "<!-- anchors:progress sum=" + sumOf(body) + " -->\n"); err == nil || !strings.Contains(err.Error(), "holds ZZZZZ") {
+		t.Errorf("a file whose group names nothing: %v", err)
 	}
 }

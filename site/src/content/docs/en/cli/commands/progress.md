@@ -13,25 +13,44 @@ other piece of work), their optional stages, and their tasks, each with a weight
 of its effort in the unit anchors.yaml names (progress.unit, default points). Progress is the
 done weight over the weight not cancelled.
 
+Each item is named by the codes the project already uses, its kind in the id's shape:
+  CHKOP       a demand — its plan's code (a demand of no plan gets one, as a file does)
+  CHKOP-W01   a stage — the plan's phase
+  CHKOP-K12   a task, under its demand's code
+  G-01        a group
+An id of the old format (D13, D13.S1, D13.T310) is still accepted, said with its new one: the
+file is converted when it is read, and anchors.renames.yaml keeps the way from each old id.
+
   anchors progress add demand "Checkout" --plan plans/0012-checkout.md
-  anchors progress add stage D01 "Payment"
-  anchors progress add task D01.S1 "refund rules" --weight 5
-  anchors progress start D01.T4         (held by you; --take to take another agent's)
-  anchors progress done D01.T4
-  anchors progress reopen D01.T4 | cancel D01.T4 --reason "…" | weigh D01.T4 8
-  anchors progress rename D01.S2 "Payment"     a new title; the id and the history stay
+  anchors progress add stage CHKOP "Payment"
+  anchors progress add task CHKOP-W01 "refund rules" --weight 5
+  anchors progress start CHKOP-K04      (held by you; --take to take another agent's)
+  anchors progress done CHKOP-K04
+  anchors progress reopen CHKOP-K04 | cancel CHKOP-K04 --reason "…" | weigh CHKOP-K04 8
+  anchors progress rename CHKOP-W02 "Payment"  a new title; the id and the history stay
 
 Work the plan does not list, done for it, is recorded before it is done — where it arises,
 marked so it is seen:
-  anchors progress add task D01.S2 "fix the date parser" --weight 2 --unplanned
-  anchors progress unplanned D01.T31 [--undo]   mark a task already added
-  anchors progress move D01.T31 D01.S2         take a task to the stage it arose in
-  anchors progress drop D01.S8                 remove a stage left with no task
-  anchors progress drop D07                    remove a demand with no task — born by mistake
-  anchors progress replan D07 plans/x.md       point a demand at another plan (one plan, one demand)
+  anchors progress add task CHKOP-W02 "fix the date parser" --weight 2 --unplanned
+  anchors progress unplanned CHKOP-K31 [--undo]  mark a task already added
+  anchors progress move CHKOP-K31 CHKOP-W02     take a task to the stage it arose in
+  anchors progress drop CHKOP-W08               remove a stage left with no task
+  anchors progress drop CHKOP                   remove a demand with no task — born by mistake
+  anchors progress replan CHKOP plans/x.md      point a demand at another plan (one plan, one demand)
   anchors progress summary              the demands and their stages, with their progress
-  anchors progress show [D01] [--json]  every task
+  anchors progress show [CHKOP] [--json]  every task
 Both warn of a demand whose plan is gone or developed by another demand, with the way out.
+
+Groups are views the project organizes its work in — a product of a monorepo, a version,
+anything, at any level. A group sits in one group; a demand, a stage or a task is put in as
+many groups as it serves. Each group counts the tasks that fall in it, each once; no sum runs
+across groups, and the project's total is still its demands'.
+  anchors progress add group "Reseller portal" [--in G-01]
+  anchors progress put G-02 CHKOP CHKOP-W02 BLLNG-K07   put work in a group (a group: moved inside)
+  anchors progress take G-02 BLLNG-K07                  take it out; the work stays in its plan
+  anchors progress groups [G-01] [--json]   each group with its progress, and each demand in it
+                                            with its local progress beside its global one
+  anchors progress rename G-02 "…" | drop G-02  (its groups go up a level; its work stays)
 
 Only these commands write the file: it is never edited by hand, and a hand edit is refused.
 Each change takes the file's lock, so agents working at once lose nothing.
@@ -95,13 +114,29 @@ anchors progress done <task> [flags]
 
 ### `anchors progress drop`
 
-Remove a demand or a stage left with no task — a demand born by mistake, a plan tracked twice or deleted.
+Remove a demand or a stage left with no task — a demand born by mistake, a plan tracked twice or deleted —, or a group.
 
 #### Usage
 
 ```bash
-anchors progress drop <demand|stage> [flags]
+anchors progress drop <demand|stage|group> [flags]
 ```
+
+### `anchors progress groups`
+
+Each group with its progress, and each demand in it with its local progress beside its global one.
+
+#### Usage
+
+```bash
+anchors progress groups [group] [flags]
+```
+
+#### Flags
+
+| Flag | Default | What it does |
+| --- | --- | --- |
+| `--json` |  | print JSON |
 
 ### `anchors progress move`
 
@@ -113,14 +148,24 @@ Take a task to another stage of its demand; its id and history stay.
 anchors progress move <task> <demand|stage> [flags]
 ```
 
-### `anchors progress rename`
+### `anchors progress put`
 
-Give a demand, a stage or a task a new title; its id and history stay.
+Put work in a group — as many groups as it serves; a group put in moves inside.
 
 #### Usage
 
 ```bash
-anchors progress rename <demand|stage|task> <title> [flags]
+anchors progress put <group> <demand|stage|task|group>... [flags]
+```
+
+### `anchors progress rename`
+
+Give a demand, a stage, a task or a group a new title; its id and history stay.
+
+#### Usage
+
+```bash
+anchors progress rename <demand|stage|task|group> <title> [flags]
 ```
 
 ### `anchors progress reopen`
@@ -191,6 +236,16 @@ anchors progress summary [flags]
 | Flag | Default | What it does |
 | --- | --- | --- |
 | `--json` |  | print JSON |
+
+### `anchors progress take`
+
+Take work out of a group; the work stays in its plan, a group goes up a level.
+
+#### Usage
+
+```bash
+anchors progress take <group> <demand|stage|task|group>... [flags]
+```
 
 ### `anchors progress unplanned`
 

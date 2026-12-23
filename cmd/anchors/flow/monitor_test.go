@@ -245,7 +245,7 @@ func TestMonitor_saysTheProgressSummary(t *testing.T) {
 	if out := run(); strings.Contains(out, "Progress") {
 		t.Errorf("off by default:\n%s", out)
 	}
-	if out := run("--summary"); !strings.Contains(out, "▸ Progress — 0% (0/2 points)\n") || !strings.Contains(out, "D01.S1 Payment") || !strings.Contains(out, "copy the next 3 lines") {
+	if out := run("--summary"); !strings.Contains(out, "▸ Progress — 0% (0/2 points)\n") || !strings.Contains(out, "CHCKT-W01 Payment") || !strings.Contains(out, "copy the next 3 lines") {
 		t.Errorf("the first time, the line to the agent and the summary, stages included:\n%s", out)
 	}
 	if out := run("--summary"); strings.Contains(out, "Progress") || !strings.Contains(out, "running=") {
@@ -254,7 +254,7 @@ func TestMonitor_saysTheProgressSummary(t *testing.T) {
 	if out := run("--summary", "--summary-every", "1ns"); !strings.Contains(out, "▸ Progress — 0% (0/2 points)\n") {
 		t.Errorf("with summary_every past, the same summary again, with no was:\n%s", out)
 	}
-	if err := progress.Update(dir, "", func(f *progress.File) error { return f.Done("D01.T1", "a", "2026-10-12") }); err != nil {
+	if err := progress.Update(dir, "", func(f *progress.File) error { return f.Done("CHCKT-K01", "a", "2026-10-12") }); err != nil {
 		t.Fatal(err)
 	}
 	if out := run("--summary"); !strings.Contains(out, "▸ Progress — 100% (2/2 points) — was 0% (0/2)") {
@@ -342,7 +342,7 @@ func TestMonitor_idleTask(t *testing.T) {
 	}
 	// A monitor that just began watching says nothing of a silence it did not see (reported
 	// from a project: "no activity for 11h08m" of agents at work, on the first tick).
-	if out := run(dir); strings.Contains(out, "D01.T1") {
+	if out := run(dir); strings.Contains(out, "AXXXX-K01") {
 		t.Errorf("the first tick never says a task quiet:\n%s", out)
 	}
 	watched := runs.LoadState(dir, "")
@@ -350,16 +350,16 @@ func TestMonitor_idleTask(t *testing.T) {
 	if err := runs.SaveState(dir, "", watched); err != nil {
 		t.Fatal(err)
 	}
-	if out := run(dir); !strings.Contains(out, "⏸ D01.T1 in progress — no activity from a for 2") {
+	if out := run(dir); !strings.Contains(out, "⏸ AXXXX-K01 in progress — no activity from a for 2") {
 		t.Errorf("quiet past the default 10m while watched, the task is said:\n%s", out)
 	}
-	if out := run(dir); strings.Contains(out, "D01.T1") {
+	if out := run(dir); strings.Contains(out, "AXXXX-K01") {
 		t.Errorf("said once:\n%s", out)
 	}
 	if err := runs.MarkSeen(dir, "a", time.Now()); err != nil {
 		t.Fatal(err)
 	}
-	if out := run(dir); !strings.Contains(out, "▶ D01.T1 moving again (a)") {
+	if out := run(dir); !strings.Contains(out, "▶ AXXXX-K01 moving again (a)") {
 		t.Errorf("a command of the holder, quick ones included, moves it again:\n%s", out)
 	}
 
@@ -367,7 +367,7 @@ func TestMonitor_idleTask(t *testing.T) {
 	if err := os.WriteFile(progress.Path(other), mustRead(t, progress.Path(dir)), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if out := run(other, "--idle", "off"); strings.Contains(out, "D01.T1") {
+	if out := run(other, "--idle", "off"); strings.Contains(out, "AXXXX-K01") {
 		t.Errorf("off says nothing:\n%s", out)
 	}
 	if _, err := runCobra(t, newMonitorCmd(), "--root", other, "--once", "--idle", "soon"); err == nil || !strings.Contains(err.Error(), `"soon"`) {
@@ -412,7 +412,7 @@ func TestMonitor_idleTaskAcrossWorktrees(t *testing.T) {
 		t.Fatal(err)
 	}
 	out, err := runCobra(t, newMonitorCmd(), "--root", main, "--once", "--heartbeat", "1h")
-	if err != nil || strings.Contains(out, "D01.T1") {
+	if err != nil || strings.Contains(out, "AXXXX-K01") {
 		t.Errorf("a run of the holder in another worktree is activity: %v\n%s", err, out)
 	}
 
@@ -425,7 +425,7 @@ func TestMonitor_idleTaskAcrossWorktrees(t *testing.T) {
 		t.Fatal(err)
 	}
 	out, err = runCobra(t, newMonitorCmd(), "--root", main, "--once", "--heartbeat", "1h")
-	if err != nil || strings.Contains(out, "D01.T1") {
+	if err != nil || strings.Contains(out, "AXXXX-K01") {
 		t.Errorf("a run still going in another worktree keeps its holder active: %v\n%s", err, out)
 	}
 }
@@ -520,13 +520,13 @@ func TestMonitor_idleTasksGroupedAndEdits(t *testing.T) {
 		}
 		return out
 	}
-	if out := run(); !strings.Contains(out, "⏸ a: 3 tasks in progress with no activity for 1h00m — D01.T1, D01.T2, D01.T3") || strings.Count(out, "⏸") != 1 {
+	if out := run(); !strings.Contains(out, "⏸ a: 3 tasks in progress with no activity for 1h00m — AXXXX-K01, AXXXX-K02, AXXXX-K03") || strings.Count(out, "⏸") != 1 {
 		t.Errorf("the holder's quiet tasks, in one line:\n%s", out)
 	}
 	if err := os.WriteFile(filepath.Join(wt, "edited.ts"), []byte("x"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if out := run(); !strings.Contains(out, "▶ a moving again: 3 tasks — D01.T1, D01.T2, D01.T3") {
+	if out := run(); !strings.Contains(out, "▶ a moving again: 3 tasks — AXXXX-K01, AXXXX-K02, AXXXX-K03") {
 		t.Errorf("a file changed in the holder's worktree is activity, said in one line:\n%s", out)
 	}
 }

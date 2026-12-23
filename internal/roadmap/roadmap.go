@@ -367,10 +367,7 @@ func (d *Document) tasksAndActuals(f *progress.File) {
 			add(t, "")
 		}
 		for _, st := range dm.Stages {
-			phase := ""
-			if fs := strings.Fields(st.Title); len(fs) > 0 {
-				phase = fs[0]
-			}
+			phase := st.Phase()
 			for _, t := range st.Tasks {
 				add(t, phase)
 			}

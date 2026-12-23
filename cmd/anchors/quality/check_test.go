@@ -3011,7 +3011,7 @@ func TestSelectNodes_ownFiles(t *testing.T) {
 		t.Fatal(err)
 	}
 	out = capturaSaida(t, func() { _, _, err = selectNodes(g, cfg, false, []string{progress.FileName}, dir) })
-	if !strings.Contains(out, "D01 develops plans/gone.md, which does not exist") || !errors.As(err, &nr) || !nr.own {
+	if !strings.Contains(out, "GNOEX develops plans/gone.md, which does not exist") || !errors.As(err, &nr) || !nr.own {
 		t.Errorf("a demand whose plan is gone is a warning, not a failure: %v\n%s", err, out)
 	}
 }

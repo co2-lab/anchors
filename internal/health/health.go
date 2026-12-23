@@ -914,6 +914,9 @@ func checkLooseDemands(root string) []Finding {
 		return nil // progress-intact is the gate that fails it
 	}
 	var out []Finding
+	if b, err := os.ReadFile(progress.Path(root)); err == nil && progress.IsLegacyFile(string(b)) {
+		out = append(out, Finding{"progress-format-v1", Warn, progress.FileName, i18n.T("health.progress_format_v1", progress.FileName)})
+	}
 	for _, l := range progress.LooseDemands(f, root) {
 		check, detail := "demand-plan-missing", i18n.T("health.demand_plan_missing", l.Plan, l.Demand)
 		if l.Shared != "" {

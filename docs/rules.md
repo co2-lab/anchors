@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:0ecde860a8839b96 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:2ed75d5594490434 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1266,6 +1266,10 @@ in `layers/`.
 
 - [LDCML-B11 — `progress replan <demand> <plan>` points the demand at the plan, a path from the root or from where the command runs, which must be a file; its stages and tasks stay.](layers/comando.md#ldcml--ledgercommand--anchors-progress-the-only-writer-of-the-projects-progress-file)
 
+- [LDCML-B13 — `add group <title> [--in <group>]` adds a group; `put <group> <item>...` puts demands, stages, tasks or groups in it, and `take <group> <item>...` takes them out; `rename` and `drop` take a group too; `groups [<group>]` prints each group indented by depth with its progress, and under it each demand in it with its progress here beside its whole progress, and `--json` the rows; the summary ends with the groups when the file has any. (`printGroups`)](layers/comando.md#ldcml--ledgercommand--anchors-progress-the-only-writer-of-the-projects-progress-file)
+
+- [LDCML-B14 — An id of the old format (`D13`, `D13.S1`, `D13.T310`) given to a command resolves to the one it names now, said on the error stream, and the change goes on with it. (`resolveArgs`, `resolveArg`)](layers/comando.md#ldcml--ledgercommand--anchors-progress-the-only-writer-of-the-projects-progress-file)
+
 - [LDCML-B12 — `progress drop <demand>` removes a demand left with no task and says so, while `drop <stage>` keeps removing a stage; `replan` to a plan another demand develops is refused naming it; `summary` and `show` warn on the error stream of each demand whose plan is gone or developed by another, with the way out.](layers/comando.md#ldcml--ledgercommand--anchors-progress-the-only-writer-of-the-projects-progress-file)
 
 - [LDCML-E01 — A change the file refuses — an unknown id, a held task, a title the format cannot read, a hand-edited file — or `add demand` with neither title nor plan.](layers/comando.md#ldcml--ledgercommand--anchors-progress-the-only-writer-of-the-projects-progress-file)
@@ -2430,6 +2434,8 @@ in `layers/`.
 
 - [CDCMC-B19 — `anchors code release <CODE>...` drops the reservations named, says which were not reserved, and refuses (exiting non-zero) a code the map already uses.](layers/comando.md#cdcmc--codecommand--a-new-unit-gets-an-identity-code-that-no-other-unit-in-the-map-already-owns-and-the-codes-in-use-are-listed-from-the-map)
 
+- [CDCMC-B20 — A code a demand of the progress file goes by is taken: it is never offered to a new file, and the listing names the progress file as its owner. (`takenCodes`)](layers/comando.md#cdcmc--codecommand--a-new-unit-gets-an-identity-code-that-no-other-unit-in-the-map-already-owns-and-the-codes-in-use-are-listed-from-the-map)
+
 - [CDCMC-I01 — REF[CDCMC-B02]: a suggested code is never one the map already holds — the taken canonical is always adjusted](layers/comando.md#cdcmc--codecommand--a-new-unit-gets-an-identity-code-that-no-other-unit-in-the-map-already-owns-and-the-codes-in-use-are-listed-from-the-map)
 
 - [CDCMC-X01 — The codes come only from the map's identity field; no file is searched for a code pattern.](layers/comando.md#cdcmc--codecommand--a-new-unit-gets-an-identity-code-that-no-other-unit-in-the-map-already-owns-and-the-codes-in-use-are-listed-from-the-map)
@@ -2797,6 +2803,8 @@ in `layers/`.
 - [MGCMM-B19 — Every run also moves the per-plan `-progress.md` files left into `anchors.progress.md` — each plan a demand, its phases stages, its items tasks weighing 1 as estimates — and deletes them, saying for each what it became; a dry run says it and writes nothing. No format step: it runs while one is left.](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
 
 - [MGCMM-B20 — When the project crosses format 8, the examples of what the old binary read by itself are written into its anchors.yaml where it declared nothing (SYNTA), each field named, and what no example can say printed as `! by hand` — a binary file, a NUL in its first 8000 bytes, needing no comments —; this runs before the file codes, which write a header in each file's comments — read, under `--dry-run`, as the examples would make them. A configuration that does not load with the examples is not written.](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
+
+- [MGCMM-B22 — A progress file of format v1 is converted to the codes and written (DMLDD-B21), and the command says so and where old → new is recorded; a dry run says it would and writes nothing; a file already of the codes is left alone.](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
 
 - [MGCMM-B21 — When the project crosses format 9, the map is read and written back: its evidence moves to the signals file beside it and its edges name the nodes by key (GRPRG-B10, B11), and the command says the map's size before and after and the signals file's, asking to commit both; a dry run says it and writes nothing. (`migrateToSplitMap`)](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
 
@@ -8894,6 +8902,8 @@ in `layers/`.
 
 - [DCTRO-B45 — A `key:` line of a file's `@anchors` block that Anchors does not read — not one of its keys, an obligation trigger's, nor a key the project's `obligations` read — is warned (`header-key-unknown`), one finding per key with how many files carry it and the first three. The block's keys are the `key:` and `@flag` lines after `@anchors`, up to the first line that is neither. (`checkHeaderKeys`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
+- [DCTRO-B46 — A progress file of format v1 is a warning `progress-format-v1`: it still reads, converted when loaded, and `anchors migrate` writes it with the codes, recording old → new. (`checkLooseDemands`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
 - [DCTRO-I01 — A project with nothing wrong gives the doctor no warning: each check that finds nothing adds nothing.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-X01 — Code without a spec is never reported.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
@@ -9560,11 +9570,11 @@ in `layers/`.
 
 ### [DMLDD — DemandLedger — the project's progress file: demands, stages and weighted tasks, written only by Anchors](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
-- [DMLDD-B01 — A rendered file opens with the header that says who writes it, gives the whole progress with the unit, then each demand (`## Dnn — title (plan: path) — P% (done/total)`), its stage-less tasks, its stages (`### Dnn.Sn — …`) and their tasks (`- [ ] Dnn.Tn — title · weight`, ` (estimate)` when it is one, and who and when for a task started or done, the reason for a cancelled one), and closes with the sum of the content; parsing it gives back the same file. (`Render`, `Parse`, `File`, `Demand`, `Stage`, `Task`, `State`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+- [DMLDD-B01 — A rendered file opens with the header that says who writes it (format v2), gives the whole progress with the unit, then its groups when it has any, each demand (`## CODE — title (plan: path) — P% (done/total)`), its stage-less tasks, its stages (`### CODE-W01 — …`) and their tasks (`- [ ] <code>-K<n> — title · weight`, ` (estimate)` when it is one, and who and when for a task started or done, the reason for a cancelled one), and closes with the sum of the content; parsing it gives back the same file. (`Render`, `Parse`, `File`, `Demand`, `Stage`, `Task`, `State`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 - [DMLDD-B02 — Progress is the done weight over the weight of the tasks not cancelled, rounded down, per stage, per demand and over the file; with no weight counted it is `—`. (`Totals`, `Percent`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
-- [DMLDD-B03 — Demands, stages and tasks are numbered in order — a task's number is unique across its demand, its stages included —; a task joins a demand or one of its stages, with a positive weight, at any time. (`AddDemand`, `AddStage`, `AddTask`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+- [DMLDD-B03 — A demand is named by a code — one generated from its title when it has no plan, free in the file and among the codes of the project's map —; its stages are numbered under it with the phase letter (`<code>-W01`) and its tasks with the task letter (`<code>-K<n>`), in order — a task's number is unique across its demand, its stages included —; a task joins a demand or one of its stages, with a positive weight, at any time. The kind of an item — group, demand, stage, task — is read from its id's shape. (`AddDemand`, `AddStage`, `AddTask`, `Kind`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 - [DMLDD-B04 — A task is started by someone — refused when another holds it, unless taken over —, done, reopened, or cancelled with its reason; a done task is never deleted; weighing a task sets its weight, which is an estimate no more. (`Start`, `Done`, `Reopen`, `Cancel`, `Weigh`, `Task`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
@@ -9572,9 +9582,9 @@ in `layers/`.
 
 - [DMLDD-B06 — The summary is one row per demand and one per stage, with the done and total weight, the percent, the open and in-progress tasks and the weights still estimates — never the tasks. (`Summary`, `Row`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
-- [DMLDD-B07 — Two branches' files are merged over their base: what each side added is kept; a task both sides moved takes the further state (done, then cancelled, then in progress, then to do); a weight changed on one side only takes that side's; an id both sides created for different work is renumbered on their side. (`Merge`, `IsFile`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+- [DMLDD-B07 — Two branches' files are merged over their base: what each side added is kept; a task both sides moved takes the further state (done, then cancelled, then in progress, then to do); a weight changed on one side only takes that side's; a code both sides gave to different demands — of different plans, or of none, with different titles — is given anew on their side, its stages and tasks keeping their numbers. (`Merge`, `IsFile`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
-- [DMLDD-B08 — A plan becomes a demand titled as the plan's title (or the one given), with one stage per phase its headers declare; a plan already tracked is refused. (`PlanDemand`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+- [DMLDD-B08 — A plan becomes a demand under the plan's code — its header's, else the one its phases carry —, titled as the plan's title (or the one given), with one stage per phase its headers declare, each under the phase's own code and titled by the phase's title; a stage added later takes the next number; a plan already tracked is refused. (`PlanDemand`, `Stage.Phase`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 - [DMLDD-B09 — A per-plan `-progress.md` beside a plan becomes its plan's demand: each heading a stage, each checkbox a task weighing 1 as an estimate, done when it was checked; the placeholder items of an unfilled template are left out; a plan already tracked keeps its demand; the migration of a project moves every such file, titles each demand as its plan, and deletes the file; and a dry run writes nothing. (`LegacyFiles`, `MigrateLegacy`, `MigrateProject`, `Migrated`, `LegacySuffix`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
@@ -9600,9 +9610,19 @@ in `layers/`.
 
 - [DMLDD-B20 — A plan is closed when its demand holds work and every task that counts is done, or when a freeze covers it; a plan with no demand, or whose work is not over, is open. (`PlanClosed`, `Demand.Closed`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
+- [DMLDD-B21 — A file of format v1 (`D13`, `D13.S1`, `D13.T310`) still reads, and loading it converts it to the codes: each demand takes its plan's code (one generated from its title when the plan names none), each stage the phase code its title starts with (the next free number otherwise), each task its number under the demand's code. The first write records old → new for each demand and stage in `anchors.renames.yaml` — a task follows its demand —, and an old id given later resolves to the new one through the conversion just made or that record. (`Upgrade`, `Legacy`, `Resolve`, `RecordedRenames`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+
+- [DMLDD-B22 — A group is added at the top or inside another, and a group sits in one group; a demand, a stage or a task is put in as many groups as it serves, and taken out leaving the work where its plan has it; a group put in another moves inside it, and one taken out goes up a level. A group counts the tasks that fall in it — its members' and those of the groups it holds, at any depth —, each once; nothing sums across groups, and the file's total stays its demands'. A removed group's groups go up a level; a removed demand or stage leaves every group. (`AddGroup`, `Put`, `Take`, `DropGroup`, `GroupTasks`, `Group`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+
+- [DMLDD-B23 — The grouped view gives each group, in tree order with its depth, its progress over its tasks, its open and in-progress tasks and its unplanned weight, and each demand its own members fall in with its local progress — its tasks in the group — beside its global one — the whole demand. (`GroupView`, `GroupRow`, `GroupPart`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+
+- [DMLDD-B24 — Groups are written above the demands, indented by depth, each with its progress and its members, and read back the same; across a merge, a group or a member one side added is kept, one a side removed from the base stays removed while the other did not change it, a title or a parent changed on one side takes that side's, a group id both sides created for different groups is renumbered on their side, and a member left with no item, or a group left in a loop, is settled. (`renderGroups`, `parseGroup`, `mergeGroups`, `settleGroups`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+
 - [DMLDD-E01 — The file's content does not match its sum, or holds a line this unit does not write.](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 - [DMLDD-E02 — A title or reason that is empty, spans lines or holds ` · `; a weight that is not positive; an id that does not exist.](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+
+- [DMLDD-E03 — A group put inside itself or a group it holds; an item put in a group that the file does not hold; a member taken out of a group it is not in; a file whose group repeats an id, holds an item the file does not, or is indented under no group.](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 ### [PSHRV — PushReview — the reviews a push carries, as the repository keeps them](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
 

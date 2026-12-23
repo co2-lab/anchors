@@ -74,7 +74,7 @@ func project(t *testing.T) (string, *mapx.Graph, string) {
 		if err != nil {
 			return err
 		}
-		stage := d + ".S1"
+		stage := d + "-W01"
 		a, _ := f.AddTask(stage, "invoice model", 3, false)
 		b, _ := f.AddTask(stage, "invoice api", 2, false)
 		c, _ := f.AddTask(stage, "fix a helper", 1, false)

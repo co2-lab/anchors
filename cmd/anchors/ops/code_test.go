@@ -21,6 +21,7 @@ import (
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/gitmeta"
 	"github.com/co2-lab/anchors/internal/mapx"
+	"github.com/co2-lab/anchors/internal/progress"
 )
 
 // codeProject writes anchors.yaml and a map with the given nodes (YAML list items).
@@ -591,5 +592,26 @@ func TestCodeReleaseDropsAReservation(t *testing.T) {
 	}
 	if err, out := runCode(t, "--root", root, "--check", got); err != nil || !strings.Contains(out, got+" is free") {
 		t.Errorf("a released code is free again: %v\n%s", err, out)
+	}
+}
+
+func TestCodeDemandCodesAreTaken(t *testing.T) {
+	t.Run("CDCMC-B20: A demand's code is taken", func(t *testing.T) {})
+	root := codeProject(t, "version: 1\n", `    - id: src/auth/Login.spec.md
+      kind: spec
+      code: LOGNS
+`)
+	if err := progress.Update(root, "", func(f *progress.File) error { _, err := f.AddDemand("Balance flow", ""); return err }); err != nil {
+		t.Fatal(err)
+	}
+	f, _ := progress.Load(root)
+	id := f.Demands[0].ID
+	taken, owners, err := takenCodes(filepath.Join(root, mapx.DefaultPath))
+	if err != nil || !taken[id] || !taken["LOGNS"] || len(owners[id]) != 1 || owners[id][0] != progress.FileName {
+		t.Errorf("the demand's code %s is taken, owned by the progress file: %v %v", id, owners[id], err)
+	}
+	// The generator gives the same code to the same name: the demand already holds it.
+	if err, out := runCode(t, "--root", root, "Balance flow"); err != nil || strings.Contains(out, "free code: "+id) {
+		t.Errorf("a demand's code is not offered: %v\n%s", err, out)
 	}
 }

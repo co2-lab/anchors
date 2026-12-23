@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CDCMC
-  updated_at: 2026-12-22
+  updated_at: 2026-12-23
   layer: comando
 -->
 # CodeCommand — a new unit gets an identity code that no other unit in the map already owns, and the codes in use are listed from the map
@@ -64,6 +64,7 @@ rename rewrites the whole project and deserves its own dry-run.
 | `CDCMC-B17` | A code `anchors code` suggests is reserved for 7 days, under a lock, in the folder git shares between the repository's worktrees (in `.anchors/` outside git): the same name asked again, here or in another worktree, gets another code, and `--check` says the reserved one is taken — suggested for what, and when — until the map knows it. |
 | `CDCMC-B18` | `--dry-run` suggests the code without reserving it, and the plain suggestion says it is reserved for 7 days and how to drop it. |
 | `CDCMC-B19` | `anchors code release <CODE>...` drops the reservations named, says which were not reserved, and refuses (exiting non-zero) a code the map already uses. |
+| `CDCMC-B20` | A code a demand of the progress file goes by is taken: it is never offered to a new file, and the listing names the progress file as its owner. (`takenCodes`) |
 
 ## Invariants
 

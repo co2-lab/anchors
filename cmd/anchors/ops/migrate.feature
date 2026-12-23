@@ -2,7 +2,7 @@
 # @anchors
 #   code: MGFTM
 #   ref: MGCMM
-#   updated_at: 2026-12-07
+#   updated_at: 2026-12-23
 #   layer: feature
 
 @MGCMM
@@ -163,3 +163,9 @@ Feature: MigrateCommand — the command the format error promises, bringing the 
     Given a map of format 8 with a signal on a node and an edge by path
     When migrate runs with --dry-run, then without it
     Then the dry run says it and writes nothing, and the migration leaves the map with no evidence and its nodes by key, the evidence in the signals file, asking to commit both
+
+  @MGCMM-B22 @unit-level
+  Scenario: A progress file of format v1 is converted
+    Given a project whose progress file is of format v1, with a demand on a plan of a known code
+    When the migration runs dry, then for real, then again
+    Then the dry run says it would convert and writes nothing, the run converts it naming the renames file, and the next run leaves it alone

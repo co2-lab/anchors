@@ -91,6 +91,19 @@ DEMAND — one stage per phase, and a task, with its weight, per piece of work. 
 plan' tracks it there; 'anchors progress add task', 'start' and 'done' move it, and only those
 commands write the file.
 
+THE PROGRESS NAMES THE WORK BY THE PLAN'S CODES — one identity, the one the plan and the
+commits already cite: the demand is the plan's code ('CHKOP'), a stage is the plan's phase
+('CHKOP-W01'), a task is the demand's code and the task letter ('CHKOP-K12'), a group is
+'G-01'. The kind is in the id's shape. An old id (D13, D13.S1, D13.T310) still works, said with
+its new one; 'anchors migrate' converts the file and records old → new in anchors.renames.yaml.
+
+GROUPS are views the project organizes its work in — a product of a monorepo, a version, a
+team —, at any level the project needs: 'anchors progress add group "<title>" [--in G-01]',
+'anchors progress put G-02 CHKOP-W02 BLLNG-K07', 'anchors progress take', 'anchors progress
+groups'. A demand, a stage or a task goes in as many groups as it serves; each group counts
+the tasks in it once, and shows each plan's progress there beside its whole progress. The plan
+does not change for it: a group is the progress file's, never the plan's.
+
 WORK THE PLAN DOES NOT LIST, found on the way and done for it — a fix, a missing helper, a
 test the plan forgot — is recorded before it is done, where it arises:
 'anchors progress add task <demand|stage> "<what>" --weight <n> --unplanned'. The plan is not

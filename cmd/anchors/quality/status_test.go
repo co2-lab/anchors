@@ -472,7 +472,7 @@ func TestStatus_showsProgress(t *testing.T) {
 		d, _ := f.AddDemand("Checkout", "")
 		_, _ = f.AddTask(d, "a", 1, false)
 		_, _ = f.AddTask(d, "b", 1, false)
-		return f.Done("D01.T1", "x", "2026-10-12")
+		return f.Done("CHCKT-K01", "x", "2026-10-12")
 	}); err != nil {
 		t.Fatal(err)
 	}
@@ -481,7 +481,7 @@ func TestStatus_showsProgress(t *testing.T) {
 	_ = os.WriteFile(filepath.Join(root, "plans", "0001-progress.md"), []byte("- [ ] x\n"), 0o644)
 	var b strings.Builder
 	printProgress(&b, root)
-	for _, want := range []string{"⚠ 1 per-plan progress file(s) (plans/0001-progress.md) — `anchors migrate`", "▸ progress 50% (1/2 points)", "D01 Checkout — 50% · 1 open"} {
+	for _, want := range []string{"⚠ 1 per-plan progress file(s) (plans/0001-progress.md) — `anchors migrate`", "▸ progress 50% (1/2 points)", "CHCKT Checkout — 50% · 1 open"} {
 		if !strings.Contains(b.String(), want) {
 			t.Errorf("missing %q in:\n%s", want, b.String())
 		}

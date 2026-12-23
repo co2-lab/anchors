@@ -111,6 +111,9 @@ func mergeProgressFile(basePath, ours, theirs string) (string, error) {
 		if err != nil {
 			return nil, fmt.Errorf("%s side: %w", name, err)
 		}
+		// A side of format v1 is converted with the plans of the repository the merge runs
+		// in, so both sides name the same work by the same codes.
+		f.Upgrade(".")
 		return f, nil
 	}
 	b, _ := os.ReadFile(basePath)

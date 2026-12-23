@@ -32,7 +32,7 @@ anchors.progress.md — each demand and its stages — when it changes, with wha
 silences a summary the block turns on.
 
 A task in progress whose holder has no process alive and no activity for --idle (default 10m,
-"idle:" in the block, off to silence it) is said once — "⏸ D01.T7 in progress — no activity
+"idle:" in the block, off to silence it) is said once — "⏸ CHKOP-K07 in progress — no activity
 from fix-datas for 12m" — and again when it moves.
 
 --level action (or "level: action") says only what calls for a reaction: failures, deaths,
