@@ -224,6 +224,8 @@ for it. It needs the anchors CLI on PATH; without it, the plugin does nothing.
   - ` + "`test_changed`" + `: the tests a change can break, run and ingested in one call, answering each
     suite's result and the failing tests with their message;
   - ` + "`check`" + `: the gates over a change, answering what bars with its way out and a count of the rest;
+  - ` + "`rule_add`" + `: a rule added to a unit, with its code, spec row, scenario and test case;
+  - ` + "`unit_move`" + `, ` + "`unit_rename`" + `: a unit's pieces moved or renamed together;
   - ` + "`close`" + `: what is staged closed in one call — the message, the tests, the gates, the commit.
   Each tool is one permission rule for the host, with no command line to allow.
 - Skills: ` + "`/anchors:find`" + `, ` + "`/anchors:ready`" + `, ` + "`/anchors:why`" + `, ` + "`/anchors:msg`" + `, ` + "`/anchors:retest`" + `,

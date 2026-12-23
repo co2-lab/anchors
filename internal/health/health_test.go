@@ -979,6 +979,24 @@ func TestCheckLedger(t *testing.T) {
 	}
 }
 
+func TestCheckCaseTemplate(t *testing.T) {
+	t.Run("DCTRO-B47: A dialect with tests and no case template is noted", func(t *testing.T) {})
+	cfg := &config.Config{
+		Dialect: &config.Dialect{Tests: &config.TestsSource{Pattern: `\bit\(`}},
+		Dialects: map[string]*config.Dialect{
+			"go":   {Tests: &config.TestsSource{Pattern: `t\.Run\(`, CaseTemplate: "t.Run(\"{{code}}\")"}},
+			"none": {},
+		},
+	}
+	got := checkCaseTemplate(cfg)
+	if len(got) != 1 || got[0].Check != "case-template-missing" || got[0].Severity != Info || got[0].Subject != "dialect.tests" || !strings.Contains(got[0].Detail, "{{ident}}") {
+		t.Errorf("only the dialect with no frame: %+v", got)
+	}
+	if checkCaseTemplate(nil) != nil {
+		t.Error("no configuration, nothing to say")
+	}
+}
+
 func TestCheckCommentsWithoutStrings(t *testing.T) {
 	t.Run("DCTRO-B39: A comments entry with markers and no strings is warned of", func(t *testing.T) {})
 	cfg := &config.Config{

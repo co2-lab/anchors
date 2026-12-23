@@ -256,6 +256,12 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     When the doctor reads the configuration
     Then only the first is a comments-without-strings warning, naming the entry and how to declare strings
 
+  @DCTRO-B47 @unit-level
+  Scenario: A dialect with tests and no case template is noted
+    Given a dialect with a tests pattern and no case template, a named one with both, and one with no tests
+    When the doctor reads the configuration
+    Then only the first is a case-template-missing note, naming the placeholders
+
   @DCTRO-B40 @unit-level
   Scenario: A project with Claude Code and no Anchors plugin recommended is informed
     Given a project with no sign of Claude Code, then one with a CLAUDE.md, then its settings with the plugin turned off

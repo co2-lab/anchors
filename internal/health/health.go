@@ -98,6 +98,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkSpellcheckExcludes(cfg, root)...)
 	r.Findings = append(r.Findings, checkLedger(cfg, root)...)
 	r.Findings = append(r.Findings, checkCommentsWithoutStrings(cfg)...)
+	r.Findings = append(r.Findings, checkCaseTemplate(cfg)...)
 	r.Findings = append(r.Findings, checkPluginOffered(root)...)
 	r.Findings = append(r.Findings, checkProcessFlows(cfg, root)...)
 	r.Findings = append(r.Findings, checkJournalSession(cfg)...)
@@ -375,6 +376,34 @@ func checkCommentsWithoutStrings(cfg *config.Config) []Finding {
 				subject := fmt.Sprintf("%s.comments[%d]", where, i)
 				out = append(out, Finding{"comments-without-strings", Warn, subject, i18n.T("health.comments_without_strings", c.Files)})
 			}
+		}
+	}
+	look("dialect", cfg.Dialect)
+	names := make([]string, 0, len(cfg.Dialects))
+	for n := range cfg.Dialects {
+		names = append(names, n)
+	}
+	sort.Strings(names)
+	for _, n := range names {
+		look("dialects."+n, cfg.Dialects[n])
+	}
+	return out
+}
+
+// checkCaseTemplate informs a dialect that says how its tests are written and not how a new
+// one is framed: `anchors rule add` then writes the rule and its scenario, and leaves the test
+// case to write by hand.
+func checkCaseTemplate(cfg *config.Config) []Finding {
+	if cfg == nil {
+		return nil
+	}
+	var out []Finding
+	look := func(where string, d *config.Dialect) {
+		if d == nil || d.Tests == nil || strings.TrimSpace(d.Tests.CaseTemplate) != "" {
+			return
+		}
+		if d.Tests.Pattern != "" || d.Tests.Script != "" {
+			out = append(out, Finding{"case-template-missing", Info, where + ".tests", i18n.T("health.case_template_missing")})
 		}
 	}
 	look("dialect", cfg.Dialect)

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:dde36d1ee0880c12 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:acb7b40db4599dd2 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -3783,6 +3783,18 @@ is what the test proves.
 - [A touch run on its own carries the evidence in the map](layers/comando.md#hdthd--headerdatetouch--bumps-the-header-date-of-the-files-that-changed-and-only-of-those) `HDTHD-B16`
 
 - [An anchors.yaml that does not load fails touch](layers/comando.md#hdthd--headerdatetouch--bumps-the-header-date-of-the-files-that-changed-and-only-of-those) `HDTHD-E03`
+
+- [Move takes every piece of the unit into the folder](layers/comando.md#uosnt--unit-operations--anchors-unit-moverenameremove-anchors-rule-add) `UOSNT-B01`
+
+- [The lines that still name an old path are listed](layers/comando.md#uosnt--unit-operations--anchors-unit-moverenameremove-anchors-rule-add) `UOSNT-B02`
+
+- [Rename gives each piece the new name in its folder](layers/comando.md#uosnt--unit-operations--anchors-unit-moverenameremove-anchors-rule-add) `UOSNT-B03`
+
+- [Remove is refused while another file cites the unit](layers/comando.md#uosnt--unit-operations--anchors-unit-moverenameremove-anchors-rule-add) `UOSNT-B04`
+
+- [rule add writes the next code in the spec, the feature and the test](layers/comando.md#uosnt--unit-operations--anchors-unit-moverenameremove-anchors-rule-add) `UOSNT-B05`
+
+- [The rule is one line, after a first one written by hand](layers/comando.md#uosnt--unit-operations--anchors-unit-moverenameremove-anchors-rule-add) `UOSNT-E01`
 
 - [The staged scope is the added, copied, modified and renamed files of the index](layers/comando.md#vpfvr--verifyphasefacade--one-invocation-per-phase-delegated-to-the-check-pipeline) `VPFVR-B01`
 
@@ -8113,6 +8125,8 @@ is what the test proves.
 - [Notes in the project's own repository suggest a ledger, and a ledger with no keep a keep](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B38`
 
 - [A comments entry with markers and no strings is warned of](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B39`
+
+- [A dialect with tests and no case template is noted](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B47`
 
 - [A project with Claude Code and no Anchors plugin recommended is informed](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B40`
 

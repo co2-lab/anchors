@@ -66,7 +66,7 @@ func TestMCP_tools(t *testing.T) {
 	t.Run("MCSPM-B02: The tools are listed with their schemas", func(t *testing.T) {})
 	got, _ := session(t, false, `{"jsonrpc":"2.0","id":1,"method":"tools/list"}`)
 	tools := got[0]["result"].(map[string]any)["tools"].([]any)
-	want := map[string]string{"where": "code", "refs": "symbol", "unit_show": "target", "check": "", "test_changed": "", "close": "message"}
+	want := map[string]string{"where": "code", "refs": "symbol", "unit_show": "target", "check": "", "test_changed": "", "rule_add": "unit", "unit_move": "unit", "unit_rename": "unit", "close": "message"}
 	if len(tools) != len(want) {
 		t.Fatalf("tools: %v", tools)
 	}
@@ -146,7 +146,7 @@ func TestMCP_list(t *testing.T) {
 	if err := c.Execute(); err != nil {
 		t.Fatal(err)
 	}
-	for _, name := range []string{"where", "refs", "unit_show", "check", "test_changed", "close"} {
+	for _, name := range []string{"where", "refs", "unit_show", "check", "test_changed", "rule_add", "unit_move", "unit_rename", "close"} {
 		if !strings.Contains(out.String(), name+" ") {
 			t.Errorf("%s not listed:\n%s", name, out.String())
 		}

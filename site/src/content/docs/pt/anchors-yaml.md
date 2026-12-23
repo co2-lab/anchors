@@ -1087,7 +1087,26 @@ dialect:
   para um runner cujos nomes não podem levar o código (uma função Rust). Qualquer outra coisa —
   outro campo, outra versão, um script que falha — é acusada pelos gates, nomeando o problema.
 
-Declare um, nunca os dois. Sem nenhum, os gates voltam a procurar o código em qualquer ponto
+- **`case_template`** — a moldura de um caso de teste novo na sua biblioteca, que o
+  [`anchors rule add`](/pt/docs/cli/comandos/rule/) escreve no fim do arquivo de teste da unidade.
+  `{{code}}` é o código da regra nova, `{{title}}` o texto dela, e `{{ident}}` o código sem o
+  hífen, para a linguagem que quer o nome como identificador:
+
+  ```yaml
+  dialect:
+    tests:
+      pattern: '\bit\('
+      case_template: |
+        it("{{code}}: {{title}}", () => {
+          // TODO
+        });
+  ```
+
+  Sem ele, o `rule add` escreve a linha da spec e o cenário e diz que o caso de teste fica por
+  escrever. O `anchors doctor` anota um dialeto com `tests:` e sem `case_template`
+  (`case-template-missing`).
+
+Declare `pattern` ou `script`, nunca os dois. Sem nenhum, os gates voltam a procurar o código em qualquer ponto
 do arquivo de teste. O Anchors não conhece linguagem: todo padrão que um gate lê é declarado
 pelo projeto, e um gate a que falta um diz o campo (`anchors doctor`, `premissa-ausente`).
 

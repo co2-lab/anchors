@@ -276,6 +276,10 @@
     "slug": "docs/cli/commands/roadmap"
   },
   {
+    "label": "anchors rule",
+    "slug": "docs/cli/commands/rule"
+  },
+  {
     "label": "anchors settings",
     "slug": "docs/cli/commands/settings"
   },

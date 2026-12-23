@@ -123,6 +123,54 @@ func mcpTools() []mcpTool {
 			},
 		},
 		{
+			Name:        "rule_add",
+			Description: "Add a rule to a unit with its code allocated: the spec row, the feature scenario and (with dialect.tests.case_template) the test case, in one call — use it INSTEAD of picking the next code by hand and editing three files.",
+			Params: []mcpParam{
+				{Name: "unit", Type: "string", Description: "a file of the unit, or its code", Required: true},
+				{Name: "rule", Type: "string", Description: "the rule, one line", Required: true},
+			},
+			Argv: func(a map[string]any) ([]string, error) {
+				u, err := need(a, "unit")
+				if err != nil {
+					return nil, err
+				}
+				r, err := need(a, "rule")
+				return []string{"rule", "add", u, r}, err
+			},
+		},
+		{
+			Name:        "unit_move",
+			Description: "Move every piece of a unit (spec, feature, test, code) into a folder together, with git mv — use it INSTEAD of moving the files one by one. It answers the lines that still name an old path, to fix.",
+			Params: []mcpParam{
+				{Name: "unit", Type: "string", Description: "a file of the unit, or its code", Required: true},
+				{Name: "folder", Type: "string", Description: "the folder, from the root", Required: true},
+			},
+			Argv: func(a map[string]any) ([]string, error) {
+				u, err := need(a, "unit")
+				if err != nil {
+					return nil, err
+				}
+				f, err := need(a, "folder")
+				return []string{"unit", "move", u, f}, err
+			},
+		},
+		{
+			Name:        "unit_rename",
+			Description: "Rename every piece of a unit together (Login.spec.md, Login.feature, Login.test.ts → the new name), keeping the code — use it INSTEAD of renaming the files one by one.",
+			Params: []mcpParam{
+				{Name: "unit", Type: "string", Description: "a file of the unit, or its code", Required: true},
+				{Name: "name", Type: "string", Description: "the new name, not a path", Required: true},
+			},
+			Argv: func(a map[string]any) ([]string, error) {
+				u, err := need(a, "unit")
+				if err != nil {
+					return nil, err
+				}
+				n, err := need(a, "name")
+				return []string{"unit", "rename", u, n}, err
+			},
+		},
+		{
 			Name: "close",
 			Description: "Close what is staged in ONE call — use it INSTEAD of checking the message, running the tests, the check and `git commit` one by one. " +
 				"It refuses a message the commit-msg hook would refuse before anything runs, runs the tests the staged files can break, the pre-commit gates (by the commit's hook when installed), and commits. " +

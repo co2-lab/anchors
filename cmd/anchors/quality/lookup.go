@@ -358,7 +358,7 @@ func printHits(w io.Writer, title string, hs []lookup.Hit, limit int) {
 func newUnitCmd() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "unit",
-		Short: "A unit's pieces, rules, proofs, citers and open findings",
+		Short: "A unit: show its pieces, rules, proofs and citers; move, rename or remove them together",
 	}
 	var root string
 	var asJSON bool
@@ -399,6 +399,6 @@ four files and searching for the code would give, from the map.
 	show.Flags().StringVar(&root, "root", ".", "project root")
 	show.Flags().BoolVar(&asJSON, "json", false, "print anchors.unit/v1")
 	show.Flags().IntVar(&limit, "limit", 10, "the citations shown (0: all)")
-	cmd.AddCommand(show)
+	cmd.AddCommand(show, newUnitRelocateCmd(), newUnitRenameCmd(), newUnitRemoveCmd())
 	return cmd
 }

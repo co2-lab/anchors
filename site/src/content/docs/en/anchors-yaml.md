@@ -1081,7 +1081,26 @@ dialect:
   another field, another version, a script that fails — is reported by the gates, naming the
   problem.
 
-Declare one, never both. With neither, the gates fall back to finding the code anywhere in
+- **`case_template`** — the frame of one new test case in your library, which
+  [`anchors rule add`](/docs/cli/commands/rule/) writes at the end of the unit's test file.
+  `{{code}}` is the new rule's code, `{{title}}` its text, and `{{ident}}` the code with its dash
+  dropped, for a language that wants the name as an identifier:
+
+  ```yaml
+  dialect:
+    tests:
+      pattern: '\bit\('
+      case_template: |
+        it("{{code}}: {{title}}", () => {
+          // TODO
+        });
+  ```
+
+  Without it, `rule add` writes the spec row and the scenario and says the test case is left to
+  write. `anchors doctor` notes a dialect with `tests:` and no `case_template`
+  (`case-template-missing`).
+
+Declare `pattern` or `script`, never both. With neither, the gates fall back to finding the code anywhere in
 the test file. Anchors knows no language: every pattern a gate reads is one the project
 declares, and a gate missing one names the field (`anchors doctor`, `premissa-ausente`).
 

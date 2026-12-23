@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:965eab6146244984 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:77b3f8212b229944 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2810,9 +2810,9 @@ in `layers/`.
 
 - [MCSPM-B01 — `initialize` answers the protocol version the client asked for (else `2025-06-18`), the tools capability, the server's name and version, and the instructions. A notification gets no answer, and a blank line is skipped. (`serve`, `handle`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
 
-- [MCSPM-B02 — `tools/list` names each tool with its description and an object schema of its parameters, the required ones listed. A list parameter names its items as strings. The tools are `where`, `refs`, `unit_show`, `check`, `test_changed` and `close`. (`mcpTools`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
+- [MCSPM-B02 — `tools/list` names each tool with its description and an object schema of its parameters, the required ones listed. A list parameter names its items as strings. The tools are `where`, `refs`, `unit_show`, `check`, `test_changed`, `rule_add`, `unit_move`, `unit_rename` and `close`. (`mcpTools`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
 
-- [MCSPM-B03 — `tools/call` runs the tool's command line: `where <code> --json`, `refs <symbol> --json [--context N]`, `unit show <target> --json`, `check --changed [files] [--gate G]` (the short listing, as text), `test --changed [files] --json`, `close -m <message> [--dry-run]`; a list argument, or a single string, gives its non-blank items. It answers the command's output as text. When the command fails, its output and error are marked as an error. (`runSelf`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
+- [MCSPM-B03 — `tools/call` runs the tool's command line: `where <code> --json`, `refs <symbol> --json [--context N]`, `unit show <target> --json`, `check --changed [files] [--gate G]` (the short listing, as text), `test --changed [files] --json`, `rule add <unit> <rule>`, `unit move <unit> <folder>`, `unit rename <unit> <name>`, `close -m <message> [--dry-run]`; a list argument, or a single string, gives its non-blank items. It answers the command's output as text. When the command fails, its output and error are marked as an error. (`runSelf`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
 
 - [MCSPM-B04 — `--list` prints each tool and what it answers, and exits.](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
 
@@ -4145,6 +4145,20 @@ in `layers/`.
 - [HDTHD-E02 — A changed file cannot be read.](layers/comando.md#hdthd--headerdatetouch--bumps-the-header-date-of-the-files-that-changed-and-only-of-those)
 
 - [HDTHD-E03 — The project's anchors.yaml exists and does not load (a field this binary does not know).](layers/comando.md#hdthd--headerdatetouch--bumps-the-header-date-of-the-files-that-changed-and-only-of-those)
+
+### [UOSNT — Unit operations — `anchors unit move|rename|remove`, `anchors rule add`](layers/comando.md#uosnt--unit-operations--anchors-unit-moverenameremove-anchors-rule-add)
+
+- [UOSNT-B01 — `unit move <file\](layers/comando.md#uosnt--unit-operations--anchors-unit-moverenameremove-anchors-rule-add)
+
+- [UOSNT-B02 — After a move, the lines of the map's other files that name an old path, whole or without its extension, are listed to fix, a generated document aside. Anchors knows no language's import, so it rewrites none. (`stillNaming`)](layers/comando.md#uosnt--unit-operations--anchors-unit-moverenameremove-anchors-rule-add)
+
+- [UOSNT-B03 — `unit rename <file\](layers/comando.md#uosnt--unit-operations--anchors-unit-moverenameremove-anchors-rule-add)
+
+- [UOSNT-B04 — `unit remove <file\](layers/comando.md#uosnt--unit-operations--anchors-unit-moverenameremove-anchors-rule-add)
+
+- [UOSNT-B05 — `rule add <file\](layers/comando.md#uosnt--unit-operations--anchors-unit-moverenameremove-anchors-rule-add)
+
+- [UOSNT-E01 — The rule has a newline or a `\](layers/comando.md#uosnt--unit-operations--anchors-unit-moverenameremove-anchors-rule-add)
 
 ### [VPFVR — VerifyPhaseFacade — one invocation per phase, delegated to the check pipeline](layers/comando.md#vpfvr--verifyphasefacade--one-invocation-per-phase-delegated-to-the-check-pipeline)
 
@@ -8987,6 +9001,8 @@ in `layers/`.
 - [DCTRO-B44 — A spec whose `ref:` makes another code its unit's, and that numbers no rule from that code, is warned (`spec-ref-not-unit`), naming both codes: its rules belong to no unit and no test proves them. A spec that numbers rules from the code its `ref:` names is not. (`checkSpecRefUnit`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-B45 — A `key:` line of a file's `@anchors` block that Anchors does not read — not one of its keys, an obligation trigger's, nor a key the project's `obligations` read — is warned (`header-key-unknown`), one finding per key with how many files carry it and the first three. The block's keys are the `key:` and `@flag` lines after `@anchors`, up to the first line that is neither. (`checkHeaderKeys`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
+- [DCTRO-B47 — A dialect, `dialect:` or a named one, whose `tests:` declares a `pattern` or a `script` and no `case_template` is a `case-template-missing` note: `anchors rule add` then leaves the test case to write. It says the placeholders and an example. (`checkCaseTemplate`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-B46 — A progress file of format v1 is a warning `progress-format-v1`: it still reads, converted when loaded, and `anchors migrate` writes it with the codes, recording old → new. (`checkLooseDemands`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 

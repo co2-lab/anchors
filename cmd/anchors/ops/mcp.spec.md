@@ -28,8 +28,8 @@ line to allow.
 | Code | Effect |
 | --- | --- |
 | `MCSPM-B01` | `initialize` answers the protocol version the client asked for (else `2025-06-18`), the tools capability, the server's name and version, and the instructions. A notification gets no answer, and a blank line is skipped. (`serve`, `handle`) |
-| `MCSPM-B02` | `tools/list` names each tool with its description and an object schema of its parameters, the required ones listed. A list parameter names its items as strings. The tools are `where`, `refs`, `unit_show`, `check`, `test_changed` and `close`. (`mcpTools`) |
-| `MCSPM-B03` | `tools/call` runs the tool's command line: `where <code> --json`, `refs <symbol> --json [--context N]`, `unit show <target> --json`, `check --changed [files] [--gate G]` (the short listing, as text), `test --changed [files] --json`, `close -m <message> [--dry-run]`; a list argument, or a single string, gives its non-blank items. It answers the command's output as text. When the command fails, its output and error are marked as an error. (`runSelf`) |
+| `MCSPM-B02` | `tools/list` names each tool with its description and an object schema of its parameters, the required ones listed. A list parameter names its items as strings. The tools are `where`, `refs`, `unit_show`, `check`, `test_changed`, `rule_add`, `unit_move`, `unit_rename` and `close`. (`mcpTools`) |
+| `MCSPM-B03` | `tools/call` runs the tool's command line: `where <code> --json`, `refs <symbol> --json [--context N]`, `unit show <target> --json`, `check --changed [files] [--gate G]` (the short listing, as text), `test --changed [files] --json`, `rule add <unit> <rule>`, `unit move <unit> <folder>`, `unit rename <unit> <name>`, `close -m <message> [--dry-run]`; a list argument, or a single string, gives its non-blank items. It answers the command's output as text. When the command fails, its output and error are marked as an error. (`runSelf`) |
 | `MCSPM-B04` | `--list` prints each tool and what it answers, and exits. |
 
 ## Errors

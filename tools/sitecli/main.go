@@ -43,7 +43,7 @@ type family struct {
 
 var families = []family{
 	{"verify", "Confronting the project", "Confronto do projeto", []string{"brief", "check", "ready", "verify", "coverage", "stale", "drift", "history", "affected-tests", "impact", "dependencies", "failures"}},
-	{"find", "Finding your way: codes, names, units, and the MCP tools", "Encontrar o caminho: códigos, nomes, unidades e as ferramentas MCP", []string{"where", "refs", "unit", "mcp"}},
+	{"find", "Finding your way: codes, names, units, and the MCP tools", "Encontrar o caminho: códigos, nomes, unidades e as ferramentas MCP", []string{"where", "refs", "unit", "rule", "mcp"}},
 	{"health", "Project health", "Saúde do projeto", []string{"doctor", "audit", "status", "task-status", "journal", "position", "compliance", "governs", "load", "remote", "radar", "module"}},
 	{"map", "The map and its signals", "O mapa e seus sinais", []string{"map", "ingest", "test", "mutation", "keep-evidence", "stamp", "recode", "renumber", "generated-paths", "merge-progress", "merge-board-state"}},
 	{"judgment", "Judgment and review", "Julgamento e review", []string{"judge", "review", "push-review", "suggest"}},

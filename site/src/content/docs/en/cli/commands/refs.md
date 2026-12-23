@@ -46,7 +46,8 @@ Commands of the same family — what tells each apart:
 | --- | --- |
 | [`anchors where`](/docs/cli/commands/where/) | Where a code lives: a unit's pieces and rules, or a rule's spec line, scenarios, tests, proof and citers |
 | **`anchors refs`** | Where a name is defined and used, each hit with its lines around, its unit and its tests |
-| [`anchors unit`](/docs/cli/commands/unit/) | A unit's pieces, rules, proofs, citers and open findings |
+| [`anchors unit`](/docs/cli/commands/unit/) | A unit: show its pieces, rules, proofs and citers; move, rename or remove them together |
+| [`anchors rule`](/docs/cli/commands/rule/) | Add a rule to a unit: its spec row, its scenario and its test case |
 | [`anchors mcp`](/docs/cli/commands/mcp/) | Serve Anchors to an agent as MCP tools, over stdin/stdout |
 
 <!-- cli-reference:end -->

@@ -50,6 +50,11 @@ with the lines around each and the tests to run after changing it. ` + "`anchors
 answers what reading the unit's four files would. The plugin offers the same as the MCP tools
 ` + "`where`" + `, ` + "`refs`" + ` and ` + "`unit_show`" + `.
 
+**Change a unit as a whole.** ` + "`anchors rule add <unit> \"<rule>\"`" + ` allocates the next rule code and
+writes its spec row, its scenario and (with ` + "`dialect.tests.case_template`" + `) its test case.
+` + "`anchors unit move|rename|remove`" + ` moves, renames or removes every piece of a unit together, keeping
+its codes; a move lists the lines that still name an old path. MCP: ` + "`rule_add`" + `, ` + "`unit_move`" + `, ` + "`unit_rename`" + `.
+
 ## The order: from RIGHT to LEFT
 
 Finish what is furthest along before picking up something new. Half-finished work delivers

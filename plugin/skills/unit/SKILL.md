@@ -2,7 +2,7 @@
 name: unit
 description: Create a new unit (spec, feature, test, code) with codes that do not collide. Use when adding a new module, screen or component.
 argument-hint: "<Name> <folder>"
-allowed-tools: Bash(anchors code:*), Bash(anchors new:*), Bash(anchors guide:*), Bash(anchors map build:*), Bash(anchors unit:*)
+allowed-tools: Bash(anchors code:*), Bash(anchors new:*), Bash(anchors guide:*), Bash(anchors map build:*), Bash(anchors unit:*), Bash(anchors rule:*)
 ---
 
 Read `anchors guide units` and `anchors guide codes` first.
@@ -15,3 +15,9 @@ Read `anchors guide units` and `anchors guide codes` first.
 To compare candidate names, ask with `anchors code <Name> --dry-run`: it reserves nothing. A code reserved and not used is dropped with `anchors code release <CODE>`.
 
 Spec first, then feature, test and code. To find your way in an EXISTING unit, `anchors unit show <file>` (or the MCP tool `unit_show`) answers what reading its four files would.
+
+To change an existing unit:
+
+- To add a rule, run `anchors rule add <file|code> "<rule>"` (MCP `rule_add`). It allocates the next code and writes the spec row, the scenario and, with `dialect.tests.case_template` declared, the test case. Then write what it left as TODO.
+- To move or rename a unit, run `anchors unit move <file|code> <folder>` or `anchors unit rename <file|code> <Name>` (MCP `unit_move`, `unit_rename`). All the pieces go together with `git mv`, and the codes stay. Then fix the lines it lists as still naming an old path.
+- To remove a unit, run `anchors unit remove <file|code>`. It is refused while another file cites the unit.

@@ -123,6 +123,7 @@ same diagnosis and sorted into the same report.
 | `DCTRO-B43` | `derived.mock_member_detect` declared where no dialect declares both `imports` and `import_names` is warned (`mock-member-unresolvable`): every member double would drop out. (`checkMemberDoubles`) |
 | `DCTRO-B44` | A spec whose `ref:` makes another code its unit's, and that numbers no rule from that code, is warned (`spec-ref-not-unit`), naming both codes: its rules belong to no unit and no test proves them. A spec that numbers rules from the code its `ref:` names is not. (`checkSpecRefUnit`) |
 | `DCTRO-B45` | A `key:` line of a file's `@anchors` block that Anchors does not read — not one of its keys, an obligation trigger's, nor a key the project's `obligations` read — is warned (`header-key-unknown`), one finding per key with how many files carry it and the first three. The block's keys are the `key:` and `@flag` lines after `@anchors`, up to the first line that is neither. (`checkHeaderKeys`) |
+| `DCTRO-B47` | A dialect, `dialect:` or a named one, whose `tests:` declares a `pattern` or a `script` and no `case_template` is a `case-template-missing` note: `anchors rule add` then leaves the test case to write. It says the placeholders and an example. (`checkCaseTemplate`) |
 | `DCTRO-B46` | A progress file of format v1 is a warning `progress-format-v1`: it still reads, converted when loaded, and `anchors migrate` writes it with the codes, recording old → new. (`checkLooseDemands`) |
 
 ## Invariants

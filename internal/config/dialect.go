@@ -208,6 +208,12 @@ type TestsSource struct {
 	// Placeholder matches a placeholder of a table-driven test's title (Jest's `%s`, `$name`,
 	// `${name}`): not a word of the title.
 	Placeholder string `yaml:"placeholder,omitempty"`
+	// CaseTemplate is the frame of one new test case in this project's library, written by
+	// `anchors rule add` at the end of the unit's test file: `{{code}}` is the new rule's
+	// code, `{{title}}` its text, `{{ident}}` the code with its dash dropped (for a name a
+	// language wants as an identifier). Anchors writes no language's syntax: without it, the
+	// rule and its scenario are written and the test is left to write, said.
+	CaseTemplate string `yaml:"case_template,omitempty"`
 }
 
 // GherkinKeywords são as palavras-chave da feature no idioma do projeto. Só os idiomas
