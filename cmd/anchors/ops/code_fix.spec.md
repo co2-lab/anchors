@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CDFXC
-  updated_at: 2026-12-06
+  updated_at: 2026-12-23
   layer: spec
 -->
 # CodeFix — `anchors code fix`: every code that leaves Anchors' rules, rewritten into the one they give
@@ -44,8 +44,9 @@ rewritten first, so a unit renamed after them carries them along. The map is reb
 | `CDFXC-B03` | `--only` writes only the fixes it names and `--skip` leaves those it names, each by the wrong code as written, the path or a glob over it; `--skip` wins, and a fix with no code is never written. (`planCodeFix`, `matchesAnyFix`) |
 | `CDFXC-B04` | `--json` writes the report as `anchors.codefix/v1`: whether it was written, the fixes, those left out, those with no fix, and the bare mentions. (`CodeFixReport`) |
 | `CDFXC-B05` | A project whose codes all follow the rules is told so. |
-| `CDFXC-B06` | A renamed own code follows into the files the map does not govern: the configuration where it cites the code as one, and every other file git tracks — the progress file, a script — in its rule, scenario and phase codes only (`CODE-W01`), a bare word left as written; an untracked file is never rewritten. (`sweepUngoverned`, `trackedFiles`) |
+| `CDFXC-B06` | A renamed own code follows into the files the map does not govern: the configuration where it cites the code as one, and every other file git tracks — a script, a lint config — in its rule, scenario and phase codes only (`CODE-W01`), a bare word left as written; an untracked file is never rewritten, nor a file the fix keeps (CDFXC-B07). (`sweepUngoverned`, `ungovernedFiles`, `ungovernedRewrite`, `trackedFiles`) |
 | `CDFXC-B07` | After applying, the rebuilt map holds the proofs under the renamed codes and the evidence of every governed file the fix rewrote carried to its new content, with the fix as the reason (`mapx.CarryRecode`). |
+| `CDFXC-B08` | A renamed code is never written into a file the fix keeps: one `--skip` names by path or glob, and the history — the progress file and the push reviews (`push_review.dir` or `file`) — which say what was, under the code of the time. Neither its content nor its name changes. Each mention left in a file `--skip` names is listed, `file:line`, under the mentions kept, as are the bare mentions; a history file is listed once, with how many of its lines stay under the old code; `--dry` lists both without writing, and `--json` gives them as `kept` and `bare`. (`keptFiles`, `keptLines`, `mentionsOfFixes`) |
 
 ## Errors
 

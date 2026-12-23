@@ -1,6 +1,6 @@
 <!-- @anchors
   code: RCRWR
-  updated_at: 2026-10-08
+  updated_at: 2026-12-23
   layer: infra
 -->
 # RecodeRewrite — renaming an identity code inside a text, on every surface where it appears
@@ -39,7 +39,7 @@ with it, is never touched.
 | `RCRWR-B06` | The dry-run listing classifies each occurrence as a scenario code, a header or a bare reference, counting each occurrence once. (`Find`) |
 | `RCRWR-B07` | Each occurrence in the dry-run listing carries the text it matched and the line it starts on, counted from one, also for headers and mentions that come after scenario codes. (`Find`) |
 | `RCRWR-B08` | `RewriteRuleCodes` rewrites only the rule and scenario codes of OLD — `OLD-B08`, `OLD-S06#02`, `OLD-VR-S01`, `OLD-CT` — and never the bare code, which outside the governed files is as likely an ordinary word or part of an identifier (`DATA_URL`). |
-| `RCRWR-B09` | `RewriteCited` rewrites a code only where it is cited as one — its rule and scenario codes and any name it heads joined by a hyphen (`CODE-DS-method-email`, `CODE-perm-suite`, the stem of a file named by it), the header fields that hold codes (`code:`, `file_code:`, `ref:`/`refs:`, `dep:`, `needs:`), the code in backticks and a Gherkin tag `@CODE` — and leaves the bare word; `CitedSet` (`NewCitedSet`) does it for many codes in one pass over the text (`Rewrite`, and `RewriteRuleCodes` for the rule codes alone) and lists the lines where each still stands bare, an identifier (`CODE_X`, `X_CODE`) not counted. |
+| `RCRWR-B09` | `RewriteCited` rewrites a code only where it is cited as one — its rule and scenario codes and any name it heads joined by a hyphen (`CODE-DS-method-email`, `CODE-perm-suite`, the stem of a file named by it), the header fields that hold codes (`code:`, `file_code:`, `ref:`/`refs:`, `dep:` with or without a qualifier — `@dep[type]:` —, `needs:`), the codes `@used-by:` lists (the marker `used-by-declared` reads), the code in backticks and a Gherkin tag `@CODE` — and leaves the bare word; `CitedSet` (`NewCitedSet`) does it for many codes in one pass over the text (`Rewrite`, and `RewriteRuleCodes` for the rule codes alone) and lists the lines where each still stands bare, an identifier (`CODE_X`, `X_CODE`) not counted. |
 | `RCRWR-B10` | An underscore is no boundary for a bare mention: `CODE_TABLE` and `X_CODE` are identifiers, not mentions of the code, and `Rewrite` leaves them. |
 
 ## Invariants

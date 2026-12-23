@@ -116,3 +116,27 @@ func TestGenerateFromPath_genericIsTheCallers(t *testing.T) {
 		t.Errorf("not generic for this project: the file's own name, got %q", got)
 	}
 }
+
+func TestFilledFromPath(t *testing.T) {
+	t.Run("CFPCD-B07: A name too short for the code takes the letters of its folders", func(t *testing.T) {})
+	for _, c := range [][3]string{{"V0", "videos/V0/V0.spec.md", "V0VDS"}, {"V10", "videos/V10/V10.tsx", "V10VD"}} {
+		if got := GenerateFromPath(c[1], c[0], false, map[string]bool{}); got != c[2] {
+			t.Errorf("%s: %s, want %s", c[1], got, c[2])
+		}
+	}
+	if got := GenerateFromPath("apps/videos/src/index.ts", "index", true, map[string]bool{}); got != "SRCVD" {
+		t.Errorf("a generic file's short folder fills from above it: %s", got)
+	}
+	if _, ok := FilledFromPath("widget", "src/widget.go", "", Slots); ok {
+		t.Error("a name that fills the code is not touched")
+	}
+	if got := GenerateFromPath("videos/V0/V0.spec.md", "V0", false, map[string]bool{"V0VDS": true}); got == "V0VDS" || got[:4] != "V0VD" {
+		t.Errorf("a taken filled code varies its last letter: %s", got)
+	}
+	if ok, _ := DerivableFromPath("V0VDA", []string{"V0"}, "videos/V0/V0.spec.md", ""); !ok {
+		t.Error("one letter apart from the filled code derives")
+	}
+	if ok, want := DerivableFromPath("VNMFV", []string{"V0"}, "videos/V0/V0.spec.md", ""); ok || len(want) != 1 || want[0] != "V0VDS" {
+		t.Errorf("another code is offered the filled one: %v %v", ok, want)
+	}
+}

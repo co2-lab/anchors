@@ -20,6 +20,7 @@ import (
 	"github.com/co2-lab/anchors/internal/gate"
 	"github.com/co2-lab/anchors/internal/gitmeta"
 	"github.com/co2-lab/anchors/internal/mapx"
+	"github.com/co2-lab/anchors/internal/progress"
 	"github.com/co2-lab/anchors/internal/recode"
 	"github.com/co2-lab/anchors/internal/scan"
 	"github.com/spf13/cobra"
@@ -36,6 +37,10 @@ type CodeFixReport struct {
 	Manual  []gate.CodeFix `json:"manual"`
 	// Bare are the bare mentions of a renamed own code left as written, for a person to judge.
 	Bare []string `json:"bare"`
+	// Kept are the cited mentions of a renamed code in a file the fix does not write — one
+	// --skip names, or the history (the progress file, the push reviews) —: left as written,
+	// they now cite the old code.
+	Kept []string `json:"kept"`
 }
 
 // CodeFixProtocol is the version of the report's shape.
@@ -66,7 +71,10 @@ with ` + "`@code-chosen: <why>`" + ` in its header is no fix.
   anchors code fix --skip WDGTX-B1000          # fix everything else
 
 --only and --skip take codes (the wrong one as written), paths and path globs; --skip wins.
-The map is rebuilt after writing.`,
+A renamed code follows its mentions across the project, except into a file --skip names and
+the history — the progress file and the push reviews, which say what was, under the code of
+the time: those are left as written and listed, with the bare mentions, file:line, in --dry
+too. The map is rebuilt after writing.`,
 		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			absRoot, err := config.AbsRoot(root)
@@ -83,14 +91,22 @@ The map is rebuilt after writing.`,
 				return fmt.Errorf("read the map (%s) — run `anchors map build` first: %w", mapx.DefaultPath, err)
 			}
 			rep := planCodeFix(gate.PlanCodeFixes(absRoot, cfg, g), only, skip)
-			if !dry && len(rep.Fixes) > 0 {
-				bare, done, err := applyCodeFixes(absRoot, cfg, rep.Fixes)
-				if err != nil {
-					return err
-				}
-				rep.Bare, rep.Applied = bare, true
-				if err := rebuildMapAfterFix(absRoot, cfg, mapPath, done); err != nil {
-					return err
+			if len(rep.Fixes) > 0 {
+				keep := keptFiles(cfg, skip)
+				if dry {
+					rep.Bare, rep.Kept, err = mentionsOfFixes(absRoot, cfg, rep.Fixes, keep)
+					if err != nil {
+						return err
+					}
+				} else {
+					bare, kept, done, err := applyCodeFixes(absRoot, cfg, rep.Fixes, keep)
+					if err != nil {
+						return err
+					}
+					rep.Bare, rep.Kept, rep.Applied = bare, kept, true
+					if err := rebuildMapAfterFix(absRoot, cfg, mapPath, done); err != nil {
+						return err
+					}
 				}
 			}
 			if asJSON {
@@ -114,7 +130,7 @@ The map is rebuilt after writing.`,
 // rule fixes.
 func planCodeFix(all []gate.CodeFix, only, skip []string) CodeFixReport {
 	rep := CodeFixReport{Protocol: CodeFixProtocol, Fixes: []gate.CodeFix{}, Skipped: []gate.CodeFix{},
-		Manual: []gate.CodeFix{}, Bare: []string{}}
+		Manual: []gate.CodeFix{}, Bare: []string{}, Kept: []string{}}
 	for _, f := range all {
 		switch {
 		case f.New == "":
@@ -177,13 +193,117 @@ type fixesDone struct {
 	written map[string]bool
 }
 
-func applyCodeFixes(root string, cfg *config.Config, fixes []gate.CodeFix) ([]string, fixesDone, error) {
+func applyCodeFixes(root string, cfg *config.Config, fixes []gate.CodeFix, keep func(string) bool) ([]string, []string, fixesDone, error) {
 	done := fixesDone{renamed: map[string]string{}, written: map[string]bool{}}
-	bare, err := applyCodeFixesTo(root, cfg, fixes, &done)
-	return bare, done, err
+	kept := &[]string{}
+	bare, err := applyCodeFixesTo(root, cfg, fixes, &done, keep, kept)
+	sort.Strings(*kept)
+	return bare, *kept, done, err
 }
 
-func applyCodeFixesTo(root string, cfg *config.Config, fixes []gate.CodeFix, done *fixesDone) ([]string, error) {
+// keptFiles says which files a fix never writes: the paths and globs --skip names, and the
+// history — the progress file and the push reviews, which say what was under the code of
+// the time (reported from a project: a fix rewrote 38 old reviews, and the progress file's
+// sum no longer matched).
+func keptFiles(cfg *config.Config, skip []string) func(string) bool {
+	history := isHistory(cfg)
+	return func(p string) bool { return history(p) || matchesAnyFix(gate.CodeFix{Path: p}, skip) }
+}
+
+// isHistory says a file is the progress file or a push review.
+func isHistory(cfg *config.Config) func(string) bool {
+	reviews := config.DefaultReviewFile
+	if cfg != nil && cfg.PushReview != nil {
+		reviews = cfg.PushReview.ReviewsPath()
+	}
+	return func(p string) bool {
+		return p == progress.FileName || p == reviews || (strings.HasSuffix(reviews, "/") && strings.HasPrefix(p, reviews))
+	}
+}
+
+// keptReport is what a kept file leaves behind: in history, one line saying how many mentions
+// stay under the old code — nothing there is to fix —; in a file --skip names, each line, to
+// fix by hand.
+func keptReport(cfg *config.Config) func(path, before, after string) []string {
+	history := isHistory(cfg)
+	return func(path, before, after string) []string {
+		lines := keptLines(path, before, after)
+		if len(lines) == 0 || !history(path) {
+			return lines
+		}
+		return []string{fmt.Sprintf("%s  — history, %d line(s) still under the old code", path, len(lines))}
+	}
+}
+
+// keptLines are the lines a rewrite would change in a file the fix keeps, for the report.
+func keptLines(path, before, after string) []string {
+	if before == after {
+		return nil
+	}
+	a, b := strings.Split(before, "\n"), strings.Split(after, "\n")
+	var out []string
+	for i := range a {
+		if i < len(b) && a[i] != b[i] {
+			out = append(out, fmt.Sprintf("%s:%d  — %s", path, i+1, strings.TrimSpace(a[i])))
+		}
+	}
+	return out
+}
+
+// mentionsOfFixes is what the fixes would leave behind, without writing: the bare mentions
+// of each renamed code and the cited ones in the files kept.
+func mentionsOfFixes(root string, cfg *config.Config, fixes []gate.CodeFix, keep func(string) bool) ([]string, []string, error) {
+	var pairs [][2]string
+	for _, f := range fixes {
+		if f.Kind == "own" {
+			pairs = append(pairs, [2]string{f.Old, f.New})
+		}
+	}
+	bare, kept := []string{}, []string{}
+	if len(pairs) == 0 {
+		return bare, kept, nil
+	}
+	report := keptReport(cfg)
+	batch, err := recode.BuildBatchCited(root, cfg, pairs, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+	for _, fc := range batch.Files {
+		if keep(fc.Path) {
+			if raw, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(fc.Path))); err == nil {
+				kept = append(kept, report(fc.Path, string(raw), fc.NewContent)...)
+			}
+		}
+	}
+	bare = bareOf(batch, pairs)
+	cited := ungovernedRewrite(pairs)
+	for _, rel := range ungovernedFiles(root, cfg) {
+		if !keep(rel) {
+			continue
+		}
+		if b, ok := readText(filepath.Join(root, filepath.FromSlash(rel))); ok {
+			kept = append(kept, report(rel, b, cited(rel, b))...)
+		}
+	}
+	sort.Strings(kept)
+	return bare, kept, nil
+}
+
+// bareOf lists the bare mentions the batch left, file:line, code and the line.
+func bareOf(batch *recode.Batch, pairs [][2]string) []string {
+	bare := []string{}
+	for _, p := range pairs {
+		for file, ms := range batch.Bare[p[0]] {
+			for _, m := range ms {
+				bare = append(bare, fmt.Sprintf("%s:%d  %s  — %s", file, m.Line, p[0], m.Text))
+			}
+		}
+	}
+	sort.Strings(bare)
+	return bare
+}
+
+func applyCodeFixesTo(root string, cfg *config.Config, fixes []gate.CodeFix, done *fixesDone, keep func(string) bool, kept *[]string) ([]string, error) {
 	var pairs [][2]string
 	units := map[string]string{}
 	subs := map[string]map[string]string{} // path → token → code
@@ -230,6 +350,26 @@ func applyCodeFixesTo(root string, cfg *config.Config, fixes []gate.CodeFix, don
 	if err != nil {
 		return nil, err
 	}
+	files := batch.Files[:0]
+	for _, fc := range batch.Files {
+		if !keep(fc.Path) {
+			files = append(files, fc)
+			continue
+		}
+		if raw, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(fc.Path))); err == nil {
+			*kept = append(*kept, keptReport(cfg)(fc.Path, string(raw), fc.NewContent)...)
+		}
+	}
+	batch.Files = files
+	renames := batch.Renames[:0]
+	for _, r := range batch.Renames {
+		if keep(r.From) {
+			*kept = append(*kept, r.From+"  — the file's name carries the code; not renamed")
+			continue
+		}
+		renames = append(renames, r)
+	}
+	batch.Renames = renames
 	if err := batch.Apply(root); err != nil {
 		return nil, err
 	}
@@ -250,15 +390,8 @@ func applyCodeFixesTo(root string, cfg *config.Config, fixes []gate.CodeFix, don
 			done.written[fc.Path] = true
 		}
 	}
-	for _, p := range pairs {
-		for file, ms := range batch.Bare[p[0]] {
-			for _, m := range ms {
-				bare = append(bare, fmt.Sprintf("%s:%d  %s  — %s", file, m.Line, p[0], m.Text))
-			}
-		}
-	}
-	sort.Strings(bare)
-	if err := sweepUngoverned(root, cfg, pairs); err != nil {
+	bare = bareOf(batch, pairs)
+	if err := sweepUngoverned(root, cfg, pairs, keep, kept); err != nil {
 		return bare, err
 	}
 	// A unit's code is also the prefix of the testIDs the project derives from it
@@ -269,6 +402,9 @@ func applyCodeFixesTo(root string, cfg *config.Config, fixes []gate.CodeFix, don
 			return bare, err
 		}
 		for _, f := range files {
+			if keep(f.Path) {
+				continue
+			}
 			full := filepath.Join(root, filepath.FromSlash(f.Path))
 			raw, err := os.ReadFile(full)
 			if err != nil {
@@ -296,43 +432,73 @@ func applyCodeFixesTo(root string, cfg *config.Config, fixes []gate.CodeFix, don
 // versioned text file — the progress file, a runner script —, where only the rule and scenario
 // codes follow (`DNTDD-W01`), never a bare code, which there is as likely a word. The map is
 // rebuilt after, and left out here. Only the files git tracks are read.
-func sweepUngoverned(root string, cfg *config.Config, pairs [][2]string) error {
+func sweepUngoverned(root string, cfg *config.Config, pairs [][2]string, keep func(string) bool, kept *[]string) error {
+	cited := ungovernedRewrite(pairs)
+	for _, rel := range ungovernedFiles(root, cfg) {
+		abs := filepath.Join(root, filepath.FromSlash(rel))
+		b, ok := readText(abs)
+		if !ok {
+			continue
+		}
+		out := cited(rel, b)
+		if out == b {
+			continue
+		}
+		if keep(rel) {
+			*kept = append(*kept, keptReport(cfg)(rel, b, out)...)
+			continue
+		}
+		if err := writeKeepingMode(abs, out); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// ungovernedRewrite is how a renamed code is followed into a file the map does not govern:
+// in the configuration, wherever it is cited as a code; elsewhere, only its rule codes.
+func ungovernedRewrite(pairs [][2]string) func(rel, content string) string {
 	to := map[string]string{}
 	for _, p := range pairs {
 		to[p[0]] = p[1]
 	}
-	cited := recode.NewCitedSet(to)
+	set := recode.NewCitedSet(to)
+	return func(rel, content string) string {
+		if rel == config.DefaultFile {
+			out, _, _ := set.Rewrite(content)
+			return out
+		}
+		out, _ := set.RewriteRuleCodes(content)
+		return out
+	}
+}
+
+// ungovernedFiles are the configuration and the versioned files the map does not govern.
+func ungovernedFiles(root string, cfg *config.Config) []string {
 	files, err := scan.Walk(root, cfg)
 	if err != nil {
-		return err
+		return nil
 	}
-	governed := map[string]bool{mapx.DefaultPath: true, mapx.SignalsFile: true}
+	governed := map[string]bool{mapx.DefaultPath: true, mapx.SignalsFile: true, config.DefaultFile: true}
 	for _, f := range files {
 		governed[f.Path] = true
 	}
-	if err := rewriteText(filepath.Join(root, config.DefaultFile), func(s string) string {
-		s, _, _ = cited.Rewrite(s)
-		return s
-	}); err != nil {
-		return err
-	}
-	governed[config.DefaultFile] = true
+	out := []string{config.DefaultFile}
 	for _, rel := range trackedFiles(root) {
-		if governed[rel] || mapx.IsSignalsPath(rel) {
-			continue
-		}
-		abs := filepath.Join(root, filepath.FromSlash(rel))
-		b, err := os.ReadFile(abs)
-		if err != nil || bytes.IndexByte(b, 0) >= 0 || !utf8.Valid(b) {
-			continue // a binary is never rewritten as text
-		}
-		if out, counts := cited.RewriteRuleCodes(string(b)); len(counts) > 0 {
-			if err := writeKeepingMode(abs, out); err != nil {
-				return err
-			}
+		if !governed[rel] && !mapx.IsSignalsPath(rel) {
+			out = append(out, rel)
 		}
 	}
-	return nil
+	return out
+}
+
+// readText is a file's text, false for a binary — never rewritten as text.
+func readText(abs string) (string, bool) {
+	b, err := os.ReadFile(abs)
+	if err != nil || bytes.IndexByte(b, 0) >= 0 || !utf8.Valid(b) {
+		return "", false
+	}
+	return string(b), true
 }
 
 // trackedFiles are the files git tracks, relative to root: an untracked file may be another
@@ -413,6 +579,12 @@ func codeFixText(rep CodeFixReport, dry bool) string {
 	if len(rep.Bare) > 0 {
 		fmt.Fprintf(&b, "bare mentions left as written (%d) — a word with the same letters is no code; rewrite the ones that cite it:\n", len(rep.Bare))
 		for _, m := range rep.Bare {
+			fmt.Fprintf(&b, "  %s\n", m)
+		}
+	}
+	if len(rep.Kept) > 0 {
+		fmt.Fprintf(&b, "mentions in kept files left as written (%d) — --skip, or history (the progress file, the push reviews); they still cite the old code:\n", len(rep.Kept))
+		for _, m := range rep.Kept {
 			fmt.Fprintf(&b, "  %s\n", m)
 		}
 	}

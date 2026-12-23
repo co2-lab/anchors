@@ -159,7 +159,13 @@ func StripOrdinal(name string) string {
 
 // generateAt is the compression itself, of the name as given.
 func generateAt(name, prefix string, slots int) string {
-	pad := func(s string) string { return padTo(s, slots) }
+	return padTo(rawAt(name, prefix, slots), slots)
+}
+
+// rawAt is the letters the generator takes from a name, before the X padding: fewer than the
+// slots for a name too short to fill them.
+func rawAt(name, prefix string, slots int) string {
+	pad := func(s string) string { return cut(s, slots) }
 	name = asciiName(name)
 	if prefix != "" {
 		p := strings.ToUpper(prefix)
@@ -251,7 +257,12 @@ func GenerateUnique(name string, taken map[string]bool) string {
 
 // GenerateUniqueWithPrefix é GenerateUnique honrando o prefixo de módulo (Camada 1).
 func GenerateUniqueWithPrefix(name, prefix string, taken map[string]bool) string {
-	code := GenerateWithPrefix(name, prefix)
+	return varyUnique(GenerateWithPrefix(name, prefix), prefix, taken)
+}
+
+// varyUnique is the code, or, when taken, the first free one the blind tiebreak gives: the last
+// letter tried from A to Z, then the one before it, the prefix's positions kept.
+func varyUnique(code, prefix string, taken map[string]bool) string {
 	if !taken[code] {
 		return code
 	}
@@ -297,6 +308,15 @@ func pad2(s string) string {
 }
 
 func pad(s string) string { return padTo(s, Slots) }
+
+// cut is the letters upper-cased and cut to the slots, without padding.
+func cut(s string, slots int) string {
+	s = strings.ToUpper(s)
+	if len(s) > slots {
+		return s[:slots]
+	}
+	return s
+}
 
 func padTo(s string, slots int) string {
 	s = strings.ToUpper(s)

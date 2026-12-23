@@ -2,7 +2,7 @@
 # @anchors
 #   code: PTFTP
 #   ref: CFPCD
-#   updated_at: 2026-12-06
+#   updated_at: 2026-12-23
 #   layer: feature
 
 @CFPCD
@@ -50,3 +50,9 @@ Feature: CodeFromPath — the most meaningful unique code for a unit, given its 
     Given a layer with a module prefix and a handler file whose parent folder's code is taken
     When a code is generated for it
     Then the code starts with the prefix and the folders fill the rest
+
+  @CFPCD-B07 @unit-level
+  Scenario: A name too short for the code takes the letters of its folders
+    Given files named V0 and V10 in a folder of their own under videos, an index in src, and a widget
+    When their codes are generated, and the filled and padded codes are checked
+    Then V0 gives V0VDS, V10 gives V10VD, the index SRCVD, the widget stays as before, and the filled code derives while a taken one varies

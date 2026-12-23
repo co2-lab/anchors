@@ -39,12 +39,19 @@ func GenerateFromPath(path, base string, generic bool, taken map[string]bool) st
 // the parent folder's code with the blind collision tiebreak.
 func GenerateFromPathWithPrefix(path, base, prefix string, generic bool, taken map[string]bool) string {
 	if generic && parentDir(path) != "" {
+		if c, ok := FilledFromPath(parentDir(path), filepath.ToSlash(filepath.Dir(path)), prefix, Slots); ok && !taken[c] {
+			return c
+		}
 		for _, c := range GenericCandidates(path, prefix, Slots) {
 			if !taken[c] {
 				return c
 			}
 		}
 		return GenerateUniqueWithPrefix(parentDir(path), prefix, taken)
+	}
+	// A name too short to fill the slots takes the letters of its folders, not X.
+	if c, ok := FilledFromPath(base, path, prefix, Slots); ok {
+		return varyUnique(c, prefix, taken)
 	}
 	return GenerateUniqueWithPrefix(base, prefix, taken)
 }
@@ -108,4 +115,43 @@ func parentDir(path string) string {
 		return ""
 	}
 	return filepath.Base(d)
+}
+
+// FilledFromPath is the code of a name too short to fill the slots (`V0`, `src`), completed
+// with the letters of the folders above the path, nearest first — a folder named as the name
+// itself skipped —, the X padding only for what they do not fill. A short name padded with X
+// says nothing of the unit (V0XXX, V1XXX, SRCXX, reported from a project); its folders do.
+// ok is false for a name that fills the slots.
+func FilledFromPath(name, p, prefix string, slots int) (string, bool) {
+	raw := cut(rawAt(StripOrdinal(name), prefix, slots), slots)
+	if len(raw) >= slots {
+		return "", false
+	}
+	self := strings.ToUpper(asciiName(StripOrdinal(name)))
+	dirs := strings.Split(strings.ReplaceAll(p, "\\", "/"), "/")
+	for i := len(dirs) - 2; i >= 0 && len(raw) < slots; i-- {
+		d := dirs[i]
+		if d == "" || d == "." || d == ".." || strings.ToUpper(asciiName(d)) == self {
+			continue
+		}
+		raw += cut(string(lettersFrom(asciiName(d), slots-len(raw), true)), slots-len(raw))
+	}
+	return padTo(raw, slots), true
+}
+
+// DerivableFromPath says the code is the one FilledFromPath gives one of the names at the path,
+// or one letter apart from it, the collision tiebreak; want are the filled codes to offer.
+func DerivableFromPath(c string, names []string, p, prefix string) (bool, []string) {
+	var want []string
+	for _, n := range names {
+		f, ok := FilledFromPath(n, p, prefix, len(c))
+		if !ok {
+			continue
+		}
+		if oneLetterApart(c, f, len(prefix)) {
+			return true, nil
+		}
+		want = append(want, f)
+	}
+	return false, want
 }

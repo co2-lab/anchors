@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:15a1eca6bd881350 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:739097d63c246c35 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -7840,6 +7840,8 @@ is what the test proves.
 
 - [The module prefix leads every code of the climb](layers/infra.md#cfpcd--codefrompath--the-most-meaningful-unique-code-for-a-unit-given-its-file-path) `CFPCD-B06`
 
+- [A name too short for the code takes the letters of its folders](layers/infra.md#cfpcd--codefrompath--the-most-meaningful-unique-code-for-a-unit-given-its-file-path) `CFPCD-B07`
+
 - [The state files live in the project's state folder](layers/infra.md#dmstd--daemonstate--the-background-watchers-state-files-pid-pause-flag-log-and-meta) `DMSTD-B01`
 
 - [Running answers the live PID and 0 otherwise](layers/infra.md#dmstd--daemonstate--the-background-watchers-state-files-pid-pause-flag-log-and-meta) `DMSTD-B02`
@@ -10275,6 +10277,8 @@ is what the test proves.
 - [With no map the command says to build it](layers/spec.md#cdfxc-e01--with-no-map-the-command-says-to-build-it) `CDFXC-E01`
 
 - [An applied fix keeps the proofs and the evidence](layers/spec.md#cdfxc-b07--an-applied-fix-keeps-the-proofs-and-the-evidence) `CDFXC-B07`
+
+- [A file --skip names and the history are never written, and their mentions are listed, in --dry too](layers/spec.md#cdfxc-b08--a-file---skip-names-and-the-history-are-never-written-and-their-mentions-are-listed-in---dry-too) `CDFXC-B08`
 
 - [Open combinations are proposed as rows to decide](layers/spec.md#jrplj-b01--open-combinations-are-proposed-as-rows-to-decide) `JRPLJ-B01`
 

@@ -55,3 +55,9 @@ Feature: CodeFix — every code that leaves Anchors' rules, rewritten into the o
     Given a map proving a unit's scenario and a test file the fix rewrites
     When the fixes are applied
     Then the rebuilt map holds the proof under the new code and the test's evidence fresh
+
+  @CDFXC-B08 @unit-level
+  Scenario: A file --skip names and the history are never written, and their mentions are listed, in --dry too
+    Given a code to fix, cited in a file --skip names, in the configuration, the progress file, an old push review, and listed in an @used-by
+    When code fix runs with --dry, then for real
+    Then the dry run lists each kept mention by file and line, the kept files stay as written, and the @used-by follows

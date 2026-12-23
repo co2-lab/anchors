@@ -229,6 +229,7 @@ func TestCodeFix(t *testing.T) {
 		cfgText := read(t, root, "anchors.yaml") + "# the probe unit is `PQRST`\n"
 		os.WriteFile(filepath.Join(root, "anchors.yaml"), []byte(cfgText), 0o644)
 		os.WriteFile(filepath.Join(root, "anchors.progress.md"), []byte("## PQRST-W01 — first phase\nthe word PQRST alone\n"), 0o644)
+		os.WriteFile(filepath.Join(root, "runner.sh"), []byte("# runs PQRST-B01 and the word PQRST\n"), 0o644)
 		git := func(args ...string) {
 			cmd := exec.Command("git", append([]string{"-C", root, "-c", "user.email=t@t", "-c", "user.name=t"}, args...)...)
 			cmd.Env = shell.WithoutRepoEnv(os.Environ())
@@ -243,14 +244,57 @@ func TestCodeFix(t *testing.T) {
 		if err, out := runCmd(t, newCodeFixCmd(), "--root", root); err != nil {
 			t.Fatalf("%v\n%s", err, out)
 		}
-		if p := read(t, root, "anchors.progress.md"); !strings.Contains(p, unit+"-W01") || !strings.Contains(p, "word PQRST alone") {
-			t.Errorf("the progress follows in its phase codes, a bare word stays:\n%s", p)
+		if r := read(t, root, "runner.sh"); !strings.Contains(r, unit+"-B01") || !strings.Contains(r, "word PQRST\n") {
+			t.Errorf("a tracked script follows in its rule codes, a bare word stays:\n%s", r)
+		}
+		if p := read(t, root, "anchors.progress.md"); !strings.Contains(p, "PQRST-W01") {
+			t.Errorf("the progress file is history, never rewritten:\n%s", p)
 		}
 		if c := read(t, root, "anchors.yaml"); !strings.Contains(c, "`"+unit+"`") {
 			t.Errorf("the configuration follows where it cites the code:\n%s", c)
 		}
 		if n := read(t, root, "notes.md"); !strings.Contains(n, "PQRST-B01") {
 			t.Errorf("an untracked file is never rewritten:\n%s", n)
+		}
+	})
+	t.Run("CDFXC-B08: A file --skip names and the history are never written, and their mentions are listed, in --dry too", func(t *testing.T) {
+		root := fixProject(t)
+		os.WriteFile(filepath.Join(root, "src", "notes.md"), []byte("see PQRST-B01\n"), 0o644)
+		os.WriteFile(filepath.Join(root, "anchors.progress.md"), []byte("- task citing PQRST-B01\n"), 0o644)
+		os.MkdirAll(filepath.Join(root, "reviews"), 0o755)
+		os.WriteFile(filepath.Join(root, "reviews", "old.md"), []byte("reviewed PQRST-B02\n"), 0o644)
+		os.WriteFile(filepath.Join(root, "anchors.yaml"), []byte(fixYAML+"push_review:\n  dir: reviews/\n# the probe `PQRST-B01`\n"), 0o644)
+		os.WriteFile(filepath.Join(root, "src", "user.go"), []byte("// @used-by: ABCDE, PQRST\npackage src\n"), 0o644)
+		git := func(args ...string) {
+			cmd := exec.Command("git", append([]string{"-C", root, "-c", "user.email=t@t", "-c", "user.name=t"}, args...)...)
+			cmd.Env = shell.WithoutRepoEnv(os.Environ())
+			if out, err := cmd.CombinedOutput(); err != nil {
+				t.Fatalf("git %v: %v %s", args, err, out)
+			}
+		}
+		git("init", "-q")
+		git("add", "-A")
+		git("commit", "-qm", "base")
+		skip := "--skip=src/notes.md,anchors.yaml"
+		err, dry := runCmd(t, newCodeFixCmd(), "--root", root, "--dry", skip)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, want := range []string{"src/notes.md:1", "anchors.progress.md  — history, 1 line", "reviews/old.md  — history", "anchors.yaml:"} {
+			if !strings.Contains(dry, want) {
+				t.Errorf("--dry lists the kept mention %s:\n%s", want, dry)
+			}
+		}
+		if err, out := runCmd(t, newCodeFixCmd(), "--root", root, skip); err != nil {
+			t.Fatalf("%v\n%s", err, out)
+		}
+		for rel, want := range map[string]string{"src/notes.md": "PQRST-B01", "anchors.progress.md": "PQRST-B01", "reviews/old.md": "PQRST-B02", "anchors.yaml": "`PQRST-B01`"} {
+			if !strings.Contains(read(t, root, rel), want) {
+				t.Errorf("%s is kept as written:\n%s", rel, read(t, root, rel))
+			}
+		}
+		if u := read(t, root, "src/user.go"); !strings.Contains(u, "@used-by: ABCDE, "+unit+"\n") {
+			t.Errorf("a code @used-by lists follows:\n%s", u)
 		}
 	})
 	t.Run("CDFXC-E01: With no map the command says to build it", func(t *testing.T) {

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:e9f15e5c2466e653 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:4f52f06129ad8718 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -8670,6 +8670,8 @@ in `layers/`.
 
 - [CFPCD-B06 — With the layer's module prefix, the prefix leads every code of the climb and the folders fill what it leaves. (`GenerateFromPathWithPrefix`)](layers/infra.md#cfpcd--codefrompath--the-most-meaningful-unique-code-for-a-unit-given-its-file-path)
 
+- [CFPCD-B07 — A name too short to fill the code (`V0`, `V10`, a generic file's folder `src`) takes the letters of the folders above it, nearest first, before any X: `videos/V0/V0.spec.md` gives `V0VDS`, `videos/src/index.ts` gives `SRCVD`. A folder named as the name itself is skipped, and X pads only what the folders cannot fill. The filled code is derivable, as is one letter apart from it (the collision tiebreak), and it is offered before the padded one; a padded code already written is still accepted. A name that fills the code is not touched. (`FilledFromPath`, `DerivableFromPath`, `rawAt`, `varyUnique`)](layers/infra.md#cfpcd--codefrompath--the-most-meaningful-unique-code-for-a-unit-given-its-file-path)
+
 - [CFPCD-I01 — Two units with the same base name get different codes, and the same path with the same taken codes gets the same code.](layers/infra.md#cfpcd--codefrompath--the-most-meaningful-unique-code-for-a-unit-given-its-file-path)
 
 ### [DMSTD — DaemonState — the background watcher's state files: PID, pause flag, log and meta](layers/infra.md#dmstd--daemonstate--the-background-watchers-state-files-pid-pause-flag-log-and-meta)
@@ -9904,7 +9906,7 @@ in `layers/`.
 
 - [RCRWR-B08 — `RewriteRuleCodes` rewrites only the rule and scenario codes of OLD — `OLD-B08`, `OLD-S06#02`, `OLD-VR-S01`, `OLD-CT` — and never the bare code, which outside the governed files is as likely an ordinary word or part of an identifier (`DATA_URL`).](layers/infra.md#rcrwr--recoderewrite--renaming-an-identity-code-inside-a-text-on-every-surface-where-it-appears)
 
-- [RCRWR-B09 — `RewriteCited` rewrites a code only where it is cited as one — its rule and scenario codes and any name it heads joined by a hyphen (`CODE-DS-method-email`, `CODE-perm-suite`, the stem of a file named by it), the header fields that hold codes (`code:`, `file_code:`, `ref:`/`refs:`, `dep:`, `needs:`), the code in backticks and a Gherkin tag `@CODE` — and leaves the bare word; `CitedSet` (`NewCitedSet`) does it for many codes in one pass over the text (`Rewrite`, and `RewriteRuleCodes` for the rule codes alone) and lists the lines where each still stands bare, an identifier (`CODE_X`, `X_CODE`) not counted.](layers/infra.md#rcrwr--recoderewrite--renaming-an-identity-code-inside-a-text-on-every-surface-where-it-appears)
+- [RCRWR-B09 — `RewriteCited` rewrites a code only where it is cited as one — its rule and scenario codes and any name it heads joined by a hyphen (`CODE-DS-method-email`, `CODE-perm-suite`, the stem of a file named by it), the header fields that hold codes (`code:`, `file_code:`, `ref:`/`refs:`, `dep:` with or without a qualifier — `@dep[type]:` —, `needs:`), the codes `@used-by:` lists (the marker `used-by-declared` reads), the code in backticks and a Gherkin tag `@CODE` — and leaves the bare word; `CitedSet` (`NewCitedSet`) does it for many codes in one pass over the text (`Rewrite`, and `RewriteRuleCodes` for the rule codes alone) and lists the lines where each still stands bare, an identifier (`CODE_X`, `X_CODE`) not counted.](layers/infra.md#rcrwr--recoderewrite--renaming-an-identity-code-inside-a-text-on-every-surface-where-it-appears)
 
 - [RCRWR-B10 — An underscore is no boundary for a bare mention: `CODE_TABLE` and `X_CODE` are identifiers, not mentions of the code, and `Rewrite` leaves them.](layers/infra.md#rcrwr--recoderewrite--renaming-an-identity-code-inside-a-text-on-every-surface-where-it-appears)
 
@@ -11340,9 +11342,11 @@ in `layers/`.
 
 - [CDFXC-B05 — A project whose codes all follow the rules is told so.](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
 
-- [CDFXC-B06 — A renamed own code follows into the files the map does not govern: the configuration where it cites the code as one, and every other file git tracks — the progress file, a script — in its rule, scenario and phase codes only (`CODE-W01`), a bare word left as written; an untracked file is never rewritten. (`sweepUngoverned`, `trackedFiles`)](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
+- [CDFXC-B06 — A renamed own code follows into the files the map does not govern: the configuration where it cites the code as one, and every other file git tracks — a script, a lint config — in its rule, scenario and phase codes only (`CODE-W01`), a bare word left as written; an untracked file is never rewritten, nor a file the fix keeps (CDFXC-B07). (`sweepUngoverned`, `ungovernedFiles`, `ungovernedRewrite`, `trackedFiles`)](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
 
 - [CDFXC-B07 — After applying, the rebuilt map holds the proofs under the renamed codes and the evidence of every governed file the fix rewrote carried to its new content, with the fix as the reason (`mapx.CarryRecode`).](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
+
+- [CDFXC-B08 — A renamed code is never written into a file the fix keeps: one `--skip` names by path or glob, and the history — the progress file and the push reviews (`push_review.dir` or `file`) — which say what was, under the code of the time. Neither its content nor its name changes. Each mention left in a file `--skip` names is listed, `file:line`, under the mentions kept, as are the bare mentions; a history file is listed once, with how many of its lines stay under the old code; `--dry` lists both without writing, and `--json` gives them as `kept` and `bare`. (`keptFiles`, `keptLines`, `mentionsOfFixes`)](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
 
 - [CDFXC-E01 — No map built](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
 

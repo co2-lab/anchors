@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CFPCD
-  updated_at: 2026-12-06
+  updated_at: 2026-12-23
   layer: infra
 -->
 # CodeFromPath — the most meaningful unique code for a unit, given its file path
@@ -41,6 +41,7 @@ first.
 | `CFPCD-B04` | A file name that is not generic gives the generator's code for that name when it is free. |
 | `CFPCD-B05` | When the parent folder's code is taken, a generic file name takes the first free code climbing the folders: for each folder above the parent, nearest first, its first letter and the parent's letters filling the rest, then its first two letters and one fewer of the parent's, while the parent keeps one; a folder's and the parent's letters are those the generator compresses their names to. Every one taken, the parent's code with the collision tiebreak. (`GenericCandidates`) |
 | `CFPCD-B06` | With the layer's module prefix, the prefix leads every code of the climb and the folders fill what it leaves. (`GenerateFromPathWithPrefix`) |
+| `CFPCD-B07` | A name too short to fill the code (`V0`, `V10`, a generic file's folder `src`) takes the letters of the folders above it, nearest first, before any X: `videos/V0/V0.spec.md` gives `V0VDS`, `videos/src/index.ts` gives `SRCVD`. A folder named as the name itself is skipped, and X pads only what the folders cannot fill. The filled code is derivable, as is one letter apart from it (the collision tiebreak), and it is offered before the padded one; a padded code already written is still accepted. A name that fills the code is not touched. (`FilledFromPath`, `DerivableFromPath`, `rawAt`, `varyUnique`) |
 
 ## Invariants
 

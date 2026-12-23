@@ -176,7 +176,7 @@ func ruleCodeRE(old string) *regexp.Regexp {
 
 // RewriteCited rewrites OLD only where the text cites it AS A CODE: the rule and scenario
 // codes (`OLD-B08`, `OLD-VR-S01`, `OLD-CT`), the header fields that hold codes (`code:`,
-// `ref:`/`refs:`, `dep:`, `needs:`), the code in backticks (“ `OLD` “) and a Gherkin tag
+// `ref:`/`refs:`, `dep:`, `needs:`, `@used-by:`), the code in backticks (“ `OLD` “) and a Gherkin tag
 // (`@OLD`). A bare word is left alone: a code is short and upper-case, and the same letters
 // are a word of the language ("CNPJ inválido", "na HOME") or part of an identifier
 // (`SEAT_PRICE`) — rewriting those broke user-facing text and an env var the code reads by
@@ -199,7 +199,10 @@ func NewCitedSet(to map[string]string) *CitedSet { return &CitedSet{to: to} }
 var (
 	citedWordRE   = regexp.MustCompile(`[A-Za-z0-9_]+`)
 	citedSuffixRE = regexp.MustCompile(`^-(?:VR(?:-[A-Z]{1,2}` + config.RuleNumber + `)?|CT|[A-Z]{1,2}\d{2,}[a-z]?)(?:#\d+)?\b`)
-	citedFieldRE  = regexp.MustCompile(`(?:code|refs?|dep|needs)\s*:`)
+	// citedFieldRE is a field that lists codes: the header's, `@dep[kind]:`, and `@used-by:`, the marker
+	// used-by-declared reads — a code it lists, left as written, breaks the declaration
+	// (reported from a project: 208 of them after a code fix).
+	citedFieldRE  = regexp.MustCompile(`(?:code|refs?|dep(?:\[[^\]]*\])?|needs|used-by)\s*:`)
 	citedJoinedRE = regexp.MustCompile(`^-[A-Za-z0-9]`)
 )
 

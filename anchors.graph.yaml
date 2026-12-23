@@ -4101,54 +4101,54 @@ nodes:
       rest_rev: 405503cb3688
     - id: cmd/anchors/ops/code_fix.feature
       kind: feature
-      rev: 1188e5cace3a
-      updated_at: "2026-12-06"
+      rev: 321452fea154
+      updated_at: "2026-12-23"
       code: CDFXC
       file_code: CFFCD
       layer: feature
       tags:
         - feature
-      evidence_rev: 02d8fddb3163
-      line_rev: 467fd90f2f0a
-      kept_lines: 6-58
+      evidence_rev: 6f4635983d2d
+      line_rev: 5d905f382b83
+      kept_lines: 6-64
     - id: cmd/anchors/ops/code_fix.go
       kind: code
-      rev: 336c835e7013
-      updated_at: "2026-12-17"
+      rev: b0406283bdfe
+      updated_at: "2026-12-23"
       code: CDFXC
       file_code: CFCCD
       layer: comando
       tags:
         - cli
         - comando
-      evidence_rev: 77d67dce8e83
-      line_rev: a6de73f46274
-      kept_lines: 4-27,30-33,35-36,38-40,42-112,115-130,133-145,147-169,175-204,207-263,266-293,299-337,340-355,357-369,372-385,387-426
+      evidence_rev: 095a255f68c8
+      line_rev: bc8831e906e7
+      kept_lines: 4-28,31-34,36-37,39,43-45,47-128,131-146,149-161,163-185,191-203,208-212,214-223,227-237,239-252,255-291,293-324,327-396,399-429,435-457,460-475,477-494,496-503,506-521,523-535,538-551,553-598
     - id: cmd/anchors/ops/code_fix.spec.md
       kind: spec
-      rev: bbee54f5a1f6
-      updated_at: "2026-12-06"
+      rev: 4acf994f314b
+      updated_at: "2026-12-23"
       code: CDFXC
       file_code: CDFXC
       layer: spec
       code_declared: true
       tags:
         - spec
-      evidence_rev: d8bed2afdeb5
-      rule_revs: {CDFXC-B01: af4c830d4b9b, CDFXC-B02: ea048df8fbb6, CDFXC-B03: 4f13c6bd3041, CDFXC-B04: 889403894acb, CDFXC-B05: daaf6904d4c9, CDFXC-B06: 155b9ffe5569, CDFXC-B07: 56afd427f143, CDFXC-E01: ed65bccb1c5b}
+      evidence_rev: a2c59649e156
+      rule_revs: {CDFXC-B01: af4c830d4b9b, CDFXC-B02: ea048df8fbb6, CDFXC-B03: 4f13c6bd3041, CDFXC-B04: 889403894acb, CDFXC-B05: daaf6904d4c9, CDFXC-B06: da391806a573, CDFXC-B07: 56afd427f143, CDFXC-B08: 6001c8c5b66f, CDFXC-E01: ed65bccb1c5b}
       rest_rev: 4f10f5e361a8
     - id: cmd/anchors/ops/code_fix_test.go
       kind: test
-      rev: 7a4a9d9d8a82
-      updated_at: "2026-12-06"
+      rev: 9634419dea7a
+      updated_at: "2026-12-23"
       code: CDFXC
       file_code: CFTCD
       layer: teste
       tags:
         - test
-      evidence_rev: a06076f5c963
-      line_rev: a842f9b7fcd8
-      kept_lines: 4-45,48-264
+      evidence_rev: 48546f21e85f
+      line_rev: 7e8a613c09e9
+      kept_lines: 4-45,48-308
     - id: cmd/anchors/ops/code_test.go
       kind: test
       rev: e09c2cad8321
@@ -7978,17 +7978,17 @@ nodes:
       kept_lines: 7-110
     - id: internal/code/code.go
       kind: code
-      rev: 03ba6bbb9d80
-      updated_at: "2026-12-05"
+      rev: a0fc9d3616a0
+      updated_at: "2026-12-23"
       code: CDGNC
       file_code: CDINC
       layer: infra
       tags:
         - infra
       regime: comportamental
-      evidence_rev: b143099de212
-      line_rev: ffae175a1387
-      kept_lines: 4,15-28,44-45,52-58,61-65,67-73,76-84,86-94,96-100,102-109,113-128,130-131,137-138,142-145,147-148,153-159,161-168,170-185,187-193,195-201,203-206,208-212,216-220,222-226,228-232,234-244,248-251,253-257,261-281,286-324,330-331,338-339,345-362,365-375,377-392
+      evidence_rev: 542a45e4e7fa
+      line_rev: e23a6f0f4326
+      kept_lines: 4,15-28,44-45,52-58,61-65,67-73,76-84,86-94,96-100,102-109,113-128,130-131,137-138,142-145,147-148,153-159,161-164,167-174,176-191,193-199,201-207,209-212,214-218,222-226,228-232,234-238,240-250,254-257,259-262,265-268,272-292,297-311,313-344,350-351,358-359,365-382,385-395,397-412
     - id: internal/code/code.spec.md
       kind: spec
       rev: 3ac8dded5c3e
@@ -8022,34 +8022,34 @@ nodes:
       kept_lines: 4-15,17-26,29-41,43,45-73,75-84,86-104,106-112,115-149,151-156,158-167,169-175,177-208,210-347
     - id: internal/code/path.feature
       kind: feature
-      rev: c96cc5088785
-      updated_at: "2026-12-06"
+      rev: 8b603b8772b5
+      updated_at: "2026-12-23"
       code: CFPCD
       file_code: PTFTP
       layer: feature
       tags:
         - feature
         - infra
-      evidence_rev: 1cee23124298
-      line_rev: 83272bf961df
-      kept_lines: 7-53
+      evidence_rev: d038ec220e4d
+      line_rev: 7099edcdf7b7
+      kept_lines: 7-59
     - id: internal/code/path.go
       kind: code
-      rev: 0ad4b9dd9283
-      updated_at: "2026-12-06"
+      rev: 7d6157d3a81f
+      updated_at: "2026-12-23"
       code: CFPCD
       file_code: PTINP
       layer: infra
       tags:
         - infra
       regime: comportamental
-      evidence_rev: f2712158027f
-      line_rev: 8dd38e97fbf7
-      kept_lines: 4-11,32-35,40-51,65-103,105-112
+      evidence_rev: c257680c364d
+      line_rev: 2823f931fd03
+      kept_lines: 4-11,32-35,40-51,53-58,72-110,112-119,125-141,144-158
     - id: internal/code/path.spec.md
       kind: spec
-      rev: a9766bb4a3f2
-      updated_at: "2026-12-06"
+      rev: 2daa8ef23d0b
+      updated_at: "2026-12-23"
       code: CFPCD
       file_code: CFPCD
       layer: spec
@@ -8057,21 +8057,21 @@ nodes:
       tags:
         - spec
         - infra
-      evidence_rev: 4aabf4d025d2
-      rule_revs: {CFPCD-B01: 41366f6ff737, CFPCD-B02: ca5e69f36cd1, CFPCD-B03: 58b22dbcc6c5, CFPCD-B04: 7f4985f2174e, CFPCD-B05: 3d0989a556d4, CFPCD-B06: 2d1d1c215545, CFPCD-I01: 3815d51d76f5}
+      evidence_rev: 2ae03dad25d4
+      rule_revs: {CFPCD-B01: 41366f6ff737, CFPCD-B02: ca5e69f36cd1, CFPCD-B03: 58b22dbcc6c5, CFPCD-B04: 7f4985f2174e, CFPCD-B05: 3d0989a556d4, CFPCD-B06: 2d1d1c215545, CFPCD-B07: d00ef588c95d, CFPCD-I01: 3815d51d76f5}
       rest_rev: 6f990951844e
     - id: internal/code/path_test.go
       kind: test
-      rev: 56929c33cab7
-      updated_at: "2026-12-06"
+      rev: d3db213aab63
+      updated_at: "2026-12-23"
       code: CFPCD
       file_code: PTTSP
       layer: teste
       tags:
         - test
-      evidence_rev: f5e7f6639fcf
-      line_rev: 751962cb59f4
-      kept_lines: 4-10,12-20,24-34,36-43,45-49,51-53,55-119
+      evidence_rev: bd583cb5bfb7
+      line_rev: 927a5435954a
+      kept_lines: 4-10,12-20,24-34,36-43,45-49,51-53,55-143
     - id: internal/config/branch_flow.feature
       kind: feature
       rev: 2e45907d0da3
@@ -20736,21 +20736,23 @@ nodes:
       kept_lines: 7-85
     - id: internal/recode/rewrite.go
       kind: code
-      rev: 2eb1f23ffe58
-      updated_at: "2026-12-05"
+      rev: 4856a8b490d1
+      updated_at: "2026-12-23"
       code: RCRWR
       file_code: RWINR
       layer: infra
       tags:
         - infra
       regime: comportamental
-      evidence_rev: a08b4c213f76
-      line_rev: 6b4bbfde987b
-      kept_lines: 4,13-22,26-29,31-32,34-39,43-44,47,50,59-62,67-70,72-77,79-80,82-84,88-96,99-111,122-140,143-146,149-152,154-157,163-171,173-176,184-188,192-195,197-205,208-226,230-241,246-278,280-284
+      evidence_rev: 295e1cdfbdce
+      line_rev: 36f6cd417153
+      kept_lines: 4,13-22,26-29,31-32,34-39,43-44,47,50,59-62,67-70,72-77,79-80,82-84,88-96,99-111,122-140,143-146,149-152,154-157,163-171,173-176,184-188,192-195,197-201,205-208,211-229,233-244,249-281,283-287
+      resources:
+        - kind:`
     - id: internal/recode/rewrite.spec.md
       kind: spec
-      rev: a9f3b036086c
-      updated_at: "2026-11-18"
+      rev: 491e1427a89e
+      updated_at: "2026-12-23"
       code: RCRWR
       file_code: RCRWR
       layer: spec
@@ -20758,21 +20760,21 @@ nodes:
       tags:
         - spec
         - infra
-      evidence_rev: 6ca7b0ee2f1b
-      rule_revs: {RCRWR-B01: a39ea1e02a5f, RCRWR-B02: 81326f692489, RCRWR-B03: 8eb356c06eae, RCRWR-B04: 4085d764f436, RCRWR-B05: 031695cea957, RCRWR-B06: 9085b7103094, RCRWR-B07: 9103b3d4d71e, RCRWR-B08: 1fc4418fd41e, RCRWR-B09: dddc1c9c5475, RCRWR-B10: 60dcc9d42ff1, RCRWR-I01: 400559a2d095, RCRWR-X01: b176cdf2b8a1}
+      evidence_rev: a7a62ea376a0
+      rule_revs: {RCRWR-B01: a39ea1e02a5f, RCRWR-B02: 81326f692489, RCRWR-B03: 8eb356c06eae, RCRWR-B04: 4085d764f436, RCRWR-B05: 031695cea957, RCRWR-B06: 9085b7103094, RCRWR-B07: 9103b3d4d71e, RCRWR-B08: 1fc4418fd41e, RCRWR-B09: 875001fad8a7, RCRWR-B10: 60dcc9d42ff1, RCRWR-I01: 400559a2d095, RCRWR-X01: b176cdf2b8a1}
       rest_rev: fb34bc205e3b
     - id: internal/recode/rewrite_test.go
       kind: test
-      rev: df1f91cad327
-      updated_at: "2026-11-18"
+      rev: 6386a449668b
+      updated_at: "2026-12-23"
       code: RCRWR
       file_code: RWTSR
       layer: teste
       tags:
         - test
-      evidence_rev: 8e8575b4f5b8
-      line_rev: b6413c897532
-      kept_lines: 4-33,35-72,76-112,114-130,133-152,157-163,166-218
+      evidence_rev: 81340c842ec3
+      line_rev: dad12d6a524c
+      kept_lines: 4-33,35-72,76-112,114-130,133-152,157-163,166-222
     - id: internal/remote/remote.feature
       kind: feature
       rev: b8f5d3afa290
