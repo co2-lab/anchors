@@ -14,13 +14,24 @@ import (
 	"github.com/co2-lab/anchors/internal/settings"
 )
 
+// SessionName is this agent's session: `ANCHORS_SESSION`, else the hosting session's id a host
+// sets once for the whole session (`ANCHORS_EXTERNAL_SESSION`) — each agent its own identity
+// with no prefix on every command (a host asked a permission for each `ANCHORS_SESSION=`
+// prefix, reported from a project). Empty when neither is set.
+func SessionName() string {
+	if s := strings.TrimSpace(os.Getenv("ANCHORS_SESSION")); s != "" {
+		return s
+	}
+	return strings.TrimSpace(os.Getenv("ANCHORS_EXTERNAL_SESSION"))
+}
+
 // AgentID devolve o identificador deste agente (<host>/<sessão>).
 func AgentID() string {
 	host, _ := os.Hostname()
 	if host == "" {
 		host = "local"
 	}
-	sessao := strings.TrimSpace(os.Getenv("ANCHORS_SESSION"))
+	sessao := SessionName()
 	if sessao == "" {
 		sessao = os.Getenv("USER")
 		if sessao == "" {

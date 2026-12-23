@@ -80,7 +80,8 @@ one of those files after the run stales the proof. Hence the order:
 4. ` + "`anchors map build`" + `: a new file becomes a node. A result for a file the map does not hold
    attaches to nothing.
 5. Run the tests and ingest what they left. ` + "`anchors test`" + ` does both for what the project
-   declares in ` + "`tests:`" + `, and ` + "`anchors test --changed <files>`" + ` only for the impact path. By hand:
+   declares in ` + "`tests:`" + `, and ` + "`anchors test --changed`" + ` only for the impact path — with no file, of what the worktree
+   changed: impact, run and ingest in ONE command, never chained by hand. By hand:
    ` + "`anchors ingest --junit <report>`" + ` (and ` + "`--lcov`" + `, ` + "`--mutation`" + `) right after the run that wrote the report.
 6. Commit the map and the signals with the change.
 

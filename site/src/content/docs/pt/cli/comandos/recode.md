@@ -32,14 +32,17 @@ and every file it rewrote keeps its evidence: the recode swapped codes and nothi
 Validates: NEW must not already belong to another unit (collision); OLD must exist; both
 must have a length declared in code_lengths.
 
+OLD may be given as a file of the unit: its code is read from the map.
+
   anchors recode TCDT TCTX            # dry-run: what would change
+  anchors recode src/TextCard.tsx TCTX  # the same, naming a file of the unit
   anchors recode TCDT TCTX --apply    # applies + rebuilds the map
 ```
 
 ## Uso
 
 ```bash
-anchors recode <old> <new> [flags]
+anchors recode <old|file> <new> [flags]
 ```
 
 ## Flags

@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CMCLC
-  updated_at: 2026-12-21
+  updated_at: 2026-12-23
   layer: comando
 -->
 # CommonCLI — the contract every command shares: how a path becomes a node, how "not governed" is signalled, what the binary says it is
@@ -51,6 +51,7 @@ says so plainly (`dev`, `none`, `unknown`) instead of pretending to be a release
 | `CMCLC-B10` | The project's configuration is loaded once for the commands that read it: none answers nil and no error, one that exists and does not load answers its error — no command goes on as if a broken configuration were absent. (`LoadConfig`) |
 | `CMCLC-B11` | `ExpandFolders`: a folder argument — relative to the root, or from where the command runs — is replaced by the map's files inside it, sorted; a file, or an argument that names nothing, is kept for the command to judge. `check`, `impact` and `keep-evidence` read their arguments through it. |
 | `CMCLC-B12` | A command that takes files also reads them from `--from-file <list>`, one per line, after its arguments: `-` reads the standard input, lines are trimmed, blank lines and lines starting with `#` are skipped, and the arguments' count check sees the listed files; a list that cannot be read fails naming it. (`ReadFileList`, `TakesFiles`) |
+| `CMCLC-B13` | A `--changed` flag may stand alone: alone, it names the files the worktree changed against HEAD — staged or not, and the untracked ones git does not ignore, deleted ones left out, each from the project's root —, said on stderr with how many; with files beside it, the files; with nothing changed, the command is refused, saying to name the files or use `--all`. (`FromDiff`, `ChangedFlagDefault`, `ChangedVsHEAD`, `ResolveChanged`) |
 
 ## Invariants
 

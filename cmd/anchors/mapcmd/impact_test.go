@@ -6,6 +6,7 @@ package mapcmd
 
 import (
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -301,5 +302,25 @@ func TestImpact_manyFilesAndBadFlags(t *testing.T) {
 		if _, err := runCmdErr(newImpactCmd(), t, append([]string{"src/screen.tsx", "--root", root}, args...)...); err == nil {
 			t.Errorf("%v must be refused", args)
 		}
+	}
+}
+
+func TestImpact_noFileTakesTheDiff(t *testing.T) {
+	t.Run("MPCTI-B11: impact with no file answers for what the worktree changed", func(t *testing.T) {})
+	root := fixtureProject(t)
+	for _, args := range [][]string{{"init", "-q", "-b", "main"}, {"config", "user.email", "t@t"}, {"config", "user.name", "t"}, {"add", "."}, {"commit", "-q", "-m", "base"}} {
+		if out, err := exec.Command("git", append([]string{"-C", root}, args...)...).CombinedOutput(); err != nil {
+			t.Fatalf("git %v: %v %s", args, err, out)
+		}
+	}
+	if _, err := runCmdErr(newImpactCmd(), t, "--root", root); err == nil || !strings.Contains(err.Error(), "nothing changed against HEAD") {
+		t.Errorf("clean, refused: %v", err)
+	}
+	if err := os.WriteFile(filepath.Join(root, "src/login.spec.md"), append([]byte(fixtureSpec), "\n"...), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	out, err := runCmdErr(newImpactCmd(), t, "--root", root, "--format", "json")
+	if err != nil || !strings.Contains(out, `"src/login.spec.md"`) || !strings.Contains(out, "src/login.ts") {
+		t.Errorf("the changed spec is answered: %v\n%s", err, out)
 	}
 }

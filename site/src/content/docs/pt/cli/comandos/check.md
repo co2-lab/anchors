@@ -55,7 +55,7 @@ anchors check [flags]
 | `--base` |  | judge what the branch changed since it left this base (a ref), or `auto`: the base the pull request names, else the one the branch_flow sends the branch to |
 | `--branch-waivers` |  | read the waivers of every commit the branch made since its base (the pull request's, else the branch_flow's), not only the top one's — for a CI that checks the tip |
 | `--category` |  | enforces only the gates of this nature (types\|style\|traceability…) |
-| `--changed` |  | changed file(s) — repeatable, comma-separated, or listed after the flags; the gates run ONCE over the union of the impact paths |
+| `--changed` |  | changed file(s) — repeatable, comma-separated, or listed after the flags; the gates run ONCE over the union of the impact paths. Alone, with no file: the files the worktree changed against HEAD, untracked ones included |
 | `--ci` |  | with --last: read the result the CI published for this commit — its commit statuses — instead of the local run |
 | `--commit-msg` |  | path to the commit message file, from which to read the `[skip-<gate>@<CODE>: reason]` markers |
 | `--deterministic` |  | runs only the computable gates (skips the AI-judgment ones) — the pre-commit mode |

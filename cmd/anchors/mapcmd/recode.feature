@@ -2,7 +2,7 @@
 # @anchors
 #   code: RCFTR
 #   ref: RCDEO
-#   updated_at: 2026-12-06
+#   updated_at: 2026-12-23
 #   layer: feature
 
 @RCDEO
@@ -115,3 +115,9 @@ Feature: Recode — renames an identity code and carries the change to every tex
     Given a project whose spec was proven under the old code and whose test files carry it
     When the recode is applied
     Then the rebuilt map holds the proofs under the new code and the rewritten test's evidence fresh
+
+  @RCDEO-B11 @unit-level
+  Scenario: The code to rename is named by a file of its unit
+    Given a map with a unit whose code file is on disk
+    When recode is given the file and a new code, then the file alone
+    Then the unit's code is renamed in the dry run, and the single argument is refused saying how to get a code

@@ -8,6 +8,7 @@ import (
 	"errors"
 	"io"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"runtime"
 	"strings"
@@ -223,5 +224,57 @@ func TestExpandFolders(t *testing.T) {
 	got := ExpandFolders(root, []string{"apps/mobile/.maestro", "apps/web/c.ts", "gone"}, g)
 	if strings.Join(got, ",") != "apps/mobile/.maestro/a.yaml,apps/mobile/.maestro/b.yaml,apps/web/c.ts,gone" {
 		t.Errorf("%v", got)
+	}
+}
+
+// gitRepo is a repository with one committed file.
+func gitRepo(t *testing.T) string {
+	t.Helper()
+	root := t.TempDir()
+	for _, args := range [][]string{{"init", "-q", "-b", "main"}, {"config", "user.email", "t@t"}, {"config", "user.name", "t"}} {
+		if out, err := exec.Command("git", append([]string{"-C", root}, args...)...).CombinedOutput(); err != nil {
+			t.Fatalf("git %v: %v %s", args, err, out)
+		}
+	}
+	for _, f := range []string{"kept.txt", "changed.txt", "staged.txt"} {
+		if err := os.WriteFile(filepath.Join(root, f), []byte("a\n"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, args := range [][]string{{"add", "."}, {"commit", "-q", "-m", "base"}} {
+		if out, err := exec.Command("git", append([]string{"-C", root}, args...)...).CombinedOutput(); err != nil {
+			t.Fatalf("git %v: %v %s", args, err, out)
+		}
+	}
+	return root
+}
+
+func TestResolveChanged_fromTheDiff(t *testing.T) {
+	t.Run("CMCLC-B13: --changed alone takes what the worktree changed", func(t *testing.T) {})
+	root := gitRepo(t)
+	if _, err := ResolveChanged(root, []string{FromDiff}); err == nil || !strings.Contains(err.Error(), "nothing changed against HEAD") {
+		t.Errorf("a clean repository is refused: %v", err)
+	}
+	_ = os.WriteFile(filepath.Join(root, "changed.txt"), []byte("b\n"), 0o644)
+	_ = os.WriteFile(filepath.Join(root, "staged.txt"), []byte("b\n"), 0o644)
+	_ = exec.Command("git", "-C", root, "add", "staged.txt").Run()
+	_ = os.WriteFile(filepath.Join(root, "new.txt"), []byte("n\n"), 0o644)
+	got, err := ResolveChanged(root, []string{FromDiff})
+	if err != nil || strings.Join(got, ",") != "changed.txt,new.txt,staged.txt" {
+		t.Errorf("alone: %v %v", got, err)
+	}
+	if got, _ := ResolveChanged(root, []string{FromDiff, "kept.txt"}); strings.Join(got, ",") != "kept.txt" {
+		t.Errorf("beside a file, the file: %v", got)
+	}
+	if got, _ := ResolveChanged(root, []string{"a", "b"}); strings.Join(got, ",") != "a,b" {
+		t.Errorf("without the sentinel, the list as it is: %v", got)
+	}
+	c := &cobra.Command{Use: "x", RunE: func(*cobra.Command, []string) error { return nil }}
+	var changed []string
+	c.Flags().StringSliceVar(&changed, "changed", nil, "")
+	ChangedFlagDefault(c)
+	c.SetArgs([]string{"--changed"})
+	if err := c.Execute(); err != nil || len(changed) != 1 || changed[0] != FromDiff {
+		t.Errorf("the flag stands alone: %v %v", changed, err)
 	}
 }

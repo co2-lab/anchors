@@ -6,6 +6,7 @@ package mapcmd
 
 import (
 	"fmt"
+	"os"
 	"path/filepath"
 	"strings"
 
@@ -29,7 +30,7 @@ func newRecodeCmd() *cobra.Command {
 	var root string
 	var apply bool
 	cmd := &cobra.Command{
-		Use:   "recode <old> <new>",
+		Use:   "recode <old|file> <new>",
 		Short: "Rename an identity code and propagate it across the project",
 		Long: `Swaps an identity code (e.g. TCDT → TCTX) across every surface:
   • the @anchors header (code:/ref:, comma-separated lists included);
@@ -55,13 +56,28 @@ and every file it rewrote keeps its evidence: the recode swapped codes and nothi
 Validates: NEW must not already belong to another unit (collision); OLD must exist; both
 must have a length declared in code_lengths.
 
+OLD may be given as a file of the unit: its code is read from the map.
+
   anchors recode TCDT TCTX            # dry-run: what would change
+  anchors recode src/TextCard.tsx TCTX  # the same, naming a file of the unit
   anchors recode TCDT TCTX --apply    # applies + rebuilds the map`,
-		Args: cobra.ExactArgs(2),
+		Args: func(c *cobra.Command, args []string) error {
+			if len(args) == 1 {
+				return fmt.Errorf("recode takes the code to rename (or a file of its unit) and the new code — `anchors code \"<name>\"` gives a free one")
+			}
+			return cobra.ExactArgs(2)(c, args)
+		},
 		RunE: func(cmd *cobra.Command, args []string) error {
 			absRoot, err := config.AbsRoot(root)
 			if err != nil {
 				return err
+			}
+			// A file of the unit names its code: the map says it.
+			if code, ok, err := unitCodeOfFile(absRoot, args[0]); err != nil {
+				return err
+			} else if ok {
+				fmt.Fprintf(os.Stderr, "· %s is of the unit %s\n", args[0], code)
+				args[0] = code
 			}
 			cfg, err := config.Load(filepath.Join(absRoot, config.DefaultFile))
 			if err != nil {
@@ -180,4 +196,25 @@ must have a length declared in code_lengths.
 	cmd.Flags().StringVar(&root, "root", ".", "project root")
 	cmd.Flags().BoolVar(&apply, "apply", false, "writes the changes (without this, it is a dry-run)")
 	return cmd
+}
+
+// unitCodeOfFile is the unit code of a file the arg names, read from the map; false when the
+// arg names no file — it is a code.
+func unitCodeOfFile(absRoot, arg string) (string, bool, error) {
+	if !strings.ContainsAny(arg, "/.\\") {
+		return "", false, nil
+	}
+	rel := relTo(absRoot, arg)
+	if _, err := os.Stat(filepath.Join(absRoot, filepath.FromSlash(rel))); err != nil {
+		return "", false, nil
+	}
+	g, err := mapx.LoadGraphOnly(filepath.Join(absRoot, mapx.DefaultPath))
+	if err != nil {
+		return "", false, fmt.Errorf("load map: %w (run `anchors map build`)", err)
+	}
+	n := g.Node(rel)
+	if n == nil || n.Code == "" {
+		return "", false, fmt.Errorf("%s holds no unit code in the map — `anchors map build` registers it, or name the code", rel)
+	}
+	return n.Code, true, nil
 }

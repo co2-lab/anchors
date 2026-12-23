@@ -2,7 +2,7 @@
 # @anchors
 #   code: CCFCM
 #   ref: CMCLC
-#   updated_at: 2026-12-21
+#   updated_at: 2026-12-23
 #   layer: feature
 
 @CMCLC
@@ -91,3 +91,9 @@ Feature: CommonCLI — the contract every command shares: how a path becomes a n
     Given a list file with two paths, a blank line and a comment, and a command that asks for one file at least
     When the command runs with the list alone, with the list from the standard input, and with a list that does not exist
     Then it gets the two paths in both readings, and fails naming the missing list
+
+  @CMCLC-B13 @unit-level
+  Scenario: --changed alone takes what the worktree changed
+    Given a repository with a committed file, a changed one, a staged one and an untracked one
+    When --changed is resolved alone, beside a file, and in a clean repository
+    Then alone it names the three changed files, beside a file it names that file, and clean it is refused

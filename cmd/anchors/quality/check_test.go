@@ -3900,3 +3900,16 @@ func TestCheckAsDoesNotRecord(t *testing.T) {
 		t.Errorf("the branch's own check stamps the map")
 	}
 }
+
+func TestCheckChangedAloneTakesTheDiff(t *testing.T) {
+	t.Run("CGPCH-B129: check --changed alone checks what the worktree changed", func(t *testing.T) {})
+	dir := qProject(t, suiteLayers, suiteFiles(), suiteGraph())
+	gitCommitAll(t, dir)
+	if _, err := runQ(t, newCheckCmd(), "--root", dir, "--changed", "--no-record"); err == nil || !strings.Contains(err.Error(), "nothing changed against HEAD") {
+		t.Errorf("clean, refused naming the way out: %v", err)
+	}
+	_ = os.WriteFile(filepath.Join(dir, "a.go"), []byte("package a\n// changed\n"), 0o644)
+	if _, err := runQ(t, newCheckCmd(), "--root", dir, "--changed", "--no-record"); err != nil && strings.Contains(err.Error(), "nothing changed") {
+		t.Errorf("the change is taken: %v", err)
+	}
+}

@@ -119,7 +119,10 @@ the waivers its commits wrote.`,
 			if err != nil {
 				return err
 			}
-			changed = append(changed, extra...)
+			changed, err = common.ResolveChanged(absRoot, append(changed, extra...))
+			if err != nil {
+				return err
+			}
 			cfg, err := config.Load(filepath.Join(absRoot, config.DefaultFile))
 			if err != nil {
 				return fmt.Errorf("load config: %w", err)
@@ -598,7 +601,8 @@ the waivers its commits wrote.`,
 	cmd.Flags().StringVar(&root, "root", ".", "project root")
 	cmd.Flags().StringVar(&mapPath, "map", "", "path to the map")
 	cmd.Flags().BoolVar(&fromIndex, "index", false, "the gates read the files as the git index has them — what the commit records (the pre-commit mode)")
-	cmd.Flags().StringSliceVar(&changed, "changed", nil, "changed file(s) — repeatable, comma-separated, or listed after the flags; the gates run ONCE over the union of the impact paths")
+	cmd.Flags().StringSliceVar(&changed, "changed", nil, "changed file(s) — repeatable, comma-separated, or listed after the flags; the gates run ONCE over the union of the impact paths. Alone, with no file: the files the worktree changed against HEAD, untracked ones included")
+	common.ChangedFlagDefault(cmd)
 	cmd.Flags().StringVar(&last, "last", "", "print the result the last check of a scope kept — `--last` (or `--last=all`) reads .anchors/check-last-all.json, `--last=changed` reads check-last-changed.json —, running no gate; exits 4 when there is none")
 	cmd.Flags().Lookup("last").NoOptDefVal = "all"
 	cmd.Flags().BoolVar(&publish, "publish", false, "post each gate's outcome as a commit status of its own (`anchors/<gate>`) on GitHub, Gitea or Forgejo — what a branch protection or a flow's requirement points at; `publish:` in anchors.yaml, else the CI's environment, says where")

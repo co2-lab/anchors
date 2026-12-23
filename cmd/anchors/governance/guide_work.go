@@ -22,7 +22,9 @@ records WHO has the work and moves the card to the right column.
     $ anchors next
     · card #223 is yours — moved to in-progress
 
-**Declare ` + "`ANCHORS_SESSION`" + ` first.** The claim records the owner as
+**Declare ` + "`ANCHORS_SESSION`" + ` first** — or let the host set ` + "`ANCHORS_EXTERNAL_SESSION`" + ` once for the
+whole session (its own session id), which Anchors takes when ANCHORS_SESSION is empty: no
+prefix on each command. The claim records the owner as
 ` + "`<machine>/<session>`" + `, and ` + "`next`" + ` refuses to claim without it: two agents of the same
 user on one machine would otherwise be ONE owner to the board and take each other's cards.
 

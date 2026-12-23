@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:3dec0a7c460853a3 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:be387ef91ccf521a — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -722,6 +722,8 @@ is what the test proves.
 
 - [A command that takes files reads them from a list too](layers/comando.md#cmclc--commoncli--the-contract-every-command-shares-how-a-path-becomes-a-node-how-not-governed-is-signalled-what-the-binary-says-it-is) `CMCLC-B12`
 
+- [--changed alone takes what the worktree changed](layers/comando.md#cmclc--commoncli--the-contract-every-command-shares-how-a-path-becomes-a-node-how-not-governed-is-signalled-what-the-binary-says-it-is) `CMCLC-B13`
+
 - [A value passed under the old name reaches the current flag](layers/comando.md#flalf--flagaliases--a-renamed-command-flag-keeps-answering-to-its-old-name) `FLALF-B01`
 
 - [The alias of a switch flag is a switch](layers/comando.md#flalf--flagaliases--a-renamed-command-flag-keeps-answering-to-its-old-name) `FLALF-B02`
@@ -757,6 +759,8 @@ is what the test proves.
 - [A closed input while asking is an error](layers/comando.md#arcgn--agentrolecli--who-this-agent-is-and-the-role-it-declared-as-the-commands-show-and-ask-it) `ARCGN-E01`
 
 - [An unreadable settings file does not unlock the product decision](layers/comando.md#arcgn--agentrolecli--who-this-agent-is-and-the-role-it-declared-as-the-commands-show-and-ask-it) `ARCGN-E02`
+
+- [The session is the Anchors one, else the hosting one](layers/comando.md#arcgn--agentrolecli--who-this-agent-is-and-the-role-it-declared-as-the-commands-show-and-ask-it) `ARCGN-B08`
 
 - [The header code is read in any comment style](layers/comando.md#uncdn--unitcodes--the-identity-code-of-a-unit-read-from-a-header-from-the-map-or-from-the-codes-a-file-names) `UNCDN-B01`
 
@@ -1738,6 +1742,8 @@ is what the test proves.
 
 - [An unknown --propagate, --format or --stop-at is refused](layers/comando.md#mpcti--impact--who-depends-on-a-file-the-tests-to-run-again-and-what-it-is-confronted-with) `MPCTI-E03`
 
+- [impact with no file answers for what the worktree changed](layers/comando.md#mpcti--impact--who-depends-on-a-file-the-tests-to-run-again-and-what-it-is-confronted-with) `MPCTI-B11`
+
 - [The three reports in one pass reach the test, spec and code nodes](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B01`
 
 - [A JUnit report that matches no test node warns](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B02`
@@ -2001,6 +2007,8 @@ is what the test proves.
 - [A recode with a single code is refused](layers/comando.md#rcdeo--recode--renames-an-identity-code-and-carries-the-change-to-every-textual-surface-of-the-project) `RCDEO-E04`
 
 - [An applied recode keeps the proofs and the evidence](layers/comando.md#rcdeo--recode--renames-an-identity-code-and-carries-the-change-to-every-textual-surface-of-the-project) `RCDEO-B10`
+
+- [The code to rename is named by a file of its unit](layers/comando.md#rcdeo--recode--renames-an-identity-code-and-carries-the-change-to-every-textual-surface-of-the-project) `RCDEO-B11`
 
 - [Registering the map domain makes each of its commands reachable from the root](layers/comando.md#mprgm--mapregister--hangs-the-map-domains-commands-on-the-root-command) `MPRGM-B01`
 
@@ -3190,6 +3198,8 @@ is what the test proves.
 
 - [A check with another branch's gates reports and stamps nothing](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B128`
 
+- [check --changed alone checks what the worktree changed](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B129`
+
 - [The scenarios of one spec are listed as proven or not](layers/comando.md#cvcmc--coveragecommand--answers-the-confidence-questions-from-the-ingested-signals-by-scenario-by-line-of-the-diff-and-the-delta) `CVCMC-B01`
 
 - [A code another unit owns, cited in prose, is not a declared scenario](layers/comando.md#cvcmc--coveragecommand--answers-the-confidence-questions-from-the-ingested-signals-by-scenario-by-line-of-the-diff-and-the-delta) `CVCMC-B02`
@@ -3665,6 +3675,8 @@ is what the test proves.
 - [An argument that is no declared layer and names a file joins --changed](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map) `STPRS-B18`
 
 - [A run that had nothing to mutate records its files as measured](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map) `STPRS-B19`
+
+- [test --changed alone runs what the worktree changed](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map) `STPRS-B20`
 
 - [Only a date inside the header at the top of the file is bumped](layers/comando.md#hdthd--headerdatetouch--bumps-the-header-date-of-the-files-that-changed-and-only-of-those) `HDTHD-B01`
 

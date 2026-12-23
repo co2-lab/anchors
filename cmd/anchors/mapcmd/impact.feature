@@ -2,7 +2,7 @@
 # @anchors
 #   code: IMFTM
 #   ref: MPCTI
-#   updated_at: 2026-12-21
+#   updated_at: 2026-12-23
 #   layer: feature
 
 @MPCTI
@@ -97,3 +97,9 @@ Feature: Impact — what a change to one file reaches, in both directions of the
     Given the same project
     When impact runs with --propagate all, --format yaml, or --stop-at "src/[x"
     Then each is refused
+
+  @MPCTI-B11 @unit-level
+  Scenario: impact with no file answers for what the worktree changed
+    Given a repository with a mapped file changed
+    When impact runs with no file, and again in a clean repository
+    Then it answers for the changed file, and clean it is refused

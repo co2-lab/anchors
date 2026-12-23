@@ -104,7 +104,7 @@ func TestRecode_refusals(t *testing.T) {
 		t.Errorf("no config: got %v", err)
 	}
 	if _, err := runCmdErr(newRecodeCmd(), t, "LOGIN", "--root", root); err == nil ||
-		!strings.Contains(err.Error(), "accepts 2 arg") {
+		!strings.Contains(err.Error(), "the new code") {
 		t.Errorf("a single code: got %v", err)
 	}
 }
@@ -272,5 +272,23 @@ func TestRecode_applyCarriesProofsAndEvidence(t *testing.T) {
 	}
 	if after.Signal.ProvenRevBySuite["junit.xml"] != after.Rev {
 		t.Errorf("the rewritten test keeps its evidence: proven at %q, node at %q", after.Signal.ProvenRevBySuite["junit.xml"], after.Rev)
+	}
+}
+
+func TestRecode_byAFileOfTheUnit(t *testing.T) {
+	t.Run("RCDEO-B11: The code to rename is named by a file of its unit", func(t *testing.T) {})
+	root := fixtureProject(t)
+	out := runCmd(t, newRecodeCmd(), "src/login.spec.md", "signn", "--root", root)
+	if !strings.Contains(out, "recode LOGIN → SIGNN:") {
+		t.Errorf("the file names its unit's code:\n%s", out)
+	}
+	if _, err := runCmdErr(newRecodeCmd(), t, "src/login.ts", "--root", root); err == nil || !strings.Contains(err.Error(), "anchors code") {
+		t.Errorf("one argument is refused saying how to get a code: %v", err)
+	}
+	if err := os.WriteFile(filepath.Join(root, "loose.ts"), []byte("x\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := runCmdErr(newRecodeCmd(), t, "loose.ts", "signn", "--root", root); err == nil || !strings.Contains(err.Error(), "anchors map build") {
+		t.Errorf("a file with no code in the map is refused naming the way out: %v", err)
 	}
 }

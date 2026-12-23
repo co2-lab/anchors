@@ -882,3 +882,9 @@ Feature: CheckGatePipeline — confronts the map's nodes against the declared ga
     Given a hotfix branch whose override runs one gate, and production that runs a failing gate too
     When the check runs as production, and then as the hotfix branch itself
     Then the first bars, says it records nothing and leaves the map as it was, and the second stamps the map
+
+  @CGPCH-B129 @unit-level
+  Scenario: check --changed alone checks what the worktree changed
+    Given a clean repository
+    When check runs with --changed alone
+    Then it takes the worktree's changes, and with none it is refused saying to name the files

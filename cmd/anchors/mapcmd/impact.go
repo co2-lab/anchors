@@ -25,7 +25,7 @@ func newImpactCmd() *cobra.Command {
 	var root, mapPath, propagate, format, layer string
 	var stopAt []string
 	cmd := &cobra.Command{
-		Use:   "impact <file>...",
+		Use:   "impact [file]...",
 		Short: "Impact analysis: who depends on these files, and the tests to run again",
 		Long: `Queries the map and shows, for one or more files, who depends on them — always the side that
 depends: whoever imports it or declares @dep of it, reads what it writes, captures it,
@@ -47,13 +47,24 @@ layer of the suite that runs them.
   --format files   the tests to run again, one per line (with --layer, one layer's)
   --format json    levels, paths, tests and rulers
 
+With no file, it answers for the files the worktree changed against HEAD, untracked ones
+included — no ` + "`$(git diff --name-only)`" + ` needed.
+
 A long list goes in --from-file <list> (one path per line; - reads stdin). A file the map
 holds no node of is set aside with a warning on stderr, naming the gates whose cache.inputs
 match it, and the others are answered; it fails only when none is in the map.
 
 Query only — it opens no issue and changes nothing.`,
-		Args: cobra.MinimumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
+			if len(args) == 0 {
+				abs, err := config.AbsRoot(root)
+				if err != nil {
+					return err
+				}
+				if args, err = common.ResolveChanged(abs, []string{common.FromDiff}); err != nil {
+					return err
+				}
+			}
 			q, err := readTiesQuery(root, mapPath, propagate, format, stopAt, args)
 			if err != nil {
 				return err

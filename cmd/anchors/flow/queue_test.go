@@ -629,10 +629,16 @@ func TestAgentID_fallbackIsAnnounced(t *testing.T) {
 func TestRequireSession(t *testing.T) {
 	t.Run("WRQUW-B10: The board is not claimed without a session", func(t *testing.T) {})
 	t.Setenv("ANCHORS_SESSION", "")
+	t.Setenv("ANCHORS_EXTERNAL_SESSION", "")
 	err := requireSession()
 	if err == nil || !strings.Contains(err.Error(), "export ANCHORS_SESSION=") {
 		t.Errorf("claiming without ANCHORS_SESSION was allowed, or the error does not say how to fix it: %v", err)
 	}
+	t.Setenv("ANCHORS_EXTERNAL_SESSION", "host-1")
+	if err := requireSession(); err != nil {
+		t.Errorf("the hosting session's id was refused: %v", err)
+	}
+	t.Setenv("ANCHORS_EXTERNAL_SESSION", "")
 	t.Setenv("ANCHORS_SESSION", "devA")
 	if err := requireSession(); err != nil {
 		t.Errorf("a declared session was refused: %v", err)

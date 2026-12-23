@@ -1,6 +1,6 @@
 <!-- @anchors
   code: STPRS
-  updated_at: 2026-12-10
+  updated_at: 2026-12-23
   layer: comando
 -->
 # SuiteProxy — runs the test and mutation suites the project declared, and binds their reports to the map
@@ -62,6 +62,7 @@ coverage, or the check over the run's own scope: the same changed files, or the 
 | `STPRS-B17` | A failed assertion is never retried, and a suite without `retry_on_load:` retries nothing. |
 | `STPRS-B18` | An argument names a layer when one is declared by that name, and a file of the project otherwise: the file joins `--changed`, as the comma would. One that is neither is refused as an undeclared layer, the error saying what an argument is. |
 | `STPRS-B19` | A mutation suite may declare `nothing_to_mutate`, a regular expression over the run's output: a targeted run that passes, writes no report and says it records each file it was handed as measured at its revision, with no mutant — for a tool that writes no report when it finds nothing to mutate; a report that omits the file already records it. A report the run did write is ingested as always. (`standInReport`, `saidNothingToMutate`, `execAtRootTail`) |
+| `STPRS-B20` | `test --changed` with no file runs the impact path of the files the worktree changed against HEAD (CMCLC-B13): impact, run and ingest in one command. |
 | `STPRS-B12` | An incremental run hands each suite only the impact files its `paths:` cover; a suite the impact path does not reach says so and runs nothing. |
 
 ## Invariants

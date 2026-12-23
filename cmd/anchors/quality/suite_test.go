@@ -6,6 +6,7 @@ package quality
 
 import (
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strconv"
 	"strings"
@@ -807,5 +808,38 @@ func TestMutationNothingToMutate(t *testing.T) {
 		if n.ID == "a.go" && (n.Signal == nil || n.Signal.MutationAtRev == "" || n.Signal.MutationAtRev != n.Rev) {
 			t.Errorf("a.go is measured at its revision, with no mutant: %+v", n.Signal)
 		}
+	}
+}
+
+// gitCommitAll makes dir a repository with everything committed.
+func gitCommitAll(t *testing.T, dir string) {
+	t.Helper()
+	for _, args := range [][]string{{"init", "-q", "-b", "main"}, {"config", "user.email", "t@t"}, {"config", "user.name", "t"}, {"add", "."}, {"commit", "-q", "-m", "base"}} {
+		if out, err := exec.Command("git", append([]string{"-C", dir}, args...)...).CombinedOutput(); err != nil {
+			t.Fatalf("git %v: %v %s", args, err, out)
+		}
+	}
+}
+
+func TestSuiteChangedAloneTakesTheDiff(t *testing.T) {
+	t.Run("STPRS-B20: test --changed alone runs what the worktree changed", func(t *testing.T) {})
+	yaml := suiteLayers + `tests:
+  - layer: unit
+    run: "echo FULL > got.txt"
+    run_changed: "echo {{files}} > got.txt"
+`
+	dir := qProject(t, yaml, suiteFiles(), suiteGraph())
+	gitCommitAll(t, dir)
+	if _, err := runQ(t, newTestCmd(), "--root", dir, "--changed"); err == nil || !strings.Contains(err.Error(), "nothing changed against HEAD") {
+		t.Errorf("clean, refused naming the way out: %v", err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "a.go"), []byte("package a\n// changed\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if out, err := runQ(t, newTestCmd(), "--root", dir, "--changed"); err != nil {
+		t.Fatalf("%v\n%s", err, out)
+	}
+	if got, _ := os.ReadFile(filepath.Join(dir, "got.txt")); strings.Contains(string(got), "FULL") || !strings.Contains(string(got), "a") {
+		t.Errorf("the impact path of the changed file ran: %q", got)
 	}
 }

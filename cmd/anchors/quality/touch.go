@@ -219,16 +219,7 @@ func touchCandidates(root string, staged bool) ([]string, error) {
 		}
 		lists = append(lists, strings.Fields(string(out)))
 	} else {
-		out, err := exec.Command("git", "-C", root, "diff", "HEAD", "--relative", "--name-only", "--diff-filter=ACMR").Output()
-		if err != nil {
-			return nil, fmt.Errorf("git diff HEAD: %w", err)
-		}
-		lists = append(lists, strings.Fields(string(out)))
-		out, err = exec.Command("git", "-C", root, "ls-files", "--others", "--exclude-standard").Output()
-		if err != nil {
-			return nil, fmt.Errorf("git ls-files: %w", err)
-		}
-		lists = append(lists, strings.Fields(string(out)))
+		return common.ChangedVsHEAD(root)
 	}
 	seen := map[string]bool{}
 	var files []string

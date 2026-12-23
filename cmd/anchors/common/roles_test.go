@@ -27,6 +27,11 @@ func TestAgentID_sessionFallbacks(t *testing.T) {
 		t.Errorf("with ANCHORS_SESSION: %q", got)
 	}
 	t.Setenv("ANCHORS_SESSION", "")
+	t.Setenv("ANCHORS_EXTERNAL_SESSION", " host-53b6 ")
+	if got := AgentID(); got != host+"/host-53b6" {
+		t.Errorf("falling back to the hosting session: %q", got)
+	}
+	t.Setenv("ANCHORS_EXTERNAL_SESSION", "")
 	if got := AgentID(); got != host+"/alice" {
 		t.Errorf("falling back to USER: %q", got)
 	}
@@ -148,5 +153,22 @@ func TestDecidesProduct_followsTheDeclaredRole(t *testing.T) {
 	writeFile(t, filepath.Join(root, ".anchors", "settings.yaml"), "role: [unclosed\n")
 	if DecidesProduct(root) {
 		t.Error("an unreadable settings file must not unlock the capability")
+	}
+}
+
+func TestSessionName(t *testing.T) {
+	t.Run("ARCGN-B08: The session is the Anchors one, else the hosting one", func(t *testing.T) {})
+	t.Setenv("ANCHORS_SESSION", " dev1 ")
+	t.Setenv("ANCHORS_EXTERNAL_SESSION", "host-1")
+	if got := SessionName(); got != "dev1" {
+		t.Errorf("the Anchors session first: %q", got)
+	}
+	t.Setenv("ANCHORS_SESSION", "")
+	if got := SessionName(); got != "host-1" {
+		t.Errorf("then the hosting one: %q", got)
+	}
+	t.Setenv("ANCHORS_EXTERNAL_SESSION", "")
+	if got := SessionName(); got != "" {
+		t.Errorf("then empty: %q", got)
 	}
 }

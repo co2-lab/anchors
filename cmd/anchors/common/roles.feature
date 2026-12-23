@@ -2,7 +2,7 @@
 # @anchors
 #   code: RLFTR
 #   ref: ARCGN
-#   updated_at: 2026-10-03
+#   updated_at: 2026-12-23
 #   layer: feature
 
 @ARCGN
@@ -67,3 +67,9 @@ Feature: AgentRoleCLI — who this agent is, and the role it declared, as the co
     Given a project whose settings file is not valid YAML
     When the agent is asked whether it decides the product
     Then the answer is false
+
+  @ARCGN-B08 @unit-level
+  Scenario: The session is the Anchors one, else the hosting one
+    Given ANCHORS_SESSION and ANCHORS_EXTERNAL_SESSION set, then only the second, then neither
+    When the session name is read
+    Then it is the Anchors session, then the hosting one, then empty

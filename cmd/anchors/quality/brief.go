@@ -54,7 +54,7 @@ type versions struct {
 // briefOf reads where the session stands. Nothing is run: the configuration, the map's header
 // and the local CI notes answer.
 func briefOf(root string, cfg *config.Config) briefOut {
-	b := briefOut{Protocol: "anchors.brief/v1", Branch: RunBranch(root), Session: os.Getenv("ANCHORS_SESSION")}
+	b := briefOut{Protocol: "anchors.brief/v1", Branch: RunBranch(root), Session: common.SessionName()}
 	b.Versions.Binary = common.Version
 	if cfg != nil {
 		b.GatesOf, b.GatesRun = len(cfg.Gates), len(cfg.Gates)

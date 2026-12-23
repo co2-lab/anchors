@@ -168,7 +168,7 @@ Timing comes from the defaults, then the "monitor:" block of anchors.yaml, then 
 func runMonitor(w io.Writer, root string, set runs.Settings, untilDone, once bool) error {
 	// Each agent watches with a memory of its own (ANCHORS_SESSION): what another agent's
 	// monitor said is not what this one's watcher heard.
-	watcher := strings.TrimSpace(os.Getenv("ANCHORS_SESSION"))
+	watcher := common.SessionName()
 	st := runs.LoadState(root, watcher)
 	sawRun := false
 	stop := make(chan os.Signal, 1)

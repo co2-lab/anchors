@@ -1,6 +1,6 @@
 <!-- @anchors
   code: RCDEO
-  updated_at: 2026-12-06
+  updated_at: 2026-12-23
   layer: comando
 -->
 # Recode — renames an identity code and carries the change to every textual surface of the project
@@ -48,6 +48,7 @@ engine; this unit is the command that shows it, applies it and puts the map back
 | `RCDEO-B08` | When the dialect's testID prefix appears nowhere but the files that carry the code hold testIDs with another prefix, the report warns about the divergent prefix; with nothing to warn about, no warning appears. |
 | `RCDEO-B09` | A write failure before any file changed fails the apply without saying the project is half converted. |
 | `RCDEO-B10` | The report warns, with the block to declare, when testIDs start with the old code in lower case and no convention is declared, and names each testID form left out; after applying, the rebuilt map holds the proofs under the new code and the rewritten files' evidence fresh, with the recode as the reason (`mapx.CarryRecode`). |
+| `RCDEO-B11` | The code to rename may be given as a file of its unit: its code is read from the map and said; a file the map gives no code is refused naming the way out; a single argument is refused saying the new code is missing and how to get a free one. (`unitCodeOfFile`) |
 
 ## Invariants
 

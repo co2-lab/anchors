@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:b6016ec4bff6254d — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:8e3828b77315ad0e — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -794,6 +794,8 @@ in `layers/`.
 
 - [CMCLC-B12 — A command that takes files also reads them from `--from-file <list>`, one per line, after its arguments: `-` reads the standard input, lines are trimmed, blank lines and lines starting with `#` are skipped, and the arguments' count check sees the listed files; a list that cannot be read fails naming it. (`ReadFileList`, `TakesFiles`)](layers/comando.md#cmclc--commoncli--the-contract-every-command-shares-how-a-path-becomes-a-node-how-not-governed-is-signalled-what-the-binary-says-it-is)
 
+- [CMCLC-B13 — A `--changed` flag may stand alone: alone, it names the files the worktree changed against HEAD — staged or not, and the untracked ones git does not ignore, deleted ones left out, each from the project's root —, said on stderr with how many; with files beside it, the files; with nothing changed, the command is refused, saying to name the files or use `--all`. (`FromDiff`, `ChangedFlagDefault`, `ChangedVsHEAD`, `ResolveChanged`)](layers/comando.md#cmclc--commoncli--the-contract-every-command-shares-how-a-path-becomes-a-node-how-not-governed-is-signalled-what-the-binary-says-it-is)
+
 - [CMCLC-I01 — The same file named root-relative or absolute resolves to the same node identifier.](layers/comando.md#cmclc--commoncli--the-contract-every-command-shares-how-a-path-becomes-a-node-how-not-governed-is-signalled-what-the-binary-says-it-is)
 
 - [CMCLC-E01 — The path cannot be expressed relative to the root (the root is relative and the path absolute).](layers/comando.md#cmclc--commoncli--the-contract-every-command-shares-how-a-path-becomes-a-node-how-not-governed-is-signalled-what-the-binary-says-it-is)
@@ -818,7 +820,9 @@ in `layers/`.
 
 ### [ARCGN — AgentRoleCLI — who this agent is, and the role it declared, as the commands show and ask it](layers/comando.md#arcgn--agentrolecli--who-this-agent-is-and-the-role-it-declared-as-the-commands-show-and-ask-it)
 
-- [ARCGN-B01 — `AgentID`: the agent's identity is the machine name and the session joined by a slash; the session is `ANCHORS_SESSION` trimmed, else the `USER` name, else the `USERNAME` name (where Windows keeps it), else `default`.](layers/comando.md#arcgn--agentrolecli--who-this-agent-is-and-the-role-it-declared-as-the-commands-show-and-ask-it)
+- [ARCGN-B08 — `SessionName`: this agent's session is `ANCHORS_SESSION` trimmed, else `ANCHORS_EXTERNAL_SESSION` trimmed — the hosting session's id a host sets once —, else empty; every command that names the session reads it.](layers/comando.md#arcgn--agentrolecli--who-this-agent-is-and-the-role-it-declared-as-the-commands-show-and-ask-it)
+
+- [ARCGN-B01 — `AgentID`: the agent's identity is the machine name and the session joined by a slash; the session is `ANCHORS_SESSION` trimmed, else the hosting session's id in `ANCHORS_EXTERNAL_SESSION` — set once by a host for the whole session —, else the `USER` name, else the `USERNAME` name (where Windows keeps it), else `default`.](layers/comando.md#arcgn--agentrolecli--who-this-agent-is-and-the-role-it-declared-as-the-commands-show-and-ask-it)
 
 - [ARCGN-B02 — `RoleList`: the role list shows every known role with what it does.](layers/comando.md#arcgn--agentrolecli--who-this-agent-is-and-the-role-it-declared-as-the-commands-show-and-ask-it)
 
@@ -1294,7 +1298,7 @@ in `layers/`.
 
 - [WRQUW-B09 — The default worker is `<pid>@<host>`.](layers/comando.md#wrquw--workqueue--list-pull-close-and-discard-the-work-from-the-local-queue-or-from-the-board)
 
-- [WRQUW-B10 — In github mode `next` refuses without `ANCHORS_SESSION`, saying how to set it.](layers/comando.md#wrquw--workqueue--list-pull-close-and-discard-the-work-from-the-local-queue-or-from-the-board)
+- [WRQUW-B10 — In github mode `next` refuses without a session — `ANCHORS_SESSION`, or the hosting session's id in `ANCHORS_EXTERNAL_SESSION` —, saying how to set it.](layers/comando.md#wrquw--workqueue--list-pull-close-and-discard-the-work-from-the-local-queue-or-from-the-board)
 
 - [WRQUW-B11 — The agent's identity on the board is `<host>/<session>`; without a session it falls back to the OS user — `USER`, or `USERNAME` where Windows keeps it — and says so on standard error.](layers/comando.md#wrquw--workqueue--list-pull-close-and-discard-the-work-from-the-local-queue-or-from-the-board)
 
@@ -1904,6 +1908,8 @@ in `layers/`.
 
 - [MPCTI-B10 — A file asked about that is not a node of the map is set aside and the others are answered: the error stream says it was ignored, names for each the gates whose `cache.inputs` match it — its kept verdict no longer holds, the gate runs again — and says how to bring it in (`anchors map build`, or the gate's `cache.inputs`); `--format json` lists it under `outside` with those gates. `dependencies` does the same. (`outsideFiles`, `warnOutside`)](layers/comando.md#mpcti--impact--who-depends-on-a-file-the-tests-to-run-again-and-what-it-is-confronted-with)
 
+- [MPCTI-B11 — `impact` with no file answers for the files the worktree changed against HEAD (CMCLC-B13); with none changed it is refused.](layers/comando.md#mpcti--impact--who-depends-on-a-file-the-tests-to-run-again-and-what-it-is-confronted-with)
+
 - [MPCTI-I01 — The resolved node id always uses forward slashes, even when the argument names nothing on disk.](layers/comando.md#mpcti--impact--who-depends-on-a-file-the-tests-to-run-again-and-what-it-is-confronted-with)
 
 - [MPCTI-X01 — The query leaves the map unchanged and opens no issue.](layers/comando.md#mpcti--impact--who-depends-on-a-file-the-tests-to-run-again-and-what-it-is-confronted-with)
@@ -2187,6 +2193,8 @@ in `layers/`.
 - [RCDEO-B09 — A write failure before any file changed fails the apply without saying the project is half converted.](layers/comando.md#rcdeo--recode--renames-an-identity-code-and-carries-the-change-to-every-textual-surface-of-the-project)
 
 - [RCDEO-B10 — The report warns, with the block to declare, when testIDs start with the old code in lower case and no convention is declared, and names each testID form left out; after applying, the rebuilt map holds the proofs under the new code and the rewritten files' evidence fresh, with the recode as the reason (`mapx.CarryRecode`).](layers/comando.md#rcdeo--recode--renames-an-identity-code-and-carries-the-change-to-every-textual-surface-of-the-project)
+
+- [RCDEO-B11 — The code to rename may be given as a file of its unit: its code is read from the map and said; a file the map gives no code is refused naming the way out; a single argument is refused saying the new code is missing and how to get a free one. (`unitCodeOfFile`)](layers/comando.md#rcdeo--recode--renames-an-identity-code-and-carries-the-change-to-every-textual-surface-of-the-project)
 
 - [RCDEO-I01 — After an apply, the old code is found neither in the rewritten spec nor in the rebuilt map: the files and the map describe the same identity.](layers/comando.md#rcdeo--recode--renames-an-identity-code-and-carries-the-change-to-every-textual-surface-of-the-project)
 
@@ -3464,6 +3472,8 @@ in `layers/`.
 
 - [CGPCH-B128 — A check run with `--as` another branch than the one checked out (`anchors ready` included) reports only, as `--no-record` does, and says so: the map keeps the stamps of the branch's own gates, and no issue or judgment task is written; `--as` the current branch records as a plain check.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
+- [CGPCH-B129 — `check --changed` with no file checks the files the worktree changed against HEAD (CMCLC-B13); `--changed <files>` and the files after the flags read as before.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
 - [CGPCH-I01 — The filtering axes are independent: declaring a perspective to skip does not change what phase, category or cost do.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-I02 — The version warning compares by equality, never by order: two different names always warn and two equal names never do.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
@@ -3991,6 +4001,8 @@ in `layers/`.
 - [STPRS-B18 — An argument names a layer when one is declared by that name, and a file of the project otherwise: the file joins `--changed`, as the comma would. One that is neither is refused as an undeclared layer, the error saying what an argument is.](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map)
 
 - [STPRS-B19 — A mutation suite may declare `nothing_to_mutate`, a regular expression over the run's output: a targeted run that passes, writes no report and says it records each file it was handed as measured at its revision, with no mutant — for a tool that writes no report when it finds nothing to mutate; a report that omits the file already records it. A report the run did write is ingested as always. (`standInReport`, `saidNothingToMutate`, `execAtRootTail`)](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map)
+
+- [STPRS-B20 — `test --changed` with no file runs the impact path of the files the worktree changed against HEAD (CMCLC-B13): impact, run and ingest in one command.](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map)
 
 - [STPRS-B12 — An incremental run hands each suite only the impact files its `paths:` cover; a suite the impact path does not reach says so and runs nothing.](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map)
 

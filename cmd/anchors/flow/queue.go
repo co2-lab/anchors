@@ -508,14 +508,15 @@ func defaultWorkerID() string {
 // one moment the identity is WRITTEN (the `anchors-owner:` comment), so that is where it
 // must be declared; commands that only read keep the fallback and its warning.
 func requireSession() error {
-	if strings.TrimSpace(os.Getenv("ANCHORS_SESSION")) != "" {
+	if common.SessionName() != "" {
 		return nil
 	}
 	return fmt.Errorf("ANCHORS_SESSION is not set — `anchors next` claims cards on the board, and the claim\n" +
 		"  records WHO owns them. Without a session every agent of this user on this machine\n" +
 		"  claims under the same name and takes the others' cards.\n\n" +
 		"  Give this agent a name of its own, e.g.:\n" +
-		"      export ANCHORS_SESSION=dev1")
+		"      export ANCHORS_SESSION=dev1\n" +
+		"  (or the host sets ANCHORS_EXTERNAL_SESSION to its session's id, once for the session)")
 }
 
 func agentID() string {
@@ -523,7 +524,7 @@ func agentID() string {
 	if host == "" {
 		host = "local"
 	}
-	sessao := strings.TrimSpace(os.Getenv("ANCHORS_SESSION"))
+	sessao := common.SessionName()
 	if sessao == "" {
 		// O usuário do sistema é estável e distingue devs na mesma máquina. Não distingue
 		// dois agentes do MESMO dev — e é por isso que `ANCHORS_SESSION` existe: quem roda

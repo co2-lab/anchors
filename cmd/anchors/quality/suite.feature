@@ -2,7 +2,7 @@
 # @anchors
 #   code: STFTD
 #   ref: STPRS
-#   updated_at: 2026-12-10
+#   updated_at: 2026-12-23
 #   layer: feature
 
 @STPRS
@@ -205,3 +205,9 @@ Feature: SuiteProxy — runs the test and mutation suites the project declared, 
     Given a mutation suite declaring nothing_to_mutate, whose run prints that phrase and writes no report
     When anchors mutation runs for a code file
     Then the file is recorded as measured at its revision, with no mutant
+
+  @STPRS-B20 @unit-level
+  Scenario: test --changed alone runs what the worktree changed
+    Given a clean repository with a declared suite
+    When test runs with --changed alone
+    Then it takes the worktree's changes, and with none it is refused saying to name the files

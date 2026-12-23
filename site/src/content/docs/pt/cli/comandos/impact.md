@@ -28,6 +28,9 @@ layer of the suite that runs them.
   --format files   the tests to run again, one per line (with --layer, one layer's)
   --format json    levels, paths, tests and rulers
 
+With no file, it answers for the files the worktree changed against HEAD, untracked ones
+included — no `$(git diff --name-only)` needed.
+
 A long list goes in --from-file <list> (one path per line; - reads stdin). A file the map
 holds no node of is set aside with a warning on stderr, naming the gates whose cache.inputs
 match it, and the others are answered; it fails only when none is in the map.
@@ -38,7 +41,7 @@ Query only — it opens no issue and changes nothing.
 ## Uso
 
 ```bash
-anchors impact <file>... [flags]
+anchors impact [file]... [flags]
 ```
 
 ## Flags
