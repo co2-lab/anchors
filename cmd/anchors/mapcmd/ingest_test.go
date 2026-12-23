@@ -879,13 +879,53 @@ func TestIngest_aPartialRunsCoverageSpeaksForItsTargets(t *testing.T) {
 		if !strings.Contains(out, "1 file(s) outside the run's impact path left as they were") {
 			t.Errorf("the run says what it left: %s", out)
 		}
-		if err := IngestArtifacts(root, "", "", lcov, "", "unit", "", "", true); err != nil {
-			t.Fatal(err)
-		}
-		if s := node(t, root, "src/other.ts").Signal; s == nil || s.CoveredLines != 0 {
-			t.Errorf("a partial ingestion by hand, with no targets, takes the whole report: %+v", s)
-		}
 	})
+}
+
+// By hand, a partial run names no targets: its lcov is taken only for the files the tests it
+// ran measured whole (reported from a project: a run of the impact tests reported every file
+// of the package, at 0% those no test loaded, and a thousand findings came out of files the
+// change never touched).
+func TestIngest_aPartialLcovByHandSpeaksForWhatItsTestsMeasured(t *testing.T) {
+	t.Run("NGSTI-B35: A partial lcov ingested by hand is taken only for the files its run's tests measured whole", func(t *testing.T) {})
+	root := fixtureProject(t)
+	writeProjectFile(t, root, "src/other.ts", "export const other = () => 1\n")
+	runCmd(t, newMapCmd(), "build", "--root", root)
+	// The test imports the code it proves: the edge a dialect's imports would draw.
+	mapPath := filepath.Join(root, mapx.DefaultPath)
+	g, err := mapx.Load(mapPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	g.Edges = append(g.Edges, mapx.Edge{From: "src/login.test.ts", To: "src/login.ts", Type: mapx.EdgeDependsOn, Origin: mapx.OriginDeclared})
+	if err := mapx.Save(g, mapPath); err != nil {
+		t.Fatal(err)
+	}
+	lcov := filepath.Join(root, "reports/lcov.info")
+	writeProjectFile(t, root, "reports/lcov.info", "TN:\nSF:src/login.ts\nDA:1,1\nDA:2,1\nLF:2\nLH:2\nend_of_record\nSF:src/other.ts\nDA:1,1\nDA:2,1\nLF:2\nLH:2\nend_of_record\n")
+	if err := IngestArtifacts(root, "", "", lcov, "", "unit", "", "", false); err != nil {
+		t.Fatal(err)
+	}
+	writeProjectFile(t, root, "reports/lcov.info", "TN:\nSF:src/login.ts\nDA:1,1\nDA:2,0\nLF:2\nLH:1\nend_of_record\nSF:src/other.ts\nDA:1,0\nDA:2,0\nLF:2\nLH:0\nend_of_record\n")
+	junit := filepath.Join(root, "reports/junit.xml")
+	writeProjectFile(t, root, "reports/junit.xml", `<testsuites><testsuite name="s"><testcase name="LOGIN-B01: checks the password" file="src/login.test.ts"/></testsuite></testsuites>`)
+	out := runCmd(t, newIngestCmd(), "--root", root, "--junit", junit, "--lcov", lcov, "--layer", "unit", "--partial")
+	if s := node(t, root, "src/login.ts").Signal; s == nil || s.CoveredLines != 1 {
+		t.Errorf("a file whose every test ran takes the run's coverage: %+v", s)
+	}
+	if s := node(t, root, "src/other.ts").Signal; s == nil || s.CoveredLines != 2 {
+		t.Errorf("a file no test of the run reaches keeps its measurement: %+v", s)
+	}
+	if !strings.Contains(out, "1 file(s) left as they were") || !strings.Contains(out, "(1 test file(s) ran)") {
+		t.Errorf("the ingestion says what it left: %s", out)
+	}
+	out = runCmd(t, newIngestCmd(), "--root", root, "--lcov", lcov, "--layer", "unit", "--partial")
+	if s := node(t, root, "src/login.ts").Signal; s == nil || s.CoveredLines != 1 {
+		t.Errorf("unchanged: %+v", s)
+	}
+	if !strings.Contains(out, "2 file(s) left as they were") || !strings.Contains(out, "(0 test file(s) ran)") {
+		t.Errorf("with no --junit no test is known to have run, and every file is left: %s", out)
+	}
 }
 
 func TestReportTimeWithNoZone(t *testing.T) {

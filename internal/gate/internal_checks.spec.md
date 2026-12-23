@@ -1,6 +1,6 @@
 <!-- @anchors
   code: INCHN
-  updated_at: 2026-12-07
+  updated_at: 2026-12-23
   layer: gate
 -->
 # InternalChecks — the registry that routes a declared check name to a function
@@ -97,6 +97,7 @@ looked at.
 | `INCHN-B46` | With one mutation scope current, `mutation-score` reads its score and survivors — the isolated before the full —, not the totals, which are the last ingestion's whatever its scope: the verdict does not depend on the order the runs were ingested; with no scope current, the totals are read. |
 | `INCHN-B47` | A check whose verdict depends only on the file's own text, path, kind and the configuration (`ownTextChecks`) is, in an incremental check, skipped on a file of the impact radius the change did not edit, saying so; on a file it edited, a failure whose every finding — compared by text with the numbers dropped, and counted — already failed at the base the change is measured from is inherited and skipped, saying so with the findings; with anything new the verdict stands with all its findings. `check --all` judges every file whole. (`ownTextScoped`) |
 | `INCHN-B48` | A check is listed as one of the file's own text only when its function ignores the project root and the map and reads no signal. (`ownTextChecks`) |
+| `INCHN-B49` | When a test ingested in more than one layer fails, `tests-pass` names each failing layer with its counts and what the other layers hold, and says that an ingestion replaces only its own `--layer`, naming the layer to ingest a green run with; a test with a single layer keeps the plain count. (`failedByLayer`) |
 | `INCHN-B15` | A file of a layer the project declares `headless` — the flows of an E2E runner, whose identity is in their file name and whose format is the runner's — steps aside from the header ruler; the core knows no runner's format, and a test of another layer is still charged. |
 | `INCHN-B16` | A guide with no compliance-points section, or with the section and no item in it, fails — the AI judgment gate would otherwise fall back on vague heuristics. |
 | `INCHN-B17` | When the project says how its tests are written, `scenario-coverage` counts a scenario as written in a file the source lists tests in only when a test TITLE cites its code; without a source, or in a file the source lists no test in, a code anywhere in the file outside comments counts. |

@@ -14,10 +14,12 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/co2-lab/anchors/internal/flowx"
+	"io"
 	"os"
 	"os/exec"
 	"path"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"sort"
 	"strings"
@@ -28,6 +30,7 @@ import (
 	"github.com/co2-lab/anchors/internal/initx"
 	"github.com/co2-lab/anchors/internal/mapx"
 	"github.com/co2-lab/anchors/internal/progress"
+	"github.com/co2-lab/anchors/internal/scan"
 )
 
 // Severity de um achado.
@@ -99,6 +102,8 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkProcessFlows(cfg, root)...)
 	r.Findings = append(r.Findings, checkJournalSession(cfg)...)
 	r.Findings = append(r.Findings, checkMemberDoubles(cfg)...)
+	r.Findings = append(r.Findings, checkSpecRefUnit(g, root)...)
+	r.Findings = append(r.Findings, checkHeaderKeys(g, cfg, root)...)
 	r.Findings = append(r.Findings, checkPropagationPending(cfg, root)...)
 	r.Findings = append(r.Findings, checkConcerns(cfg, g)...)
 	r.Findings = append(r.Findings, checkFlowDeclared(cfg)...)
@@ -970,4 +975,135 @@ func checkMemberDoubles(cfg *config.Config) []Finding {
 		}
 	}
 	return []Finding{{"mock-member-unresolvable", Warn, config.DefaultFile, i18n.T("health.mock_member_unresolvable")}}
+}
+
+// checkSpecRefUnit warns of a spec whose `ref:` made another code its unit's — the map reads
+// a file's unit from its `ref:`, and a spec's own code is its unit's — when the spec numbers no
+// rule from that code: every rule it declares belongs to no unit, and no test proves any of them
+// (reported from a project: a spec citing its feature and test in `ref:` became the feature's
+// unit, and 30 green tests proved 0 scenarios).
+func checkSpecRefUnit(g *mapx.Graph, root string) []Finding {
+	var out []Finding
+	for _, n := range g.Nodes {
+		if n.Kind != mapx.KindSpec || n.FileCode == "" || n.Code == "" || n.Code == n.FileCode {
+			continue
+		}
+		b, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(n.ID)))
+		if err != nil {
+			continue // @resilient: a spec that cannot be read is the map fidelity check's to report
+		}
+		if regexp.MustCompile(`\b` + regexp.QuoteMeta(n.Code) + `-[A-Z]{1,2}\d`).Match(b) {
+			continue
+		}
+		out = append(out, Finding{"spec-ref-not-unit", Warn, n.ID, i18n.T("health.spec_ref_not_unit", n.Code, n.FileCode)})
+	}
+	return out
+}
+
+// headerKeys are the `key:` lines Anchors reads in a file's `@anchors` block.
+var headerKeys = map[string]bool{
+	"code": true, "ref": true, "updated_at": true, "layer": true, "dep": true, "needs": true,
+	"parent": true, "reads": true, "writes": true, "caches": true, "revises": true, "frozen": true,
+	"c4-level": true, "c4-element": true, "details": true, "stage": true, "unit": true,
+	"identified_as": true, "obligation_waived": true, "obligation_pending": true,
+	// The predicates an obligation is opened by (`trigger-declared`).
+	"carries": true, "processing": true, "renders": true, "shared-with": true, "retains": true, "transfers": true,
+	// Gherkin's own directive, which a feature's comment block carries.
+	"language": true,
+}
+
+// projectHeaderKeys are the keys the project's obligations read (`when: "carries: pii"`).
+func projectHeaderKeys(cfg *config.Config) map[string]bool {
+	out := map[string]bool{}
+	for _, o := range cfg.Obligations {
+		if k, _, ok := strings.Cut(o.When, ":"); ok {
+			out[strings.TrimSpace(k)] = true
+		}
+	}
+	return out
+}
+
+// headerBlockKeys are the keys of a header block's `key: value` lines: those that follow the
+// `@anchors` line, up to the first line that is neither a key nor a flag — the prose a
+// comment goes on with below the block is not read.
+func headerBlockKeys(block []byte) []string {
+	var out []string
+	for i, line := range strings.Split(string(block), "\n") {
+		if i == 0 && strings.Contains(line, "@anchors") {
+			continue
+		}
+		if m := headerKeyRE.FindStringSubmatch(line); m != nil {
+			out = append(out, m[1])
+			continue
+		}
+		if headerFlagRE.MatchString(line) {
+			continue
+		}
+		break
+	}
+	return out
+}
+
+// headerFlagRE is an `@flag` line of a header block, in any comment syntax.
+var headerFlagRE = regexp.MustCompile(`^\s*(?://|#|--|<!--|\*|;+)?\s*@[A-Za-z]`)
+
+// headerKeyRE is a `key: value` line of a header block, in any comment syntax.
+var headerKeyRE = regexp.MustCompile(`^\s*(?://|#|--|<!--|\*|;+)?\s*([a-z][a-z0-9_-]*):(?:\s|$)`)
+
+// checkHeaderKeys warns of a `key:` in a file's `@anchors` block that Anchors does not read: it
+// is ignored in silence, and whoever wrote it believes it does something (reported from a
+// project: a spec's `code_file:` naming the code it describes linked nothing). One finding per
+// key, with how many files carry it and the first ones.
+func checkHeaderKeys(g *mapx.Graph, cfg *config.Config, root string) []Finding {
+	if cfg == nil {
+		return nil
+	}
+	project := projectHeaderKeys(cfg)
+	files := map[string][]string{}
+	for _, n := range g.Nodes {
+		cs := cfg.CommentsFor(n.ID)
+		if cs == nil {
+			continue
+		}
+		b, err := readHead(filepath.Join(root, filepath.FromSlash(n.ID)), 16<<10)
+		if err != nil {
+			continue // @resilient: an unreadable file has no header to read
+		}
+		for _, k := range headerBlockKeys(scan.AnchorsHeader(b, cs)) {
+			if !headerKeys[k] && !project[k] {
+				files[k] = append(files[k], n.ID)
+			}
+		}
+	}
+	keys := make([]string, 0, len(files))
+	for k := range files {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	var out []Finding
+	for _, k := range keys {
+		fs := files[k]
+		sort.Strings(fs)
+		shown := fs
+		if len(shown) > 3 {
+			shown = shown[:3]
+		}
+		out = append(out, Finding{"header-key-unknown", Warn, fs[0], i18n.T("health.header_key_unknown", k, len(fs), strings.Join(shown, ", "))})
+	}
+	return out
+}
+
+// readHead reads at most limit bytes from the start of a file: a header is at the top.
+func readHead(p string, limit int) ([]byte, error) {
+	f, err := os.Open(p)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	b := make([]byte, limit)
+	n, err := io.ReadFull(f, b)
+	if err != nil && err != io.ErrUnexpectedEOF && err != io.EOF {
+		return nil, err
+	}
+	return b[:n], nil
 }

@@ -18,6 +18,7 @@ import (
 	"github.com/co2-lab/anchors/internal/mapx"
 	"github.com/co2-lab/anchors/internal/progress"
 	"github.com/co2-lab/anchors/internal/shell"
+	"github.com/co2-lab/anchors/internal/testkit"
 )
 
 func hasFinding(r Report, check, subject string) bool {
@@ -1063,5 +1064,54 @@ func TestCheckMemberDoubles(t *testing.T) {
 	cfg.Dialect.ImportNames = config.Patterns{{Re: `import (?P<default>\w+)`}}
 	if checkMemberDoubles(cfg) != nil {
 		t.Error("both declared, nothing said")
+	}
+}
+
+func TestCheckSpecRefUnit(t *testing.T) {
+	t.Run("DCTRO-B44: A spec whose ref takes its rules out of their unit is warned", func(t *testing.T) {})
+	root := t.TempDir()
+	write := func(rel, body string) {
+		if err := os.WriteFile(filepath.Join(root, rel), []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("a.spec.md", "<!-- @anchors\n  code: IISMP\n  ref: IIFMP\n-->\n### IISMP-B01 — a rule\n")
+	write("b.spec.md", "<!-- @anchors\n  code: OTHRB\n  ref: SPLTA\n-->\n### SPLTA-B01 — a rule of the unit it names\n")
+	g := &mapx.Graph{Nodes: []mapx.Node{
+		{ID: "a.spec.md", Kind: mapx.KindSpec, Code: "IIFMP", FileCode: "IISMP"},
+		{ID: "b.spec.md", Kind: mapx.KindSpec, Code: "SPLTA", FileCode: "OTHRB"},
+		{ID: "c.spec.md", Kind: mapx.KindSpec, Code: "OWNCD", FileCode: "OWNCD"},
+	}}
+	got := checkSpecRefUnit(g, root)
+	if len(got) != 1 || got[0].Check != "spec-ref-not-unit" || got[0].Subject != "a.spec.md" || got[0].Severity != Warn {
+		t.Fatalf("only the spec that numbers no rule of the ref is warned: %+v", got)
+	}
+	if !strings.Contains(got[0].Detail, "IIFMP") || !strings.Contains(got[0].Detail, "IISMP") {
+		t.Errorf("the warning names both codes: %s", got[0].Detail)
+	}
+}
+
+func TestCheckHeaderKeys(t *testing.T) {
+	t.Run("DCTRO-B45: A header key Anchors does not read is warned", func(t *testing.T) {})
+	root := t.TempDir()
+	write := func(rel, body string) {
+		if err := os.WriteFile(filepath.Join(root, rel), []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("a.ts", "// @anchors\n//   code: AAAAX\n//   code_file: amplify/backend.ts\n//   carries: pii\n//   @noPropagation\n// note: prose that goes on below the block\n")
+	write("b.ts", "// @anchors\n//   code: BBBBX\n//   code_file: x.ts\n//\n// see: prose after a blank comment line\n")
+	write("c.ts", "// @anchors\n//   code: CCCCX\n//   own_key: x\n")
+	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "a.ts", Kind: mapx.KindCode}, {ID: "b.ts", Kind: mapx.KindCode}, {ID: "c.ts", Kind: mapx.KindCode}}}
+	cfg := testkit.WithComments(&config.Config{Obligations: []config.Obligation{{Name: "o", When: "own_key: x"}}})
+	got := checkHeaderKeys(g, cfg, root)
+	if len(got) != 2 {
+		t.Fatalf("code_file and note are unknown; carries, the flag, a project's obligation key and the prose after a blank line are not: %+v", got)
+	}
+	if got[0].Check != "header-key-unknown" || got[0].Severity != Warn || !strings.Contains(got[0].Detail, "`code_file:`") || !strings.Contains(got[0].Detail, "2 file") || got[0].Subject != "a.ts" {
+		t.Errorf("one finding per key, counting its files: %+v", got[0])
+	}
+	if !strings.Contains(got[1].Detail, "`note:`") {
+		t.Errorf("a key line right after the keys is read as one: %+v", got[1])
 	}
 }

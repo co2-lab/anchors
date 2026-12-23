@@ -2,7 +2,7 @@
 # @anchors
 #   code: ICFNT
 #   ref: INCHN
-#   updated_at: 2026-12-07
+#   updated_at: 2026-12-23
 #   layer: feature
 
 @INCHN
@@ -381,3 +381,9 @@ Feature: InternalChecks — the registry that routes a declared check name to a 
     Given the checks listed as reading only the file's own text
     When each one's function is read
     Then each ignores the root and the map and reads no signal
+
+  @INCHN-B49 @unit-level
+  Scenario: A failure ingested in another layer names the layer
+    Given a test failing in the backend layer and green in the unit layer, and a test failing in its only layer
+    When tests-pass judges each
+    Then the first names the backend layer, the unit layer's count and --layer backend, and the second keeps the plain count

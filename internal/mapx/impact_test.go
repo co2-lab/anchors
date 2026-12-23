@@ -323,3 +323,29 @@ func TestImpactAnalyzer_answersAsTheOneOff(t *testing.T) {
 }
 
 func show(ids []string) string { return "[" + strings.Join(ids, " ") + "]" }
+
+func TestWhollyMeasured(t *testing.T) {
+	t.Run("IMANM-B13: A file is measured whole only when every test holding it ran", func(t *testing.T) {})
+	g := &Graph{
+		Nodes: []Node{
+			{ID: "a.test.ts", Kind: KindTest, Rev: "1"}, {ID: "b.test.ts", Kind: KindTest, Rev: "1"},
+			{ID: "shared.ts", Kind: KindCode, Rev: "1"}, {ID: "own.ts", Kind: KindCode, Rev: "1"}, {ID: "alone.ts", Kind: KindCode, Rev: "1"},
+		},
+		Edges: []Edge{
+			{From: "a.test.ts", To: "shared.ts", Type: EdgeDependsOn, Origin: OriginDeclared},
+			{From: "b.test.ts", To: "shared.ts", Type: EdgeDependsOn, Origin: OriginDeclared},
+			{From: "a.test.ts", To: "own.ts", Type: EdgeDependsOn, Origin: OriginDeclared},
+		},
+	}
+	ran := g.RanTests(map[string]ExecByFile{"a.test.ts": {Passed: 1}})
+	if len(ran) != 1 || ran[0] != "a.test.ts" {
+		t.Fatalf("the ran tests are the report's: %v", ran)
+	}
+	whole := g.WhollyMeasured(map[string]bool{"a.test.ts": true})
+	if !whole["own.ts"] || whole["shared.ts"] || whole["alone.ts"] {
+		t.Errorf("only own.ts is measured whole: %v", whole)
+	}
+	if whole := g.WhollyMeasured(map[string]bool{"a.test.ts": true, "b.test.ts": true}); !whole["shared.ts"] {
+		t.Errorf("with both holders run, shared.ts is whole: %v", whole)
+	}
+}

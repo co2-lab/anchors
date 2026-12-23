@@ -19,6 +19,7 @@ import (
 	"github.com/co2-lab/anchors/internal/gate"
 	"github.com/co2-lab/anchors/internal/testlist"
 
+	"github.com/co2-lab/anchors/internal/i18n"
 	"github.com/co2-lab/anchors/internal/logscan"
 	"github.com/co2-lab/anchors/internal/mapx"
 	"github.com/co2-lab/anchors/internal/scan"
@@ -52,6 +53,11 @@ var MutationTargets []string
 // reported at 0% (jest with `collectCoverageFrom`): taken, it would replace a whole
 // measurement with a part of one. Nil takes every file of the report.
 var CoverageTargets []string
+
+// ranTests are the test files the JUnit reports of this ingestion ran, gathered across its
+// reports: a partial lcov with no CoverageTargets is taken only for the files these tests
+// measured whole (`Graph.WhollyMeasured`).
+var ranTests = map[string]bool{}
 
 func newIngestCmd() *cobra.Command {
 	var root, mapPath, lcov, mutation, layer, scope, suite string
@@ -92,7 +98,7 @@ Run 'anchors coverage' afterwards to see the spec requirements with no green tes
 				return err
 			}
 			// Each JUnit report is a suite of its own, ingested in turn — the reports the
-			// flag names, every one of them; the coverage and mutation go with the first.
+			// flag names, every one of them; the coverage and mutation go with the last.
 			// One `--suite` cannot name several suites.
 			if len(junits) > 1 && suite != "" {
 				return fmt.Errorf("--suite names one suite, and %d --junit reports were given: ingest each with its own --suite", len(junits))
@@ -100,9 +106,12 @@ Run 'anchors coverage' afterwards to see the spec requirements with no green tes
 			if len(junits) == 0 && (lcov != "" || mutation != "") {
 				junits = []string{""}
 			}
+			// The coverage and the mutation go with the LAST report, once every report's
+			// tests are known: a partial lcov is taken for the files they measured whole.
+			ranTests = map[string]bool{}
 			for i, junit := range junits {
 				l, m := lcov, mutation
-				if i > 0 {
+				if i < len(junits)-1 {
 					l, m = "", ""
 				}
 				if err := IngestArtifactsLate(absRoot, mapPath, junit, l, m, layer, scope, suite, partial, late); err != nil {
@@ -127,7 +136,7 @@ Run 'anchors coverage' afterwards to see the spec requirements with no green tes
 	cmd.Flags().StringVar(&lcov, "lcov", "", "lcov .info file (line coverage)")
 	cmd.Flags().StringVar(&mutation, "mutation", "", "mutation JSON report. The FORMAT belongs to the project: declare it in the mutation-score gate of anchors.yaml, key 'format' (default 'mutation-testing-elements' — Stryker/PIT/Infection/mutmut; 'gremlins' for Go)")
 	cmd.Flags().StringVar(&layer, "layer", "", "test layer of this suite (unit|integration|e2e…); default the layer of the suite in anchors.yaml whose junit/lcov is this report, or unit")
-	cmd.Flags().BoolVar(&partial, "partial", false, "the report is a PARTIAL run (only some tests): scenarios it did not run keep their earlier proof. `anchors test --changed` sets it")
+	cmd.Flags().BoolVar(&partial, "partial", false, "the report is a PARTIAL run (only some tests): scenarios it did not run keep their earlier proof, and its lcov counts only for the files whose every test ran in its --junit. `anchors test --changed` sets it")
 	cmd.Flags().StringVar(&suite, "suite", "", "name of this suite in the map (default: the JUnit path relative to the root). Proofs are kept per suite, so each workspace's report only speaks for itself")
 	cmd.Flags().StringVar(&scope, "scope", "", "scope of the suite that ran the mutants: `isolated` (only the unit's test) or `full` (with the dependents). Ingesting both allows reading the DIFFERENCE — how much the unit depends on third parties to prove itself; an isolated run marks no branch likely dead (`branch-coverage`)")
 	return cmd
@@ -138,6 +147,7 @@ Run 'anchors coverage' afterwards to see the spec requirements with no green tes
 // nem invocar o próprio binário de novo. É o que fecha o par "rodar" / "ingerir" que
 // antes exigia um humano no meio.
 func IngestArtifacts(absRoot, mapPath, junit, lcov, mutation, layer, scope, suite string, partial bool) error {
+	ranTests = map[string]bool{}
 	return IngestArtifactsLate(absRoot, mapPath, junit, lcov, mutation, layer, scope, suite, partial, LateRun{})
 }
 
@@ -310,6 +320,9 @@ func IngestArtifactsLate(absRoot, mapPath, junit, lcov, mutation, layer, scope, 
 				}
 				g.SetScenarios(scenarios)
 				byFile = resolveByFile(g, mapx.KindTest, byFile, absRoot, junit)
+				for _, t := range g.RanTests(byFile) {
+					ranTests[t] = true
+				}
 				// The suite is the REPORT: in a monorepo each workspace ingests its own, and
 				// without the key one suite's proof erased the others' (see ProvenBySuite).
 				key := suite
@@ -358,6 +371,22 @@ func IngestArtifactsLate(absRoot, mapPath, junit, lcov, mutation, layer, scope, 
 					}
 					if left > 0 {
 						fmt.Printf("coverage: %d file(s) outside the run's impact path left as they were — a partial run measures them only in part\n", left)
+					}
+				} else if partial {
+					// BY HAND, a partial run names no targets: the tests it ran say what it
+					// measured. A runner reports every file it was told to collect, the ones no
+					// test loaded at 0% — taken, a run of a few tests sank the coverage of
+					// hundreds of files it never touched (reported from a project).
+					whole := g.WhollyMeasured(ranTests)
+					left := 0
+					for f := range byFile {
+						if !whole[f] {
+							delete(byFile, f)
+							left++
+						}
+					}
+					if left > 0 {
+						fmt.Println(i18n.T("ingest.partial_lcov_left", left, len(ranTests)))
 					}
 				}
 				markPredating(byFile, absRoot, lcov)

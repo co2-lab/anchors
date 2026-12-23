@@ -2,7 +2,7 @@
 # @anchors
 #   code: INFTN
 #   ref: NGSTI
-#   updated_at: 2026-12-19
+#   updated_at: 2026-12-23
 #   layer: feature
 
 @NGSTI
@@ -267,3 +267,9 @@ Feature: Ingest — binds the test and log signals the project produced to the n
     Given a spec declaring one rule on a table row, one as a plain list item and citing an old one in a sentence, and features tagging the first two
     When the declared codes are read
     Then the table row and the list item are declared, and the sentence is not
+
+  @NGSTI-B35 @unit-level
+  Scenario: A partial lcov ingested by hand is taken only for the files its run's tests measured whole
+    Given a unit's code and a file no test reaches, both measured whole, and a partial lcov that lists both lower
+    When it is ingested by hand with the JUnit of the unit's test, and then with no JUnit
+    Then the unit's code takes it and the other file keeps its measurement, saying what was left, and with no JUnit every file is left

@@ -1,6 +1,6 @@
 <!-- @anchors
   code: DCTRO
-  updated_at: 2026-12-22
+  updated_at: 2026-12-23
   layer: infra
 -->
 # Doctor — the global health check that hunts the systemic loose ends of a project
@@ -121,6 +121,8 @@ same diagnosis and sorted into the same report.
 | `DCTRO-B41` | A code in `process.before_plan` that no flow declares — neither Anchors' own nor one under the project's `flows/` — is warned (`process-flow-unknown`, warn) with the way out: write the flow with that code, or take the code out. A project with no `process:` block is not spoken of. (`checkProcessFlows`) |
 | `DCTRO-B42` | A project whose `journal.session_env` names a variable the environment does not have is informed (`journal-session-unset`, info) that its runs go to the journal without the hosting session; a journal turned off, no `session_env`, or the variable set, is not spoken of. (`checkJournalSession`) |
 | `DCTRO-B43` | `derived.mock_member_detect` declared where no dialect declares both `imports` and `import_names` is warned (`mock-member-unresolvable`): every member double would drop out. (`checkMemberDoubles`) |
+| `DCTRO-B44` | A spec whose `ref:` makes another code its unit's, and that numbers no rule from that code, is warned (`spec-ref-not-unit`), naming both codes: its rules belong to no unit and no test proves them. A spec that numbers rules from the code its `ref:` names is not. (`checkSpecRefUnit`) |
+| `DCTRO-B45` | A `key:` line of a file's `@anchors` block that Anchors does not read — not one of its keys, an obligation trigger's, nor a key the project's `obligations` read — is warned (`header-key-unknown`), one finding per key with how many files carry it and the first three. The block's keys are the `key:` and `@flag` lines after `@anchors`, up to the first line that is neither. (`checkHeaderKeys`) |
 
 ## Invariants
 

@@ -82,6 +82,16 @@ Why it matters: a test whose 'code:' were the spec's would be a second file at t
 address — gate 'header-valid' fails a code two files carry. The unit is said by 'ref:'; the
 file is named by its own 'code:'.
 
+A SPEC carries no 'ref:': its own code is its unit's. A 'ref:' on a spec makes the code it names
+the unit's, and the spec's rules, numbered from its own code, then belong to no unit — no test
+proves them. 'anchors doctor' warns of it ('spec-ref-not-unit'). The feature and the test cite
+the spec with their 'ref:'; the code a spec describes outside its folder is linked by
+'derived.overrides' in anchors.yaml.
+
+A 'key:' line in the block that Anchors does not read is ignored. 'anchors doctor' warns of
+each one ('header-key-unknown'): write it below the block as prose, or use the key this guide
+names for it. A flag keeps its '@' ('@code-chosen: <why>').
+
 ### RECOGNIZED layers: identity by 'layer:' (and 'dep:' for dependencies)
 
 Not every layer has a spec. The Structure may declare RECOGNIZED layers — with

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:f633daa38aa83052 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:ed876ca5f81184e6 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1962,6 +1962,8 @@ in `layers/`.
 
 - [NGSTI-B34 — A rule a feature of the spec tags a scenario of is declared whatever the form of the spec's line for it — a plain list item that opens with the code is one. (`withoutCitedRules`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
+- [NGSTI-B35 — A partial ingestion by hand (`--partial`, no targets) takes its lcov only for the files measured whole by the tests its JUnit reports ran — a file each of whose holding tests (those whose evidence closure holds it) ran; every other file in the report is left as it was, the count said with how many test files ran and how to ingest. With no `--junit` no test is known to have run, and every file is left. With several `--junit`, the lcov is read after all of them. (`ranTests`, `Graph.WhollyMeasured`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
+
 - [NGSTI-B25 — `--alias OLD=NEW` (repeatable) and `--alias-file` read the report and each file's content at the run's commit with a code renamed since — a unit's, and each of its scenarios, or one scenario's —, in one pass, a whole code at a time: a file whose only change is the rename keeps its proof fresh, and the signal records the aliases. (`remap`, `readReport`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
 - [NGSTI-B27 — A report merged from runs of different times, with no `--ran-at`, places each test file by the earliest suite timestamp of its cases and each proven code by the earliest suite that passed it, each confronted with the tree as its own run found it: a test written and run after the report's first suite is not stamped changed after the run. A report of one moment, or one `--ran-at` dates, is placed as a whole. (`suiteRuns`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
@@ -1974,7 +1976,7 @@ in `layers/`.
 
 - [NGSTI-B31 — A full run of a suite the configuration declares (`tests:`, its `junit:` or `lcov:`) drops, besides what reports from outside the repository measured, what reports no suite declares measured again — runs of a few tests under names of their own, which no later run replaced; a run of an undeclared report drops nothing, and its ingestion says it is kept apart under its path and how to make it replace (ingest it as the suite's report, or `--suite`). (`dropSuperseded`, `warnUndeclared`, `DropSupersededProof`, `DropSupersededCoverage`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
-- [NGSTI-B26 — A partial run's coverage is taken for the files its runner was handed — the impact path `anchors test --changed` gives `{{files}}` — and every other file in its report is left as it was, the count said. The tests related to a file are every test that can reach it, so its measurement is whole; another file was measured by a few of its tests, or reported at 0% unloaded (jest's `collectCoverageFrom`). The budget, selection and retry runs hand their batches the same way. A partial ingestion by hand, with no targets, takes the whole report. (`CoverageTargets`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
+- [NGSTI-B26 — A partial run's coverage is taken for the files its runner was handed — the impact path `anchors test --changed` gives `{{files}}` — and every other file in its report is left as it was, the count said. The tests related to a file are every test that can reach it, so its measurement is whole; another file was measured by a few of its tests, or reported at 0% unloaded (jest's `collectCoverageFrom`). The budget, selection and retry runs hand their batches the same way. A partial ingestion by hand names no targets, and NGSTI-B35 says what it takes. (`CoverageTargets`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
 - [NGSTI-B19 — A JUnit case with no `file` finds its test file from its class and name: the class names a test folder of the map by path suffix (segments split by `/`, or by `.` when it has none, dropped from the front until one exists; the root's folder when none does), and the case's file is the one test file there whose dialect `definition` defines the case's top-level test, the name before `/`; no folder, no file, or two files give the case no file. (`caseFileResolver`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
@@ -3451,6 +3453,8 @@ in `layers/`.
 - [CGPCH-B126 — In text, a check ends naming where its result takes the work in the process: the check action's result — 01 promotable, 02 barred, 03 judgment pending — from the steps the check is the work of, in the flow the work was last in, to the next step, and the command that gives its exits; with no flows or no move, nothing. (`printProcessAdvance`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-B127 — An incremental check is barred only by the pending judgments of BLOCKING gates; a non-blocking gate's pending judgment waits in the queue and is counted, and bars nothing, as its failure would not. (`blockingJudged`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
+- [CGPCH-B128 — A check run with `--as` another branch than the one checked out (`anchors ready` included) reports only, as `--no-record` does, and says so: the map keeps the stamps of the branch's own gates, and no issue or judgment task is written; `--as` the current branch records as a plain check.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-I01 — The filtering axes are independent: declaring a perspective to skip does not change what phase, category or cost do.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
@@ -6157,6 +6161,8 @@ in `layers/`.
 - [INCHN-B47 — A check whose verdict depends only on the file's own text, path, kind and the configuration (`ownTextChecks`) is, in an incremental check, skipped on a file of the impact radius the change did not edit, saying so; on a file it edited, a failure whose every finding — compared by text with the numbers dropped, and counted — already failed at the base the change is measured from is inherited and skipped, saying so with the findings; with anything new the verdict stands with all its findings. `check --all` judges every file whole. (`ownTextScoped`)](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function)
 
 - [INCHN-B48 — A check is listed as one of the file's own text only when its function ignores the project root and the map and reads no signal. (`ownTextChecks`)](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function)
+
+- [INCHN-B49 — When a test ingested in more than one layer fails, `tests-pass` names each failing layer with its counts and what the other layers hold, and says that an ingestion replaces only its own `--layer`, naming the layer to ingest a green run with; a test with a single layer keeps the plain count. (`failedByLayer`)](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function)
 
 - [INCHN-B15 — A file of a layer the project declares `headless` — the flows of an E2E runner, whose identity is in their file name and whose format is the runner's — steps aside from the header ruler; the core knows no runner's format, and a test of another layer is still charged.](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function)
 
@@ -8884,6 +8890,10 @@ in `layers/`.
 
 - [DCTRO-B43 — `derived.mock_member_detect` declared where no dialect declares both `imports` and `import_names` is warned (`mock-member-unresolvable`): every member double would drop out. (`checkMemberDoubles`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
+- [DCTRO-B44 — A spec whose `ref:` makes another code its unit's, and that numbers no rule from that code, is warned (`spec-ref-not-unit`), naming both codes: its rules belong to no unit and no test proves them. A spec that numbers rules from the code its `ref:` names is not. (`checkSpecRefUnit`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
+- [DCTRO-B45 — A `key:` line of a file's `@anchors` block that Anchors does not read — not one of its keys, an obligation trigger's, nor a key the project's `obligations` read — is warned (`header-key-unknown`), one finding per key with how many files carry it and the first three. The block's keys are the `key:` and `@flag` lines after `@anchors`, up to the first line that is neither. (`checkHeaderKeys`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
 - [DCTRO-I01 — A project with nothing wrong gives the doctor no warning: each check that finds nothing adds nothing.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-X01 — Code without a spec is never reported.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
@@ -10417,6 +10427,8 @@ in `layers/`.
 - [IMANM-B11 — The impact of a change that left the file's evidence as it was confronts the file's direct dependents and climbs no further, as past an import of types; what the file depends on is reached as before. (`AnalyzeImpactHeld`)](layers/mapa.md#imanm--impactanalysis--what-changing-one-file-propagates-to-and-what-it-must-be-confronted-against)
 
 - [IMANM-B12 — An analyzer indexes the map's edges once and answers the impact of any node, whole or held, as `AnalyzeImpact` and `AnalyzeImpactHeld` answer it; a check over a large change asks it for every changed file. (`Analyzer`, `ImpactAnalyzer`)](layers/mapa.md#imanm--impactanalysis--what-changing-one-file-propagates-to-and-what-it-must-be-confronted-against)
+
+- [IMANM-B13 — `WhollyMeasured` are the files whose every holding test — one whose evidence closure holds the file — is among the given tests, with at least one; `RanTests` are the test nodes a report's files match. (`WhollyMeasured`, `RanTests`)](layers/mapa.md#imanm--impactanalysis--what-changing-one-file-propagates-to-and-what-it-must-be-confronted-against)
 
 - [IMANM-I01 — The changed node never appears in its own lists, even when a cycle leads back to it.](layers/mapa.md#imanm--impactanalysis--what-changing-one-file-propagates-to-and-what-it-must-be-confronted-against)
 

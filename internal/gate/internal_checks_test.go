@@ -2063,3 +2063,27 @@ func TestOwnTextChecks(t *testing.T) {
 		}
 	}
 }
+
+func TestTestsPassNamesTheFailingLayer(t *testing.T) {
+	t.Run("INCHN-B49: A failure ingested in another layer names the layer", func(t *testing.T) {})
+	two := mapx.Node{ID: "env.test.ts", Kind: mapx.KindTest, Signal: &mapx.TestSignal{Passed: 18, Failed: 10,
+		ByLayer: map[string]mapx.LayerExec{"backend": {Passed: 4, Failed: 10}, "unit": {Passed: 14}}}}
+	v, msg := checkTestsPass("", two)
+	if v != Fail {
+		t.Fatalf("a failing layer must fail, got %v", v)
+	}
+	for _, want := range []string{"10 test(s) failing", "layer backend: 10 failing, 4 pass", "unit: 14 pass", "--layer backend"} {
+		if !strings.Contains(msg, want) {
+			t.Fatalf("the verdict must say %q, got %q", want, msg)
+		}
+	}
+	one := mapx.Node{ID: "a.test.ts", Kind: mapx.KindTest, Signal: &mapx.TestSignal{Passed: 2, Failed: 1,
+		ByLayer: map[string]mapx.LayerExec{"unit": {Passed: 2, Failed: 1}}}}
+	if v, msg := checkTestsPass("", one); v != Fail || msg != "1 test(s) failing (2 pass)" {
+		t.Fatalf("a single layer keeps the plain count, got %v %q", v, msg)
+	}
+	green := map[string]mapx.LayerExec{"backend": {Passed: 4}, "unit": {Passed: 14}}
+	if got := failedByLayer(green); got != "" {
+		t.Fatalf("no failing layer names nothing, got %q", got)
+	}
+}

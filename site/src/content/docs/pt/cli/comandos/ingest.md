@@ -49,7 +49,7 @@ anchors ingest [flags]
 | `--logs` |  | scan the logs declared in `logs.paths` and bind the failure occurrences to the specs that declare them |
 | `--map` |  | path to the map |
 | `--mutation` |  | mutation JSON report. The FORMAT belongs to the project: declare it in the mutation-score gate of anchors.yaml, key 'format' (default 'mutation-testing-elements' — Stryker/PIT/Infection/mutmut; 'gremlins' for Go) |
-| `--partial` |  | the report is a PARTIAL run (only some tests): scenarios it did not run keep their earlier proof. `anchors test --changed` sets it |
+| `--partial` |  | the report is a PARTIAL run (only some tests): scenarios it did not run keep their earlier proof, and its lcov counts only for the files whose every test ran in its --junit. `anchors test --changed` sets it |
 | `--ran-at` |  | when the run happened — a time (2026-10-10T14:30:00) or the commit it measured; default: the report's timestamp, else its file's modification time. Each file a proof stands on is stamped as that run found it |
 | `--report-zone` |  | how a report timestamp with no zone is read: utc (the jest junit) or local; default: whichever the report file's modification time allows |
 | `--root` | `.` | project root |

@@ -268,6 +268,14 @@ the waivers its commits wrote.`,
 			// out of the run is still declared.
 			runBranch := RunBranch(absRoot)
 			if asBranch != "" {
+				// ANOTHER BRANCH'S VERDICT IS A REPORT. The map's stamps say what this
+				// branch's gates found; a check run with another branch's gates wrote theirs
+				// over them (reported from a project: `check --as develop` on a feature branch
+				// restamped 39 edges with the gates the branch does not run).
+				if asBranch != runBranch && !noRecord {
+					noRecord = true
+					fmt.Fprintln(os.Stderr, i18n.T("check.as_no_record", asBranch))
+				}
 				runBranch = asBranch
 			}
 			override, err := cfg.ApplyBranch(runBranch)
@@ -617,7 +625,7 @@ the waivers its commits wrote.`,
 	cmd.Flags().BoolVar(&noCache, "no-cache", false, "runs every project tool, even one whose gate keeps its verdict over the same inputs (`cache:`)")
 	cmd.Flags().BoolVar(&sequential, "sequential", false, "confronts one gate after another instead of side by side — slower; to rule the parallel run out when a result looks wrong")
 	cmd.Flags().BoolVar(&failFast, "fail-fast", false, "confronts Anchors' own checks, then the fast tools, then the slow ones, and stops at the first group with a failure that blocks")
-	cmd.Flags().StringVar(&asBranch, "as", "", "judge with this branch's gates (its branch_overrides entry), not the current branch's; with --base, `--as base` is the base's")
+	cmd.Flags().StringVar(&asBranch, "as", "", "judge with this branch's gates (its branch_overrides entry), not the current branch's — another branch's verdict is only reported, as with --no-record; with --base, `--as base` is the base's")
 	cmd.Flags().StringSliceVar(&onlyGates, "gate", nil, "run only these gates (name or id; repeatable or comma-separated), and list their findings")
 	cmd.Flags().BoolVar(&summary, "summary", false, "count the findings by gate and by file instead of listing each one (--gate <name> for the detail)")
 	cmd.Flags().BoolVar(&onlyBlocking, "only-blocking", false, "list only the findings that bar, and only the gates that have them")

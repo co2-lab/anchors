@@ -51,7 +51,7 @@ anchors check [flags]
 | Flag | Default | What it does |
 | --- | --- | --- |
 | `--all` |  | scan every node (the full picture; expensive) |
-| `--as` |  | judge with this branch's gates (its branch_overrides entry), not the current branch's; with --base, `--as base` is the base's |
+| `--as` |  | judge with this branch's gates (its branch_overrides entry), not the current branch's — another branch's verdict is only reported, as with --no-record; with --base, `--as base` is the base's |
 | `--base` |  | judge what the branch changed since it left this base (a ref), or `auto`: the base the pull request names, else the one the branch_flow sends the branch to |
 | `--branch-waivers` |  | read the waivers of every commit the branch made since its base (the pull request's, else the branch_flow's), not only the top one's — for a CI that checks the tip |
 | `--category` |  | enforces only the gates of this nature (types\|style\|traceability…) |

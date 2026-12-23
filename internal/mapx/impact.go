@@ -332,3 +332,48 @@ func (g *Graph) TestsHolding(ids map[string]bool) []string {
 	sort.Strings(out)
 	return out
 }
+
+// WhollyMeasured are the files whose every holding test is among the tests that ran — those
+// whose evidence closure holds the file, as TestsHolding reads it —, with at least one: a
+// run of those tests measured the file whole. A file another test also reaches was measured
+// only in part, and a file no test of the run reaches was not loaded at all.
+func (g *Graph) WhollyMeasured(ran map[string]bool) map[string]bool {
+	holders := map[string][]string{}
+	for _, n := range g.Nodes {
+		if n.Kind != KindTest {
+			continue
+		}
+		for f := range g.EvidenceClosure(n.ID) {
+			holders[f] = append(holders[f], n.ID)
+		}
+	}
+	out := map[string]bool{}
+	for f, ts := range holders {
+		whole := len(ts) > 0
+		for _, t := range ts {
+			if !ran[t] {
+				whole = false
+				break
+			}
+		}
+		if whole {
+			out[f] = true
+		}
+	}
+	return out
+}
+
+// RanTests are the test nodes a report's files match, as an execution ingestion binds them.
+func (g *Graph) RanTests(byFile map[string]ExecByFile) []string {
+	var out []string
+	for _, n := range g.Nodes {
+		if n.Kind != KindTest {
+			continue
+		}
+		if _, ok := matchReport(n.ID, byFile); ok {
+			out = append(out, n.ID)
+		}
+	}
+	sort.Strings(out)
+	return out
+}

@@ -2,7 +2,7 @@
 # @anchors
 #   code: CHFTA
 #   ref: CGPCH
-#   updated_at: 2026-12-22
+#   updated_at: 2026-12-23
 #   layer: feature
 
 @CGPCH
@@ -876,3 +876,9 @@ Feature: CheckGatePipeline — confronts the map's nodes against the declared ga
     Given pending judgments of a blocking gate and of a non-blocking gate
     When the ones that bar are taken
     Then only the blocking gate's remains
+
+  @CGPCH-B128 @unit-level
+  Scenario: A check with another branch's gates reports and stamps nothing
+    Given a hotfix branch whose override runs one gate, and production that runs a failing gate too
+    When the check runs as production, and then as the hotfix branch itself
+    Then the first bars, says it records nothing and leaves the map as it was, and the second stamps the map

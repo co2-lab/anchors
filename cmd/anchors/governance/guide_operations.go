@@ -87,6 +87,16 @@ one of those files after the run stales the proof. Hence the order:
 A report from an earlier run is read as of its time (` + "`--ran-at`" + `, or its timestamp). The files
 changed since then stale what it proves, so run again rather than ingest an old report.
 
+A test's results are kept per layer (` + "`--layer`" + `), and its count is the sum of its layers. An
+ingestion replaces only its own layer: a failure ingested with ` + "`--layer backend`" + ` stays until a
+green run is ingested with ` + "`--layer backend`" + ` again, whatever ` + "`--layer unit`" + ` says. ` + "`tests-pass`" + `
+names the failing layer.
+
+A partial run (` + "`--partial`" + `) measures a file whole only when every test that reaches it ran. Its
+lcov is taken for those files, and the others in the report keep their measurement: a runner
+lists every file it collects, at 0% the ones no test loaded. Ingest the lcov in the same call as
+the run's ` + "`--junit`" + `, so the tests it ran are known; ` + "`anchors test --changed`" + ` does this for you.
+
 When an edit does not touch what was proven (a comment, a trace marker),
 ` + "`anchors keep-evidence <file> --reason \"…\"`" + ` carries the evidence across with the reason recorded.
 
@@ -128,7 +138,9 @@ there says nothing of the merge. Before merging:
     anchors ready develop  a target named
 
 ` + "`anchors check --base <target> --as base --gate <name>`" + ` lists one gate's findings in full.
-` + "`ANCHORS_BRANCH=<branch>`" + ` or ` + "`--as <branch>`" + ` makes any check judge as that branch.
+` + "`ANCHORS_BRANCH=<branch>`" + ` or ` + "`--as <branch>`" + ` makes any check judge as that branch. With ` + "`--as`" + ` another
+branch than the one checked out, the check only reports: the map keeps the stamps of this
+branch's own gates, and no issue or judgment task is written.
 
 ## The files that conflict
 

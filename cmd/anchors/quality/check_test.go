@@ -3868,3 +3868,35 @@ func TestBlockingJudged(t *testing.T) {
 		t.Errorf("only the blocking gate's: %+v", got)
 	}
 }
+
+func TestCheckAsDoesNotRecord(t *testing.T) {
+	t.Run("CGPCH-B128: A check with another branch's gates reports and stamps nothing", func(t *testing.T) {})
+	dir := asRepo(t)
+	mapPath := filepath.Join(dir, "anchors.graph.yaml")
+	g, err := mapx.Load(mapPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	g.Edges = append(g.Edges, mapx.Edge{From: "a.go", To: "b.go", Type: mapx.EdgeDependsOn, Origin: mapx.OriginDeclared})
+	if err := mapx.Save(g, mapPath); err != nil {
+		t.Fatal(err)
+	}
+	before := readQ(t, mapPath)
+	errOut := captureStderr(t, func() { _, err = runQ(t, newCheckCmd(), "--root", dir, "--all", "--as", "production") })
+	if err == nil {
+		t.Fatalf("as production, the failing gate bars")
+	}
+	if !strings.Contains(errOut, "--as production: report only") {
+		t.Errorf("the check must say it records nothing:\n%s", errOut)
+	}
+	if after := readQ(t, mapPath); after != before {
+		t.Errorf("another branch's verdict must not stamp the map")
+	}
+	errOut = captureStderr(t, func() { _, err = runQ(t, newCheckCmd(), "--root", dir, "--all", "--as", "hotfix/x") })
+	if err != nil || strings.Contains(errOut, "report only") {
+		t.Errorf("--as the branch itself records as a plain check: %v\n%s", err, errOut)
+	}
+	if after := readQ(t, mapPath); after == before {
+		t.Errorf("the branch's own check stamps the map")
+	}
+}

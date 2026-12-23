@@ -1555,9 +1555,46 @@ func checkTestsPass(_ string, n mapx.Node) (Verdict, string) {
 		return Pending, i18n.T("gate.tests_pass.stale")
 	}
 	if n.Signal.Failed > 0 {
+		if msg := failedByLayer(n.Signal.ByLayer); msg != "" {
+			return Fail, msg
+		}
 		return Fail, i18n.T("gate.tests_pass.failed", n.Signal.Failed, n.Signal.Passed)
 	}
 	return Pass, ""
+}
+
+// failedByLayer names, for a test ingested in more than one layer, the layers that fail and
+// what the others hold, and how a failure in a layer is retired: an ingestion replaces only
+// its own --layer, so a green run ingested in another layer leaves the failure where it was
+// (reported from a project: a run ingested with `--layer backend` kept failing a file the
+// `--layer unit` ingestions said was green). Empty when the test has a single layer.
+func failedByLayer(layers map[string]mapx.LayerExec) string {
+	if len(layers) < 2 {
+		return ""
+	}
+	names := make([]string, 0, len(layers))
+	for l := range layers {
+		names = append(names, l)
+	}
+	sort.Strings(names)
+	var failing, others []string
+	failed, first := 0, ""
+	for _, l := range names {
+		ex := layers[l]
+		if ex.Failed > 0 {
+			if first == "" {
+				first = l
+			}
+			failed += ex.Failed
+			failing = append(failing, i18n.T("gate.tests_pass.layer_failing", l, ex.Failed, ex.Passed))
+			continue
+		}
+		others = append(others, i18n.T("gate.tests_pass.layer_passing", l, ex.Passed))
+	}
+	if len(failing) == 0 {
+		return ""
+	}
+	return i18n.T("gate.tests_pass.failed_layers", failed, strings.Join(failing, "; "), strings.Join(others, "; "), first)
 }
 
 func checkGuideHasChecklist(content string, _ mapx.Node) (Verdict, string) {

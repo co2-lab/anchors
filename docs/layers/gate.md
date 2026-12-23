@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:a239ce4e84d0a455 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:801d526574e604df — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 112 units and 1620 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 112 units and 1621 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APSPP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -2126,6 +2126,8 @@ looked at.
 - **INCHN-B47** — A check whose verdict depends only on the file's own text, path, kind and the configuration (`ownTextChecks`) is, in an incremental check, skipped on a file of the impact radius the change did not edit, saying so; on a file it edited, a failure whose every finding — compared by text with the numbers dropped, and counted — already failed at the base the change is measured from is inherited and skipped, saying so with the findings; with anything new the verdict stands with all its findings. `check --all` judges every file whole. (`ownTextScoped`)
 
 - **INCHN-B48** — A check is listed as one of the file's own text only when its function ignores the project root and the map and reads no signal. (`ownTextChecks`)
+
+- **INCHN-B49** — When a test ingested in more than one layer fails, `tests-pass` names each failing layer with its counts and what the other layers hold, and says that an ingestion replaces only its own `--layer`, naming the layer to ingest a green run with; a test with a single layer keeps the plain count. (`failedByLayer`)
 
 - **INCHN-B15** — A file of a layer the project declares `headless` — the flows of an E2E runner, whose identity is in their file name and whose format is the runner's — steps aside from the header ruler; the core knows no runner's format, and a test of another layer is still charged.
 

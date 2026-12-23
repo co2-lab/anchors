@@ -2,7 +2,7 @@
 # @anchors
 #   code: HLFTH
 #   ref: DCTRO
-#   updated_at: 2026-12-22
+#   updated_at: 2026-12-23
 #   layer: feature
 
 @DCTRO
@@ -279,3 +279,15 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     Given derived.mock_member_detect declared and a dialect with no import_names
     When the doctor runs
     Then mock-member-unresolvable is warned, and not once the dialect declares both
+
+  @DCTRO-B44 @unit-level
+  Scenario: A spec whose ref takes its rules out of their unit is warned
+    Given a spec whose ref names its feature and whose rules are numbered from its own code, a spec whose rules are numbered from its ref, and a spec with no ref
+    When the doctor reads them
+    Then only the first is warned, naming both codes
+
+  @DCTRO-B45 @unit-level
+  Scenario: A header key Anchors does not read is warned
+    Given headers with an unknown key in two files, a trigger key, a flag, a project's obligation key, and prose after a blank comment line
+    When the doctor reads them
+    Then the unknown keys are warned once each with their file counts, and the rest is not

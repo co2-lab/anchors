@@ -2,7 +2,7 @@
 # @anchors
 #   code: IMFTA
 #   ref: IMANM
-#   updated_at: 2026-12-17
+#   updated_at: 2026-12-23
 #   layer: feature
 
 @IMANM
@@ -91,3 +91,9 @@ Feature: ImpactAnalysis — what changing one file propagates to, and what it mu
     Given a map of a screen, its formatter, a test of the screen and a file the formatter depends on
     When the analyzer is asked the impact of each node, whole and held
     Then every answer is the one the one-off analysis gives
+
+  @IMANM-B13 @unit-level
+  Scenario: A file is measured whole only when every test holding it ran
+    Given a code file held by two tests, a code file held by one of them, and a file no test holds
+    When one of the two tests ran
+    Then only the file held by that test alone is measured whole, and the ran tests are the ones the report names

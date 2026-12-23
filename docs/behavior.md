@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:f3cb3b27fb4a0cbb — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:fe7b31aa40ee3148 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1820,6 +1820,8 @@ is what the test proves.
 
 - [A rule a feature tags is declared whatever the form of its line](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B34`
 
+- [A partial lcov ingested by hand is taken only for the files its run's tests measured whole](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B35`
+
 - [The legacy spelling of the waiver is a waiver all the way to the stamp](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate) `JDGUE-B01`
 
 - [A reason is required for fail and waived, not for pass](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate) `JDGUE-B02`
@@ -3177,6 +3179,8 @@ is what the test proves.
 - [A check names where its result takes the work](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B126`
 
 - [Only a blocking gate's pending judgment bars the commit](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B127`
+
+- [A check with another branch's gates reports and stamps nothing](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B128`
 
 - [The scenarios of one spec are listed as proven or not](layers/comando.md#cvcmc--coveragecommand--answers-the-confidence-questions-from-the-ingested-signals-by-scenario-by-line-of-the-diff-and-the-delta) `CVCMC-B01`
 
@@ -5601,6 +5605,8 @@ is what the test proves.
 - [A check of the file's own text charges only what the change wrote](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function) `INCHN-B47`
 
 - [Only a check of the file's own text is listed as one](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function) `INCHN-B48`
+
+- [A failure ingested in another layer names the layer](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function) `INCHN-B49`
 
 - [An artifact that is not code leaves without a verdict](layers/gate.md#lybnl--layerboundary--a-layer-does-not-reach-what-is-not-its-own) `LYBNL-B01`
 
@@ -8030,6 +8036,10 @@ is what the test proves.
 
 - [A member double pattern with no imports to resolve it is warned](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B43`
 
+- [A spec whose ref takes its rules out of their unit is warned](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B44`
+
+- [A header key Anchors does not read is warned](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B45`
+
 - [Events waiting for the hook are warned](layers/infra.md#obhlt--outboxhealth--the-doctor-warns-of-card-events-the-hook-did-not-take) `OBHLT-B01`
 
 - [A spec with two open decisions gives one warning carrying the count](layers/infra.md#pndcp--pendingdecisions--the-doctor-lists-the-specs-that-still-hold-open-decisions-the-heaviest-first) `PNDCP-B01`
@@ -9421,6 +9431,8 @@ is what the test proves.
 - [A change that left the file's evidence as it was confronts its dependents, and the climb stops there](layers/mapa.md#imanm-b11--a-change-that-left-the-files-evidence-as-it-was-confronts-its-dependents-and-the-climb-stops-there) `IMANM-B11`
 
 - [An analyzer built once answers the impact of every node as the one-off analysis does](layers/mapa.md#imanm-b12--an-analyzer-built-once-answers-the-impact-of-every-node-as-the-one-off-analysis-does) `IMANM-B12`
+
+- [A file is measured whole only when every test holding it ran](layers/mapa.md#imanm-b13--a-file-is-measured-whole-only-when-every-test-holding-it-ran) `IMANM-B13`
 
 - [A new file enters with the same nodes and edges the full build gives](layers/mapa.md#ncrmn-b01--a-new-file-enters-with-the-same-nodes-and-edges-the-full-build-gives) `NCRMN-B01`
 
