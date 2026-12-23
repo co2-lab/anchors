@@ -10,6 +10,7 @@ import "github.com/spf13/cobra"
 func Register(root *cobra.Command) {
 	root.AddCommand(newInitCmd())
 	root.AddCommand(newMCPCmd())
+	root.AddCommand(newCloseCmd())
 	root.AddCommand(newNewCmd())
 	root.AddCommand(newMigrateCmd())
 	root.AddCommand(newFreezeCmd())

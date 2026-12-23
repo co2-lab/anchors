@@ -50,6 +50,7 @@ Commands of the same family — what tells each apart:
 | [`anchors version`](/docs/cli/commands/version/) | Show a product's version, its latest release and the next version its branch asks for |
 | [`anchors changelog`](/docs/cli/commands/changelog/) | Build the technical changelog from the commits, release by release |
 | [`anchors commit-msg`](/docs/cli/commands/commit-msg/) | Confront the commit message with the format the changelog will read |
+| [`anchors close`](/docs/cli/commands/close/) | Close what is staged in one command: the message, the tests a change can break, the gates, the commit |
 | **`anchors pr-body`** | Write the lines linking this work's cards, in the platform's syntax |
 | [`anchors backfill-labels`](/docs/cli/commands/backfill-labels/) | Write into open issues the links the new version began to mark |
 | [`anchors report`](/docs/cli/commands/report/) | Generate reports in docs/ by perspective (cuts of what Anchors measures) |

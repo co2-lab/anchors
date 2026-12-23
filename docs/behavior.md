@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:86626a4eb308473f — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:dde36d1ee0880c12 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -2199,6 +2199,18 @@ is what the test proves.
 - [An output whose source is intents renders the intents waiting as the candidate, and a release from those archived under released/<version>/](layers/comando.md#chnga--anchors-changelog--the-technical-changelog-printed-or-written) `CHNGA-B12`
 
 - [A prerelease tag splits no release: the release lists what came since the release before](layers/comando.md#chnga--anchors-changelog--the-technical-changelog-printed-or-written) `CHNGA-B13`
+
+- [A message the hook would refuse stops the close first](layers/comando.md#clspc--close--anchors-close-what-is-staged-closed-in-one-command) `CLSPC-B01`
+
+- [The steps follow the suites and the hooks](layers/comando.md#clspc--close--anchors-close-what-is-staged-closed-in-one-command) `CLSPC-B02`
+
+- [The first failing step stops the close](layers/comando.md#clspc--close--anchors-close-what-is-staged-closed-in-one-command) `CLSPC-B03`
+
+- [A dry run lists the steps](layers/comando.md#clspc--close--anchors-close-what-is-staged-closed-in-one-command) `CLSPC-B04`
+
+- [The message is given once](layers/comando.md#clspc--close--anchors-close-what-is-staged-closed-in-one-command) `CLSPC-E01`
+
+- [Nothing staged, nothing closed](layers/comando.md#clspc--close--anchors-close-what-is-staged-closed-in-one-command) `CLSPC-E02`
 
 - [A free canonical code is the suggestion](layers/comando.md#cdcmc--codecommand--a-new-unit-gets-an-identity-code-that-no-other-unit-in-the-map-already-owns-and-the-codes-in-use-are-listed-from-the-map) `CDCMC-B01`
 

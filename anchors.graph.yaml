@@ -2462,7 +2462,7 @@ nodes:
       kept_lines: 4-6,10-93
     - id: cmd/anchors/governance/guide_operations.go
       kind: code
-      rev: 2b4f3599764a
+      rev: 6f1db053d146
       updated_at: "2026-12-23"
       code: GVGDG
       file_code: GOCGD
@@ -2470,9 +2470,9 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: 8ab7280cade8
-      line_rev: 16759d051e07
-      kept_lines: 4-6,11,13-69,71-107,109-129,131-163,165-199,201-249
+      evidence_rev: 74e8ab740100
+      line_rev: e4f56b3681b1
+      kept_lines: 4-6,11,13-69,71-107,109-129,131-163,165-199,201-250
     - id: cmd/anchors/governance/guide_plan.go
       kind: code
       rev: 1f3bb04bd675
@@ -2579,7 +2579,7 @@ nodes:
       kept_lines: 4-6,9-243
     - id: cmd/anchors/governance/guide_work.go
       kind: code
-      rev: 276e16f296dd
+      rev: 4f16ab11c240
       updated_at: "2026-12-23"
       code: GVGDG
       file_code: GWCGD
@@ -2587,9 +2587,9 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: 66a64e6a1d51
-      line_rev: 925f2c7d03e0
-      kept_lines: 4-6,14-286
+      evidence_rev: 24d85ee3ef24
+      line_rev: c9d899fb33ba
+      kept_lines: 4-6,14-295
     - id: cmd/anchors/governance/guide_workflow.go
       kind: code
       rev: 6a4f268a4341
@@ -4007,6 +4007,58 @@ nodes:
       evidence_rev: 8ae178685571
       line_rev: 78d0c9eb306d
       kept_lines: 4-21,24-336
+    - id: cmd/anchors/ops/close.feature
+      kind: feature
+      rev: d4012212ddda
+      updated_at: "2026-12-23"
+      code: CLSPC
+      file_code: CLFTC
+      layer: feature
+      tags:
+        - feature
+        - comando
+      evidence_rev: adc2ba649c45
+      line_rev: 7cd08996ac9e
+      kept_lines: 7-46
+    - id: cmd/anchors/ops/close.go
+      kind: code
+      rev: bf886f60ddfe
+      updated_at: "2026-12-23"
+      code: CLSPC
+      file_code: CLCMC
+      layer: comando
+      tags:
+        - cli
+        - comando
+      evidence_rev: 34e33ae643ac
+      line_rev: 1d36420db9cc
+      kept_lines: 4-20,23-27,29-42,44-51,54-62,64-75,78-186
+    - id: cmd/anchors/ops/close.spec.md
+      kind: spec
+      rev: d1bd497a8940
+      updated_at: "2026-12-23"
+      code: CLSPC
+      file_code: CLSPC
+      layer: spec
+      code_declared: true
+      tags:
+        - spec
+        - comando
+      evidence_rev: fb48a840c252
+      rule_revs: {CLSPC-B01: 20a3bf88865e, CLSPC-B02: 30be5f5087dd, CLSPC-B03: d017d450adb4, CLSPC-B04: 44b7a0962cff, CLSPC-E01: 4ff94d7f24e6, CLSPC-E02: b58457e08c45}
+      rest_rev: 64885928248b
+    - id: cmd/anchors/ops/close_test.go
+      kind: test
+      rev: 16668e850c15
+      updated_at: "2026-12-23"
+      code: CLSPC
+      file_code: CLTSC
+      layer: teste
+      tags:
+        - test
+      evidence_rev: 16c4778d814f
+      line_rev: 91b26b20d79e
+      kept_lines: 4-16,19-119
     - id: cmd/anchors/ops/code.feature
       kind: feature
       rev: 499131998cc0
@@ -4681,7 +4733,7 @@ nodes:
       kept_lines: 4-132,134-200
     - id: cmd/anchors/ops/mcp.feature
       kind: feature
-      rev: fcd9b665998a
+      rev: 935056739caf
       updated_at: "2026-12-23"
       code: MCSPM
       file_code: MAFTM
@@ -4689,12 +4741,12 @@ nodes:
       tags:
         - feature
         - comando
-      evidence_rev: c556726b19bb
-      line_rev: c65567e2538c
+      evidence_rev: e9e5491738bb
+      line_rev: b3943284dbad
       kept_lines: 7-46
     - id: cmd/anchors/ops/mcp.go
       kind: code
-      rev: 286b6ab299a4
+      rev: 62bbeaa28a64
       updated_at: "2026-12-23"
       code: MCSPM
       file_code: MCCMM
@@ -4702,12 +4754,12 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: 8489ccc28bfc
-      line_rev: cd5eee36c0dc
-      kept_lines: 4-21,24-35,38-44,46-126,128-144,146-157,159-160,163-268,271-314
+      evidence_rev: 6f3fe785128b
+      line_rev: ad09b96c98e0
+      kept_lines: 4-21,24-35,38-45,47-145,147-163,165-176,178-179,182-287,290-333
     - id: cmd/anchors/ops/mcp.spec.md
       kind: spec
-      rev: 3bca53fa8de7
+      rev: 12cc86b76149
       updated_at: "2026-12-23"
       code: MCSPM
       file_code: MCSPM
@@ -4716,21 +4768,21 @@ nodes:
       tags:
         - spec
         - comando
-      evidence_rev: 2f65ccf27b99
-      rule_revs: {MCSPM-B01: e3a4b573c81a, MCSPM-B02: ec1650e2dcf0, MCSPM-B03: b624ece105e5, MCSPM-B04: 1bbbcb7a5ed1, MCSPM-E01: 3165008fd478, MCSPM-E02: ea1e52a9b0db}
+      evidence_rev: e6f4ad45df72
+      rule_revs: {MCSPM-B01: e3a4b573c81a, MCSPM-B02: a071efa68023, MCSPM-B03: 169435a886e8, MCSPM-B04: 1bbbcb7a5ed1, MCSPM-E01: 3165008fd478, MCSPM-E02: ea1e52a9b0db}
       rest_rev: 34c8104e065b
     - id: cmd/anchors/ops/mcp_test.go
       kind: test
-      rev: 67f698c030f5
+      rev: e4d518e06faa
       updated_at: "2026-12-23"
       code: MCSPM
       file_code: MATSM
       layer: teste
       tags:
         - test
-      evidence_rev: 20078c975af7
-      line_rev: 0baede4b7d17
-      kept_lines: 4-14,17-154
+      evidence_rev: 519f2628db87
+      line_rev: 8c50426978c0
+      kept_lines: 4-14,17-155
     - id: cmd/anchors/ops/migrate.feature
       kind: feature
       rev: a2bc66ce65c0
@@ -5071,7 +5123,7 @@ nodes:
       kept_lines: 7-28
     - id: cmd/anchors/ops/register.go
       kind: code
-      rev: 61f8ad1fd29d
+      rev: fe6304d4131d
       updated_at: "2026-12-23"
       code: OPRGP
       file_code: RGCMC
@@ -5079,9 +5131,9 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: ee9a3881fa59
-      line_rev: 27e1823ff4b8
-      kept_lines: 4-8,10-40
+      evidence_rev: 5d4830fd4e0e
+      line_rev: a388fe6f4da3
+      kept_lines: 4-8,10-41
     - id: cmd/anchors/ops/register.spec.md
       kind: spec
       rev: d4d9f8233d9f
@@ -5098,15 +5150,15 @@ nodes:
       rest_rev: bc92cb00f64e
     - id: cmd/anchors/ops/register_test.go
       kind: test
-      rev: 82d024b4af4a
+      rev: 88849ae0f8fd
       updated_at: "2026-12-23"
       code: OPRGP
       file_code: RGTSB
       layer: teste
       tags:
         - test
-      evidence_rev: 1a3bd2d70725
-      line_rev: 71346fc6431b
+      evidence_rev: e4f99b1161b8
+      line_rev: f98a0451a682
       kept_lines: 4-14,16-35
     - id: cmd/anchors/ops/release_tag.feature
       kind: feature
@@ -24461,6 +24513,10 @@ edges:
         changed_at: "2026-09-28"
         verdict: ok
     - from: 7426c9e3a694
+      to: 069d91cf55a8
+      type: governs
+      origin: declared
+    - from: 7426c9e3a694
       to: 589436fd53e8
       type: governs
       origin: declared
@@ -27350,6 +27406,10 @@ edges:
         validated_to_rev: 6a94dabb0716
         changed_at: "2026-09-28"
         verdict: ok
+    - from: 79e1907e9981
+      to: 069d91cf55a8
+      type: governs
+      origin: declared
     - from: 79e1907e9981
       to: 589436fd53e8
       type: governs
@@ -32323,6 +32383,18 @@ edges:
         validated_to_rev: 1e40201ee63a
         changed_at: "2026-09-28"
         verdict: ok
+    - from: fdb423a39117
+      to: 7b5d16890fce
+      type: tested-by
+      origin: convention
+    - from: 069d91cf55a8
+      to: fdb423a39117
+      type: covered-by
+      origin: convention
+    - from: 069d91cf55a8
+      to: 260de711f7d8
+      type: specifies
+      origin: convention
     - from: 43bd64705ae7
       to: 93b8277a38e2
       type: tested-by

@@ -18,7 +18,7 @@ Feature: MCPServer — anchors mcp, Anchors as MCP tools over stdio
   Scenario: The tools are listed with their schemas
     Given a running server
     When tools are listed
-    Then where, refs, unit_show, check and test_changed come with their required parameters and typed lists
+    Then where, refs, unit_show, check, test_changed and close come with their required parameters and typed lists
 
   @MCSPM-B03 @unit-level
   Scenario: A call runs the command and answers its output

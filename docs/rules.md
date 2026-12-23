@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:c40f2de8ba60ef62 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:965eab6146244984 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2422,6 +2422,20 @@ in `layers/`.
 
 - [CHNGA-E04 — `--from` names no tag of the product, or an output's template cannot be read.](layers/comando.md#chnga--anchors-changelog--the-technical-changelog-printed-or-written)
 
+### [CLSPC — Close — `anchors close`, what is staged closed in one command](layers/comando.md#clspc--close--anchors-close-what-is-staged-closed-in-one-command)
+
+- [CLSPC-B01 — The message is checked the way the commit-msg hook reads it (subject, Bug footer, waivers) before anything runs. A message the hook would refuse stops the close and names each problem. (`messageProblems`)](layers/comando.md#clspc--close--anchors-close-what-is-staged-closed-in-one-command)
+
+- [CLSPC-B02 — The steps, in order: the tests the staged files can break (`anchors test --changed <files>`), when a suite declares `run_changed:`; `anchors touch --staged` and `anchors verify --phase pre-commit --staged --no-record` when the pre-commit Anchors installed is not there; then `git commit -F <message file>`. With the hook, the commit runs the gates itself and they are not run twice. (`closePlan`, `hooksInstalled`, `testsDeclared`)](layers/comando.md#clspc--close--anchors-close-what-is-staged-closed-in-one-command)
+
+- [CLSPC-B03 — Each step runs at the root under a header naming it. The first one that fails stops the close, naming the step and its command, and nothing after it runs. When every step passes, the close says it committed.](layers/comando.md#clspc--close--anchors-close-what-is-staged-closed-in-one-command)
+
+- [CLSPC-B04 — `--dry-run` lists the steps with their command lines and runs none. A first line says how many files are staged, whether tests will run, and whether the commit's hook runs the gates.](layers/comando.md#clspc--close--anchors-close-what-is-staged-closed-in-one-command)
+
+- [CLSPC-E01 — No message, both `-m` and `-F`, or an `-F` file that cannot be read.](layers/comando.md#clspc--close--anchors-close-what-is-staged-closed-in-one-command)
+
+- [CLSPC-E02 — Nothing is staged.](layers/comando.md#clspc--close--anchors-close-what-is-staged-closed-in-one-command)
+
 ### [CDCMC — CodeCommand — a new unit gets an identity code that no other unit in the map already owns, and the codes in use are listed from the map](layers/comando.md#cdcmc--codecommand--a-new-unit-gets-an-identity-code-that-no-other-unit-in-the-map-already-owns-and-the-codes-in-use-are-listed-from-the-map)
 
 - [CDCMC-B01 — With nothing taken, the suggestion for a name is its canonical code.](layers/comando.md#cdcmc--codecommand--a-new-unit-gets-an-identity-code-that-no-other-unit-in-the-map-already-owns-and-the-codes-in-use-are-listed-from-the-map)
@@ -2796,9 +2810,9 @@ in `layers/`.
 
 - [MCSPM-B01 — `initialize` answers the protocol version the client asked for (else `2025-06-18`), the tools capability, the server's name and version, and the instructions. A notification gets no answer, and a blank line is skipped. (`serve`, `handle`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
 
-- [MCSPM-B02 — `tools/list` names each tool with its description and an object schema of its parameters, the required ones listed. A list parameter names its items as strings. The tools are `where`, `refs`, `unit_show`, `check` and `test_changed`. (`mcpTools`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
+- [MCSPM-B02 — `tools/list` names each tool with its description and an object schema of its parameters, the required ones listed. A list parameter names its items as strings. The tools are `where`, `refs`, `unit_show`, `check`, `test_changed` and `close`. (`mcpTools`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
 
-- [MCSPM-B03 — `tools/call` runs the tool's command line: `where <code> --json`, `refs <symbol> --json [--context N]`, `unit show <target> --json`, `check --changed [files] [--gate G]` (the short listing, as text), `test --changed [files] --json`; a list argument, or a single string, gives its non-blank items. It answers the command's output as text. When the command fails, its output and error are marked as an error. (`runSelf`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
+- [MCSPM-B03 — `tools/call` runs the tool's command line: `where <code> --json`, `refs <symbol> --json [--context N]`, `unit show <target> --json`, `check --changed [files] [--gate G]` (the short listing, as text), `test --changed [files] --json`, `close -m <message> [--dry-run]`; a list argument, or a single string, gives its non-blank items. It answers the command's output as text. When the command fails, its output and error are marked as an error. (`runSelf`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
 
 - [MCSPM-B04 — `--list` prints each tool and what it answers, and exits.](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
 

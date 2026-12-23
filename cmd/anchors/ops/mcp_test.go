@@ -66,7 +66,7 @@ func TestMCP_tools(t *testing.T) {
 	t.Run("MCSPM-B02: The tools are listed with their schemas", func(t *testing.T) {})
 	got, _ := session(t, false, `{"jsonrpc":"2.0","id":1,"method":"tools/list"}`)
 	tools := got[0]["result"].(map[string]any)["tools"].([]any)
-	want := map[string]string{"where": "code", "refs": "symbol", "unit_show": "target", "check": "", "test_changed": ""}
+	want := map[string]string{"where": "code", "refs": "symbol", "unit_show": "target", "check": "", "test_changed": "", "close": "message"}
 	if len(tools) != len(want) {
 		t.Fatalf("tools: %v", tools)
 	}
@@ -94,12 +94,13 @@ func TestMCP_call(t *testing.T) {
 		`{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"where","arguments":{}}}`,
 		`{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"check","arguments":{"files":["a.go"," ","b.go"],"gate":"code-conforms"}}}`,
 		`{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"check","arguments":{}}}`,
-		`{"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"test_changed","arguments":{"files":"a.go"}}}`)
+		`{"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"test_changed","arguments":{"files":"a.go"}}}`,
+		`{"jsonrpc":"2.0","id":8,"method":"tools/call","params":{"name":"close","arguments":{"message":"fix: x","dry_run":true}}}`)
 	var lines []string
 	for _, a := range ran {
 		lines = append(lines, strings.Join(a, " "))
 	}
-	if strings.Join(lines, "|") != "where LOGIN-B01 --json|refs Check --json --context 1|unit show src/a.go --json|check --changed a.go b.go --gate code-conforms|check --changed|test --changed a.go --json" {
+	if strings.Join(lines, "|") != "where LOGIN-B01 --json|refs Check --json --context 1|unit show src/a.go --json|check --changed a.go b.go --gate code-conforms|check --changed|test --changed a.go --json|close -m fix: x --dry-run" {
 		t.Errorf("the command lines: %v", lines)
 	}
 	res := got[0]["result"].(map[string]any)
@@ -145,7 +146,7 @@ func TestMCP_list(t *testing.T) {
 	if err := c.Execute(); err != nil {
 		t.Fatal(err)
 	}
-	for _, name := range []string{"where", "refs", "unit_show", "check", "test_changed"} {
+	for _, name := range []string{"where", "refs", "unit_show", "check", "test_changed", "close"} {
 		if !strings.Contains(out.String(), name+" ") {
 			t.Errorf("%s not listed:\n%s", name, out.String())
 		}

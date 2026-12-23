@@ -40,6 +40,7 @@ Before grep or Read for an Anchors code (a unit like LOGIN, a rule like LOGIN-B0
 Before grep for a function, type or name the project defines, call refs: it answers the definition and each use with the lines around, the unit and the tests to run after changing it.
 Before reading the four files of a unit, call unit_show.
 After an edit, call test_changed (impact, run and ingest in one call), then check: no file lists, no reading of saved output.
+To commit, stage the files with git add and call close: message, tests, gates and commit in one call.
 Each tool returns JSON.`
 
 // mcpTools are the tools of this version; each phase adds its own.
@@ -119,6 +120,24 @@ func mcpTools() []mcpTool {
 			Params: []mcpParam{{Name: "files", Type: "array", Description: "the changed files (default: what the worktree changed)"}},
 			Argv: func(a map[string]any) ([]string, error) {
 				return append(append([]string{"test", "--changed"}, strs(a, "files")...), "--json"), nil
+			},
+		},
+		{
+			Name: "close",
+			Description: "Close what is staged in ONE call — use it INSTEAD of checking the message, running the tests, the check and `git commit` one by one. " +
+				"It refuses a message the commit-msg hook would refuse before anything runs, runs the tests the staged files can break, the pre-commit gates (by the commit's hook when installed), and commits. " +
+				"It stops at the first step that fails and answers what it printed. It never stages: `git add` the files first.",
+			Params: []mcpParam{
+				{Name: "message", Type: "string", Description: "the commit message, `type(scope): what changed` and its body", Required: true},
+				{Name: "dry_run", Type: "boolean", Description: "say the steps, run none"},
+			},
+			Argv: func(a map[string]any) ([]string, error) {
+				m, err := need(a, "message")
+				argv := []string{"close", "-m", m}
+				if d, ok := a["dry_run"].(bool); ok && d {
+					argv = append(argv, "--dry-run")
+				}
+				return argv, err
 			},
 		},
 	}

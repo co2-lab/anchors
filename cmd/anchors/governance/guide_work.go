@@ -165,6 +165,15 @@ fix and not a bug.
 
 ## Before committing
 
+` + "`git add`" + ` the files this work changed — only those — and close in one command:
+
+    anchors close -m "<type(scope): what changed>"
+
+It refuses a message the commit-msg hook would refuse before anything runs, runs the tests
+the staged files can break, the pre-commit gates (by the commit's own hook when installed),
+and commits; it stops at the first step that fails, saying which. ` + "`--dry-run`" + ` lists the steps.
+The plugin offers it as the MCP tool ` + "`close`" + `.
+
 ` + "`anchors check`" + ` blocks while a BLOCKING gate has a pending judgment on what this
 commit touched — it is work for THIS commit, and whoever touched the file is the one with
 the context to answer. A non-blocking gate's pending judgment waits in the queue and bars
