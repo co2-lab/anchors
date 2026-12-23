@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:4f52f06129ad8718 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:4375457459b2dab4 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -3531,6 +3531,8 @@ in `layers/`.
 - [CGPCH-B129 — `check --changed` with no file checks the files the worktree changed against HEAD (CMCLC-B13); `--changed <files>` and the files after the flags read as before.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-B130 — By default the check is short: each finding that bars with its detail and the way to its gate's guide, the decisions awaited, one line counting the informative findings by gate (most first, four named), and the verdict. The mirror file ends with the full listing. `--full`, `--summary`, `--only-issues`, `--only-blocking`, `--show-drift`, `--show-skips`, `--gate` and `--json` print as they did. (`printShort`, `printInformativeCount`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
+- [CGPCH-B131 — Among the files after the flags, the map and its signals (`anchors.graph.yaml`, its signals file, a delta of its signals folder) are skipped, never refused and never judged: the pre-commit stages them apart, a delta then living in the index alone, and hands the staged list to the check. (`positionalFiles`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-I01 — The filtering axes are independent: declaring a perspective to skip does not change what phase, category or cost do.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 

@@ -218,6 +218,7 @@ timing-metrics flag's own spec; what the measurement shows is stated here.
 | `CGPCH-B128` | A check run with `--as` another branch than the one checked out (`anchors ready` included) reports only, as `--no-record` does, and says so: the map keeps the stamps of the branch's own gates, and no issue or judgment task is written; `--as` the current branch records as a plain check. |
 | `CGPCH-B129` | `check --changed` with no file checks the files the worktree changed against HEAD (CMCLC-B13); `--changed <files>` and the files after the flags read as before. |
 | `CGPCH-B130` | By default the check is short: each finding that bars with its detail and the way to its gate's guide, the decisions awaited, one line counting the informative findings by gate (most first, four named), and the verdict. The mirror file ends with the full listing. `--full`, `--summary`, `--only-issues`, `--only-blocking`, `--show-drift`, `--show-skips`, `--gate` and `--json` print as they did. (`printShort`, `printInformativeCount`) |
+| `CGPCH-B131` | Among the files after the flags, the map and its signals (`anchors.graph.yaml`, its signals file, a delta of its signals folder) are skipped, never refused and never judged: the pre-commit stages them apart, a delta then living in the index alone, and hands the staged list to the check. (`positionalFiles`) |
 
 ## Invariants
 

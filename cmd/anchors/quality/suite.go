@@ -137,6 +137,13 @@ func positionalFiles(absRoot, command string, args []string) ([]string, error) {
 		args = common.ExpandFolders(absRoot, args, g)
 	}
 	for _, a := range args {
+		// The map and its signals are Anchors' own files, never judged: the pre-commit stages
+		// them apart — a signal delta then lives in the index alone — and hands the staged list
+		// over, so one there is skipped, not refused (measured on this project: a partial
+		// commit was barred by its own delta).
+		if rel := filepath.ToSlash(filepath.Clean(a)); rel == mapx.DefaultPath || rel == mapx.SignalsFile || mapx.IsSignalsPath(rel) {
+			continue
+		}
 		if f, ok := projectFile(absRoot, a); ok {
 			files = append(files, f)
 			continue

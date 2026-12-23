@@ -894,3 +894,9 @@ Feature: CheckGatePipeline — confronts the map's nodes against the declared ga
     Given a project with one finding that bars and two that inform
     When the check runs, then with --full
     Then the screen lists the one that bars and counts the two by gate, the mirror ends with every finding, and --full lists them all
+
+  @CGPCH-B131 @unit-level
+  Scenario: The map and its signals among the files are skipped, even when only the index holds them
+    Given a file of the project, the map and a signal delta that exists in no folder
+    When the check runs with the three after --changed
+    Then it is not refused for an argument that names no file

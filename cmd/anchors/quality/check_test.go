@@ -3153,6 +3153,10 @@ func TestCheckTakesTheFilesAfterItsFlags(t *testing.T) {
 	if strings.Contains(out, "nodes,") {
 		t.Errorf("nothing is judged when an argument would be dropped:\n%s", out)
 	}
+	t.Run("CGPCH-B131: The map and its signals among the files are skipped, even when only the index holds them", func(t *testing.T) {})
+	if _, err := runQ(t, newCheckCmd(), "--root", dir, "--no-record", "--changed", "a.go", "anchors.graph.yaml", "anchors.signals.d/20261223T202451Z-a96f54cf.jsonl"); err != nil && strings.Contains(err.Error(), "name no file") {
+		t.Errorf("the map's own files are skipped, not refused: %v", err)
+	}
 }
 
 func TestCheckShowsAwaitedDecisionsApart(t *testing.T) {
