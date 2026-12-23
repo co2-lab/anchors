@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:be387ef91ccf521a — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:96139251938bbb9f — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -407,6 +407,22 @@ is what the test proves.
 - [A spec's failure rules are listed in every form](layers/apoio.md#lgscl--logscan--finding-the-occurrences-of-declared-failures-in-the-projects-logs) `LGSCL-B09`
 
 - [An invalid alias or timestamp pattern fails the scan](layers/apoio.md#lgscl--logscan--finding-the-occurrences-of-declared-failures-in-the-projects-logs) `LGSCL-E01`
+
+- [An argument resolves to a file, a rule, a unit or nothing](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds) `LKPOU-B01`
+
+- [A unit holds its pieces, rules, citers and open findings](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds) `LKPOU-B02`
+
+- [A rule's places are its spec line, tagged scenarios and tests](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds) `LKPOU-B03`
+
+- [A rule's proof says how it stands](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds) `LKPOU-B04`
+
+- [A rule is answered with its citers](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds) `LKPOU-B05`
+
+- [A citation is a whole word](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds) `LKPOU-B06`
+
+- [A name is defined once and used elsewhere, outside comments](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds) `LKPOU-B07`
+
+- [An unreadable file is left out](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds) `LKPOU-E01`
 
 - [The renames of the steps crossed](layers/apoio.md#lttrs--codeletters--rewriting-the-letter-of-the-codes-of-one-kind-of-unit) `LTTRS-B01`
 
@@ -2518,6 +2534,18 @@ is what the test proves.
 
 - [A place reached through a link is in use when a process works in it](layers/comando.md#ldcms--loadcommand--what-the-machine-lends-its-runs-and-who-holds-it) `LDCMS-B06`
 
+- [initialize answers the server and its instructions](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio) `MCSPM-B01`
+
+- [The tools are listed with their schemas](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio) `MCSPM-B02`
+
+- [A call runs the command and answers its output](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio) `MCSPM-B03`
+
+- [--list prints the tools](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio) `MCSPM-B04`
+
+- [Bad messages are answered and the server goes on](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio) `MCSPM-E01`
+
+- [A missing argument runs nothing](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio) `MCSPM-E02`
+
 - [Both the map and the config reach the current format](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format) `MGCMM-B01`
 
 - [A missing file is reported and the other still migrates](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format) `MGCMM-B02`
@@ -3373,6 +3401,20 @@ is what the test proves.
 - [Reading the backlog changes no issue and no task](layers/comando.md#lcbcl--localbacklog--what-is-still-open-locally-after-a-full-check-said-in-two-lines) `LCBCL-X01`
 
 - [An issue folder that cannot be listed counts as zero](layers/comando.md#lcbcl--localbacklog--what-is-still-open-locally-after-a-full-check-said-in-two-lines) `LCBCL-E01`
+
+- [where answers a rule and a unit](layers/comando.md#lkspl--lookupcommands--anchors-where-anchors-refs-anchors-unit-show) `LKSPL-B01`
+
+- [A unit is printed in short](layers/comando.md#lkspl--lookupcommands--anchors-where-anchors-refs-anchors-unit-show) `LKSPL-B02`
+
+- [refs prints definitions and uses with context](layers/comando.md#lkspl--lookupcommands--anchors-where-anchors-refs-anchors-unit-show) `LKSPL-B03`
+
+- [unit show answers in JSON](layers/comando.md#lkspl--lookupcommands--anchors-where-anchors-refs-anchors-unit-show) `LKSPL-B04`
+
+- [A long list stops at the limit](layers/comando.md#lkspl--lookupcommands--anchors-where-anchors-refs-anchors-unit-show) `LKSPL-B05`
+
+- [A stranger is refused with the way out](layers/comando.md#lkspl--lookupcommands--anchors-where-anchors-refs-anchors-unit-show) `LKSPL-E01`
+
+- [No map, no answer](layers/comando.md#lkspl--lookupcommands--anchors-where-anchors-refs-anchors-unit-show) `LKSPL-E02`
 
 - [The committed map is the one a build of the commit makes](layers/comando.md#mpsyn--mapsyncforcommit--the-commit-carries-the-map-a-build-of-the-commit-makes) `MPSYN-B01`
 

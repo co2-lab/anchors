@@ -9,6 +9,7 @@ import "github.com/spf13/cobra"
 // Register adds ops domain commands to root.
 func Register(root *cobra.Command) {
 	root.AddCommand(newInitCmd())
+	root.AddCommand(newMCPCmd())
 	root.AddCommand(newNewCmd())
 	root.AddCommand(newMigrateCmd())
 	root.AddCommand(newFreezeCmd())

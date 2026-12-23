@@ -1,10 +1,18 @@
 {
   "name": "anchors",
-  "description": "Anchors for Claude Code: the branch's brief at the start of a session, a commit message checked before the gates run, and skills for the usual questions. Needs the anchors CLI on PATH.",
+  "description": "Anchors for Claude Code: the branch's brief at the start of a session, a commit message checked before the gates run, MCP tools that answer from the project's map (where a code lives, who uses a name, what a unit holds), and skills for the usual questions. Needs the anchors CLI on PATH.",
   "author": {
     "name": "co2-lab"
   },
   "homepage": "https://github.com/co2-lab/anchors",
   "repository": "https://github.com/co2-lab/anchors",
-  "license": "BUSL-1.1"
+  "license": "BUSL-1.1",
+  "mcpServers": {
+    "anchors": {
+      "command": "anchors",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
 }

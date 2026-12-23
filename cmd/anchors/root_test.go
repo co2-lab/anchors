@@ -295,11 +295,18 @@ func TestPluginCitesOnlyCommandsThatExist(t *testing.T) {
 		t.Errorf("the marketplace names the plugin at ./plugin: %+v", market)
 	}
 	var manifest struct {
-		Name string `json:"name"`
+		Name       string `json:"name"`
+		MCPServers map[string]struct {
+			Command string   `json:"command"`
+			Args    []string `json:"args"`
+		} `json:"mcpServers"`
 	}
 	readJSON(t, filepath.Join(repo, "plugin", ".claude-plugin", "plugin.json"), &manifest)
 	if manifest.Name != "anchors" {
 		t.Errorf("the plugin's name: %q", manifest.Name)
+	}
+	if s := manifest.MCPServers["anchors"]; s.Command != "anchors" || strings.Join(s.Args, " ") != "mcp" || !registeredNames()["mcp"] {
+		t.Errorf("the plugin starts the MCP server as `anchors mcp`: %+v", manifest.MCPServers)
 	}
 	hooks, err := os.ReadFile(filepath.Join(repo, "plugin", "hooks", "hooks.json"))
 	if err != nil {

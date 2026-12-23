@@ -213,10 +213,18 @@ for it. It needs the anchors CLI on PATH; without it, the plugin does nothing.
 - Before ` + "`git push`" + `: a push with a short timeout is refused, asking for timeout 600000 or the
   background: the pre-push runs the gates, and the call would end before the push.
 - After ` + "`git merge`" + ` or ` + "`git pull`" + `: a reminder to run ` + "`anchors map build`" + ` and commit the map.
-- Skills: ` + "`/anchors:ready`" + `, ` + "`/anchors:why`" + `, ` + "`/anchors:msg`" + `, ` + "`/anchors:retest`" + `, ` + "`/anchors:evidence`" + `,
-  ` + "`/anchors:next`" + `, ` + "`/anchors:unit`" + `.
+- MCP tools, from ` + "`anchors mcp`" + `, each answering JSON from the project's map — call them instead of
+  grep and Read:
+  - ` + "`where`" + `: where a unit or rule code lives — pieces, spec line, scenarios, tests, last proof, citers;
+  - ` + "`refs`" + `: where a name the code defines is defined and used, with the lines around and the tests to run;
+  - ` + "`unit_show`" + `: a unit's pieces, rules and proofs, citers and open findings.
+  Each tool is one permission rule for the host, with no command line to allow.
+- Skills: ` + "`/anchors:find`" + `, ` + "`/anchors:ready`" + `, ` + "`/anchors:why`" + `, ` + "`/anchors:msg`" + `, ` + "`/anchors:retest`" + `,
+  ` + "`/anchors:evidence`" + `, ` + "`/anchors:next`" + `, ` + "`/anchors:unit`" + `.
 
-The hooks call ` + "`anchors agent-guard`" + `; nothing of the project's is in the plugin.
+The hooks call ` + "`anchors agent-guard`" + ` and the tools ` + "`anchors mcp`" + `; nothing of the project's is in
+the plugin. Another MCP host starts the same server with ` + "`anchors mcp`" + ` (` + "`anchors mcp --list`" + ` names
+the tools).
 
 ## Adopting it
 

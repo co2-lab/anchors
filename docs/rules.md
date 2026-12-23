@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:8e3828b77315ad0e — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:caafe5d49ca5d516 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -451,6 +451,24 @@ in `layers/`.
 - [LGSCL-B09 — The `-E` rules a spec catalogues are listed from its headings, table rows and bold bullets. (`SpecFailureCodes`)](layers/apoio.md#lgscl--logscan--finding-the-occurrences-of-declared-failures-in-the-projects-logs)
 
 - [LGSCL-E01 — A declared alias or timestamp is not a valid pattern.](layers/apoio.md#lgscl--logscan--finding-the-occurrences-of-declared-failures-in-the-projects-logs)
+
+### [LKPOU — Lookup — where a code lives, who uses a name, what a unit holds](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds)
+
+- [LKPOU-B01 — `Resolve` says what the argument names: a file of the map (with its unit's code), a rule code whose unit is in the map, a unit's code, or a file's own code (read as its unit's); anything else is `KindNone`. Codes are compared in upper case.](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds)
+
+- [LKPOU-B02 — `UnitOf` lists the unit's pieces ordered spec, feature, test, code, then the rest; each rule its spec declares, in code order, with its places and proof; the lines of the map's files outside the unit that carry the code, in its derived forms too; and the last check's findings on its files that neither passed nor were skipped.](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds)
+
+- [LKPOU-B03 — A rule's places are the first line of its unit's spec that carries the code, the lines of its features tagged `@CODE`, and the lines of its tests that carry the code, each as a whole word.](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds)
+
+- [LKPOU-B04 — A rule's proof is `frozen` when the spec freezes it, `proven` when the spec's fresh proofs prove each of its scenarios, `stale` when its proof is stale, and `unproven` otherwise, with the suites that proved it and when the tests last ran (else when they were ingested).](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds)
+
+- [LKPOU-B05 — `RuleOf` answers the rule from its unit's spec and its citations outside the unit. A unit with no spec has the rule's places and no proof.](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds)
+
+- [LKPOU-B06 — `Citations` match the code as a whole word, so `CODE-B1` does not match `CODE-B10`. Comments are included, and external nodes and the skipped files are left out.](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds)
+
+- [LKPOU-B07 — `RefsOf` finds the name as a whole word outside comments (as `comments:` say them). A line where the dialect's `definition:` captures the name, in any group but `owner`, is a definition, and every other line is a use. Each hit keeps its line as written, `context` lines on each side, its file's unit and kind and, in a test, the nearest rule code above it within 60 lines. The tests of the units that use the name close the answer. With no `definition:` for any file read, the answer says so.](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds)
+
+- [LKPOU-E01 — A file of the map cannot be read.](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds)
 
 ### [LTTRS — CodeLetters — rewriting the letter of the codes of one kind of unit](layers/apoio.md#lttrs--codeletters--rewriting-the-letter-of-the-codes-of-one-kind-of-unit)
 
@@ -2772,6 +2790,20 @@ in `layers/`.
 
 - [LDCMS-B06 — A place a process works in is in use however the path reaches it: the place is confronted by its real path, links resolved, as the system says a process's folder. (`diskGuard`)](layers/comando.md#ldcms--loadcommand--what-the-machine-lends-its-runs-and-who-holds-it)
 
+### [MCSPM — MCPServer — `anchors mcp`, Anchors as MCP tools over stdio](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
+
+- [MCSPM-B01 — `initialize` answers the protocol version the client asked for (else `2025-06-18`), the tools capability, the server's name and version, and the instructions. A notification gets no answer, and a blank line is skipped. (`serve`, `handle`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
+
+- [MCSPM-B02 — `tools/list` names each tool with its description and an object schema of its parameters, the required ones listed. The tools are `where`, `refs` and `unit_show`. (`mcpTools`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
+
+- [MCSPM-B03 — `tools/call` runs the tool's command line: `where <code> --json`, `refs <symbol> --json [--context N]`, `unit show <target> --json`. It answers the command's output as text. When the command fails, its output and error are marked as an error. (`runSelf`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
+
+- [MCSPM-B04 — `--list` prints each tool and what it answers, and exits.](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
+
+- [MCSPM-E01 — A line is not JSON, a method is unknown, or a tool is unknown.](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
+
+- [MCSPM-E02 — A tool's required argument is missing.](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
+
 ### [MGCMM — MigrateCommand — the command the format error promises, bringing the map and the config up to this binary's format](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
 
 - [MGCMM-B01 — One run brings both the map and the config to the binary's current format, each reported as migrated from its old format.](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
@@ -3698,6 +3730,22 @@ in `layers/`.
 
 - [LCBCL-E01 — An issue state folder (or the queue) exists but cannot be listed.](layers/comando.md#lcbcl--localbacklog--what-is-still-open-locally-after-a-full-check-said-in-two-lines)
 
+### [LKSPL — LookupCommands — `anchors where`, `anchors refs`, `anchors unit show`](layers/comando.md#lkspl--lookupcommands--anchors-where-anchors-refs-anchors-unit-show)
+
+- [LKSPL-B01 — `where <code\](layers/comando.md#lkspl--lookupcommands--anchors-where-anchors-refs-anchors-unit-show)
+
+- [LKSPL-B02 — A unit is printed as its pieces, then its rules counted by proof state. `where` lists only the rules not proven. `unit show` gives each rule one line with its state and the lines of its spec, scenarios and tests. Then come the last check's open findings on its files, each with whether it bars, and the citers. (`printUnit`, `ruleLines`)](layers/comando.md#lkspl--lookupcommands--anchors-where-anchors-refs-anchors-unit-show)
+
+- [LKSPL-B03 — `refs <name>` prints the definitions, then the uses. Each hit names its file, line, unit and (in a test) rule, and shows its lines around it, numbered and with the hit marked. The answer ends with the tests of the units that use the name, and says when no `definition:` told definitions apart. A unit or rule code is answered as `where` answers it. `--json` prints `anchors.refs/v1`. (`newRefsCmd`)](layers/comando.md#lkspl--lookupcommands--anchors-where-anchors-refs-anchors-unit-show)
+
+- [LKSPL-B04 — `unit show <file\](layers/comando.md#lkspl--lookupcommands--anchors-where-anchors-refs-anchors-unit-show)
+
+- [LKSPL-B05 — A list longer than `--limit` stops there and says how many more there are, and that `--limit 0` and `--json` give them all. The findings come from the newer of the two last checks, each detail cut to its first line. (`lookupInputs`)](layers/comando.md#lkspl--lookupcommands--anchors-where-anchors-refs-anchors-unit-show)
+
+- [LKSPL-E01 — The argument names nothing in the map, or names a file outside any unit.](layers/comando.md#lkspl--lookupcommands--anchors-where-anchors-refs-anchors-unit-show)
+
+- [LKSPL-E02 — The map cannot be loaded.](layers/comando.md#lkspl--lookupcommands--anchors-where-anchors-refs-anchors-unit-show)
+
 ### [MPSYN — MapSyncForCommit — the commit carries the map a build of the commit makes](layers/comando.md#mpsyn--mapsyncforcommit--the-commit-carries-the-map-a-build-of-the-commit-makes)
 
 - [MPSYN-B01 — After the commit, a full `map build` of the committed files makes exactly the map the hook committed.](layers/comando.md#mpsyn--mapsyncforcommit--the-commit-carries-the-map-a-build-of-the-commit-makes)
@@ -4142,7 +4190,7 @@ in `layers/`.
 
 - [CLRTC-I01 — Every `anchors <command>` that the work guide and the pipeline workflows teach is a registered command.](layers/comando.md#clrtc--cliroot--every-command-passes-through-one-root-that-speaks-the-projects-language-and-honours-the-freeze)
 
-- [CLRTC-I03 — The Claude Code plugin in the repository is whole and cites only what exists: its manifest and the marketplace's parse and name it, its hooks call `anchors agent-guard`, each skill has a name and a description, and every `anchors <command>` a skill or a hook cites is a registered command.](layers/comando.md#clrtc--cliroot--every-command-passes-through-one-root-that-speaks-the-projects-language-and-honours-the-freeze)
+- [CLRTC-I03 — The Claude Code plugin in the repository is whole and cites only what exists: its manifest and the marketplace's parse and name it, the manifest starts the MCP server as `anchors mcp`, its hooks call `anchors agent-guard`, each skill has a name and a description, and every `anchors <command>` a skill or a hook cites is a registered command.](layers/comando.md#clrtc--cliroot--every-command-passes-through-one-root-that-speaks-the-projects-language-and-honours-the-freeze)
 
 - [CLRTC-I02 — Every command that takes several files — a usage that names files and repeats them, such as `<file>...` — reads them as every other does, through `TakesFiles`: separate arguments or a comma-separated list.](layers/comando.md#clrtc--cliroot--every-command-passes-through-one-root-that-speaks-the-projects-language-and-honours-the-freeze)
 

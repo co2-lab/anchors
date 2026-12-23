@@ -43,6 +43,13 @@ waited. The ` + "`gates`" + ` gate fails a PR whose card stayed in ` + "`to-do`"
 ` + "`anchors status`" + ` says where the project is, and ` + "`anchors guide <artifact>`" + ` says
 how to write what you are going to write (spec, code, feature, test).
 
+**Find your way from the map, not with grep.** ` + "`anchors where <code>`" + ` answers where a unit
+or rule code lives — the pieces, the spec line, the scenarios, the tests, the last proof and who
+cites it. ` + "`anchors refs <name>`" + ` answers where a name the code defines is defined and used,
+with the lines around each and the tests to run after changing it. ` + "`anchors unit show <file>`" + `
+answers what reading the unit's four files would. The plugin offers the same as the MCP tools
+` + "`where`" + `, ` + "`refs`" + ` and ` + "`unit_show`" + `.
+
 ## The order: from RIGHT to LEFT
 
 Finish what is furthest along before picking up something new. Half-finished work delivers

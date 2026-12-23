@@ -1038,7 +1038,7 @@ func TestGuide_operations(t *testing.T) {
 		"codes":    {"anchors code <Name>", "--check", "anchors recode", "@code-chosen"},
 		"merge":    {"anchors ready", "anchors brief", "merge drivers", "anchors.progress.md"},
 		"units":    {"derived.files", "kind: code", "@no-code", "anchors map show"},
-		"plugin":   {"anchors agent-guard", "install-hooks --plugin", "anchors@anchors", "ANCHORS_SESSION"},
+		"plugin":   {"anchors agent-guard", "install-hooks --plugin", "anchors@anchors", "ANCHORS_SESSION", "anchors mcp", "unit_show"},
 	} {
 		out := guideOut(t, name)
 		for _, w := range wants {

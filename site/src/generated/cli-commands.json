@@ -160,6 +160,10 @@
     "slug": "docs/cli/commands/map"
   },
   {
+    "label": "anchors mcp",
+    "slug": "docs/cli/commands/mcp"
+  },
+  {
     "label": "anchors merge-board-state",
     "slug": "docs/cli/commands/merge-board-state"
   },
@@ -236,6 +240,10 @@
     "slug": "docs/cli/commands/recode"
   },
   {
+    "label": "anchors refs",
+    "slug": "docs/cli/commands/refs"
+  },
+  {
     "label": "anchors release",
     "slug": "docs/cli/commands/release"
   },
@@ -308,6 +316,10 @@
     "slug": "docs/cli/commands/unblock"
   },
   {
+    "label": "anchors unit",
+    "slug": "docs/cli/commands/unit"
+  },
+  {
     "label": "anchors verify",
     "slug": "docs/cli/commands/verify"
   },
@@ -318,6 +330,10 @@
   {
     "label": "anchors watch",
     "slug": "docs/cli/commands/watch"
+  },
+  {
+    "label": "anchors where",
+    "slug": "docs/cli/commands/where"
   },
   {
     "label": "anchors work",
