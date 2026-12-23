@@ -89,10 +89,12 @@ type File struct {
 	Groups  []*Group  `json:"groups,omitempty"`
 	Demands []*Demand `json:"demands"`
 
-	root    string            // the project it was loaded from; empty when parsed alone
-	taken   map[string]bool   // the codes the project's files hold, read when a code is generated
-	legacy  bool              // read in format v1, not converted yet
-	renamed map[string]string // the conversion's old → new, when Load converted it
+	root     string               // the project it was loaded from; empty when parsed alone
+	taken    map[string]bool      // the codes the project's files hold, read when a code is generated
+	legacy   bool                 // read in format v1, not converted yet
+	keepV1   bool                 // converted when read, written back in v1 until Convert
+	renamed  map[string]string    // the conversion's old → new, when it was converted
+	v1Titles map[*Stage][2]string // a stage's title as read, and as the conversion left it
 }
 
 // ErrEdited is the error of a progress file whose content does not match its sum: it was
@@ -311,6 +313,9 @@ func ratio(done, total float64) string {
 // Render writes the file: the percentages computed from the weights, and the sum of the
 // content on the last line.
 func Render(f *File) string {
+	if f.keepV1 {
+		return renderV1(f)
+	}
 	unit := f.Unit
 	if unit == "" {
 		unit = DefaultUnit
@@ -430,6 +435,17 @@ func (f *File) CountedTasks() []*Task {
 // applies the change, and writes it whole and atomically — so two agents changing it at
 // once lose nothing of each other's. The unit is the project's.
 func Update(root, unit string, change func(*File) error) error {
+	return update(root, unit, false, change)
+}
+
+// Convert writes a file of format v1 with the codes, and records old → new for each demand
+// and stage in anchors.renames.yaml: the conversion `anchors migrate` makes, and only it. Until
+// then the other commands write the file back in v1.
+func Convert(root, unit string) error {
+	return update(root, unit, true, func(*File) error { return nil })
+}
+
+func update(root, unit string, convert bool, change func(*File) error) error {
 	if err := os.MkdirAll(filepath.Join(root, ".anchors"), 0o755); err != nil {
 		return err
 	}
@@ -448,6 +464,10 @@ func Update(root, unit string, change func(*File) error) error {
 	if unit != "" {
 		f.Unit = unit
 	}
+	recorded := convert && f.keepV1
+	if convert {
+		f.keepV1 = false
+	}
 	tmp := fmt.Sprintf("%s.%d.tmp", Path(root), os.Getpid())
 	if err := os.WriteFile(tmp, []byte(Render(f)), 0o644); err != nil {
 		return err
@@ -455,7 +475,10 @@ func Update(root, unit string, change func(*File) error) error {
 	if err := os.Rename(tmp, Path(root)); err != nil {
 		return err
 	}
-	// The first write after the conversion records the way from the old ids to the new.
+	// The conversion records the way from the old ids to the new.
+	if !recorded {
+		return nil
+	}
 	return recordRenames(root, f.renamed)
 }
 

@@ -18,8 +18,9 @@ Each item is named by the codes the project already uses, its kind in the id's s
   CHKOP-W01   a stage — the plan's phase
   CHKOP-K12   a task, under its demand's code
   G-01        a group
-An id of the old format (D13, D13.S1, D13.T310) is still accepted, said with its new one: the
-file is converted when it is read, and anchors.renames.yaml keeps the way from each old id.
+An id of the old format (D13, D13.S1, D13.T310) is still accepted, said with its new one. A file
+of the old format is read with the codes and written back as it was; 'anchors migrate' converts
+it, and anchors.renames.yaml keeps the way from each old id.
 
   anchors progress add demand "Checkout" --plan plans/0012-checkout.md
   anchors progress add stage CHKOP "Payment"

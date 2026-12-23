@@ -179,6 +179,7 @@ func (f *File) Upgrade(root string) map[string]string {
 		f.taken = projectCodes(root)
 	}
 	renamed := map[string]string{}
+	f.v1Titles = map[*Stage][2]string{}
 	old := f.Demands
 	f.Demands = nil
 	for _, d := range old {
@@ -216,6 +217,7 @@ func (f *File) Upgrade(root string) map[string]string {
 					taken[n] = true
 					s.num, s.ID = n, m[1]
 					if t := strings.TrimSpace(m[3]); t != "" {
+						f.v1Titles[s] = [2]string{s.Title, t}
 						s.Title = t
 					}
 					renamed[wasS] = s.ID
@@ -224,11 +226,15 @@ func (f *File) Upgrade(root string) map[string]string {
 			}
 			rest = append(rest, s)
 		}
+		// The others take the numbers after the coded ones, as a stage added later does: the
+		// same file read again gives each the same code.
+		next := 0
+		for n := range taken {
+			next = max(next, n)
+		}
 		for _, s := range rest {
-			n := 1
-			for taken[n] {
-				n++
-			}
+			next++
+			n := next
 			taken[n] = true
 			wasS := s.ID
 			s.num, s.ID = n, stageID(d.ID, n)
@@ -244,8 +250,81 @@ func (f *File) Upgrade(root string) map[string]string {
 		}
 	}
 	f.legacy = false
+	f.keepV1 = true
 	f.renamed = renamed
 	return renamed
+}
+
+// renderV1 writes a converted file back in format v1, under the ids it was read with: only
+// `anchors migrate` writes it with the codes (Convert), so a project whose other tools still
+// read v1 converts when it chooses. A demand or a stage added since takes the next old number;
+// a stage keeps the title it was read with while nobody renamed it.
+func renderV1(f *File) string {
+	inv := map[string]string{}
+	maxD := 0
+	maxS := map[string]int{}
+	for old, now := range f.renamed {
+		inv[now] = old
+		m := v1IDRE.FindStringSubmatch(old)
+		if m == nil {
+			continue
+		}
+		n, _ := strconv.Atoi(m[1])
+		maxD = max(maxD, n)
+		if m[2] == "S" {
+			sn, _ := strconv.Atoi(m[3])
+			d := "D" + pad2(m[1])
+			maxS[d] = max(maxS[d], sn)
+		}
+	}
+	unit := f.Unit
+	if unit == "" {
+		unit = DefaultUnit
+	}
+	var b strings.Builder
+	b.WriteString(headerLineV1 + "\n")
+	done, total := Totals(f.AllTasks())
+	b.WriteString("# Progress — " + ratio(done, total) + " " + unit + ")\n")
+	line := func(t *Task, d string) string {
+		l := taskLine(t)
+		return strings.Replace(l, t.ID, fmt.Sprintf("%s.T%d", d, t.num), 1)
+	}
+	for _, d := range f.Demands {
+		od, ok := inv[d.ID]
+		if !ok {
+			maxD++
+			od = fmt.Sprintf("D%02d", maxD)
+		}
+		b.WriteString("\n")
+		dd, dt := Totals(d.AllTasks())
+		plan := ""
+		if d.Plan != "" {
+			plan = " (plan: " + d.Plan + ")"
+		}
+		b.WriteString("## " + od + " — " + d.Title + plan + " — " + ratio(dd, dt) + ")\n")
+		for _, t := range d.Tasks {
+			b.WriteString(line(t, od) + "\n")
+		}
+		for _, s := range d.Stages {
+			os, ok := inv[s.ID]
+			if !ok {
+				maxS[od]++
+				os = fmt.Sprintf("%s.S%d", od, maxS[od])
+			}
+			title := s.Title
+			if v, ok := f.v1Titles[s]; ok && v[1] == s.Title {
+				title = v[0]
+			}
+			sd, stt := Totals(s.Tasks)
+			b.WriteString("### " + os + " — " + title + " — " + ratio(sd, stt) + ")\n")
+			for _, t := range s.Tasks {
+				b.WriteString(line(t, od) + "\n")
+			}
+		}
+	}
+	b.WriteString("\n")
+	content := b.String()
+	return content + "<!-- anchors:progress sum=" + sumOf(content) + " -->\n"
 }
 
 // barePhaseRE is a stage title that starts with a phase's number alone: `W01 — Base`.

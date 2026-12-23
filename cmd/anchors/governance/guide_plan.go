@@ -95,7 +95,8 @@ THE PROGRESS NAMES THE WORK BY THE PLAN'S CODES — one identity, the one the pl
 commits already cite: the demand is the plan's code ('CHKOP'), a stage is the plan's phase
 ('CHKOP-W01'), a task is the demand's code and the task letter ('CHKOP-K12'), a group is
 'G-01'. The kind is in the id's shape. An old id (D13, D13.S1, D13.T310) still works, said with
-its new one; 'anchors migrate' converts the file and records old → new in anchors.renames.yaml.
+its new one; a file of the old format is written back as it was until 'anchors migrate' converts
+it and records old → new in anchors.renames.yaml (groups need the converted file).
 
 GROUPS are views the project organizes its work in — a product of a monorepo, a version, a
 team —, at any level the project needs: 'anchors progress add group "<title>" [--in G-01]',

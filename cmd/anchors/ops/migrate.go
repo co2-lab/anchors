@@ -195,7 +195,8 @@ running it again changes nothing.
 			}
 			mudou = mudou || len(moved) > 0
 			// The progress file of format v1: no format step either — converted to the codes
-			// when it is written, its old → new recorded in anchors.renames.yaml.
+			// here only (the other commands write it back in v1), old → new recorded in
+			// anchors.renames.yaml.
 			if b, err := os.ReadFile(progress.Path(absRoot)); err == nil && progress.IsLegacyFile(string(b)) {
 				f, err := progress.Load(absRoot)
 				if err != nil {
@@ -205,7 +206,7 @@ running it again changes nothing.
 				if dryRun {
 					fmt.Printf("✓ %s would be converted to the codes: %d demand(s), their stages and tasks, old → new in %s\n", progress.FileName, n, progress.RenamesFile)
 				} else {
-					if err := progress.Update(absRoot, cfg.ProgressUnit(), func(*progress.File) error { return nil }); err != nil {
+					if err := progress.Convert(absRoot, cfg.ProgressUnit()); err != nil {
 						return err
 					}
 					fmt.Printf("✓ %s converted to the codes: %d demand(s), their stages and tasks — old → new recorded in %s\n", progress.FileName, n, progress.RenamesFile)

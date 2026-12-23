@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:324a53a3ded945fe — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:3dec0a7c460853a3 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior

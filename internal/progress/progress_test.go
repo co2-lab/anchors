@@ -731,10 +731,38 @@ func TestUpgrade_v1ToCodes(t *testing.T) {
 		t.Fatalf("demands %s %s", f.Demands[0].ID, f.Demands[1].ID)
 	}
 	st := f.Demands[0].Stages
-	if st[0].ID != "CHKOP-W01" || st[0].Title != "Foundation" || st[1].ID != "CHKOP-W02" || st[2].ID != "CHKOP-W04" || st[2].Title != "By number" || st[1].Tasks[0].ID != "CHKOP-K02" || f.Task("CHKOP-K01").State != Done {
+	if st[0].ID != "CHKOP-W01" || st[0].Title != "Foundation" || st[1].ID != "CHKOP-W05" || st[2].ID != "CHKOP-W04" || st[2].Title != "By number" || st[1].Tasks[0].ID != "CHKOP-K02" || f.Task("CHKOP-K01").State != Done {
 		t.Errorf("stages %+v %+v", st[0], st[1])
 	}
+	// Any other command writes it back in v1, as it was read, its changes under the old ids.
+	orig, _ := os.ReadFile(Path(root))
 	if err := Update(root, "", func(*File) error { return nil }); err != nil {
+		t.Fatal(err)
+	}
+	if b, _ := os.ReadFile(Path(root)); string(b) != string(orig) {
+		t.Errorf("written back the same:\n%s\n---\n%s", orig, b)
+	}
+	if err := Update(root, "", func(f *File) error {
+		if _, err := f.AddGroup("x", ""); err == nil {
+			t.Error("a v1 file holds no group")
+		}
+		s, _ := f.AddStage("CHKOP", "Later")
+		_, err := f.AddTask(s, "late", 1, false)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if b, _ := os.ReadFile(Path(root)); !strings.Contains(string(b), "### D01.S4 — Later — 0% (0/1)\n- [ ] D01.T3 — late · 1\n") || !IsLegacyFile(string(b)) {
+		t.Errorf("a stage added under the old ids:\n%s", b)
+	}
+	if _, err := os.Stat(filepath.Join(root, RenamesFile)); err == nil {
+		t.Error("nothing is recorded until the conversion")
+	}
+	if f, _ := Load(root); f.Task("CHKOP-K03") == nil || f.Demand("CHKOP").Stages[3].ID != "CHKOP-W06" {
+		t.Errorf("read again, the same codes: %+v", f.Demand("CHKOP").Stages)
+	}
+	// The conversion writes the codes and records the way.
+	if err := Convert(root, ""); err != nil {
 		t.Fatal(err)
 	}
 	b, _ := os.ReadFile(Path(root))
@@ -742,7 +770,7 @@ func TestUpgrade_v1ToCodes(t *testing.T) {
 		t.Errorf("written in v2:\n%s", b)
 	}
 	rec := RecordedRenames(root)
-	if rec["D01"] != "CHKOP" || rec["D01.S2"] != "CHKOP-W02" || rec["D02"] != "BGSUX" {
+	if rec["D01"] != "CHKOP" || rec["D01.S2"] != "CHKOP-W05" || rec["D02"] != "BGSUX" {
 		t.Errorf("recorded %v", rec)
 	}
 	g, _ := Load(root)

@@ -401,7 +401,9 @@ func TestProgressCmd_oldID(t *testing.T) {
 	if f, _ := progress.Load(root); f.Task("BGSUX-K01").State != progress.Done {
 		t.Error("the task it names now is done")
 	}
-	// Once written, the old id resolves through the record.
+	if b, _ := os.ReadFile(progress.Path(root)); !progress.IsLegacyFile(string(b)) || !strings.Contains(string(b), "- [x] D01.T1 — flaky") {
+		t.Errorf("written back in v1 until anchors migrate:\n%s", b)
+	}
 	if out := mustProg(t, root, "reopen", "D01.T1"); !strings.Contains(out, "BGSUX-K01 reopened") {
 		t.Errorf("said: %s", out)
 	}

@@ -58,6 +58,9 @@ func (f *File) Group(id string) *Group {
 
 // AddGroup adds a group, at the top or inside another, and gives its id.
 func (f *File) AddGroup(title, parent string) (string, error) {
+	if f.keepV1 {
+		return "", fmt.Errorf("%s is of format v1, which holds no group — `anchors migrate` converts it to the codes", FileName)
+	}
 	if err := checkText("title", title); err != nil {
 		return "", err
 	}

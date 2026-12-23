@@ -143,8 +143,8 @@ Feature: DemandLedger — the project's progress file
   @DMLDD-B21 @unit-level
   Scenario: A file of format v1 is converted to the codes
     Given a file of format v1 with a demand on a plan with a code, its stage of the plan's first phase and a stage of no phase, and a demand of no plan
-    When the project loads it and writes it
-    Then the demands take the plan's code and a generated one, the stages the phase's code and the next free number, the tasks their numbers under the codes, the renames file records each old demand and stage, and an old task id resolves to its new one
+    When the project loads it, writes it with a change, and converts it
+    Then the demands take the plan's code and a generated one, the stages the phase's code and the numbers after the coded ones, the tasks their numbers under the codes, the writes keep v1 under the old ids with no group and no record, and the conversion writes the codes, the renames file records each old demand and stage, and an old task id resolves to its new one
 
   @DMLDD-B22 @unit-level
   Scenario: A group gathers work at any level and counts each task once
