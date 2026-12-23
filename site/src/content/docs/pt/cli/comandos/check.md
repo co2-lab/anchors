@@ -32,6 +32,10 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 feature branch that runs few gates is checked as the branch it merges into. With --base,
 --as base takes the base's name. 'anchors ready' is the short form of both.
 
+By default the screen is SHORT: each finding that bars, with its way out, one line counting
+what only informs, and the verdict; the mirror (.anchors/check-*.txt) ends with the full
+listing, and --full prints it on the screen.
+
 --summary counts the findings by gate and by file instead of listing each; --gate <name>
 runs only that gate and lists its findings in full; --only-blocking lists only what bars.
 
@@ -61,6 +65,7 @@ anchors check [flags]
 | `--deterministic` |  | runs only the computable gates (skips the AI-judgment ones) — the pre-commit mode |
 | `--fail-fast` |  | confronts Anchors' own checks, then the fast tools, then the slow ones, and stops at the first group with a failure that blocks |
 | `--fix` |  | self-healer: applies the automatic repairs (e.g. fixes updated_at) before confronting |
+| `--full` |  | list every gate and every finding, informative ones included — without it the screen shows what bars and counts the rest (the mirror file always keeps the full listing) |
 | `--gate` |  | run only these gates (name or id; repeatable or comma-separated), and list their findings |
 | `--head` |  | with --base auto: the branch being judged (default $GITHUB_HEAD_REF, $GITHUB_REF_NAME, the branch checked out) |
 | `--index` |  | the gates read the files as the git index has them — what the commit records (the pre-commit mode) |

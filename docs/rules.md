@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:caafe5d49ca5d516 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:b0bd2048cd2543fd — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2794,9 +2794,9 @@ in `layers/`.
 
 - [MCSPM-B01 — `initialize` answers the protocol version the client asked for (else `2025-06-18`), the tools capability, the server's name and version, and the instructions. A notification gets no answer, and a blank line is skipped. (`serve`, `handle`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
 
-- [MCSPM-B02 — `tools/list` names each tool with its description and an object schema of its parameters, the required ones listed. The tools are `where`, `refs` and `unit_show`. (`mcpTools`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
+- [MCSPM-B02 — `tools/list` names each tool with its description and an object schema of its parameters, the required ones listed. A list parameter names its items as strings. The tools are `where`, `refs`, `unit_show`, `check` and `test_changed`. (`mcpTools`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
 
-- [MCSPM-B03 — `tools/call` runs the tool's command line: `where <code> --json`, `refs <symbol> --json [--context N]`, `unit show <target> --json`. It answers the command's output as text. When the command fails, its output and error are marked as an error. (`runSelf`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
+- [MCSPM-B03 — `tools/call` runs the tool's command line: `where <code> --json`, `refs <symbol> --json [--context N]`, `unit show <target> --json`, `check --changed [files] [--gate G]` (the short listing, as text), `test --changed [files] --json`; a list argument, or a single string, gives its non-blank items. It answers the command's output as text. When the command fails, its output and error are marked as an error. (`runSelf`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
 
 - [MCSPM-B04 — `--list` prints each tool and what it answers, and exits.](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
 
@@ -3506,6 +3506,8 @@ in `layers/`.
 
 - [CGPCH-B129 — `check --changed` with no file checks the files the worktree changed against HEAD (CMCLC-B13); `--changed <files>` and the files after the flags read as before.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
+- [CGPCH-B130 — By default the check is short: each finding that bars with its detail and the way to its gate's guide, the decisions awaited, one line counting the informative findings by gate (most first, four named), and the verdict. The mirror file ends with the full listing. `--full`, `--summary`, `--only-issues`, `--only-blocking`, `--show-drift`, `--show-skips`, `--gate` and `--json` print as they did. (`printShort`, `printInformativeCount`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
 - [CGPCH-I01 — The filtering axes are independent: declaring a perspective to skip does not change what phase, category or cost do.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-I02 — The version warning compares by equality, never by order: two different names always warn and two equal names never do.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
@@ -4051,6 +4053,12 @@ in `layers/`.
 - [STPRS-B19 — A mutation suite may declare `nothing_to_mutate`, a regular expression over the run's output: a targeted run that passes, writes no report and says it records each file it was handed as measured at its revision, with no mutant — for a tool that writes no report when it finds nothing to mutate; a report that omits the file already records it. A report the run did write is ingested as always. (`standInReport`, `saidNothingToMutate`, `execAtRootTail`)](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map)
 
 - [STPRS-B20 — `test --changed` with no file runs the impact path of the files the worktree changed against HEAD (CMCLC-B13): impact, run and ingest in one command.](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map)
+
+- [STPRS-B21 — By default each run's output goes to `.anchors/<command>-<workspace>-<layer>[-<scope>].log`. The screen gets one line per run with its result, the counts its JUnit report gives, the seconds and the log, then each failing test with its file and the first 8 lines of its message. `--full` streams the output live and prints no such line. (`execSuite`, `reportRun`, `printRun`)](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map)
+
+- [STPRS-B22 — A failed run whose report names no failing test (none written, none read) shows the last 30 lines of its output.](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map)
+
+- [STPRS-B23 — `--json` prints `anchors.<command>/v1` when the command ends — each run's workspace, layer, scope, command, result, counts, seconds, failures, tail and log —, with everything else written to stderr.](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map)
 
 - [STPRS-B12 — An incremental run hands each suite only the impact files its `paths:` cover; a suite the impact path does not reach says so and runs nothing.](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map)
 
@@ -8543,6 +8551,8 @@ in `layers/`.
 - [CHLGC-B06 — The tree line reads `clean` for zero modified files, `1 modified file` for one, and `N modified file(s)` for more.](layers/infra.md#chlgc--checklog--the-checks-output-mirrored-to-a-file-so-it-can-be-reread-without-re-running)
 
 - [CHLGC-B07 — The last result of a scope is kept as JSON in `.anchors/check-last-all.json` or `.anchors/check-last-changed.json`, written beside and moved over the file so a reader never sees half of it; reading a scope no check wrote says it does not exist. (`LastName`, `LastPath`, `WriteLast`, `ReadLast`)](layers/infra.md#chlgc--checklog--the-checks-output-mirrored-to-a-file-so-it-can-be-reread-without-re-running)
+
+- [CHLGC-B08 — What the mirror is told to keep is written to the file alone, after everything the command printed, once however many times it is closed. (`Keep`)](layers/infra.md#chlgc--checklog--the-checks-output-mirrored-to-a-file-so-it-can-be-reread-without-re-running)
 
 - [CHLGC-I01 — The two scopes never overwrite each other: a changed-files check leaves the full snapshot intact.](layers/infra.md#chlgc--checklog--the-checks-output-mirrored-to-a-file-so-it-can-be-reread-without-re-running)
 

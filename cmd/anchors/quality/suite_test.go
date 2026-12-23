@@ -5,6 +5,7 @@
 package quality
 
 import (
+	"encoding/json"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -841,5 +842,68 @@ func TestSuiteChangedAloneTakesTheDiff(t *testing.T) {
 	}
 	if got, _ := os.ReadFile(filepath.Join(dir, "got.txt")); strings.Contains(string(got), "FULL") || !strings.Contains(string(got), "a") {
 		t.Errorf("the impact path of the changed file ran: %q", got)
+	}
+}
+
+const failingSuite = suiteLayers + `tests:
+  - layer: unit
+    run: "echo RUNNER-NOISE; printf '<testsuite><testcase name=\"A-B01: ok\"/><testcase name=\"A-B02: bad\" file=\"a_test.go\"><failure message=\"boom\">want 1 got 2</failure></testcase><testcase name=\"A-B03: later\"><skipped/></testcase></testsuite>' > out/junit.xml; exit 1"
+    junit: "out/junit.xml"
+`
+
+func TestSuiteShortByDefault(t *testing.T) {
+	t.Run("STPRS-B21: The runner's output goes to a log and the screen gets the suite's line and its failures", func(t *testing.T) {})
+	files := suiteFiles()
+	files["out/.keep"] = ""
+	dir := qProject(t, failingSuite, files, suiteGraph())
+	out, err := runQ(t, newTestCmd(), "--root", dir)
+	if err == nil {
+		t.Fatal("the failing suite fails the command")
+	}
+	if strings.Contains(out, "\nRUNNER-NOISE\n") {
+		t.Errorf("the runner's output stays off the screen:\n%s", out)
+	}
+	for _, want := range []string{"✗ [unit] 1 failed, 1 passed, 1 skipped", "output: .anchors/test-unit.log", "  ✗ A-B02: bad (a_test.go)", "boom", "want 1 got 2"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("missing %q:\n%s", want, out)
+		}
+	}
+	if log, _ := os.ReadFile(filepath.Join(dir, ".anchors", "test-unit.log")); !strings.Contains(string(log), "RUNNER-NOISE") {
+		t.Errorf("the log keeps the whole output: %q", log)
+	}
+	out, _ = runQ(t, newTestCmd(), "--root", dir, "--full")
+	if !strings.Contains(out, "\nRUNNER-NOISE\n") || strings.Contains(out, "✗ [unit]") {
+		t.Errorf("--full streams the runner:\n%s", out)
+	}
+}
+
+func TestSuiteShort_noReport(t *testing.T) {
+	t.Run("STPRS-B22: A failed run whose report names no test shows the end of its output", func(t *testing.T) {})
+	yaml := suiteLayers + `tests:
+  - layer: unit
+    run: "echo compile error at a.go:3; exit 2"
+`
+	dir := qProject(t, yaml, suiteFiles(), suiteGraph())
+	out, _ := runQ(t, newTestCmd(), "--root", dir)
+	if !strings.Contains(out, "✗ [unit] no report read") || !strings.Contains(out, "the end of the output:\n    compile error at a.go:3") {
+		t.Errorf("the end of the output:\n%s", out)
+	}
+}
+
+func TestSuiteJSON(t *testing.T) {
+	t.Run("STPRS-B23: --json prints anchors.test/v1 alone on stdout", func(t *testing.T) {})
+	files := suiteFiles()
+	files["out/.keep"] = ""
+	dir := qProject(t, failingSuite, files, suiteGraph())
+	out, _ := runQ(t, newTestCmd(), "--root", dir, "--json")
+	var got struct {
+		Protocol string     `json:"protocol"`
+		Suites   []suiteRun `json:"suites"`
+	}
+	if err := json.Unmarshal([]byte(out), &got); err != nil {
+		t.Fatalf("stdout is the JSON alone: %v\n%s", err, out)
+	}
+	if got.Protocol != "anchors.test/v1" || len(got.Suites) != 1 || got.Suites[0].OK || got.Suites[0].Failed != 1 || got.Suites[0].Failures[0].Name != "A-B02: bad" || got.Suites[0].Log != ".anchors/test-unit.log" {
+		t.Errorf("%+v", got)
 	}
 }

@@ -7,6 +7,7 @@ package checklog
 import (
 	"errors"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"strings"
@@ -191,4 +192,26 @@ func TestLastResultIsKeptWhole(t *testing.T) {
 	if _, err := ReadLast(root, false); !errors.Is(err, os.ErrNotExist) {
 		t.Errorf("a scope no check wrote does not exist: %v", err)
 	}
+}
+
+func TestMirrorKeepsATail(t *testing.T) {
+	t.Run("CHLGC-B08: The file keeps a tail the screen never shows", func(t *testing.T) {})
+	dir := t.TempDir()
+	r, w, _ := os.Pipe()
+	orig := os.Stdout
+	os.Stdout = w
+	e := Open(dir, false, "")
+	e.Keep("TAIL\n")
+	fmt.Println("SHOWN")
+	e.Close()
+	e.Close()
+	os.Stdout = orig
+	w.Close()
+	screen, _ := io.ReadAll(r)
+	file, _ := os.ReadFile(e.Path())
+	if string(screen) != "SHOWN\n" || string(file) != "SHOWN\nTAIL\n" {
+		t.Errorf("screen %q, file %q", screen, file)
+	}
+	var nilMirror *Mirror
+	nilMirror.Keep("x")
 }

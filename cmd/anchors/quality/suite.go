@@ -201,13 +201,30 @@ func newSuiteCommand(cs suiteCommand) *cobra.Command {
 	var root, target, then string
 	var workspaces, changed, escopos []string
 	var budget time.Duration
-	var all bool
+	var all, full, asJSON bool
 	var picked runSelection
 	cmd := &cobra.Command{
 		Use:   cs.nome + " [layers...]",
 		Short: cs.curto,
 		Long:  cs.usoLongo,
 		RunE: func(cmd *cobra.Command, args []string) error {
+			view = suiteView{short: !full}
+			if asJSON {
+				// The answer is the only thing on stdout: what the run says goes to stderr.
+				out := os.Stdout
+				os.Stdout = os.Stderr
+				defer func() {
+					os.Stdout = out
+					runs := view.runs
+					if runs == nil {
+						runs = []suiteRun{}
+					}
+					_ = printJSON(out, struct {
+						Protocol string     `json:"protocol"`
+						Suites   []suiteRun `json:"suites"`
+					}{"anchors." + cs.nome + "/v1", runs})
+				}()
+			}
 			absRoot, err := config.AbsRoot(root)
 			if err != nil {
 				return err
@@ -345,6 +362,8 @@ func newSuiteCommand(cs suiteCommand) *cobra.Command {
 	cmd.Flags().BoolVar(&picked.IncludePassing, "include-passing", false, "mutation: also run stale files at the minimum or above (a test run takes every stale file by default); with --include-fresh, fresh passing files too")
 	cmd.Flags().BoolVar(&picked.SkipUnmeasured, "skip-unmeasured", false, "leave out the files never measured (by default they run)")
 	cmd.Flags().DurationVar(&budget, "budget", 0, "run the files FASTEST FIRST, in batches through `run_changed:`, until this much time is spent (e.g. 60s, 10m); the rest is left for a later run. The order comes from the times recorded by earlier runs; files never timed go last")
+	cmd.Flags().BoolVar(&full, "full", false, "stream the runner's output live; without it each run's output goes to .anchors/"+cs.nome+"-<layer>.log and the screen gets one line per suite, with the failing tests and their message")
+	cmd.Flags().BoolVar(&asJSON, "json", false, "print anchors."+cs.nome+"/v1 when it ends — each suite's command, result, counts, failures and log —, everything else going to stderr")
 	cmd.Flags().StringVar(&then, "then", "", "on PASSING, chains Anchors commands: `check`, `coverage` (separate by comma). Opt-in — without this, it runs and stops")
 	return cmd
 }
@@ -394,7 +413,7 @@ func runSuites(cs suiteCommand, suites []config.Suite, absRoot, target string, a
 			release := admitRun(absRoot, task, s, batch)
 			inicio := time.Now()
 			sampler := sampleLoad()
-			said, errRun := execAtRootTail(linha, absRoot)
+			said, logPath, errRun := execSuite(cs, s, linha, absRoot)
 			peak, measured := sampler.Stop()
 
 			// A ingestão acontece MESMO se o comando saiu != 0, e essa é a regra menos
@@ -436,6 +455,7 @@ func runSuites(cs suiteCommand, suites []config.Suite, absRoot, target string, a
 					errRun = nil
 				}
 			}
+			reportRun(s, linha, absRoot, junit, said, logPath, inicio, errRun)
 			if errRun != nil {
 				return fmt.Errorf("layer %q failed: %w", s.Layer, errRun)
 			}

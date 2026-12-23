@@ -531,7 +531,7 @@ func TestCheckAllReportsWithoutRecording(t *testing.T) {
 	dir := qProject(t, checkYAML, checkFiles(), checkGraph())
 	before := readQ(t, filepath.Join(dir, mapx.DefaultPath))
 
-	out, err := runQ(t, newCheckCmd(), "--root", dir, "--all", "--no-record")
+	out, err := runQ(t, newCheckCmd(), "--root", dir, "--all", "--no-record", "--full")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -3168,7 +3168,7 @@ func TestCheckShowsAwaitedDecisionsApart(t *testing.T) {
 	graph := &mapx.Graph{Nodes: []mapx.Node{{ID: "a.spec.md", Kind: mapx.KindSpec}}}
 
 	dir := qProject(t, yaml(""), files, graph)
-	out, err := runQ(t, newCheckCmd(), "--root", dir, "--all", "--no-record")
+	out, err := runQ(t, newCheckCmd(), "--root", dir, "--all", "--no-record", "--full")
 	if err == nil {
 		t.Errorf("on a blocking gate the awaited decision bars:\n%s", out)
 	}
@@ -3182,7 +3182,7 @@ func TestCheckShowsAwaitedDecisionsApart(t *testing.T) {
 	}
 
 	dir = qProject(t, yaml("    severity:\n      awaiting: inform\n"), files, graph)
-	out, err = runQ(t, newCheckCmd(), "--root", dir, "--all", "--no-record")
+	out, err = runQ(t, newCheckCmd(), "--root", dir, "--all", "--no-record", "--full")
 	if err != nil {
 		t.Errorf("lowered to inform, the check passes: %v\n%s", err, out)
 	}
@@ -3371,7 +3371,7 @@ func TestCheckRunsTheImplicitGateUndeclared(t *testing.T) {
 	config.ImplicitGates = []string{"code-conforms"}
 	t.Cleanup(func() { config.ImplicitGates = prev })
 	dir := qProject(t, checkYAML, checkFiles(), checkGraph())
-	out, err := runQ(t, newCheckCmd(), "--root", dir, "--all", "--no-record")
+	out, err := runQ(t, newCheckCmd(), "--root", dir, "--all", "--no-record", "--full")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -3911,5 +3911,28 @@ func TestCheckChangedAloneTakesTheDiff(t *testing.T) {
 	_ = os.WriteFile(filepath.Join(dir, "a.go"), []byte("package a\n// changed\n"), 0o644)
 	if _, err := runQ(t, newCheckCmd(), "--root", dir, "--changed", "--no-record"); err != nil && strings.Contains(err.Error(), "nothing changed") {
 		t.Errorf("the change is taken: %v", err)
+	}
+}
+
+func TestCheckShortListsWhatBars(t *testing.T) {
+	t.Run("CGPCH-B130: The check shows what bars and counts the rest", func(t *testing.T) {})
+	block := gate.Result{Gate: "g1", Target: "a.go", Verdict: gate.Fail, Blocking: true, Detail: "broken on line 3"}
+	info := gate.Result{Gate: "g2", Target: "b.go", Verdict: gate.Fail, Detail: "only informs"}
+	info2 := gate.Result{Gate: "g2", Target: "c.go", Verdict: gate.Fail}
+	info3 := gate.Result{Gate: "g3", Target: "c.go", Verdict: gate.Fail}
+	p := gate.Profile{Results: []gate.Result{block, info, info2, info3}, Failures: []gate.Result{block, info, info2, info3}}
+	out := captureProfile(t, func() { printShort(p) })
+	if !strings.Contains(out, "  ✗ [BLOCKS] g1 @ a.go\n      broken on line 3\n") || strings.Contains(out, "only informs") || strings.Contains(out, "b.go") {
+		t.Errorf("what bars, nothing of what informs:\n%s", out)
+	}
+	if !strings.Contains(out, "· 3 informative finding(s) not listed — g2 2, g3 1: `anchors check --full`") {
+		t.Errorf("the count by gate, most first:\n%s", out)
+	}
+	full := captureProfile(t, func() { printProfile(p, false, false, false, false) })
+	if !strings.Contains(full, "only informs") {
+		t.Errorf("the full listing lists them:\n%s", full)
+	}
+	if got := printed(func() { fmt.Println("kept") }); got != "kept\n" {
+		t.Errorf("printed keeps what fn printed: %q", got)
 	}
 }

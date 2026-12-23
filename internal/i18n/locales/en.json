@@ -147,6 +147,8 @@
   "check.promote_unmatched_note": "  The gate ran and had nothing to measure on that node (missing artifact on the other side of the relation). It is neither a failure nor pending: it is coverage that does not yet exist.",
   "check.can_promote_all_clean": "✓ can promote — all gates passed, no open findings",
   "check.blocked_extra_info": " (+%d informative finding(s))",
+  "check.short_informative": "· %d informative finding(s) not listed — %s: `anchors check --full` lists them, and the mirror keeps the full listing",
+  "check.full_listing": "── the full listing (what `anchors check --full` prints) ──",
   "check.drift_summary": "⚠ %d divergence(s) in %d gate(s) — the gate measured and found something short of wrong:",
   "check.drift_targets_count": "      %d target(s):",
   "check.unused_gates_header": "⚠ %d declared gate(s) with nothing to measure — no graph node matches their `on:` and `tags:`:",

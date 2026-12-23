@@ -49,6 +49,18 @@ type Mirror struct {
 	pipeR    *os.File
 	pipeW    *os.File
 	pronto   chan struct{}
+	// tail is written to the file alone, after everything the command printed: the full
+	// listing a short screen left out.
+	tail   string
+	closed bool
+}
+
+// Keep sets what the file gets after the command's output, and the screen does not: the full
+// listing when the screen showed the short one. Safe with nil.
+func (e *Mirror) Keep(tail string) {
+	if e != nil {
+		e.tail = tail
+	}
 }
 
 // Open começa a espelhar o stdout no arquivo do escopo. O `cabecalho` é escrito
@@ -95,10 +107,17 @@ func (e *Mirror) Close() {
 	if e == nil {
 		return
 	}
+	if e.closed {
+		return
+	}
+	e.closed = true
 	os.Stdout = e.original
 	e.pipeW.Close()
 	<-e.pronto
 	e.pipeR.Close()
+	if e.tail != "" {
+		_, _ = io.WriteString(e.arq, e.tail)
+	}
 	e.arq.Close()
 }
 

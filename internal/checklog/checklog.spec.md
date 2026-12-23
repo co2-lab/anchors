@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CHLGC
-  updated_at: 2026-12-12
+  updated_at: 2026-12-23
   layer: infra
 -->
 # CheckLog — the check's output mirrored to a file, so it can be reread without re-running
@@ -45,6 +45,7 @@ screen.
 | `CHLGC-B05` | The header records the command, the moment it ran (date, time and offset) and, when a HEAD is known, the HEAD with its subject; with no HEAD, no HEAD line is written. (`Header`) |
 | `CHLGC-B06` | The tree line reads `clean` for zero modified files, `1 modified file` for one, and `N modified file(s)` for more. |
 | `CHLGC-B07` | The last result of a scope is kept as JSON in `.anchors/check-last-all.json` or `.anchors/check-last-changed.json`, written beside and moved over the file so a reader never sees half of it; reading a scope no check wrote says it does not exist. (`LastName`, `LastPath`, `WriteLast`, `ReadLast`) |
+| `CHLGC-B08` | What the mirror is told to keep is written to the file alone, after everything the command printed, once however many times it is closed. (`Keep`) |
 
 ## Invariants
 

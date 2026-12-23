@@ -147,6 +147,8 @@
   "check.promote_unmatched_note": "  O gate rodou e não teve o que medir naquele nó (falta o artefato do outro lado da relação). Não é falha nem pendência: é cobertura que ainda não existe.",
   "check.can_promote_all_clean": "✓ pode promover — todos os gates passaram, sem achado em aberto",
   "check.blocked_extra_info": " (+%d achado(s) informativo(s))",
+  "check.short_informative": "· %d achado(s) informativo(s) não listado(s) — %s: `anchors check --full` lista, e o espelho guarda a listagem completa",
+  "check.full_listing": "── a listagem completa (o que `anchors check --full` imprime) ──",
   "check.drift_summary": "⚠ %d divergência(s) em %d gate(s) — o gate mediu e achou algo menor que falha:",
   "check.drift_targets_count": "      %d alvo(s):",
   "check.unused_gates_header": "⚠ %d gate(s) declarado(s) sem nada para medir — nenhum nó do mapa casa o `on:` e as `tags:` deles:",

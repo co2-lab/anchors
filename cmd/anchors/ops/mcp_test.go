@@ -66,15 +66,20 @@ func TestMCP_tools(t *testing.T) {
 	t.Run("MCSPM-B02: The tools are listed with their schemas", func(t *testing.T) {})
 	got, _ := session(t, false, `{"jsonrpc":"2.0","id":1,"method":"tools/list"}`)
 	tools := got[0]["result"].(map[string]any)["tools"].([]any)
-	want := map[string]string{"where": "code", "refs": "symbol", "unit_show": "target"}
+	want := map[string]string{"where": "code", "refs": "symbol", "unit_show": "target", "check": "", "test_changed": ""}
 	if len(tools) != len(want) {
 		t.Fatalf("tools: %v", tools)
 	}
 	for _, x := range tools {
 		tool := x.(map[string]any)
-		req := tool["inputSchema"].(map[string]any)["required"].([]any)
-		if len(req) != 1 || req[0] != want[tool["name"].(string)] || !strings.Contains(tool["description"].(string), "INSTEAD of") {
+		schema := tool["inputSchema"].(map[string]any)
+		req := schema["required"].([]any)
+		w, known := want[tool["name"].(string)]
+		if !known || (w == "") != (len(req) == 0) || (w != "" && req[0] != w) || !strings.Contains(tool["description"].(string), "INSTEAD of") {
 			t.Errorf("%v", tool)
+		}
+		if f, ok := schema["properties"].(map[string]any)["files"].(map[string]any); ok && f["items"] == nil {
+			t.Errorf("an array names its items: %v", f)
 		}
 	}
 }
@@ -86,12 +91,15 @@ func TestMCP_call(t *testing.T) {
 		`{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"where","arguments":{"code":"LOGIN-B01"}}}`,
 		`{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"refs","arguments":{"symbol":"Check","context":1}}}`,
 		`{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"unit_show","arguments":{"target":"src/a.go"}}}`,
-		`{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"where","arguments":{}}}`)
+		`{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"where","arguments":{}}}`,
+		`{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"check","arguments":{"files":["a.go"," ","b.go"],"gate":"code-conforms"}}}`,
+		`{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"check","arguments":{}}}`,
+		`{"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"test_changed","arguments":{"files":"a.go"}}}`)
 	var lines []string
 	for _, a := range ran {
 		lines = append(lines, strings.Join(a, " "))
 	}
-	if strings.Join(lines, "|") != "where LOGIN-B01 --json|refs Check --json --context 1|unit show src/a.go --json" {
+	if strings.Join(lines, "|") != "where LOGIN-B01 --json|refs Check --json --context 1|unit show src/a.go --json|check --changed a.go b.go --gate code-conforms|check --changed|test --changed a.go --json" {
 		t.Errorf("the command lines: %v", lines)
 	}
 	res := got[0]["result"].(map[string]any)
@@ -137,7 +145,7 @@ func TestMCP_list(t *testing.T) {
 	if err := c.Execute(); err != nil {
 		t.Fatal(err)
 	}
-	for _, name := range []string{"where", "refs", "unit_show"} {
+	for _, name := range []string{"where", "refs", "unit_show", "check", "test_changed"} {
 		if !strings.Contains(out.String(), name+" ") {
 			t.Errorf("%s not listed:\n%s", name, out.String())
 		}

@@ -217,6 +217,7 @@ timing-metrics flag's own spec; what the measurement shows is stated here.
 | `CGPCH-B127` | An incremental check is barred only by the pending judgments of BLOCKING gates; a non-blocking gate's pending judgment waits in the queue and is counted, and bars nothing, as its failure would not. (`blockingJudged`) |
 | `CGPCH-B128` | A check run with `--as` another branch than the one checked out (`anchors ready` included) reports only, as `--no-record` does, and says so: the map keeps the stamps of the branch's own gates, and no issue or judgment task is written; `--as` the current branch records as a plain check. |
 | `CGPCH-B129` | `check --changed` with no file checks the files the worktree changed against HEAD (CMCLC-B13); `--changed <files>` and the files after the flags read as before. |
+| `CGPCH-B130` | By default the check is short: each finding that bars with its detail and the way to its gate's guide, the decisions awaited, one line counting the informative findings by gate (most first, four named), and the verdict. The mirror file ends with the full listing. `--full`, `--summary`, `--only-issues`, `--only-blocking`, `--show-drift`, `--show-skips`, `--gate` and `--json` print as they did. (`printShort`, `printInformativeCount`) |
 
 ## Invariants
 

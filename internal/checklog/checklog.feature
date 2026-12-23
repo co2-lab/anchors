@@ -2,7 +2,7 @@
 # @anchors
 #   code: CHFTE
 #   ref: CHLGC
-#   updated_at: 2026-12-12
+#   updated_at: 2026-12-23
 #   layer: feature
 
 @CHLGC
@@ -62,3 +62,9 @@ Feature: CheckLog — the check's output mirrored to a file, so it can be reread
     Given a dirty-file count of -1
     When the header is built
     Then the tree line says "unknown" and never "tree: clean"
+
+  @CHLGC-B08 @unit-level
+  Scenario: The file keeps a tail the screen never shows
+    Given a mirror told to keep a tail
+    When the command prints and the mirror is closed twice
+    Then the screen has the output, and the file has the output then the tail, once

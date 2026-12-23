@@ -63,6 +63,9 @@ coverage, or the check over the run's own scope: the same changed files, or the 
 | `STPRS-B18` | An argument names a layer when one is declared by that name, and a file of the project otherwise: the file joins `--changed`, as the comma would. One that is neither is refused as an undeclared layer, the error saying what an argument is. |
 | `STPRS-B19` | A mutation suite may declare `nothing_to_mutate`, a regular expression over the run's output: a targeted run that passes, writes no report and says it records each file it was handed as measured at its revision, with no mutant — for a tool that writes no report when it finds nothing to mutate; a report that omits the file already records it. A report the run did write is ingested as always. (`standInReport`, `saidNothingToMutate`, `execAtRootTail`) |
 | `STPRS-B20` | `test --changed` with no file runs the impact path of the files the worktree changed against HEAD (CMCLC-B13): impact, run and ingest in one command. |
+| `STPRS-B21` | By default each run's output goes to `.anchors/<command>-<workspace>-<layer>[-<scope>].log`. The screen gets one line per run with its result, the counts its JUnit report gives, the seconds and the log, then each failing test with its file and the first 8 lines of its message. `--full` streams the output live and prints no such line. (`execSuite`, `reportRun`, `printRun`) |
+| `STPRS-B22` | A failed run whose report names no failing test (none written, none read) shows the last 30 lines of its output. |
+| `STPRS-B23` | `--json` prints `anchors.<command>/v1` when the command ends — each run's workspace, layer, scope, command, result, counts, seconds, failures, tail and log —, with everything else written to stderr. |
 | `STPRS-B12` | An incremental run hands each suite only the impact files its `paths:` cover; a suite the impact path does not reach says so and runs nothing. |
 
 ## Invariants

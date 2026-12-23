@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"io/fs"
 	"os"
 	"os/exec"
@@ -55,7 +56,7 @@ func newCheckCmd() *cobra.Command {
 	var publishSHA string
 	var asBranch string
 	var onlyGates []string
-	var summary, onlyBlocking, branchWaivers bool
+	var summary, onlyBlocking, branchWaivers, full bool
 	cmd := &cobra.Command{
 		Use:   "check",
 		Short: "Run the quality gates (the pipeline)",
@@ -82,6 +83,10 @@ garbage). Without that mode, judge becomes invisible (it neither bars nor record
 --as <branch> judges with that branch's gates (its branch_overrides entry, or none): a
 feature branch that runs few gates is checked as the branch it merges into. With --base,
 --as base takes the base's name. 'anchors ready' is the short form of both.
+
+By default the screen is SHORT: each finding that bars, with its way out, one line counting
+what only informs, and the verdict; the mirror (.anchors/check-*.txt) ends with the full
+listing, and --full prints it on the screen.
 
 --summary counts the findings by gate and by file instead of listing each; --gate <name>
 runs only that gate and lists its findings in full; --only-blocking lists only what bars.
@@ -410,9 +415,20 @@ the waivers its commits wrote.`,
 					fmt.Fprintln(os.Stderr, "⚠ "+i18n.T("check.publish_failed", err))
 				}
 			}
-			if summary {
+			// SHORT BY DEFAULT: what bars, with its way out, and one line counting what only
+			// informs. An agent read the saved output 370 times, 90 of them to grep for ✗
+			// (measured on a project's sessions): the screen spent itself on findings that
+			// bar nothing. The full listing stays in the mirror and behind --full.
+			short := !full && !summary && !onlyIssues && !onlyBlocking && !showDrift && !showSkips && len(onlyGates) == 0 && !asJSON
+			switch {
+			case summary:
 				printSummary(profile, onlyBlocking)
-			} else {
+			case short:
+				printShort(profile)
+				espelho.Keep("\n" + i18n.T("check.full_listing") + "\n" + printed(func() {
+					printProfile(profile, onlyIssues, showDrift, showSkips, false)
+				}))
+			default:
 				printProfile(profile, onlyIssues || onlyBlocking, showDrift, showSkips, onlyBlocking)
 			}
 			printIdleWaivers(dispensa, results, cfg.Gates)
@@ -633,6 +649,7 @@ the waivers its commits wrote.`,
 	cmd.Flags().StringSliceVar(&onlyGates, "gate", nil, "run only these gates (name or id; repeatable or comma-separated), and list their findings")
 	cmd.Flags().BoolVar(&summary, "summary", false, "count the findings by gate and by file instead of listing each one (--gate <name> for the detail)")
 	cmd.Flags().BoolVar(&onlyBlocking, "only-blocking", false, "list only the findings that bar, and only the gates that have them")
+	cmd.Flags().BoolVar(&full, "full", false, "list every gate and every finding, informative ones included — without it the screen shows what bars and counts the rest (the mirror file always keeps the full listing)")
 	cmd.Flags().BoolVar(&branchWaivers, "branch-waivers", false, "read the waivers of every commit the branch made since its base (the pull request's, else the branch_flow's), not only the top one's — for a CI that checks the tip")
 	cmd.Flags().BoolVar(&showTiming, "timing", false, "measures how long each gate took, and names the slowest targets — to find what makes a scan expensive")
 	return cmd
@@ -3304,4 +3321,85 @@ func repoFromRemote(root string) string {
 		return ""
 	}
 	return parts[len(parts)-2] + "/" + parts[len(parts)-1]
+}
+
+// printShort is the short listing: each finding that bars, with its detail and the way to
+// the gate's guide, the decisions awaited, one line counting what only informs, and the
+// verdict.
+func printShort(p gate.Profile) {
+	var bars []gate.Result
+	for _, r := range listedFindings(p, true) {
+		bars = append(bars, r)
+	}
+	for _, r := range bars {
+		symbol := map[gate.Verdict]string{gate.Fail: "✗", gate.Diverge: "⚠", gate.Pending: "?"}[r.Verdict]
+		fmt.Printf("  %s [%s] %s @ %s\n", symbol, i18n.T("check.tag.blocks_mark"), r.Gate, r.Target)
+		if r.Detail != "" {
+			fmt.Print(indent(r.Detail, "      "))
+		}
+	}
+	if len(bars) > 0 {
+		fmt.Println(i18n.T("check.gate_guide_hint", bars[0].Gate))
+	}
+	printAwaiting(p.Awaiting)
+	printInformativeCount(p)
+	printVerdict(p, true, true)
+}
+
+// printInformativeCount is the line the short listing ends with: how many findings only
+// inform, by gate, most first.
+func printInformativeCount(p gate.Profile) {
+	by := map[string]int{}
+	total := 0
+	for _, r := range listedFindings(p, false) {
+		if !r.Blocks() {
+			by[r.Gate]++
+			total++
+		}
+	}
+	if total == 0 {
+		return
+	}
+	names := make([]string, 0, len(by))
+	for n := range by {
+		names = append(names, n)
+	}
+	sort.Slice(names, func(i, j int) bool {
+		if by[names[i]] != by[names[j]] {
+			return by[names[i]] > by[names[j]]
+		}
+		return names[i] < names[j]
+	})
+	var parts []string
+	for i, n := range names {
+		if i == 4 {
+			parts = append(parts, "…")
+			break
+		}
+		parts = append(parts, fmt.Sprintf("%s %d", n, by[n]))
+	}
+	fmt.Println()
+	fmt.Println(i18n.T("check.short_informative", total, strings.Join(parts, ", ")))
+}
+
+// printed is what fn prints, kept from the screen.
+func printed(fn func()) string {
+	r, w, err := os.Pipe()
+	if err != nil {
+		return ""
+	}
+	orig := os.Stdout
+	os.Stdout = w
+	done := make(chan string)
+	go func() {
+		var b strings.Builder
+		_, _ = io.Copy(&b, r)
+		done <- b.String()
+	}()
+	fn()
+	os.Stdout = orig
+	w.Close()
+	out := <-done
+	r.Close()
+	return out
 }

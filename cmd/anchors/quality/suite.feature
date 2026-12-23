@@ -211,3 +211,21 @@ Feature: SuiteProxy — runs the test and mutation suites the project declared, 
     Given a clean repository with a declared suite
     When test runs with --changed alone
     Then it takes the worktree's changes, and with none it is refused saying to name the files
+
+  @STPRS-B21 @unit-level
+  Scenario: The runner's output goes to a log and the screen gets the suite's line and its failures
+    Given a suite whose run prints, writes a JUnit report with a failure, and fails
+    When test runs, then with --full
+    Then the screen has the suite's line, the failing test and its message, the log has the output, and --full streams it
+
+  @STPRS-B22 @unit-level
+  Scenario: A failed run whose report names no test shows the end of its output
+    Given a suite that fails before writing a report
+    When test runs
+    Then the screen shows the end of its output
+
+  @STPRS-B23 @unit-level
+  Scenario: --json prints anchors.test/v1 alone on stdout
+    Given a suite that fails with one failing test
+    When test runs with --json
+    Then stdout is the JSON alone, with the run's counts, failure and log

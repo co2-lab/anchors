@@ -377,7 +377,7 @@ func runFiles(cs suiteCommand, s config.Suite, absRoot, target string, ids []str
 		release := admitRun(absRoot, task, s, batch)
 		start := time.Now()
 		sampler := sampleLoad()
-		said, errRun := execAtRootTail(linha, absRoot)
+		said, logPath, errRun := execSuite(cs, s, linha, absRoot)
 		peak, measured := sampler.Stop()
 		// A code file in the batch had every related test run: its coverage is whole.
 		mapcmd.CoverageTargets = batch
@@ -406,6 +406,7 @@ func runFiles(cs suiteCommand, s config.Suite, absRoot, target string, ids []str
 				errRun = nil
 			}
 		}
+		reportRun(s, linha, absRoot, absPath(absRoot, s.JUnit), said, logPath, start, errRun)
 		if errRun != nil {
 			return fmt.Errorf("layer %q failed: %w", s.Layer, errRun)
 		}

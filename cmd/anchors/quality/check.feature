@@ -888,3 +888,9 @@ Feature: CheckGatePipeline — confronts the map's nodes against the declared ga
     Given a clean repository
     When check runs with --changed alone
     Then it takes the worktree's changes, and with none it is refused saying to name the files
+
+  @CGPCH-B130 @unit-level
+  Scenario: The check shows what bars and counts the rest
+    Given a project with one finding that bars and two that inform
+    When the check runs, then with --full
+    Then the screen lists the one that bars and counts the two by gate, the mirror ends with every finding, and --full lists them all

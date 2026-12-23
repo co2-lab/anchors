@@ -39,6 +39,7 @@ const mcpInstructions = `Anchors knows this project's map: every unit (spec, fea
 Before grep or Read for an Anchors code (a unit like LOGIN, a rule like LOGIN-B01), call where: it answers the pieces, the spec line, the scenarios, the tests, the last proof and who cites it, in one call.
 Before grep for a function, type or name the project defines, call refs: it answers the definition and each use with the lines around, the unit and the tests to run after changing it.
 Before reading the four files of a unit, call unit_show.
+After an edit, call test_changed (impact, run and ingest in one call), then check: no file lists, no reading of saved output.
 Each tool returns JSON.`
 
 // mcpTools are the tools of this version; each phase adds its own.
@@ -94,7 +95,51 @@ func mcpTools() []mcpTool {
 				return []string{"unit", "show", t, "--json"}, err
 			},
 		},
+		{
+			Name: "check",
+			Description: "Run the project's gates over a change — use it INSTEAD of `anchors check` with a list of files, and instead of reading .anchors/check-changed.txt for ✗. " +
+				"With no files it takes what the worktree changed against HEAD. It answers the short listing: each finding that bars with its way out, one line counting what only informs, and the verdict. " +
+				"Pass gate to list one gate's findings, informative ones included.",
+			Params: []mcpParam{
+				{Name: "files", Type: "array", Description: "the changed files (default: what the worktree changed)"},
+				{Name: "gate", Type: "string", Description: "only this gate, with all its findings"},
+			},
+			Argv: func(a map[string]any) ([]string, error) {
+				argv := append([]string{"check", "--changed"}, strs(a, "files")...)
+				if g := str(a, "gate"); g != "" {
+					argv = append(argv, "--gate", g)
+				}
+				return argv, nil
+			},
+		},
+		{
+			Name: "test_changed",
+			Description: "Run again the tests a change can break and record their results in the map, in ONE call — use it INSTEAD of chaining impact, the test runner and `anchors ingest`. " +
+				"With no files it takes what the worktree changed against HEAD. It answers anchors.test/v1: each suite's command, result, counts, the failing tests with their message, and the log holding the whole output.",
+			Params: []mcpParam{{Name: "files", Type: "array", Description: "the changed files (default: what the worktree changed)"}},
+			Argv: func(a map[string]any) ([]string, error) {
+				return append(append([]string{"test", "--changed"}, strs(a, "files")...), "--json"), nil
+			},
+		},
 	}
+}
+
+// strs is a list argument's strings, blanks left out.
+func strs(args map[string]any, k string) []string {
+	var out []string
+	switch v := args[k].(type) {
+	case []any:
+		for _, x := range v {
+			if s, ok := x.(string); ok && strings.TrimSpace(s) != "" {
+				out = append(out, strings.TrimSpace(s))
+			}
+		}
+	case string:
+		if strings.TrimSpace(v) != "" {
+			out = append(out, strings.TrimSpace(v))
+		}
+	}
+	return out
 }
 
 // rpcMessage is a JSON-RPC 2.0 message, request or notification.
@@ -174,7 +219,11 @@ func (s *mcpServer) handle(m rpcMessage) (any, *rpcError) {
 			props := map[string]any{}
 			required := []string{}
 			for _, p := range t.Params {
-				props[p.Name] = map[string]any{"type": p.Type, "description": p.Description}
+				prop := map[string]any{"type": p.Type, "description": p.Description}
+				if p.Type == "array" {
+					prop["items"] = map[string]any{"type": "string"}
+				}
+				props[p.Name] = prop
 				if p.Required {
 					required = append(required, p.Name)
 				}
