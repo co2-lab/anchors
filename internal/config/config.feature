@@ -720,3 +720,9 @@ Feature: Config — loads the project's anchors.yaml, refuses what it cannot hon
     Given a configuration with no verify block, one with an empty one, and one declaring fail_fast
     When fail-fast is asked of each
     Then only the declared one has it on
+
+  @CNFGO-B100 @unit-level
+  Scenario: A double over a member of an imported binding is resolved through the file's imports
+    Given a test importing Settings and Platform from react-native and api by default from ./api
+    When its spies on Settings, Date, Platform and api are read
+    Then react-native and ./api come with their members, and Date does not

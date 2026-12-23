@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:a1ecc8a1ee8227ef — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:f633daa38aa83052 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -4390,6 +4390,8 @@ in `layers/`.
 
 - [CNFGO-B99 — `journal:` keeps the journal of command runs by default and none only with `enabled: false`; it names the variable holding the hosting session's id (`session_env`), how many runs are kept (`keep`, 1 or more) and the oldest kept (`max_age`, a duration); a `max_age` that is no duration or a negative `keep` is refused naming the key. (`JournalOff`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
+- [CNFGO-B100 — `derived.mock_member_detect` finds the doubles written over a member of an imported binding: its `binding` group is resolved through the file's imports (the dialect's `imports` path and `import_names` names, `default` included) to the module, with the `member` group when captured; a binding no import brings is left out, and a pattern with no `binding` group does not load. (`MemberDoubles`, `MemberDouble`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+
 - [CNFGO-I01 — What the configuration writer saves, the loader reads back with the same layers and gates (`Save`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-I02 — Refusing unknown keys never refuses a known one: a file that uses only declared keys loads complete.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
@@ -6347,6 +6349,8 @@ in `layers/`.
 - [MSGMA-B07 — A key added later to an already-stamped double gets its own stamp when no existing stamp of that module covers its export (same anchor, or a range containing it); the existing stamps are left untouched, and a second run adds nothing.](layers/gate.md#msgma--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
 
 - [MSGMA-B08 — A package that shares a project file's basename is not stamped: a bare name of one segment is the project's only as a file at the root, never as a file of that name in some folder.](layers/gate.md#msgma--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
+
+- [MSGMA-B09 — A double over a member of an imported binding (`derived.mock_member_detect`) is a double of the module the binding comes from: the gate asks its stamp, and `GenerateStamps` writes one for the member it names.](layers/gate.md#msgma--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
 
 - [MSGMA-I01 — An existing stamp is never rewritten, even when it diverges.](layers/gate.md#msgma--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one)
 
@@ -8878,6 +8882,8 @@ in `layers/`.
 
 - [DCTRO-B42 — A project whose `journal.session_env` names a variable the environment does not have is informed (`journal-session-unset`, info) that its runs go to the journal without the hosting session; a journal turned off, no `session_env`, or the variable set, is not spoken of. (`checkJournalSession`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
+- [DCTRO-B43 — `derived.mock_member_detect` declared where no dialect declares both `imports` and `import_names` is warned (`mock-member-unresolvable`): every member double would drop out. (`checkMemberDoubles`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
 - [DCTRO-I01 — A project with nothing wrong gives the doctor no warning: each check that finds nothing adds nothing.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-X01 — Code without a spec is never reported.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
@@ -11085,6 +11091,8 @@ in `layers/`.
 - [RPSCR-B64 — A header's `caches:` is the data the file keeps a copy of, a comma-separated list of names out of their backticks, as `writes:` and `reads:` are read. (`HeaderCaches`)](layers/scan.md#rpscr--reposcan--the-repository-read-as-text-which-files-exist-of-which-layer-and-what-each-declares)
 
 - [RPSCR-B65 — A line of a spec outside its rules that cites the spec's own rules goes into the revision of each rule it cites, and into the rest with those codes masked: renumbering a rule and its citations moves the rules involved and not the rest, so the proofs of the untouched rules are carried (`GRPRG`'s carry by rule); a line that says something else still moves the rest. (`citingOwnRules`)](layers/scan.md#rpscr--reposcan--the-repository-read-as-text-which-files-exist-of-which-layer-and-what-each-declares)
+
+- [RPSCR-B66 — A test file's doubles also include the modules its member doubles' bindings come from (`CNFGO-B100`), read with the comments blanked. (`doublesOf`)](layers/scan.md#rpscr--reposcan--the-repository-read-as-text-which-files-exist-of-which-layer-and-what-each-declares)
 
 - [RPSCR-B38 — `RuleDefinitionRE` matches a line that defines a rule in any of the three forms — a heading, a table row whose first cell is the code, a bold bullet — and captures the code; a code cited in prose is not a definition.](layers/scan.md#rpscr--reposcan--the-repository-read-as-text-which-files-exist-of-which-layer-and-what-each-declares)
 

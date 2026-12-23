@@ -171,6 +171,25 @@ derived:
 caractere de glob. Os gates visuais e as arestas de captura do mapa acham as imagens por esse
 nome, e uma imagem que falta é nomeada nessa forma. Um nome fora dessas regras não carrega.
 
+
+### `mock_member_detect` — dublês sobre um membro de um import
+
+O `mock_detect` acha o dublê escrito sobre o caminho de um módulo (`jest.mock('x')`). Um teste
+também dubla um membro de algo que importou, como um spy ou uma propriedade trocada. É um dublê
+do módulo de onde o nome veio:
+
+```yaml
+derived:
+    mock_member_detect: "(?:jest|vi)\\.(?:spyOn|replaceProperty)\\(\\s*(?P<binding>[\\p{L}_$][\\p{L}\\p{N}_$]*)\\s*,\\s*['\"](?P<member>[^'\"]+)"
+```
+
+`binding` é o nome que o teste dubla, e `member`, opcional, o membro que ele troca. O binding é
+resolvido pelos imports do próprio arquivo, como o dialeto os declara: `imports` para o
+caminho, `import_names` para os nomes que cada um traz. Um nome que nenhum import do arquivo
+traz (um global como `console` ou `Date`, ou um local) não é dublê de módulo e fica de fora. Os
+dublês do mapa, o `mock-stamped` e o `anchors stamp` o leem ao lado do `mock_detect`. O carimbo
+de um dublê de membro cobre o membro que ele nomeia.
+
 ---
 
 ## `aliases` — nomes curtos para caminhos longos

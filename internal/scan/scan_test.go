@@ -1591,3 +1591,14 @@ func TestEvidenceOf_aCitationOfTheSpecsOwnRules(t *testing.T) {
 		}
 	})
 }
+
+func TestDoublesOf_memberDoubles(t *testing.T) {
+	t.Run("RPSCR-B66: A test file's doubles include the modules its member doubles' bindings come from", func(t *testing.T) {})
+	d := tsd()
+	cfg := &config.Config{Dialect: &d, Derived: &config.Derived{
+		MockMemberDetect: `jest\.spyOn\(\s*(?P<binding>[\p{L}_$][\p{L}\p{N}_$]*)`}}
+	src := "import { Settings } from 'react-native'\nimport api from '../api'\njest.spyOn(Settings, 'get')\njest.spyOn(console, 'log')\n// jest.spyOn(api, 'old')\n"
+	if got := doublesOf("test", "src/a.test.ts", []byte(src), cfg); strings.Join(got, ",") != "react-native" {
+		t.Errorf("the imported binding's module, no global, no commented double: %v", got)
+	}
+}

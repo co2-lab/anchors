@@ -70,6 +70,13 @@ carries a stamp — ` + "`// @contract: <file> | <anchor line> | <lines> | <hash
 ` + "`mock-stamped`" + ` gate recomputes against the real file. Write missing stamps with
 ` + "`anchors stamp`" + `; it never rewrites an existing one.
 
+A double over a MEMBER of something the test imported — a spy, a replaced property — is a
+double of the module that name came from. The project says how its tests write one in
+` + "`derived.mock_member_detect`" + `: a ` + "`binding`" + ` group, the name doubled, and an optional
+` + "`member`" + ` group. The binding is resolved through the file's imports, by the dialect's
+` + "`imports`" + ` and ` + "`import_names`" + `. A global or a local is no module's double, and its
+stamp covers the member it names.
+
 WHEN YOU CHANGE A FUNCTION THAT OTHERS DOUBLE, you own the doubles too:
 
     anchors stamp --refresh <file you changed>

@@ -98,6 +98,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkPluginOffered(root)...)
 	r.Findings = append(r.Findings, checkProcessFlows(cfg, root)...)
 	r.Findings = append(r.Findings, checkJournalSession(cfg)...)
+	r.Findings = append(r.Findings, checkMemberDoubles(cfg)...)
 	r.Findings = append(r.Findings, checkPropagationPending(cfg, root)...)
 	r.Findings = append(r.Findings, checkConcerns(cfg, g)...)
 	r.Findings = append(r.Findings, checkFlowDeclared(cfg)...)
@@ -947,4 +948,26 @@ func checkSlowOnCommit(cfg *config.Config) []Finding {
 		out = append(out, Finding{"slow-on-commit", Info, g.Name, i18n.T("health.slow_on_commit")})
 	}
 	return out
+}
+
+// checkMemberDoubles warns that `derived.mock_member_detect` is declared where no dialect
+// declares both `imports` and `import_names`: its bindings are resolved through the file's
+// imports, and with nothing to read them by every member double drops out in silence — the
+// gates would read none and report green.
+func checkMemberDoubles(cfg *config.Config) []Finding {
+	if cfg == nil || cfg.Derived == nil || strings.TrimSpace(cfg.Derived.MockMemberDetect) == "" {
+		return nil
+	}
+	ds := []config.Dialect{cfg.DialectFor()}
+	for _, d := range cfg.Dialects {
+		if d != nil {
+			ds = append(ds, *d)
+		}
+	}
+	for _, d := range ds {
+		if len(d.Imports) > 0 && len(d.ImportNames) > 0 {
+			return nil
+		}
+	}
+	return []Finding{{"mock-member-unresolvable", Warn, config.DefaultFile, i18n.T("health.mock_member_unresolvable")}}
 }

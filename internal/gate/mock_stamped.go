@@ -82,7 +82,11 @@ func checkMockStamped(content string, n mapx.Node, root string, g *mapx.Graph, c
 	// O legado se resolve com o vocabulário que já existe: `blocking: false` durante a
 	// adoção, e opt-out por unidade com razão escrita onde a decisão for deliberada.
 	var semCarimbo []string
-	for _, modulo := range detectedDoubles(content, detector) {
+	doubled := detectedDoubles(content, detector)
+	for _, d := range cfg.MemberDoubles(content, n.ID) {
+		doubled = append(doubled, d.Module)
+	}
+	for _, modulo := range doubled {
 		if !isGovernedModule(modulo, n.ID, cfg.DialectAt(n.ID), g) {
 			continue // biblioteca de terceiro não é cobrada (ver `ehModuloRegido`)
 		}

@@ -630,7 +630,11 @@ func DefaultGates(chosen map[string]bool, projetoNovo bool) []config.Gate {
 					"test double in this ecosystem. Read this test file and answer: does the " +
 					"declared pattern reach EVERY form of double it uses? Fail it if there is a " +
 					"double the regex does not match (another function, another dialect, a " +
-					"decorator instead of a call, a whole-module double vs a member double). A " +
+					"decorator instead of a call, a whole-module double vs a member double). A double " +
+					"over a member of an imported name (a spy, a replaced property) is " +
+					"`derived.mock_member_detect`'s, when declared: count it reached when that " +
+					"pattern finds it, and a member of a global (console, Date) is no module's " +
+					"double. A " +
 					"regex that matches nothing makes the `mock-stamped` gate report green " +
 					"without having checked anything. When failing it, PROPOSE the corrected " +
 					"pattern as a patch of `anchors.yaml`." +

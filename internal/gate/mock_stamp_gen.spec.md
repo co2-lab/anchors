@@ -1,6 +1,6 @@
 <!-- @anchors
   code: MSGMA
-  updated_at: 2026-12-05
+  updated_at: 2026-12-22
   layer: gate
 -->
 # MockStampGenerator — writes the missing `@contract` stamps, and never rewrites one
@@ -45,6 +45,7 @@ Exposed as `anchors stamp [tests...]`, with `--dry-run`.
 | `MSGMA-B06` | A whole-module stamp starts after the module's `@anchors` header, so an edit that only rewrites the header (`updated_at:`, which `check --fix` bumps on every edit) does not make it diverge. |
 | `MSGMA-B07` | A key added later to an already-stamped double gets its own stamp when no existing stamp of that module covers its export (same anchor, or a range containing it); the existing stamps are left untouched, and a second run adds nothing. |
 | `MSGMA-B08` | A package that shares a project file's basename is not stamped: a bare name of one segment is the project's only as a file at the root, never as a file of that name in some folder. |
+| `MSGMA-B09` | A double over a member of an imported binding (`derived.mock_member_detect`) is a double of the module the binding comes from: the gate asks its stamp, and `GenerateStamps` writes one for the member it names. |
 
 ## Invariants
 

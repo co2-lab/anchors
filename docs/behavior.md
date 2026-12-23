@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:875d5e12d5158e56 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:f3cb3b27fb4a0cbb — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -4052,6 +4052,8 @@ is what the test proves.
 
 - [verify.fail_fast turns fail-fast on for the automatic phases](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B96`
 
+- [A double over a member of an imported binding is resolved through the file's imports](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B100`
+
 - [The declared containers come back as written, and a missing config has none](layers/config.md#cntnr--containers--what-runs-separately-and-which-layers-run-inside-each) `CNTNR-B01`
 
 - [The internal containers are the declared ones without the external, in declared order](layers/config.md#cntnr--containers--what-runs-separately-and-which-layers-run-inside-each) `CNTNR-B02`
@@ -5739,6 +5741,8 @@ is what the test proves.
 - [An undeclared double detector stops the generator with an error](layers/gate.md#msgma--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one) `MSGMA-E02`
 
 - [A module missing from disk is skipped and the other doubles are still stamped](layers/gate.md#msgma--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one) `MSGMA-E03`
+
+- [A member double of an imported binding is stamped for the member it names](layers/gate.md#msgma--mockstampgenerator--writes-the-missing-contract-stamps-and-never-rewrites-one) `MSGMA-B09`
 
 - [An artifact that is not a test leaves without a verdict](layers/gate.md#mcstm--mockstamped--the-double-carries-the-mark-of-the-snippet-it-replaces-and-the-gate-recomputes-it) `MCSTM-B01`
 
@@ -8024,6 +8028,8 @@ is what the test proves.
 
 - [A journal session variable the environment lacks is informed](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B42`
 
+- [A member double pattern with no imports to resolve it is warned](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B43`
+
 - [Events waiting for the hook are warned](layers/infra.md#obhlt--outboxhealth--the-doctor-warns-of-card-events-the-hook-did-not-take) `OBHLT-B01`
 
 - [A spec with two open decisions gives one warning carrying the count](layers/infra.md#pndcp--pendingdecisions--the-doctor-lists-the-specs-that-still-hold-open-decisions-the-heaviest-first) `PNDCP-B01`
@@ -10049,6 +10055,8 @@ is what the test proves.
 - [A header's caches is the data the file keeps a copy of](layers/scan.md#rpscr-b64--a-headers-caches-is-the-data-the-file-keeps-a-copy-of) `RPSCR-B64`
 
 - [A line outside the rules that cites the spec's own rules moves their revisions, not the rest](layers/scan.md#rpscr-b65--a-line-outside-the-rules-that-cites-the-specs-own-rules-moves-their-revisions-not-the-rest) `RPSCR-B65`
+
+- [A test file's doubles include the modules its member doubles' bindings come from](layers/scan.md#rpscr-b66--a-test-files-doubles-include-the-modules-its-member-doubles-bindings-come-from) `RPSCR-B66`
 
 - [Only a marked workflow is owned upstream](layers/scan.md#upowp-b01--only-a-marked-workflow-is-owned-upstream) `UPOWP-B01`
 

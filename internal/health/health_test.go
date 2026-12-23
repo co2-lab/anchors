@@ -1049,3 +1049,19 @@ func TestCheckJournalSession(t *testing.T) {
 		t.Error("set, nothing said")
 	}
 }
+
+func TestCheckMemberDoubles(t *testing.T) {
+	t.Run("DCTRO-B43: A member double pattern with no imports to resolve it is warned", func(t *testing.T) {})
+	if checkMemberDoubles(&config.Config{}) != nil {
+		t.Error("no pattern, nothing said")
+	}
+	cfg := &config.Config{Derived: &config.Derived{MockMemberDetect: `spyOn\((?P<binding>\w+)`},
+		Dialect: &config.Dialect{Imports: config.Patterns{{Re: `from '(?P<path>[^']+)'`}}}}
+	if got := checkMemberDoubles(cfg); len(got) != 1 || got[0].Check != "mock-member-unresolvable" || got[0].Severity != Warn {
+		t.Errorf("no import_names, warned: %+v", got)
+	}
+	cfg.Dialect.ImportNames = config.Patterns{{Re: `import (?P<default>\w+)`}}
+	if checkMemberDoubles(cfg) != nil {
+		t.Error("both declared, nothing said")
+	}
+}

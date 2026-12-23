@@ -2092,6 +2092,16 @@ type Derived struct {
 	// alcança o que o projeto realmente escreve.
 	MockDetect string `yaml:"mock_detect,omitempty"`
 
+	// MockMemberDetect — the doubles written over a MEMBER of what a file imports, not over a
+	// module path: a spy or a replaced property on an imported binding. A regex with a
+	// `binding` group — the name the test doubles — and an optional `member` group — the
+	// member replaced. The binding is resolved through the file's own imports, as the dialect
+	// declares them (`imports` for the path, `import_names` for the names brought): a name no
+	// import of the file brings — a global, a local — replaces no module and is not a double.
+	//
+	//	mock_member_detect: "(?:jest|vi)\\.(?:spyOn|replaceProperty)\\(\\s*(?P<binding>[\\p{L}_$][\\p{L}\\p{N}_$]*)\\s*,\\s*['\"](?P<member>[^'\"]+)"
+	MockMemberDetect string `yaml:"mock_member_detect,omitempty"`
+
 	// ExportDetect — como ESTE projeto ESCREVE um símbolo público. Regex com um grupo
 	// de captura: o nome do símbolo.
 	//
@@ -2830,13 +2840,18 @@ func (c *Config) validarPadroes() error {
 	}
 	if d := c.Derived; d != nil {
 		for field, p := range map[string]string{
-			"mock_detect": d.MockDetect, "export_detect": d.ExportDetect,
+			"mock_detect": d.MockDetect, "mock_member_detect": d.MockMemberDetect, "export_detect": d.ExportDetect,
 			"mock_factory": d.MockFactory, "mock_typed": d.MockTyped,
 			"route_pattern": d.RoutePattern, "value_anchor": d.ValueAnchor,
 		} {
 			if err := check("derived."+field, p); err != nil {
 				return err
 			}
+		}
+	}
+	if d := c.Derived; d != nil && strings.TrimSpace(d.MockMemberDetect) != "" {
+		if re, err := regexp.Compile(d.MockMemberDetect); err == nil && re.SubexpIndex("binding") < 0 {
+			return fmt.Errorf("`derived.mock_member_detect` captures no `binding` group: name what the test doubles, e.g. `(?P<binding>…)`")
 		}
 	}
 	if cl := c.Changelog; cl != nil {
@@ -4324,4 +4339,60 @@ type Journal struct {
 // JournalOff is whether the project keeps no journal of its command runs.
 func (c *Config) JournalOff() bool {
 	return c != nil && c.Journal != nil && c.Journal.Enabled != nil && !*c.Journal.Enabled
+}
+
+// MemberDouble is a double written over a member of an imported binding: the module the
+// binding comes from, where the double is written, and the member it replaces ("" for none).
+type MemberDouble struct {
+	Module string
+	At     int
+	Member string
+}
+
+// MemberDoubles are the doubles `derived.mock_member_detect` finds in a test's code, each
+// binding resolved through the file's own imports (the dialect's `imports` and
+// `import_names`). A binding no import of the file brings is no module's double and is left
+// out; with no pattern, or one that does not compile, none.
+func (c *Config) MemberDoubles(code, rel string) []MemberDouble {
+	if c == nil || c.Derived == nil || strings.TrimSpace(c.Derived.MockMemberDetect) == "" {
+		return nil
+	}
+	re, err := regexp.Compile(c.Derived.MockMemberDetect)
+	if err != nil || re.SubexpIndex("binding") < 0 || !re.MatchString(code) {
+		return nil
+	}
+	d := c.DialectAt(rel)
+	brought := map[string]string{} // name → the path of the import that brings it
+	for _, imp := range d.Imports.FindAll(code, rel) {
+		path := imp.Groups["path"].Value
+		if path == "" {
+			continue
+		}
+		for _, m := range d.ImportNames.FindAll(code[imp.Start:imp.End], rel) {
+			for _, g := range []string{"name", "default"} {
+				if n := m.Groups[g].Value; n != "" {
+					if _, ok := brought[n]; !ok {
+						brought[n] = path
+					}
+				}
+			}
+		}
+	}
+	bi, mi := re.SubexpIndex("binding"), re.SubexpIndex("member")
+	var out []MemberDouble
+	for _, loc := range re.FindAllStringSubmatchIndex(code, -1) {
+		if loc[2*bi] < 0 {
+			continue
+		}
+		path, ok := brought[strings.TrimSpace(code[loc[2*bi]:loc[2*bi+1]])]
+		if !ok {
+			continue
+		}
+		md := MemberDouble{Module: path, At: loc[0]}
+		if mi >= 0 && loc[2*mi] >= 0 {
+			md.Member = strings.TrimSpace(code[loc[2*mi]:loc[2*mi+1]])
+		}
+		out = append(out, md)
+	}
+	return out
 }

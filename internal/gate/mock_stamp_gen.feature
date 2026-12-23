@@ -2,7 +2,7 @@
 # @anchors
 #   code: MSGFM
 #   ref: MSGMA
-#   updated_at: 2026-12-05
+#   updated_at: 2026-12-22
 #   layer: feature
 
 @MSGMA
@@ -94,3 +94,8 @@ Feature: MockStampGenerator — writes the missing `@contract` stamps, and never
     When the generator runs
     Then the missing module is listed as skipped naming its file, and the present one is stamped
 
+  @MSGMA-B09 @unit-level
+  Scenario: A member double of an imported binding is stamped for the member it names
+    Given a test spying on useLimits of the hooks it imported, and on Date
+    When the stamps are generated
+    Then one stamp covers useLimits and the gate passes

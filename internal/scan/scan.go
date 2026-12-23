@@ -1888,22 +1888,31 @@ func doublesOf(kind, rel string, content []byte, cfg *config.Config) []string {
 		return nil
 	}
 	re := mockDetect(strings.TrimSpace(cfg.Derived.MockDetect))
-	// A file the pattern finds nothing in has no double, commented or not: blanking its
+	member := mockDetect(strings.TrimSpace(cfg.Derived.MockMemberDetect))
+	// A file the patterns find nothing in has no double, commented or not: blanking its
 	// comments — the costly part — is spared.
-	if re == nil || !re.Match(content) {
+	if (re == nil || !re.Match(content)) && (member == nil || !member.Match(content)) {
 		return nil
 	}
 	code := cfg.DialectAt(rel).CommentsFor(rel).Blank(string(content))
 	seen := map[string]bool{}
 	var out []string
-	for _, m := range re.FindAllStringSubmatch(code, -1) {
-		if len(m) < 2 {
-			continue
-		}
-		if spec := strings.TrimSpace(m[1]); spec != "" && !seen[spec] {
+	add := func(spec string) {
+		if spec = strings.TrimSpace(spec); spec != "" && !seen[spec] {
 			seen[spec] = true
 			out = append(out, spec)
 		}
+	}
+	if re != nil {
+		for _, m := range re.FindAllStringSubmatch(code, -1) {
+			if len(m) >= 2 {
+				add(m[1])
+			}
+		}
+	}
+	// A double over a member of an imported binding: the module the binding comes from.
+	for _, d := range cfg.MemberDoubles(code, rel) {
+		add(d.Module)
 	}
 	return out
 }

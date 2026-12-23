@@ -273,3 +273,9 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     Given a project whose journal.session_env names a variable, unset and then set
     When the doctor diagnoses each
     Then only the unset one is informed, as journal-session-unset
+
+  @DCTRO-B43 @unit-level
+  Scenario: A member double pattern with no imports to resolve it is warned
+    Given derived.mock_member_detect declared and a dialect with no import_names
+    When the doctor runs
+    Then mock-member-unresolvable is warned, and not once the dialect declares both

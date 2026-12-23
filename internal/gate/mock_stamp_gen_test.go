@@ -331,3 +331,26 @@ func TestGenerateStamps_errors(t *testing.T) {
 		}
 	})
 }
+
+// A double over a member of an imported binding is a double of the module the binding comes
+// from: the gate asks its stamp, and the generator writes it for the member it names.
+func TestGenerateStamps_memberDouble(t *testing.T) {
+	t.Run("MSGMA-B09: A member double of an imported binding is stamped for the member it names", func(t *testing.T) {})
+	test := "import hooks from '@/src/hooks/balance'\n\njest.spyOn(hooks, 'useLimits')\njest.spyOn(Date, 'now')\n"
+	root, g := stampProject(t, map[string]string{"src/hooks/balance.ts": realHooks, "src/Home.test.tsx": test})
+	cfg := stampCfg()
+	chain := oldlexicon.FamilyChain("ts")
+	cfg.Dialect.Imports, cfg.Dialect.ImportNames = chain.Imports, chain.ImportNames
+	cfg.Derived.MockMemberDetect = `(?:jest|vi)\.spyOn\(\s*(?P<binding>[\p{L}_$][\p{L}\p{N}_$]*)\s*,\s*['"](?P<member>[^'"]+)`
+	node := mapx.Node{ID: "src/Home.test.tsx", Kind: mapx.KindTest}
+	if v, _ := checkMockStamped(test, node, root, g, cfg); v != Fail {
+		t.Fatalf("the member double is unstamped and the gate should fail, got %v", v)
+	}
+	out, written, _, err := GenerateStamps(test, "src/Home.test.tsx", root, g, cfg)
+	if err != nil || len(written) != 1 || written[0].Anchor != "export function useLimits(id) {" {
+		t.Fatalf("one stamp, on the member named: %v %+v", err, written)
+	}
+	if v, msg := checkMockStamped(out, node, root, g, cfg); v != Pass {
+		t.Errorf("after stamping the gate passes, got %v: %s\n%s", v, msg, out)
+	}
+}

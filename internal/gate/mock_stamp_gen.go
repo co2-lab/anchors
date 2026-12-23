@@ -64,7 +64,7 @@ func GenerateStamps(content, testID, root string, g *mapx.Graph, cfg *config.Con
 	if err != nil {
 		return content, nil, nil, err
 	}
-	if detector == nil {
+	if detector == nil && (cfg.Derived == nil || strings.TrimSpace(cfg.Derived.MockMemberDetect) == "") {
 		return content, nil, nil, fmt.Errorf("the project does not declare `derived.mock_detect` — without it no double can be found")
 	}
 
@@ -83,11 +83,25 @@ func GenerateStamps(content, testID, root string, g *mapx.Graph, cfg *config.Con
 	// The test as the call is read: its strings and comments blanked, as its syntax says.
 	blanked := cfg.CommentsFor(testID).Blank(content)
 
-	for _, m := range detector.FindAllStringSubmatchIndex(content, -1) {
-		if len(m) < 4 || m[2] < 0 {
-			continue
+	// The doubles of a module path, then those over a member of an imported binding.
+	type found struct {
+		module, member string
+		at             int
+		byPath         bool
+	}
+	var doubles []found
+	if detector != nil {
+		for _, m := range detector.FindAllStringSubmatchIndex(content, -1) {
+			if len(m) >= 4 && m[2] >= 0 {
+				doubles = append(doubles, found{module: strings.TrimSpace(content[m[2]:m[3]]), at: m[0], byPath: true})
+			}
 		}
-		module := strings.TrimSpace(content[m[2]:m[3]])
+	}
+	for _, d := range cfg.MemberDoubles(content, testID) {
+		doubles = append(doubles, found{module: d.Module, member: d.Member, at: d.At})
+	}
+	for _, dbl := range doubles {
+		module := dbl.module
 		if module == "" || done[module] || !isGovernedModule(module, testID, cfg.DialectAt(testID), g) {
 			continue
 		}
@@ -113,7 +127,17 @@ func GenerateStamps(content, testID, root string, g *mapx.Graph, cfg *config.Con
 
 		var stamps []StampWritten
 		if exportRE := exportDetectDe(cfg, file); exportRE != nil {
-			for _, key := range factoryNames(blanked, m[0], exportNames(modLines, exportRE)) {
+			keys := factoryNames(blanked, dbl.at, exportNames(modLines, exportRE))
+			if !dbl.byPath {
+				// A member double replaces the member it names: its stamp covers that export.
+				keys = nil
+				for _, e := range exportNames(modLines, exportRE) {
+					if e == dbl.member {
+						keys = append(keys, e)
+					}
+				}
+			}
+			for _, key := range keys {
 				if s, ok := stampForExport(module, file, key, modLines, exportRE, starts); ok {
 					if stamped && coveredByExisting(s.Anchor, file, modLines, existing) {
 						continue
@@ -134,7 +158,7 @@ func GenerateStamps(content, testID, root string, g *mapx.Graph, cfg *config.Con
 			stamps = append(stamps, s)
 		}
 
-		at := lineOf(m[0])
+		at := lineOf(dbl.at)
 		indent := leadingSpace(lines[at])
 		for _, s := range stamps {
 			inserts[at] = append(inserts[at], fmt.Sprintf("%s%s @contract: %s | %s | %d | %s",

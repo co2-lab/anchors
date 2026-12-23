@@ -2484,3 +2484,35 @@ func TestJournalBlock(t *testing.T) {
 		}
 	}
 }
+
+func TestMemberDoubles(t *testing.T) {
+	t.Run("CNFGO-B100: A double over a member of an imported binding is resolved through the file's imports", func(t *testing.T) {})
+	ident := `[\p{L}_$][\p{L}\p{N}_$]*`
+	d := Dialect{
+		Imports: Patterns{{Re: `(?m)^[ \t]*import\b(?:[^'";{}\n]|\{[^}]*\})*?\bfrom\s*['"](?P<path>[^'"]+)['"]`}},
+		ImportNames: Patterns{
+			{Within: `^[ \t]*import\b[^{'"]*\{(?P<within>[^}]*)\}`, Each: `(?:^|,)\s*(?P<name>` + ident + `)`},
+			{Re: `^[ \t]*import\s+(?P<default>` + ident + `)\s*(?:,|\s+from\b)`},
+		},
+	}
+	c := &Config{Dialect: &d, Derived: &Derived{MockMemberDetect: `(?:jest|vi)\.(?:spyOn|replaceProperty)\(\s*(?P<binding>[\p{L}_$][\p{L}\p{N}_$]*)\s*,\s*['"](?P<member>[^'"]+)`}}
+	code := "import { Settings, Platform } from 'react-native'\nimport api from './api'\n\n" +
+		"jest.spyOn(Settings, 'get')\njest.spyOn(Date, 'now')\njest.replaceProperty(Platform, 'OS', 'android')\nvi.spyOn(api, 'fetch')\n"
+	var got []string
+	for _, m := range c.MemberDoubles(code, "a.test.ts") {
+		got = append(got, m.Module+"#"+m.Member)
+	}
+	if strings.Join(got, ",") != "react-native#get,react-native#OS,./api#fetch" {
+		t.Errorf("the imported bindings, a global left out: %v", got)
+	}
+	if c.MemberDoubles("jest.spyOn(console, 'log')", "a.test.ts") != nil {
+		t.Error("no import brings console")
+	}
+	c.Derived.MockMemberDetect = `jest\.spyOn\((\w+)`
+	if err := c.validarPadroes(); err == nil || !strings.Contains(err.Error(), "binding") {
+		t.Errorf("a pattern with no binding group is refused: %v", err)
+	}
+	if (&Config{}).MemberDoubles(code, "a.test.ts") != nil {
+		t.Error("no pattern, none")
+	}
+}

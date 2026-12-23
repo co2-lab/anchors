@@ -2,7 +2,7 @@
 # @anchors
 #   code: SCFTC
 #   ref: RPSCR
-#   updated_at: 2026-12-09
+#   updated_at: 2026-12-22
 #   layer: feature
 
 @RPSCR
@@ -438,3 +438,9 @@ Feature: RepoScan — the repository read as text: which files exist, of which l
     Given a spec whose testID table cites SPLSS-B05, then the rule and the citation renumbered to SPLSS-B07, then the line's text changed
     When the spec's evidence is read each time
     Then the renumbering leaves the rest and SPLSS-R01, moving SPLSS-B05 and SPLSS-B07, and the changed text moves the rest
+
+  @RPSCR-B66 @unit-level
+  Scenario: A test file's doubles include the modules its member doubles' bindings come from
+    Given a test spying on an imported Settings, on console, and in a comment on api
+    When its doubles are read
+    Then only react-native comes

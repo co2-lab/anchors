@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:96ddb9d458e47644 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:a239ce4e84d0a455 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 112 units and 1619 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 112 units and 1620 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APSPP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -2411,6 +2411,8 @@ Exposed as `anchors stamp [tests...]`, with `--dry-run`.
 - **MSGMA-B07** — A key added later to an already-stamped double gets its own stamp when no existing stamp of that module covers its export (same anchor, or a range containing it); the existing stamps are left untouched, and a second run adds nothing.
 
 - **MSGMA-B08** — A package that shares a project file's basename is not stamped: a bare name of one segment is the project's only as a file at the root, never as a file of that name in some folder.
+
+- **MSGMA-B09** — A double over a member of an imported binding (`derived.mock_member_detect`) is a double of the module the binding comes from: the gate asks its stamp, and `GenerateStamps` writes one for the member it names.
 
 - **MSGMA-I01** — An existing stamp is never rewritten, even when it diverges.
 

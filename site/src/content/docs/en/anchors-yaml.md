@@ -171,6 +171,25 @@ derived:
 character. The visual gates and the map's capture edges find baselines by this name, and a
 missing one is named in this form. A name that breaks these rules does not load.
 
+
+### `mock_member_detect` — doubles over a member of an import
+
+`mock_detect` finds a double written over a module path (`jest.mock('x')`). A test also doubles a
+member of something it imported, such as a spy or a replaced property. That is a double of the
+module the name came from:
+
+```yaml
+derived:
+    mock_member_detect: "(?:jest|vi)\\.(?:spyOn|replaceProperty)\\(\\s*(?P<binding>[\\p{L}_$][\\p{L}\\p{N}_$]*)\\s*,\\s*['\"](?P<member>[^'\"]+)"
+```
+
+`binding` is the name the test doubles, and `member`, optional, is the member it replaces. The
+binding is resolved through the file's own imports, as the dialect declares them: `imports` for
+the path, `import_names` for the names each brings. A name no import of the file brings (a
+global such as `console` or `Date`, or a local) is no module's double and drops out. The map's
+doubles, `mock-stamped` and `anchors stamp` read it beside `mock_detect`. The stamp of a member
+double covers the member it names.
+
 ---
 
 ## `aliases` — short names for long paths
