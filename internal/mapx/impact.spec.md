@@ -47,7 +47,7 @@ gate, and executing the wave belongs to `propagate`.
 | `IMANM-B10` | Climbing for validation lists a parent tied by an import the project marks with no side effect on the tests (types alone), and does not climb past it: what imports that parent is not reached through it. |
 | `IMANM-B11` | The impact of a change that left the file's evidence as it was confronts the file's direct dependents and climbs no further, as past an import of types; what the file depends on is reached as before. (`AnalyzeImpactHeld`) |
 | `IMANM-B12` | An analyzer indexes the map's edges once and answers the impact of any node, whole or held, as `AnalyzeImpact` and `AnalyzeImpactHeld` answer it; a check over a large change asks it for every changed file. (`Analyzer`, `ImpactAnalyzer`) |
-| `IMANM-B13` | `WhollyMeasured` are the files whose every holding test — one whose evidence closure holds the file — is among the given tests, with at least one; `RanTests` are the test nodes a report's files match. (`WhollyMeasured`, `RanTests`) |
+| `IMANM-B13` | `WhollyMeasured` are the files whose every holding test of the suite — one whose evidence closure holds the file — is among the given tests, with at least one. A test of the suite is one among the given tests, or one a report of the suite measured before (its run time is kept under the suite); with no suite named every holding test counts. `RanTests` are the test nodes a report's files match. (`WhollyMeasured`, `RanTests`) |
 
 ## Invariants
 

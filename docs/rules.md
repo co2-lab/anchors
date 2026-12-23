@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:ed876ca5f81184e6 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:0ecde860a8839b96 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1962,7 +1962,7 @@ in `layers/`.
 
 - [NGSTI-B34 — A rule a feature of the spec tags a scenario of is declared whatever the form of the spec's line for it — a plain list item that opens with the code is one. (`withoutCitedRules`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
-- [NGSTI-B35 — A partial ingestion by hand (`--partial`, no targets) takes its lcov only for the files measured whole by the tests its JUnit reports ran — a file each of whose holding tests (those whose evidence closure holds it) ran; every other file in the report is left as it was, the count said with how many test files ran and how to ingest. With no `--junit` no test is known to have run, and every file is left. With several `--junit`, the lcov is read after all of them. (`ranTests`, `Graph.WhollyMeasured`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
+- [NGSTI-B35 — A partial ingestion by hand (`--partial`, no targets) takes its lcov only for the files measured whole by the tests its JUnit reports ran — a file each of whose holding tests of the lcov's suite (those whose evidence closure holds it, among the tests that ran now or that the suite's reports measured before) ran; the suite is `--suite`, else the `junit:` of the declared suite whose `lcov:` is the report, and with neither every holding test counts; every other file in the report is left as it was, the count said with how many test files ran and how to ingest. With no `--junit` no test is known to have run, and every file is left. With several `--junit`, the lcov is read after all of them. (`ranTests`, `Graph.WhollyMeasured`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
 - [NGSTI-B25 — `--alias OLD=NEW` (repeatable) and `--alias-file` read the report and each file's content at the run's commit with a code renamed since — a unit's, and each of its scenarios, or one scenario's —, in one pass, a whole code at a time: a file whose only change is the rename keeps its proof fresh, and the signal records the aliases. (`remap`, `readReport`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
@@ -10428,7 +10428,7 @@ in `layers/`.
 
 - [IMANM-B12 — An analyzer indexes the map's edges once and answers the impact of any node, whole or held, as `AnalyzeImpact` and `AnalyzeImpactHeld` answer it; a check over a large change asks it for every changed file. (`Analyzer`, `ImpactAnalyzer`)](layers/mapa.md#imanm--impactanalysis--what-changing-one-file-propagates-to-and-what-it-must-be-confronted-against)
 
-- [IMANM-B13 — `WhollyMeasured` are the files whose every holding test — one whose evidence closure holds the file — is among the given tests, with at least one; `RanTests` are the test nodes a report's files match. (`WhollyMeasured`, `RanTests`)](layers/mapa.md#imanm--impactanalysis--what-changing-one-file-propagates-to-and-what-it-must-be-confronted-against)
+- [IMANM-B13 — `WhollyMeasured` are the files whose every holding test of the suite — one whose evidence closure holds the file — is among the given tests, with at least one. A test of the suite is one among the given tests, or one a report of the suite measured before (its run time is kept under the suite); with no suite named every holding test counts. `RanTests` are the test nodes a report's files match. (`WhollyMeasured`, `RanTests`)](layers/mapa.md#imanm--impactanalysis--what-changing-one-file-propagates-to-and-what-it-must-be-confronted-against)
 
 - [IMANM-I01 — The changed node never appears in its own lists, even when a cycle leads back to it.](layers/mapa.md#imanm--impactanalysis--what-changing-one-file-propagates-to-and-what-it-must-be-confronted-against)
 

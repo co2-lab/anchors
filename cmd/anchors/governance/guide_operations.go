@@ -92,7 +92,8 @@ ingestion replaces only its own layer: a failure ingested with ` + "`--layer bac
 green run is ingested with ` + "`--layer backend`" + ` again, whatever ` + "`--layer unit`" + ` says. ` + "`tests-pass`" + `
 names the failing layer.
 
-A partial run (` + "`--partial`" + `) measures a file whole only when every test that reaches it ran. Its
+A partial run (` + "`--partial`" + `) measures a file whole only when every test of its suite that
+reaches it ran — a test only another suite runs (a visual one, a flow) adds no line to it. Its
 lcov is taken for those files, and the others in the report keep their measurement: a runner
 lists every file it collects, at 0% the ones no test loaded. Ingest the lcov in the same call as
 the run's ` + "`--junit`" + `, so the tests it ran are known; ` + "`anchors test --changed`" + ` does this for you.

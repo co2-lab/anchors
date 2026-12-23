@@ -136,7 +136,7 @@ Run 'anchors coverage' afterwards to see the spec requirements with no green tes
 	cmd.Flags().StringVar(&lcov, "lcov", "", "lcov .info file (line coverage)")
 	cmd.Flags().StringVar(&mutation, "mutation", "", "mutation JSON report. The FORMAT belongs to the project: declare it in the mutation-score gate of anchors.yaml, key 'format' (default 'mutation-testing-elements' — Stryker/PIT/Infection/mutmut; 'gremlins' for Go)")
 	cmd.Flags().StringVar(&layer, "layer", "", "test layer of this suite (unit|integration|e2e…); default the layer of the suite in anchors.yaml whose junit/lcov is this report, or unit")
-	cmd.Flags().BoolVar(&partial, "partial", false, "the report is a PARTIAL run (only some tests): scenarios it did not run keep their earlier proof, and its lcov counts only for the files whose every test ran in its --junit. `anchors test --changed` sets it")
+	cmd.Flags().BoolVar(&partial, "partial", false, "the report is a PARTIAL run (only some tests): scenarios it did not run keep their earlier proof, and its lcov counts only for the files whose every test of the suite ran in its --junit. `anchors test --changed` sets it")
 	cmd.Flags().StringVar(&suite, "suite", "", "name of this suite in the map (default: the JUnit path relative to the root). Proofs are kept per suite, so each workspace's report only speaks for itself")
 	cmd.Flags().StringVar(&scope, "scope", "", "scope of the suite that ran the mutants: `isolated` (only the unit's test) or `full` (with the dependents). Ingesting both allows reading the DIFFERENCE — how much the unit depends on third parties to prove itself; an isolated run marks no branch likely dead (`branch-coverage`)")
 	return cmd
@@ -377,7 +377,7 @@ func IngestArtifactsLate(absRoot, mapPath, junit, lcov, mutation, layer, scope, 
 					// measured. A runner reports every file it was told to collect, the ones no
 					// test loaded at 0% — taken, a run of a few tests sank the coverage of
 					// hundreds of files it never touched (reported from a project).
-					whole := g.WhollyMeasured(ranTests)
+					whole := g.WhollyMeasured(ranTests, junitSuiteOfLcov(absRoot, lcov, suite))
 					left := 0
 					for f := range byFile {
 						if !whole[f] {
@@ -984,6 +984,19 @@ func markPredating(byFile map[string]mapx.FileCov, absRoot, report string) {
 			byFile[file] = cov
 		}
 	}
+}
+
+// junitSuiteOfLcov is the key the JUnit reports of an lcov's suite are kept under: the one
+// `--suite` names, else the `junit:` of the declared suite whose `lcov:` is this report; ""
+// when neither says.
+func junitSuiteOfLcov(absRoot, lcov, suite string) string {
+	if suite != "" {
+		return suite
+	}
+	if s, ok := suiteOfLcov(absRoot, lcov); ok && s.JUnit != "" {
+		return suiteKey(absRoot, filepath.Join(absRoot, filepath.FromSlash(s.JUnit)))
+	}
+	return ""
 }
 
 // suiteOfLcov is the declared test suite whose `lcov:` is this report.

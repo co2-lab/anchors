@@ -333,14 +333,27 @@ func (g *Graph) TestsHolding(ids map[string]bool) []string {
 	return out
 }
 
-// WhollyMeasured are the files whose every holding test is among the tests that ran — those
-// whose evidence closure holds the file, as TestsHolding reads it —, with at least one: a
-// run of those tests measured the file whole. A file another test also reaches was measured
-// only in part, and a file no test of the run reaches was not loaded at all.
-func (g *Graph) WhollyMeasured(ran map[string]bool) map[string]bool {
+// WhollyMeasured are the files whose every holding test of the suite is among the tests that
+// ran — those whose evidence closure holds the file, as TestsHolding reads it —, with at least
+// one: a run of those tests measured the file whole. A file another test of the suite also
+// reaches was measured only in part, and a file no test of the run reaches was not loaded.
+//
+// A test of the suite is one that ran now or that a report of the suite measured before. A
+// test only another suite runs adds no line to this suite's coverage, and counted it kept a
+// file from ever being measured whole (reported from a project: a unit run of every unit
+// test of a component left it unmeasured, because its visual test runs in a suite that writes
+// no lcov). With no suite named, every holding test counts.
+func (g *Graph) WhollyMeasured(ran map[string]bool, suite string) map[string]bool {
+	ofSuite := func(n Node) bool {
+		if suite == "" || ran[n.ID] {
+			return true
+		}
+		_, ok := n.Signal.secondsBySuite()[suite]
+		return ok
+	}
 	holders := map[string][]string{}
 	for _, n := range g.Nodes {
-		if n.Kind != KindTest {
+		if n.Kind != KindTest || !ofSuite(n) {
 			continue
 		}
 		for f := range g.EvidenceClosure(n.ID) {
@@ -376,4 +389,12 @@ func (g *Graph) RanTests(byFile map[string]ExecByFile) []string {
 	}
 	sort.Strings(out)
 	return out
+}
+
+// secondsBySuite is the signal's run times by suite, nil for no signal.
+func (s *TestSignal) secondsBySuite() map[string]float64 {
+	if s == nil {
+		return nil
+	}
+	return s.SecondsBySuite
 }

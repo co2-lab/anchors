@@ -341,11 +341,20 @@ func TestWhollyMeasured(t *testing.T) {
 	if len(ran) != 1 || ran[0] != "a.test.ts" {
 		t.Fatalf("the ran tests are the report's: %v", ran)
 	}
-	whole := g.WhollyMeasured(map[string]bool{"a.test.ts": true})
+	whole := g.WhollyMeasured(map[string]bool{"a.test.ts": true}, "")
 	if !whole["own.ts"] || whole["shared.ts"] || whole["alone.ts"] {
 		t.Errorf("only own.ts is measured whole: %v", whole)
 	}
-	if whole := g.WhollyMeasured(map[string]bool{"a.test.ts": true, "b.test.ts": true}); !whole["shared.ts"] {
+	if whole := g.WhollyMeasured(map[string]bool{"a.test.ts": true, "b.test.ts": true}, ""); !whole["shared.ts"] {
 		t.Errorf("with both holders run, shared.ts is whole: %v", whole)
+	}
+	// b.test.ts is of another suite: only its reports measured it.
+	g.Nodes[1].Signal = &TestSignal{SecondsBySuite: map[string]float64{"vr.xml": 1}}
+	if whole := g.WhollyMeasured(map[string]bool{"a.test.ts": true}, "unit.xml"); !whole["shared.ts"] {
+		t.Errorf("a holder only another suite measured does not count: %v", whole)
+	}
+	g.Nodes[1].Signal.SecondsBySuite["unit.xml"] = 1
+	if whole := g.WhollyMeasured(map[string]bool{"a.test.ts": true}, "unit.xml"); whole["shared.ts"] {
+		t.Errorf("a holder the suite measured before counts: %v", whole)
 	}
 }

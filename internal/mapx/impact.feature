@@ -96,4 +96,5 @@ Feature: ImpactAnalysis — what changing one file propagates to, and what it mu
   Scenario: A file is measured whole only when every test holding it ran
     Given a code file held by two tests, a code file held by one of them, and a file no test holds
     When one of the two tests ran
-    Then only the file held by that test alone is measured whole, and the ran tests are the ones the report names
+    Then only the file held by that test alone is measured whole, and the ran tests are the ones the report names,
+    And a holder only another suite measured does not count for the suite, while one the suite measured before does

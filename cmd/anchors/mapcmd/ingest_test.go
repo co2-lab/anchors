@@ -926,6 +926,30 @@ func TestIngest_aPartialLcovByHandSpeaksForWhatItsTestsMeasured(t *testing.T) {
 	if !strings.Contains(out, "2 file(s) left as they were") || !strings.Contains(out, "(0 test file(s) ran)") {
 		t.Errorf("with no --junit no test is known to have run, and every file is left: %s", out)
 	}
+
+	// A visual test of another suite reaches the code too, and writes no lcov: it does not
+	// keep the unit suite's run from measuring the code whole.
+	writeProjectFile(t, root, "src/login.vr.test.ts", "test('LOGIN-B01: looks right', () => {})\n")
+	runCmd(t, newMapCmd(), "build", "--root", root)
+	g, err = mapx.Load(mapPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	g.Edges = append(g.Edges,
+		mapx.Edge{From: "src/login.test.ts", To: "src/login.ts", Type: mapx.EdgeDependsOn, Origin: mapx.OriginDeclared},
+		mapx.Edge{From: "src/login.vr.test.ts", To: "src/login.ts", Type: mapx.EdgeDependsOn, Origin: mapx.OriginDeclared})
+	if err := mapx.Save(g, mapPath); err != nil {
+		t.Fatal(err)
+	}
+	vr := filepath.Join(root, "reports/vr.xml")
+	writeProjectFile(t, root, "reports/vr.xml", `<testsuites><testsuite name="s"><testcase name="LOGIN-B01: looks right" file="src/login.vr.test.ts" time="1"/></testsuite></testsuites>`)
+	runCmd(t, newIngestCmd(), "--root", root, "--junit", vr, "--suite", "reports/vr.xml", "--layer", "vr")
+	writeProjectFile(t, root, "reports/lcov.info", "TN:\nSF:src/login.ts\nDA:1,0\nDA:2,0\nLF:2\nLH:0\nend_of_record\n")
+	writeProjectFile(t, root, "reports/junit.xml", `<testsuites><testsuite name="s"><testcase name="LOGIN-B01: checks the password" file="src/login.test.ts" time="1"/></testsuite></testsuites>`)
+	runCmd(t, newIngestCmd(), "--root", root, "--junit", junit, "--suite", "reports/junit.xml", "--lcov", lcov, "--layer", "unit", "--partial")
+	if s := node(t, root, "src/login.ts").Signal; s == nil || s.CoverageBySuite["reports/junit.xml"].TotalLines != 2 {
+		t.Errorf("a test only another suite runs does not count against the unit run: %+v", s)
+	}
 }
 
 func TestReportTimeWithNoZone(t *testing.T) {

@@ -273,3 +273,4 @@ Feature: Ingest — binds the test and log signals the project produced to the n
     Given a unit's code and a file no test reaches, both measured whole, and a partial lcov that lists both lower
     When it is ingested by hand with the JUnit of the unit's test, and then with no JUnit
     Then the unit's code takes it and the other file keeps its measurement, saying what was left, and with no JUnit every file is left
+    And a visual test of another suite that reaches the unit's code does not keep the unit run from measuring it
