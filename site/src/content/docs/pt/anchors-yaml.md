@@ -642,6 +642,31 @@ journal:
 
 O `anchors doctor` avisa quando `session_env` cita uma variável que o ambiente não tem. Sem `session_env`, ou com a variável vazia, o id vem de `ANCHORS_EXTERNAL_SESSION`: quem abre a sessão do agente a define, e o repositório não precisa mudar.
 
+## `mcp` — as ferramentas que os seus agentes recebem
+
+O `anchors mcp` é o servidor MCP que o plugin do Claude Code sobe, e que qualquer host MCP pode
+subir. As ferramentas dele vêm em grupos. Um host que lista as ferramentas de antemão carrega
+cada descrição em toda sessão, então o projeto oferece os grupos que os agentes dele usam:
+
+```yaml
+mcp:
+  toolsets: [find, work, units, progress, review]   # padrão: find, work
+```
+
+| Grupo | Ferramentas | Para |
+| --- | --- | --- |
+| `find` | `where`, `refs`, `unit_show` | onde um código mora, quem usa um nome, o que uma unidade tem |
+| `work` | `test_changed`, `check`, `close` | os testes que uma mudança pode quebrar, os gates, o commit |
+| `units` | `rule_add`, `unit_move`, `unit_rename` | uma regra acrescentada; uma unidade movida ou renomeada |
+| `progress` | `progress` | o arquivo de progresso lido, uma tarefa marcada |
+| `review` | `ready`, `judge_pending`, `judge` | se a branch passa no merge; os julgamentos aguardados |
+
+Um grupo desconhecido faz o arquivo ser recusado. Os guias não ocupam ferramenta: são recursos
+do servidor (`anchors://guide/<tópico>`), lidos quando preciso. O `anchors mcp --list` marca as
+ferramentas oferecidas aqui, e `anchors mcp --toolsets a,b` troca os grupos para um único host.
+
+---
+
 ## `branch_flow` — qual branch entra em qual
 
 ```yaml

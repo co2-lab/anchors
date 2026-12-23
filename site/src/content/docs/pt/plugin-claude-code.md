@@ -39,6 +39,14 @@ plugin as nomeia; `anchors mcp --list` as lista com seus argumentos.
 | `unit_move`, `unit_rename` | mover ou renomear os arquivos de uma unidade um a um |
 | `progress` | ler ou editar o `anchors.progress.md` |
 | `close` | conferir a mensagem, rodar os testes, o check e o `git commit` um a um |
+| `ready` | `anchors ready`, com o andamento mostrado enquanto roda |
+| `judge_pending`, `judge` | `anchors judge` com um relatório de várias linhas escapado para o shell |
+
+O projeto escolhe quais grupos são oferecidos (`mcp.toolsets` no `anchors.yaml`; `find` e
+`work` por padrão), já que cada descrição pesa em toda sessão. Cada descrição tem uma frase;
+quando usar cada ferramenta é dito uma vez, nas instruções do servidor. As ferramentas longas
+(`test_changed`, `check`, `close`, `ready`) informam o andamento enquanto rodam e param quando a
+chamada é cancelada. Os guias são recursos, `anchors://guide/<tópico>`, lidos quando preciso.
 
 Outro agente que lê `.mcp.json` ganha as mesmas ferramentas com
 `"anchors": {"command": "anchors", "args": ["mcp"]}` nos `mcpServers`; o `anchors doctor` anota

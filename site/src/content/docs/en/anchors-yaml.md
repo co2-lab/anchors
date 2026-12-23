@@ -637,6 +637,31 @@ journal:
 
 `anchors doctor` says when `session_env` names a variable the environment does not have. Without `session_env`, or when its variable is empty, the id comes from `ANCHORS_EXTERNAL_SESSION`: a host that opens the agent's session sets it, and the repository needs no change.
 
+## `mcp` — the tools your agents get
+
+`anchors mcp` is the MCP server the Claude Code plugin starts, and any MCP host can start it.
+Its tools come in groups. A host that lists the tools up front loads each description into
+every session, so the project offers the groups its agents use:
+
+```yaml
+mcp:
+  toolsets: [find, work, units, progress, review]   # default: find, work
+```
+
+| Group | Tools | For |
+| --- | --- | --- |
+| `find` | `where`, `refs`, `unit_show` | where a code lives, who uses a name, what a unit holds |
+| `work` | `test_changed`, `check`, `close` | the tests a change can break, the gates, the commit |
+| `units` | `rule_add`, `unit_move`, `unit_rename` | a rule added; a unit moved or renamed |
+| `progress` | `progress` | the progress file read, a task marked |
+| `review` | `ready`, `judge_pending`, `judge` | whether the branch passes its merge; the judgments awaited |
+
+An unknown group refuses the file. The guides take no tool: they are the server's resources
+(`anchors://guide/<topic>`), read when wanted. `anchors mcp --list` marks the tools offered
+here, and `anchors mcp --toolsets a,b` overrides the groups for a single host.
+
+---
+
 ## `branch_flow` — which branch merges into which
 
 ```yaml

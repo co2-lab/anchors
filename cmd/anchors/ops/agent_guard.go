@@ -82,7 +82,7 @@ func guard(in guardInput, brief func(root string) string) *guardOutput {
 			return nil
 		}
 		nameSession(in.SessionID)
-		return &guardOutput{guardSpecific{Event: in.Event, Context: sessionContext(brief(root))}}
+		return &guardOutput{guardSpecific{Event: in.Event, Context: sessionContext(brief(root), offeredTools(root))}}
 	case "PreToolUse":
 		for _, git := range gitCommands(in.Input.Command, in.Cwd) {
 			root := guardRoot(git.dir)
@@ -199,16 +199,25 @@ func nameSession(id string) {
 var idOnly = regexp.MustCompile(`[^A-Za-z0-9]`)
 
 // sessionContext is what the agent reads at the start: the brief, and where the answers are.
-func sessionContext(brief string) string {
+func sessionContext(brief string, tools []string) string {
 	return strings.TrimSpace(brief) + "\n\n" +
 		"Anchors' MCP tools answer from the map in one call — use them INSTEAD of grep, Read or a chain of commands: " +
-		"where (a unit or rule code), refs (a name the code defines), unit_show (a unit), " +
-		"test_changed then check (after an edit), rule_add, unit_move, unit_rename, progress, " +
-		"close (commit what is staged). The `tools` skill says when each fits.\n" +
+		strings.Join(tools, ", ") + " (the groups `mcp.toolsets` in anchors.yaml offers). " +
+		"The guides are its resources, anchors://guide/<topic>; the `tools` skill says when each tool fits.\n" +
 		"Anchors: before merging, `anchors ready` checks the branch with the target's gates. " +
 		"Check a commit message and its waivers first with `anchors commit-msg -m \"<message>\"`. " +
 		"`anchors guide waivers | evidence | codes | merge | units` answer the usual questions; " +
 		"`anchors check --summary` counts the findings, `--gate <name>` lists one gate's."
+}
+
+// offeredTools are the names of the MCP tools the project's groups offer.
+func offeredTools(root string) []string {
+	sets, _ := offeredToolsets(root, nil, io.Discard)
+	var out []string
+	for _, t := range toolsFor(sets) {
+		out = append(out, t.Name)
+	}
+	return out
 }
 
 // gitCall is one git command found in a shell line: its subcommand, the words after it, and

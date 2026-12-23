@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:6e8f99f8fccaa0b5 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:bb3aa41e2e415118 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2282,7 +2282,7 @@ in `layers/`.
 
 - [AGGRG-B01 — Outside a project (no `anchors.yaml` from the folder up — the session's at its start, the command's folder for a command, AGGRG-B08) the guard gives no answer. (`guard`, `guardRoot`)](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
 
-- [AGGRG-B02 — At `SessionStart` the answer is context: the brief of the project, a line naming the MCP tools to use instead of grep, Read or a chain of commands (`where`, `refs`, `unit_show`, `test_changed`, `check`, `rule_add`, `unit_move`, `unit_rename`, `progress`, `close`) and the `tools` skill, and the commands that answer the usual questions (`ready`, `commit-msg -m`, the guides). (`sessionContext`)](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
+- [AGGRG-B02 — At `SessionStart` the answer is context: the brief of the project, a line naming the MCP tools the project's groups offer (`mcp.toolsets`, MCSPM-B05), to use instead of grep, Read or a chain of commands, the guides as resources and the `tools` skill, and the commands that answer the usual questions (`ready`, `commit-msg -m`, the guides). (`sessionContext`)](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
 
 - [AGGRG-B07 — At `SessionStart`, with the harness's environment file named (`CLAUDE_ENV_FILE`) and no `ANCHORS_SESSION`, the guard appends `export ANCHORS_SESSION=claude-<first 8 letters and digits of the session id>` to it, and the brief it shows already sees that name; a session already named keeps its name. (`nameSession`)](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
 
@@ -2808,13 +2808,19 @@ in `layers/`.
 
 ### [MCSPM — MCPServer — `anchors mcp`, Anchors as MCP tools over stdio](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
 
-- [MCSPM-B01 — `initialize` answers the protocol version the client asked for (else `2025-06-18`), the tools capability, the server's name and version, and the instructions. A notification gets no answer, and a blank line is skipped. (`serve`, `handle`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
+- [MCSPM-B01 — `initialize` answers the protocol version the client asked for (else `2025-06-18`), the tools capability (and resources, with guides), the server's name and version, and the instructions: one line per tool offered saying when to call it instead of a search, a read or a chain of commands, and where the guides are. A notification gets no answer, and a blank line is skipped. (`serve`, `handle`, `instructions`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
 
-- [MCSPM-B02 — `tools/list` names each tool with its description and an object schema of its parameters, the required ones listed. A list parameter names its items as strings, and a parameter of few values lists them (`enum`). The tools are `where`, `refs`, `unit_show`, `check`, `test_changed`, `rule_add`, `unit_move`, `unit_rename`, `progress` and `close`. (`mcpTools`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
+- [MCSPM-B02 — `tools/list` names each tool offered with a description of one sentence and an object schema of its parameters, the required ones listed. A list parameter names its items as strings, and a parameter of few values lists them (`enum`). The tools are `where`, `refs`, `unit_show` (find); `test_changed`, `check`, `close` (work); `rule_add`, `unit_move`, `unit_rename` (units); `progress` (progress); `ready`, `judge_pending`, `judge` (review). (`mcpTools`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
 
-- [MCSPM-B03 — `tools/call` runs the tool's command line: `where <code> --json`, `refs <symbol> --json [--context N]`, `unit show <target> --json`, `check --changed [files] [--gate G]` (the short listing, as text), `test --changed [files] --json`, `rule add <unit> <rule>`, `unit move <unit> <folder>`, `unit rename <unit> <name>`, `close -m <message> [--dry-run]`, `progress summary`, `progress groups](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
+- [MCSPM-B03 — `tools/call` runs the tool's command line: `where <code> --json`, `refs <symbol> --json [--context N]`, `unit show <target> --json`, `check --changed [files] [--gate G]` (the short listing, as text), `test --changed [files] --json`, `close -m <message> [--dry-run]`, `rule add <unit> <rule>`, `unit move <unit> <folder>`, `unit rename <unit> <name>`, `progress summary`, `progress groups\](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
 
-- [MCSPM-B04 — `--list` prints each tool and what it answers, and exits.](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
+- [MCSPM-B04 — `--list` prints every tool with its group, marking the ones offered here, and the groups offered, and exits.](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
+
+- [MCSPM-B05 — The tools offered are those of the groups `--toolsets` names, else those `mcp.toolsets` of the root's `anchors.yaml` names (MCPXX), else `find` and `work`. An unknown group in `--toolsets` is refused, naming the groups. An `anchors.yaml` that does not load gives the default, said on stderr. (`offeredToolsets`, `toolsFor`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
+
+- [MCSPM-B06 — The guides are resources: `resources/list` gives `anchors://guide` (the playbook) and `anchors://guide/<topic>` for each `anchors guide` subcommand, with its short description; `resources/read` of one runs `anchors guide [topic]` and answers it as markdown. Any other URI is an error (-32002) that runs nothing. (`guidesOf`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
+
+- [MCSPM-B07 — A long tool (`test_changed`, `check`, `close`, `ready`) called with a `progressToken` sends `notifications/progress` with the token, a count and a line its command wrote to stderr, no closer than a second apart. `notifications/cancelled` naming a call under way stops its command, and the call answers an error saying it was stopped. A short tool sends no progress.](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
 
 - [MCSPM-E01 — A line is not JSON, a method is unknown, or a tool is unknown.](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
 
@@ -4699,6 +4705,12 @@ in `layers/`.
 - [LDOAA-B01 — `load:` declares levels over the defaults (light 1 CPU / 512 MB, medium 2 CPU / 2 GB, heavy 4 CPU / 6 GB); a run of a task takes the level of the first scope one of its files matches, else the task's default, else medium; it may wait the task's limit, else the project's, else 5 minutes; and CI admits through the queue only with `ci: true`. (`LevelCost`, `LevelFor`, `WaitLimitFor`, `ParseBytes`)](layers/config.md#ldoaa--workload--what-each-kind-of-run-costs-so-heavy-runs-wait-for-one-another)
 
 - [LDOAA-E01 — A level with no CPU or an unreadable memory, a task the queue does not admit, a level no one declares, a scope pattern that is no glob, a duration that is not one, or a key the block does not know.](layers/config.md#ldoaa--workload--what-each-kind-of-run-costs-so-heavy-runs-wait-for-one-another)
+
+### [MCPXX — MCP — the groups of tools `anchors mcp` offers](layers/config.md#mcpxx--mcp--the-groups-of-tools-anchors-mcp-offers)
+
+- [MCPXX-B01 — The groups are `find` (where a code lives, who uses a name, what a unit holds), `work` (the tests a change can break, the gates, the commit), `units` (a rule added; a unit moved or renamed), `progress` (the progress file) and `review` (whether the branch passes its merge; the judgments awaited, and a verdict). With no `mcp:` or no `toolsets`, `find` and `work` are offered. (`MCPToolsets`, `MCPToolsetsOn`)](layers/config.md#mcpxx--mcp--the-groups-of-tools-anchors-mcp-offers)
+
+- [MCPXX-E01 — A group the server does not know, or a group named twice.](layers/config.md#mcpxx--mcp--the-groups-of-tools-anchors-mcp-offers)
 
 ### [MNVRM — MinVersion — whether the running binary meets the minimum version the project declares](layers/config.md#mnvrm--minversion--whether-the-running-binary-meets-the-minimum-version-the-project-declares)
 

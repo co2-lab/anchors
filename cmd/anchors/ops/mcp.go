@@ -7,23 +7,31 @@ package ops
 import (
 	"bufio"
 	"bytes"
+	"context"
 	"encoding/json"
 	"fmt"
 	"io"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"strings"
+	"sync"
+	"time"
 
 	"github.com/spf13/cobra"
 
 	"github.com/co2-lab/anchors/cmd/anchors/common"
+	"github.com/co2-lab/anchors/internal/config"
 )
 
-// mcpTool is one tool the server offers: what it answers, when to reach for it, its
-// arguments, and the anchors command line it runs.
+// mcpTool is one tool the server offers: its group, what it answers in one sentence, when to
+// reach for it, its arguments, and the anchors command line it runs.
 type mcpTool struct {
 	Name        string
-	Description string
+	Toolset     string // the group a project offers or not (config.MCPToolsets)
+	Description string // one sentence: what it answers
+	When        string // when to call it instead of a search, a read or a chain of commands — said once, in the instructions
+	Long        bool   // runs long enough to report progress and be cancelled
 	Params      []mcpParam
 	Argv        func(args map[string]any) ([]string, error)
 }
@@ -34,19 +42,32 @@ type mcpParam struct {
 	Enum                    []string // the values it takes, when they are few
 }
 
-// mcpInstructions are what the server tells the agent once, at the start: when each tool
-// replaces a search, a read or a chain of commands.
-const mcpInstructions = `Anchors knows this project's map: every unit (spec, feature, test, code), each rule's code, where it is written, the tests that prove it and when they last did.
-Before grep or Read for an Anchors code (a unit like LOGIN, a rule like LOGIN-B01), call where: it answers the pieces, the spec line, the scenarios, the tests, the last proof and who cites it, in one call.
-Before grep for a function, type or name the project defines, call refs: it answers the definition and each use with the lines around, the unit and the tests to run after changing it.
-Before reading the four files of a unit, call unit_show.
-After an edit, call test_changed (impact, run and ingest in one call), then check: no file lists, no reading of saved output.
-To add a rule, call rule_add; to move or rename a unit, unit_move or unit_rename.
-For the work's progress, call progress (summary, groups, show; start and done mark a task).
-To commit, stage the files with git add and call close: message, tests, gates and commit in one call.
-Each tool returns JSON.`
+// mcpGuide is one guide offered as a resource: read when wanted, weighing on no session before.
+type mcpGuide struct{ Topic, About string }
 
-// mcpTools are the tools of this version; each phase adds its own.
+func guideURI(topic string) string {
+	if topic == "" {
+		return "anchors://guide"
+	}
+	return "anchors://guide/" + topic
+}
+
+// instructions are what the server tells the agent once, at the start: when each offered
+// tool replaces a search, a read or a chain of commands, and where the guides are.
+func (s *mcpServer) instructions() string {
+	var b strings.Builder
+	b.WriteString("Anchors knows this project's map: every unit (spec, feature, test, code), each rule's code, where it is written, the tests that prove it and when they last did. Its tools answer from it in one call:\n")
+	for _, t := range s.tools {
+		fmt.Fprintf(&b, "- %s: %s\n", t.Name, t.When)
+	}
+	if len(s.guides) > 0 {
+		b.WriteString("The guides (how to write a spec, the gates and their ways out, waivers, codes…) are resources: read anchors://guide/<topic> when the question comes up.\n")
+	}
+	b.WriteString("Tools that run long report progress and stop when the call is cancelled.")
+	return b.String()
+}
+
+// mcpTools are every tool of this version, each in its group.
 func mcpTools() []mcpTool {
 	str := func(args map[string]any, k string) string {
 		v, _ := args[k].(string)
@@ -59,23 +80,31 @@ func mcpTools() []mcpTool {
 		}
 		return v, nil
 	}
+	two := func(a map[string]any, k1, k2 string, argv func(x, y string) []string) ([]string, error) {
+		x, err := need(a, k1)
+		if err != nil {
+			return nil, err
+		}
+		y, err := need(a, k2)
+		return argv(x, y), err
+	}
+	files := mcpParam{Name: "files", Type: "array", Description: "the changed files (default: what the worktree changed)"}
+	unit := mcpParam{Name: "unit", Type: "string", Description: "a file of the unit, or its code", Required: true}
 	return []mcpTool{
 		{
-			Name: "where",
-			Description: "Where an Anchors code lives, from the map, in one call — use it INSTEAD of grep/Read for a unit code (LOGIN) or a rule code (LOGIN-B01). " +
-				"For a unit: its pieces (spec, feature, test, code), each rule with its proof state, the last check's open findings on its files, and who cites it. " +
-				"For a rule: the spec line, the scenarios and tests that carry it, the last proof (proven/unproven/stale/frozen, suites, when) and who cites it outside the unit. A file of the map answers its unit.",
-			Params: []mcpParam{{Name: "code", Type: "string", Description: "a unit code, a rule code, or a file of the map", Required: true}},
+			Name: "where", Toolset: "find",
+			Description: "Where a unit or rule code lives: its pieces, spec line, scenarios, tests, last proof and citers.",
+			When:        "before grep or Read for a unit code (LOGIN) or a rule code (LOGIN-B01)",
+			Params:      []mcpParam{{Name: "code", Type: "string", Description: "a unit code, a rule code, or a file of the map", Required: true}},
 			Argv: func(a map[string]any) ([]string, error) {
 				c, err := need(a, "code")
 				return []string{"where", c, "--json"}, err
 			},
 		},
 		{
-			Name: "refs",
-			Description: "Where a name the code defines (function, type, constant) is defined and used, outside comments — use it INSTEAD of grep for a symbol. " +
-				"Each hit comes with the lines around it, the unit of its file and, in a test, the rule the test proves; the answer ends with the tests of the units that use it: what to run after changing it. " +
-				"Loose text (a message, a phrase) is still grep's.",
+			Name: "refs", Toolset: "find",
+			Description: "Where a name the code defines is defined and used, with the lines around, the units and the tests to run.",
+			When:        "before grep for a function, type or name the project defines (loose text stays grep's)",
 			Params: []mcpParam{
 				{Name: "symbol", Type: "string", Description: "the name, matched as a whole word", Required: true},
 				{Name: "context", Type: "integer", Description: "lines kept on each side of a hit (default 2)"},
@@ -90,24 +119,29 @@ func mcpTools() []mcpTool {
 			},
 		},
 		{
-			Name: "unit_show",
-			Description: "Everything about one unit in one call — use it INSTEAD of reading its spec, feature, test and code to find your way: " +
-				"the pieces, each rule with its spec line, scenarios, tests and last proof, who cites the unit, and the findings the last check left open on its files.",
-			Params: []mcpParam{{Name: "target", Type: "string", Description: "a file of the unit, or its code", Required: true}},
+			Name: "unit_show", Toolset: "find",
+			Description: "A unit's pieces, rules with their places and proofs, citers, and the last check's open findings.",
+			When:        "before reading a unit's spec, feature, test and code to find your way",
+			Params:      []mcpParam{{Name: "target", Type: "string", Description: "a file of the unit, or its code", Required: true}},
 			Argv: func(a map[string]any) ([]string, error) {
 				t, err := need(a, "target")
 				return []string{"unit", "show", t, "--json"}, err
 			},
 		},
 		{
-			Name: "check",
-			Description: "Run the project's gates over a change — use it INSTEAD of `anchors check` with a list of files, and instead of reading .anchors/check-changed.txt for ✗. " +
-				"With no files it takes what the worktree changed against HEAD. It answers the short listing: each finding that bars with its way out, one line counting what only informs, and the verdict. " +
-				"Pass gate to list one gate's findings, informative ones included.",
-			Params: []mcpParam{
-				{Name: "files", Type: "array", Description: "the changed files (default: what the worktree changed)"},
-				{Name: "gate", Type: "string", Description: "only this gate, with all its findings"},
+			Name: "test_changed", Toolset: "work", Long: true,
+			Description: "Runs the tests a change can break and records them in the map, answering anchors.test/v1.",
+			When:        "after an edit, instead of impact, the test runner and `anchors ingest`",
+			Params:      []mcpParam{files},
+			Argv: func(a map[string]any) ([]string, error) {
+				return append(append([]string{"test", "--changed"}, strs(a, "files")...), "--json"), nil
 			},
+		},
+		{
+			Name: "check", Toolset: "work", Long: true,
+			Description: "Runs the gates over a change, answering what bars with its way out and a count of the rest.",
+			When:        "after test_changed, instead of `anchors check` with a file list or reading .anchors/check-changed.txt",
+			Params:      []mcpParam{files, {Name: "gate", Type: "string", Description: "only this gate, with all its findings"}},
 			Argv: func(a map[string]any) ([]string, error) {
 				argv := append([]string{"check", "--changed"}, strs(a, "files")...)
 				if g := str(a, "gate"); g != "" {
@@ -117,66 +151,53 @@ func mcpTools() []mcpTool {
 			},
 		},
 		{
-			Name: "test_changed",
-			Description: "Run again the tests a change can break and record their results in the map, in ONE call — use it INSTEAD of chaining impact, the test runner and `anchors ingest`. " +
-				"With no files it takes what the worktree changed against HEAD. It answers anchors.test/v1: each suite's command, result, counts, the failing tests with their message, and the log holding the whole output.",
-			Params: []mcpParam{{Name: "files", Type: "array", Description: "the changed files (default: what the worktree changed)"}},
-			Argv: func(a map[string]any) ([]string, error) {
-				return append(append([]string{"test", "--changed"}, strs(a, "files")...), "--json"), nil
-			},
-		},
-		{
-			Name:        "rule_add",
-			Description: "Add a rule to a unit with its code allocated: the spec row, the feature scenario and (with dialect.tests.case_template) the test case, in one call — use it INSTEAD of picking the next code by hand and editing three files.",
+			Name: "close", Toolset: "work", Long: true,
+			Description: "Commits what is staged: the message checked, the tests, the gates, the commit; stops at the first that fails.",
+			When:        "to commit, after `git add` of the files you changed, instead of commit-msg, the tests, the check and `git commit` one by one",
 			Params: []mcpParam{
-				{Name: "unit", Type: "string", Description: "a file of the unit, or its code", Required: true},
-				{Name: "rule", Type: "string", Description: "the rule, one line", Required: true},
+				{Name: "message", Type: "string", Description: "the commit message, `type(scope): what changed` and its body", Required: true},
+				{Name: "dry_run", Type: "boolean", Description: "say the steps, run none"},
 			},
 			Argv: func(a map[string]any) ([]string, error) {
-				u, err := need(a, "unit")
-				if err != nil {
-					return nil, err
+				m, err := need(a, "message")
+				argv := []string{"close", "-m", m}
+				if d, ok := a["dry_run"].(bool); ok && d {
+					argv = append(argv, "--dry-run")
 				}
-				r, err := need(a, "rule")
-				return []string{"rule", "add", u, r}, err
+				return argv, err
 			},
 		},
 		{
-			Name:        "unit_move",
-			Description: "Move every piece of a unit (spec, feature, test, code) into a folder together, with git mv — use it INSTEAD of moving the files one by one. It answers the lines that still name an old path, to fix.",
-			Params: []mcpParam{
-				{Name: "unit", Type: "string", Description: "a file of the unit, or its code", Required: true},
-				{Name: "folder", Type: "string", Description: "the folder, from the root", Required: true},
-			},
+			Name: "rule_add", Toolset: "units",
+			Description: "Adds a rule to a unit under its next code: the spec row, the scenario and the test case.",
+			When:        "instead of picking the next rule code by hand and editing three files",
+			Params:      []mcpParam{unit, {Name: "rule", Type: "string", Description: "the rule, one line", Required: true}},
 			Argv: func(a map[string]any) ([]string, error) {
-				u, err := need(a, "unit")
-				if err != nil {
-					return nil, err
-				}
-				f, err := need(a, "folder")
-				return []string{"unit", "move", u, f}, err
+				return two(a, "unit", "rule", func(u, r string) []string { return []string{"rule", "add", u, r} })
 			},
 		},
 		{
-			Name:        "unit_rename",
-			Description: "Rename every piece of a unit together (Login.spec.md, Login.feature, Login.test.ts → the new name), keeping the code — use it INSTEAD of renaming the files one by one.",
-			Params: []mcpParam{
-				{Name: "unit", Type: "string", Description: "a file of the unit, or its code", Required: true},
-				{Name: "name", Type: "string", Description: "the new name, not a path", Required: true},
-			},
+			Name: "unit_move", Toolset: "units",
+			Description: "Moves every piece of a unit into a folder with git mv, answering the lines that still name an old path.",
+			When:        "instead of moving a unit's files one by one",
+			Params:      []mcpParam{unit, {Name: "folder", Type: "string", Description: "the folder, from the root", Required: true}},
 			Argv: func(a map[string]any) ([]string, error) {
-				u, err := need(a, "unit")
-				if err != nil {
-					return nil, err
-				}
-				n, err := need(a, "name")
-				return []string{"unit", "rename", u, n}, err
+				return two(a, "unit", "folder", func(u, f string) []string { return []string{"unit", "move", u, f} })
 			},
 		},
 		{
-			Name: "progress",
-			Description: "The project's progress (anchors.progress.md) in one call — use it INSTEAD of reading the progress file, which is never edited by hand. " +
-				"summary: each demand and its stages; groups: each group; show: every task, of one demand with id. start and done mark the task id in progress (held by you) or done.",
+			Name: "unit_rename", Toolset: "units",
+			Description: "Renames every piece of a unit to a new name in place, keeping its code.",
+			When:        "instead of renaming a unit's files one by one",
+			Params:      []mcpParam{unit, {Name: "name", Type: "string", Description: "the new name, not a path", Required: true}},
+			Argv: func(a map[string]any) ([]string, error) {
+				return two(a, "unit", "name", func(u, n string) []string { return []string{"unit", "rename", u, n} })
+			},
+		},
+		{
+			Name: "progress", Toolset: "progress",
+			Description: "The progress file: summary, groups or tasks; start or done marks a task.",
+			When:        "instead of reading anchors.progress.md, which is never edited by hand",
 			Params: []mcpParam{
 				{Name: "action", Type: "string", Description: "what to do", Required: true, Enum: []string{"summary", "groups", "show", "start", "done"}},
 				{Name: "id", Type: "string", Description: "a demand (show), a group (groups) or a task (start, done)"},
@@ -186,8 +207,7 @@ func mcpTools() []mcpTool {
 				if err != nil {
 					return nil, err
 				}
-				id, _ := a["id"].(string)
-				id = strings.TrimSpace(id)
+				id := str(a, "id")
 				switch act {
 				case "summary":
 					return []string{"progress", "summary"}, nil
@@ -207,24 +227,76 @@ func mcpTools() []mcpTool {
 			},
 		},
 		{
-			Name: "close",
-			Description: "Close what is staged in ONE call — use it INSTEAD of checking the message, running the tests, the check and `git commit` one by one. " +
-				"It refuses a message the commit-msg hook would refuse before anything runs, runs the tests the staged files can break, the pre-commit gates (by the commit's hook when installed), and commits. " +
-				"It stops at the first step that fails and answers what it printed. It never stages: `git add` the files first.",
+			Name: "ready", Toolset: "review", Long: true,
+			Description: "Whether the branch passes its merge, judged with the target branch's gates, counted by gate and file.",
+			When:        "before opening or merging a pull request",
 			Params: []mcpParam{
-				{Name: "message", Type: "string", Description: "the commit message, `type(scope): what changed` and its body", Required: true},
-				{Name: "dry_run", Type: "boolean", Description: "say the steps, run none"},
+				{Name: "target", Type: "string", Description: "the target branch (default: where the branch flow merges this one)"},
+				{Name: "only_blocking", Type: "boolean", Description: "count only the findings that bar"},
 			},
 			Argv: func(a map[string]any) ([]string, error) {
-				m, err := need(a, "message")
-				argv := []string{"close", "-m", m}
-				if d, ok := a["dry_run"].(bool); ok && d {
-					argv = append(argv, "--dry-run")
+				argv := []string{"ready"}
+				if t := str(a, "target"); t != "" {
+					argv = append(argv, t)
 				}
-				return argv, err
+				if b, ok := a["only_blocking"].(bool); ok && b {
+					argv = append(argv, "--only-blocking")
+				}
+				return argv, nil
+			},
+		},
+		{
+			Name: "judge_pending", Toolset: "review",
+			Description: "The judgments awaited: each target and gate whose question waits for a verdict.",
+			When:        "when a check says a judgment is pending",
+			Argv:        func(map[string]any) ([]string, error) { return []string{"judge", "--pending"}, nil },
+		},
+		{
+			Name: "judge", Toolset: "review",
+			Description: "Records a verdict on a judgment gate's question, with the report as its reason.",
+			When:        "to answer a pending judgment — the reason is the full report, multi-line, with no shell quoting",
+			Params: []mcpParam{
+				{Name: "target", Type: "string", Description: "the target judged, as judge_pending names it", Required: true},
+				{Name: "gate", Type: "string", Description: "the judgment gate", Required: true},
+				{Name: "verdict", Type: "string", Description: "the verdict (waived: the question's target does not exist)", Required: true, Enum: []string{"pass", "fail", "waived"}},
+				{Name: "reason", Type: "string", Description: "the full report, markdown; mandatory on fail"},
+			},
+			Argv: func(a map[string]any) ([]string, error) {
+				t, err := need(a, "target")
+				if err != nil {
+					return nil, err
+				}
+				g, err := need(a, "gate")
+				if err != nil {
+					return nil, err
+				}
+				v, err := need(a, "verdict")
+				if err != nil {
+					return nil, err
+				}
+				argv := []string{"judge", t, "--gate", g, "--verdict", v}
+				if r := str(a, "reason"); r != "" {
+					argv = append(argv, "--reason", r)
+				}
+				return argv, nil
 			},
 		},
 	}
+}
+
+// toolsFor are the tools of the groups named, in the order of mcpTools.
+func toolsFor(sets []string) []mcpTool {
+	on := map[string]bool{}
+	for _, s := range sets {
+		on[s] = true
+	}
+	var out []mcpTool
+	for _, t := range mcpTools() {
+		if on[t.Toolset] {
+			out = append(out, t)
+		}
+	}
+	return out
 }
 
 // strs is a list argument's strings, blanks left out.
@@ -258,18 +330,39 @@ type rpcError struct {
 	Message string `json:"message"`
 }
 
+// mcpRunner runs an anchors command line until ctx is done, passing each line it writes to
+// stderr to progress as it comes (when progress is set), and answers its standard output; a
+// failure answers the output too, with the error.
+type mcpRunner func(ctx context.Context, argv []string, progress func(line string)) (string, error)
+
 // mcpServer answers the Model Context Protocol over a line-per-message stream.
 type mcpServer struct {
-	tools []mcpTool
-	// run runs an anchors command line and answers its standard output; a failure answers
-	// the output too, with the error.
-	run func(argv []string) (string, error)
+	tools  []mcpTool
+	guides []mcpGuide
+	run    mcpRunner
+	// every is the least time between two progress notifications of one call.
+	every time.Duration
+
+	mu      sync.Mutex // guards the writer and the cancels
+	enc     *json.Encoder
+	cancels map[string]context.CancelFunc
 }
 
+func (s *mcpServer) send(v any) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.enc.Encode(v)
+}
+
+// serve reads the messages until the stream ends. A tool call runs apart, so a cancellation
+// can reach it while it runs; the stream's end waits for the calls under way.
 func (s *mcpServer) serve(in io.Reader, out io.Writer) error {
+	s.enc = json.NewEncoder(out)
+	s.cancels = map[string]context.CancelFunc{}
+	var calls sync.WaitGroup
+	defer calls.Wait()
 	sc := bufio.NewScanner(in)
 	sc.Buffer(make([]byte, 64*1024), 16*1024*1024)
-	enc := json.NewEncoder(out)
 	for sc.Scan() {
 		line := bytes.TrimSpace(sc.Bytes())
 		if len(line) == 0 {
@@ -277,24 +370,66 @@ func (s *mcpServer) serve(in io.Reader, out io.Writer) error {
 		}
 		var m rpcMessage
 		if err := json.Unmarshal(line, &m); err != nil {
-			_ = enc.Encode(map[string]any{"jsonrpc": "2.0", "id": nil, "error": rpcError{Code: -32700, Message: "parse error: " + err.Error()}})
+			_ = s.send(map[string]any{"jsonrpc": "2.0", "id": nil, "error": rpcError{Code: -32700, Message: "parse error: " + err.Error()}})
 			continue
 		}
 		if len(m.ID) == 0 {
-			continue // a notification: nothing is answered
+			s.notified(m)
+			continue
+		}
+		if m.Method == "tools/call" {
+			ctx, cancel := context.WithCancel(context.Background())
+			key := string(bytes.TrimSpace(m.ID))
+			s.mu.Lock()
+			s.cancels[key] = cancel
+			s.mu.Unlock()
+			calls.Add(1)
+			go func(m rpcMessage) {
+				defer calls.Done()
+				result, rerr := s.call(ctx, m)
+				s.mu.Lock()
+				delete(s.cancels, key)
+				s.mu.Unlock()
+				cancel()
+				_ = s.answer(m, result, rerr)
+			}(m)
+			continue
 		}
 		result, rerr := s.handle(m)
-		resp := map[string]any{"jsonrpc": "2.0", "id": m.ID}
-		if rerr != nil {
-			resp["error"] = rerr
-		} else {
-			resp["result"] = result
-		}
-		if err := enc.Encode(resp); err != nil {
+		if err := s.answer(m, result, rerr); err != nil {
 			return err
 		}
 	}
 	return sc.Err()
+}
+
+func (s *mcpServer) answer(m rpcMessage, result any, rerr *rpcError) error {
+	resp := map[string]any{"jsonrpc": "2.0", "id": m.ID}
+	if rerr != nil {
+		resp["error"] = rerr
+	} else {
+		resp["result"] = result
+	}
+	return s.send(resp)
+}
+
+// notified acts on a notification: a cancelled call stops its command; the rest needs nothing.
+func (s *mcpServer) notified(m rpcMessage) {
+	if m.Method != "notifications/cancelled" {
+		return
+	}
+	var p struct {
+		RequestID json.RawMessage `json:"requestId"`
+	}
+	if json.Unmarshal(m.Params, &p) != nil {
+		return
+	}
+	s.mu.Lock()
+	cancel := s.cancels[string(bytes.TrimSpace(p.RequestID))]
+	s.mu.Unlock()
+	if cancel != nil {
+		cancel()
+	}
 }
 
 func (s *mcpServer) handle(m rpcMessage) (any, *rpcError) {
@@ -308,16 +443,20 @@ func (s *mcpServer) handle(m rpcMessage) (any, *rpcError) {
 		if v == "" {
 			v = "2025-06-18"
 		}
+		caps := map[string]any{"tools": map[string]any{}}
+		if len(s.guides) > 0 {
+			caps["resources"] = map[string]any{}
+		}
 		return map[string]any{
 			"protocolVersion": v,
-			"capabilities":    map[string]any{"tools": map[string]any{}},
+			"capabilities":    caps,
 			"serverInfo":      map[string]any{"name": "anchors", "version": common.Version},
-			"instructions":    mcpInstructions,
+			"instructions":    s.instructions(),
 		}, nil
 	case "ping":
 		return map[string]any{}, nil
 	case "tools/list":
-		var list []map[string]any
+		list := []map[string]any{}
 		for _, t := range s.tools {
 			props := map[string]any{}
 			required := []string{}
@@ -341,79 +480,232 @@ func (s *mcpServer) handle(m rpcMessage) (any, *rpcError) {
 			})
 		}
 		return map[string]any{"tools": list}, nil
-	case "tools/call":
+	case "resources/list":
+		list := []map[string]any{}
+		for _, g := range s.guides {
+			list = append(list, map[string]any{"uri": guideURI(g.Topic), "name": strings.TrimSpace("guide " + g.Topic), "description": g.About, "mimeType": "text/markdown"})
+		}
+		return map[string]any{"resources": list}, nil
+	case "resources/read":
 		var p struct {
-			Name      string         `json:"name"`
-			Arguments map[string]any `json:"arguments"`
+			URI string `json:"uri"`
 		}
-		if err := json.Unmarshal(m.Params, &p); err != nil {
-			return nil, &rpcError{Code: -32602, Message: "invalid params: " + err.Error()}
-		}
-		for _, t := range s.tools {
-			if t.Name != p.Name {
+		_ = json.Unmarshal(m.Params, &p)
+		for _, g := range s.guides {
+			if guideURI(g.Topic) != p.URI {
 				continue
 			}
-			argv, err := t.Argv(p.Arguments)
-			if err != nil {
-				return toolText(err.Error(), true), nil
+			argv := []string{"guide"}
+			if g.Topic != "" {
+				argv = append(argv, g.Topic)
 			}
-			text, err := s.run(argv)
+			text, err := s.run(context.Background(), argv, nil)
 			if err != nil {
-				return toolText(strings.TrimSpace(text+"\n"+err.Error()), true), nil
+				return nil, &rpcError{Code: -32603, Message: strings.TrimSpace(text + "\n" + err.Error())}
 			}
-			return toolText(text, false), nil
+			return map[string]any{"contents": []map[string]any{{"uri": p.URI, "mimeType": "text/markdown", "text": text}}}, nil
 		}
-		return nil, &rpcError{Code: -32602, Message: fmt.Sprintf("unknown tool %q", p.Name)}
+		return nil, &rpcError{Code: -32002, Message: fmt.Sprintf("resource not found: %q", p.URI)}
 	}
 	return nil, &rpcError{Code: -32601, Message: "method not found: " + m.Method}
+}
+
+// call runs a tool. With a progress token, a long tool's lines on stderr go out as progress
+// notifications, no closer than s.every; a cancelled call answers that it was stopped.
+func (s *mcpServer) call(ctx context.Context, m rpcMessage) (any, *rpcError) {
+	var p struct {
+		Name      string         `json:"name"`
+		Arguments map[string]any `json:"arguments"`
+		Meta      struct {
+			ProgressToken any `json:"progressToken"`
+		} `json:"_meta"`
+	}
+	if err := json.Unmarshal(m.Params, &p); err != nil {
+		return nil, &rpcError{Code: -32602, Message: "invalid params: " + err.Error()}
+	}
+	for _, t := range s.tools {
+		if t.Name != p.Name {
+			continue
+		}
+		argv, err := t.Argv(p.Arguments)
+		if err != nil {
+			return toolText(err.Error(), true), nil
+		}
+		var progress func(string)
+		if t.Long && p.Meta.ProgressToken != nil {
+			n, last := 0, time.Time{}
+			progress = func(line string) {
+				line = strings.TrimSpace(line)
+				if line == "" || (!last.IsZero() && time.Since(last) < s.every) {
+					return
+				}
+				n++
+				last = time.Now()
+				if r := []rune(line); len(r) > 200 {
+					line = string(r[:200]) + "…"
+				}
+				_ = s.send(map[string]any{"jsonrpc": "2.0", "method": "notifications/progress",
+					"params": map[string]any{"progressToken": p.Meta.ProgressToken, "progress": n, "message": line}})
+			}
+		}
+		text, err := s.run(ctx, argv, progress)
+		if ctx.Err() != nil {
+			return toolText(strings.TrimSpace(text+"\ncancelled: anchors "+strings.Join(argv, " ")+" was stopped"), true), nil
+		}
+		if err != nil {
+			return toolText(strings.TrimSpace(text+"\n"+err.Error()), true), nil
+		}
+		return toolText(text, false), nil
+	}
+	return nil, &rpcError{Code: -32602, Message: fmt.Sprintf("unknown tool %q", p.Name)}
 }
 
 func toolText(text string, isError bool) map[string]any {
 	return map[string]any{"content": []map[string]any{{"type": "text", "text": text}}, "isError": isError}
 }
 
-// runSelf runs this same binary with the command line, in the server's directory: each tool
-// is the command an agent would type, answering what the command answers.
-func runSelf(argv []string) (string, error) {
+// runSelf runs this same binary with the command line, in the server's directory, stopping it
+// when ctx is done: each tool is the command an agent would type, answering what it answers.
+func runSelf(ctx context.Context, argv []string, progress func(string)) (string, error) {
 	self, err := os.Executable()
 	if err != nil {
 		return "", err
 	}
-	c := exec.Command(self, argv...)
+	c := exec.CommandContext(ctx, self, argv...)
 	var out, errb bytes.Buffer
-	c.Stdout, c.Stderr = &out, &errb
-	if err := c.Run(); err != nil {
+	c.Stdout = &out
+	if progress == nil {
+		c.Stderr = &errb
+		err = c.Run()
+	} else {
+		pr, pw := io.Pipe()
+		c.Stderr = pw
+		done := make(chan struct{})
+		go func() {
+			defer close(done)
+			sc := bufio.NewScanner(pr)
+			sc.Buffer(make([]byte, 64*1024), 1024*1024)
+			for sc.Scan() {
+				errb.Write(sc.Bytes())
+				errb.WriteByte('\n')
+				progress(sc.Text())
+			}
+			_, _ = io.Copy(io.Discard, pr)
+		}()
+		err = c.Run()
+		_ = pw.Close()
+		<-done
+	}
+	if err != nil {
 		return strings.TrimSpace(out.String() + "\n" + errb.String()), fmt.Errorf("anchors %s: %w", strings.Join(argv, " "), err)
 	}
 	return out.String(), nil
 }
 
+// guidesOf are the guide topics the root command knows: the playbook, then each subcommand.
+func guidesOf(root *cobra.Command) []mcpGuide {
+	for _, c := range root.Commands() {
+		if c.Name() != "guide" {
+			continue
+		}
+		out := []mcpGuide{{"", "the operating playbook: the development flow, the commands, what to report"}}
+		for _, sub := range c.Commands() {
+			if sub.Hidden || sub.Name() == "help" {
+				continue
+			}
+			out = append(out, mcpGuide{sub.Name(), sub.Short})
+		}
+		return out
+	}
+	return nil
+}
+
+// offeredToolsets are the groups to offer: the flag's, else the project's, else the default.
+// A project whose anchors.yaml does not load gets the default, said on stderr.
+func offeredToolsets(root string, flag []string, stderr io.Writer) ([]string, error) {
+	if len(flag) > 0 {
+		return flag, validateToolsets(flag)
+	}
+	path := filepath.Join(root, config.DefaultFile)
+	if _, err := os.Stat(path); err != nil {
+		return config.DefaultMCPToolsets, nil
+	}
+	cfg, err := config.Load(path)
+	if err != nil {
+		fmt.Fprintf(stderr, "anchors mcp: %v — offering the default groups (%s)\n", err, strings.Join(config.DefaultMCPToolsets, ", "))
+		return config.DefaultMCPToolsets, nil
+	}
+	return cfg.MCPToolsetsOn(), nil
+}
+
+// validateToolsets refuses a group the server does not know.
+func validateToolsets(sets []string) error {
+	known := map[string]bool{}
+	var names []string
+	for _, t := range config.MCPToolsets {
+		known[t.Name] = true
+		names = append(names, t.Name)
+	}
+	for _, s := range sets {
+		if !known[s] {
+			return fmt.Errorf("--toolsets: %q is no group of tools — the groups are %s", s, strings.Join(names, ", "))
+		}
+	}
+	return nil
+}
+
 func newMCPCmd() *cobra.Command {
 	var list bool
+	var root string
+	var toolsets []string
 	cmd := &cobra.Command{
 		Use:   "mcp",
-		Short: "Serve Anchors to an agent as MCP tools, over stdin/stdout",
-		Long: `A Model Context Protocol server over stdio: each tool is an anchors command answering
-JSON, offered with a description that says when to call it instead of a search, a read or a
-chain of commands. The Anchors plugin for Claude Code starts it; any MCP host can:
+		Short: "Serve Anchors to an agent as MCP tools and guides, over stdin/stdout",
+		Long: `A Model Context Protocol server over stdio. Each tool is an anchors command answering what
+the command answers. Its description is one sentence; when to call it instead of a search, a
+read or a chain of commands is said once, in the server's instructions. The Anchors plugin
+for Claude Code starts it; any MCP host can:
 
     { "mcpServers": { "anchors": { "command": "anchors", "args": ["mcp"] } } }
 
-Each tool is one permission a host grants, with no long command line and no env prefix.
+The tools come in groups, and the project offers the ones its agents use — each description
+weighs on every session of a host that lists the tools up front:
 
-  --list   print the tools and what each answers, and exit`,
+    mcp:
+      toolsets: [find, work, units, progress, review]   # default: find, work
+
+--toolsets takes the place of the project's groups. The guides are resources
+(anchors://guide/<topic>): read when wanted, weighing on no session before. A long tool (the
+tests, the gates, the commit, ready) reports progress and stops when the call is cancelled.
+
+  --list   print every tool with its group, marking the ones offered, and exit`,
 		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			s := &mcpServer{tools: mcpTools(), run: runSelf}
+			sets, err := offeredToolsets(root, toolsets, cmd.ErrOrStderr())
+			if err != nil {
+				return err
+			}
+			s := &mcpServer{tools: toolsFor(sets), guides: guidesOf(cmd.Root()), run: runSelf, every: time.Second}
 			if list {
+				on := map[string]bool{}
 				for _, t := range s.tools {
-					fmt.Fprintf(cmd.OutOrStdout(), "%-10s %s\n", t.Name, t.Description)
+					on[t.Name] = true
 				}
+				for _, t := range mcpTools() {
+					mark := " "
+					if on[t.Name] {
+						mark = "✓"
+					}
+					fmt.Fprintf(cmd.OutOrStdout(), "%s %-13s %-9s %s\n", mark, t.Name, t.Toolset, t.Description)
+				}
+				fmt.Fprintf(cmd.OutOrStdout(), "\n✓ offered here (%s) — `mcp.toolsets` in anchors.yaml chooses the groups\n", strings.Join(sets, ", "))
 				return nil
 			}
 			return s.serve(cmd.InOrStdin(), cmd.OutOrStdout())
 		},
 	}
 	cmd.Flags().BoolVar(&list, "list", false, "print the tools and exit")
+	cmd.Flags().StringVar(&root, "root", ".", "project root, whose anchors.yaml names the groups")
+	cmd.Flags().StringSliceVar(&toolsets, "toolsets", nil, "the groups of tools to offer, in the place of anchors.yaml's: find, work, units, progress, review")
 	return cmd
 }

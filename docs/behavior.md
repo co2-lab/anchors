@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:dba521da9808b292 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:a3965b55eeae97cf — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -2560,6 +2560,12 @@ is what the test proves.
 
 - [A missing argument runs nothing](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio) `MCSPM-E02`
 
+- [The project offers its groups of tools](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio) `MCSPM-B05`
+
+- [The guides are resources](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio) `MCSPM-B06`
+
+- [A long tool reports progress and stops when cancelled](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio) `MCSPM-B07`
+
 - [Both the map and the config reach the current format](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format) `MGCMM-B01`
 
 - [A missing file is reported and the other still migrates](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format) `MGCMM-B02`
@@ -4279,6 +4285,10 @@ is what the test proves.
 - [load: declares levels over the defaults, tasks by scope in the order written, wait limits and CI](layers/config.md#ldoaa--workload--what-each-kind-of-run-costs-so-heavy-runs-wait-for-one-another) `LDOAA-B01`
 
 - [A level with no CPU or an unreadable size, a task the queue does not know, an undeclared level, a bad pattern or duration refuse the configuration](layers/config.md#ldoaa--workload--what-each-kind-of-run-costs-so-heavy-runs-wait-for-one-another) `LDOAA-E01`
+
+- [The project names its groups, else find and work](layers/config.md#mcpxx--mcp--the-groups-of-tools-anchors-mcp-offers) `MCPXX-B01`
+
+- [An unknown or repeated group refuses the file](layers/config.md#mcpxx--mcp--the-groups-of-tools-anchors-mcp-offers) `MCPXX-E01`
 
 - [Versions are ordered part by part as numbers](layers/config.md#mnvrm--minversion--whether-the-running-binary-meets-the-minimum-version-the-project-declares) `MNVRM-B01`
 

@@ -228,7 +228,11 @@ for it. It needs the anchors CLI on PATH; without it, the plugin does nothing.
   - ` + "`unit_move`" + `, ` + "`unit_rename`" + `: a unit's pieces moved or renamed together;
   - ` + "`progress`" + `: the progress file read (summary, groups, show) and a task marked (start, done);
   - ` + "`close`" + `: what is staged closed in one call — the message, the tests, the gates, the commit.
-  Each tool is one permission rule for the host, with no command line to allow.
+  - ` + "`ready`" + `, ` + "`judge_pending`" + `, ` + "`judge`" + `: whether the branch passes its merge; the judgments awaited, and a verdict.
+  The project offers the groups its agents use — ` + "`mcp.toolsets`" + ` in anchors.yaml: find (where, refs,
+  unit_show), work (test_changed, check, close), units, progress, review; find and work by default.
+  The long tools report progress and stop when cancelled; the guides are resources,
+  ` + "`anchors://guide/<topic>`" + `. Each tool is one permission rule for the host, with no command line to allow.
 - Skills: ` + "`/anchors:tools`" + ` (which tool instead of grep, Read or a chain of commands), ` + "`/anchors:find`" + `, ` + "`/anchors:ready`" + `, ` + "`/anchors:why`" + `, ` + "`/anchors:msg`" + `, ` + "`/anchors:retest`" + `,
   ` + "`/anchors:evidence`" + `, ` + "`/anchors:next`" + `, ` + "`/anchors:unit`" + `.
 

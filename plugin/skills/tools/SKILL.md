@@ -1,7 +1,7 @@
 ---
 name: tools
 description: Which Anchors tool to reach for instead of grep, Read or a chain of commands. Use when about to search the code, read a unit's files, run tests after an edit, change a unit, track progress or commit.
-allowed-tools: Bash(anchors where:*), Bash(anchors refs:*), Bash(anchors unit:*), Bash(anchors test:*), Bash(anchors check:*), Bash(anchors rule:*), Bash(anchors progress:*), Bash(anchors close:*)
+allowed-tools: Bash(anchors where:*), Bash(anchors refs:*), Bash(anchors unit:*), Bash(anchors test:*), Bash(anchors check:*), Bash(anchors rule:*), Bash(anchors progress:*), Bash(anchors close:*), Bash(anchors ready:*), Bash(anchors judge:*), Bash(anchors guide:*), Bash(anchors mcp:*)
 ---
 
 The plugin's MCP server (`anchors mcp`) offers each tool below. Each one answers from the project's map in one call. Where the host offers no MCP tools, use the command beside the tool.
@@ -17,6 +17,11 @@ The plugin's MCP server (`anchors mcp`) offers each tool below. Each one answers
 | `git mv` a unit's files one by one | `unit_move`, `unit_rename` | `anchors unit move\|rename` |
 | read or edit `anchors.progress.md` | `progress` | `anchors progress summary\|show\|start\|done` |
 | check the message, run the tests, the check and `git commit` one by one | `close` | `anchors close -m "<message>"` |
+| ask whether the branch would pass its merge | `ready` | `anchors ready` |
+| answer a pending judgment with a multi-line report | `judge_pending`, `judge` | `anchors judge --pending`, `anchors judge <target> …` |
+| read a guide (`anchors guide <topic>`) | the resource `anchors://guide/<topic>` | `anchors guide <topic>` |
+
+A tool missing from the host belongs to a group the project does not offer (`mcp.toolsets` in anchors.yaml, `anchors mcp --list`). Use its command.
 
 The order after an edit: `test_changed`, then `check`, then `git add` what you changed (only that), then `close`.
 

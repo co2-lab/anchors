@@ -331,6 +331,9 @@ type Config struct {
 	// and how much is kept. Kept by default. See `anchors guide journal`.
 	Journal *Journal `yaml:"journal,omitempty"`
 
+	// MCP says which groups of tools `anchors mcp` offers the project's agents. See the type.
+	MCP *MCP `yaml:"mcp,omitempty"`
+
 	// Touch configures `anchors touch`, the command that bumps `updated_at` on changed
 	// files. See the type.
 	Touch *Touch `yaml:"touch,omitempty"`
@@ -2507,6 +2510,9 @@ func Load(path string) (*Config, error) {
 		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
 	}
 	if err := validateConcerns(c.Concerns); err != nil {
+		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
+	}
+	if err := validateMCP(c.MCP); err != nil {
 		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
 	}
 	if err := validateRoadmap(c.Roadmap); err != nil {

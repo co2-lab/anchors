@@ -39,6 +39,14 @@ plugin names them; `anchors mcp --list` lists them with their arguments.
 | `unit_move`, `unit_rename` | moving or renaming a unit's files one by one |
 | `progress` | reading or editing `anchors.progress.md` |
 | `close` | checking the message, running the tests, the check and `git commit` one by one |
+| `ready` | `anchors ready`, its progress shown while it runs |
+| `judge_pending`, `judge` | `anchors judge` with a multi-line report quoted for the shell |
+
+The project chooses which groups are offered (`mcp.toolsets` in `anchors.yaml`; `find` and
+`work` by default), since each description weighs on every session. Each description is one
+sentence; when to use each tool is said once, in the server's instructions. The long tools
+(`test_changed`, `check`, `close`, `ready`) report progress while they run and stop when the
+call is cancelled. The guides are resources, `anchors://guide/<topic>`, read when wanted.
 
 Another agent that reads `.mcp.json` gets the same tools with
 `"anchors": {"command": "anchors", "args": ["mcp"]}` in its `mcpServers`; `anchors doctor` notes

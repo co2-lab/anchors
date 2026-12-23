@@ -12,13 +12,13 @@ Feature: MCPServer — anchors mcp, Anchors as MCP tools over stdio
   Scenario: initialize answers the server and its instructions
     Given a client asking a protocol version
     When it initializes, notifies and sends a blank line
-    Then one answer with the version, the tools capability and the instructions
+    Then one answer with the version, the tools capability and instructions saying when to call each tool
 
   @MCSPM-B02 @unit-level
   Scenario: The tools are listed with their schemas
     Given a running server
     When tools are listed
-    Then where, refs, unit_show, check, test_changed, rule_add, unit_move, unit_rename, progress and close come with their required parameters and typed lists
+    Then each tool of each group comes with a description of one sentence, its required parameters and typed lists
 
   @MCSPM-B03 @unit-level
   Scenario: A call runs the command and answers its output
@@ -30,7 +30,7 @@ Feature: MCPServer — anchors mcp, Anchors as MCP tools over stdio
   Scenario: --list prints the tools
     Given the command
     When it runs with --list
-    Then each tool is named
+    Then each tool is named with its group, the offered ones marked
 
   @MCSPM-E01 @unit-level
   Scenario: Bad messages are answered and the server goes on
@@ -43,3 +43,21 @@ Feature: MCPServer — anchors mcp, Anchors as MCP tools over stdio
     Given a server with a recording runner
     When where is called with no code
     Then a tool error names the argument and nothing ran
+
+  @MCSPM-B05 @unit-level
+  Scenario: The project offers its groups of tools
+    Given no anchors.yaml, then one naming find and review, then a flag naming units, an unknown group, and an anchors.yaml that does not load
+    When the groups to offer are resolved
+    Then the default, the project's, the flag's; the unknown group refused; the default, said
+
+  @MCSPM-B06 @unit-level
+  Scenario: The guides are resources
+    Given a root command with a guide topic
+    When the resources are listed and one is read, and an unknown one too
+    Then the playbook and the topic are listed, the read runs the guide, and the unknown one is an error that runs nothing
+
+  @MCSPM-B07 @unit-level
+  Scenario: A long tool reports progress and stops when cancelled
+    Given a long tool that writes two lines at once, a short tool, and a long tool that waits
+    When they are called with progress tokens and the waiting one is cancelled
+    Then one progress notification names the token and the first line, the short tool reports none, and the cancelled call says it was stopped
