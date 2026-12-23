@@ -206,7 +206,7 @@ for it. It needs the anchors CLI on PATH; without it, the plugin does nothing.
 ## What it does
 
 - At a session's start: the branch's brief (` + "`anchors brief`" + `): how many gates run here, where the
-  branch merges, the versions; and the commands that answer the usual questions. A session with
+  branch merges, the versions; the MCP tools by name; and the commands that answer the usual questions. A session with
   no ` + "`ANCHORS_SESSION`" + ` gets one of its own (claude-<id>), which its subagents share.
 - Before ` + "`git commit`" + `: a message the commit-msg hook would refuse — its subject, its waivers — is
   refused at once, naming what to fix, instead of after the gates ran.
@@ -226,9 +226,10 @@ for it. It needs the anchors CLI on PATH; without it, the plugin does nothing.
   - ` + "`check`" + `: the gates over a change, answering what bars with its way out and a count of the rest;
   - ` + "`rule_add`" + `: a rule added to a unit, with its code, spec row, scenario and test case;
   - ` + "`unit_move`" + `, ` + "`unit_rename`" + `: a unit's pieces moved or renamed together;
+  - ` + "`progress`" + `: the progress file read (summary, groups, show) and a task marked (start, done);
   - ` + "`close`" + `: what is staged closed in one call — the message, the tests, the gates, the commit.
   Each tool is one permission rule for the host, with no command line to allow.
-- Skills: ` + "`/anchors:find`" + `, ` + "`/anchors:ready`" + `, ` + "`/anchors:why`" + `, ` + "`/anchors:msg`" + `, ` + "`/anchors:retest`" + `,
+- Skills: ` + "`/anchors:tools`" + ` (which tool instead of grep, Read or a chain of commands), ` + "`/anchors:find`" + `, ` + "`/anchors:ready`" + `, ` + "`/anchors:why`" + `, ` + "`/anchors:msg`" + `, ` + "`/anchors:retest`" + `,
   ` + "`/anchors:evidence`" + `, ` + "`/anchors:next`" + `, ` + "`/anchors:unit`" + `.
 
 The hooks call ` + "`anchors agent-guard`" + ` and the tools ` + "`anchors mcp`" + `; nothing of the project's is in

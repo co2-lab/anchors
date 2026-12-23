@@ -100,6 +100,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkCommentsWithoutStrings(cfg)...)
 	r.Findings = append(r.Findings, checkCaseTemplate(cfg)...)
 	r.Findings = append(r.Findings, checkPluginOffered(root)...)
+	r.Findings = append(r.Findings, checkMCPOffered(root)...)
 	r.Findings = append(r.Findings, checkProcessFlows(cfg, root)...)
 	r.Findings = append(r.Findings, checkJournalSession(cfg)...)
 	r.Findings = append(r.Findings, checkMemberDoubles(cfg)...)
@@ -422,6 +423,54 @@ func checkCaseTemplate(cfg *config.Config) []Finding {
 // CLAUDE.md — and does not recommend the Anchors plugin in its settings: the plugin shows the
 // branch's brief at a session's start and refuses a bad commit message before the gates run.
 // A plugin the team turned off (false) is a decision, and nothing is said.
+// checkMCPOffered informs a project whose agents' setup declares MCP servers (.mcp.json) and
+// not Anchors' (`anchors mcp`): those agents then find their way with grep and Read, and chain
+// the commands one by one. The Anchors plugin brings the server in Claude Code, so a project
+// that recommends it is not told.
+func checkMCPOffered(root string) []Finding {
+	if root == "" {
+		return nil
+	}
+	b, err := os.ReadFile(filepath.Join(root, ".mcp.json"))
+	if err != nil {
+		return nil
+	}
+	var m struct {
+		Servers map[string]struct {
+			Command string   `json:"command"`
+			Args    []string `json:"args"`
+		} `json:"mcpServers"`
+	}
+	if json.Unmarshal(b, &m) != nil {
+		return nil
+	}
+	for _, s := range m.Servers {
+		if strings.TrimSuffix(filepath.Base(filepath.ToSlash(s.Command)), ".exe") == "anchors" && len(s.Args) > 0 && s.Args[0] == "mcp" {
+			return nil
+		}
+	}
+	if pluginEnabled(root) {
+		return nil
+	}
+	return []Finding{{"mcp-not-offered", Info, ".mcp.json", i18n.T("health.mcp_not_offered")}}
+}
+
+// pluginEnabled says whether the project's Claude Code settings recommend the Anchors plugin.
+func pluginEnabled(root string) bool {
+	b, err := os.ReadFile(filepath.Join(root, ".claude", "settings.json"))
+	if err != nil {
+		return false
+	}
+	var s struct {
+		Enabled map[string]any `json:"enabledPlugins"`
+	}
+	if json.Unmarshal(b, &s) != nil {
+		return false
+	}
+	_, ok := s.Enabled["anchors@anchors"]
+	return ok
+}
+
 func checkPluginOffered(root string) []Finding {
 	if root == "" {
 		return nil
@@ -431,15 +480,8 @@ func checkPluginOffered(root string) []Finding {
 	if dir != nil && md != nil {
 		return nil
 	}
-	if b, err := os.ReadFile(filepath.Join(root, ".claude", "settings.json")); err == nil {
-		var s struct {
-			Enabled map[string]any `json:"enabledPlugins"`
-		}
-		if json.Unmarshal(b, &s) == nil {
-			if _, ok := s.Enabled["anchors@anchors"]; ok {
-				return nil
-			}
-		}
+	if pluginEnabled(root) {
+		return nil
 	}
 	return []Finding{{"plugin-not-offered", Info, ".claude/settings.json", i18n.T("health.plugin_not_offered")}}
 }

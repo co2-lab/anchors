@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:acb7b40db4599dd2 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:dba521da9808b292 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -8125,6 +8125,8 @@ is what the test proves.
 - [Notes in the project's own repository suggest a ledger, and a ledger with no keep a keep](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B38`
 
 - [A comments entry with markers and no strings is warned of](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B39`
+
+- [An agents' setup with MCP servers and not Anchors' is noted](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B48`
 
 - [A dialect with tests and no case template is noted](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B47`
 

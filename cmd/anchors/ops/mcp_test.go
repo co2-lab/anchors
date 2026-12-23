@@ -66,7 +66,7 @@ func TestMCP_tools(t *testing.T) {
 	t.Run("MCSPM-B02: The tools are listed with their schemas", func(t *testing.T) {})
 	got, _ := session(t, false, `{"jsonrpc":"2.0","id":1,"method":"tools/list"}`)
 	tools := got[0]["result"].(map[string]any)["tools"].([]any)
-	want := map[string]string{"where": "code", "refs": "symbol", "unit_show": "target", "check": "", "test_changed": "", "rule_add": "unit", "unit_move": "unit", "unit_rename": "unit", "close": "message"}
+	want := map[string]string{"where": "code", "refs": "symbol", "unit_show": "target", "check": "", "test_changed": "", "rule_add": "unit", "unit_move": "unit", "unit_rename": "unit", "progress": "action", "close": "message"}
 	if len(tools) != len(want) {
 		t.Fatalf("tools: %v", tools)
 	}
@@ -77,6 +77,9 @@ func TestMCP_tools(t *testing.T) {
 		w, known := want[tool["name"].(string)]
 		if !known || (w == "") != (len(req) == 0) || (w != "" && req[0] != w) || !strings.Contains(tool["description"].(string), "INSTEAD of") {
 			t.Errorf("%v", tool)
+		}
+		if a, ok := schema["properties"].(map[string]any)["action"].(map[string]any); ok && len(a["enum"].([]any)) != 5 {
+			t.Errorf("an argument of few values lists them: %v", a)
 		}
 		if f, ok := schema["properties"].(map[string]any)["files"].(map[string]any); ok && f["items"] == nil {
 			t.Errorf("an array names its items: %v", f)
@@ -95,12 +98,15 @@ func TestMCP_call(t *testing.T) {
 		`{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"check","arguments":{"files":["a.go"," ","b.go"],"gate":"code-conforms"}}}`,
 		`{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"check","arguments":{}}}`,
 		`{"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"test_changed","arguments":{"files":"a.go"}}}`,
-		`{"jsonrpc":"2.0","id":8,"method":"tools/call","params":{"name":"close","arguments":{"message":"fix: x","dry_run":true}}}`)
+		`{"jsonrpc":"2.0","id":8,"method":"tools/call","params":{"name":"close","arguments":{"message":"fix: x","dry_run":true}}}`,
+		`{"jsonrpc":"2.0","id":9,"method":"tools/call","params":{"name":"progress","arguments":{"action":"show","id":"CHKOP"}}}`,
+		`{"jsonrpc":"2.0","id":10,"method":"tools/call","params":{"name":"progress","arguments":{"action":"done","id":"CHKOP-K04"}}}`,
+		`{"jsonrpc":"2.0","id":11,"method":"tools/call","params":{"name":"progress","arguments":{"action":"start"}}}`)
 	var lines []string
 	for _, a := range ran {
 		lines = append(lines, strings.Join(a, " "))
 	}
-	if strings.Join(lines, "|") != "where LOGIN-B01 --json|refs Check --json --context 1|unit show src/a.go --json|check --changed a.go b.go --gate code-conforms|check --changed|test --changed a.go --json|close -m fix: x --dry-run" {
+	if strings.Join(lines, "|") != "where LOGIN-B01 --json|refs Check --json --context 1|unit show src/a.go --json|check --changed a.go b.go --gate code-conforms|check --changed|test --changed a.go --json|close -m fix: x --dry-run|progress show CHKOP --json|progress done CHKOP-K04" {
 		t.Errorf("the command lines: %v", lines)
 	}
 	res := got[0]["result"].(map[string]any)
@@ -110,6 +116,9 @@ func TestMCP_call(t *testing.T) {
 	miss := got[3]["result"].(map[string]any)
 	if miss["isError"] != true || !strings.Contains(miss["content"].([]any)[0].(map[string]any)["text"].(string), `"code"`) {
 		t.Errorf("a missing argument is a tool error: %v", miss)
+	}
+	if r := got[10]["result"].(map[string]any); r["isError"] != true {
+		t.Errorf("start with no id runs nothing: %v", r)
 	}
 	got, _ = session(t, true, `{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"where","arguments":{"code":"X"}}}`)
 	res = got[0]["result"].(map[string]any)
@@ -146,7 +155,7 @@ func TestMCP_list(t *testing.T) {
 	if err := c.Execute(); err != nil {
 		t.Fatal(err)
 	}
-	for _, name := range []string{"where", "refs", "unit_show", "check", "test_changed", "rule_add", "unit_move", "unit_rename", "close"} {
+	for _, name := range []string{"where", "refs", "unit_show", "check", "test_changed", "rule_add", "unit_move", "unit_rename", "progress", "close"} {
 		if !strings.Contains(out.String(), name+" ") {
 			t.Errorf("%s not listed:\n%s", name, out.String())
 		}

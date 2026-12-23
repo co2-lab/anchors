@@ -256,6 +256,12 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     When the doctor reads the configuration
     Then only the first is a comments-without-strings warning, naming the entry and how to declare strings
 
+  @DCTRO-B48 @unit-level
+  Scenario: An agents' setup with MCP servers and not Anchors' is noted
+    Given an .mcp.json with another server, then with anchors mcp, then the plugin recommended
+    When the doctor diagnoses each
+    Then only the first is a mcp-not-offered note, naming the entry to add
+
   @DCTRO-B47 @unit-level
   Scenario: A dialect with tests and no case template is noted
     Given a dialect with a tests pattern and no case template, a named one with both, and one with no tests

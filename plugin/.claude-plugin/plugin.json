@@ -1,6 +1,6 @@
 {
   "name": "anchors",
-  "description": "Anchors for Claude Code: the branch's brief at the start of a session, a commit message checked before the gates run, MCP tools that answer from the project's map (where a code lives, who uses a name, what a unit holds), and skills for the usual questions. Needs the anchors CLI on PATH.",
+  "description": "Anchors for Claude Code: the branch's brief at the start of a session, a commit message checked before the gates run, the header's date kept after each edit, MCP tools that answer from the project's map in one call (where a code lives, who uses a name, what a unit holds, the tests a change can break, the gates, the commit), and skills for the usual questions. Needs the anchors CLI on PATH.",
   "author": {
     "name": "co2-lab"
   },

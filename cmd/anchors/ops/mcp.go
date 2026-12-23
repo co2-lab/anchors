@@ -31,6 +31,7 @@ type mcpTool struct {
 type mcpParam struct {
 	Name, Type, Description string
 	Required                bool
+	Enum                    []string // the values it takes, when they are few
 }
 
 // mcpInstructions are what the server tells the agent once, at the start: when each tool
@@ -40,6 +41,8 @@ Before grep or Read for an Anchors code (a unit like LOGIN, a rule like LOGIN-B0
 Before grep for a function, type or name the project defines, call refs: it answers the definition and each use with the lines around, the unit and the tests to run after changing it.
 Before reading the four files of a unit, call unit_show.
 After an edit, call test_changed (impact, run and ingest in one call), then check: no file lists, no reading of saved output.
+To add a rule, call rule_add; to move or rename a unit, unit_move or unit_rename.
+For the work's progress, call progress (summary, groups, show; start and done mark a task).
 To commit, stage the files with git add and call close: message, tests, gates and commit in one call.
 Each tool returns JSON.`
 
@@ -171,6 +174,39 @@ func mcpTools() []mcpTool {
 			},
 		},
 		{
+			Name: "progress",
+			Description: "The project's progress (anchors.progress.md) in one call — use it INSTEAD of reading the progress file, which is never edited by hand. " +
+				"summary: each demand and its stages; groups: each group; show: every task, of one demand with id. start and done mark the task id in progress (held by you) or done.",
+			Params: []mcpParam{
+				{Name: "action", Type: "string", Description: "what to do", Required: true, Enum: []string{"summary", "groups", "show", "start", "done"}},
+				{Name: "id", Type: "string", Description: "a demand (show), a group (groups) or a task (start, done)"},
+			},
+			Argv: func(a map[string]any) ([]string, error) {
+				act, err := need(a, "action")
+				if err != nil {
+					return nil, err
+				}
+				id, _ := a["id"].(string)
+				id = strings.TrimSpace(id)
+				switch act {
+				case "summary":
+					return []string{"progress", "summary"}, nil
+				case "groups", "show":
+					argv := []string{"progress", act}
+					if id != "" {
+						argv = append(argv, id)
+					}
+					return append(argv, "--json"), nil
+				case "start", "done":
+					if id == "" {
+						return nil, fmt.Errorf("%s needs the task's id", act)
+					}
+					return []string{"progress", act, id}, nil
+				}
+				return nil, fmt.Errorf("action is one of summary, groups, show, start, done — not %q", act)
+			},
+		},
+		{
 			Name: "close",
 			Description: "Close what is staged in ONE call — use it INSTEAD of checking the message, running the tests, the check and `git commit` one by one. " +
 				"It refuses a message the commit-msg hook would refuse before anything runs, runs the tests the staged files can break, the pre-commit gates (by the commit's hook when installed), and commits. " +
@@ -287,6 +323,9 @@ func (s *mcpServer) handle(m rpcMessage) (any, *rpcError) {
 			required := []string{}
 			for _, p := range t.Params {
 				prop := map[string]any{"type": p.Type, "description": p.Description}
+				if len(p.Enum) > 0 {
+					prop["enum"] = p.Enum
+				}
 				if p.Type == "array" {
 					prop["items"] = map[string]any{"type": "string"}
 				}

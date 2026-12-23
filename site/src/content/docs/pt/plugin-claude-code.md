@@ -1,6 +1,6 @@
 ---
 title: Plugin do Claude Code
-description: "O resumo da branch no início da sessão, a mensagem de commit ruim recusada antes de os gates rodarem, e skills para as perguntas de sempre."
+description: "O resumo da branch no início da sessão, a mensagem de commit ruim recusada antes de os gates rodarem, ferramentas MCP que respondem do mapa numa chamada, e skills para as perguntas de sempre."
 ---
 
 Um agente só aprende o que o projeto já sabe depois de pagar por isso: uma mensagem de commit
@@ -18,8 +18,31 @@ Ele precisa da CLI `anchors` no `PATH`. Sem ela, o plugin não faz nada.
 | Antes de `git commit` | Recusa uma mensagem que o hook commit-msg recusaria — o assunto, as dispensas — dizendo o que corrigir, antes de os gates rodarem. |
 | Antes de `git push` | Recusa um push com timeout curto e fora do background, pedindo timeout 600000: o pre-push roda os gates. |
 | Depois de `git merge` ou `git pull` | Lembra de rodar `anchors map build` e commitar o mapa. |
+| Depois de um Edit ou Write | Atualiza o `updated_at` do arquivo (`anchors touch`), no máximo uma vez por dia por arquivo, e avisa que o arquivo mudou no disco. |
 
 Os hooks chamam `anchors agent-guard`. Fora de um projeto com `anchors.yaml`, ele não diz nada.
+
+## Ferramentas MCP
+
+O plugin sobe o `anchors mcp`, um servidor cujas ferramentas respondem do mapa do projeto numa
+chamada — o que grep, Read ou uma cadeia de comandos levariam várias. No início da sessão o
+plugin as nomeia; `anchors mcp --list` as lista com seus argumentos.
+
+| Ferramenta | Em vez de |
+| --- | --- |
+| `where` | grep e Read por um código de unidade (LOGIN) ou de regra (LOGIN-B01) |
+| `refs` | grep por uma função, tipo ou nome que o código define |
+| `unit_show` | ler a spec, a feature, o teste e o código de uma unidade para se achar |
+| `test_changed` | impact, o runner e `anchors ingest` depois de uma edição |
+| `check` | `anchors check` com lista de arquivos, e ler a saída guardada |
+| `rule_add` | escolher o próximo código de regra e editar spec, feature e teste |
+| `unit_move`, `unit_rename` | mover ou renomear os arquivos de uma unidade um a um |
+| `progress` | ler ou editar o `anchors.progress.md` |
+| `close` | conferir a mensagem, rodar os testes, o check e o `git commit` um a um |
+
+Outro agente que lê `.mcp.json` ganha as mesmas ferramentas com
+`"anchors": {"command": "anchors", "args": ["mcp"]}` nos `mcpServers`; o `anchors doctor` anota
+um `.mcp.json` sem ele.
 
 ## Skills
 
@@ -31,7 +54,9 @@ Os hooks chamam `anchors agent-guard`. Fora de um projeto com `anchors.yaml`, el
 | `/anchors:retest` | Os testes que uma mudança pode quebrar, rodados de novo e ingeridos. |
 | `/anchors:evidence` | Evidência vencida posta em dia, na ordem. |
 | `/anchors:next` | Onde o projeto está e o próximo passo. |
-| `/anchors:unit` | Uma unidade nova com códigos que não colidem. |
+| `/anchors:unit` | Uma unidade nova com códigos que não colidem; uma regra acrescentada, uma unidade movida, renomeada ou removida. |
+| `/anchors:find` | Onde um código mora, quem usa um nome, o que uma unidade tem — pelo mapa. |
+| `/anchors:tools` | Qual ferramenta usar em vez de grep, Read ou uma cadeia de comandos. |
 
 ## Instalar
 

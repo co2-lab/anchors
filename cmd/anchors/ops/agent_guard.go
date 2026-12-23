@@ -201,6 +201,10 @@ var idOnly = regexp.MustCompile(`[^A-Za-z0-9]`)
 // sessionContext is what the agent reads at the start: the brief, and where the answers are.
 func sessionContext(brief string) string {
 	return strings.TrimSpace(brief) + "\n\n" +
+		"Anchors' MCP tools answer from the map in one call — use them INSTEAD of grep, Read or a chain of commands: " +
+		"where (a unit or rule code), refs (a name the code defines), unit_show (a unit), " +
+		"test_changed then check (after an edit), rule_add, unit_move, unit_rename, progress, " +
+		"close (commit what is staged). The `tools` skill says when each fits.\n" +
 		"Anchors: before merging, `anchors ready` checks the branch with the target's gates. " +
 		"Check a commit message and its waivers first with `anchors commit-msg -m \"<message>\"`. " +
 		"`anchors guide waivers | evidence | codes | merge | units` answer the usual questions; " +

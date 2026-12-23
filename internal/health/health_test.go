@@ -979,6 +979,35 @@ func TestCheckLedger(t *testing.T) {
 	}
 }
 
+func TestCheckMCPOffered(t *testing.T) {
+	t.Run("DCTRO-B48: An agents' setup with MCP servers and not Anchors' is noted", func(t *testing.T) {})
+	root := t.TempDir()
+	if checkMCPOffered(root) != nil {
+		t.Error("no .mcp.json, nothing to say")
+	}
+	write := func(rel, body string) {
+		p := filepath.Join(root, rel)
+		_ = os.MkdirAll(filepath.Dir(p), 0o755)
+		if err := os.WriteFile(p, []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write(".mcp.json", `{"mcpServers":{"db":{"command":"db-mcp"}}}`)
+	got := checkMCPOffered(root)
+	if len(got) != 1 || got[0].Check != "mcp-not-offered" || got[0].Severity != Info || !strings.Contains(got[0].Detail, `"args": ["mcp"]`) {
+		t.Errorf("another server only: %+v", got)
+	}
+	write(".mcp.json", `{"mcpServers":{"anchors":{"command":"/usr/local/bin/anchors","args":["mcp"]}}}`)
+	if got := checkMCPOffered(root); got != nil {
+		t.Errorf("anchors mcp declared: %+v", got)
+	}
+	write(".mcp.json", `{"mcpServers":{"db":{"command":"db-mcp"}}}`)
+	write(".claude/settings.json", `{"enabledPlugins":{"anchors@anchors":true}}`)
+	if got := checkMCPOffered(root); got != nil {
+		t.Errorf("the plugin brings it: %+v", got)
+	}
+}
+
 func TestCheckCaseTemplate(t *testing.T) {
 	t.Run("DCTRO-B47: A dialect with tests and no case template is noted", func(t *testing.T) {})
 	cfg := &config.Config{

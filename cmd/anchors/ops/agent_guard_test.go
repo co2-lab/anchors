@@ -39,7 +39,8 @@ func TestAgentGuard(t *testing.T) {
 	})
 	t.Run("AGGRG-B02: The session starts with the brief and where the answers are", func(t *testing.T) {
 		out := guard(guardCall("SessionStart", root, ""), noBrief)
-		if out == nil || !strings.Contains(out.Specific.Context, "BRIEF") || !strings.Contains(out.Specific.Context, "anchors ready") {
+		if out == nil || !strings.Contains(out.Specific.Context, "BRIEF") || !strings.Contains(out.Specific.Context, "anchors ready") ||
+			!strings.Contains(out.Specific.Context, "test_changed then check") || !strings.Contains(out.Specific.Context, "close (commit what is staged)") {
 			t.Errorf("session start: %+v", out)
 		}
 	})
