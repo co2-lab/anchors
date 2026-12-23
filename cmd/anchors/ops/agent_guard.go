@@ -30,7 +30,9 @@ type guardInput struct {
 	Event     string `json:"hook_event_name"`
 	SessionID string `json:"session_id"`
 	Cwd       string `json:"cwd"`
+	Tool      string `json:"tool_name"`
 	Input     struct {
+		FilePath   string `json:"file_path"`
 		Command    string `json:"command"`
 		Timeout    int    `json:"timeout"`
 		Background bool   `json:"run_in_background"`
@@ -111,6 +113,28 @@ func guard(in guardInput, brief func(root string) string) *guardOutput {
 			}
 		}
 	case "PostToolUse":
+		// AN EDIT KEEPS ITS HEADER'S DATE. Agents spent edits only to bump `updated_at` (87 in
+		// a project's sessions): after an edit of a file with an Anchors header, the date is
+		// set to today — once a day per file, as `anchors touch` decides —, and the agent is
+		// told the file changed on disk.
+		if editTools[in.Tool] && in.Input.FilePath != "" {
+			file := in.Input.FilePath
+			if !filepath.IsAbs(file) {
+				file = filepath.Join(in.Cwd, file)
+			}
+			root := guardRoot(filepath.Dir(file))
+			if root == "" {
+				return nil
+			}
+			rel, err := filepath.Rel(root, file)
+			if err != nil {
+				return nil
+			}
+			if date, ok := touchFile(root, filepath.ToSlash(rel)); ok {
+				return &guardOutput{guardSpecific{Event: in.Event, Context: fmt.Sprintf("The edit went through. Anchors then set updated_at to %s in %s's header, so the file changed on disk: read it again before the next edit of its header. Do not edit updated_at by hand.", date, filepath.ToSlash(rel))}}
+			}
+			return nil
+		}
 		for _, git := range gitCommands(in.Input.Command, in.Cwd) {
 			if (git.sub == "merge" || git.sub == "pull") && guardRoot(git.dir) != "" {
 				return &guardOutput{guardSpecific{Event: in.Event, Context: "The command ran. The merge brought files the map may not hold yet: run `anchors map build` and commit the map if it changed. Do not edit anchors.graph.yaml or the signals by hand; `anchors guide merge` explains a conflict in them."}}
@@ -119,6 +143,31 @@ func guard(in guardInput, brief func(root string) string) *guardOutput {
 	}
 	return nil
 }
+
+// editTools are the harness's tools that write a file.
+var editTools = map[string]bool{"Edit": true, "Write": true, "MultiEdit": true, "NotebookEdit": true}
+
+// touchFile sets the file's updated_at to today when `anchors touch` would, answering the date
+// and whether it wrote; a variable so tests stand in for it.
+var touchFile = func(root, rel string) (string, bool) {
+	self, err := os.Executable()
+	if err != nil {
+		return "", false
+	}
+	c := exec.Command(self, "touch", rel, "--root", root)
+	c.Dir = root
+	out, err := c.Output()
+	if err != nil {
+		return "", false
+	}
+	m := touchedRE.FindStringSubmatch(string(out))
+	if m == nil {
+		return "", false
+	}
+	return m[1], true
+}
+
+var touchedRE = regexp.MustCompile(`(?m)^  bumped \S.*→ (\d{4}-\d{2}-\d{2})\)$`)
 
 // nameSession gives the session an Anchors identity of its own when it has none: two agents
 // with the same identity take each other's cards. The harness names the file (CLAUDE_ENV_FILE)
@@ -416,6 +465,8 @@ stdin, it answers in the hook's JSON:
                       pre-push runs the gates, and the call would end before the push
   before git stash    a check then judges the tree without the stashed changes
   after merge, pull   anchors map build, and the map committed if it changed
+  after an edit       a file with an Anchors header gets today's updated_at (anchors touch),
+                      and the agent is told the file changed on disk
 
 Outside a project, or for any other command, it prints nothing and exits 0.`,
 		Hidden: true,

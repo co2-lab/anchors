@@ -155,3 +155,38 @@ func TestAgentGuard(t *testing.T) {
 		}
 	})
 }
+
+func TestGuard_editTouchesTheHeader(t *testing.T) {
+	t.Run("AGGRG-B09: An edit keeps its header's date", func(t *testing.T) {})
+	root := guardProject(t)
+	var asked []string
+	orig := touchFile
+	defer func() { touchFile = orig }()
+	touchFile = func(r, rel string) (string, bool) {
+		asked = append(asked, rel)
+		return "2026-12-23", rel == "src/a.go"
+	}
+	edit := func(tool, cwd, file string) *guardOutput {
+		in := guardCall("PostToolUse", cwd, "")
+		in.Tool = tool
+		in.Input.FilePath = file
+		return guard(in, noBrief)
+	}
+	out := edit("Edit", root, filepath.Join(root, "src", "a.go"))
+	if out == nil || !strings.Contains(out.Specific.Context, "The edit went through") || !strings.Contains(out.Specific.Context, "2026-12-23 in src/a.go") ||
+		!strings.Contains(out.Specific.Context, "changed on disk") || !strings.Contains(out.Specific.Context, "by hand") {
+		t.Errorf("the touched file is said: %+v", out)
+	}
+	if out := edit("Write", root, "src/b.go"); out != nil {
+		t.Errorf("nothing written, no answer: %+v", out)
+	}
+	if out := edit("Edit", t.TempDir(), filepath.Join(t.TempDir(), "x.go")); out != nil {
+		t.Errorf("outside a project, no answer: %+v", out)
+	}
+	if out := edit("Read", root, "src/a.go"); out != nil {
+		t.Errorf("a tool that does not write: %+v", out)
+	}
+	if strings.Join(asked, ",") != "src/a.go,src/b.go" {
+		t.Errorf("touch asked for: %v", asked)
+	}
+}

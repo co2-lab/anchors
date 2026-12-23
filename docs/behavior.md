@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:39f3625b2ce654e1 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:86626a4eb308473f — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -2089,6 +2089,8 @@ is what the test proves.
 - [Input that is not the hook's JSON gets no answer](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes) `AGGRG-E01`
 
 - [A session with no Anchors identity gets one of its own](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes) `AGGRG-B07`
+
+- [An edit keeps its header's date](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes) `AGGRG-B09`
 
 - [In local or manual mode the board holds the local work, the plans and the progress](layers/comando.md#brjsb--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1) `BRJSB-B01`
 

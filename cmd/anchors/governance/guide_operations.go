@@ -213,6 +213,9 @@ for it. It needs the anchors CLI on PATH; without it, the plugin does nothing.
 - Before ` + "`git push`" + `: a push with a short timeout is refused, asking for timeout 600000 or the
   background: the pre-push runs the gates, and the call would end before the push.
 - After ` + "`git merge`" + ` or ` + "`git pull`" + `: a reminder to run ` + "`anchors map build`" + ` and commit the map.
+- After an edit (Edit, Write, MultiEdit): a file with an Anchors header gets today's ` + "`updated_at`" + `, as
+  ` + "`anchors touch`" + ` decides — once a day per file —, and the agent is told the file changed on disk.
+  No edit is spent on the date.
 - MCP tools, from ` + "`anchors mcp`" + `, each answering JSON from the project's map — call them instead of
   grep and Read:
   - ` + "`where`" + `: where a unit or rule code lives — pieces, spec line, scenarios, tests, last proof, citers;

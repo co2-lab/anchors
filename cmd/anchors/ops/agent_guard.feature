@@ -2,7 +2,7 @@
 # @anchors
 #   code: AGGRX
 #   ref: AGGRG
-#   updated_at: 2026-12-21
+#   updated_at: 2026-12-23
 #   layer: feature
 
 @AGGRG
@@ -61,3 +61,9 @@ Feature: AgentGuard — an agent harness's hook answered before the gates spend 
     Given the harness's environment file, and no ANCHORS_SESSION
     When the session starts
     Then the file exports ANCHORS_SESSION as claude and the session id's first letters, and a session already named is left alone
+
+  @AGGRG-B09 @unit-level
+  Scenario: An edit keeps its header's date
+    Given a project and a stand-in for touch
+    When files are edited inside the project, by a relative path, outside it, and by a tool that does not write
+    Then the touched file is answered with the date and that it changed on disk, the untouched and outside ones get no answer

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:b0bd2048cd2543fd — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:c40f2de8ba60ef62 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2295,6 +2295,8 @@ in `layers/`.
 - [AGGRG-B06 — The shell line is read loosely: environment assignments before the command, `-C` and `-c` before the subcommand, quotes, chained commands; it is cut at `&&`, `\](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
 
 - [AGGRG-B08 — A git command is judged in the project of the folder it runs in: the session's, the one an earlier `cd` of the line moved to, or its own `-C`; a `-F` file is read from there. A session outside any project is answered for a command that runs inside one. (`gitCommands`, `within`, `guard`)](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
+
+- [AGGRG-B09 — After an Edit, Write, MultiEdit or NotebookEdit of a file inside a project (a relative path read from the session's folder), the file's `updated_at` is set as `anchors touch <file>` decides. When it was written, the answer says the edit went through, the date, that the file changed on disk, and not to edit the date by hand; when nothing was written, or the file is outside a project, there is no answer. (`editTools`, `touchFile`)](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
 
 - [AGGRG-E01 — stdin is not the hook's JSON](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
 

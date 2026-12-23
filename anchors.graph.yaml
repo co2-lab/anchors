@@ -2462,7 +2462,7 @@ nodes:
       kept_lines: 4-6,10-93
     - id: cmd/anchors/governance/guide_operations.go
       kind: code
-      rev: a48d89d7c17e
+      rev: 2b4f3599764a
       updated_at: "2026-12-23"
       code: GVGDG
       file_code: GOCGD
@@ -2470,9 +2470,9 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: ac5f9431baf9
-      line_rev: 57cda2003a6a
-      kept_lines: 4-6,11,13-69,71-107,109-129,131-163,165-199,201-246
+      evidence_rev: 8ab7280cade8
+      line_rev: 16759d051e07
+      kept_lines: 4-6,11,13-69,71-107,109-129,131-163,165-199,201-249
     - id: cmd/anchors/governance/guide_plan.go
       kind: code
       rev: 1f3bb04bd675
@@ -3532,34 +3532,34 @@ nodes:
       kept_lines: 4-15,17-120
     - id: cmd/anchors/ops/agent_guard.feature
       kind: feature
-      rev: 4aca7b1279b1
-      updated_at: "2026-12-21"
+      rev: 5743e7972e7c
+      updated_at: "2026-12-23"
       code: AGGRG
       file_code: AGGRX
       layer: feature
       tags:
         - feature
         - comando
-      evidence_rev: 1ac096fed9d5
-      line_rev: 5010021170f1
-      kept_lines: 7-64
+      evidence_rev: 27bb12e36c93
+      line_rev: 554b5abece4a
+      kept_lines: 7-70
     - id: cmd/anchors/ops/agent_guard.go
       kind: code
-      rev: 4900180e0872
-      updated_at: "2026-12-21"
+      rev: 5698568ce783
+      updated_at: "2026-12-23"
       code: AGGRG
       file_code: AGGRC
       layer: comando
       tags:
         - cli
         - comando
-      evidence_rev: c7a286e44877
-      line_rev: 0c57d434decf
-      kept_lines: 4-21,27,29-39,41-51,54-68,70-71,75-100,103-122,126-148,150-151,153-160,163-168,170-173,178-222,224-228,233-272,275-286,288-317,319-320,324-374,377-393,395-426,428-444
+      evidence_rev: f41af105e6f7
+      line_rev: ce483e2f07eb
+      kept_lines: 4-21,27,29-41,43-53,56-70,72-73,77-102,105-115,120-146,148-149,152-171,175-197,199-200,202-209,212-217,219-222,227-271,273-277,282-321,324-335,337-366,368-369,373-423,426-442,444-477,479-495
     - id: cmd/anchors/ops/agent_guard.spec.md
       kind: spec
-      rev: 38788c6c1b70
-      updated_at: "2026-12-21"
+      rev: 3252a69eadec
+      updated_at: "2026-12-23"
       code: AGGRG
       file_code: AGGRG
       layer: spec
@@ -3567,21 +3567,21 @@ nodes:
       tags:
         - spec
         - comando
-      evidence_rev: 4a3b3f8884cd
-      rule_revs: {AGGRG-B01: 4923f0244c85, AGGRG-B02: 5a7696109f65, AGGRG-B03: b51eaea21538, AGGRG-B04: e85d8f71ffca, AGGRG-B05: "719145387040", AGGRG-B06: 7678c37cf3e0, AGGRG-B07: a86c6a0d18ea, AGGRG-B08: ca85f84cb6fe, AGGRG-E01: 86d35c42c5eb}
+      evidence_rev: b634426e1171
+      rule_revs: {AGGRG-B01: 4923f0244c85, AGGRG-B02: 5a7696109f65, AGGRG-B03: b51eaea21538, AGGRG-B04: e85d8f71ffca, AGGRG-B05: "719145387040", AGGRG-B06: 7678c37cf3e0, AGGRG-B07: a86c6a0d18ea, AGGRG-B08: ca85f84cb6fe, AGGRG-B09: 7425f9ce8d3d, AGGRG-E01: 86d35c42c5eb}
       rest_rev: a61a23c313c9
     - id: cmd/anchors/ops/agent_guard_test.go
       kind: test
-      rev: 36e10be7cc41
-      updated_at: "2026-12-21"
+      rev: 7d9f08089f4b
+      updated_at: "2026-12-23"
       code: AGGRG
       file_code: AGGRT
       layer: teste
       tags:
         - test
-      evidence_rev: e64462d86f98
-      line_rev: 0caee6acfa04
-      kept_lines: 4-158
+      evidence_rev: 799d05e7306f
+      line_rev: 059f9faa1a81
+      kept_lines: 4-193
     - id: cmd/anchors/ops/agent_hook.go
       kind: code
       rev: 7f9db7e981a1
