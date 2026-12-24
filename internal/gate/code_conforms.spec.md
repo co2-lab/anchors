@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CDCNC
-  updated_at: 2026-12-21
+  updated_at: 2026-12-24
   layer: spec
 -->
 # CodeConforms — every code is one Anchors' rules give
@@ -74,6 +74,8 @@ cannot be told, or would merge two rules.
 | `CDCNC-B16` | A file whose name the project calls generic (`dialect.generic_basenames`) also passes with any code the generator gives climbing its folders (`CFPCD-B05`), at its path or a past one; `PlanCodeFixes` gives it the first of them free, as `new` and `code` do. (`genericCandidate`, `code.GenericCandidates`) |
 | `CDCNC-B17` | In an incremental check, what the file held at the base the change is measured from is inherited: its own code is judged only when the change wrote it — a new file, or a `code:` that differs from the base's —, and a malformed sub-code or a foreign definition only as many times as the change added it. A file renamed in the change is read at its past path; `--all` has no base and judges what every file holds. (`contentAtBase`, `Config.ChangedBase`) |
 | `CDCNC-B18` | The codes a failure offers are free: none another node of the map carries as its file code, or as the code of another unit; and a file that is not the spec of a unit that has one is not offered the code of the unit's name, which is the spec's. The acceptance is unchanged: only what is offered. (`freeCandidates`) |
+| `CDCNC-B19` | An own code in stem form conforms, for a layer with no module prefix: the unit's stem — its letters read in order from the unit's name (without a test or spec marker on it), the first its first — and one or two letters read in order from a word of the file's type: its layer or kind, or the suffix its name carries after the unit's (`vr.test`). `UCMHK` of `useAdminCommand.ts` in `admin-hook`; `SIDHK`, with a letter the name lacks, does not. (`InStemForm`, `stemName`, `typesOf`) |
+| `CDCNC-B20` | The fix gives a file that is not its unit's spec, with no generic name and no module prefix, a code in stem form: its unit's stem — the one a file of the unit already holds in stem form, or the first of the name's stems (the unit's code first, when read from the name) no other unit's code begins with and no other unit took in the plan —, and the first letters of its types not taken; every file of a unit shares one stem, and no two units one. A unit with no free stem keeps the name-and-type code. (`stems`, `codeFor`) |
 
 ## Errors
 

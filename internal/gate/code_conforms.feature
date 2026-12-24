@@ -116,3 +116,15 @@ Feature: CodeConforms — every code is one Anchors' rules give
     Given a code file with a code by hand, in a unit whose spec carries the unit's code, then another file carrying the code its name gives, then a unit with no spec
     When the gate confronts the code file each time
     Then the unit's code is not offered while the unit has a spec, the code another file carries is not offered, and a unit with no spec is offered its name's code
+
+  @CDCNC-B19 @unit-level
+  Scenario: A code in stem form conforms
+    Given the hook useAdminCommand.ts in the layer admin-hook, and Audit.vr.test.go in the layer test
+    When the gate confronts "UCMHK", "UADCH" and "UCMAH" on the hook, and "ADTVR" on the visual test
+    Then they conform, and "SIDHK" and "UCMZZ" on the hook fail
+
+  @CDCNC-B20 @unit-level
+  Scenario: The fix gives each unit a stem of its own
+    Given three units useAdminCommand, useAdminConfig and useAwaitingCommands, each with a hook, a feature and a test of codes made by hand, and another unit whose code begins with UAC
+    When the fixes are planned
+    Then every file is given a code, the files of a unit share one stem, no two units share one, and none takes UAC

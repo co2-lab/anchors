@@ -61,6 +61,12 @@ writes them:
   • a rule's or scenario's code out of the grammar (WDGTX-B1, wdgtx-B01, WDGTX-B01#2) —
     rewritten where it is written, as the code it stands for (WDGTX-B01, WDGTX-B01#02).
 
+A file of a unit other than its spec is given a code in stem form: the unit's stem and the
+letters of its type (useAdminCommand.ts in admin-hook → UCMHK, its feature UCMFT). The stem is
+the one a file of the unit already holds, or the first of the name's stems no other unit's
+code begins with: every file of a unit begins alike, no two units alike. A code already in
+stem form conforms and is left as written.
+
 What no rule can fix is listed apart, with what a person decides: a number past 999, a token
 that would merge two rules, a rule defined under another unit's code. A code chosen by hand
 with `@code-chosen: <why>` in its header is no fix.

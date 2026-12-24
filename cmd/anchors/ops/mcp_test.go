@@ -98,7 +98,7 @@ func TestMCP_tools(t *testing.T) {
 	got, _ := session(t, false, `{"jsonrpc":"2.0","id":1,"method":"tools/list"}`)
 	tools := got[0]["result"].(map[string]any)["tools"].([]any)
 	want := map[string]string{"where": "code", "refs": "symbol", "unit_show": "target", "check": "", "test_changed": "", "close": "message",
-		"rule_add": "unit", "unit_move": "unit", "unit_rename": "unit", "progress": "action", "ready": "", "judge_pending": "", "judge": "target"}
+		"rule_add": "unit", "unit_move": "unit", "unit_rename": "unit", "progress": "action", "ready": "", "judge_pending": "", "judge": ""}
 	if len(tools) != len(want) {
 		t.Fatalf("tools: %v", tools)
 	}
@@ -335,6 +335,40 @@ func TestMCP_list(t *testing.T) {
 	for _, want := range []string{"✓ where ", "  judge ", "✓ offered here (find, work)"} {
 		if !strings.Contains(out.String(), want) {
 			t.Errorf("missing %q:\n%s", want, out.String())
+		}
+	}
+}
+
+func TestMCP_judgeVerdicts(t *testing.T) {
+	t.Run("MCSPM-B08: Many verdicts in one judge call", func(t *testing.T) {})
+	var ran [][]string
+	var input string
+	s := &mcpServer{tools: toolsFor(every), run: func(_ context.Context, argv []string, _ func(string)) (string, error) {
+		ran = append(ran, argv)
+		if b, err := os.ReadFile(argv[len(argv)-1]); err == nil {
+			input = string(b)
+		}
+		return "recorded", nil
+	}}
+	calls := []string{
+		`{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"judge","arguments":{"verdicts":[{"target":"src/a.go","gate":"g","verdict":"pass"},{"target":"src/b.go","gate":"g","verdict":"fail","reason":"l1\nl2"}]}}}`,
+		`{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"judge","arguments":{"verdicts":[]}}}`,
+		`{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"judge","arguments":{"gate":"g","verdicts":[{"target":"src/a.go","gate":"g","verdict":"pass"}]}}}`,
+	}
+	got, _ := serveLines(t, s, strings.NewReader(strings.Join(calls, "\n")+"\n"))
+	if len(ran) != 1 || strings.Join(ran[0][:2], " ") != "judge --from-file" {
+		t.Fatalf("one batch run, through --from-file: %q", ran)
+	}
+	lines := strings.Split(strings.TrimSpace(input), "\n")
+	if len(lines) != 2 || !strings.Contains(lines[0], `"target":"src/a.go"`) || !strings.Contains(lines[1], `"reason":"l1\nl2"`) {
+		t.Errorf("each verdict one JSON line of the file: %q", input)
+	}
+	if _, err := os.Stat(ran[0][2]); !os.IsNotExist(err) {
+		t.Errorf("the input file is removed after the run: %v", err)
+	}
+	for _, i := range []int{1, 2} {
+		if r := got[i]["result"].(map[string]any); r["isError"] != true {
+			t.Errorf("call %d runs nothing and is a tool error: %v", i+1, r)
 		}
 	}
 }

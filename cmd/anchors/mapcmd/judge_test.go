@@ -5,6 +5,7 @@
 package mapcmd
 
 import (
+	"bytes"
 	"os"
 	"path/filepath"
 	"strings"
@@ -269,6 +270,71 @@ func TestJudge_pendingSetsApartWhatTheGateNoLongerConfronts(t *testing.T) {
 	}
 	if !strings.Contains(out, "2 task(s) in the queue are no longer their gate's target") || !strings.Contains(out, "`anchors check --all --gate atomic`") {
 		t.Errorf("the tasks set apart are counted with the check that drops them:\n%s", out)
+	}
+}
+
+// Many verdicts in one file are recorded at once: stamped in one write of the map, the queue
+// tasks closed, the counts answered.
+func TestJudge_fromFileRecordsEveryVerdict(t *testing.T) {
+	t.Run("JDGUE-B15: A file of verdicts is recorded at once", func(t *testing.T) {})
+	root := fixtureProject(t)
+	if _, err := queue.Enqueue(root, queue.Task{ID: "judge-atomic-src-login", Changed: "src/login.ts", Kind: "judgment", Origin: "check", SuggestedNext: "review", Reason: "queued"}); err != nil {
+		t.Fatal(err)
+	}
+	file := filepath.Join(root, "verdicts.jsonl")
+	writeProjectFile(t, root, "verdicts.jsonl", `{"target": "src/login.ts", "gate": "atomic", "verdict": "pass", "reason": "## Report\nnothing off"}
+
+{"target": "src/login.test.ts", "gate": "review", "verdict": "waived", "reason": "the spec declares @TBD: test"}
+`)
+	out := runCmd(t, newJudgeCmd(), "--from-file", file, "--root", root)
+	if !strings.Contains(out, "recorded 2 verdict(s): 1 pass, 0 fail, 1 waived") {
+		t.Errorf("the counts are answered:\n%s", out)
+	}
+	if got := edgeStamp(t, root, "guides/CODE.md", "src/login.ts"); got != "ok" {
+		t.Errorf("the atomic verdict is stamped on its guide's edge: %q", got)
+	}
+	if _, err := os.Stat(filepath.Join(root, queue.DoneDir, "done__judge-atomic-src-login.yaml")); err != nil {
+		t.Errorf("the judge task was not closed: %v", err)
+	}
+	if out := runCmd(t, newJudgeCmd(), "--pending", "--root", root); !strings.Contains(out, "no target awaiting judgment") {
+		t.Errorf("nothing is left pending:\n%s", out)
+	}
+}
+
+// One invalid line writes nothing: every line is validated before the map is touched.
+func TestJudge_fromFileWithAnInvalidLineWritesNothing(t *testing.T) {
+	t.Run("JDGUE-E10: A file with an invalid verdict records none", func(t *testing.T) {})
+	root := fixtureProject(t)
+	before, err := os.ReadFile(filepath.Join(root, "anchors.graph.yaml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	file := filepath.Join(root, "verdicts.jsonl")
+	writeProjectFile(t, root, "verdicts.jsonl", `{"target": "src/login.ts", "gate": "atomic", "verdict": "pass"}
+{"target": "src/login.ts", "gate": "atomic", "verdict": "fail", "reason": "twice"}
+{"target": "src/nowhere.ts", "gate": "atomic", "verdict": "pass"}
+{"target": "src/login.ts", "gate": "always-red", "verdict": "pass"}
+{"target": "src/login.ts", "gate": "review", "verdict": "fail"}
+{"target": "src/login.ts", "gate": "atomic", "verdict": "pass", "why": "x"}
+`)
+	out, err := runCmdErr(newJudgeCmd(), t, "--from-file", file, "--root", root)
+	if err == nil || !strings.Contains(err.Error(), "5 of 6 verdict(s) invalid — nothing recorded") {
+		t.Fatalf("an invalid file is refused with the count: %v\n%s", err, out)
+	}
+	for _, want := range []string{"line 2:", "again (line 1)", "line 3:", "not in the map", "line 4:", "not a judgment gate", "line 5:", "line 6:", "not a verdict object"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("the refusal names %q:\n%s", want, out)
+		}
+	}
+	after, err := os.ReadFile(filepath.Join(root, "anchors.graph.yaml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(before, after) {
+		t.Error("the map was written though a line was invalid")
+	}
+	if _, err := runCmdErr(newJudgeCmd(), t, "--from-file", file, "src/login.ts", "--root", root); err == nil {
+		t.Error("--from-file with a target on the command line is refused")
 	}
 }
 

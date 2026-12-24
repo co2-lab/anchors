@@ -1,6 +1,6 @@
 <!-- @anchors
   code: MCSPM
-  updated_at: 2026-12-23
+  updated_at: 2026-12-24
   layer: comando
 -->
 # MCPServer — `anchors mcp`, Anchors as MCP tools over stdio
@@ -34,6 +34,7 @@ line to allow.
 | `MCSPM-B05` | The tools offered are those of the groups `--toolsets` names, else those `mcp.toolsets` of the root's `anchors.yaml` names (MCPXX), else `find` and `work`. An unknown group in `--toolsets` is refused, naming the groups. An `anchors.yaml` that does not load gives the default, said on stderr. (`offeredToolsets`, `toolsFor`) |
 | `MCSPM-B06` | The guides are resources: `resources/list` gives `anchors://guide` (the playbook) and `anchors://guide/<topic>` for each `anchors guide` subcommand, with its short description; `resources/read` of one runs `anchors guide [topic]` and answers it as markdown. Any other URI is an error (-32002) that runs nothing. (`guidesOf`) |
 | `MCSPM-B07` | A long tool (`test_changed`, `check`, `close`, `ready`) called with a `progressToken` sends `notifications/progress` with the token, a count and a line its command wrote to stderr, no closer than a second apart. `notifications/cancelled` naming a call under way stops its command, and the call answers an error saying it was stopped. A short tool sends no progress. |
+| `MCSPM-B08` | The `judge` tool takes `verdicts`, a list of {target, gate, verdict, reason}, in place of the single verdict's arguments: each item is written as one JSON line of a temporary file, the call runs `judge --from-file <file>` — validated whole, all or none — and the file is removed after; an empty list, or a single verdict's argument beside the list, is an error that runs nothing. (`Input`, `call`) |
 
 ## Errors
 

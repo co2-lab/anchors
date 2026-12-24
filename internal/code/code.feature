@@ -121,3 +121,10 @@ Feature: CodeGenerator — the short, stable identity code suggested for a unit'
     When their codes are filled from the folders and generated for the folders' names
     Then "selo/[slug]/page.tsx" gives "PGAES"
     And no code holds a character outside A–Z and 0–9
+
+  @CDGNC-B17 @unit-level
+  Scenario: A unit's stems and a type's letters
+    Given the names "useAdminCommand", "useFeed" and the types "admin-hook", "feature" and "test" with the suffix "vr.test.tsx"
+    When their stems and letters are listed
+    Then "useAdminCommand" begins with "UAC" then "UCM", "useFeed" with "UFD", "admin-hook" gives "HK", "feature" "FT", and "test" with its suffix gives "TS" then "VR"
+    And "UCMFT" is in stem form for useAdminCommand's feature, "SIDFT" is not

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:01ebaf31590da786 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:e5b7065e19a71bf1 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2072,6 +2072,8 @@ in `layers/`.
 
 - [JDGUE-B14 — The pending switch does not list a judge task the check queued whose gate no longer confronts its target — the gate is no judgment gate of the config, the target left the map, or the gate's kinds, tags, `exclude_tags`, `requires` or `no_signal` leave it out —: it counts those apart, naming their gates and the full check that drops them, since the map build runs no gate; a task the check did not queue is listed as before.](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate)
 
+- [JDGUE-B15 — The from-file switch records many verdicts at once: a JSONL file (`-` for stdin), one object per line with target, gate, verdict and reason, blank lines skipped; every line is validated as the single command validates its flags, the valid file is stamped in one write of the map, each line's issue settled and its judge task closed, and the counts by verdict are answered.](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate)
+
 - [JDGUE-I01 — The stamp always tells the three verdicts apart: a waiver is never stamped `ok`, whatever spelling it came in.](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate)
 
 - [JDGUE-X01 — Does not announce a waiver as a pass, in any output.](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate)
@@ -2093,6 +2095,8 @@ in `layers/`.
 - [JDGUE-E08 — There is a map but no configuration.](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate)
 
 - [JDGUE-E09 — The patch file cannot be read.](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate)
+
+- [JDGUE-E10 — A line of the from-file is invalid — not a verdict object or with an unknown key, no target or gate, a verdict or reason the single command refuses, a target not in the map, a gate that is no judgment gate, a target its gate judges twice — or the switch comes with a target, gate, verdict, reason or patch on the command line.](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate)
 
 ### [MPCMM — MapCommand — builds the dependency map from the project and answers questions about it](layers/comando.md#mpcmm--mapcommand--builds-the-dependency-map-from-the-project-and-answers-questions-about-it)
 
@@ -2839,6 +2843,8 @@ in `layers/`.
 - [MCSPM-B06 — The guides are resources: `resources/list` gives `anchors://guide` (the playbook) and `anchors://guide/<topic>` for each `anchors guide` subcommand, with its short description; `resources/read` of one runs `anchors guide [topic]` and answers it as markdown. Any other URI is an error (-32002) that runs nothing. (`guidesOf`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
 
 - [MCSPM-B07 — A long tool (`test_changed`, `check`, `close`, `ready`) called with a `progressToken` sends `notifications/progress` with the token, a count and a line its command wrote to stderr, no closer than a second apart. `notifications/cancelled` naming a call under way stops its command, and the call answers an error saying it was stopped. A short tool sends no progress.](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
+
+- [MCSPM-B08 — The `judge` tool takes `verdicts`, a list of {target, gate, verdict, reason}, in place of the single verdict's arguments: each item is written as one JSON line of a temporary file, the call runs `judge --from-file <file>` — validated whole, all or none — and the file is removed after; an empty list, or a single verdict's argument beside the list, is an error that runs nothing. (`Input`, `call`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
 
 - [MCSPM-E01 — A line is not JSON, a method is unknown, or a tool is unknown.](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
 
@@ -8676,6 +8682,8 @@ in `layers/`.
 
 - [CDGNC-B16 — A code holds only A–Z and 0–9: every other character of a name — the brackets, parentheses and at sign of a route folder (`[slug]`, `[...all]`, `(group)`, `@slot`) — ends a word, and a word's initial is its first letter or digit; `page.tsx` under `selo/[slug]` is filled with the folder's letters as `PGAES`, never `PGAE[`. (`wordsOnly`, `codeChars`)](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name)
 
+- [CDGNC-B17 — A unit's stems are read in order from its name, its first letter first, a vowel inside a word only when too few other letters are left; they come with more word initials first, then with more letters of the later words, then with the earlier letters — useAdminCommand gives UAC, then UCM; useFeed UFD. A type gives its letters from its last word first (`admin-hook` HK, `feature` FT), then the earlier words, each type in turn. (`StemCandidates`, `TypeLetterCandidates`, `InStemForm`)](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name)
+
 - [CDGNC-I01 — The same name and the same taken codes always give the same code, and a resolved collision is never a taken code.](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name)
 
 - [CDGNC-X01 — Does not guarantee a free code when every variation is taken: it then returns the generated code, taken as it is.](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name)
@@ -11435,6 +11443,10 @@ in `layers/`.
 - [CDCNC-B17 — In an incremental check, what the file held at the base the change is measured from is inherited: its own code is judged only when the change wrote it — a new file, or a `code:` that differs from the base's —, and a malformed sub-code or a foreign definition only as many times as the change added it. A file renamed in the change is read at its past path; `--all` has no base and judges what every file holds. (`contentAtBase`, `Config.ChangedBase`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
 
 - [CDCNC-B18 — The codes a failure offers are free: none another node of the map carries as its file code, or as the code of another unit; and a file that is not the spec of a unit that has one is not offered the code of the unit's name, which is the spec's. The acceptance is unchanged: only what is offered. (`freeCandidates`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
+
+- [CDCNC-B19 — An own code in stem form conforms, for a layer with no module prefix: the unit's stem — its letters read in order from the unit's name (without a test or spec marker on it), the first its first — and one or two letters read in order from a word of the file's type: its layer or kind, or the suffix its name carries after the unit's (`vr.test`). `UCMHK` of `useAdminCommand.ts` in `admin-hook`; `SIDHK`, with a letter the name lacks, does not. (`InStemForm`, `stemName`, `typesOf`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
+
+- [CDCNC-B20 — The fix gives a file that is not its unit's spec, with no generic name and no module prefix, a code in stem form: its unit's stem — the one a file of the unit already holds in stem form, or the first of the name's stems (the unit's code first, when read from the name) no other unit's code begins with and no other unit took in the plan —, and the first letters of its types not taken; every file of a unit shares one stem, and no two units one. A unit with no free stem keeps the name-and-type code. (`stems`, `codeFor`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
 
 ### [FLOTF — FailureOutcomes — each failure a provider declares is answered by who imports it](layers/spec.md#flotf--failureoutcomes--each-failure-a-provider-declares-is-answered-by-who-imports-it)
 

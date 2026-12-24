@@ -60,6 +60,7 @@ applicable suggestion, and recording a verdict closes the judge task the queue h
 | `JDGUE-B10` | A fail with a patch opens a fix suggestion named after the gate and the target, carrying the patch. |
 | `JDGUE-B11` | Recording a verdict closes the queue's judge task for that gate and target; the pending switch lists the queued judge tasks — those of the judgment kind, and those with the legacy judge verb — or says none is waiting. |
 | `JDGUE-B14` | The pending switch does not list a judge task the check queued whose gate no longer confronts its target — the gate is no judgment gate of the config, the target left the map, or the gate's kinds, tags, `exclude_tags`, `requires` or `no_signal` leave it out —: it counts those apart, naming their gates and the full check that drops them, since the map build runs no gate; a task the check did not queue is listed as before. |
+| `JDGUE-B15` | The from-file switch records many verdicts at once: a JSONL file (`-` for stdin), one object per line with target, gate, verdict and reason, blank lines skipped; every line is validated as the single command validates its flags, the valid file is stamped in one write of the map, each line's issue settled and its judge task closed, and the counts by verdict are answered. |
 
 ## Invariants
 
@@ -86,6 +87,7 @@ applicable suggestion, and recording a verdict closes the judge task the queue h
 | `JDGUE-E07` | The target is not in the map and no piece of its unit is. | Refused, naming the target. | A stamp on nothing would be lost at once. |
 | `JDGUE-E08` | There is a map but no configuration. | Refused: the configuration could not be loaded. | The gate cannot be validated without its declaration. |
 | `JDGUE-E09` | The patch file cannot be read. | Refused before any issue or suggestion is written; the verdict was already stamped on the map. | A suggestion without its diff is not applicable. |
+| `JDGUE-E10` | A line of the from-file is invalid — not a verdict object or with an unknown key, no target or gate, a verdict or reason the single command refuses, a target not in the map, a gate that is no judgment gate, a target its gate judges twice — or the switch comes with a target, gate, verdict, reason or patch on the command line. | Refused, each invalid line listed with what is wrong and the count; nothing is written. | A partial batch would leave the judgment half recorded, and which half would be a guess. |
 
 ## Open Decisions
 

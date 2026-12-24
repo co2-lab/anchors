@@ -5,8 +5,10 @@
 package gate
 
 import (
+	"fmt"
 	"os"
 	"os/exec"
+	"path"
 	"strings"
 	"testing"
 
@@ -377,5 +379,77 @@ func TestCodeConforms_offersFreeCodes(t *testing.T) {
 	alone := mapx.Node{ID: "src/pay_flow.go", Kind: mapx.KindCode, Layer: "code"}
 	if _, msg := checkCodeConforms(goHeader("ZZQQK", ""), alone, "", &mapx.Graph{Nodes: []mapx.Node{alone}}, cfg); !strings.Contains(msg, "`"+unitCode+"`") {
 		t.Errorf("a unit with no spec is still offered its name's code: %s", msg)
+	}
+}
+
+func TestCodeConforms_stemForm(t *testing.T) {
+	t.Run("CDCNC-B19: A code in stem form conforms", func(t *testing.T) {
+		cfg := testkit.WithComments(nil)
+		hook := mapx.Node{ID: "src/hooks/useAdminCommand.ts", Kind: mapx.KindCode, Layer: "admin-hook"}
+		for _, c := range []string{"UCMHK", "UADCH", "UCMAH"} {
+			if v, msg := checkCodeConforms(goHeader(c, "UCMSP"), hook, "", nil, cfg); v != Pass {
+				t.Errorf("%s — the unit's stem and the type's letters — conforms: %v %s", c, v, msg)
+			}
+		}
+		vr := mapx.Node{ID: "src/screens/Audit.vr.test.go", Kind: mapx.KindTest, Layer: "test"}
+		if v, msg := checkCodeConforms(goHeader("ADTVR", "ADTSP"), vr, "", nil, cfg); v != Pass {
+			t.Errorf("the letters of the suffix the name carries conform: %v %s", v, msg)
+		}
+		for _, c := range []string{"SIDHK", "UCMZZ"} {
+			if v, _ := checkCodeConforms(goHeader(c, "UCMSP"), hook, "", nil, cfg); v != Fail {
+				t.Errorf("%s — a letter the name or the type does not have — fails", c)
+			}
+		}
+	})
+}
+
+func TestPlanCodeFixes_aStemPerUnit(t *testing.T) {
+	t.Run("CDCNC-B20: The fix gives each unit a stem of its own", func(t *testing.T) {})
+	cfg := testkit.WithComments(nil)
+	root := t.TempDir()
+	var nodes []mapx.Node
+	for _, u := range []string{"useAdminCommand", "useAdminConfig", "useAwaitingCommands"} {
+		for _, f := range []struct{ ext, layer string }{{".go", "admin-hook"}, {".feature", "feature"}, {"_test.go", "test"}} {
+			id := "src/hooks/" + u + f.ext
+			kind := mapx.KindCode
+			body := goHeader("ZQZQZ", "QZQZQ")
+			if f.layer == "feature" {
+				kind, body = mapx.KindFeature, "# @anchors\n#   code: ZQZQZ\n#   ref: QZQZQ\n"
+			}
+			if f.layer == "test" {
+				kind = mapx.KindTest
+			}
+			own := fmt.Sprintf("ZQX%02d", len(nodes))
+			writeFile(t, root, id, strings.Replace(body, "ZQZQZ", own, 1))
+			nodes = append(nodes, mapx.Node{ID: id, Kind: kind, Layer: f.layer, Code: "QZQZQ", FileCode: own})
+		}
+	}
+	// a unit elsewhere already holds the stem the first name gives
+	nodes = append(nodes, mapx.Node{ID: "src/other/x.go", Kind: mapx.KindCode, Layer: "code", FileCode: "UACXX"})
+	fixes := PlanCodeFixes(root, cfg, &mapx.Graph{Nodes: nodes})
+	stemOf := map[string]string{}
+	for _, f := range fixes {
+		if f.Kind != "own" || f.New == "" {
+			t.Errorf("each file is given a code: %+v", f)
+			continue
+		}
+		u := strings.TrimSuffix(strings.TrimSuffix(strings.TrimSuffix(path.Base(f.Path), ".go"), ".feature"), "_test")
+		if s, ok := stemOf[u]; ok && s != f.New[:3] {
+			t.Errorf("the files of %s share one stem: %s and %s", u, s, f.New)
+		}
+		stemOf[u] = f.New[:3]
+	}
+	seen := map[string]string{}
+	for u, s := range stemOf {
+		if s == "UAC" {
+			t.Errorf("%s took the stem another unit's code begins with", u)
+		}
+		if o, dup := seen[s]; dup {
+			t.Errorf("%s and %s share the stem %s", u, o, s)
+		}
+		seen[s] = u
+	}
+	if len(stemOf) != 3 {
+		t.Fatalf("three units: %v (%+v)", stemOf, fixes)
 	}
 }

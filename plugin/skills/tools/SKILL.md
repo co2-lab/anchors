@@ -19,6 +19,7 @@ The plugin's MCP server (`anchors mcp`) offers each tool below. Each one answers
 | check the message, run the tests, the check and `git commit` one by one | `close` | `anchors close -m "<message>"` |
 | ask whether the branch would pass its merge | `ready` | `anchors ready` |
 | answer a pending judgment with a multi-line report | `judge_pending`, `judge` | `anchors judge --pending`, `anchors judge <target> …` |
+| answer many judgments at once, all or none | `judge` with `verdicts` | `anchors judge --from-file verdicts.jsonl` |
 | read a guide (`anchors guide <topic>`) | the resource `anchors://guide/<topic>` | `anchors guide <topic>` |
 
 A tool missing from the host belongs to a group the project does not offer (`mcp.toolsets` in anchors.yaml, `anchors mcp --list`). Use its command.

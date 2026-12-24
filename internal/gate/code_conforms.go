@@ -188,6 +188,10 @@ func ownCodeOff(block, content string, n mapx.Node, root string, cfg *config.Con
 	if ok || genericCandidate(own, n.ID, prefix, cfg) {
 		return own, nil, false, false
 	}
+	// The stem form: the unit's stem, read from its name, and the type's letters (`UCMFT`).
+	if prefix == "" && code.InStemForm(own, stemName(n.ID, cfg), typesOf(n, cfg)...) {
+		return own, nil, false, false
+	}
 	// A name too short to fill the code takes the letters of its folders (`code.FilledFromPath`):
 	// that code is the generator's, and the one to offer before the X-padded one.
 	if ok, filled := code.DerivableFromPath(own, names, n.ID, prefix); ok {
@@ -272,6 +276,127 @@ func layerPrefix(n mapx.Node, cfg *config.Config) string {
 	if cfg != nil {
 		if l, ok := cfg.Layers[n.Layer]; ok {
 			return l.CodePrefix
+		}
+	}
+	return ""
+}
+
+// typeOf is a file's type as its code reads it: its layer, or its kind.
+func typeOf(n mapx.Node) string {
+	if n.Layer != "" {
+		return n.Layer
+	}
+	return string(n.Kind)
+}
+
+// stemName is the unit's name a file's stem is read from: the project's unit name, without
+// the test or spec marker a layer the project did not declare leaves on it (`X_test`,
+// `X.test`) — the name every file of the unit shares.
+func stemName(id string, cfg *config.Config) string {
+	name := cfg.UnitName(id)
+	for _, suf := range []string{".test", "_test", ".spec"} {
+		if i := strings.Index(name, suf); i > 0 {
+			name = name[:i]
+		}
+	}
+	if i := strings.Index(name, "."); i > 0 {
+		name = name[:i]
+	}
+	return name
+}
+
+// typesOf are the types a file's code may read its letters from: its layer or kind, and the
+// suffix its name carries after the unit's (`vr.test.tsx` of `X.vr.test.tsx`).
+func typesOf(n mapx.Node, cfg *config.Config) []string {
+	base := path.Base(n.ID)
+	suffix := strings.TrimLeft(strings.TrimPrefix(base, stemName(n.ID, cfg)), ".-_")
+	if suffix == base {
+		suffix = ""
+	}
+	return []string{typeOf(n), suffix}
+}
+
+// unitKey names a file's unit for its stem: the folder and the unit's name, which every file
+// of the unit shares.
+func unitKey(id string, cfg *config.Config) string {
+	return path.Dir(id) + "/" + stemName(id, cfg)
+}
+
+// stems reserves one stem per unit for the fix, unique among the units: a unit keeps the stem
+// a file of it already holds in stem form, and a unit with none takes the first of its name's
+// stems no other unit's code begins with and no unit took in this plan.
+type stems struct {
+	cfg     *config.Config
+	held    map[string]map[string]bool // a stem → the units whose codes begin with it
+	ofUnit  map[string]string          // a unit → its stem
+	takenBy map[string]string          // a stem → the unit it was given in this plan
+}
+
+func newStems(g *mapx.Graph, cfg *config.Config) *stems {
+	st := &stems{cfg: cfg, held: map[string]map[string]bool{}, ofUnit: map[string]string{}, takenBy: map[string]string{}}
+	nodes := append([]mapx.Node{}, g.Nodes...)
+	sort.Slice(nodes, func(i, j int) bool { return nodes[i].ID < nodes[j].ID })
+	for _, x := range nodes {
+		c := x.FileCode
+		if c == "" {
+			continue
+		}
+		key := unitKey(x.ID, cfg)
+		for _, l := range []int{3, 4} {
+			if len(c) > l {
+				if st.held[c[:l]] == nil {
+					st.held[c[:l]] = map[string]bool{}
+				}
+				st.held[c[:l]][key] = true
+			}
+		}
+		if stem, ok := code.StemOf(c, stemName(x.ID, cfg), typesOf(x, cfg)...); ok {
+			if _, has := st.ofUnit[key]; !has {
+				st.ofUnit[key] = stem
+				st.takenBy[stem] = key
+			}
+		}
+	}
+	return st
+}
+
+// codeFor is the stem-form code of a file of length n not among the taken codes, "" when its
+// unit's name gives no free stem or its types no free letters. The unit's code comes first
+// among the stems when it is read from the name: the files then begin as the unit's rules do.
+func (st *stems) codeFor(x mapx.Node, n int, taken map[string]bool) string {
+	key := unitKey(x.ID, st.cfg)
+	name := stemName(x.ID, st.cfg)
+	stem, ok := st.ofUnit[key]
+	if !ok {
+		cands := code.StemCandidates(name, n-2)
+		if l := n - 2; len(x.Code) > l && code.InStemForm(x.Code[:l]+"X", name, "x") {
+			cands = append([]string{x.Code[:l]}, cands...)
+		}
+		for _, s := range cands {
+			if by, t := st.takenBy[s]; t && by != key {
+				continue
+			}
+			other := false
+			for u := range st.held[s] {
+				if u != key {
+					other = true
+					break
+				}
+			}
+			if other {
+				continue
+			}
+			stem = s
+			break
+		}
+		if stem == "" {
+			return ""
+		}
+		st.ofUnit[key], st.takenBy[stem] = stem, key
+	}
+	for _, letters := range code.TypeLetterCandidates(n-len(stem), typesOf(x, st.cfg)...) {
+		if c := stem + letters; !taken[c] {
+			return c
 		}
 	}
 	return ""
@@ -485,6 +610,7 @@ func PlanCodeFixes(root string, cfg *config.Config, g *mapx.Graph) []CodeFix {
 		}
 	}
 	units := unitCodes(g)
+	stemsOf := newStems(g, cfg)
 	defined := map[string]bool{} // the well-formed rules the specs define
 	tokenDefined := map[string]bool{}
 	contents := map[string]string{}
@@ -531,6 +657,15 @@ func PlanCodeFixes(root string, cfg *config.Config, g *mapx.Graph) []CodeFix {
 			// apart, climbing while the codes they give are taken (`code.GenericCandidates`).
 			generic := cfg.DialectAt(n.ID).IsGenericBasename(cfg.UnitName(n.ID))
 			nw := code.GenerateFromPathWithPrefix(n.ID, name, layerPrefix(n, cfg), generic, free)
+			// A file of a unit takes the unit's stem and its type's letters, so every code says
+			// whose file it is; the name-and-type compression stays for a generic name, a
+			// layer with a prefix, and a unit with no free stem. The unit's own code — the
+			// spec's, its rules' prefix — stays the one `anchors new` gives from the name.
+			if !owner && !generic && layerPrefix(n, cfg) == "" {
+				if sc := stemsOf.codeFor(n, len(own), free); sc != "" {
+					nw = sc
+				}
+			}
 			fix := CodeFix{Kind: "own", Path: n.ID, Line: lineOf(content, "code:"), Old: own, Unit: owner}
 			switch {
 			case !owner && own == n.Code:

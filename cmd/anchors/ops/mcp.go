@@ -34,12 +34,17 @@ type mcpTool struct {
 	Long        bool   // runs long enough to report progress and be cancelled
 	Params      []mcpParam
 	Argv        func(args map[string]any) ([]string, error)
+	// Input, when it gives bytes, is written to a temporary file whose path ends the command
+	// line, removed after the run: what is too long or too structured for an argument (a list
+	// of verdicts, each with a report).
+	Input func(args map[string]any) ([]byte, error)
 }
 
 type mcpParam struct {
 	Name, Type, Description string
 	Required                bool
-	Enum                    []string // the values it takes, when they are few
+	Enum                    []string       // the values it takes, when they are few
+	Items                   map[string]any // an array's item schema; strings when nil
 }
 
 // mcpGuide is one guide offered as a resource: read when wanted, weighing on no session before.
@@ -262,15 +267,49 @@ func mcpTools() []mcpTool {
 		},
 		{
 			Name: "judge", Toolset: "review",
-			Description: "Records a verdict on a judgment gate's question, with the report as its reason.",
-			When:        "to answer a pending judgment — the reason is the full report, multi-line, with no shell quoting",
+			Description: "Records a verdict on a judgment gate's question, with the report as its reason — or many verdicts at once, all or none.",
+			When:        "to answer a pending judgment — the reason is the full report, multi-line, with no shell quoting; many targets in one call with verdicts, never one call per target in a loop",
 			Params: []mcpParam{
-				{Name: "target", Type: "string", Description: "the target judged, as judge_pending names it", Required: true},
-				{Name: "gate", Type: "string", Description: "the judgment gate", Required: true},
-				{Name: "verdict", Type: "string", Description: "the verdict (waived: the question's target does not exist)", Required: true, Enum: []string{"pass", "fail", "waived"}},
+				{Name: "target", Type: "string", Description: "the target judged, as judge_pending names it (with gate and verdict; or give verdicts)"},
+				{Name: "gate", Type: "string", Description: "the judgment gate"},
+				{Name: "verdict", Type: "string", Description: "the verdict (waived: the question's target does not exist)", Enum: []string{"pass", "fail", "waived"}},
 				{Name: "reason", Type: "string", Description: "the full report, markdown; mandatory on fail"},
+				{Name: "verdicts", Type: "array", Description: "many verdicts at once, in place of target, gate, verdict and reason: all validated first, none recorded if one is invalid",
+					Items: map[string]any{"type": "object", "required": []string{"target", "gate", "verdict"}, "properties": map[string]any{
+						"target":  map[string]any{"type": "string"},
+						"gate":    map[string]any{"type": "string"},
+						"verdict": map[string]any{"type": "string", "enum": []string{"pass", "fail", "waived"}},
+						"reason":  map[string]any{"type": "string"},
+					}}},
+			},
+			Input: func(a map[string]any) ([]byte, error) {
+				list, ok := a["verdicts"].([]any)
+				if !ok {
+					return nil, nil
+				}
+				var b bytes.Buffer
+				for _, item := range list {
+					line, err := json.Marshal(item)
+					if err != nil {
+						return nil, err
+					}
+					b.Write(line)
+					b.WriteByte('\n')
+				}
+				return b.Bytes(), nil
 			},
 			Argv: func(a map[string]any) ([]string, error) {
+				if list, ok := a["verdicts"].([]any); ok {
+					if len(list) == 0 {
+						return nil, fmt.Errorf("verdicts is empty: give at least one {target, gate, verdict, reason}")
+					}
+					for _, k := range []string{"target", "gate", "verdict", "reason"} {
+						if str(a, k) != "" {
+							return nil, fmt.Errorf("verdicts carries target, gate, verdict and reason in each item: give %s inside them, not beside", k)
+						}
+					}
+					return []string{"judge", "--from-file"}, nil
+				}
 				t, err := need(a, "target")
 				if err != nil {
 					return nil, err
@@ -476,6 +515,9 @@ func (s *mcpServer) handle(m rpcMessage) (any, *rpcError) {
 				}
 				if p.Type == "array" {
 					prop["items"] = map[string]any{"type": "string"}
+					if p.Items != nil {
+						prop["items"] = p.Items
+					}
 				}
 				props[p.Name] = prop
 				if p.Required {
@@ -539,6 +581,25 @@ func (s *mcpServer) call(ctx context.Context, m rpcMessage) (any, *rpcError) {
 		argv, err := t.Argv(p.Arguments)
 		if err != nil {
 			return toolText(err.Error(), true), nil
+		}
+		if t.Input != nil {
+			data, err := t.Input(p.Arguments)
+			if err != nil {
+				return toolText(err.Error(), true), nil
+			}
+			if data != nil {
+				f, err := os.CreateTemp("", "anchors-mcp-*.jsonl")
+				if err != nil {
+					return toolText(err.Error(), true), nil
+				}
+				_, werr := f.Write(data)
+				cerr := f.Close()
+				defer os.Remove(f.Name())
+				if werr != nil || cerr != nil {
+					return toolText(fmt.Sprintf("write the input: %v %v", werr, cerr), true), nil
+				}
+				argv = append(argv, f.Name())
+			}
 		}
 		var progress func(string)
 		if t.Long && p.Meta.ProgressToken != nil {

@@ -186,10 +186,17 @@ nothing, as its failure would not:
 
     anchors judge --pending
     anchors judge <target> --gate <g> --verdict pass|fail|waived --reason "..."
+    anchors judge --from-file verdicts.jsonl
+
+Many verdicts go in one file, one ` + "`{\"target\", \"gate\", \"verdict\", \"reason\"}`" + ` per line, recorded
+at once — all validated first, none written if one is invalid. Write the file and run it once:
+a shell loop of single commands is one permission prompt per batch for whoever guards the
+session. The MCP tool ` + "`judge`" + ` takes the same list as ` + "`verdicts`" + `.
 
 ` + "`waived`" + ` is for a question whose target does not exist. A file the question cannot apply to
 — an image under a gate that reads test code — is the project's to declare, on the gate:
-` + "`no_signal: {\"<glob>\": \"<why>\"}`" + `.
+` + "`exclude_tags`" + ` for a whole layer, ` + "`no_signal: {\"<glob>\": \"<why>\"}`" + ` for a file. A judgment queued
+before stays counted apart in ` + "`--pending`" + ` until a full ` + "`anchors check --all`" + ` drops it.
 
 ## When a push or a PR is refused for propagation
 

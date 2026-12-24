@@ -2,7 +2,7 @@
 # @anchors
 #   code: MAFTM
 #   ref: MCSPM
-#   updated_at: 2026-12-23
+#   updated_at: 2026-12-24
 #   layer: feature
 
 @MCSPM
@@ -61,3 +61,10 @@ Feature: MCPServer — anchors mcp, Anchors as MCP tools over stdio
     Given a long tool that writes two lines at once, a short tool, and a long tool that waits
     When they are called with progress tokens and the waiting one is cancelled
     Then one progress notification names the token and the first line, the short tool reports none, and the cancelled call says it was stopped
+
+  @MCSPM-B08 @unit-level
+  Scenario: Many verdicts in one judge call
+    Given the judge tool called with a list of two verdicts, with an empty list, and with a gate beside the list
+    When the calls are answered
+    Then the first runs "judge --from-file" once, over a file of one JSON line per verdict that is removed after the run
+    And the other two are tool errors that run nothing

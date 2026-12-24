@@ -161,3 +161,16 @@ Feature: Judge — records an AI's verdict on a judgment gate with the same book
     Given the check queued judgments of "atomic" and of a gate the config no longer declares, both on the login code
     When "atomic" excludes the code's tag and the pending list is shown
     Then neither task is listed as pending, and the list counts "2 task(s)" no longer their gate's target, naming the gates and `anchors check --all --gate`
+
+  @JDGUE-B15 @unit-level
+  Scenario: A file of verdicts is recorded at once
+    Given the queue holds the judge task of "atomic" on the login code, and a file with a pass of "atomic" on the login code, a blank line, and a waiver of review on the login test
+    When the file is recorded
+    Then it answers "recorded 2 verdict(s): 1 pass, 0 fail, 1 waived", the guide's edge is stamped "ok", the task is done and nothing is pending
+
+  @JDGUE-E10 @unit-level
+  Scenario: A file with an invalid verdict records none
+    Given a file whose first line is valid, followed by the same target and gate again, a target not in the map, a gate that is not a judgment gate, a fail with no reason and a line with an unknown key
+    When the file is recorded
+    Then it is refused with "5 of 6 verdict(s) invalid — nothing recorded", each invalid line named, and the map is unchanged
+    And the switch with a target on the command line is refused

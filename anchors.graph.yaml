@@ -2382,8 +2382,8 @@ nodes:
       kept_lines: 4-6,11-137
     - id: cmd/anchors/governance/guide_header.go
       kind: code
-      rev: f0f3b193403e
-      updated_at: "2026-12-23"
+      rev: 3e4c0e91af10
+      updated_at: "2026-12-24"
       code: GVGDG
       file_code: GHCGD
       layer: comando
@@ -2392,9 +2392,9 @@ nodes:
         - comando
       no_propagation: true
       shared_code: true
-      evidence_rev: dfb2cbbcdfcf
-      line_rev: c1f777c223d8
-      kept_lines: 4-6,14-293
+      evidence_rev: 8f39a524cb57
+      line_rev: 7c9633af80b5
+      kept_lines: 4-6,14-298
     - id: cmd/anchors/governance/guide_journal.go
       kind: code
       rev: 37baead0a5c4
@@ -2579,17 +2579,17 @@ nodes:
       kept_lines: 4-6,9-251
     - id: cmd/anchors/governance/guide_work.go
       kind: code
-      rev: ea24fa167e6c
-      updated_at: "2026-12-23"
+      rev: 076eb87dd145
+      updated_at: "2026-12-24"
       code: GVGDG
       file_code: GWCGD
       layer: comando
       tags:
         - cli
         - comando
-      evidence_rev: 988ad737f54c
-      line_rev: a36228f387f8
-      kept_lines: 4-6,14-300
+      evidence_rev: 1ff9f7b07c5a
+      line_rev: c92a18f2147e
+      kept_lines: 4-6,14-307
     - id: cmd/anchors/governance/guide_workflow.go
       kind: code
       rev: 6a4f268a4341
@@ -2997,7 +2997,7 @@ nodes:
       kept_lines: 4-54,57-95,97-106,109-130,133-154,158-197,201-248,254-275,278-290,294-303,307-318,322-355,360-377,379-380,383-395,398-424,427-462,465-517,521-544,547-570,574-594,597-628,632-685,688-727,730-764,766-780,782-855,859-884,889-893,895-929,932-980,982-1032,1034-1143
     - id: cmd/anchors/mapcmd/judge.feature
       kind: feature
-      rev: f2cde17324fb
+      rev: "929549662540"
       updated_at: "2026-12-24"
       code: JDGUE
       file_code: JDFTJ
@@ -3005,12 +3005,12 @@ nodes:
       tags:
         - feature
         - comando
-      evidence_rev: d77e8f172c3b
-      line_rev: 0b75d7bb928b
-      kept_lines: 7-164
+      evidence_rev: d722e2bc439d
+      line_rev: e93f1242d50e
+      kept_lines: 7-177
     - id: cmd/anchors/mapcmd/judge.go
       kind: code
-      rev: 25629d1b889d
+      rev: e1fb939b1b6d
       updated_at: "2026-12-24"
       code: JDGUE
       file_code: JDCMJ
@@ -3018,12 +3018,12 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: e81f967b7313
-      line_rev: 00830b10aca0
-      kept_lines: 4-25,32-84,86-99,104-112,120-128,130-133,137-140,150-158,163-169,175-183,185-188,192-210,213-234,238-242,247-260,262-276,288-302,308-312,316-330,333-350,357-380,382-386,395-412,430,436-442,446-458,462-468,471-474,480-482
+      evidence_rev: 7ed8fee6b71a
+      line_rev: d989ddd46f75
+      kept_lines: 4-25,32-92,94-113,118-126,134-142,144-147,151-154,164-172,177-183,189-197,201-229,231-246,251-279,282-285,288-299,311-325,331-335,339-353,356-373,380-403,405-409,418-435,453,459-465,469-481,485-491,494-497,503-505
     - id: cmd/anchors/mapcmd/judge.spec.md
       kind: spec
-      rev: a05c5d9f0b9b
+      rev: ead1a474dcd6
       updated_at: "2026-12-24"
       code: JDGUE
       file_code: JDGUE
@@ -3032,21 +3032,34 @@ nodes:
       tags:
         - spec
         - comando
-      evidence_rev: 55e6ac6cd6aa
-      rule_revs: {JDGUE-B01: 8ac705348265, JDGUE-B02: 8b3bba7242be, JDGUE-B03: bb396ba015f3, JDGUE-B04: f7848859802b, JDGUE-B05: 8e695ceb56c8, JDGUE-B06: 42001383d2aa, JDGUE-B07: 04e4eae9ae0a, JDGUE-B08: a6840a9f8233, JDGUE-B09: 8ed75389148c, JDGUE-B10: ca4f69d998ae, JDGUE-B11: 7b0796cd70b5, JDGUE-B12: 58a0c5733dae, JDGUE-B13: 9b59b6bd1cdc, JDGUE-B14: f167639a2f7b, JDGUE-E01: 25f88eb3b761, JDGUE-E02: f1cb10ae6b2a, JDGUE-E03: c5e15cad09c5, JDGUE-E04: 4c6a66a7454b, JDGUE-E05: 21f2b39186b5, JDGUE-E06: 3e8792722e8c, JDGUE-E07: e723b899f860, JDGUE-E08: e00e0592719f, JDGUE-E09: a3f1db83402a, JDGUE-I01: dfda0acd43e7, JDGUE-X01: fc2f7ec96d7e}
+      evidence_rev: 8306bcf9ea9a
+      rule_revs: {JDGUE-B01: 8ac705348265, JDGUE-B02: 8b3bba7242be, JDGUE-B03: bb396ba015f3, JDGUE-B04: f7848859802b, JDGUE-B05: 8e695ceb56c8, JDGUE-B06: 42001383d2aa, JDGUE-B07: 04e4eae9ae0a, JDGUE-B08: a6840a9f8233, JDGUE-B09: 8ed75389148c, JDGUE-B10: ca4f69d998ae, JDGUE-B11: 7b0796cd70b5, JDGUE-B12: 58a0c5733dae, JDGUE-B13: 9b59b6bd1cdc, JDGUE-B14: f167639a2f7b, JDGUE-B15: 1086f9daba3a, JDGUE-E01: 25f88eb3b761, JDGUE-E02: f1cb10ae6b2a, JDGUE-E03: c5e15cad09c5, JDGUE-E04: 4c6a66a7454b, JDGUE-E05: 21f2b39186b5, JDGUE-E06: 3e8792722e8c, JDGUE-E07: e723b899f860, JDGUE-E08: e00e0592719f, JDGUE-E09: a3f1db83402a, JDGUE-E10: d6f655b70bd3, JDGUE-I01: dfda0acd43e7, JDGUE-X01: fc2f7ec96d7e}
       rest_rev: 6f73e277aca9
+    - id: cmd/anchors/mapcmd/judge_batch.go
+      kind: code
+      rev: f83512f24ac8
+      updated_at: "2026-12-24"
+      code: JDGUE
+      file_code: JDBTJ
+      layer: comando
+      tags:
+        - cli
+        - comando
+      evidence_rev: a69398613703
+      line_rev: 575df3db043b
+      kept_lines: 4-21,24-30,33-40,48-142,145-180,183-192
     - id: cmd/anchors/mapcmd/judge_test.go
       kind: test
-      rev: 8265fbc48626
+      rev: a2e9645b3178
       updated_at: "2026-12-24"
       code: JDGUE
       file_code: JDTSJ
       layer: teste
       tags:
         - test
-      evidence_rev: c88d5ef2de2c
-      line_rev: 9a98ceec463c
-      kept_lines: 4-18,24-33,35-43,45-64,71-78,80-87,89-104,106-125,129-170,172-176,178-196,198-210,213-215,218-245,248-281,283-297,299-324,326-345,347-381,383-393,396-404,406-426,429-480
+      evidence_rev: b0d6ea7ae65b
+      line_rev: 4c73005fea4a
+      kept_lines: 4-19,25-34,36-44,46-65,72-79,81-88,90-105,107-126,130-171,173-177,179-197,199-211,214-216,219-246,249-275,278-303,305-347,349-363,365-390,392-411,413-447,449-459,462-470,472-492,495-546
     - id: cmd/anchors/mapcmd/late.go
       kind: code
       rev: 11a90e3c6688
@@ -4113,17 +4126,17 @@ nodes:
       kept_lines: 6-71
     - id: cmd/anchors/ops/code_fix.go
       kind: code
-      rev: 078d2929e1a0
-      updated_at: "2026-12-23"
+      rev: 74c937b9bad7
+      updated_at: "2026-12-24"
       code: CDFXC
       file_code: CFCCD
       layer: comando
       tags:
         - cli
         - comando
-      evidence_rev: 919b61bc94e1
-      line_rev: 8e95eb2b2d4d
-      kept_lines: 4-28,31-34,36-37,39,43,47-49,51-56,58-86,88-101,103-189,192-207,210-222,224-246,252-265,270-274,276-285,289-299,301-314,317-379,381-387,390-393,396-425,427-458,461-532,535-544,550-573,576-591,593-610,612-619,622-637,639-651,654-667,669-728
+      evidence_rev: 5f612d1a1eca
+      line_rev: 0fe5a4fc83a7
+      kept_lines: 4-28,31-34,36-37,39,43,47-49,51-56,58-86,88-101,103-195,198-213,216-228,230-252,258-271,276-280,282-291,295-305,307-320,323-385,387-393,396-399,402-431,433-464,467-538,541-550,556-579,582-597,599-616,618-625,628-643,645-657,660-673,675-734
     - id: cmd/anchors/ops/code_fix.spec.md
       kind: spec
       rev: 04829d2b56f4
@@ -4733,34 +4746,34 @@ nodes:
       kept_lines: 4-132,134-200
     - id: cmd/anchors/ops/mcp.feature
       kind: feature
-      rev: c9ed6cc121fc
-      updated_at: "2026-12-23"
+      rev: b28e3810ecdd
+      updated_at: "2026-12-24"
       code: MCSPM
       file_code: MAFTM
       layer: feature
       tags:
         - feature
         - comando
-      evidence_rev: 05d8f12c1d49
-      line_rev: a520e4f0c525
-      kept_lines: 7-64
+      evidence_rev: a825b3dd1ec4
+      line_rev: 8df553c9324c
+      kept_lines: 7-71
     - id: cmd/anchors/ops/mcp.go
       kind: code
-      rev: cc56de2365e5
-      updated_at: "2026-12-23"
+      rev: ea04830f5dd7
+      updated_at: "2026-12-24"
       code: MCSPM
       file_code: MCCMM
       layer: comando
       tags:
         - cli
         - comando
-      evidence_rev: c053e3657119
-      line_rev: f2e09e035e31
-      kept_lines: 4-26,29-44,46-54,57-69,71-295,297-310,312-328,330-341,345-346,348-351,353-365,368-424,426-521,524-575,578-613,615-631,634-649,651-721
+      evidence_rev: bc8114d4baaf
+      line_rev: dbc6229b2f9b
+      kept_lines: 4-26,29-36,40-49,51-59,62-74,76-334,336-349,351-367,369-380,384-385,387-390,392-404,407-463,465-563,566-636,639-674,676-692,695-710,712-782
     - id: cmd/anchors/ops/mcp.spec.md
       kind: spec
-      rev: 992831ff3142
-      updated_at: "2026-12-23"
+      rev: 479ab274519e
+      updated_at: "2026-12-24"
       code: MCSPM
       file_code: MCSPM
       layer: spec
@@ -4768,21 +4781,21 @@ nodes:
       tags:
         - spec
         - comando
-      evidence_rev: caa8e2e3629b
-      rule_revs: {MCSPM-B01: 65c87cbbdc3b, MCSPM-B02: 3ed06ccf658e, MCSPM-B03: 3f394f585645, MCSPM-B04: 9ec9c2c82ed0, MCSPM-B05: 6265ab5a75d0, MCSPM-B06: c820e141f256, MCSPM-B07: 1adb929137b3, MCSPM-E01: 3165008fd478, MCSPM-E02: ea1e52a9b0db}
+      evidence_rev: 418ec0ffe08b
+      rule_revs: {MCSPM-B01: 65c87cbbdc3b, MCSPM-B02: 3ed06ccf658e, MCSPM-B03: 3f394f585645, MCSPM-B04: 9ec9c2c82ed0, MCSPM-B05: 6265ab5a75d0, MCSPM-B06: c820e141f256, MCSPM-B07: 1adb929137b3, MCSPM-B08: c8a00e7c3e64, MCSPM-E01: 3165008fd478, MCSPM-E02: ea1e52a9b0db}
       rest_rev: 34c8104e065b
     - id: cmd/anchors/ops/mcp_test.go
       kind: test
-      rev: badede21967d
-      updated_at: "2026-12-23"
+      rev: a55f9710c269
+      updated_at: "2026-12-24"
       code: MCSPM
       file_code: MATSM
       layer: teste
       tags:
         - test
-      evidence_rev: 3408439dd24d
-      line_rev: 99e1f8c1c837
-      kept_lines: 4-24,26-27,30-55,57-314,316-341
+      evidence_rev: 0cea00722446
+      line_rev: e86c50f06b51
+      kept_lines: 4-24,26-27,30-55,57-314,316-375
     - id: cmd/anchors/ops/migrate.feature
       kind: feature
       rev: a2bc66ce65c0
@@ -7965,7 +7978,7 @@ nodes:
       kept_lines: 4-161,163-184,186-211,214-254,256-294
     - id: internal/code/code.feature
       kind: feature
-      rev: c086d180e8d8
+      rev: f993c88ae112
       updated_at: "2026-12-24"
       code: CDGNC
       file_code: CDFTA
@@ -7973,9 +7986,9 @@ nodes:
       tags:
         - feature
         - infra
-      evidence_rev: 73863515f0f7
-      line_rev: 5277f52deb8d
-      kept_lines: 7-124
+      evidence_rev: 3ee3ab019885
+      line_rev: "967459848887"
+      kept_lines: 7-131
     - id: internal/code/code.go
       kind: code
       rev: 84cafacf588a
@@ -7991,7 +8004,7 @@ nodes:
       kept_lines: 4,15-28,44-45,52-58,61-65,67-73,76-84,86-94,96-100,102-109,113-128,133-142,144-145,147-157,159-160,166-167,171-174,176-177,182-188,190-193,196-197,200-203,205-206,211-244,246-249,252-258,260-280,282-288,290-296,298-301,303-307,311-315,318-328,330-334,336-346,350-353,355-358,361-364,368-388,393-407,409-440,446-447,454-455,461-478,481-492,494-509
     - id: internal/code/code.spec.md
       kind: spec
-      rev: 8cd1ba6be0b3
+      rev: f2f97fd514df
       updated_at: "2026-12-24"
       code: CDGNC
       file_code: CDGNC
@@ -8005,21 +8018,21 @@ nodes:
           to: 461ec93a324c
           reason: the spec's Dependencies table moved to the code's @dep flags
           at: "2026-10-08"
-      evidence_rev: f3cc0cbb57d9
-      rule_revs: {CDGNC-B01: 06f43138131e, CDGNC-B02: 62dde5a6193c, CDGNC-B03: a86356afef6a, CDGNC-B04: bde3186c227d, CDGNC-B05: 50deb50fb640, CDGNC-B06: 0391cbe51e90, CDGNC-B07: 09db894aa8d4, CDGNC-B08: 0d232f987ebb, CDGNC-B09: 24c8c8c16135, CDGNC-B10: 297407a74c66, CDGNC-B11: 4da2f0f42078, CDGNC-B12: 81ac8158d7df, CDGNC-B13: 386e34dab31c, CDGNC-B14: 5e07691c42d3, CDGNC-B15: cd4bc4445373, CDGNC-B16: ad01b5f23c7c, CDGNC-I01: 62b3e6612dad, CDGNC-X01: e56e46029f85}
+      evidence_rev: 660acaf6c759
+      rule_revs: {CDGNC-B01: 06f43138131e, CDGNC-B02: 62dde5a6193c, CDGNC-B03: a86356afef6a, CDGNC-B04: bde3186c227d, CDGNC-B05: 50deb50fb640, CDGNC-B06: 0391cbe51e90, CDGNC-B07: 09db894aa8d4, CDGNC-B08: 0d232f987ebb, CDGNC-B09: 24c8c8c16135, CDGNC-B10: 297407a74c66, CDGNC-B11: 4da2f0f42078, CDGNC-B12: 81ac8158d7df, CDGNC-B13: 386e34dab31c, CDGNC-B14: 5e07691c42d3, CDGNC-B15: cd4bc4445373, CDGNC-B16: ad01b5f23c7c, CDGNC-B17: 66f058b19523, CDGNC-I01: 62b3e6612dad, CDGNC-X01: e56e46029f85}
       rest_rev: 0c2a636a8faa
     - id: internal/code/code_test.go
       kind: test
-      rev: 953ca84c6c23
+      rev: da27d4a49ca7
       updated_at: "2026-12-24"
       code: CDGNC
       file_code: CDTSA
       layer: teste
       tags:
         - test
-      evidence_rev: 03c55ea53d7e
-      line_rev: 1134e3df1f27
-      kept_lines: 4-16,18-27,30-42,44,46-74,76-85,87-105,107-113,116-150,152-157,159-168,170-176,178-209,211-391
+      evidence_rev: 72cbb9ca9165
+      line_rev: a76a268e32e7
+      kept_lines: 4-16,18-27,30-42,44,46-74,76-85,87-105,107-113,116-150,152-157,159-168,170-176,178-209,211-411
     - id: internal/code/path.feature
       kind: feature
       rev: 8b603b8772b5
@@ -8072,6 +8085,19 @@ nodes:
       evidence_rev: bd583cb5bfb7
       line_rev: 927a5435954a
       kept_lines: 4-10,12-20,24-34,36-43,45-49,51-53,55-143
+    - id: internal/code/stem.go
+      kind: code
+      rev: de996dbf5158
+      updated_at: "2026-12-24"
+      code: CDGNC
+      file_code: STMEC
+      layer: infra
+      tags:
+        - infra
+      regime: comportamental
+      evidence_rev: e13e7657e697
+      line_rev: 1f37cfeea5b7
+      kept_lines: 4-11,18,20-25,28-41,44-62,65-74,79-83,86-99,102-109,113-128,134-203
     - id: internal/config/branch_flow.feature
       kind: feature
       rev: 2e45907d0da3
@@ -10982,54 +11008,54 @@ nodes:
       kept_lines: 4-32,35-48,51-55,58-69,71-82,84-95,97-104,106-115,125-145,149-164,166-178,187-188,190-203,205-232,235-250,253-254,256-264,267-269,271-281,284-294,296-303,306-320,324-380,382-390,394-419,421-426
     - id: internal/gate/code_conforms.feature
       kind: feature
-      rev: dcd99b1c3f5c
-      updated_at: "2026-12-21"
+      rev: bd5e93b870cb
+      updated_at: "2026-12-24"
       code: CDCNC
       file_code: CCFCA
       layer: feature
       tags:
         - feature
-      evidence_rev: 23dcfaf02ab9
-      line_rev: 5e959a76702f
-      kept_lines: 6-119
+      evidence_rev: 4e740308eac3
+      line_rev: bcbd04a87968
+      kept_lines: 6-131
     - id: internal/gate/code_conforms.go
       kind: code
-      rev: a30a67f9e886
-      updated_at: "2026-12-23"
+      rev: dba5ae62f765
+      updated_at: "2026-12-24"
       code: CDCNC
       file_code: CCGCA
       layer: gate
       tags:
         - regra
         - gate
-      evidence_rev: 67c5cc16490a
-      line_rev: ef2e257dc47a
-      kept_lines: 4-26,37,39-40,42-43,46-47,50-53,55-60,63-65,70-74,78-128,132-143,145-153,156-169,174-190,193-197,200-216,221-250,253-269,271-279,284-297,299-308,310-322,326-330,333-346,350-351,353-356,358-361,363-379,382-385,390-426,428-432,435-447,451-457,459-461,470-481,483-518,521-529,532-536,539-540,543-592,596-601,604-608,610-617,621-632
+      evidence_rev: 960b2a81305e
+      line_rev: 9c68e93fda0e
+      kept_lines: 4-26,37,39-40,42-43,46-47,50-53,55-60,63-65,70-74,78-128,132-143,145-153,156-169,174-190,192-194,197-201,204-220,225-254,257-273,275-283,285-291,295-307,310-318,321-324,328-362,366-404,409-422,424-433,435-447,451-455,458-471,475-476,478-481,483-486,488-504,507-510,515-551,553-557,560-572,576-582,584-586,595-606,608-644,647-655,658-659,664-671,674-675,678-727,731-736,739-743,745-752,756-767
     - id: internal/gate/code_conforms.spec.md
       kind: spec
-      rev: 9c8c0f607778
-      updated_at: "2026-12-21"
+      rev: 0bfe433d8d34
+      updated_at: "2026-12-24"
       code: CDCNC
       file_code: CDCNC
       layer: spec
       code_declared: true
       tags:
         - spec
-      evidence_rev: a93cac31b186
-      rule_revs: {CDCNC-B01: 88d210533dc9, CDCNC-B02: dd182b14ada5, CDCNC-B03: ea8206b6d3fc, CDCNC-B04: 5c75cb306826, CDCNC-B05: ce5d7c70d0bf, CDCNC-B06: 7f943f744758, CDCNC-B07: 18e23a1c8d09, CDCNC-B08: 7475bb9cf14d, CDCNC-B09: 06c77a0ed196, CDCNC-B10: 977c4aa31d57, CDCNC-B11: cd37bd29a103, CDCNC-B12: ca9c05f5315d, CDCNC-B13: 27944db86d74, CDCNC-B14: b5eae74de552, CDCNC-B15: dafbc3daab23, CDCNC-B16: 27a7c7755c6f, CDCNC-B17: f00468e9928a, CDCNC-B18: "293467531076"}
+      evidence_rev: 6c98da94a47e
+      rule_revs: {CDCNC-B01: 88d210533dc9, CDCNC-B02: dd182b14ada5, CDCNC-B03: ea8206b6d3fc, CDCNC-B04: 5c75cb306826, CDCNC-B05: ce5d7c70d0bf, CDCNC-B06: 7f943f744758, CDCNC-B07: 18e23a1c8d09, CDCNC-B08: 7475bb9cf14d, CDCNC-B09: 06c77a0ed196, CDCNC-B10: 977c4aa31d57, CDCNC-B11: cd37bd29a103, CDCNC-B12: ca9c05f5315d, CDCNC-B13: 27944db86d74, CDCNC-B14: b5eae74de552, CDCNC-B15: dafbc3daab23, CDCNC-B16: 27a7c7755c6f, CDCNC-B17: f00468e9928a, CDCNC-B18: "293467531076", CDCNC-B19: 7187730bf23f, CDCNC-B20: 919c1ba36c81}
       rest_rev: 66e5be840be4
     - id: internal/gate/code_conforms_test.go
       kind: test
-      rev: 61f988aeb4f6
-      updated_at: "2026-12-21"
+      rev: d8d87265b0a6
+      updated_at: "2026-12-24"
       code: CDCNC
       file_code: CCTCA
       layer: teste
       tags:
         - test
-      evidence_rev: e983027d3332
-      line_rev: 07eaf57b8d52
-      kept_lines: 4-382
+      evidence_rev: 988120e578c4
+      line_rev: 48b1b692c78b
+      kept_lines: 4-426,428-456
     - id: internal/gate/code_language.feature
       kind: feature
       rev: a72152edc69b
@@ -24502,7 +24528,7 @@ edges:
       origin: declared
       stamp:
         validated_from_rev: 83fdad85c2e3
-        validated_to_rev: a05c5d9f0b9b
+        validated_to_rev: ead1a474dcd6
         changed_at: "2026-09-28"
         verdict: ok
     - from: 7426c9e3a694
@@ -27404,7 +27430,7 @@ edges:
       origin: declared
       stamp:
         validated_from_rev: 2ba0ba1e8da9
-        validated_to_rev: a05c5d9f0b9b
+        validated_to_rev: ead1a474dcd6
         changed_at: "2026-09-28"
         verdict: ok
     - from: 79e1907e9981
@@ -30420,6 +30446,10 @@ edges:
         changed_at: "2026-09-26"
         verdict: ok
     - from: 5d8316895533
+      to: 940c8f115acc
+      type: governs
+      origin: declared
+    - from: 5d8316895533
       to: 59dd6a2fae1b
       type: governs
       origin: declared
@@ -32149,7 +32179,7 @@ edges:
       type: covered-by
       origin: convention
       stamp:
-        validated_from_rev: a05c5d9f0b9b
+        validated_from_rev: ead1a474dcd6
         validated_to_rev: bd25ddba7acd
         changed_at: "2026-09-28"
         verdict: ok
@@ -32158,7 +32188,7 @@ edges:
       type: specifies
       origin: convention
       stamp:
-        validated_from_rev: a05c5d9f0b9b
+        validated_from_rev: ead1a474dcd6
         validated_to_rev: 7f8158cc2c7b
         changed_at: "2026-09-28"
         verdict: ok

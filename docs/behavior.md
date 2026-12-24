@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:ab182b6786363afc — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:f7aff414c6e5746a — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1910,6 +1910,10 @@ is what the test proves.
 
 - [A queued judgment its gate no longer confronts is counted apart](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate) `JDGUE-B14`
 
+- [A file of verdicts is recorded at once](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate) `JDGUE-B15`
+
+- [A file with an invalid verdict records none](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate) `JDGUE-E10`
+
 - [A rebuild keeps the judgment recorded on the guide edge](layers/comando.md#mpcmm--mapcommand--builds-the-dependency-map-from-the-project-and-answers-questions-about-it) `MPCMM-B01`
 
 - [A rebuild keeps the flow graph](layers/comando.md#mpcmm--mapcommand--builds-the-dependency-map-from-the-project-and-answers-questions-about-it) `MPCMM-B02`
@@ -2583,6 +2587,8 @@ is what the test proves.
 - [The guides are resources](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio) `MCSPM-B06`
 
 - [A long tool reports progress and stops when cancelled](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio) `MCSPM-B07`
+
+- [Many verdicts in one judge call](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio) `MCSPM-B08`
 
 - [Both the map and the config reach the current format](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format) `MGCMM-B01`
 
@@ -7850,6 +7856,8 @@ is what the test proves.
 
 - [A code holds only letters and digits](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name) `CDGNC-B16`
 
+- [A unit's stems and a type's letters](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name) `CDGNC-B17`
+
 - [Whether a name is generic is the caller's to say](layers/infra.md#cfpcd--codefrompath--the-most-meaningful-unique-code-for-a-unit-given-its-file-path) `CFPCD-B01`
 
 - [A generic file name takes its code from the parent folder](layers/infra.md#cfpcd--codefrompath--the-most-meaningful-unique-code-for-a-unit-given-its-file-path) `CFPCD-B02`
@@ -10361,6 +10369,10 @@ is what the test proves.
 - [A changed file is charged only for the codes the change wrote](layers/spec.md#cdcnc-b17--a-changed-file-is-charged-only-for-the-codes-the-change-wrote) `CDCNC-B17`
 
 - [The codes offered are free: not another file's, and not the unit's to a file of a unit with a spec](layers/spec.md#cdcnc-b18--the-codes-offered-are-free-not-another-files-and-not-the-units-to-a-file-of-a-unit-with-a-spec) `CDCNC-B18`
+
+- [A code in stem form conforms](layers/spec.md#cdcnc-b19--a-code-in-stem-form-conforms) `CDCNC-B19`
+
+- [The fix gives each unit a stem of its own](layers/spec.md#cdcnc-b20--the-fix-gives-each-unit-a-stem-of-its-own) `CDCNC-B20`
 
 - [An outcome with no answer fails, named with its provider](layers/spec.md#flotf-b01--an-outcome-with-no-answer-fails-named-with-its-provider) `FLOTF-B01`
 

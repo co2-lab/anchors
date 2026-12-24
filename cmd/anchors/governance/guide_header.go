@@ -66,10 +66,15 @@ identity of where it belongs: the spec's own code is its unit's; the rest of the
   SPEC's own code is also its UNIT's code: the rules and scenarios are numbered from it
   (DIVID-B01). 'anchors check --fix' generates a missing one from the file's name and type;
   'anchors code <name>' gives one by hand. The code is the one the generator gives for the
-  file's name, its unit's name or its title: the 'code-conforms' gate bars any other.
+  file's name, its unit's name or its title — or a code in STEM FORM: the unit's stem, its
+  letters read in order from the unit's name (the first its first), and one or two letters
+  of the file's type, its layer or kind or the suffix after the unit's name ('vr.test').
+  useAdminCommand.ts in 'admin-hook' takes UCMHK, its feature UCMFT: every file of the unit
+  begins alike, and no two units begin alike. The 'code-conforms' gate bars any other.
   A code chosen by hand says why, in the header: '@code-chosen: <why>'.
   'anchors code fix --dry' lists the codes off the rules; without '--dry' it renames them
-  across the project.
+  across the project, giving the files of a unit (not its spec, whose code numbers the
+  rules) the stem a file of it already holds, or one no other unit's code begins with.
 - 'ref: <CODE> [, <CODE>...]' — the UNIT(S) the file realizes, covers or proves. It can be
   MULTIPLE. Thus, beside its own code:
     - the CODE (Divider.tsx) that realizes the spec  → 'ref: DIVID'

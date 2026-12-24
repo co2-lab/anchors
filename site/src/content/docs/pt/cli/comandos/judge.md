@@ -13,6 +13,14 @@ double output as a deterministic gate (stamp on the map + issue).
 
   anchors judge --pending                      lists the targets awaiting judgment
   anchors judge <alvo> --gate <g> --verdict pass|fail|waived --reason "..."
+  anchors judge --from-file verdicts.jsonl     records many verdicts at once
+
+--from-file takes one JSON object per line — {"target", "gate", "verdict", "reason"}, the
+reason a full report as below, with no shell quoting — and "-" reads stdin. Every line is
+validated first (the verdict and its reason, the target in the map, the gate, no target
+judged twice by a gate): one invalid line writes nothing, and the lines are listed with what
+is wrong. A valid file is stamped in one write of the map, then answers the counts. Write the
+file and run it once, instead of a shell loop of single commands.
 
 The flow: 'anchors check' marks the targets of a 'measures: judgment' gate as
 pending and queues them. The AI (worker) reads the gate's guide, confronts the target, and
@@ -58,6 +66,7 @@ anchors judge <target> [flags]
 
 | Flag | Padrão | O que faz |
 | --- | --- | --- |
+| `--from-file` |  | records many verdicts: a JSONL file (`-` reads stdin), one {target, gate, verdict, reason} per line — all validated first, nothing written if one is invalid |
 | `--gate` |  | the judgment gate being evaluated |
 | `--map` |  | path to the map |
 | `--patch` |  | file with the diff that FIXES the finding — opens an applicable suggestion (`anchors suggest`) |

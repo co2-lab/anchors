@@ -388,3 +388,23 @@ func TestCodeHoldsOnlyLettersAndDigits(t *testing.T) {
 		}
 	})
 }
+
+func TestStems(t *testing.T) {
+	t.Run("CDGNC-B17: A unit's stems and a type's letters", func(t *testing.T) {
+		if c := StemCandidates("useAdminCommand", 3); len(c) < 2 || c[0] != "UAC" || c[1] != "UCM" {
+			t.Errorf("useAdminCommand: %v", c)
+		}
+		if c := StemCandidates("useFeed", 3); len(c) == 0 || c[0] != "UFD" {
+			t.Errorf("useFeed: %v", c)
+		}
+		if TypeLetters("admin-hook", 2) != "HK" || TypeLetters("feature", 2) != "FT" {
+			t.Errorf("a type's letters come from its last word: %s %s", TypeLetters("admin-hook", 2), TypeLetters("feature", 2))
+		}
+		if c := TypeLetterCandidates(2, "test", "vr.test.tsx"); !reflect.DeepEqual(c, []string{"TS", "VR"}) {
+			t.Errorf("the suffix tells two files of one layer apart: %v", c)
+		}
+		if !InStemForm("UCMFT", "useAdminCommand", "feature") || InStemForm("SIDFT", "useAdminCommand", "feature") {
+			t.Error("UCMFT is in stem form, SIDFT is not")
+		}
+	})
+}

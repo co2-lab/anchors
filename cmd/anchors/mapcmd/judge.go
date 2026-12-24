@@ -30,7 +30,7 @@ import (
 // no mesmo loop anti-drift — o carimbo leva a rev do alvo, então o veredito envelhece
 // (fica stale) se o alvo mudar depois.
 func newJudgeCmd() *cobra.Command {
-	var root, mapPath, gateName, verdict, reason, patchFile string
+	var root, mapPath, gateName, verdict, reason, patchFile, fromFile string
 	var pending, recordIssues bool
 	cmd := &cobra.Command{
 		Use:   "judge <target>",
@@ -40,6 +40,14 @@ double output as a deterministic gate (stamp on the map + issue).
 
   anchors judge --pending                      lists the targets awaiting judgment
   anchors judge <alvo> --gate <g> --verdict pass|fail|waived --reason "..."
+  anchors judge --from-file verdicts.jsonl     records many verdicts at once
+
+--from-file takes one JSON object per line — {"target", "gate", "verdict", "reason"}, the
+reason a full report as below, with no shell quoting — and "-" reads stdin. Every line is
+validated first (the verdict and its reason, the target in the map, the gate, no target
+judged twice by a gate): one invalid line writes nothing, and the lines are listed with what
+is wrong. A valid file is stamped in one write of the map, then answers the counts. Write the
+file and run it once, instead of a shell loop of single commands.
 
 The flow: 'anchors check' marks the targets of a 'measures: judgment' gate as
 pending and queues them. The AI (worker) reads the gate's guide, confronts the target, and
@@ -85,6 +93,12 @@ it is declared.`,
 			// --pending: lista os alvos que aguardam julgamento (tasks judge na fila)
 			if pending {
 				return listPendingJudgments(absRoot, mapPath)
+			}
+			if fromFile != "" {
+				if len(args) > 0 || gateName != "" || verdict != "" || reason != "" || patchFile != "" {
+					return fmt.Errorf("--from-file carries target, gate, verdict and reason on each line: give it alone (with --record-issues, when wanted)")
+				}
+				return judgeFromFile(absRoot, mapPath, fromFile, recordIssues, cmd.InOrStdin())
 			}
 
 			if len(args) != 1 {
@@ -181,11 +195,6 @@ it is declared.`,
 				return fmt.Errorf("save stamp: %w", err)
 			}
 
-			// 2) ISSUE — fail abre violation (com o reason da IA); pass resolve.
-			iss := issue.Issue{
-				Kind: issue.Violation, Target: target, Gate: gc.Name,
-				Detail: reason, Date: now.Format("2006-01-02"),
-			}
 			// 2b) SUGESTÃO — quem julgou leu o alvo inteiro e sabe qual seria a
 			// correção. Sem isto ela só cabia em prosa dentro do laudo, e quem lesse
 			// teria de reconstruí-la à mão. Com `--patch`, vira um diff aplicável.
@@ -208,53 +217,13 @@ it is declared.`,
 				}
 			}
 
-			// MANUAL MODE writes no issue unless asked: the verdict is in the map (above),
-			// and the report is printed here, the one place it stays.
-			if !judgeWritesIssue(cfg, recordIssues) {
-				switch {
-				case failed:
-					fmt.Printf("✗ judged FAIL — stamped in the map; no issue written (mode: manual — --record-issues writes it)\n")
-					if strings.TrimSpace(reason) != "" {
-						fmt.Printf("\n%s\n\n", strings.TrimSpace(reason))
-					}
-				case v == "waived":
-					fmt.Println(i18n.T("judge.waived"))
-				default:
-					fmt.Println(i18n.T("judge.pass"))
-				}
-			} else if failed {
-				created, at, err := issue.Open(absRoot, iss)
-				if err != nil {
-					return err
-				}
-				if created {
-					fmt.Printf("✗ judged FAIL — issue opened at %s/todo/\n", issue.Dir)
-				} else if reaberta, rerr := issue.Reopen(absRoot, iss); rerr != nil {
-					return rerr
-				} else if reaberta {
-					// Achado NOVO sobre unidade já revisada: reabre e acrescenta o laudo.
-					// Antes o `--reason` era descartado em silêncio, e o defeito não
-					// ficava em lugar nenhum.
-					fmt.Printf("✗ judged FAIL — NEW finding added; issue reopened at %s/todo/\n", issue.Dir)
-				} else {
-					fmt.Printf("✗ judged FAIL — same finding already recorded (%s/), nothing to do\n", at)
-				}
-			} else if v == "waived" {
-				// A palavra IMPORTA aqui. Anunciar "PASS" desfaria o ponto inteiro do
-				// terceiro veredito: quem lê a saída ficaria com a impressão de que o
-				// alvo foi verificado e aprovado — a mesma confusão que o `pass`
-				// mentiroso produzia, agora vinda do próprio comando.
-				if ok, _ := issue.Resolve(absRoot, iss.Key()); ok {
-					fmt.Println(i18n.T("judge.waived_resolved", issue.Dir))
-				} else {
-					fmt.Println(i18n.T("judge.waived"))
-				}
-			} else {
-				if ok, _ := issue.Resolve(absRoot, iss.Key()); ok {
-					fmt.Println(i18n.T("judge.pass_resolved", issue.Dir))
-				} else {
-					fmt.Println(i18n.T("judge.pass"))
-				}
+			line, err := settleIssue(absRoot, cfg, gc, target, v, reason, recordIssues, now)
+			if err != nil {
+				return err
+			}
+			fmt.Println(line)
+			if failed && !judgeWritesIssue(cfg, recordIssues) && strings.TrimSpace(reason) != "" {
+				fmt.Printf("\n%s\n\n", strings.TrimSpace(reason))
 			}
 			fmt.Printf("  stamped: %d edge(s) with the AI verdict (gate '%s')\n", stamped, gc.Name)
 
@@ -270,8 +239,62 @@ it is declared.`,
 	cmd.Flags().StringVar(&reason, "reason", "", "the full REPORT (multi-line markdown) — becomes the issue body; mandatory on fail")
 	cmd.Flags().StringVar(&patchFile, "patch", "", "file with the diff that FIXES the finding — opens an applicable suggestion (`anchors suggest`)")
 	cmd.Flags().BoolVar(&pending, "pending", false, "lists the targets awaiting judgment")
+	cmd.Flags().StringVar(&fromFile, "from-file", "", "records many verdicts: a JSONL file (`-` reads stdin), one {target, gate, verdict, reason} per line — all validated first, nothing written if one is invalid")
 	cmd.Flags().BoolVar(&recordIssues, "record-issues", false, "mode: manual — write the issue (on fail) and close it (on pass); by default none is written")
 	return cmd
+}
+
+// settleIssue is the issue side of a recorded verdict, and the line that says what it did: a
+// fail opens a violation with the report (or adds a new finding to the one open, reopening
+// it), a pass or a waiver resolves the target's issue; in manual mode no issue is written
+// unless asked, the verdict being in the map.
+func settleIssue(absRoot string, cfg *config.Config, gc config.Gate, target, v, reason string, recordIssues bool, now time.Time) (string, error) {
+	iss := issue.Issue{
+		Kind: issue.Violation, Target: target, Gate: gc.Name,
+		Detail: reason, Date: now.Format("2006-01-02"),
+	}
+	failed := v == "fail"
+	if !judgeWritesIssue(cfg, recordIssues) {
+		switch {
+		case failed:
+			return "✗ judged FAIL — stamped in the map; no issue written (mode: manual — --record-issues writes it)", nil
+		case v == "waived":
+			return i18n.T("judge.waived"), nil
+		default:
+			return i18n.T("judge.pass"), nil
+		}
+	}
+	if failed {
+		created, at, err := issue.Open(absRoot, iss)
+		if err != nil {
+			return "", err
+		}
+		if created {
+			return fmt.Sprintf("✗ judged FAIL — issue opened at %s/todo/", issue.Dir), nil
+		}
+		reaberta, rerr := issue.Reopen(absRoot, iss)
+		if rerr != nil {
+			return "", rerr
+		}
+		if reaberta {
+			// Achado NOVO sobre unidade já revisada: reabre e acrescenta o laudo. Antes o
+			// `--reason` era descartado em silêncio, e o defeito não ficava em lugar nenhum.
+			return fmt.Sprintf("✗ judged FAIL — NEW finding added; issue reopened at %s/todo/", issue.Dir), nil
+		}
+		return fmt.Sprintf("✗ judged FAIL — same finding already recorded (%s/), nothing to do", at), nil
+	}
+	// A palavra IMPORTA no waived: anunciar "PASS" desfaria o ponto do terceiro veredito —
+	// quem lê a saída ficaria com a impressão de que o alvo foi verificado e aprovado.
+	ok, _ := issue.Resolve(absRoot, iss.Key())
+	switch {
+	case v == "waived" && ok:
+		return i18n.T("judge.waived_resolved", issue.Dir), nil
+	case v == "waived":
+		return i18n.T("judge.waived"), nil
+	case ok:
+		return i18n.T("judge.pass_resolved", issue.Dir), nil
+	}
+	return i18n.T("judge.pass"), nil
 }
 
 // findJudgmentGate acha o gate pelo nome, aceitando também o nome ANTIGO.
