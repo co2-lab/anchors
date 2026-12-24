@@ -20,7 +20,8 @@ Each item past the first level carries the path that ties it to the file, and an
 others depend on says how many it pulls: judge whether that branch belongs (--stop-at
 <glob> lists it and climbs no further from it). The tests to run again are those reached
 and those whose evidence closure holds a reached file — what evidence-fresh judges —, by the
-layer of the suite that runs them.
+layer of the suite that runs them. What a guide governs is judged again, not run: for a
+guide, the judgment gates that read it are listed, and a guide no judgment reads is named.
 
   • Validates against — what the file is confronted with (its spec, feature, guides).
 

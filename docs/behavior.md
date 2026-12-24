@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:b286b5198d4b29f3 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:dea40401e91c92aa — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1770,6 +1770,8 @@ is what the test proves.
 
 - [impact with no file answers for what the worktree changed](layers/comando.md#mpcti--impact--who-depends-on-a-file-the-tests-to-run-again-and-what-it-is-confronted-with) `MPCTI-B11`
 
+- [What a guide governs is judged again, not run](layers/comando.md#mpcti--impact--who-depends-on-a-file-the-tests-to-run-again-and-what-it-is-confronted-with) `MPCTI-B12`
+
 - [The three reports in one pass reach the test, spec and code nodes](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B01`
 
 - [A JUnit report that matches no test node warns](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B02`
@@ -1857,6 +1859,8 @@ is what the test proves.
 - [A rule a feature tags is declared whatever the form of its line](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B34`
 
 - [A partial lcov ingested by hand is taken only for the files its run's tests measured whole](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B35`
+
+- [A suite's lcov ingested by hand is whole only when its JUnit ran the whole suite](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B36`
 
 - [The legacy spelling of the waiver is a waiver all the way to the stamp](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate) `JDGUE-B01`
 
@@ -9589,6 +9593,8 @@ is what the test proves.
 - [An analyzer built once answers the impact of every node as the one-off analysis does](layers/mapa.md#imanm-b12--an-analyzer-built-once-answers-the-impact-of-every-node-as-the-one-off-analysis-does) `IMANM-B12`
 
 - [A file is measured whole only when every test holding it ran](layers/mapa.md#imanm-b13--a-file-is-measured-whole-only-when-every-test-holding-it-ran) `IMANM-B13`
+
+- [A suite ran whole when every test it measured before ran](layers/mapa.md#imanm-b14--a-suite-ran-whole-when-every-test-it-measured-before-ran) `IMANM-B14`
 
 - [A new file enters with the same nodes and edges the full build gives](layers/mapa.md#ncrmn-b01--a-new-file-enters-with-the-same-nodes-and-edges-the-full-build-gives) `NCRMN-B01`
 

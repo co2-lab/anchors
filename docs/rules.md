@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:891b3543d74ccfd5 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:e27552add7941638 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1938,6 +1938,8 @@ in `layers/`.
 
 - [MPCTI-B11 — `impact` with no file answers for the files the worktree changed against HEAD (CMCLC-B13); with none changed it is refused.](layers/comando.md#mpcti--impact--who-depends-on-a-file-the-tests-to-run-again-and-what-it-is-confronted-with)
 
+- [MPCTI-B12 — What a guide governs — reached through its `governs` edge, and what is reached from it — is listed among the dependents and never among the tests to run again: a guide's prose moves no test's result, and no test's evidence holds it. A guide asked about names the judgment gates that read it (`guide:`), each with how many files it governs, as the judgments its change asks again, and `anchors judge --pending` lists their targets; a guide that governs files and that no judgment gate reads is named apart, with how to declare one. `--format json` gives them as `judgments` and `unjudged`. (`guideJudgments`)](layers/comando.md#mpcti--impact--who-depends-on-a-file-the-tests-to-run-again-and-what-it-is-confronted-with)
+
 - [MPCTI-I01 — The resolved node id always uses forward slashes, even when the argument names nothing on disk.](layers/comando.md#mpcti--impact--who-depends-on-a-file-the-tests-to-run-again-and-what-it-is-confronted-with)
 
 - [MPCTI-X01 — The query leaves the map unchanged and opens no issue.](layers/comando.md#mpcti--impact--who-depends-on-a-file-the-tests-to-run-again-and-what-it-is-confronted-with)
@@ -2001,6 +2003,8 @@ in `layers/`.
 - [NGSTI-B34 — A rule a feature of the spec tags a scenario of is declared whatever the form of the spec's line for it — a plain list item that opens with the code is one. (`withoutCitedRules`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
 - [NGSTI-B35 — A partial ingestion by hand (`--partial`, no targets) takes its lcov only for the files measured whole by the tests its JUnit reports ran — a file each of whose holding tests of the lcov's suite (those whose evidence closure holds it, among the tests that ran now or that the suite's reports measured before) ran; the suite is `--suite`, else the `junit:` of the declared suite whose `lcov:` is the report, and with neither every holding test counts; every other file in the report is left as it was, the count said with how many test files ran and how to ingest. With no `--junit` no test is known to have run, and every file is left. With several `--junit`, the lcov is read after all of them. (`ranTests`, `Graph.WhollyMeasured`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
+
+- [NGSTI-B36 — A suite's lcov — one a suite of `tests:` declares — ingested by hand with neither `--partial` nor `--whole` is taken whole only when the run's `--junit` ran every test the suite measured before, and otherwise as a partial run (NGSTI-B35), each said; with no `--junit` it is refused, naming `--junit`, `--partial` and `--whole`: a run of a few tests lists every file it collects, at 0% those no test loaded. `--whole` takes it for a whole run; `--partial` and `--whole` together are refused. A report no suite declares is kept under its own path, as before, and `anchors test` says what it ran. (`AutoPartialLcov`, `SuiteWhollyRan`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
 - [NGSTI-B25 — `--alias OLD=NEW` (repeatable) and `--alias-file` read the report and each file's content at the run's commit with a code renamed since — a unit's, and each of its scenarios, or one scenario's —, in one pass, a whole code at a time: a file whose only change is the rename keeps its proof fresh, and the signal records the aliases. (`remap`, `readReport`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
@@ -3052,7 +3056,7 @@ in `layers/`.
 
 - [RMTEO-B01 — `remote list` says each machine, its role, its ssh destination and the first line of its `anchors --version`, or that it is unreachable. (`newRemoteListCmd`)](layers/comando.md#rmteo--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back)
 
-- [RMTEO-B02 — `remote run` brings back the declared reports the run changed, each with the ingest command and flag that fits it — `--junit`, `--lcov`, `--mutation` — at the commit sent; a run that ends non-zero fails the command, naming the exit. (`newRemoteRunCmd`, `declaredReports`, `ingestFlag`)](layers/comando.md#rmteo--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back)
+- [RMTEO-B02 — `remote run` brings back the declared reports the run changed, each with the ingest command and flag that fits it — `--junit`, `--lcov`, `--mutation` — at the commit sent: a suite's lcov brought with its JUnit in one command with both, and brought alone with `--partial`, `--whole` named for a whole run; a run that ends non-zero fails the command, naming the exit. (`newRemoteRunCmd`, `declaredReports`, `ingestFlag`, `ingestLines`)](layers/comando.md#rmteo--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back)
 
 - [RMTEO-B03 — `remote run` says what the run left there — the commits it made and where `--bring` fetched them, what it left uncommitted, the files it changed in files mode and where `--bring-files` copied them —; `--role` places the run on the machine of that role with the most CPUs free, `--sync` brings a files-mode workspace in step. (`printArrival`)](layers/comando.md#rmteo--remote--run-a-projects-command-on-another-machine-you-keep-and-bring-its-reports-back)
 
@@ -10597,6 +10601,8 @@ in `layers/`.
 - [IMANM-B12 — An analyzer indexes the map's edges once and answers the impact of any node, whole or held, as `AnalyzeImpact` and `AnalyzeImpactHeld` answer it; a check over a large change asks it for every changed file. (`Analyzer`, `ImpactAnalyzer`)](layers/mapa.md#imanm--impactanalysis--what-changing-one-file-propagates-to-and-what-it-must-be-confronted-against)
 
 - [IMANM-B13 — `WhollyMeasured` are the files whose every holding test of the suite — one whose evidence closure holds the file — is among the given tests, with at least one. A test of the suite is one among the given tests, or one a report of the suite measured before (its run time is kept under the suite); with no suite named every holding test counts. `RanTests` are the test nodes a report's files match. (`WhollyMeasured`, `RanTests`)](layers/mapa.md#imanm--impactanalysis--what-changing-one-file-propagates-to-and-what-it-must-be-confronted-against)
+
+- [IMANM-B14 — A suite ran whole when the tests that ran are every test the suite measured before, with at least one; a suite not named, a run of no test or a suite that measured no test is not known to have run whole. (`SuiteWhollyRan`)](layers/mapa.md#imanm--impactanalysis--what-changing-one-file-propagates-to-and-what-it-must-be-confronted-against)
 
 - [IMANM-I01 — The changed node never appears in its own lists, even when a cycle leads back to it.](layers/mapa.md#imanm--impactanalysis--what-changing-one-file-propagates-to-and-what-it-must-be-confronted-against)
 

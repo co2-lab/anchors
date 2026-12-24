@@ -15,6 +15,7 @@ import (
 	"testing"
 
 	"github.com/co2-lab/anchors/cmd/anchors/common"
+	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/remote"
 )
 
@@ -71,6 +72,15 @@ func TestRemoteCmd(t *testing.T) {
 		out, err := run("run", "ec2", "--root", root, "--", "test", "unit")
 		if err != nil || !strings.Contains(out, "reports/junit.xml → .anchors/remote/") || !strings.Contains(out, "anchors ingest --junit .anchors/remote/") || !strings.Contains(out, "--ran-at ") || strings.Contains(out, "lcov.info →") {
 			t.Errorf("%v\n%s", err, out)
+		}
+		cfg := &config.Config{Tests: []config.Suite{{Layer: "unit", JUnit: "reports/junit.xml", Lcov: "reports/lcov.info"}}}
+		both := strings.Join(ingestLines(cfg, "/r", []remote.Brought{{Report: "reports/junit.xml", Local: "/r/j.xml", SHA: "abc"}, {Report: "reports/lcov.info", Local: "/r/l.info", SHA: "abc"}}), "\n")
+		if !strings.Contains(both, "anchors ingest --junit j.xml --lcov l.info --ran-at abc") || !strings.Contains(both, "ingested with its suite's --junit") {
+			t.Errorf("a suite's lcov goes in with its JUnit:\n%s", both)
+		}
+		alone := strings.Join(ingestLines(cfg, "/r", []remote.Brought{{Report: "reports/lcov.info", Local: "/r/l.info", SHA: "abc"}}), "\n")
+		if !strings.Contains(alone, "anchors ingest --lcov l.info --ran-at abc --partial") || !strings.Contains(alone, "--whole") {
+			t.Errorf("a suite's lcov alone goes in as partial, --whole named:\n%s", alone)
 		}
 	})
 	t.Run("RMTEO-E01: A machine not declared is refused naming the declared ones", func(t *testing.T) {

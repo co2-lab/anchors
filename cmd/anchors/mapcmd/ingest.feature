@@ -274,3 +274,10 @@ Feature: Ingest — binds the test and log signals the project produced to the n
     When it is ingested by hand with the JUnit of the unit's test, and then with no JUnit
     Then the unit's code takes it and the other file keeps its measurement, saying what was left, and with no JUnit every file is left
     And a visual test of another suite that reaches the unit's code does not keep the unit run from measuring it
+
+  @NGSTI-B36 @unit-level
+  Scenario: A suite's lcov ingested by hand is whole only when its JUnit ran the whole suite
+    Given a suite with two tests, measured whole once
+    When its lcov is ingested by hand with the JUnit of one test, with no JUnit, with the JUnit of both, and with --partial and --whole together
+    Then with one test it is taken as a partial run and the file the other test holds keeps its measure
+    And with no JUnit it is refused naming --junit, --partial and --whole, with both tests it is taken whole, and the two flags together are refused

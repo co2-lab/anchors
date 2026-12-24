@@ -615,7 +615,7 @@ func TestIngest_suiteCoverageMarksOmitted(t *testing.T) {
 		return root
 	}
 	root := setup()
-	out := runCmd(t, newIngestCmd(), "--root", root, "--lcov", filepath.Join(root, "reports/lcov.info"))
+	out := runCmd(t, newIngestCmd(), "--root", root, "--lcov", filepath.Join(root, "reports/lcov.info"), "--whole")
 	if s := node(t, root, "src/types.ts").Signal; s == nil || s.CoverageOmitted == "" || !strings.Contains(out, "not in its report") {
 		t.Errorf("the whole run marks the file of types as omitted and says so, got %+v\n%s", s, out)
 	}
@@ -949,6 +949,54 @@ func TestIngest_aPartialLcovByHandSpeaksForWhatItsTestsMeasured(t *testing.T) {
 	runCmd(t, newIngestCmd(), "--root", root, "--junit", junit, "--suite", "reports/junit.xml", "--lcov", lcov, "--layer", "unit", "--partial")
 	if s := node(t, root, "src/login.ts").Signal; s == nil || s.CoverageBySuite["reports/junit.xml"].TotalLines != 2 {
 		t.Errorf("a test only another suite runs does not count against the unit run: %+v", s)
+	}
+}
+
+func TestIngest_aSuiteLcovByHandIsWholeOnlyWithTheWholeSuite(t *testing.T) {
+	t.Run("NGSTI-B36: A suite's lcov ingested by hand is whole only when its JUnit ran the whole suite", func(t *testing.T) {})
+	suite := "tests:\n  - layer: unit\n    run: \"true\"\n    junit: reports/junit.xml\n    lcov: reports/lcov.info\n    paths: [\"src/**\"]\n"
+	root := fixtureProjectWith(t, suite, fixtureSpec)
+	writeProjectFile(t, root, "src/other.ts", "export const other = () => 1\n")
+	writeProjectFile(t, root, "src/other.test.ts", "test('other works', () => {})\n")
+	runCmd(t, newMapCmd(), "build", "--root", root)
+	mapPath := filepath.Join(root, mapx.DefaultPath)
+	g, err := mapx.Load(mapPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	g.Edges = append(g.Edges,
+		mapx.Edge{From: "src/login.test.ts", To: "src/login.ts", Type: mapx.EdgeDependsOn, Origin: mapx.OriginDeclared},
+		mapx.Edge{From: "src/other.test.ts", To: "src/other.ts", Type: mapx.EdgeDependsOn, Origin: mapx.OriginDeclared})
+	if err := mapx.Save(g, mapPath); err != nil {
+		t.Fatal(err)
+	}
+	junit, lcov := filepath.Join(root, "reports/junit.xml"), filepath.Join(root, "reports/lcov.info")
+	both := `<testsuites><testsuite name="s"><testcase name="LOGIN-B01: checks the password" file="src/login.test.ts" time="1"/><testcase name="other works" file="src/other.test.ts" time="1"/></testsuite></testsuites>`
+	full := "TN:\nSF:src/login.ts\nDA:1,1\nDA:2,1\nLF:2\nLH:2\nend_of_record\nSF:src/other.ts\nDA:1,1\nDA:2,1\nLF:2\nLH:2\nend_of_record\n"
+	writeProjectFile(t, root, "reports/junit.xml", both)
+	writeProjectFile(t, root, "reports/lcov.info", full)
+	if out := runCmd(t, newIngestCmd(), "--root", root, "--junit", junit, "--lcov", lcov); !strings.Contains(out, "ran every test of the suite") {
+		t.Errorf("the JUnit of both tests is a whole run:\n%s", out)
+	}
+	// A jest of one test with --coverage: the file no test loaded at 0%.
+	writeProjectFile(t, root, "reports/junit.xml", `<testsuites><testsuite name="s"><testcase name="LOGIN-B01: checks the password" file="src/login.test.ts" time="1"/></testsuite></testsuites>`)
+	writeProjectFile(t, root, "reports/lcov.info", "TN:\nSF:src/login.ts\nDA:1,1\nDA:2,1\nLF:2\nLH:2\nend_of_record\nSF:src/other.ts\nDA:1,0\nDA:2,0\nLF:2\nLH:0\nend_of_record\n")
+	out := runCmd(t, newIngestCmd(), "--root", root, "--junit", junit, "--lcov", lcov)
+	if !strings.Contains(out, "taken as a partial run") {
+		t.Errorf("the JUnit of one test is a partial run, and it says so:\n%s", out)
+	}
+	if s := node(t, root, "src/other.ts").Signal; s == nil || s.CoveredLines != 2 {
+		t.Errorf("the file the other test holds keeps its measure: %+v", s)
+	}
+	if _, err := runCmdErr(newIngestCmd(), t, "--root", root, "--lcov", lcov); err == nil || !strings.Contains(err.Error(), "--junit") || !strings.Contains(err.Error(), "--partial") || !strings.Contains(err.Error(), "--whole") {
+		t.Errorf("with no JUnit the suite's lcov is refused, naming the three ways: %v", err)
+	}
+	if _, err := runCmdErr(newIngestCmd(), t, "--root", root, "--lcov", lcov, "--partial", "--whole"); err == nil {
+		t.Error("--partial and --whole together are refused")
+	}
+	runCmd(t, newIngestCmd(), "--root", root, "--lcov", lcov, "--whole")
+	if s := node(t, root, "src/other.ts").Signal; s == nil || s.CoveredLines != 0 {
+		t.Errorf("--whole takes it for the whole run: %+v", s)
 	}
 }
 

@@ -713,7 +713,7 @@
   "gate.mutation.delta_low": "both scopes agree — gap is not coupling, it is assertions",
   "gate.tests_pass.no_signal": "no execution result ingested (run `anchors ingest --junit`)",
   "gate.tests_pass.stale": "stale result (test changed since ingestion — reingest)",
-  "ingest.partial_lcov_left": "coverage: %d file(s) left as they were — a partial run measures a file whole only when every test that reaches it ran (%d test file(s) ran); ingest the lcov with the run's --junit, or with no --partial for a full run",
+  "ingest.partial_lcov_left": "coverage: %d file(s) left as they were — a partial run measures a file whole only when every test that reaches it ran (%d test file(s) ran); ingest the lcov with the run's --junit, or with --whole for a full run",
   "gate.tests_pass.failed": "%d test(s) failing (%d pass)",
   "gate.tests_pass.failed_layers": "%d test(s) failing — %s (%s). An ingestion replaces only its own --layer: retire the failure by ingesting a green run with --layer %s",
   "gate.tests_pass.layer_failing": "layer %s: %d failing, %d pass",
@@ -784,7 +784,7 @@
   "health.opportunity.catalog_presupposes": " — it measures once the project declares %s",
   "check.catalog_undeclared": "ℹ %d catalog gate(s) cover the layers this project declares and are not declared: %s — `anchors doctor` says what each measures",
   "health.missing_signal.junit": "%d test(s) in map and NO ingested results — execution gates remain Pending, pipeline cannot tell if any test passes. Run `anchors ingest --junit <file>`",
-  "health.missing_signal.lcov": "%d code file(s) and NO ingested coverage — without it exercised code cannot be distinguished from unexercised code. Run `anchors ingest --lcov <file>`",
+  "health.missing_signal.lcov": "%d code file(s) and NO ingested coverage — without it exercised code cannot be distinguished from unexercised code. Run `anchors test`, or `anchors ingest --junit <report> --lcov <file>` after a run",
   "health.missing_signal.mutation": "no mutation signal ingested. Only signal answering if tests PROVE the line. Run mutation tool and `anchors ingest --mutation <report>`",
   "health.missing_signal.mutation_partial": "%d of %d file(s) with mutation signal — rest of code lacks this proof",
   "health.progress_required_missing": "%d item(s) predate progress.require.%s and lack it (%s…) — `anchors progress missing` lists each with the command that fills it",
@@ -1802,5 +1802,8 @@
   "check.published": "✓ %d commit status(es) posted on %s of %s",
   "check.ci_none": "the CI published no status of Anchors for this commit (%s) — its job runs `anchors check --publish`, or it has not finished",
   "check.ci_summary": "CI check of %s — %s: passed=%v, %d gate(s)",
-  "gate.external_proven.not_blocking": " (blocking: false — it informs; set it true, or remove it, once the proof exists)"
+  "gate.external_proven.not_blocking": " (blocking: false — it informs; set it true, or remove it, once the proof exists)",
+  "ingest.lcov_whole_by_junit": "coverage: the --junit ran every test of the suite (%d test file(s)) — the lcov is taken whole",
+  "ingest.lcov_partial_by_junit": "coverage: the --junit ran %d test file(s), not every test of the suite — the lcov is taken as a partial run (--whole if it was the whole suite)",
+  "ingest.lcov_needs_extent": "an lcov ingested by hand says nothing of the run behind it: give the run's --junit, --partial for a run of some tests, or --whole for a run of the whole suite — taken whole, the lcov of a few tests puts every file it collects at 0%"
 }

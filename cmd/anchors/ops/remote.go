@@ -139,8 +139,8 @@ differs from this one refuses the run, unless --sync sends this tree's version o
 				return err
 			}
 			fmt.Fprintf(out, "%s: ended with %d\n", m.Name, exit)
-			for _, b := range brought {
-				fmt.Fprintf(out, "  %s → %s\n    anchors ingest %s %s --ran-at %s\n", b.Report, rel(absRoot, b.Local), ingestFlag(cfg, b.Report), rel(absRoot, b.Local), b.SHA)
+			for _, line := range ingestLines(cfg, absRoot, brought) {
+				fmt.Fprintln(out, line)
 			}
 			if len(brought) == 0 {
 				fmt.Fprintln(out, "  no declared report changed there")
@@ -197,6 +197,41 @@ func declaredReports(cfg *config.Config) []string {
 		out = append(out, r)
 	}
 	sort.Strings(out)
+	return out
+}
+
+// ingestLines are the reports brought back, each with the command that ingests it. A suite's
+// lcov goes in with its JUnit, which says whether the run was the whole suite; brought alone, it
+// goes in as a partial run, since by hand nothing else says (NGSTI-B36).
+func ingestLines(cfg *config.Config, absRoot string, brought []remote.Brought) []string {
+	local := map[string]string{}
+	for _, b := range brought {
+		local[b.Report] = rel(absRoot, b.Local)
+	}
+	junitOf := map[string]string{}
+	lcovOf := map[string]string{}
+	for _, s := range cfg.Tests {
+		if s.JUnit != "" && s.Lcov != "" {
+			junitOf[filepath.ToSlash(s.Lcov)] = filepath.ToSlash(s.JUnit)
+			lcovOf[filepath.ToSlash(s.JUnit)] = filepath.ToSlash(s.Lcov)
+		}
+	}
+	var out []string
+	for _, b := range brought {
+		l := rel(absRoot, b.Local)
+		out = append(out, fmt.Sprintf("  %s → %s", b.Report, l))
+		flag := ingestFlag(cfg, b.Report)
+		switch {
+		case flag == "--junit" && local[lcovOf[b.Report]] != "":
+			out = append(out, fmt.Sprintf("    anchors ingest --junit %s --lcov %s --ran-at %s", l, local[lcovOf[b.Report]], b.SHA))
+		case flag == "--lcov" && local[junitOf[b.Report]] != "":
+			out = append(out, "    (ingested with its suite's --junit)")
+		case flag == "--lcov":
+			out = append(out, fmt.Sprintf("    anchors ingest --lcov %s --ran-at %s --partial   (--whole if the run was the whole suite)", l, b.SHA))
+		default:
+			out = append(out, fmt.Sprintf("    anchors ingest %s %s --ran-at %s", flag, l, b.SHA))
+		}
+	}
 	return out
 }
 

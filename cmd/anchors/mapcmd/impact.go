@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"path"
 	"path/filepath"
 	"slices"
 	"sort"
@@ -39,7 +40,8 @@ Each item past the first level carries the path that ties it to the file, and an
 others depend on says how many it pulls: judge whether that branch belongs (--stop-at
 <glob> lists it and climbs no further from it). The tests to run again are those reached
 and those whose evidence closure holds a reached file — what evidence-fresh judges —, by the
-layer of the suite that runs them.
+layer of the suite that runs them. What a guide governs is judged again, not run: for a
+guide, the judgment gates that read it are listed, and a guide no judgment reads is named.
 
   • Validates against — what the file is confronted with (its spec, feature, guides).
 
@@ -291,6 +293,49 @@ type impactOut struct {
 	Dependents []impactItem  `json:"dependents"`
 	Tests      []impactTest  `json:"tests"`
 	Validates  []string      `json:"validates"`
+	// Judgments are the judgment gates whose guide is one of the files asked about: a guide
+	// changed asks its targets again (JDGUE-B13), and runs no test.
+	Judgments []impactJudgment `json:"judgments"`
+	// Unjudged are the guides asked about that govern files and that no judgment gate reads:
+	// their change asks nothing again.
+	Unjudged []string `json:"unjudged"`
+}
+
+// impactJudgment is a judgment gate a changed guide asks again: the gate, its guide and how
+// many files the guide governs.
+type impactJudgment struct {
+	Gate     string `json:"gate"`
+	Guide    string `json:"guide"`
+	Governed int    `json:"governed"`
+}
+
+// guideJudgments are the judgment gates whose guide is one of the targets, each with the
+// files the guide governs.
+// A guide that governs files and that no judgment gate reads is unjudged.
+func guideJudgments(cfg *config.Config, targets []string, deps []mapx.Dependent) ([]impactJudgment, []string) {
+	out, unjudged := []impactJudgment{}, []string{}
+	for _, t := range targets {
+		governed := 0
+		for _, d := range deps {
+			if d.Type == mapx.EdgeGoverns && d.From == t {
+				governed++
+			}
+		}
+		read := false
+		if cfg != nil {
+			for _, gt := range cfg.Gates {
+				if gt.IsJudgment() && gt.Guide != "" && path.Clean(filepath.ToSlash(gt.Guide)) == t {
+					out = append(out, impactJudgment{Gate: gt.Name, Guide: t, Governed: governed})
+					read = true
+				}
+			}
+		}
+		if !read && governed > 0 {
+			unjudged = append(unjudged, t)
+		}
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].Gate < out[j].Gate })
+	return out, unjudged
 }
 
 // relations say how an item depends on the one it was reached from, by edge type.
@@ -307,13 +352,23 @@ func impactReport(g *mapx.Graph, cfg *config.Config, targets []string, maxLevel 
 	for _, t := range targets {
 		reached[t] = true
 	}
+	// What a guide governs is confronted with it, not run by it: a guide changed asks its
+	// judgments again, and no test's result moves with its prose. Counted as reached, six lines
+	// of a guide listed 3822 tests to run again (reported from a project).
+	byGuide := map[string]bool{}
+	for _, d := range deps {
+		if d.Type == mapx.EdgeGoverns || byGuide[d.From] {
+			byGuide[d.ID] = true
+		}
+	}
 	for _, d := range deps {
 		// A tie of types alone carries no change at run time: its tests are not run again.
-		if !d.TypesOnly {
+		if !d.TypesOnly && !byGuide[d.ID] {
 			reached[d.ID] = true
 		}
 	}
 	rep := impactOut{Origins: targets, Tests: []impactTest{}, Validates: []string{}}
+	rep.Judgments, rep.Unjudged = guideJudgments(cfg, targets, deps)
 	rep.Dependents = tieItems(g, targets, deps, relations, g.DependentCount)
 	seen := map[string]bool{}
 	for _, t := range targets {
@@ -481,6 +536,21 @@ func printImpact(rep impactOut, layer, propagate string) {
 		for _, f := range byLayer[l] {
 			fmt.Printf("      %s\n", f)
 		}
+	}
+
+	if len(rep.Judgments) > 0 {
+		fmt.Printf("\n⚖ Judgments to ask again (%d) — the guide changed; what it governs is judged again, not run:\n", len(rep.Judgments))
+		for _, j := range rep.Judgments {
+			fmt.Printf("   %s (guide %s, governs %d file(s))\n", j.Gate, j.Guide, j.Governed)
+		}
+		fmt.Println("   (`anchors judge --pending` lists the targets awaiting judgment)")
+	}
+	if len(rep.Unjudged) > 0 {
+		fmt.Printf("\n⚖ Guides no judgment reads (%d) — they govern files, and their change asks nothing again:\n", len(rep.Unjudged))
+		for _, g := range rep.Unjudged {
+			fmt.Printf("   %s\n", g)
+		}
+		fmt.Println("   (declare a judgment gate that reads it — `measures: judgment`, `guide: <the guide>` and `on:` the tags it governs, in anchors.yaml — and a change to it asks its targets again)")
 	}
 
 	fmt.Printf("\n↑ Validates against (%d) — confront; a divergence becomes an issue:\n", len(rep.Validates))

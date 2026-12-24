@@ -103,3 +103,10 @@ Feature: Impact — what a change to one file reaches, in both directions of the
     Given a repository with a mapped file changed
     When impact runs with no file, and again in a clean repository
     Then it answers for the changed file, and clean it is refused
+
+  @MPCTI-B12 @unit-level
+  Scenario: What a guide governs is judged again, not run
+    Given a guide that governs a test and a code file, read by one judgment gate, and a second guide no judgment gate reads
+    When impact runs for each guide
+    Then the governed files are listed as dependents, and no test is to run again
+    And the first names the judgment gate with the files it governs, and the second is named as a guide no judgment reads

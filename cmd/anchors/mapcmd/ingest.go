@@ -54,6 +54,10 @@ var MutationTargets []string
 // measurement with a part of one. Nil takes every file of the report.
 var CoverageTargets []string
 
+// AutoPartialLcov says the lcov of a hand ingestion with neither --partial nor --whole is
+// whole only when the run's JUnit ran every test of the suite, and partial otherwise.
+var AutoPartialLcov bool
+
 // ranTests are the test files the JUnit reports of this ingestion ran, gathered across its
 // reports: a partial lcov with no CoverageTargets is taken only for the files these tests
 // measured whole (`Graph.WhollyMeasured`).
@@ -63,7 +67,7 @@ func newIngestCmd() *cobra.Command {
 	var root, mapPath, lcov, mutation, layer, scope, suite string
 	var junits []string
 	var late LateRun
-	var partial bool
+	var partial, whole bool
 	var logs bool
 	cmd := &cobra.Command{
 		Use:   "ingest",
@@ -71,7 +75,7 @@ func newIngestCmd() *cobra.Command {
 		Long: `Consumes the test runner's artifacts and writes the signals into the map:
 
   anchors ingest --junit results.xml      execution: which tests passed/failed
-  anchors ingest --lcov coverage.info     line coverage per code file
+  anchors ingest --lcov coverage.info     line coverage per code file (a suite's: with its --junit, or --whole / --partial)
   anchors ingest --mutation mutation.json  mutation: does the test PROVE the line, or only run it?
   anchors ingest --mutation m.json --scope isolated   the unit's test only
   anchors ingest --mutation m.json --scope full       with the dependents' tests
@@ -106,6 +110,20 @@ Run 'anchors coverage' afterwards to see the spec requirements with no green tes
 			if len(junits) == 0 && (lcov != "" || mutation != "") {
 				junits = []string{""}
 			}
+			if partial && whole {
+				return fmt.Errorf("--partial and --whole say opposite things: give one")
+			}
+			// By hand, nothing says whether the run behind a suite's lcov was the whole suite:
+			// its JUnit tells, and without one the person does. A report no suite declares is
+			// kept under its own path and replaces no suite's measure.
+			AutoPartialLcov = false
+			if lcov != "" && !partial && !whole && !ViaAnchorsTest {
+				_, AutoPartialLcov = suiteOfLcov(absRoot, lcov)
+			}
+			defer func() { AutoPartialLcov = false }()
+			if AutoPartialLcov && (len(junits) == 0 || junits[0] == "") {
+				return fmt.Errorf("%s", i18n.T("ingest.lcov_needs_extent"))
+			}
 			// The coverage and the mutation go with the LAST report, once every report's
 			// tests are known: a partial lcov is taken for the files they measured whole.
 			ranTests = map[string]bool{}
@@ -136,6 +154,7 @@ Run 'anchors coverage' afterwards to see the spec requirements with no green tes
 	cmd.Flags().StringVar(&lcov, "lcov", "", "lcov .info file (line coverage)")
 	cmd.Flags().StringVar(&mutation, "mutation", "", "mutation JSON report. The FORMAT belongs to the project: declare it in the mutation-score gate of anchors.yaml, key 'format' (default 'mutation-testing-elements' — Stryker/PIT/Infection/mutmut; 'gremlins' for Go)")
 	cmd.Flags().StringVar(&layer, "layer", "", "test layer of this suite (unit|integration|e2e…); default the layer of the suite in anchors.yaml whose junit/lcov is this report, or unit")
+	cmd.Flags().BoolVar(&whole, "whole", false, "the --lcov report is a WHOLE run of its suite, every test: taken for every file it lists. Without --partial or --whole, an lcov ingested by hand is whole only when its --junit ran every test of the suite, and an lcov with no --junit is refused")
 	cmd.Flags().BoolVar(&partial, "partial", false, "the report is a PARTIAL run (only some tests): scenarios it did not run keep their earlier proof, and its lcov counts only for the files whose every test of the suite ran in its --junit. `anchors test --changed` sets it")
 	cmd.Flags().StringVar(&suite, "suite", "", "name of this suite in the map (default: the JUnit path relative to the root). Proofs are kept per suite, so each workspace's report only speaks for itself")
 	cmd.Flags().StringVar(&scope, "scope", "", "scope of the suite that ran the mutants: `isolated` (only the unit's test) or `full` (with the dependents). Ingesting both allows reading the DIFFERENCE — how much the unit depends on third parties to prove itself; an isolated run marks no branch likely dead (`branch-coverage`)")
@@ -353,7 +372,20 @@ func IngestArtifactsLate(absRoot, mapPath, junit, lcov, mutation, layer, scope, 
 					byFile[fc.File] = mapx.FileCov{Covered: fc.CoveredLines, Total: fc.TotalLines, Lines: fc.Lines, Branches: fc.Branches}
 				}
 				byFile = resolveByFile(g, mapx.KindCode, byFile, absRoot, lcov)
-				if partial && CoverageTargets != nil {
+				// A report ingested by hand with neither --partial nor --whole is whole only when
+				// its JUnit ran every test of the suite: a jest of a few tests with --coverage
+				// lists every file it collects, those no test loaded at 0%, and taken whole it
+				// sank the suite's measure of hundreds of files (reported from a project).
+				lcovPartial := partial
+				if AutoPartialLcov && !partial {
+					if g.SuiteWhollyRan(ranTests, junitSuiteOfLcov(absRoot, lcov, suite)) {
+						fmt.Println(i18n.T("ingest.lcov_whole_by_junit", len(ranTests)))
+					} else {
+						lcovPartial = true
+						fmt.Println(i18n.T("ingest.lcov_partial_by_junit", len(ranTests)))
+					}
+				}
+				if lcovPartial && CoverageTargets != nil {
 					keep := map[string]bool{}
 					for _, t := range CoverageTargets {
 						rel := filepath.ToSlash(t)
@@ -372,7 +404,7 @@ func IngestArtifactsLate(absRoot, mapPath, junit, lcov, mutation, layer, scope, 
 					if left > 0 {
 						fmt.Printf("coverage: %d file(s) outside the run's impact path left as they were — a partial run measures them only in part\n", left)
 					}
-				} else if partial {
+				} else if lcovPartial {
 					// BY HAND, a partial run names no targets: the tests it ran say what it
 					// measured. A runner reports every file it was told to collect, the ones no
 					// test loaded at 0% — taken, a run of a few tests sank the coverage of
@@ -402,14 +434,14 @@ func IngestArtifactsLate(absRoot, mapPath, junit, lcov, mutation, layer, scope, 
 				// A whole run of the suite that declares this report: the files it covers and
 				// the report left out are recorded as omitted — the coverage gates tell that
 				// from "never measured". A partial run lists only what it ran.
-				if !partial {
+				if !lcovPartial {
 					if s, ok := suiteOfLcov(absRoot, lcov); ok {
 						if n := g.MarkCoverageOmitted(byFile, s.Covers); n > 0 {
 							fmt.Printf("coverage: %d file(s) the suite covers are not in its report (no instrumentable line, or outside what the tool collects)\n", n)
 						}
 					}
 				}
-				dropSuperseded(g, key, layer, partial, nil, declaredReports(absRoot))
+				dropSuperseded(g, key, layer, lcovPartial, nil, declaredReports(absRoot))
 			}
 
 			if mutation != "" {

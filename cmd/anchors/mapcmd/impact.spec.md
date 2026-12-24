@@ -14,7 +14,8 @@ Who depends on it — always the side that depends, whatever the edge type: whoe
 declares `@dep` of it, reads what it writes, captures it or realizes it; for a spec, the code,
 feature and tests it rules. Which tests to run again — those reached and those whose evidence
 closure holds a reached file, the same closure `evidence-fresh` judges, grouped by the layer of
-the suite that runs them. And what it is confronted with: the spec, feature and guides that
+the suite that runs them; what a guide governs is judged again, not run, and the judgments a
+guide's change asks again are listed instead. And what it is confronted with: the spec, feature and guides that
 govern it (a divergence there is an issue, not a propagation).
 
 By default only the direct dependents show. `--propagate indirect` climbs one level more and
@@ -52,6 +53,7 @@ The command is a query: it opens no issue and changes nothing.
 | `MPCTI-B09` | More than one file is asked about at once: the dependents, tests and rulers of all of them, none of the files among the results. |
 | `MPCTI-B10` | A file asked about that is not a node of the map is set aside and the others are answered: the error stream says it was ignored, names for each the gates whose `cache.inputs` match it — its kept verdict no longer holds, the gate runs again — and says how to bring it in (`anchors map build`, or the gate's `cache.inputs`); `--format json` lists it under `outside` with those gates. `dependencies` does the same. (`outsideFiles`, `warnOutside`) |
 | `MPCTI-B11` | `impact` with no file answers for the files the worktree changed against HEAD (CMCLC-B13); with none changed it is refused. |
+| `MPCTI-B12` | What a guide governs — reached through its `governs` edge, and what is reached from it — is listed among the dependents and never among the tests to run again: a guide's prose moves no test's result, and no test's evidence holds it. A guide asked about names the judgment gates that read it (`guide:`), each with how many files it governs, as the judgments its change asks again, and `anchors judge --pending` lists their targets; a guide that governs files and that no judgment gate reads is named apart, with how to declare one. `--format json` gives them as `judgments` and `unjudged`. (`guideJudgments`) |
 
 ## Domain
 

@@ -228,7 +228,7 @@ func coveragePanorama(g *mapx.Graph, root string, threshold float64, cfg *config
 		if comCov == 0 {
 			fmt.Println("  ⚠ no line coverage ingested — this report is NOT " +
 				"saying everything is covered, it is saying nothing was measured. " +
-				"Run `anchors ingest --lcov <file>`")
+				"Run `anchors test`, or `anchors ingest --junit <report> --lcov <file>` after a run")
 		} else {
 			fmt.Printf("  ✓ none of the %d measured file(s) below the threshold\n", comCov)
 		}

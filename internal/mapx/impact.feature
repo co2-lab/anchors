@@ -98,3 +98,9 @@ Feature: ImpactAnalysis — what changing one file propagates to, and what it mu
     When one of the two tests ran
     Then only the file held by that test alone is measured whole, and the ran tests are the ones the report names,
     And a holder only another suite measured does not count for the suite, while one the suite measured before does
+
+  @IMANM-B14 @unit-level
+  Scenario: A suite ran whole when every test it measured before ran
+    Given two tests the suite measured before and one another suite measured
+    When one of the two ran, then both
+    Then the suite did not run whole with one, did with both, and a suite not named or a run of nothing is not known to

@@ -11,7 +11,7 @@ Ingest test signals (JUnit/lcov) the project generated and bind them to the map.
 Consumes the test runner's artifacts and writes the signals into the map:
 
   anchors ingest --junit results.xml      execution: which tests passed/failed
-  anchors ingest --lcov coverage.info     line coverage per code file
+  anchors ingest --lcov coverage.info     line coverage per code file (a suite's: with its --junit, or --whole / --partial)
   anchors ingest --mutation mutation.json  mutation: does the test PROVE the line, or only run it?
   anchors ingest --mutation m.json --scope isolated   the unit's test only
   anchors ingest --mutation m.json --scope full       with the dependents' tests
@@ -55,6 +55,7 @@ anchors ingest [flags]
 | `--root` | `.` | project root |
 | `--scope` |  | scope of the suite that ran the mutants: `isolated` (only the unit's test) or `full` (with the dependents). Ingesting both allows reading the DIFFERENCE — how much the unit depends on third parties to prove itself; an isolated run marks no branch likely dead (`branch-coverage`) |
 | `--suite` |  | name of this suite in the map (default: the JUnit path relative to the root). Proofs are kept per suite, so each workspace's report only speaks for itself |
+| `--whole` |  | the --lcov report is a WHOLE run of its suite, every test: taken for every file it lists. Without --partial or --whole, an lcov ingested by hand is whole only when its --junit ran every test of the suite, and an lcov with no --junit is refused |
 
 ## The map and its signals — family
 

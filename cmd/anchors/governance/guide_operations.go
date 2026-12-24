@@ -99,6 +99,10 @@ lcov is taken for those files, and the others in the report keep their measureme
 lists every file it collects, at 0% the ones no test loaded. Ingest the lcov in the same call as
 the run's ` + "`--junit`" + `, so the tests it ran are known; ` + "`anchors test --changed`" + ` does this for you.
 
+A suite's lcov ingested by hand with neither flag is whole only when its ` + "`--junit`" + ` ran every
+test the suite measured, and partial otherwise; with no ` + "`--junit`" + ` it is refused. Say
+` + "`--whole`" + ` for a run of the whole suite that brings no JUnit, ` + "`--partial`" + ` for a run of some tests.
+
 When an edit does not touch what was proven (a comment, a trace marker),
 ` + "`anchors keep-evidence <file> --reason \"…\"`" + ` carries the evidence across with the reason recorded.
 

@@ -358,3 +358,23 @@ func TestWhollyMeasured(t *testing.T) {
 		t.Errorf("a holder the suite measured before counts: %v", whole)
 	}
 }
+
+func TestSuiteWhollyRan(t *testing.T) {
+	t.Run("IMANM-B14: A suite ran whole when every test it measured before ran", func(t *testing.T) {
+		g := &Graph{Nodes: []Node{
+			{ID: "a.test.ts", Kind: KindTest, Signal: &TestSignal{SecondsBySuite: map[string]float64{"unit.xml": 1}}},
+			{ID: "b.test.ts", Kind: KindTest, Signal: &TestSignal{SecondsBySuite: map[string]float64{"unit.xml": 1}}},
+			{ID: "c.test.ts", Kind: KindTest, Signal: &TestSignal{SecondsBySuite: map[string]float64{"vr.xml": 1}}},
+			{ID: "a.ts", Kind: KindCode},
+		}}
+		if g.SuiteWhollyRan(map[string]bool{"a.test.ts": true}, "unit.xml") {
+			t.Error("one of two tests is no whole run")
+		}
+		if !g.SuiteWhollyRan(map[string]bool{"a.test.ts": true, "b.test.ts": true}, "unit.xml") {
+			t.Error("every test the suite measured ran: a whole run, the other suite's test apart")
+		}
+		if g.SuiteWhollyRan(map[string]bool{"a.test.ts": true, "b.test.ts": true}, "") || g.SuiteWhollyRan(map[string]bool{}, "unit.xml") || g.SuiteWhollyRan(map[string]bool{"x": true}, "none.xml") {
+			t.Error("a suite not named, a run of nothing, or a suite with no test measured is not known to have run whole")
+		}
+	})
+}

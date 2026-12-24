@@ -713,7 +713,7 @@
   "gate.mutation.delta_low": "ambos alcances coinciden — la brecha no es de acoplamiento, sino de aserciones",
   "gate.tests_pass.no_signal": "sin resultado de ejecución ingerido (ejecute `anchors ingest --junit`)",
   "gate.tests_pass.stale": "resultado stale (la prueba cambió desde la ingestión — reingiera)",
-  "ingest.partial_lcov_left": "cobertura: %d archivo(s) dejado(s) como estaban — una ejecución parcial mide un archivo entero solo cuando corrieron todas las pruebas que lo alcanzan (%d archivo(s) de prueba corrieron); ingiera el lcov con el --junit de la ejecución, o sin --partial en una ejecución completa",
+  "ingest.partial_lcov_left": "cobertura: %d archivo(s) dejado(s) como estaban — una ejecución parcial mide un archivo entero solo cuando corrieron todas las pruebas que lo alcanzan (%d archivo(s) de prueba corrieron); ingiera el lcov con el --junit de la ejecución, o con --whole en una ejecución completa",
   "gate.tests_pass.failed": "%d prueba(s) fallando (%d pasan)",
   "gate.tests_pass.failed_layers": "%d prueba(s) fallando — %s (%s). Una ingesta reemplaza solo su propia --layer: retire el fallo ingiriendo una ejecución verde con --layer %s",
   "gate.tests_pass.layer_failing": "capa %s: %d fallando, %d pasan",
@@ -784,7 +784,7 @@
   "health.opportunity.catalog_presupposes": " — mide cuando el proyecto declare %s",
   "check.catalog_undeclared": "ℹ %d gate(s) del catálogo cubren las capas que este proyecto declara y no están declarados: %s — `anchors doctor` dice qué mide cada uno",
   "health.missing_signal.junit": "%d prueba(s) en el mapa y NINGÚN resultado ingerido — los gates de ejecución quedan Pending, por lo que el pipeline no sabe si alguna prueba pasa. Ejecute `anchors ingest --junit <archivo>`",
-  "health.missing_signal.lcov": "%d archivo(s) de código y NINGUNA cobertura ingerida — sin ella no se distingue código ejercitado de código no ejecutado. Ejecute `anchors ingest --lcov <archivo>`",
+  "health.missing_signal.lcov": "%d archivo(s) de código y NINGUNA cobertura ingerida — sin ella no se distingue código ejercitado de código no ejecutado. Ejecute `anchors test`, o `anchors ingest --junit <informe> --lcov <archivo>` tras una ejecución",
   "health.missing_signal.mutation": "ninguna señal de mutación ingerida. Es la única señal que responde si las pruebas PRUEBAN la línea. Ejecute la herramienta de mutación y `anchors ingest --mutation <informe>`",
   "health.missing_signal.mutation_partial": "%d de %d archivo(s) con señal de mutación — el resto del código carece de esta prueba",
   "health.progress_required_missing": "%d elemento(s) son anteriores a progress.require.%s y no lo tienen (%s…) — `anchors progress missing` lista cada uno con el comando que lo completa",
@@ -1802,5 +1802,8 @@
   "check.published": "✓ %d estado(s) de commit publicados en %s de %s",
   "check.ci_none": "el CI no publicó estados de Anchors para este commit (%s) — su job corre `anchors check --publish`, o aún no terminó",
   "check.ci_summary": "check del CI de %s — %s: passed=%v, %d gate(s)",
-  "gate.external_proven.not_blocking": " (blocking: false — solo informa; póngalo en true, o quite la clave, cuando la prueba exista)"
+  "gate.external_proven.not_blocking": " (blocking: false — solo informa; póngalo en true, o quite la clave, cuando la prueba exista)",
+  "ingest.lcov_whole_by_junit": "cobertura: el --junit corrió todas las pruebas de la suite (%d archivo(s) de prueba) — el lcov se toma entero",
+  "ingest.lcov_partial_by_junit": "cobertura: el --junit corrió %d archivo(s) de prueba, no todas las de la suite — el lcov se toma como ejecución parcial (--whole si fue la suite entera)",
+  "ingest.lcov_needs_extent": "un lcov ingerido a mano no dice nada de la ejecución que lo generó: dé el --junit de la ejecución, --partial para una ejecución de algunas pruebas, o --whole para una ejecución de la suite entera — tomado entero, el lcov de pocas pruebas pone en 0% todo archivo que recoge"
 }

@@ -2462,7 +2462,7 @@ nodes:
       kept_lines: 4-6,10-93
     - id: cmd/anchors/governance/guide_operations.go
       kind: code
-      rev: 8f6288b0060c
+      rev: e0ff1077905d
       updated_at: "2026-12-23"
       code: GVGDG
       file_code: GOCGD
@@ -2470,9 +2470,9 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: 174fbf28365f
-      line_rev: 065315e71ec0
-      kept_lines: 4-6,11,13-69,71-107,109-129,131-163,165-199,201-257
+      evidence_rev: 4a0761f0b388
+      line_rev: 2b58488d8669
+      kept_lines: 4-6,11,13-69,71-111,113-133,135-167,169-203,205-261
     - id: cmd/anchors/governance/guide_plan.go
       kind: code
       rev: 1f3bb04bd675
@@ -2892,7 +2892,7 @@ nodes:
       kept_lines: 4-19,23-43,46-70,72-99,101-141,143-176,179-200,202-213,215-232,235-309
     - id: cmd/anchors/mapcmd/impact.feature
       kind: feature
-      rev: b5cdc1181a7e
+      rev: bd44a69dcb31
       updated_at: "2026-12-23"
       code: MPCTI
       file_code: IMFTM
@@ -2900,12 +2900,12 @@ nodes:
       tags:
         - feature
         - comando
-      evidence_rev: 0b9f645d4fa0
-      line_rev: be2d8c55c08f
-      kept_lines: 7-106
+      evidence_rev: 9908252ae6e4
+      line_rev: 26a5fe9744b6
+      kept_lines: 7-113
     - id: cmd/anchors/mapcmd/impact.go
       kind: code
-      rev: f3912ac27501
+      rev: 3c8e18744ec9
       updated_at: "2026-12-23"
       code: MPCTI
       file_code: IMCMM
@@ -2914,12 +2914,12 @@ nodes:
         - cli
         - comando
       no_propagation: true
-      evidence_rev: 4b147915a5f8
-      line_rev: f767c7408a9c
-      kept_lines: 4-71,74-103,105-110,113-166,170-186,190-218,221-222,224-232,234-238,242-246,248-269,272-286,288-295,297-310,312-336,339-362,383-408,411-501
+      evidence_rev: ea7a52089fbc
+      line_rev: 00c9985077c9
+      kept_lines: 4-73,76-105,107-112,115-168,172-188,192-220,223-224,226-234,236-240,244-248,250-271,274-288,290-295,298,301-303,306-311,315-340,342-354,358-364,366-391,394-417,438-463,466-571
     - id: cmd/anchors/mapcmd/impact.spec.md
       kind: spec
-      rev: 450403b5bf12
+      rev: e72bdb55a90c
       updated_at: "2026-12-23"
       code: MPCTI
       file_code: MPCTI
@@ -2928,24 +2928,24 @@ nodes:
       tags:
         - spec
         - comando
-      evidence_rev: eb7b277945ea
-      rule_revs: {MPCTI-B01: 8df38048dfda, MPCTI-B02: 559f33576055, MPCTI-B03: 5f82b9f75fe0, MPCTI-B04: 661b22058b90, MPCTI-B05: b225e969455c, MPCTI-B06: 40663c6b9998, MPCTI-B07: 7efc8203a2f7, MPCTI-B08: 2ccb67b4d37e, MPCTI-B09: 5ec19a2ab0cc, MPCTI-B10: 423b6b625270, MPCTI-B11: 50e722609872, MPCTI-E01: 79c3d81a08a8, MPCTI-E02: ef522212bc63, MPCTI-E03: 28b8389d682a, MPCTI-I01: 1cc7343a566a, MPCTI-X01: 0f894b4e6569}
-      rest_rev: aa225973da6b
+      evidence_rev: 72ec03f21e2f
+      rule_revs: {MPCTI-B01: 8df38048dfda, MPCTI-B02: 559f33576055, MPCTI-B03: 5f82b9f75fe0, MPCTI-B04: 661b22058b90, MPCTI-B05: b225e969455c, MPCTI-B06: 40663c6b9998, MPCTI-B07: 7efc8203a2f7, MPCTI-B08: 2ccb67b4d37e, MPCTI-B09: 5ec19a2ab0cc, MPCTI-B10: 423b6b625270, MPCTI-B11: 50e722609872, MPCTI-B12: e5d7ed5e4981, MPCTI-E01: 79c3d81a08a8, MPCTI-E02: ef522212bc63, MPCTI-E03: 28b8389d682a, MPCTI-I01: 1cc7343a566a, MPCTI-X01: 0f894b4e6569}
+      rest_rev: 80dbe31eb7de
     - id: cmd/anchors/mapcmd/impact_test.go
       kind: test
-      rev: 727b95feb1ed
+      rev: dd7a90d4eac7
       updated_at: "2026-12-23"
       code: MPCTI
       file_code: IMTSM
       layer: teste
       tags:
         - test
-      evidence_rev: 2f150886d7a6
-      line_rev: 62f758e4f7f7
-      kept_lines: 4-17,21-70,73-110,113-130,137-149,153-327
+      evidence_rev: 807b78223f6c
+      line_rev: d36020773ea5
+      kept_lines: 4-17,21-70,73-110,113-130,137-149,153-367
     - id: cmd/anchors/mapcmd/ingest.feature
       kind: feature
-      rev: ff3760bee318
+      rev: 1d6687d84ca4
       updated_at: "2026-12-23"
       code: NGSTI
       file_code: INFTN
@@ -2953,12 +2953,12 @@ nodes:
       tags:
         - feature
         - comando
-      evidence_rev: 91d1b4462d6b
-      line_rev: 8c02bcfb4704
-      kept_lines: 7-277
+      evidence_rev: 7d6769c774a6
+      line_rev: 87292ccf283f
+      kept_lines: 7-284
     - id: cmd/anchors/mapcmd/ingest.go
       kind: code
-      rev: f579fd164c9e
+      rev: ae2e52266203
       updated_at: "2026-12-23"
       code: NGSTI
       file_code: INCMN
@@ -2966,12 +2966,12 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: ba5f706cfaaf
-      line_rev: e8d0fc70ce9d
-      kept_lines: 4-29,41-42,48-49,55-56,60-99,103-108,111-144,149-153,157-178,182-190,197,200-203,207-210,217,222-239,243-260,263-302,305-307,314-325,328-375,380-392,395-401,405-463,477,479-519,523-560,565-570,575-613,620-663,666-670,675-697,699-711,726-729,733-741,745-762,769-772,777-796,800-807,809-824,826-835,842-849,852-870,877-904,907-927,930-942,946-959,968-988,992-1001,1006-1026,1028-1061,1064-1067,1075-1103,1106-1120
+      evidence_rev: ffcb74404e80
+      line_rev: 54967fb8ea43
+      kept_lines: 4-29,41-42,48-49,55-56,59-60,64-103,107-115,119-126,129-163,168-172,176-197,201-209,216,219-222,226-229,236,241-258,262-279,282-321,324-326,333-344,347-374,379-407,412-424,427-433,437-495,509,511-551,555-592,597-602,607-645,652-695,698-702,707-729,731-743,758-761,765-773,777-794,801-804,809-828,832-839,841-856,858-867,874-881,884-902,909-936,939-959,962-974,978-991,1000-1020,1024-1033,1038-1058,1060-1093,1096-1099,1107-1135,1138-1152
     - id: cmd/anchors/mapcmd/ingest.spec.md
       kind: spec
-      rev: 4a1dc8156c62
+      rev: 83409464319f
       updated_at: "2026-12-23"
       code: NGSTI
       file_code: NGSTI
@@ -2980,21 +2980,21 @@ nodes:
       tags:
         - spec
         - comando
-      evidence_rev: 1d29dc718f03
-      rule_revs: {NGSTI-B01: ff6a1b2005ca, NGSTI-B02: f2b473667c99, NGSTI-B03: 9607076cceed, NGSTI-B04: 3db9e050312d, NGSTI-B05: 4a384de4e56e, NGSTI-B06: 38fc0a8fc2ca, NGSTI-B07: 4c10f2a157b0, NGSTI-B08: 395aa97ed065, NGSTI-B09: 8a76b7caf180, NGSTI-B10: 87261936d201, NGSTI-B11: 61a27d21d16a, NGSTI-B12: 4bcaf1cf6ea9, NGSTI-B13: 8e3c62cebab6, NGSTI-B14: 27d83baa32a1, NGSTI-B15: dea51fcac801, NGSTI-B16: e6b5a1d94ca1, NGSTI-B17: 6cb6fb59ea41, NGSTI-B18: 5c45698119d9, NGSTI-B19: 6c50b053da94, NGSTI-B20: 4e95aac2a2f4, NGSTI-B21: 4a30acd8527d, NGSTI-B22: 4858f85af2e4, NGSTI-B23: 16a3ea8bbcfa, NGSTI-B24: 887b572ab317, NGSTI-B25: 2a4987cdef00, NGSTI-B26: 82334e1dd5c4, NGSTI-B27: 2cd7af693bcb, NGSTI-B28: a1e406453d49, NGSTI-B29: 39acd4f1812b, NGSTI-B30: 06fde881cf5c, NGSTI-B31: 80af59594269, NGSTI-B32: e5e57ab8dcae, NGSTI-B33: c2a772771f1f, NGSTI-B34: d73db1b231cc, NGSTI-B35: 5e3e8fbfee78, NGSTI-E01: 808875411fc1, NGSTI-E02: e0e94cf796e6, NGSTI-E03: 392712d2acf8, NGSTI-E04: 1942ad7059e7, NGSTI-E05: 737f7f6980e3, NGSTI-E06: 28c5b64b3676, NGSTI-E07: 72c0e27682b6, NGSTI-I01: 00414f78569e, NGSTI-X01: b9a618f47253}
+      evidence_rev: c839965108a2
+      rule_revs: {NGSTI-B01: ff6a1b2005ca, NGSTI-B02: f2b473667c99, NGSTI-B03: 9607076cceed, NGSTI-B04: 3db9e050312d, NGSTI-B05: 4a384de4e56e, NGSTI-B06: 38fc0a8fc2ca, NGSTI-B07: 4c10f2a157b0, NGSTI-B08: 395aa97ed065, NGSTI-B09: 8a76b7caf180, NGSTI-B10: 87261936d201, NGSTI-B11: 61a27d21d16a, NGSTI-B12: 4bcaf1cf6ea9, NGSTI-B13: 8e3c62cebab6, NGSTI-B14: 27d83baa32a1, NGSTI-B15: dea51fcac801, NGSTI-B16: e6b5a1d94ca1, NGSTI-B17: 6cb6fb59ea41, NGSTI-B18: 5c45698119d9, NGSTI-B19: 6c50b053da94, NGSTI-B20: 4e95aac2a2f4, NGSTI-B21: 4a30acd8527d, NGSTI-B22: 4858f85af2e4, NGSTI-B23: 16a3ea8bbcfa, NGSTI-B24: 887b572ab317, NGSTI-B25: 2a4987cdef00, NGSTI-B26: 82334e1dd5c4, NGSTI-B27: 2cd7af693bcb, NGSTI-B28: a1e406453d49, NGSTI-B29: 39acd4f1812b, NGSTI-B30: 06fde881cf5c, NGSTI-B31: 80af59594269, NGSTI-B32: e5e57ab8dcae, NGSTI-B33: c2a772771f1f, NGSTI-B34: d73db1b231cc, NGSTI-B35: 5e3e8fbfee78, NGSTI-B36: 1c4a3ce771cb, NGSTI-E01: 808875411fc1, NGSTI-E02: e0e94cf796e6, NGSTI-E03: 392712d2acf8, NGSTI-E04: 1942ad7059e7, NGSTI-E05: 737f7f6980e3, NGSTI-E06: 28c5b64b3676, NGSTI-E07: 72c0e27682b6, NGSTI-I01: 00414f78569e, NGSTI-X01: b9a618f47253}
       rest_rev: 117fe73ec714
     - id: cmd/anchors/mapcmd/ingest_test.go
       kind: test
-      rev: 402fa9da2ecf
+      rev: fb70acd070fe
       updated_at: "2026-12-23"
       code: NGSTI
       file_code: INTSN
       layer: teste
       tags:
         - test
-      evidence_rev: 7e69cf4ab15d
-      line_rev: e180b4122fa1
-      kept_lines: 4-54,57-95,97-106,109-130,133-154,158-197,201-248,254-275,278-290,294-303,307-318,322-355,360-377,379-380,383-395,398-424,427-462,465-517,521-544,547-570,574-594,597-628,632-685,688-727,730-764,766-780,782-855,859-884,889-893,895-929,932-984,986-1095
+      evidence_rev: dc03aec28c33
+      line_rev: 90f986f68120
+      kept_lines: 4-54,57-95,97-106,109-130,133-154,158-197,201-248,254-275,278-290,294-303,307-318,322-355,360-377,379-380,383-395,398-424,427-462,465-517,521-544,547-570,574-594,597-628,632-685,688-727,730-764,766-780,782-855,859-884,889-893,895-929,932-980,982-1032,1034-1143
     - id: cmd/anchors/mapcmd/judge.feature
       kind: feature
       rev: 8efb8ac9f08a
@@ -5227,21 +5227,21 @@ nodes:
       kept_lines: 7-34
     - id: cmd/anchors/ops/remote.go
       kind: code
-      rev: df2446763910
-      updated_at: "2026-12-05"
+      rev: bca2bfea42a9
+      updated_at: "2026-12-23"
       code: RMTEO
       file_code: RMCMA
       layer: comando
       tags:
         - cli
         - comando
-      evidence_rev: 941840755d30
-      line_rev: 1b113c819b7c
-      kept_lines: 4-20,24,26-162,165-184,186-202,204-222
+      evidence_rev: 8a5baa3d27de
+      line_rev: bc8900891882
+      kept_lines: 4-20,24,26-162,165-184,186-202,206-237,239-257
     - id: cmd/anchors/ops/remote.spec.md
       kind: spec
-      rev: b14f7680990c
-      updated_at: "2026-12-05"
+      rev: d9cb7b01d292
+      updated_at: "2026-12-23"
       code: RMTEO
       file_code: RMTEO
       layer: spec
@@ -5249,21 +5249,21 @@ nodes:
       tags:
         - spec
         - comando
-      evidence_rev: 30e087867d56
-      rule_revs: {RMTEO-B01: bb165546d7ee, RMTEO-B02: 32de0125ebc1, RMTEO-B03: cd4af2ba6089, RMTEO-E01: bc98af43df0a}
+      evidence_rev: b21b81df196a
+      rule_revs: {RMTEO-B01: bb165546d7ee, RMTEO-B02: fe7b1fb81af7, RMTEO-B03: cd4af2ba6089, RMTEO-E01: bc98af43df0a}
       rest_rev: 05353a8b0439
     - id: cmd/anchors/ops/remote_test.go
       kind: test
-      rev: a230b047bfa4
-      updated_at: "2026-12-05"
+      rev: 65a51526ade8
+      updated_at: "2026-12-23"
       code: RMTEO
       file_code: RMTSR
       layer: teste
       tags:
         - test
-      evidence_rev: 37d4af97f42a
-      line_rev: dc2f56fcb784
-      kept_lines: 4-96
+      evidence_rev: 38aca9ac1e2a
+      line_rev: 272ecaa47873
+      kept_lines: 4-106
     - id: cmd/anchors/ops/roadmap.feature
       kind: feature
       rev: 7551691f2e57
@@ -5942,16 +5942,16 @@ nodes:
       kept_lines: 7-164
     - id: cmd/anchors/quality/coverage.go
       kind: code
-      rev: ee2f3e0c5777
-      updated_at: "2026-11-18"
+      rev: b70b32aec145
+      updated_at: "2026-12-23"
       code: CVCMC
       file_code: CVCMA
       layer: comando
       tags:
         - cli
         - comando
-      evidence_rev: e900a2b262b5
-      line_rev: 44d1fc7f34e7
+      evidence_rev: 681afa15387a
+      line_rev: a1f7f6bd9173
       kept_lines: 4-29,36-60,62-71,73-78,80-99,102-150,152-186,189-225,228-238,241-247,250-274,277-295,298-314,318-329,332-340,342-353,356-396,399-428,431-434,438-450,456-463,466-482
     - id: cmd/anchors/quality/coverage.spec.md
       kind: spec
@@ -19212,7 +19212,7 @@ nodes:
       kept_lines: 4-144
     - id: internal/mapx/impact.feature
       kind: feature
-      rev: 64f558648506
+      rev: fb9c35626cbd
       updated_at: "2026-12-23"
       code: IMANM
       file_code: IMFTA
@@ -19221,12 +19221,12 @@ nodes:
         - feature
         - mapa
       no_propagation: true
-      evidence_rev: 4b9fb755862e
-      line_rev: 4a1440a37a5a
-      kept_lines: 7-101
+      evidence_rev: 76827eb3f758
+      line_rev: 9a75c04fb977
+      kept_lines: 7-107
     - id: internal/mapx/impact.go
       kind: code
-      rev: b0eb5460c647
+      rev: 7ee42f3a9cf6
       updated_at: "2026-12-23"
       code: IMANM
       file_code: IMMPM
@@ -19235,12 +19235,12 @@ nodes:
         - nucleo
         - mapa
       no_propagation: true
-      evidence_rev: 733c69877708
-      line_rev: 0d64492fb75d
-      kept_lines: 4-8,21-50,52-53,59-60,64-69,72-75,77-84,86-93,97-110,112-120,125-138,143-152,160,163-164,167-168,171-175,178-180,183-197,200-214,216-219,221-224,229-232,236-278,282-312,315-335,346-378,380-393,395-401
+      evidence_rev: 2dee34be0ebd
+      line_rev: 3133afaf3498
+      kept_lines: 4-8,21-50,52-53,59-60,64-69,72-75,77-84,86-93,97-110,112-120,125-138,143-152,160,163-164,167-168,171-175,178-180,183-197,200-214,216-219,221-224,229-232,236-278,282-312,315-335,346-378,382-401,403-416,418-424
     - id: internal/mapx/impact.spec.md
       kind: spec
-      rev: 767620014f41
+      rev: 09dbca1030da
       updated_at: "2026-12-23"
       code: IMANM
       file_code: IMANM
@@ -19250,12 +19250,12 @@ nodes:
         - spec
         - mapa
       no_propagation: true
-      evidence_rev: 005080797a2c
-      rule_revs: {IMANM-B01: 8ece058ab0ad, IMANM-B02: 8dcb2f65a018, IMANM-B03: 0acd350d8986, IMANM-B04: bf1c336b3353, IMANM-B05: 3680853d6332, IMANM-B06: eac8816dc1e4, IMANM-B07: bb36f7f0bda4, IMANM-B08: 1d2f46d474f8, IMANM-B09: 7307a0f4f4be, IMANM-B10: 02c3b3c1151c, IMANM-B11: 127b82dc0e09, IMANM-B12: 2d585e3954d4, IMANM-B13: a41325417087, IMANM-I01: 6a4444da83aa, IMANM-X01: 9c74e0d1e06d}
+      evidence_rev: ecd25fff5dbd
+      rule_revs: {IMANM-B01: 8ece058ab0ad, IMANM-B02: 8dcb2f65a018, IMANM-B03: 0acd350d8986, IMANM-B04: bf1c336b3353, IMANM-B05: 3680853d6332, IMANM-B06: eac8816dc1e4, IMANM-B07: bb36f7f0bda4, IMANM-B08: 1d2f46d474f8, IMANM-B09: 7307a0f4f4be, IMANM-B10: 02c3b3c1151c, IMANM-B11: 127b82dc0e09, IMANM-B12: 2d585e3954d4, IMANM-B13: a41325417087, IMANM-B14: 411bfc1ba810, IMANM-I01: 6a4444da83aa, IMANM-X01: 9c74e0d1e06d}
       rest_rev: 2a1f47f8824f
     - id: internal/mapx/impact_test.go
       kind: test
-      rev: 2070b136f600
+      rev: 0e1fcac71fde
       updated_at: "2026-12-23"
       code: IMANM
       file_code: IMTSA
@@ -19263,9 +19263,9 @@ nodes:
       tags:
         - test
       no_propagation: true
-      evidence_rev: a9822a924825
-      line_rev: 5d1436619b47
-      kept_lines: 4-13,17-39,42-54,56-61,64-75,78-87,89-159,162-256,259-318,320-350,352-361
+      evidence_rev: c9bc69f1b531
+      line_rev: 893834dc86c1
+      kept_lines: 4-13,17-39,42-54,56-61,64-75,78-87,89-159,162-256,259-318,320-350,352-381
     - id: internal/mapx/incremental.feature
       kind: feature
       rev: 2816bdf9e1a8
@@ -26613,7 +26613,7 @@ edges:
       origin: declared
       stamp:
         validated_from_rev: 83fdad85c2e3
-        validated_to_rev: 767620014f41
+        validated_to_rev: 09dbca1030da
         changed_at: "2026-09-28"
         verdict: ok
     - from: 7426c9e3a694
@@ -29515,7 +29515,7 @@ edges:
       origin: declared
       stamp:
         validated_from_rev: 2ba0ba1e8da9
-        validated_to_rev: 767620014f41
+        validated_to_rev: 09dbca1030da
         changed_at: "2026-09-28"
         verdict: ok
     - from: 79e1907e9981
@@ -38570,7 +38570,7 @@ edges:
       type: covered-by
       origin: convention
       stamp:
-        validated_from_rev: 767620014f41
+        validated_from_rev: 09dbca1030da
         validated_to_rev: f86a34404dab
         changed_at: "2026-09-28"
         verdict: ok
@@ -38579,7 +38579,7 @@ edges:
       type: specifies
       origin: convention
       stamp:
-        validated_from_rev: 767620014f41
+        validated_from_rev: 09dbca1030da
         validated_to_rev: 2d8df5dfde2a
         changed_at: "2026-09-28"
         verdict: ok

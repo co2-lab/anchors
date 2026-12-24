@@ -376,6 +376,29 @@ func (g *Graph) WhollyMeasured(ran map[string]bool, suite string) map[string]boo
 	return out
 }
 
+// SuiteWhollyRan says the tests that ran are every test the suite measured before, with at
+// least one: the run was the whole suite. A suite not named, or one no test was measured in,
+// is not known to have run whole.
+func (g *Graph) SuiteWhollyRan(ran map[string]bool, suite string) bool {
+	if suite == "" || len(ran) == 0 {
+		return false
+	}
+	of := 0
+	for _, n := range g.Nodes {
+		if n.Kind != KindTest {
+			continue
+		}
+		if _, ok := n.Signal.secondsBySuite()[suite]; !ok {
+			continue
+		}
+		of++
+		if !ran[n.ID] {
+			return false
+		}
+	}
+	return of > 0
+}
+
 // RanTests are the test nodes a report's files match, as an execution ingestion binds them.
 func (g *Graph) RanTests(byFile map[string]ExecByFile) []string {
 	var out []string

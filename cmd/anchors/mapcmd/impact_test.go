@@ -290,6 +290,46 @@ func TestImpact_testsAndFormats(t *testing.T) {
 	}
 }
 
+func TestImpact_guides(t *testing.T) {
+	t.Run("MPCTI-B12: What a guide governs is judged again, not run", func(t *testing.T) {})
+	useEnglish(t)
+	root := t.TempDir()
+	writeProjectFile(t, root, "anchors.yaml", "version: 8\nlayers: {}\ntests:\n  - layer: unit\n    run: \"true\"\n    paths: [\"src/**\"]\ngates:\n  - name: test-guide-honored\n    on: [test]\n    measures: judgment\n    guide: guides/TEST.md\n    ask: \"does the test follow the guide?\"\n")
+	g := &mapx.Graph{
+		Nodes: []mapx.Node{
+			{ID: "guides/TEST.md", Kind: mapx.KindGuide}, {ID: "guides/E2E.md", Kind: mapx.KindGuide},
+			{ID: "src/a.test.ts", Kind: mapx.KindTest}, {ID: "src/a.ts", Kind: mapx.KindCode},
+		},
+		Edges: []mapx.Edge{
+			{From: "guides/TEST.md", To: "src/a.test.ts", Type: mapx.EdgeGoverns},
+			{From: "guides/TEST.md", To: "src/a.ts", Type: mapx.EdgeGoverns},
+			{From: "guides/E2E.md", To: "src/a.test.ts", Type: mapx.EdgeGoverns},
+			{From: "src/a.test.ts", To: "src/a.ts", Type: mapx.EdgeDependsOn},
+		},
+	}
+	for _, n := range g.Nodes {
+		writeProjectFile(t, root, n.ID, "x\n")
+	}
+	if err := mapx.Save(g, filepath.Join(root, mapx.DefaultPath)); err != nil {
+		t.Fatal(err)
+	}
+	out := runCmd(t, newImpactCmd(), "guides/TEST.md", "--root", root)
+	for _, want := range []string{"src/a.test.ts — is governed by it", "src/a.ts — is governed by it", "⟳ Tests to run again (0)", "⚖ Judgments to ask again (1)", "test-guide-honored (guide guides/TEST.md, governs 2 file(s))", "anchors judge --pending"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("want %q in\n%s", want, out)
+		}
+	}
+	js := runCmd(t, newImpactCmd(), "guides/E2E.md", "--root", root, "--format", "json")
+	for _, want := range []string{`"tests": []`, `"judgments": []`, `"unjudged": [`, `"guides/E2E.md"`} {
+		if !strings.Contains(js, want) {
+			t.Errorf("json: want %s in\n%s", want, js)
+		}
+	}
+	if text := runCmd(t, newImpactCmd(), "guides/E2E.md", "--root", root); !strings.Contains(text, "Guides no judgment reads (1)") || !strings.Contains(text, "measures: judgment") {
+		t.Errorf("the guide no judgment reads is named, with how to declare one:\n%s", text)
+	}
+}
+
 func TestImpact_manyFilesAndBadFlags(t *testing.T) {
 	t.Run("MPCTI-B09: More than one file is asked about at once", func(t *testing.T) {})
 	t.Run("MPCTI-E03: An unknown --propagate, --format or --stop-at is refused", func(t *testing.T) {})
