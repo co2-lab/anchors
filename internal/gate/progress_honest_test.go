@@ -465,7 +465,7 @@ func TestProgressHonest_unreadableIsPending(t *testing.T) {
 	if err := os.WriteFile(progress.Path(root), append(b, []byte("hand edit\n")...), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if v, d := checkProgressHonest("", mapx.Node{ID: "plans/0001.md", Kind: mapx.KindPlan}, root, nil, testkit.WithComments(nil)); v != Pending || !strings.Contains(d, "edited by hand") {
+	if v, d := checkProgressHonest("", mapx.Node{ID: "plans/0001.md", Kind: mapx.KindPlan}, root, nil, testkit.WithComments(nil)); v != Pending || !strings.Contains(d, "changed outside `anchors progress`") {
 		t.Errorf("%v %s", v, d)
 	}
 }
@@ -482,7 +482,7 @@ func TestProgressIntact(t *testing.T) {
 	}
 	b, _ := os.ReadFile(progress.Path(root))
 	_ = os.WriteFile(progress.Path(root), []byte(strings.Replace(string(b), "plan", "PLAN", 1)), 0o644)
-	if v, d := checkProgressIntact("", mapx.Node{}, root, nil, testkit.WithComments(nil)); v != Fail || !strings.Contains(d, "edited by hand") {
+	if v, d := checkProgressIntact("", mapx.Node{}, root, nil, testkit.WithComments(nil)); v != Fail || !strings.Contains(d, "changed outside `anchors progress`") {
 		t.Errorf("hand edit: %v %s", v, d)
 	}
 }

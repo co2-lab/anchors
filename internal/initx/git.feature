@@ -105,3 +105,15 @@ Feature: GitState — classify the project's versioning before `init` scans it, 
     When the .gitignore is ensured
     Then the first gets the default one, and the second only the map's lock line appended
     And a second run adds nothing
+
+  @GTSTG-B12 @unit-level
+  Scenario: A formatter whose exclusions do not name Anchors' files is named
+    Given a project with no formatter, then with biome excluding only the map and a prettier config
+    When the formatters over Anchors' files are listed, and again after biome excludes anchors.progress.md and .prettierignore holds anchors.*
+    Then none, then biome and prettier, then none
+
+  @GTSTG-B13 @unit-level
+  Scenario: Init declares the lockfiles the project holds as managed
+    Given a project holding pnpm-lock.yaml and go.sum
+    When init seeds managed:
+    Then pnpm's and go's entries are declared with their commands, and nothing more is found after

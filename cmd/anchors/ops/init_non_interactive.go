@@ -293,11 +293,15 @@ func applyAnswers(root string, p *initx.Proposal, status []initx.StatusResposta,
 	}
 
 	seedMinVersion(cfg, common.Version)
+	initx.SeedManaged(root, cfg)
 	if err := config.Save(cfg, filepath.Join(root, config.DefaultFile)); err != nil {
 		return fmt.Errorf("save: %w", err)
 	}
 	if _, err := initx.EnsureGitignore(root); err != nil {
 		return fmt.Errorf("gitignore: %w", err)
+	}
+	for _, tool := range initx.FormattersOverAnchors(root) {
+		fmt.Println("⚠  " + i18n.T("health.formatter_over_anchors", tool))
 	}
 
 	if headerRel != "" {

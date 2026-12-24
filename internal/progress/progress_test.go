@@ -1180,3 +1180,27 @@ func TestPlanPhases_followThePlan(t *testing.T) {
 		t.Errorf("a stage added by hand takes the next number: %s", id)
 	}
 }
+
+func TestParse_sumIgnoresSpacing(t *testing.T) {
+	t.Run("DMLDD-B31: The sum ignores blank lines and the spaces that end a line", func(t *testing.T) {})
+	f := &File{Unit: DefaultUnit}
+	d, _ := f.AddDemand("Checkout", "")
+	if _, err := f.AddTask(d, "pay", 2, false); err != nil {
+		t.Fatal(err)
+	}
+	text := Render(f)
+	spaced := strings.ReplaceAll(text, "\n## ", "\n\n## ")
+	spaced = strings.Replace(spaced, " · 2\n", " · 2   \n\n", 1)
+	if _, err := Parse(spaced); err != nil {
+		t.Errorf("a formatter's spacing keeps the sum: %v\n%s", err, spaced)
+	}
+	if _, err := Parse(strings.Replace(text, " · 2\n", " · 3\n", 1)); err != ErrEdited {
+		t.Errorf("a changed weight breaks it: %v", err)
+	}
+	b := strings.TrimRight(text, "\n")
+	content := b[:strings.LastIndex(b, "\n")+1]
+	old := content + "<!-- anchors:progress sum=" + rawSumOf(content) + " -->\n"
+	if _, err := Parse(old); err != nil {
+		t.Errorf("a file sealed before keeps parsing: %v", err)
+	}
+}

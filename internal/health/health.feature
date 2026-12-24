@@ -321,3 +321,15 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     Given a project with no git, then with git and no .gitignore, then with both lines ignored
     When the doctor reads it
     Then it says nothing, then warns working-area-not-ignored naming .anchors/, then says nothing
+
+  @DCTRO-B51 @unit-level
+  Scenario: A formatter over Anchors' files is a warning
+    Given a project with a biome.json that excludes nothing
+    When doctor runs
+    Then it warns formatter-over-anchors for biome
+
+  @DCTRO-B52 @unit-level
+  Scenario: A lockfile managed: does not declare is said
+    Given a project holding yarn.lock
+    When doctor runs with no managed:, and then with yarn.lock declared
+    Then it says managed-undeclared the first time and nothing the second

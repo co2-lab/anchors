@@ -586,7 +586,7 @@ func TestHandleChange_skipsWhatAnchorsWrites(t *testing.T) {
 	if got := queued(t, root); len(got) != 0 {
 		t.Errorf("Anchors' own files queued: %v", got)
 	}
-	if writtenByAnchors("README.md") || writtenByAnchors("src/anchors.graph.ts") {
+	if WrittenByAnchors("README.md") || WrittenByAnchors("src/anchors.graph.ts") {
 		t.Error("a project file is not Anchors'")
 	}
 }

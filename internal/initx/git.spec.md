@@ -51,6 +51,8 @@ classification can be proven on any machine.
 | `GTSTG-B09` | Each of the three unready states has its own warning (`AvisoGit`), in the project's language — install git, the folder is not under git, there is no commit yet — and "ready" has none. |
 | `GTSTG-B10` | The seeded ignore list covers the system clutter and the Anchors working area, with no exception inside that area and nothing that guesses the stack. |
 | `GTSTG-B11` | Every init leaves the project's `.gitignore` holding Anchors' working area (`.anchors/`) and the map's write lock: it writes the default one when there is none, and appends only the lines a present one lacks, keeping the rest; a second run adds nothing. (`EnsureGitignore`, `MissingIgnored`) |
+| `GTSTG-B12` | The formatters configured at the project's root that rewrite markdown in place — biome, prettier, markdownlint, dprint — whose exclusions name neither `anchors.progress.md` nor `anchors.*` are named; init says so after writing `.gitignore`. A rewritten progress file no longer matches its sum. (`FormattersOverAnchors`, `excludesAnchors`) |
+| `GTSTG-B13` | Init declares in `managed:` the files a package manager keeps that the project holds at its root — pnpm, npm, yarn, bun, go, cargo, poetry, uv, bundler, composer —, each with its tool and the command that answers about it; a file `managed:` already declares is not offered again. (`ManagedFound`, `SeedManaged`) |
 
 ## Invariants
 

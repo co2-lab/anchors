@@ -5,6 +5,7 @@
 package initx
 
 import (
+	"github.com/co2-lab/anchors/internal/config"
 	"os"
 	"path/filepath"
 	"strings"
@@ -213,3 +214,95 @@ func missingIgnored(data []byte) (missing []string) {
 // FirstCommitMessage é o assunto do commit inicial. Diz o que é, não o que faz:
 // quem lê o log um ano depois quer saber que aqui o projeto começou.
 const FirstCommitMessage = "chore: start the repository"
+
+// formatterConfigs are the configurations of the formatters that rewrite markdown and yaml in
+// place, each with the files that hold its exclusions. A formatter run over the project rewrote
+// anchors.progress.md, whose sum then failed (reported from a project).
+var formatterConfigs = []struct {
+	tool    string
+	configs []string // any of them present: the tool runs here
+	ignores []string // where its exclusions are written (the config itself included)
+}{
+	{"biome", []string{"biome.json", "biome.jsonc"}, []string{"biome.json", "biome.jsonc"}},
+	{"prettier", []string{".prettierrc", ".prettierrc.json", ".prettierrc.yaml", ".prettierrc.yml", ".prettierrc.js", ".prettierrc.cjs", ".prettierrc.mjs", "prettier.config.js", "prettier.config.cjs", "prettier.config.mjs"}, []string{".prettierignore"}},
+	{"markdownlint", []string{".markdownlint.json", ".markdownlint.jsonc", ".markdownlint.yaml", ".markdownlint.yml", ".markdownlint-cli2.jsonc", ".markdownlint-cli2.yaml", ".markdownlint-cli2.cjs"}, []string{".markdownlintignore", ".markdownlint-cli2.jsonc", ".markdownlint-cli2.yaml"}},
+	{"dprint", []string{"dprint.json", ".dprint.json", "dprint.jsonc"}, []string{"dprint.json", ".dprint.json", "dprint.jsonc"}},
+}
+
+// FormattersOverAnchors are the formatters whose configuration is at the project's root and
+// whose exclusions do not name anchors.progress.md — the file a rewrite breaks, as its sum
+// no longer matches. An exclusion of `anchors.*` counts.
+func FormattersOverAnchors(root string) []string {
+	var out []string
+	for _, f := range formatterConfigs {
+		present := false
+		for _, c := range f.configs {
+			if _, err := os.Stat(filepath.Join(root, c)); err == nil {
+				present = true
+				break
+			}
+		}
+		if !present {
+			continue
+		}
+		excluded := false
+		for _, ig := range f.ignores {
+			if b, err := os.ReadFile(filepath.Join(root, ig)); err == nil && excludesAnchors(string(b)) {
+				excluded = true
+				break
+			}
+		}
+		if !excluded {
+			out = append(out, f.tool)
+		}
+	}
+	return out
+}
+
+// excludesAnchors says whether an exclusion list names the progress file, or every file
+// Anchors writes at the root.
+func excludesAnchors(text string) bool {
+	return strings.Contains(text, "anchors.progress.md") || strings.Contains(text, "anchors.*")
+}
+
+// knownManaged are the files a package manager writes and keeps, as init offers them for
+// `managed:` when the project holds them: a seed, as the gates are — the project's list is the
+// one anchors.yaml declares.
+var knownManaged = []config.ManagedFiles{
+	{Files: []string{"pnpm-lock.yaml"}, By: "pnpm", Ask: "pnpm why <package>"},
+	{Files: []string{"package-lock.json", "npm-shrinkwrap.json"}, By: "npm", Ask: "npm ls <package>"},
+	{Files: []string{"yarn.lock"}, By: "yarn", Ask: "yarn why <package>"},
+	{Files: []string{"bun.lock", "bun.lockb"}, By: "bun", Ask: "bun pm ls"},
+	{Files: []string{"go.sum"}, By: "go", Ask: "go mod why -m <module>"},
+	{Files: []string{"Cargo.lock"}, By: "cargo", Ask: "cargo tree -i <crate>"},
+	{Files: []string{"poetry.lock"}, By: "poetry", Ask: "poetry show <package>"},
+	{Files: []string{"uv.lock"}, By: "uv", Ask: "uv tree"},
+	{Files: []string{"Gemfile.lock"}, By: "bundler", Ask: "bundle info <gem>"},
+	{Files: []string{"composer.lock"}, By: "composer", Ask: "composer why <package>"},
+}
+
+// ManagedFound are the known managed files the project holds at its root, or in a workspace
+// below it, that `managed:` does not declare yet.
+func ManagedFound(root string, cfg *config.Config) []config.ManagedFiles {
+	var out []config.ManagedFiles
+	for _, k := range knownManaged {
+		var found []string
+		for _, f := range k.Files {
+			if cfg.ManagedBy(f) != nil {
+				continue
+			}
+			if _, err := os.Stat(filepath.Join(root, f)); err == nil {
+				found = append(found, f)
+			}
+		}
+		if len(found) > 0 {
+			out = append(out, config.ManagedFiles{Files: found, By: k.By, Ask: k.Ask})
+		}
+	}
+	return out
+}
+
+// SeedManaged declares in `managed:` the known managed files the project holds.
+func SeedManaged(root string, cfg *config.Config) {
+	cfg.Managed = append(cfg.Managed, ManagedFound(root, cfg)...)
+}

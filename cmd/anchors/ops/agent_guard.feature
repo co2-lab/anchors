@@ -2,7 +2,7 @@
 # @anchors
 #   code: AGGRX
 #   ref: AGGRG
-#   updated_at: 2026-12-23
+#   updated_at: 2026-12-24
 #   layer: feature
 
 @AGGRG
@@ -67,3 +67,15 @@ Feature: AgentGuard — an agent harness's hook answered before the gates spend 
     Given a project and a stand-in for touch
     When files are edited inside the project, by a relative path, outside it, and by a tool that does not write
     Then the touched file is answered with the date and that it changed on disk, the untouched and outside ones get no answer
+
+  @AGGRG-B10 @unit-level
+  Scenario: A read of a file Anchors writes is pointed to the command
+    Given a project
+    When the agent reads anchors.progress.md, anchors.board.yaml, anchors.graph.yaml or a file under .anchors/, and then src/a.go
+    Then each of the first is told the read went through and the command that answers instead, and src/a.go gets no answer
+
+  @AGGRG-B11 @unit-level
+  Scenario: A read of a file another tool keeps is pointed to its command
+    Given a project whose managed: declares pnpm-lock.yaml, kept by pnpm, asked with `pnpm why <package>`
+    When the agent reads pnpm-lock.yaml, and then yarn.lock
+    Then the first is told pnpm keeps it and `pnpm why <package>` answers, and the second gets no answer

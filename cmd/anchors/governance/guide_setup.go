@@ -99,6 +99,11 @@ and its hooks refuse a bad commit message or push before the gates run.
   offered the plugin. For another MCP host, register ` + "`anchors mcp`" + `.
 - ` + "`mcp.toolsets`" + `: the tool groups the agents get. find and work are the default; add units,
   progress or review as the agents' roles need (` + "`anchors mcp --list`" + `).
+- The files Anchors writes are its own: no formatter or linter that rewrites files may cover
+  them. Exclude anchors.progress.md, anchors.board.yaml, anchors.renames.yaml,
+  anchors.graph.yaml, the signals and .anchors/ from biome, prettier, markdownlint or dprint
+  — when one covers them, doctor warns formatter-over-anchors. The agents ask the commands and
+  the MCP tools about them, not their file tool: a file read and changed comes back as a notice.
 
 - **The project's language** (` + "`lang`" + `, ` + "`--lang`" + `): the Gherkin keywords, Anchors'
   messages, and the spellcheck. typos knows English alone; pt-BR or es seed cspell with that

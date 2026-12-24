@@ -207,3 +207,9 @@ Feature: DemandLedger — the project's progress file
     When the first phase is named Workspace in the plan
     Then the demand has no stage before, and FNDTN-W01 titled Workspace after
     And a stage added by hand takes the next number
+
+  @DMLDD-B31 @unit-level
+  Scenario: The sum ignores blank lines and the spaces that end a line
+    Given a sealed progress file with one task of weight 2
+    When a formatter adds blank lines and trailing spaces, or the weight is changed to 3, or the file carries the older raw sum
+    Then the spaced file parses, the changed weight is refused as edited, and the older seal parses

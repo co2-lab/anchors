@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:842e52112bb5faff — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:16f416f0af8a2b46 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1530,7 +1530,7 @@ in `layers/`.
 
 - [WTCHA-B17 — A governed file the watcher sees changed moves to its new revision in the watcher's copy of the map, carrying its evidence when what its proofs read did not change — a flag of the chains, a spec's navigation or date —; a change to what they read leaves them stale. (`updateNodeRev`)](layers/comando.md#wtcha--watch--the-background-watcher-that-turns-a-file-changed-into-there-is-work-in-the-queue)
 
-- [WTCHA-B18 — A change in a file Anchors writes on its own — the map, its signals and their deltas, the progress, the board's state and events, the renames, the declared marks, the map's write lock — queues nothing, whatever layer its name matches. (`writtenByAnchors`)](layers/comando.md#wtcha--watch--the-background-watcher-that-turns-a-file-changed-into-there-is-work-in-the-queue)
+- [WTCHA-B18 — A change in a file Anchors writes on its own — the map, its signals and their deltas, the progress, the board's state and events, the renames, the declared marks, the map's write lock — queues nothing, whatever layer its name matches. (`WrittenByAnchors`)](layers/comando.md#wtcha--watch--the-background-watcher-that-turns-a-file-changed-into-there-is-work-in-the-queue)
 
 - [WTCHA-I01 — A task still in the queue is never queued twice: the same change again is reported as already in the queue.](layers/comando.md#wtcha--watch--the-background-watcher-that-turns-a-file-changed-into-there-is-work-in-the-queue)
 
@@ -2321,6 +2321,10 @@ in `layers/`.
 - [AGGRG-B08 — A git command is judged in the project of the folder it runs in: the session's, the one an earlier `cd` of the line moved to, or its own `-C`; a `-F` file is read from there. A session outside any project is answered for a command that runs inside one. (`gitCommands`, `within`, `guard`)](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
 
 - [AGGRG-B09 — After an Edit, Write, MultiEdit or NotebookEdit of a file inside a project (a relative path read from the session's folder), the file's `updated_at` is set as `anchors touch <file>` decides. When it was written, the answer says the edit went through, the date, that the file changed on disk, and not to edit the date by hand; when nothing was written, or the file is outside a project, there is no answer. (`editTools`, `touchFile`)](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
+
+- [AGGRG-B10 — After a Read of a file Anchors writes while the agent works — the progress, the board, the map and its signals, the renames, the marks, anything under `.anchors/` —, the agent is told the read went through and which commands answer the same without the notices of a file changed on disk: `anchors progress`, `anchors position`, `anchors board`, `anchors queue list`, the MCP tools. A read of any other file, or outside a project, gets no answer. (`readHint`, `relInProject`)](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
+
+- [AGGRG-B11 — After a Read of a file `managed:` declares, the agent is told the read went through, which tool keeps the file and the command that answers about it, and never to edit it by hand. A file `managed:` does not declare gets no answer. (`managedHint`)](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
 
 - [AGGRG-E01 — stdin is not the hook's JSON](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
 
@@ -4541,6 +4545,8 @@ in `layers/`.
 - [CNFGO-B94 — A gate declared `enabled: false` does not run — it is dropped at load —, no catalog suggestion names it again, and `Save` writes its declaration back as it was. (`GateDisabled`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-B95 — A rule's number in its code is two digits up to 99 and three from 100 — `CODE-B01` … `CODE-B999` —, never three with a leading zero; it is one pattern every reader of the grammar uses, and a reader with no boundary after the number reads the three digits whole. (`RuleNumber`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+
+- [CNFGO-B102 — `managed:` lists files another tool writes and keeps, each entry with its globs (`files`), the tool (`by`) and the command that answers about them (`ask`); a path is the entry's whose glob covers it, and none otherwise. (`ManagedFiles`, `ManagedBy`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-B96 — `verify.fail_fast: true` turns fail-fast on for the automatic phases; off unless declared. (`Verify`, `VerifyFailFast`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
@@ -9056,6 +9062,10 @@ in `layers/`.
 
 - [DCTRO-B50 — A git project whose `.gitignore` lacks Anchors' working area (`.anchors/`, the map's write lock) — or has no `.gitignore` — is a warning `working-area-not-ignored` naming the missing lines; a project with no git, or with both lines, gives nothing. (`checkWorkingAreaIgnored`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
+- [DCTRO-B51 — A formatter configured at the root whose exclusions do not name Anchors' files is a warning `formatter-over-anchors`, one per tool, saying what to exclude and where: run over the project, it rewrites the progress file and its sum fails. (`checkFormattersOverAnchors`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
+- [DCTRO-B52 — A lockfile of a known package manager at the project's root that `managed:` does not declare is information `managed-undeclared`, with the entry to add. (`checkManagedUndeclared`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
 - [DCTRO-B37 — A gate whose command is typos and names no signal deltas folder is a `spellcheck-reads-anchors` warning carrying the seeded line and the `_typos.toml` way out, unless the project's typos configuration names the folder. (`checkSpellcheckExcludes`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-B38 — The CI's notes in the project's own repository with no `ledger:` are an informational `ledger-undeclared` saying how to declare one; a ledger with no `keep` an informational `ledger-keeps-forever` saying how to keep days. (`checkLedger`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
@@ -9389,6 +9399,10 @@ in `layers/`.
 - [GTSTG-B10 — The seeded ignore list covers the system clutter and the Anchors working area, with no exception inside that area and nothing that guesses the stack.](layers/infra.md#gtstg--gitstate--classify-the-projects-versioning-before-init-scans-it-and-say-what-to-do-about-it)
 
 - [GTSTG-B11 — Every init leaves the project's `.gitignore` holding Anchors' working area (`.anchors/`) and the map's write lock: it writes the default one when there is none, and appends only the lines a present one lacks, keeping the rest; a second run adds nothing. (`EnsureGitignore`, `MissingIgnored`)](layers/infra.md#gtstg--gitstate--classify-the-projects-versioning-before-init-scans-it-and-say-what-to-do-about-it)
+
+- [GTSTG-B12 — The formatters configured at the project's root that rewrite markdown in place — biome, prettier, markdownlint, dprint — whose exclusions name neither `anchors.progress.md` nor `anchors.*` are named; init says so after writing `.gitignore`. A rewritten progress file no longer matches its sum. (`FormattersOverAnchors`, `excludesAnchors`)](layers/infra.md#gtstg--gitstate--classify-the-projects-versioning-before-init-scans-it-and-say-what-to-do-about-it)
+
+- [GTSTG-B13 — Init declares in `managed:` the files a package manager keeps that the project holds at its root — pnpm, npm, yarn, bun, go, cargo, poetry, uv, bundler, composer —, each with its tool and the command that answers about it; a file `managed:` already declares is not offered again. (`ManagedFound`, `SeedManaged`)](layers/infra.md#gtstg--gitstate--classify-the-projects-versioning-before-init-scans-it-and-say-what-to-do-about-it)
 
 - [GTSTG-I01 — "Not installed" and "not initialised" are never merged: the same empty folder gives the two different states depending only on whether git is installed, and only one of them has something to offer.](layers/infra.md#gtstg--gitstate--classify-the-projects-versioning-before-init-scans-it-and-say-what-to-do-about-it)
 
@@ -9817,6 +9831,8 @@ in `layers/`.
 - [DMLDD-B29 — A task in progress is kept on this machine, in `.anchors/progress-doing.json`, who holds it and since when: a start or a take leaves the versioned file as it is, every read sees the task in progress, and the file is written only when its text changes — done, cancelled, added. A mark whose task is no longer open is dropped at the next write; a file that still holds a task in progress moves it there. (`applyDoing`, `splitDoing`, `DoingFile`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 - [DMLDD-B30 — A plan's demand follows the plan's phases: a phase still titled by the template (a placeholder marker, TODO by default) is no stage, a phase the plan names becomes the stage of its code, and a stage takes its phase's title whenever the plan's heading changes. (`syncPhases`, `placeholder`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+
+- [DMLDD-B31 — The file's sum is of its text less blank lines and the spaces that end a line: a markdown formatter that spaces the file out keeps it intact, and a change to a line's text — a title, a weight, a state — still breaks it. A file sealed over its raw text, as before, still parses. (`sumOf`, `rawSumOf`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 - [DMLDD-E01 — The file's content does not match its sum, or holds a line this unit does not write.](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 

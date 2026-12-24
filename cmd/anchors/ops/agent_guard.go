@@ -8,6 +8,7 @@ import (
 	"bufio"
 	"encoding/json"
 	"fmt"
+	"github.com/co2-lab/anchors/cmd/anchors/flow"
 	"io"
 	"os"
 	"os/exec"
@@ -117,6 +118,25 @@ func guard(in guardInput, brief func(root string) string) *guardOutput {
 		// a project's sessions): after an edit of a file with an Anchors header, the date is
 		// set to today — once a day per file, as `anchors touch` decides —, and the agent is
 		// told the file changed on disk.
+		// A READ OF WHAT ANCHORS WRITES. The progress, the board and the map change while the
+		// agent works, and each change of a file it read came back as a notice of the file
+		// changed on disk (reported from a project): the command answers the same, as output.
+		if in.Tool == "Read" && in.Input.FilePath != "" {
+			root, rel, ok := relInProject(in.Input.FilePath, in.Cwd)
+			if !ok {
+				return nil
+			}
+			if flow.WrittenByAnchors(rel) || strings.HasPrefix(rel, ".anchors/") {
+				return &guardOutput{guardSpecific{Event: in.Event, Context: fmt.Sprintf(readHint, rel)}}
+			}
+			// A file another tool keeps (`managed:`): the same notices, and its tool answers.
+			if cfg, err := config.Load(filepath.Join(root, config.DefaultFile)); err == nil {
+				if m := cfg.ManagedBy(rel); m != nil {
+					return &guardOutput{guardSpecific{Event: in.Event, Context: managedHint(rel, m)}}
+				}
+			}
+			return nil
+		}
 		if editTools[in.Tool] && in.Input.FilePath != "" {
 			file := in.Input.FilePath
 			if !filepath.IsAbs(file) {
@@ -142,6 +162,35 @@ func guard(in guardInput, brief func(root string) string) *guardOutput {
 		}
 	}
 	return nil
+}
+
+// readHint is what a read of a file Anchors writes is told: it passed, and the command that
+// answers without the notices.
+const readHint = "The read went through. %s is a file Anchors writes while you work: each change to it comes back as a notice that a file you read changed on disk. Ask Anchors instead, whose answer is output and changes nothing you read: `anchors progress` (the progress), `anchors position` and `anchors board` (the work), `anchors queue list` (the queue), and the MCP tools where, unit_show, refs and check (the map). Never edit it by hand."
+
+// managedHint is what a read of a file another tool keeps is told.
+func managedHint(rel string, m *config.ManagedFiles) string {
+	ask := ""
+	if m.Ask != "" {
+		ask = " Ask " + m.By + " instead: `" + m.Ask + "`, whose answer is output and short."
+	}
+	return "The read went through. " + rel + " is written and kept by " + m.By + " (`managed:` in anchors.yaml): it changes when the tool runs, and each change to a file you read comes back as a notice that it changed on disk." + ask + " Never edit it by hand; " + m.By + " rewrites it."
+}
+
+// relInProject is a file's project and its path there, with "/": ok false outside a project.
+func relInProject(file, cwd string) (root, rel string, ok bool) {
+	if !filepath.IsAbs(file) {
+		file = filepath.Join(cwd, file)
+	}
+	root = guardRoot(filepath.Dir(file))
+	if root == "" {
+		return "", "", false
+	}
+	r, err := filepath.Rel(root, file)
+	if err != nil {
+		return "", "", false
+	}
+	return root, filepath.ToSlash(r), true
 }
 
 // editTools are the harness's tools that write a file.

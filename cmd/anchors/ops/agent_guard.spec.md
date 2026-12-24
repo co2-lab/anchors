@@ -1,6 +1,6 @@
 <!-- @anchors
   code: AGGRG
-  updated_at: 2026-12-23
+  updated_at: 2026-12-24
   layer: comando
 -->
 # AgentGuard — an agent harness's hook answered before the gates spend minutes
@@ -40,6 +40,8 @@ command line that the commit-msg hook would refuse.
 | `AGGRG-B06` | The shell line is read loosely: environment assignments before the command, `-C` and `-c` before the subcommand, quotes, chained commands; it is cut at `&&`, `\|\|`, `;`, `\|` and new lines only outside quotes, so a git command written inside a string is text; a heredoc's opening ends the cut, its body kept for the command it feeds; a command that is not git is not spoken of. (`shellCommands`, `gitCommands`, `shellWords`) |
 | `AGGRG-B08` | A git command is judged in the project of the folder it runs in: the session's, the one an earlier `cd` of the line moved to, or its own `-C`; a `-F` file is read from there. A session outside any project is answered for a command that runs inside one. (`gitCommands`, `within`, `guard`) |
 | `AGGRG-B09` | After an Edit, Write, MultiEdit or NotebookEdit of a file inside a project (a relative path read from the session's folder), the file's `updated_at` is set as `anchors touch <file>` decides. When it was written, the answer says the edit went through, the date, that the file changed on disk, and not to edit the date by hand; when nothing was written, or the file is outside a project, there is no answer. (`editTools`, `touchFile`) |
+| `AGGRG-B10` | After a Read of a file Anchors writes while the agent works — the progress, the board, the map and its signals, the renames, the marks, anything under `.anchors/` —, the agent is told the read went through and which commands answer the same without the notices of a file changed on disk: `anchors progress`, `anchors position`, `anchors board`, `anchors queue list`, the MCP tools. A read of any other file, or outside a project, gets no answer. (`readHint`, `relInProject`) |
+| `AGGRG-B11` | After a Read of a file `managed:` declares, the agent is told the read went through, which tool keeps the file and the command that answers about it, and never to edit it by hand. A file `managed:` does not declare gets no answer. (`managedHint`) |
 
 ## Errors
 

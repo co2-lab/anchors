@@ -68,7 +68,7 @@ unless the unit's layer waives the test.
 | `WTCHA-B15` | A task's id is the path's slug, the step and a short hash: the same path and step give the same id, another step another id, and no id holds a `/`. |
 | `WTCHA-B16` | A governed file the map does not have enters it the moment the watcher sees it — read alone, with its unit —, and the watcher's copy of the map is reloaded; without a map on disk, nothing is written. |
 | `WTCHA-B17` | A governed file the watcher sees changed moves to its new revision in the watcher's copy of the map, carrying its evidence when what its proofs read did not change — a flag of the chains, a spec's navigation or date —; a change to what they read leaves them stale. (`updateNodeRev`) |
-| `WTCHA-B18` | A change in a file Anchors writes on its own — the map, its signals and their deltas, the progress, the board's state and events, the renames, the declared marks, the map's write lock — queues nothing, whatever layer its name matches. (`writtenByAnchors`) |
+| `WTCHA-B18` | A change in a file Anchors writes on its own — the map, its signals and their deltas, the progress, the board's state and events, the renames, the declared marks, the map's write lock — queues nothing, whatever layer its name matches. (`WrittenByAnchors`) |
 
 ## Invariants
 

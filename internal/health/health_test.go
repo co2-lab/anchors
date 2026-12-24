@@ -1227,3 +1227,26 @@ func TestCheckWorkingAreaIgnored(t *testing.T) {
 		t.Errorf("both lines held: %+v", f)
 	}
 }
+
+func TestCheckFormattersOverAnchors(t *testing.T) {
+	t.Run("DCTRO-B51: A formatter over Anchors' files is a warning", func(t *testing.T) {})
+	root := t.TempDir()
+	os.WriteFile(filepath.Join(root, "biome.json"), []byte(`{}`), 0o644)
+	f := checkFormattersOverAnchors(root)
+	if len(f) != 1 || f[0].Check != "formatter-over-anchors" || f[0].Severity != Warn || f[0].Subject != "biome" {
+		t.Errorf("biome over the progress file warns: %+v", f)
+	}
+}
+
+func TestCheckManagedUndeclared(t *testing.T) {
+	t.Run("DCTRO-B52: A lockfile managed: does not declare is said", func(t *testing.T) {})
+	root := t.TempDir()
+	os.WriteFile(filepath.Join(root, "yarn.lock"), []byte("x"), 0o644)
+	if f := checkManagedUndeclared(root, &config.Config{}); len(f) != 1 || f[0].Check != "managed-undeclared" || f[0].Severity != Info {
+		t.Errorf("an undeclared lockfile is information: %+v", f)
+	}
+	cfg := &config.Config{Managed: []config.ManagedFiles{{Files: []string{"yarn.lock"}, By: "yarn"}}}
+	if f := checkManagedUndeclared(root, cfg); len(f) != 0 {
+		t.Errorf("declared, nothing: %+v", f)
+	}
+}

@@ -98,6 +98,8 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkMinVersion(cfg)...)
 	r.Findings = append(r.Findings, checkSignalsUntracked(root)...)
 	r.Findings = append(r.Findings, checkWorkingAreaIgnored(root)...)
+	r.Findings = append(r.Findings, checkFormattersOverAnchors(root)...)
+	r.Findings = append(r.Findings, checkManagedUndeclared(root, cfg)...)
 	r.Findings = append(r.Findings, checkSpellcheckExcludes(cfg, root)...)
 	r.Findings = append(r.Findings, checkLedger(cfg, root)...)
 	r.Findings = append(r.Findings, checkCommentsWithoutStrings(cfg)...)
@@ -305,6 +307,26 @@ func checkWorkingAreaIgnored(root string) []Finding {
 		return []Finding{{"working-area-not-ignored", Warn, ".gitignore", i18n.T("health.working_area_not_ignored", strings.Join(missing, ", "))}}
 	}
 	return nil
+}
+
+// checkManagedUndeclared names the lockfiles a project holds that `managed:` does not declare:
+// declared, the agents reading one are pointed to its tool's command.
+func checkManagedUndeclared(root string, cfg *config.Config) []Finding {
+	var out []Finding
+	for _, m := range initx.ManagedFound(root, cfg) {
+		out = append(out, Finding{"managed-undeclared", Info, strings.Join(m.Files, ", "), i18n.T("health.managed_undeclared", strings.Join(m.Files, ", "), m.By, m.Ask)})
+	}
+	return out
+}
+
+// checkFormattersOverAnchors warns a project whose formatter rewrites the files Anchors writes:
+// a rewritten progress file no longer matches its sum, and every write is refused.
+func checkFormattersOverAnchors(root string) []Finding {
+	var out []Finding
+	for _, tool := range initx.FormattersOverAnchors(root) {
+		out = append(out, Finding{"formatter-over-anchors", Warn, tool, i18n.T("health.formatter_over_anchors", tool)})
+	}
+	return out
 }
 
 func checkSignalsUntracked(root string) []Finding {

@@ -12,6 +12,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/co2-lab/anchors/internal/gitmeta"
+	"github.com/co2-lab/anchors/internal/i18n"
 	"math"
 	"os"
 	"path"
@@ -103,8 +105,18 @@ type File struct {
 
 // ErrEdited is the error of a progress file whose content does not match its sum: it was
 // changed by hand, and Anchors does not write over what it cannot read as its own.
-var ErrEdited = errors.New(FileName + " was edited by hand (its sum does not match its content) — " +
-	"restore it from git, and change it only through `anchors progress`")
+var ErrEdited = errors.New(FileName + " was changed outside `anchors progress` (its sum does not match its content)")
+
+// editedError is ErrEdited with the way out for this project: restore it from the last commit
+// that holds it, or, in a project where no commit does, rebuild it through the commands —
+// the error told a project with no commit yet to restore it from git (reported from a
+// project). Both name the usual cause, a formatter that rewrote the file.
+func editedError(root string) error {
+	if _, ok := gitmeta.LastCommitDate(root, FileName); ok {
+		return fmt.Errorf("%w\n%s", ErrEdited, i18n.T("progress.edited_restore", FileName))
+	}
+	return fmt.Errorf("%w\n%s", ErrEdited, i18n.T("progress.edited_rebuild", FileName))
+}
 
 var (
 	sumRE    = regexp.MustCompile(`^<!-- anchors:progress sum=([0-9a-f]{12}) -->$`)
@@ -116,8 +128,24 @@ var (
 	doneRE   = regexp.MustCompile(`^done (\S+) by (\S+)(?: · spent ([0-9.]+))?$`)
 )
 
-// sumOf is the sum the file carries of its content.
+// sumOf is the sum the file carries of its content: of its text, less blank lines and the
+// spaces that end a line. A markdown formatter that spaced the file out (a blank line after
+// each heading) broke the sum, and in a project with no commit yet there was nothing to
+// restore it from (reported from a project). A change to a demand, a stage or a task is a
+// change to a line's text, and still breaks it.
 func sumOf(content string) string {
+	var b strings.Builder
+	for _, l := range strings.Split(content, "\n") {
+		if l = strings.TrimRight(l, " \t"); l != "" {
+			b.WriteString(l)
+			b.WriteByte('\n')
+		}
+	}
+	return rawSumOf(b.String())
+}
+
+// rawSumOf is the sum of the text as it is: the one files written before 0.2.139 carry.
+func rawSumOf(content string) string {
 	h := sha256.Sum256([]byte(content))
 	return hex.EncodeToString(h[:])[:12]
 }
@@ -136,7 +164,7 @@ func Parse(text string) (*File, error) {
 		return nil, ErrEdited
 	}
 	content := body[:cut+1]
-	if sumOf(content) != m[1] {
+	if sumOf(content) != m[1] && rawSumOf(content) != m[1] {
 		return nil, ErrEdited
 	}
 	f := &File{Unit: DefaultUnit}
@@ -146,6 +174,7 @@ func Parse(text string) (*File, error) {
 	var stack []string
 	for i, line := range strings.Split(strings.TrimRight(content, "\n"), "\n") {
 		n := i + 1
+		line = strings.TrimRight(line, " \t")
 		switch {
 		case line == "" || (n == 1 && line == headerLine):
 		case n == 1 && line == headerLineV1:
@@ -401,6 +430,9 @@ func Load(root string) (*File, error) {
 		return nil, err
 	}
 	f, err := Parse(string(b))
+	if errors.Is(err, ErrEdited) {
+		return nil, editedError(root)
+	}
 	if err != nil {
 		return nil, err
 	}

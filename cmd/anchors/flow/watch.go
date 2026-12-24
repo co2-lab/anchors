@@ -396,7 +396,7 @@ func handleChange(root string, cfg *config.Config, g *mapx.Graph, rel string) {
 	// What Anchors itself writes is no one's work to triage: `anchors progress start` rewrote
 	// the progress file and the watcher queued it as a change of an unmapped kind, to be
 	// dropped by hand (reported from a project).
-	if writtenByAnchors(filepath.ToSlash(rel)) {
+	if WrittenByAnchors(filepath.ToSlash(rel)) {
 		return
 	}
 	// O que o projeto declara descartável no `.gitignore` não vira trabalho.
@@ -717,10 +717,10 @@ func addIfNew(g *mapx.Graph, root, rel string, cfg *config.Config) {
 	fmt.Printf("● %s [map] — added to the map with its unit\n", rel)
 }
 
-// writtenByAnchors says whether a path is one of the files Anchors writes on its own — the
+// WrittenByAnchors says whether a path is one of the files Anchors writes on its own — the
 // map, its signals and their deltas, the progress, the board's state and events, the renames,
 // the declared marks, the map's write lock —, never a change for the queue.
-func writtenByAnchors(rel string) bool {
+func WrittenByAnchors(rel string) bool {
 	switch {
 	case rel == mapx.DefaultPath, rel == mapx.SignalsFile, scan.IsProgressFile(rel),
 		rel == progress.RenamesFile, strings.HasPrefix(rel, mapx.DefaultPath+".lock"):

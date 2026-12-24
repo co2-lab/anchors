@@ -79,6 +79,12 @@ gates read. The CLI stays the fallback.
 ` + "`anchors mcp --list`" + ` names them. The guides are resources too, at anchors://guide/<topic>.
 ` + "`anchors guide plugin`" + ` gives the details.
 
+Do NOT read with your file tool what Anchors writes while you work: anchors.progress.md,
+anchors.board.yaml, anchors.graph.yaml, its signals, anchors.renames.yaml, .anchors/. They
+change under you, and each change to a file you read comes back as a notice that it changed
+on disk. Ask instead: ` + "`anchors progress`" + `, ` + "`anchors position`" + `, ` + "`anchors board`" + `,
+` + "`anchors queue list`" + `, and the MCP tools — their answer is output, and nothing you read moves.
+
 ## The development flow
 
 ### 0. PREPARE THE MAP AND START THE WATCHER (first thing)

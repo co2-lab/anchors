@@ -302,6 +302,7 @@ func runInit(root string) error {
 		initx.SeedGoverns(cfg, specRel, initx.SpecLayerTags(cfg))
 	}
 	seedMinVersion(cfg, common.Version)
+	initx.SeedManaged(root, cfg)
 	if err := config.Save(cfg, outPath); err != nil {
 		return fmt.Errorf("save: %w", err)
 	}
@@ -309,6 +310,9 @@ func runInit(root string) error {
 		fmt.Printf("⚠  could not write .gitignore: %v — add `.anchors/` to it by hand\n", err)
 	} else if len(added) > 0 {
 		fmt.Printf("✓ .gitignore holds Anchors' working area: %s\n", strings.Join(added, ", "))
+	}
+	for _, tool := range initx.FormattersOverAnchors(root) {
+		fmt.Println("⚠  " + i18n.T("health.formatter_over_anchors", tool))
 	}
 	if headerDest != "" {
 		if os.MkdirAll(filepath.Dir(headerDest), 0o755) == nil && os.WriteFile(headerDest, []byte(headerBody), 0o644) == nil {

@@ -2532,3 +2532,14 @@ func TestMemberDoubles(t *testing.T) {
 		t.Error("no pattern, none")
 	}
 }
+
+func TestManagedBy(t *testing.T) {
+	t.Run("CNFGO-B102: A path matches the managed entry whose globs cover it", func(t *testing.T) {})
+	c := &Config{Managed: []ManagedFiles{{Files: []string{"**/pnpm-lock.yaml"}, By: "pnpm"}}}
+	if m := c.ManagedBy("apps/web/pnpm-lock.yaml"); m == nil || m.By != "pnpm" {
+		t.Errorf("a glob covers it: %+v", m)
+	}
+	if c.ManagedBy("src/a.ts") != nil || (*Config)(nil).ManagedBy("x") != nil {
+		t.Error("nothing else matches")
+	}
+}

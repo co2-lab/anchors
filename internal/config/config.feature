@@ -2,7 +2,7 @@
 # @anchors
 #   code: CNFTC
 #   ref: CNFGO
-#   updated_at: 2026-12-23
+#   updated_at: 2026-12-24
 #   layer: feature
 
 @CNFGO
@@ -732,3 +732,9 @@ Feature: Config — loads the project's anchors.yaml, refuses what it cannot hon
     Given a test importing Settings and Platform from react-native and api by default from ./api
     When its spies on Settings, Date, Platform and api are read
     Then react-native and ./api come with their members, and Date does not
+
+  @CNFGO-B102 @unit-level
+  Scenario: A path matches the managed entry whose globs cover it
+    Given managed: declares **/pnpm-lock.yaml kept by pnpm
+    When apps/web/pnpm-lock.yaml and src/a.ts are looked up
+    Then the first is pnpm's, and the second is no one's

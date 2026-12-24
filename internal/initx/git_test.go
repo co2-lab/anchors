@@ -5,6 +5,7 @@
 package initx
 
 import (
+	"github.com/co2-lab/anchors/internal/config"
 	"os"
 	"path/filepath"
 	"strings"
@@ -263,5 +264,42 @@ func TestEnsureGitignore(t *testing.T) {
 	}
 	if added, _ := EnsureGitignore(other); len(added) != 0 || len(MissingIgnored(other)) != 0 {
 		t.Errorf("a second run adds nothing: %v", added)
+	}
+}
+
+func TestFormattersOverAnchors(t *testing.T) {
+	t.Run("GTSTG-B12: A formatter whose exclusions do not name Anchors' files is named", func(t *testing.T) {})
+	root := t.TempDir()
+	if got := FormattersOverAnchors(root); len(got) != 0 {
+		t.Errorf("no formatter, nothing: %v", got)
+	}
+	os.WriteFile(filepath.Join(root, "biome.json"), []byte(`{"files":{"includes":["**","!anchors.graph.yaml"]}}`), 0o644)
+	os.WriteFile(filepath.Join(root, ".prettierrc"), []byte("{}"), 0o644)
+	if got := strings.Join(FormattersOverAnchors(root), ","); got != "biome,prettier" {
+		t.Errorf("both cover the progress file: %s", got)
+	}
+	os.WriteFile(filepath.Join(root, "biome.json"), []byte(`{"files":{"includes":["**","!anchors.progress.md"]}}`), 0o644)
+	os.WriteFile(filepath.Join(root, ".prettierignore"), []byte("anchors.*\n"), 0o644)
+	if got := FormattersOverAnchors(root); len(got) != 0 {
+		t.Errorf("excluded, nothing: %v", got)
+	}
+}
+
+func TestManagedFound(t *testing.T) {
+	t.Run("GTSTG-B13: Init declares the lockfiles the project holds as managed", func(t *testing.T) {})
+	root := t.TempDir()
+	os.WriteFile(filepath.Join(root, "pnpm-lock.yaml"), []byte("x"), 0o644)
+	os.WriteFile(filepath.Join(root, "go.sum"), []byte("x"), 0o644)
+	cfg := &config.Config{}
+	SeedManaged(root, cfg)
+	var by []string
+	for _, m := range cfg.Managed {
+		by = append(by, m.By+":"+strings.Join(m.Files, ","))
+	}
+	if strings.Join(by, " ") != "pnpm:pnpm-lock.yaml go:go.sum" || cfg.Managed[0].Ask == "" {
+		t.Errorf("the lockfiles found, with their tool and command: %v", cfg.Managed)
+	}
+	if got := ManagedFound(root, cfg); len(got) != 0 {
+		t.Errorf("declared, nothing more found: %v", got)
 	}
 }

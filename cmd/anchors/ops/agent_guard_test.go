@@ -191,3 +191,42 @@ func TestGuard_editTouchesTheHeader(t *testing.T) {
 		t.Errorf("touch asked for: %v", asked)
 	}
 }
+
+func TestGuard_readOfWhatAnchorsWrites(t *testing.T) {
+	t.Run("AGGRG-B10: A read of a file Anchors writes is pointed to the command", func(t *testing.T) {})
+	root := guardProject(t)
+	read := func(file string) *guardOutput {
+		in := guardCall("PostToolUse", root, "")
+		in.Tool = "Read"
+		in.Input.FilePath = file
+		return guard(in, noBrief)
+	}
+	for _, f := range []string{"anchors.progress.md", "anchors.board.yaml", "anchors.graph.yaml", ".anchors/check-all.txt"} {
+		out := read(filepath.Join(root, f))
+		if out == nil || !strings.Contains(out.Specific.Context, "The read went through") || !strings.Contains(out.Specific.Context, f) ||
+			!strings.Contains(out.Specific.Context, "anchors progress") || out.Specific.Decision != "" {
+			t.Errorf("%s: the read passes and the command is named: %+v", f, out)
+		}
+	}
+	if out := read(filepath.Join(root, "src", "a.go")); out != nil {
+		t.Errorf("a project file, no answer: %+v", out)
+	}
+}
+
+func TestGuard_readOfAManagedFile(t *testing.T) {
+	t.Run("AGGRG-B11: A read of a file another tool keeps is pointed to its command", func(t *testing.T) {})
+	root := guardProject(t)
+	b, _ := os.ReadFile(filepath.Join(root, "anchors.yaml"))
+	os.WriteFile(filepath.Join(root, "anchors.yaml"), append(b, []byte("managed:\n  - files: [pnpm-lock.yaml]\n    by: pnpm\n    ask: \"pnpm why <package>\"\n")...), 0o644)
+	in := guardCall("PostToolUse", root, "")
+	in.Tool = "Read"
+	in.Input.FilePath = filepath.Join(root, "pnpm-lock.yaml")
+	out := guard(in, noBrief)
+	if out == nil || !strings.Contains(out.Specific.Context, "The read went through") || !strings.Contains(out.Specific.Context, "pnpm why <package>") || !strings.Contains(out.Specific.Context, "by hand") {
+		t.Errorf("the tool and its command are named: %+v", out)
+	}
+	in.Input.FilePath = filepath.Join(root, "yarn.lock")
+	if out := guard(in, noBrief); out != nil {
+		t.Errorf("an undeclared file, no answer: %+v", out)
+	}
+}

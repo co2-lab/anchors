@@ -228,6 +228,11 @@ type Config struct {
 	// Codes: how the codes of the files are judged beyond their shape (`codes: { unique_stem:
 	// true }`).
 	Codes *CodesConfig `yaml:"codes,omitempty"`
+	// Managed: files another tool writes and keeps — a lockfile, a generated client —, each with
+	// the tool and the command that answers about it. The agents are told to ask the command
+	// and never to edit them by hand (`managed: [{files: [pnpm-lock.yaml], by: pnpm, ask:
+	// "pnpm why <package>"}]`).
+	Managed []ManagedFiles `yaml:"managed,omitempty"`
 	// SectionTitles: o léxico do projeto para as seções de spec, por chave do catálogo
 	// (`contract: "Modelo de Dado"`). Sem isto, o `anchors new` emite os títulos do
 	// framework e as specs nascem em dialeto diferente do dos vizinhos.
@@ -4495,4 +4500,26 @@ type CodesConfig struct {
 // UniqueStem says whether a stem is one unit's alone (`codes.unique_stem`).
 func (c *Config) UniqueStem() bool {
 	return c != nil && c.Codes != nil && c.Codes.UniqueStem
+}
+
+// ManagedFiles is one entry of `managed:`.
+type ManagedFiles struct {
+	Files []string `yaml:"files" path:"glob"` // globs from the project's root
+	By    string   `yaml:"by"`                // the tool that writes them
+	Ask   string   `yaml:"ask,omitempty"`     // the command that answers about them
+}
+
+// ManagedBy is the entry of `managed:` whose globs match the path, or nil.
+func (c *Config) ManagedBy(rel string) *ManagedFiles {
+	if c == nil {
+		return nil
+	}
+	for i, m := range c.Managed {
+		for _, g := range m.Files {
+			if ok, _ := doublestar.Match(g, rel); ok {
+				return &c.Managed[i]
+			}
+		}
+	}
+	return nil
 }
