@@ -12,7 +12,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-var qualityCommandNames = []string{"affected-tests", "brief", "check", "coverage", "doctor", "drift", "history", "keep-evidence", "mutation", "position", "push-review", "ready", "refs", "report", "rule", "stale", "stamp", "status", "test", "touch", "unit", "verify", "where"}
+var qualityCommandNames = []string{"affected-tests", "brief", "check", "coverage", "doctor", "drift", "edit", "history", "keep-evidence", "mutation", "position", "push-review", "read", "ready", "refs", "report", "rule", "stale", "stamp", "status", "test", "touch", "unit", "verify", "where", "write"}
 
 func TestRegisterAddsExactlyTheQualityCommands(t *testing.T) {
 	t.Run("QLCMQ-B01: The quality domain registers exactly its fifteen commands", func(t *testing.T) {})

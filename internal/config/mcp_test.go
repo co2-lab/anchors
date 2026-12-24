@@ -37,7 +37,7 @@ func TestMCPToolsets(t *testing.T) {
 
 func TestMCPToolsets_refused(t *testing.T) {
 	t.Run("MCPXX-E01: An unknown or repeated group refuses the file", func(t *testing.T) {})
-	if _, err := loadMCP(t, "mcp:\n  toolsets: [find, nope]\n"); err == nil || !strings.Contains(err.Error(), `"nope"`) || !strings.Contains(err.Error(), "find, work, units, progress, review") {
+	if _, err := loadMCP(t, "mcp:\n  toolsets: [find, nope]\n"); err == nil || !strings.Contains(err.Error(), `"nope"`) || !strings.Contains(err.Error(), "find, work, units, progress, review, files") {
 		t.Errorf("an unknown group: %v", err)
 	}
 	if _, err := loadMCP(t, "mcp:\n  toolsets: [find, find]\n"); err == nil || !strings.Contains(err.Error(), "named twice") {

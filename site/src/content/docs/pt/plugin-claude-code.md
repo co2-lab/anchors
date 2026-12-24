@@ -42,6 +42,7 @@ plugin as nomeia; `anchors mcp --list` as lista com seus argumentos.
 | `close` | conferir a mensagem, rodar os testes, o check e o `git commit` um a um |
 | `ready` | `anchors ready`, com o andamento mostrado enquanto roda |
 | `judge_pending`, `judge` | `anchors judge` com um relatório de várias linhas escapado para o shell |
+| `read`, `write`, `edit` | o Read, Write e Edit do host quando sessões dividem uma árvore: o hash que `read` devolve faz uma edição sobre uma mudança feita depois ser rebaseada ou recusada (grupo `files`, opcional) |
 
 O projeto escolhe quais grupos são oferecidos (`mcp.toolsets` no `anchors.yaml`; `find` e
 `work` por padrão), já que cada descrição pesa em toda sessão. Cada descrição tem uma frase;

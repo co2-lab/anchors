@@ -69,5 +69,8 @@ Commands of the same family — what tells each apart:
 | [`anchors settings`](/docs/cli/commands/settings/) | This agent's LOCAL configuration — what is its own, not the project's |
 | [`anchors touch`](/docs/cli/commands/touch/) | Bump `updated_at` in the @anchors header of the files that changed |
 | [`anchors snapshot`](/docs/cli/commands/snapshot/) | The copies Anchors keeps of uncommitted work before a command discards it |
+| [`anchors read`](/docs/cli/commands/read/) | Read a file with its hash: the token a write or an edit of it names |
+| [`anchors write`](/docs/cli/commands/write/) | Create a file, or overwrite one with the whole-file hash a read gave |
+| [`anchors edit`](/docs/cli/commands/edit/) | Replace texts in files, against the hash a read gave: all of the changes or none |
 
 <!-- cli-reference:end -->

@@ -25,6 +25,7 @@ var MCPToolsets = []struct{ Name, About string }{
 	{"units", "a rule added to a unit; a unit moved or renamed"},
 	{"progress", "the progress file read, a task marked"},
 	{"review", "whether the branch passes its merge; the judgments awaited, and a verdict"},
+	{"files", "a file read with its hash, and written or edited against it: refused or rebased when someone changed it since"},
 }
 
 // DefaultMCPToolsets are offered when the project names none: finding the way and closing the work.

@@ -2543,3 +2543,14 @@ func TestManagedBy(t *testing.T) {
 		t.Error("nothing else matches")
 	}
 }
+
+func TestMaxWrite(t *testing.T) {
+	t.Run("CNFGO-B103: files.max_write caps one write or edit", func(t *testing.T) {})
+	var cfg Config
+	if err := yaml.Unmarshal([]byte("files:\n  max_write: 2048\n"), &cfg); err != nil {
+		t.Fatal(err)
+	}
+	if cfg.MaxWrite() != 2048 || (&Config{}).MaxWrite() != 0 || (*Config)(nil).MaxWrite() != 0 {
+		t.Errorf("max_write: %d", cfg.MaxWrite())
+	}
+}

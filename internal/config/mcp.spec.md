@@ -1,6 +1,6 @@
 <!-- @anchors
   code: MCPXX
-  updated_at: 2026-12-23
+  updated_at: 2026-12-24
   layer: config
 -->
 # MCP — the groups of tools `anchors mcp` offers
@@ -13,7 +13,7 @@
 
 ```yaml
 mcp:
-  toolsets: [find, work, units, progress, review]
+  toolsets: [find, work, units, progress, review, files]
 ```
 
 ## Domain
@@ -26,7 +26,7 @@ mcp:
 
 | Code | Effect |
 | --- | --- |
-| `MCPXX-B01` | The groups are `find` (where a code lives, who uses a name, what a unit holds), `work` (the tests a change can break, the gates, the commit), `units` (a rule added; a unit moved or renamed), `progress` (the progress file) and `review` (whether the branch passes its merge; the judgments awaited, and a verdict). With no `mcp:` or no `toolsets`, `find` and `work` are offered. (`MCPToolsets`, `MCPToolsetsOn`) |
+| `MCPXX-B01` | The groups are `find` (where a code lives, who uses a name, what a unit holds), `work` (the tests a change can break, the gates, the commit), `units` (a rule added; a unit moved or renamed), `progress` (the progress file), `review` (whether the branch passes its merge; the judgments awaited, and a verdict) and `files` (a file read with its hash, and written or edited against it). With no `mcp:` or no `toolsets`, `find` and `work` are offered. (`MCPToolsets`, `MCPToolsetsOn`) |
 
 ## Errors
 

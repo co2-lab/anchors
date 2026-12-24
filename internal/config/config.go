@@ -233,6 +233,10 @@ type Config struct {
 	// and never to edit them by hand (`managed: [{files: [pnpm-lock.yaml], by: pnpm, ask:
 	// "pnpm why <package>"}]`).
 	Managed []ManagedFiles `yaml:"managed,omitempty"`
+	// Files: the tools that read and write the project's files with a hash between
+	// (`anchors read|write|edit`, the MCP group `files`). MaxWrite caps the bytes one call
+	// writes (`files: {max_write: 1048576}`); 1 MB when unsaid.
+	Files *FilesConfig `yaml:"files,omitempty"`
 	// SectionTitles: o léxico do projeto para as seções de spec, por chave do catálogo
 	// (`contract: "Modelo de Dado"`). Sem isto, o `anchors new` emite os títulos do
 	// framework e as specs nascem em dialeto diferente do dos vizinhos.
@@ -4500,6 +4504,19 @@ type CodesConfig struct {
 // UniqueStem says whether a stem is one unit's alone (`codes.unique_stem`).
 func (c *Config) UniqueStem() bool {
 	return c != nil && c.Codes != nil && c.Codes.UniqueStem
+}
+
+// FilesConfig is `files:`.
+type FilesConfig struct {
+	MaxWrite int `yaml:"max_write,omitempty"`
+}
+
+// MaxWrite is the bytes one write or edit may write; 0 means the default.
+func (c *Config) MaxWrite() int {
+	if c == nil || c.Files == nil {
+		return 0
+	}
+	return c.Files.MaxWrite
 }
 
 // ManagedFiles is one entry of `managed:`.

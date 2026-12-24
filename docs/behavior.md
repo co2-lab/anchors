@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:f66f40969c76dc2a — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:1ba03604576b7e1d — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -2608,6 +2608,8 @@ is what the test proves.
 
 - [Many verdicts in one judge call](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio) `MCSPM-B08`
 
+- [The files tools run read, write and edit, and pass their result on as it is](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio) `MCSPM-B09`
+
 - [Both the map and the config reach the current format](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format) `MGCMM-B01`
 
 - [A missing file is reported and the other still migrates](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format) `MGCMM-B02`
@@ -3418,6 +3420,18 @@ is what the test proves.
 
 - [An unreadable plan is skipped and the rest is listed](layers/comando.md#drftc--drift--the-work-done-under-a-directive-that-changed-since) `DRFTC-E03`
 
+- [read prints the hashes, then the lines numbered](layers/comando.md#flpcs--fileopscommands--anchors-read-write-and-edit-a-projects-files-read-and-written-with-a-hash-in-between) `FLPCS-B01`
+
+- [--json prints the result as the MCP tool gives it](layers/comando.md#flpcs--fileopscommands--anchors-read-write-and-edit-a-projects-files-read-and-written-with-a-hash-in-between) `FLPCS-B05`
+
+- [write takes its content from a file or the flag, creating or overwriting](layers/comando.md#flpcs--fileopscommands--anchors-read-write-and-edit-a-projects-files-read-and-written-with-a-hash-in-between) `FLPCS-B02`
+
+- [write with no content is refused](layers/comando.md#flpcs--fileopscommands--anchors-read-write-and-edit-a-projects-files-read-and-written-with-a-hash-in-between) `FLPCS-E01`
+
+- [edit takes pairs for one file, or --file for each of several](layers/comando.md#flpcs--fileopscommands--anchors-read-write-and-edit-a-projects-files-read-and-written-with-a-hash-in-between) `FLPCS-B03`
+
+- [The project's own and managed files are refused; the header date is set](layers/comando.md#flpcs--fileopscommands--anchors-read-write-and-edit-a-projects-files-read-and-written-with-a-hash-in-between) `FLPCS-B04`
+
 - [The history is the notes of the branch's commits, newest first](layers/comando.md#hstry--history--the-cis-results-commit-by-commit) `HSTRY-B01`
 
 - [A gate's history holds its counts and, when asked, its findings](layers/comando.md#hstry--history--the-cis-results-commit-by-commit) `HSTRY-B02`
@@ -4215,6 +4229,8 @@ is what the test proves.
 - [A double over a member of an imported binding is resolved through the file's imports](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B100`
 
 - [A path matches the managed entry whose globs cover it](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B102`
+
+- [files.max_write caps one write or edit](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B103`
 
 - [The declared containers come back as written, and a missing config has none](layers/config.md#cntnr--containers--what-runs-separately-and-which-layers-run-inside-each) `CNTNR-B01`
 
@@ -7959,6 +7975,28 @@ is what the test proves.
 - [The saved measure forgets what was cleared](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved) `DSKIX-B09`
 
 - [The project's folders are its root and its worktrees](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved) `DSKIX-B10`
+
+- [A path that leaves the root is refused](layers/infra.md#flpss--fileops--read-and-write-a-projects-files-with-a-hash-in-between) `FLPSS-B01`
+
+- [A read gives the lines numbered and the hashes](layers/infra.md#flpss--fileops--read-and-write-a-projects-files-with-a-hash-in-between) `FLPSS-B02`
+
+- [A file that does not exist is refused](layers/infra.md#flpss--fileops--read-and-write-a-projects-files-with-a-hash-in-between) `FLPSS-E01`
+
+- [A write creates, or overwrites with the whole file's hash](layers/infra.md#flpss--fileops--read-and-write-a-projects-files-with-a-hash-in-between) `FLPSS-B03`
+
+- [An edit is checked against the hash: whole file, or the lines read](layers/infra.md#flpss--fileops--read-and-write-a-projects-files-with-a-hash-in-between) `FLPSS-B04`
+
+- [An edit of several files writes all or none](layers/infra.md#flpss--fileops--read-and-write-a-projects-files-with-a-hash-in-between) `FLPSS-B05`
+
+- [Forbidden files and writes over the cap are refused](layers/infra.md#flpss--fileops--read-and-write-a-projects-files-with-a-hash-in-between) `FLPSS-B06`
+
+- [Two calls with the same hash never both pass](layers/infra.md#flpss--fileops--read-and-write-a-projects-files-with-a-hash-in-between) `FLPSS-B07`
+
+- [An applied edit answers its diff and the lines it touched](layers/infra.md#flpss--fileops--read-and-write-a-projects-files-with-a-hash-in-between) `FLPSS-B08`
+
+- [Each call leaves a line per file, refused ones too](layers/infra.md#flpss--fileops--read-and-write-a-projects-files-with-a-hash-in-between) `FLPSS-B09`
+
+- [A lock that cannot be taken refuses the call](layers/infra.md#flpss--fileops--read-and-write-a-projects-files-with-a-hash-in-between) `FLPSS-E02`
 
 - [The move is named by its id or its column](layers/infra.md#flmve--flowmove--whether-a-card-may-make-a-move-of-its-flow) `FLMVE-B01`
 

@@ -42,6 +42,7 @@ plugin names them; `anchors mcp --list` lists them with their arguments.
 | `close` | checking the message, running the tests, the check and `git commit` one by one |
 | `ready` | `anchors ready`, its progress shown while it runs |
 | `judge_pending`, `judge` | `anchors judge` with a multi-line report quoted for the shell |
+| `read`, `write`, `edit` | the host's Read, Write and Edit when sessions share a tree: the hash `read` gives makes an edit over a change made since rebased or refused (group `files`, opt-in) |
 
 The project chooses which groups are offered (`mcp.toolsets` in `anchors.yaml`; `find` and
 `work` by default), since each description weighs on every session. Each description is one

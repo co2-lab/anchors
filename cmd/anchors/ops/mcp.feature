@@ -68,3 +68,9 @@ Feature: MCPServer — anchors mcp, Anchors as MCP tools over stdio
     When the calls are answered
     Then the first runs "judge --from-file" once, over a file of one JSON line per verdict that is removed after the run
     And the other two are tool errors that run nothing
+
+  @MCSPM-B09 @unit-level
+  Scenario: The files tools run read, write and edit, and pass their result on as it is
+    Given a server of the files group whose edit answers a conflict
+    When read, edit with file, edit with file and files, and write are called
+    Then read runs with its range, edit names its file as --file and passes its hash in the request file, the conflict keeps its structured result, file and files together run nothing, and write passes its content through a file

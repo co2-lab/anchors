@@ -669,7 +669,7 @@ every session, so the project offers the groups its agents use:
 
 ```yaml
 mcp:
-  toolsets: [find, work, units, progress, review]   # default: find, work
+  toolsets: [find, work, units, progress, review, files]   # default: find, work
 ```
 
 | Group | Tools | For |
@@ -679,10 +679,18 @@ mcp:
 | `units` | `rule_add`, `unit_move`, `unit_rename` | a rule added; a unit moved or renamed |
 | `progress` | `progress` | the progress file read, a task marked |
 | `review` | `ready`, `judge_pending`, `judge` | whether the branch passes its merge; the judgments awaited |
+| `files` | `read`, `write`, `edit` | a file read with its hash, and written or edited against it: refused or rebased when someone changed it since (opt-in, see below) |
 
 An unknown group refuses the file. The guides take no tool: they are the server's resources
 (`anchors://guide/<topic>`), read when wanted. `anchors mcp --list` marks the tools offered
 here, and `anchors mcp --toolsets a,b` overrides the groups for a single host.
+
+The `files` group is for projects where several sessions share a tree. `read` gives a hash: the whole file's, or with `offset`/`limit` the lines read. `edit` and `write` name it:
+- With the whole file's hash, the file must be as read.
+- With a range's, only the lines read must be: changes elsewhere pass, lines added above move them (`rebased`), and the edit changes only text inside them.
+- Anything else is a `conflict`, answered with what the file holds there now. Nothing is laid over another session's change.
+
+Several files in one `edit` are written all or none. Anchors' own files and the `managed:` ones are refused, and the header's `updated_at` is set in the same write. Each call leaves a JSON line per file in `.anchors/edits.jsonl` (`session` from `ANCHORS_SESSION`). The CLI is the same: `anchors read | write | edit`, with texts in single quotes or in a file.
 
 ---
 
@@ -1260,6 +1268,8 @@ You probably won't need these early on.
 | `rule_types` | the identity-code letter vocabulary (`B` for rule, `I` for invariant…) |
 | `code_lengths` | how many letters an identity code has (default: 5) |
 | `codes` | `unique_stem: true` — a code whose stem another unit's codes share is a divergence of `code-conforms`, and `anchors code fix` rewrites it (default: off) |
+| `managed` | files another tool keeps (`- files: [pnpm-lock.yaml]`, `by: pnpm`, `ask: "pnpm why <package>"`): the plugin points a Read of one to `ask`, `edit`/`write` refuse it, `anchors doctor` names undeclared lockfiles (`managed-undeclared`) |
+| `files` | `max_write: 1048576` — the bytes one `write` or `edit` call may write (default: 1 MB) |
 | `obligations` | regulatory duties (GDPR, retention) and which nodes are subject to them |
 | `contracts` | external contracts whose status must be declared |
 | `regimes` | what each layer regime is expected to be |

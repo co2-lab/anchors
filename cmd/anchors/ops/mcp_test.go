@@ -372,3 +372,48 @@ func TestMCP_judgeVerdicts(t *testing.T) {
 		}
 	}
 }
+
+func TestMCP_filesTools(t *testing.T) {
+	t.Run("MCSPM-B09: The files tools run read, write and edit, and pass their result on as it is", func(t *testing.T) {})
+	var mu sync.Mutex
+	ran := map[string][]string{} // the calls run at once: each by its command
+	input := map[string]string{}
+	s := &mcpServer{tools: toolsFor([]string{"files"}), run: func(_ context.Context, argv []string, _ func(string)) (string, error) {
+		mu.Lock()
+		defer mu.Unlock()
+		ran[argv[0]] = argv
+		if b, err := os.ReadFile(argv[len(argv)-1]); err == nil {
+			input[argv[0]] = string(b)
+		}
+		if argv[0] == "edit" {
+			return `{"content":[{"type":"text","text":"✗ conflict"}],"structuredContent":{"protocol":"anchors.edit/v1","results":[{"path":"a.go","outcome":"conflict"}]},"isError":true}`, errors.New("exit status 1")
+		}
+		return `{"content":[{"type":"text","text":"ok"}],"structuredContent":{"protocol":"anchors.read/v1"},"isError":false}`, nil
+	}}
+	calls := []string{
+		`{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"read","arguments":{"file":"a.go","offset":3,"limit":2,"hash_only":true}}}`,
+		`{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"edit","arguments":{"file":"a.go","hash":"h1","edits":[{"old_text":"x","new_text":"y"}]}}}`,
+		`{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"edit","arguments":{"file":"a.go","files":["b.go"],"edits":[{"old_text":"x","new_text":"y"}]}}}`,
+		`{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"write","arguments":{"file":"n.go","content":"package n"}}}`,
+	}
+	got, _ := serveLines(t, s, strings.NewReader(strings.Join(calls, "\n")+"\n"))
+	if len(ran) != 3 {
+		t.Fatalf("three runs (file and files together run nothing): %q", ran)
+	}
+	if strings.Join(ran["read"], " ") != "read a.go --json --offset 3 --limit 2 --hash-only" {
+		t.Errorf("read: %q", ran["read"])
+	}
+	if strings.Join(ran["edit"][:5], " ") != "edit --file a.go --json --request-file" || !strings.Contains(input["edit"], `"hashes":{"a.go":"h1"}`) {
+		t.Errorf("edit names its file on the command line: %q %s", ran["edit"], input["edit"])
+	}
+	r := got[1]["result"].(map[string]any)
+	if r["isError"] != true || r["structuredContent"].(map[string]any)["protocol"] != "anchors.edit/v1" {
+		t.Errorf("a refused edit keeps its structured result: %v", r)
+	}
+	if got[2]["result"].(map[string]any)["isError"] != true {
+		t.Error("file and files together is an error")
+	}
+	if w := ran["write"]; len(w) < 4 || strings.Join(w[:4], " ") != "write n.go --json --content-file" || input["write"] != "package n" {
+		t.Errorf("write passes its content through a file: %q %q", w, input["write"])
+	}
+}

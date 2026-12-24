@@ -181,6 +181,7 @@ patterns a spec governs.
 | `CNFGO-B94` | A gate declared `enabled: false` does not run — it is dropped at load —, no catalog suggestion names it again, and `Save` writes its declaration back as it was. (`GateDisabled`) |
 | `CNFGO-B95` | A rule's number in its code is two digits up to 99 and three from 100 — `CODE-B01` … `CODE-B999` —, never three with a leading zero; it is one pattern every reader of the grammar uses, and a reader with no boundary after the number reads the three digits whole. (`RuleNumber`) |
 | `CNFGO-B102` | `managed:` lists files another tool writes and keeps, each entry with its globs (`files`), the tool (`by`) and the command that answers about them (`ask`); a path is the entry's whose glob covers it, and none otherwise. (`ManagedFiles`, `ManagedBy`) |
+| `CNFGO-B103` | `files.max_write` caps the bytes one `write` or `edit` call writes. With no `files:`, or no `max_write`, the cap is the tools' default of 1 MB. (`Files`, `MaxWrite`) |
 | `CNFGO-B96` | `verify.fail_fast: true` turns fail-fast on for the automatic phases; off unless declared. (`Verify`, `VerifyFailFast`) |
 | `CNFGO-B97` | `judgment_batch` is how many judgments asked again because their ruler changed a check queues per gate: 20 when undeclared, no limit at 0 or below. (`JudgmentBatchSize`) |
 | `CNFGO-B98` | `process.before_plan` lists, in order, the codes of the project's flows that run between adoption and the plan; with no `process:` block there are none. (`BeforePlanFlows`) |

@@ -19,7 +19,10 @@ The tools come in groups, and the project offers the ones its agents use — eac
 weighs on every session of a host that lists the tools up front:
 
     mcp:
-      toolsets: [find, work, units, progress, review]   # default: find, work
+      toolsets: [find, work, units, progress, review, files]   # default: find, work
+
+files (read, write, edit) reads a file with its hash and writes against it: an edit over a
+change made since the read is rebased or refused. Opt-in, for trees several sessions share.
 
 --toolsets takes the place of the project's groups. The guides are resources
 (anchors://guide/<topic>): read when wanted, weighing on no session before. A long tool (the

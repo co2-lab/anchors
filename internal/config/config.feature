@@ -738,3 +738,9 @@ Feature: Config — loads the project's anchors.yaml, refuses what it cannot hon
     Given managed: declares **/pnpm-lock.yaml kept by pnpm
     When apps/web/pnpm-lock.yaml and src/a.ts are looked up
     Then the first is pnpm's, and the second is no one's
+
+  @CNFGO-B103 @unit-level
+  Scenario: files.max_write caps one write or edit
+    Given an anchors.yaml with files.max_write 2048, and one with no files
+    When MaxWrite is asked
+    Then it is 2048, and 0 (the default) with no files

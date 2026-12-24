@@ -92,6 +92,10 @@
     "slug": "docs/cli/commands/drop"
   },
   {
+    "label": "anchors edit",
+    "slug": "docs/cli/commands/edit"
+  },
+  {
     "label": "anchors escalate",
     "slug": "docs/cli/commands/escalate"
   },
@@ -232,6 +236,10 @@
     "slug": "docs/cli/commands/radar"
   },
   {
+    "label": "anchors read",
+    "slug": "docs/cli/commands/read"
+  },
+  {
     "label": "anchors ready",
     "slug": "docs/cli/commands/ready"
   },
@@ -358,5 +366,9 @@
   {
     "label": "anchors workflow-guard",
     "slug": "docs/cli/commands/workflow-guard"
+  },
+  {
+    "label": "anchors write",
+    "slug": "docs/cli/commands/write"
   }
 ]

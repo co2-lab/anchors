@@ -674,7 +674,7 @@ cada descrição em toda sessão, então o projeto oferece os grupos que os agen
 
 ```yaml
 mcp:
-  toolsets: [find, work, units, progress, review]   # padrão: find, work
+  toolsets: [find, work, units, progress, review, files]   # padrão: find, work
 ```
 
 | Grupo | Ferramentas | Para |
@@ -684,10 +684,18 @@ mcp:
 | `units` | `rule_add`, `unit_move`, `unit_rename` | uma regra acrescentada; uma unidade movida ou renomeada |
 | `progress` | `progress` | o arquivo de progresso lido, uma tarefa marcada |
 | `review` | `ready`, `judge_pending`, `judge` | se a branch passa no merge; os julgamentos aguardados |
+| `files` | `read`, `write`, `edit` | um arquivo lido com seu hash, e escrito ou editado contra ele: recusado ou rebaseado quando alguém o mudou depois (opcional, ver abaixo) |
 
 Um grupo desconhecido faz o arquivo ser recusado. Os guias não ocupam ferramenta: são recursos
 do servidor (`anchors://guide/<tópico>`), lidos quando preciso. O `anchors mcp --list` marca as
 ferramentas oferecidas aqui, e `anchors mcp --toolsets a,b` troca os grupos para um único host.
+
+O grupo `files` é para projetos em que várias sessões dividem uma árvore. `read` devolve um hash: o do arquivo inteiro, ou com `offset`/`limit` o das linhas lidas. `edit` e `write` o informam:
+- Com o hash do arquivo inteiro, o arquivo precisa estar como foi lido.
+- Com o de um trecho, só as linhas lidas precisam: mudanças em outro lugar passam, linhas acrescentadas acima as deslocam (`rebased`), e a edição só muda texto dentro delas.
+- Fora disso é `conflict`, respondido com o que o arquivo tem ali agora. Nada é escrito por cima da mudança de outra sessão.
+
+Vários arquivos num `edit` são escritos todos ou nenhum. Os arquivos do próprio Anchors e os do `managed:` são recusados, e o `updated_at` do cabeçalho é posto na mesma escrita. Cada chamada deixa uma linha JSON por arquivo em `.anchors/edits.jsonl` (`session` vem de `ANCHORS_SESSION`). A CLI é a mesma: `anchors read | write | edit`, com os textos entre aspas simples ou num arquivo.
 
 ---
 
@@ -1270,6 +1278,8 @@ Você provavelmente não vai precisar destes no começo.
 | `rule_types` | o vocabulário de letras do código de identidade (`B` de regra, `I` de invariante…) |
 | `code_lengths` | quantas letras tem um código de identidade (default: 5) |
 | `codes` | `unique_stem: true` — um código cujo radical outra unidade também usa é divergência do `code-conforms`, e o `anchors code fix` o reescreve (default: desligado) |
+| `managed` | arquivos que outra ferramenta mantém (`- files: [pnpm-lock.yaml]`, `by: pnpm`, `ask: "pnpm why <pacote>"`): o plugin aponta um Read deles para o `ask`, `edit`/`write` os recusam, `anchors doctor` nomeia lockfiles não declarados (`managed-undeclared`) |
+| `files` | `max_write: 1048576` — os bytes que uma chamada de `write` ou `edit` pode escrever (padrão: 1 MB) |
 | `obligations` | deveres regulatórios (LGPD, retenção) e quais nós estão sujeitos a eles |
 | `contracts` | contratos externos cujo status precisa ser declarado |
 | `regimes` | o que se espera de cada regime de camada |

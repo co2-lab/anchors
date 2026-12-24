@@ -85,6 +85,13 @@ change under you, and each change to a file you read comes back as a notice that
 on disk. Ask instead: ` + "`anchors progress`" + `, ` + "`anchors position`" + `, ` + "`anchors board`" + `,
 ` + "`anchors queue list`" + `, and the MCP tools — their answer is output, and nothing you read moves.
 
+When the project offers the files group (read, write, edit), read and edit through it: read
+gives a hash, and an edit names it. Read a range (offset/limit) of what you will change: the
+edit then passes changes others made elsewhere in the file, and is refused only when they
+changed the lines you read — answered with what is there now, to read again. Chain edits with
+the hash each one returns. On the shell, ` + "`anchors read|write|edit`" + ` do the same; put texts
+in single quotes or in a file.
+
 ## The development flow
 
 ### 0. PREPARE THE MAP AND START THE WATCHER (first thing)

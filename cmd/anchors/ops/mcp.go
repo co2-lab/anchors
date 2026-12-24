@@ -34,6 +34,9 @@ type mcpTool struct {
 	Long        bool   // runs long enough to report progress and be cancelled
 	Params      []mcpParam
 	Argv        func(args map[string]any) ([]string, error)
+	// Raw: the command, run with --json, prints the tool's result itself (content,
+	// structuredContent, isError), passed on as it is — refused or not.
+	Raw bool
 	// Input, when it gives bytes, is written to a temporary file whose path ends the command
 	// line, removed after the run: what is too long or too structured for an argument (a list
 	// of verdicts, each with a report).
@@ -197,6 +200,114 @@ func mcpTools() []mcpTool {
 			Params:      []mcpParam{unit, {Name: "name", Type: "string", Description: "the new name, not a path", Required: true}},
 			Argv: func(a map[string]any) ([]string, error) {
 				return two(a, "unit", "name", func(u, n string) []string { return []string{"unit", "rename", u, n} })
+			},
+		},
+		{
+			Name: "read", Toolset: "files", Raw: true,
+			Description: "A file's numbered lines, or a range of them, with the hash a write or an edit of it names.",
+			When:        "instead of the host's Read, when the edit will go through edit or write: the hash it gives makes an edit over someone else's change refused or rebased",
+			Params: []mcpParam{
+				{Name: "file", Type: "string", Description: "the path, relative to the root or absolute inside it", Required: true},
+				{Name: "offset", Type: "integer", Description: "the first line (1-based)"},
+				{Name: "limit", Type: "integer", Description: "how many lines"},
+				{Name: "hash_only", Type: "boolean", Description: "the hashes alone, not the content"},
+			},
+			Argv: func(a map[string]any) ([]string, error) {
+				f, err := need(a, "file")
+				if err != nil {
+					return nil, err
+				}
+				argv := []string{"read", f, "--json"}
+				for _, k := range []string{"offset", "limit"} {
+					if v, ok := a[k]; ok {
+						argv = append(argv, "--"+k, fmt.Sprint(v))
+					}
+				}
+				if b, _ := a["hash_only"].(bool); b {
+					argv = append(argv, "--hash-only")
+				}
+				return argv, nil
+			},
+		},
+		{
+			Name: "write", Toolset: "files", Raw: true,
+			Description: "Create a file, or overwrite one with the whole-file hash read gave.",
+			When:        "instead of the host's Write",
+			Params: []mcpParam{
+				{Name: "file", Type: "string", Description: "the path, relative to the root or absolute inside it", Required: true},
+				{Name: "content", Type: "string", Description: "the whole content", Required: true},
+				{Name: "hash", Type: "string", Description: "the whole-file hash read gave; none creates a file that does not exist"},
+			},
+			Argv: func(a map[string]any) ([]string, error) {
+				f, err := need(a, "file")
+				if err != nil {
+					return nil, err
+				}
+				if _, ok := a["content"].(string); !ok {
+					return nil, fmt.Errorf("the argument %q is required", "content")
+				}
+				argv := []string{"write", f, "--json"}
+				if h := str(a, "hash"); h != "" {
+					argv = append(argv, "--hash", h)
+				}
+				return append(argv, "--content-file"), nil
+			},
+			Input: func(a map[string]any) ([]byte, error) {
+				c, _ := a["content"].(string)
+				return []byte(c), nil
+			},
+		},
+		{
+			Name: "edit", Toolset: "files", Raw: true,
+			Description: "Replace texts in one file (file) or several (files), against the hash read gave of each: all or none, rebased when the file changed elsewhere.",
+			When:        "instead of the host's Edit: an edit over a change made since the read is rebased or refused, never laid over it",
+			Params: []mcpParam{
+				{Name: "file", Type: "string", Description: "the one file to edit (or files)"},
+				{Name: "hash", Type: "string", Description: "with file: the hash read gave, of the file or of the lines read"},
+				{Name: "files", Type: "array", Description: "the files a several-file edit may write, explicit paths (or file)"},
+				{Name: "hashes", Type: "object", Description: "with files: {path: hash}"},
+				{Name: "edits", Type: "array", Description: "the changes in order: {old_text, new_text, replace_all}, and file with files", Required: true,
+					Items: map[string]any{"type": "object", "properties": map[string]any{
+						"file": map[string]any{"type": "string"}, "old_text": map[string]any{"type": "string"},
+						"new_text": map[string]any{"type": "string"}, "replace_all": map[string]any{"type": "boolean"}},
+						"required": []string{"old_text", "new_text"}}},
+			},
+			Argv: func(a map[string]any) ([]string, error) {
+				one := str(a, "file")
+				many, _ := a["files"].([]any)
+				switch {
+				case one != "" && len(many) > 0:
+					return nil, fmt.Errorf("file or files, not both")
+				case one != "":
+					return []string{"edit", "--file", one, "--json", "--request-file"}, nil
+				case len(many) > 0:
+					argv := []string{"edit"}
+					for _, f := range many {
+						s, ok := f.(string)
+						if !ok || strings.TrimSpace(s) == "" {
+							return nil, fmt.Errorf("files holds paths, as strings")
+						}
+						argv = append(argv, "--file", s)
+					}
+					return append(argv, "--json", "--request-file"), nil
+				}
+				return nil, fmt.Errorf("give file, or files")
+			},
+			Input: func(a map[string]any) ([]byte, error) {
+				edits, _ := a["edits"].([]any)
+				if len(edits) == 0 {
+					return nil, fmt.Errorf("the argument %q is required", "edits")
+				}
+				hashes, _ := a["hashes"].(map[string]any)
+				if one := str(a, "file"); one != "" {
+					for _, e := range edits {
+						if m, ok := e.(map[string]any); ok {
+							m["file"] = one
+						}
+					}
+					hashes = map[string]any{one: str(a, "hash")}
+				}
+				return json.Marshal(map[string]any{"hashes": hashes, "edits": edits})
 			},
 		},
 		{
@@ -619,6 +730,13 @@ func (s *mcpServer) call(ctx context.Context, m rpcMessage) (any, *rpcError) {
 			}
 		}
 		text, err := s.run(ctx, argv, progress)
+		if t.Raw && ctx.Err() == nil {
+			var res map[string]any
+			line, _, _ := strings.Cut(strings.TrimSpace(text), "\n")
+			if json.Unmarshal([]byte(line), &res) == nil {
+				return res, nil
+			}
+		}
 		if ctx.Err() != nil {
 			return toolText(strings.TrimSpace(text+"\ncancelled: anchors "+strings.Join(argv, " ")+" was stopped"), true), nil
 		}
@@ -742,7 +860,10 @@ The tools come in groups, and the project offers the ones its agents use — eac
 weighs on every session of a host that lists the tools up front:
 
     mcp:
-      toolsets: [find, work, units, progress, review]   # default: find, work
+      toolsets: [find, work, units, progress, review, files]   # default: find, work
+
+files (read, write, edit) reads a file with its hash and writes against it: an edit over a
+change made since the read is rebased or refused. Opt-in, for trees several sessions share.
 
 --toolsets takes the place of the project's groups. The guides are resources
 (anchors://guide/<topic>): read when wanted, weighing on no session before. A long tool (the

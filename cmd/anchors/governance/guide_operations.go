@@ -234,7 +234,9 @@ for it. It needs the anchors CLI on PATH; without it, the plugin does nothing.
   - ` + "`close`" + `: what is staged closed in one call — the message, the tests, the gates, the commit.
   - ` + "`ready`" + `, ` + "`judge_pending`" + `, ` + "`judge`" + `: whether the branch passes its merge; the judgments awaited, and a verdict.
   The project offers the groups its agents use — ` + "`mcp.toolsets`" + ` in anchors.yaml: find (where, refs,
-  unit_show), work (test_changed, check, close), units, progress, review; find and work by default.
+  unit_show), work (test_changed, check, close), units, progress, review, files; find and work by default.
+  - ` + "`read`" + `, ` + "`write`" + `, ` + "`edit`" + ` (files, opt-in): a file read with its hash, and written or edited against it
+    — an edit over another session's change since the read is rebased or refused, never laid over it.
   The long tools report progress and stop when cancelled; the guides are resources,
   ` + "`anchors://guide/<topic>`" + `. Each tool is one permission rule for the host, with no command line to allow.
 - Skills: ` + "`/anchors:tools`" + ` (which tool instead of grep, Read or a chain of commands), ` + "`/anchors:find`" + `, ` + "`/anchors:ready`" + `, ` + "`/anchors:why`" + `, ` + "`/anchors:msg`" + `, ` + "`/anchors:retest`" + `,

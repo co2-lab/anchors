@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:1a81828b4f44e04d — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:d24ff68ad78c7882 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2864,6 +2864,8 @@ in `layers/`.
 
 - [MCSPM-B08 — The `judge` tool takes `verdicts`, a list of {target, gate, verdict, reason}, in place of the single verdict's arguments: each item is written as one JSON line of a temporary file, the call runs `judge --from-file <file>` — validated whole, all or none — and the file is removed after; an empty list, or a single verdict's argument beside the list, is an error that runs nothing. (`Input`, `call`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
 
+- [MCSPM-B09 — The `files` group offers `read`, `write` and `edit`, which run `anchors read`, `anchors write` and `anchors edit` with `--json`. The command prints the tool's result itself (`content`, `structuredContent`, `isError`), and it is passed on as it is, refused or not. `edit` takes `file` with `hash`, or `files` with `hashes`, plus its `edits`. Each path goes on the command line as `--file`, and the hashes and texts go in a request file. `file` and `files` together are an error that runs nothing. `write` passes its `content` through a file. (`Raw`, `mcpTools`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
+
 - [MCSPM-E01 — A line is not JSON, a method is unknown, or a tool is unknown.](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
 
 - [MCSPM-E02 — A tool's required argument is missing.](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
@@ -3740,6 +3742,20 @@ in `layers/`.
 
 - [DRFTC-E03 — A plan that cannot be read, a target the map does not hold, or a progress file that does not parse.](layers/comando.md#drftc--drift--the-work-done-under-a-directive-that-changed-since)
 
+### [FLPCS — FileOpsCommands — `anchors read`, `write` and `edit`: a project's files read and written with a hash in between](layers/comando.md#flpcs--fileopscommands--anchors-read-write-and-edit-a-projects-files-read-and-written-with-a-hash-in-between)
+
+- [FLPCS-B01 — `anchors read <file>` prints the file's hash, and the range's hash with `--offset`/`--limit`, then the lines numbered. `--hash-only` prints the hashes alone. An image comes as an image block under `--json`. (`newReadCmd`)](layers/comando.md#flpcs--fileopscommands--anchors-read-write-and-edit-a-projects-files-read-and-written-with-a-hash-in-between)
+
+- [FLPCS-B02 — `anchors write <file>` takes its content from `--content-file` or `--content`, and refuses a call that gives neither. It creates the file with no `--hash`, and overwrites it with the whole file's `--hash`. (`newWriteCmd`)](layers/comando.md#flpcs--fileopscommands--anchors-read-write-and-edit-a-projects-files-read-and-written-with-a-hash-in-between)
+
+- [FLPCS-B03 — `anchors edit <file> --hash H --old X --new Y` applies the `--old`/`--new` pairs in order, and refuses unpaired ones. Several files at once take `--file` for each, plus `--hashes-file` and `--edits-file`, or a `--request-file` holding both. A change whose file no `--file` names refuses the whole call, so the command line names every file the call may write. One file as the argument together with `--file` is refused. (`newEditCmd`)](layers/comando.md#flpcs--fileopscommands--anchors-read-write-and-edit-a-projects-files-read-and-written-with-a-hash-in-between)
+
+- [FLPCS-B04 — Anchors' own files (the map, its signals, the progress, the renames, anything under `.anchors/`) are refused, pointing to their commands. A file `managed:` declares is refused, naming its tool and the command that answers about it. A call is capped at `files.max_write` bytes, 1 MB when unsaid. The header's `updated_at` is set to today in the same write, as `anchors touch` would. (`fileopsPolicy`)](layers/comando.md#flpcs--fileopscommands--anchors-read-write-and-edit-a-projects-files-read-and-written-with-a-hash-in-between)
+
+- [FLPCS-B05 — `--json` prints the result as the MCP tool gives it: `content`, with the summary, the touched lines and the diff; `structuredContent` (`anchors.read/v1`, or `anchors.edit/v1` with one result per file); and `isError`, true when a file was refused or in conflict. A refused or conflicting call ends with exit 1. Each write and edit is logged, refused ones too. (`printAnswer`, `answerOf`)](layers/comando.md#flpcs--fileopscommands--anchors-read-write-and-edit-a-projects-files-read-and-written-with-a-hash-in-between)
+
+- [FLPCS-E01 — `anchors write` with neither `--content-file` nor `--content`](layers/comando.md#flpcs--fileopscommands--anchors-read-write-and-edit-a-projects-files-read-and-written-with-a-hash-in-between)
+
 ### [HSTRY — History — the CI's results commit by commit](layers/comando.md#hstry--history--the-cis-results-commit-by-commit)
 
 - [HSTRY-B01 — The history is the notes of the last `--limit` first-parent commits of `--ref`, newest first; a commit with no note is left out. (`readHistory`)](layers/comando.md#hstry--history--the-cis-results-commit-by-commit)
@@ -4554,6 +4570,8 @@ in `layers/`.
 
 - [CNFGO-B102 — `managed:` lists files another tool writes and keeps, each entry with its globs (`files`), the tool (`by`) and the command that answers about them (`ask`); a path is the entry's whose glob covers it, and none otherwise. (`ManagedFiles`, `ManagedBy`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
+- [CNFGO-B103 — `files.max_write` caps the bytes one `write` or `edit` call writes. With no `files:`, or no `max_write`, the cap is the tools' default of 1 MB. (`Files`, `MaxWrite`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+
 - [CNFGO-B96 — `verify.fail_fast: true` turns fail-fast on for the automatic phases; off unless declared. (`Verify`, `VerifyFailFast`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-B97 — `judgment_batch` is how many judgments asked again because their ruler changed a check queues per gate: 20 when undeclared, no limit at 0 or below. (`JudgmentBatchSize`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
@@ -4764,7 +4782,7 @@ in `layers/`.
 
 ### [MCPXX — MCP — the groups of tools `anchors mcp` offers](layers/config.md#mcpxx--mcp--the-groups-of-tools-anchors-mcp-offers)
 
-- [MCPXX-B01 — The groups are `find` (where a code lives, who uses a name, what a unit holds), `work` (the tests a change can break, the gates, the commit), `units` (a rule added; a unit moved or renamed), `progress` (the progress file) and `review` (whether the branch passes its merge; the judgments awaited, and a verdict). With no `mcp:` or no `toolsets`, `find` and `work` are offered. (`MCPToolsets`, `MCPToolsetsOn`)](layers/config.md#mcpxx--mcp--the-groups-of-tools-anchors-mcp-offers)
+- [MCPXX-B01 — The groups are `find` (where a code lives, who uses a name, what a unit holds), `work` (the tests a change can break, the gates, the commit), `units` (a rule added; a unit moved or renamed), `progress` (the progress file), `review` (whether the branch passes its merge; the judgments awaited, and a verdict) and `files` (a file read with its hash, and written or edited against it). With no `mcp:` or no `toolsets`, `find` and `work` are offered. (`MCPToolsets`, `MCPToolsetsOn`)](layers/config.md#mcpxx--mcp--the-groups-of-tools-anchors-mcp-offers)
 
 - [MCPXX-E01 — A group the server does not know, or a group named twice.](layers/config.md#mcpxx--mcp--the-groups-of-tools-anchors-mcp-offers)
 
@@ -8799,6 +8817,30 @@ in `layers/`.
 - [DSKIX-X01 — Measuring removes nothing: removing is the clearing's alone.](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
 
 - [DSKIX-X02 — Does not know any stack's outputs.](layers/infra.md#dskix--disk--what-a-project-holds-on-disk-measured-and-saved)
+
+### [FLPSS — FileOps — read and write a project's files with a hash in between](layers/infra.md#flpss--fileops--read-and-write-a-projects-files-with-a-hash-in-between)
+
+- [FLPSS-B01 — A path is taken relative to the root, or absolute inside it. A path that leaves the root is refused, whether through `..`, by being absolute elsewhere, or through a link. The resolved path, relative to the root, is the one written and the one answered. (`Resolve`)](layers/infra.md#flpss--fileops--read-and-write-a-projects-files-with-a-hash-in-between)
+
+- [FLPSS-B02 — A read gives the file's lines numbered and the whole file's hash. With an offset or a limit, it gives only those lines, plus the range's hash `L<from>-<to>:<hex>`. An image comes whole, with its MIME type. A notebook comes as its cells, each with its source and text outputs. (`Read`, `RangeHash`, `notebookText`)](layers/infra.md#flpss--fileops--read-and-write-a-projects-files-with-a-hash-in-between)
+
+- [FLPSS-B03 — A write with no hash creates the file, and refuses one that exists. A write with the whole file's hash overwrites the file, refuses a range's hash, and is a conflict when the file changed since. (`Write`)](layers/infra.md#flpss--fileops--read-and-write-a-projects-files-with-a-hash-in-between)
+
+- [FLPSS-B04 — An edit replaces each old text by its new one, in order. Each old text must be found once, or everywhere with `replace_all`. With the whole file's hash, the file must be as read, or it is a conflict. With a range's hash, the lines read are found by their hash wherever they are now: lines added or removed above move them, and the edit is rebased. The changes are made inside those lines only, and a text outside them is refused as not read. Lines read that changed are a conflict, answered with what the file holds around them now. An edit with no hash is refused, pointing to a read. (`Edit`, `decide`, `findWindow`)](layers/infra.md#flpss--fileops--read-and-write-a-projects-files-with-a-hash-in-between)
+
+- [FLPSS-B05 — An edit of several files writes all of them or none. When one file is refused or in conflict, the others are refused with that reason, and nothing is written. (`Edit`)](layers/infra.md#flpss--fileops--read-and-write-a-projects-files-with-a-hash-in-between)
+
+- [FLPSS-B06 — A file the caller forbids is refused with the caller's reason. So is a call whose content, or whose summed new texts, exceed the cap (1 MB by default). (`Policy`, `DefaultMaxWrite`)](layers/infra.md#flpss--fileops--read-and-write-a-projects-files-with-a-hash-in-between)
+
+- [FLPSS-B07 — The writes and edits of a project run one at a time, under a lock. The check of a hash and the write it lets through are one step: two calls with the same hash never both pass. Each file is written whole and atomically, keeping its mode. (`lock`, `writeAtomic`)](layers/infra.md#flpss--fileops--read-and-write-a-projects-files-with-a-hash-in-between)
+
+- [FLPSS-B08 — Each applied write or edit answers the lines it added and removed, its unified diff, and the touched lines numbered with their context. (`Diff`, `countDiff`, `touched`)](layers/infra.md#flpss--fileops--read-and-write-a-projects-files-with-a-hash-in-between)
+
+- [FLPSS-B09 — Each call leaves one JSON line per file in `.anchors/edits.jsonl`, refused ones too: the time, the session (`ANCHORS_SESSION`, or null when unset), the tool, the path, the outcome, the reason, both hashes, and the lines added and removed. (`Log`)](layers/infra.md#flpss--fileops--read-and-write-a-projects-files-with-a-hash-in-between)
+
+- [FLPSS-E01 — The file to read or edit does not exist](layers/infra.md#flpss--fileops--read-and-write-a-projects-files-with-a-hash-in-between)
+
+- [FLPSS-E02 — The lock cannot be taken](layers/infra.md#flpss--fileops--read-and-write-a-projects-files-with-a-hash-in-between)
 
 ### [FLMVE — FlowMove — whether a card may make a move of its flow](layers/infra.md#flmve--flowmove--whether-a-card-may-make-a-move-of-its-flow)
 

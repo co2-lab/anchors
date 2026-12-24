@@ -26,6 +26,9 @@ func Register(root *cobra.Command) {
 	root.AddCommand(newMutationCmd())
 	root.AddCommand(newStampCmd())
 	root.AddCommand(newTouchCmd())
+	root.AddCommand(newReadCmd())
+	root.AddCommand(newWriteCmd())
+	root.AddCommand(newEditCmd())
 	root.AddCommand(newKeepEvidenceCmd())
 	root.AddCommand(newPushReviewCmd())
 }
