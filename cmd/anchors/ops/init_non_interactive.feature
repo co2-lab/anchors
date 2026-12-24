@@ -2,7 +2,7 @@
 # @anchors
 #   code: INIFN
 #   ref: ININT
-#   updated_at: 2026-12-10
+#   updated_at: 2026-12-24
 #   layer: feature
 
 @ININT
@@ -46,7 +46,7 @@ Feature: InitNonInteractive — the init that an agent answers with flags: it as
   @ININT-B06 @unit-level
   Scenario: Defaults writes when asked to
     Given an empty directory
-    When init runs with --defaults only
+    When init runs with --defaults and the work mode, the gate blocking and the severity
     Then it writes a configuration that loads
 
   @ININT-B08 @unit-level
@@ -119,3 +119,17 @@ Feature: InitNonInteractive — the init that an agent answers with flags: it as
     Given a project with a package.json declaring jest
     When init runs with --watch=true and, in another, --watch=false
     Then the first writes the dependencies and the jest workers, and the second neither block
+
+  @ININT-B16 @unit-level
+  Scenario: Defaults does not answer the decisions only the user makes
+    Given an empty directory
+    When init runs with --defaults only
+    Then nothing is written, and the refusal names workflow, gate_blocking and severity as the user's to decide
+    And with the three answered it writes, the mode local written out
+
+  @ININT-B17 @unit-level
+  Scenario: The configuration is born in the current format, its floor the release that wrote it
+    Given an empty directory
+    When init writes its configuration
+    Then its version is the current format, the one the map is written in
+    And a release seeds its version as min_version, a development build none, and a declared floor is kept

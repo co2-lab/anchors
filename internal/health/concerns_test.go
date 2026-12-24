@@ -44,3 +44,31 @@ func TestCheckFlowDeclared(t *testing.T) {
 		t.Error("a declared flow says nothing")
 	}
 }
+
+func TestCheckSetupDecided(t *testing.T) {
+	t.Run("CNHLC-B03: What of the setup nobody decided is told, and bars nothing", func(t *testing.T) {})
+	yes, no := true, false
+	cfg := &config.Config{Gates: []config.Gate{
+		{Name: "a", ID: "a"}, {Name: "b", ID: "b", Blocking: &yes}, {Name: "c", ID: "c"},
+		{Name: "tests-green", ID: "tests-green"}, {Name: "d", ID: "d", Enabled: &no},
+	}}
+	got := map[string]Finding{}
+	for _, f := range checkSetupDecided(cfg) {
+		got[f.Check] = f
+	}
+	if f, ok := got["workflow-mode-undeclared"]; !ok || f.Severity != Info {
+		t.Errorf("no work mode declared is told as information: %+v", got)
+	}
+	if f, ok := got["gates-mostly-informing"]; !ok || f.Severity != Info || !strings.Contains(f.Detail, "2") || !strings.Contains(f.Detail, "3") {
+		t.Errorf("2 of 3 gates inform (the signal gate and the disabled one left out): %+v", got)
+	}
+	cfg.Workflow = &config.Workflow{Mode: config.ModeLocal}
+	cfg.Gates[0].Blocking = &yes
+	if f := checkSetupDecided(cfg); len(f) != 0 {
+		t.Errorf("a decided mode and gates that mostly bar are told nothing: %+v", f)
+	}
+	t.Run("CNHLC-E01: With no configuration, the setup check tells nothing", func(t *testing.T) {})
+	if f := checkSetupDecided(nil); f != nil {
+		t.Errorf("no configuration, nothing to tell: %+v", f)
+	}
+}

@@ -14,11 +14,30 @@ import (
 	"testing"
 
 	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/mapx"
 )
 
 // runNonInteractive runs `anchors init --non-interactive` with the given flags and returns
 // the error, the JSON it printed (decoded), and the raw output.
+//
+// A call with answers also brings the decisions only the user makes (the work mode, how much
+// the gates bar) unless it names them: the tests about other answers are not about those.
+// runNonInteractiveAsIs leaves them out.
 func runNonInteractive(t *testing.T, root string, flags ...string) (error, map[string]any, string) {
+	t.Helper()
+	if len(flags) > 0 {
+		joined := strings.Join(flags, " ")
+		for _, d := range [][2]string{{"--workflow", "local"}, {"--gate-blocking", "block"}, {"--severity", "fail"}} {
+			if !strings.Contains(joined, d[0]) {
+				flags = append(flags, d[0]+"="+d[1])
+			}
+		}
+	}
+	return runNonInteractiveAsIs(t, root, flags...)
+}
+
+// runNonInteractiveAsIs runs `anchors init --non-interactive` with exactly the given flags.
+func runNonInteractiveAsIs(t *testing.T, root string, flags ...string) (error, map[string]any, string) {
 	t.Helper()
 	cmd := newInitCmd()
 	cmd.SetArgs(append([]string{"--root", root, "--non-interactive"}, flags...))
@@ -195,12 +214,28 @@ func TestNonInteractiveRejectsAMalformedGovernsRule(t *testing.T) {
 // write the file.
 func TestNonInteractiveDefaultsWritesWhenAskedTo(t *testing.T) {
 	t.Run("ININT-B06: Defaults writes when asked to", func(t *testing.T) {})
+	t.Run("ININT-B16: Defaults does not answer the decisions only the user makes", func(t *testing.T) {})
 	root := t.TempDir()
-	err, doc, out := runNonInteractive(t, root, "--defaults")
-	if err != nil || doc["escrito"] != true {
-		t.Fatalf("--defaults must write: %v\n%s", err, out)
+	err, doc, out := runNonInteractiveAsIs(t, root, "--defaults")
+	if err == nil || doc["escrito"] != false {
+		t.Fatalf("--defaults alone answers neither the work mode nor how much the gates bar: %v\n%s", err, out)
 	}
-	loadWritten(t, root)
+	for _, id := range []string{"workflow", "gate_blocking", "severity"} {
+		if !strings.Contains(out, `"id": "`+id+`"`) || !strings.Contains(out, "--defaults does not answer it") {
+			t.Errorf("the refusal names %s as the user's to decide:\n%s", id, out)
+		}
+	}
+	if _, statErr := os.Stat(filepath.Join(root, config.DefaultFile)); statErr == nil {
+		t.Error("nothing is written when a decision is missing")
+	}
+	err, doc, out = runNonInteractive(t, root, "--defaults")
+	if err != nil || doc["escrito"] != true {
+		t.Fatalf("--defaults with the user's decisions must write: %v\n%s", err, out)
+	}
+	cfg := loadWritten(t, root)
+	if cfg.Workflow == nil || cfg.Workflow.Mode != config.ModeLocal {
+		t.Errorf("the mode is written even when local: %+v", cfg.Workflow)
+	}
 }
 
 // --layers keeps only the chosen code layers: the others are pruned from the file.
@@ -434,5 +469,30 @@ func TestNonInteractiveWatch(t *testing.T) {
 		if c.want && (len(cfg.Disk.Watch) == 0 || len(cfg.Processes.Watch) != 1) {
 			t.Errorf("the dependencies and the jest workers: %+v %+v", cfg.Disk.Watch, cfg.Processes.Watch)
 		}
+	}
+}
+
+func TestNonInteractive_bornInTheCurrentFormat(t *testing.T) {
+	t.Run("ININT-B17: The configuration is born in the current format, its floor the release that wrote it", func(t *testing.T) {})
+	root := t.TempDir()
+	if err, doc, out := runNonInteractive(t, root, "--defaults"); err != nil || doc["escrito"] != true {
+		t.Fatalf("init: %v\n%s", err, out)
+	}
+	cfg := loadWritten(t, root)
+	if cfg.Version != mapx.FormatoAtual || config.FormatoAtualDeConfig != mapx.FormatoAtual {
+		t.Errorf("born in format %d (config mirrors %d), the current is %d", cfg.Version, config.FormatoAtualDeConfig, mapx.FormatoAtual)
+	}
+	c := &config.Config{}
+	seedMinVersion(c, "dev")
+	if c.MinVersion != "" {
+		t.Errorf("a development build names no release: %q", c.MinVersion)
+	}
+	seedMinVersion(c, "v0.2.137")
+	if c.MinVersion != "0.2.137" {
+		t.Errorf("a release seeds its version as the floor: %q", c.MinVersion)
+	}
+	seedMinVersion(c, "0.3.0")
+	if c.MinVersion != "0.2.137" {
+		t.Errorf("a declared floor is kept: %q", c.MinVersion)
 	}
 }

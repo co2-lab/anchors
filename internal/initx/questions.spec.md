@@ -1,6 +1,6 @@
 <!-- @anchors
   code: INQSN
-  updated_at: 2026-12-12
+  updated_at: 2026-12-24
   layer: infra
 -->
 # InitQuestions — describe the human decisions of `init` so an agent can answer them without the terminal UI, and judge every answer
@@ -44,7 +44,7 @@ file conclude that the integration is active.
 | `INQSN-B01` | The questions are, in this order: header, contributing, artifacts, gates, watch, concerns, colocation, layers, workflow, repo, labels, governs. |
 | `INQSN-B02` | Every question carries its identifier, its text, its answer type and what the answer changes; every single-choice question carries its options. |
 | `INQSN-B03` | The defaults come from the inference: the artifacts detected on disk (in name order), whether the project is colocated, and the code layers of the inferred configuration as both the options and the default of the layers question; with no proposal or no configuration, those defaults are empty. |
-| `INQSN-B04` | The work queue is chosen among `local`, `manual` and `github`, `local` by default. |
+| `INQSN-B04` | The work queue is chosen among `local`, `manual` and `github`, with no default: it is the user's decision. |
 | `INQSN-B05` | The verdict (`ValidateAnswers`) has one entry per question, in the questions' order; an answer not given takes the question's default and is marked as default. |
 | `INQSN-B06` | An answer outside the question's options is refused, and the verdict lists the accepted values; a multiple-choice question with no declared options accepts any value. |
 | `INQSN-B07` | In `github` mode, a missing or empty repository and a missing or empty label list are each refused. |
@@ -55,6 +55,7 @@ file conclude that the integration is active.
 | `INQSN-B12` | The question texts, their reasons and the refusal details are written in the project's language. |
 | `INQSN-B13` | The question of what to watch — the `disk:` and `processes:` blocks suggested from the stack — comes after the gates, as a confirmation answered yes by default. (`Questions`, `ValidateAnswers`) |
 | `INQSN-B14` | The question of the concerns — the starting `concerns:` list every plan answers — comes after the question of what to watch, as a confirmation answered yes by default. (`Questions`, `ValidateAnswers`) |
+| `INQSN-B15` | Three questions are the user's alone and have no default — the work mode, whether the seeded gates bar (`block`/`inform`, after the gates) and up to which level a blocking gate bars (`fail`/`divergence`/`pending`): each is marked required, and left unanswered it is refused with its options, `--defaults` answering none of them. (`requiredChoice`) |
 
 ## Invariants
 

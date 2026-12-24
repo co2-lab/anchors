@@ -1,6 +1,6 @@
 <!-- @anchors
   code: INWZN
-  updated_at: 2026-12-12
+  updated_at: 2026-12-24
   layer: comando
 -->
 # InitWizard — the interactive init walks a person from an unconfigured directory to a reviewed anchors.yaml, and writes nothing on answers nobody gave
@@ -79,6 +79,7 @@ the file, which is a successful no.
 | `INWZN-B25` | Accepting the default gates prints that a gate step doing more than calling one tool is written in the project's language, not in shell, with the family's example (INCTN-B11). |
 | `INWZN-B26` | After the gates, the wizard asks whether to write the `disk:` and `processes:` blocks suggested from the stack; a yes writes them and says where to edit them. (`runInit`, `WatchSuggestion`) |
 | `INWZN-B27` | After what to watch, the wizard asks whether to write the starting `concerns:` list every plan answers; a yes writes it and says where to edit it. |
+| `INWZN-B28` | The wizard asks, after the seeded gates, whether they bar (`block` recommended) and up to which level (`divergence` recommended), and the work mode as a choice of `local`, `manual` and `github`; it writes the mode even when `local`, and names the gates left informative until the suite reports. |
 
 ## Invariants
 

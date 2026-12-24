@@ -2134,16 +2134,16 @@ nodes:
       rest_rev: b92ecd39ae8f
     - id: cmd/anchors/governance/governance_guides_test.go
       kind: test
-      rev: 50afbd1fe54b
-      updated_at: "2026-12-23"
+      rev: f25bbc5dc021
+      updated_at: "2026-12-24"
       code: GVGDG
       file_code: GGTGV
       layer: teste
       tags:
         - test
-      evidence_rev: 0f153daa86ce
-      line_rev: 2b3b884f01a1
-      kept_lines: 4-27,31,33-66,68-72,74-79,81-92,94-149,151-190,193-232,234-252,256-280,284-296,301-326,329-343,348-353,355-357,359-363,367-374,376-410,412-423,427-440,442-446,450-467,471-480,484-498,502-531,534-1051
+      evidence_rev: 87bb92a68eed
+      line_rev: bc2da36d46bb
+      kept_lines: 4-27,31,33-67,69-73,75-80,82-93,95-150,152-191,194-233,235-253,257-281,285-297,302-327,330-344,349-354,356-358,360-364,368-375,377-411,413-424,428-441,443-447,451-468,472-481,485-499,503-532,535-1052
       resources:
         - db:transactions"
     - id: cmd/anchors/governance/governs.feature
@@ -2200,17 +2200,17 @@ nodes:
       kept_lines: 4-19,22-26,28-50,52-61,64-81,83-164,167-182
     - id: cmd/anchors/governance/guide.go
       kind: code
-      rev: 74fa3cc563d5
-      updated_at: "2026-12-22"
+      rev: 6912b4febeeb
+      updated_at: "2026-12-24"
       code: GVGDG
       file_code: GDCMG
       layer: comando
       tags:
         - cli
         - comando
-      evidence_rev: 910c979b6577
-      line_rev: 3a2a15dafe25
-      kept_lines: 4-13,17-290,294-333,335-340,348-382,387-463,469-476,479-490
+      evidence_rev: 7ae7b75bed81
+      line_rev: 7a93aab817d8
+      kept_lines: 4-13,17-322,326-366,368-373,381-416,421-497,503-510,513-524
     - id: cmd/anchors/governance/guide_autonomy.feature
       kind: feature
       rev: f150a39e6d70
@@ -2475,17 +2475,17 @@ nodes:
       kept_lines: 4-6,11,13-69,71-111,113-133,135-167,169-203,205-261
     - id: cmd/anchors/governance/guide_plan.go
       kind: code
-      rev: 1f3bb04bd675
-      updated_at: "2026-12-23"
+      rev: 82523011ecd8
+      updated_at: "2026-12-24"
       code: GVGDG
       file_code: GPCGD
       layer: comando
       tags:
         - cli
         - comando
-      evidence_rev: 270bb8388023
-      line_rev: 1162408ef2c1
-      kept_lines: 4-6,11-246
+      evidence_rev: 9ad46a9ee3cc
+      line_rev: a2d70e97bd43
+      kept_lines: 4-6,11-254
     - id: cmd/anchors/governance/guide_processes.go
       kind: code
       rev: 39eccd3b838c
@@ -2514,17 +2514,17 @@ nodes:
       kept_lines: 4-6,9-158
     - id: cmd/anchors/governance/guide_project.go
       kind: code
-      rev: c6b41d539d86
-      updated_at: "2026-11-18"
+      rev: 4eb232baed88
+      updated_at: "2026-12-24"
       code: GVGDG
       file_code: GPCGB
       layer: comando
       tags:
         - cli
         - comando
-      evidence_rev: dfd58f49958f
-      line_rev: 1cbe4e6c1cf5
-      kept_lines: 4-6,23-268
+      evidence_rev: 3ac86a04c707
+      line_rev: 000d356eccbd
+      kept_lines: 4-6,23-271
     - id: cmd/anchors/governance/guide_report_bug.go
       kind: code
       rev: 5fa14cc51f6a
@@ -2551,6 +2551,19 @@ nodes:
       evidence_rev: b59dc875ab8f
       line_rev: 187d24400e74
       kept_lines: 4-6,27-367
+    - id: cmd/anchors/governance/guide_setup.go
+      kind: code
+      rev: d76e50d399ae
+      updated_at: "2026-12-24"
+      code: GVGDG
+      file_code: GDSTG
+      layer: comando
+      tags:
+        - cli
+        - comando
+      evidence_rev: e566b7fe9045
+      line_rev: cc4e62805aa6
+      kept_lines: 4-6,10-121
     - id: cmd/anchors/governance/guide_spec.go
       kind: code
       rev: ea87ae16b4b0
@@ -4410,17 +4423,17 @@ nodes:
       kept_lines: 4-26,29-61,63-85
     - id: cmd/anchors/ops/init.go
       kind: code
-      rev: ee4cd526d724
-      updated_at: "2026-12-14"
+      rev: 417030fa4556
+      updated_at: "2026-12-24"
       code: INWZN
       file_code: INCMA
       layer: comando
       tags:
         - cli
         - comando
-      evidence_rev: 50d6386d9368
-      line_rev: da8f7968bf6b
-      kept_lines: 4-44,48-56,59-75,82-85,89-104,109-119,123-132,136-140,144-148,151-155,159-160,164-171,178-193,196-200,203-207,209-214,216-217,219-226,231-246,248-249,251-255,267-270,273-306,308,322-323,325-326,328-329,340,342,346-358,360-372,375-390,393-408,410-425,428-469,472-489,491-495,498-510
+      evidence_rev: d93e4e0746ac
+      line_rev: 29e11d5ff0e8
+      kept_lines: 4-45,49-57,60-78,85-88,92-107,112-122,126-135,139-143,147-151,154-158,162-163,167-174,181-200,202-203,206-210,213-217,219-224,226-227,229-236,242-261,263-264,266-270,282-285,288-322,324,338-339,341-342,344-345,356,358,362-374,376-388,391-406,408-419,422-437,439-454,457-498,501-518,520-524,527-539
     - id: cmd/anchors/ops/init_discover.go
       kind: code
       rev: a1611648b054
@@ -4449,34 +4462,34 @@ nodes:
       kept_lines: 4-16,27-34,39-53,57-70,73-79,82-86,89-96,99-110,115,118-129,132-145
     - id: cmd/anchors/ops/init_non_interactive.feature
       kind: feature
-      rev: 647a2fabe0d4
-      updated_at: "2026-12-10"
+      rev: 4f3be3cb349d
+      updated_at: "2026-12-24"
       code: ININT
       file_code: INIFN
       layer: feature
       tags:
         - feature
         - comando
-      evidence_rev: 5696c3b96a72
-      line_rev: 13a97172da6c
-      kept_lines: 7-122
+      evidence_rev: 0d1eb5400755
+      line_rev: 942e1f3f2b69
+      kept_lines: 7-136
     - id: cmd/anchors/ops/init_non_interactive.go
       kind: code
-      rev: 16fcafd7a18d
-      updated_at: "2026-12-14"
+      rev: aee74bfaaf1e
+      updated_at: "2026-12-24"
       code: ININT
       file_code: INICN
       layer: comando
       tags:
         - cli
         - comando
-      evidence_rev: f1d5638fbb23
-      line_rev: c7dc4cf69117
-      kept_lines: 4-21,25-40,44-91,103-114,122-134,138-165,168-173,176-196,199-209,211-212,215-222,226-238,242-256,261-282,285-308,311-318,320-328,330-354,357-365
+      evidence_rev: 238237c77001
+      line_rev: 06f8facb4a65
+      kept_lines: 4-23,27-44,48-101,113-124,132-144,148-175,178-184,187-207,210-224,226-227,230-237,241-253,257-271,276-298,301-324,327-335,337-345,347-371,374-382,384-385,390-395
     - id: cmd/anchors/ops/init_non_interactive.spec.md
       kind: spec
-      rev: 356d3c97575a
-      updated_at: "2026-12-10"
+      rev: 03c787912c91
+      updated_at: "2026-12-24"
       code: ININT
       file_code: ININT
       layer: spec
@@ -4484,38 +4497,38 @@ nodes:
       tags:
         - spec
         - comando
-      evidence_rev: 1b98a0272785
-      rule_revs: {ININT-B01: 51508a05553e, ININT-B02: 45b1d1702d41, ININT-B03: c0e1a1444533, ININT-B04: f20a04d010a9, ININT-B05: fde74167b5ab, ININT-B06: c12b76feb9b7, ININT-B08: ac47d55357cf, ININT-B09: 5e14eddc14b5, ININT-B10: 4868ea498740, ININT-B11: 6b29f8f2ac5e, ININT-B12: 9184a8a4b0ca, ININT-B13: 262711b7665d, ININT-B14: 182843a5b48a, ININT-B15: 16d0a6bb418d, ININT-E01: 6fabb7aed628, ININT-E02: 0a186d856860, ININT-I01: 9547c4dec2e8, ININT-X01: e2b0f9bbbcb0}
+      evidence_rev: 0ba74e07fb86
+      rule_revs: {ININT-B01: 51508a05553e, ININT-B02: 45b1d1702d41, ININT-B03: c0e1a1444533, ININT-B04: f20a04d010a9, ININT-B05: fde74167b5ab, ININT-B06: bff78a36452d, ININT-B08: ac47d55357cf, ININT-B09: 5e14eddc14b5, ININT-B10: 4868ea498740, ININT-B11: 6b29f8f2ac5e, ININT-B12: 9184a8a4b0ca, ININT-B13: 262711b7665d, ININT-B14: 182843a5b48a, ININT-B15: 16d0a6bb418d, ININT-B16: 8fa2613c0e07, ININT-B17: 2acf7f4ab468, ININT-E01: 6fabb7aed628, ININT-E02: 0a186d856860, ININT-I01: 9547c4dec2e8, ININT-X01: e2b0f9bbbcb0}
       rest_rev: 40a5dc953551
     - id: cmd/anchors/ops/init_non_interactive_test.go
       kind: test
-      rev: 73a7d4c0fbd4
-      updated_at: "2026-12-10"
+      rev: ed9f0c071c55
+      updated_at: "2026-12-24"
       code: ININT
       file_code: INITN
       layer: teste
       tags:
         - test
-      evidence_rev: 8a133ee1accf
-      line_rev: 3006d9f82f4d
-      kept_lines: 4-18,21-55,58-86,89-103,105-125,128-156,159-193,196-205,207-237,239-247,249-265,268-305,308-325,328-377,380-439
+      evidence_rev: 5eb2682307a9
+      line_rev: 60a540ff45f0
+      kept_lines: 4-19,26-38,40-74,77-105,108-122,124-144,147-175,178-212,215-240,242-272,274-282,284-300,303-340,343-360,363-412,415-499
     - id: cmd/anchors/ops/init_wizard.feature
       kind: feature
-      rev: f3063f65aafb
-      updated_at: "2026-12-12"
+      rev: a34fc7922d6e
+      updated_at: "2026-12-24"
       code: INWZN
       file_code: IWFNT
       layer: feature
       tags:
         - feature
         - comando
-      evidence_rev: 1b90ed83e43c
-      line_rev: b77413dcee49
-      kept_lines: 7-206
+      evidence_rev: 5eafd3680cd1
+      line_rev: 7ed6e9b25593
+      kept_lines: 7-212
     - id: cmd/anchors/ops/init_wizard.spec.md
       kind: spec
-      rev: 3b3fc4d84f48
-      updated_at: "2026-12-12"
+      rev: ab1d446ec6ad
+      updated_at: "2026-12-24"
       code: INWZN
       file_code: INWZN
       layer: spec
@@ -4523,21 +4536,21 @@ nodes:
       tags:
         - spec
         - comando
-      evidence_rev: 1ee7a5a679cd
-      rule_revs: {INWZN-B01: 2ec41f3a381c, INWZN-B02: 8c08e4d63c13, INWZN-B03: ed84ebb173e8, INWZN-B04: 991118f55673, INWZN-B05: 5d2f0c52d41f, INWZN-B06: a7d2489f2212, INWZN-B07: 721fe083d51e, INWZN-B08: 94e861f3a906, INWZN-B09: 85b0d1a1ce1e, INWZN-B10: 4ae83fd9e158, INWZN-B11: f33b8d3b5596, INWZN-B12: a1b25b1a86a7, INWZN-B14: 3f058df8cd06, INWZN-B16: 888e01552d5f, INWZN-B17: 0ac63c54edf1, INWZN-B18: 7324ea8c7561, INWZN-B19: e2ddc454c618, INWZN-B20: 2decff4511e6, INWZN-B21: e009c4cb4488, INWZN-B22: ed6e71c901e4, INWZN-B23: d24f0cbacbda, INWZN-B24: bcf56956891d, INWZN-B25: b7fd4263a3d2, INWZN-B26: 51b703890c09, INWZN-B27: 21ad64d95f3d, INWZN-E01: 35f7d4abd53e, INWZN-E02: 842bff2bb31f, INWZN-E03: 0f1cb74e6bb1, INWZN-I01: bdd75316b3db, INWZN-X01: db6a3283875a}
+      evidence_rev: 45b610c25f95
+      rule_revs: {INWZN-B01: 2ec41f3a381c, INWZN-B02: 8c08e4d63c13, INWZN-B03: ed84ebb173e8, INWZN-B04: 991118f55673, INWZN-B05: 5d2f0c52d41f, INWZN-B06: a7d2489f2212, INWZN-B07: 721fe083d51e, INWZN-B08: 94e861f3a906, INWZN-B09: 85b0d1a1ce1e, INWZN-B10: 4ae83fd9e158, INWZN-B11: f33b8d3b5596, INWZN-B12: a1b25b1a86a7, INWZN-B14: 3f058df8cd06, INWZN-B16: 888e01552d5f, INWZN-B17: 0ac63c54edf1, INWZN-B18: 7324ea8c7561, INWZN-B19: e2ddc454c618, INWZN-B20: 2decff4511e6, INWZN-B21: e009c4cb4488, INWZN-B22: ed6e71c901e4, INWZN-B23: d24f0cbacbda, INWZN-B24: bcf56956891d, INWZN-B25: b7fd4263a3d2, INWZN-B26: 51b703890c09, INWZN-B27: 21ad64d95f3d, INWZN-B28: f4000bb5d267, INWZN-E01: 35f7d4abd53e, INWZN-E02: 842bff2bb31f, INWZN-E03: 0f1cb74e6bb1, INWZN-I01: bdd75316b3db, INWZN-X01: db6a3283875a}
       rest_rev: 2326814017ce
     - id: cmd/anchors/ops/init_wizard_test.go
       kind: test
-      rev: 03463142344e
-      updated_at: "2026-12-12"
+      rev: 82ad561fb03f
+      updated_at: "2026-12-24"
       code: INWZN
       file_code: IWTNT
       layer: teste
       tags:
         - test
-      evidence_rev: c9c9771b98b2
-      line_rev: 2e3cb2e087fa
-      kept_lines: 4-24,26,30-34,38-45,48-53,57-61,65-73,75-89,91-102,106-124,126,129-150,153-182,186-191,193-212,214-218,220-224,227-245,248-268,271-276,278-290,292-297,299-314,319-354,356-358,361-365,368-369,377-455,457-472,475-490,495-555,558-583,586-603,607-625,628-645,648-667,669,672-680,683-703,705-721,724-735,737-745,748-763,765-784,786-813,816-842,844-859,861,880-887,891-924,926-947,950-968,970,973-991,993-1003,1006-1028,1031-1062,1066-1077,1079-1094,1096-1109,1112-1130,1133-1149,1153-1162,1166-1173
+      evidence_rev: 68db395af970
+      line_rev: 6c694afd5396
+      kept_lines: 4-24,26,30-34,38-45,48-53,57-61,65-73,75-89,91-102,106-124,126,129-150,153-182,186-191,193-212,214-218,220-224,227-245,248-268,271-276,278-290,292-297,299-314,319-354,356-358,361-365,368-369,377-455,457-472,475-491,496-568,571-596,599-616,620-638,641-658,661-680,682,685-693,696-716,718-734,737-748,750-758,761-776,778-797,799-826,829-855,857-872,874,893-900,904-937,939-960,963-981,983,986-1004,1006-1016,1019-1041,1044-1075,1079-1090,1092-1107,1109-1122,1125-1143,1146-1162,1166-1175,1179-1186
     - id: cmd/anchors/ops/install_hooks.feature
       kind: feature
       rev: ed6cc0ad9b44
@@ -8327,16 +8340,16 @@ nodes:
       kept_lines: 7-735
     - id: internal/config/config.go
       kind: code
-      rev: 30b1c61efad5
-      updated_at: "2026-12-23"
+      rev: 1d6d6a83620d
+      updated_at: "2026-12-24"
       code: CNFGO
       file_code: CNCNC
       layer: config
       tags:
         - nucleo
         - config
-      evidence_rev: 4974ac4632e5
-      line_rev: 6623982ef74f
+      evidence_rev: fd252df8cdfa
+      line_rev: a2d01063b74c
       kept_lines: 4-29,31-32,36,45,49-50,68-69,80-81,95-96,102-103,120-124,126,129,131,133,136-139,143,146,150,153,159,162,165-168,174,180-182,185,188,192,195,197,201,204,208,219,223,227,231,235,240,244,250,253,257,261,264,267,270,274,277,279,281,283,286,289,292,299,303,315-316,321-322,324,328,332-333,335-336,339-340,342-344,346,352-354,356-357,367-368,375-377,395,405-406,410-411,415-416,427-428,437,446,456,472,475,477-479,485-491,497-503,509-512,514-517,519-529,533-535,542-545,551-564,566-575,586,589,592,596,600,605-607,626-627,630,632,637,643,647-649,663-664,672-688,691-714,717-718,720-734,739-742,754-755,766-768,781-795,797-805,808-811,844-845,851-852,874-875,877-878,887-890,894-899,907-915,921-929,932-951,954,960,964,969-971,978-979,993-995,1008-1010,1022,1026,1029,1033,1038-1040,1043-1044,1055-1056,1063-1064,1073-1074,1086-1087,1091-1092,1104-1107,1114-1115,1126-1127,1132-1133,1137-1138,1142-1143,1149-1150,1154-1155,1173-1174,1193-1194,1201-1202,1208-1209,1215,1220-1221,1228-1229,1234-1235,1242,1245-1246,1252-1253,1258-1259,1263-1264,1275-1276,1281-1282,1286-1288,1290-1292,1295-1297,1299-1302,1307,1310-1312,1315-1325,1328-1375,1377-1380,1385-1387,1389-1394,1396-1402,1404-1415,1419-1452,1454-1470,1475-1489,1491,1493-1495,1498-1508,1510-1521,1523-1527,1530-1531,1534-1550,1552-1566,1569-1570,1572-1578,1580-1584,1587-1600,1604-1617,1620-1623,1625,1629,1632-1634,1641-1652,1654-1655,1658-1659,1663-1664,1667-1668,1671-1672,1674,1677,1681,1686-1688,1690-1698,1703-1714,1720,1722,1724-1726,1734-1742,1744-1750,1761-1775,1778-1789,1791-1795,1798-1799,1802-1803,1806-1807,1811,1814-1815,1818,1821,1825,1828,1831,1834,1837,1841-1842,1846,1849,1851,1853,1856,1859,1862-1865,1873,1879,1883,1886,1889,1892,1897,1905,1918,1923,1927-1929,1938,1950,1956-1957,1963,1967,1970,1980-1981,2007,2011,2014-2015,2047,2066-2067,2096-2097,2106-2107,2122-2123,2127-2128,2146-2148,2151-2157,2168-2169,2175-2190,2193,2196,2207,2209-2211,2217-2220,2227-2231,2237-2238,2240-2241,2247-2248,2251-2252,2254-2258,2263-2270,2273-2287,2290-2301,2305-2329,2336-2351,2356-2357,2360-2392,2394-2395,2397-2402,2425-2429,2432-2446,2459-2565,2568-2572,2579-2584,2586-2587,2593-2613,2617-2623,2625-2626,2628-2629,2651-2676,2681-2712,2719-2725,2728-2747,2762-2982,3004-3033,3035-3037,3040-3045,3050-3058,3062-3085,3088-3121,3123,3126-3132,3135-3145,3149-3156,3158-3164,3168,3170,3176,3192,3198,3202-3204,3219,3228,3232,3235,3247,3254,3260,3265-3266,3269,3273,3276,3279,3285-3287,3289,3291,3293,3296-3298,3301-3312,3314-3320,3332-3356,3361-3386,3390-3397,3402-3419,3421-3422,3435-3441,3458-3472,3479-3480,3486-3487,3493-3494,3499-3510,3514,3516,3518-3520,3524-3538,3542-3559,3561,3564,3567,3571,3574-3576,3578-3579,3581-3587,3589-3598,3600,3602-3604,3606-3609,3611-3614,3618-3622,3625-3626,3629-3635,3639-3645,3648-3652,3655-3656,3659,3662,3665,3668,3671,3673-3676,3679-3688,3693-3711,3713,3715-3717,3724,3726-3727,3730-3731,3734-3735,3737-3741,3745-3757,3760-3764,3771-3773,3777-3781,3784-3822,3824-3830,3837-3853,3855-3886,3892-3926,3929-3947,3951-3974,3977-3983,3985-3997,4000-4006,4010-4022,4024,4026,4029-4031,4035,4038,4040,4043-4045,4047-4052,4055-4076,4078-4102,4104-4110,4114-4118,4120-4126,4131-4136,4138,4140,4143,4146-4148,4151-4192,4195-4206,4210-4215,4218-4223,4225-4235,4239-4262,4264-4265,4267-4275,4278-4298,4301-4305,4307-4321,4323-4333,4335-4349,4353-4356,4359-4365,4368-4378,4381-4382,4384-4393,4395,4397-4399,4402-4408,4410,4412,4415,4417,4419-4421,4423-4426,4429-4434,4439-4482
       coverage_directives: 1d9440f3725f
       resources:
@@ -17117,34 +17130,34 @@ nodes:
       kept_lines: 4-50
     - id: internal/health/concerns.feature
       kind: feature
-      rev: 348242d75659
-      updated_at: "2026-12-14"
+      rev: f6e15334340e
+      updated_at: "2026-12-24"
       code: CNHLC
       file_code: CNFHC
       layer: feature
       tags:
         - feature
         - infra
-      evidence_rev: 214d8113ede9
-      line_rev: feffa7090e2d
-      kept_lines: 7-22
+      evidence_rev: 3f9c4a347f9d
+      line_rev: d53863b0fd08
+      kept_lines: 7-35
     - id: internal/health/concerns.go
       kind: code
-      rev: 6f4bf92f6975
-      updated_at: "2026-12-14"
+      rev: 2be72ebe843d
+      updated_at: "2026-12-24"
       code: CNHLC
       file_code: CNINB
       layer: infra
       tags:
         - infra
       regime: comportamental
-      evidence_rev: 11286a3b1b9a
-      line_rev: ef7964976457
-      kept_lines: 4-12,16-27,30-36
+      evidence_rev: a9fef866f17e
+      line_rev: 2c46f2631ea7
+      kept_lines: 4-13,17-28,31-37,43-66
     - id: internal/health/concerns.spec.md
       kind: spec
-      rev: 141c19a93404
-      updated_at: "2026-12-14"
+      rev: c83a96168ffd
+      updated_at: "2026-12-24"
       code: CNHLC
       file_code: CNHLC
       layer: spec
@@ -17152,21 +17165,21 @@ nodes:
       tags:
         - spec
         - infra
-      evidence_rev: d9c8d74d23e4
-      rule_revs: {CNHLC-B01: 76fd43ba42b9, CNHLC-B02: 55cf7eadc0a2}
-      rest_rev: 54385e86aff8
+      evidence_rev: 79133cf59f6d
+      rule_revs: {CNHLC-B01: 76fd43ba42b9, CNHLC-B02: 55cf7eadc0a2, CNHLC-B03: 4adbf7097e23, CNHLC-E01: 6ea7b40362da}
+      rest_rev: 8af32777c4f2
     - id: internal/health/concerns_test.go
       kind: test
-      rev: 47e88804aea8
-      updated_at: "2026-12-14"
+      rev: 2a1a7644f23c
+      updated_at: "2026-12-24"
       code: CNHLC
       file_code: CNTHC
       layer: teste
       tags:
         - test
-      evidence_rev: ff5380bc2340
-      line_rev: 2184512fcf67
-      kept_lines: 4-47
+      evidence_rev: d5b2e13d6b22
+      line_rev: 2e51a7171d65
+      kept_lines: 4-75
     - id: internal/health/disk.feature
       kind: feature
       rev: 00d444b3c9f8
@@ -17338,8 +17351,8 @@ nodes:
       kept_lines: 7-318
     - id: internal/health/health.go
       kind: code
-      rev: 8713761c199f
-      updated_at: "2026-12-23"
+      rev: 7f5bacf3d96b
+      updated_at: "2026-12-24"
       code: DCTRO
       file_code: HLINH
       layer: infra
@@ -17347,9 +17360,9 @@ nodes:
         - infra
       regime: comportamental
       shared_code: true
-      evidence_rev: e6828d9f39ba
-      line_rev: a6bc703872fe
-      kept_lines: 4,11-36,38-44,46-52,54-60,62-71,74-121,129,132-138,143-147,150-167,173-183,186-204,209-212,214-220,222-228,230-237,239-242,244-250,256,258-260,262-269,271-272,277-291,295-305,308-310,312-317,322-345,348-363,368-395,399-423,432-459,461-490,493-508,513-522,525-526,530-531,535-545,552-570,572-574,576-579,581-585,587-594,598-603,605-607,609-612,614-615,619-631,633-639,656-658,661-683,688-717,724-743,757-777,781-797,805-818,833-836,841-853,856-861,865-878,891-901,903-911,915-919,921-927,929-936,939-951,955-970,980-1044,1055-1075,1080-1097,1103-1120,1122-1126,1128,1130-1132,1134-1143,1147-1164,1166-1167,1169-1170,1175-1213,1215-1228
+      evidence_rev: c50f4c6b75ec
+      line_rev: 973dd1a66670
+      kept_lines: 4,11-36,38-44,46-52,54-60,62-71,74-122,130,133-139,144-148,151-168,174-184,187-205,210-213,215-221,223-229,231-238,240-243,245-251,257,259-261,263-270,272-273,278-292,296-306,309-311,313-318,323-346,349-364,369-396,400-424,433-460,462-491,494-509,514-523,526-527,531-532,536-546,553-571,573-575,577-580,582-586,588-595,599-604,606-608,610-613,615-616,620-632,634-640,657-659,662-684,689-718,725-744,758-778,782-798,806-819,834-837,842-854,857-862,866-879,892-902,904-912,916-920,922-928,930-937,940-952,956-971,981-1045,1056-1076,1081-1098,1104-1121,1123-1127,1129,1131-1133,1135-1144,1148-1165,1167-1168,1170-1171,1176-1214,1216-1229
     - id: internal/health/health.spec.md
       kind: spec
       rev: c8256081abf2
@@ -17756,17 +17769,17 @@ nodes:
       kept_lines: 7-98
     - id: internal/initx/build_config.go
       kind: code
-      rev: 158941accf3f
-      updated_at: "2026-12-04"
+      rev: de33929945b5
+      updated_at: "2026-12-24"
       code: BLCNB
       file_code: BCIBL
       layer: infra
       tags:
         - infra
       regime: comportamental
-      evidence_rev: 97910b450475
-      line_rev: 0e754a73d906
-      kept_lines: 4-14,17-22,28,32-37,40-52,54,57-70,76-82,85-93,95-97,99-107,110-116,120-135,139-151,153-167,170-180,182-188,190-202,204-213,215-227,233-234,237-255,260-309,312-315
+      evidence_rev: a7a88ed009d5
+      line_rev: 35a0df522bd9
+      kept_lines: 4-14,17,20-24,30,34-39,42-54,56,59-72,78-84,87-95,97-99,101-109,112-118,122-137,141-153,155-169,172-182,184-190,192-204,206-215,217-229,235-236,239-257,262-311,314-317
     - id: internal/initx/build_config.spec.md
       kind: spec
       rev: 3f8b401d584c
@@ -17951,34 +17964,34 @@ nodes:
       kept_lines: 4-48
     - id: internal/initx/default_gates.feature
       kind: feature
-      rev: 6f673cc36898
-      updated_at: "2026-12-17"
+      rev: aea13d45f8ce
+      updated_at: "2026-12-24"
       code: DFGTD
       file_code: DGFDF
       layer: feature
       tags:
         - feature
         - infra
-      evidence_rev: 94d769d952e0
-      line_rev: e34f745325f1
-      kept_lines: 7-199
+      evidence_rev: 23dedb400eba
+      line_rev: ab3d525c8861
+      kept_lines: 7-206
     - id: internal/initx/default_gates.go
       kind: code
-      rev: 67a8d11e765a
-      updated_at: "2026-12-22"
+      rev: 67785418a1af
+      updated_at: "2026-12-24"
       code: DFGTD
       file_code: DGIDF
       layer: infra
       tags:
         - infra
       regime: comportamental
-      evidence_rev: ab8012313775
-      line_rev: ff3073c9f861
-      kept_lines: 4-11,18-24,44-56,62,66-68,73-76,91-92,97-106,119-130,134-138,144-158,169-177,181-184,197-206,210-215,218-224,227-231,240-244,248-253,258,268-274,282-319,335-351,358-362,366-380,385-389,392-402,406-411,421-446,451-455,480-485,498-504,508-514,517-522,530-537,540-545,550-574,581-585,588-589,595-603,623-625,628-664,674-682,687-692,704-710,716,726-735,738-780,783-835,851-862,866-869,872-889,903-904,908-916,919-927,961-968,971-979,983-991,995-1001,1004-1010,1013-1022,1024-1040,1047,1050-1070,1082-1112,1117-1124,1127-1130,1133-1134,1137-1154,1156-1169,1171-1182,1184-1187,1189-1194,1196-1213,1215-1231,1233-1257,1260-1265,1268-1302,1305-1308,1311-1338,1344-1352,1355,1357-1362,1366-1374,1383-1387,1394-1395,1400-1408,1412-1415
+      evidence_rev: 226012802e4b
+      line_rev: 290151c5a0f9
+      kept_lines: 4-11,18-24,44-56,62,66-68,73-76,91-92,97-106,119-130,134-138,144-158,169-177,181-184,197-206,210-215,218-224,227-231,240-244,248-253,258,268-274,282-319,335-351,358-362,366-380,385-389,392-402,406-411,421-446,451-455,480-485,498-504,508-514,517-522,530-537,540-545,550-574,581-585,588-589,595-603,623-625,628-664,674-682,687-692,704-710,716,726-735,738-780,783-835,851-862,866-869,872-889,903-904,908-916,919-927,961-968,971-979,983-991,995-1001,1004-1010,1013-1022,1024-1040,1047,1050-1070,1082-1112,1117-1124,1127-1130,1133-1134,1137-1154,1156-1169,1171-1182,1184-1187,1189-1194,1196-1213,1215-1231,1233-1257,1260-1265,1268-1302,1305-1308,1311-1338,1344-1352,1355,1357-1362,1366-1374,1383-1387,1394-1395,1400-1408,1412-1415,1418-1419,1424-1434,1438-1450
     - id: internal/initx/default_gates.spec.md
       kind: spec
-      rev: 55f191a9f5ec
-      updated_at: "2026-12-17"
+      rev: f3b3ec8cc297
+      updated_at: "2026-12-24"
       code: DFGTD
       file_code: DFGTD
       layer: spec
@@ -17991,21 +18004,21 @@ nodes:
           to: 04f46eab17a5
           reason: the spec's Dependencies table moved to the code's @dep flags
           at: "2026-10-08"
-      evidence_rev: 129b1ade9dae
-      rule_revs: {DFGTD-B01: dc6cf3fa55bf, DFGTD-B02: 06991ed587ce, DFGTD-B03: 6beed6c5bfd1, DFGTD-B04: f4af08ab2787, DFGTD-B05: 6dbb44e9eaa5, DFGTD-B06: 49eb219fb320, DFGTD-B07: 59d75dba4ca9, DFGTD-B08: 8dfc9399fe58, DFGTD-B09: d2eb241a7a3c, DFGTD-B10: "83294520e157", DFGTD-B11: 5d090a394814, DFGTD-B12: 53a841c5380a, DFGTD-B13: 11ff0096e885, DFGTD-B14: 5cfdb7790c56, DFGTD-B15: 5d055d4503ec, DFGTD-B16: 03a575bf0cd2, DFGTD-B17: 7e39e93ba93b, DFGTD-B18: 096a7eb76796, DFGTD-B19: 040f7047cff9, DFGTD-B20: 228c417b4d0a, DFGTD-B21: dc41657dca73, DFGTD-B22: 94e042c44394, DFGTD-B23: 39502b7f6beb, DFGTD-I01: 59132316a3e2, DFGTD-I02: 6408b5278a35, DFGTD-I03: 5a4b35b6be51, DFGTD-I04: c995802d1002, DFGTD-X01: dbe66b1b805d, DFGTD-X02: 7fab75671c05}
+      evidence_rev: afe5c0d4381b
+      rule_revs: {DFGTD-B01: dc6cf3fa55bf, DFGTD-B02: 06991ed587ce, DFGTD-B03: 6beed6c5bfd1, DFGTD-B04: f4af08ab2787, DFGTD-B05: 6dbb44e9eaa5, DFGTD-B06: 49eb219fb320, DFGTD-B07: 59d75dba4ca9, DFGTD-B08: 8dfc9399fe58, DFGTD-B09: d2eb241a7a3c, DFGTD-B10: "83294520e157", DFGTD-B11: 5d090a394814, DFGTD-B12: 53a841c5380a, DFGTD-B13: 11ff0096e885, DFGTD-B14: 5cfdb7790c56, DFGTD-B15: 5d055d4503ec, DFGTD-B16: 03a575bf0cd2, DFGTD-B17: 7e39e93ba93b, DFGTD-B18: 096a7eb76796, DFGTD-B19: 040f7047cff9, DFGTD-B20: 228c417b4d0a, DFGTD-B21: dc41657dca73, DFGTD-B22: 94e042c44394, DFGTD-B23: 39502b7f6beb, DFGTD-B24: fbc30d6dc493, DFGTD-I01: 59132316a3e2, DFGTD-I02: 6408b5278a35, DFGTD-I03: 5a4b35b6be51, DFGTD-I04: c995802d1002, DFGTD-X01: dbe66b1b805d, DFGTD-X02: 7fab75671c05}
       rest_rev: 1fd9f1af5c12
     - id: internal/initx/default_gates_test.go
       kind: test
-      rev: 155aa277d315
-      updated_at: "2026-12-17"
+      rev: 0ed19ff69f46
+      updated_at: "2026-12-24"
       code: DFGTD
       file_code: DGTDF
       layer: teste
       tags:
         - test
-      evidence_rev: 42e6b533e6c4
-      line_rev: 11f047abc6e9
-      kept_lines: 4-28,30-43,45-64,66-83,87-110,113-141,144-165,169-216,221-253,257-273,276-295,298-323,335-336,342-353,356-380,383-389,392-472,481-484,486-513,516-535,542-548,551-665
+      evidence_rev: f13cc4a57566
+      line_rev: 1b7ee97d9ea1
+      kept_lines: 4-28,30-43,45-64,66-83,87-110,113-141,144-165,169-216,221-253,257-273,276-295,298-323,335-336,342-353,356-380,383-389,392-472,481-484,486-513,516-535,542-548,551-687
     - id: internal/initx/expose_board.feature
       kind: feature
       rev: 1fa448ad1fef
@@ -18283,17 +18296,17 @@ nodes:
       kept_lines: 7-92
     - id: internal/initx/operator.go
       kind: code
-      rev: 9d8921fd4256
-      updated_at: "2026-11-18"
+      rev: 438001ae9986
+      updated_at: "2026-12-24"
       code: OPDTP
       file_code: OPINP
       layer: infra
       tags:
         - infra
       regime: comportamental
-      evidence_rev: 7215bbf855f9
-      line_rev: c4d4ff313b36
-      kept_lines: 4-12,24-26,28,30-32,37-45,53-59,62-64,68-73,76-92,95-96,104-110,114-122,133-139,148-160
+      evidence_rev: a482205098ff
+      line_rev: c3e5b6ba2138
+      kept_lines: 4-12,24-26,28,30-32,37-45,53-59,62-64,68-73,76-92,95-96,104-110,114-122,133-141,150-162
     - id: internal/initx/operator.spec.md
       kind: spec
       rev: d7e0bd912ebb
@@ -18374,34 +18387,34 @@ nodes:
       kept_lines: 4-35,37-71,73-81,83-88
     - id: internal/initx/questions.feature
       kind: feature
-      rev: 4aae008f3f6e
-      updated_at: "2026-12-12"
+      rev: 04a953f9645d
+      updated_at: "2026-12-24"
       code: INQSN
       file_code: QSFTQ
       layer: feature
       tags:
         - feature
         - infra
-      evidence_rev: 32b99dee25a6
-      line_rev: d7b52227386e
-      kept_lines: 7-119
+      evidence_rev: e5ae0008b2e1
+      line_rev: 6e7c92add092
+      kept_lines: 7-125
     - id: internal/initx/questions.go
       kind: code
-      rev: b8eeddcd746f
-      updated_at: "2026-12-12"
+      rev: 3bc472fc262c
+      updated_at: "2026-12-24"
       code: INQSN
       file_code: QSINQ
       layer: infra
       tags:
         - infra
       regime: comportamental
-      evidence_rev: 16ca8d02a92a
-      line_rev: b4e85c1f8d9c
-      kept_lines: 4-13,23,25,28,30,33,36,39-41,47-57,59,61-63,66-73,77-85,88-92,97-101,104-196,203-235,238-260,265-273,276-316
+      evidence_rev: 60dc0641a104
+      line_rev: 1bcfe7765736
+      kept_lines: 4-14,24,26,29,31,34,37,40,43-45,51-61,63,65,67,70-72,75-82,86-94,97-101,106-110,113-221,228-256,259-281,286-294,297-337,339-343,346-355
     - id: internal/initx/questions.spec.md
       kind: spec
-      rev: 9b8a1d354ed6
-      updated_at: "2026-12-12"
+      rev: ad58ad612411
+      updated_at: "2026-12-24"
       code: INQSN
       file_code: INQSN
       layer: spec
@@ -18409,21 +18422,21 @@ nodes:
       tags:
         - spec
         - infra
-      evidence_rev: e485d0a7cf06
-      rule_revs: {INQSN-B01: 7497cd31beb0, INQSN-B02: fbc718f5f704, INQSN-B03: 792ce70e165f, INQSN-B04: dca1c58f61f5, INQSN-B05: 0087b3f0ba73, INQSN-B06: 1dbb165fbb41, INQSN-B07: b45d38466a7e, INQSN-B08: 7ad68ce495b3, INQSN-B09: f6cd91260495, INQSN-B10: 5ec12b258522, INQSN-B11: f02f49a99cc9, INQSN-B12: 761b0a8954b5, INQSN-B13: bc403e344384, INQSN-B14: b2837d4eb2ee, INQSN-E01: a861ef13af1d, INQSN-E02: 1b3fd6a04960, INQSN-I01: 8f4a48af9df2, INQSN-X01: 0ea8eff51264}
+      evidence_rev: 8e7810980c06
+      rule_revs: {INQSN-B01: 7497cd31beb0, INQSN-B02: fbc718f5f704, INQSN-B03: 792ce70e165f, INQSN-B04: 571fbc399368, INQSN-B05: 0087b3f0ba73, INQSN-B06: 1dbb165fbb41, INQSN-B07: b45d38466a7e, INQSN-B08: 7ad68ce495b3, INQSN-B09: f6cd91260495, INQSN-B10: 5ec12b258522, INQSN-B11: f02f49a99cc9, INQSN-B12: 761b0a8954b5, INQSN-B13: bc403e344384, INQSN-B14: b2837d4eb2ee, INQSN-B15: 2847689ee101, INQSN-E01: a861ef13af1d, INQSN-E02: 1b3fd6a04960, INQSN-I01: 8f4a48af9df2, INQSN-X01: 0ea8eff51264}
       rest_rev: 913bb164a875
     - id: internal/initx/questions_test.go
       kind: test
-      rev: d946ba58e457
-      updated_at: "2026-12-12"
+      rev: 0582b73a80a0
+      updated_at: "2026-12-24"
       code: INQSN
       file_code: QSTSQ
       layer: teste
       tags:
         - test
-      evidence_rev: 46058acf7922
-      line_rev: d995c8d5d9c5
-      kept_lines: 4-19,21-31,35-40,43-51,54-66,68-93,95-108,112-122,126-137,139-149,151-154,156-161,165-185,187-204,208-226,230-251,253-264,267-278,281-297,299-308,310-379
+      evidence_rev: 2b6d05fcab48
+      line_rev: 7fa9b1d30a1f
+      kept_lines: 4-19,21-31,35-40,43-51,54-66,68-93,95-108,112-122,126-137,139-149,151-154,156-161,165-185,187-208,212-230,234-255,257-269,272-283,286-302,304-313,315-402
     - id: internal/initx/tbd_instruction.go
       kind: code
       rev: ed395e9683aa

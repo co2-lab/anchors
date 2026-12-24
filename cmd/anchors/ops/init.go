@@ -17,6 +17,7 @@ import (
 	"github.com/co2-lab/anchors/internal/i18n"
 
 	"github.com/charmbracelet/huh"
+	"github.com/co2-lab/anchors/cmd/anchors/common"
 	"github.com/co2-lab/anchors/cmd/anchors/governance"
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/initx"
@@ -61,7 +62,7 @@ anchors.yaml. The bulk is inferred; the questions cover only the human decisions
 	cmd.Flags().BoolVar(&f.header, "header", true, "seed guides/HEADER_GUIDE.md")
 	cmd.Flags().BoolVar(&f.contributing, "contributing", true, "seed CONTRIBUTING.md when the project has none")
 	cmd.Flags().StringSliceVar(&f.artifacts, "artifacts", nil, "anchor kinds of the project (spec,feature,test,…)")
-	cmd.Flags().BoolVar(&f.gates, "gates", true, "seed the default gates (informational)")
+	cmd.Flags().BoolVar(&f.gates, "gates", true, "seed the default gates (how much they bar: --gate-blocking)")
 	cmd.Flags().BoolVar(&f.concerns, "concerns", true, "write a starting concerns: list every plan answers (security, performance, privacy, observability, accessibility)")
 	cmd.Flags().BoolVar(&f.watch, "watch", true, "write the disk: and processes: blocks suggested from the stack (what to watch on disk, the test workers to close)")
 	cmd.Flags().BoolVar(&f.colocation, "colocation", false, "derived files next to the code")
@@ -70,6 +71,8 @@ anchors.yaml. The bulk is inferred; the questions cover only the human decisions
 	cmd.Flags().StringVar(&f.workflow, "workflow", "", "where the work queue lives: local|manual|github (manual: like local, and no command writes an issue on its own)")
 	cmd.Flags().StringVar(&f.repo, "repo", "", "repository owner/name (required in github mode)")
 	cmd.Flags().StringSliceVar(&f.labels, "labels", nil, "labels that mark the Anchors cards (required in github mode)")
+	cmd.Flags().StringVar(&f.gateBlocking, "gate-blocking", "", "whether the seeded gates bar: block|inform (block: every gate but the ones measuring an ingested signal) — the user's decision, no default")
+	cmd.Flags().StringVar(&f.severity, "severity", "", "up to which level a blocking gate bars: fail|divergence|pending (each with the levels above) — the user's decision, no default")
 	return cmd
 }
 
@@ -181,15 +184,22 @@ func runInit(root string) error {
 			names[i] = g.Name
 		}
 		if askConfirmDefault(
-			fmt.Sprintf("Seed %d default gate(s) (informative) for the chosen artifacts? [%s]",
+			fmt.Sprintf("Seed %d default gate(s) for the chosen artifacts? [%s]",
 				len(gates), strings.Join(names, ", ")), true) {
 			cfg.Gates = gates
+			choice := askSelect(i18n.T("init.question.gate_blocking.text")+" "+i18n.T("init.question.gate_blocking.why"), initx.GateBlockingChoices, "block")
+			if informing := initx.ApplyBlocking(cfg.Gates, choice); len(informing) > 0 {
+				fmt.Println(i18n.T("init.gates_informing_signal", strings.Join(informing, ", ")))
+			}
 			if chosenArtifacts["test"] {
 				fmt.Println(i18n.T("init.test_gates_note"))
 			}
 			fmt.Println(i18n.T("init.gate_scripts_note", initx.GateScriptExample(p.Family)))
 		}
 	}
+
+	// 1.55) HOW MUCH A BLOCKING GATE BARS — the user's, asked with the gates.
+	cfg.Severity = initx.SeverityFor(askSelect(i18n.T("init.question.severity.text")+" "+i18n.T("init.question.severity.why"), initx.SeverityChoices, "divergence"))
 
 	// 1.6) WHAT TO WATCH — the disk the stack writes and the workers its runners leave, as an
 	// example in the project's own file: Anchors names no stack's output by itself.
@@ -228,7 +238,9 @@ func runInit(root string) error {
 	// (WORKFLOW.md §2): não se infere do remote, e não há fallback de um modo para o
 	// outro. Perguntada aqui, e não no começo, porque só faz sentido depois de o projeto
 	// ter forma — mas ANTES de salvar, porque muda o arquivo.
-	if askConfirmDefault("Will the work queue live in GitHub issues (instead of local)?", false) {
+	// Written even when local: an absent block was local by default and by choice alike.
+	switch askSelect(i18n.T("init.question.workflow.text")+" "+i18n.T("init.question.workflow.why"), []string{config.ModeLocal, config.ModeManual, config.ModeGitHub}, config.ModeLocal) {
+	case config.ModeGitHub:
 		repo := askText("Which repository? (owner/name — never inferred from the remote)")
 		if repo != "" {
 			cfg.Workflow = &config.Workflow{
@@ -238,10 +250,13 @@ func runInit(root string) error {
 			}
 			fmt.Println(i18n.T("init.github_mode"))
 		} else {
+			cfg.Workflow = &config.Workflow{Mode: config.ModeLocal}
 			fmt.Println(i18n.T("init.local_mode"))
 		}
-	} else if !askConfirmDefault("Should each `anchors check` write its findings as files in issues/? (no = manual mode: the check only reports)", true) {
+	case config.ModeManual:
 		cfg.Workflow = &config.Workflow{Mode: config.ModeManual}
+	default:
+		cfg.Workflow = &config.Workflow{Mode: config.ModeLocal}
 	}
 
 	// The board's flow is written whole, to edit as the project's own.
@@ -281,6 +296,7 @@ func runInit(root string) error {
 		specRel = path.Join(p.GuideDir, "SPEC_GUIDE.md")
 		initx.SeedGoverns(cfg, specRel, initx.SpecLayerTags(cfg))
 	}
+	seedMinVersion(cfg, common.Version)
 	if err := config.Save(cfg, outPath); err != nil {
 		return fmt.Errorf("save: %w", err)
 	}
@@ -383,6 +399,19 @@ func askText(title string) string {
 func askConfirmDefault(title string, def bool) bool {
 	v := def
 	if err := runPrompt(huh.NewConfirm().Title(title).Value(&v)); err != nil {
+		erroDePrompt = true
+	}
+	return v
+}
+
+// askSelect is one of items, the cursor starting on the recommended one.
+func askSelect(title string, items []string, recommended string) string {
+	v := recommended
+	opts := make([]huh.Option[string], 0, len(items))
+	for _, it := range items {
+		opts = append(opts, huh.NewOption(it, it))
+	}
+	if err := runPrompt(huh.NewSelect[string]().Title(title).Options(opts...).Value(&v)); err != nil {
 		erroDePrompt = true
 	}
 	return v

@@ -135,7 +135,9 @@ const PromptDescobrir = `Run "anchors guide project" and follow that ruler to th
 	`(purpose and shape → language → architecture and paradigm → macro structure and ` +
 	`conventions → tooling and formatting). One question at a time, waiting for my ` +
 	`answer before the next. At the end, review the inconsistencies and write ` +
-	`PROJECT.md and INSIGHTS.md at the root. After that we run "anchors init".`
+	`PROJECT.md and INSIGHTS.md at the root. Then run "anchors guide setup" and decide with me, ` +
+	`one at a time, how Anchors runs (work mode, gates, how much they bar). After that we run ` +
+	`"anchors init" with those answers, and only then plan.`
 
 // CommandToOpenAI devolve o argv que abre a IA detectada já com o prompt, ou nil
 // quando não há como saber qual abrir. Só ferramentas cuja invocação por linha de comando

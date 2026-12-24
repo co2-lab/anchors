@@ -29,7 +29,8 @@ anchors init [flags]
 | `--concerns` | `true` | write a starting concerns: list every plan answers (security, performance, privacy, observability, accessibility) |
 | `--contributing` | `true` | seed CONTRIBUTING.md when the project has none |
 | `--defaults` |  | with --non-interactive and no answers: accept the defaults inferred from disk |
-| `--gates` | `true` | seed the default gates (informational) |
+| `--gate-blocking` |  | whether the seeded gates bar: block\|inform (block: every gate but the ones measuring an ingested signal) — the user's decision, no default |
+| `--gates` | `true` | seed the default gates (how much they bar: --gate-blocking) |
 | `--governs` |  | governs rule: GUIDE=tag1,tag2 (repeatable) |
 | `--header` | `true` | seed guides/HEADER_GUIDE.md |
 | `--labels` |  | labels that mark the Anchors cards (required in github mode) |
@@ -37,6 +38,7 @@ anchors init [flags]
 | `--non-interactive` |  | no TUI: with no answers, emit the questions as JSON; with answers in flags, apply them |
 | `--repo` |  | repository owner/name (required in github mode) |
 | `--root` | `.` | project root |
+| `--severity` |  | up to which level a blocking gate bars: fail\|divergence\|pending (each with the levels above) — the user's decision, no default |
 | `--watch` | `true` | write the disk: and processes: blocks suggested from the stack (what to watch on disk, the test workers to close) |
 | `--workflow` |  | where the work queue lives: local\|manual\|github (manual: like local, and no command writes an issue on its own) |
 

@@ -2,7 +2,7 @@
 # @anchors
 #   code: IWFNT
 #   ref: INWZN
-#   updated_at: 2026-12-12
+#   updated_at: 2026-12-24
 #   layer: feature
 
 @INWZN
@@ -203,3 +203,9 @@ Feature: InitWizard — the interactive init walks a person from an unconfigured
     Given a project where init runs with every question answered
     When the concerns question is answered yes
     Then anchors.yaml holds the starting concerns: list, and the run says where to edit it
+
+  @INWZN-B28 @unit-level
+  Scenario: The wizard asks the work mode, how much the gates bar and up to which level, and writes the three
+    Given a project with code and a terminal answering every question
+    When the gates are chosen to block, up to divergence, and the work queue local
+    Then the seeded gates block, severity bars divergences and informs what is pending, and the mode local is written

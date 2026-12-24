@@ -1,6 +1,6 @@
 <!-- @anchors
   code: ININT
-  updated_at: 2026-12-10
+  updated_at: 2026-12-24
   layer: comando
 -->
 # InitNonInteractive — the init that an agent answers with flags: it asks in JSON, and writes only a complete, valid set of answers
@@ -46,7 +46,7 @@ the map.
 | `ININT-B03` | A flag given as false or empty is a deliberate answer: `--gates=false` seeds no gate and `--header=false` writes no header guide. |
 | `ININT-B04` | The github workflow writes the mode with the repository and the labels. |
 | `ININT-B05` | One refused answer refuses the whole set: the command prints JSON with `escrito: false`, every answer's status and the error, fails, and writes nothing. |
-| `ININT-B06` | `--defaults` with no other answer writes the configuration from the inferred defaults. |
+| `ININT-B06` | `--defaults` with the user's decisions (ININT-B16) writes the configuration from the inferred defaults for the rest. |
 | `ININT-B08` | `--layers` keeps only the chosen code layers and prunes the others; without it, no layer is pruned. |
 | `ININT-B09` | The success JSON has `escrito: true`, the written file, the answers' status and the next step: the DISCOVER phase when the project needs it, otherwise `anchors map build`. |
 | `ININT-B10` | Each `--governs GUIDE=tag1,tag2` rule is written to the configuration as one governs rule per non-blank tag, guides in sorted order. |
@@ -55,6 +55,8 @@ the map.
 | `ININT-B13` | With the contributing answer yes, a project with no `AGENTS.md` or `CLAUDE.md` gets each, pointing to `CONTRIBUTING.md`, and the success JSON lists them as written; one the project already has stays byte for byte, and when it does not mention `CONTRIBUTING.md` the success JSON carries the line to add. |
 | `ININT-B14` | What the non-interactive init writes passes its own gates: the configuration loads — in a project of several languages, with the naming conventions in `dialect:` —, and the header guide seeded carries its header and governs the layers it rules (HDGDH-B07, HDGDH-B08). |
 | `ININT-B15` | `--watch` answers the watch question; true writes the `disk:` and `processes:` blocks suggested from the stack, false writes neither. (`flagAnswers`, `applyAnswers`) |
+| `ININT-B16` | `--workflow`, `--gate-blocking` and `--severity` are the user's to answer: `--defaults` without them writes nothing and names the three; with them, the mode is written even when `local`, `block` makes every seeded gate blocking but the ones that measure an ingested signal, and the severity is written as `severity:`. (`applyAnswers`) |
+| `ININT-B17` | The configuration init writes is born in the current format (`version:` the format `anchors migrate` reads, the map's), and with the release that wrote it as `min_version` — a development build writes none, and a floor already declared is kept. (`seedMinVersion`) |
 
 ## Invariants
 

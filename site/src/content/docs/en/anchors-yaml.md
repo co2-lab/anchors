@@ -22,7 +22,7 @@ questions and answers, reading the project's own folders as layers and its langu
 ## The skeleton
 
 ```yaml
-version: 1
+version: 9
 
 layers:      # WHICH files Anchors governs, and what each one is
 derived:     # how to find a spec's code/feature/test

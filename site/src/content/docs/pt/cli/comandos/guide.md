@@ -14,6 +14,7 @@ and what to report to the user. The AI runs this first and operates Anchors as a
 
 Subcommands print the guides for the specific rulers:
   anchors guide project  how to discover a project that does not yet exist (PROJECT.md)
+  anchors guide setup    how Anchors runs, decided before the first plan (mode, gates, severity)
   anchors guide plan     how to structure a plan (the origin of the movement)
   anchors guide product  the product doctrine (the rule that cuts across targets)
   anchors guide guidance what README, CONTRIBUTING, AGENTS and CLAUDE must say (the working agreement)
@@ -350,6 +351,16 @@ anchors guide review [flags]
 | Flag | Padrão | O que faz |
 | --- | --- | --- |
 | `--root` | `.` | project root |
+
+### `anchors guide setup`
+
+how Anchors runs, decided with the user before the first plan: work mode, gates, how much they bar.
+
+#### Uso
+
+```bash
+anchors guide setup
+```
 
 ### `anchors guide spec`
 

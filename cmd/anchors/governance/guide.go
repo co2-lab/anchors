@@ -58,6 +58,27 @@ When there is work in the queue and it is time to execute it:
 Golden rule: queue work runs in background if it can; otherwise, only with the
 user's explicit approval. The conversation is theirs, not yours to monopolize.
 
+## Prefer the MCP tools over grep, Read and chains of commands
+
+Anchors serves its map as MCP tools (` + "`anchors mcp`" + `). Each tool answers in one call, in JSON,
+what would otherwise take a grep, several reads, or a chain of commands:
+  • where, refs, unit_show   where a code, a name or a unit lives, and who cites it
+  • test_changed             the tests a change can break, run and recorded in the map
+  • check, close             the gates over a change; what is staged, committed in one call
+  • rule_add, unit_move, unit_rename, progress, ready, judge_pending, judge   (other groups)
+When your host lists them (` + "`mcp__plugin_anchors_anchors__*`" + ` in Claude Code), call them FIRST.
+They spend fewer tokens than the files they replace, and they answer from the same map the
+gates read. The CLI stays the fallback.
+  • Not listed in Claude Code: install the plugin (` + "`claude plugin marketplace add co2-lab/anchors`" + `,
+    then ` + "`claude plugin install anchors@anchors`" + `), or offer it to the whole project with
+    ` + "`anchors install-hooks --plugin`" + ` and commit .claude/settings.json.
+  • Installed but missing from your tools: your session started before the plugin had the
+    server. Reconnect it with ` + "`/mcp`" + `, or open a new session. Nothing needs configuring.
+  • Another MCP host: register ` + "`anchors mcp`" + ` as a stdio server.
+` + "`mcp.toolsets`" + ` in anchors.yaml chooses the groups offered (find and work by default), and
+` + "`anchors mcp --list`" + ` names them. The guides are resources too, at anchors://guide/<topic>.
+` + "`anchors guide plugin`" + ` gives the details.
+
 ## The development flow
 
 ### 0. PREPARE THE MAP AND START THE WATCHER (first thing)
@@ -82,6 +103,16 @@ the end, write two files at the root:
                  and why — this is what answers "why this choice?" later
 Skip this stage in a project that already has code: there 'anchors init' infers from disk.
 (Even so it is worth writing the PROJECT.md of what you OBSERVED — see the guide.)
+
+### 0.75. SET UP HOW ANCHORS RUNS — before the first plan (in the CONVERSATION)
+Run 'anchors guide setup' and decide WITH THE USER, one decision at a time, what init would
+otherwise default: the work mode (local, manual or github), which gates run (as many as the
+project allows), how much they bar (block, the recommendation) and up to which level
+(severity), then the rest that is costly to change later (layers, code vocabulary, tests,
+who judges, branches and pipeline, board, concerns). 'anchors init --non-interactive'
+refuses to default the first three. No plan before this is decided: the plan's work is born
+in the queue the mode chose, under the gates that will bar it.
+In a project that already runs Anchors: 'anchors doctor' names what was left undecided.
 
 ### 1. PLAN (in the CONVERSATION)
 Read the plan guide:  anchors guide plan
@@ -278,6 +309,7 @@ while the fix does not come.
   anchors guide                     this guide
   anchors report-bug "<what>" --expected "<should>"   reports a bug in Anchors itself (public repository)
   anchors guide project             the ruler of the DISCOVER phase (new project → PROJECT.md)
+  anchors guide setup               how Anchors runs: work mode, gates, how much they bar (before the plan)
   anchors guide plan                the ruler of the PLAN phase
 
 ## Where the project's guides are
@@ -301,6 +333,7 @@ and what to report to the user. The AI runs this first and operates Anchors as a
 
 Subcommands print the guides for the specific rulers:
   anchors guide project  how to discover a project that does not yet exist (PROJECT.md)
+  anchors guide setup    how Anchors runs, decided before the first plan (mode, gates, severity)
   anchors guide plan     how to structure a plan (the origin of the movement)
   anchors guide product  the product doctrine (the rule that cuts across targets)
   anchors guide guidance what README, CONTRIBUTING, AGENTS and CLAUDE must say (the working agreement)
@@ -348,6 +381,7 @@ Subcommands print the guides for the specific rulers:
 		newGuideComAutonomia("review", "how to review a PR: what is yours and what check already measured", reviewGuide),
 		newGuideComAutonomia("work", "how to work a card: the order, what to do with a finding that is not its own", WorkGuide),
 		newGuideSubCmd("project", "how to discover a project that does not yet exist (PROJECT.md + INSIGHTS.md)", projectGuide),
+		newGuideSubCmd("setup", "how Anchors runs, decided with the user before the first plan: work mode, gates, how much they bar", setupGuide),
 		newGuidePlanCmd(),
 		newGuideProductCmd(),
 		newGuideGuidanceCmd(),

@@ -1412,3 +1412,38 @@ func init() {
 func TyposRun() string {
 	return "typos --exclude " + mapx.DefaultPath + " --exclude " + mapx.SignalsFile + " --exclude " + mapx.SignalsDir + "/"
 }
+
+// MeasuresIngestedSignal says whether a gate measures a test, coverage or mutation report that
+// `anchors ingest` receives: informative until the suite reports in CI.
+func MeasuresIngestedSignal(id string) bool { return dependOnIngestedSignal[id] }
+
+// ApplyBlocking sets how much the seeded gates bar, as the user chose: `block` makes every
+// gate blocking but the ones that measure an ingested signal — with no report yet they would
+// bar for a missing datum, not a defect, and are promoted once the suite runs in CI —; `inform`
+// makes every one informative. It returns the gates left informative by the exception.
+func ApplyBlocking(gates []config.Gate, choice string) (informing []string) {
+	for i := range gates {
+		block := choice == "block" && !dependOnIngestedSignal[gates[i].ID]
+		gates[i].Blocking = config.Bool(block)
+		if choice == "block" && !block {
+			informing = append(informing, gates[i].Name)
+		}
+	}
+	return informing
+}
+
+// SeverityFor is the project's `severity:` for the level the user chose: up to which level a
+// blocking gate's verdict bars, the levels above it included. `fail` is the default, written
+// out all the same; what waits for a person's decision (`awaiting`) always informs.
+func SeverityFor(level string) *config.Severity {
+	s := &config.Severity{Fail: config.ActionBlock, Divergence: config.ActionInform,
+		Pending: config.ActionInform, Awaiting: config.ActionInform}
+	switch level {
+	case config.LevelPending:
+		s.Pending = config.ActionBlock
+		s.Divergence = config.ActionBlock
+	case config.LevelDivergence:
+		s.Divergence = config.ActionBlock
+	}
+	return s
+}

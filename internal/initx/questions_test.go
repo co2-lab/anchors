@@ -53,7 +53,7 @@ func TestQuestionsCarryWhatTheAgentNeedsToDecide(t *testing.T) {
 // decided in silence by the default, in a file the user thinks they decided.
 func TestQuestionsFollowTheTUIOrder(t *testing.T) {
 	t.Run("INQSN-B01: The questions come in the order of the terminal UI", func(t *testing.T) {})
-	want := []string{"header", "contributing", "artifacts", "gates", "watch", "concerns", "colocation", "layers",
+	want := []string{"header", "contributing", "artifacts", "gates", "gate_blocking", "severity", "watch", "concerns", "colocation", "layers",
 		"workflow", "repo", "labels", "governs"}
 	var got []string
 	for _, q := range testQuestions() {
@@ -110,13 +110,13 @@ func TestQuestionsDefaultsComeFromTheInference(t *testing.T) {
 // it: every project was born `local` by omission, and whoever wanted `github` had to find
 // the field and edit the YAML by hand.
 func TestQuestionsWorkflowChoices(t *testing.T) {
-	t.Run("INQSN-B04: The work-queue mode has its choices and default", func(t *testing.T) {})
+	t.Run("INQSN-B04: The work-queue mode has its choices and no default", func(t *testing.T) {})
 	byID := map[string]Question{}
 	for _, q := range testQuestions() {
 		byID[q.ID] = q
 	}
-	if w := byID["workflow"]; !reflect.DeepEqual(w.Opcoes, []string{"local", "manual", "github"}) || w.Default != "local" {
-		t.Errorf("workflow = %v (default %v)", w.Opcoes, w.Default)
+	if w := byID["workflow"]; !reflect.DeepEqual(w.Opcoes, []string{"local", "manual", "github"}) || w.Default != nil || !w.Required {
+		t.Errorf("workflow = %v (default %v, required %v)", w.Opcoes, w.Default, w.Required)
 	}
 }
 
@@ -191,6 +191,10 @@ func TestQuestionsVerdictCoversEveryAnswer(t *testing.T) {
 			if !s.UsouPada {
 				t.Error("governs was not answered — it must show as the default")
 			}
+		case "workflow", "gate_blocking", "severity":
+			if s.Aceita || s.UsouPada {
+				t.Errorf("%s is the user's decision: unanswered, it is refused, never defaulted", s.ID)
+			}
 		default:
 			if !s.UsouPada {
 				t.Errorf("%s was not answered — it must show as the default", s.ID)
@@ -252,7 +256,8 @@ func TestQuestionsGitHubRequiresRepoAndLabels(t *testing.T) {
 	// The happy path: github with both requirements met passes.
 	repo := "acme/exemplo"
 	labels := []string{"anchors"}
-	st = ValidateAnswers(qs, Respostas{Workflow: &github, Repo: &repo, Labels: &labels})
+	block, fail := "block", "fail"
+	st = ValidateAnswers(qs, Respostas{Workflow: &github, Repo: &repo, Labels: &labels, GateBlocking: &block, Severity: &fail})
 	if !TudoAceito(st) {
 		for _, s := range st {
 			if !s.Aceita {
@@ -348,7 +353,7 @@ func TestQuestions_watch(t *testing.T) {
 		at[q.ID] = i
 	}
 	w := qs[at["watch"]]
-	if at["watch"] != at["gates"]+1 || w.Tipo != "confirm" || w.Default != true {
+	if at["watch"] != at["severity"]+1 || w.Tipo != "confirm" || w.Default != true {
 		t.Errorf("after the gates, a confirmation, yes by default: %+v", w)
 	}
 	for _, st := range ValidateAnswers(qs, Respostas{}) {
@@ -373,6 +378,24 @@ func TestQuestions_concerns(t *testing.T) {
 	for _, st := range ValidateAnswers(qs, Respostas{Concerns: &no}) {
 		if st.ID == "concerns" && (st.Valor != false || st.UsouPada) {
 			t.Errorf("answered no, it is no: %+v", st)
+		}
+	}
+}
+
+func TestQuestions_theUsersDecisions(t *testing.T) {
+	t.Run("INQSN-B15: The decisions only the user makes have no default", func(t *testing.T) {})
+	qs := Questions(nil)
+	for _, st := range ValidateAnswers(qs, Respostas{}) {
+		switch st.ID {
+		case "workflow", "gate_blocking", "severity":
+			if st.Aceita || st.Valor != nil || !strings.Contains(st.Detalhe, "--defaults") {
+				t.Errorf("%s is refused unanswered, with no value: %+v", st.ID, st)
+			}
+		}
+	}
+	for _, q := range qs {
+		if (q.ID == "gate_blocking" || q.ID == "severity" || q.ID == "workflow") && (!q.Required || q.Default != nil) {
+			t.Errorf("%s is required with no default: %+v", q.ID, q)
 		}
 	}
 }

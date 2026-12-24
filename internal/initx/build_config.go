@@ -15,8 +15,10 @@ import (
 // buildConfig monta um config.Config a partir do que a inferência descobriu.
 // É a PROPOSTA — o fluxo interativo do init depois confirma/ajusta cada parte.
 func (p *Proposal) buildConfig() *config.Config {
+	// The format this binary writes, as `anchors migrate` reads it: seeded as 1, a project
+	// born today read as format 1 and its first migrate rewrote what a format-1 project had.
 	c := &config.Config{
-		Version: 1,
+		Version: config.FormatoAtualDeConfig,
 		Layers:  map[string]config.Layer{},
 	}
 

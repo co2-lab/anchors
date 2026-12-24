@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:1011d5e915ee22bc — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:1ff9cbeec8e0e1c2 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -2444,6 +2444,10 @@ is what the test proves.
 
 - [--watch writes what to watch, or not](layers/comando.md#inint--initnoninteractive--the-init-that-an-agent-answers-with-flags-it-asks-in-json-and-writes-only-a-complete-valid-set-of-answers) `ININT-B15`
 
+- [Defaults does not answer the decisions only the user makes](layers/comando.md#inint--initnoninteractive--the-init-that-an-agent-answers-with-flags-it-asks-in-json-and-writes-only-a-complete-valid-set-of-answers) `ININT-B16`
+
+- [The configuration is born in the current format, its floor the release that wrote it](layers/comando.md#inint--initnoninteractive--the-init-that-an-agent-answers-with-flags-it-asks-in-json-and-writes-only-a-complete-valid-set-of-answers) `ININT-B17`
+
 - [An existing config is kept when the overwrite is not confirmed](layers/comando.md#inwzn--initwizard--the-interactive-init-walks-a-person-from-an-unconfigured-directory-to-a-reviewed-anchorsyaml-and-writes-nothing-on-answers-nobody-gave) `INWZN-B01`
 
 - [A ready repository makes the git step silent](layers/comando.md#inwzn--initwizard--the-interactive-init-walks-a-person-from-an-unconfigured-directory-to-a-reviewed-anchorsyaml-and-writes-nothing-on-answers-nobody-gave) `INWZN-B02`
@@ -2501,6 +2505,8 @@ is what the test proves.
 - [The wizard writes what to watch when asked](layers/comando.md#inwzn--initwizard--the-interactive-init-walks-a-person-from-an-unconfigured-directory-to-a-reviewed-anchorsyaml-and-writes-nothing-on-answers-nobody-gave) `INWZN-B26`
 
 - [The wizard writes the starting concerns when asked](layers/comando.md#inwzn--initwizard--the-interactive-init-walks-a-person-from-an-unconfigured-directory-to-a-reviewed-anchorsyaml-and-writes-nothing-on-answers-nobody-gave) `INWZN-B27`
+
+- [The wizard asks the work mode, how much the gates bar and up to which level, and writes the three](layers/comando.md#inwzn--initwizard--the-interactive-init-walks-a-person-from-an-unconfigured-directory-to-a-reviewed-anchorsyaml-and-writes-nothing-on-answers-nobody-gave) `INWZN-B28`
 
 - [The hooks go where git looks for them](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote) `INHKN-B01`
 
@@ -8040,6 +8046,10 @@ is what the test proves.
 
 - [A project with no board flow is told how to declare it](layers/infra.md#cnhlc--concernshealth--the-doctor-tells-a-project-with-plans-that-no-concern-is-declared) `CNHLC-B02`
 
+- [What of the setup nobody decided is told, and bars nothing](layers/infra.md#cnhlc--concernshealth--the-doctor-tells-a-project-with-plans-that-no-concern-is-declared) `CNHLC-B03`
+
+- [With no configuration, the setup check tells nothing](layers/infra.md#cnhlc--concernshealth--the-doctor-tells-a-project-with-plans-that-no-concern-is-declared) `CNHLC-E01`
+
 - [A project that declares nothing is told how to](layers/infra.md#dshld--diskhealth--the-doctor-says-what-the-project-holds-on-disk-past-its-limits) `DSHLD-B01`
 
 - [A declared project with no measure is told how to measure](layers/infra.md#dshld--diskhealth--the-doctor-says-what-the-project-holds-on-disk-past-its-limits) `DSHLD-B02`
@@ -8392,6 +8402,8 @@ is what the test proves.
 
 - [The seeded spellcheck leaves out the map, its signals and their deltas](layers/infra.md#dfgtd--defaultgates--the-gates-a-project-is-born-with-by-artifact-and-by-project-age-and-the-canonical-gate-catalog) `DFGTD-B23`
 
+- [The user's choice sets how much the seeded gates bar](layers/infra.md#dfgtd--defaultgates--the-gates-a-project-is-born-with-by-artifact-and-by-project-age-and-the-canonical-gate-catalog) `DFGTD-B24`
+
 - [The local board page is the published page](layers/infra.md#brexb--boardexposure--hand-the-local-board-the-same-page-and-the-same-collect-contract-the-pipeline-publishes) `BREXB-B01`
 
 - [The collect expression comes out of the pipeline](layers/infra.md#brexb--boardexposure--hand-the-local-board-the-same-page-and-the-same-collect-contract-the-pipeline-publishes) `BREXB-B02`
@@ -8586,7 +8598,7 @@ is what the test proves.
 
 - [The defaults come from the inference](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer) `INQSN-B03`
 
-- [The work-queue mode has its choices and default](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer) `INQSN-B04`
+- [The work-queue mode has its choices and no default](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer) `INQSN-B04`
 
 - [Every question gets a verdict and unanswered ones take the default](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer) `INQSN-B05`
 
@@ -8611,6 +8623,8 @@ is what the test proves.
 - [What to watch is asked after the gates](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer) `INQSN-B13`
 
 - [The concerns are asked after what to watch](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer) `INQSN-B14`
+
+- [The decisions only the user makes have no default](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer) `INQSN-B15`
 
 - [Every suggestion watches the worktrees and the machine](layers/infra.md#wtsgw--watchsuggestion--what-init-offers-the-project-to-watch-from-its-stack) `WTSGW-B01`
 

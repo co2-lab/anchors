@@ -7,6 +7,7 @@ package health
 import (
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/i18n"
+	"github.com/co2-lab/anchors/internal/initx"
 	"github.com/co2-lab/anchors/internal/mapx"
 )
 
@@ -32,4 +33,33 @@ func checkFlowDeclared(cfg *config.Config) []Finding {
 		return nil
 	}
 	return []Finding{{"workflow-undeclared", Info, "workflow", i18n.T("health.workflow_undeclared")}}
+}
+
+// checkSetupDecided tells a project what of its setup nobody decided: a work mode left out of
+// anchors.yaml — local by omission and by choice read the same —, and gates most of which only
+// inform. The gates that measure an ingested signal are left out of the count: they inform by
+// design until the suite reports. Both inform; a project started before the setup step learns
+// of them without being barred.
+func checkSetupDecided(cfg *config.Config) []Finding {
+	if cfg == nil {
+		return nil
+	}
+	var out []Finding
+	if cfg.Workflow == nil || cfg.Workflow.Mode == "" {
+		out = append(out, Finding{"workflow-mode-undeclared", Info, "workflow", i18n.T("health.workflow_mode_undeclared")})
+	}
+	total, informing := 0, 0
+	for _, g := range cfg.Gates {
+		if initx.MeasuresIngestedSignal(g.ID) || (g.Enabled != nil && !*g.Enabled) {
+			continue
+		}
+		total++
+		if !g.IsBlocking() {
+			informing++
+		}
+	}
+	if total > 0 && informing*2 > total {
+		out = append(out, Finding{"gates-mostly-informing", Info, "gates", i18n.T("health.gates_mostly_informing", informing, total)})
+	}
+	return out
 }

@@ -236,11 +236,14 @@ whoever reopens it does not know whether the option they are proposing was alrea
 
 ## After writing
 
-1. ` + "`anchors init`" + ` — now it has something to infer. The answers of stages 3, 4 and 5
-   are exactly what it asks (layers, co-location, test pattern);
-   answer with what is in PROJECT.md, without renegotiating.
-2. ` + "`anchors map build`" + ` — the two new files enter the map.
-3. Move on to PLANNING (` + "`anchors guide plan`" + `): the first plan decides which specs
+1. SET UP HOW ANCHORS RUNS (` + "`anchors guide setup`" + `) — with the user, in the same
+   conversation: the work mode, the gates, how much they bar and up to which level. Init
+   asks these, and they are not stages of this interview, nor yours to default.
+2. ` + "`anchors init`" + ` — now it has something to infer. The answers of stages 3, 4 and 5
+   are exactly what it asks (layers, co-location, test pattern), and the setup's answers
+   the rest; answer with what is in PROJECT.md, without renegotiating.
+3. ` + "`anchors map build`" + ` — the two new files enter the map.
+4. Move on to PLANNING (` + "`anchors guide plan`" + `): the first plan decides which specs
    are born, and now it is born knowing in which language they will be implemented.
 
 ## When the project ALREADY exists

@@ -2,7 +2,7 @@
 # @anchors
 #   code: DGFDF
 #   ref: DFGTD
-#   updated_at: 2026-12-17
+#   updated_at: 2026-12-24
 #   layer: feature
 
 @DFGTD
@@ -196,3 +196,10 @@ Feature: DefaultGates — the gates a project is born with, by artifact and by p
     Given every artifact init offers chosen
     When the gates are seeded
     Then the spellcheck's command excludes the map, the signals file and the deltas folder, as the doctor's line does
+
+  @DFGTD-B24 @unit-level
+  Scenario: The user's choice sets how much the seeded gates bar
+    Given seeded gates, one of them measuring an ingested signal
+    When the user chooses block, and then inform
+    Then block makes all but the signal gate blocking and names it; inform makes all informative
+    And the severity up to pending bars divergences and pendings, and informs what waits for a person

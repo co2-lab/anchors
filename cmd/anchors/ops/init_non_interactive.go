@@ -10,9 +10,11 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"regexp"
 	"sort"
 	"strings"
 
+	"github.com/co2-lab/anchors/cmd/anchors/common"
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/i18n"
 	"github.com/co2-lab/anchors/internal/initx"
@@ -36,6 +38,8 @@ type flagsInit struct {
 	labels       []string
 	watch        bool
 	concerns     bool
+	gateBlocking string
+	severity     string
 }
 
 // flagAnswers converte as flags em Respostas, consultando quais foram REALMENTE
@@ -72,6 +76,12 @@ func flagAnswers(cmd *cobra.Command, f *flagsInit) (initx.Respostas, error) {
 	}
 	if cmd.Flags().Changed("repo") {
 		r.Repo = &f.repo
+	}
+	if cmd.Flags().Changed("gate-blocking") {
+		r.GateBlocking = &f.gateBlocking
+	}
+	if cmd.Flags().Changed("severity") {
+		r.Severity = &f.severity
 	}
 	if cmd.Flags().Changed("labels") {
 		r.Labels = &f.labels
@@ -168,7 +178,8 @@ func runInitNonInteractive(cmd *cobra.Command, root string, f *flagsInit, aceita
 func answeredSomething(r initx.Respostas) bool {
 	return r.Header != nil || r.Contributing != nil || r.Artifacts != nil || r.Gates != nil ||
 		r.Colocation != nil || r.Layers != nil || len(r.Governs) > 0 ||
-		r.Workflow != nil || r.Repo != nil || r.Labels != nil || r.Watch != nil
+		r.Workflow != nil || r.Repo != nil || r.Labels != nil || r.Watch != nil ||
+		r.GateBlocking != nil || r.Severity != nil
 }
 
 // applyAnswers monta o anchors.yaml a partir dos status já validados, na mesma ordem
@@ -198,7 +209,11 @@ func applyAnswers(root string, p *initx.Proposal, status []initx.StatusResposta,
 		// BLOQUEANTES — ver DefaultGates para o porquê da distinção.
 		novo := len(p.CodeDirs) == 0 && !p.HasSpecMD && !p.HasFeature && !p.HasTest
 		cfg.Gates = initx.SeedFor(cfg, initx.DefaultGates(artefatos, novo), artefatos)
+		choice, _ := valor("gate_blocking").(string)
+		initx.ApplyBlocking(cfg.Gates, choice)
 	}
+	level, _ := valor("severity").(string)
+	cfg.Severity = initx.SeverityFor(level)
 	if sim, _ := valor("watch").(bool); sim {
 		cfg.Disk, cfg.Processes = initx.WatchSuggestion(root)
 	}
@@ -220,12 +235,12 @@ func applyAnswers(root string, p *initx.Proposal, status []initx.StatusResposta,
 		initx.PruneCodeLayers(cfg, keep)
 	}
 
-	// O modo é decisão HUMANA (onde a fila mora), e os modos são EXCLUDENTES: só se
-	// declara o bloco quando a escolha é `github`. Escrever `mode: local` explícito seria
-	// ruído — a ausência do bloco já significa local (WORKFLOW.md §2).
-	if modo, _ := valor("workflow").(string); modo == config.ModeManual {
-		cfg.Workflow = &config.Workflow{Mode: config.ModeManual}
-	} else if modo == "github" {
+	// O modo é decisão HUMANA (onde a fila mora), e os modos são EXCLUDENTES. It is written
+	// even when `local`: an absent block was local by default and by choice alike, and nobody
+	// could tell afterwards whether the user was ever asked.
+	if modo, _ := valor("workflow").(string); modo != "github" {
+		cfg.Workflow = &config.Workflow{Mode: modo}
+	} else {
 		repo, _ := valor("repo").(string)
 		cfg.Workflow = &config.Workflow{
 			Mode:   config.ModeGitHub,
@@ -269,6 +284,7 @@ func applyAnswers(root string, p *initx.Proposal, status []initx.StatusResposta,
 		initx.SeedGoverns(cfg, headerRel, initx.HeaderLayerTags(cfg))
 	}
 
+	seedMinVersion(cfg, common.Version)
 	if err := config.Save(cfg, filepath.Join(root, config.DefaultFile)); err != nil {
 		return fmt.Errorf("save: %w", err)
 	}
@@ -313,7 +329,8 @@ func nextStepAfter(root string, p *initx.Proposal) string {
 		return "the DISCOVER phase did not happen: run `anchors guide project` and conduct the " +
 			"interview with the user before writing any code"
 	}
-	return "`anchors map build` — without the map, no file exists for the gates"
+	return "`anchors map build` — without the map, no file exists for the gates; then " +
+		"the setup's other decisions (`anchors guide setup`) before the first plan"
 }
 
 // answerValue is the value the answer `id` ended with, given or defaulted.
@@ -361,4 +378,17 @@ func emitJSON(v any) error {
 	}
 	fmt.Println(string(b))
 	return nil
+}
+
+// releaseVersion is a release's version as `min_version` takes it: digits and dots, no `v`.
+var releaseVersion = regexp.MustCompile(`^\d+\.\d+\.\d+$`)
+
+// seedMinVersion writes the release that initialized the project as its `min_version`: the
+// file is born with the keys this binary knows, and an older one reading it asks to be
+// updated instead of refusing a key it never heard of. A development build names no release
+// and writes none; a floor already declared is kept.
+func seedMinVersion(cfg *config.Config, running string) {
+	if v := strings.TrimPrefix(running, "v"); cfg.MinVersion == "" && releaseVersion.MatchString(v) {
+		cfg.MinVersion = v
+	}
 }

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:93f1cceb82b1bcd9 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:283efa36781d2a1c — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2664,7 +2664,7 @@ in `layers/`.
 
 - [ININT-B05 — One refused answer refuses the whole set: the command prints JSON with `escrito: false`, every answer's status and the error, fails, and writes nothing.](layers/comando.md#inint--initnoninteractive--the-init-that-an-agent-answers-with-flags-it-asks-in-json-and-writes-only-a-complete-valid-set-of-answers)
 
-- [ININT-B06 — `--defaults` with no other answer writes the configuration from the inferred defaults.](layers/comando.md#inint--initnoninteractive--the-init-that-an-agent-answers-with-flags-it-asks-in-json-and-writes-only-a-complete-valid-set-of-answers)
+- [ININT-B06 — `--defaults` with the user's decisions (ININT-B16) writes the configuration from the inferred defaults for the rest.](layers/comando.md#inint--initnoninteractive--the-init-that-an-agent-answers-with-flags-it-asks-in-json-and-writes-only-a-complete-valid-set-of-answers)
 
 - [ININT-B08 — `--layers` keeps only the chosen code layers and prunes the others; without it, no layer is pruned.](layers/comando.md#inint--initnoninteractive--the-init-that-an-agent-answers-with-flags-it-asks-in-json-and-writes-only-a-complete-valid-set-of-answers)
 
@@ -2681,6 +2681,10 @@ in `layers/`.
 - [ININT-B14 — What the non-interactive init writes passes its own gates: the configuration loads — in a project of several languages, with the naming conventions in `dialect:` —, and the header guide seeded carries its header and governs the layers it rules (HDGDH-B07, HDGDH-B08).](layers/comando.md#inint--initnoninteractive--the-init-that-an-agent-answers-with-flags-it-asks-in-json-and-writes-only-a-complete-valid-set-of-answers)
 
 - [ININT-B15 — `--watch` answers the watch question; true writes the `disk:` and `processes:` blocks suggested from the stack, false writes neither. (`flagAnswers`, `applyAnswers`)](layers/comando.md#inint--initnoninteractive--the-init-that-an-agent-answers-with-flags-it-asks-in-json-and-writes-only-a-complete-valid-set-of-answers)
+
+- [ININT-B16 — `--workflow`, `--gate-blocking` and `--severity` are the user's to answer: `--defaults` without them writes nothing and names the three; with them, the mode is written even when `local`, `block` makes every seeded gate blocking but the ones that measure an ingested signal, and the severity is written as `severity:`. (`applyAnswers`)](layers/comando.md#inint--initnoninteractive--the-init-that-an-agent-answers-with-flags-it-asks-in-json-and-writes-only-a-complete-valid-set-of-answers)
+
+- [ININT-B17 — The configuration init writes is born in the current format (`version:` the format `anchors migrate` reads, the map's), and with the release that wrote it as `min_version` — a development build writes none, and a floor already declared is kept. (`seedMinVersion`)](layers/comando.md#inint--initnoninteractive--the-init-that-an-agent-answers-with-flags-it-asks-in-json-and-writes-only-a-complete-valid-set-of-answers)
 
 - [ININT-I01 — Either every answer is accepted and the file is written, or nothing is written.](layers/comando.md#inint--initnoninteractive--the-init-that-an-agent-answers-with-flags-it-asks-in-json-and-writes-only-a-complete-valid-set-of-answers)
 
@@ -2741,6 +2745,8 @@ in `layers/`.
 - [INWZN-B26 — After the gates, the wizard asks whether to write the `disk:` and `processes:` blocks suggested from the stack; a yes writes them and says where to edit them. (`runInit`, `WatchSuggestion`)](layers/comando.md#inwzn--initwizard--the-interactive-init-walks-a-person-from-an-unconfigured-directory-to-a-reviewed-anchorsyaml-and-writes-nothing-on-answers-nobody-gave)
 
 - [INWZN-B27 — After what to watch, the wizard asks whether to write the starting `concerns:` list every plan answers; a yes writes it and says where to edit it.](layers/comando.md#inwzn--initwizard--the-interactive-init-walks-a-person-from-an-unconfigured-directory-to-a-reviewed-anchorsyaml-and-writes-nothing-on-answers-nobody-gave)
+
+- [INWZN-B28 — The wizard asks, after the seeded gates, whether they bar (`block` recommended) and up to which level (`divergence` recommended), and the work mode as a choice of `local`, `manual` and `github`; it writes the mode even when `local`, and names the gates left informative until the suite reports.](layers/comando.md#inwzn--initwizard--the-interactive-init-walks-a-person-from-an-unconfigured-directory-to-a-reviewed-anchorsyaml-and-writes-nothing-on-answers-nobody-gave)
 
 - [INWZN-I01 — When any prompt of the init cannot run, the init writes no configuration and no guide, creates no repository and no commit, and fails naming `--non-interactive`.](layers/comando.md#inwzn--initwizard--the-interactive-init-walks-a-person-from-an-unconfigured-directory-to-a-reviewed-anchorsyaml-and-writes-nothing-on-answers-nobody-gave)
 
@@ -8898,7 +8904,11 @@ in `layers/`.
 
 - [CNHLC-B02 — A project that declares no board flow yields one Info finding `workflow-undeclared`, naming `anchors workflow --yaml` and `anchors guide workflow`; a project that declares one is told nothing. (`checkFlowDeclared`)](layers/infra.md#cnhlc--concernshealth--the-doctor-tells-a-project-with-plans-that-no-concern-is-declared)
 
+- [CNHLC-B03 — A project whose anchors.yaml declares no `workflow.mode` yields the Info `workflow-mode-undeclared`; one where more than half of its enabled gates — those measuring an ingested report left out — only inform yields the Info `gates-mostly-informing`, counting them; both name `anchors guide setup` and bar nothing. (`checkSetupDecided`)](layers/infra.md#cnhlc--concernshealth--the-doctor-tells-a-project-with-plans-that-no-concern-is-declared)
+
 - [CNHLC-B01 — A map holding a plan, with no `concerns:` declared, yields one Info finding `concerns-undeclared` showing how to declare them and naming `plan-concerns`; with concerns declared, with no plan or with no map, nothing is said. (`checkConcerns`)](layers/infra.md#cnhlc--concernshealth--the-doctor-tells-a-project-with-plans-that-no-concern-is-declared)
+
+- [CNHLC-E01 — There is no configuration to read.](layers/infra.md#cnhlc--concernshealth--the-doctor-tells-a-project-with-plans-that-no-concern-is-declared)
 
 ### [DSHLD — DiskHealth — the doctor says what the project holds on disk past its limits](layers/infra.md#dshld--diskhealth--the-doctor-says-what-the-project-holds-on-disk-past-its-limits)
 
@@ -9282,6 +9292,8 @@ in `layers/`.
 
 - [DFGTD-B23 — The seeded `spellcheck` runs typos with the map, its signals file and the signal deltas folder excluded — their keys and hashes read as misspellings —, the same line the doctor proposes. (`TyposRun`)](layers/infra.md#dfgtd--defaultgates--the-gates-a-project-is-born-with-by-artifact-and-by-project-age-and-the-canonical-gate-catalog)
 
+- [DFGTD-B24 — How much the seeded gates bar is the user's choice: `block` makes every one blocking but the gates that measure an ingested signal, which are named as left informative; `inform` makes every one informative. The severity chosen bars its level and the ones above it, and what waits for a person always informs; `MeasuresIngestedSignal` says which gates are left out of `block`. (`ApplyBlocking`, `SeverityFor`, `MeasuresIngestedSignal`)](layers/infra.md#dfgtd--defaultgates--the-gates-a-project-is-born-with-by-artifact-and-by-project-age-and-the-canonical-gate-catalog)
+
 - [DFGTD-I01 — The list of seeded gates, and its order, does not change with the age of the project; only the maturation state does.](layers/infra.md#dfgtd--defaultgates--the-gates-a-project-is-born-with-by-artifact-and-by-project-age-and-the-canonical-gate-catalog)
 
 - [DFGTD-I02 — Every gate of the full catalog has a unique name, and its id is its name.](layers/infra.md#dfgtd--defaultgates--the-gates-a-project-is-born-with-by-artifact-and-by-project-age-and-the-canonical-gate-catalog)
@@ -9506,7 +9518,7 @@ in `layers/`.
 
 - [INQSN-B03 — The defaults come from the inference: the artifacts detected on disk (in name order), whether the project is colocated, and the code layers of the inferred configuration as both the options and the default of the layers question; with no proposal or no configuration, those defaults are empty.](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer)
 
-- [INQSN-B04 — The work queue is chosen among `local`, `manual` and `github`, `local` by default.](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer)
+- [INQSN-B04 — The work queue is chosen among `local`, `manual` and `github`, with no default: it is the user's decision.](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer)
 
 - [INQSN-B05 — The verdict (`ValidateAnswers`) has one entry per question, in the questions' order; an answer not given takes the question's default and is marked as default.](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer)
 
@@ -9527,6 +9539,8 @@ in `layers/`.
 - [INQSN-B13 — The question of what to watch — the `disk:` and `processes:` blocks suggested from the stack — comes after the gates, as a confirmation answered yes by default. (`Questions`, `ValidateAnswers`)](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer)
 
 - [INQSN-B14 — The question of the concerns — the starting `concerns:` list every plan answers — comes after the question of what to watch, as a confirmation answered yes by default. (`Questions`, `ValidateAnswers`)](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer)
+
+- [INQSN-B15 — Three questions are the user's alone and have no default — the work mode, whether the seeded gates bar (`block`/`inform`, after the gates) and up to which level a blocking gate bars (`fail`/`divergence`/`pending`): each is marked required, and left unanswered it is refused with its options, `--defaults` answering none of them. (`requiredChoice`)](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer)
 
 - [INQSN-I01 — Every answer in the set shows up in the verdict, so an answer that was not understood can never pass as accepted in silence.](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer)
 

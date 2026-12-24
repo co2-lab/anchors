@@ -5,6 +5,7 @@
 package initx
 
 import (
+	"github.com/co2-lab/anchors/internal/config"
 	"sort"
 	"strings"
 
@@ -37,6 +38,9 @@ type Question struct {
 	// PorQue explica o que a resposta MUDA no projeto. Sem isto o agente escolhe pelo
 	// nome da opção, que é como se escolhe errado.
 	PorQue string `json:"por_que"`
+	// Required is a decision only the user makes: it has no default, and `--defaults` does not
+	// answer it — the agent asks the user (where the work lives, how much the gates bar).
+	Required bool `json:"obrigatoria,omitempty"`
 }
 
 // Respostas são os valores que a segunda chamada traz. Campos nulos (ponteiro nil ou
@@ -59,6 +63,11 @@ type Respostas struct {
 	Watch *bool
 	// Concerns is whether init writes the starting `concerns:` list every plan answers.
 	Concerns *bool
+	// GateBlocking is whether the seeded gates bar (`block`) or only report (`inform`).
+	GateBlocking *string
+	// Severity is up to which level a blocking gate's verdict bars: `fail`, `divergence` or
+	// `pending`, each one with the levels above it.
+	Severity *string
 }
 
 // StatusResposta é o veredito de UMA resposta, na saída da segunda chamada. O agente
@@ -132,6 +141,22 @@ func Questions(p *Proposal) []Question {
 			PorQue:  i18n.T("init.question.gates.why"),
 		},
 		{
+			ID:       "gate_blocking",
+			Texto:    i18n.T("init.question.gate_blocking.text"),
+			Tipo:     "select",
+			Opcoes:   GateBlockingChoices,
+			PorQue:   i18n.T("init.question.gate_blocking.why"),
+			Required: true,
+		},
+		{
+			ID:       "severity",
+			Texto:    i18n.T("init.question.severity.text"),
+			Tipo:     "select",
+			Opcoes:   SeverityChoices,
+			PorQue:   i18n.T("init.question.severity.why"),
+			Required: true,
+		},
+		{
 			ID:      "watch",
 			Texto:   i18n.T("init.question.watch.text"),
 			Tipo:    "confirm",
@@ -161,12 +186,12 @@ func Questions(p *Proposal) []Question {
 			PorQue:  i18n.T("init.question.layers.why"),
 		},
 		{
-			ID:      "workflow",
-			Texto:   i18n.T("init.question.workflow.text"),
-			Tipo:    "select",
-			Opcoes:  []string{"local", "manual", "github"},
-			Default: "local",
-			PorQue:  i18n.T("init.question.workflow.why"),
+			ID:       "workflow",
+			Texto:    i18n.T("init.question.workflow.text"),
+			Tipo:     "select",
+			Opcoes:   []string{"local", "manual", "github"},
+			PorQue:   i18n.T("init.question.workflow.why"),
+			Required: true,
 		},
 		{
 			ID:      "repo",
@@ -222,15 +247,11 @@ func ValidateAnswers(qs []Question, r Respostas) []StatusResposta {
 		case "layers":
 			st.Valor, st.UsouPada, st.Aceita, st.Detalhe = listValue(r.Layers, q)
 		case "workflow":
-			if r.Workflow == nil {
-				st.Valor, st.UsouPada = q.Default, true
-			} else {
-				st.Valor = *r.Workflow
-				if !contem(q.Opcoes, *r.Workflow) {
-					st.Aceita = false
-					st.Detalhe = i18n.T("init.question.detail.unknown_mode", strings.Join(q.Opcoes, ", "))
-				}
-			}
+			st.Valor, st.Aceita, st.Detalhe = requiredChoice(r.Workflow, q, "init.question.detail.unknown_mode")
+		case "gate_blocking":
+			st.Valor, st.Aceita, st.Detalhe = requiredChoice(r.GateBlocking, q, "init.question.detail.unknown_choice")
+		case "severity":
+			st.Valor, st.Aceita, st.Detalhe = requiredChoice(r.Severity, q, "init.question.detail.unknown_choice")
 		case "repo":
 			st.Valor, st.UsouPada = valorTexto(r.Repo, q.Default)
 			// A exigência é do MODO, não do campo: no `local` um `repo` declarado faz quem
@@ -312,4 +333,22 @@ func contem(lista []string, v string) bool {
 		}
 	}
 	return false
+}
+
+// The choices of the two questions of how much the gates bar.
+var (
+	GateBlockingChoices = []string{"block", "inform"}
+	SeverityChoices     = []string{config.LevelFail, config.LevelDivergence, config.LevelPending}
+)
+
+// requiredChoice is the answer to a question only the user decides: unanswered, it is refused
+// — `--defaults` included — with the options to ask about; answered, it must be one of them.
+func requiredChoice(answer *string, q Question, unknownKey string) (any, bool, string) {
+	if answer == nil || strings.TrimSpace(*answer) == "" {
+		return nil, false, i18n.T("init.question.detail.required", strings.Join(q.Opcoes, ", "))
+	}
+	if !contem(q.Opcoes, *answer) {
+		return *answer, false, i18n.T(unknownKey, strings.Join(q.Opcoes, ", "))
+	}
+	return *answer, true, ""
 }

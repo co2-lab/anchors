@@ -2,7 +2,7 @@
 # @anchors
 #   code: QSFTQ
 #   ref: INQSN
-#   updated_at: 2026-12-12
+#   updated_at: 2026-12-24
 #   layer: feature
 
 @INQSN
@@ -12,7 +12,7 @@ Feature: InitQuestions — describe the human decisions of `init` so an agent ca
   Scenario: The questions come in the order of the terminal UI
     Given an inference proposal with no configuration
     When the questions are built
-    Then their identifiers are header, contributing, artifacts, gates, watch, concerns, colocation, layers, workflow, repo, labels, governs in that order
+    Then their identifiers are header, contributing, artifacts, gates, gate_blocking, severity, watch, concerns, colocation, layers, workflow, repo, labels, governs in that order
 
   @INQSN-B02 @unit-level
   Scenario: Every question carries what the agent needs to decide
@@ -31,10 +31,10 @@ Feature: InitQuestions — describe the human decisions of `init` so an agent ca
     And with no proposal the colocation default is no and the layers are empty
 
   @INQSN-B04 @unit-level
-  Scenario: The work-queue mode has its choices and default
+  Scenario: The work-queue mode has its choices and no default
     Given the questions of a project
     When the questions are built
-    Then the workflow offers "local", "manual", "github" with "local" by default
+    Then the workflow offers "local", "manual", "github", with no default and marked required
 
   @INQSN-B05 @unit-level
   Scenario: Every question gets a verdict and unanswered ones take the default
@@ -116,3 +116,9 @@ Feature: InitQuestions — describe the human decisions of `init` so an agent ca
     Given the questions of init
     When the concerns question is read and answered no
     Then it follows the watch question, is a confirmation yes by default, and the answer no is kept
+
+  @INQSN-B15 @unit-level
+  Scenario: The decisions only the user makes have no default
+    Given the questions of a project
+    When the answers leave the work mode, the gate blocking and the severity out
+    Then the three are refused as the user's decision, none of them taking a default

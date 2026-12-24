@@ -22,7 +22,7 @@ respostas, lendo as pastas do próprio projeto como camadas e a linguagem como d
 ## O esqueleto
 
 ```yaml
-version: 1
+version: 9
 
 layers:      # QUAIS arquivos o Anchors rege, e o que cada um é
 derived:     # como achar o código/feature/teste de uma spec

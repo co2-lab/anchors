@@ -662,3 +662,25 @@ func TestSpellcheckLeavesAnchorsFilesOut(t *testing.T) {
 	}
 	t.Fatal("no spellcheck seeded")
 }
+
+func TestApplyBlockingAndSeverity(t *testing.T) {
+	t.Run("DFGTD-B24: The user's choice sets how much the seeded gates bar", func(t *testing.T) {})
+	gates := []config.Gate{{Name: "spec-complete", ID: "spec-complete"}, {Name: "tests-green", ID: "tests-green"}}
+	if !MeasuresIngestedSignal("tests-green") || MeasuresIngestedSignal("spec-complete") {
+		t.Error("tests-green measures an ingested report; spec-complete does not")
+	}
+	informing := ApplyBlocking(gates, "block")
+	if !*gates[0].Blocking || *gates[1].Blocking || !reflect.DeepEqual(informing, []string{"tests-green"}) {
+		t.Errorf("block: all but the signal gate, which is named: %v %v %v", *gates[0].Blocking, *gates[1].Blocking, informing)
+	}
+	if informing := ApplyBlocking(gates, "inform"); *gates[0].Blocking || *gates[1].Blocking || len(informing) != 0 {
+		t.Errorf("inform: none blocks")
+	}
+	s := SeverityFor(config.LevelPending)
+	if s.Fail != config.ActionBlock || s.Divergence != config.ActionBlock || s.Pending != config.ActionBlock || s.Awaiting != config.ActionInform {
+		t.Errorf("up to pending: %+v", s)
+	}
+	if s := SeverityFor(config.LevelFail); s.Divergence != config.ActionInform || s.Fail != config.ActionBlock {
+		t.Errorf("fail only: %+v", s)
+	}
+}

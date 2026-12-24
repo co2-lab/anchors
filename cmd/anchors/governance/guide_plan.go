@@ -15,6 +15,14 @@ it decides WHICH specs need to be born or change, and why. The plan seeds the sp
 the specs seed the rest. If you are about to write code from a
 plan, the plan failed: it should have pointed at a spec.
 
+## BEFORE THE FIRST PLAN: how Anchors runs is decided
+
+A plan's work is born in the queue the work mode chose, under the gates that will bar it.
+If anchors.yaml declares no ` + "`workflow.mode`" + `, or ` + "`anchors doctor`" + ` reports
+` + "`workflow-mode-undeclared`" + ` or ` + "`gates-mostly-informing`" + `, STOP. Decide it with the user
+(` + "`anchors guide setup`" + `) before drafting any scope. Do not pick a mode or a gate's
+blocking yourself.
+
 ## GOLDEN RULE: approve the scope BEFORE writing the file
 
 Writing the plan file is an IRREVERSIBLE ACT of scope: as soon as it is saved in the

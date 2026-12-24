@@ -2,7 +2,7 @@
 # @anchors
 #   code: CNFHC
 #   ref: CNHLC
-#   updated_at: 2026-12-14
+#   updated_at: 2026-12-24
 #   layer: feature
 
 @CNHLC
@@ -19,3 +19,16 @@ Feature: ConcernsHealth — the doctor tells a project with plans that no concer
     Given a project with no flow declared, and one declaring its own
     When the doctor reads each one
     Then only the first yields the workflow-undeclared information, naming the commands
+
+  @CNHLC-B03 @unit-level
+  Scenario: What of the setup nobody decided is told, and bars nothing
+    Given a configuration with no work mode, and of its enabled gates two inform and one blocks, beside a signal gate and a disabled one
+    When the doctor reads it
+    Then it informs that the work mode is undeclared and that 2 of 3 gates only inform
+    And with the mode declared and the gates mostly blocking it says nothing
+
+  @CNHLC-E01 @unit-level
+  Scenario: With no configuration, the setup check tells nothing
+    Given no configuration
+    When the doctor reads it
+    Then the setup check yields no finding

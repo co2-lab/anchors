@@ -479,12 +479,13 @@ func answerEverything() []promptStep {
 		{"Seed CONTRIBUTING.md", "y"},
 		{"Which anchor kinds", "0"},
 		{"default gate(s)", "y"},
+		{"Should the seeded gates bar", "1"},
+		{"Up to which level", "2"},
 		{"disk: and processes:", "y"},
 		{"starting concerns: list", "y"},
 		{"derivatives", "n"},
 		{"Which code directories", "0"},
-		{"work queue live in GitHub", "n"},
-		{"write its findings as files", "y"},
+		{"Where does the work queue live?", "1"},
 	}
 }
 
@@ -522,6 +523,18 @@ func TestRunInitWritesWhatTheAnswersChose(t *testing.T) {
 	}
 	if len(cfg.Gates) == 0 {
 		t.Errorf("the accepted default gates are not in anchors.yaml")
+	}
+	t.Run("INWZN-B28: The wizard asks the work mode, how much the gates bar and up to which level, and writes the three", func(t *testing.T) {})
+	if cfg.Workflow == nil || cfg.Workflow.Mode != config.ModeLocal {
+		t.Errorf("the mode is written even when local: %+v", cfg.Workflow)
+	}
+	if cfg.Severity == nil || cfg.Severity.Divergence != config.ActionBlock || cfg.Severity.Pending != config.ActionInform {
+		t.Errorf("severity up to divergence: %+v", cfg.Severity)
+	}
+	for _, g := range cfg.Gates {
+		if g.ID == "spec-complete" && (g.Blocking == nil || !*g.Blocking) {
+			t.Errorf("block makes the seeded gates blocking: %+v", g)
+		}
 	}
 	if cfg.Disk == nil || cfg.Processes == nil {
 		t.Errorf("the watch question answered yes writes disk and processes: %+v %+v", cfg.Disk, cfg.Processes)
