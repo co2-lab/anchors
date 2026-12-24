@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:ca9c470e94924d41 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:891b3543d74ccfd5 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -8666,6 +8666,8 @@ in `layers/`.
 
 - [CDGNC-B14 — A name's ordinal prefix — digits and a separator, `02-identidade`, `001_init` — is dropped before compressing: it says where the unit stands, not what it is; a name that is only the number, or whose number joins a word (`2fa`), is kept whole; a code generated with the ordinal's digits, before they were dropped, is still derivable. (`StripOrdinal`)](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name)
 
+- [CDGNC-B15 — In a name of two or more words — a dot ends one too, as `V10.script` —, a word of letters and a number (`V10`, `S01`) enters the code whole, its initial and every digit, the slots left shared by the other words: `V10 feature` gives `V10FT`, never `V1FTV`, a code read as the `V1`'s; a code the generator gave before, with the number cut or the dotted name compressed as one word, is still derivable. (`numberedPick`)](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name)
+
 - [CDGNC-I01 — The same name and the same taken codes always give the same code, and a resolved collision is never a taken code.](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name)
 
 - [CDGNC-X01 — Does not guarantee a free code when every variation is taken: it then returns the generated code, taken as it is.](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name)
@@ -11371,6 +11373,8 @@ in `layers/`.
 - [CDFXC-B07 — After applying, the rebuilt map holds the proofs under the renamed codes and the evidence of every governed file the fix rewrote carried to its new content, with the fix as the reason (`mapx.CarryRecode`).](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
 
 - [CDFXC-B08 — A renamed code is never written into a file the fix keeps: one `--skip` names by path or glob, and the history — the progress file and the push reviews (`push_review.dir` or `file`) — which say what was, under the code of the time. Neither its content nor its name changes. Each mention left in a file `--skip` names is listed, `file:line`, under the mentions kept, as are the bare mentions; a history file is listed once, with how many of its lines stay under the old code; `--dry` lists both without writing, and `--json` gives them as `kept` and `bare`. (`keptFiles`, `keptLines`, `mentionsOfFixes`)](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
+
+- [CDFXC-B09 — The report lists the files the fix writes — with `--dry`, the ones it would —, each with the lines it changes and, for a file whose name carries the code, the name it takes: the files of `--only` and every file beyond them a renamed code is cited in, never a kept one; `--json` gives them as `writes`, the text their count. The map, the signals and the files the rebuild writes are not among them. (`writeSet`, `changedLines`)](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
 
 - [CDFXC-E01 — No map built](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
 

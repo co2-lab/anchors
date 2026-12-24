@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:2211a55b753cbe94 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:b286b5198d4b29f3 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -7840,6 +7840,8 @@ is what the test proves.
 
 - [A name's ordinal prefix is dropped before compressing](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name) `CDGNC-B14`
 
+- [A numbered word enters the code whole](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name) `CDGNC-B15`
+
 - [Whether a name is generic is the caller's to say](layers/infra.md#cfpcd--codefrompath--the-most-meaningful-unique-code-for-a-unit-given-its-file-path) `CFPCD-B01`
 
 - [A generic file name takes its code from the parent folder](layers/infra.md#cfpcd--codefrompath--the-most-meaningful-unique-code-for-a-unit-given-its-file-path) `CFPCD-B02`
@@ -10303,6 +10305,8 @@ is what the test proves.
 - [An applied fix keeps the proofs and the evidence](layers/spec.md#cdfxc-b07--an-applied-fix-keeps-the-proofs-and-the-evidence) `CDFXC-B07`
 
 - [A file --skip names and the history are never written, and their mentions are listed, in --dry too](layers/spec.md#cdfxc-b08--a-file---skip-names-and-the-history-are-never-written-and-their-mentions-are-listed-in---dry-too) `CDFXC-B08`
+
+- [The report lists the files the fix writes, in --dry too](layers/spec.md#cdfxc-b09--the-report-lists-the-files-the-fix-writes-in---dry-too) `CDFXC-B09`
 
 - [Open combinations are proposed as rows to decide](layers/spec.md#jrplj-b01--open-combinations-are-proposed-as-rows-to-decide) `JRPLJ-B01`
 

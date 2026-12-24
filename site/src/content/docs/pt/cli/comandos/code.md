@@ -74,7 +74,9 @@ with `@code-chosen: <why>` in its header is no fix.
 A renamed code follows its mentions across the project, except into a file --skip names and
 the history — the progress file and the push reviews, which say what was, under the code of
 the time: those are left as written and listed, with the bare mentions, file:line, in --dry
-too. The map is rebuilt after writing.
+too. The report lists the files written — with --dry, the ones it would write —, each with
+the lines it changes and the new name of a file renamed: --json gives them as writes. The map
+is rebuilt after writing; the signals are never rewritten.
 ```
 
 #### Uso

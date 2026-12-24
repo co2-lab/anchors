@@ -61,3 +61,10 @@ Feature: CodeFix — every code that leaves Anchors' rules, rewritten into the o
     Given a code to fix, cited in a file --skip names, in the configuration, the progress file, an old push review, and listed in an @used-by
     When code fix runs with --dry, then for real
     Then the dry run lists each kept mention by file and line, the kept files stay as written, and the @used-by follows
+
+  @CDFXC-B09 @unit-level
+  Scenario: The report lists the files the fix writes, in --dry too
+    Given a code to fix, cited in a file --skip names, the progress file and an @used-by beyond the fixed file
+    When code fix runs with --dry --json, then for real with --json
+    Then both list as writes the fixed file and the one with the @used-by, with the lines each changes
+    And neither lists the file --skip names nor the progress file

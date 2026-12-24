@@ -2,7 +2,7 @@
 # @anchors
 #   code: CDFTA
 #   ref: CDGNC
-#   updated_at: 2026-12-05
+#   updated_at: 2026-12-23
 #   layer: feature
 
 @CDGNC
@@ -107,3 +107,10 @@ Feature: CodeGenerator — the short, stable identity code suggested for a unit'
     When their codes are generated
     Then "02-identidade" gives the code of "identidade" and "001_init" the code of "init", "2fa" and "07" are compressed whole
     And the code "02-identidade" gave with its digits is still derivable from it
+
+  @CDGNC-B15 @unit-level
+  Scenario: A numbered word enters the code whole
+    Given the names "V10 feature", "V12 video", "V10.script" and "Login"
+    When their codes are generated
+    Then "V10 feature" gives "V10FT", "V12 video" gives "V12VD", "V10.script" gives "V10SC", and "Login" is compressed as before
+    And the code "V10 feature" gave with its number cut, "V1FTV", is still derivable from it

@@ -297,6 +297,52 @@ func TestCodeFix(t *testing.T) {
 			t.Errorf("a code @used-by lists follows:\n%s", u)
 		}
 	})
+	t.Run("CDFXC-B09: The report lists the files the fix writes, in --dry too", func(t *testing.T) {
+		root := fixProject(t)
+		os.WriteFile(filepath.Join(root, "src", "notes.md"), []byte("see PQRST-B01\n"), 0o644)
+		os.WriteFile(filepath.Join(root, "anchors.progress.md"), []byte("- task citing PQRST-B01\n"), 0o644)
+		os.WriteFile(filepath.Join(root, "src", "user.go"), []byte("// @used-by: ABCDE, PQRST\npackage src\n"), 0o644)
+		for _, args := range [][]string{{"init", "-q"}, {"add", "-A"}, {"commit", "-qm", "base"}} {
+			cmd := exec.Command("git", append([]string{"-C", root, "-c", "user.email=t@t", "-c", "user.name=t"}, args...)...)
+			cmd.Env = shell.WithoutRepoEnv(os.Environ())
+			if out, err := cmd.CombinedOutput(); err != nil {
+				t.Fatalf("git %v: %v %s", args, err, out)
+			}
+		}
+		writes := func(args ...string) map[string]CodeFixWrite {
+			err, out := runCmd(t, newCodeFixCmd(), append([]string{"--root", root, "--json", "--skip=src/notes.md"}, args...)...)
+			if err != nil {
+				t.Fatalf("%v\n%s", err, out)
+			}
+			var rep CodeFixReport
+			if err := json.Unmarshal([]byte(out), &rep); err != nil {
+				t.Fatalf("%v\n%s", err, out)
+			}
+			got := map[string]CodeFixWrite{}
+			for _, w := range rep.Writes {
+				got[w.Path] = w
+			}
+			return got
+		}
+		dry := writes("--dry")
+		if w, ok := dry["src/user.go"]; !ok || w.Lines != 1 {
+			t.Errorf("the file the @used-by follows into is written, one line: %+v", dry)
+		}
+		for _, kept := range []string{"src/notes.md", "anchors.progress.md", mapx.DefaultPath} {
+			if _, ok := dry[kept]; ok {
+				t.Errorf("%s is not written: %+v", kept, dry)
+			}
+		}
+		real := writes()
+		for p := range dry {
+			if _, ok := real[p]; !ok {
+				t.Errorf("--dry listed %s, the fix did not write it: %+v", p, real)
+			}
+		}
+		if len(real) != len(dry) {
+			t.Errorf("--dry lists what the fix writes: dry %+v, real %+v", dry, real)
+		}
+	})
 	t.Run("CDFXC-E01: With no map the command says to build it", func(t *testing.T) {
 		root := t.TempDir()
 		os.WriteFile(filepath.Join(root, "anchors.yaml"), []byte("version: 8\n"), 0o644)

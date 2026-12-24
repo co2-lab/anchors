@@ -344,3 +344,23 @@ func TestStripOrdinal(t *testing.T) {
 		}
 	})
 }
+
+func TestNumberedWordWhole(t *testing.T) {
+	t.Run("CDGNC-B15: A numbered word enters the code whole", func(t *testing.T) {
+		for name, want := range map[string]string{"V10 feature": "V10FT", "V12 video": "V12VD", "V10.script": "V10SC", "Login": legacyAt("Login", "", 5)} {
+			if got := GenerateAt(name, "", 5); got != want {
+				t.Errorf("%q gives %s, want %s", name, got, want)
+			}
+		}
+		old := legacyAt("V10 feature", "", 5)
+		if old != "V1FTV" {
+			t.Fatalf("the old code is the one reported, V1FTV: %s", old)
+		}
+		if ok, _ := Derivable(old, []string{"V10 feature"}, "", []int{5}); !ok {
+			t.Errorf("the code with the number cut, %s, is still derivable", old)
+		}
+		if ok, _ := Derivable(legacyAt("V10.script", "", 5), []string{"V10.script"}, "", []int{5}); !ok {
+			t.Errorf("the dotted name compressed whole, %s, is still derivable", legacyAt("V10.script", "", 5))
+		}
+	})
+}

@@ -4101,19 +4101,19 @@ nodes:
       rest_rev: 405503cb3688
     - id: cmd/anchors/ops/code_fix.feature
       kind: feature
-      rev: 321452fea154
+      rev: b772a6e04338
       updated_at: "2026-12-23"
       code: CDFXC
       file_code: CFFCD
       layer: feature
       tags:
         - feature
-      evidence_rev: 6f4635983d2d
-      line_rev: 5d905f382b83
-      kept_lines: 6-64
+      evidence_rev: 08e4e59218bb
+      line_rev: f9ca78c69bb4
+      kept_lines: 6-71
     - id: cmd/anchors/ops/code_fix.go
       kind: code
-      rev: b0406283bdfe
+      rev: 078d2929e1a0
       updated_at: "2026-12-23"
       code: CDFXC
       file_code: CFCCD
@@ -4121,12 +4121,12 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: 095a255f68c8
-      line_rev: bc8831e906e7
-      kept_lines: 4-28,31-34,36-37,39,43-45,47-128,131-146,149-161,163-185,191-203,208-212,214-223,227-237,239-252,255-291,293-324,327-396,399-429,435-457,460-475,477-494,496-503,506-521,523-535,538-551,553-598
+      evidence_rev: 919b61bc94e1
+      line_rev: 8e95eb2b2d4d
+      kept_lines: 4-28,31-34,36-37,39,43,47-49,51-56,58-86,88-101,103-189,192-207,210-222,224-246,252-265,270-274,276-285,289-299,301-314,317-379,381-387,390-393,396-425,427-458,461-532,535-544,550-573,576-591,593-610,612-619,622-637,639-651,654-667,669-728
     - id: cmd/anchors/ops/code_fix.spec.md
       kind: spec
-      rev: 4acf994f314b
+      rev: 04829d2b56f4
       updated_at: "2026-12-23"
       code: CDFXC
       file_code: CDFXC
@@ -4134,21 +4134,21 @@ nodes:
       code_declared: true
       tags:
         - spec
-      evidence_rev: a2c59649e156
-      rule_revs: {CDFXC-B01: af4c830d4b9b, CDFXC-B02: ea048df8fbb6, CDFXC-B03: 4f13c6bd3041, CDFXC-B04: 889403894acb, CDFXC-B05: daaf6904d4c9, CDFXC-B06: da391806a573, CDFXC-B07: 56afd427f143, CDFXC-B08: 6001c8c5b66f, CDFXC-E01: ed65bccb1c5b}
+      evidence_rev: f14dd25e7076
+      rule_revs: {CDFXC-B01: af4c830d4b9b, CDFXC-B02: ea048df8fbb6, CDFXC-B03: 4f13c6bd3041, CDFXC-B04: 889403894acb, CDFXC-B05: daaf6904d4c9, CDFXC-B06: da391806a573, CDFXC-B07: 56afd427f143, CDFXC-B08: 6001c8c5b66f, CDFXC-B09: ccf7462dc809, CDFXC-E01: ed65bccb1c5b}
       rest_rev: 4f10f5e361a8
     - id: cmd/anchors/ops/code_fix_test.go
       kind: test
-      rev: 9634419dea7a
+      rev: 509df7e5a384
       updated_at: "2026-12-23"
       code: CDFXC
       file_code: CFTCD
       layer: teste
       tags:
         - test
-      evidence_rev: 48546f21e85f
-      line_rev: 7e8a613c09e9
-      kept_lines: 4-45,48-308
+      evidence_rev: db0aefa25cf3
+      line_rev: 190c9d6665c4
+      kept_lines: 4-45,48-354
     - id: cmd/anchors/ops/code_test.go
       kind: test
       rev: e09c2cad8321
@@ -7965,20 +7965,20 @@ nodes:
       kept_lines: 4-161,163-184,186-211,214-254,256-294
     - id: internal/code/code.feature
       kind: feature
-      rev: 23e65e251304
-      updated_at: "2026-12-05"
+      rev: 079bd2264a83
+      updated_at: "2026-12-23"
       code: CDGNC
       file_code: CDFTA
       layer: feature
       tags:
         - feature
         - infra
-      evidence_rev: 7e5efb24236b
-      line_rev: 4eef390061fd
-      kept_lines: 7-110
+      evidence_rev: efc4d8e1a15c
+      line_rev: 5a5ae98ed8d0
+      kept_lines: 7-117
     - id: internal/code/code.go
       kind: code
-      rev: a0fc9d3616a0
+      rev: dc41241e4a32
       updated_at: "2026-12-23"
       code: CDGNC
       file_code: CDINC
@@ -7986,13 +7986,13 @@ nodes:
       tags:
         - infra
       regime: comportamental
-      evidence_rev: 542a45e4e7fa
-      line_rev: e23a6f0f4326
-      kept_lines: 4,15-28,44-45,52-58,61-65,67-73,76-84,86-94,96-100,102-109,113-128,130-131,137-138,142-145,147-148,153-159,161-164,167-174,176-191,193-199,201-207,209-212,214-218,222-226,228-232,234-238,240-250,254-257,259-262,265-268,272-292,297-311,313-344,350-351,358-359,365-382,385-395,397-412
+      evidence_rev: e668888bf591
+      line_rev: e7e81379f896
+      kept_lines: 4,15-28,44-45,52-58,61-65,67-73,76-84,86-94,96-100,102-109,113-128,130-131,137-138,142-145,147-148,153-159,161-164,167-168,171-174,176-177,182-215,217-220,223-229,231-251,253-259,261-267,269-272,274-278,282-286,288-292,294-298,300-310,314-317,319-322,325-328,332-352,357-371,373-404,410-411,418-419,425-442,445-456,458-473
     - id: internal/code/code.spec.md
       kind: spec
-      rev: 3ac8dded5c3e
-      updated_at: "2026-12-05"
+      rev: 70cd4a292879
+      updated_at: "2026-12-23"
       code: CDGNC
       file_code: CDGNC
       layer: spec
@@ -8005,21 +8005,21 @@ nodes:
           to: 461ec93a324c
           reason: the spec's Dependencies table moved to the code's @dep flags
           at: "2026-10-08"
-      evidence_rev: f8907fc94598
-      rule_revs: {CDGNC-B01: 06f43138131e, CDGNC-B02: 62dde5a6193c, CDGNC-B03: a86356afef6a, CDGNC-B04: bde3186c227d, CDGNC-B05: 50deb50fb640, CDGNC-B06: 0391cbe51e90, CDGNC-B07: 09db894aa8d4, CDGNC-B08: 0d232f987ebb, CDGNC-B09: 24c8c8c16135, CDGNC-B10: 297407a74c66, CDGNC-B11: 4da2f0f42078, CDGNC-B12: 81ac8158d7df, CDGNC-B13: 386e34dab31c, CDGNC-B14: 5e07691c42d3, CDGNC-I01: 62b3e6612dad, CDGNC-X01: e56e46029f85}
+      evidence_rev: 25b644da7235
+      rule_revs: {CDGNC-B01: 06f43138131e, CDGNC-B02: 62dde5a6193c, CDGNC-B03: a86356afef6a, CDGNC-B04: bde3186c227d, CDGNC-B05: 50deb50fb640, CDGNC-B06: 0391cbe51e90, CDGNC-B07: 09db894aa8d4, CDGNC-B08: 0d232f987ebb, CDGNC-B09: 24c8c8c16135, CDGNC-B10: 297407a74c66, CDGNC-B11: 4da2f0f42078, CDGNC-B12: 81ac8158d7df, CDGNC-B13: 386e34dab31c, CDGNC-B14: 5e07691c42d3, CDGNC-B15: cd4bc4445373, CDGNC-I01: 62b3e6612dad, CDGNC-X01: e56e46029f85}
       rest_rev: 0c2a636a8faa
     - id: internal/code/code_test.go
       kind: test
-      rev: 492e468232f1
-      updated_at: "2026-12-05"
+      rev: 9bc538c3863a
+      updated_at: "2026-12-23"
       code: CDGNC
       file_code: CDTSA
       layer: teste
       tags:
         - test
-      evidence_rev: 7572bb7c2ca1
-      line_rev: 14cbaa9673a6
-      kept_lines: 4-15,17-26,29-41,43,45-73,75-84,86-104,106-112,115-149,151-156,158-167,169-175,177-208,210-347
+      evidence_rev: 34d27f8c7149
+      line_rev: a37939d4f425
+      kept_lines: 4-15,17-26,29-41,43,45-73,75-84,86-104,106-112,115-149,151-156,158-167,169-175,177-208,210-367
     - id: internal/code/path.feature
       kind: feature
       rev: 8b603b8772b5

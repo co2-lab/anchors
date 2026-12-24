@@ -164,9 +164,64 @@ func generateAt(name, prefix string, slots int) string {
 
 // rawAt is the letters the generator takes from a name, before the X padding: fewer than the
 // slots for a name too short to fill them.
-func rawAt(name, prefix string, slots int) string {
+func rawAt(name, prefix string, slots int) string { return rawWith(name, prefix, slots, true) }
+
+// legacyAt is the code the generator gave up to 0.2.131, before a numbered word was kept whole
+// and a dot ended a word: a code written then is still the generator's.
+func legacyAt(name, prefix string, slots int) string {
+	return padTo(rawWith(name, prefix, slots, false), slots)
+}
+
+// numberedRE is a word that is letters and a number (`V10`, `S01`): the number is its identity.
+var numberedRE = regexp.MustCompile(`^[A-Za-z]+[0-9]+$`)
+
+// numberedPick is the letters of a name of two or more words when one is numbered: that word
+// whole — its initial and every digit —, the slots left shared by the others. Cut to two
+// letters, `V10 feature` gave V1FTV, a code read as the V1's (reported from a project). ok is
+// false when no word is numbered.
+func numberedPick(words []string, slots int) ([]byte, bool) {
+	whole, others := 0, 0
+	for _, w := range words {
+		if numberedRE.MatchString(w) {
+			whole += 1 + len(strings.TrimLeft(w, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"))
+		} else {
+			others++
+		}
+	}
+	if whole == 0 {
+		return nil, false
+	}
+	per := 0
+	if rest := slots - whole; others > 0 && rest > 0 {
+		per = rest / others
+		if per < 1 {
+			per = 1
+		}
+	}
+	var out []byte
+	for _, w := range words {
+		if numberedRE.MatchString(w) {
+			out = append(out, upper(w[0]))
+			out = append(out, strings.TrimLeft(w, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz")...)
+		} else {
+			out = append(out, lettersFrom(w, per, true)...)
+		}
+	}
+	if len(out) < slots {
+		out = append(out, lettersFrom(strings.Join(words, ""), slots-len(out), false)...)
+	}
+	return out, true
+}
+
+// rawWith is rawAt, or with whole false the generator as it was up to 0.2.131 (legacyAt).
+func rawWith(name, prefix string, slots int, whole bool) string {
 	pad := func(s string) string { return cut(s, slots) }
 	name = asciiName(name)
+	if whole {
+		// A dot ends a word: `V10.script`, the unit a layer names with a suffix it does not
+		// declare, compressed whole gave VSCRP, without its number.
+		name = strings.ReplaceAll(name, ".", " ")
+	}
 	if prefix != "" {
 		p := strings.ToUpper(prefix)
 		if len(p) > slots {
@@ -186,6 +241,11 @@ func rawAt(name, prefix string, slots int) string {
 		}
 	}
 
+	if whole && len(words) >= 2 && len(words) < slots {
+		if p, ok := numberedPick(words, slots); ok {
+			return pad(string(p))
+		}
+	}
 	var picked []byte
 	switch {
 	case len(words) >= slots:
@@ -380,9 +440,10 @@ func Derivable(c string, names []string, prefix string, lengths []int) (bool, []
 			continue
 		}
 		g := GenerateAt(n, prefix, len(c))
-		// A code generated before the ordinal prefix was dropped, with its digits, is still
-		// the generator's.
-		if oneLetterApart(c, g, fixed) || oneLetterApart(c, generateAt(n, prefix, len(c)), fixed) {
+		// A code generated before the ordinal prefix was dropped, with its digits, or before a
+		// numbered word was kept whole (legacyAt), is still the generator's.
+		if oneLetterApart(c, g, fixed) || oneLetterApart(c, generateAt(n, prefix, len(c)), fixed) ||
+			oneLetterApart(c, legacyAt(StripOrdinal(n), prefix, len(c)), fixed) || oneLetterApart(c, legacyAt(n, prefix, len(c)), fixed) {
 			return true, nil
 		}
 		if !seen[g] {
