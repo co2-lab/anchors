@@ -14,6 +14,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/co2-lab/anchors/internal/flowx"
+	"github.com/co2-lab/anchors/internal/snapshot"
 	"io"
 	"os"
 	"os/exec"
@@ -100,6 +101,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkWorkingAreaIgnored(root)...)
 	r.Findings = append(r.Findings, checkFormattersOverAnchors(root)...)
 	r.Findings = append(r.Findings, checkManagedUndeclared(root, cfg)...)
+	r.Findings = append(r.Findings, checkSnapshotsHeld(root)...)
 	r.Findings = append(r.Findings, checkSpellcheckExcludes(cfg, root)...)
 	r.Findings = append(r.Findings, checkLedger(cfg, root)...)
 	r.Findings = append(r.Findings, checkCommentsWithoutStrings(cfg)...)
@@ -317,6 +319,20 @@ func checkManagedUndeclared(root string, cfg *config.Config) []Finding {
 		out = append(out, Finding{"managed-undeclared", Info, strings.Join(m.Files, ", "), i18n.T("health.managed_undeclared", strings.Join(m.Files, ", "), m.By, m.Ask)})
 	}
 	return out
+}
+
+// checkSnapshotsHeld says how many copies of discarded work the guard holds, and how much room
+// they take: kept in the git dir, they are out of sight of the tree.
+func checkSnapshotsHeld(root string) []Finding {
+	ms, err := snapshot.List(root)
+	if err != nil || len(ms) == 0 {
+		return nil
+	}
+	var bytes int64
+	for _, m := range ms {
+		bytes += m.Bytes
+	}
+	return []Finding{{"snapshots-held", Info, "snapshots", i18n.T("health.snapshots_held", len(ms), bytes/1024, ms[len(ms)-1].At)}}
 }
 
 // checkFormattersOverAnchors warns a project whose formatter rewrites the files Anchors writes:

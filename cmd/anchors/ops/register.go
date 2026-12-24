@@ -37,4 +37,5 @@ func Register(root *cobra.Command) {
 	root.AddCommand(newRoadmapCmd())
 	root.AddCommand(newWorkflowCmd())
 	root.AddCommand(newAgentGuardCmd())
+	root.AddCommand(newSnapshotCmd())
 }

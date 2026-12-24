@@ -129,7 +129,7 @@ layers:
   # how a mutation report is scored. Declarative, `anchors new spec` refused their spec
   # and every unit gate skipped them — rules nobody could state, let alone prove.
   infra:
-    pattern: "internal/{boardproto,change,changelog,checklog,code,daemon,gitmeta,health,initx,issue,notify,pack,progress,pushreview,queue,recode,remote,roadmap,runs,cardevents,cardstate,cistatus,flowmove,shell,similarity,suggestion,testlist,testsig,version}/*.go"
+    pattern: "internal/{boardproto,change,changelog,checklog,code,daemon,gitmeta,health,initx,issue,notify,pack,progress,pushreview,queue,recode,remote,roadmap,runs,cardevents,cardstate,cistatus,flowmove,shell,similarity,snapshot,suggestion,testlist,testsig,version}/*.go"
     kind: code
     tags: [infra]
     regime: comportamental

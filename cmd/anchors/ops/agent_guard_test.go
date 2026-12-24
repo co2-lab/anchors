@@ -7,9 +7,12 @@ package ops
 import (
 	"bytes"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/co2-lab/anchors/internal/snapshot"
 )
 
 func guardProject(t *testing.T) string {
@@ -229,4 +232,51 @@ func TestGuard_readOfAManagedFile(t *testing.T) {
 	if out := guard(in, noBrief); out != nil {
 		t.Errorf("an undeclared file, no answer: %+v", out)
 	}
+}
+
+func TestGuard_snapshotBeforeADiscard(t *testing.T) {
+	root := guardProject(t)
+	git := func(args ...string) {
+		c := exec.Command("git", append([]string{"-C", root, "-c", "user.email=t@t", "-c", "user.name=t"}, args...)...)
+		if out, err := c.CombinedOutput(); err != nil {
+			t.Fatalf("git %v: %v %s", args, err, out)
+		}
+	}
+	git("init", "-q")
+	if err := os.WriteFile(filepath.Join(root, "a.txt"), []byte("one\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	git("add", ".")
+	git("commit", "-qm", "init")
+	if err := os.WriteFile(filepath.Join(root, "a.txt"), []byte("edited\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	t.Run("AGGRG-B12: A command that discards uncommitted work runs after a copy of it is kept", func(t *testing.T) {
+		out := guard(guardCall("PreToolUse", root, "git checkout -- a.txt"), noBrief)
+		if out == nil || out.Specific.Decision != "" || !strings.Contains(out.Specific.Context, "The command runs") || !strings.Contains(out.Specific.Context, "anchors snapshot restore") {
+			t.Fatalf("a copy, and it runs: %+v", out)
+		}
+		if ms, _ := snapshot.List(root); len(ms) != 1 || ms[0].Files[0].Path != "a.txt" {
+			t.Errorf("a.txt kept: %+v", ms)
+		}
+		if out := guard(guardCall("PreToolUse", root, "ANCHORS_NO_SNAPSHOT=1 git checkout -- a.txt"), noBrief); out != nil {
+			t.Errorf("asked for no copy, none: %+v", out)
+		}
+		if out := guard(guardCall("PreToolUse", root, "git log --oneline"), noBrief); out != nil {
+			t.Errorf("a command that discards nothing: %+v", out)
+		}
+	})
+	t.Run("AGGRG-B13: A discard whose copy cannot be kept is refused, with the ways out", func(t *testing.T) {
+		dir, _ := snapshot.Dir(root)
+		if err := os.RemoveAll(dir); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(dir, []byte("not a folder"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		out := guard(guardCall("PreToolUse", root, "git reset --hard"), noBrief)
+		if out == nil || out.Specific.Decision != "deny" || !strings.Contains(out.Specific.Reason, "ANCHORS_NO_SNAPSHOT=1 git reset --hard") || !strings.Contains(out.Specific.Reason, "anchors snapshot prune") {
+			t.Errorf("refused, with the ways out: %+v", out)
+		}
+	})
 }

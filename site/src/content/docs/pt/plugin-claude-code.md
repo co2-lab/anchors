@@ -18,6 +18,7 @@ Ele precisa da CLI `anchors` no `PATH`. Sem ela, o plugin não faz nada.
 | Antes de `git commit` | Recusa uma mensagem que o hook commit-msg recusaria — o assunto, as dispensas — dizendo o que corrigir, antes de os gates rodarem. |
 | Antes de `git push` | Recusa um push com timeout curto e fora do background, pedindo timeout 600000: o pre-push roda os gates. |
 | Depois de `git merge` ou `git pull` | Lembra de rodar `anchors map build` e commitar o mapa. |
+| Antes de um comando que descarta trabalho não commitado | Guarda uma cópia do que ele descartaria e deixa rodar: `git checkout --`, `restore`, `reset --hard`, `switch --discard-changes`, `stash`, `stash drop`/`clear`, `clean`, `apply -R`, `git rm`, e `rm`/`mv`/`cp` sobre um arquivo versionado com mudanças. As cópias ficam no diretório do git, então `git clean -fdx` não as apaga; `anchors snapshot restore <id>` traz uma de volta. Se a cópia não puder ser guardada, o comando é recusado; `ANCHORS_NO_SNAPSHOT=1 <comando>` roda sem cópia. |
 | Depois de um Edit ou Write | Atualiza o `updated_at` do arquivo (`anchors touch`), no máximo uma vez por dia por arquivo, e avisa que o arquivo mudou no disco. |
 
 Os hooks chamam `anchors agent-guard`. Fora de um projeto com `anchors.yaml`, ele não diz nada.

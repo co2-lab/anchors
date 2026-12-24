@@ -8,11 +8,13 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
+	"github.com/co2-lab/anchors/internal/snapshot"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/i18n"
@@ -1248,5 +1250,27 @@ func TestCheckManagedUndeclared(t *testing.T) {
 	cfg := &config.Config{Managed: []config.ManagedFiles{{Files: []string{"yarn.lock"}, By: "yarn"}}}
 	if f := checkManagedUndeclared(root, cfg); len(f) != 0 {
 		t.Errorf("declared, nothing: %+v", f)
+	}
+}
+
+func TestCheckSnapshotsHeld(t *testing.T) {
+	t.Run("DCTRO-B53: The snapshots of discarded work are said, with their room", func(t *testing.T) {})
+	root := t.TempDir()
+	if f := checkSnapshotsHeld(root); len(f) != 0 {
+		t.Errorf("no git, nothing: %+v", f)
+	}
+	c := exec.Command("git", "-C", root, "init", "-q")
+	if out, err := c.CombinedOutput(); err != nil {
+		t.Fatal(err, string(out))
+	}
+	if f := checkSnapshotsHeld(root); len(f) != 0 {
+		t.Errorf("no snapshot, nothing: %+v", f)
+	}
+	os.WriteFile(filepath.Join(root, "a.txt"), []byte("x"), 0o644)
+	if _, err := snapshot.Take(root, "rm a.txt", []string{"a.txt"}, nil, snapshot.DefaultLimits, time.Now()); err != nil {
+		t.Fatal(err)
+	}
+	if f := checkSnapshotsHeld(root); len(f) != 1 || f[0].Check != "snapshots-held" || f[0].Severity != Info {
+		t.Errorf("one snapshot is information: %+v", f)
 	}
 }

@@ -79,3 +79,15 @@ Feature: AgentGuard — an agent harness's hook answered before the gates spend 
     Given a project whose managed: declares pnpm-lock.yaml, kept by pnpm, asked with `pnpm why <package>`
     When the agent reads pnpm-lock.yaml, and then yarn.lock
     Then the first is told pnpm keeps it and `pnpm why <package>` answers, and the second gets no answer
+
+  @AGGRG-B12 @unit-level
+  Scenario: A command that discards uncommitted work runs after a copy of it is kept
+    Given a repository with a.txt changed
+    When the agent runs git checkout -- a.txt, then the same with ANCHORS_NO_SNAPSHOT=1, then git log
+    Then the first runs and is told the snapshot and how to restore it, a.txt is kept, and the other two get no answer
+
+  @AGGRG-B13 @unit-level
+  Scenario: A discard whose copy cannot be kept is refused, with the ways out
+    Given a repository whose snapshots folder cannot be written
+    When the agent runs git reset --hard
+    Then it is refused, pointing to anchors snapshot prune and ANCHORS_NO_SNAPSHOT=1 git reset --hard

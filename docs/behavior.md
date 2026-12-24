@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:ac165cea35cf0543 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:a6d035eda9fce450 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -2119,6 +2119,10 @@ is what the test proves.
 - [A read of a file Anchors writes is pointed to the command](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes) `AGGRG-B10`
 
 - [A read of a file another tool keeps is pointed to its command](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes) `AGGRG-B11`
+
+- [A command that discards uncommitted work runs after a copy of it is kept](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes) `AGGRG-B12`
+
+- [A discard whose copy cannot be kept is refused, with the ways out](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes) `AGGRG-B13`
 
 - [In local or manual mode the board holds the local work, the plans and the progress](layers/comando.md#brjsb--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1) `BRJSB-B01`
 
@@ -8226,6 +8230,8 @@ is what the test proves.
 
 - [A lockfile managed: does not declare is said](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B52`
 
+- [The snapshots of discarded work are said, with their room](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B53`
+
 - [Events waiting for the hook are warned](layers/infra.md#obhlt--outboxhealth--the-doctor-warns-of-card-events-the-hook-did-not-take) `OBHLT-B01`
 
 - [A spec with two open decisions gives one warning carrying the count](layers/infra.md#pndcp--pendingdecisions--the-doctor-lists-the-specs-that-still-hold-open-decisions-the-heaviest-first) `PNDCP-B01`
@@ -9213,6 +9219,20 @@ is what the test proves.
 - [The rulers fall back together, so one weightless side does not make a borderline](layers/infra.md#txsmt--textsimilarity--how-close-two-texts-that-should-be-equal-are-weighted-by-what-each-word-discriminates) `TXSMT-B12`
 
 - [A verdict prints its English name](layers/infra.md#txsmt--textsimilarity--how-close-two-texts-that-should-be-equal-are-weighted-by-what-each-word-discriminates) `TXSMT-B13`
+
+- [The commands that discard uncommitted work are recognized](layers/infra.md#snpsh--snapshot--a-copy-of-the-uncommitted-work-a-command-is-about-to-discard) `SNPSH-B01`
+
+- [A snapshot keeps the files and their hashes in the git dir](layers/infra.md#snpsh--snapshot--a-copy-of-the-uncommitted-work-a-command-is-about-to-discard) `SNPSH-B02`
+
+- [Restore writes back what the command discarded, not what changed after](layers/infra.md#snpsh--snapshot--a-copy-of-the-uncommitted-work-a-command-is-about-to-discard) `SNPSH-B04`
+
+- [Snapshots are listed with the latest first](layers/infra.md#snpsh--snapshot--a-copy-of-the-uncommitted-work-a-command-is-about-to-discard) `SNPSH-B05`
+
+- [Snapshots are capped in size and age](layers/infra.md#snpsh--snapshot--a-copy-of-the-uncommitted-work-a-command-is-about-to-discard) `SNPSH-B03`
+
+- [Files that do not fit the cap are refused](layers/infra.md#snpsh--snapshot--a-copy-of-the-uncommitted-work-a-command-is-about-to-discard) `SNPSH-E02`
+
+- [Outside a git work tree there is nowhere to keep them](layers/infra.md#snpsh--snapshot--a-copy-of-the-uncommitted-work-a-command-is-about-to-discard) `SNPSH-E01`
 
 - [A new suggestion is born in pending with its context and reason](layers/infra.md#sgsts--suggestionstore--a-proposed-fix-as-a-patch-plus-its-reason-waiting-for-someone-to-decide) `SGSTS-B01`
 

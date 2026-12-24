@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:16f416f0af8a2b46 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:6678e4016c874822 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2325,6 +2325,10 @@ in `layers/`.
 - [AGGRG-B10 — After a Read of a file Anchors writes while the agent works — the progress, the board, the map and its signals, the renames, the marks, anything under `.anchors/` —, the agent is told the read went through and which commands answer the same without the notices of a file changed on disk: `anchors progress`, `anchors position`, `anchors board`, `anchors queue list`, the MCP tools. A read of any other file, or outside a project, gets no answer. (`readHint`, `relInProject`)](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
 
 - [AGGRG-B11 — After a Read of a file `managed:` declares, the agent is told the read went through, which tool keeps the file and the command that answers about it, and never to edit it by hand. A file `managed:` does not declare gets no answer. (`managedHint`)](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
+
+- [AGGRG-B12 — Before a command that discards uncommitted work (the ones `SNPSH-B01` names), the files and stashes it would discard are kept in a snapshot. The command runs, and the agent is told the snapshot's id and that `anchors snapshot restore <id>` brings the work back. After the command, the snapshot records what it left. A command preceded by `ANCHORS_NO_SNAPSHOT=1`, or one with nothing uncommitted to discard, keeps nothing and gets no answer. (`snapshotBefore`, `discardCommands`, `newSnapshotCmd`)](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
+
+- [AGGRG-B13 — A discard whose snapshot cannot be kept, because it is too large for the cap or because writing failed, is refused with the reason and the ways out: `anchors snapshot prune`, committing or copying the files, or `ANCHORS_NO_SNAPSHOT=1 <command>` to discard with no copy. Letting it run with no copy would defeat the point. (`snapshotBefore`)](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
 
 - [AGGRG-E01 — stdin is not the hook's JSON](layers/comando.md#aggrg--agentguard--an-agent-harnesss-hook-answered-before-the-gates-spend-minutes)
 
@@ -9066,6 +9070,8 @@ in `layers/`.
 
 - [DCTRO-B52 — A lockfile of a known package manager at the project's root that `managed:` does not declare is information `managed-undeclared`, with the entry to add. (`checkManagedUndeclared`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
+- [DCTRO-B53 — When the guard holds snapshots of discarded work, their count, the room they take and the date of the oldest are informed, with the commands that list, restore and prune them: kept in the git dir, they are out of sight of the tree. (`checkSnapshotsHeld`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
 - [DCTRO-B37 — A gate whose command is typos and names no signal deltas folder is a `spellcheck-reads-anchors` warning carrying the seeded line and the `_typos.toml` way out, unless the project's typos configuration names the folder. (`checkSpellcheckExcludes`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-B38 — The CI's notes in the project's own repository with no `ledger:` are an informational `ledger-undeclared` saying how to declare one; a ledger with no `keep` an informational `ledger-keeps-forever` saying how to keep days. (`checkLedger`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
@@ -10191,6 +10197,22 @@ in `layers/`.
 - [TXSMT-B12 — The two rulers fall back to the unweighted count under the same condition (`TXSMT-B03`); when only one text of the pair has no weighted word, both score 0, so a text made only of words present in the whole corpus is divergent, not borderline. (`Score`, `Cosine`)](layers/infra.md#txsmt--textsimilarity--how-close-two-texts-that-should-be-equal-are-weighted-by-what-each-word-discriminates)
 
 - [TXSMT-B13 — A verdict's `String` is its English name (`identical`, `similar`, `borderline`, `divergent`), for logs and tests; a user-facing message translates the verdict itself.](layers/infra.md#txsmt--textsimilarity--how-close-two-texts-that-should-be-equal-are-weighted-by-what-each-word-discriminates)
+
+### [SNPSH — Snapshot — a copy of the uncommitted work a command is about to discard](layers/infra.md#snpsh--snapshot--a-copy-of-the-uncommitted-work-a-command-is-about-to-discard)
+
+- [SNPSH-B01 — The commands that discard uncommitted work are recognized, each with the files it would discard:<br>• `git checkout -- <paths>`, `git checkout <ref> -- <paths>` and `git checkout <existing paths>` discard the changed tracked files under the paths; `git checkout -f` discards every one.<br>• `git restore <paths>` discards the changed files under the paths, unless it changes only the index (`--staged` without `--worktree`).<br>• `git reset --hard`, and `git switch --discard-changes` or `-f`, discard every changed tracked file.<br>• `git stash` discards the changed tracked files, and with `-u` or `-a` the untracked ones too. `git stash drop` and `clear` discard the stashes they name.<br>• `git clean` discards what its dry run with the same flags lists. `git apply -R` discards the changed files the patch touches. `git rm` discards the changed files under its paths, unless `--cached`.<br>• `rm` discards the changed tracked files under its paths. `mv` and `cp` discard a changed tracked file they write over.<br>Any other command discards nothing. (`Discards`, `mayDiscard`, `dirtyFiles`)](layers/infra.md#snpsh--snapshot--a-copy-of-the-uncommitted-work-a-command-is-about-to-discard)
+
+- [SNPSH-B02 — A snapshot keeps a copy of each file and the hash of its content, and the stash commits it would drop. It lives in the git dir of the worktree (`git rev-parse --git-path anchors/snapshots`), under an id ordered by time. A command with nothing to keep keeps nothing. (`Take`, `Dir`)](layers/infra.md#snpsh--snapshot--a-copy-of-the-uncommitted-work-a-command-is-about-to-discard)
+
+- [SNPSH-B03 — Snapshots are capped at 1 GB in all and 14 days each. The older ones are pruned first, before a new one is kept. A snapshot that does not fit even then is refused (`ErrTooLarge`). (`Prune`, `DefaultLimits`)](layers/infra.md#snpsh--snapshot--a-copy-of-the-uncommitted-work-a-command-is-about-to-discard)
+
+- [SNPSH-B04 — Once the command ran, the snapshot records the hash it left of each file. Restore writes back each kept file, and stores back each kept stash. It refuses a file whose content is neither the kept one nor what the command left, which means someone changed it after, unless forced. It also refuses one the command was never seen to leave, unless forced. A file already as kept is left alone. (`Settle`, `Restore`, `Kept`)](layers/infra.md#snpsh--snapshot--a-copy-of-the-uncommitted-work-a-command-is-about-to-discard)
+
+- [SNPSH-B05 — Snapshots are listed with the latest first. (`List`)](layers/infra.md#snpsh--snapshot--a-copy-of-the-uncommitted-work-a-command-is-about-to-discard)
+
+- [SNPSH-E01 — The folder is not a git work tree](layers/infra.md#snpsh--snapshot--a-copy-of-the-uncommitted-work-a-command-is-about-to-discard)
+
+- [SNPSH-E02 — The files do not fit the cap](layers/infra.md#snpsh--snapshot--a-copy-of-the-uncommitted-work-a-command-is-about-to-discard)
 
 ### [SGSTS — SuggestionStore — a proposed fix, as a patch plus its reason, waiting for someone to decide](layers/infra.md#sgsts--suggestionstore--a-proposed-fix-as-a-patch-plus-its-reason-waiting-for-someone-to-decide)
 

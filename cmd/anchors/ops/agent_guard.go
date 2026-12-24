@@ -8,13 +8,16 @@ import (
 	"bufio"
 	"encoding/json"
 	"fmt"
+	"github.com/co2-lab/anchors/cmd/anchors/common"
 	"github.com/co2-lab/anchors/cmd/anchors/flow"
+	"github.com/co2-lab/anchors/internal/snapshot"
 	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"regexp"
 	"strings"
+	"time"
 
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/spf13/cobra"
@@ -85,6 +88,10 @@ func guard(in guardInput, brief func(root string) string) *guardOutput {
 		nameSession(in.SessionID)
 		return &guardOutput{guardSpecific{Event: in.Event, Context: sessionContext(brief(root), offeredTools(root))}}
 	case "PreToolUse":
+		// A COPY BEFORE A DISCARD. A checkout, a reset, a clean, a cp over a changed file loses
+		// work no edit check sees (reported from a project): the files it would discard are
+		// kept first, and the command does not run when they cannot be.
+		var notes []string
 		for _, git := range gitCommands(in.Input.Command, in.Cwd) {
 			root := guardRoot(git.dir)
 			if root == "" {
@@ -109,11 +116,27 @@ func guard(in guardInput, brief func(root string) string) *guardOutput {
 				}
 			case "stash":
 				if len(git.args) == 0 || git.args[0] == "push" || strings.HasPrefix(git.args[0], "-") {
-					return &guardOutput{guardSpecific{Event: in.Event, Context: "The stash ran. With the changes stashed, a check now judges the tree without them: run `git stash pop` before checking the work."}}
+					notes = append(notes, "The stash ran. With the changes stashed, a check now judges the tree without them: run `git stash pop` before checking the work.")
 				}
 			}
 		}
+		// Checked after the git commands, which may refuse the line: nothing is kept for a
+		// command that does not run.
+		if out := snapshotBefore(in); out != nil {
+			if out.Specific.Decision != "" {
+				return out
+			}
+			notes = append(notes, out.Specific.Context)
+		}
+		if len(notes) > 0 {
+			return &guardOutput{guardSpecific{Event: in.Event, Context: strings.Join(notes, "\n")}}
+		}
 	case "PostToolUse":
+		for _, d := range discardCommands(in.Input.Command, in.Cwd) {
+			if root := guardRoot(d.dir); root != "" {
+				snapshot.Settle(root, d.text)
+			}
+		}
 		// AN EDIT KEEPS ITS HEADER'S DATE. Agents spent edits only to bump `updated_at` (87 in
 		// a project's sessions): after an edit of a file with an Anchors header, the date is
 		// set to today — once a day per file, as `anchors touch` decides —, and the agent is
@@ -191,6 +214,68 @@ func relInProject(file, cwd string) (root, rel string, ok bool) {
 		return "", "", false
 	}
 	return root, filepath.ToSlash(r), true
+}
+
+// discardCall is one command of a shell line, with the folder it runs in.
+type discardCall struct {
+	words      []string
+	dir, text  string
+	noSnapshot bool // ANCHORS_NO_SNAPSHOT=1 before it
+}
+
+// discardCommands are the commands of a shell line, each with the folder a leading `cd` takes it to.
+func discardCommands(line, cwd string) []discardCall {
+	var out []discardCall
+	dir := cwd
+	for _, sc := range shellCommands(line) {
+		words := shellWords(sc.text)
+		no := false
+		for len(words) > 0 && strings.Contains(words[0], "=") && !strings.HasPrefix(words[0], "-") {
+			if words[0] == "ANCHORS_NO_SNAPSHOT=1" {
+				no = true
+			}
+			words = words[1:]
+		}
+		if len(words) == 0 {
+			continue
+		}
+		if words[0] == "cd" {
+			if len(words) > 1 && words[1] != "-" {
+				dir = within(dir, words[1])
+			}
+			continue
+		}
+		out = append(out, discardCall{words: words, dir: dir, text: strings.TrimSpace(sc.text), noSnapshot: no})
+	}
+	return out
+}
+
+// snapshotBefore keeps the files the line's commands would discard; nil when none does. A
+// snapshot that cannot be taken refuses the command, with the ways out.
+func snapshotBefore(in guardInput) *guardOutput {
+	var kept []string
+	for _, d := range discardCommands(in.Input.Command, in.Cwd) {
+		root := guardRoot(d.dir)
+		if root == "" || d.noSnapshot {
+			continue
+		}
+		files, stashes, covered := snapshot.Discards(root, d.dir, d.words)
+		if !covered || (len(files) == 0 && len(stashes) == 0) {
+			continue
+		}
+		m, err := snapshot.Take(root, d.text, files, stashes, snapshot.DefaultLimits, time.Now())
+		if err != nil {
+			return &guardOutput{guardSpecific{Event: in.Event, Decision: "deny",
+				Reason: fmt.Sprintf("this command would discard uncommitted work (%d file(s)), and Anchors could not keep a copy first: %v. Free room with `anchors snapshot prune`, commit or copy the files, or run it again as `ANCHORS_NO_SNAPSHOT=1 %s` to discard them with no copy", len(files)+len(stashes), err, d.text)}}
+		}
+		if m.ID != "" {
+			kept = append(kept, fmt.Sprintf("%s (%d file(s), %d stash(es) of `%s`)", m.ID, len(m.Files), len(m.Stashes), d.text))
+		}
+	}
+	if len(kept) == 0 {
+		return nil
+	}
+	return &guardOutput{guardSpecific{Event: in.Event, Context: "The command runs. Before it, Anchors kept what it discards: snapshot " + strings.Join(kept, "; ") + ". `anchors snapshot restore <id>` brings it back."}}
 }
 
 // editTools are the harness's tools that write a file.
@@ -553,4 +638,124 @@ Outside a project, or for any other command, it prints nothing and exits 0.`,
 			return nil
 		},
 	}
+}
+
+// newSnapshotCmd lists, restores and prunes the copies the guard keeps before a discard.
+func newSnapshotCmd() *cobra.Command {
+	var root string
+	var force bool
+	cmd := &cobra.Command{
+		Use:   "snapshot",
+		Short: "The copies Anchors keeps of uncommitted work before a command discards it",
+		Long: `Before an agent runs a command that discards uncommitted work, the plugin's hook keeps a
+copy of what it would lose:
+  - git checkout -- <paths>, git checkout <ref> -- <paths>, git checkout -f;
+  - git restore, git reset --hard, git switch --discard-changes or -f;
+  - git stash (with -u or -a, the untracked files too), git stash drop and clear;
+  - git clean (what its dry run lists), git apply -R, git rm;
+  - rm, and mv or cp over a tracked file with changes of its own.
+
+The copies live in the git dir (` + "`git rev-parse --git-path anchors/snapshots`" + `), one set per
+worktree, so a ` + "`git clean -fdx`" + ` cannot remove them. They are capped at 1 GB and kept 14 days.
+When the copy cannot be taken, the command is refused; ` + "`ANCHORS_NO_SNAPSHOT=1 <command>`" + `
+runs it with no copy.
+
+  anchors snapshot list                 the snapshots, the latest first
+  anchors snapshot restore <id>         writes the files back and stores the stashes back
+  anchors snapshot restore <id> --force overwrites files changed after the command
+  anchors snapshot prune                drops the snapshots past the caps`,
+	}
+	list := &cobra.Command{
+		Use: "list", Short: "The snapshots, the latest first", Args: cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			abs, err := config.AbsRoot(root)
+			if err != nil {
+				return err
+			}
+			ms, err := snapshot.List(abs)
+			if err != nil {
+				return err
+			}
+			if len(ms) == 0 {
+				fmt.Println("no snapshot")
+				return nil
+			}
+			for _, m := range ms {
+				fmt.Printf("%s  %s  %d file(s), %d stash(es)  `%s`\n", m.ID, m.At, len(m.Files), len(m.Stashes), m.Command)
+			}
+			return nil
+		},
+	}
+	restore := &cobra.Command{
+		Use: "restore <id>", Short: "Write back what a snapshot kept", Args: cobra.ExactArgs(1),
+		RunE: func(cmd *cobra.Command, args []string) error {
+			abs, err := config.AbsRoot(root)
+			if err != nil {
+				return err
+			}
+			done, conflicts, err := snapshot.Restore(abs, args[0], force)
+			for _, f := range done {
+				fmt.Println("✓ restored " + f)
+			}
+			for _, c := range conflicts {
+				fmt.Printf("✗ %s changed after the command (now %s) — not overwritten; `--force` writes the kept copy over it\n", c.Path, orNone(c.Now))
+				if kept, kerr := snapshot.Kept(abs, args[0], c.Path); kerr == nil {
+					cur, _ := os.ReadFile(filepath.Join(abs, filepath.FromSlash(c.Path)))
+					fmt.Print(indentDiff(string(kept), string(cur)))
+				}
+			}
+			if err != nil {
+				return err
+			}
+			if len(conflicts) > 0 {
+				return common.ExitCode{Code: 1}
+			}
+			return nil
+		},
+	}
+	restore.Flags().BoolVar(&force, "force", false, "overwrite files changed after the command")
+	prune := &cobra.Command{
+		Use: "prune", Short: "Drop the snapshots past the caps", Args: cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			abs, err := config.AbsRoot(root)
+			if err != nil {
+				return err
+			}
+			n, err := snapshot.Prune(abs, snapshot.DefaultLimits, time.Now(), 0)
+			fmt.Printf("%d snapshot(s) removed\n", n)
+			return err
+		},
+	}
+	cmd.PersistentFlags().StringVar(&root, "root", ".", "project root")
+	cmd.AddCommand(list, restore, prune)
+	return cmd
+}
+
+func orNone(h string) string {
+	if h == "" {
+		return "removed"
+	}
+	return h
+}
+
+// indentDiff is the lines that differ between the kept copy and the file now, marked - and +.
+func indentDiff(kept, now string) string {
+	a, b := strings.Split(kept, "\n"), strings.Split(now, "\n")
+	var out strings.Builder
+	n := max(len(a), len(b))
+	shown := 0
+	for i := 0; i < n && shown < 40; i++ {
+		var x, y string
+		if i < len(a) {
+			x = a[i]
+		}
+		if i < len(b) {
+			y = b[i]
+		}
+		if x != y {
+			fmt.Fprintf(&out, "    %d - %s\n    %d + %s\n", i+1, x, i+1, y)
+			shown++
+		}
+	}
+	return out.String()
 }

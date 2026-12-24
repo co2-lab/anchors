@@ -284,6 +284,10 @@
     "slug": "docs/cli/commands/settings"
   },
   {
+    "label": "anchors snapshot",
+    "slug": "docs/cli/commands/snapshot"
+  },
+  {
     "label": "anchors stale",
     "slug": "docs/cli/commands/stale"
   },

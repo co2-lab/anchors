@@ -333,3 +333,9 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     Given a project holding yarn.lock
     When doctor runs with no managed:, and then with yarn.lock declared
     Then it says managed-undeclared the first time and nothing the second
+
+  @DCTRO-B53 @unit-level
+  Scenario: The snapshots of discarded work are said, with their room
+    Given a folder with no git, then a repository with no snapshot, then one snapshot
+    When doctor runs each time
+    Then it says snapshots-held only the last time, as information

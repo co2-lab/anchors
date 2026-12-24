@@ -68,5 +68,6 @@ Commands of the same family — what tells each apart:
 | [`anchors migrate`](/docs/cli/commands/migrate/) | Bring the Anchors files up to the current format |
 | [`anchors settings`](/docs/cli/commands/settings/) | This agent's LOCAL configuration — what is its own, not the project's |
 | [`anchors touch`](/docs/cli/commands/touch/) | Bump `updated_at` in the @anchors header of the files that changed |
+| [`anchors snapshot`](/docs/cli/commands/snapshot/) | The copies Anchors keeps of uncommitted work before a command discards it |
 
 <!-- cli-reference:end -->

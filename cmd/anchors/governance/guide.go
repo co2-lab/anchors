@@ -95,6 +95,11 @@ user in the editor, a 'git pull'. What Anchors writes on its own (the map, the p
 board) never does. Do NOT drop the triage tasks of your own edits: when the file goes into a
 commit whose hooks pass, its triage closes by itself. Triage that is left over came from
 outside, and is work. Trust the queue, not your memory.
+With the plugin, a command that discards uncommitted work (a checkout or restore of a path, a
+reset --hard, a stash, a clean, a cp or rm over a changed file) runs only after Anchors keeps
+a copy of what it discards; the answer names the snapshot. Another session's work may be in
+those files: when you discarded what was not yours, bring it back with
+'anchors snapshot restore <id>' ('anchors snapshot list' shows them).
 
 ### 0.5. DISCOVER — ONLY if the project does NOT YET EXIST (in the CONVERSATION)
 If the directory is empty (or nearly — no code, no anchors.yaml), there is a pass
