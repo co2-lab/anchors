@@ -243,6 +243,35 @@ func TestJudge_reviewStampsTheNodeAndClosesTheTask(t *testing.T) {
 	}
 }
 
+// A judge task the check queued is no longer pending once its gate stops confronting the
+// target: the list counts it apart with the full check that drops it.
+func TestJudge_pendingSetsApartWhatTheGateNoLongerConfronts(t *testing.T) {
+	t.Run("JDGUE-B14: A queued judgment its gate no longer confronts is counted apart", func(t *testing.T) {})
+	root := fixtureProject(t)
+	for _, id := range []string{"judge-atomic-src-login", "judge-vanished-src-login"} {
+		if _, err := queue.Enqueue(root, queue.Task{ID: id, Changed: "src/login.ts", Kind: "judgment", Origin: "check", SuggestedNext: "review", Reason: "queued by the check"}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	before := runCmd(t, newJudgeCmd(), "--pending", "--root", root)
+	if !strings.Contains(before, "1 target(s)") || !strings.Contains(before, "1 task(s) in the queue are no longer") {
+		t.Errorf("the declared gate's task is pending and the vanished gate's is set apart:\n%s", before)
+	}
+	b, err := os.ReadFile(filepath.Join(root, "anchors.yaml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	cfg := strings.Replace(string(b), "    on: [code]\n    guide: guides/CODE.md", "    on: [code]\n    exclude_tags: [code]\n    guide: guides/CODE.md", 1)
+	writeProjectFile(t, root, "anchors.yaml", cfg)
+	out := runCmd(t, newJudgeCmd(), "--pending", "--root", root)
+	if strings.Contains(out, "○ src/login.ts") || !strings.Contains(out, "no target awaiting judgment") {
+		t.Errorf("a task the gate no longer confronts is not pending:\n%s", out)
+	}
+	if !strings.Contains(out, "2 task(s) in the queue are no longer their gate's target") || !strings.Contains(out, "`anchors check --all --gate atomic`") {
+		t.Errorf("the tasks set apart are counted with the check that drops them:\n%s", out)
+	}
+}
+
 func TestJudge_nothingPending(t *testing.T) {
 	root := fixtureProject(t)
 	if out := runCmd(t, newJudgeCmd(), "--pending", "--root", root); !strings.Contains(out, "no target awaiting judgment") {

@@ -2,7 +2,7 @@
 # @anchors
 #   code: CHFTA
 #   ref: CGPCH
-#   updated_at: 2026-12-23
+#   updated_at: 2026-12-24
 #   layer: feature
 
 @CGPCH
@@ -190,9 +190,9 @@ Feature: CheckGatePipeline — confronts the map's nodes against the declared ga
 
   @CGPCH-B23 @unit-level
   Scenario: Stale judge tasks leave the queue
-    Given judge tasks for a, b (both from the check) and c (from a person), and a run that enqueued only a
+    Given judge tasks for a, b (both from the check) and c (from a person), a task of the check for d of a gate no longer declared, and a run that enqueued only a
     When the stale judgments are dropped
-    Then the tasks of a and c stay and the task of b is gone
+    Then the tasks of a and c stay and the tasks of b and d are gone
 
   @CGPCH-B24 @unit-level
   Scenario: An incremental check keeps the judgments it did not look at

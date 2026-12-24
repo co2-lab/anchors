@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:e27552add7941638 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:01ebaf31590da786 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2070,6 +2070,8 @@ in `layers/`.
 
 - [JDGUE-B11 — Recording a verdict closes the queue's judge task for that gate and target; the pending switch lists the queued judge tasks — those of the judgment kind, and those with the legacy judge verb — or says none is waiting.](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate)
 
+- [JDGUE-B14 — The pending switch does not list a judge task the check queued whose gate no longer confronts its target — the gate is no judgment gate of the config, the target left the map, or the gate's kinds, tags, `exclude_tags`, `requires` or `no_signal` leave it out —: it counts those apart, naming their gates and the full check that drops them, since the map build runs no gate; a task the check did not queue is listed as before.](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate)
+
 - [JDGUE-I01 — The stamp always tells the three verdicts apart: a waiver is never stamped `ok`, whatever spelling it came in.](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate)
 
 - [JDGUE-X01 — Does not announce a waiver as a pass, in any output.](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate)
@@ -3402,7 +3404,7 @@ in `layers/`.
 
 - [CGPCH-B73 — After recording, the check says how many judge tasks this run queued, and says nothing when it queued none.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
-- [CGPCH-B23 — On a full sweep, a judge task that came from the check, for a gate that ran, whose target this run did not enqueue, is dropped from the queue; tasks of another origin stay.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+- [CGPCH-B23 — On a full sweep, a judge task that came from the check, for a gate that ran, whose target this run did not enqueue, is dropped from the queue, and so is one of the check for a gate the configuration no longer declares — read before the run's gate filters, so a gate `--gate` left out is still declared —; tasks of another origin stay.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-B68 — A judge task is read back as the gate whose name and the task's target rebuild its exact name, so a gate whose name prefixes another's never takes the other's tasks.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
@@ -8671,6 +8673,8 @@ in `layers/`.
 - [CDGNC-B14 — A name's ordinal prefix — digits and a separator, `02-identidade`, `001_init` — is dropped before compressing: it says where the unit stands, not what it is; a name that is only the number, or whose number joins a word (`2fa`), is kept whole; a code generated with the ordinal's digits, before they were dropped, is still derivable. (`StripOrdinal`)](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name)
 
 - [CDGNC-B15 — In a name of two or more words — a dot ends one too, as `V10.script` —, a word of letters and a number (`V10`, `S01`) enters the code whole, its initial and every digit, the slots left shared by the other words: `V10 feature` gives `V10FT`, never `V1FTV`, a code read as the `V1`'s; a code the generator gave before, with the number cut or the dotted name compressed as one word, is still derivable. (`numberedPick`)](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name)
+
+- [CDGNC-B16 — A code holds only A–Z and 0–9: every other character of a name — the brackets, parentheses and at sign of a route folder (`[slug]`, `[...all]`, `(group)`, `@slot`) — ends a word, and a word's initial is its first letter or digit; `page.tsx` under `selo/[slug]` is filled with the folder's letters as `PGAES`, never `PGAE[`. (`wordsOnly`, `codeChars`)](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name)
 
 - [CDGNC-I01 — The same name and the same taken codes always give the same code, and a resolved collision is never a taken code.](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name)
 

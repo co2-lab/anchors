@@ -206,14 +206,12 @@ func writeGatePage(path string, p gatePage, lang string) error {
 	}
 	b.WriteString(gateEnd)
 
-	// English pages are the generated block alone: the prose they carried was a machine
-	// translation of the Portuguese and mixed both languages. A Portuguese page keeps what
-	// a person wrote after its own facts table.
+	// A page keeps what a person wrote after the generated block. The English pages lost
+	// the prose they carried — a machine translation of the Portuguese, mixing both
+	// languages —, so an English page's prose is only what was written for it since.
 	body := ""
-	if lang == "pt" {
-		if raw, err := os.ReadFile(path); err == nil {
-			body = ptProse(string(raw))
-		}
+	if raw, err := os.ReadFile(path); err == nil {
+		body = ptProse(string(raw))
 	}
 	desc := g.Describe()
 	if desc == "" {
@@ -230,9 +228,9 @@ func writeGatePage(path string, p gatePage, lang string) error {
 	return os.WriteFile(path, []byte(strings.TrimRight(out, "\n")+"\n"), 0o644)
 }
 
-// ptProse is a Portuguese page's own text: what follows the generated block, or — on a
-// page written before the generator — what follows its hand-made facts table, which the
-// block replaces.
+// ptProse is a page's own text: what follows the generated block, or — on a Portuguese page
+// written before the generator — what follows its hand-made facts table, which the block
+// replaces.
 func ptProse(raw string) string {
 	s := stripFrontmatter(raw)
 	if i := strings.Index(s, gateEnd); i >= 0 {

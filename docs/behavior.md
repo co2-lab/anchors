@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:dea40401e91c92aa — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:ab182b6786363afc — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1907,6 +1907,8 @@ is what the test proves.
 - [A map with no configuration beside it is refused](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate) `JDGUE-E08`
 
 - [An unreadable patch file is refused](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate) `JDGUE-E09`
+
+- [A queued judgment its gate no longer confronts is counted apart](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate) `JDGUE-B14`
 
 - [A rebuild keeps the judgment recorded on the guide edge](layers/comando.md#mpcmm--mapcommand--builds-the-dependency-map-from-the-project-and-answers-questions-about-it) `MPCMM-B01`
 
@@ -7845,6 +7847,8 @@ is what the test proves.
 - [A name's ordinal prefix is dropped before compressing](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name) `CDGNC-B14`
 
 - [A numbered word enters the code whole](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name) `CDGNC-B15`
+
+- [A code holds only letters and digits](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name) `CDGNC-B16`
 
 - [Whether a name is generic is the caller's to say](layers/infra.md#cfpcd--codefrompath--the-most-meaningful-unique-code-for-a-unit-given-its-file-path) `CFPCD-B01`
 

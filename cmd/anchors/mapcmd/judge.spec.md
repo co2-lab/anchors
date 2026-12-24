@@ -1,6 +1,6 @@
 <!-- @anchors
   code: JDGUE
-  updated_at: 2026-12-12
+  updated_at: 2026-12-24
   layer: comando
 -->
 # Judge — records an AI's verdict on a judgment gate with the same bookkeeping as a deterministic gate
@@ -59,6 +59,7 @@ applicable suggestion, and recording a verdict closes the judge task the queue h
 | `JDGUE-B09` | In manual workflow mode the verdict is stamped and the report printed, but no issue is written unless recording issues is asked; in every other mode the issue is written. |
 | `JDGUE-B10` | A fail with a patch opens a fix suggestion named after the gate and the target, carrying the patch. |
 | `JDGUE-B11` | Recording a verdict closes the queue's judge task for that gate and target; the pending switch lists the queued judge tasks — those of the judgment kind, and those with the legacy judge verb — or says none is waiting. |
+| `JDGUE-B14` | The pending switch does not list a judge task the check queued whose gate no longer confronts its target — the gate is no judgment gate of the config, the target left the map, or the gate's kinds, tags, `exclude_tags`, `requires` or `no_signal` leave it out —: it counts those apart, naming their gates and the full check that drops them, since the map build runs no gate; a task the check did not queue is listed as before. |
 
 ## Invariants
 

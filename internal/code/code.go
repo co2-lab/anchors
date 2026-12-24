@@ -126,6 +126,35 @@ func asciiName(name string) string {
 	return b.String()
 }
 
+// wordsOnly is the name with every character that is not a letter or a digit a word's end:
+// a dot (`V10.script`), and the brackets, parentheses and at sign of a route folder (`[slug]`,
+// `[...all]`, `(group)`, `@slot`). A bracket kept was read as a letter, and `page.tsx` under
+// `[slug]` got the code `PGAE[` (reported from a project).
+func wordsOnly(name string) string {
+	b := []byte(name)
+	for i, c := range b {
+		if !isLetter(c) && !isDigit(c) && c != '-' && c != '_' {
+			b[i] = ' '
+		}
+	}
+	return strings.TrimSpace(string(b))
+}
+
+// isCodeChar is a character a code may hold: A–Z or 0–9.
+func isCodeChar(c byte) bool { return (c >= 'A' && c <= 'Z') || isDigit(c) }
+
+// codeChars is s upper-cased with every character a code may not hold dropped.
+func codeChars(s string) string {
+	s = strings.ToUpper(s)
+	b := make([]byte, 0, len(s))
+	for i := 0; i < len(s); i++ {
+		if isCodeChar(s[i]) {
+			b = append(b, s[i])
+		}
+	}
+	return string(b)
+}
+
 // Generate produz o código canônico de um nome, SEM resolução de colisão (Camada 2).
 func Generate(name string) string { return GenerateWithPrefix(name, "") }
 
@@ -220,7 +249,7 @@ func rawWith(name, prefix string, slots int, whole bool) string {
 	if whole {
 		// A dot ends a word: `V10.script`, the unit a layer names with a suffix it does not
 		// declare, compressed whole gave VSCRP, without its number.
-		name = strings.ReplaceAll(name, ".", " ")
+		name = wordsOnly(name)
 	}
 	if prefix != "" {
 		p := strings.ToUpper(prefix)
@@ -284,11 +313,18 @@ func lettersFrom(w string, n int, preferInitial bool) []byte {
 	if n <= 0 || w == "" {
 		return out
 	}
-	// sempre tenta a 1ª letra como âncora (inicial da palavra)
+	// sempre tenta a 1ª letra como âncora (inicial da palavra) — the first letter or digit,
+	// never a bracket or a sign before it (`[slug]` gives S)
 	start := 0
 	if preferInitial {
-		out = append(out, upper(w[0]))
-		start = 1
+		for start < len(w) && !isLetter(w[start]) && !isDigit(w[start]) {
+			start++
+		}
+		if start == len(w) {
+			return out
+		}
+		out = append(out, upper(w[start]))
+		start++
 	}
 	// consoantes
 	for i := start; i < len(w) && len(out) < n; i++ {
@@ -371,7 +407,7 @@ func pad(s string) string { return padTo(s, Slots) }
 
 // cut is the letters upper-cased and cut to the slots, without padding.
 func cut(s string, slots int) string {
-	s = strings.ToUpper(s)
+	s = codeChars(s)
 	if len(s) > slots {
 		return s[:slots]
 	}
@@ -379,7 +415,7 @@ func cut(s string, slots int) string {
 }
 
 func padTo(s string, slots int) string {
-	s = strings.ToUpper(s)
+	s = codeChars(s)
 	for len(s) < slots {
 		s += "X"
 	}

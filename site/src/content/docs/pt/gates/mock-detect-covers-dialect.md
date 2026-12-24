@@ -99,6 +99,23 @@ Se o `anchors check` acusar falha (`✗`) neste gate:
 
 ---
 
+## 🧩 Camada de teste que não tem código
+
+O gate confronta todo nó do tipo `test`. Uma camada desse tipo que não tem código — imagem de baseline visual, roteiro que um device executa — não tem dublê que o padrão possa deixar escapar, e responder `waived` arquivo por arquivo não verifica nada. Tire a tag dela do gate:
+
+```yaml
+gates:
+  - name: mock-detect-covers-dialect
+    blocking: false
+    exclude_tags: [vr, e2e]   # as tags dessas camadas
+```
+
+Para um arquivo só, `no_signal: {"<glob>": "<motivo>"}` no gate. Julgamento enfileirado antes da mudança aparece à parte no `anchors judge --pending` até um `anchors check --all` completo (ou `--all --gate mock-detect-covers-dialect`) retirá-lo — o `anchors map build` não roda gate.
+
+Dublê sobre um membro — `spyOn`, `replaceProperty`, `Object.defineProperty` num nome importado — é do `derived.mock_member_detect`. Capture só o nome importado no grupo `binding` (`QueryClient` em `QueryClient.prototype`): binding com ponto não é nome importado, e o dublê some. Um global (`fetch`, `setTimeout`, `console`) não substitui módulo do repositório e não é dublê que este gate pergunta.
+
+---
+
 ## 🔗 Conceitos Relacionados
 
 - [Guia Completo de Camadas](/pt/docs/layers/): Entenda quais camadas exigem este gate.

@@ -94,6 +94,7 @@
   "init.github_mode": "  modo `github`: a label `anchors` marca os cards do fluxo no board compartilhado.\n  rode `anchors doctor --fix` depois, para semear os pipelines.",
   "init.local_mode": "  sem repositório declarado — seguindo no modo local.",
   "map.edges_by_type": "  arestas por tipo:",
+  "judge.pending_stale": "⚠ %d tarefa(s) na fila não são mais alvo do seu gate — a config ou o mapa mudaram depois do último check completo (`anchors map build` não roda gate): `%s` as retira",
   "judge.pass": "✓ julgado PASS",
   "judge.pass_resolved": "✓ julgado PASS — issue anterior resolvida (→ %s/done/)",
   "judge.waived": "○ julgado DISPENSADO — não havia o que confrontar",

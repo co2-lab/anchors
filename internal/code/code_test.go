@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"regexp"
 	"testing"
 
 	"github.com/co2-lab/anchors/internal/config"
@@ -361,6 +362,29 @@ func TestNumberedWordWhole(t *testing.T) {
 		}
 		if ok, _ := Derivable(legacyAt("V10.script", "", 5), []string{"V10.script"}, "", []int{5}); !ok {
 			t.Errorf("the dotted name compressed whole, %s, is still derivable", legacyAt("V10.script", "", 5))
+		}
+	})
+}
+
+func TestCodeHoldsOnlyLettersAndDigits(t *testing.T) {
+	t.Run("CDGNC-B16: A code holds only letters and digits", func(t *testing.T) {
+		valid := regexp.MustCompile(`^[A-Z0-9]+$`)
+		if c, _ := FilledFromPath("page", "apps/site/src/app/selo/[slug]/page.tsx", "", 5); c != "PGAES" {
+			t.Errorf("page under [slug] gives %s, want PGAES", c)
+		}
+		for _, p := range []string{"selo/[slug]/page.tsx", "app/(group)/page.tsx", "app/@slot/page.tsx", "app/[...all]/page.tsx", "docs/[[...rest]]/page.tsx"} {
+			c, _ := FilledFromPath("page", p, "", 5)
+			codes := append([]string{c}, GenericCandidates(p, "", 5)...)
+			for _, c := range codes {
+				if !valid.MatchString(c) {
+					t.Errorf("%s gives %q, a character outside A–Z and 0–9", p, c)
+				}
+			}
+		}
+		for _, n := range []string{"[slug]", "(group)", "@slot", "[...all]", "selo [slug] page"} {
+			if c := GenerateAt(n, "", 5); !valid.MatchString(c) {
+				t.Errorf("%q gives %q", n, c)
+			}
 		}
 	})
 }

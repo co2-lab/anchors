@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CDGNC
-  updated_at: 2026-12-23
+  updated_at: 2026-12-24
   layer: infra
 -->
 # CodeGenerator — the short, stable identity code suggested for a unit's name
@@ -52,6 +52,7 @@ it instead of generating a different code.
 | `CDGNC-B13` | A code is derivable from names when it is the code generated for one of them at the code's own length — a length the project declares —, with the module prefix when there is one, or that code with one letter after the prefix changed, as a collision is resolved; otherwise the codes generated for the names at that length are returned as what was expected, and a code of a length the project does not declare is derivable from nothing. (`Derivable`) |
 | `CDGNC-B14` | A name's ordinal prefix — digits and a separator, `02-identidade`, `001_init` — is dropped before compressing: it says where the unit stands, not what it is; a name that is only the number, or whose number joins a word (`2fa`), is kept whole; a code generated with the ordinal's digits, before they were dropped, is still derivable. (`StripOrdinal`) |
 | `CDGNC-B15` | In a name of two or more words — a dot ends one too, as `V10.script` —, a word of letters and a number (`V10`, `S01`) enters the code whole, its initial and every digit, the slots left shared by the other words: `V10 feature` gives `V10FT`, never `V1FTV`, a code read as the `V1`'s; a code the generator gave before, with the number cut or the dotted name compressed as one word, is still derivable. (`numberedPick`) |
+| `CDGNC-B16` | A code holds only A–Z and 0–9: every other character of a name — the brackets, parentheses and at sign of a route folder (`[slug]`, `[...all]`, `(group)`, `@slot`) — ends a word, and a word's initial is its first letter or digit; `page.tsx` under `selo/[slug]` is filled with the folder's letters as `PGAES`, never `PGAE[`. (`wordsOnly`, `codeChars`) |
 
 ## Invariants
 

@@ -9,6 +9,7 @@ import (
 	"github.com/co2-lab/anchors/internal/i18n"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 	"time"
 
@@ -83,7 +84,7 @@ it is declared.`,
 
 			// --pending: lista os alvos que aguardam julgamento (tasks judge na fila)
 			if pending {
-				return listPendingJudgments(absRoot)
+				return listPendingJudgments(absRoot, mapPath)
 			}
 
 			if len(args) != 1 {
@@ -294,17 +295,29 @@ func findJudgmentGate(cfg *config.Config, name string) (config.Gate, bool) {
 	return config.Gate{}, false
 }
 
-func listPendingJudgments(root string) error {
+func listPendingJudgments(root, mapPath string) error {
 	tasks, err := queue.List(root)
 	if err != nil {
 		return err
 	}
+	// The queue is what the checks left; the config and the map may have moved since. A task
+	// whose gate no longer confronts its target — an `exclude_tags` added, a `no_signal`, a
+	// gate gone — is not listed as pending, it is counted apart with the full sweep that drops
+	// it: listed, it read as work, and `anchors map build` (which runs no gate) did not drop it
+	// (reported from a project).
+	cfg, _ := config.Load(filepath.Join(root, config.DefaultFile))
+	graph, _ := mapx.Load(mapPath)
 	n := 0
+	stale := map[string]int{}
 	for _, t := range tasks {
 		// A judge task is known by its kind: the check now queues it with the `review`
 		// stage as the verb (`anchors work` refused `judge`), a verb the watch's review
 		// tasks share. `judge` is the verb of a queue written before.
 		if t.Kind == "judgment" || t.SuggestedNext == "judge" {
+			if gateName, gone := judgmentNoLongerApplies(root, cfg, graph, t); gone {
+				stale[gateName]++
+				continue
+			}
 			n++
 			fmt.Printf("○ %s\n    %s\n", t.Changed, t.Reason)
 		}
@@ -314,7 +327,55 @@ func listPendingJudgments(root string) error {
 	} else {
 		fmt.Printf("\n%d target(s) — judge with: anchors judge <target> --gate <g> --verdict pass|fail|waived --reason ...\n", n)
 	}
+	if len(stale) > 0 {
+		// The full check drops them all — a gate no longer declared among them, whatever the
+		// `--gate` —, so the command names only the gates the config still declares.
+		names := make([]string, 0, len(stale))
+		total := 0
+		for g, c := range stale {
+			if _, declared := findJudgmentGate(cfg, g); declared {
+				names = append(names, g)
+			}
+			total += c
+		}
+		sort.Strings(names)
+		cmd := "anchors check --all"
+		if len(names) > 0 {
+			cmd += " --gate " + strings.Join(names, ",")
+		}
+		fmt.Println(i18n.T("judge.pending_stale", total, cmd))
+	}
 	return nil
+}
+
+// judgmentNoLongerApplies says whether a judge task a check queued is no longer its gate's:
+// the gate is not among the config's judgment gates, its target left the map, or the gate no
+// longer confronts the target (kinds, tags, exclude_tags, requires, no_signal). Only a task
+// of the check is weighed — the review the watcher queues after a delivery is no declared
+// gate. The gate is named from the task's ID; a task whose gate cannot be named, or a config
+// or map that cannot be read, is kept: the queue is not second-guessed blind.
+func judgmentNoLongerApplies(root string, cfg *config.Config, graph *mapx.Graph, t queue.Task) (string, bool) {
+	if cfg == nil || graph == nil || t.Kind != "judgment" || t.Origin != "check" {
+		return "", false
+	}
+	id, target := t.ID, t.Changed
+	slug := strings.ReplaceAll(common.RelSlug(target), "/", "-")
+	if !strings.HasPrefix(id, "judge-") || !strings.HasSuffix(id, "-"+slug) {
+		return "", false
+	}
+	gateName := strings.TrimSuffix(strings.TrimPrefix(id, "judge-"), "-"+slug)
+	gc, ok := findJudgmentGate(cfg, gateName)
+	if !ok {
+		return gateName, true
+	}
+	n := graph.Node(target)
+	if n == nil {
+		return gateName, true
+	}
+	if _, quiet := gc.NoSignalFor(target); quiet {
+		return gateName, true
+	}
+	return gateName, !gate.Applies(gc, *n, root)
 }
 
 // closeJudgeTask fecha a task judge daquele gate+alvo, se estiver na fila.

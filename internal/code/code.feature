@@ -2,7 +2,7 @@
 # @anchors
 #   code: CDFTA
 #   ref: CDGNC
-#   updated_at: 2026-12-23
+#   updated_at: 2026-12-24
 #   layer: feature
 
 @CDGNC
@@ -114,3 +114,10 @@ Feature: CodeGenerator — the short, stable identity code suggested for a unit'
     When their codes are generated
     Then "V10 feature" gives "V10FT", "V12 video" gives "V12VD", "V10.script" gives "V10SC", and "Login" is compressed as before
     And the code "V10 feature" gave with its number cut, "V1FTV", is still derivable from it
+
+  @CDGNC-B16 @unit-level
+  Scenario: A code holds only letters and digits
+    Given the files "selo/[slug]/page.tsx", "app/(group)/page.tsx", "app/@slot/page.tsx" and "app/[...all]/page.tsx"
+    When their codes are filled from the folders and generated for the folders' names
+    Then "selo/[slug]/page.tsx" gives "PGAES"
+    And no code holds a character outside A–Z and 0–9

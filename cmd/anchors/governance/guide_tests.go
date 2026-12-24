@@ -75,7 +75,15 @@ double of the module that name came from. The project says how its tests write o
 ` + "`derived.mock_member_detect`" + `: a ` + "`binding`" + ` group, the name doubled, and an optional
 ` + "`member`" + ` group. The binding is resolved through the file's imports, by the dialect's
 ` + "`imports`" + ` and ` + "`import_names`" + `. A global or a local is no module's double, and its
-stamp covers the member it names.
+stamp covers the member it names. Capture in ` + "`binding`" + ` the imported name alone: in
+` + "`spyOn(QueryClient.prototype, 'x')`" + ` it is ` + "`QueryClient`" + `, the ` + "`.prototype`" + ` outside the group — a
+dotted binding is no imported name, and the double drops out.
+
+A test layer that holds no code — a visual baseline image, a flow a device runs — has no
+double for ` + "`mock-detect-covers-dialect`" + ` to ask about. Take its tag out of the gate:
+` + "`exclude_tags: [vr, e2e]`" + ` on the gate in ` + "`gates:`" + ` (a single file: ` + "`no_signal: {<glob>: <why>}`" + `).
+A judgment queued before stays in ` + "`anchors judge --pending`" + ` — counted apart — until a full
+` + "`anchors check --all`" + ` drops it; ` + "`anchors map build`" + ` runs no gate.
 
 WHEN YOU CHANGE A FUNCTION THAT OTHERS DOUBLE, you own the doubles too:
 

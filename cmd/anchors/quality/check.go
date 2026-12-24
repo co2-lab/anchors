@@ -290,6 +290,12 @@ the waivers its commits wrote.`,
 			if err != nil {
 				return err
 			}
+			declaredJudgmentGates = []string{}
+			for _, g := range cfg.Gates {
+				if g.IsJudgment() {
+					declaredJudgmentGates = append(declaredJudgmentGates, g.Name)
+				}
+			}
 			cfg.Gates = filterGates(cfg.Gates, phase, category, skipSlow, perspective, dispensa)
 			if len(onlyGates) > 0 {
 				kept, unknown := keepGates(cfg.Gates, onlyGates)
@@ -924,6 +930,12 @@ func dropStaleJudgments(root string, cfg *config.Config, p gate.Profile) {
 			continue
 		}
 		gateName := gateDaTaskJudge(t.ID, t.Changed)
+		if gateName == "" && gateLeftTheConfig(t.ID, t.Changed) {
+			// The gate is no longer declared at all — removed, renamed —: nothing will judge
+			// the task again, and no run of that gate would ever drop it.
+			_ = queue.Drop(root, t.ID)
+			continue
+		}
 		if gateName == "" || !rodou[gateName] {
 			continue
 		}
@@ -957,6 +969,25 @@ func gateDaTaskJudge(id, changed string) string {
 	}
 	return ""
 }
+
+// gateLeftTheConfig says whether a judge task names no judgment gate the configuration
+// declares — before the run's gate filters, so a gate a `--gate` left out of this run is still
+// declared. With the declared gates unknown (nil), nothing is said to have left.
+func gateLeftTheConfig(id, changed string) bool {
+	if declaredJudgmentGates == nil || !strings.HasPrefix(id, "judge-") {
+		return false
+	}
+	for _, g := range declaredJudgmentGates {
+		if id == judgeTaskID(g, changed) {
+			return false
+		}
+	}
+	return true
+}
+
+// declaredJudgmentGates are the judgment gates the configuration declares, read by the check
+// before it filters the gates of the run; nil until a check reads them.
+var declaredJudgmentGates []string
 
 // knownJudgmentGates é preenchido por enqueueJudgments a cada rodada — o
 // nome do gate vem da config, não de uma lista fixa.

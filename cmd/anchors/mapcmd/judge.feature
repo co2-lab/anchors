@@ -2,7 +2,7 @@
 # @anchors
 #   code: JDFTJ
 #   ref: JDGUE
-#   updated_at: 2026-12-12
+#   updated_at: 2026-12-24
 #   layer: feature
 
 @JDGUE
@@ -155,3 +155,9 @@ Feature: Judge — records an AI's verdict on a judgment gate with the same book
     Given the login project and a patch path that does not exist
     When the login code is judged "fail" with that patch
     Then it fails with "read the patch"
+
+  @JDGUE-B14 @unit-level
+  Scenario: A queued judgment its gate no longer confronts is counted apart
+    Given the check queued judgments of "atomic" and of a gate the config no longer declares, both on the login code
+    When "atomic" excludes the code's tag and the pending list is shown
+    Then neither task is listed as pending, and the list counts "2 task(s)" no longer their gate's target, naming the gates and `anchors check --all --gate`

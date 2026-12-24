@@ -29,3 +29,20 @@ gates:
 ```
 
 <!-- gate-reference:end -->
+
+---
+
+## A test layer that holds no code
+
+The gate confronts every node of kind `test`. A layer of that kind that holds no code — a visual baseline image, a flow a device runs — has no double the pattern could miss, and answering `waived` for each file verifies nothing. Take its tag out of the gate:
+
+```yaml
+gates:
+  - name: mock-detect-covers-dialect
+    blocking: false
+    exclude_tags: [vr, e2e]   # the tags of those layers
+```
+
+For a single file, `no_signal: {"<glob>": "<why>"}` on the gate. A judgment queued before the change is counted apart by `anchors judge --pending` until a full `anchors check --all` (or `--all --gate mock-detect-covers-dialect`) drops it — `anchors map build` runs no gate.
+
+A double over a member — `spyOn`, `replaceProperty`, `Object.defineProperty` on an imported name — is `derived.mock_member_detect`'s. Capture the imported name alone in `binding` (`QueryClient` in `QueryClient.prototype`): a dotted binding is no imported name, and the double drops out. A global (`fetch`, `setTimeout`, `console`) replaces no module of the repository and is no double this gate asks about.

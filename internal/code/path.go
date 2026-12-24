@@ -134,7 +134,7 @@ func FilledFromPath(name, p, prefix string, slots int) (string, bool) {
 		if d == "" || d == "." || d == ".." || strings.ToUpper(asciiName(d)) == self {
 			continue
 		}
-		raw += cut(string(lettersFrom(asciiName(d), slots-len(raw), true)), slots-len(raw))
+		raw += cut(string(lettersFrom(wordsOnly(asciiName(d)), slots-len(raw), true)), slots-len(raw))
 	}
 	return padTo(raw, slots), true
 }

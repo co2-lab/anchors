@@ -1102,7 +1102,7 @@ func TestDropStaleJudgments(t *testing.T) {
 	// the targets must exist: `queue.List` already drops a task whose target is gone, and
 	// what is tested here is the other case — a target that exists and a gate that no
 	// longer applies.
-	for _, f := range []string{"a.spec.md", "b.spec.md", "c.spec.md"} {
+	for _, f := range []string{"a.spec.md", "b.spec.md", "c.spec.md", "d.spec.md"} {
 		if err := os.WriteFile(filepath.Join(root, f), []byte("# spec\n"), 0o644); err != nil {
 			t.Fatal(err)
 		}
@@ -1121,7 +1121,12 @@ func TestDropStaleJudgments(t *testing.T) {
 		ID: judgeTaskID("no-test-proof-real", "c.spec.md"), Changed: "c.spec.md",
 		Kind: "judgment", Origin: "human",
 	}
-	for _, tk := range []queue.Task{live, stale, foreign} {
+	// a task of a gate the configuration no longer declares: no run of it will drop it
+	retired := queue.Task{
+		ID: judgeTaskID("retired-gate", "d.spec.md"), Changed: "d.spec.md",
+		Kind: "judgment", Origin: "check",
+	}
+	for _, tk := range []queue.Task{live, stale, foreign, retired} {
 		if _, err := queue.Enqueue(root, tk); err != nil {
 			t.Fatal(err)
 		}
@@ -1132,6 +1137,8 @@ func TestDropStaleJudgments(t *testing.T) {
 		{Gate: "no-test-proof-real", Target: "a.spec.md"},
 	}}
 	knownJudgmentGates = []string{"no-test-proof-real"}
+	declaredJudgmentGates = []string{"no-test-proof-real"}
+	t.Cleanup(func() { declaredJudgmentGates = nil })
 	dropStaleJudgments(root, cfg, p)
 
 	left := map[string]bool{}
@@ -1150,6 +1157,9 @@ func TestDropStaleJudgments(t *testing.T) {
 	}
 	if !left[foreign.ID] {
 		t.Error("a task of another origin is not this path's — it should stay")
+	}
+	if left[retired.ID] {
+		t.Error("the task of a gate no longer declared should have left the queue")
 	}
 }
 
