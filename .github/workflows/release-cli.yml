@@ -26,7 +26,20 @@ jobs:
             echo "CI of $GITHUB_SHA: ${c:-none}"
             case "$c" in
               "completed success") exit 0 ;;
-              completed*) echo "the CI of the tagged commit did not pass"; exit 1 ;;
+              completed*)
+                # A macOS job GitHub never gave a runner (cancelled, not failed) counts as
+                # passed only when the same steps passed on a Mac, on a clean checkout of
+                # this commit, and were recorded as the commit status below. Every other
+                # job must have passed.
+                id=$(gh run list -R "$GITHUB_REPOSITORY" --commit "$GITHUB_SHA" --workflow CI --json databaseId --jq '.[0].databaseId')
+                left=$(gh run view "$id" -R "$GITHUB_REPOSITORY" --json jobs \
+                  --jq '[.jobs[] | select(.conclusion != "success") | select(.name != "portability (macos-latest)" or .conclusion != "cancelled")] | length')
+                local=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/statuses" \
+                  --jq '[.[] | select(.context == "portability (macos, local)")][0].state')
+                if [ "$left" = "0" ] && [ "$local" = "success" ]; then
+                  echo "macOS had no runner; its steps passed on a Mac for this commit"; exit 0
+                fi
+                echo "the CI of the tagged commit did not pass"; exit 1 ;;
               "") [ "$i" -ge 3 ] && { echo "no CI run for the tagged commit"; exit 1; } ;;
             esac
             sleep 30
