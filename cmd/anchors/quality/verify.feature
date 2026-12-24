@@ -2,7 +2,7 @@
 # @anchors
 #   code: VRFTV
 #   ref: VPFVR
-#   updated_at: 2026-12-08
+#   updated_at: 2026-12-24
 #   layer: feature
 
 @VPFVR
@@ -139,3 +139,9 @@ Feature: VerifyPhaseFacade — one invocation per phase, delegated to the check 
     Given the check's arguments
     When fail-fast is on, and off
     Then the check is asked to fail fast only when on
+
+  @VPFVR-B15 @unit-level
+  Scenario: A passing commit closes the triage of the files it carries
+    Given a staged a.md with a triage task, an unstaged b.md with one, and a test task for a.md
+    When the commit's last hook passes
+    Then a.md's triage is closed, and b.md's triage and the test task stay

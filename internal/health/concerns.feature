@@ -32,3 +32,9 @@ Feature: ConcernsHealth — the doctor tells a project with plans that no concer
     Given no configuration
     When the doctor reads it
     Then the setup check yields no finding
+
+  @CNHLC-B04 @unit-level
+  Scenario: unique_stem with divergences that inform is said
+    Given codes.unique_stem on and a blocking code-conforms
+    When its divergence informs, and then bars
+    Then doctor says unique-stem-informs the first time and nothing the second

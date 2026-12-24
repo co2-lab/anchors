@@ -478,6 +478,7 @@ func answerEverything() []promptStep {
 		{"Seed guides/HEADER_GUIDE.md", "y"},
 		{"Seed CONTRIBUTING.md", "y"},
 		{"Which anchor kinds", "0"},
+		{"Which language is the project written in", "2"},
 		{"default gate(s)", "y"},
 		{"Should the seeded gates bar", "1"},
 		{"Up to which level", "2"},
@@ -555,8 +556,8 @@ func TestRunInitWritesWhatTheAnswersChose(t *testing.T) {
 	if at, q := strings.Index(out, note), strings.Index(out, "Which code directories"); at < 0 || at > q {
 		t.Errorf("the note on layers should come before the code-layer question:\n%s", out)
 	}
-	if b, err := os.ReadFile(filepath.Join(root, "CONTRIBUTING.md")); err != nil || !strings.Contains(string(b), "`app-code`") {
-		t.Errorf("CONTRIBUTING.md should be seeded naming the code layers: %v\n%s", err, b)
+	if b, err := os.ReadFile(filepath.Join(root, "CONTRIBUTING.md")); err != nil || !strings.Contains(string(b), "declared in `anchors.yaml` (`layers:`)") {
+		t.Errorf("CONTRIBUTING.md should be seeded pointing at the declared layers: %v\n%s", err, b)
 	}
 	if !strings.Contains(out, initx.CoverageHint("go")) {
 		t.Errorf("the go coverage hint was not printed:\n%s", out)

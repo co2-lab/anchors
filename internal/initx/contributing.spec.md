@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CNGDC
-  updated_at: 2026-10-13
+  updated_at: 2026-12-24
   layer: infra
 -->
 # ContributingGuide — render the project's CONTRIBUTING.md from the configuration init writes
@@ -34,9 +34,9 @@ init never touches it: the section this unit renders is what init shows for the 
 | `CNGDC-B01` | The whole guide (`RenderContributing`) is a `# Contributing` title, a paragraph saying it was seeded from `anchors.yaml`, and the section (`ContributingSection`). |
 | `CNGDC-B02` | The section opens with `## Working with Anchors` and states the order of the work: spec, then feature, then test, then code, and that a bug fix needs its rule and scenario. |
 | `CNGDC-B03` | The section lists where each piece lives: the pattern of every spec, feature and test layer, in that order, and the colocation templates when the project declares colocation. |
-| `CNGDC-B04` | The section lists every declared code layer with its pattern, by name; with none, it says no code layer is declared yet. The layer kinds it names are given as illustration. |
+| `CNGDC-B04` | The section says the layers are declared in `anchors.yaml` (`layers:`, `boundaries:`) and points at `anchors guide units`, copying no layer in: a copied list was out of date at the first change of `anchors.yaml`. The layer kinds it names are given as illustration. |
 | `CNGDC-B05` | The daily commands name the GitHub repository as the queue in `github` mode, and the local queue otherwise. |
-| `CNGDC-B06` | The gates whose failure blocks are named as barring the commit and the rest as informing; with no blocking gate, it says every gate only informs. Divergences and pending items are said to inform unless `severity` says otherwise. |
+| `CNGDC-B06` | The section says a blocking gate's failure bars the commit and the others inform, and points at `anchors guide gates` for which gates are declared and whether each bars, naming none. Divergences and pending items are said to inform unless `severity` says otherwise. |
 | `CNGDC-B07` | The guides part names the project's guide folder when there is one. |
 | `CNGDC-B10` | The day-to-day part names `anchors work` for the prompt of one task, and the blocking part asks never to commit with `--no-verify`: a failing gate is fixed, or waived in the commit message with its reason. |
 | `CNGDC-B11` | The guide's commands name `anchors progress` and say, as `AGENTS.md` does, that work the plan does not list is recorded before it is done, marked unplanned. |
@@ -47,7 +47,7 @@ init never touches it: the section this unit renders is what init shows for the 
 
 | Rule | Always holds | How it is proven |
 | --- | --- | --- |
-| `CNGDC-I01` | The guide never names a layer, gate or folder the configuration does not hold. | renders a configuration with one layer and one gate and finds no other name in the layer and gate lists |
+| `CNGDC-I01` | The guide never names a layer or gate: they live in `anchors.yaml`, and a name copied in ages. | renders a configuration with one layer and one gate and finds neither name |
 
 ## Constraints
 

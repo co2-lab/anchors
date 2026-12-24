@@ -571,3 +571,22 @@ func TestUpdateNodeRev_carriesWhatProvesNothing(t *testing.T) {
 		t.Error("a change to the code stales the test reaching it")
 	}
 }
+
+func TestHandleChange_skipsWhatAnchorsWrites(t *testing.T) {
+	t.Run("WTCHA-B18: What Anchors writes on its own is never queued", func(t *testing.T) {})
+	root := t.TempDir()
+	cfg := watchCfg()
+	cfg.Layers["docs"] = config.Layer{Kind: "doc", Pattern: "*.md"}
+	useIgnore(t, root, cfg)
+	own := []string{"anchors.progress.md", "anchors.board.yaml", "anchors.graph.yaml", "anchors.signals.jsonl", "anchors.signals.d/x.jsonl", "anchors.graph.yaml.lock"}
+	for _, f := range own {
+		writeFile(t, root, f, "x\n")
+		stdoutOf(t, func() { handleChange(root, cfg, &mapx.Graph{}, f) })
+	}
+	if got := queued(t, root); len(got) != 0 {
+		t.Errorf("Anchors' own files queued: %v", got)
+	}
+	if writtenByAnchors("README.md") || writtenByAnchors("src/anchors.graph.ts") {
+		t.Error("a project file is not Anchors'")
+	}
+}

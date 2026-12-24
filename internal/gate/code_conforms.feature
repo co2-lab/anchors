@@ -128,3 +128,10 @@ Feature: CodeConforms — every code is one Anchors' rules give
     Given three units useAdminCommand, useAdminConfig and useAwaitingCommands, each with a hook, a feature and a test of codes made by hand, and another unit whose code begins with UAC
     When the fixes are planned
     Then every file is given a code, the files of a unit share one stem, no two units share one, and none takes UAC
+
+  @CDCNC-B21 @unit-level
+  Scenario: With codes.unique_stem, a stem another unit keeps diverges and the fix rewrites it
+    Given useAdminCommand's feature coded UACFT and useAdminConfig's coded UACFE, both in stem form
+    When code-conforms judges them with codes.unique_stem off, and then on
+    Then off both pass and the fix rewrites nothing
+    And on useAdminConfig's code diverges naming useAdminCommand, which keeps the stem, and the fix gives it a stem of its own

@@ -75,6 +75,10 @@ identity of where it belongs: the spec's own code is its unit's; the rest of the
   'anchors code fix --dry' lists the codes off the rules; without '--dry' it renames them
   across the project, giving the files of a unit (not its spec, whose code numbers the
   rules) the stem a file of it already holds, or one no other unit's code begins with.
+  Codes from an older generator can share a stem between units, and still conform.
+  'codes: { unique_stem: true }' in anchors.yaml makes 'code-conforms' report such a code
+  as a divergence, naming the unit that keeps the stem (the first to hold it), and makes
+  'anchors code fix' rewrite it. 'severity: { divergence: block }' then bars it.
 - 'ref: <CODE> [, <CODE>...]' — the UNIT(S) the file realizes, covers or proves. It can be
   MULTIPLE. Thus, beside its own code:
     - the CODE (Divider.tsx) that realizes the spec  → 'ref: DIVID'

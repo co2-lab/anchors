@@ -100,8 +100,12 @@ and its hooks refuse a bad commit message or push before the gates run.
 - ` + "`mcp.toolsets`" + `: the tool groups the agents get. find and work are the default; add units,
   progress or review as the agents' roles need (` + "`anchors mcp --list`" + `).
 
+- **The project's language** (` + "`lang`" + `, ` + "`--lang`" + `): the Gherkin keywords, Anchors'
+  messages, and the spellcheck. typos knows English alone; pt-BR or es seed cspell with that
+  language's dictionary.
+
 These can wait until later without cost: ` + "`disk`" + `, ` + "`processes`" + `, ` + "`notify`" + `,
-` + "`lang`" + `, ` + "`journal`" + `.
+` + "`journal`" + `.
 
 ## After deciding
 

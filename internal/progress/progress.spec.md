@@ -1,6 +1,6 @@
 <!-- @anchors
   code: DMLDD
-  updated_at: 2026-12-23
+  updated_at: 2026-12-24
   layer: infra
 -->
 # DemandLedger — the project's progress file: demands, stages and weighted tasks, written only by Anchors
@@ -63,6 +63,8 @@ in one group, and a demand, a stage or a task is put in as many groups as it ser
 | `DMLDD-B26` | A done task records the effort it took, `spent`, in the file's unit beside its weight (the estimate). It is written on the task's line (`· done <date> by <who> · spent <n>`) and read back. It is recorded on `Done` or corrected with `SetSpent`, which refuses a task not done or an effort that is not positive. Reopening or cancelling a task clears it. Across a merge, the side that changed it is kept. The summary rows, the grouped view and the tree carry `spent` and `spent_estimate`, the weight of the same tasks: estimate against spent, over the tasks that recorded both. (`Done`, `SetSpent`, `SpentTotals`) |
 | `DMLDD-B27` | A group is tied to the release its work ships in, written on its line (`· release: <name>`, before the members) and read back. A release names one group: tying it to a second is refused, naming the first. A release has no spaces, and an empty one unties the group. Across a merge, the side that changed it is kept. `ReleaseGroup` finds the group of a release. (`SetRelease`, `ReleaseGroup`, `GroupsOf`) |
 | `DMLDD-B28` | `Missing` lists the items that lack what the project requires of new ones, each with the requirement (`add_task.weight`, `add_task.group`, `done.spent`, `add_demand.plan_dates`) and the command that fills it: a task whose weight is still an estimate, a task in no group, a done task without its effort, a demand with no plan or whose plan's header lacks `@start:` or `@target:`. A cancelled task and a frozen demand are history and are left out; nothing required, nothing listed. (`Missing`, `MissingItem`) |
+| `DMLDD-B29` | A task in progress is kept on this machine, in `.anchors/progress-doing.json`, who holds it and since when: a start or a take leaves the versioned file as it is, every read sees the task in progress, and the file is written only when its text changes — done, cancelled, added. A mark whose task is no longer open is dropped at the next write; a file that still holds a task in progress moves it there. (`applyDoing`, `splitDoing`, `DoingFile`) |
+| `DMLDD-B30` | A plan's demand follows the plan's phases: a phase still titled by the template (a placeholder marker, TODO by default) is no stage, a phase the plan names becomes the stage of its code, and a stage takes its phase's title whenever the plan's heading changes. (`syncPhases`, `placeholder`) |
 
 ## Errors
 

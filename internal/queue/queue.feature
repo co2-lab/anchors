@@ -2,7 +2,7 @@
 # @anchors
 #   code: QUFTA
 #   ref: TSQUT
-#   updated_at: 2026-12-22
+#   updated_at: 2026-12-24
 #   layer: feature
 
 @TSQUT
@@ -158,3 +158,9 @@ Feature: TaskQueue — the file-backed queue between "something changed" and "so
     Given tasks claimed by an ended process of this machine, by this live process, by a process of another machine, and by w1
     When another worker releases each
     Then only the ended process's task comes back
+
+  @TSQUT-B20 @unit-level
+  Scenario: Closing a task already closed says so, distinct from one that never was
+    Given a judgment task closed once
+    When it is closed again, and a task that never was is closed
+    Then the first answers already done, and the second is not found

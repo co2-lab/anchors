@@ -7,6 +7,7 @@ package initx
 import (
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/co2-lab/anchors/internal/i18n"
 )
@@ -155,6 +156,59 @@ Thumbs.db
 # that died holding it.
 anchors.graph.yaml.lock*
 `
+
+// anchorsIgnored are the lines of GitignorePadrão a project must hold whatever else its
+// .gitignore says: Anchors' working area and the map's write lock.
+var anchorsIgnored = []string{".anchors/", "anchors.graph.yaml.lock*"}
+
+// EnsureGitignore makes the project's .gitignore hold Anchors' working area: it writes
+// GitignorePadrão when there is none, and appends the lines a present one lacks, leaving the
+// rest as it is. Only the init that ran `git init` wrote it: a project initialized without a
+// prompt, or with a .gitignore of its own, saw every task, run and cache file Anchors writes
+// as a change (reported from a project). It says what it added; nothing when nothing was missing.
+func EnsureGitignore(root string) (added []string, err error) {
+	p := filepath.Join(root, ".gitignore")
+	data, err := os.ReadFile(p)
+	if os.IsNotExist(err) {
+		return anchorsIgnored, os.WriteFile(p, []byte(GitignorePadrão), 0o644)
+	}
+	if err != nil {
+		return nil, err
+	}
+	added = missingIgnored(data)
+	if len(added) == 0 {
+		return nil, nil
+	}
+	text := string(data)
+	if text != "" && !strings.HasSuffix(text, "\n") {
+		text += "\n"
+	}
+	text += "\n# Anchors' working area and the map's write lock — never committed\n" + strings.Join(added, "\n") + "\n"
+	return added, os.WriteFile(p, []byte(text), 0o644)
+}
+
+// MissingIgnored are the lines of Anchors' working area the project's .gitignore lacks; all of
+// them when there is no .gitignore.
+func MissingIgnored(root string) []string {
+	data, err := os.ReadFile(filepath.Join(root, ".gitignore"))
+	if err != nil {
+		return anchorsIgnored
+	}
+	return missingIgnored(data)
+}
+
+func missingIgnored(data []byte) (missing []string) {
+	have := map[string]bool{}
+	for _, l := range strings.Split(string(data), "\n") {
+		have[strings.TrimSpace(l)] = true
+	}
+	for _, l := range anchorsIgnored {
+		if !have[l] && !have["/"+l] {
+			missing = append(missing, l)
+		}
+	}
+	return missing
+}
 
 // FirstCommitMessage é o assunto do commit inicial. Diz o que é, não o que faz:
 // quem lê o log um ano depois quer saber que aqui o projeto começou.

@@ -5,6 +5,7 @@
 package queue
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"os/exec"
@@ -688,5 +689,22 @@ func TestRelease_holderGone(t *testing.T) {
 		if (err == nil) != c.frees {
 			t.Errorf("holder %s: frees=%v, err=%v", c.holder, c.frees, err)
 		}
+	}
+}
+
+func TestMarkDone_alreadyDone(t *testing.T) {
+	t.Run("TSQUT-B20: Closing a task already closed says so, distinct from one that never was", func(t *testing.T) {})
+	root := t.TempDir()
+	if _, err := Enqueue(root, Task{ID: "judge-g-a", Changed: "a.md", Kind: "judgment"}); err != nil {
+		t.Fatal(err)
+	}
+	if err := MarkDone(root, "judge-g-a"); err != nil {
+		t.Fatal(err)
+	}
+	if err := MarkDone(root, "judge-g-a"); !errors.Is(err, ErrAlreadyDone) {
+		t.Errorf("closed twice: %v", err)
+	}
+	if err := MarkDone(root, "never"); err == nil || errors.Is(err, ErrAlreadyDone) {
+		t.Errorf("a task that never was is not found: %v", err)
 	}
 }

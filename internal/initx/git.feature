@@ -2,7 +2,7 @@
 # @anchors
 #   code: GTFTB
 #   ref: GTSTG
-#   updated_at: 2026-10-03
+#   updated_at: 2026-12-24
 #   layer: feature
 
 @GTSTG
@@ -98,3 +98,10 @@ Feature: GitState — classify the project's versioning before `init` scans it, 
     And the caller reports that git is not installed
     When an isolated empty folder is classified
     Then the state is "not installed", because the unit never looks the program up itself
+
+  @GTSTG-B11 @unit-level
+  Scenario: The .gitignore holds Anchors' working area, whatever else it says
+    Given a project with no .gitignore, and one whose .gitignore ignores node_modules and .anchors
+    When the .gitignore is ensured
+    Then the first gets the default one, and the second only the map's lock line appended
+    And a second run adds nothing

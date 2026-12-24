@@ -55,6 +55,12 @@ func (f *File) PlanDemand(plan, content, title string) (string, error) {
 		return "", err
 	}
 	for _, m := range phaseRE().FindAllStringSubmatch(content, -1) {
+		// A phase still titled by the template is not a stage yet: `anchors new plan` seeded
+		// "TODO name of the first phase" into the progress, and its title never followed the
+		// plan (reported from a project). syncPhases adds it once the plan names it.
+		if placeholder(m[2], f.root) {
+			continue
+		}
 		stage := m[1]
 		if t := cleanText(m[2]); t != "" {
 			stage += " — " + t
@@ -64,6 +70,61 @@ func (f *File) PlanDemand(plan, content, title string) (string, error) {
 		}
 	}
 	return id, nil
+}
+
+// placeholder says whether a phase title is still the template's: it holds one of the
+// project's placeholder markers (TODO by default).
+func placeholder(title, root string) bool {
+	markers := config.DefaultPlaceholderMarkers
+	if root != "" {
+		if cfg, err := config.Load(filepath.Join(root, config.DefaultFile)); err == nil {
+			markers = cfg.Placeholders()
+		}
+	}
+	for _, m := range markers {
+		if m != "" && strings.Contains(title, m) {
+			return true
+		}
+	}
+	return false
+}
+
+// syncPhases makes each demand of a plan follow the plan's phases: a stage of a phase's code
+// takes the phase's title, and a phase the plan names that has no stage yet becomes one. The
+// plan is where a phase is named; the progress follows it. A phase still titled by the
+// template, or a plan that cannot be read, changes nothing.
+func syncPhases(root string, f *File) {
+	for _, d := range f.Demands {
+		if d.Plan == "" {
+			continue
+		}
+		b, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(d.Plan)))
+		if err != nil {
+			continue
+		}
+		for _, m := range phaseRE().FindAllStringSubmatch(string(b), -1) {
+			n, ok := phaseNumber(m[1], d.ID)
+			title := cleanText(m[2])
+			if !ok || title == "" || placeholder(title, root) {
+				continue
+			}
+			if s := d.stageNumbered(n); s != nil {
+				s.Title = title
+				continue
+			}
+			_, _ = f.addPhaseStage(d.ID, m[1]+" — "+title)
+		}
+	}
+}
+
+// stageNumbered is the demand's stage of that number, or nil.
+func (d *Demand) stageNumbered(n int) *Stage {
+	for _, s := range d.Stages {
+		if s.num == n {
+			return s
+		}
+	}
+	return nil
 }
 
 // addPhaseStage adds a stage from a phase's heading: a phase of the demand's own code is the

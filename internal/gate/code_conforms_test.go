@@ -453,3 +453,36 @@ func TestPlanCodeFixes_aStemPerUnit(t *testing.T) {
 		t.Fatalf("three units: %v (%+v)", stemOf, fixes)
 	}
 }
+
+func TestUniqueStem(t *testing.T) {
+	t.Run("CDCNC-B21: With codes.unique_stem, a stem another unit keeps diverges and the fix rewrites it", func(t *testing.T) {})
+	root := t.TempDir()
+	var nodes []mapx.Node
+	for _, f := range []struct{ id, code string }{{"src/hooks/useAdminCommand.feature", "UACFT"}, {"src/hooks/useAdminConfig.feature", "UACFE"}} {
+		body := "# @anchors\n#   code: " + f.code + "\n#   ref: QZQZQ\n"
+		writeFile(t, root, f.id, body)
+		nodes = append(nodes, mapx.Node{ID: f.id, Kind: mapx.KindFeature, Layer: "feature", Code: "QZQZQ", FileCode: f.code})
+	}
+	g := &mapx.Graph{Nodes: nodes}
+	off := testkit.WithComments(nil)
+	on := testkit.WithComments(nil)
+	on.Codes = &config.CodesConfig{UniqueStem: true}
+	content := "# @anchors\n#   code: UACFE\n#   ref: QZQZQ\n"
+	if v, msg := checkCodeConforms(content, nodes[1], root, g, off); v != Pass {
+		t.Errorf("off, a shared stem passes: %s %s", v, msg)
+	}
+	v, msg := checkCodeConforms(content, nodes[1], root, g, on)
+	if v != Diverge || !strings.Contains(msg, "useAdminCommand") {
+		t.Errorf("on, the second unit's code diverges, naming the unit that keeps the stem: %s %s", v, msg)
+	}
+	if v, _ := checkCodeConforms("# @anchors\n#   code: UACFT\n#   ref: QZQZQ\n", nodes[0], root, g, on); v != Pass {
+		t.Errorf("the unit that keeps the stem passes: %s", v)
+	}
+	if len(PlanCodeFixes(root, off, g)) != 0 {
+		t.Error("off, the fix rewrites nothing")
+	}
+	fixes := PlanCodeFixes(root, on, g)
+	if len(fixes) != 1 || fixes[0].Path != nodes[1].ID || fixes[0].New == "" || strings.HasPrefix(fixes[0].New, "UAC") {
+		t.Errorf("on, the fix gives the second unit a stem of its own: %+v", fixes)
+	}
+}

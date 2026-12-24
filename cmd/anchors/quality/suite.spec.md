@@ -1,6 +1,6 @@
 <!-- @anchors
   code: STPRS
-  updated_at: 2026-12-23
+  updated_at: 2026-12-24
   layer: comando
 -->
 # SuiteProxy — runs the test and mutation suites the project declared, and binds their reports to the map
@@ -66,6 +66,7 @@ coverage, or the check over the run's own scope: the same changed files, or the 
 | `STPRS-B21` | By default each run's output goes to `.anchors/<command>-<workspace>-<layer>[-<scope>].log`. The screen gets one line per run with its result, the counts its JUnit report gives, the seconds and the log, then each failing test with its file and the first 8 lines of its message. `--full` streams the output live and prints no such line. (`execSuite`, `reportRun`, `printRun`) |
 | `STPRS-B22` | A failed run whose report names no failing test (none written, none read) shows the last 30 lines of its output. |
 | `STPRS-B23` | `--json` prints `anchors.<command>/v1` when the command ends — each run's workspace, layer, scope, command, result, counts, seconds, failures, tail and log —, with everything else written to stderr. |
+| `STPRS-B24` | With `--changed`, a changed test file runs itself and nothing else, and a test suite is handed only the code that changed, with every test of the impact path: the code the change imports, on the path for the gates, is not handed — `--findRelatedTests` ran the tests of each dependency. Mutation keeps the path's code. (`splitChangedTests`, `keepChangedCode`) |
 | `STPRS-B12` | An incremental run hands each suite only the impact files its `paths:` cover; a suite the impact path does not reach says so and runs nothing. |
 
 ## Invariants

@@ -121,7 +121,8 @@ A file of a unit other than its spec is given a code in stem form: the unit's st
 letters of its type (useAdminCommand.ts in admin-hook → UCMHK, its feature UCMFT). The stem is
 the one a file of the unit already holds, or the first of the name's stems no other unit's
 code begins with: every file of a unit begins alike, no two units alike. A code already in
-stem form conforms and is left as written.
+stem form conforms and is left as written — unless anchors.yaml declares
+` + "`codes: { unique_stem: true }`" + ` and another unit kept the stem first: then it is rewritten too.
 
 What no rule can fix is listed apart, with what a person decides: a number past 999, a token
 that would merge two rules, a rule defined under another unit's code. A code chosen by hand

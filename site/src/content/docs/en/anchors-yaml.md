@@ -1259,6 +1259,7 @@ You probably won't need these early on.
 | `comments` | comment markers per language, when the project uses a dialect Anchors doesn't know |
 | `rule_types` | the identity-code letter vocabulary (`B` for rule, `I` for invariant…) |
 | `code_lengths` | how many letters an identity code has (default: 5) |
+| `codes` | `unique_stem: true` — a code whose stem another unit's codes share is a divergence of `code-conforms`, and `anchors code fix` rewrites it (default: off) |
 | `obligations` | regulatory duties (GDPR, retention) and which nodes are subject to them |
 | `contracts` | external contracts whose status must be declared |
 | `regimes` | what each layer regime is expected to be |

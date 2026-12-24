@@ -97,6 +97,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkSlowOnCommit(cfg)...)
 	r.Findings = append(r.Findings, checkMinVersion(cfg)...)
 	r.Findings = append(r.Findings, checkSignalsUntracked(root)...)
+	r.Findings = append(r.Findings, checkWorkingAreaIgnored(root)...)
 	r.Findings = append(r.Findings, checkSpellcheckExcludes(cfg, root)...)
 	r.Findings = append(r.Findings, checkLedger(cfg, root)...)
 	r.Findings = append(r.Findings, checkCommentsWithoutStrings(cfg)...)
@@ -293,6 +294,19 @@ func checkCommitMsgHook(root string) []Finding {
 // checkSignalsUntracked warns when git tracks the map and not the signals file beside it:
 // the evidence measured on the map lives there since format 9, and a commit of the map alone
 // leaves the other clones and the CI with the structure and none of the proofs.
+// checkWorkingAreaIgnored warns a git project whose .gitignore lacks Anchors' working area:
+// every task, run and cache file Anchors writes then shows as a change (reported from a
+// project initialized with no prompt, which wrote no .gitignore).
+func checkWorkingAreaIgnored(root string) []Finding {
+	if _, err := os.Stat(filepath.Join(root, ".git")); err != nil {
+		return nil
+	}
+	if missing := initx.MissingIgnored(root); len(missing) > 0 {
+		return []Finding{{"working-area-not-ignored", Warn, ".gitignore", i18n.T("health.working_area_not_ignored", strings.Join(missing, ", "))}}
+	}
+	return nil
+}
+
 func checkSignalsUntracked(root string) []Finding {
 	tracked := func(rel string) bool {
 		return exec.Command("git", "-C", root, "ls-files", "--error-unmatch", "--", rel).Run() == nil

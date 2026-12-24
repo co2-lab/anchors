@@ -12,7 +12,7 @@ Feature: InitQuestions — describe the human decisions of `init` so an agent ca
   Scenario: The questions come in the order of the terminal UI
     Given an inference proposal with no configuration
     When the questions are built
-    Then their identifiers are header, contributing, artifacts, gates, gate_blocking, severity, watch, concerns, colocation, layers, workflow, repo, labels, governs in that order
+    Then their identifiers are header, contributing, artifacts, lang, gates, gate_blocking, severity, watch, concerns, colocation, layers, workflow, repo, labels, governs in that order
 
   @INQSN-B02 @unit-level
   Scenario: Every question carries what the agent needs to decide
@@ -122,3 +122,9 @@ Feature: InitQuestions — describe the human decisions of `init` so an agent ca
     Given the questions of a project
     When the answers leave the work mode, the gate blocking and the severity out
     Then the three are refused as the user's decision, none of them taking a default
+
+  @INQSN-B16 @unit-level
+  Scenario: The project's language is asked, this machine's locale by default
+    Given a machine whose locale is pt_BR, es_ES, or none
+    When the questions are built
+    Then the language defaults to pt-BR, es or en, and fr is refused

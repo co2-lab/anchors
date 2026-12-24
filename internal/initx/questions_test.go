@@ -53,7 +53,7 @@ func TestQuestionsCarryWhatTheAgentNeedsToDecide(t *testing.T) {
 // decided in silence by the default, in a file the user thinks they decided.
 func TestQuestionsFollowTheTUIOrder(t *testing.T) {
 	t.Run("INQSN-B01: The questions come in the order of the terminal UI", func(t *testing.T) {})
-	want := []string{"header", "contributing", "artifacts", "gates", "gate_blocking", "severity", "watch", "concerns", "colocation", "layers",
+	want := []string{"header", "contributing", "artifacts", "lang", "gates", "gate_blocking", "severity", "watch", "concerns", "colocation", "layers",
 		"workflow", "repo", "labels", "governs"}
 	var got []string
 	for _, q := range testQuestions() {
@@ -396,6 +396,20 @@ func TestQuestions_theUsersDecisions(t *testing.T) {
 	for _, q := range qs {
 		if (q.ID == "gate_blocking" || q.ID == "severity" || q.ID == "workflow") && (!q.Required || q.Default != nil) {
 			t.Errorf("%s is required with no default: %+v", q.ID, q)
+		}
+	}
+}
+
+func TestQuestions_lang(t *testing.T) {
+	t.Run("INQSN-B16: The project's language is asked, this machine's locale by default", func(t *testing.T) {})
+	env := func(m map[string]string) func(string) string { return func(k string) string { return m[k] } }
+	if LangFromEnv(env(map[string]string{"LANG": "pt_BR.UTF-8"})) != "pt-BR" || LangFromEnv(env(map[string]string{"LC_ALL": "es_ES"})) != "es" || LangFromEnv(env(nil)) != "en" {
+		t.Error("the locale gives the language, English otherwise")
+	}
+	bad := "fr"
+	for _, st := range ValidateAnswers(Questions(nil), Respostas{Lang: &bad}) {
+		if st.ID == "lang" && st.Aceita {
+			t.Errorf("a language Anchors does not speak is refused: %+v", st)
 		}
 	}
 }

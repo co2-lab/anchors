@@ -6,11 +6,13 @@ package quality
 
 import (
 	"errors"
+	"github.com/co2-lab/anchors/internal/queue"
 	"github.com/co2-lab/anchors/internal/testkit"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"slices"
+	"sort"
 	"strconv"
 	"strings"
 	"testing"
@@ -446,5 +448,33 @@ func TestVerifyPassesFailFast(t *testing.T) {
 	t.Run("VPFVR-B13: The verify asks the check to fail fast when told to", func(t *testing.T) {})
 	if !slices.Contains(withFailFast([]string{"check"}, true), "--fail-fast") || slices.Contains(withFailFast([]string{"check"}, false), "--fail-fast") {
 		t.Error("the verify passes --fail-fast to the check only when on")
+	}
+}
+
+func TestCloseCommittedTriage(t *testing.T) {
+	t.Run("VPFVR-B15: A passing commit closes the triage of the files it carries", func(t *testing.T) {})
+	root := t.TempDir()
+	gitIn(t, root, "init", "-q")
+	os.WriteFile(filepath.Join(root, "a.md"), []byte("a\n"), 0o644)
+	os.WriteFile(filepath.Join(root, "b.md"), []byte("b\n"), 0o644)
+	gitIn(t, root, "add", "a.md")
+	for _, tk := range []queue.Task{
+		{ID: "a-triage", Changed: "a.md", Kind: "doc", Origin: "watch", SuggestedNext: "triage"},
+		{ID: "b-triage", Changed: "b.md", Kind: "doc", Origin: "watch", SuggestedNext: "triage"},
+		{ID: "a-test", Changed: "a.md", Kind: "code", Origin: "watch", SuggestedNext: "test"},
+	} {
+		if _, err := queue.Enqueue(root, tk); err != nil {
+			t.Fatal(err)
+		}
+	}
+	closeCommittedTriage(root)
+	tasks, _ := queue.List(root)
+	var left []string
+	for _, tk := range tasks {
+		left = append(left, tk.ID)
+	}
+	sort.Strings(left)
+	if strings.Join(left, ",") != "a-test,b-triage" {
+		t.Errorf("only the committed file's triage closes: %v", left)
 	}
 }

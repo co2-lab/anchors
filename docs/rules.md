@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:283efa36781d2a1c — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:842e52112bb5faff — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1354,6 +1354,8 @@ in `layers/`.
 
 - [WRQUW-B23 — `next --prefer` names the work the agent would rather take — a card or a unit code in github mode, passed to the claim pipeline, which still decides (BRCRB-B09); a task id or the file it changed in the local queue, claimed first when it is pending and not frozen (TSQUT-B17). It says whether the preference was honored or the queue chose. (`preferredTask`)](layers/comando.md#wrquw--workqueue--list-pull-close-and-discard-the-work-from-the-local-queue-or-from-the-board)
 
+- [WRQUW-B24 — Claiming a judgment or a triage task moves no card in the board's state: they belong to the commit they arise in, and a card with its trail per claim filled the versioned `anchors.board.yaml`. The plan's work is still a card. (`onTheBoard`)](layers/comando.md#wrquw--workqueue--list-pull-close-and-discard-the-work-from-the-local-queue-or-from-the-board)
+
 - [WRQUW-I01 — A cold start seeds at most one plan, however many still have work.](layers/comando.md#wrquw--workqueue--list-pull-close-and-discard-the-work-from-the-local-queue-or-from-the-board)
 
 - [WRQUW-X01 — `queue` claims nothing.](layers/comando.md#wrquw--workqueue--list-pull-close-and-discard-the-work-from-the-local-queue-or-from-the-board)
@@ -1527,6 +1529,8 @@ in `layers/`.
 - [WTCHA-B16 — A governed file the map does not have enters it the moment the watcher sees it — read alone, with its unit —, and the watcher's copy of the map is reloaded; without a map on disk, nothing is written.](layers/comando.md#wtcha--watch--the-background-watcher-that-turns-a-file-changed-into-there-is-work-in-the-queue)
 
 - [WTCHA-B17 — A governed file the watcher sees changed moves to its new revision in the watcher's copy of the map, carrying its evidence when what its proofs read did not change — a flag of the chains, a spec's navigation or date —; a change to what they read leaves them stale. (`updateNodeRev`)](layers/comando.md#wtcha--watch--the-background-watcher-that-turns-a-file-changed-into-there-is-work-in-the-queue)
+
+- [WTCHA-B18 — A change in a file Anchors writes on its own — the map, its signals and their deltas, the progress, the board's state and events, the renames, the declared marks, the map's write lock — queues nothing, whatever layer its name matches. (`writtenByAnchors`)](layers/comando.md#wtcha--watch--the-background-watcher-that-turns-a-file-changed-into-there-is-work-in-the-queue)
 
 - [WTCHA-I01 — A task still in the queue is never queued twice: the same change again is reported as already in the queue.](layers/comando.md#wtcha--watch--the-background-watcher-that-turns-a-file-changed-into-there-is-work-in-the-queue)
 
@@ -4116,6 +4120,8 @@ in `layers/`.
 
 - [STPRS-B23 — `--json` prints `anchors.<command>/v1` when the command ends — each run's workspace, layer, scope, command, result, counts, seconds, failures, tail and log —, with everything else written to stderr.](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map)
 
+- [STPRS-B24 — With `--changed`, a changed test file runs itself and nothing else, and a test suite is handed only the code that changed, with every test of the impact path: the code the change imports, on the path for the gates, is not handed — `--findRelatedTests` ran the tests of each dependency. Mutation keeps the path's code. (`splitChangedTests`, `keepChangedCode`)](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map)
+
 - [STPRS-B12 — An incremental run hands each suite only the impact files its `paths:` cover; a suite the impact path does not reach says so and runs nothing.](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map)
 
 - [STPRS-I01 — Only a report written during this run reaches the map; one older than the run's start is left out and named.](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map)
@@ -4223,6 +4229,8 @@ in `layers/`.
 - [VPFVR-B10 — `--timing` reaches the check, which then measures each gate and names the slowest targets: a slow pre-commit is measured as the hook runs it. (`checkArgs`)](layers/comando.md#vpfvr--verifyphasefacade--one-invocation-per-phase-delegated-to-the-check-pipeline)
 
 - [VPFVR-B14 — A project root below the repository's top hands the check only its own staged files, named from the project root.](layers/comando.md#vpfvr--verifyphasefacade--one-invocation-per-phase-delegated-to-the-check-pipeline)
+
+- [VPFVR-B15 — When the commit-msg phase passes — replayed or run —, the triage tasks the watcher queued for the files the commit carries are closed: a file committed through the gates was decided by whoever committed it. A triage of a file the commit does not carry, and every task that is not a triage, stays. (`closeCommittedTriage`)](layers/comando.md#vpfvr--verifyphasefacade--one-invocation-per-phase-delegated-to-the-check-pipeline)
 
 - [VPFVR-B11 — Over the index (`--staged`), the check is asked to read the files as the index has them (`--index`), so an unstaged edit — another session's — cannot bar the commit; over the tree it is not. (`subArgs`)](layers/comando.md#vpfvr--verifyphasefacade--one-invocation-per-phase-delegated-to-the-check-pipeline)
 
@@ -8906,6 +8914,8 @@ in `layers/`.
 
 - [CNHLC-B03 — A project whose anchors.yaml declares no `workflow.mode` yields the Info `workflow-mode-undeclared`; one where more than half of its enabled gates — those measuring an ingested report left out — only inform yields the Info `gates-mostly-informing`, counting them; both name `anchors guide setup` and bar nothing. (`checkSetupDecided`)](layers/infra.md#cnhlc--concernshealth--the-doctor-tells-a-project-with-plans-that-no-concern-is-declared)
 
+- [CNHLC-B04 — With `codes.unique_stem` on and a blocking code-conforms whose divergence does not bar, doctor says it once (Info `unique-stem-informs`): the shared stems are reported and inform, `anchors code fix` rewrites them, and `severity: { divergence: block }` bars the rest.](layers/infra.md#cnhlc--concernshealth--the-doctor-tells-a-project-with-plans-that-no-concern-is-declared)
+
 - [CNHLC-B01 — A map holding a plan, with no `concerns:` declared, yields one Info finding `concerns-undeclared` showing how to declare them and naming `plan-concerns`; with concerns declared, with no plan or with no map, nothing is said. (`checkConcerns`)](layers/infra.md#cnhlc--concernshealth--the-doctor-tells-a-project-with-plans-that-no-concern-is-declared)
 
 - [CNHLC-E01 — There is no configuration to read.](layers/infra.md#cnhlc--concernshealth--the-doctor-tells-a-project-with-plans-that-no-concern-is-declared)
@@ -9043,6 +9053,8 @@ in `layers/`.
 - [DCTRO-B25 — Code with no mutation signal is an informational `sinal-ausente`; code where only some files have it is an informational `sinal-ausente` on the partial mutation, carrying how many of how many.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-B36 — A signal delta git does not track, where git tracks the map, is a `signals-untracked` warning with the `git add` to run; more than 50 deltas is an informational `signals-to-compact`, saying to run `anchors map compact-signals` on the default branch and never on a feature branch. (`checkSignalsUntracked`, `SignalDeltasToCompact`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
+- [DCTRO-B50 — A git project whose `.gitignore` lacks Anchors' working area (`.anchors/`, the map's write lock) — or has no `.gitignore` — is a warning `working-area-not-ignored` naming the missing lines; a project with no git, or with both lines, gives nothing. (`checkWorkingAreaIgnored`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-B37 — A gate whose command is typos and names no signal deltas folder is a `spellcheck-reads-anchors` warning carrying the seeded line and the `_typos.toml` way out, unless the project's typos configuration names the folder. (`checkSpellcheckExcludes`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
@@ -9200,11 +9212,11 @@ in `layers/`.
 
 - [CNGDC-B03 — The section lists where each piece lives: the pattern of every spec, feature and test layer, in that order, and the colocation templates when the project declares colocation.](layers/infra.md#cngdc--contributingguide--render-the-projects-contributingmd-from-the-configuration-init-writes)
 
-- [CNGDC-B04 — The section lists every declared code layer with its pattern, by name; with none, it says no code layer is declared yet. The layer kinds it names are given as illustration.](layers/infra.md#cngdc--contributingguide--render-the-projects-contributingmd-from-the-configuration-init-writes)
+- [CNGDC-B04 — The section says the layers are declared in `anchors.yaml` (`layers:`, `boundaries:`) and points at `anchors guide units`, copying no layer in: a copied list was out of date at the first change of `anchors.yaml`. The layer kinds it names are given as illustration.](layers/infra.md#cngdc--contributingguide--render-the-projects-contributingmd-from-the-configuration-init-writes)
 
 - [CNGDC-B05 — The daily commands name the GitHub repository as the queue in `github` mode, and the local queue otherwise.](layers/infra.md#cngdc--contributingguide--render-the-projects-contributingmd-from-the-configuration-init-writes)
 
-- [CNGDC-B06 — The gates whose failure blocks are named as barring the commit and the rest as informing; with no blocking gate, it says every gate only informs. Divergences and pending items are said to inform unless `severity` says otherwise.](layers/infra.md#cngdc--contributingguide--render-the-projects-contributingmd-from-the-configuration-init-writes)
+- [CNGDC-B06 — The section says a blocking gate's failure bars the commit and the others inform, and points at `anchors guide gates` for which gates are declared and whether each bars, naming none. Divergences and pending items are said to inform unless `severity` says otherwise.](layers/infra.md#cngdc--contributingguide--render-the-projects-contributingmd-from-the-configuration-init-writes)
 
 - [CNGDC-B07 — The guides part names the project's guide folder when there is one.](layers/infra.md#cngdc--contributingguide--render-the-projects-contributingmd-from-the-configuration-init-writes)
 
@@ -9216,7 +9228,7 @@ in `layers/`.
 
 - [CNGDC-B09 — The agents' entry files — `AGENTS.md`, read by most coding agents, and `CLAUDE.md`, read by Claude Code — each send the agent to `CONTRIBUTING.md` before any change; `AGENTS.md` names the guide, work and next commands, the monitor — and showing the user the progress summary it posts — and the ban on `--no-verify`, and `CLAUDE.md` imports `AGENTS.md`. (`RenderAgents`, `RenderClaude`, `AgentEntryFiles`)](layers/infra.md#cngdc--contributingguide--render-the-projects-contributingmd-from-the-configuration-init-writes)
 
-- [CNGDC-I01 — The guide never names a layer, gate or folder the configuration does not hold.](layers/infra.md#cngdc--contributingguide--render-the-projects-contributingmd-from-the-configuration-init-writes)
+- [CNGDC-I01 — The guide never names a layer or gate: they live in `anchors.yaml`, and a name copied in ages.](layers/infra.md#cngdc--contributingguide--render-the-projects-contributingmd-from-the-configuration-init-writes)
 
 - [CNGDC-X01 — Does not write the guide to disk; it returns the text for `init` to write or show.](layers/infra.md#cngdc--contributingguide--render-the-projects-contributingmd-from-the-configuration-init-writes)
 
@@ -9293,6 +9305,8 @@ in `layers/`.
 - [DFGTD-B23 — The seeded `spellcheck` runs typos with the map, its signals file and the signal deltas folder excluded — their keys and hashes read as misspellings —, the same line the doctor proposes. (`TyposRun`)](layers/infra.md#dfgtd--defaultgates--the-gates-a-project-is-born-with-by-artifact-and-by-project-age-and-the-canonical-gate-catalog)
 
 - [DFGTD-B24 — How much the seeded gates bar is the user's choice: `block` makes every one blocking but the gates that measure an ingested signal, which are named as left informative; `inform` makes every one informative. The severity chosen bars its level and the ones above it, and what waits for a person always informs; `MeasuresIngestedSignal` says which gates are left out of `block`. (`ApplyBlocking`, `SeverityFor`, `MeasuresIngestedSignal`)](layers/infra.md#dfgtd--defaultgates--the-gates-a-project-is-born-with-by-artifact-and-by-project-age-and-the-canonical-gate-catalog)
+
+- [DFGTD-B25 — The seeded spellcheck fits the project's language: English keeps typos, which knows English alone; pt-BR and es get cspell with that language's dictionary beside English — the code's names are in it —, less the files Anchors writes, and the install hint names the dictionary. (`SpellcheckFor`, `CspellRun`)](layers/infra.md#dfgtd--defaultgates--the-gates-a-project-is-born-with-by-artifact-and-by-project-age-and-the-canonical-gate-catalog)
 
 - [DFGTD-I01 — The list of seeded gates, and its order, does not change with the age of the project; only the maturation state does.](layers/infra.md#dfgtd--defaultgates--the-gates-a-project-is-born-with-by-artifact-and-by-project-age-and-the-canonical-gate-catalog)
 
@@ -9373,6 +9387,8 @@ in `layers/`.
 - [GTSTG-B09 — Each of the three unready states has its own warning (`AvisoGit`), in the project's language — install git, the folder is not under git, there is no commit yet — and "ready" has none.](layers/infra.md#gtstg--gitstate--classify-the-projects-versioning-before-init-scans-it-and-say-what-to-do-about-it)
 
 - [GTSTG-B10 — The seeded ignore list covers the system clutter and the Anchors working area, with no exception inside that area and nothing that guesses the stack.](layers/infra.md#gtstg--gitstate--classify-the-projects-versioning-before-init-scans-it-and-say-what-to-do-about-it)
+
+- [GTSTG-B11 — Every init leaves the project's `.gitignore` holding Anchors' working area (`.anchors/`) and the map's write lock: it writes the default one when there is none, and appends only the lines a present one lacks, keeping the rest; a second run adds nothing. (`EnsureGitignore`, `MissingIgnored`)](layers/infra.md#gtstg--gitstate--classify-the-projects-versioning-before-init-scans-it-and-say-what-to-do-about-it)
 
 - [GTSTG-I01 — "Not installed" and "not initialised" are never merged: the same empty folder gives the two different states depending only on whether git is installed, and only one of them has something to offer.](layers/infra.md#gtstg--gitstate--classify-the-projects-versioning-before-init-scans-it-and-say-what-to-do-about-it)
 
@@ -9541,6 +9557,8 @@ in `layers/`.
 - [INQSN-B14 — The question of the concerns — the starting `concerns:` list every plan answers — comes after the question of what to watch, as a confirmation answered yes by default. (`Questions`, `ValidateAnswers`)](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer)
 
 - [INQSN-B15 — Three questions are the user's alone and have no default — the work mode, whether the seeded gates bar (`block`/`inform`, after the gates) and up to which level a blocking gate bars (`fail`/`divergence`/`pending`): each is marked required, and left unanswered it is refused with its options, `--defaults` answering none of them. (`requiredChoice`)](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer)
+
+- [INQSN-B16 — The project's language (`lang:`) is asked before the gates, among the languages Anchors speaks, this machine's locale by default (English when it names none of them); another is refused. (`LangFromEnv`)](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer)
 
 - [INQSN-I01 — Every answer in the set shows up in the verdict, so an answer that was not understood can never pass as accepted in silence.](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer)
 
@@ -9796,6 +9814,10 @@ in `layers/`.
 
 - [DMLDD-B28 — `Missing` lists the items that lack what the project requires of new ones, each with the requirement (`add_task.weight`, `add_task.group`, `done.spent`, `add_demand.plan_dates`) and the command that fills it: a task whose weight is still an estimate, a task in no group, a done task without its effort, a demand with no plan or whose plan's header lacks `@start:` or `@target:`. A cancelled task and a frozen demand are history and are left out; nothing required, nothing listed. (`Missing`, `MissingItem`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
+- [DMLDD-B29 — A task in progress is kept on this machine, in `.anchors/progress-doing.json`, who holds it and since when: a start or a take leaves the versioned file as it is, every read sees the task in progress, and the file is written only when its text changes — done, cancelled, added. A mark whose task is no longer open is dropped at the next write; a file that still holds a task in progress moves it there. (`applyDoing`, `splitDoing`, `DoingFile`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+
+- [DMLDD-B30 — A plan's demand follows the plan's phases: a phase still titled by the template (a placeholder marker, TODO by default) is no stage, a phase the plan names becomes the stage of its code, and a stage takes its phase's title whenever the plan's heading changes. (`syncPhases`, `placeholder`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+
 - [DMLDD-E01 — The file's content does not match its sum, or holds a line this unit does not write.](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 - [DMLDD-E02 — A title or reason that is empty, spans lines or holds ` · `; a weight that is not positive; an id that does not exist.](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
@@ -9861,6 +9883,8 @@ in `layers/`.
 - [TSQUT-B18 — A claimed task is handed back by its holder: it becomes pending, of no one; another worker's task, a task not claimed, and an unknown id are refused, each naming why. (`Release`)](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it)
 
 - [TSQUT-B19 — A task whose holder is `pid@host` of this machine and that process no longer exists is handed back by anyone: the `anchors next` that claimed has already ended; a holder of another machine, or alive, still refuses. (`Release`)](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it)
+
+- [TSQUT-B20 — Closing a task already closed answers `ErrAlreadyDone`, distinct from a task that never was: `anchors done` on it says it is already done — a judgment task closes with its `anchors judge` — and succeeds. (`MarkDone`)](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it)
 
 - [TSQUT-I01 — A task is never claimed twice, however many workers claim at once.](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it)
 
@@ -11465,6 +11489,8 @@ in `layers/`.
 - [CDCNC-B19 — An own code in stem form conforms, for a layer with no module prefix: the unit's stem — its letters read in order from the unit's name (without a test or spec marker on it), the first its first — and one or two letters read in order from a word of the file's type: its layer or kind, or the suffix its name carries after the unit's (`vr.test`). `UCMHK` of `useAdminCommand.ts` in `admin-hook`; `SIDHK`, with a letter the name lacks, does not. (`InStemForm`, `stemName`, `typesOf`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
 
 - [CDCNC-B20 — The fix gives a file that is not its unit's spec, with no generic name and no module prefix, a code in stem form: its unit's stem — the one a file of the unit already holds in stem form, or the first of the name's stems (the unit's code first, when read from the name) no other unit's code begins with and no other unit took in the plan —, and the first letters of its types not taken; every file of a unit shares one stem, and no two units one. A unit with no free stem keeps the name-and-type code. (`stems`, `codeFor`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
+
+- [CDCNC-B21 — With `codes.unique_stem` on, a code that conforms but whose stem — the one it is read as from its unit's name, else its letters less the type's two — another unit's codes share diverges, naming those units and the code the fix gives, unless its unit keeps the stem: the first to hold it in stem form, else the first holder. A code the change inherited is not charged. The fix rewrites it with a stem no other unit holds. Off, a shared stem passes and the fix leaves it. (`sharedBy`, `keeperOf`, `freeCode`, `stemOfCode`, `takenCodes`)](layers/spec.md#cdcnc--codeconforms--every-code-is-one-anchors-rules-give)
 
 ### [FLOTF — FailureOutcomes — each failure a provider declares is answered by who imports it](layers/spec.md#flotf--failureoutcomes--each-failure-a-provider-declares-is-answered-by-who-imports-it)
 

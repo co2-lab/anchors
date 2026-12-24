@@ -225,6 +225,9 @@ type Config struct {
 	// (`code_lengths: [4]`, `[5]`, ou `[4, 5]` durante uma migração). Vazio → o default
 	// do engine, que aceita 4 e 5. Ver CodeLengths para o porquê de ser do projeto.
 	CodeLengths []int `yaml:"code_lengths,omitempty"`
+	// Codes: how the codes of the files are judged beyond their shape (`codes: { unique_stem:
+	// true }`).
+	Codes *CodesConfig `yaml:"codes,omitempty"`
 	// SectionTitles: o léxico do projeto para as seções de spec, por chave do catálogo
 	// (`contract: "Modelo de Dado"`). Sem isto, o `anchors new` emite os títulos do
 	// framework e as specs nascem em dialeto diferente do dos vizinhos.
@@ -4478,4 +4481,18 @@ func (c *Config) MemberDoubles(code, rel string) []MemberDouble {
 		out = append(out, md)
 	}
 	return out
+}
+
+// CodesConfig is `codes:`.
+type CodesConfig struct {
+	// UniqueStem: a file's code begins with its unit's stem, and no other unit's codes begin
+	// with it. On, code-conforms reports a code whose stem another unit's codes share, as a
+	// divergence, and `anchors code fix` rewrites it. Off by default: codes of the older
+	// generator share stems between units, and a project turns it on as it rewrites them.
+	UniqueStem bool `yaml:"unique_stem,omitempty"`
+}
+
+// UniqueStem says whether a stem is one unit's alone (`codes.unique_stem`).
+func (c *Config) UniqueStem() bool {
+	return c != nil && c.Codes != nil && c.Codes.UniqueStem
 }

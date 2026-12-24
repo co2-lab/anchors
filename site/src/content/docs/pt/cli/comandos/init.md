@@ -34,6 +34,7 @@ anchors init [flags]
 | `--governs` |  | governs rule: GUIDE=tag1,tag2 (repeatable) |
 | `--header` | `true` | seed guides/HEADER_GUIDE.md |
 | `--labels` |  | labels that mark the Anchors cards (required in github mode) |
+| `--lang` |  | the project's language, `lang:` (en\|pt-BR\|es): its Gherkin, Anchors' messages and the spellcheck's dictionary; default this machine's locale |
 | `--layers` |  | code directories to treat as layers |
 | `--non-interactive` |  | no TUI: with no answers, emit the questions as JSON; with answers in flags, apply them |
 | `--repo` |  | repository owner/name (required in github mode) |

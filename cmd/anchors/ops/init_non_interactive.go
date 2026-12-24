@@ -40,6 +40,7 @@ type flagsInit struct {
 	concerns     bool
 	gateBlocking string
 	severity     string
+	lang         string
 }
 
 // flagAnswers converte as flags em Respostas, consultando quais foram REALMENTE
@@ -76,6 +77,9 @@ func flagAnswers(cmd *cobra.Command, f *flagsInit) (initx.Respostas, error) {
 	}
 	if cmd.Flags().Changed("repo") {
 		r.Repo = &f.repo
+	}
+	if cmd.Flags().Changed("lang") {
+		r.Lang = &f.lang
 	}
 	if cmd.Flags().Changed("gate-blocking") {
 		r.GateBlocking = &f.gateBlocking
@@ -179,7 +183,7 @@ func answeredSomething(r initx.Respostas) bool {
 	return r.Header != nil || r.Contributing != nil || r.Artifacts != nil || r.Gates != nil ||
 		r.Colocation != nil || r.Layers != nil || len(r.Governs) > 0 ||
 		r.Workflow != nil || r.Repo != nil || r.Labels != nil || r.Watch != nil ||
-		r.GateBlocking != nil || r.Severity != nil
+		r.GateBlocking != nil || r.Severity != nil || r.Lang != nil
 }
 
 // applyAnswers monta o anchors.yaml a partir dos status já validados, na mesma ordem
@@ -211,6 +215,10 @@ func applyAnswers(root string, p *initx.Proposal, status []initx.StatusResposta,
 		cfg.Gates = initx.SeedFor(cfg, initx.DefaultGates(artefatos, novo), artefatos)
 		choice, _ := valor("gate_blocking").(string)
 		initx.ApplyBlocking(cfg.Gates, choice)
+	}
+	if lang, _ := valor("lang").(string); lang != "" {
+		cfg.Lang = lang
+		initx.SpellcheckFor(cfg.Gates, lang)
 	}
 	level, _ := valor("severity").(string)
 	cfg.Severity = initx.SeverityFor(level)
@@ -287,6 +295,9 @@ func applyAnswers(root string, p *initx.Proposal, status []initx.StatusResposta,
 	seedMinVersion(cfg, common.Version)
 	if err := config.Save(cfg, filepath.Join(root, config.DefaultFile)); err != nil {
 		return fmt.Errorf("save: %w", err)
+	}
+	if _, err := initx.EnsureGitignore(root); err != nil {
+		return fmt.Errorf("gitignore: %w", err)
 	}
 
 	if headerRel != "" {

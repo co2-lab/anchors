@@ -203,3 +203,9 @@ Feature: DefaultGates — the gates a project is born with, by artifact and by p
     When the user chooses block, and then inform
     Then block makes all but the signal gate blocking and names it; inform makes all informative
     And the severity up to pending bars divergences and pendings, and informs what waits for a person
+
+  @DFGTD-B25 @unit-level
+  Scenario: The spellcheck fits the project's language
+    Given the seeded spellcheck gate on typos
+    When the project's language is English, and then pt-BR
+    Then English keeps typos, and pt-BR gets cspell with the pt-BR dictionary beside English

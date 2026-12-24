@@ -72,3 +72,24 @@ func TestCheckSetupDecided(t *testing.T) {
 		t.Errorf("no configuration, nothing to tell: %+v", f)
 	}
 }
+
+func TestCheckSetupDecided_uniqueStem(t *testing.T) {
+	t.Run("CNHLC-B04: unique_stem with divergences that inform is said", func(t *testing.T) {})
+	cfg := &config.Config{Workflow: &config.Workflow{Mode: config.ModeLocal}, Codes: &config.CodesConfig{UniqueStem: true},
+		Gates: []config.Gate{{ID: "code-conforms", Name: "code-conforms", Blocking: config.Bool(true)}}}
+	has := func() bool {
+		for _, f := range checkSetupDecided(cfg) {
+			if f.Check == "unique-stem-informs" {
+				return true
+			}
+		}
+		return false
+	}
+	if !has() {
+		t.Error("divergence informs: said")
+	}
+	cfg.Gates[0].Severity = &config.Severity{Divergence: config.ActionBlock}
+	if has() {
+		t.Error("divergence bars: nothing to say")
+	}
+}

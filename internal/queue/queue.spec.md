@@ -1,6 +1,6 @@
 <!-- @anchors
   code: TSQUT
-  updated_at: 2026-12-22
+  updated_at: 2026-12-24
   layer: infra
 -->
 # TaskQueue — the file-backed queue between "something changed" and "someone works on it"
@@ -63,6 +63,7 @@ returning it later only costs waiting, and forcing is explicit.
 | `TSQUT-B17` | A claim may try first the pending tasks a preference names — the task an agent asked for —, then the others in their order; the preference never takes a task the filter leaves, nor one another worker holds. (`ClaimPreferring`) |
 | `TSQUT-B18` | A claimed task is handed back by its holder: it becomes pending, of no one; another worker's task, a task not claimed, and an unknown id are refused, each naming why. (`Release`) |
 | `TSQUT-B19` | A task whose holder is `pid@host` of this machine and that process no longer exists is handed back by anyone: the `anchors next` that claimed has already ended; a holder of another machine, or alive, still refuses. (`Release`) |
+| `TSQUT-B20` | Closing a task already closed answers `ErrAlreadyDone`, distinct from a task that never was: `anchors done` on it says it is already done — a judgment task closes with its `anchors judge` — and succeeds. (`MarkDone`) |
 
 ## Invariants
 

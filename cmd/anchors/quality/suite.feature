@@ -2,7 +2,7 @@
 # @anchors
 #   code: STFTD
 #   ref: STPRS
-#   updated_at: 2026-12-23
+#   updated_at: 2026-12-24
 #   layer: feature
 
 @STPRS
@@ -229,3 +229,10 @@ Feature: SuiteProxy — runs the test and mutation suites the project declared, 
     Given a suite that fails with one failing test
     When test runs with --json
     Then stdout is the JSON alone, with the run's counts, failure and log
+
+  @STPRS-B24 @unit-level
+  Scenario: A changed test runs itself, and changed code hands no code it imports
+    Given a changed test, and a changed code file whose impact path holds a dependency and another test
+    When the test suite is handed its files
+    Then it gets the changed test, the changed code and the path's test, and not the dependency
+    And mutation keeps the whole path's code

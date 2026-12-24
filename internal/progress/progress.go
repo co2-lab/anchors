@@ -9,6 +9,7 @@ package progress
 import (
 	"crypto/sha256"
 	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"math"
@@ -406,7 +407,55 @@ func Load(root string) (*File, error) {
 	f.root = root
 	f.Upgrade(root)
 	markFrozen(root, f)
+	syncPhases(root, f)
+	applyDoing(root, f)
 	return f, nil
+}
+
+// DoingFile keeps, on this machine, the tasks in progress: who holds each and since when. The
+// versioned file changes only when a task is done or changes otherwise — a start rewrote it
+// every time an agent took a task, a change in git for each step of the work (reported from a
+// project). Another clone learns a task is under way when its work is delivered.
+const DoingFile = ".anchors/progress-doing.json"
+
+type doingMark struct {
+	By string `json:"by"`
+	At string `json:"at"`
+}
+
+// applyDoing lays the tasks in progress kept on this machine over the file's open tasks. A mark
+// whose task is no longer open is stale and ignored; the next write drops it.
+func applyDoing(root string, f *File) {
+	b, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(DoingFile)))
+	if err != nil {
+		return
+	}
+	var marks map[string]doingMark
+	if json.Unmarshal(b, &marks) != nil {
+		return
+	}
+	for _, d := range f.Demands {
+		for _, t := range d.AllTasks() {
+			if m, ok := marks[t.ID]; ok && t.State == Todo {
+				t.State, t.By, t.At = Doing, m.By, m.At
+			}
+		}
+	}
+}
+
+// splitDoing takes the tasks in progress out of the file, as open, and gives them to keep on
+// this machine.
+func splitDoing(f *File) map[string]doingMark {
+	marks := map[string]doingMark{}
+	for _, d := range f.Demands {
+		for _, t := range d.AllTasks() {
+			if t.State == Doing {
+				marks[t.ID] = doingMark{By: t.By, At: t.At}
+				t.State, t.By, t.At = Todo, "", ""
+			}
+		}
+	}
+	return marks
 }
 
 // markFrozen reads, for each demand with a plan, the freeze that covers the plan: a folder of
@@ -481,12 +530,17 @@ func update(root, unit string, convert bool, change func(*File) error) error {
 	if convert {
 		f.keepV1 = false
 	}
-	tmp := fmt.Sprintf("%s.%d.tmp", Path(root), os.Getpid())
-	if err := os.WriteFile(tmp, []byte(Render(f)), 0o644); err != nil {
+	marks := splitDoing(f)
+	if err := writeAtomic(filepath.Join(root, filepath.FromSlash(DoingFile)), marshalDoing(marks)); err != nil {
 		return err
 	}
-	if err := os.Rename(tmp, Path(root)); err != nil {
-		return err
+	// The file is written only when its text changed: a start or a take changes the marks
+	// kept on this machine alone.
+	text := Render(f)
+	if old, err := os.ReadFile(Path(root)); err != nil || string(old) != text {
+		if err := writeAtomic(Path(root), []byte(text)); err != nil {
+			return err
+		}
 	}
 	// The conversion records the way from the old ids to the new.
 	if !recorded {
@@ -1279,4 +1333,18 @@ func Missing(f *File, requires func(command, fact string) bool, dated func(strin
 		}
 	}
 	return out
+}
+
+func marshalDoing(marks map[string]doingMark) []byte {
+	b, _ := json.MarshalIndent(marks, "", "  ")
+	return append(b, '\n')
+}
+
+// writeAtomic writes a file whole, through a temporary one renamed over it.
+func writeAtomic(path string, data []byte) error {
+	tmp := fmt.Sprintf("%s.%d.tmp", path, os.Getpid())
+	if err := os.WriteFile(tmp, data, 0o644); err != nil {
+		return err
+	}
+	return os.Rename(tmp, path)
 }

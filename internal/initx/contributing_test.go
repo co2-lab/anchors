@@ -70,15 +70,11 @@ func TestContributingCodeLayers(t *testing.T) {
 		"api-code":      {Kind: "code", Pattern: "api/**/*.go"},
 	}}
 	out := ContributingSection(cfg, "")
-	a, h := strings.Index(out, "- `api-code` — `api/**/*.go`"), strings.Index(out, "- `handlers-code` — `src/handlers/**/*.go`")
-	if a < 0 || h < a {
-		t.Errorf("the code layers should be listed by name:\n%s", out)
+	if strings.Contains(out, "`api-code`") || strings.Contains(out, "No code layer is declared yet") {
+		t.Errorf("the layers are not copied in, nor their absence:\n%s", out)
 	}
-	if !strings.Contains(out, "illustration, not a layout") {
-		t.Error("the layer kinds should be given as illustration")
-	}
-	if !strings.Contains(ContributingSection(&config.Config{}, ""), "No code layer is declared yet") {
-		t.Error("with no code layer the section should say so")
+	if !strings.Contains(out, "declared in `anchors.yaml` (`layers:`)") || !strings.Contains(out, "illustration, not a layout") {
+		t.Errorf("the section points at anchors.yaml, the layer kinds given as illustration:\n%s", out)
 	}
 }
 
@@ -100,11 +96,11 @@ func TestContributingBlocksAndInforms(t *testing.T) {
 		{Name: "spec-complete"},
 	}}
 	out := ContributingSection(cfg, "")
-	if !strings.Contains(out, "bars the commit: `tests-green`.") || !strings.Contains(out, "These only inform: `spec-complete`.") {
-		t.Errorf("blocking and informing gates should be split:\n%s", out)
+	if strings.Contains(out, "`tests-green`") || strings.Contains(out, "`spec-complete`") {
+		t.Errorf("the gates are not copied in by name:\n%s", out)
 	}
-	if !strings.Contains(ContributingSection(&config.Config{Gates: []config.Gate{{Name: "x"}}}, ""), "every gate only informs") {
-		t.Error("with no blocking gate it should say every gate only informs")
+	if !strings.Contains(out, "A failure of a blocking gate bars the commit") || !strings.Contains(out, "`anchors guide gates`") {
+		t.Errorf("the section says what bars and points at anchors guide gates:\n%s", out)
 	}
 }
 
@@ -125,11 +121,8 @@ func TestContributingNamesOnlyWhatIsDeclared(t *testing.T) {
 		Gates:  []config.Gate{{Name: "tests-green", Blocking: config.Bool(true)}},
 	}
 	out := ContributingSection(cfg, "")
-	if n := strings.Count(out, "-code`"); n != 1 {
-		t.Errorf("one code layer declared, %d listed:\n%s", n, out)
-	}
-	if strings.Contains(out, "These only inform") {
-		t.Errorf("no informing gate is declared:\n%s", out)
+	if strings.Contains(out, "core-code") || strings.Contains(out, "tests-green") {
+		t.Errorf("no layer or gate is named — they live in anchors.yaml:\n%s", out)
 	}
 }
 

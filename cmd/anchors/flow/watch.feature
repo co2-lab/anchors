@@ -2,7 +2,7 @@
 # @anchors
 #   code: WTFTW
 #   ref: WTCHA
-#   updated_at: 2026-10-16
+#   updated_at: 2026-12-24
 #   layer: feature
 
 @WTCHA
@@ -135,3 +135,9 @@ Feature: Watch — the background watcher that turns "a file changed" into "ther
     Given a code file in the map and a test whose closure reaches it
     When the file gains a flag of the chains, and then its code changes
     Then the test stays fresh after the flag, and goes stale after the change
+
+  @WTCHA-B18 @unit-level
+  Scenario: What Anchors writes on its own is never queued
+    Given a doc layer matching every markdown file
+    When the progress file, the board's state, the map, its signals and the map's lock change
+    Then nothing is queued, and a project file is not taken for Anchors'

@@ -6,6 +6,7 @@ package initx
 
 import (
 	"github.com/co2-lab/anchors/internal/config"
+	"os"
 	"sort"
 	"strings"
 
@@ -63,6 +64,8 @@ type Respostas struct {
 	Watch *bool
 	// Concerns is whether init writes the starting `concerns:` list every plan answers.
 	Concerns *bool
+	// Lang is the project's language (`lang:`): the one its people write and read.
+	Lang *string
 	// GateBlocking is whether the seeded gates bar (`block`) or only report (`inform`).
 	GateBlocking *string
 	// Severity is up to which level a blocking gate's verdict bars: `fail`, `divergence` or
@@ -132,6 +135,14 @@ func Questions(p *Proposal) []Question {
 			Opcoes:  ArtifactNames(),
 			Default: artefatosDetectados,
 			PorQue:  i18n.T("init.question.artifacts.why"),
+		},
+		{
+			ID:      "lang",
+			Texto:   i18n.T("init.question.lang.text"),
+			Tipo:    "select",
+			Opcoes:  i18n.SupportedLangs,
+			Default: LangFromEnv(os.Getenv),
+			PorQue:  i18n.T("init.question.lang.why"),
 		},
 		{
 			ID:      "gates",
@@ -246,6 +257,12 @@ func ValidateAnswers(qs []Question, r Respostas) []StatusResposta {
 			st.Valor, st.UsouPada, st.Aceita, st.Detalhe = listValue(r.Artifacts, q)
 		case "layers":
 			st.Valor, st.UsouPada, st.Aceita, st.Detalhe = listValue(r.Layers, q)
+		case "lang":
+			st.Valor, st.UsouPada = valorTexto(r.Lang, q.Default)
+			if v, _ := st.Valor.(string); !contem(q.Opcoes, v) {
+				st.Aceita = false
+				st.Detalhe = i18n.T("init.question.detail.unknown_choice", strings.Join(q.Opcoes, ", "))
+			}
 		case "workflow":
 			st.Valor, st.Aceita, st.Detalhe = requiredChoice(r.Workflow, q, "init.question.detail.unknown_mode")
 		case "gate_blocking":
@@ -351,4 +368,21 @@ func requiredChoice(answer *string, q Question, unknownKey string) (any, bool, s
 		return *answer, false, i18n.T(unknownKey, strings.Join(q.Opcoes, ", "))
 	}
 	return *answer, true, ""
+}
+
+// LangFromEnv is the language of this machine's locale, among the ones Anchors speaks; English
+// otherwise.
+func LangFromEnv(getenv func(string) string) string {
+	for _, k := range []string{"LC_ALL", "LANG"} {
+		v := strings.ToLower(getenv(k))
+		switch {
+		case strings.HasPrefix(v, "pt"):
+			return "pt-BR"
+		case strings.HasPrefix(v, "es"):
+			return "es"
+		case v != "" && v != "c" && v != "posix":
+			return "en"
+		}
+	}
+	return "en"
 }

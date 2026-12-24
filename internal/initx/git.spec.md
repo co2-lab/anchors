@@ -1,6 +1,6 @@
 <!-- @anchors
   code: GTSTG
-  updated_at: 2026-10-01
+  updated_at: 2026-12-24
   layer: infra
 -->
 # GitState — classify the project's versioning before `init` scans it, and say what to do about it
@@ -50,6 +50,7 @@ classification can be proven on any machine.
 | `GTSTG-B08` | There is an action to offer (`OfferAction`) only for "not initialised" (initialise) and "no commit yet" (commit); never for "not installed" or "ready". |
 | `GTSTG-B09` | Each of the three unready states has its own warning (`AvisoGit`), in the project's language — install git, the folder is not under git, there is no commit yet — and "ready" has none. |
 | `GTSTG-B10` | The seeded ignore list covers the system clutter and the Anchors working area, with no exception inside that area and nothing that guesses the stack. |
+| `GTSTG-B11` | Every init leaves the project's `.gitignore` holding Anchors' working area (`.anchors/`) and the map's write lock: it writes the default one when there is none, and appends only the lines a present one lacks, keeping the rest; a second run adds nothing. (`EnsureGitignore`, `MissingIgnored`) |
 
 ## Invariants
 

@@ -77,6 +77,7 @@ A judgment gate that asks whether the code or a test realises a rule carries the
 | `DFGTD-B22` | `rule-test-coherent` is judged on each spec: whether what the tests carrying a rule's code assert agrees with the rule's text — the pair of `rule-fulfilled` on the test's side. |
 | `DFGTD-B23` | The seeded `spellcheck` runs typos with the map, its signals file and the signal deltas folder excluded — their keys and hashes read as misspellings —, the same line the doctor proposes. (`TyposRun`) |
 | `DFGTD-B24` | How much the seeded gates bar is the user's choice: `block` makes every one blocking but the gates that measure an ingested signal, which are named as left informative; `inform` makes every one informative. The severity chosen bars its level and the ones above it, and what waits for a person always informs; `MeasuresIngestedSignal` says which gates are left out of `block`. (`ApplyBlocking`, `SeverityFor`, `MeasuresIngestedSignal`) |
+| `DFGTD-B25` | The seeded spellcheck fits the project's language: English keeps typos, which knows English alone; pt-BR and es get cspell with that language's dictionary beside English — the code's names are in it —, less the files Anchors writes, and the install hint names the dictionary. (`SpellcheckFor`, `CspellRun`) |
 
 ## Invariants
 

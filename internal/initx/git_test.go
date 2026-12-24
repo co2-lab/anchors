@@ -242,3 +242,26 @@ func TestArtefatoVersionavelNaoNasceNaAreaDeTrabalho(t *testing.T) {
 		}
 	}
 }
+
+func TestEnsureGitignore(t *testing.T) {
+	t.Run("GTSTG-B11: The .gitignore holds Anchors' working area, whatever else it says", func(t *testing.T) {})
+	root := t.TempDir()
+	if added, err := EnsureGitignore(root); err != nil || len(added) != 2 {
+		t.Fatalf("no .gitignore: the default one is written: %v %v", added, err)
+	}
+	if b, _ := os.ReadFile(filepath.Join(root, ".gitignore")); string(b) != GitignorePadrão {
+		t.Errorf("the default .gitignore:\n%s", b)
+	}
+	other := t.TempDir()
+	if err := os.WriteFile(filepath.Join(other, ".gitignore"), []byte("node_modules/\n/.anchors/"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	added, err := EnsureGitignore(other)
+	b, _ := os.ReadFile(filepath.Join(other, ".gitignore"))
+	if err != nil || len(added) != 1 || added[0] != "anchors.graph.yaml.lock*" || !strings.HasPrefix(string(b), "node_modules/\n/.anchors/\n") {
+		t.Errorf("only the missing line is appended, the rest kept: %v %v\n%s", added, err, b)
+	}
+	if added, _ := EnsureGitignore(other); len(added) != 0 || len(MissingIgnored(other)) != 0 {
+		t.Errorf("a second run adds nothing: %v", added)
+	}
+}

@@ -25,7 +25,8 @@ it, and anchors.renames.yaml keeps the way from each old id.
   anchors progress add demand "Checkout" --plan plans/0012-checkout.md
   anchors progress add stage CHKOP "Payment"
   anchors progress add task CHKOP-W01 "refund rules" --weight 5
-  anchors progress start CHKOP-K04      (held by you; --take to take another agent's)
+  anchors progress start CHKOP-K04      (held by you; --take to take another agent's — kept on
+                                        this machine, in .anchors/: the file changes at done)
   anchors progress done CHKOP-K04 [--spent 6]   the effort it took, beside its weight
   anchors progress spent CHKOP-K04 6    record or correct it later
   anchors progress reopen CHKOP-K04 | cancel CHKOP-K04 --reason "…" | weigh CHKOP-K04 8
@@ -257,7 +258,7 @@ anchors progress spent <task> <n> [flags]
 
 ### `anchors progress start`
 
-Mark a task in progress, held by you.
+Mark a task in progress, held by you (kept on this machine, not in the file).
 
 #### Uso
 

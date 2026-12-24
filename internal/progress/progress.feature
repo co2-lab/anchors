@@ -2,7 +2,7 @@
 # @anchors
 #   code: PRFTP
 #   ref: DMLDD
-#   updated_at: 2026-12-23
+#   updated_at: 2026-12-24
 #   layer: feature
 
 @DMLDD
@@ -193,3 +193,17 @@ Feature: DemandLedger — the project's progress file
     Given a demand with no plan, a task still estimated, a task in no group, a done task without its effort and a cancelled one
     When the missing items are listed with every requirement, then with none
     Then each is listed with its requirement and its fix, the cancelled task is not, and with nothing required nothing is
+
+  @DMLDD-B29 @unit-level
+  Scenario: A task in progress is kept on this machine, the file changing only when it is done
+    Given a progress file with one open task
+    When an agent starts it
+    Then the versioned file is as it was, and the task reads in progress held by that agent
+    And when it is done the file records it and the mark on this machine is dropped
+
+  @DMLDD-B30 @unit-level
+  Scenario: A plan's stages follow its phases, the template's left out
+    Given a plan whose two phases still carry the template's TODO titles, tracked as a demand
+    When the first phase is named Workspace in the plan
+    Then the demand has no stage before, and FNDTN-W01 titled Workspace after
+    And a stage added by hand takes the next number

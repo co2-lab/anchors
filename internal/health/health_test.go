@@ -627,6 +627,7 @@ func TestDiagnose_healthyProjectHasNoWarnings(t *testing.T) {
 	for _, f := range []string{"pkg/a.spec.md", "pkg/a.go", "pkg/a_test.go", "guide.md"} {
 		os.WriteFile(filepath.Join(root, f), []byte("# A\n"), 0o644)
 	}
+	os.WriteFile(filepath.Join(root, ".gitignore"), []byte(".anchors/\nanchors.graph.yaml.lock*\n"), 0o644)
 	full := &mapx.TestSignal{Passed: 1, TotalLines: 3, MutantsKilled: 1}
 	g := &mapx.Graph{
 		Nodes: []mapx.Node{
@@ -1207,5 +1208,22 @@ func TestCheckProgressRequired(t *testing.T) {
 	}
 	if got := checkProgressRequired(&config.Config{}, root); len(got) != 0 {
 		t.Errorf("without progress.require, nothing: %+v", got)
+	}
+}
+
+func TestCheckWorkingAreaIgnored(t *testing.T) {
+	t.Run("DCTRO-B50: A .gitignore without Anchors' working area is warned", func(t *testing.T) {})
+	root := t.TempDir()
+	if f := checkWorkingAreaIgnored(root); f != nil {
+		t.Errorf("no git, nothing to say: %+v", f)
+	}
+	os.MkdirAll(filepath.Join(root, ".git"), 0o755)
+	f := checkWorkingAreaIgnored(root)
+	if len(f) != 1 || f[0].Check != "working-area-not-ignored" || f[0].Severity != Warn || !strings.Contains(f[0].Detail, ".anchors/") {
+		t.Errorf("no .gitignore: warned with the lines: %+v", f)
+	}
+	os.WriteFile(filepath.Join(root, ".gitignore"), []byte(".anchors/\nanchors.graph.yaml.lock*\n"), 0o644)
+	if f := checkWorkingAreaIgnored(root); f != nil {
+		t.Errorf("both lines held: %+v", f)
 	}
 }

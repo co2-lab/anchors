@@ -2,7 +2,7 @@
 # @anchors
 #   code: HLFTH
 #   ref: DCTRO
-#   updated_at: 2026-12-23
+#   updated_at: 2026-12-24
 #   layer: feature
 
 @DCTRO
@@ -315,3 +315,9 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     Given a project whose progress file is of format v1
     When the doctor runs
     Then it warns progress-format-v1 with the way out
+
+  @DCTRO-B50 @unit-level
+  Scenario: A .gitignore without Anchors' working area is warned
+    Given a project with no git, then with git and no .gitignore, then with both lines ignored
+    When the doctor reads it
+    Then it says nothing, then warns working-area-not-ignored naming .anchors/, then says nothing

@@ -62,15 +62,12 @@ func ContributingSection(cfg *config.Config, guideDir string) string {
 	b.WriteString("apart and that each file respects the layer it is in. Layers are the project's own\n")
 	b.WriteString("decision — for example: entry points, use cases, domain, repositories,\n")
 	b.WriteString("infrastructure, presentation. Those names are illustration, not a layout to fit.\n\n")
-	if ls := codeLayerLines(cfg); len(ls) > 0 {
-		b.WriteString("The code layers this project declares:\n\n")
-		for _, l := range ls {
-			b.WriteString(l + "\n")
-		}
-		b.WriteString("\n")
-	} else {
-		b.WriteString("No code layer is declared yet: declare each one in `anchors.yaml` once the code exists.\n\n")
-	}
+	// The file is the project's to edit, and it is not rewritten: a list of the layers, or of
+	// the gates, copied here was out of date at the first change of anchors.yaml (reported
+	// from a project: "No code layer is declared yet" stayed after the layers were declared).
+	// It points at where they are kept.
+	b.WriteString("This project's layers are declared in `anchors.yaml` (`layers:`), each with the\n")
+	b.WriteString("boundaries it keeps (`boundaries:`); `anchors guide units` explains how a unit is formed.\n\n")
 
 	b.WriteString("### Day to day\n\n")
 	b.WriteString("- `anchors status` — where the project stands, and the next step.\n")
@@ -109,15 +106,9 @@ func ContributingSection(cfg *config.Config, guideDir string) string {
 	b.WriteString("  the total line included — without the line meant for you.**\n\n")
 
 	b.WriteString("### What blocks and what informs\n\n")
-	blocking, informing := gateSplit(cfg)
-	if len(blocking) > 0 {
-		b.WriteString("A failure of these gates bars the commit: " + quoteAll(blocking) + ".\n")
-	} else {
-		b.WriteString("No gate bars a commit yet: every gate only informs.\n")
-	}
-	if len(informing) > 0 {
-		b.WriteString("These only inform: " + quoteAll(informing) + ".\n")
-	}
+	b.WriteString("A failure of a blocking gate bars the commit; the others inform. `anchors guide gates`\n")
+	b.WriteString("lists the gates `anchors.yaml` declares and whether each one bars, and\n")
+	b.WriteString("`anchors guide gates <gate>` explains one.\n")
 	b.WriteString("Never commit with `--no-verify`: the hooks are where this agreement is enforced. A gate\n")
 	b.WriteString("that fails is fixed, or waived in the commit message with its reason\n")
 	b.WriteString("(`[skip-<rule>@<CODE>: why]`).\n")
@@ -162,35 +153,6 @@ func artifactLines(cfg *config.Config) []string {
 	return out
 }
 
-// codeLayerLines are the declared code layers, one line each, by name.
-func codeLayerLines(cfg *config.Config) []string {
-	if cfg == nil {
-		return nil
-	}
-	var out []string
-	for _, name := range sortedLayerNames(cfg) {
-		if l := cfg.Layers[name]; l.Kind == "code" {
-			out = append(out, fmt.Sprintf("- `%s` — `%s`", name, l.Pattern))
-		}
-	}
-	return out
-}
-
-// gateSplit names the gates whose failure blocks, and the rest.
-func gateSplit(cfg *config.Config) (blocking, informing []string) {
-	if cfg == nil {
-		return nil, nil
-	}
-	for _, g := range cfg.Gates {
-		if g.ActionFor(config.LevelFail) == config.ActionBlock {
-			blocking = append(blocking, g.Name)
-		} else {
-			informing = append(informing, g.Name)
-		}
-	}
-	return blocking, informing
-}
-
 func sortedLayerNames(cfg *config.Config) []string {
 	names := make([]string, 0, len(cfg.Layers))
 	for n := range cfg.Layers {
@@ -198,14 +160,6 @@ func sortedLayerNames(cfg *config.Config) []string {
 	}
 	sort.Strings(names)
 	return names
-}
-
-func quoteAll(names []string) string {
-	q := make([]string, len(names))
-	for i, n := range names {
-		q[i] = "`" + n + "`"
-	}
-	return strings.Join(q, ", ")
 }
 
 // The agents' entry files. An agent reads its own file before anything else, and the way

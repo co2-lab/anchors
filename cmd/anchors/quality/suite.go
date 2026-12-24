@@ -312,10 +312,15 @@ func newSuiteCommand(cs suiteCommand) *cobra.Command {
 				if mapErr != nil {
 					return fmt.Errorf("load map: %w (run `anchors map build`)", mapErr)
 				}
-				nodes, _, selErr := selectNodes(g, cfg, false, changed, absRoot)
-				if selErr != nil {
-					return selErr
+				tests, others := splitChangedTests(g, absRoot, changed)
+				var nodes []mapx.Node
+				if len(others) > 0 {
+					var selErr error
+					if nodes, _, selErr = selectNodes(g, cfg, false, others, absRoot); selErr != nil {
+						return selErr
+					}
 				}
+				nodes = append(tests, keepChangedCode(nodes, others, absRoot, cs.secao)...)
 				alvos = impactFiles(nodes, cs.secao, absRoot)
 				// The captures a change reaches through what their unit depends on — a hook
 				// the screen reads — are not on the impact path, which follows the spec, not
@@ -849,6 +854,49 @@ func coveredBy(s config.Suite, absRoot string, files []string) []string {
 		}
 		if s.Covers(filepath.ToSlash(rel)) {
 			out = append(out, f)
+		}
+	}
+	return out
+}
+
+// splitChangedTests sets apart the changed files that are tests: a changed test runs itself, and
+// nothing else. Its impact path is what the gates confront — the unit's code and what that code
+// imports —, and handed to the runner it ran far more than the test: nine test files handed jest
+// every source of the workspace through `--findRelatedTests`, and the whole suite ran (reported
+// from a project). The other changed files keep their impact path.
+func splitChangedTests(g *mapx.Graph, absRoot string, changed []string) (tests []mapx.Node, others []string) {
+	byID := map[string]mapx.Node{}
+	for _, n := range g.Nodes {
+		byID[n.ID] = n
+	}
+	for _, c := range changed {
+		if n, ok := byID[common.RelTo(absRoot, c)]; ok && n.Kind == mapx.KindTest {
+			tests = append(tests, n)
+			continue
+		}
+		others = append(others, c)
+	}
+	return tests, others
+}
+
+// keepChangedCode keeps, for a test suite, only the code that changed, and every test of the
+// impact path. The path also holds the code the change imports — what the gates confront it
+// with —, and that code did not change: handed to `--findRelatedTests`, it ran the tests of every
+// dependency (a handler brought 68 sources of the workspace, measured on a project). The changed
+// code reaches its dependents through the runner, and the tests the map knows come in by name.
+// Mutation keeps the whole path's code: a changed rule mutates the code that holds it.
+func keepChangedCode(nodes []mapx.Node, changed []string, absRoot, secao string) []mapx.Node {
+	if secao == "mutation" {
+		return nodes
+	}
+	in := map[string]bool{}
+	for _, c := range changed {
+		in[common.RelTo(absRoot, c)] = true
+	}
+	var out []mapx.Node
+	for _, n := range nodes {
+		if n.Kind != mapx.KindCode || in[n.ID] {
+			out = append(out, n)
 		}
 	}
 	return out

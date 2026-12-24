@@ -2,7 +2,7 @@
 # @anchors
 #   code: CNFTD
 #   ref: CNGDC
-#   updated_at: 2026-10-13
+#   updated_at: 2026-12-24
 #   layer: feature
 
 @CNGDC
@@ -30,11 +30,11 @@ Feature: ContributingGuide — render the project's CONTRIBUTING.md from the con
     And a configuration with no artifact layer lists no piece
 
   @CNGDC-B04 @unit-level
-  Scenario: The declared code layers, or that there are none
+  Scenario: The layers are pointed at, not copied
     Given the code layers handlers-code and api-code
     When the section is rendered
-    Then it lists api-code then handlers-code, each with its pattern
-    And with no code layer it says no code layer is declared yet
+    Then it names neither, nor says none is declared
+    And it says the layers are declared in anchors.yaml, the kinds given as illustration
 
   @CNGDC-B05 @unit-level
   Scenario: The queue the daily commands name
@@ -47,8 +47,8 @@ Feature: ContributingGuide — render the project's CONTRIBUTING.md from the con
   Scenario: What blocks and what informs
     Given a blocking gate tests-green and an informative gate spec-complete
     When the section is rendered
-    Then tests-green bars the commit and spec-complete only informs
-    And with no blocking gate it says every gate only informs
+    Then it names neither gate
+    And it says a blocking gate's failure bars the commit and points at anchors guide gates
 
   @CNGDC-B07 @unit-level
   Scenario: The project's guide folder
@@ -58,10 +58,10 @@ Feature: ContributingGuide — render the project's CONTRIBUTING.md from the con
     And with no guide folder no folder is named
 
   @CNGDC-I01 @unit-level
-  Scenario: The guide never names what the configuration does not hold
+  Scenario: The guide never names a layer or gate
     Given a configuration with the code layer core-code and the gate tests-green
     When the section is rendered
-    Then the only layer listed is core-code and the only gate named is tests-green
+    Then neither core-code nor tests-green is named
 
   @CNGDC-X01 @unit-level
   Scenario: Rendering writes nothing to disk

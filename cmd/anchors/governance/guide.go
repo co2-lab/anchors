@@ -84,11 +84,11 @@ gates read. The CLI stays the fallback.
 ### 0. PREPARE THE MAP AND START THE WATCHER (first thing)
 Run:  anchors map build     (the watcher and impact/check need the map to exist)
 Run:  anchors watch start
-From here on, every file change becomes a task in the queue — including YOURS.
-Yes, it is redundant when you were the one who changed the file (you already knew).
-But it is the SAME path as when the change comes from outside (the user edited in
-the editor, a 'git pull' brought something). One mechanism only, for every origin.
-Trust the queue, not your memory.
+From here on, every file change becomes a task in the queue, whatever its origin: you, the
+user in the editor, a 'git pull'. What Anchors writes on its own (the map, the progress, the
+board) never does. Do NOT drop the triage tasks of your own edits: when the file goes into a
+commit whose hooks pass, its triage closes by itself. Triage that is left over came from
+outside, and is work. Trust the queue, not your memory.
 
 ### 0.5. DISCOVER — ONLY if the project does NOT YET EXIST (in the CONVERSATION)
 If the directory is empty (or nearly — no code, no anchors.yaml), there is a pass
@@ -152,7 +152,8 @@ From the plan on, the work flows through the queue. A WORKER's cycle is always t
                             ONLY THEN confront.
   e) anchors map build          incorporate the files YOU just wrote
   f) anchors check --changed <file>   confront (see CONFRONT below)
-  g) anchors done <id>          close the task (it goes to .anchors/done/)
+  g) anchors done <id>          close the task (it goes to .anchors/done/) — not a judgment
+                                task: its 'anchors judge' already closed it
   h) go back to (a) until 'anchors next' says "queue empty"
 
 RULE: 'impact' and 'check' read the MAP, not the disk. Every new or moved file only
@@ -188,6 +189,7 @@ justifies export Y). These are 'measures: judgment' gates.
      verdict focused, objective and reproducible. (If the guide lacks the section, it is debt —
      the deterministic gate 'guide-has-checklist' already warns; judge by what is there.)
   c) anchors judge <target> --gate <g> --verdict pass|fail --reason "<REPORT>"
+     (this closes the judgment task too — no 'anchors done' after it)
 You evaluated the target against each CK; do NOT return one sentence — return the REPORT per item.
 For each CK: compliant, or the non-compliance with what, WHERE (file:line), which CK
 it violated, and HOW to fix it. That text becomes the issue body — so nobody reprocesses the

@@ -7,8 +7,10 @@ package quality
 import (
 	"errors"
 	"fmt"
+	"github.com/co2-lab/anchors/internal/queue"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"strings"
 
 	"github.com/co2-lab/anchors/cmd/anchors/common"
@@ -78,6 +80,7 @@ README-only commit does not trigger the monorepo's typecheck.`,
 					switch v.Code {
 					case 0:
 						fmt.Println("· commit-msg: the pre-commit's pass holds — the index is the same and the message waives nothing")
+						closeCommittedTriage(hookRoot)
 						return nil
 					case common.ExitNotGoverned:
 						return common.ExitCode{Code: common.ExitNotGoverned}
@@ -168,6 +171,9 @@ README-only commit does not trigger the monorepo's typecheck.`,
 			err := runSubcommand(subArgs(withFailFast(checkArgs(root, phase, commitMsg, category, changed, all, skipSlow, noRecord, timing), failFast), staged))
 			if hookRun && commitMsg == "" {
 				keepHookVerdict(hookRoot, keyArgs, err)
+			}
+			if hookRun && commitMsg != "" && err == nil {
+				closeCommittedTriage(hookRoot)
 			}
 			return err
 		},
@@ -352,4 +358,33 @@ func subArgs(sub []string, staged bool) []string {
 		return append(sub, "--index")
 	}
 	return sub
+}
+
+// closeCommittedTriage closes the triage tasks of the files this commit carries, once its last
+// hook passed: the watcher queued them when someone edited the file, and a file committed through
+// the gates was decided — by whoever committed it. Every edit an agent made became a task it had
+// to drop by hand (reported from a project). A triage of a change that never reaches a commit —
+// the user's editor, a pull — stays, and so does every other task.
+func closeCommittedTriage(root string) {
+	files, err := stagedFiles(root)
+	if err != nil {
+		return
+	}
+	in := map[string]bool{}
+	for _, f := range files {
+		in[filepath.ToSlash(f)] = true
+	}
+	tasks, err := queue.List(root)
+	if err != nil {
+		return
+	}
+	n := 0
+	for _, t := range tasks {
+		if t.Origin == "watch" && t.SuggestedNext == "triage" && in[t.Changed] && queue.MarkDone(root, t.ID) == nil {
+			n++
+		}
+	}
+	if n > 0 {
+		fmt.Println(i18n.T("verify.triage_closed", n))
+	}
 }

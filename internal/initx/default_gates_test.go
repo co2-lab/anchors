@@ -684,3 +684,16 @@ func TestApplyBlockingAndSeverity(t *testing.T) {
 		t.Errorf("fail only: %+v", s)
 	}
 }
+
+func TestSpellcheckFor(t *testing.T) {
+	t.Run("DFGTD-B25: The spellcheck fits the project's language", func(t *testing.T) {})
+	gates := []config.Gate{{Name: "spellcheck", ID: "spellcheck", Run: TyposRun(), NeedsTool: "typos"}}
+	SpellcheckFor(gates, "en")
+	if gates[0].NeedsTool != "typos" {
+		t.Errorf("English keeps typos: %+v", gates[0])
+	}
+	SpellcheckFor(gates, "pt-BR")
+	if gates[0].NeedsTool != "cspell" || !strings.Contains(gates[0].Run, "--locale en,pt-BR") || !strings.Contains(gates[0].InstallHint, "@cspell/dict-pt-br") || !strings.Contains(gates[0].Run, "--exclude anchors.graph.yaml") {
+		t.Errorf("pt-BR gets cspell with its dictionary beside English, less Anchors' files: %+v", gates[0])
+	}
+}

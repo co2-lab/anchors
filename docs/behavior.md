@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:1ff9cbeec8e0e1c2 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:c034221189636048 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1238,6 +1238,8 @@ is what the test proves.
 
 - [next --prefer claims the task asked for when it can](layers/comando.md#wrquw--workqueue--list-pull-close-and-discard-the-work-from-the-local-queue-or-from-the-board) `WRQUW-B23`
 
+- [A judgment or a triage claimed writes no card](layers/comando.md#wrquw--workqueue--list-pull-close-and-discard-the-work-from-the-local-queue-or-from-the-board) `WRQUW-B24`
+
 - [The root holds exactly the twenty flow commands after registration](layers/comando.md#flrgf--flowregister--attach-the-flow-domains-commands-to-the-root-command-once-each) `FLRGF-B01`
 
 - [The watcher's controls live under watch](layers/comando.md#flrgf--flowregister--attach-the-flow-domains-commands-to-the-root-command-once-each) `FLRGF-B02`
@@ -1395,6 +1397,8 @@ is what the test proves.
 - [A file the watcher sees for the first time enters the map](layers/comando.md#wtcha--watch--the-background-watcher-that-turns-a-file-changed-into-there-is-work-in-the-queue) `WTCHA-B16`
 
 - [A changed file moves to its revision with its evidence when nothing it proves changed](layers/comando.md#wtcha--watch--the-background-watcher-that-turns-a-file-changed-into-there-is-work-in-the-queue) `WTCHA-B17`
+
+- [What Anchors writes on its own is never queued](layers/comando.md#wtcha--watch--the-background-watcher-that-turns-a-file-changed-into-there-is-work-in-the-queue) `WTCHA-B18`
 
 - [On unix a detached child leads its own process group](layers/comando.md#wtdmw--watchdaemon--the-watcher-started-in-the-background-survives-the-terminal-that-started-it) `WTDMW-B01`
 
@@ -3782,6 +3786,8 @@ is what the test proves.
 
 - [--json prints anchors.test/v1 alone on stdout](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map) `STPRS-B23`
 
+- [A changed test runs itself, and changed code hands no code it imports](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map) `STPRS-B24`
+
 - [Only a date inside the header at the top of the file is bumped](layers/comando.md#hdthd--headerdatetouch--bumps-the-header-date-of-the-files-that-changed-and-only-of-those) `HDTHD-B01`
 
 - [A real change and a new file are bumped to the date](layers/comando.md#hdthd--headerdatetouch--bumps-the-header-date-of-the-files-that-changed-and-only-of-those) `HDTHD-B02`
@@ -3879,6 +3885,8 @@ is what the test proves.
 - [The commit-msg replays the pre-commit's verdict while the index holds and the message waives nothing](layers/comando.md#vpfvr--verifyphasefacade--one-invocation-per-phase-delegated-to-the-check-pipeline) `VPFVR-B12`
 
 - [The verify asks the check to fail fast when told to](layers/comando.md#vpfvr--verifyphasefacade--one-invocation-per-phase-delegated-to-the-check-pipeline) `VPFVR-B13`
+
+- [A passing commit closes the triage of the files it carries](layers/comando.md#vpfvr--verifyphasefacade--one-invocation-per-phase-delegated-to-the-check-pipeline) `VPFVR-B15`
 
 - [A frozen project refuses the command, naming it and the reason](layers/comando.md#clrtc--cliroot--every-command-passes-through-one-root-that-speaks-the-projects-language-and-honours-the-freeze) `CLRTC-B01`
 
@@ -8050,6 +8058,8 @@ is what the test proves.
 
 - [With no configuration, the setup check tells nothing](layers/infra.md#cnhlc--concernshealth--the-doctor-tells-a-project-with-plans-that-no-concern-is-declared) `CNHLC-E01`
 
+- [unique_stem with divergences that inform is said](layers/infra.md#cnhlc--concernshealth--the-doctor-tells-a-project-with-plans-that-no-concern-is-declared) `CNHLC-B04`
+
 - [A project that declares nothing is told how to](layers/infra.md#dshld--diskhealth--the-doctor-says-what-the-project-holds-on-disk-past-its-limits) `DSHLD-B01`
 
 - [A declared project with no measure is told how to measure](layers/infra.md#dshld--diskhealth--the-doctor-says-what-the-project-holds-on-disk-past-its-limits) `DSHLD-B02`
@@ -8204,6 +8214,8 @@ is what the test proves.
 
 - [A progress file of format v1 is warned](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B46`
 
+- [A .gitignore without Anchors' working area is warned](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B50`
+
 - [Events waiting for the hook are warned](layers/infra.md#obhlt--outboxhealth--the-doctor-warns-of-card-events-the-hook-did-not-take) `OBHLT-B01`
 
 - [A spec with two open decisions gives one warning carrying the count](layers/infra.md#pndcp--pendingdecisions--the-doctor-lists-the-specs-that-still-hold-open-decisions-the-heaviest-first) `PNDCP-B01`
@@ -8308,7 +8320,7 @@ is what the test proves.
 
 - [Where each piece lives](layers/infra.md#cngdc--contributingguide--render-the-projects-contributingmd-from-the-configuration-init-writes) `CNGDC-B03`
 
-- [The declared code layers, or that there are none](layers/infra.md#cngdc--contributingguide--render-the-projects-contributingmd-from-the-configuration-init-writes) `CNGDC-B04`
+- [The layers are pointed at, not copied](layers/infra.md#cngdc--contributingguide--render-the-projects-contributingmd-from-the-configuration-init-writes) `CNGDC-B04`
 
 - [The queue the daily commands name](layers/infra.md#cngdc--contributingguide--render-the-projects-contributingmd-from-the-configuration-init-writes) `CNGDC-B05`
 
@@ -8316,7 +8328,7 @@ is what the test proves.
 
 - [The project's guide folder](layers/infra.md#cngdc--contributingguide--render-the-projects-contributingmd-from-the-configuration-init-writes) `CNGDC-B07`
 
-- [The guide never names what the configuration does not hold](layers/infra.md#cngdc--contributingguide--render-the-projects-contributingmd-from-the-configuration-init-writes) `CNGDC-I01`
+- [The guide never names a layer or gate](layers/infra.md#cngdc--contributingguide--render-the-projects-contributingmd-from-the-configuration-init-writes) `CNGDC-I01`
 
 - [Rendering writes nothing to disk](layers/infra.md#cngdc--contributingguide--render-the-projects-contributingmd-from-the-configuration-init-writes) `CNGDC-X01`
 
@@ -8404,6 +8416,8 @@ is what the test proves.
 
 - [The user's choice sets how much the seeded gates bar](layers/infra.md#dfgtd--defaultgates--the-gates-a-project-is-born-with-by-artifact-and-by-project-age-and-the-canonical-gate-catalog) `DFGTD-B24`
 
+- [The spellcheck fits the project's language](layers/infra.md#dfgtd--defaultgates--the-gates-a-project-is-born-with-by-artifact-and-by-project-age-and-the-canonical-gate-catalog) `DFGTD-B25`
+
 - [The local board page is the published page](layers/infra.md#brexb--boardexposure--hand-the-local-board-the-same-page-and-the-same-collect-contract-the-pipeline-publishes) `BREXB-B01`
 
 - [The collect expression comes out of the pipeline](layers/infra.md#brexb--boardexposure--hand-the-local-board-the-same-page-and-the-same-collect-contract-the-pipeline-publishes) `BREXB-B02`
@@ -8473,6 +8487,8 @@ is what the test proves.
 - [The seeded ignore list does not guess the stack](layers/infra.md#gtstg--gitstate--classify-the-projects-versioning-before-init-scans-it-and-say-what-to-do-about-it) `GTSTG-X01`
 
 - [Whether git is installed comes from the caller](layers/infra.md#gtstg--gitstate--classify-the-projects-versioning-before-init-scans-it-and-say-what-to-do-about-it) `GTSTG-X02`
+
+- [The .gitignore holds Anchors' working area, whatever else it says](layers/infra.md#gtstg--gitstate--classify-the-projects-versioning-before-init-scans-it-and-say-what-to-do-about-it) `GTSTG-B11`
 
 - [The comment dialect follows the language family](layers/infra.md#hdgdh--headerguide--render-the-projects-header-guide-in-the-languages-comment-dialect-passing-the-gate-that-init-itself-declares) `HDGDH-B01`
 
@@ -8625,6 +8641,8 @@ is what the test proves.
 - [The concerns are asked after what to watch](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer) `INQSN-B14`
 
 - [The decisions only the user makes have no default](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer) `INQSN-B15`
+
+- [The project's language is asked, this machine's locale by default](layers/infra.md#inqsn--initquestions--describe-the-human-decisions-of-init-so-an-agent-can-answer-them-without-the-terminal-ui-and-judge-every-answer) `INQSN-B16`
 
 - [Every suggestion watches the worktrees and the machine](layers/infra.md#wtsgw--watchsuggestion--what-init-offers-the-project-to-watch-from-its-stack) `WTSGW-B01`
 
@@ -8860,6 +8878,10 @@ is what the test proves.
 
 - [The items that lack what the project requires of new ones are listed](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B28`
 
+- [A task in progress is kept on this machine, the file changing only when it is done](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B29`
+
+- [A plan's stages follow its phases, the template's left out](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B30`
+
 - [A review is written as an entry](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them) `PSHRV-B01`
 
 - [The file is read back into its entries](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them) `PSHRV-B02`
@@ -8927,6 +8949,8 @@ is what the test proves.
 - [The holder hands a claimed task back](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it) `TSQUT-B18`
 
 - [A task whose holder process is gone is handed back by anyone](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it) `TSQUT-B19`
+
+- [Closing a task already closed says so, distinct from one that never was](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it) `TSQUT-B20`
 
 - [The lower convention derives the lower-case prefix](layers/infra.md#rcdlr--recodedialect--the-projects-own-surfaces-of-a-code-testid-prefixes-and-file-names) `RCDLR-B01`
 
@@ -10391,6 +10415,8 @@ is what the test proves.
 - [A code in stem form conforms](layers/spec.md#cdcnc-b19--a-code-in-stem-form-conforms) `CDCNC-B19`
 
 - [The fix gives each unit a stem of its own](layers/spec.md#cdcnc-b20--the-fix-gives-each-unit-a-stem-of-its-own) `CDCNC-B20`
+
+- [With codes.unique_stem, a stem another unit keeps diverges and the fix rewrites it](layers/spec.md#cdcnc-b21--with-codesunique-stem-a-stem-another-unit-keeps-diverges-and-the-fix-rewrites-it) `CDCNC-B21`
 
 - [An outcome with no answer fails, named with its provider](layers/spec.md#flotf-b01--an-outcome-with-no-answer-fails-named-with-its-provider) `FLOTF-B01`
 

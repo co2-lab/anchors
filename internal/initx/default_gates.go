@@ -1413,6 +1413,35 @@ func TyposRun() string {
 	return "typos --exclude " + mapx.DefaultPath + " --exclude " + mapx.SignalsFile + " --exclude " + mapx.SignalsDir + "/"
 }
 
+// cspellDicts are the cspell dictionaries of the languages Anchors speaks other than English.
+var cspellDicts = map[string]string{"pt-BR": "@cspell/dict-pt-br", "es": "@cspell/dict-es-es"}
+
+// SpellcheckFor makes the seeded spellcheck gate fit the project's language: typos knows English
+// alone, and in a project written in Portuguese it flagged "componente", "atual" and "funcional"
+// (reported from a project). Another language gets cspell with that language's dictionary
+// beside English, which the code's names are in. English, or a language with no dictionary
+// known here, keeps typos.
+func SpellcheckFor(gates []config.Gate, lang string) {
+	dict, ok := cspellDicts[lang]
+	if !ok {
+		return
+	}
+	for i := range gates {
+		if gates[i].ID == "spellcheck" {
+			gates[i].Run = CspellRun(lang)
+			gates[i].NeedsTool = "cspell"
+			gates[i].InstallHint = "npm install -g cspell " + dict + " && cspell link add " + dict
+		}
+	}
+}
+
+// CspellRun is the spellcheck gate's command for a project in lang: cspell with English and
+// lang, less the files Anchors writes, as TyposRun.
+func CspellRun(lang string) string {
+	return "cspell lint --no-progress --no-must-find-files --locale en," + lang +
+		" --exclude " + mapx.DefaultPath + " --exclude " + mapx.SignalsFile + " --exclude '" + mapx.SignalsDir + "/**'"
+}
+
 // MeasuresIngestedSignal says whether a gate measures a test, coverage or mutation report that
 // `anchors ingest` receives: informative until the suite reports in CI.
 func MeasuresIngestedSignal(id string) bool { return dependOnIngestedSignal[id] }

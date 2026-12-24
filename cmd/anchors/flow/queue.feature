@@ -2,7 +2,7 @@
 # @anchors
 #   code: QUFTQ
 #   ref: WRQUW
-#   updated_at: 2026-12-04
+#   updated_at: 2026-12-24
 #   layer: feature
 
 @WRQUW
@@ -185,3 +185,9 @@ Feature: WorkQueue — list, pull, close and discard the work, from the local qu
     Given two pending tasks
     When one worker prefers the second, and another worker prefers that same one
     Then the first claims it and is told it was honored, and the second claims the other and is told the queue chose
+
+  @WRQUW-B24 @unit-level
+  Scenario: A judgment or a triage claimed writes no card
+    Given a judgment task, a legacy judge task and a triage task, and a plan's task
+    When each is claimed
+    Then only the plan's task becomes a card in the board's state

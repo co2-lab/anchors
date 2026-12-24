@@ -749,3 +749,15 @@ func TestNextCmd_localHonoursThePreference(t *testing.T) {
 		t.Errorf("a task another worker holds is not taken; the queue chooses: %v\n%s", err, out)
 	}
 }
+
+func TestOnTheBoard(t *testing.T) {
+	t.Run("WRQUW-B24: A judgment or a triage claimed writes no card", func(t *testing.T) {})
+	for _, tk := range []queue.Task{{Kind: "judgment", SuggestedNext: "review"}, {Kind: "doc", SuggestedNext: "judge"}, {Kind: "doc", SuggestedNext: "triage"}} {
+		if onTheBoard(tk) {
+			t.Errorf("a commit's own task is not a card: %+v", tk)
+		}
+	}
+	if !onTheBoard(queue.Task{Kind: "plan", SuggestedNext: "specify"}) {
+		t.Error("a plan's work is a card")
+	}
+}

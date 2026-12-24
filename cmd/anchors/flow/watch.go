@@ -6,6 +6,8 @@ package flow
 
 import (
 	"fmt"
+	"github.com/co2-lab/anchors/internal/declare"
+	"github.com/co2-lab/anchors/internal/progress"
 	"io/fs"
 	"os"
 	"os/exec"
@@ -391,6 +393,12 @@ func filesBornIn(dir string) []string {
 // Essa é a inversão: o watcher só transforma "algo mudou" em "há trabalho na fila";
 // quem trabalha (a IA, via subagente ou sessão bloqueante) puxa quando puder.
 func handleChange(root string, cfg *config.Config, g *mapx.Graph, rel string) {
+	// What Anchors itself writes is no one's work to triage: `anchors progress start` rewrote
+	// the progress file and the watcher queued it as a change of an unmapped kind, to be
+	// dropped by hand (reported from a project).
+	if writtenByAnchors(filepath.ToSlash(rel)) {
+		return
+	}
 	// O que o projeto declara descartável no `.gitignore` não vira trabalho.
 	//
 	// Medido: um revisor criou sondas (`probe1.ts`) para atacar a unidade por execução, e
@@ -707,4 +715,21 @@ func addIfNew(g *mapx.Graph, root, rel string, cfg *config.Config) {
 		*g = *fresh
 	}
 	fmt.Printf("● %s [map] — added to the map with its unit\n", rel)
+}
+
+// writtenByAnchors says whether a path is one of the files Anchors writes on its own — the
+// map, its signals and their deltas, the progress, the board's state and events, the renames,
+// the declared marks, the map's write lock —, never a change for the queue.
+func writtenByAnchors(rel string) bool {
+	switch {
+	case rel == mapx.DefaultPath, rel == mapx.SignalsFile, scan.IsProgressFile(rel),
+		rel == progress.RenamesFile, strings.HasPrefix(rel, mapx.DefaultPath+".lock"):
+		return true
+	}
+	for _, dir := range []string{mapx.SignalsDir, declare.MarksDir} {
+		if strings.HasPrefix(rel, dir+"/") {
+			return true
+		}
+	}
+	return false
 }

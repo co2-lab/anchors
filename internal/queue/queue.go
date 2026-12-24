@@ -14,6 +14,7 @@
 package queue
 
 import (
+	"errors"
 	"fmt"
 	"github.com/co2-lab/anchors/internal/runs"
 	"os"
@@ -386,8 +387,15 @@ func MarkDone(root, id string) error {
 			return os.Rename(src, filepath.Join(done, fileName(Done, id)))
 		}
 	}
+	if _, err := os.Stat(filepath.Join(done, fileName(Done, id))); err == nil {
+		return ErrAlreadyDone
+	}
 	return fmt.Errorf("task not found (pending/claimed): %s", id)
 }
+
+// ErrAlreadyDone is MarkDone on a task already closed: `anchors judge` closes the judgment task
+// it answers, and the `done` the guide asked for after it answered "task not found".
+var ErrAlreadyDone = errors.New("task already done")
 
 // Drop descarta uma task da fila viva SEM concluí-la — remove o arquivo (pending ou
 // claimed). Para lixo: planos-doc que viraram triage, tasks obsoletas, duplicatas.

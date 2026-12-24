@@ -121,9 +121,35 @@ func checkCodeConforms(content string, n mapx.Node, root string, g *mapx.Graph, 
 		}
 	}
 	if len(findings) == 0 {
+		// A stem another unit's codes share is short of wrong: the code still conforms.
+		if own := headerCode(block); own != "" && cfg.UniqueStem() && !(inherited && headerCode(beforeBlock) == own) {
+			if others, stem := newStems(g, cfg).sharedBy(n, own); len(others) > 0 {
+				suggest := "—"
+				if c := newStems(g, cfg).freeCode(n, own, takenCodes(g)); c != "" {
+					suggest = "`" + c + "`"
+				}
+				return Diverge, i18n.T("gate.code_conforms.stem_shared", own, stem, strings.Join(others, ", "), suggest)
+			}
+		}
 		return Pass, ""
 	}
 	return Fail, strings.Join(findings, "\n")
+}
+
+// takenCodes are every code of the map: a unit's and a file's.
+func takenCodes(g *mapx.Graph) map[string]bool {
+	taken := map[string]bool{}
+	if g == nil {
+		return taken
+	}
+	for _, x := range g.Nodes {
+		for _, c := range []string{x.Code, x.FileCode} {
+			if c != "" {
+				taken[c] = true
+			}
+		}
+	}
+	return taken
 }
 
 // contentAtBase is the file as it was at the base an incremental check measures the change
@@ -353,11 +379,76 @@ func newStems(g *mapx.Graph, cfg *config.Config) *stems {
 		if stem, ok := code.StemOf(c, stemName(x.ID, cfg), typesOf(x, cfg)...); ok {
 			if _, has := st.ofUnit[key]; !has {
 				st.ofUnit[key] = stem
-				st.takenBy[stem] = key
+				// The first unit to hold a stem keeps it: a later one sharing it is the one
+				// `codes.unique_stem` asks to move.
+				if _, kept := st.takenBy[stem]; !kept {
+					st.takenBy[stem] = key
+				}
 			}
 		}
 	}
 	return st
+}
+
+// stemOfCode is a code's stem: the stem it is read as from its unit's name, else its letters
+// less the type's two. A code of four letters or fewer has no stem worth keeping one unit's.
+func stemOfCode(x mapx.Node, c string, cfg *config.Config) string {
+	if s, ok := code.StemOf(c, stemName(x.ID, cfg), typesOf(x, cfg)...); ok {
+		return s
+	}
+	if len(c) < 5 {
+		return ""
+	}
+	return c[:len(c)-2]
+}
+
+// keeperOf is the unit a shared stem stays with: the one that holds it in stem form, or, when
+// none does, the first of its holders.
+func (st *stems) keeperOf(stem string) string {
+	if u, ok := st.takenBy[stem]; ok {
+		return u
+	}
+	var us []string
+	for u := range st.held[stem] {
+		us = append(us, u)
+	}
+	sort.Strings(us)
+	if len(us) == 0 {
+		return ""
+	}
+	return us[0]
+}
+
+// sharedBy are the other units whose codes begin with the file's code's stem, when the stem is
+// not the file's unit's to keep; nil when the stem is the unit's alone, or its to keep.
+func (st *stems) sharedBy(x mapx.Node, c string) (others []string, stem string) {
+	stem = stemOfCode(x, c, st.cfg)
+	key := unitKey(x.ID, st.cfg)
+	if stem == "" || len(st.held[stem]) < 2 || st.keeperOf(stem) == key {
+		return nil, stem
+	}
+	for u := range st.held[stem] {
+		if u != key {
+			others = append(others, u)
+		}
+	}
+	sort.Strings(others)
+	return others, stem
+}
+
+// freeCode is the code the fix gives a file whose stem another unit keeps: its unit's stem is
+// chosen again among those no other unit holds.
+func (st *stems) freeCode(x mapx.Node, own string, taken map[string]bool) string {
+	key := unitKey(x.ID, st.cfg)
+	if s, ok := st.ofUnit[key]; ok && st.keeperOf(s) != key {
+		delete(st.ofUnit, key)
+		delete(st.takenBy, s)
+	}
+	free := map[string]bool{}
+	for c := range taken {
+		free[c] = c != own
+	}
+	return st.codeFor(x, len(own), free)
 }
 
 // codeFor is the stem-form code of a file of length n not among the taken codes, "" when its
@@ -641,7 +732,16 @@ func PlanCodeFixes(root string, cfg *config.Config, g *mapx.Graph) []CodeFix {
 			continue
 		}
 		block := headerBlock(content, n, cfg)
-		if own, _, _, bad := ownCodeOff(block, content, n, root, cfg); bad {
+		own, _, _, bad := ownCodeOff(block, content, n, root, cfg)
+		// `codes.unique_stem`: a code whose stem another unit keeps is rewritten too.
+		stemShared := false
+		if !bad && cfg.UniqueStem() {
+			if own = headerCode(block); own != "" && headerRefRE().MatchString(block) {
+				others, _ := stemsOf.sharedBy(n, own)
+				stemShared, bad = len(others) > 0, len(others) > 0
+			}
+		}
+		if bad {
 			// A file whose header refs no unit owns its code: it is the unit's, a spec's, a
 			// flag's or a document's, and renaming it renames the unit.
 			owner := !headerRefRE().MatchString(block)
@@ -662,7 +762,9 @@ func PlanCodeFixes(root string, cfg *config.Config, g *mapx.Graph) []CodeFix {
 			// layer with a prefix, and a unit with no free stem. The unit's own code — the
 			// spec's, its rules' prefix — stays the one `anchors new` gives from the name.
 			if !owner && !generic && layerPrefix(n, cfg) == "" {
-				if sc := stemsOf.codeFor(n, len(own), free); sc != "" {
+				if stemShared {
+					nw = stemsOf.freeCode(n, own, taken)
+				} else if sc := stemsOf.codeFor(n, len(own), free); sc != "" {
 					nw = sc
 				}
 			}

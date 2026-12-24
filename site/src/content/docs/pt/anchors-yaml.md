@@ -1269,6 +1269,7 @@ Você provavelmente não vai precisar destes no começo.
 | `comments` | os marcadores de comentário por linguagem, quando o projeto usa um dialeto que o Anchors não conhece |
 | `rule_types` | o vocabulário de letras do código de identidade (`B` de regra, `I` de invariante…) |
 | `code_lengths` | quantas letras tem um código de identidade (default: 5) |
+| `codes` | `unique_stem: true` — um código cujo radical outra unidade também usa é divergência do `code-conforms`, e o `anchors code fix` o reescreve (default: desligado) |
 | `obligations` | deveres regulatórios (LGPD, retenção) e quais nós estão sujeitos a eles |
 | `contracts` | contratos externos cujo status precisa ser declarado |
 | `regimes` | o que se espera de cada regime de camada |

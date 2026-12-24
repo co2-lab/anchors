@@ -71,6 +71,7 @@ anchors.yaml. The bulk is inferred; the questions cover only the human decisions
 	cmd.Flags().StringVar(&f.workflow, "workflow", "", "where the work queue lives: local|manual|github (manual: like local, and no command writes an issue on its own)")
 	cmd.Flags().StringVar(&f.repo, "repo", "", "repository owner/name (required in github mode)")
 	cmd.Flags().StringSliceVar(&f.labels, "labels", nil, "labels that mark the Anchors cards (required in github mode)")
+	cmd.Flags().StringVar(&f.lang, "lang", "", "the project's language, `lang:` (en|pt-BR|es): its Gherkin, Anchors' messages and the spellcheck's dictionary; default this machine's locale")
 	cmd.Flags().StringVar(&f.gateBlocking, "gate-blocking", "", "whether the seeded gates bar: block|inform (block: every gate but the ones measuring an ingested signal) — the user's decision, no default")
 	cmd.Flags().StringVar(&f.severity, "severity", "", "up to which level a blocking gate bars: fail|divergence|pending (each with the levels above) — the user's decision, no default")
 	return cmd
@@ -172,6 +173,9 @@ func runInit(root string) error {
 		"plan":  p.PlanDir,
 	}, p.TestPattern())
 
+	// 1.4) THE PROJECT'S LANGUAGE — its Gherkin, the messages, the spellcheck's dictionary.
+	cfg.Lang = askSelect(i18n.T("init.question.lang.text")+" "+i18n.T("init.question.lang.why"), i18n.SupportedLangs, initx.LangFromEnv(os.Getenv))
+
 	// 1.5) GATES PADRÃO — o ciclo nasce com os gates dos artefatos escolhidos
 	// (spec-completa, tests-green, scenario-coverage, …), todos INFORMATIVOS. É o que
 	// amarra os sinais de teste ao ciclo de vida sem o usuário escrever tudo à mão.
@@ -187,6 +191,7 @@ func runInit(root string) error {
 			fmt.Sprintf("Seed %d default gate(s) for the chosen artifacts? [%s]",
 				len(gates), strings.Join(names, ", ")), true) {
 			cfg.Gates = gates
+			initx.SpellcheckFor(cfg.Gates, cfg.Lang)
 			choice := askSelect(i18n.T("init.question.gate_blocking.text")+" "+i18n.T("init.question.gate_blocking.why"), initx.GateBlockingChoices, "block")
 			if informing := initx.ApplyBlocking(cfg.Gates, choice); len(informing) > 0 {
 				fmt.Println(i18n.T("init.gates_informing_signal", strings.Join(informing, ", ")))
@@ -299,6 +304,11 @@ func runInit(root string) error {
 	seedMinVersion(cfg, common.Version)
 	if err := config.Save(cfg, outPath); err != nil {
 		return fmt.Errorf("save: %w", err)
+	}
+	if added, err := initx.EnsureGitignore(root); err != nil {
+		fmt.Printf("⚠  could not write .gitignore: %v — add `.anchors/` to it by hand\n", err)
+	} else if len(added) > 0 {
+		fmt.Printf("✓ .gitignore holds Anchors' working area: %s\n", strings.Join(added, ", "))
 	}
 	if headerDest != "" {
 		if os.MkdirAll(filepath.Dir(headerDest), 0o755) == nil && os.WriteFile(headerDest, []byte(headerBody), 0o644) == nil {

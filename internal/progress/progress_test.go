@@ -1117,3 +1117,66 @@ func TestMissing(t *testing.T) {
 		t.Errorf("nothing required, nothing listed: %v", n)
 	}
 }
+
+func TestUpdate_doingStaysOnThisMachine(t *testing.T) {
+	t.Run("DMLDD-B29: A task in progress is kept on this machine, the file changing only when it is done", func(t *testing.T) {})
+	root := t.TempDir()
+	var id string
+	if err := Update(root, "", func(f *File) error {
+		d, err := f.AddDemand("Checkout", "")
+		if err != nil {
+			return err
+		}
+		id, err = f.AddTask(d, "pay", 2, false)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	before, _ := os.ReadFile(Path(root))
+	if err := Update(root, "", func(f *File) error { return f.Start(id, "a1", "2026-12-24 10:00", false) }); err != nil {
+		t.Fatal(err)
+	}
+	after, _ := os.ReadFile(Path(root))
+	if string(before) != string(after) {
+		t.Errorf("a start leaves the versioned file as it was:\n%s", after)
+	}
+	f, _ := Load(root)
+	if tk, _ := f.task(id); tk.State != Doing || tk.By != "a1" {
+		t.Errorf("the task is read in progress, held by a1: %+v", tk)
+	}
+	if err := Update(root, "", func(f *File) error { return f.Done(id, "a1", "2026-12-24", 0) }); err != nil {
+		t.Fatal(err)
+	}
+	done, _ := os.ReadFile(Path(root))
+	marks, _ := os.ReadFile(filepath.Join(root, DoingFile))
+	if !strings.Contains(string(done), "[x] "+id) || strings.Contains(string(marks), id) {
+		t.Errorf("done is written in the file and its mark dropped:\n%s\n%s", done, marks)
+	}
+}
+
+func TestPlanPhases_followThePlan(t *testing.T) {
+	t.Run("DMLDD-B30: A plan's stages follow its phases, the template's left out", func(t *testing.T) {})
+	root := t.TempDir()
+	plan := "# Foundation\n\n### FNDTN-W01 — TODO name of the first phase\n\n### FNDTN-W02 — TODO name of the second phase\n"
+	os.MkdirAll(filepath.Join(root, "plans"), 0o755)
+	os.WriteFile(filepath.Join(root, "plans", "f.md"), []byte(plan), 0o644)
+	if err := Update(root, "", func(f *File) error {
+		_, err := f.PlanDemand("plans/f.md", plan, "")
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	f, _ := Load(root)
+	if d := f.Demands[0]; len(d.Stages) != 0 {
+		t.Errorf("no stage for a phase the template still names: %+v", d.Stages)
+	}
+	os.WriteFile(filepath.Join(root, "plans", "f.md"), []byte(strings.Replace(plan, "TODO name of the first phase", "Workspace", 1)), 0o644)
+	f, _ = Load(root)
+	d := f.Demands[0]
+	if len(d.Stages) != 1 || d.Stages[0].ID != "FNDTN-W01" || d.Stages[0].Title != "Workspace" {
+		t.Errorf("the phase the plan names is its stage, under its code: %+v", d.Stages)
+	}
+	if id, _ := f.AddStage(d.ID, "Next"); id != "FNDTN-W02" {
+		t.Errorf("a stage added by hand takes the next number: %s", id)
+	}
+}

@@ -26,6 +26,7 @@ information, with the block to declare and the gate that then asks every open pl
 | --- | --- |
 | `CNHLC-B02` | A project that declares no board flow yields one Info finding `workflow-undeclared`, naming `anchors workflow --yaml` and `anchors guide workflow`; a project that declares one is told nothing. (`checkFlowDeclared`) |
 | `CNHLC-B03` | A project whose anchors.yaml declares no `workflow.mode` yields the Info `workflow-mode-undeclared`; one where more than half of its enabled gates — those measuring an ingested report left out — only inform yields the Info `gates-mostly-informing`, counting them; both name `anchors guide setup` and bar nothing. (`checkSetupDecided`) |
+| `CNHLC-B04` | With `codes.unique_stem` on and a blocking code-conforms whose divergence does not bar, doctor says it once (Info `unique-stem-informs`): the shared stems are reported and inform, `anchors code fix` rewrites them, and `severity: { divergence: block }` bars the rest. |
 | `CNHLC-B01` | A map holding a plan, with no `concerns:` declared, yields one Info finding `concerns-undeclared` showing how to declare them and naming `plan-concerns`; with concerns declared, with no plan or with no map, nothing is said. (`checkConcerns`) |
 
 ## Errors

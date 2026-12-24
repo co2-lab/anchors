@@ -5,6 +5,7 @@
 package flow
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -250,7 +251,9 @@ act on it before the card.`,
 			tk := boardproto.FromTasks([]boardproto.Task{{ID: t.ID, Changed: t.Changed, Kind: t.Kind, SuggestedNext: t.SuggestedNext,
 				State: string(t.State), CreatedAt: t.CreatedAt, ClaimedBy: t.ClaimedBy, ClaimedAt: t.ClaimedAt}})[0]
 			act = claimAction(mode, prefer, &tk, prefer != "" && preferredTask(prefer)(*t))
-			recordQueueStep(absRoot, cfg, tk, worker, true)
+			if onTheBoard(*t) {
+				recordQueueStep(absRoot, cfg, tk, worker, true)
+			}
 			fmt.Printf("task claimed: %s\n\n", t.ID)
 			fmt.Printf("  changed:    %s (%s)\n", t.Changed, t.Kind)
 			fmt.Printf("  origin:     %s\n", t.Origin)
@@ -365,7 +368,10 @@ exists to be.`,
 				return err
 			}
 			if len(args) == 1 {
-				if err := queue.MarkDone(absRoot, args[0]); err != nil {
+				if err := queue.MarkDone(absRoot, args[0]); errors.Is(err, queue.ErrAlreadyDone) {
+					fmt.Printf("task already done: %s (a judgment task closes with its `anchors judge`)\n", args[0])
+					return nil
+				} else if err != nil {
 					return err
 				}
 				recordDone(absRoot, args[0])
@@ -1226,4 +1232,11 @@ func frozenTasks(root string, cfg *config.Config) (func(queue.Task) bool, map[st
 		}
 		return frozen
 	}, waiting
+}
+
+// onTheBoard says whether claiming a task moves a card in the board's state. A judgment and a
+// triage belong to the commit they arise in and last a moment: each claim of one wrote a card,
+// with its trail, into the versioned anchors.board.yaml (reported from a project).
+func onTheBoard(t queue.Task) bool {
+	return t.Kind != "judgment" && t.SuggestedNext != "judge" && t.SuggestedNext != "triage"
 }

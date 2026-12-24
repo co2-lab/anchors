@@ -56,6 +56,7 @@ file conclude that the integration is active.
 | `INQSN-B13` | The question of what to watch — the `disk:` and `processes:` blocks suggested from the stack — comes after the gates, as a confirmation answered yes by default. (`Questions`, `ValidateAnswers`) |
 | `INQSN-B14` | The question of the concerns — the starting `concerns:` list every plan answers — comes after the question of what to watch, as a confirmation answered yes by default. (`Questions`, `ValidateAnswers`) |
 | `INQSN-B15` | Three questions are the user's alone and have no default — the work mode, whether the seeded gates bar (`block`/`inform`, after the gates) and up to which level a blocking gate bars (`fail`/`divergence`/`pending`): each is marked required, and left unanswered it is refused with its options, `--defaults` answering none of them. (`requiredChoice`) |
+| `INQSN-B16` | The project's language (`lang:`) is asked before the gates, among the languages Anchors speaks, this machine's locale by default (English when it names none of them); another is refused. (`LangFromEnv`) |
 
 ## Invariants
 

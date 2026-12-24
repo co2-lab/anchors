@@ -61,5 +61,14 @@ func checkSetupDecided(cfg *config.Config) []Finding {
 	if total > 0 && informing*2 > total {
 		out = append(out, Finding{"gates-mostly-informing", Info, "gates", i18n.T("health.gates_mostly_informing", informing, total)})
 	}
+	// `codes.unique_stem` reports a shared stem as a divergence: said once, so a project that
+	// meant it to bar knows the divergence of code-conforms informs.
+	if cfg.UniqueStem() {
+		for _, g := range cfg.Gates {
+			if g.ID == "code-conforms" && g.IsBlocking() && g.ActionFor(config.LevelDivergence) != config.ActionBlock {
+				out = append(out, Finding{"unique-stem-informs", Info, "codes", i18n.T("health.unique_stem_informs")})
+			}
+		}
+	}
 	return out
 }

@@ -907,3 +907,28 @@ func TestSuiteJSON(t *testing.T) {
 		t.Errorf("%+v", got)
 	}
 }
+
+func TestChangedRunsWhatChanged(t *testing.T) {
+	t.Run("STPRS-B24: A changed test runs itself, and changed code hands no code it imports", func(t *testing.T) {})
+	root := t.TempDir()
+	g := &mapx.Graph{Nodes: []mapx.Node{
+		{ID: "src/a.test.ts", Kind: mapx.KindTest},
+		{ID: "src/a.ts", Kind: mapx.KindCode},
+		{ID: "src/dep.ts", Kind: mapx.KindCode},
+	}}
+	tests, others := splitChangedTests(g, root, []string{filepath.Join(root, "src", "a.test.ts"), filepath.Join(root, "src", "a.ts")})
+	if len(tests) != 1 || tests[0].ID != "src/a.test.ts" || len(others) != 1 {
+		t.Fatalf("the changed test is set apart: %v %v", tests, others)
+	}
+	path := []mapx.Node{{ID: "src/a.ts", Kind: mapx.KindCode}, {ID: "src/dep.ts", Kind: mapx.KindCode}, {ID: "src/b.test.ts", Kind: mapx.KindTest}, {ID: "src/a.spec.md", Kind: mapx.KindSpec}}
+	var ids []string
+	for _, n := range keepChangedCode(path, others, root, "tests") {
+		ids = append(ids, n.ID)
+	}
+	if strings.Join(ids, ",") != "src/a.ts,src/b.test.ts,src/a.spec.md" {
+		t.Errorf("only the changed code and the path's tests: %v", ids)
+	}
+	if len(keepChangedCode(path, others, root, "mutation")) != len(path) {
+		t.Error("mutation keeps the whole path's code")
+	}
+}
