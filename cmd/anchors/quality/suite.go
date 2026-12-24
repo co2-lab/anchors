@@ -5,6 +5,7 @@
 package quality
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -317,7 +318,18 @@ func newSuiteCommand(cs suiteCommand) *cobra.Command {
 				if len(others) > 0 {
 					var selErr error
 					if nodes, _, selErr = selectNodes(g, cfg, false, others, absRoot); selErr != nil {
-						return selErr
+						// Every file outside the layers is a change no test is about: nothing
+						// to run, not a failure — `close` stopped at its tests on a commit of
+						// CI files alone (reported from a project).
+						var ng common.ErrNotGoverned
+						if !errors.As(selErr, &ng) {
+							return selErr
+						}
+						if len(tests) == 0 {
+							fmt.Printf("· %s\nthe impact path reaches no code or test file — nothing to run.\n", selErr)
+							return nil
+						}
+						nodes = nil // the changed tests still run
 					}
 				}
 				nodes = append(tests, keepChangedCode(nodes, others, absRoot, cs.secao)...)

@@ -932,3 +932,24 @@ func TestChangedRunsWhatChanged(t *testing.T) {
 		t.Error("mutation keeps the whole path's code")
 	}
 }
+
+func TestSuiteChangedOutsideTheLayersRunsNothing(t *testing.T) {
+	t.Run("STPRS-B25: Changed files all outside the layers run nothing, and that is no failure", func(t *testing.T) {})
+	yaml := suiteLayers + `tests:
+  - layer: unit
+    run: "echo FULL > ran.txt"
+    run_changed: "echo {{files}} > ran.txt"
+`
+	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "lone.spec.md", Kind: mapx.KindSpec, Rev: "s1"}}}
+	dir := qProject(t, yaml, map[string]string{".github/ci.yml": "x\n"}, g)
+	out, err := runQ(t, newTestCmd(), "--root", dir, "--changed", ".github/ci.yml", "--changed", "anchors.yaml")
+	if err != nil {
+		t.Fatalf("nothing to run is no failure: %v\n%s", err, out)
+	}
+	if !strings.Contains(out, "nothing to run") {
+		t.Errorf("says there is nothing to run:\n%s", out)
+	}
+	if _, err := os.Stat(filepath.Join(dir, "ran.txt")); err == nil {
+		t.Error("no suite runs")
+	}
+}

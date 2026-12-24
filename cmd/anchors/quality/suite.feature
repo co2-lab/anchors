@@ -236,3 +236,9 @@ Feature: SuiteProxy — runs the test and mutation suites the project declared, 
     When the test suite is handed its files
     Then it gets the changed test, the changed code and the path's test, and not the dependency
     And mutation keeps the whole path's code
+
+  @STPRS-B25 @unit-level
+  Scenario: Changed files all outside the layers run nothing, and that is no failure
+    Given a project whose suite declares run_changed
+    When test --changed names .github/ci.yml and anchors.yaml
+    Then it says there is nothing to run, runs no suite, and ends with success
