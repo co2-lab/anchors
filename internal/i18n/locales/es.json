@@ -43,6 +43,7 @@
   "own_file": "%q es un archivo del propio Anchors — lo escriben y mantienen sus comandos, nada que confrontar para los gates",
   "check.no_deterministic_gate": "ningún gate determinista que ejecutar (todos son de juicio).",
   "check.no_gate_for_slice": "ningún gate que ejecutar para este recorte (fase=%q categoría=%q).",
+  "check.judgments_from_before": "· %d juicio(s) de gate bloqueante ya estaban pendientes antes de este cambio, en lo que alcanza — no lo bloquean; `anchors judge --pending` los lista",
   "check.awaiting_ai_judgment": "%d objetivo(s) esperan juicio de IA — ejecuta `anchors next` (o `anchors judge --pending`)",
   "check.rejudgments_held": "%d juicio(s) pedidos de nuevo porque su guía cambió esperan un próximo check — cada check encola %d por gate (`judgment_batch` en anchors.yaml; 0 sin límite)",
   "check.output_mirrored": "salida reflejada en %s — léela desde ahí en vez de ejecutar de nuevo.",

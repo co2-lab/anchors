@@ -164,10 +164,16 @@ var contentCarried = func(root, src string, contains []string) bool {
 		if err != nil {
 			continue
 		}
-		merged, err := gitOutput(root, "merge-tree", "--write-tree", "--no-messages", c, src)
+		cmd, done, err := mergeTreeCmd(root, "--write-tree", "--no-messages", c, src)
+		if err != nil {
+			continue
+		}
+		out, err := cmd.Output()
+		done()
 		if err != nil {
 			continue // a conflict, or a git older than 2.38: not told carried
 		}
+		merged := string(out)
 		if first, _, _ := strings.Cut(strings.TrimSpace(merged), "\n"); first == strings.TrimSpace(tree) {
 			return true
 		}

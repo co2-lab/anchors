@@ -643,6 +643,8 @@ func TestDiagnose_healthyProjectHasNoWarnings(t *testing.T) {
 	cfg := &config.Config{
 		Layers: map[string]config.Layer{"spec": {Kind: "spec"}, "code": {Kind: "code"}, "test": {Kind: "test"}},
 		Gates:  []config.Gate{{Name: "g", On: []string{"spec", "test"}}},
+		// the free space measured is this machine's: a full disk here is not the project's
+		Disk: &config.DiskWatch{WarnFree: config.Limit{Tiers: []config.LimitTier{{Value: "1B"}}}},
 	}
 	if w := Diagnose(g, cfg, root).Warnings(); len(w) != 0 {
 		t.Fatalf("a healthy project has no warnings: %+v", w)

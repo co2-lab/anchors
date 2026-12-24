@@ -1,6 +1,6 @@
 <!-- @anchors
   code: BRDSB
-  updated_at: 2026-12-06
+  updated_at: 2026-12-24
   layer: spec
 -->
 # BranchDistance — how far two branches are, told at every stage
@@ -39,6 +39,7 @@ predicted conflicts to each pair.
 | `BRDSB-B03` | A stage's branch is measured against every branch `propagate` ties it to, as a source or as a destination; a branch it ties to none has no distance to report. (`stageDistances`) |
 | `BRDSB-B04` | The stage's report says each distance, the conflicting files up to ten with how many more, and is appended to `$GITHUB_STEP_SUMMARY` when it is set; with no propagation there is no report. (`reportStageDistance`, `distanceText`) |
 | `BRDSB-B05` | `anchors pipeline can-run` prints the stage's report after its verdict, informing only. |
+| `BRDSB-B06` | The merges in memory — the files two refs would leave in conflict, and whether a commit already carries a source's content — run `git merge-tree` over the repository from a folder of their own, removed after, with the attributes of HEAD: the merge drivers the project declares run in them as in a real merge, and git writes their `.merge_file_*` where it is called from — never in the work tree a check is reading. (`mergeTreeCmd`) |
 
 ## Errors
 

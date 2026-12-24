@@ -40,6 +40,7 @@ import (
 	"github.com/co2-lab/anchors/internal/progress"
 	"github.com/co2-lab/anchors/internal/queue"
 	"github.com/co2-lab/anchors/internal/scan"
+	"github.com/co2-lab/anchors/internal/shell"
 	"github.com/spf13/cobra"
 )
 
@@ -500,7 +501,18 @@ the waivers its commits wrote.`,
 					// failure does not bar, and its pending judgment barring would weigh more
 					// than its answer could (reported from a project). Those still wait in the
 					// queue and are counted above.
-					pendentes = queuedJudgmentsOf(absRoot, blockingJudged(profile.Judged))
+					//
+					// And only the judgments THIS change made pending: the target is a file it
+					// changed, or the judgment held at the base and holds no more. A judgment
+					// already pending at the base — never answered, or stale from an earlier
+					// change — is backlog the change only reached: a contract every unit
+					// consumes, changed by one optional field, barred a merge on 188 judgments,
+					// 95% of them pending before it (reported from a project).
+					barring, before := madePending(absRoot, mapPath, cfg.ChangedBase, cfg.Alterados, blockingJudged(profile.Judged))
+					pendentes = queuedJudgmentsOf(absRoot, barring)
+					if n := queuedJudgmentsOf(absRoot, before); n > 0 {
+						fmt.Println(i18n.T("check.judgments_from_before", n))
+					}
 				}
 			}
 			// THE LOCAL BACKLOG, on the full sweep only — see local_backlog.go.
@@ -2793,6 +2805,45 @@ func queuedJudgmentsOf(root string, judged []gate.Result) int {
 		}
 	}
 	return n
+}
+
+// madePending splits the pending judgments into those the change made pending — the target
+// is a file it changed, or the judgment held in the map at the base and holds no more — and
+// those already pending at the base. A base whose map cannot be read leaves every one barring,
+// as before.
+func madePending(root, mapPath, base string, changed []string, judged []gate.Result) (barring, before []gate.Result) {
+	if len(judged) == 0 {
+		return nil, nil
+	}
+	rel, err := filepath.Rel(root, mapPath)
+	if err != nil || base == "" {
+		return judged, nil
+	}
+	cmd := exec.Command("git", "show", base+":"+filepath.ToSlash(rel))
+	cmd.Dir = root
+	cmd.Env = shell.WithoutRepoEnv(os.Environ())
+	data, err := cmd.Output()
+	if err != nil {
+		return judged, nil
+	}
+	g0, err := mapx.LoadBytes(data, base+":"+filepath.ToSlash(rel))
+	if err != nil || g0 == nil {
+		return judged, nil
+	}
+	touched := map[string]bool{}
+	for _, c := range changed {
+		touched[c] = true
+	}
+	for _, r := range judged {
+		// The ruler is not asked of the base: a guide this change edited moved it, and the
+		// judgment it staled is this change's to answer.
+		if _, held := g0.JudgedAgainst(r.Target, r.Gate, false, ""); touched[r.Target] || held {
+			barring = append(barring, r)
+		} else {
+			before = append(before, r)
+		}
+	}
+	return barring, before
 }
 
 // blockingJudged are the pending judgments of the gates that bar: the ones whose answer could.

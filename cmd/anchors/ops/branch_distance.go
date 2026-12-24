@@ -6,6 +6,7 @@ package ops
 
 import (
 	"fmt"
+	"github.com/co2-lab/anchors/internal/shell"
 	"os"
 	"os/exec"
 	"sort"
@@ -60,12 +61,15 @@ func branchDistance(root, from, to, fromRef, toRef string) Distance {
 // `git merge-tree --write-tree --name-only` merges in memory and exits 1 when something
 // conflicts, listing the files after the tree it wrote.
 var mergeConflicts = func(root, a, b string) ([]string, error) {
-	cmd := exec.Command("git", "merge-tree", "--write-tree", "--name-only", "--no-messages", a, b)
-	cmd.Dir = root
+	cmd, done, err := mergeTreeCmd(root, "--write-tree", "--name-only", "--no-messages", a, b)
+	if err != nil {
+		return nil, err
+	}
+	defer done()
 	out, err := cmd.Output()
 	if err != nil {
 		if ee, ok := err.(*exec.ExitError); !ok || ee.ExitCode() != 1 {
-			return nil, fmt.Errorf("git could not merge %s and %s in memory (git merge-tree --write-tree asks git 2.38 or newer)", refName(a), refName(b))
+			return nil, fmt.Errorf("git could not merge %s and %s in memory (the merge in memory asks git 2.40 or newer: merge-tree --write-tree and --attr-source)", refName(a), refName(b))
 		}
 	}
 	lines := strings.Split(strings.TrimSpace(string(out)), "\n")
@@ -79,6 +83,31 @@ var mergeConflicts = func(root, a, b string) ([]string, error) {
 	}
 	sort.Strings(files)
 	return files, nil
+}
+
+// mergeTreeCmd is `git merge-tree` over the repository at root, run from a folder of its own:
+// a merge driver the project declares (the map's, the progress') runs in the merge too, and git
+// writes its `.merge_file_*` where it is called from — in the work tree, the files appeared and
+// vanished under a check reading it, which then failed (reported from a project). The
+// attributes, and so the drivers, are HEAD's. done removes the folder.
+func mergeTreeCmd(root string, args ...string) (*exec.Cmd, func(), error) {
+	gd := exec.Command("git", "rev-parse", "--absolute-git-dir")
+	gd.Dir = root
+	out, err := gd.Output()
+	if err != nil {
+		return nil, nil, fmt.Errorf("git could not find the repository at %s: %w", root, err)
+	}
+	dir, err := os.MkdirTemp("", "anchors-merge-tree-")
+	if err != nil {
+		return nil, nil, err
+	}
+	// Out of the work tree git reads no .gitattributes, and the project's merge drivers would
+	// not run — the map merged as text conflicts where the real merge does not: the
+	// attributes are read from HEAD, the tree the work tree holds.
+	cmd := exec.Command("git", append([]string{"--git-dir", strings.TrimSpace(string(out)), "--attr-source", "HEAD", "merge-tree"}, args...)...)
+	cmd.Dir = dir
+	cmd.Env = shell.WithoutRepoEnv(os.Environ())
+	return cmd, func() { _ = os.RemoveAll(dir) }, nil
 }
 
 // stageDistances are the distances from a stage's branch to every branch the propagation ties

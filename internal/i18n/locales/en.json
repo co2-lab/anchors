@@ -43,6 +43,7 @@
   "own_file": "%q is Anchors' own file — written and kept by its commands, nothing for the gates to confront",
   "check.no_deterministic_gate": "no deterministic gate to run (all of them are judgment gates).",
   "check.no_gate_for_slice": "no gate to run for this slice (phase=%q category=%q).",
+  "check.judgments_from_before": "· %d judgment(s) of a blocking gate were already pending before this change, on what it reaches — they do not bar it; `anchors judge --pending` lists them",
   "check.awaiting_ai_judgment": "%d target(s) awaiting AI judgment — run `anchors next` (or `anchors judge --pending`)",
   "check.rejudgments_held": "%d judgment(s) asked again because their guide changed wait for a later check — each check queues %d per gate (`judgment_batch` in anchors.yaml; 0 for no limit)",
   "check.output_mirrored": "output mirrored to %s — read it from there instead of running again.",

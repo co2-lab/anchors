@@ -119,3 +119,40 @@ func TestBranchDistance_canRun(t *testing.T) {
 		}
 	})
 }
+
+func TestMergeTree_outsideTheWorkTree(t *testing.T) {
+	t.Run("BRDSB-B06: The merge in memory runs outside the work tree", func(t *testing.T) {})
+	dir := conflictRepo(t)
+	mark := filepath.Join(t.TempDir(), "seen")
+	for _, kv := range [][]string{
+		{"config", "merge.probe.driver", "ls -a >> '" + filepath.ToSlash(mark) + "'; cp %B %A"},
+	} {
+		if out, err := runGit(dir, kv...); err != nil {
+			t.Fatalf("git %v: %v\n%s", kv, err, out)
+		}
+	}
+	if err := os.WriteFile(filepath.Join(dir, ".gitattributes"), []byte("app.go merge=probe\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	for _, args := range [][]string{{"add", ".gitattributes"}, {"commit", "-q", "-m", "attributes"}} {
+		if out, err := runGit(dir, args...); err != nil {
+			t.Fatalf("git %v: %v\n%s", args, err, out)
+		}
+	}
+	if _, err := mergeConflicts(dir, "review", "production"); err != nil {
+		t.Fatal(err)
+	}
+	seen, err := os.ReadFile(mark)
+	if err != nil {
+		t.Fatalf("the project's merge driver ran in the merge: %v", err)
+	}
+	if strings.Contains(string(seen), "app.go") || !strings.Contains(string(seen), ".merge_file_") {
+		t.Errorf("the driver runs in a folder of its own, with its temporary files, not in the work tree:\n%s", seen)
+	}
+	entries, _ := os.ReadDir(dir)
+	for _, e := range entries {
+		if strings.HasPrefix(e.Name(), ".merge_file_") {
+			t.Errorf("a temporary file of the merge was left in the work tree: %s", e.Name())
+		}
+	}
+}

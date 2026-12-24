@@ -179,10 +179,12 @@ the staged files can break, the pre-commit gates (by the commit's own hook when 
 and commits; it stops at the first step that fails, saying which. ` + "`--dry-run`" + ` lists the steps.
 The plugin offers it as the MCP tool ` + "`close`" + `.
 
-` + "`anchors check`" + ` blocks while a BLOCKING gate has a pending judgment on what this
-commit touched — it is work for THIS commit, and whoever touched the file is the one with
-the context to answer. A non-blocking gate's pending judgment waits in the queue and bars
-nothing, as its failure would not:
+` + "`anchors check`" + ` blocks while a BLOCKING gate has a pending judgment this commit made
+pending — on a file it touched, or one that held at HEAD and the change staled. It is work
+for THIS commit, and whoever touched the file is the one with the context to answer. A
+judgment already pending before, on what the change only reaches (the units of a contract it
+edited), is counted apart and bars nothing; a non-blocking gate's pending judgment waits in
+the queue and bars nothing, as its failure would not:
 
     anchors judge --pending
     anchors judge <target> --gate <g> --verdict pass|fail|waived --reason "..."

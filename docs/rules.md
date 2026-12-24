@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:e5b7065e19a71bf1 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:93f1cceb82b1bcd9 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -3547,6 +3547,8 @@ in `layers/`.
 - [CGPCH-B126 — In text, a check ends naming where its result takes the work in the process: the check action's result — 01 promotable, 02 barred, 03 judgment pending — from the steps the check is the work of, in the flow the work was last in, to the next step, and the command that gives its exits; with no flows or no move, nothing. (`printProcessAdvance`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-B127 — An incremental check is barred only by the pending judgments of BLOCKING gates; a non-blocking gate's pending judgment waits in the queue and is counted, and bars nothing, as its failure would not. (`blockingJudged`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
+- [CGPCH-B132 — An incremental check is barred only by the pending judgments the change made pending: the target is a file it changed, or the judgment held in the map at the base (`HEAD`, or the `--base`) — its ruler not asked there — and holds no more. A judgment already pending at the base, on what the change reaches, bars nothing and is counted apart, `judge --pending` listing it; a base whose map cannot be read leaves every one barring. (`madePending`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-B128 — A check run with `--as` another branch than the one checked out (`anchors ready` included) reports only, as `--no-record` does, and says so: the map keeps the stamps of the branch's own gates, and no issue or judgment task is written; `--as` the current branch records as a plain check.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
@@ -11343,6 +11345,8 @@ in `layers/`.
 - [BRDSB-B04 — The stage's report says each distance, the conflicting files up to ten with how many more, and is appended to `$GITHUB_STEP_SUMMARY` when it is set; with no propagation there is no report. (`reportStageDistance`, `distanceText`)](layers/spec.md#brdsb--branchdistance--how-far-two-branches-are-told-at-every-stage)
 
 - [BRDSB-B05 — `anchors pipeline can-run` prints the stage's report after its verdict, informing only.](layers/spec.md#brdsb--branchdistance--how-far-two-branches-are-told-at-every-stage)
+
+- [BRDSB-B06 — The merges in memory — the files two refs would leave in conflict, and whether a commit already carries a source's content — run `git merge-tree` over the repository from a folder of their own, removed after, with the attributes of HEAD: the merge drivers the project declares run in them as in a real merge, and git writes their `.merge_file_*` where it is called from — never in the work tree a check is reading. (`mergeTreeCmd`)](layers/spec.md#brdsb--branchdistance--how-far-two-branches-are-told-at-every-stage)
 
 ### [BRPRB — BranchPropagate — what a branch must carry back, refused when it is overdue](layers/spec.md#brprb--branchpropagate--what-a-branch-must-carry-back-refused-when-it-is-overdue)
 

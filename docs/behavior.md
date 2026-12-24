@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:f7aff414c6e5746a — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:1011d5e915ee22bc — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -3275,6 +3275,8 @@ is what the test proves.
 - [The check shows what bars and counts the rest](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B130`
 
 - [The map and its signals among the files are skipped, even when only the index holds them](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B131`
+
+- [Only the judgments the change made pending bar it](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B132`
 
 - [The scenarios of one spec are listed as proven or not](layers/comando.md#cvcmc--coveragecommand--answers-the-confidence-questions-from-the-ingested-signals-by-scenario-by-line-of-the-diff-and-the-delta) `CVCMC-B01`
 
@@ -10277,6 +10279,8 @@ is what the test proves.
 - [The stage's report says the distance, and goes to the step summary](layers/spec.md#brdsb-b04--the-stages-report-says-the-distance-and-goes-to-the-step-summary) `BRDSB-B04`
 
 - [A stage's can-run reports its branch's distance](layers/spec.md#brdsb-b05--a-stages-can-run-reports-its-branchs-distance) `BRDSB-B05`
+
+- [The merge in memory runs outside the work tree](layers/spec.md#brdsb-b06--the-merge-in-memory-runs-outside-the-work-tree) `BRDSB-B06`
 
 - [Each pair says what the destination lacks, since when, and whether it is overdue](layers/spec.md#brprb-b01--each-pair-says-what-the-destination-lacks-since-when-and-whether-it-is-overdue) `BRPRB-B01`
 

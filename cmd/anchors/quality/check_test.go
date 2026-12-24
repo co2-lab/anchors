@@ -3950,3 +3950,53 @@ func TestCheckShortListsWhatBars(t *testing.T) {
 		t.Errorf("printed keeps what fn printed: %q", got)
 	}
 }
+
+func TestMadePending(t *testing.T) {
+	t.Run("CGPCH-B132: Only the judgments the change made pending bar it", func(t *testing.T) {})
+	root := t.TempDir()
+	git := func(args ...string) {
+		c := exec.Command("git", append([]string{"-C", root, "-c", "user.email=t@t", "-c", "user.name=t"}, args...)...)
+		c.Env = shell.WithoutRepoEnv(os.Environ())
+		if out, err := c.CombinedOutput(); err != nil {
+			t.Fatalf("git %v: %v %s", args, err, out)
+		}
+	}
+	git("init", "-q", "-b", "main")
+	// at the base, a.spec.md holds its judgment; b.spec.md was never judged
+	g0 := &mapx.Graph{
+		Nodes: []mapx.Node{
+			{ID: "a.spec.md", Kind: mapx.KindSpec, Rev: "a1"}, {ID: "a.go", Kind: mapx.KindCode, Rev: "c1"},
+			{ID: "b.spec.md", Kind: mapx.KindSpec, Rev: "b1"}, {ID: "b.go", Kind: mapx.KindCode, Rev: "d1"},
+			{ID: "c.spec.md", Kind: mapx.KindSpec, Rev: "e1"},
+		},
+		Edges: []mapx.Edge{
+			{From: "a.spec.md", To: "a.go", Type: mapx.EdgeSpecifies, Julgamentos: []mapx.Judgment{{Gate: "rule-fulfilled", Verdict: "ok", ValidatedFromRev: "a1", ValidatedToRev: "c1"}}},
+			{From: "b.spec.md", To: "b.go", Type: mapx.EdgeSpecifies},
+		},
+	}
+	mapPath := filepath.Join(root, mapx.DefaultPath)
+	if err := mapx.SaveGraphOnly(g0, mapPath); err != nil {
+		t.Fatal(err)
+	}
+	git("add", "-A")
+	git("commit", "-q", "-m", "base")
+	judged := []gate.Result{
+		{Gate: "rule-fulfilled", Target: "a.spec.md", Blocking: true}, // held at the base: the change staled it
+		{Gate: "rule-fulfilled", Target: "b.spec.md", Blocking: true}, // pending before: backlog
+		{Gate: "rule-fulfilled", Target: "c.spec.md", Blocking: true}, // a file the change touched
+	}
+	barring, before := madePending(root, mapPath, "HEAD", []string{"c.spec.md"}, judged)
+	targets := func(rs []gate.Result) string {
+		var out []string
+		for _, r := range rs {
+			out = append(out, r.Target)
+		}
+		return strings.Join(out, ",")
+	}
+	if targets(barring) != "a.spec.md,c.spec.md" || targets(before) != "b.spec.md" {
+		t.Errorf("the change bars what it made pending: barring %s, before %s", targets(barring), targets(before))
+	}
+	if b, p := madePending(root, mapPath, "no-such-ref", nil, judged); len(b) != 3 || len(p) != 0 {
+		t.Errorf("a base whose map cannot be read leaves every judgment barring: %d %d", len(b), len(p))
+	}
+}

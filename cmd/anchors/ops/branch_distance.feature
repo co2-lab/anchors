@@ -36,3 +36,9 @@ Feature: BranchDistance — how far two branches are, told at every stage
     Given a production-release stage and production propagating to review
     When anchors pipeline can-run runs it
     Then it prints the distance from production to review
+
+  @BRDSB-B06 @unit-level
+  Scenario: The merge in memory runs outside the work tree
+    Given a repository whose committed attributes give app.go a merge driver that lists the folder it runs in, and two branches that change it
+    When the files their merge would leave in conflict are asked
+    Then the driver ran in a folder holding its temporary files and not app.go, and no .merge_file_ is left in the work tree

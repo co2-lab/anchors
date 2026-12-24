@@ -900,3 +900,10 @@ Feature: CheckGatePipeline — confronts the map's nodes against the declared ga
     Given a file of the project, the map and a signal delta that exists in no folder
     When the check runs with the three after --changed
     Then it is not refused for an argument that names no file
+
+  @CGPCH-B132 @unit-level
+  Scenario: Only the judgments the change made pending bar it
+    Given a map at the base where a.spec.md holds its judgment and b.spec.md was never judged, and a change that touched c.spec.md
+    When the pending judgments of a, b and c are split
+    Then a and c bar the change, b is counted as pending before it
+    And with a base whose map cannot be read all three bar
