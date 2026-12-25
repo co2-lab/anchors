@@ -520,3 +520,50 @@ func sameLines(a, b []byte) bool {
 	sort.Strings(y)
 	return strings.Join(x, "\n") == strings.Join(y, "\n")
 }
+
+func TestLoadKeepsTheReadForTheNext(t *testing.T) {
+	t.Run("GRPRG-B22: A read map is kept in the machine state, and read from there while its sources stay as they were", func(t *testing.T) {})
+	defer func(old string) { GeneratedBy = old }(GeneratedBy)
+	GeneratedBy = "dev"
+	g := &Graph{
+		Nodes: []Node{{ID: "a.spec.md", Kind: KindSpec, Rev: "r1", Code: "AAAAA", Tags: []string{}},
+			{ID: "a.go", Kind: KindCode, Rev: "r2", Signal: &TestSignal{CoveredLines: 3, TotalLines: 4, LineCoverage: 75, AtRev: "r2"}}},
+		Edges: []Edge{{From: "a.spec.md", To: "a.go", Type: EdgeSpecifies}},
+	}
+	p := filepath.Join(t.TempDir(), "anchors.graph.yaml")
+	if err := Save(g, p); err != nil {
+		t.Fatal(err)
+	}
+	first, err := Load(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(CacheFileFor(p)); err != nil {
+		t.Fatalf("the read is kept: %v", err)
+	}
+	t.Setenv("ANCHORS_MAP_CACHE", "off")
+	fresh, _ := Load(p)
+	t.Setenv("ANCHORS_MAP_CACHE", "")
+	cached, err := Load(p)
+	if err != nil || !reflect.DeepEqual(cached, first) || !reflect.DeepEqual(cached, fresh) {
+		t.Fatalf("the kept read is the read:\nfirst  %+v\ncached %+v", first, cached)
+	}
+	// A delta that arrives is read: the key holds the sources.
+	if err := os.MkdirAll(SignalsDirFor(p), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(SignalsDirFor(p), "1-a.jsonl"), []byte(`{"n":"`+nodeKey("a.go")+`","gone":true}`+"\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	after, err := Load(p)
+	if err != nil || after.Node("a.go").Signal != nil {
+		t.Errorf("a new delta reads afresh: %v %+v", err, after.Node("a.go"))
+	}
+	// A cache that does not read is no failure.
+	if err := os.WriteFile(CacheFileFor(p), []byte("garbage"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if again, err := Load(p); err != nil || again.Node("a.go") == nil {
+		t.Errorf("a broken cache reads the map again: %v", err)
+	}
+}

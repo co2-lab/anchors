@@ -1,6 +1,6 @@
 <!-- @anchors
   code: BRPRB
-  updated_at: 2026-12-08
+  updated_at: 2026-12-25
   layer: spec
 -->
 # BranchPropagate — what a branch must carry back, refused when it is overdue
@@ -66,6 +66,7 @@ person or an agent does it.
 | `BRPRB-B12` | A pattern source names the branches it matches — the remote's branches, the local ones in a copy with none —, leaving out the branches an entry names and its own destinations. A matched branch is carried by its commits, or by its content: the merge of it into the destination, in memory, leaves the destination's tree as it is — how a squash or a cherry-pick comes back. (`patternBranches`, `contentCarried`, `held`) |
 | `BRPRB-B13` | The pairs whose source has not come back are one line each — what is missing, since when, the mode or the window, what to bring where —, said by `anchors check` outside the commit hook and by the doctor (`DCTRO-B35`) until it comes back. (`pendingPropagation`) |
 | `BRPRB-B14` | Before a push or a pull request is confronted, a pattern fetches the remote's branches under it, pruning the ones the remote deleted: a branch merged and deleted is no longer asked to come back. (`fetchAllSources`) |
+| `BRPRB-B15` | Whether a destination's commit already carries a source's content — the merge in memory — is kept in `.anchors/cache/carried.json` by the two commits' ids: it cannot change while they are the same, and each merge costs seconds on a large repository (reported from a project: `branch flow --json` took over five minutes). A commit that does not resolve is never kept; a cache that does not read is asked again. (`contentCarried`, `carriedCache`) |
 
 ## Errors
 

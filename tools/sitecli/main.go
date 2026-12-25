@@ -23,6 +23,7 @@ import (
 	"github.com/co2-lab/anchors/cmd/anchors/governance"
 	"github.com/co2-lab/anchors/cmd/anchors/mapcmd"
 	"github.com/co2-lab/anchors/cmd/anchors/ops"
+	"github.com/co2-lab/anchors/cmd/anchors/panel"
 	"github.com/co2-lab/anchors/cmd/anchors/quality"
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
@@ -48,7 +49,7 @@ var families = []family{
 	{"map", "The map and its signals", "O mapa e seus sinais", []string{"map", "ingest", "test", "mutation", "keep-evidence", "stamp", "recode", "renumber", "generated-paths", "merge-progress", "merge-board-state"}},
 	{"judgment", "Judgment and review", "Julgamento e review", []string{"judge", "review", "push-review", "suggest"}},
 	{"setup", "Setup and artifacts", "Configuração e artefatos", []string{"init", "new", "code", "guide", "journey", "docs", "install-hooks", "migrate", "settings", "touch", "snapshot", "read", "write", "edit"}},
-	{"queue", "The work queue", "A fila de trabalho", []string{"next", "queue", "work", "done", "drop", "reclaim", "release", "deliver", "decided", "discard", "unblock", "escalate", "report-bug", "synthesize", "watch", "monitor", "flow", "board", "roadmap", "workflow", "move", "answer", "workflow-guard", "progress"}},
+	{"queue", "The work queue", "A fila de trabalho", []string{"next", "queue", "work", "done", "drop", "reclaim", "release", "deliver", "decided", "discard", "unblock", "escalate", "report-bug", "synthesize", "watch", "monitor", "flow", "board", "roadmap", "workflow", "move", "answer", "workflow-guard", "progress", "panel"}},
 	{"freeze", "Freezing the project", "Congelar o projeto", []string{"freeze", "thaw"}},
 	{"release", "Versions, changelog, pull requests and pipeline", "Versões, changelog, pull requests e pipeline", []string{"version", "changelog", "commit-msg", "close", "pr-body", "backfill-labels", "report", "branch", "pipeline"}},
 }
@@ -66,6 +67,7 @@ func main() {
 	quality.Register(root)
 	flow.Register(root)
 	ops.Register(root)
+	panel.Register(root, nil)
 
 	// Cobra merges a command's inherited flags lazily, on the first call that asks for them,
 	// and a usage line says `[flags]` only once they are merged: the page written first lacked

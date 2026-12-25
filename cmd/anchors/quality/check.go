@@ -53,7 +53,7 @@ func newCheckCmd() *cobra.Command {
 	var baseFlag, headFlag, baseMsgs string
 	var asJSON bool
 	var last string
-	var publish, fromCI bool
+	var publish, fromCI, offline bool
 	var publishSHA string
 	var asBranch string
 	var onlyGates []string
@@ -103,7 +103,7 @@ the waivers its commits wrote.`,
 			// --last: the result the last check of the scope kept, read and not run again.
 			if cmd.Flags().Changed("last") {
 				if fromCI {
-					return printCICheck(absRoot, asJSON)
+					return printCICheck(absRoot, asJSON, offline)
 				}
 				return printLastCheck(absRoot, last, asJSON)
 			}
@@ -641,6 +641,7 @@ the waivers its commits wrote.`,
 	cmd.Flags().Lookup("last").NoOptDefVal = "all"
 	cmd.Flags().BoolVar(&publish, "publish", false, "post each gate's outcome as a commit status of its own (`anchors/<gate>`) on GitHub, Gitea or Forgejo — what a branch protection or a flow's requirement points at; `publish:` in anchors.yaml, else the CI's environment, says where")
 	cmd.Flags().StringVar(&publishSHA, "sha", "", "with --publish: the commit to post on (default HEAD; a pull request job passes the head's sha)")
+	cmd.Flags().BoolVar(&offline, "offline", false, "with --last --ci: give the CI's result this machine last read, with when (readAt), asking the forge nothing")
 	cmd.Flags().BoolVar(&fromCI, "ci", false, "with --last: read the result the CI published for this commit — its commit statuses — instead of the local run")
 	cmd.Flags().BoolVar(&asJSON, "json", false, "write the result in the contract anchors.check/v1 (the scope, whether the blocking gates passed, each gate's counts and every finding); the table goes to stderr")
 	cmd.Flags().StringVar(&baseFlag, "base", "", "judge what the branch changed since it left this base (a ref), or `auto`: the base the pull request names, else the one the branch_flow sends the branch to")
@@ -3331,15 +3332,99 @@ func gitHead(root string) string {
 
 // printCICheck prints the result the CI published for this commit — its commit statuses — as the
 // last check: the gates' counts read back from each status, and whether any failed.
-func printCICheck(root string, asJSON bool) error {
+//
+// Each result read is kept for the commit in .anchors/cache/check-ci.json: offline, or when the
+// forge does not answer, the kept one is given, with when it was read (readAt).
+func printCICheck(root string, asJSON, offline bool) error {
 	cfg, err := config.Load(filepath.Join(root, config.DefaultFile))
 	if err != nil {
 		return fmt.Errorf("load config: %w", err)
 	}
 	sha := gitHead(root)
+	if offline {
+		lc, ok := keptCIResult(root, sha)
+		if !ok {
+			fmt.Fprintln(os.Stderr, i18n.T("check.ci_offline_none", shortSHA(sha)))
+			return common.ExitCode{Code: common.ExitNoLastCheck}
+		}
+		return printCIResult(lc, sha, asJSON)
+	}
+	lc, err := readCIResult(root, cfg, sha)
+	if err != nil {
+		kept, ok := keptCIResult(root, sha)
+		if !ok {
+			return err
+		}
+		fmt.Fprintln(os.Stderr, i18n.T("check.ci_kept", err, kept.ReadAt))
+		return printCIResult(kept, sha, asJSON)
+	}
+	if lc == nil {
+		fmt.Fprintln(os.Stderr, i18n.T("check.ci_none", shortSHA(sha)))
+		return common.ExitCode{Code: common.ExitNoLastCheck}
+	}
+	keepCIResult(root, sha, *lc, time.Now())
+	return printCIResult(*lc, sha, asJSON)
+}
+
+// ciKept is the CI's result of each commit as last read, kept on this machine.
+type ciKept map[string]LastCheck
+
+func ciKeptPath(root string) string {
+	return filepath.Join(root, ".anchors", "cache", "check-ci.json")
+}
+
+// keptCIResult is the CI's result of a commit as last read; ok false when none was.
+func keptCIResult(root, sha string) (LastCheck, bool) {
+	b, err := os.ReadFile(ciKeptPath(root))
+	if err != nil {
+		return LastCheck{}, false
+	}
+	var k ciKept
+	if json.Unmarshal(b, &k) != nil {
+		return LastCheck{}, false // @resilient: a copy that does not read is as none
+	}
+	lc, ok := k[sha]
+	return lc, ok
+}
+
+// keepCIResult keeps the result read, by commit; only the latest commits read stay, so the
+// file does not grow with the history.
+func keepCIResult(root, sha string, lc LastCheck, now time.Time) {
+	k := ciKept{}
+	if b, err := os.ReadFile(ciKeptPath(root)); err == nil {
+		_ = json.Unmarshal(b, &k) // @resilient: a copy that does not read is started again
+	}
+	lc.ReadAt = now.UTC().Format(time.RFC3339)
+	k[sha] = lc
+	for len(k) > 20 {
+		oldest := ""
+		for s, v := range k {
+			if oldest == "" || v.ReadAt < k[oldest].ReadAt {
+				oldest = s
+			}
+		}
+		delete(k, oldest)
+	}
+	b, err := json.Marshal(k)
+	if err != nil || os.MkdirAll(filepath.Dir(ciKeptPath(root)), 0o755) != nil {
+		return
+	}
+	tmp, err := os.CreateTemp(filepath.Dir(ciKeptPath(root)), ".check-ci-*.json")
+	if err != nil {
+		return
+	}
+	_, werr := tmp.Write(b)
+	if cerr := tmp.Close(); werr != nil || cerr != nil || os.Rename(tmp.Name(), ciKeptPath(root)) != nil {
+		_ = os.Remove(tmp.Name())
+	}
+}
+
+// readCIResult reads the CI's result of a commit: its note, or else its statuses; nil when
+// the CI published none.
+func readCIResult(root string, cfg *config.Config, sha string) (*LastCheck, error) {
 	// The note first: the whole result, findings included. The statuses carry the counts alone.
 	if lc := ciNote(root, cfg, sha); lc != nil {
-		return printCIResult(*lc, sha, asJSON)
+		return lc, nil
 	}
 	t := cistatus.Resolve(cfg.Publish)
 	if t.Repo == "" {
@@ -3348,11 +3433,10 @@ func printCICheck(root string, asJSON bool) error {
 	prefix := strings.SplitN(cfg.Publish.StatusContext("\x00"), "\x00", 2)[0]
 	statuses, err := cistatus.Read(t, sha, prefix)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	if len(statuses) == 0 {
-		fmt.Fprintln(os.Stderr, i18n.T("check.ci_none", shortSHA(sha)))
-		return common.ExitCode{Code: common.ExitNoLastCheck}
+		return nil, nil
 	}
 	lc := LastCheck{CheckReport: CheckReport{Protocol: CheckProtocol, Scope: "ci", Passed: true, Gates: []GateCounts{}, Findings: []CheckFinding{}},
 		Commit: sha, Source: "ci"}
@@ -3372,7 +3456,7 @@ func printCICheck(root string, asJSON bool) error {
 		}
 	}
 	lc.GeneratedAt = lc.CheckedAt
-	return printCIResult(lc, sha, asJSON)
+	return &lc, nil
 }
 
 // printCIResult prints the CI's result of a commit: the JSON, or a summary line.

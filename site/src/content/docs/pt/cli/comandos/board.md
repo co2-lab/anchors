@@ -16,6 +16,14 @@ The project board.
 --json writes the work as one document whatever backend holds it — the local queue and issue
 folders, or the GitHub repository's issues —: its tickets (ForgeFed terms; an agent's execution
 in A2A's task states), the plans and their phases, and the weighted progress.
+
+A panel that shows the work in hand asks for it alone:
+
+  anchors board --json --open --resolved-since 7d --limit 500
+
+--open keeps the tickets not resolved; --resolved-since adds those resolved in that window
+(a duration: 7d, 48h); --limit caps how many. The board says how many it left out
+(anchors:omitted).
 ```
 
 ## Uso
@@ -30,6 +38,9 @@ anchors board [flags]
 | --- | --- | --- |
 | `--from` |  | github mode: read the cards from a board.json the collection already wrote (the pipeline's), instead of collecting them again |
 | `--json` |  | write the board in the protocol anchors.board/v1 |
+| `--limit` | `0` | keep at most this many tickets (0: all) |
+| `--open` |  | keep only the tickets not resolved |
+| `--resolved-since` |  | keep too the tickets resolved within this duration (7d, 48h) |
 | `--root` | `.` | project root |
 
 ## Subcomandos
@@ -106,5 +117,6 @@ Comandos da mesma família — o que distingue cada um:
 | [`anchors answer`](/pt/docs/cli/commands/answer/) | Record a person's answer to a card's question; the card no longer waits for a person |
 | [`anchors workflow-guard`](/pt/docs/cli/commands/workflow-guard/) | Undo a column label a person put on an issue when its flow has no move to that column |
 | [`anchors progress`](/pt/docs/cli/commands/progress/) | Track the project's demands, stages and weighted tasks in anchors.progress.md |
+| [`anchors panel`](/pt/docs/cli/commands/panel/) | Write in one process what a project's panel reads: board, checks, runs, branches, progress, roadmap |
 
 <!-- cli-reference:end -->

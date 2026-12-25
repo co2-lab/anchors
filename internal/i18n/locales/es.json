@@ -1819,6 +1819,8 @@
   "history.omitted": "… y %d más que la nota dejó fuera (`publish.note_findings`)",
   "check.published": "✓ %d estado(s) de commit publicados en %s de %s",
   "check.ci_none": "el CI no publicó estados de Anchors para este commit (%s) — su job corre `anchors check --publish`, o aún no terminó",
+  "check.ci_offline_none": "ningún resultado del CI para este commit (%s) se leyó en esta máquina todavía — `anchors check --last --ci` lo lee de la forja y lo guarda",
+  "check.ci_kept": "la forja no respondió (%v) — sale el resultado del CI como se leyó en %s",
   "check.ci_summary": "check del CI de %s — %s: passed=%v, %d gate(s)",
   "gate.external_proven.not_blocking": " (blocking: false — solo informa; póngalo en true, o quite la clave, cuando la prueba exista)",
   "ingest.lcov_whole_by_junit": "cobertura: el --junit corrió todas las pruebas de la suite (%d archivo(s) de prueba) — el lcov se toma entero",
@@ -1830,5 +1832,6 @@
   "health.managed_undeclared": "%[1]s lo mantiene %[2]s y `managed:` no lo declara: declarado, al agente que lo lea se le indica `%[3]s` y que no lo edite a mano. Agrega `managed: [{files: [%[1]s], by: %[2]s, ask: \"%[3]s\"}]` al anchors.yaml.",
   "health.snapshots_held": "%d snapshot(s) de trabajo descartado, %d KB, el más antiguo de %s — guardados en el directorio de git antes de que un comando descartara archivos sin commit. `anchors snapshot list` los muestra, `anchors snapshot restore <id>` trae uno de vuelta, `anchors snapshot prune` borra los que pasaron los límites",
   "health.native_denied_without_files": "la configuración de Claude Code niega %s, y el anchors.yaml no ofrece las herramientas `files`: el agente no tiene cómo escribir un archivo salvo por el shell. Añada `files` a mcp.toolsets, o retire la negación con `anchors install-hooks --plugin --deny-native off`",
-  "health.nav_imports_whole": "las pantallas de %s importan archivos cuya navegación cuenta entera: el dialecto lee los imports, pero no los nombres que trae cada uno. Declare `import_names` (con `declarations`, o `definition`) en el dialecto, y un archivo importado por nombre cuenta solo las llamadas dentro de la declaración de ese nombre — `anchors guide navigation`"
+  "health.nav_imports_whole": "las pantallas de %s importan archivos cuya navegación cuenta entera: el dialecto lee los imports, pero no los nombres que trae cada uno. Declare `import_names` (con `declarations`, o `definition`) en el dialecto, y un archivo importado por nombre cuenta solo las llamadas dentro de la declaración de ese nombre — `anchors guide navigation`",
+  "health.map_cache_off": "la caché del mapa está apagada (ANCHORS_MAP_CACHE=off): cada comando lee el mapa entero y aplica las señales de nuevo — quite la variable para leer el mapa de .anchors/cache/ mientras sus archivos no cambian"
 }

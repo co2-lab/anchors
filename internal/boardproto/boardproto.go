@@ -24,6 +24,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/co2-lab/anchors/internal/config"
 )
@@ -68,6 +69,50 @@ type Board struct {
 	// SLE is, by kind of card, how many days a card takes from its first doing column to a
 	// final one — the 50th, 85th and 95th percentiles of the cards that finished.
 	SLE map[string]SLE `json:"sle,omitempty"`
+	// Omitted counts the tickets a filter left out (Filter): a panel that asked for the open
+	// ones and the recently resolved knows how many more the board holds.
+	Omitted int `json:"anchors:omitted,omitempty"`
+}
+
+// TicketFilter is what a reader of the board asks of its tickets: the open ones, those
+// resolved since a time, at most a number. The zero value keeps them all.
+type TicketFilter struct {
+	Open          bool
+	ResolvedSince time.Time
+	Limit         int
+}
+
+// Filter keeps the tickets the filter asks for, in the board's order, and counts the rest in
+// Omitted. With Open, an unresolved ticket is kept, and a resolved one only when it was
+// resolved at or after ResolvedSince; Limit caps how many are kept.
+func (b *Board) Filter(f TicketFilter) {
+	if !f.Open && f.ResolvedSince.IsZero() && f.Limit <= 0 {
+		return
+	}
+	kept := b.Tickets[:0:0]
+	for _, t := range b.Tickets {
+		keep := true
+		if f.Open || !f.ResolvedSince.IsZero() {
+			keep = !t.IsResolved || (!f.ResolvedSince.IsZero() && resolvedSince(t, f.ResolvedSince))
+		}
+		if keep && (f.Limit <= 0 || len(kept) < f.Limit) {
+			kept = append(kept, t)
+			continue
+		}
+		b.Omitted++
+	}
+	b.Tickets = kept
+}
+
+// resolvedSince says whether a resolved ticket was resolved at or after the time; one whose
+// time does not read is kept, rather than dropped unseen.
+func resolvedSince(t Ticket, since time.Time) bool {
+	at := t.Resolved
+	if at == "" {
+		at = t.Updated
+	}
+	when, err := time.Parse(time.RFC3339, at)
+	return err != nil || !when.Before(since)
 }
 
 // SLE are the percentiles of a kind's cycle time, in days, and how many cards they read.

@@ -2,7 +2,7 @@
 # @anchors
 #   code: STFTF
 #   ref: GRPRG
-#   updated_at: 2026-12-17
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @GRPRG
@@ -163,3 +163,9 @@ Feature: GraphPersistence — saving and loading the map file without churn and 
     Given held signals, and new ones where one node changed only its time of ingestion and a time within twice, one a time beyond twice, one its evidence, one a time below half, one a capture test, and one is new
     When the new signals are settled over the held ones
     Then the first keeps the held line, the times beyond the drift, the changed evidence and the capture test keep the new line and time, and a save that only ingested again writes nothing
+
+  @GRPRG-B22 @unit-level
+  Scenario: A read map is kept in the machine state, and read from there while its sources stay as they were
+    Given a saved map with signals
+    When it is read twice, with the cache off and on, then a delta arrives, then the cache is broken
+    Then the kept read is the fresh read; the delta is read; the broken cache reads the map again

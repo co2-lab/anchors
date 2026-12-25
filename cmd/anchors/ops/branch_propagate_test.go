@@ -5,6 +5,7 @@
 package ops
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -285,4 +286,21 @@ func TestBranchPropagation_modesAndPatterns(t *testing.T) {
 			t.Errorf("a branch deleted on the remote is no longer asked: %v", got)
 		}
 	})
+}
+
+func TestContentCarriedIsKept(t *testing.T) {
+	t.Run("BRPRB-B15: Whether a commit carries a branch content is asked of git once per pair of commits, and kept", func(t *testing.T) {})
+	dir, shas := propagationRepo(t)
+	first := contentCarried(dir, "production", []string{"develop"})
+	b, err := os.ReadFile(filepath.Join(dir, ".anchors", "cache", "carried.json"))
+	key := shas["develop"] + ":" + shas["production"]
+	if err != nil || !strings.Contains(string(b), key) {
+		t.Fatalf("the answer is kept by the two ids: %v %s", err, b)
+	}
+	if err := os.WriteFile(filepath.Join(dir, ".anchors", "cache", "carried.json"), []byte(fmt.Sprintf(`{%q:%v}`, key, !first)), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if contentCarried(dir, "production", []string{"develop"}) == first {
+		t.Error("the kept answer is read, not asked again")
+	}
 }

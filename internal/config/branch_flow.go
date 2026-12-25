@@ -147,6 +147,10 @@ func (f *BranchFlow) PropagateWindow() time.Duration {
 	return d
 }
 
+// ParseWindow reads a window as the configuration writes it: `Nd` or a Go duration; empty
+// is zero.
+func ParseWindow(s string) (time.Duration, error) { return parseWindow(s) }
+
 // parseWindow reads `Nd` or a Go duration; empty is zero.
 func parseWindow(s string) (time.Duration, error) {
 	s = strings.TrimSpace(s)

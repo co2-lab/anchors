@@ -70,6 +70,21 @@ outcome as the last line — for a watch that should end with the work.
 
 The user sees the same in 'anchors status', under "Running".
 
+## A panel of the project
+
+A panel that shows the board, the checks, the runs, the branches, the progress and the roadmap
+reads them in one process: 'anchors panel --json' writes anchors.panel/v1, each part the
+document its own command writes, unchanged — the board (open and resolved in 7 days, at most
+500 tickets), 'check --last', 'check --last=changed', 'check --last --ci', 'monitor runs',
+'branch flow', 'progress' and 'roadmap'. A part with nothing to say is in "errors" with why, and
+the others are written; "took" says how long each took. '--only' / '--skip' choose the parts,
+'--offline' asks the CI nothing. Running the eight commands loads the map eight times.
+
+The map read is kept in .anchors/cache/ while the map, its signals and their deltas stay as they
+were, and 'branch flow' keeps there whether a branch's content is already carried, by commit:
+the second read of a large project costs a fraction of the first. ANCHORS_MAP_CACHE=off turns the
+map's cache off.
+
 ## Without the agent hook
 
 The hook is optional, and a project may keep its settings unwritten. Without it the monitor

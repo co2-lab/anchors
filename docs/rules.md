@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:d198aaa424ca30b7 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:50c2e22a72e484c8 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1848,6 +1848,8 @@ in `layers/`.
 
 - [CLMNC-B05 — A command that ends with an exit code exits with it, printing nothing more; the exit code — 0, the command's own, 3 for a file not governed, 1 otherwise — is the one the record of a long command's run is closed with. (`exitCodeOf`)](layers/comando.md#clmnc--climain--the-entry-point-that-stamps-the-build-identity-prints-a-failure-once-and-turns-it-into-the-exit-code-the-hooks-read)
 
+- [CLMNC-B06 — `ANCHORS_CPUPROFILE=<file>` writes a CPU profile of the command, `ANCHORS_MEMPROFILE=<file>` a profile of what it allocated, when it ends — read with `go tool pprof <binary> <file>`: what a slow or heavy command spends is measured on the project where it is slow. Neither set, nothing is measured. A file that cannot be written measures nothing and fails nothing. (`startProfile`)](layers/comando.md#clmnc--climain--the-entry-point-that-stamps-the-build-identity-prints-a-failure-once-and-turns-it-into-the-exit-code-the-hooks-read)
+
 - [CLMNC-I01 — REF[CLMNC-B02]: the not-governed signal and a real failure never share an exit code](layers/comando.md#clmnc--climain--the-entry-point-that-stamps-the-build-identity-prints-a-failure-once-and-turns-it-into-the-exit-code-the-hooks-read)
 
 - [CLMNC-X01 — REF[CLMNC-B01]: the entry point, not the root, prints the error, so it comes out once](layers/comando.md#clmnc--climain--the-entry-point-that-stamps-the-build-identity-prints-a-failure-once-and-turns-it-into-the-exit-code-the-hooks-read)
@@ -3266,6 +3268,16 @@ in `layers/`.
 
 - [WRCMA-E01 — The root cannot be resolved or the configuration does not load.](layers/comando.md#wrcma--workflowcommand--anchors-workflow)
 
+### [CLPNC — CliPanel — what a project's panel reads, written in one process, each part in its own command's protocol](layers/comando.md#clpnc--clipanel--what-a-projects-panel-reads-written-in-one-process-each-part-in-its-own-commands-protocol)
+
+- [CLPNC-B01 — `anchors panel --json` writes `anchors.panel/v1`: by part, the document the part's command writes, unchanged; a part whose command writes no document is in `errors` with the last lines its command said, and the others are written. `took` gives each part's time in milliseconds, and `anchorsVersion` the binary that wrote it. Without `--json` it refuses: it is read by a panel. The command is added to the tree by `Register`, given the entry point's own root to run the parts in; given none — a reader of the help, as the site's generator — it refuses to run.](layers/comando.md#clpnc--clipanel--what-a-projects-panel-reads-written-in-one-process-each-part-in-its-own-commands-protocol)
+
+- [CLPNC-B02 — `--only` keeps only the parts named, `--skip` leaves the parts named out.](layers/comando.md#clpnc--clipanel--what-a-projects-panel-reads-written-in-one-process-each-part-in-its-own-commands-protocol)
+
+- [CLPNC-B03 — A part runs as a part of the panel: it records no run of its own, opens no journal event and says no notice; the process's output is the panel's again once the part ends.](layers/comando.md#clpnc--clipanel--what-a-projects-panel-reads-written-in-one-process-each-part-in-its-own-commands-protocol)
+
+- [CLPNC-E01 — REF[CLPNC-B01]: a part whose command fails, panics, or whose output cannot be borrowed](layers/comando.md#clpnc--clipanel--what-a-projects-panel-reads-written-in-one-process-each-part-in-its-own-commands-protocol)
+
 ### [AFTSF — AffectedTests — which tests to run for what changed, by rule and region where the project declares them](layers/comando.md#aftsf--affectedtests--which-tests-to-run-for-what-changed-by-rule-and-region-where-the-project-declares-them)
 
 - [AFTSF-B01 — A spec whose rule's definition changed — added and removed rules included — reaches the tests whose title carries that rule's code; a change to the rest of the spec reaches none. (`affectedBy`, `changedRuleCodes`)](layers/comando.md#aftsf--affectedtests--which-tests-to-run-for-what-changed-by-rule-and-region-where-the-project-declares-them)
@@ -3587,6 +3599,8 @@ in `layers/`.
 - [CGPCH-B130 — By default the check is short: each finding that bars with its detail and the way to its gate's guide, the decisions awaited, one line counting the informative findings by gate (most first, four named), and the verdict. The mirror file ends with the full listing. `--full`, `--summary`, `--only-issues`, `--only-blocking`, `--show-drift`, `--show-skips`, `--gate` and `--json` print as they did. (`printShort`, `printInformativeCount`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-B131 — Among the files after the flags, the map and its signals (`anchors.graph.yaml`, its signals file, a delta of its signals folder) are skipped, never refused and never judged: the pre-commit stages them apart, a delta then living in the index alone, and hands the staged list to the check. (`positionalFiles`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
+- [CGPCH-B133 — Each CI result `check --last --ci` reads is kept on this machine by commit (`.anchors/cache/check-ci.json`, the 20 latest commits read), with `readAt`, when it was read. `--offline` gives the kept one and asks the forge nothing — none kept exits 4, saying how to read it —; a forge that does not answer gives the kept one too, saying so on stderr; with none kept, the error. (`printCICheck`, `keepCIResult`, `keptCIResult`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-I01 — The filtering axes are independent: declaring a perspective to skip does not change what phase, category or cost do.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
@@ -4104,7 +4118,7 @@ in `layers/`.
 
 - [PRSTP-I01 — Status never names a step beyond the first one missing.](layers/comando.md#prstp--projectstatus--where-the-project-stands-in-the-cycle-and-the-one-next-step)
 
-- [PRSTP-X01 — Status leaves the project as it found it: no file is created, changed or removed.](layers/comando.md#prstp--projectstatus--where-the-project-stands-in-the-cycle-and-the-one-next-step)
+- [PRSTP-X01 — Status leaves the project as it found it: no file is created, changed or removed. The read of the map it keeps for the next command, in `.anchors/cache/`, is this machine's, not the project's.](layers/comando.md#prstp--projectstatus--where-the-project-stands-in-the-cycle-and-the-one-next-step)
 
 - [PRSTP-E01 — The configuration file exists and does not load.](layers/comando.md#prstp--projectstatus--where-the-project-stands-in-the-cycle-and-the-one-next-step)
 
@@ -4342,7 +4356,7 @@ in `layers/`.
 
 - [BFSBR-E01 — A pattern of `merges`, `protected` or `transitions` is neither a glob nor a regular expression, or a transition lacks `from`, `to` or `label`.](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit)
 
-- [BFSBR-E02 — `propagate` names a pattern as a destination, a branch propagating to itself, a pattern source that does not say its mode, an entry with no destination, a mode other than `warn` or `required`, a key the entry does not know, or a window (`propagate_within`, `within`) that is no number of days nor duration.](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit)
+- [BFSBR-E02 — `propagate` names a pattern as a destination, a branch propagating to itself, a pattern source that does not say its mode, an entry with no destination, a mode other than `warn` or `required`, a key the entry does not know, or a window (`propagate_within`, `within`) that is no number of days nor duration — a window reads as `Nd` or a Go duration, the form a command's flag takes too (`ParseWindow`).](layers/config.md#bfsbr--branchflow--which-branch-merges-into-which-and-which-branches-take-no-commit)
 
 ### [BROVB — Branch overrides — what a branch pattern changes of the push's demands and of the gates](layers/config.md#brovb--branch-overrides--what-a-branch-pattern-changes-of-the-pushs-demands-and-of-the-gates)
 
@@ -8556,6 +8570,8 @@ in `layers/`.
 
 - [BRDPS-B07 — An action's answer names the protocol, the action and the mode, the ticket it acted on — or none —, the preference asked with whether it was honored, where a delivery was recorded, and what the backend said; it is written as indented JSON. (`Action`, `NewAction`, `Preference`)](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it)
 
+- [BRDPS-B33 — A reader asks the board for part of its tickets (`board --open --resolved-since 7d --limit N`): with --open the tickets not resolved are kept; --resolved-since adds those resolved within the window — by `resolved`, or `updated` when it has none; a time that does not read keeps the ticket —; --limit caps how many, in the board's order. The tickets left out are counted in `anchors:omitted`; no filter keeps every ticket and writes no count. (`Board.Filter`)](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it)
+
 ### [RSRCP — Resources — the contracts the perspectives share](layers/infra.md#rsrcp--resources--the-contracts-the-perspectives-share)
 
 - [RSRCP-B01 — The board names the resources it carries — plan, phase, ticket, date, workflow, each at v1 — in `contracts`, and carries its flows once, under `workflows`. (`BoardContracts`)](layers/infra.md#rsrcp--resources--the-contracts-the-perspectives-share)
@@ -8713,6 +8729,8 @@ in `layers/`.
 - [CMSTC-B06 — The notes go to and come from the ledger the project declares, else origin; with a token over https, the header for the ledger's host is replaced by one carrying it, passed by the environment — the runner's own token reaches its repository alone, and no process's arguments show the token —, and an error never shows it. (`Remote`, `LedgerRemote`, `redact`)](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo)
 
 - [CMSTC-B07 — With a keep, once the notes' history holds 50 writes, the notes of commits older than the keep — or that the repository no longer has — are dropped, the notes' history rewritten as one commit holding the rest, and pushed with a lease on what the remote held, so a note another job pushed meanwhile is never lost. (`PruneNotes`, `commitTimes`)](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo)
+
+- [CMSTC-B08 — A read of the forge (`gh api`) or of the remote (a `git fetch` of the notes) waits `NetworkTimeout` — 20 s — for an answer, then fails saying so: a panel that asks the CI must not hang on a network that does not answer. A push, the CI's own write, waits as long as it takes. (`GH`, `remoteGit`)](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo)
 
 - [CMSTC-E01 — No repository, API, commit or token to publish with, or a forge that does not answer 2xx.](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo)
 
@@ -9167,6 +9185,8 @@ in `layers/`.
 - [DCTRO-B47 — A dialect, `dialect:` or a named one, whose `tests:` declares a `pattern` or a `script` and no `case_template` is a `case-template-missing` note: `anchors rule add` then leaves the test case to write. It says the placeholders and an example. (`checkCaseTemplate`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-B46 — A progress file of format v1 is a warning `progress-format-v1`: it still reads, converted when loaded, and `anchors migrate` writes it with the codes, recording old → new. (`checkLooseDemands`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
+- [DCTRO-B56 — With `ANCHORS_MAP_CACHE=off`, the doctor tells, as an info, that the map's cache is off — each command parses the whole map — and how to turn it on again. (`checkMapCache`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-I01 — A project with nothing wrong gives the doctor no warning: each check that finds nothing adds nothing.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
@@ -11076,6 +11096,8 @@ in `layers/`.
 
 - [GRPRG-B21 — A save keeps only what the evidence changed: a node whose line differs from what the layers hold only in when it was ingested keeps the held line, and a suite's time that moved less than twice or half keeps the held time; any other change keeps the new line and its time — so `ingested_at` reads as when the node's evidence last changed. A capture test keeps its new time of ingestion, read as when it last ran. A save that only ingested again writes nothing. (`SettleSignals`, `FreshSignals`)](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
 
+- [GRPRG-B22 — A map read is kept in the machine state (`.anchors/cache/map.gob` beside the map) — the map as parsed and its signals laid —, under a key of its sources: the map, the signals file and each delta by name, size and modification time, with the release, the format and the binary itself by size and time. A read whose key is the kept one reads from there; any change of a source, a new delta, another release reads afresh and keeps it again. A cache that does not read or cannot be written is no failure; `ANCHORS_MAP_CACHE=off` turns it off. (`Load`, `sourceKey`)](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
+
 - [GRPRG-I01 — A graph saved and loaded back has the same nodes, edges, stamps, judgments and signals it was saved with.](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
 
 - [GRPRG-X01 — Loading never hands back a partially read graph: an unreadable format yields no graph at all.](layers/mapa.md#grprg--graphpersistence--saving-and-loading-the-map-file-without-churn-and-without-partial-reads)
@@ -11537,6 +11559,8 @@ in `layers/`.
 - [BRPRB-B13 — The pairs whose source has not come back are one line each — what is missing, since when, the mode or the window, what to bring where —, said by `anchors check` outside the commit hook and by the doctor (`DCTRO-B35`) until it comes back. (`pendingPropagation`)](layers/spec.md#brprb--branchpropagate--what-a-branch-must-carry-back-refused-when-it-is-overdue)
 
 - [BRPRB-B14 — Before a push or a pull request is confronted, a pattern fetches the remote's branches under it, pruning the ones the remote deleted: a branch merged and deleted is no longer asked to come back. (`fetchAllSources`)](layers/spec.md#brprb--branchpropagate--what-a-branch-must-carry-back-refused-when-it-is-overdue)
+
+- [BRPRB-B15 — Whether a destination's commit already carries a source's content — the merge in memory — is kept in `.anchors/cache/carried.json` by the two commits' ids: it cannot change while they are the same, and each merge costs seconds on a large repository (reported from a project: `branch flow --json` took over five minutes). A commit that does not resolve is never kept; a cache that does not read is asked again. (`contentCarried`, `carriedCache`)](layers/spec.md#brprb--branchpropagate--what-a-branch-must-carry-back-refused-when-it-is-overdue)
 
 ### [CDFXC — CodeFix — `anchors code fix`: every code that leaves Anchors' rules, rewritten into the one they give](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
 

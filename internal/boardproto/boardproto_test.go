@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestNewBoardCarriesTheProtocol(t *testing.T) {
@@ -178,5 +179,46 @@ func TestFromTasks_meaning(t *testing.T) {
 	}
 	if GateOfTask("judge-review-deep-src-x", []string{"review", "review-deep"}) != "review-deep" || GateOfTask("1-spec-a", []string{"review"}) != "" {
 		t.Error("the longest gate prefixing the id")
+	}
+}
+
+func TestBoardFilterKeepsTheWorkInHand(t *testing.T) {
+	t.Run("BRDPS-B33: A reader asks the board for the tickets open, those resolved lately, at most a number, and is told how many were left out", func(t *testing.T) {})
+	now := time.Date(2026, 12, 25, 12, 0, 0, 0, time.UTC)
+	board := func() *Board {
+		b := New("local", now.Format(time.RFC3339))
+		b.Tickets = []Ticket{
+			{ID: "a"}, {ID: "b"},
+			{ID: "c", IsResolved: true, Resolved: now.Add(-time.Hour).Format(time.RFC3339)},
+			{ID: "d", IsResolved: true, Updated: now.Add(-30 * 24 * time.Hour).Format(time.RFC3339)},
+		}
+		return b
+	}
+	ids := func(b *Board) string {
+		var s []string
+		for _, t := range b.Tickets {
+			s = append(s, t.ID)
+		}
+		return strings.Join(s, ",")
+	}
+	b := board()
+	b.Filter(TicketFilter{})
+	if ids(b) != "a,b,c,d" || b.Omitted != 0 {
+		t.Errorf("no filter keeps all: %s %d", ids(b), b.Omitted)
+	}
+	b = board()
+	b.Filter(TicketFilter{Open: true})
+	if ids(b) != "a,b" || b.Omitted != 2 {
+		t.Errorf("open: %s %d", ids(b), b.Omitted)
+	}
+	b = board()
+	b.Filter(TicketFilter{Open: true, ResolvedSince: now.Add(-24 * time.Hour)})
+	if ids(b) != "a,b,c" || b.Omitted != 1 {
+		t.Errorf("open and resolved within a day: %s %d", ids(b), b.Omitted)
+	}
+	b = board()
+	b.Filter(TicketFilter{Open: true, Limit: 1})
+	if ids(b) != "a" || b.Omitted != 3 {
+		t.Errorf("a limit of one: %s %d", ids(b), b.Omitted)
 	}
 }

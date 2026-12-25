@@ -50,8 +50,10 @@ func main() {
 	// `defer` e não uma chamada no fim: o caminho de ERRO abaixo sai com `os.Exit`, que
 	// não roda defers — por isso ele também chama o flush, explicitamente.
 	defer common.FlushTelemetry()
+	stopProfile := startProfile()
 
 	err := newRootCmd().Execute()
+	stopProfile()
 	exit := exitCodeOf(err)
 	// The run of a long command is recorded for the monitor, with how it ended.
 	flow.EndOwnRun(exit)

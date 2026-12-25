@@ -1316,3 +1316,14 @@ func TestCheckNavImportNames(t *testing.T) {
 		t.Errorf("no navigation gate, nothing: %+v", f)
 	}
 }
+
+func TestTheMapCacheOffIsToldOf(t *testing.T) {
+	t.Run("DCTRO-B56: The map's cache turned off is told of", func(t *testing.T) {})
+	f := checkMapCache(func(string) string { return "off" })
+	if len(f) != 1 || f[0].Check != "map-cache-off" || f[0].Severity != Info {
+		t.Errorf("off is told: %+v", f)
+	}
+	if f := checkMapCache(func(string) string { return "" }); len(f) != 0 {
+		t.Errorf("on, nothing: %+v", f)
+	}
+}

@@ -150,6 +150,9 @@ A costly gate runs only where and when it is needed — each a field of its entr
                          'anchors check --publish' posts each gate as a commit status of its
                          own (anchors/<gate>), and 'anchors check --last --ci' reads them back
                          ('publish:' in anchors.yaml says where, else the CI's environment).
+                         The read waits 20s for the forge; each result read is kept on this
+                         machine (.anchors/cache/), and '--offline' — or a forge that does not
+                         answer — gives the kept one, with when it was read (readAt).
   cost: slow             --skip-slow leaves it out of a quick loop.
   skip_on: [change]      it abstains from an incremental check (change) or from --all (all).
   scope: batch|project   one run over all its targets, instead of one per file.

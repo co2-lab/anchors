@@ -208,6 +208,10 @@
     "slug": "docs/cli/commands/next"
   },
   {
+    "label": "anchors panel",
+    "slug": "docs/cli/commands/panel"
+  },
+  {
     "label": "anchors pipeline",
     "slug": "docs/cli/commands/pipeline"
   },

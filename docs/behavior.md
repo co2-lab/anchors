@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:febe6c335abd76e2 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:74640c4dcd138f9f — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1684,6 +1684,8 @@ is what the test proves.
 
 - [The exit code is the command's own, and the run's record ends with it](layers/comando.md#clmnc--climain--the-entry-point-that-stamps-the-build-identity-prints-a-failure-once-and-turns-it-into-the-exit-code-the-hooks-read) `CLMNC-B05`
 
+- [A command measures what it spends when asked, on the project where it is slow](layers/comando.md#clmnc--climain--the-entry-point-that-stamps-the-build-identity-prints-a-failure-once-and-turns-it-into-the-exit-code-the-hooks-read) `CLMNC-B06`
+
 - [The direct dependencies show, and --propagate goes further with the path of each item](layers/comando.md#dpnds--dependencies--everything-a-file-depends-on-the-other-way-of-impact) `DPNDS-B01`
 
 - [The files and json formats print the dependencies](layers/comando.md#dpnds--dependencies--everything-a-file-depends-on-the-other-way-of-impact) `DPNDS-B02`
@@ -2962,6 +2964,12 @@ is what the test proves.
 
 - [A configuration that does not load is refused](layers/comando.md#wrcma--workflowcommand--anchors-workflow) `WRCMA-E01`
 
+- [Each part is the document its command writes, and a part with none is in errors](layers/comando.md#clpnc--clipanel--what-a-projects-panel-reads-written-in-one-process-each-part-in-its-own-commands-protocol) `CLPNC-B01`
+
+- [The parts are chosen](layers/comando.md#clpnc--clipanel--what-a-projects-panel-reads-written-in-one-process-each-part-in-its-own-commands-protocol) `CLPNC-B02`
+
+- [A part runs as a part of the panel](layers/comando.md#clpnc--clipanel--what-a-projects-panel-reads-written-in-one-process-each-part-in-its-own-commands-protocol) `CLPNC-B03`
+
 - [A changed rule reaches its tests](layers/comando.md#aftsf--affectedtests--which-tests-to-run-for-what-changed-by-rule-and-region-where-the-project-declares-them) `AFTSF-B01`
 
 - [A changed region reaches its tests, and a change outside reaches the closure](layers/comando.md#aftsf--affectedtests--which-tests-to-run-for-what-changed-by-rule-and-region-where-the-project-declares-them) `AFTSF-B02`
@@ -3307,6 +3315,8 @@ is what the test proves.
 - [The map and its signals among the files are skipped, even when only the index holds them](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B131`
 
 - [Only the judgments the change made pending bar it](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B132`
+
+- [The CI's result read is kept by commit, and given offline or when the forge does not answer, with when it was read](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B133`
 
 - [The scenarios of one spec are listed as proven or not](layers/comando.md#cvcmc--coveragecommand--answers-the-confidence-questions-from-the-ingested-signals-by-scenario-by-line-of-the-diff-and-the-delta) `CVCMC-B01`
 
@@ -7746,6 +7756,8 @@ is what the test proves.
 
 - [A queue task says what it is, where it came from and what answers it](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it) `BRDPS-B32`
 
+- [A reader asks the board for the tickets open, those resolved lately, at most a number, and is told how many were left out](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it) `BRDPS-B33`
+
 - [The board names the resources it carries](layers/infra.md#rsrcp--resources--the-contracts-the-perspectives-share) `RSRCP-B01`
 
 - [Every contract has its schema](layers/infra.md#rsrcp--resources--the-contracts-the-perspectives-share) `RSRCP-B03`
@@ -7885,6 +7897,8 @@ is what the test proves.
 - [The notes go to the ledger the project declares, authenticated by its token over https, else to origin](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo) `CMSTC-B06`
 
 - [Notes older than the ledger keeps, or of commits gone, are dropped and the notes' history rewritten](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo) `CMSTC-B07`
+
+- [A read of the forge or of the remote that gets no answer gives up after the network timeout](layers/infra.md#cmstc--commitstatus--each-gates-outcome-as-a-commit-status-on-github-gitea-and-forgejo) `CMSTC-B08`
 
 - [Generic suffixes are dropped unless they are the whole name](layers/infra.md#cdgnc--codegenerator--the-short-stable-identity-code-suggested-for-a-units-name) `CDGNC-B01`
 
@@ -8297,6 +8311,8 @@ is what the test proves.
 - [Native tools denied with no files tools are warned](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B54`
 
 - [A screen layer whose dialect reads imports but not their names is told of, when a navigation gate is declared](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B55`
+
+- [The map's cache turned off is told of](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B56`
 
 - [Events waiting for the hook are warned](layers/infra.md#obhlt--outboxhealth--the-doctor-warns-of-card-events-the-hook-did-not-take) `OBHLT-B01`
 
@@ -10052,6 +10068,8 @@ is what the test proves.
 
 - [A save keeps only what the evidence changed](layers/mapa.md#grprg-b21--a-save-keeps-only-what-the-evidence-changed) `GRPRG-B21`
 
+- [A read map is kept in the machine state, and read from there while its sources stay as they were](layers/mapa.md#grprg-b22--a-read-map-is-kept-in-the-machine-state-and-read-from-there-while-its-sources-stay-as-they-were) `GRPRG-B22`
+
 - [With code as the anchor a code file tests through its own name](layers/mapa.md#tsunt-b01--with-code-as-the-anchor-a-code-file-tests-through-its-own-name) `TSUNT-B01`
 
 - [With the spec as the anchor the code path gives the variables](layers/mapa.md#tsunt-b02--with-the-spec-as-the-anchor-the-code-path-gives-the-variables) `TSUNT-B02`
@@ -10463,6 +10481,8 @@ is what the test proves.
 - [The pairs not come back are one line each, said by check and the doctor](layers/spec.md#brprb-b13--the-pairs-not-come-back-are-one-line-each-said-by-check-and-the-doctor) `BRPRB-B13`
 
 - [A pattern fetches the branches under it and prunes the ones the remote deleted](layers/spec.md#brprb-b14--a-pattern-fetches-the-branches-under-it-and-prunes-the-ones-the-remote-deleted) `BRPRB-B14`
+
+- [Whether a commit carries a branch content is asked of git once per pair of commits, and kept](layers/spec.md#brprb-b15--whether-a-commit-carries-a-branch-content-is-asked-of-git-once-per-pair-of-commits-and-kept) `BRPRB-B15`
 
 - [--dry lists each wrong code with the code that replaces it, and what no rule fixes apart, writing nothing](layers/spec.md#cdfxc-b01----dry-lists-each-wrong-code-with-the-code-that-replaces-it-and-what-no-rule-fixes-apart-writing-nothing) `CDFXC-B01`
 

@@ -11,6 +11,7 @@ package cistatus
 import (
 	"bufio"
 	"bytes"
+	"context"
 	"encoding/base64"
 	"encoding/json"
 	"errors"
@@ -188,8 +189,20 @@ func Publish(t Target, sha string, statuses []Status) error {
 
 // GH runs `gh api` for a read with no token, on GitHub; a test replaces it.
 var GH = func(path string) ([]byte, error) {
-	return exec.Command("gh", "api", "--paginate", path).Output()
+	ctx, cancel := context.WithTimeout(context.Background(), NetworkTimeout)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, "gh", "api", "--paginate", path)
+	cmd.WaitDelay = 2 * time.Second
+	out, err := cmd.Output()
+	if ctx.Err() != nil {
+		return out, fmt.Errorf("no answer in %s", NetworkTimeout)
+	}
+	return out, err
 }
+
+// NetworkTimeout is how long a read of the forge or of the remote waits: a panel that asks
+// the CI must not hang on a network that does not answer.
+var NetworkTimeout = 20 * time.Second
 
 // Read is the latest status of each context of a commit that starts with prefix.
 func Read(t Target, sha, prefix string) ([]Status, error) {
@@ -308,7 +321,14 @@ func git(root string, stdin []byte, args ...string) ([]byte, error) {
 }
 
 func gitEnv(root string, env []string, stdin []byte, args ...string) ([]byte, error) {
-	cmd := exec.Command("git", append([]string{"-C", root, "-c", "user.name=anchors", "-c", "user.email=anchors@localhost"}, args...)...)
+	return gitEnvCtx(context.Background(), root, env, stdin, args...)
+}
+
+func gitEnvCtx(ctx context.Context, root string, env []string, stdin []byte, args ...string) ([]byte, error) {
+	cmd := exec.CommandContext(ctx, "git", append([]string{"-C", root, "-c", "user.name=anchors", "-c", "user.email=anchors@localhost"}, args...)...)
+	// git's helper (git-remote-http) outlives a killed git and holds the pipe: the read waits
+	// no longer than this for it.
+	cmd.WaitDelay = 2 * time.Second
 	if stdin != nil {
 		cmd.Stdin = bytes.NewReader(stdin)
 	}
@@ -330,8 +350,15 @@ var basicAuthRE = regexp.MustCompile(`(?i)basic [A-Za-z0-9+/=]+`)
 func redact(s string) string { return basicAuthRE.ReplaceAllString(s, "basic ***") }
 
 // remoteGit runs git with what reaching the remote needs.
+// A fetch — a read — waits NetworkTimeout for an answer; a push, the CI's write, waits as
+// long as it takes.
 func remoteGit(root string, r Remote, args ...string) ([]byte, error) {
-	return gitEnv(root, r.env(), nil, args...)
+	if len(args) == 0 || args[0] != "fetch" {
+		return gitEnv(root, r.env(), nil, args...)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), NetworkTimeout)
+	defer cancel()
+	return gitEnvCtx(ctx, root, r.env(), nil, args...)
 }
 
 // WriteNote keeps content as the note of commit sha, replacing the one it had.

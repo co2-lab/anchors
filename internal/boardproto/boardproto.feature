@@ -2,7 +2,7 @@
 # @anchors
 #   code: BRFTC
 #   ref: BRDPS
-#   updated_at: 2026-12-14
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @BRDPS
@@ -55,3 +55,9 @@ Feature: BoardProtocol — the project's work in one shape, whatever backend hol
     Given a judgment task of guidance-honored on AGENTS.md with a long reason, and a task from a changed spec
     When they become tickets
     Then the first is a judgment of guidance-honored from a gate, with its action, command, file, since and a capped brief, and the second a change from watch
+
+  @BRDPS-B33 @unit-level
+  Scenario: A reader asks the board for the tickets open, those resolved lately, at most a number, and is told how many were left out
+    Given a board with two open tickets and two resolved, one an hour ago and one a month ago
+    When it is filtered open, then open and resolved within a day, then with a limit of one
+    Then the open ones stay; the one resolved within the day joins them; the limit keeps one; each time the rest are counted as omitted

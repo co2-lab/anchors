@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CLMNC
-  updated_at: 2026-11-19
+  updated_at: 2026-12-25
   layer: comando
 -->
 # CliMain — the entry point that stamps the build identity, prints a failure once and turns it into the exit code the hooks read
@@ -39,6 +39,7 @@ any other failure exits 1.
 | `CLMNC-B03` | The build version reaches the version the CLI reports and the generator the map records; a build without link-time values reports the development identity. |
 | `CLMNC-B04` | An unknown key that the migration renames, in a configuration of an older format, is reported as renamed, with the advice to run `anchors migrate`. |
 | `CLMNC-B05` | A command that ends with an exit code exits with it, printing nothing more; the exit code — 0, the command's own, 3 for a file not governed, 1 otherwise — is the one the record of a long command's run is closed with. (`exitCodeOf`) |
+| `CLMNC-B06` | `ANCHORS_CPUPROFILE=<file>` writes a CPU profile of the command, `ANCHORS_MEMPROFILE=<file>` a profile of what it allocated, when it ends — read with `go tool pprof <binary> <file>`: what a slow or heavy command spends is measured on the project where it is slow. Neither set, nothing is measured. A file that cannot be written measures nothing and fails nothing. (`startProfile`) |
 
 ## Invariants
 

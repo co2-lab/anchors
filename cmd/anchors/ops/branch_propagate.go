@@ -158,27 +158,98 @@ func propagationOf(root, remote string, f *config.BranchFlow, key, from, to stri
 // contentCarried says whether one of the commits given already holds src's content: the merge
 // of src into it, in memory, conflicts in nothing and leaves its tree as it is. It is how a
 // branch merged by squash or cherry-pick comes back.
+// The answer is kept by the two commits in `.anchors/cache/carried.json`: it cannot change
+// while they are the same, and each merge in memory costs seconds on a large repository
+// (reported from a project: a `branch flow --json` over the hotfix branches took 44 s).
 var contentCarried = func(root, src string, contains []string) bool {
+	cache := loadCarried(root)
+	defer cache.save()
+	srcSHA, _ := gitOutput(root, "rev-parse", src+"^{commit}")
 	for _, c := range contains {
-		tree, err := gitOutput(root, "rev-parse", c+"^{tree}")
-		if err != nil {
+		cSHA, _ := gitOutput(root, "rev-parse", c+"^{commit}")
+		key := strings.TrimSpace(cSHA) + ":" + strings.TrimSpace(srcSHA)
+		if known, ok := cache.get(key); ok {
+			if known {
+				return true
+			}
 			continue
 		}
-		cmd, done, err := mergeTreeCmd(root, "--write-tree", "--no-messages", c, src)
-		if err != nil {
-			continue
-		}
-		out, err := cmd.Output()
-		done()
-		if err != nil {
-			continue // a conflict, or a git older than 2.38: not told carried
-		}
-		merged := string(out)
-		if first, _, _ := strings.Cut(strings.TrimSpace(merged), "\n"); first == strings.TrimSpace(tree) {
+		carried := mergeCarries(root, src, c)
+		cache.put(key, carried)
+		if carried {
 			return true
 		}
 	}
 	return false
+}
+
+// mergeCarries says whether the merge of src into c, in memory, conflicts in nothing and
+// leaves c's tree as it is.
+func mergeCarries(root, src, c string) bool {
+	tree, err := gitOutput(root, "rev-parse", c+"^{tree}")
+	if err != nil {
+		return false
+	}
+	cmd, done, err := mergeTreeCmd(root, "--write-tree", "--no-messages", c, src)
+	if err != nil {
+		return false
+	}
+	out, err := cmd.Output()
+	done()
+	if err != nil {
+		return false // a conflict, or a git older than 2.38: not told carried
+	}
+	first, _, _ := strings.Cut(strings.TrimSpace(string(out)), "\n")
+	return first == strings.TrimSpace(tree)
+}
+
+// carriedCache is the kept answers of mergeCarries, by the two commits' ids.
+type carriedCache struct {
+	path    string
+	known   map[string]bool
+	changed bool
+}
+
+func loadCarried(root string) *carriedCache {
+	c := &carriedCache{path: filepath.Join(root, ".anchors", "cache", "carried.json"), known: map[string]bool{}}
+	if b, err := os.ReadFile(c.path); err == nil {
+		_ = json.Unmarshal(b, &c.known) // @resilient: a cache that does not read is asked again
+	}
+	return c
+}
+
+func (c *carriedCache) get(key string) (bool, bool) {
+	if strings.HasPrefix(key, ":") || strings.HasSuffix(key, ":") {
+		return false, false // a commit that did not resolve is never kept
+	}
+	v, ok := c.known[key]
+	return v, ok
+}
+
+func (c *carriedCache) put(key string, v bool) {
+	if strings.HasPrefix(key, ":") || strings.HasSuffix(key, ":") {
+		return
+	}
+	c.known[key] = v
+	c.changed = true
+}
+
+func (c *carriedCache) save() {
+	if !c.changed {
+		return
+	}
+	b, err := json.Marshal(c.known)
+	if err != nil || os.MkdirAll(filepath.Dir(c.path), 0o755) != nil {
+		return
+	}
+	tmp, err := os.CreateTemp(filepath.Dir(c.path), ".carried-*.json")
+	if err != nil {
+		return
+	}
+	_, werr := tmp.Write(b)
+	if cerr := tmp.Close(); werr != nil || cerr != nil || os.Rename(tmp.Name(), c.path) != nil {
+		_ = os.Remove(tmp.Name())
+	}
 }
 
 // patternBranches are the branches a pattern source matches, sorted: the remote's branches,

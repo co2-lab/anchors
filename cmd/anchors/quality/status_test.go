@@ -393,6 +393,10 @@ func TestStatusChangesNothing(t *testing.T) {
 	snapshot := func() map[string]string {
 		m := map[string]string{}
 		filepath.WalkDir(dir, func(p string, d os.DirEntry, err error) error {
+			// The map's read kept for the next command is this machine's, not the project's.
+			if err == nil && d.IsDir() && d.Name() == "cache" && filepath.Base(filepath.Dir(p)) == ".anchors" {
+				return filepath.SkipDir
+			}
 			if err == nil && !d.IsDir() {
 				b, _ := os.ReadFile(p)
 				m[p] = string(b)

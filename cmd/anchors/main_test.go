@@ -131,3 +131,26 @@ func TestExitCodeOf(t *testing.T) {
 		}
 	}
 }
+
+func TestAProfileIsWrittenWhenAsked(t *testing.T) {
+	t.Run("CLMNC-B06: A command measures what it spends when asked, on the project where it is slow", func(t *testing.T) {})
+	dir := t.TempDir()
+	cpu, mem := filepath.Join(dir, "cpu"), filepath.Join(dir, "mem")
+	t.Setenv("ANCHORS_CPUPROFILE", cpu)
+	t.Setenv("ANCHORS_MEMPROFILE", mem)
+	startProfile()()
+	for _, f := range []string{cpu, mem} {
+		if fi, err := os.Stat(f); err != nil || fi.Size() == 0 {
+			t.Errorf("%s is written: %v", f, err)
+		}
+	}
+	t.Setenv("ANCHORS_CPUPROFILE", "")
+	t.Setenv("ANCHORS_MEMPROFILE", "")
+	if err := os.Remove(cpu); err != nil {
+		t.Fatal(err)
+	}
+	startProfile()()
+	if _, err := os.Stat(cpu); !os.IsNotExist(err) {
+		t.Error("nothing measured when not asked")
+	}
+}

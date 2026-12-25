@@ -1,6 +1,6 @@
 <!-- @anchors
   code: BRDPS
-  updated_at: 2026-12-14
+  updated_at: 2026-12-25
   layer: infra
 -->
 # BoardProtocol — the project's work in one shape, whatever backend holds it
@@ -41,6 +41,7 @@ work, the unit code, the plan phase, the gate — carries the `anchors:` prefix.
 | `BRDPS-B05` | A local issue is a ticket `issue:<path>`: its folder the state (`future`, `to-do`, `in-progress`, `done`), its title the name, its bullets the kind (`decision`, else `finding`), the gate, the target and the date; an open issue a person owns waits for input. (`FromIssues`) |
 | `BRDPS-B06` | Two reads of the same state are the same document: tickets ordered by id, plans by path, phases by code. (`Sort`) |
 | `BRDPS-B07` | An action's answer names the protocol, the action and the mode, the ticket it acted on — or none —, the preference asked with whether it was honored, where a delivery was recorded, and what the backend said; it is written as indented JSON. (`Action`, `NewAction`, `Preference`) |
+| `BRDPS-B33` | A reader asks the board for part of its tickets (`board --open --resolved-since 7d --limit N`): with --open the tickets not resolved are kept; --resolved-since adds those resolved within the window — by `resolved`, or `updated` when it has none; a time that does not read keeps the ticket —; --limit caps how many, in the board's order. The tickets left out are counted in `anchors:omitted`; no filter keeps every ticket and writes no count. (`Board.Filter`) |
 
 ## Errors
 

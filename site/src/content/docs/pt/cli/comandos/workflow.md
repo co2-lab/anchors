@@ -62,5 +62,6 @@ Comandos da mesma família — o que distingue cada um:
 | [`anchors answer`](/pt/docs/cli/commands/answer/) | Record a person's answer to a card's question; the card no longer waits for a person |
 | [`anchors workflow-guard`](/pt/docs/cli/commands/workflow-guard/) | Undo a column label a person put on an issue when its flow has no move to that column |
 | [`anchors progress`](/pt/docs/cli/commands/progress/) | Track the project's demands, stages and weighted tasks in anchors.progress.md |
+| [`anchors panel`](/pt/docs/cli/commands/panel/) | Write in one process what a project's panel reads: board, checks, runs, branches, progress, roadmap |
 
 <!-- cli-reference:end -->

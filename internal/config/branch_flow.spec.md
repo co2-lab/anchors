@@ -1,6 +1,6 @@
 <!-- @anchors
   code: BFSBR
-  updated_at: 2026-12-08
+  updated_at: 2026-12-25
   layer: config
 -->
 # BranchFlow — which branch merges into which, and which branches take no commit
@@ -62,4 +62,4 @@ commands that confront a merge or a commit read this unit (`anchors branch`).
 | Code | Condition | Result | Why |
 | --- | --- | --- | --- |
 | `BFSBR-E01` | A pattern of `merges`, `protected` or `transitions` is neither a glob nor a regular expression, or a transition lacks `from`, `to` or `label`. | The configuration does not load, naming `branch_flow` and the pattern or the transition. | A pattern matching nothing would leave the flow it guards unguarded. |
-| `BFSBR-E02` | `propagate` names a pattern as a destination, a branch propagating to itself, a pattern source that does not say its mode, an entry with no destination, a mode other than `warn` or `required`, a key the entry does not know, or a window (`propagate_within`, `within`) that is no number of days nor duration. | The configuration does not load, naming `branch_flow` and what is wrong. |
+| `BFSBR-E02` | `propagate` names a pattern as a destination, a branch propagating to itself, a pattern source that does not say its mode, an entry with no destination, a mode other than `warn` or `required`, a key the entry does not know, or a window (`propagate_within`, `within`) that is no number of days nor duration — a window reads as `Nd` or a Go duration, the form a command's flag takes too (`ParseWindow`). | The configuration does not load, naming `branch_flow` and what is wrong. |

@@ -46,8 +46,9 @@ import (
 // Sem ele o comando falharia onde a varredura funcionaria — e um board que não sobe é
 // pior que um board com alguns segundos de atraso.
 func newBoardCmd() *cobra.Command {
-	var root, from string
-	var asJSON bool
+	var root, from, resolvedSince string
+	var asJSON, open bool
+	var limit int
 	cmd := &cobra.Command{
 		Use:   "board",
 		Short: "The project board — published by the pipeline, or served live",
@@ -58,7 +59,15 @@ func newBoardCmd() *cobra.Command {
 
 --json writes the work as one document whatever backend holds it — the local queue and issue
 folders, or the GitHub repository's issues —: its tickets (ForgeFed terms; an agent's execution
-in A2A's task states), the plans and their phases, and the weighted progress.`,
+in A2A's task states), the plans and their phases, and the weighted progress.
+
+A panel that shows the work in hand asks for it alone:
+
+  anchors board --json --open --resolved-since 7d --limit 500
+
+--open keeps the tickets not resolved; --resolved-since adds those resolved in that window
+(a duration: 7d, 48h); --limit caps how many. The board says how many it left out
+(anchors:omitted).`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if !asJSON {
 				return cmd.Help()
@@ -67,15 +76,28 @@ in A2A's task states), the plans and their phases, and the weighted progress.`,
 			if err != nil {
 				return err
 			}
-			b, err := buildBoardFrom(absRoot, from, time.Now())
+			now := time.Now()
+			b, err := buildBoardFrom(absRoot, from, now)
 			if err != nil {
 				return err
 			}
+			f := boardproto.TicketFilter{Open: open, Limit: limit}
+			if resolvedSince != "" {
+				d, err := config.ParseWindow(resolvedSince)
+				if err != nil {
+					return fmt.Errorf("--resolved-since: %w", err)
+				}
+				f.ResolvedSince = now.Add(-d)
+			}
+			b.Filter(f)
 			return b.Write(os.Stdout)
 		},
 	}
 	cmd.Flags().StringVar(&root, "root", ".", "project root")
 	cmd.Flags().BoolVar(&asJSON, "json", false, "write the board in the protocol anchors.board/v1")
+	cmd.Flags().BoolVar(&open, "open", false, "keep only the tickets not resolved")
+	cmd.Flags().StringVar(&resolvedSince, "resolved-since", "", "keep too the tickets resolved within this duration (7d, 48h)")
+	cmd.Flags().IntVar(&limit, "limit", 0, "keep at most this many tickets (0: all)")
 	cmd.Flags().StringVar(&from, "from", "", "github mode: read the cards from a board.json the collection already wrote (the pipeline's), instead of collecting them again")
 	cmd.AddCommand(newBoardServeCmd())
 	return cmd

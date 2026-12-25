@@ -74,6 +74,7 @@ anchors check [flags]
 | `--map` |  | path to the map |
 | `--no-cache` |  | runs every project tool, even one whose gate keeps its verdict over the same inputs (`cache:`) |
 | `--no-record` |  | report only: neither stamps the map nor opens issues |
+| `--offline` |  | with --last --ci: give the CI's result this machine last read, with when (readAt), asking the forge nothing |
 | `--only-blocking` |  | list only the findings that bar, and only the gates that have them |
 | `--only-issues` |  | omits from the table the gates that passed everything and left no pending item (the total remains in the footer) |
 | `--phase` |  | enforces only the gates of this phase (pre-commit\|pre-push\|ci\|manual) |

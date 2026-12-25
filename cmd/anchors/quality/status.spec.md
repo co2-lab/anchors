@@ -1,6 +1,6 @@
 <!-- @anchors
   code: PRSTP
-  updated_at: 2026-10-12
+  updated_at: 2026-12-25
   layer: comando
 -->
 # ProjectStatus — where the project stands in the cycle, and the one next step
@@ -66,7 +66,7 @@ It is read by a person and by an agent alike, and it changes nothing.
 
 | Rule | Boundary | Why |
 | --- | --- | --- |
-| `PRSTP-X01` | Status leaves the project as it found it: no file is created, changed or removed. | It is the question asked before deciding anything; answering it must not be a step of the cycle. |
+| `PRSTP-X01` | Status leaves the project as it found it: no file is created, changed or removed. The read of the map it keeps for the next command, in `.anchors/cache/`, is this machine's, not the project's. | It is the question asked before deciding anything; answering it must not be a step of the cycle. |
 
 ## Errors
 

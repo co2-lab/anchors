@@ -90,3 +90,9 @@ Feature: BranchPropagate — what a branch must carry back, refused when it is o
     Given a remote with hotfix/a and hotfix/c, then hotfix/a deleted on it
     When the sources are fetched each time
     Then the hotfixes are read, then hotfix/c alone
+
+  @BRPRB-B15 @unit-level
+  Scenario: Whether a commit carries a branch content is asked of git once per pair of commits, and kept
+    Given a copy whose production branch has commits the develop branch lacks
+    When whether develop carries production is asked, and the answer kept is then changed by hand
+    Then the answer is kept by the two ids, and the next ask reads the kept one

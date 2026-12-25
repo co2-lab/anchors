@@ -82,7 +82,10 @@ A flow says which cards it takes — ` + "`applies_to: { kinds: [...], labels: [
 Outside github mode the board's current state is ` + "`anchors.board.yaml`" + `, versioned at the root and
 kept by Anchors: each card's flow and column, since when, the columns it passed through, who
 claimed it, what holds it, the question it asks and the answer. Read it — or ` + "`anchors board --json`" + `,
-built from it — before moving a card. Two branches merge it card by card (` + "`anchors install-hooks`" + `
+built from it — before moving a card. A reader that shows the work in hand asks for it alone:
+` + "`anchors board --json --open --resolved-since 7d --limit 500`" + ` keeps the tickets not resolved
+and those resolved in the window, at most 500, and counts the rest in ` + "`anchors:omitted`" + `.
+Two branches merge it card by card (` + "`anchors install-hooks`" + `
 registers the driver).
 
   anchors move <card> <column|transition> [--as agent|human] [--comment "…"] [--json]

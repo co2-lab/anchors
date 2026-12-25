@@ -2,7 +2,7 @@
 # @anchors
 #   code: MNFTM
 #   ref: CLMNC
-#   updated_at: 2026-11-19
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @CLMNC
@@ -40,3 +40,9 @@ Feature: CliMain — the entry point that stamps the build identity, prints a fa
     Given no error, a command ending with code 2, a file not governed, and another error
     When the exit code is read for each
     Then it is 0, 2, 3 and 1
+
+  @CLMNC-B06 @unit-level
+  Scenario: A command measures what it spends when asked, on the project where it is slow
+    Given the two variables naming files
+    When a command starts and ends
+    Then both profiles are written; with neither variable, nothing is

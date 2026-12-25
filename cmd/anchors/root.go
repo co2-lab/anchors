@@ -17,6 +17,7 @@ import (
 	"github.com/co2-lab/anchors/cmd/anchors/governance"
 	"github.com/co2-lab/anchors/cmd/anchors/mapcmd"
 	"github.com/co2-lab/anchors/cmd/anchors/ops"
+	"github.com/co2-lab/anchors/cmd/anchors/panel"
 	"github.com/co2-lab/anchors/cmd/anchors/quality"
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/i18n"
@@ -71,11 +72,15 @@ propagates changes, runs the quality gates and reports the project's health.`,
 			// `doctor`, o dado já teria ido.
 			// A hidden command is called by a machine — the agent's hook, the watcher's loop —,
 			// and nobody reads its output to see a notice.
-			if !cmd.Hidden {
+			if !cmd.Hidden && !panel.Nested {
 				common.NoticeTelemetry(cmd)
 			}
 			if err := refuseIfFrozen(cmd); err != nil {
 				return err
+			}
+			// A part of `anchors panel` is the panel's run, not one of its own.
+			if panel.Nested {
+				return nil
 			}
 			// A long command records its run, for the monitor.
 			flow.BeginOwnRun(cmd)
@@ -89,6 +94,7 @@ propagates changes, runs the quality gates and reports the project's health.`,
 	quality.Register(root)
 	flow.Register(root)
 	ops.Register(root)
+	panel.Register(root, newRootCmd)
 
 	return root
 }

@@ -133,6 +133,7 @@ same diagnosis and sorted into the same report.
 | `DCTRO-B48` | A project with an `.mcp.json` whose `mcpServers` run no `anchors mcp` is a `mcp-not-offered` note, saying the entry to add — unless its Claude Code settings recommend the Anchors plugin, which brings the server. With no `.mcp.json`, or one that cannot be read, nothing is said. (`checkMCPOffered`) |
 | `DCTRO-B47` | A dialect, `dialect:` or a named one, whose `tests:` declares a `pattern` or a `script` and no `case_template` is a `case-template-missing` note: `anchors rule add` then leaves the test case to write. It says the placeholders and an example. (`checkCaseTemplate`) |
 | `DCTRO-B46` | A progress file of format v1 is a warning `progress-format-v1`: it still reads, converted when loaded, and `anchors migrate` writes it with the codes, recording old → new. (`checkLooseDemands`) |
+| `DCTRO-B56` | With `ANCHORS_MAP_CACHE=off`, the doctor tells, as an info, that the map's cache is off — each command parses the whole map — and how to turn it on again. (`checkMapCache`) |
 
 ## Invariants
 

@@ -1,6 +1,6 @@
 <!-- @anchors
   code: GRPRG
-  updated_at: 2026-12-17
+  updated_at: 2026-12-25
   layer: mapa
 -->
 # GraphPersistence — saving and loading the map file without churn and without partial reads
@@ -56,6 +56,7 @@ understood.
 | `GRPRG-B19` | Compacting folds the deltas into the base, removes them and the emptied folder, and says how many it folded; with none it folds nothing. (`CompactSignals`) |
 | `GRPRG-B20` | The base and every file under the deltas folder are the map's signals; the folder of a map elsewhere sits beside it. (`IsSignalsPath`, `SignalsDirFor`) |
 | `GRPRG-B21` | A save keeps only what the evidence changed: a node whose line differs from what the layers hold only in when it was ingested keeps the held line, and a suite's time that moved less than twice or half keeps the held time; any other change keeps the new line and its time — so `ingested_at` reads as when the node's evidence last changed. A capture test keeps its new time of ingestion, read as when it last ran. A save that only ingested again writes nothing. (`SettleSignals`, `FreshSignals`) |
+| `GRPRG-B22` | A map read is kept in the machine state (`.anchors/cache/map.gob` beside the map) — the map as parsed and its signals laid —, under a key of its sources: the map, the signals file and each delta by name, size and modification time, with the release, the format and the binary itself by size and time. A read whose key is the kept one reads from there; any change of a source, a new delta, another release reads afresh and keeps it again. A cache that does not read or cannot be written is no failure; `ANCHORS_MAP_CACHE=off` turns it off. (`Load`, `sourceKey`) |
 
 ## Invariants
 

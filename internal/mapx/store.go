@@ -168,7 +168,18 @@ func splitHead(b []byte) ([]byte, []byte) {
 }
 
 // Load lê um grafo existente do disco, with the signals kept beside it.
+// A read is kept in `.anchors/cache/` for the next, while its sources stay as they were
+// (cache.go).
 func Load(path string) (*Graph, error) {
+	key, keyed := "", false
+	if !cacheDisabled() {
+		key, keyed = sourceKey(path)
+	}
+	if keyed {
+		if g, signals, ok := loadCached(path, key); ok {
+			return settleRead(&g, signals, path)
+		}
+	}
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err
@@ -177,7 +188,19 @@ func Load(path string) (*Graph, error) {
 	if err != nil {
 		return nil, err
 	}
-	return LoadBytesWithSignals(data, OverlaySignals(base, deltas), path)
+	signals := OverlaySignals(base, deltas)
+	if !keyed {
+		return LoadBytesWithSignals(data, signals, path)
+	}
+	var g Graph
+	if err := yaml.Unmarshal(data, &g); err != nil {
+		return nil, err
+	}
+	if err := ConfereFormato(path, g.Version); err != nil {
+		return nil, err
+	}
+	storeCached(path, key, g, signals)
+	return settleRead(&g, signals, path)
 }
 
 // LoadPrevious reads the map a rebuild starts from: what it keeps — stamps, judgments,
@@ -247,12 +270,21 @@ func LoadBytesWithSignals(data, signals []byte, name string) (*Graph, error) {
 	if err := ConfereFormato(path, g.Version); err != nil {
 		return nil, err
 	}
-	keys := resolveKeys(&g)
-	if err := attachSignals(&g, signals, keys, SignalsFileFor(path)); err != nil {
+	return settleRead(&g, signals, path)
+}
+
+// settleRead completes a map as read: its edges under the nodes' ids, and its signals on
+// its nodes.
+func settleRead(g *Graph, signals []byte, path string) (*Graph, error) {
+	if err := ConfereFormato(path, g.Version); err != nil {
 		return nil, err
 	}
-	dropEmptySignals(&g)
-	return &g, nil
+	keys := resolveKeys(g)
+	if err := attachSignals(g, signals, keys, SignalsFileFor(path)); err != nil {
+		return nil, err
+	}
+	dropEmptySignals(g)
+	return g, nil
 }
 
 // graphHeader opens the map file.

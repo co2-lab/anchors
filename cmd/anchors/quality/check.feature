@@ -2,7 +2,7 @@
 # @anchors
 #   code: CHFTA
 #   ref: CGPCH
-#   updated_at: 2026-12-24
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @CGPCH
@@ -907,3 +907,9 @@ Feature: CheckGatePipeline — confronts the map's nodes against the declared ga
     When the pending judgments of a, b and c are split
     Then a and c bar the change, b is counted as pending before it
     And with a base whose map cannot be read all three bar
+
+  @CGPCH-B133 @unit-level
+  Scenario: The CI's result read is kept by commit, and given offline or when the forge does not answer, with when it was read
+    Given the CI results of 25 commits read one after the other
+    When the kept result of each is asked
+    Then the last 20 are kept with when they were read; the 5 oldest are gone

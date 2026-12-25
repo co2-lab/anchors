@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -289,5 +290,34 @@ func TestPruneNotes(t *testing.T) {
 	}
 	if _, ok := ReadNote(reader, gone); ok {
 		t.Error("the gone commit's note is gone")
+	}
+}
+
+func TestARemoteThatDoesNotAnswerIsGivenUp(t *testing.T) {
+	t.Run("CMSTC-B08: A read of the forge or of the remote that gets no answer gives up after the network timeout", func(t *testing.T) {})
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer ln.Close()
+	go func() {
+		for {
+			c, err := ln.Accept()
+			if err != nil {
+				return
+			}
+			defer c.Close() // held open, never answered
+		}
+	}()
+	root := t.TempDir()
+	if out, err := exec.Command("git", "-C", root, "init", "-q").CombinedOutput(); err != nil {
+		t.Fatalf("%v %s", err, out)
+	}
+	defer func(old time.Duration) { NetworkTimeout = old }(NetworkTimeout)
+	NetworkTimeout = 500 * time.Millisecond
+	start := time.Now()
+	err = FetchNotes(root, Remote{URL: "http://" + ln.Addr().String() + "/r.git"})
+	if err == nil || time.Since(start) > 10*time.Second {
+		t.Errorf("the fetch gives up: %v after %s", err, time.Since(start))
 	}
 }

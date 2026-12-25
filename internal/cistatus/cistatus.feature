@@ -2,7 +2,7 @@
 # @anchors
 #   code: CSFTC
 #   ref: CMSTC
-#   updated_at: 2026-12-17
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @CMSTC
@@ -55,3 +55,9 @@ Feature: CommitStatus — each gate's outcome as a commit status, on GitHub, Git
     Given fifty writes of notes on an old and a recent commit, and a note of a commit since collected
     When the notes are pruned with no keep, then keeping 90 days
     Then nothing goes with no keep; then the old and the gone notes go, the recent stays, and the notes' history is one commit
+
+  @CMSTC-B08 @unit-level
+  Scenario: A read of the forge or of the remote that gets no answer gives up after the network timeout
+    Given a remote that accepts the connection and never answers
+    When the notes are fetched from it with a short timeout
+    Then the fetch fails within the timeout instead of waiting

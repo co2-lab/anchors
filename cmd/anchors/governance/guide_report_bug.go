@@ -36,6 +36,14 @@ Signs it is the PROJECT — not a bug, do not report it:
 In doubt, reproduce it in a scratch directory with a made-up minimal ` + "`anchors.yaml`" + `: if it
 reproduces there, it is Anchors.
 
+A command that is SLOW or HEAVY on the project is measured there, and the profile — not the
+project — goes into the report:
+
+    ANCHORS_CPUPROFILE=cpu.out ANCHORS_MEMPROFILE=mem.out anchors <command>
+    go tool pprof -top <path of the anchors binary> cpu.out
+
+The profile names Anchors' functions and the time each took, never the project's files.
+
 ## How to report
 
 1. Reduce it to a MINIMAL CASE, made up: the smallest anchors.yaml, files and commands that

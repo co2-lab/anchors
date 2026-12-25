@@ -3633,7 +3633,7 @@ func TestPrintCICheck(t *testing.T) {
 		return []byte(`[{"context":"anchors/unit","state":"failure","description":"blocks · pass 2 · fail 1 · diverge 0 · pending 0 · judge 0","updated_at":"2026-12-14T10:00:00Z"},{"context":"anchors/check","state":"failure","updated_at":"2026-12-14T10:00:01Z"},{"context":"lint","state":"success"}]`), nil
 	}
 	js := captureStdout(t, func() {
-		if err := printCICheck(root, true); err != nil {
+		if err := printCICheck(root, true, false); err != nil {
 			t.Error(err)
 		}
 	})
@@ -3641,9 +3641,24 @@ func TestPrintCICheck(t *testing.T) {
 	if err := json.Unmarshal([]byte(js), &lc); err != nil || lc.Source != "ci" || lc.Passed || len(lc.Gates) != 1 || lc.Gates[0].Fail != 1 || !lc.Gates[0].Blocking {
 		t.Errorf("the gates with their counts, not passed: %v %+v", err, lc)
 	}
+	// The result read is kept: a forge that does not answer, or --offline, gives it, with when.
+	cistatus.GH = func(string) ([]byte, error) { return nil, errors.New("no answer in 20s") }
+	for _, offline := range []bool{false, true} {
+		var kept LastCheck
+		js := captureStdout(t, func() {
+			_ = captureStderr(t, func() {
+				if err := printCICheck(root, true, offline); err != nil {
+					t.Error(err)
+				}
+			})
+		})
+		if err := json.Unmarshal([]byte(js), &kept); err != nil || kept.ReadAt == "" || len(kept.Gates) != 1 {
+			t.Errorf("offline=%v: the kept result, with readAt: %v %+v", offline, err, kept)
+		}
+	}
 	cistatus.GH = func(string) ([]byte, error) { return []byte(`[]`), nil }
 	var err error
-	_ = captureStderr(t, func() { err = printCICheck(root, true) })
+	_ = captureStderr(t, func() { err = printCICheck(root, true, false) })
 	var ec common.ExitCode
 	if !errors.As(err, &ec) || ec.Code != 4 {
 		t.Errorf("none published exits 4: %v", err)
@@ -3695,7 +3710,7 @@ func TestCINote(t *testing.T) {
 		run(dir, "clone", "-q", "-b", "main", remote, dev)
 		_ = os.WriteFile(filepath.Join(dev, "anchors.yaml"), []byte("version: 6\n"), 0o644)
 		js := captureStdout(t, func() {
-			if err := printCICheck(dev, true); err != nil {
+			if err := printCICheck(dev, true, false); err != nil {
 				t.Error(err)
 			}
 		})
@@ -3740,7 +3755,7 @@ func TestCINote_goesToTheLedger(t *testing.T) {
 	run(dir, "clone", "-q", "-b", "main", origin, dev)
 	_ = os.WriteFile(filepath.Join(dev, "anchors.yaml"), []byte("version: 6\nledger:\n  remote: "+ledger+"\n"), 0o644)
 	js := captureStdout(t, func() {
-		if err := printCICheck(dev, true); err != nil {
+		if err := printCICheck(dev, true, false); err != nil {
 			t.Error(err)
 		}
 	})
@@ -3998,5 +4013,24 @@ func TestMadePending(t *testing.T) {
 	}
 	if b, p := madePending(root, mapPath, "no-such-ref", nil, judged); len(b) != 3 || len(p) != 0 {
 		t.Errorf("a base whose map cannot be read leaves every judgment barring: %d %d", len(b), len(p))
+	}
+}
+
+func TestTheCIResultReadIsKept(t *testing.T) {
+	t.Run("CGPCH-B133: The CI's result read is kept by commit, and given offline or when the forge does not answer, with when it was read", func(t *testing.T) {})
+	root := t.TempDir()
+	at := time.Date(2026, 12, 25, 12, 0, 0, 0, time.UTC)
+	for i := 0; i < 25; i++ {
+		keepCIResult(root, fmt.Sprintf("sha%02d", i), LastCheck{Commit: fmt.Sprintf("sha%02d", i), Source: "ci"}, at.Add(time.Duration(i)*time.Minute))
+	}
+	if _, ok := keptCIResult(root, "sha04"); ok {
+		t.Error("the oldest go past 20")
+	}
+	lc, ok := keptCIResult(root, "sha24")
+	if !ok || lc.Source != "ci" || lc.ReadAt != at.Add(24*time.Minute).Format(time.RFC3339) {
+		t.Errorf("the latest is kept with when it was read: %v %+v", ok, lc)
+	}
+	if _, ok := keptCIResult(root, "sha05"); !ok {
+		t.Error("the 20 latest stay")
 	}
 }

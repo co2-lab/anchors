@@ -49,6 +49,10 @@ type LastCheck struct {
 	// AnchorsVersion is the binary that ran the check: read back from a CI note, it says which
 	// version the CI runs (`anchors brief`).
 	AnchorsVersion string `json:"anchorsVersion,omitempty"`
+	// ReadAt is when the CI's result was read from the forge, for one given from the copy
+	// this machine kept (`check --last --ci --offline`, or a forge that did not answer): its
+	// age is the reader's to judge.
+	ReadAt string `json:"readAt,omitempty"`
 }
 
 // GateCounts are a gate's verdicts by level.

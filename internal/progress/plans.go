@@ -54,11 +54,12 @@ func (f *File) PlanDemand(plan, content, title string) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	markers := placeholderMarkers(f.root)
 	for _, m := range phaseRE().FindAllStringSubmatch(content, -1) {
 		// A phase still titled by the template is not a stage yet: `anchors new plan` seeded
 		// "TODO name of the first phase" into the progress, and its title never followed the
 		// plan (reported from a project). syncPhases adds it once the plan names it.
-		if placeholder(m[2], f.root) {
+		if placeholder(m[2], markers) {
 			continue
 		}
 		stage := m[1]
@@ -72,15 +73,21 @@ func (f *File) PlanDemand(plan, content, title string) (string, error) {
 	return id, nil
 }
 
-// placeholder says whether a phase title is still the template's: it holds one of the
-// project's placeholder markers (TODO by default).
-func placeholder(title, root string) bool {
-	markers := config.DefaultPlaceholderMarkers
+// placeholderMarkers are the project's placeholder markers, read once per pass: read for each
+// phase, the config was loaded again for every phase of every plan (measured on a project:
+// two and a half seconds of a `board --json`).
+func placeholderMarkers(root string) []string {
 	if root != "" {
 		if cfg, err := config.Load(filepath.Join(root, config.DefaultFile)); err == nil {
-			markers = cfg.Placeholders()
+			return cfg.Placeholders()
 		}
 	}
+	return config.DefaultPlaceholderMarkers
+}
+
+// placeholder says whether a phase title is still the template's: it holds one of the
+// project's placeholder markers (TODO by default).
+func placeholder(title string, markers []string) bool {
 	for _, m := range markers {
 		if m != "" && strings.Contains(title, m) {
 			return true
@@ -94,6 +101,7 @@ func placeholder(title, root string) bool {
 // plan is where a phase is named; the progress follows it. A phase still titled by the
 // template, or a plan that cannot be read, changes nothing.
 func syncPhases(root string, f *File) {
+	var markers []string
 	for _, d := range f.Demands {
 		if d.Plan == "" {
 			continue
@@ -105,7 +113,10 @@ func syncPhases(root string, f *File) {
 		for _, m := range phaseRE().FindAllStringSubmatch(string(b), -1) {
 			n, ok := phaseNumber(m[1], d.ID)
 			title := cleanText(m[2])
-			if !ok || title == "" || placeholder(title, root) {
+			if markers == nil {
+				markers = placeholderMarkers(root)
+			}
+			if !ok || title == "" || placeholder(title, markers) {
 				continue
 			}
 			if s := d.stageNumbered(n); s != nil {

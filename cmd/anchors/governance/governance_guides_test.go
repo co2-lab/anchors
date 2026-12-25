@@ -18,6 +18,7 @@ import (
 	"github.com/co2-lab/anchors/cmd/anchors/governance"
 	"github.com/co2-lab/anchors/cmd/anchors/mapcmd"
 	"github.com/co2-lab/anchors/cmd/anchors/ops"
+	"github.com/co2-lab/anchors/cmd/anchors/panel"
 	"github.com/co2-lab/anchors/cmd/anchors/quality"
 	"github.com/co2-lab/anchors/internal/i18n"
 	"github.com/co2-lab/anchors/internal/initx"
@@ -239,6 +240,7 @@ func fullTree() map[string]bool {
 	quality.Register(root)
 	flow.Register(root)
 	ops.Register(root)
+	panel.Register(root, nil)
 	names := map[string]bool{}
 	var walk func(*cobra.Command)
 	walk = func(c *cobra.Command) {

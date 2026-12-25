@@ -110,6 +110,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkMCPOffered(root)...)
 	r.Findings = append(r.Findings, checkNativeDenied(root, cfg)...)
 	r.Findings = append(r.Findings, checkNavImportNames(cfg)...)
+	r.Findings = append(r.Findings, checkMapCache(os.Getenv)...)
 	r.Findings = append(r.Findings, checkProcessFlows(cfg, root)...)
 	r.Findings = append(r.Findings, checkJournalSession(cfg)...)
 	r.Findings = append(r.Findings, checkMemberDoubles(cfg)...)
@@ -1345,4 +1346,13 @@ func checkNavImportNames(cfg *config.Config) []Finding {
 	}
 	sort.Strings(layers)
 	return []Finding{{"nav-imports-whole", Info, "anchors.yaml", i18n.T("health.nav_imports_whole", strings.Join(layers, ", "))}}
+}
+
+// checkMapCache tells when the map's cache is off: every command parses the whole map and lays
+// its signals again, which a large project feels on each one.
+func checkMapCache(env func(string) string) []Finding {
+	if env("ANCHORS_MAP_CACHE") != "off" {
+		return nil
+	}
+	return []Finding{{"map-cache-off", Info, "ANCHORS_MAP_CACHE", i18n.T("health.map_cache_off")}}
 }

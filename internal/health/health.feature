@@ -351,3 +351,9 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     Given a layer tagged screen whose dialect reads imports, and a navigation gate
     When the doctor reads the config, then with import_names declared, then with no navigation gate
     Then it tells of the layer, and then of nothing
+
+  @DCTRO-B56 @unit-level
+  Scenario: The map's cache turned off is told of
+    Given the variable set to off, then unset
+    When the doctor looks
+    Then it tells the cache is off; unset, nothing
