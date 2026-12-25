@@ -95,6 +95,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkSpecSections(g, cfg, root)...)
 	r.Findings = append(r.Findings, checkLooseDemands(root)...)
 	r.Findings = append(r.Findings, checkProgressRequired(cfg, root)...)
+	r.Findings = append(r.Findings, checkJudgmentsUnweighed(cfg, root)...)
 	r.Findings = append(r.Findings, checkSlowOnCommit(cfg)...)
 	r.Findings = append(r.Findings, checkMinVersion(cfg)...)
 	r.Findings = append(r.Findings, checkSignalsUntracked(root)...)
@@ -1033,6 +1034,30 @@ func checkPlanNeeds(g *mapx.Graph) []Finding {
 // counted against nothing, or split in two counts. No gate sees it, since the progress file is
 // confronted only for being intact; the doctor says it once, with the way out. Warn: the
 // progress the project reads is not the one it has.
+// checkJudgmentsUnweighed says, once, that the progress file counts the judgments of each plan
+// but weighs none: a project with judgment gates and a progress file that declared no
+// `progress.weights.judgment`. Info: counting them is the design, weighing them the project's
+// choice.
+func checkJudgmentsUnweighed(cfg *config.Config, root string) []Finding {
+	if root == "" || cfg == nil || cfg.ProgressWeight("judgment") > 0 {
+		return nil
+	}
+	if cfg.Progress != nil {
+		if _, declared := cfg.Progress.Weights["judgment"]; declared {
+			return nil
+		}
+	}
+	if _, err := os.Stat(progress.Path(root)); err != nil {
+		return nil
+	}
+	for _, g := range cfg.Gates {
+		if g.IsJudgment() {
+			return []Finding{{"judgments-unweighed", Info, "progress.weights.judgment", i18n.T("health.judgments_unweighed")}}
+		}
+	}
+	return nil
+}
+
 // checkProgressRequired warns, per requirement of progress.require, of the items older than it
 // that lack what it asks: how many, the first ones, and where the commands that fill them are.
 func checkProgressRequired(cfg *config.Config, root string) []Finding {
@@ -1182,6 +1207,8 @@ var headerKeys = map[string]bool{
 	"parent": true, "reads": true, "writes": true, "caches": true, "revises": true, "frozen": true,
 	"c4-level": true, "c4-element": true, "details": true, "stage": true, "unit": true,
 	"identified_as": true, "obligation_waived": true, "obligation_pending": true,
+	// The codes a whole file repeats the decisions of (scan.extractMentions).
+	"mentions": true,
 	// The predicates an obligation is opened by (`trigger-declared`).
 	"carries": true, "processing": true, "renders": true, "shared-with": true, "retains": true, "transfers": true,
 	// Gherkin's own directive, which a feature's comment block carries.

@@ -65,6 +65,35 @@
         "type": "string"
       },
       "description": "The progress groups it falls in, inherited ones counted, in tree order."
+    },
+    "tally": {
+      "type": "object",
+      "description": "Of a task that counts many items of its demand — the judgments of its plan's units —: the open and answered items and the weight of one. Its weight is every item's; the answered items' is done.",
+      "required": [
+        "kind",
+        "open",
+        "answered",
+        "each"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "judgment"
+          ]
+        },
+        "open": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "answered": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "each": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
     }
   }
 }

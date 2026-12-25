@@ -325,6 +325,12 @@ func (d *Document) tasksAndActuals(f *progress.File) {
 		if t.State == progress.Cancelled {
 			return
 		}
+		if t.Tally != nil {
+			done, all := progress.Totals([]*progress.Task{t})
+			s.all, s.done = s.all+all, s.done+done
+			s.open = s.open || t.Tally.Open > 0
+			return
+		}
 		s.all += t.Weight
 		switch t.State {
 		case progress.Done:
@@ -450,6 +456,11 @@ func workTaskOf(dm *progress.Demand, t *progress.Task, phase string, groups []st
 		wt.StartedAt = at
 	case progress.Done:
 		wt.DoneAt = at
+	}
+	if t.Tally != nil {
+		_, all := progress.Totals([]*progress.Task{t})
+		wt.Weight = all
+		wt.Tally = &boardproto.TaskTally{Kind: t.Tally.Kind, Open: t.Tally.Open, Answered: t.Tally.Answered, Each: t.Weight}
 	}
 	return wt
 }

@@ -224,6 +224,10 @@
         "type": "string"
       },
       "description": "The progress groups of the phase the card works, inherited ones counted, in tree order."
+    },
+    "anchors:task": {
+      "$ref": "https://anchors.co2lab.io/protocols/anchors.task.v1.schema.json",
+      "description": "Of a progress ticket (progress:<id>, kind progress): the task itself, as the roadmap lists it."
     }
   }
 }

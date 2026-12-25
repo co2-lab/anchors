@@ -30,10 +30,10 @@ func forecast(d *Document, weeks int, now time.Time) *boardproto.Forecast {
 			continue
 		}
 		total += t.Weight
-		if t.State == "done" {
-			done += t.Weight
+		if dw := t.DoneWeight(); dw > 0 {
+			done += dw
 			if t.DoneAt != "" {
-				byDay[t.DoneAt] += t.Weight
+				byDay[t.DoneAt] += dw
 			}
 		}
 	}

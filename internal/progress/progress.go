@@ -66,6 +66,8 @@ type Task struct {
 	// Spent is the effort a done task took, in the file's unit, beside its weight — the
 	// estimate. Zero: not recorded.
 	Spent float64 `json:"spent,omitempty"`
+	// Tally — of a task that counts many items instead of being one (see Tally).
+	Tally *Tally `json:"tally,omitempty"`
 }
 
 // Stage is an optional step of a demand, holding some of its tasks.
@@ -124,7 +126,7 @@ func editedError(root string) error {
 
 var (
 	sumRE    = regexp.MustCompile(`^<!-- anchors:progress sum=([0-9a-f]{12}) -->$`)
-	totalRE  = regexp.MustCompile(`^# Progress — (?:\d+%|—) \([0-9.]+/[0-9.]+ (.+)\)$`)
+	totalRE  = regexp.MustCompile(`^# Progress — (?:\d+%|—) \([0-9.]+/[0-9.]+ (.+?)(?: · [0-9.]+ frozen)?\)$`)
 	demandRE = regexp.MustCompile(`^## (` + idCode + `) — (.+?)(?: \(plan: ([^)]+)\))? — (?:\d+%|—) \([0-9.]+/[0-9.]+\)$`)
 	stageRE  = regexp.MustCompile(`^### (` + idCode + `)-` + config.PhaseLetter + `(\d{2,}) — (.+) — (?:\d+%|—) \([0-9.]+/[0-9.]+\)$`)
 	taskRE   = regexp.MustCompile(`^- \[([ ~x-])\] (` + idCode + `)-` + config.TaskLetter + `(\d{2,}) — (.+)$`)
@@ -270,6 +272,9 @@ func parseTask(line string, legacy bool) (*Task, string, error) {
 		return nil, "", fmt.Errorf("task %s has no weight", id)
 	}
 	t := &Task{ID: id, num: tn, Title: parts[0], State: State(m[1])}
+	if !legacy && parseTally(t, strings.Join(parts[1:], " · ")) {
+		return t, dn, nil
+	}
 	w := parts[1]
 	// The weight's marks, in parentheses: `2 (estimate)`, `2 (unplanned)`, `2 (estimate, unplanned)`.
 	if i := strings.Index(w, " ("); i >= 0 && strings.HasSuffix(w, ")") {
@@ -320,6 +325,11 @@ func weightText(w float64) string { return strconv.FormatFloat(w, 'f', -1, 64) }
 // Totals are the done weight and the weight that counts — every task not cancelled.
 func Totals(tasks []*Task) (done, total float64) {
 	for _, t := range tasks {
+		if t.Tally != nil {
+			d, w := tallyWeights(t)
+			done, total = done+d, total+w
+			continue
+		}
 		if t.State == Cancelled {
 			continue
 		}
@@ -357,6 +367,18 @@ func Percent(done, total float64) string {
 	return fmt.Sprintf("%d%%", int(math.Floor(done*100/total+1e-9)))
 }
 
+// totalLine is the file's total: the counted tasks' (CountedTasks), as every view counts, and
+// the weight a freeze leaves out beside it, when there is any.
+func totalLine(f *File, unit string) string {
+	done, total := Totals(f.CountedTasks())
+	_, all := Totals(f.AllTasks())
+	frozen := ""
+	if all-total > 1e-9 {
+		frozen = " · " + weightText(all-total) + " frozen"
+	}
+	return "# Progress — " + ratio(done, total) + " " + unit + frozen + ")\n"
+}
+
 func ratio(done, total float64) string {
 	return Percent(done, total) + " (" + weightText(done) + "/" + weightText(total)
 }
@@ -373,8 +395,7 @@ func Render(f *File) string {
 	}
 	var b strings.Builder
 	b.WriteString(headerLine + "\n")
-	done, total := Totals(f.AllTasks())
-	b.WriteString("# Progress — " + ratio(done, total) + " " + unit + ")\n")
+	b.WriteString(totalLine(f, unit))
 	renderGroups(&b, f)
 	renderFlags(&b, f)
 	for _, d := range f.Demands {
@@ -402,6 +423,9 @@ func Render(f *File) string {
 }
 
 func taskLine(t *Task) string {
+	if t.Tally != nil {
+		return "- [" + string(t.State) + "] " + t.ID + " — " + t.Title + " · " + tallyLine(t)
+	}
 	line := "- [" + string(t.State) + "] " + t.ID + " — " + t.Title + " · " + weightText(t.Weight)
 	var marks []string
 	if t.Estimate {
@@ -501,6 +525,10 @@ func splitDoing(f *File) map[string]doingMark {
 	}
 	return marks
 }
+
+// MarkFrozen reads the freezes of the repository at root into a file parsed alone — as a merge
+// does —, so its total counts what Load would.
+func MarkFrozen(root string, f *File) { markFrozen(root, f) }
 
 // markFrozen reads, for each demand with a plan, the freeze that covers the plan: a folder of
 // anchors.yaml, or the plan's own header. A plan that cannot be read is not frozen.
@@ -702,6 +730,9 @@ func (f *File) Task(id string) *Task {
 
 func (f *File) task(id string) (*Task, error) {
 	if t := f.Task(id); t != nil {
+		if t.Tally != nil {
+			return nil, fmt.Errorf("%s counts the %ss of its demand: its state and weight follow the count, which `anchors check` and `anchors judge` keep — answer the items, not the line", id, t.Tally.Kind)
+		}
 		return t, nil
 	}
 	return nil, fmt.Errorf("no task %s", id)
@@ -1320,6 +1351,14 @@ func mergeDemand(bd, od, td *Demand) {
 
 // mergeTask brings their change of one task into ours.
 func mergeTask(bt, ot, tt *Task) {
+	// A tally is a count the next check derives again: the side that answered more is kept,
+	// and the next check writes what the merged map says.
+	if ot.Tally != nil && tt.Tally != nil {
+		if tt.Tally.Answered > ot.Tally.Answered {
+			ot.Tally, ot.State, ot.Weight = tt.Tally, tt.State, tt.Weight
+		}
+		return
+	}
 	theirsMoved := bt == nil || tt.State != bt.State || tt.By != bt.By || tt.Reason != bt.Reason || tt.Spent != bt.Spent
 	oursMoved := bt == nil || ot.State != bt.State || ot.By != bt.By || ot.Reason != bt.Reason || ot.Spent != bt.Spent
 	if theirsMoved && (!oursMoved || stateRank(tt.State) > stateRank(ot.State)) {
@@ -1358,7 +1397,9 @@ func Missing(f *File, requires func(command, fact string) bool, dated func(strin
 		if d.Frozen != "" {
 			continue
 		}
-		if requires("add_demand", "plan_dates") {
+		// A demand that only counts judgments — those of no plan — is no work anyone planned:
+		// nothing is asked of it, nor of a count's line anywhere.
+		if requires("add_demand", "plan_dates") && !onlyTallies(d) {
 			switch {
 			case d.Plan == "":
 				out = append(out, MissingItem{d.ID, "add_demand.plan_dates", "anchors progress replan " + d.ID + " <plan with @start: and @target:>"})
@@ -1367,7 +1408,7 @@ func Missing(f *File, requires func(command, fact string) bool, dated func(strin
 			}
 		}
 		for _, t := range d.AllTasks() {
-			if t.State == Cancelled {
+			if t.State == Cancelled || t.Tally != nil {
 				continue
 			}
 			if requires("add_task", "weight") && t.Estimate {

@@ -340,3 +340,14 @@ func TestWorkTasksOneWay(t *testing.T) {
 		t.Error("no file, no task")
 	}
 }
+
+func TestTallyInTheRoadmap(t *testing.T) {
+	t.Run("RDMPO-B12: A plan's judgments weigh in the roadmap as in the progress", func(t *testing.T) {})
+	f := &progress.File{Unit: "points"}
+	d, _ := f.AddDemand("Base", "plans/base.md")
+	_, _ = f.SetTally(d, "judgment", 3, 1, 0.5)
+	got := WorkTasks(f)
+	if len(got) != 1 || got[0].Weight != 2 || got[0].Tally == nil || got[0].Tally.Open != 3 || got[0].Tally.Each != 0.5 || got[0].DoneWeight() != 0.5 {
+		t.Errorf("weight 2, half a point done: %+v %+v", got, got[0].Tally)
+	}
+}

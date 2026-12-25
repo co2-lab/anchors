@@ -410,6 +410,8 @@ progress:
     add_task: [weight, group]     # a real --weight (not --estimate); --group <G-nn>
     done: [spent]                 # --spent <n>, the effort it took, in the unit
     add_demand: [plan_dates]      # a --plan whose header declares @start: and @target:
+  weights:                        # optional: the weight of one item the progress counts unlisted
+    judgment: 0.5                 # each judgment a gate asks; undeclared, 0: counted, not weighed
 ```
 
 `unit` names what the weights measure: estimate (`--weight`) and effort spent (`done --spent`)
@@ -420,6 +422,15 @@ requirement are not refused: `anchors doctor` warns of them (`progress-required-
 --from-file <csv>` (`task,weight[,spent]`) fills many at once. A group ships in a release of
 `roadmap.releases` with `anchors progress add group <title> --release <name>` or `anchors
 progress release <group> <name>`.
+
+`weights` weighs what the progress counts without a line for each: `judgment`, each judgment
+a gate asks. The file counts them in one line per demand — `judgments · 0.5 each · 3 open · 12
+answered` —, kept by `anchors check` and `anchors judge`: a judgment counts in the demand of the
+task in progress when it was first asked, else in the demand whose plan seeds its unit, else in
+the `Unplanned judgments` demand. The answered ones are done. Undeclared, a judgment weighs 0:
+the line is shown and moves no percentage, and `anchors doctor` says so once
+(`judgments-unweighed`). The board and the roadmap carry the same line, its counts in the
+task's `tally`.
 
 ---
 

@@ -750,3 +750,9 @@ Feature: Config — loads the project's anchors.yaml, refuses what it cannot hon
     Given an anchors.yaml with a deterministic gate that declares judges
     When it is loaded
     Then it does not load, naming the gate
+
+  @CNFGO-B105 @unit-level
+  Scenario: The progress weighs what it counts by kind
+    Given anchors.yaml files declaring a judgment weight, an unknown kind, and a negative weight
+    When each is loaded
+    Then the first weighs each judgment, the other two do not load

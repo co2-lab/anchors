@@ -85,3 +85,9 @@ Feature: Roadmap — the roadmap perspective, anchors.roadmap/v1
     Given a progress file with a task of a demand, done on a day
     When its tasks are read
     Then it comes with its plan, its weight, its state and the day it ended
+
+  @RDMPO-B12 @unit-level
+  Scenario: A plan's judgments weigh in the roadmap as in the progress
+    Given a progress file whose demand counts three open judgments and one answered, each weighing 0.5
+    When its tasks are read
+    Then the counting task weighs 2, carries its counts, and 0.5 of it is done

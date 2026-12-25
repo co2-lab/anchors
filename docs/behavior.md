@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:4e5aceea1208634b — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:ea7fe6c579bc7e52 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -4260,6 +4260,8 @@ is what the test proves.
 
 - [Only a judgment gate judges per edge](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B104`
 
+- [The progress weighs what it counts by kind](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B105`
+
 - [The declared containers come back as written, and a missing config has none](layers/config.md#cntnr--containers--what-runs-separately-and-which-layers-run-inside-each) `CNTNR-B01`
 
 - [The internal containers are the declared ones without the external, in declared order](layers/config.md#cntnr--containers--what-runs-separately-and-which-layers-run-inside-each) `CNTNR-B02`
@@ -8340,6 +8342,8 @@ is what the test proves.
 
 - [A mention of nothing is told](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B58`
 
+- [The doctor says the judgments are counted but weigh nothing](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B59`
+
 - [Events waiting for the hook are warned](layers/infra.md#obhlt--outboxhealth--the-doctor-warns-of-card-events-the-hook-did-not-take) `OBHLT-B01`
 
 - [A spec with two open decisions gives one warning carrying the count](layers/infra.md#pndcp--pendingdecisions--the-doctor-lists-the-specs-that-still-hold-open-decisions-the-heaviest-first) `PNDCP-B01`
@@ -9024,6 +9028,8 @@ is what the test proves.
 
 - [A v1 file keeps its phases' stages across writes, and the empty copies are dropped](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B35`
 
+- [A plan counts its judgments in one line](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B36`
+
 - [A review is written as an entry](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them) `PSHRV-B01`
 
 - [The file is read back into its entries](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them) `PSHRV-B02`
@@ -9219,6 +9225,8 @@ is what the test proves.
 - [A release reads its work through its group, and tasks and phases carry their groups](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1) `RDMPO-B10`
 
 - [The progress tasks are read one way](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1) `RDMPO-B11`
+
+- [A plan's judgments weigh in the roadmap as in the progress](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1) `RDMPO-B12`
 
 - [A runner under the project that no record accounts for is a run found running](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs) `MNTRS-B01`
 
@@ -9636,6 +9644,16 @@ is what the test proves.
 
 - [promote and script take the version decided outside, saying by what, and fail with the reason when none was](layers/infra.md#vrsne--version--a-products-version-read-ordered-and-moved-and-the-next-one-decided) `VRSNE-B16`
 
+- [The map says which judgments are asked and which are answered](layers/infra.md#wrbsw--work-base--the-one-base-the-progress-the-board-and-the-roadmap-read) `WRBSW-B01`
+
+- [A judgment counts in its task's demand, else its plan's, else none](layers/infra.md#wrbsw--work-base--the-one-base-the-progress-the-board-and-the-roadmap-read) `WRBSW-B02`
+
+- [The counts are written in the progress file](layers/infra.md#wrbsw--work-base--the-one-base-the-progress-the-board-and-the-roadmap-read) `WRBSW-B03`
+
+- [An open judgment records the task in progress](layers/infra.md#wrbsw--work-base--the-one-base-the-progress-the-board-and-the-roadmap-read) `WRBSW-B04`
+
+- [A progress file edited by hand is not counted in](layers/infra.md#wrbsw--work-base--the-one-base-the-progress-the-board-and-the-roadmap-read) `WRBSW-E01`
+
 ## mapa
 
 - [Each scanned file becomes a node with its layer's tags and regime](layers/mapa.md#grblg-b01--each-scanned-file-becomes-a-node-with-its-layers-tags-and-regime) `GRBLG-B01`
@@ -9727,6 +9745,8 @@ is what the test proves.
 - [A code file that joins a unit by its header's ref is specified by the unit's spec](layers/mapa.md#grblg-b40--a-code-file-that-joins-a-unit-by-its-headers-ref-is-specified-by-the-units-spec) `GRBLG-B40`
 
 - [A mention ties the citing file to the spec of what it cites](layers/mapa.md#grblg-b41--a-mention-ties-the-citing-file-to-the-spec-of-what-it-cites) `GRBLG-B41`
+
+- [The task a file's judgments count in survives a rebuild](layers/mapa.md#grblg-b42--the-task-a-files-judgments-count-in-survives-a-rebuild) `GRBLG-B42`
 
 - [A test that was never ingested has no verdict](layers/mapa.md#evfra-b01--a-test-that-was-never-ingested-has-no-verdict) `EVFRA-B01`
 

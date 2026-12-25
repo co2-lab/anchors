@@ -41,6 +41,7 @@ import (
 	"github.com/co2-lab/anchors/internal/queue"
 	"github.com/co2-lab/anchors/internal/scan"
 	"github.com/co2-lab/anchors/internal/shell"
+	"github.com/co2-lab/anchors/internal/workbase"
 	"github.com/spf13/cobra"
 )
 
@@ -479,6 +480,7 @@ the waivers its commits wrote.`,
 				if n > 0 {
 					fmt.Println(i18n.T("check.awaiting_ai_judgment", n))
 				}
+				refreshTallies(absRoot, cfg)
 				if held > 0 {
 					fmt.Println(i18n.T("check.rejudgments_held", held, cfg.JudgmentBatchSize()))
 				}
@@ -3575,4 +3577,16 @@ func printed(fn func()) string {
 	out := <-done
 	r.Close()
 	return out
+}
+
+// refreshTallies counts the judgments of each plan again into the progress file
+// (workbase.Refresh), telling when it changed; a failure warns and bars nothing.
+func refreshTallies(root string, cfg *config.Config) {
+	changed, err := workbase.Refresh(root, cfg, common.AgentID())
+	switch {
+	case err != nil:
+		fmt.Fprintln(os.Stderr, i18n.T("progress.tallies_failed", err))
+	case changed:
+		fmt.Println(i18n.T("progress.tallies_written", progress.FileName))
+	}
 }

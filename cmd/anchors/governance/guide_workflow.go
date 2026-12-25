@@ -90,6 +90,8 @@ The board's tickets are the queue's tasks (` + "`task:<id>`" + `), the issue fol
 progress, done on its day, discarded. A progress ticket carries the task as the roadmap lists it
 (` + "`anchors:task`" + `, ` + "`anchors.task/v1`" + ` — demand, plan, phase, weight, start and end): the task
 has one schema wherever it is read. Its state is the progress file's: ` + "`anchors progress`" + ` moves it.
+A demand's judgments are one such ticket, its counts in the task's ` + "`tally`" + ` (open, answered, the
+weight of each): ` + "`anchors judge`" + ` answers them, and the ticket is done when none is open.
 Two branches merge it card by card (` + "`anchors install-hooks`" + `
 registers the driver).
 

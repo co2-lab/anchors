@@ -327,7 +327,10 @@ type Node struct {
 	// MentionsUnknown are the codes the file's mentions cite that resolve to no file: a unit no
 	// file declares, a rule its spec does not define (see mentionsEdges).
 	MentionsUnknown []string `yaml:"mentions_unknown,omitempty,flow"`
-	RestRev         string   `yaml:"rest_rev,omitempty"`
+	// WorkTask is the progress task that was in progress on the machine that first asked a
+	// judgment of this file: the demand its judgments count in (see workbase.DemandOf).
+	WorkTask string `yaml:"work_task,omitempty"`
+	RestRev  string `yaml:"rest_rev,omitempty"`
 	// KeptLines are the numbers of the lines EvidenceRev reads (scan.Evidence.Kept), as ranges,
 	// recorded when LineRev is: two contents with the same EvidenceRev hold the same lines of
 	// code in the same order, and a coverage measured on one is moved to the other line by line.

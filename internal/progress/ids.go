@@ -285,8 +285,7 @@ func renderV1(f *File) string {
 	}
 	var b strings.Builder
 	b.WriteString(headerLineV1 + "\n")
-	done, total := Totals(f.AllTasks())
-	b.WriteString("# Progress — " + ratio(done, total) + " " + unit + ")\n")
+	b.WriteString(totalLine(f, unit))
 	line := func(t *Task, d string) string {
 		l := taskLine(t)
 		return strings.Replace(l, t.ID, fmt.Sprintf("%s.T%d", d, t.num), 1)

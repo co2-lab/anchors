@@ -2568,6 +2568,9 @@ func Load(path string) (*Config, error) {
 	if err := c.validateJudges(); err != nil {
 		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
 	}
+	if err := c.validateProgressWeights(); err != nil {
+		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
+	}
 	if err := c.validateModules(); err != nil {
 		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
 	}
@@ -3764,6 +3767,21 @@ type Navigation struct {
 
 // validateJudges refuses `judges:` on a gate that judges nothing: it says what a judgment
 // answers, and a deterministic gate gives none.
+func (c *Config) validateProgressWeights() error {
+	if c.Progress == nil {
+		return nil
+	}
+	for k, w := range c.Progress.Weights {
+		if !slices.Contains(ProgressKinds, k) {
+			return fmt.Errorf("progress.weights: %q is no kind the progress counts (%s)", k, strings.Join(ProgressKinds, ", "))
+		}
+		if w < 0 {
+			return fmt.Errorf("progress.weights.%s: a weight is 0 or more, not %v", k, w)
+		}
+	}
+	return nil
+}
+
 func (c *Config) validateJudges() error {
 	for _, g := range c.Gates {
 		if g.Judges != "" && !g.IsJudgment() {
@@ -4098,6 +4116,21 @@ type ProgressConfig struct {
 	// Require says what each change of `anchors progress` must carry, for the views the
 	// progress feeds (the roadmap, the board). See the type.
 	Require *ProgressRequire `yaml:"require,omitempty"`
+	// Weights are the weight of one item of each kind the progress counts without listing it —
+	// `judgment`: each judgment a gate asks, counted by plan in the file's tallies. A kind not
+	// declared weighs 0: its items are seen, and move no percentage.
+	Weights map[string]float64 `yaml:"weights,omitempty"`
+}
+
+// ProgressKinds are the kinds of item `progress.weights` weighs.
+var ProgressKinds = []string{"judgment"}
+
+// ProgressWeight is the weight of one item of a kind (`progress.weights`), 0 when not declared.
+func (c *Config) ProgressWeight(kind string) float64 {
+	if c == nil || c.Progress == nil {
+		return 0
+	}
+	return c.Progress.Weights[kind]
 }
 
 // ProgressRequire names, per `anchors progress` command, the flags or facts a change must

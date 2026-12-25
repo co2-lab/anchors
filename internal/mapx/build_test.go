@@ -1353,3 +1353,13 @@ func TestMentionsEdges(t *testing.T) {
 		t.Errorf("the codes that resolve to nothing are kept: %+v", n)
 	}
 }
+
+func TestWorkTaskSurvivesARebuild(t *testing.T) {
+	t.Run("GRBLG-B42: The task a file's judgments count in survives a rebuild", func(t *testing.T) {})
+	old := &Graph{Nodes: []Node{{ID: "a.spec.md", WorkTask: "BASEX-K03"}}}
+	nw := &Graph{Nodes: []Node{{ID: "a.spec.md"}, {ID: "b.spec.md"}}}
+	PreserveStamps(nw, old)
+	if nw.Nodes[0].WorkTask != "BASEX-K03" || nw.Nodes[1].WorkTask != "" {
+		t.Errorf("carried with its file: %+v", nw.Nodes)
+	}
+}

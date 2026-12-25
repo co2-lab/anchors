@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"regexp"
 	"strings"
 	"sync"
 	"testing"
@@ -515,8 +516,18 @@ func TestLoad_frozenPlans(t *testing.T) {
 	if rows := Summary(got); rows[0].Frozen == "" || rows[2].Frozen != "" {
 		t.Errorf("the rows carry the freeze: %+v", rows)
 	}
-	if Render(got) != text {
-		t.Error("the freeze is never written into the file")
+	body := func(s string) string {
+		return regexp.MustCompile(`(?m)^(# Progress — |<!-- anchors:progress sum=).*$`).ReplaceAllString(s, "")
+	}
+	rendered := Render(got)
+	if body(rendered) != body(text) || strings.Contains(rendered, "out of the plan") {
+		t.Errorf("the freeze is never written into the file:\n%s\n---\n%s", rendered, text)
+	}
+	if !strings.Contains(rendered, "(0/2 hours · ") || !strings.Contains(rendered, " frozen)\n") {
+		t.Errorf("the total counts as the views do, the frozen weight beside it:\n%s", rendered)
+	}
+	if back, err := Parse(rendered); err != nil || back.Unit != "hours" {
+		t.Errorf("the total line reads back its unit: %v", err)
 	}
 }
 
@@ -1113,6 +1124,14 @@ func TestMissing(t *testing.T) {
 			t.Errorf("a cancelled task is history: %s", k)
 		}
 	}
+	u, _ := f.AddDemand("Unplanned judgments", "")
+	_, _ = f.SetTally(u, "judgment", 0, 2, 0.5)
+	_, _ = f.SetTally(d, "judgment", 0, 2, 0.5)
+	for _, it := range Missing(f, all, nil) {
+		if it.ID == u || strings.HasPrefix(it.ID, u+"-") || it.ID == d+"-K04" {
+			t.Errorf("a count asks nothing: %+v", it)
+		}
+	}
 	if n := Missing(f, func(string, string) bool { return false }, nil); len(n) != 0 {
 		t.Errorf("nothing required, nothing listed: %v", n)
 	}
@@ -1386,5 +1405,60 @@ func TestUpgrade_v1PhaseStagesStayPut(t *testing.T) {
 	_ = Update(root, "", func(f *File) error { _, err := f.AddTask("CHKOP", "y", 1, false); return err })
 	if count() != n || n != 3 {
 		t.Errorf("repaired, the file stays as it is: %d then %d", n, count())
+	}
+}
+
+func TestTally_aPlanCountsItsJudgments(t *testing.T) {
+	t.Run("DMLDD-B36: A plan counts its judgments in one line", func(t *testing.T) {})
+	f := &File{Unit: "points"}
+	d, _ := f.AddDemand("Base", "plans/base.md")
+	a, _ := f.AddTask(d, "first", 2, false)
+	_ = f.Done(a, "w", "2026-12-03", 0)
+	if ch, err := f.SetTally(d, "judgment", 3, 1, 0.5); err != nil || !ch {
+		t.Fatalf("created: %v", err)
+	}
+	out := Render(f)
+	if !strings.Contains(out, "- [ ] "+d+"-K02 — judgments · 0.5 each · 3 open · 1 answered\n") {
+		t.Fatalf("the line:\n%s", out)
+	}
+	back, err := Parse(out)
+	if err != nil || Render(back) != out {
+		t.Fatalf("read back: %v\n%s", err, out)
+	}
+	if done, total := Totals(back.Demand(d).AllTasks()); done != 2.5 || total != 4 {
+		t.Errorf("2 done + 0.5 answered of 2 + 2: %v/%v", done, total)
+	}
+	if ch, _ := f.SetTally(d, "judgment", 3, 1, 0.5); ch {
+		t.Error("the same count changes nothing")
+	}
+	_, _ = f.SetTally(d, "judgment", 0, 4, 0.5)
+	if tl := f.Tallies()[d]["judgment"]; tl == nil || tl.State != Done {
+		t.Errorf("none open: done: %+v", tl)
+	}
+	if err := f.Done(d+"-K02", "w", "2026-12-04", 0); err == nil || !strings.Contains(err.Error(), "counts the judgments") {
+		t.Errorf("moved by the count, not by hand: %v", err)
+	}
+	_, _ = f.SetTally(d, "judgment", 0, 0, 0.5)
+	if len(f.Tallies()) != 0 {
+		t.Error("counting none, the line is dropped")
+	}
+	side := func(open, answered int) *File {
+		x := &File{Unit: "points"}
+		dd, _ := x.AddDemand("Base", "plans/base.md")
+		_, _ = x.SetTally(dd, "judgment", open, answered, 0.5)
+		return x
+	}
+	if m := Merge(side(3, 1), side(2, 2), side(1, 5)); len(m.Tallies()) != 1 {
+		t.Fatalf("merged: %+v", m.Tallies())
+	}
+	for _, tl := range Merge(side(3, 1), side(2, 2), side(1, 5)).Tallies() {
+		if tl["judgment"].Tally.Answered != 5 {
+			t.Errorf("the side that answered more: %+v", tl["judgment"].Tally)
+		}
+	}
+	for _, tl := range Merge(side(3, 1), side(2, 6), side(1, 5)).Tallies() {
+		if tl["judgment"].Tally.Answered != 6 {
+			t.Errorf("ours answered more: %+v", tl["judgment"].Tally)
+		}
 	}
 }

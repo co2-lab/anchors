@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:11d7c231f7d52fe7 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:5c3d7d723be96c1f — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -4614,6 +4614,8 @@ in `layers/`.
 
 - [CNFGO-B104 — A gate's `judges:` names the type of edge each of whose edges its judgment answers; on a gate that is no judgment gate it stops the configuration from loading, and a declared canonical gate inherits it. (`Gate.Judges`, `validateJudges`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
+- [CNFGO-B105 — `progress.weights` gives the weight of one item of each kind the progress counts without listing it — `judgment` —, 0 for a kind not declared; a kind it does not count, or a weight below 0, stops the configuration from loading. (`ProgressConfig.Weights`, `ProgressWeight`, `ProgressKinds`, `validateProgressWeights`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+
 - [CNFGO-I01 — What the configuration writer saves, the loader reads back with the same layers and gates (`Save`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-I02 — Refusing unknown keys never refuses a known one: a file that uses only declared keys loads complete.](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
@@ -9198,7 +9200,7 @@ in `layers/`.
 
 - [DCTRO-B44 — A spec whose `ref:` makes another code its unit's, and that numbers no rule from that code, is warned (`spec-ref-not-unit`), naming both codes: its rules belong to no unit and no test proves them. A spec that numbers rules from the code its `ref:` names is not. (`checkSpecRefUnit`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
-- [DCTRO-B45 — A `key:` line of a file's `@anchors` block that Anchors does not read — not one of its keys, an obligation trigger's, nor a key the project's `obligations` read — is warned (`header-key-unknown`), one finding per key with how many files carry it and the first three. The block's keys are the `key:` and `@flag` lines after `@anchors`, up to the first line that is neither. (`checkHeaderKeys`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+- [DCTRO-B45 — A `key:` line of a file's `@anchors` block that Anchors does not read — not one of its keys (`mentions:` among them), an obligation trigger's, nor a key the project's `obligations` read — is warned (`header-key-unknown`), one finding per key with how many files carry it and the first three. The block's keys are the `key:` and `@flag` lines after `@anchors`, up to the first line that is neither. (`checkHeaderKeys`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-B49 — A project whose `progress.require` asks of new items what older ones lack is warned once per requirement, `progress-required-missing`: how many items lack it, the first three, and that `anchors progress missing` lists each with the command that fills it. Without `progress.require`, or with no progress file, nothing is said. (`checkProgressRequired`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
@@ -9213,6 +9215,8 @@ in `layers/`.
 - [DCTRO-B57 — When `nav-reachable` is declared and two or more screen layers are measured from the same entry routes, with no `navigation.entry_layers`, the doctor tells it as an info naming the layers: a site's pages, opened by their URL, are reached by no navigation of the app. (`checkNavEntryLayers`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-B58 — A file whose mentions cite a code that resolves to no file — a unit no file declares, a rule its spec does not define — is warned of (`mentions-unknown`), with the codes: no change of what it meant to cite reaches the place. (`checkMentionsUnknown`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
+- [DCTRO-B59 — A project with a judgment gate and a progress file that declares no `progress.weights.judgment` is told once (`judgments-unweighed`, info) that the file counts each plan's judgments and weighs none, and how to weigh them; a weight declared — 0 included — says nothing. (`checkJudgmentsUnweighed`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-I01 — A project with nothing wrong gives the doctor no warning: each check that finds nothing adds nothing.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
@@ -9922,7 +9926,7 @@ in `layers/`.
 
 - [DMLDD-B13 — A task moves to another stage of its demand, or to the demand itself, keeping its id, state, marks and history; a stage or demand that is not its demand's is refused. A stage left with no task can be removed; one that still holds a task is refused. (`Relocate`, `DropStage`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
-- [DMLDD-B14 — Loading the file reads, for each demand with a plan, the freeze that covers the plan — a frozen folder of anchors.yaml, or the plan's own header mark —, never writing it into the file; the counted tasks leave a frozen demand's out, and its summary rows, its stages' included, carry the freeze. (`markFrozen`, `CountedTasks`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+- [DMLDD-B14 — Loading the file reads, for each demand with a plan, the freeze that covers the plan — a frozen folder of anchors.yaml, or the plan's own header mark —, never writing it into the file; the counted tasks leave a frozen demand's out — the file's total line too, which says the weight left out beside it (`· 58 frozen`), so the file and every view give the same total (reported from a project) —, and its summary rows, its stages' included, carry the freeze. (`markFrozen`, `MarkFrozen`, `CountedTasks`, `totalLine`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 - [DMLDD-B15 — A demand, and a summary row, is settled when nothing of it is in motion: all of its counted weight done, or none of it — no task in progress either way. (`Demand.Settled`, `Row.Settled`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
@@ -9950,7 +9954,7 @@ in `layers/`.
 
 - [DMLDD-B27 — A group is tied to the release its work ships in, written on its line (`· release: <name>`, before the members) and read back. A release names one group: tying it to a second is refused, naming the first. A release has no spaces, and an empty one unties the group. Across a merge, the side that changed it is kept. `ReleaseGroup` finds the group of a release. (`SetRelease`, `ReleaseGroup`, `GroupsOf`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
-- [DMLDD-B28 — `Missing` lists the items that lack what the project requires of new ones, each with the requirement (`add_task.weight`, `add_task.group`, `done.spent`, `add_demand.plan_dates`) and the command that fills it: a task whose weight is still an estimate, a task in no group, a done task without its effort, a demand with no plan or whose plan's header lacks `@start:` or `@target:`. A cancelled task and a frozen demand are history and are left out; nothing required, nothing listed. (`Missing`, `MissingItem`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+- [DMLDD-B28 — `Missing` lists the items that lack what the project requires of new ones, each with the requirement (`add_task.weight`, `add_task.group`, `done.spent`, `add_demand.plan_dates`) and the command that fills it: a task whose weight is still an estimate, a task in no group, a done task without its effort, a demand with no plan or whose plan's header lacks `@start:` or `@target:`. A cancelled task and a frozen demand are history and are left out, and so is a line that counts judgments and a demand of only such lines — no work anyone planned; nothing required, nothing listed. (`Missing`, `MissingItem`, `onlyTallies`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 - [DMLDD-B29 — A task in progress is kept on this machine, in `.anchors/progress-doing.json`, who holds it and since when: a start or a take leaves the versioned file as it is, every read sees the task in progress, and the file is written only when its text changes — done, cancelled, added. A mark whose task is no longer open is dropped at the next write; a file that still holds a task in progress moves it there. (`applyDoing`, `splitDoing`, `DoingFile`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
@@ -9965,6 +9969,8 @@ in `layers/`.
 - [DMLDD-B33 — Flags are written after the groups and above the demands, under `## Flags`, one line each: `- <name> — <description> — P% (done/total) · <members>`, the description left out when there is none. They are read back the same. Across a merge, a flag or a member one side added is kept; one a side removed from the base stays removed while the other side did not change it; a description changed on one side takes that side's; and a member left with no item goes. (`renderFlags`, `parseFlag`, `mergeFlags`, `settleFlags`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 - [DMLDD-B34 — The tree carries `flags`, every flag in the file's list order with its description, its progress over the counted tasks it falls on, its members by kind and those tasks with their demand and stage. It also carries `flagged`, each demand, stage and task that carries a flag with every flag it carries. Each demand and stage of the tree has its `flags`. The lists are empty, never null. (`Tree`, `TreeFlag`, `treeFlags`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+
+- [DMLDD-B36 — A demand's judgments are one task that counts them (`Tally`), written `judgments · <weight> each · <n> open · <n> answered` and read back: its done weight is the answered judgments', the weight that counts every one's; it is done when none is open, set again by count (`SetTally`) — created when it first counts one, dropped when it counts none —, and refused to every command that would move it by hand, since its state follows the count. A merge keeps the side that answered more. (`Tally`, `SetTally`, `Tallies`, `parseTally`, `tallyLine`, `tallyWeights`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 - [DMLDD-E01 — The file's content does not match its sum, or holds a line this unit does not write.](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
@@ -10189,6 +10195,8 @@ in `layers/`.
 - [RDMPO-B10 — A release declared in `roadmap.releases` that a progress group ships (`anchors progress release`) names the group, and reads through it its work: the weight done and counted, the effort its done tasks recorded beside what they were estimated at (`spent`, `spentEstimate`), and its real dates, the first task started and, once nothing is open, the last one done. Each task carries its effort and the groups it falls in, inherited ones counted; each phase the groups of the stage that develops it. A release no group ships, a task or a phase in no group, goes out as before. (`tasksAndActuals`, `releases`)](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1)
 
 - [RDMPO-B11 — The progress file's tasks are read as `anchors.task/v1` one way, for the roadmap and the board: each demand's own tasks, then each stage's with the stage's phase, with the demand, plan, weight, state, the day it started or ended, who and the groups. (`WorkTasks`, `workTaskOf`)](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1)
+
+- [RDMPO-B12 — A task that counts judgments is listed with every judgment's weight and its counts (`tally`: open, answered, the weight of each); its plan's and phase's work, and the forecast, count the answered ones as done, as the progress file does. (`DoneWeight`, `TaskTally`)](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1)
 
 - [RDMPO-E01 — The progress file cannot be read (edited by hand).](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1)
 
@@ -10646,6 +10654,20 @@ in `layers/`.
 
 - [VRSNE-E04 — A part the scheme does not have; `semantic` on a scheme that is not semver; `manual` with no source; `increment` or `semantic` with no release, no source and no first version for the scheme; a calver with no counter raised on the date it already holds; an unknown strategy.](layers/infra.md#vrsne--version--a-products-version-read-ordered-and-moved-and-the-next-one-decided)
 
+### [WRBSW — Work base — the one base the progress, the board and the roadmap read](layers/infra.md#wrbsw--work-base--the-one-base-the-progress-the-board-and-the-roadmap-read)
+
+- [WRBSW-B01 — The judgments of a project are, for each judgment gate, each node it applies to — of a gate that judges per edge, each node with such an edge —, answered when its verdict holds at the node's revisions against the same ruler and open otherwise. (`Judgments`)](layers/infra.md#wrbsw--work-base--the-one-base-the-progress-the-board-and-the-roadmap-read)
+
+- [WRBSW-B02 — A judgment counts in the demand of the task its file recorded, else in the demand that develops a plan seeding the file's unit, else in no demand. (`DemandOf`, `CountJudgments`)](layers/infra.md#wrbsw--work-base--the-one-base-the-progress-the-board-and-the-roadmap-read)
+
+- [WRBSW-B03 — The counts are written in each demand's tally of judgments, those of no demand in the `Unplanned judgments` demand — created when it has one —, a tally whose demand counts none dropped, each judgment weighing `progress.weights.judgment`; it says whether the file changed, and a project with no progress file is left as it is. (`WriteTallies`)](layers/infra.md#wrbsw--work-base--the-one-base-the-progress-the-board-and-the-roadmap-read)
+
+- [WRBSW-B04 — An open judgment of a file that recorded no task records the task in progress here — the only one, or the only one the actor holds —, so every machine counts it there; when that does not decide, none is recorded. (`TaskInProgress`, `Refresh`)](layers/infra.md#wrbsw--work-base--the-one-base-the-progress-the-board-and-the-roadmap-read)
+
+- [WRBSW-E01 — The progress file was edited by hand (it does not read), or the map cannot be written.](layers/infra.md#wrbsw--work-base--the-one-base-the-progress-the-board-and-the-roadmap-read)
+
+- [WRBSW-E02 — REF[WRBSW-B03]: a project with no progress file, no map or no configuration](layers/infra.md#wrbsw--work-base--the-one-base-the-progress-the-board-and-the-roadmap-read)
+
 ## mapa
 
 ### [GRBLG — GraphBuild — projecting the declared structure onto the scanned files: one node per file, and the relations between them](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
@@ -10731,6 +10753,8 @@ in `layers/`.
 - [GRBLG-B40 — A code file whose header `ref:`s a unit is specified by that unit's spec — a `specifies` edge, declared —, as the file named after the spec is by the convention: the unit's second file (a client component beside its page, a helper split off) is read by the gates that read the spec's code and reached by the spec's impact. Only a file in the spec's own folder: a screen elsewhere that composes components `ref:`s their codes and is no piece of their units — code a spec describes outside its folder is linked by `derived.overrides`. A pair the convention already links is linked once; a `ref:` to a code no spec declares links nothing; a test or a feature that refs a unit is not its code. (`refSpecifiesEdges`)](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
 
 - [GRBLG-B41 — Each file's mentions give one `mentions` edge per cited file, carrying every place that cites it: a code resolves to the spec that declares it — to the file that declares it when no spec does —, a rule's code to its unit's spec when the spec defines the rule. What resolves to nothing is kept on the citing node (`MentionsUnknown`); a file citing itself gives nothing. (`mentionsEdges`, `EdgeMentions`, `MentionRef`)](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
+
+- [GRBLG-B42 — The progress task a file's judgments count in (`WorkTask`, recorded the first time one was asked) is carried to the rebuilt map with the file, as its judgments are. (`PreserveStamps`)](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
 
 - [GRBLG-I01 — The same files and configuration always build the same graph, whatever order the files arrive in.](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
 

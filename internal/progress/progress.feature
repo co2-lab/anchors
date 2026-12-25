@@ -243,3 +243,9 @@ Feature: DemandLedger — the project's progress file
     Given a v1 file whose plan's first heading grew a dependency, then a file an earlier version left with a stage retitled, a title moved and three empty copies
     When it is written three times, then read and written twice
     Then it keeps three stages, the retitled one with its code at its head; the empty copies are dropped, each stage of work is back on its phase, and the repaired file stays as it is
+
+  @DMLDD-B36 @unit-level
+  Scenario: A plan counts its judgments in one line
+    Given a progress file whose demand has two tasks
+    When its judgments are counted, three open and one answered, each weighing 0.5, and later none open
+    Then the file reads back the same line, the demand weighs 2 more with 0.5 done, the line is done when none is open, and marking it done by hand is refused

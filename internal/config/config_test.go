@@ -2565,3 +2565,24 @@ func TestJudgesOnlyOnAJudgment(t *testing.T) {
 		t.Errorf("a deterministic gate judges nothing: %v", err)
 	}
 }
+
+func TestProgressWeights(t *testing.T) {
+	t.Run("CNFGO-B105: The progress weighs what it counts by kind", func(t *testing.T) {})
+	load := func(body string) (*Config, error) {
+		yml := filepath.Join(t.TempDir(), "anchors.yaml")
+		if err := os.WriteFile(yml, []byte("version: 6\nprogress:\n  weights:\n"+body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		return Load(yml)
+	}
+	c, err := load("    judgment: 0.5\n")
+	if err != nil || c.ProgressWeight("judgment") != 0.5 || (&Config{}).ProgressWeight("judgment") != 0 {
+		t.Fatalf("declared, and 0 when not: %v", err)
+	}
+	if _, err := load("    review: 1\n"); err == nil || !strings.Contains(err.Error(), `"review" is no kind`) {
+		t.Errorf("an unknown kind: %v", err)
+	}
+	if _, err := load("    judgment: -1\n"); err == nil {
+		t.Error("a negative weight")
+	}
+}

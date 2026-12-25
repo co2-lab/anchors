@@ -11,7 +11,9 @@ Track the project's demands, stages and weighted tasks in anchors.progress.md.
 Keeps anchors.progress.md, the project's progress: its demands (a plan in development, or any
 other piece of work), their optional stages, and their tasks, each with a weight — an estimate
 of its effort in the unit anchors.yaml names (progress.unit, default points). Progress is the
-done weight over the weight not cancelled.
+done weight over the weight not cancelled. A demand whose plan a freeze covers is left out of
+every total — the file's, the roadmap's, the board's —; the file says the weight it leaves out
+beside its total: "# Progress — 79% (376/471 points · 58 frozen)". A percentage is floored.
 
 Each item is named by the codes the project already uses, its kind in the id's shape:
   CHKOP       a demand — its plan's code (a demand of no plan gets one, as a file does)
@@ -45,6 +47,14 @@ marked so it is seen:
   anchors progress summary              the demands and their stages, with their progress
   anchors progress show [CHKOP] [--json]  every task
 Both warn of a demand whose plan is gone or developed by another demand, with the way out.
+
+The judgments the gates ask are counted too, one line per demand, not one per judgment:
+  - [ ] CHKOP-K13 — judgments · 0.5 each · 3 open · 12 answered
+'anchors check' and 'anchors judge' keep it: a judgment counts in the demand of the task that
+was in progress when it was first asked, else in the demand whose plan seeds its unit, else in
+the "Unplanned judgments" demand. Each weighs progress.weights.judgment in anchors.yaml (0 when
+not declared: counted, not weighed); the answered ones are done. The line moves with the
+count, never by hand: 'anchors judge' answers them; the queue holds each one.
 
 Groups are views the project organizes its work in — a product of a monorepo, a version,
 anything, at any level. A group sits in one group; a demand, a stage or a task is put in as

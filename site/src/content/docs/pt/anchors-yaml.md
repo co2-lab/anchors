@@ -415,6 +415,8 @@ progress:
     add_task: [weight, group]     # um --weight de verdade (não --estimate); --group <G-nn>
     done: [spent]                 # --spent <n>, o esforço que levou, na unidade
     add_demand: [plan_dates]      # um --plan cujo cabeçalho declara @start: e @target:
+  weights:                        # opcional: o peso de um item que o progresso conta sem listar
+    judgment: 0.5                 # cada julgamento que um gate pede; sem declarar, 0: contado, sem peso
 ```
 
 `unit` diz o que os pesos medem: a estimativa (`--weight`) e o esforço gasto (`done --spent`)
@@ -425,6 +427,15 @@ antigos que a exigência não são recusados: o `anchors doctor` avisa deles
 preenche; o `anchors progress weigh --from-file <csv>` (`task,weight[,spent]`) preenche muitos
 de uma vez. Um grupo é entregue numa versão do `roadmap.releases` com `anchors progress add
 group <título> --release <nome>` ou `anchors progress release <grupo> <nome>`.
+
+`weights` pesa o que o progresso conta sem uma linha para cada: `judgment`, cada julgamento que
+um gate pede. O arquivo os conta numa linha por demanda — `judgments · 0.5 each · 3 open · 12
+answered` —, mantida pelo `anchors check` e pelo `anchors judge`: um julgamento conta na demanda
+da tarefa em andamento quando foi pedido pela primeira vez, senão na demanda cujo plano semeia a
+sua unidade, senão na demanda `Unplanned judgments`. Os respondidos estão feitos. Sem declarar,
+um julgamento pesa 0: a linha aparece e não move o percentual, e o `anchors doctor` avisa uma
+vez (`judgments-unweighed`). O board e o roadmap trazem a mesma linha, com as contagens no
+`tally` da tarefa.
 
 ---
 

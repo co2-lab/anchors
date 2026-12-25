@@ -279,3 +279,9 @@ Feature: GraphBuild — projecting the declared structure onto the scanned files
     Given a document citing two rules of a spec, a rule the spec does not define, a unit declared by a guide and a code no file declares
     When the map is built
     Then one edge goes to the spec with both places, one to the guide, and the two unknown codes are kept on the document
+
+  @GRBLG-B42 @unit-level
+  Scenario: The task a file's judgments count in survives a rebuild
+    Given a map whose node records the task its judgments count in
+    When the map is rebuilt
+    Then the new node keeps the task

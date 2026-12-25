@@ -18,8 +18,10 @@ import (
 	"github.com/co2-lab/anchors/internal/gate"
 	"github.com/co2-lab/anchors/internal/issue"
 	"github.com/co2-lab/anchors/internal/mapx"
+	"github.com/co2-lab/anchors/internal/progress"
 	"github.com/co2-lab/anchors/internal/queue"
 	"github.com/co2-lab/anchors/internal/suggestion"
+	"github.com/co2-lab/anchors/internal/workbase"
 	"github.com/spf13/cobra"
 )
 
@@ -230,6 +232,7 @@ it is declared.`,
 
 			// 3) fecha a task judge correspondente, se houver
 			closeJudgeTask(absRoot, gc.Name, target)
+			refreshTallies(absRoot)
 			return nil
 		},
 	}
@@ -512,4 +515,20 @@ func stampJudgment(g *mapx.Graph, gc config.Gate, target, verdict string, now ti
 	// posterior não via o achado. Leva o NOME do gate: é ele que permite ao `check`
 	// posterior saber que este julgamento foi respondido, em vez de perguntar de novo.
 	return g.StampNodeByGate(target, verdict, now.Format(time.DateOnly), gateName)
+}
+
+// refreshTallies counts the judgments of each plan again into the progress file, once a
+// verdict moved them (workbase.Refresh); a failure warns and undoes nothing.
+func refreshTallies(root string) {
+	cfg, err := config.Load(filepath.Join(root, config.DefaultFile))
+	if err != nil {
+		return
+	}
+	changed, err := workbase.Refresh(root, cfg, common.AgentID())
+	switch {
+	case err != nil:
+		fmt.Fprintln(os.Stderr, i18n.T("progress.tallies_failed", err))
+	case changed:
+		fmt.Println(i18n.T("progress.tallies_written", progress.FileName))
+	}
 }

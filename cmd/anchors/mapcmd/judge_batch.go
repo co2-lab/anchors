@@ -132,6 +132,7 @@ func judgeFromFile(absRoot, mapPath, from string, recordIssues bool, stdin io.Re
 	}
 	fmt.Printf("✓ recorded %d verdict(s): %d pass, %d fail, %d waived — %d edge(s) stamped\n",
 		len(ok), count["pass"], count["fail"], count["waived"], stamped)
+	refreshTallies(absRoot)
 	if len(failedIssues) > 0 {
 		for _, f := range failedIssues {
 			fmt.Println("✗ issue not written — " + f)

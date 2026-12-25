@@ -103,6 +103,31 @@ type WorkTask struct {
 	Spent float64 `json:"spent,omitempty"`
 	// Groups are the progress groups the task falls in, inherited ones counted, in tree order.
 	Groups []string `json:"groups,omitempty"`
+	// Tally — of a task that counts many items of its demand (the judgments of its plan's
+	// units): the counts and the weight of one item. Its Weight is every item's, and the done
+	// part the answered ones'.
+	Tally *TaskTally `json:"tally,omitempty"`
+}
+
+// TaskTally is what a counting task counts: open and answered items of a kind, each weighing
+// Each.
+type TaskTally struct {
+	Kind     string  `json:"kind"`
+	Open     int     `json:"open"`
+	Answered int     `json:"answered"`
+	Each     float64 `json:"each"`
+}
+
+// DoneWeight is the weight of a task that is done: all of it when it is, the answered items'
+// of a counting task.
+func (t WorkTask) DoneWeight() float64 {
+	if t.Tally != nil {
+		return float64(t.Tally.Answered) * t.Tally.Each
+	}
+	if t.State == "done" {
+		return t.Weight
+	}
+	return 0
 }
 
 // Dependency is an edge of the schedule (`anchors.dependency/v1`): to waits on from — FS,

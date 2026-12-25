@@ -1155,12 +1155,12 @@ func TestCheckHeaderKeys(t *testing.T) {
 	}
 	write("a.ts", "// @anchors\n//   code: AAAAX\n//   code_file: amplify/backend.ts\n//   carries: pii\n//   @noPropagation\n// note: prose that goes on below the block\n")
 	write("b.ts", "// @anchors\n//   code: BBBBX\n//   code_file: x.ts\n//\n// see: prose after a blank comment line\n")
-	write("c.ts", "// @anchors\n//   code: CCCCX\n//   own_key: x\n")
+	write("c.ts", "// @anchors\n//   code: CCCCX\n//   own_key: x\n//   mentions: AAAAX, BBBBX\n")
 	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "a.ts", Kind: mapx.KindCode}, {ID: "b.ts", Kind: mapx.KindCode}, {ID: "c.ts", Kind: mapx.KindCode}}}
 	cfg := testkit.WithComments(&config.Config{Obligations: []config.Obligation{{Name: "o", When: "own_key: x"}}})
 	got := checkHeaderKeys(g, cfg, root)
 	if len(got) != 2 {
-		t.Fatalf("code_file and note are unknown; carries, the flag, a project's obligation key and the prose after a blank line are not: %+v", got)
+		t.Fatalf("code_file and note are unknown; carries, mentions, the flag, a project's obligation key and the prose after a blank line are not: %+v", got)
 	}
 	if got[0].Check != "header-key-unknown" || got[0].Severity != Warn || !strings.Contains(got[0].Detail, "`code_file:`") || !strings.Contains(got[0].Detail, "2 file") || got[0].Subject != "a.ts" {
 		t.Errorf("one finding per key, counting its files: %+v", got[0])
@@ -1356,5 +1356,26 @@ func TestMentionsUnknownIsTold(t *testing.T) {
 	f := checkMentionsUnknown(g)
 	if len(f) != 1 || f[0].Check != "mentions-unknown" || f[0].Severity != Warn || f[0].Subject != "docs/a.md" || !strings.Contains(f[0].Detail, "HELPX-B09, NOPEX") {
 		t.Errorf("the document, with both codes: %+v", f)
+	}
+}
+
+func TestCheckJudgmentsUnweighed(t *testing.T) {
+	t.Run("DCTRO-B59: The doctor says the judgments are counted but weigh nothing", func(t *testing.T) {})
+	root := t.TempDir()
+	if err := os.WriteFile(progress.Path(root), []byte(progress.Render(&progress.File{Unit: "points"})), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	gates := []config.Gate{{Name: "spec-clear", Measures: config.MeasuresJudgment, On: []string{"spec"}}}
+	if got := checkJudgmentsUnweighed(&config.Config{Gates: gates}, root); len(got) != 1 || got[0].Check != "judgments-unweighed" {
+		t.Errorf("undeclared: %+v", got)
+	}
+	for _, w := range []float64{0.5, 0} {
+		cfg := &config.Config{Gates: gates, Progress: &config.ProgressConfig{Weights: map[string]float64{"judgment": w}}}
+		if got := checkJudgmentsUnweighed(cfg, root); len(got) != 0 {
+			t.Errorf("declared %v: %+v", w, got)
+		}
+	}
+	if got := checkJudgmentsUnweighed(&config.Config{Gates: gates}, t.TempDir()); len(got) != 0 {
+		t.Errorf("no progress file: %+v", got)
 	}
 }

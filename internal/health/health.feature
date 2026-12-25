@@ -369,3 +369,9 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     Given a map whose document cites two codes that resolve to nothing
     When the doctor diagnoses it
     Then it warns of the document with both codes
+
+  @DCTRO-B59 @unit-level
+  Scenario: The doctor says the judgments are counted but weigh nothing
+    Given a project with a judgment gate and a progress file
+    When the doctor runs with no weight, with 0.5 and with 0 declared
+    Then only the first says judgments-unweighed

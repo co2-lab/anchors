@@ -844,9 +844,18 @@ func PreserveStamps(novo, antigo *Graph) {
 	}
 	preserveReviews(novo, antigo)
 	nodeJudgments := map[string][]Judgment{}
+	workTasks := map[string]string{}
 	for _, n := range antigo.Nodes {
 		if len(n.Judgments) > 0 {
 			nodeJudgments[n.ID] = n.Judgments
+		}
+		if n.WorkTask != "" {
+			workTasks[n.ID] = n.WorkTask
+		}
+	}
+	for i := range novo.Nodes {
+		if w, ok := workTasks[novo.Nodes[i].ID]; ok {
+			novo.Nodes[i].WorkTask = w
 		}
 	}
 	for i := range novo.Nodes {
