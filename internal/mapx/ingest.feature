@@ -2,7 +2,7 @@
 # @anchors
 #   code: INFTD
 #   ref: SGINA
-#   updated_at: 2026-12-17
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @SGINA
@@ -39,10 +39,10 @@ Feature: SignalIngestion — hanging the runner's results on the map's nodes
     Then the spec proves nothing and holds no mobile entry
 
   @SGINA-B06 @unit-level
-  Scenario: The union is as fresh as its oldest contributor
+  Scenario: A scenario only an older suite proves is stale on its own
     Given the mobile suite proved B01 at rev1, the spec moved to rev2, and the backend suite proved B02 at rev2
-    When the node's freshness is read, and again after the mobile suite ran at rev2
-    Then it reads stale first and fresh after, and an entry with no recorded revision keeps it stale
+    When the node's freshness is read, again after the mobile suite ran at rev2, and once the spec moves to rev3 with no run
+    Then B01 alone reads stale, named with the mobile suite, and B02 stands; after the run nothing is stale; with no suite at rev3 the node reads stale; and an entry with no recorded revision keeps its scenario stale
 
   @SGINA-B07 @unit-level
   Scenario: A partial run changes only what it saw
@@ -235,7 +235,7 @@ Feature: SignalIngestion — hanging the runner's results on the map's nodes
   Scenario: An old suite whose codes are all proven again at the current rev does not stale the union
     Given a spec proven at rev1 by two suites, then at rev2 by a third that proves every code of both
     When the node's freshness is read, and again when an old suite proves a code the new one does not
-    Then the first reads fresh, and the second stale
+    Then the first reads fresh, and in the second the code the old suite alone proves reads stale
 
   @SGINA-B35 @unit-level
   Scenario: The static survivors of a file are kept on its signal and its scope

@@ -2,7 +2,7 @@
 # @anchors
 #   code: PCFPR
 #   ref: LDCML
-#   updated_at: 2026-12-23
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @LDCML
@@ -127,3 +127,9 @@ Feature: LedgerCommand — anchors progress
     Given a task with an estimate and a done task, and a file with a header, a comment and a line for each
     When the file is applied, then a file whose second line fails, then one whose line does not read
     Then both tasks take their weights and the done one its effort, the failing file writes nothing naming its line, and the bad line is refused
+
+  @LDCML-B20 @unit-level
+  Scenario: Flags are managed by command
+    Given a demand with a stage and two tasks
+    When a flag is described, put on the stage, a task is added with two flags, one flag taken off and another dropped
+    Then each command says what it did, flags lists them with their progress, a flag lists its tasks, and the json is the tree's flags

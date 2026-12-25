@@ -57,6 +57,16 @@ across groups, and the project's total is still its demands'.
                                             with its local progress beside its global one
   anchors progress rename G-02 "…" | drop G-02  (its groups go up a level; its work stays)
 
+Flags are labels to filter the work by — admin, site —, lighter than a group: no tree, no
+release. A flag is put on a demand, a stage or a task, and a task carries its own flags and
+those of its stage and demand. The file lists every flag with its description, as an OpenAPI
+document lists its tags, so a view offers the list to choose from.
+  anchors progress flag admin --describe "the admin panel"   list a flag, or describe it
+  anchors progress flag admin CHKOP-W02 BLLNG-K07            put it on work (listed if new)
+  anchors progress add task CHKOP-W01 "…" --weight 3 --flag admin,site
+  anchors progress unflag admin BLLNG-K07 | drop admin       take it off, or remove it
+  anchors progress flags [admin] [--json]   each flag with its progress; with one, its tasks
+
 What a project needs of each change, for the views its progress feeds (the roadmap, the
 board), it requires in anchors.yaml — a change missing it is refused, saying what to add:
   progress:
@@ -130,13 +140,45 @@ anchors progress done <task> [--spent <n>] [flags]
 
 ### `anchors progress drop`
 
-Remove a demand or a stage left with no task — a demand born by mistake, a plan tracked twice or deleted —, or a group.
+Remove a demand or a stage left with no task — a demand born by mistake, a plan tracked twice or deleted —, a group, or a flag.
 
 #### Usage
 
 ```bash
-anchors progress drop <demand|stage|group> [flags]
+anchors progress drop <demand|stage|group|flag> [flags]
 ```
+
+### `anchors progress flag`
+
+Put a flag on work — a label to filter it by (admin, site); the file lists every flag, with its description.
+
+#### Usage
+
+```bash
+anchors progress flag <flag> [demand|stage|task]... [--describe <text>] [flags]
+```
+
+#### Flags
+
+| Flag | Default | What it does |
+| --- | --- | --- |
+| `--describe` |  | what the flag is for, shown beside it in the list (empty clears it) |
+
+### `anchors progress flags`
+
+Every flag with its description and progress; with a flag, the tasks it falls on — its own, and those of the stages and demands it is on.
+
+#### Usage
+
+```bash
+anchors progress flags [flag] [--json] [flags]
+```
+
+#### Flags
+
+| Flag | Default | What it does |
+| --- | --- | --- |
+| `--json` |  | print JSON (the flags of anchors.progress/v1) |
 
 ### `anchors progress groups`
 
@@ -297,6 +339,16 @@ Take work out of a group; the work stays in its plan, a group goes up a level.
 
 ```bash
 anchors progress take <group> <demand|stage|task|group>... [flags]
+```
+
+### `anchors progress unflag`
+
+Take a flag off work; the flag stays listed (`drop <flag>` removes it).
+
+#### Usage
+
+```bash
+anchors progress unflag <flag> <demand|stage|task>... [flags]
 ```
 
 ### `anchors progress unplanned`

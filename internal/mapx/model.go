@@ -493,10 +493,11 @@ type TestSignal struct {
 	// `utils/login.yaml` é composto por 290 roteiros; ao tocá-lo, a evidência dos 290 devia
 	// vencer, e nenhum sinal deles muda — o teste não mudou, mudou o que ele executa.
 	ClosureRev map[string]string `yaml:"closure_rev,omitempty" json:"closure_rev,omitempty"`
-	// StaleCodes are the proven scenarios whose rule changed since they were proven, when
-	// nothing else of the spec did: the rest of
-	// the spec's proofs still stand, and these read as stale until a run proves them again or
-	// the author keeps the evidence.
+	// StaleCodes are the proven scenarios whose proof no longer stands for the current spec:
+	// their rule changed since, and nothing else of the spec did; or only a suite that ran on
+	// an earlier version proves them, while another suite ran on this one (BehindCodes). The
+	// rest of the spec's proofs still stand, and these read as stale until a run proves them
+	// again or the author keeps the evidence.
 	StaleCodes []string `yaml:"stale_codes,omitempty" json:"stale_codes,omitempty"`
 	IngestedAt string   `yaml:"ingested_at,omitempty" json:"ingested_at,omitempty"`
 	// RanAt is when the run a late ingestion measured happened, apart from when it was

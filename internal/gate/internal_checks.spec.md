@@ -1,6 +1,6 @@
 <!-- @anchors
   code: INCHN
-  updated_at: 2026-12-23
+  updated_at: 2026-12-25
   layer: gate
 -->
 # InternalChecks — the registry that routes a declared check name to a function
@@ -91,6 +91,7 @@ looked at.
 | `INCHN-B40` | `header-valid` reads the header as the map does — the `@anchors` block at the top (`scan.AnchorsHeader`) —, so an `@anchors` further down, in a string or an example, is neither the header nor its identity; and a guide, a document or a test support file, which belong to no unit, have their identity in `layer:` alone. |
 | `INCHN-B41` | `header-valid` requires, in a header that has its identity, the file's OWN `code:` — a `ref:` alone names the unit, not the file — and fails a code another node of the map carries as its own, naming that file. (`checkOwnCode`) |
 | `INCHN-B42` | `scenario-coverage` reads the rules whose scenarios are stale — their rule changed since they were proven, and nothing else of the spec did — as stale, apart from the rest: Pending naming them when every other rule is proven, and named beside the failing ones otherwise. (`checkScenarioCoverage`) |
+| `INCHN-B50` | `scenario-coverage` tells a stale scenario that only a suite of an earlier revision proves — while another suite ran on this one — from one whose rule changed: Pending naming its rule and the suite to run again, with `anchors keep-evidence` as the way out when the change since proves nothing new, such as a swap of codes. (`checkScenarioCoverage`, `BehindCodes`) |
 | `INCHN-B43` | `coverage-delta` on a file never measured is pending, as `line-coverage` is; on a file measured once — its first ingestion, no earlier measure — it skips, nothing to compare; an earlier measure of 0% is a baseline like any other: a rise or a hold passes, a fall cannot happen. (`checkCoverageDelta`, `PrevMeasured`) |
 | `INCHN-B44` | `mutation-score` reads the score without the survivors the tool marks static — they run only when the module loads — and names their count in the detail, whatever the verdict; a file whose only survivors are static does not apply, naming them. (`staticNote`) |
 | `INCHN-B45` | `header-valid` fails a header whose `code:` or `ref:` value is not an identity code — upper-case letters and digits at a length `code_lengths` declares —, naming the field, the value and that shape, instead of saying the file has no identity: the line is there and is not read. Each code of a `ref:` list is confronted, and a block comment's closer ends the value. (`malformedHeaderCode`) |

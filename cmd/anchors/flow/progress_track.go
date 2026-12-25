@@ -81,6 +81,16 @@ across groups, and the project's total is still its demands'.
                                             with its local progress beside its global one
   anchors progress rename G-02 "…" | drop G-02  (its groups go up a level; its work stays)
 
+Flags are labels to filter the work by — admin, site —, lighter than a group: no tree, no
+release. A flag is put on a demand, a stage or a task, and a task carries its own flags and
+those of its stage and demand. The file lists every flag with its description, as an OpenAPI
+document lists its tags, so a view offers the list to choose from.
+  anchors progress flag admin --describe "the admin panel"   list a flag, or describe it
+  anchors progress flag admin CHKOP-W02 BLLNG-K07            put it on work (listed if new)
+  anchors progress add task CHKOP-W01 "…" --weight 3 --flag admin,site
+  anchors progress unflag admin BLLNG-K07 | drop admin       take it off, or remove it
+  anchors progress flags [admin] [--json]   each flag with its progress; with one, its tasks
+
 What a project needs of each change, for the views its progress feeds (the roadmap, the
 board), it requires in anchors.yaml — a change missing it is refused, saying what to add:
   progress:
@@ -196,6 +206,7 @@ Each change takes the file's lock, so agents working at once lose nothing.`,
 	var weight float64
 	var estimate, unplanned bool
 	var taskGroup string
+	var taskFlags []string
 	addTask := &cobra.Command{
 		Use: "task <demand|stage> <title> --weight <n> [--group <G-nn>]", Short: "Add a task, with its weight", Args: cobra.ExactArgs(2),
 		RunE: func(c *cobra.Command, args []string) error {
@@ -217,10 +228,17 @@ Each change takes the file's lock, so agents working at once lose nothing.`,
 					_, err = f.Put(taskGroup, id)
 					said += " (in " + taskGroup + ")"
 				}
+				for _, fl := range taskFlags {
+					if err == nil {
+						_, err = f.FlagItems(fl, id)
+						said += " ⚑ " + fl
+					}
+				}
 				return said, err
 			})
 		},
 	}
+	addTask.Flags().StringSliceVar(&taskFlags, "flag", nil, "a flag the task carries (admin, site), listed in the file if new; repeat it or separate by commas")
 	addTask.Flags().StringVar(&taskGroup, "group", "", "the group the task serves — a release, a product —, put in as it is born")
 	addTask.Flags().Float64Var(&weight, "weight", 0, "the task's weight — an estimate of its effort (required)")
 	addTask.Flags().BoolVar(&estimate, "estimate", false, "the weight is a placeholder still to be estimated")
@@ -424,10 +442,13 @@ Each change takes the file's lock, so agents working at once lose nothing.`,
 		},
 	}
 	drop := &cobra.Command{
-		Use: "drop <demand|stage|group>", Short: "Remove a demand or a stage left with no task — a demand born by mistake, a plan tracked twice or deleted —, or a group", Args: cobra.ExactArgs(1),
+		Use: "drop <demand|stage|group|flag>", Short: "Remove a demand or a stage left with no task — a demand born by mistake, a plan tracked twice or deleted —, a group, or a flag", Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			c.SilenceUsage = true
 			return change(c, args, func(f *progress.File) (string, error) {
+				if progress.IsFlagName(args[0]) {
+					return "✗ flag " + args[0] + " removed — off every item, the work stays", f.DropFlag(args[0])
+				}
 				switch progress.Kind(args[0]) {
 				case progress.KindGroup:
 					return "✗ group " + args[0] + " removed — its groups went up a level, its work stays", f.DropGroup(args[0])
@@ -594,6 +615,7 @@ Each change takes the file's lock, so agents working at once lose nothing.`,
 	missing.Flags().BoolVar(&missingJSON, "json", false, "print JSON")
 	cmd.AddCommand(spentCmd, missing, releaseCmd)
 	cmd.AddCommand(add, start, done, reopen, cancel, weigh, rename, replan, move, drop, put, takeOut, markUnplanned, summary, show, groups)
+	cmd.AddCommand(progressFlagCmds(change, read)...)
 	// The whole progress as one versioned answer, for a reader that checks the protocol.
 	var tree bool
 	cmd.Flags().BoolVar(&tree, "json", false, "print the whole progress as anchors.progress/v1: the total, the groups as a tree, the demands with their stages")

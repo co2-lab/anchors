@@ -1,6 +1,6 @@
 <!-- @anchors
   code: SGINA
-  updated_at: 2026-12-17
+  updated_at: 2026-12-25
   layer: mapa
 -->
 # SignalIngestion — hanging the runner's results on the map's nodes: executions, proven rules, coverage and mutation
@@ -62,7 +62,7 @@ instead — an under-estimate, never a double count.
 | `SGINA-B03` | A node's proven rules are the ones it declares that a passing case named; a full run with no suite writes that result even when empty, so a proof that stopped existing is erased. |
 | `SGINA-B04` | With a suite named, each suite's proof is kept apart and the node's proven rules are their union: another suite's ingestion never erases it, and ingesting the same suite again replaces its own entry. |
 | `SGINA-B05` | A suite that no longer proves anything on a node leaves the union and leaves no empty entry behind. |
-| `SGINA-B06` | The union is only as fresh as its oldest contributor (but `SGINA-B34`): the node reads stale while any contributing suite measured an earlier revision, and an entry with no recorded revision is never fresh. |
+| `SGINA-B06` | A proof is only as fresh as the suite that measured it (but `SGINA-B34`): while no suite measured the current revision, the node reads stale; once one did, each scenario that only a suite of an earlier revision proves reads stale on its own (`StaleCodes`), named with that suite, and the proofs of the suites that ran on this version stand. An entry with no recorded revision is never fresh. (`unionRev`, `settleUnion`, `BehindCodes`) |
 | `SGINA-B07` | A partial run changes only what it saw: a node none of whose declared rules the run named keeps its proof, a rule it named takes this run's result, and a rule it did not name keeps its earlier proof. |
 | `SGINA-B08` | Dropping the external proof a full run measured again removes, from each suite of a report from outside the repository, the scenarios the run saw — the suite's entry goes when none is left, the scenarios the run did not see keep their proof and its revision — recomputes the node's union and freshness from what remains, and names each suite touched, sorted; a report is from outside when its suite carries the `external/` prefix (`IsExternalSuite`). `DropSupersededProof` does the same over the suites a predicate names — the caller adds the reports no suite declares. (`DropExternalProof`, `DropSupersededProof`) |
 
@@ -108,7 +108,7 @@ instead — an under-estimate, never a double count.
 | `SGINA-B39` | A mutation ingested under a scope keeps, on that scope, the lines where its mutants survived. (`MutationScope.SurvivedAt`) |
 | `SGINA-B33` | Each ingestion drops, from a spec's proof, the scenarios whose rule the spec no longer declares — from every suite, the ones this ingestion did not run included —, a suite left with none leaves with its revision, and what the spec proves and the revision it was proven at are recomputed: a suite nobody runs again keeps no spec stale through a scenario the spec renamed or removed. (`dropUndeclared`) |
 | `SGINA-B41` | When the features declare scenarios of a rule, a proof of that rule's code that is none of them — a variant removed while the rule stays — leaves every suite's proof as a rule the spec no longer declares does, and a report proving it adds nothing; a scenario still declared that only an old suite proves keeps the spec stale. (`currentCode`, `SetScenarios`) |
-| `SGINA-B34` | A suite that measured an earlier revision holds the union back only for what it alone proves: when every code it proves is proven again by a suite at the current revision, the node reads fresh; a code it alone proves keeps the node stale. (`unionRev`) |
+| `SGINA-B34` | A suite that measured an earlier revision holds the union back only for what it alone proves: when every code it proves is proven again by a suite at the current revision, the node reads fresh and nothing is stale; a code it alone proves reads stale. (`unionRev`) |
 | `SGINA-B35` | A file's static survivors — out of the tool's reach — are kept on its signal and on the scope ingested, apart from the survivors. (`MutantsStatic`) |
 | `SGINA-B24` | The revs the tree has now replace the map's, by path; a node the tree does not give keeps its rev, and the count of changed nodes is returned. A node whose evidence revisions held carries its evidence, as a rebuild does — the tests reaching it stay fresh. (`RefreshRevs`) |
 | `SGINA-B23` | A run time Anchors measured itself is recorded on the node under the suite; a node the map does not have is ignored. (`RecordRunSeconds`) |

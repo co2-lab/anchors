@@ -1,6 +1,6 @@
 <!-- @anchors
   code: LDCML
-  updated_at: 2026-12-23
+  updated_at: 2026-12-25
   layer: comando
 -->
 # LedgerCommand — `anchors progress`, the only writer of the project's progress file
@@ -45,6 +45,7 @@ keeps the shape Anchors reads back. The weight's unit is the one `anchors.yaml` 
 | `LDCML-B15` | `progress --json` prints the tree, `anchors.progress/v1` (DMLDD-B25), for a reader that checks the protocol before using it. With no flag, the command prints its help. |
 | `LDCML-B14` | An id of the old format (`D13`, `D13.S1`, `D13.T310`) given to a command resolves to the one it names now, said on the error stream, and the change goes on with it; a file of format v1 is written back in v1 until `anchors migrate` converts it. (`resolveArgs`, `resolveArg`) |
 | `LDCML-B12` | `progress drop <demand>` removes a demand left with no task and says so, while `drop <stage>` keeps removing a stage; `replan` to a plan another demand develops is refused naming it; `summary` and `show` warn on the error stream of each demand whose plan is gone or developed by another, with the way out. |
+| `LDCML-B20` | `progress flag <flag> [item]... [--describe <text>]` lists a flag, describes it and puts it on demands, stages or tasks, saying what it did; `unflag <flag> <item>...` takes it off; `drop <flag>` removes it; `add task --flag <a,b>` flags a task as it is born; `flags [flag] [--json]` gives each flag with its description and progress, and with a flag the tasks it falls on with where each lives. |
 
 ## Errors
 

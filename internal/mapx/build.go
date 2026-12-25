@@ -979,7 +979,7 @@ func restoreProofs(n *Node, set []ParkedProof) []ParkedProof {
 	}
 	if restored {
 		n.Signal.ProvenCodes = unionProven(n.Signal.ProvenBySuite)
-		n.Signal.AtRev = unionRev(n.Signal, n.Rev)
+		n.Signal.settleUnion(n.Rev)
 	}
 	return rest
 }

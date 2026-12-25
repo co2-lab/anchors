@@ -2,7 +2,7 @@
 # @anchors
 #   code: ICFNT
 #   ref: INCHN
-#   updated_at: 2026-12-23
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @INCHN
@@ -351,6 +351,12 @@ Feature: InternalChecks — the registry that routes a declared check name to a 
     Given a spec with two rules, both proven, the second's scenario stale
     When scenario coverage confronts it, and then with the first unproven
     Then it is pending naming the second alone, and then fails naming both
+
+  @INCHN-B50 @unit-level
+  Scenario: Scenario coverage names the suite behind a stale scenario
+    Given a spec with two rules, the first proven by a unit suite at the current revision, the second only by a visual suite at an earlier one
+    When scenario coverage confronts it
+    Then it is pending, naming the second rule and the visual suite, and not the first
 
   @INCHN-B43 @unit-level
   Scenario: A first measure skips, an earlier 0% is a baseline

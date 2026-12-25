@@ -7,6 +7,7 @@ package gate
 import (
 	"fmt"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -1082,10 +1083,22 @@ func checkScenarioCoverage(content string, n mapx.Node, root string, g *mapx.Gra
 	ingested := n.Signal != nil
 	var provenCodes []string
 	staleRule := map[string]bool{}
+	// A rule whose scenarios only a suite of an earlier revision proves, while another suite
+	// ran on this one, is stale too — for another reason, said with the suite to run again.
+	behindRule := map[string][]string{}
 	if ingested {
 		provenCodes = n.Signal.FreshProven()
+		behind := n.Signal.BehindCodes(n.Rev)
 		for _, c := range n.Signal.StaleCodes {
 			base, _, _ := strings.Cut(c, "#")
+			if suites, ok := behind[c]; ok {
+				for _, s := range suites {
+					if !slices.Contains(behindRule[base], s) {
+						behindRule[base] = append(behindRule[base], s)
+					}
+				}
+				continue
+			}
 			staleRule[base] = true
 		}
 	}
@@ -1096,7 +1109,7 @@ func checkScenarioCoverage(content string, n mapx.Node, root string, g *mapx.Gra
 		return Fail, i18n.T("gate.tests_source.failed", err)
 	}
 
-	var noTest, notGreen, changed []string
+	var noTest, notGreen, changed, behindCodes, behindSuites []string
 	seen := map[string]bool{}
 	for _, code := range declared {
 		if seen[code] {
@@ -1108,6 +1121,13 @@ func checkScenarioCoverage(content string, n mapx.Node, root string, g *mapx.Gra
 			// proven: nothing to charge
 		case staleRule[code]:
 			changed = append(changed, code)
+		case len(behindRule[code]) > 0:
+			behindCodes = append(behindCodes, code)
+			for _, s := range behindRule[code] {
+				if !slices.Contains(behindSuites, s) {
+					behindSuites = append(behindSuites, s)
+				}
+			}
 		case written[code]:
 			if missing := testsig.UnprovenScenarios(code, provenCodes, scenarios); len(missing) > 0 {
 				notGreen = append(notGreen, missing...)
@@ -1118,16 +1138,27 @@ func checkScenarioCoverage(content string, n mapx.Node, root string, g *mapx.Gra
 			noTest = append(noTest, code)
 		}
 	}
-	if len(noTest) == 0 && len(notGreen) == 0 {
+	sort.Strings(behindSuites)
+	stale := func() string {
+		var parts []string
 		if len(changed) > 0 {
-			return Pending, i18n.T("gate.scenario_rule_changed", len(changed), strings.Join(changed, ", "))
+			parts = append(parts, i18n.T("gate.scenario_rule_changed", len(changed), strings.Join(changed, ", ")))
+		}
+		if len(behindCodes) > 0 {
+			parts = append(parts, i18n.T("gate.scenario_suite_behind", len(behindCodes), strings.Join(behindCodes, ", "), strings.Join(behindSuites, ", ")))
+		}
+		return strings.Join(parts, "\n")
+	}
+	if len(noTest) == 0 && len(notGreen) == 0 {
+		if msg := stale(); msg != "" {
+			return Pending, msg
 		}
 		return Pass, ""
 	}
 
 	var b strings.Builder
-	if len(changed) > 0 {
-		b.WriteString(i18n.T("gate.scenario_rule_changed", len(changed), strings.Join(changed, ", ")) + "\n")
+	if msg := stale(); msg != "" {
+		b.WriteString(msg + "\n")
 	}
 	if len(noTest) > 0 {
 		b.WriteString(i18n.T("gate.scenario_missing_test", len(noTest), strings.Join(noTest, ", ")))

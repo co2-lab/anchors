@@ -93,6 +93,7 @@ type Demand struct {
 type File struct {
 	Unit    string    `json:"unit"`
 	Groups  []*Group  `json:"groups,omitempty"`
+	Flags   []*Flag   `json:"flags,omitempty"`
 	Demands []*Demand `json:"demands"`
 
 	root     string               // the project it was loaded from; empty when parsed alone
@@ -170,7 +171,7 @@ func Parse(text string) (*File, error) {
 	f := &File{Unit: DefaultUnit}
 	var d *Demand
 	var st *Stage
-	inGroups := false
+	inGroups, inFlags := false, false
 	var stack []string
 	for i, line := range strings.Split(strings.TrimRight(content, "\n"), "\n") {
 		n := i + 1
@@ -183,7 +184,11 @@ func Parse(text string) (*File, error) {
 			f.Unit = totalRE.FindStringSubmatch(line)[1]
 		case line == groupsHeading && d == nil && !inGroups:
 			inGroups = true
-		case inGroups && d == nil && groupRE.MatchString(line):
+		case line == flagsHeading && d == nil && !inFlags:
+			inFlags = true
+		case inFlags && d == nil && flagRE.MatchString(line):
+			f.Flags = append(f.Flags, parseFlag(line))
+		case inGroups && !inFlags && d == nil && groupRE.MatchString(line):
 			g, next, err := parseGroup(line, stack)
 			if err != nil {
 				return nil, fmt.Errorf("%s:%d: %w", FileName, n, err)
@@ -236,6 +241,9 @@ func Parse(text string) (*File, error) {
 		}
 	}
 	if err := checkGroups(f); err != nil {
+		return nil, err
+	}
+	if err := checkFlags(f); err != nil {
 		return nil, err
 	}
 	return f, nil
@@ -365,6 +373,7 @@ func Render(f *File) string {
 	done, total := Totals(f.AllTasks())
 	b.WriteString("# Progress — " + ratio(done, total) + " " + unit + ")\n")
 	renderGroups(&b, f)
+	renderFlags(&b, f)
 	for _, d := range f.Demands {
 		b.WriteString("\n")
 		dd, dt := Totals(d.AllTasks())
@@ -884,6 +893,7 @@ func (f *File) DropStage(id string) error {
 		}
 		d.Stages = append(d.Stages[:i:i], d.Stages[i+1:]...)
 		f.forget(id)
+		f.forgetFlags(id)
 		return nil
 	}
 	return fmt.Errorf("no stage %s", id)
@@ -934,6 +944,7 @@ func (f *File) DropDemand(id string) error {
 		}
 		f.Demands = append(f.Demands[:i:i], f.Demands[i+1:]...)
 		f.forget(id)
+		f.forgetFlags(id)
 		return nil
 	}
 	return fmt.Errorf("no demand %s", id)
@@ -1200,8 +1211,11 @@ func Merge(base, ours, theirs *File) *File {
 		out.Unit = theirs.Unit
 	}
 	renameMembers(theirs, renamed)
+	renameFlagMembers(theirs, renamed)
 	mergeGroups(base, out, theirs)
+	mergeFlags(base, out, theirs)
 	settleGroups(out)
+	settleFlags(out)
 	return out
 }
 

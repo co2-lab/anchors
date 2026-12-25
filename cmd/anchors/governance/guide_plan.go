@@ -113,6 +113,14 @@ groups'. A demand, a stage or a task goes in as many groups as it serves; each g
 the tasks in it once, and shows each plan's progress there beside its whole progress. The plan
 does not change for it: a group is the progress file's, never the plan's.
 
+FLAGS are labels to filter the work by — 'admin', 'site' —, lighter than a group: no tree, no
+release. 'anchors progress flag admin --describe "the admin panel"' lists one, 'anchors progress
+flag admin CHKOP-W02 BLLNG-K07' puts it on work, 'add task … --flag admin' flags a task as it is
+born, 'unflag' takes it off, 'drop admin' removes it, and 'anchors progress flags [admin]' gives
+each flag's progress, or one flag's tasks. A task carries its own flags and those of its stage
+and demand. The file lists every flag with its description, as OpenAPI lists its tags, and the
+tree (anchors progress --json) gives 'flags' and 'flagged', what each item carries.
+
 WORK THE PLAN DOES NOT LIST, found on the way and done for it — a fix, a missing helper, a
 test the plan forgot — is recorded before it is done, where it arises:
 'anchors progress add task <demand|stage> "<what>" --weight <n> --unplanned'. The plan is not

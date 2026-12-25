@@ -273,7 +273,7 @@ func (g *Graph) IngestExecutionSuite(byFile map[string]ExecByFile, proven, seen 
 				}
 				n.Signal.ProvenCodes = unionProven(n.Signal.ProvenBySuite)
 				n.Signal.refreshStale(pc)
-				n.Signal.AtRev = unionRev(n.Signal, n.Rev)
+				n.Signal.settleUnion(n.Rev)
 				n.Signal.IngestedAt = now
 				markRun(run, n.Signal)
 				matchedCodes += len(pc)
@@ -349,7 +349,7 @@ func (g *Graph) DropSupersededProof(seen map[string]bool, superseded func(string
 		if changed {
 			sig.ProvenCodes = unionProven(sig.ProvenBySuite)
 			sig.refreshStale(nil)
-			sig.AtRev = unionRev(sig, g.Nodes[i].Rev)
+			sig.settleUnion(g.Nodes[i].Rev)
 			if len(sig.ProvenBySuite) == 0 {
 				sig.ProvenBySuite, sig.ProvenRevBySuite = nil, nil
 			}
@@ -771,7 +771,7 @@ func dropUndeclared(n *Node, rules map[string]bool, byRule map[string]map[string
 	}
 	if changed {
 		s.ProvenCodes = unionProven(s.ProvenBySuite)
-		s.AtRev = unionRev(s, n.Rev)
+		s.settleUnion(n.Rev)
 	}
 }
 
@@ -808,6 +808,12 @@ func unionProven(bySuite map[string][]string) []string {
 // union rests on the old spec. Measured on a project: proofs ingested by hand under reports no
 // suite writes again (`out/fx.xml`, `t22.xml`…) kept 15 specs stale after the unit suite
 // proved every one of their codes at the current rev — no run could ever clear them.
+//
+// Once a suite measured the current rev, an older suite no longer holds the whole union back:
+// settleUnion marks stale, one by one, the scenarios only it proves (StaleCodes), and the
+// proofs of the suites that ran on this version stand. Holding the whole signal had kept a
+// spec's rules, proven again by the unit suite after its codes were swapped, stale beside the
+// visual scenarios only another machine runs (requested from a project).
 func unionRev(sig *TestSignal, current string) string {
 	suites := make([]string, 0, len(sig.ProvenBySuite))
 	for s := range sig.ProvenBySuite {
@@ -822,6 +828,9 @@ func unionRev(sig *TestSignal, current string) string {
 			}
 		}
 	}
+	if len(fresh) > 0 {
+		return current
+	}
 	for _, s := range suites {
 		rev, ok := sig.ProvenRevBySuite[s]
 		if ok && rev == current || reproven(sig.ProvenBySuite[s], fresh) {
@@ -833,6 +842,66 @@ func unionRev(sig *TestSignal, current string) string {
 		return rev
 	}
 	return current
+}
+
+// settleUnion sets the rev the union claims (unionRev) and, when it is the current one, marks
+// stale each scenario that only a suite measured at another rev proves: it reads as stale until
+// that suite runs again, or the author keeps the evidence.
+func (sig *TestSignal) settleUnion(current string) {
+	sig.AtRev = unionRev(sig, current)
+	if sig.AtRev != current {
+		return
+	}
+	sig.markStaleCodes(sig.BehindCodes(current))
+}
+
+// BehindCodes are the proven scenarios that no suite measured at the current rev proves —
+// only one that ran on an earlier version of the spec —, each with those suites, sorted.
+func (sig *TestSignal) BehindCodes(current string) map[string][]string {
+	if sig == nil || len(sig.ProvenBySuite) == 0 {
+		return nil
+	}
+	fresh := map[string]bool{}
+	for s, codes := range sig.ProvenBySuite {
+		if rev, ok := sig.ProvenRevBySuite[s]; ok && rev == current {
+			for _, c := range codes {
+				fresh[c] = true
+			}
+		}
+	}
+	out := map[string][]string{}
+	for s, codes := range sig.ProvenBySuite {
+		if rev, ok := sig.ProvenRevBySuite[s]; ok && rev == current {
+			continue
+		}
+		for _, c := range codes {
+			if !fresh[c] {
+				out[c] = append(out[c], s)
+			}
+		}
+	}
+	for c := range out {
+		sort.Strings(out[c])
+	}
+	return out
+}
+
+// markStaleCodes adds the codes to the stale ones, each once, sorted.
+func (sig *TestSignal) markStaleCodes(codes map[string][]string) {
+	if len(codes) == 0 {
+		return
+	}
+	seen := map[string]bool{}
+	for _, c := range sig.StaleCodes {
+		seen[c] = true
+	}
+	for c := range codes {
+		if !seen[c] {
+			seen[c] = true
+			sig.StaleCodes = append(sig.StaleCodes, c)
+		}
+	}
+	sort.Strings(sig.StaleCodes)
 }
 
 // reproven says whether every code is in the set proven at the current rev.
@@ -880,7 +949,7 @@ func (s *TestSignal) AdoptMissingSuites(from *TestSignal, current string) bool {
 	}
 	if adopted {
 		s.ProvenCodes = unionProven(s.ProvenBySuite)
-		s.AtRev = unionRev(s, current)
+		s.settleUnion(current)
 	}
 	return adopted
 }

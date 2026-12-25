@@ -103,7 +103,12 @@ A suite's lcov ingested by hand with neither flag is whole only when its ` + "`-
 test the suite measured, and partial otherwise; with no ` + "`--junit`" + ` it is refused. Say
 ` + "`--whole`" + ` for a run of the whole suite that brings no JUnit, ` + "`--partial`" + ` for a run of some tests.
 
-When an edit does not touch what was proven (a comment, a trace marker),
+A spec's scenarios are proven by suite. Once a suite ran on the spec's current version, a
+scenario only an older suite proves — a visual suite another machine runs, say — reads stale on
+its own, named with that suite, and the other proofs stand: run that suite again where it runs.
+While no suite ran on the current version, the whole spec reads stale.
+
+When an edit does not touch what was proven — a comment, a trace marker, a swap of codes —,
 ` + "`anchors keep-evidence <file> --reason \"…\"`" + ` carries the evidence across with the reason recorded.
 
 ` + "`anchors check --gate evidence-fresh`" + ` (or ` + "`scenario-coverage`" + `) shows what is still stale, and why.

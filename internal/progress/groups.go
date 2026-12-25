@@ -657,6 +657,11 @@ type TreeView struct {
 	// In gives each demand, stage and task that falls in a group the groups it is in, in tree
 	// order: those it is put in, those its demand or stage is put in, and the groups above them.
 	In map[string][]string `json:"in"`
+	// Flags lists every flag of the file, as an OpenAPI document lists its tags, each with its
+	// progress and the tasks it falls on; Flagged gives each demand, stage and task that carries
+	// a flag every flag it carries — its own and those of its stage and demand.
+	Flags   []TreeFlag          `json:"flags"`
+	Flagged map[string][]string `json:"flagged"`
 }
 
 // TreeTotal is a counted progress: frozen demands left out.
@@ -733,18 +738,31 @@ type TreeMember struct {
 type TreeDemand struct {
 	Row
 	In     []string    `json:"groups"`
+	Flags  []string    `json:"flags"`
 	Stages []TreeStage `json:"stages"`
 }
 
 // TreeStage is a stage's summary row and the groups it is in.
 type TreeStage struct {
 	Row
-	In []string `json:"groups"`
+	In    []string `json:"groups"`
+	Flags []string `json:"flags"`
 }
 
 // Tree is the whole progress as anchors.progress/v1.
 func Tree(f *File) TreeView {
-	v := TreeView{Protocol: TreeProtocol, Unit: f.Unit, Groups: []*TreeGroup{}, Demands: []TreeDemand{}, In: map[string][]string{}}
+	v := TreeView{Protocol: TreeProtocol, Unit: f.Unit, Groups: []*TreeGroup{}, Demands: []TreeDemand{}, In: map[string][]string{}, Flagged: map[string][]string{}}
+	v.Flags = treeFlags(f)
+	flagged := f.FlagsOf()
+	for id, fs := range flagged {
+		v.Flagged[id] = fs
+	}
+	flagsOf := func(id string) []string {
+		if flagged[id] == nil {
+			return []string{}
+		}
+		return flagged[id]
+	}
 	counted := f.CountedTasks()
 	v.Total = treeTotal(counted)
 	in := f.itemGroups()
@@ -813,12 +831,12 @@ func Tree(f *File) TreeView {
 	var cur *TreeDemand
 	for _, r := range Summary(f) {
 		if !r.Stage {
-			v.Demands = append(v.Demands, TreeDemand{Row: r, In: groupsOf(r.ID), Stages: []TreeStage{}})
+			v.Demands = append(v.Demands, TreeDemand{Row: r, In: groupsOf(r.ID), Flags: flagsOf(r.ID), Stages: []TreeStage{}})
 			cur = &v.Demands[len(v.Demands)-1]
 			continue
 		}
 		if cur != nil {
-			cur.Stages = append(cur.Stages, TreeStage{Row: r, In: groupsOf(r.ID)})
+			cur.Stages = append(cur.Stages, TreeStage{Row: r, In: groupsOf(r.ID), Flags: flagsOf(r.ID)})
 		}
 	}
 	return v

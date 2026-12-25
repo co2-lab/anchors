@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:1ba03604576b7e1d — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:7d65bbb497d68f0f — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1183,6 +1183,8 @@ is what the test proves.
 - [A group ships in a release roadmap.releases declares](layers/comando.md#ldcml--ledgercommand--anchors-progress-the-only-writer-of-the-projects-progress-file) `LDCML-B18`
 
 - [weigh --from-file weighs many tasks at once, or none](layers/comando.md#ldcml--ledgercommand--anchors-progress-the-only-writer-of-the-projects-progress-file) `LDCML-B19`
+
+- [Flags are managed by command](layers/comando.md#ldcml--ledgercommand--anchors-progress-the-only-writer-of-the-projects-progress-file) `LDCML-B20`
 
 - [queue lists the live tasks with the hygiene hints](layers/comando.md#wrquw--workqueue--list-pull-close-and-discard-the-work-from-the-local-queue-or-from-the-board) `WRQUW-B01`
 
@@ -5774,6 +5776,8 @@ is what the test proves.
 
 - [Scenario coverage reads the scenarios of a changed rule as stale, and the rest as proven](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function) `INCHN-B42`
 
+- [Scenario coverage names the suite behind a stale scenario](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function) `INCHN-B50`
+
 - [A first measure skips, an earlier 0% is a baseline](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function) `INCHN-B43`
 
 - [Static survivors are out of the score and named in the detail](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function) `INCHN-B44`
@@ -8944,6 +8948,14 @@ is what the test proves.
 
 - [The sum ignores blank lines and the spaces that end a line](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B31`
 
+- [A flag labels work, and a task carries its stage's and demand's](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B32`
+
+- [Flags are written, read back and merged](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B33`
+
+- [The tree lists the flags and what each item carries](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B34`
+
+- [A flag that reads as a code or names nothing is refused](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-E04`
+
 - [A review is written as an entry](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them) `PSHRV-B01`
 
 - [The file is read back into its entries](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them) `PSHRV-B02`
@@ -9754,7 +9766,7 @@ is what the test proves.
 
 - [A suite that proves nothing leaves the union](layers/mapa.md#sgina-b05--a-suite-that-proves-nothing-leaves-the-union) `SGINA-B05`
 
-- [The union is as fresh as its oldest contributor](layers/mapa.md#sgina-b06--the-union-is-as-fresh-as-its-oldest-contributor) `SGINA-B06`
+- [A scenario only an older suite proves is stale on its own](layers/mapa.md#sgina-b06--a-scenario-only-an-older-suite-proves-is-stale-on-its-own) `SGINA-B06`
 
 - [A partial run changes only what it saw](layers/mapa.md#sgina-b07--a-partial-run-changes-only-what-it-saw) `SGINA-B07`
 

@@ -559,3 +559,43 @@ func TestProgressCmd_weighFromFile(t *testing.T) {
 		t.Errorf("a line that does not read is refused with its number: %v", err)
 	}
 }
+
+func TestProgressCmd_flags(t *testing.T) {
+	t.Run("LDCML-B20: Flags are managed by command", func(t *testing.T) {})
+	root := progressProject(t, "")
+	mustProg(t, root, "add", "demand", "--plan", "plans/0012.md")
+	mustProg(t, root, "add", "task", "CHKPL-W01", "cart", "--weight", "3")
+	mustProg(t, root, "done", "CHKPL-K01", "--by", "a")
+	if out := mustProg(t, root, "flag", "admin", "--describe", "the admin panel"); !strings.Contains(out, "⚑ admin listed · the admin panel") {
+		t.Errorf("said: %s", out)
+	}
+	if out := mustProg(t, root, "flag", "admin", "CHKPL-W01"); !strings.Contains(out, "⚑ admin on CHKPL-W01") {
+		t.Errorf("said: %s", out)
+	}
+	if out := mustProg(t, root, "add", "task", "CHKPL-W02", "provider", "--weight", "5", "--flag", "admin,site"); !strings.Contains(out, "✓ task CHKPL-K02 — provider ⚑ admin ⚑ site") {
+		t.Errorf("said: %s", out)
+	}
+	mustProg(t, root, "flag", "ops")
+	if out := mustProg(t, root, "unflag", "site", "CHKPL-K02"); !strings.Contains(out, "⚐ site off CHKPL-K02") {
+		t.Errorf("said: %s", out)
+	}
+	if out := mustProg(t, root, "drop", "ops"); !strings.Contains(out, "✗ flag ops removed") {
+		t.Errorf("said: %s", out)
+	}
+	out := mustProg(t, root, "flags")
+	for _, want := range []string{"⚑ admin — the admin panel — 37% (3/8) · 1 open", "⚑ site — — (0/0) · 0 open"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("missing %q in:\n%s", want, out)
+		}
+	}
+	if strings.Contains(out, "ops") {
+		t.Errorf("a dropped flag is gone:\n%s", out)
+	}
+	if out := mustProg(t, root, "flags", "admin"); !strings.Contains(out, "  - [x] CHKPL-K01 — cart · 3 · CHKPL-W01\n  - [ ] CHKPL-K02 — provider · 5 · CHKPL-W02") {
+		t.Errorf("a flag lists its tasks:\n%s", out)
+	}
+	var rows []progress.TreeFlag
+	if err := json.Unmarshal([]byte(mustProg(t, root, "flags", "--json")), &rows); err != nil || len(rows) != 2 || rows[0].Name != "admin" || len(rows[0].Tasks) != 2 {
+		t.Errorf("json rows: %v %+v", err, rows)
+	}
+}

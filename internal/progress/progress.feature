@@ -2,7 +2,7 @@
 # @anchors
 #   code: PRFTP
 #   ref: DMLDD
-#   updated_at: 2026-12-24
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @DMLDD
@@ -213,3 +213,27 @@ Feature: DemandLedger — the project's progress file
     Given a sealed progress file with one task of weight 2
     When a formatter adds blank lines and trailing spaces, or the weight is changed to 3, or the file carries the older raw sum
     Then the spaced file parses, the changed weight is refused as edited, and the older seal parses
+
+  @DMLDD-B32 @unit-level
+  Scenario: A flag labels work, and a task carries its stage's and demand's
+    Given a demand with a stage, a task in the stage and a task of the demand
+    When a flag is listed with a description, put on the stage and on the demand's task, another put on the demand, one taken off and one dropped
+    Then the file lists the flags, each task carries its own and those of its stage and demand, each flag counts its tasks once, and a dropped one is off every item
+
+  @DMLDD-B33 @unit-level
+  Scenario: Flags are written, read back and merged
+    Given a file with a described flag on a stage
+    When it is written and read, then one side adds a member and a flag while the other takes the member off and describes the flag anew
+    Then the line holds the description, the progress and the members, the read gives the same file, and the merge keeps each side's change
+
+  @DMLDD-B34 @unit-level
+  Scenario: The tree lists the flags and what each item carries
+    Given a flag on a demand and a flag on a task
+    When the tree is built
+    Then flags gives each with its progress, members and tasks, flagged gives each item its flags, and a demand with none has an empty list
+
+  @DMLDD-E04 @unit-level
+  Scenario: A flag that reads as a code or names nothing is refused
+    Given a file with one flag on a task
+    When a flag in capitals is listed, a flag is put on an unknown item, taken off an item it is not on, an unknown flag dropped, and a file whose flag names nothing read
+    Then each is refused naming the cause

@@ -1204,3 +1204,129 @@ func TestParse_sumIgnoresSpacing(t *testing.T) {
 		t.Errorf("a file sealed before keeps parsing: %v", err)
 	}
 }
+
+func TestFlags_labelWork(t *testing.T) {
+	t.Run("DMLDD-B32: A flag labels work, and a task carries its stage's and demand's", func(t *testing.T) {})
+	f, _, _ := grouped(t)
+	desc := "the admin panel"
+	if isNew, err := f.DeclareFlag("admin", &desc); err != nil || !isNew {
+		t.Fatalf("declare %v %v", isNew, err)
+	}
+	if isNew, _ := f.DeclareFlag("admin", nil); isNew || f.Flag("admin").Description != desc {
+		t.Error("a nil description keeps the one it has")
+	}
+	if ch, err := f.FlagItems("admin", "CHCKT-W01", "BGSUX-K01"); err != nil || len(ch) != 2 {
+		t.Fatalf("flag %v %v", ch, err)
+	}
+	if _, err := f.FlagItems("site", "CHCKT"); err != nil || f.Flag("site") == nil {
+		t.Fatalf("a new flag is listed: %v", err)
+	}
+	if ch, _ := f.FlagItems("site", "CHCKT"); len(ch) != 0 {
+		t.Error("an item already flagged is left as it is")
+	}
+	of := f.FlagsOf()
+	if !reflect.DeepEqual(of["CHCKT-K01"], []string{"admin", "site"}) || !reflect.DeepEqual(of["CHCKT-K03"], []string{"site"}) ||
+		!reflect.DeepEqual(of["BGSUX-K01"], []string{"admin"}) || of["BGSUX"] != nil {
+		t.Errorf("flags of %v", of)
+	}
+	if done, total := Totals(f.FlagTasks("admin", true)); done != 2 || total != 5 {
+		t.Errorf("admin %v/%v", done, total)
+	}
+	if _, err := f.UnflagItems("admin", "BGSUX-K01"); err != nil || f.Flag("admin") == nil || len(f.FlagTasks("admin", false)) != 2 {
+		t.Errorf("unflagged, the flag stays listed: %v", err)
+	}
+	_ = f.Relocate("CHCKT-K03", "CHCKT-W01")
+	_, _ = f.FlagItems("site", "CHCKT-W02")
+	if err := f.DropStage("CHCKT-W02"); err != nil || contains(f.Flag("site").Members, "CHCKT-W02") {
+		t.Errorf("a removed stage leaves every flag: %v %+v", err, f.Flag("site"))
+	}
+	if err := f.DropFlag("site"); err != nil || f.Flag("site") != nil || !reflect.DeepEqual(f.FlagsOf()["CHCKT-K02"], []string{"admin"}) {
+		t.Errorf("a dropped flag is off every item: %v", err)
+	}
+	if !IsFlagName("web/admin-2") || IsFlagName("CHCKT") || IsFlagName("-x") {
+		t.Error("flag names")
+	}
+}
+
+func TestFlags_renderAndMerge(t *testing.T) {
+	t.Run("DMLDD-B33: Flags are written, read back and merged", func(t *testing.T) {})
+	base, _, _ := grouped(t)
+	d := "the admin panel"
+	_, _ = base.DeclareFlag("admin", &d)
+	_, _ = base.FlagItems("admin", "CHCKT-W01")
+	_, _ = base.FlagItems("bare", "BGSUX")
+	out := Render(base)
+	want := "\n## Flags\n- admin — the admin panel — 50% (2/4) · CHCKT-W01\n- bare — 0% (0/1) · BGSUX\n\n## CHCKT"
+	if !strings.Contains(out, want) {
+		t.Fatalf("missing %q in:\n%s", want, out)
+	}
+	back, err := Parse(out)
+	if err != nil || Render(back) != out {
+		t.Fatalf("read back: %v\n%s", err, Render(back))
+	}
+	clone := func() *File { f, _ := Parse(out); return f }
+	ours, theirs := clone(), clone()
+	_, _ = ours.FlagItems("admin", "BGSUX-K01")
+	_, _ = ours.FlagItems("ops", "CHCKT")
+	_, _ = theirs.UnflagItems("admin", "CHCKT-W01")
+	nd := "back office"
+	_, _ = theirs.DeclareFlag("admin", &nd)
+	_ = theirs.DropFlag("bare")
+	m := Merge(base, ours, theirs)
+	if x := m.Flag("admin"); x == nil || x.Description != "back office" || !reflect.DeepEqual(x.Members, []string{"BGSUX-K01"}) {
+		t.Errorf("admin %+v", x)
+	}
+	if m.Flag("ops") == nil || m.Flag("bare") != nil {
+		t.Errorf("a flag one side added is kept, one dropped stays dropped: %+v", m.Flags)
+	}
+	if _, err := Parse(Render(m)); err != nil {
+		t.Errorf("the merge reads back: %v", err)
+	}
+}
+
+func TestFlags_tree(t *testing.T) {
+	t.Run("DMLDD-B34: The tree lists the flags and what each item carries", func(t *testing.T) {})
+	f, _, _ := grouped(t)
+	_, _ = f.FlagItems("site", "CHCKT")
+	_, _ = f.FlagItems("admin", "BGSUX-K01")
+	v := Tree(f)
+	if len(v.Flags) != 2 || v.Flags[0].Name != "site" || v.Flags[0].Total != 8 || v.Flags[0].Open != 2 || len(v.Flags[0].Tasks) != 3 ||
+		v.Flags[0].Members[0] != (TreeMember{"CHCKT", "demand"}) {
+		t.Fatalf("flags %+v", v.Flags)
+	}
+	if tk := v.Flags[1].Tasks[0]; tk.ID != "BGSUX-K01" || tk.Demand != "BGSUX" {
+		t.Errorf("a flag's task says where it lives: %+v", tk)
+	}
+	if !reflect.DeepEqual(v.Flagged["CHCKT-W02"], []string{"site"}) || !reflect.DeepEqual(v.Flagged["BGSUX-K01"], []string{"admin"}) {
+		t.Errorf("flagged %v", v.Flagged)
+	}
+	if !reflect.DeepEqual(v.Demands[0].Flags, []string{"site"}) || v.Demands[1].Flags == nil || len(v.Demands[1].Flags) != 0 {
+		t.Errorf("demand flags %+v / %+v", v.Demands[0].Flags, v.Demands[1].Flags)
+	}
+	if e := Tree(&File{}); e.Flags == nil || e.Flagged == nil {
+		t.Error("empty, never null")
+	}
+}
+
+func TestFlags_refused(t *testing.T) {
+	t.Run("DMLDD-E04: A flag that reads as a code or names nothing is refused", func(t *testing.T) {})
+	f, _, _ := grouped(t)
+	_, _ = f.FlagItems("admin", "BGSUX-K01")
+	if _, err := f.DeclareFlag("Admin", nil); err == nil || !strings.Contains(err.Error(), "lowercase") {
+		t.Errorf("capitals: %v", err)
+	}
+	if _, err := f.FlagItems("admin", "ZZZZZ-K09"); err == nil || !strings.Contains(err.Error(), "no demand, stage or task ZZZZZ-K09") {
+		t.Errorf("an unknown item: %v", err)
+	}
+	if _, err := f.UnflagItems("admin", "CHCKT"); err == nil || !strings.Contains(err.Error(), "is not flagged admin") {
+		t.Errorf("not on it: %v", err)
+	}
+	if err := f.DropFlag("nope"); err == nil {
+		t.Error("an unknown flag dropped")
+	}
+	bad := strings.Replace(Render(f), "· BGSUX-K01\n", "· ZZZZZ-K01\n", 1)
+	body := bad[:strings.LastIndex(strings.TrimRight(bad, "\n"), "\n")+1]
+	if _, err := Parse(body + "<!-- anchors:progress sum=" + sumOf(body) + " -->\n"); err == nil || !strings.Contains(err.Error(), "flag admin is on ZZZZZ-K01") {
+		t.Errorf("a file whose flag names nothing: %v", err)
+	}
+}

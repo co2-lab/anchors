@@ -1905,6 +1905,24 @@ func TestScenarioCoverage_aChangedRuleIsStaleAlone(t *testing.T) {
 	}
 }
 
+// A SCENARIO ONLY AN OLDER SUITE PROVES, while another suite ran on this version: stale on
+// its own, said with the suite to run again.
+func TestScenarioCoverage_namesTheSuiteBehind(t *testing.T) {
+	t.Run("INCHN-B50: Scenario coverage names the suite behind a stale scenario", func(t *testing.T) {})
+	root, g := rootWithTest(t, "const c = \"CREDX-B01 CREDX-B02\"\nfunc TestX(t *testing.T) {}\n")
+	n := specNodeCoverage()
+	n.Rev = "now"
+	n.Signal = &mapx.TestSignal{
+		ProvenBySuite:    map[string][]string{"unit.xml": {"CREDX-B01"}, "vr.xml": {"CREDX-B02"}},
+		ProvenRevBySuite: map[string]string{"unit.xml": "now", "vr.xml": "before"},
+		ProvenCodes:      []string{"CREDX-B01", "CREDX-B02"}, StaleCodes: []string{"CREDX-B02"}, AtRev: "now",
+	}
+	v, msg := checkScenarioCoverage(specWithTwoRequirements, n, root, g, testkit.WithComments(nil))
+	if v != Pending || !strings.Contains(msg, "CREDX-B02 (vr.xml)") || strings.Contains(msg, "CREDX-B01") || strings.Contains(msg, "rule(s) changed") {
+		t.Errorf("B02 is behind, named with its suite: %v %q", v, msg)
+	}
+}
+
 func TestCoverageDelta_baseline(t *testing.T) {
 	t.Run("INCHN-B43: A first measure skips, an earlier 0% is a baseline", func(t *testing.T) {})
 	first := mapx.Node{ID: "a.ts", Kind: mapx.KindCode, Rev: "r", Signal: &mapx.TestSignal{AtRev: "r", CoverageRev: "r", TotalLines: 10, CoveredLines: 4, LineCoverage: 40}}

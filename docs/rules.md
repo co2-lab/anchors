@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:d24ff68ad78c7882 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:a5b62ff4cfb874f8 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -1303,6 +1303,8 @@ in `layers/`.
 - [LDCML-B14 — An id of the old format (`D13`, `D13.S1`, `D13.T310`) given to a command resolves to the one it names now, said on the error stream, and the change goes on with it; a file of format v1 is written back in v1 until `anchors migrate` converts it. (`resolveArgs`, `resolveArg`)](layers/comando.md#ldcml--ledgercommand--anchors-progress-the-only-writer-of-the-projects-progress-file)
 
 - [LDCML-B12 — `progress drop <demand>` removes a demand left with no task and says so, while `drop <stage>` keeps removing a stage; `replan` to a plan another demand develops is refused naming it; `summary` and `show` warn on the error stream of each demand whose plan is gone or developed by another, with the way out.](layers/comando.md#ldcml--ledgercommand--anchors-progress-the-only-writer-of-the-projects-progress-file)
+
+- [LDCML-B20 — `progress flag <flag> [item]... [--describe <text>]` lists a flag, describes it and puts it on demands, stages or tasks, saying what it did; `unflag <flag> <item>...` takes it off; `drop <flag>` removes it; `add task --flag <a,b>` flags a task as it is born; `flags [flag] [--json]` gives each flag with its description and progress, and with a flag the tasks it falls on with where each lives.](layers/comando.md#ldcml--ledgercommand--anchors-progress-the-only-writer-of-the-projects-progress-file)
 
 - [LDCML-E01 — A change the file refuses — an unknown id, a held task, a title the format cannot read, a hand-edited file — or `add demand` with neither title nor plan.](layers/comando.md#ldcml--ledgercommand--anchors-progress-the-only-writer-of-the-projects-progress-file)
 
@@ -6342,6 +6344,8 @@ in `layers/`.
 
 - [INCHN-B42 — `scenario-coverage` reads the rules whose scenarios are stale — their rule changed since they were proven, and nothing else of the spec did — as stale, apart from the rest: Pending naming them when every other rule is proven, and named beside the failing ones otherwise. (`checkScenarioCoverage`)](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function)
 
+- [INCHN-B50 — `scenario-coverage` tells a stale scenario that only a suite of an earlier revision proves — while another suite ran on this one — from one whose rule changed: Pending naming its rule and the suite to run again, with `anchors keep-evidence` as the way out when the change since proves nothing new, such as a swap of codes. (`checkScenarioCoverage`, `BehindCodes`)](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function)
+
 - [INCHN-B43 — `coverage-delta` on a file never measured is pending, as `line-coverage` is; on a file measured once — its first ingestion, no earlier measure — it skips, nothing to compare; an earlier measure of 0% is a baseline like any other: a rise or a hold passes, a fall cannot happen. (`checkCoverageDelta`, `PrevMeasured`)](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function)
 
 - [INCHN-B44 — `mutation-score` reads the score without the survivors the tool marks static — they run only when the module loads — and names their count in the detail, whatever the verdict; a file whose only survivors are static does not apply, naming them. (`staticNote`)](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function)
@@ -9884,11 +9888,19 @@ in `layers/`.
 
 - [DMLDD-B31 — The file's sum is of its text less blank lines and the spaces that end a line: a markdown formatter that spaces the file out keeps it intact, and a change to a line's text — a title, a weight, a state — still breaks it. A file sealed over its raw text, as before, still parses. (`sumOf`, `rawSumOf`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
+- [DMLDD-B32 — A flag is a label put on a demand, a stage or a task, for a view to filter the work by. Its name is lowercase letters, digits and `. _ / -`, so it never reads as an item's code. The file lists every flag it uses, each with an optional description, as an OpenAPI document lists its tags. Putting a flag on an item lists it when it is new; a flag is listed bare or described, a nil description keeping the one it has. Taking a flag off an item keeps it listed, and dropping it takes it off every item. A task carries its own flags and those of its stage and demand. A flag counts the tasks it falls on, each once, and a removed demand or stage leaves every flag. (`DeclareFlag`, `FlagItems`, `UnflagItems`, `DropFlag`, `FlagTasks`, `FlagsOf`, `IsFlagName`, `Flag`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+
+- [DMLDD-B33 — Flags are written after the groups and above the demands, under `## Flags`, one line each: `- <name> — <description> — P% (done/total) · <members>`, the description left out when there is none. They are read back the same. Across a merge, a flag or a member one side added is kept; one a side removed from the base stays removed while the other side did not change it; a description changed on one side takes that side's; and a member left with no item goes. (`renderFlags`, `parseFlag`, `mergeFlags`, `settleFlags`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+
+- [DMLDD-B34 — The tree carries `flags`, every flag in the file's list order with its description, its progress over the counted tasks it falls on, its members by kind and those tasks with their demand and stage. It also carries `flagged`, each demand, stage and task that carries a flag with every flag it carries. Each demand and stage of the tree has its `flags`. The lists are empty, never null. (`Tree`, `TreeFlag`, `treeFlags`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+
 - [DMLDD-E01 — The file's content does not match its sum, or holds a line this unit does not write.](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 - [DMLDD-E02 — A title or reason that is empty, spans lines or holds ` · `; a weight that is not positive; an id that does not exist.](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 - [DMLDD-E03 — A group put inside itself or a group it holds; an item put in a group that the file does not hold; a member taken out of a group it is not in; a file whose group repeats an id, holds an item the file does not, or is indented under no group.](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+
+- [DMLDD-E04 — A flag named outside lowercase letters, digits and `. _ / -`; a flag put on an item the file does not hold; a flag taken off an item it is not on, or an unknown flag dropped; a file whose flags repeat a name or are on an item the file does not hold.](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 ### [PSHRV — PushReview — the reviews a push carries, as the repository keeps them](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
 
@@ -10776,7 +10788,7 @@ in `layers/`.
 
 - [SGINA-B05 — A suite that no longer proves anything on a node leaves the union and leaves no empty entry behind.](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
 
-- [SGINA-B06 — The union is only as fresh as its oldest contributor (but `SGINA-B34`): the node reads stale while any contributing suite measured an earlier revision, and an entry with no recorded revision is never fresh.](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
+- [SGINA-B06 — A proof is only as fresh as the suite that measured it (but `SGINA-B34`): while no suite measured the current revision, the node reads stale; once one did, each scenario that only a suite of an earlier revision proves reads stale on its own (`StaleCodes`), named with that suite, and the proofs of the suites that ran on this version stand. An entry with no recorded revision is never fresh. (`unionRev`, `settleUnion`, `BehindCodes`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
 
 - [SGINA-B07 — A partial run changes only what it saw: a node none of whose declared rules the run named keeps its proof, a rule it named takes this run's result, and a rule it did not name keeps its earlier proof.](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
 
@@ -10838,7 +10850,7 @@ in `layers/`.
 
 - [SGINA-B41 — When the features declare scenarios of a rule, a proof of that rule's code that is none of them — a variant removed while the rule stays — leaves every suite's proof as a rule the spec no longer declares does, and a report proving it adds nothing; a scenario still declared that only an old suite proves keeps the spec stale. (`currentCode`, `SetScenarios`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
 
-- [SGINA-B34 — A suite that measured an earlier revision holds the union back only for what it alone proves: when every code it proves is proven again by a suite at the current revision, the node reads fresh; a code it alone proves keeps the node stale. (`unionRev`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
+- [SGINA-B34 — A suite that measured an earlier revision holds the union back only for what it alone proves: when every code it proves is proven again by a suite at the current revision, the node reads fresh and nothing is stale; a code it alone proves reads stale. (`unionRev`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
 
 - [SGINA-B35 — A file's static survivors — out of the tool's reach — are kept on its signal and on the scope ingested, apart from the survivors. (`MutantsStatic`)](layers/mapa.md#sgina--signalingestion--hanging-the-runners-results-on-the-maps-nodes-executions-proven-rules-coverage-and-mutation)
 

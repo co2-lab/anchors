@@ -174,16 +174,25 @@ func TestIngestSuite_staleSuiteKeepsTheNodeStale(t *testing.T) {
 	g.Nodes[0].Rev = "rev2"
 	g.IngestExecutionSuite(nil, map[string]bool{"AAAAA-B02": true}, nil, decl, "", "backend.xml", "t2")
 
-	if !g.Nodes[0].SignalStale() {
-		t.Fatalf("suite mobile.xml measured rev1 and did not run again: the node must be stale (at_rev=%s)",
-			g.Nodes[0].Signal.AtRev)
+	if sig := g.Nodes[0].Signal; g.Nodes[0].SignalStale() || !slices.Equal(sig.StaleCodes, []string{"AAAAA-B01"}) ||
+		!slices.Equal(sig.FreshProven(), []string{"AAAAA-B02"}) {
+		t.Fatalf("suite mobile.xml measured rev1 and did not run again: its scenario is stale, backend's stands (%+v)", sig)
+	}
+	if b := g.Nodes[0].Signal.BehindCodes("rev2"); !slices.Equal(b["AAAAA-B01"], []string{"mobile.xml"}) || len(b) != 1 {
+		t.Errorf("the scenario behind names its suite: %v", b)
 	}
 
 	// Once the stale suite runs again at the current rev, the union is fresh.
 	g.IngestExecutionSuite(nil, map[string]bool{"AAAAA-B01": true}, nil, decl, "", "mobile.xml", "t3")
-	if g.Nodes[0].SignalStale() {
-		t.Errorf("every contributing suite measured rev2 and the node is still stale (at_rev=%s)",
-			g.Nodes[0].Signal.AtRev)
+	if g.Nodes[0].SignalStale() || len(g.Nodes[0].Signal.StaleCodes) != 0 {
+		t.Errorf("every contributing suite measured rev2 and a scenario is still stale (%+v)", g.Nodes[0].Signal)
+	}
+
+	// With no suite at the current rev, nothing measured this version: the whole node is stale.
+	g.Nodes[0].Rev = "rev3"
+	g.Nodes[0].Signal.settleUnion("rev3")
+	if !g.Nodes[0].SignalStale() {
+		t.Error("no suite ran on rev3: the node reads stale")
 	}
 }
 
@@ -208,8 +217,8 @@ func TestIngestSuite_reprovenOldSuiteDoesNotHoldBack(t *testing.T) {
 	g.IngestExecutionSuite(nil, map[string]bool{"AAAAA-B01": true, "AAAAA-B02": true}, nil, decl, "", "out/e2e.xml", "t1")
 	g.Nodes[0].Rev = "rev2"
 	g.IngestExecutionSuite(nil, map[string]bool{"AAAAA-B02": true}, nil, decl, "", "out/unit.xml", "t2")
-	if !g.Nodes[0].SignalStale() {
-		t.Error("AAAAA-B01 rests only on the proof of rev1: the union is stale")
+	if sig := g.Nodes[0].Signal; g.Nodes[0].SignalStale() || !slices.Equal(sig.StaleCodes, []string{"AAAAA-B01"}) {
+		t.Errorf("AAAAA-B01 rests only on the proof of rev1: it is stale, B02 stands (%+v)", sig)
 	}
 }
 
@@ -240,8 +249,8 @@ func TestIngestSuite_legacyEntryWithoutRevIsStale(t *testing.T) {
 	decl := map[string][]string{"a.spec.md": {"AAAAA-B01", "AAAAA-B02"}}
 
 	g.IngestExecutionSuite(nil, map[string]bool{"AAAAA-B02": true}, nil, decl, "", "new.xml", "t1")
-	if !g.Nodes[0].SignalStale() {
-		t.Error("a suite with no recorded rev was treated as fresh")
+	if sig := g.Nodes[0].Signal; !slices.Equal(sig.StaleCodes, []string{"AAAAA-B01"}) || slices.Contains(sig.FreshProven(), "AAAAA-B01") {
+		t.Errorf("a suite with no recorded rev was treated as fresh: %+v", sig)
 	}
 }
 
@@ -314,8 +323,8 @@ func TestDropExternalProof(t *testing.T) {
 	if got := spec.ProvenBySuite["external/report.xml"]; len(got) != 1 || got[0] != "AAAAA-V01" {
 		t.Errorf("the scenario the run did not see keeps its external proof: %v", spec.ProvenBySuite)
 	}
-	if spec.ProvenRevBySuite["external/report.xml"] != "rev1" || !g.Nodes[0].SignalStale() {
-		t.Errorf("the kept proof keeps the revision it measured, and the node stays stale: %v", spec.ProvenRevBySuite)
+	if spec.ProvenRevBySuite["external/report.xml"] != "rev1" || !slices.Equal(spec.StaleCodes, []string{"AAAAA-V01"}) {
+		t.Errorf("the kept proof keeps the revision it measured, and its scenario stays stale: %v %v", spec.ProvenRevBySuite, spec.StaleCodes)
 	}
 	if strings.Join(spec.ProvenCodes, ",") != "AAAAA-B01,AAAAA-V01" {
 		t.Errorf("the union is recomputed: %v", spec.ProvenCodes)
@@ -942,8 +951,8 @@ func TestAdoptMissingSuites(t *testing.T) {
 		t.Fatal("the e2e suite is adopted")
 	}
 	if len(s.ProvenBySuite["unit.xml"]) != 1 || s.ProvenRevBySuite["unit.xml"] != "new" || s.ProvenRevBySuite["e2e.xml"] != "old" ||
-		strings.Join(s.ProvenCodes, ",") != "X-A01,X-B01" || s.AtRev != "old" {
-		t.Errorf("the unit run stays, the e2e proof joins at its own rev, and the union is as old as it: %+v", s)
+		strings.Join(s.ProvenCodes, ",") != "X-A01,X-B01" || s.AtRev != "new" || strings.Join(s.StaleCodes, ",") != "X-A01" {
+		t.Errorf("the unit run stays, the e2e proof joins at its own rev, stale until it runs again: %+v", s)
 	}
 	if s.AdoptMissingSuites(head, "new") {
 		t.Error("a second adoption has nothing to add")
@@ -1075,8 +1084,8 @@ func TestIngest_dropsVariantsTheFeaturesNoLongerDeclare(t *testing.T) {
 	kept.SetScenarios(map[string][]string{"k.spec.md": {"KPTDK-A01", "KPTDK-A01#02"}})
 	kept.IngestExecutionSuite(map[string]ExecByFile{}, map[string]bool{"KPTDK-A01": true}, nil,
 		map[string][]string{"k.spec.md": {"KPTDK-A01"}}, "unit", "unit.xml", "now")
-	if s := kept.node("k.spec.md").Signal; s.AtRev != "before" || s.ProvenRevBySuite["e2e.xml"] != "before" {
-		t.Errorf("a scenario still declared, proven only by an old suite, keeps the spec stale: %+v", s)
+	if s := kept.node("k.spec.md").Signal; s.ProvenRevBySuite["e2e.xml"] != "before" || strings.Join(s.StaleCodes, ",") != "KPTDK-A01#02" {
+		t.Errorf("a scenario still declared, proven only by an old suite, stays stale: %+v", s)
 	}
 }
 
