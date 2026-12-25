@@ -1,6 +1,6 @@
 <!-- @anchors
   code: RTDCL
-  updated_at: 2026-10-15
+  updated_at: 2026-12-25
   layer: gate
 -->
 # RouteDeclared — a screen declares how one arrives, and names its neighbours
@@ -47,6 +47,7 @@ closes the question in one line.
 | `RTDCL-B04` | A screen with a named route and concrete neighbours passes. |
 | `RTDCL-B05` | Route and navigation are recognised in either declared language, so a project writing in its own language is measured and not silently approved. |
 | `RTDCL-B06` | A navigation section ends at the next heading of any level: the table of a `##` section after `### Saída` — actions, rules — is not navigation, and its words fail nothing; a generic term found in navigation is named in the failure, with its row. |
+| `RTDCL-B07` | A screen is a spec whose header names a screen layer: the layer named `screen`, or any layer tagged `screen` in `anchors.yaml` (`mobile-screen: {tags: [code, screen]}`). The same holds for every screen gate — route, navigation, states — and for the navigation page the docs draw. (`isScreen`, `config.ScreenLayers`) |
 
 ## Invariants
 

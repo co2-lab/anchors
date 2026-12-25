@@ -1,6 +1,6 @@
 <!-- @anchors
   code: GRMDG
-  updated_at: 2026-10-07
+  updated_at: 2026-12-25
   layer: mapa
 -->
 # GraphModel — the shape of the map file, and when a validated relation goes stale
@@ -43,6 +43,7 @@ re-measurement of what may be correct.
 | `GRMDG-B02` | A stamped relation is fresh while both ends keep the revisions recorded in the stamp, and stale as soon as either end moves. |
 | `GRMDG-B03` | A mutation measurement of one scope is stale only when it recorded a revision and that revision differs from the file's current one. |
 | `GRMDG-B04` | The navigation between screens is an edge type of its own, `navigates-to` (`EdgeNavigatesTo`), apart from the dependency between files: a screen that leads to another does not use it. |
+| `GRMDG-B05` | A node keeps the last reason a judge gave for each gate (`reasons:`), with its verdict, the node's rev and the date, in gate order; an empty reason drops the gate's, and a node out of the map takes none. (`KeepReason`) |
 
 ## Invariants
 

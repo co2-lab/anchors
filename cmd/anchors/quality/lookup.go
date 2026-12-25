@@ -255,6 +255,19 @@ func printUnit(w io.Writer, u lookup.Unit, limit int, rulesInFull bool) {
 			}
 		}
 	}
+	if len(u.Reasons) > 0 {
+		fmt.Fprintf(w, "judged, the reasons kept: %d\n", len(u.Reasons))
+		for _, r := range u.Reasons {
+			since := ""
+			if r.Stale {
+				since = " — the file changed since"
+			}
+			fmt.Fprintf(w, "  %s %s @ %s (%s%s)\n", r.Verdict, r.Gate, r.File, r.At, since)
+			for _, l := range strings.Split(r.Reason, "\n") {
+				fmt.Fprintf(w, "    %s\n", l)
+			}
+		}
+	}
 	printPlaces(w, "cited outside the unit", u.CitedBy, limit)
 }
 
@@ -360,7 +373,7 @@ func newUnitCmd() *cobra.Command {
 		Use:   "unit",
 		Short: "A unit: show its pieces, rules, proofs and citers; move, rename or remove them together",
 	}
-	var root string
+	var root, view string
 	var asJSON bool
 	var limit int
 	show := &cobra.Command{
@@ -371,7 +384,11 @@ test, code), each rule with its spec line, scenarios, tests and last proof, who 
 outside the unit, and the findings the last check left open on its files. What reading the
 four files and searching for the code would give, from the map.
 
-  --json   anchors.unit/v1, for a reader`,
+  --json          anchors.unit/v1, for a reader
+  --view rules    each rule alone: its code, its proof's state, its spec line and the lines
+                  of its tests, each text cut short — a unit that fits a reader's context
+  --view judge    each rule's whole spec line and the whole lines of its tests: what a
+                  judgment of rule-test-coherent confronts, and nothing else`,
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			in, err := lookupInputs(root)
@@ -386,6 +403,22 @@ four files and searching for the code would give, from the map.
 				return fmt.Errorf("%q is no file of the map nor a unit's code — `anchors map build` registers a new file", args[0])
 			}
 			u := lookup.UnitOf(in, unit)
+			if view != "" && view != "full" {
+				rules, err := lookup.RulesView(in, u, view)
+				if err != nil {
+					return err
+				}
+				if asJSON {
+					return printJSON(c.OutOrStdout(), struct {
+						Protocol string             `json:"protocol"`
+						Code     string             `json:"code"`
+						View     string             `json:"view"`
+						Rules    []lookup.RuleBrief `json:"rules"`
+					}{"anchors.unit/v1", u.Code, view, rules})
+				}
+				printRulesView(c.OutOrStdout(), u.Code, rules)
+				return nil
+			}
 			if asJSON {
 				return printJSON(c.OutOrStdout(), struct {
 					Protocol string `json:"protocol"`
@@ -399,6 +432,30 @@ four files and searching for the code would give, from the map.
 	show.Flags().StringVar(&root, "root", ".", "project root")
 	show.Flags().BoolVar(&asJSON, "json", false, "print anchors.unit/v1")
 	show.Flags().IntVar(&limit, "limit", 10, "the citations shown (0: all)")
+	show.Flags().StringVar(&view, "view", "", "full (default) | rules — each rule with its proof and test lines, cut short | judge — each rule's spec line and its tests' lines, whole")
 	cmd.AddCommand(show, newUnitRelocateCmd(), newUnitRenameCmd(), newUnitRemoveCmd())
 	return cmd
+}
+
+// printRulesView prints a unit's rules as a view gives them: one block per rule.
+func printRulesView(w io.Writer, code string, rules []lookup.RuleBrief) {
+	fmt.Fprintf(w, "%s — %d rule(s)\n", code, len(rules))
+	for _, r := range rules {
+		head := r.Code
+		if r.Proof != "" {
+			head += " · " + r.Proof
+		}
+		fmt.Fprintf(w, "\n%s\n", head)
+		if r.Spec != nil {
+			fmt.Fprintf(w, "  %s:%d  %s\n", r.Spec.File, r.Spec.Line, r.Spec.Text)
+		}
+		for _, t := range r.Tests {
+			fmt.Fprintf(w, "    %s:%d  %s\n", t.File, t.Line, t.Text)
+			for _, l := range strings.Split(t.Body, "\n") {
+				if t.Body != "" {
+					fmt.Fprintf(w, "      │ %s\n", l)
+				}
+			}
+		}
+	}
 }

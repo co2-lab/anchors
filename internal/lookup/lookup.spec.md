@@ -1,6 +1,6 @@
 <!-- @anchors
   code: LKPOU
-  updated_at: 2026-12-23
+  updated_at: 2026-12-25
   layer: apoio
 -->
 # Lookup — where a code lives, who uses a name, what a unit holds
@@ -35,6 +35,8 @@ check, in one call each. It reads and stores nothing of its own. The `where`, `r
 | `LKPOU-B05` | `RuleOf` answers the rule from its unit's spec and its citations outside the unit. A unit with no spec has the rule's places and no proof. |
 | `LKPOU-B06` | `Citations` match the code as a whole word, so `CODE-B1` does not match `CODE-B10`. Comments are included, and external nodes and the skipped files are left out. |
 | `LKPOU-B07` | `RefsOf` finds the name as a whole word outside comments (as `comments:` say them). A line where the dialect's `definition:` captures the name, in any group but `owner`, is a definition, and every other line is a use. Each hit keeps its line as written, `context` lines on each side, its file's unit and kind and, in a test, the nearest rule code above it within 60 lines. The tests of the units that use the name close the answer. With no `definition:` for any file read, the answer says so. |
+| `LKPOU-B08` | A unit's rules come in a view alone (`unit show --view`): `rules` gives each rule's code, its proof's state, its spec line cut to 200 characters and its tests' lines cut to 110 — a unit that fits a reader's context —; `judge` gives each rule's spec line and its tests' lines whole, each test with its body: the lines below it up to the first less indented, a closing bracket as indented, the next line carrying a rule's code, or 60 lines. Any other view is refused. (`RulesView`, `testBody`) |
+| `LKPOU-B09` | A unit shows the reasons judges left kept in the map on its files — gate, verdict, reason, date —, each marked stale when its file's rev moved since. (`UnitOf`) |
 
 ## Errors
 

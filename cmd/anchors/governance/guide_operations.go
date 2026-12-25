@@ -229,7 +229,10 @@ for it. It needs the anchors CLI on PATH; without it, the plugin does nothing.
   grep and Read:
   - ` + "`where`" + `: where a unit or rule code lives — pieces, spec line, scenarios, tests, last proof, citers;
   - ` + "`refs`" + `: where a name the code defines is defined and used, with the lines around and the tests to run;
-  - ` + "`unit_show`" + `: a unit's pieces, rules and proofs, citers and open findings;
+  - ` + "`unit_show`" + `: a unit's pieces, rules and proofs, citers, open findings and the reasons judges
+    left; ` + "`view: rules`" + ` gives each rule alone, its proof and its test lines cut short — a large
+    unit that fits inline —, and ` + "`view: judge`" + ` each rule's spec line and its tests' lines whole,
+    each with the test's body: what a judgment of rule-test-coherent confronts;
   - ` + "`test_changed`" + `: the tests a change can break, run and ingested in one call, answering each
     suite's result and the failing tests with their message;
   - ` + "`check`" + `: the gates over a change, answering what bars with its way out and a count of the rest;

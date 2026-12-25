@@ -344,6 +344,10 @@ Uma spec registra os estados em que o autor pensou.
 header), um estado com cada nome — uma linha com o código do estado e o nome — ou
 `@no-state: <nome> — <motivo>`. Os nomes são seus.
 
+Uma camada com a tag `screen` (`mobile-screen: {tags: [code, screen]}`) é camada de tela: sem
+estados próprios aqui, ela recebe os de `screen`, e todo gate de tela — rota, navegação — lê
+as specs dela como telas.
+
 ---
 
 ## `concerns` — os assuntos que todo plano responde

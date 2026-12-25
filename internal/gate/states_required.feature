@@ -2,7 +2,7 @@
 # @anchors
 #   code: STRQF
 #   ref: STRQS
-#   updated_at: 2026-11-13
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @STRQS
@@ -25,3 +25,9 @@ Feature: StatesRequired — every spec of a layer registers the states the proje
     Given a screen spec with no empty state, whose message and data rows cite another state and say "empty"
     When states-required confronts it, and again with a row, a list item or a heading that defines the empty state
     Then the first fails naming empty, the definitions pass, and a definition whose name is another word fails
+
+  @STRQS-B04 @unit-level
+  Scenario: A layer tagged screen takes the states required of screen
+    Given states required of screen, and a layer mobile-screen tagged screen
+    When a spec of mobile-screen misses one
+    Then it fails naming it

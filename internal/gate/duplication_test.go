@@ -183,3 +183,15 @@ func TestDuplication_pinnedRelease(t *testing.T) {
 		t.Errorf("the package carries an exact version, got %v", cmd.Args)
 	}
 }
+
+func TestDuplication_toolCopiesAreNoClone(t *testing.T) {
+	t.Run("DPLCA-B09: A clone with a side under .git/ or .anchors/ is no clone of the project", func(t *testing.T) {})
+	root := t.TempDir()
+	fakeJscpd(t, root, `{"duplicates":[
+	  {"lines":30,"firstFile":{"name":"pkg/a.go","start":1,"end":30},"secondFile":{"name":".git/anchors/snapshots/20261225T000000Z/pkg/a.go","start":1,"end":30}},
+	  {"lines":12,"firstFile":{"name":".anchors/cache/x.go","start":1,"end":12},"secondFile":{"name":"pkg/a.go","start":40,"end":51}}
+	],"statistics":{"total":{"percentage":9}}}`, 0)
+	if v, msg := checkDuplication("", dupNode("pkg/a.go"), root, &mapx.Graph{}, testkit.WithComments(nil)); v != Pass {
+		t.Fatalf("a snapshot of the file is no clone of it: %v (%s)", v, msg)
+	}
+}

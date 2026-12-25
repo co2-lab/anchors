@@ -2,7 +2,7 @@
 # @anchors
 #   code: JDFTJ
 #   ref: JDGUE
-#   updated_at: 2026-12-24
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @JDGUE
@@ -174,3 +174,9 @@ Feature: Judge — records an AI's verdict on a judgment gate with the same book
     When the file is recorded
     Then it is refused with "5 of 6 verdict(s) invalid — nothing recorded", each invalid line named, and the map is unchanged
     And the switch with a target on the command line is refused
+
+  @JDGUE-B16 @unit-level
+  Scenario: With no issue written, the reason stays in the map until a pass
+    Given a project in manual mode
+    When a target is judged fail twice, then fail with --record-issues, then waived, then pass
+    Then the map keeps the last reason of the gate, drops it when an issue keeps it, keeps the waiver's, and drops it on the pass

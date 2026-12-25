@@ -130,10 +130,15 @@ func mcpTools() []mcpTool {
 			Name: "unit_show", Toolset: "find",
 			Description: "A unit's pieces, rules with their places and proofs, citers, and the last check's open findings.",
 			When:        "before reading a unit's spec, feature, test and code to find your way",
-			Params:      []mcpParam{{Name: "target", Type: "string", Description: "a file of the unit, or its code", Required: true}},
+			Params: []mcpParam{{Name: "target", Type: "string", Description: "a file of the unit, or its code", Required: true},
+				{Name: "view", Type: "string", Description: "rules: each rule's code, proof state, spec and test lines cut short — fits inline; judge: each rule's spec line and its tests' lines, whole, for judging rule-test-coherent; empty: everything"}},
 			Argv: func(a map[string]any) ([]string, error) {
 				t, err := need(a, "target")
-				return []string{"unit", "show", t, "--json"}, err
+				argv := []string{"unit", "show", t, "--json"}
+				if v, ok := a["view"].(string); ok && v != "" {
+					argv = append(argv, "--view", v)
+				}
+				return argv, err
 			},
 		},
 		{

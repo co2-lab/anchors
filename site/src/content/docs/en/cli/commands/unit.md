@@ -101,7 +101,11 @@ test, code), each rule with its spec line, scenarios, tests and last proof, who 
 outside the unit, and the findings the last check left open on its files. What reading the
 four files and searching for the code would give, from the map.
 
-  --json   anchors.unit/v1, for a reader
+  --json          anchors.unit/v1, for a reader
+  --view rules    each rule alone: its code, its proof's state, its spec line and the lines
+                  of its tests, each text cut short — a unit that fits a reader's context
+  --view judge    each rule's whole spec line and the whole lines of its tests: what a
+                  judgment of rule-test-coherent confronts, and nothing else
 ```
 
 #### Usage
@@ -117,6 +121,7 @@ anchors unit show <file|code> [flags]
 | `--json` |  | print anchors.unit/v1 |
 | `--limit` | `10` | the citations shown (0: all) |
 | `--root` | `.` | project root |
+| `--view` |  | full (default) \| rules — each rule with its proof and test lines, cut short \| judge — each rule's spec line and its tests' lines, whole |
 
 ## Finding your way: codes, names, units, and the MCP tools — family
 

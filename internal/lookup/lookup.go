@@ -9,6 +9,7 @@
 package lookup
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -84,6 +85,16 @@ type Unit struct {
 	CitedBy  []Place   `json:"cited_by,omitempty"`
 	Findings []Finding `json:"findings,omitempty"`
 	CheckAt  string    `json:"check_at,omitempty"`
+	// Reasons are the last reasons judges gave, kept in the map, on the unit's files.
+	Reasons []Reason `json:"reasons,omitempty"`
+}
+
+// Reason is a judgment's reason kept on a file of the unit; Stale when the file changed
+// since it was given.
+type Reason struct {
+	File string `json:"file"`
+	mapx.JudgmentReason
+	Stale bool `json:"stale,omitempty"`
 }
 
 // Kinds of what an argument names.
@@ -145,6 +156,9 @@ func UnitOf(in Inputs, code string) Unit {
 		}
 		own[n.ID] = true
 		u.Pieces = append(u.Pieces, Piece{Kind: string(n.Kind), File: n.ID})
+		for _, r := range n.Reasons {
+			u.Reasons = append(u.Reasons, Reason{File: n.ID, JudgmentReason: r, Stale: r.Rev != "" && r.Rev != n.Rev})
+		}
 		if n.Kind == mapx.KindSpec && spec == nil {
 			spec = &in.Graph.Nodes[i]
 		}
@@ -332,4 +346,123 @@ func (in Inputs) read(rel string) (string, bool) {
 		return "", false
 	}
 	return string(b), true
+}
+
+// RuleBrief is a rule as a view of the unit gives it: its code, its spec line and its tests'
+// lines; the state of its proof in the rules view.
+type RuleBrief struct {
+	Code  string      `json:"code"`
+	Proof string      `json:"proof,omitempty"`
+	Spec  *Place      `json:"spec,omitempty"`
+	Tests []TestBrief `json:"tests,omitempty"`
+}
+
+// TestBrief is a test line of a rule; in the judge view, with the test's body below it.
+type TestBrief struct {
+	Place
+	Body string `json:"body,omitempty"`
+}
+
+// bodyLines is the most lines of a test's body the judge view gives.
+const bodyLines = 60
+
+// Views of a unit's rules (`anchors unit show --view`).
+const (
+	ViewRules = "rules"
+	ViewJudge = "judge"
+)
+
+// Lengths a text is cut to in the rules view: a spec line, a test line.
+const (
+	briefSpecText = 200
+	briefTestText = 110
+)
+
+// RulesView is the unit's rules as the view gives them: rules — the code, the proof's state,
+// the spec line and the tests' lines, each text cut short —; judge — the spec line and the
+// tests' lines whole, what a judgment of the rule against its tests confronts.
+func RulesView(in Inputs, u Unit, view string) ([]RuleBrief, error) {
+	if view != ViewRules && view != ViewJudge {
+		return nil, fmt.Errorf("--view takes full, rules or judge, not %q", view)
+	}
+	out := make([]RuleBrief, 0, len(u.Rules))
+	for _, r := range u.Rules {
+		b := RuleBrief{Code: r.Code}
+		cut := func(p Place, n int) Place {
+			p.Unit = ""
+			if view == ViewRules {
+				p.Text = cutText(p.Text, n)
+			}
+			return p
+		}
+		if view == ViewRules {
+			b.Proof = r.Proof.State
+		}
+		if r.Spec != nil {
+			p := cut(*r.Spec, briefSpecText)
+			b.Spec = &p
+		}
+		for _, t := range r.Tests {
+			tb := TestBrief{Place: cut(t, briefTestText)}
+			if view == ViewJudge {
+				if src, ok := in.read(t.File); ok {
+					tb.Body = testBody(src, t.Line)
+				}
+			}
+			b.Tests = append(b.Tests, tb)
+		}
+		out = append(out, b)
+	}
+	return out, nil
+}
+
+// testBody is the body of the test whose code stands on line at (1-based): the lines below
+// it, up to the first that closes it — less indented than it, or a closing bracket as
+// indented —, the next line that carries a rule's code, or bodyLines lines. Its own line is
+// the place; the body is what the test asserts.
+func testBody(src string, at int) string {
+	lines := strings.Split(src, "\n")
+	if at < 1 || at > len(lines) {
+		return ""
+	}
+	indent := func(l string) int { return len(l) - len(strings.TrimLeft(l, " \t")) }
+	start := indent(lines[at-1])
+	var body []string
+	for i := at; i < len(lines) && len(body) < bodyLines; i++ {
+		l := lines[i]
+		t := strings.TrimSpace(l)
+		if t == "" {
+			body = append(body, "")
+			continue
+		}
+		if ruleInLineRE.MatchString(l) {
+			break
+		}
+		in := indent(l)
+		if in < start {
+			break
+		}
+		if in == start && strings.ContainsAny(t[:1], "})]") {
+			body = append(body, l)
+			break
+		}
+		body = append(body, l)
+	}
+	for len(body) > 0 && strings.TrimSpace(body[len(body)-1]) == "" {
+		body = body[:len(body)-1]
+	}
+	return strings.Join(body, "\n")
+}
+
+// ruleInLineRE is a rule's code anywhere in a line.
+var ruleInLineRE = regexp.MustCompile(`\b[A-Z0-9]{3,8}-[A-Z]{1,3}\d+[a-z]?\b`)
+
+// cutText is the text trimmed, cut to n runes with an ellipsis when longer.
+func cutText(s string, n int) string {
+	s = strings.TrimSpace(s)
+	r := []rune(s)
+	if len(r) <= n {
+		return s
+	}
+	return string(r[:n]) + "…"
 }

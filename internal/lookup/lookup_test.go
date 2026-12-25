@@ -154,3 +154,58 @@ func TestRefsOf(t *testing.T) {
 		t.Errorf("the tests of the units using it: %v", r.Tests)
 	}
 }
+
+func TestRulesView(t *testing.T) {
+	t.Run("LKPOU-B08: The rules and judge views give each rule alone, cut short or with its tests' bodies", func(t *testing.T) {})
+	in, files := project()
+	files["src/login.test.ts"] = "describe('login', () => {\n  it('LOGIN-B02: locks', () => {\n    expect(lock(3)).toBe(true)\n  })\n  it('other', () => {\n    expect(1).toBe(1)\n  })\n})\n"
+	in.Graph.Nodes = append(in.Graph.Nodes, mapx.Node{ID: "src/login.test.ts", Kind: mapx.KindTest, Code: "LOGIN"})
+	u := UnitOf(in, "LOGIN")
+	u.Rules[0].Spec.Text = strings.Repeat("x", 300)
+	rules, err := RulesView(in, u, ViewRules)
+	if err != nil || len(rules) != 4 || rules[0].Proof != "proven" || len([]rune(rules[0].Spec.Text)) != briefSpecText+1 || rules[0].Tests[0].Body != "" {
+		t.Fatalf("rules view: %v %+v", err, rules)
+	}
+	judge, _ := RulesView(in, u, ViewJudge)
+	if judge[0].Proof != "" || len(judge[0].Spec.Text) != 300 {
+		t.Errorf("the judge view keeps the rule whole, no proof: %+v", judge[0])
+	}
+	var goBody, tsBody string
+	for _, r := range judge {
+		for _, x := range r.Tests {
+			switch x.File {
+			case "src/login_test.go":
+				goBody = x.Body
+			case "src/login.test.ts":
+				tsBody = x.Body
+			}
+		}
+	}
+	if goBody != "\tCheck(\"pw\")" {
+		t.Errorf("a Go subtest's body is the lines below it, up to the closing brace: %q", goBody)
+	}
+	if tsBody != "    expect(lock(3)).toBe(true)\n  })" || strings.Contains(tsBody, "other") {
+		t.Errorf("an it block's body ends at its closing bracket: %q", tsBody)
+	}
+	if _, err := RulesView(in, u, "nope"); err == nil {
+		t.Error("an unknown view is refused")
+	}
+}
+
+func TestUnitOf_reasons(t *testing.T) {
+	t.Run("LKPOU-B09: A unit shows the reasons kept on its files, stale when the file changed since", func(t *testing.T) {})
+	in, _ := project()
+	for i := range in.Graph.Nodes {
+		switch in.Graph.Nodes[i].ID {
+		case "src/login.go":
+			in.Graph.Nodes[i].Rev = "r2"
+			in.Graph.Nodes[i].Reasons = []mapx.JudgmentReason{{Gate: "atomic", Verdict: "fail", Reason: "split it", Rev: "r1"}}
+		case "src/other.go":
+			in.Graph.Nodes[i].Reasons = []mapx.JudgmentReason{{Gate: "atomic", Verdict: "fail", Reason: "not ours"}}
+		}
+	}
+	u := UnitOf(in, "LOGIN")
+	if len(u.Reasons) != 1 || u.Reasons[0].File != "src/login.go" || u.Reasons[0].Reason != "split it" || !u.Reasons[0].Stale {
+		t.Errorf("the unit's reasons, stale since the file changed: %+v", u.Reasons)
+	}
+}

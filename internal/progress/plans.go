@@ -141,7 +141,7 @@ func (f *File) addPhaseStage(demand, heading string) (string, error) {
 			if t == "" {
 				t = m[1]
 			}
-			d.Stages = append(d.Stages, &Stage{ID: m[1], num: n, Title: t})
+			d.Stages = append(d.Stages, &Stage{ID: m[1], num: n, Title: t, phase: true})
 			return m[1], nil
 		}
 	}

@@ -45,6 +45,9 @@ func checkDuplication(_ string, n mapx.Node, root string, g *mapx.Graph, _ *conf
 	var mine []string
 	for _, c := range rep.Duplicates {
 		a, b := reportPath(root, c.FirstFile.Name), reportPath(root, c.SecondFile.Name)
+		if toolCopy(a) || toolCopy(b) {
+			continue
+		}
 		switch n.ID {
 		case a:
 			mine = append(mine, cloneLine(c.FirstFile, b, c.SecondFile, c.Lines, a == b))
@@ -63,6 +66,18 @@ func checkDuplication(_ string, n mapx.Node, root string, g *mapx.Graph, _ *conf
 			rep.Statistics.Total.Percentage, threshold, list)
 	}
 	return Fail, i18n.T("gate.duplication.clones", len(mine), list)
+}
+
+// toolCopy says whether a path of the report is a copy the tools keep, not the project's
+// code: under `.git/` (Anchors' snapshots, git's own objects) or `.anchors/`. A jscpd that
+// walks them reports every snapshotted file as a clone of itself (reported from a project).
+func toolCopy(p string) bool {
+	for _, d := range []string{".git", ".anchors"} {
+		if p == d || strings.HasPrefix(p, d+"/") || strings.Contains(p, "/"+d+"/") {
+			return true
+		}
+	}
+	return false
 }
 
 // jscpdReport is the part of `jscpd-report.json` the check reads.

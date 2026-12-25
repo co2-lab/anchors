@@ -543,3 +543,31 @@ func TestJudge_recordsTheRuler(t *testing.T) {
 		t.Error("a changed guide asks the target again, with no governs edge between them")
 	}
 }
+
+func TestJudge_manualModeKeepsTheReason(t *testing.T) {
+	t.Run("JDGUE-B16: With no issue written, the reason stays in the map until a pass", func(t *testing.T) {})
+	root := fixtureProjectWith(t, "workflow:\n  mode: manual\n", fixtureSpec)
+	reasons := func() []mapx.JudgmentReason {
+		if n := loadMap(t, root).Node("src/login.ts"); n != nil {
+			return n.Reasons
+		}
+		return nil
+	}
+	runCmd(t, newJudgeCmd(), "src/login.ts", "--root", root, "--gate", "atomic", "--verdict", "fail", "--reason", "first")
+	runCmd(t, newJudgeCmd(), "src/login.ts", "--root", root, "--gate", "atomic", "--verdict", "fail", "--reason", "  the better one\nline two ")
+	if r := reasons(); len(r) != 1 || r[0].Gate != "atomic" || r[0].Verdict != "fail" || r[0].Reason != "the better one\nline two" || r[0].Rev == "" {
+		t.Fatalf("the last reason of the gate, kept: %+v", r)
+	}
+	runCmd(t, newJudgeCmd(), "src/login.ts", "--root", root, "--gate", "atomic", "--verdict", "fail", "--reason", "in the issue", "--record-issues")
+	if r := reasons(); len(r) != 0 {
+		t.Errorf("an issue keeps the reason, the map does not: %+v", r)
+	}
+	runCmd(t, newJudgeCmd(), "src/login.ts", "--root", root, "--gate", "atomic", "--verdict", "waived", "--reason", "no such target")
+	if r := reasons(); len(r) != 1 || r[0].Verdict != "waived" {
+		t.Errorf("a waiver's reason is kept: %+v", r)
+	}
+	runCmd(t, newJudgeCmd(), "src/login.ts", "--root", root, "--gate", "atomic", "--verdict", "pass")
+	if r := reasons(); len(r) != 0 {
+		t.Errorf("a pass drops it: %+v", r)
+	}
+}

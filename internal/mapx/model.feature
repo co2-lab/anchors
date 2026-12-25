@@ -2,7 +2,7 @@
 # @anchors
 #   code: MDFTA
 #   ref: GRMDG
-#   updated_at: 2026-10-07
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @GRMDG
@@ -55,3 +55,9 @@ Feature: GraphModel — the shape of the map file, and when a validated relation
     Given the map's edge types
     When the navigation edge is read
     Then it is navigates-to, apart from depends-on
+
+  @GRMDG-B05 @unit-level
+  Scenario: A node keeps one reason per gate, the last; an empty one drops it
+    Given a node of the map
+    When reasons are kept for two gates, one of them twice, then emptied
+    Then it holds the last of each in gate order, and none once emptied

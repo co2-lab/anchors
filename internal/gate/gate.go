@@ -217,6 +217,7 @@ func RunWithWaiver(gates []config.Gate, nodes []mapx.Node, root string, graph *m
 	SetRuleLetters(cfg.RuleLetters())
 	SetProjectSectionTitles(cfg)
 	dataStatesRequired = cfg.DataStatesRequired()
+	screenLayers = cfg.ScreenLayers()
 	// What a freeze covers answers `frozen`, and its rules leave every question asked of a
 	// rule (frozen.go).
 	setFreezes(graph)

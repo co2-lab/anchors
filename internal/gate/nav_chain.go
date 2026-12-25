@@ -143,7 +143,7 @@ func screensOf(root string, g *mapx.Graph) *screenIndex {
 			continue
 		}
 		b, err := readFile(root, n.ID)
-		if err != nil || layerOf(n, string(b)) != "screen" {
+		if err != nil || !isScreen(n, string(b)) {
 			continue
 		}
 		s := &Screen{Spec: n.ID, Code: n.Code, Name: strings.TrimSuffix(path.Base(n.ID), ".spec.md"), Route: declaredRoute(string(b))}

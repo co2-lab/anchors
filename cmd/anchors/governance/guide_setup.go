@@ -39,7 +39,9 @@ writes nothing until you pass the user's answers. Do not pick them yourself.
 - ` + "`local`" + ` — the queue is in ` + "`.anchors/tasks/`" + `, and each blocking finding becomes a
   file in ` + "`issues/`" + `. Use it for one person, or for agents working on one machine.
 - ` + "`manual`" + ` — local, but the check only reports. Nothing lands in ` + "`issues/`" + ` unless a
-  command runs with ` + "`--record-issues`" + `. Use it for a team that works from the check's output.
+  command runs with ` + "`--record-issues`" + `. A judgment's reason stays in the map instead, the last
+  per gate on its target, and ` + "`anchors unit show`" + ` reads it; a pass drops it. Use it for a team
+  that works from the check's output.
 - ` + "`github`" + ` — the work is in the repository's issues, each piece's state is a Project
   column, and the pipeline runs the gates. It requires ` + "`repo`" + ` (owner/name, never inferred
   from the remote) and ` + "`labels`" + `. Use it for a team, pull requests and review.

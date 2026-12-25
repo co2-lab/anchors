@@ -636,7 +636,10 @@ func fixUsedBy(content string, n mapx.Node, root string, g *mapx.Graph) (string,
 	for _, sym := range syms {
 		codes := want[sym]
 		at, listed := declarationLine(content, n.ID, d, sym)
-		text := usedByFlag(cs, codes, sym, listed)
+		// A symbol no declaration of the file names — the implicit default export of a
+		// component file (`.astro`, `.vue`) — is named by its flag, or the check finds no
+		// symbol under it (reported from a project: `--fix` dropped `(default)`).
+		text := usedByFlag(cs, codes, sym, listed || at < 0)
 		if at, ok := flagLine[sym]; ok {
 			indent := lines[at][:len(lines[at])-len(strings.TrimLeft(lines[at], " \t"))]
 			if strings.TrimSpace(lines[at]) != text {

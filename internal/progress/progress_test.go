@@ -1330,3 +1330,61 @@ func TestFlags_refused(t *testing.T) {
 		t.Errorf("a file whose flag names nothing: %v", err)
 	}
 }
+
+func TestUpgrade_v1PhaseStagesStayPut(t *testing.T) {
+	t.Run("DMLDD-B35: A v1 file keeps its phases' stages across writes, and the empty copies are dropped", func(t *testing.T) {})
+	root := t.TempDir()
+	_ = os.MkdirAll(filepath.Join(root, "plans"), 0o755)
+	plan := "<!-- @anchors\n  code: CHKOP\n-->\n# Checkout\n\n## CHKOP-W01 — Foundation (depends on BLLNG-W02)\n\n## CHKOP-W02 — Payment\n\n## CHKOP-W03 — Refunds\n"
+	_ = os.WriteFile(filepath.Join(root, "plans", "chk.md"), []byte(plan), 0o644)
+	seal := func(content string) {
+		_ = os.WriteFile(Path(root), []byte(content+"<!-- anchors:progress sum="+sumOf(content)+" -->\n"), 0o644)
+	}
+	head := headerLineV1 + "\n# Progress — 50% (1/2 points)\n\n## D01 — Checkout (plan: plans/chk.md) — 50% (1/2)\n"
+	// The plan's heading grew a dependency since: the stage takes it, and keeps its place.
+	seal(head + "### D01.S1 — CHKOP-W01 — Foundation — 100% (1/1)\n- [x] D01.T1 — cart · 1 · done 2026-10-12 by a\n" +
+		"### D01.S2 — CHKOP-W02 — Payment — 0% (0/1)\n- [ ] D01.T2 — card · 1\n" +
+		"### D01.S3 — CHKOP-W03 — Refunds — — (0/0)\n\n")
+	count := func() int {
+		b, _ := os.ReadFile(Path(root))
+		return strings.Count(string(b), "\n### ")
+	}
+	for i := 0; i < 3; i++ {
+		if err := Update(root, "", func(f *File) error { _, err := f.AddTask("CHKOP", "x", 1, false); return err }); err != nil {
+			t.Fatal(err)
+		}
+	}
+	b, _ := os.ReadFile(Path(root))
+	if count() != 3 || !strings.Contains(string(b), "### D01.S1 — CHKOP-W01 — Foundation (depends on BLLNG-W02) — 100% (1/1)\n") || !IsLegacyFile(string(b)) {
+		t.Errorf("three writes keep three stages, the retitled one with its code:\n%s", b)
+	}
+	// A file an earlier version left: the stage retitled without its code, its phase added
+	// again empty, and a title moved to another stage of work.
+	seal(head + "### D01.S1 — Refunds — 100% (1/1)\n- [x] D01.T1 — cart · 1 · done 2026-10-12 by a\n" +
+		"### D01.S2 — CHKOP-W02 — Payment — 0% (0/1)\n- [ ] D01.T2 — card · 1\n" +
+		"### D01.S3 — Refunds — 100% (1/1)\n- [x] D01.T3 — back · 1 · done 2026-10-12 by a\n" +
+		"### D01.S4 — Foundation (depends on BLLNG-W02) — — (0/0)\n### D01.S5 — Foundation (depends on BLLNG-W02) — — (0/0)\n### D01.S6 — Refunds — — (0/0)\n\n")
+	f, err := Load(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	st := f.Demands[0].Stages
+	if len(st) != 3 || f.Task("CHKOP-K01") == nil || f.Task("CHKOP-K03") == nil {
+		t.Fatalf("the empty copies are dropped, the work kept: %+v", st)
+	}
+	where := map[string]string{}
+	for _, s := range st {
+		for _, x := range s.Tasks {
+			where[x.ID] = s.ID
+		}
+	}
+	if where["CHKOP-K01"] != "CHKOP-W01" || where["CHKOP-K03"] != "CHKOP-W03" || where["CHKOP-K02"] != "CHKOP-W02" {
+		t.Errorf("each stage of work back on its phase: %v", where)
+	}
+	_ = Update(root, "", func(*File) error { return nil })
+	n := count()
+	_ = Update(root, "", func(f *File) error { _, err := f.AddTask("CHKOP", "y", 1, false); return err })
+	if count() != n || n != 3 {
+		t.Errorf("repaired, the file stays as it is: %d then %d", n, count())
+	}
+}

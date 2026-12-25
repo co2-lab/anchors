@@ -190,6 +190,7 @@ it is declared.`,
 			if err := mapx.Update(mapPath, func(g *mapx.Graph) error {
 				g.SetRuler(gateName, gate.RulerRev(gc, absRoot))
 				stamped = stampJudgment(g, gc, target, verdictStr, now, gateName)
+				keepReason(g, cfg, gc, target, v, reason, recordIssues, now)
 				return nil
 			}); err != nil {
 				return fmt.Errorf("save stamp: %w", err)
@@ -257,7 +258,7 @@ func settleIssue(absRoot string, cfg *config.Config, gc config.Gate, target, v, 
 	if !judgeWritesIssue(cfg, recordIssues) {
 		switch {
 		case failed:
-			return "✗ judged FAIL — stamped in the map; no issue written (mode: manual — --record-issues writes it)", nil
+			return "✗ judged FAIL — stamped in the map, its reason kept there (`anchors unit show` reads it); no issue written (mode: manual — --record-issues writes it)", nil
 		case v == "waived":
 			return i18n.T("judge.waived"), nil
 		default:
@@ -491,6 +492,16 @@ func judgeWritesIssue(cfg *config.Config, recordIssues bool) bool {
 
 // stampJudgment records a judgment on the map: on the guide→target edge when the gate
 // declares a guide, else on the target's edges. It returns how many edges it stamped.
+// keepReason keeps a judgment's reason on its target in the map when no issue keeps it —
+// what to fix, read by `anchors unit show`, without an issue file per finding —; a pass, or
+// a fail an issue records, drops the gate's last.
+func keepReason(g *mapx.Graph, cfg *config.Config, gc config.Gate, target, v, reason string, recordIssues bool, now time.Time) {
+	if v == "pass" || (v == "fail" && judgeWritesIssue(cfg, recordIssues)) {
+		reason = ""
+	}
+	g.KeepReason(target, gc.Name, v, reason, now.Format(time.DateOnly))
+}
+
 func stampJudgment(g *mapx.Graph, gc config.Gate, target, verdict string, now time.Time, gateName string) int {
 	if gc.Guide != "" && g.StampEdgeByGate(gc.Guide, target, verdict, now.Format(time.DateOnly), gateName) {
 		return 1

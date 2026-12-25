@@ -33,7 +33,7 @@ plugin names them; `anchors mcp --list` lists them with their arguments.
 | --- | --- |
 | `where` | grep and Read for a unit code (LOGIN) or a rule code (LOGIN-B01) |
 | `refs` | grep for a function, type or name the code defines |
-| `unit_show` | reading a unit's spec, feature, test and code to find your way |
+| `unit_show` | reading a unit's spec, feature, test and code to find your way; `view: rules` for a large unit that must fit inline, `view: judge` for each rule's spec line with its tests' lines and bodies |
 | `test_changed` | impact, the runner and `anchors ingest` after an edit |
 | `check` | `anchors check` with a list of files, and reading its saved output |
 | `rule_add` | picking the next rule code and editing the spec, the feature and the test |

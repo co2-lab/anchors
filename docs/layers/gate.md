@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:2508e77d77ec8cad — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:d19ec224792ed3da — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 112 units and 1622 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 112 units and 1626 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APSPP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -704,6 +704,8 @@ the chain. A test takes no part: it is tied to its unit by its `ref:`.
 
 - **DCGDP-B18** — Who imports a file is read from each importer with its own dialect's `imports`: in a project of several dialects a Go file's text is not read as a TS import.
 
+- **DCGDP-B19** — A symbol imported from a file where no declaration names it — the implicit default export of a component file — is named in its flag (`@used-by: SHOPU (default)`): the check reads the symbol from the flag, and the fixer writes and keeps it. (`fixUsedBy`, `usedByFlag`)
+
 
 ## DPHND — DependencyHonored — a spec declares no dependency: the code does
 
@@ -1208,6 +1210,8 @@ duplicated lines the project tolerates.
 - **DPLCA-B07** — An absolute path in the report is read relative to the project root.
 
 - **DPLCA-B08** — The gate runs a pinned jscpd release, not whatever is newest: a release that cannot run where the project runs does not silently stop the measuring. (`jscpdPackage`, `duplicationCommand`)
+
+- **DPLCA-B09** — A clone with a side under `.git/` or `.anchors/` — a copy the tools keep, such as Anchors' snapshots — is no clone of the project: the check leaves it out, whatever paths jscpd walked. (`toolCopy`)
 
 - **DPLCA-E01** — jscpd writes no report, or one that is not JSON
 
@@ -4105,6 +4109,8 @@ closes the question in one line.
 
 - **RTDCL-B06** — A navigation section ends at the next heading of any level: the table of a `##` section after `### Saída` — actions, rules — is not navigation, and its words fail nothing; a generic term found in navigation is named in the failure, with its row.
 
+- **RTDCL-B07** — A screen is a spec whose header names a screen layer: the layer named `screen`, or any layer tagged `screen` in `anchors.yaml` (`mobile-screen: {tags: [code, screen]}`). The same holds for every screen gate — route, navigation, states — and for the navigation page the docs draw. (`isScreen`, `config.ScreenLayers`)
+
 - **RTDCL-I01** — The header's declared layer is the source of truth of identity, and the node's tags are only the fallback when the header is silent. The header is what the author wrote on purpose; a tag can come from inference.
 
 - **RTDCL-I02** — Only TABLE ROWS of the navigation sections are confronted, never surrounding prose. An explanatory sentence mentioning "the next screen" is the author writing, not an edge being declared.
@@ -4937,6 +4943,8 @@ proposes none.
 - **STRQS-B02** — A project that requires no state, a spec of a layer with none required, or an artifact that is no spec, is skipped.
 
 - **STRQS-B03** — A state is registered where the spec defines it, by its name: a heading that opens with the state's code (its whole text), a table row whose first cell is the code (that cell and the next), a list item that opens with the code (up to the first spaced dash or period). A line that only cites a state's code registers no name. (`stateNames`)
+
+- **STRQS-B04** — A layer tagged `screen` with no states of its own in `required_states` takes those required of `screen`. (`checkStatesRequired`)
 
 
 ## SYMXS — SymbolExists — a name marked as a symbol is in the project's code

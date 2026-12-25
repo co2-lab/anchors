@@ -2,7 +2,7 @@
 # @anchors
 #   code: DPFTD
 #   ref: DPLCA
-#   updated_at: 2026-12-05
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @DPLCA
@@ -61,3 +61,9 @@ Feature: Duplication — no code file holds a block copied from somewhere else
     Given the command the gate builds to run jscpd
     When its arguments are read
     Then the package carries an exact version
+
+  @DPLCA-B09 @unit-level
+  Scenario: A clone with a side under .git/ or .anchors/ is no clone of the project
+    Given a report whose clones of a file pair it with a snapshot under .git/ and a cache under .anchors/
+    When the check judges the file
+    Then it passes

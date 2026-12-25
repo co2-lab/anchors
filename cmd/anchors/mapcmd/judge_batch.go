@@ -113,6 +113,7 @@ func judgeFromFile(absRoot, mapPath, from string, recordIssues bool, stdin io.Re
 				g.SetRuler(r.gc.Name, gate.RulerRev(r.gc, absRoot))
 			}
 			stamped += stampJudgment(g, r.gc, r.target, stampOf(r.verdict), now, r.gc.Name)
+			keepReason(g, cfg, r.gc, r.target, r.verdict, r.reason, recordIssues, now)
 		}
 		return nil
 	}); err != nil {

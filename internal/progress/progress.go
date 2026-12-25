@@ -70,8 +70,11 @@ type Task struct {
 
 // Stage is an optional step of a demand, holding some of its tasks.
 type Stage struct {
-	ID    string  `json:"id"`
-	num   int     // its number in the demand
+	ID  string `json:"id"`
+	num int    // its number in the demand
+	// phase says the stage is a phase of its plan: written in v1, its title keeps the phase
+	// code at its head, by which the next read places it.
+	phase bool
 	Title string  `json:"title"`
 	Tasks []*Task `json:"tasks"`
 }

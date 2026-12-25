@@ -1,6 +1,6 @@
 <!-- @anchors
   code: JDGUE
-  updated_at: 2026-12-24
+  updated_at: 2026-12-25
   layer: comando
 -->
 # Judge — records an AI's verdict on a judgment gate with the same bookkeeping as a deterministic gate
@@ -61,6 +61,7 @@ applicable suggestion, and recording a verdict closes the judge task the queue h
 | `JDGUE-B11` | Recording a verdict closes the queue's judge task for that gate and target; the pending switch lists the queued judge tasks — those of the judgment kind, and those with the legacy judge verb — or says none is waiting. |
 | `JDGUE-B14` | The pending switch does not list a judge task the check queued whose gate no longer confronts its target — the gate is no judgment gate of the config, the target left the map, or the gate's kinds, tags, `exclude_tags`, `requires` or `no_signal` leave it out —: it counts those apart, naming their gates and the full check that drops them, since the map build runs no gate; a task the check did not queue is listed as before. |
 | `JDGUE-B15` | The from-file switch records many verdicts at once: a JSONL file (`-` for stdin), one object per line with target, gate, verdict and reason, blank lines skipped; every line is validated as the single command validates its flags, the valid file is stamped in one write of the map, each line's issue settled and its judge task closed, and the counts by verdict are answered. |
+| `JDGUE-B16` | A judgment whose reason no issue keeps — a fail in manual mode without `--record-issues`, a waiver — keeps its reason on the target in the map (`reasons:`), the gate's last replacing the one before, with the target's rev and the date; `anchors unit show` reads it. A fail an issue records, and a pass, drop it. The same holds for `--from-file`. (`keepReason`) |
 
 ## Invariants
 

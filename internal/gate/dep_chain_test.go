@@ -199,6 +199,30 @@ func TestDepChain_reExportsAndInlineImports(t *testing.T) {
 	}
 }
 
+func TestDepChain_implicitDefaultKeepsItsSymbol(t *testing.T) {
+	t.Run("DCGDP-B19: A symbol no declaration of the file names keeps its name in the flag the fixer writes", func(t *testing.T) {})
+	root, g, cfg := chainProject(t)
+	for rel, body := range map[string]string{
+		"src/theme/widget.ts": "// @used-by: SHOPU (default)\nconst markup = '<div/>'\n",
+		"src/ui/Shop.tsx":     "import Widget from '../theme/widget' // @dep: WIDGT\n",
+	} {
+		if err := os.WriteFile(filepath.Join(root, rel), []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	g.Nodes = append(g.Nodes,
+		mapx.Node{ID: "src/theme/widget.ts", Kind: mapx.KindCode, FileCode: "WIDGT"},
+		mapx.Node{ID: "src/ui/Shop.tsx", Kind: mapx.KindCode, FileCode: "SHOPU"})
+	n := g.Nodes[len(g.Nodes)-2]
+	if v, msg := checkUsedByDeclared(read(t, root, n.ID), n, root, g, cfg); v != Pass {
+		t.Fatalf("the flag naming the implicit default answers its importer: %v %s", v, msg)
+	}
+	FixWithConfig([]config.Gate{{Name: "used-by-declared", Check: "used-by-declared", On: []string{"code"}}}, g.Nodes, root, g, cfg)
+	if got := read(t, root, n.ID); !strings.Contains(got, "// @used-by: SHOPU (default)\n") {
+		t.Errorf("the fixer keeps the symbol a flag must name:\n%s", got)
+	}
+}
+
 func TestDepChain_everyImporter(t *testing.T) {
 	t.Run("DCGDP-B07: Tests, test support and flows take part in the chain: their imports carry the dependency flag, the fixer writes it, and a symbol a test imports lists the test in its used-by flag", func(t *testing.T) {})
 	root, g, cfg := chainProject(t)

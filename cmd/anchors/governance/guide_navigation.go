@@ -20,7 +20,11 @@ the declaration; the code is the proof.
 
 ## The screen's spec: In and Out
 
-A screen is a spec of the 'screen' layer. Its Navigation section has two tables:
+A screen is a spec whose header names a screen layer: the layer named 'screen', or any layer
+tagged 'screen' in anchors.yaml — an app layer named after its platform is a screen layer by
+its tag (mobile-screen: {tags: [code, screen]}). Every screen gate, the states required of
+'screen' (required_states) and the navigation page read it so. Its Navigation section has two
+tables:
 
     ## Navigation
 

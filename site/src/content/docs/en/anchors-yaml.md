@@ -340,6 +340,10 @@ A spec registers the states its author thought of.
 `layer:`) for a state by each name — a line with the state's code and the name — or
 `@no-state: <name> — <reason>`. The names are yours.
 
+A layer tagged `screen` (`mobile-screen: {tags: [code, screen]}`) is a screen layer: with no
+states of its own here it takes those of `screen`, and every screen gate — route,
+navigation — reads its specs as screens.
+
 ---
 
 ## `concerns` — the subjects every plan answers

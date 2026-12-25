@@ -10,7 +10,12 @@
 // tipo; o mapa diz QUAL arquivo depende de qual, com versão e carimbo por aresta.
 package mapx
 
-import "github.com/co2-lab/anchors/internal/scan"
+import (
+	"sort"
+	"strings"
+
+	"github.com/co2-lab/anchors/internal/scan"
+)
 
 // Kind é o tipo de um nó — os valores literais canônicos de CONCEPT §3.
 type Kind string
@@ -285,6 +290,10 @@ type Node struct {
 	// Judgments are the AI verdicts given on a node that has no edge to carry them — a
 	// guidance file, standing alone: kept on the node, at its rev.
 	Judgments []Judgment `yaml:"judgments,omitempty"`
+	// Reasons are the last reason a judge gave for a fail or a waiver of each gate on the
+	// node, when no issue keeps it (workflow.mode manual): what to fix, without an issue
+	// file per finding. A pass of the gate drops it.
+	Reasons []JudgmentReason `yaml:"reasons,omitempty"`
 	// FrozenRules are the node's rules a freeze covers — marked on the rule or a heading
 	// above it, or realizing a frozen doctrine rule —, each with the freeze's value.
 	FrozenRules map[string]string `yaml:"frozen_rules,omitempty"`
@@ -588,6 +597,40 @@ type Review struct {
 	At string `yaml:"at"`
 	// Findings says the review found something, which went to an issue.
 	Findings bool `yaml:"findings,omitempty"`
+}
+
+// JudgmentReason is the reason of a judgment, as the judge wrote it: the gate, the verdict,
+// the node's rev it was given at and when.
+type JudgmentReason struct {
+	Gate    string `yaml:"gate" json:"gate"`
+	Verdict string `yaml:"verdict" json:"verdict"`
+	Reason  string `yaml:"reason" json:"reason"`
+	Rev     string `yaml:"rev,omitempty" json:"rev,omitempty"`
+	At      string `yaml:"at,omitempty" json:"at,omitempty"`
+}
+
+// KeepReason records on the node the reason of a gate's judgment, replacing the gate's last;
+// an empty reason — a pass — drops it. It says whether the node is in the map.
+func (g *Graph) KeepReason(id, gateName, verdict, reason, at string) bool {
+	n := g.node(id)
+	if n == nil {
+		return false
+	}
+	kept := n.Reasons[:0:0]
+	for _, r := range n.Reasons {
+		if r.Gate != gateName {
+			kept = append(kept, r)
+		}
+	}
+	if reason = strings.TrimSpace(reason); reason != "" {
+		kept = append(kept, JudgmentReason{Gate: gateName, Verdict: verdict, Reason: reason, Rev: n.Rev, At: at})
+		sort.SliceStable(kept, func(i, j int) bool { return kept[i].Gate < kept[j].Gate })
+	}
+	if len(kept) == 0 {
+		kept = nil
+	}
+	n.Reasons = kept
+	return true
 }
 
 type Judgment struct {

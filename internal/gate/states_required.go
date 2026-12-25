@@ -37,6 +37,10 @@ func checkStatesRequired(content string, n mapx.Node, root string, g *mapx.Graph
 	}
 	layer := layerOf(n, content)
 	required := cfg.RequiredStates[layer]
+	if len(required) == 0 && screenLayers[layer] {
+		// A layer tagged screen takes what the project requires of `screen`.
+		required = cfg.RequiredStates["screen"]
+	}
 	if len(required) == 0 {
 		return Skip, i18n.T("gate.states_required.skip_layer", layer)
 	}

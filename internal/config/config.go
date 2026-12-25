@@ -3615,6 +3615,22 @@ type DataStates struct {
 }
 
 // DataStatesRequired says whether the project made its data states requirements.
+// ScreenLayers are the layers whose files are the app's screens: the one named `screen`,
+// and each layer tagged `screen` — an app layer named after its platform
+// (`mobile-screen`) is a screen layer by its tag.
+func (c *Config) ScreenLayers() map[string]bool {
+	out := map[string]bool{"screen": true}
+	if c == nil {
+		return out
+	}
+	for name, l := range c.Layers {
+		if slices.Contains(l.Tags, "screen") {
+			out[name] = true
+		}
+	}
+	return out
+}
+
 func (c *Config) DataStatesRequired() bool {
 	return c != nil && c.DataStates != nil && c.DataStates.Required
 }

@@ -2,7 +2,7 @@
 # @anchors
 #   code: RDFRT
 #   ref: RTDCL
-#   updated_at: 2026-10-15
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @RTDCL
@@ -76,3 +76,9 @@ Feature: RouteDeclared — a screen declares how one arrives, and names its neig
     Given a screen whose Saída names each origin of a goBack, followed by a ## section whose table says "tela de origem", and a screen whose Saída itself says "Tela de planos"
     When each is confronted
     Then the first passes, and the second fails naming "Tela de" and its row
+
+  @RTDCL-B07 @unit-level
+  Scenario: A spec whose header names a layer tagged screen is a screen
+    Given layers mobile-screen tagged screen and mobile-hook not
+    When route-declared reads specs of mobile-screen, mobile-hook and screen
+    Then the mobile-screen and screen specs are asked their route, the mobile-hook one is skipped

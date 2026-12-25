@@ -33,7 +33,7 @@ plugin as nomeia; `anchors mcp --list` as lista com seus argumentos.
 | --- | --- |
 | `where` | grep e Read por um código de unidade (LOGIN) ou de regra (LOGIN-B01) |
 | `refs` | grep por uma função, tipo ou nome que o código define |
-| `unit_show` | ler a spec, a feature, o teste e o código de uma unidade para se achar |
+| `unit_show` | ler a spec, a feature, o teste e o código de uma unidade para se achar; `view: rules` para uma unidade grande caber na conversa, `view: judge` para a linha de cada regra com as linhas e o corpo dos seus testes |
 | `test_changed` | impact, o runner e `anchors ingest` depois de uma edição |
 | `check` | `anchors check` com lista de arquivos, e ler a saída guardada |
 | `rule_add` | escolher o próximo código de regra e editar spec, feature e teste |

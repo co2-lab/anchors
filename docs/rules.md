@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:8a4bb6b4d573e378 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:7643507daa078c1f — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -467,6 +467,10 @@ in `layers/`.
 - [LKPOU-B06 — `Citations` match the code as a whole word, so `CODE-B1` does not match `CODE-B10`. Comments are included, and external nodes and the skipped files are left out.](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds)
 
 - [LKPOU-B07 — `RefsOf` finds the name as a whole word outside comments (as `comments:` say them). A line where the dialect's `definition:` captures the name, in any group but `owner`, is a definition, and every other line is a use. Each hit keeps its line as written, `context` lines on each side, its file's unit and kind and, in a test, the nearest rule code above it within 60 lines. The tests of the units that use the name close the answer. With no `definition:` for any file read, the answer says so.](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds)
+
+- [LKPOU-B08 — A unit's rules come in a view alone (`unit show --view`): `rules` gives each rule's code, its proof's state, its spec line cut to 200 characters and its tests' lines cut to 110 — a unit that fits a reader's context —; `judge` gives each rule's spec line and its tests' lines whole, each test with its body: the lines below it up to the first less indented, a closing bracket as indented, the next line carrying a rule's code, or 60 lines. Any other view is refused. (`RulesView`, `testBody`)](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds)
+
+- [LKPOU-B09 — A unit shows the reasons judges left kept in the map on its files — gate, verdict, reason, date —, each marked stale when its file's rev moved since. (`UnitOf`)](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds)
 
 - [LKPOU-E01 — A file of the map cannot be read.](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds)
 
@@ -2079,6 +2083,8 @@ in `layers/`.
 - [JDGUE-B14 — The pending switch does not list a judge task the check queued whose gate no longer confronts its target — the gate is no judgment gate of the config, the target left the map, or the gate's kinds, tags, `exclude_tags`, `requires` or `no_signal` leave it out —: it counts those apart, naming their gates and the full check that drops them, since the map build runs no gate; a task the check did not queue is listed as before.](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate)
 
 - [JDGUE-B15 — The from-file switch records many verdicts at once: a JSONL file (`-` for stdin), one object per line with target, gate, verdict and reason, blank lines skipped; every line is validated as the single command validates its flags, the valid file is stamped in one write of the map, each line's issue settled and its judge task closed, and the counts by verdict are answered.](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate)
+
+- [JDGUE-B16 — A judgment whose reason no issue keeps — a fail in manual mode without `--record-issues`, a waiver — keeps its reason on the target in the map (`reasons:`), the gate's last replacing the one before, with the target's rev and the date; `anchors unit show` reads it. A fail an issue records, and a pass, drop it. The same holds for `--from-file`. (`keepReason`)](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate)
 
 - [JDGUE-I01 — The stamp always tells the three verdicts apart: a waiver is never stamped `ok`, whatever spelling it came in.](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate)
 
@@ -5440,6 +5446,8 @@ in `layers/`.
 
 - [DCGDP-B18 — Who imports a file is read from each importer with its own dialect's `imports`: in a project of several dialects a Go file's text is not read as a TS import.](layers/gate.md#dcgdp--dependencychain--every-import-flagged-with-the-code-it-uses-and-every-symbol-with-who-uses-it)
 
+- [DCGDP-B19 — A symbol imported from a file where no declaration names it — the implicit default export of a component file — is named in its flag (`@used-by: SHOPU (default)`): the check reads the symbol from the flag, and the fixer writes and keeps it. (`fixUsedBy`, `usedByFlag`)](layers/gate.md#dcgdp--dependencychain--every-import-flagged-with-the-code-it-uses-and-every-symbol-with-who-uses-it)
+
 ### [DPHND — DependencyHonored — a spec declares no dependency: the code does](layers/gate.md#dphnd--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
 
 - [DPHND-B01 — @retired: DPHND-R0001 — the spec declares no dependency any more; the code does, by `@dep:`](layers/gate.md#dphnd--dependencyhonored--a-spec-declares-no-dependency-the-code-does)
@@ -5747,6 +5755,8 @@ in `layers/`.
 - [DPLCA-B07 — An absolute path in the report is read relative to the project root.](layers/gate.md#dplca--duplication--no-code-file-holds-a-block-copied-from-somewhere-else)
 
 - [DPLCA-B08 — The gate runs a pinned jscpd release, not whatever is newest: a release that cannot run where the project runs does not silently stop the measuring. (`jscpdPackage`, `duplicationCommand`)](layers/gate.md#dplca--duplication--no-code-file-holds-a-block-copied-from-somewhere-else)
+
+- [DPLCA-B09 — A clone with a side under `.git/` or `.anchors/` — a copy the tools keep, such as Anchors' snapshots — is no clone of the project: the check leaves it out, whatever paths jscpd walked. (`toolCopy`)](layers/gate.md#dplca--duplication--no-code-file-holds-a-block-copied-from-somewhere-else)
 
 - [DPLCA-E01 — jscpd writes no report, or one that is not JSON](layers/gate.md#dplca--duplication--no-code-file-holds-a-block-copied-from-somewhere-else)
 
@@ -7562,6 +7572,8 @@ in `layers/`.
 
 - [RTDCL-B06 — A navigation section ends at the next heading of any level: the table of a `##` section after `### Saída` — actions, rules — is not navigation, and its words fail nothing; a generic term found in navigation is named in the failure, with its row.](layers/gate.md#rtdcl--routedeclared--a-screen-declares-how-one-arrives-and-names-its-neighbours)
 
+- [RTDCL-B07 — A screen is a spec whose header names a screen layer: the layer named `screen`, or any layer tagged `screen` in `anchors.yaml` (`mobile-screen: {tags: [code, screen]}`). The same holds for every screen gate — route, navigation, states — and for the navigation page the docs draw. (`isScreen`, `config.ScreenLayers`)](layers/gate.md#rtdcl--routedeclared--a-screen-declares-how-one-arrives-and-names-its-neighbours)
+
 - [RTDCL-I01 — The header's declared layer is the source of truth of identity, and the node's tags are only the fallback when the header is silent. The header is what the author wrote on purpose; a tag can come from inference.](layers/gate.md#rtdcl--routedeclared--a-screen-declares-how-one-arrives-and-names-its-neighbours)
 
 - [RTDCL-I02 — Only TABLE ROWS of the navigation sections are confronted, never surrounding prose. An explanatory sentence mentioning "the next screen" is the author writing, not an edge being declared.](layers/gate.md#rtdcl--routedeclared--a-screen-declares-how-one-arrives-and-names-its-neighbours)
@@ -8043,6 +8055,8 @@ in `layers/`.
 - [STRQS-B02 — A project that requires no state, a spec of a layer with none required, or an artifact that is no spec, is skipped.](layers/gate.md#strqs--statesrequired--every-spec-of-a-layer-registers-the-states-the-project-requires-of-it)
 
 - [STRQS-B03 — A state is registered where the spec defines it, by its name: a heading that opens with the state's code (its whole text), a table row whose first cell is the code (that cell and the next), a list item that opens with the code (up to the first spaced dash or period). A line that only cites a state's code registers no name. (`stateNames`)](layers/gate.md#strqs--statesrequired--every-spec-of-a-layer-registers-the-states-the-project-requires-of-it)
+
+- [STRQS-B04 — A layer tagged `screen` with no states of its own in `required_states` takes those required of `screen`. (`checkStatesRequired`)](layers/gate.md#strqs--statesrequired--every-spec-of-a-layer-registers-the-states-the-project-requires-of-it)
 
 ### [SYMXS — SymbolExists — a name marked as a symbol is in the project's code](layers/gate.md#symxs--symbolexists--a-name-marked-as-a-symbol-is-in-the-projects-code)
 
@@ -9892,6 +9906,8 @@ in `layers/`.
 
 - [DMLDD-B31 — The file's sum is of its text less blank lines and the spaces that end a line: a markdown formatter that spaces the file out keeps it intact, and a change to a line's text — a title, a weight, a state — still breaks it. A file sealed over its raw text, as before, still parses. (`sumOf`, `rawSumOf`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
+- [DMLDD-B35 — A file of format v1 keeps its phases' stages across writes: a stage of a phase whose title changed — the plan's heading grew — is written with the phase code at the head of its title, so the next read places it there, and no write adds the phase again. A file an earlier version left is repaired as it is read. A stage read without its code takes the phase whose heading is its title: first where its old number is the phase's; a stage of work before an empty one. A stage of work whose title is a phase another stage took takes the phase of its old number, when that phase is free. An empty stage whose title another stage of the demand holds is dropped. (`matchPhaseTitles`, `renderV1`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+
 - [DMLDD-B32 — A flag is a label put on a demand, a stage or a task, for a view to filter the work by. Its name is lowercase letters, digits and `. _ / -`, so it never reads as an item's code. The file lists every flag it uses, each with an optional description, as an OpenAPI document lists its tags. Putting a flag on an item lists it when it is new; a flag is listed bare or described, a nil description keeping the one it has. Taking a flag off an item keeps it listed, and dropping it takes it off every item. A task carries its own flags and those of its stage and demand. A flag counts the tasks it falls on, each once, and a removed demand or stage leaves every flag. (`DeclareFlag`, `FlagItems`, `UnflagItems`, `DropFlag`, `FlagTasks`, `FlagsOf`, `IsFlagName`, `Flag`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 - [DMLDD-B33 — Flags are written after the groups and above the demands, under `## Flags`, one line each: `- <name> — <description> — P% (done/total) · <members>`, the description left out when there is none. They are read back the same. Across a merge, a flag or a member one side added is kept; one a side removed from the base stays removed while the other side did not change it; a description changed on one side takes that side's; and a member left with no item goes. (`renderFlags`, `parseFlag`, `mergeFlags`, `settleFlags`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
@@ -10899,6 +10915,8 @@ in `layers/`.
 - [GRMDG-B03 — A mutation measurement of one scope is stale only when it recorded a revision and that revision differs from the file's current one.](layers/mapa.md#grmdg--graphmodel--the-shape-of-the-map-file-and-when-a-validated-relation-goes-stale)
 
 - [GRMDG-B04 — The navigation between screens is an edge type of its own, `navigates-to` (`EdgeNavigatesTo`), apart from the dependency between files: a screen that leads to another does not use it.](layers/mapa.md#grmdg--graphmodel--the-shape-of-the-map-file-and-when-a-validated-relation-goes-stale)
+
+- [GRMDG-B05 — A node keeps the last reason a judge gave for each gate (`reasons:`), with its verdict, the node's rev and the date, in gate order; an empty reason drops the gate's, and a node out of the map takes none. (`KeepReason`)](layers/mapa.md#grmdg--graphmodel--the-shape-of-the-map-file-and-when-a-validated-relation-goes-stale)
 
 - [GRMDG-I01 — The map file's keys are fixed and English: the graph writes version, generated_by, nodes, edges and flow; a relation writes from, to, judgments, type, origin, method, dep and stamp; a stamp writes validated_from_rev, validated_to_rev, changed_at, verdict and gate; a judgment writes gate, verdict, validated_from_rev, validated_to_rev and changed_at; a node writes id, kind, rev, updated_at, code, layer, code_declared, tags, regime, no_propagation, shared_code, needs, parent, upstream, revises, signal and failures.](layers/mapa.md#grmdg--graphmodel--the-shape-of-the-map-file-and-when-a-validated-relation-goes-stale)
 

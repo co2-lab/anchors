@@ -47,7 +47,9 @@ how to write what you are going to write (spec, code, feature, test).
 or rule code lives — the pieces, the spec line, the scenarios, the tests, the last proof and who
 cites it. ` + "`anchors refs <name>`" + ` answers where a name the code defines is defined and used,
 with the lines around each and the tests to run after changing it. ` + "`anchors unit show <file>`" + `
-answers what reading the unit's four files would. The plugin offers the same as the MCP tools
+answers what reading the unit's four files would; ` + "`--view rules`" + ` gives each rule alone, cut
+short, and ` + "`--view judge`" + ` each rule's spec line with its tests' lines and bodies, whole — what
+judging a rule against its tests reads. The plugin offers the same as the MCP tools
 ` + "`where`" + `, ` + "`refs`" + ` and ` + "`unit_show`" + `.
 
 **Change a unit as a whole.** ` + "`anchors rule add <unit> \"<rule>\"`" + ` allocates the next rule code and
@@ -194,6 +196,11 @@ Many verdicts go in one file, one ` + "`{\"target\", \"gate\", \"verdict\", \"re
 at once — all validated first, none written if one is invalid. Write the file and run it once:
 a shell loop of single commands is one permission prompt per batch for whoever guards the
 session. The MCP tool ` + "`judge`" + ` takes the same list as ` + "`verdicts`" + `.
+
+A reason no issue keeps — a fail in ` + "`workflow.mode: manual`" + ` without ` + "`--record-issues`" + `, a
+waiver — stays in the map on its target, the gate's last, and ` + "`anchors unit show`" + ` reads it,
+marked when the file changed since: what to fix, with no issue file per finding. Judging the
+target again replaces it; a pass drops it.
 
 ` + "`waived`" + ` is for a question whose target does not exist. A file the question cannot apply to
 — an image under a gate that reads test code — is the project's to declare, on the gate:

@@ -43,7 +43,7 @@ func (c *Compiler) fnNavigation() NavMap {
 	var m NavMap
 	bySpec := map[string]int{}
 	for _, sp := range c.specs {
-		if sp.Layer != "screen" {
+		if !c.Config.ScreenLayers()[sp.Layer] {
 			continue
 		}
 		bySpec[sp.Path] = len(m.Screens)
@@ -223,7 +223,7 @@ func mermaidID(s NavScreen) string {
 // hasScreens says whether any spec is of the `screen` layer.
 func (c *Compiler) hasScreens() bool {
 	for _, sp := range c.specs {
-		if sp.Layer == "screen" {
+		if c.Config.ScreenLayers()[sp.Layer] {
 			return true
 		}
 	}

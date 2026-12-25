@@ -70,3 +70,17 @@ func TestStatesRequired_outsideItsSubject(t *testing.T) {
 		t.Errorf("no spec: %v", v)
 	}
 }
+
+func TestStatesRequired_screenLayerByTag(t *testing.T) {
+	t.Run("STRQS-B04: A layer tagged screen takes the states required of screen", func(t *testing.T) {})
+	cfg := &config.Config{RequiredStates: map[string][]string{"screen": {"loading", "error", "empty", "offline"}},
+		Layers: map[string]config.Layer{"mobile-screen": {Kind: "code", Tags: []string{"screen"}}}}
+	prev := screenLayers
+	t.Cleanup(func() { screenLayers = prev })
+	screenLayers = cfg.ScreenLayers()
+	n := mapx.Node{ID: "Alerts.spec.md", Kind: mapx.KindSpec}
+	spec := strings.Replace(alertsScreen, "layer: screen", "layer: mobile-screen", 1)
+	if v, msg := checkStatesRequired(spec, n, "", nil, cfg); v != Fail || !strings.Contains(msg, "empty") {
+		t.Errorf("the screen layer by its tag is asked the screen's states: %v %s", v, msg)
+	}
+}

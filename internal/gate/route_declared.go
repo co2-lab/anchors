@@ -79,7 +79,7 @@ func navSections(content string) []string {
 }
 
 func checkRouteDeclared(content string, n mapx.Node) (Verdict, string) {
-	if layerOf(n, content) != "screen" {
+	if !isScreen(n, content) {
 		// Skip COM motivo: o contador `~1` sozinho deixa quem lê em dúvida se é
 		// problema dele. Dizer "não é tela" fecha a dúvida em uma linha.
 		return Skip, i18n.T("gate.route_declared.skip_not_screen")
@@ -101,6 +101,17 @@ func checkRouteDeclared(content string, n mapx.Node) (Verdict, string) {
 		}
 	}
 	return Pass, ""
+}
+
+// screenLayers are the project's screen layers (config.ScreenLayers), set by the run.
+var screenLayers = map[string]bool{"screen": true}
+
+// isScreen says whether a file is one of the app's screens: its header names a screen
+// layer — `screen`, or a layer tagged `screen` —, or, with no header layer, its node is
+// tagged `screen`.
+func isScreen(n mapx.Node, content string) bool {
+	l := layerOf(n, content)
+	return l != "" && screenLayers[l]
 }
 
 // layerOf devolve o valor do `layer:` declarado no header do arquivo (fonte da verdade

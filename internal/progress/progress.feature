@@ -237,3 +237,9 @@ Feature: DemandLedger — the project's progress file
     Given a file with one flag on a task
     When a flag in capitals is listed, a flag is put on an unknown item, taken off an item it is not on, an unknown flag dropped, and a file whose flag names nothing read
     Then each is refused naming the cause
+
+  @DMLDD-B35 @unit-level
+  Scenario: A v1 file keeps its phases' stages across writes, and the empty copies are dropped
+    Given a v1 file whose plan's first heading grew a dependency, then a file an earlier version left with a stage retitled, a title moved and three empty copies
+    When it is written three times, then read and written twice
+    Then it keeps three stages, the retitled one with its code at its head; the empty copies are dropped, each stage of work is back on its phase, and the repaired file stays as it is

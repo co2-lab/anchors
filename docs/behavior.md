@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:3cebc53f42619cac — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:cdce1d88eea3609c — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -423,6 +423,10 @@ is what the test proves.
 - [A name is defined once and used elsewhere, outside comments](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds) `LKPOU-B07`
 
 - [An unreadable file is left out](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds) `LKPOU-E01`
+
+- [The rules and judge views give each rule alone, cut short or with its tests' bodies](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds) `LKPOU-B08`
+
+- [A unit shows the reasons kept on its files, stale when the file changed since](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds) `LKPOU-B09`
 
 - [The renames of the steps crossed](layers/apoio.md#lttrs--codeletters--rewriting-the-letter-of-the-codes-of-one-kind-of-unit) `LTTRS-B01`
 
@@ -1919,6 +1923,8 @@ is what the test proves.
 - [A file of verdicts is recorded at once](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate) `JDGUE-B15`
 
 - [A file with an invalid verdict records none](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate) `JDGUE-E10`
+
+- [With no issue written, the reason stays in the map until a pass](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate) `JDGUE-B16`
 
 - [A rebuild keeps the judgment recorded on the guide edge](layers/comando.md#mpcmm--mapcommand--builds-the-dependency-map-from-the-project-and-answers-questions-about-it) `MPCMM-B01`
 
@@ -4934,6 +4940,8 @@ is what the test proves.
 
 - [Each importer is read with its own dialect](layers/gate.md#dcgdp--dependencychain--every-import-flagged-with-the-code-it-uses-and-every-symbol-with-who-uses-it) `DCGDP-B18`
 
+- [A symbol no declaration of the file names keeps its name in the flag the fixer writes](layers/gate.md#dcgdp--dependencychain--every-import-flagged-with-the-code-it-uses-and-every-symbol-with-who-uses-it) `DCGDP-B19`
+
 - [A spec still carrying a Dependencies table diverges, pointing at the migration](layers/gate.md#dphnd--dependencyhonored--a-spec-declares-no-dependency-the-code-does) `DPHND-B09`
 
 - [Tokens defined, states designed, components specified; nothing to confront is skipped](layers/gate.md#dsgtd--design-gates--the-design-as-files-confronted-with-the-code-and-the-specs) `DSGTD-B01`
@@ -5173,6 +5181,8 @@ is what the test proves.
 - [No report leaves the check Pending naming why](layers/gate.md#dplca--duplication--no-code-file-holds-a-block-copied-from-somewhere-else) `DPLCA-E01`
 
 - [The gate runs a pinned jscpd release](layers/gate.md#dplca--duplication--no-code-file-holds-a-block-copied-from-somewhere-else) `DPLCA-B08`
+
+- [A clone with a side under .git/ or .anchors/ is no clone of the project](layers/gate.md#dplca--duplication--no-code-file-holds-a-block-copied-from-somewhere-else) `DPLCA-B09`
 
 - [Nothing declared and nothing read leaves without a verdict](layers/gate.md#endcn--envdeclared--the-environment-variables-a-unit-reads-are-the-ones-its-spec-declares) `ENDCN-B01`
 
@@ -6842,6 +6852,8 @@ is what the test proves.
 
 - [A navigation section ends at any heading](layers/gate.md#rtdcl--routedeclared--a-screen-declares-how-one-arrives-and-names-its-neighbours) `RTDCL-B06`
 
+- [A spec whose header names a layer tagged screen is a screen](layers/gate.md#rtdcl--routedeclared--a-screen-declares-how-one-arrives-and-names-its-neighbours) `RTDCL-B07`
+
 - [Non-spec artifacts skip confrontation](layers/gate.md#rtexr--routeexists--declared-route-in-specification-must-exist-in-application-route-registry) `RTEXR-B01`
 
 - [Specifications without declared routes skip confrontation](layers/gate.md#rtexr--routeexists--declared-route-in-specification-must-exist-in-application-route-registry) `RTEXR-B02`
@@ -7273,6 +7285,8 @@ is what the test proves.
 - [Outside its subject the gate is skipped](layers/gate.md#strqs--statesrequired--every-spec-of-a-layer-registers-the-states-the-project-requires-of-it) `STRQS-B02`
 
 - [A state is registered where it is defined, by its name](layers/gate.md#strqs--statesrequired--every-spec-of-a-layer-registers-the-states-the-project-requires-of-it) `STRQS-B03`
+
+- [A layer tagged screen takes the states required of screen](layers/gate.md#strqs--statesrequired--every-spec-of-a-layer-registers-the-states-the-project-requires-of-it) `STRQS-B04`
 
 - [A marked name the code no longer has fails, naming where it is cited](layers/gate.md#symxs--symbolexists--a-name-marked-as-a-symbol-is-in-the-projects-code) `SYMXS-B01`
 
@@ -8960,6 +8974,8 @@ is what the test proves.
 
 - [A flag that reads as a code or names nothing is refused](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-E04`
 
+- [A v1 file keeps its phases' stages across writes, and the empty copies are dropped](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B35`
+
 - [A review is written as an entry](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them) `PSHRV-B01`
 
 - [The file is read back into its entries](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them) `PSHRV-B02`
@@ -9881,6 +9897,8 @@ is what the test proves.
 - [The stamp's date and verdict play no part in staleness](layers/mapa.md#grmdg-x01--the-stamps-date-and-verdict-play-no-part-in-staleness) `GRMDG-X01`
 
 - [The navigation between screens is an edge type of its own](layers/mapa.md#grmdg-b04--the-navigation-between-screens-is-an-edge-type-of-its-own) `GRMDG-B04`
+
+- [A node keeps one reason per gate, the last; an empty one drops it](layers/mapa.md#grmdg-b05--a-node-keeps-one-reason-per-gate-the-last-an-empty-one-drops-it) `GRMDG-B05`
 
 - [A guide governs only the targets of its governs edges, sorted](layers/mapa.md#grqrg-b01--a-guide-governs-only-the-targets-of-its-governs-edges-sorted) `GRQRG-B01`
 

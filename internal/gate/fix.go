@@ -59,6 +59,7 @@ var fixAssigned map[string]bool
 // dialect — the dependency chain's — have it.
 func FixWithConfig(gates []config.Gate, nodes []mapx.Node, root string, g *mapx.Graph, cfg *config.Config) []FixResult {
 	fixConfig = cfg
+	screenLayers = cfg.ScreenLayers()
 	defer func() { fixConfig = nil }()
 	return Fix(gates, nodes, root, g)
 }

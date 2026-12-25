@@ -114,3 +114,9 @@ Feature: DependencyChain — every import flagged with the code it uses, and eve
     Given a TS screen importing the tokens, and a Go file whose text holds what the TS lexicon reads as an import of them
     When used-by-declared confronts the tokens
     Then only the screen imports them, and it passes
+
+  @DCGDP-B19 @unit-level
+  Scenario: A symbol no declaration of the file names keeps its name in the flag the fixer writes
+    Given a file with no declaration of its default export, flagged as used by an importer of that default
+    When used-by-declared confronts it, and the fixer runs
+    Then it passes, and the flag keeps the symbol it names

@@ -1,6 +1,6 @@
 <!-- @anchors
   code: DPLCA
-  updated_at: 2026-12-05
+  updated_at: 2026-12-25
   layer: gate
 -->
 # Duplication — no code file holds a block copied from somewhere else
@@ -57,6 +57,7 @@ duplicated lines the project tolerates.
 | `DPLCA-B06` | jscpd runs once per scan: the same root and map reuse the report, and a new map runs it again. |
 | `DPLCA-B07` | An absolute path in the report is read relative to the project root. |
 | `DPLCA-B08` | The gate runs a pinned jscpd release, not whatever is newest: a release that cannot run where the project runs does not silently stop the measuring. (`jscpdPackage`, `duplicationCommand`) |
+| `DPLCA-B09` | A clone with a side under `.git/` or `.anchors/` — a copy the tools keep, such as Anchors' snapshots — is no clone of the project: the check leaves it out, whatever paths jscpd walked. (`toolCopy`) |
 
 ## Errors
 

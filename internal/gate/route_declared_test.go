@@ -5,6 +5,7 @@
 package gate
 
 import (
+	"github.com/co2-lab/anchors/internal/config"
 	"strings"
 	"testing"
 
@@ -159,5 +160,27 @@ func TestRouteDeclared_sectionEndsAtAnyHeading(t *testing.T) {
 	generic := strings.Replace(screen, "| `PLIMP-A02` | GoalsScreen |", "| `PLIMP-A02` | Tela de planos |", 1)
 	if v, d := checkRouteDeclared(generic, mapx.Node{}); v != Fail || !strings.Contains(d, "Tela de") || !strings.Contains(d, "Tela de planos") {
 		t.Errorf("a generic term in navigation fails, named with its row: %v %s", v, d)
+	}
+}
+
+func TestRouteDeclared_screenLayerByTag(t *testing.T) {
+	t.Run("RTDCL-B07: A spec whose header names a layer tagged screen is a screen", func(t *testing.T) {})
+	prev := screenLayers
+	t.Cleanup(func() { screenLayers = prev })
+	screenLayers = (&config.Config{Layers: map[string]config.Layer{
+		"mobile-screen": {Kind: "code", Tags: []string{"code", "mobile", "screen"}},
+		"mobile-hook":   {Kind: "code", Tags: []string{"code", "mobile"}},
+	}}).ScreenLayers()
+	spec := func(layer string) string {
+		return "<!-- @anchors\n  code: WLCME\n  layer: " + layer + "\n-->\n# Welcome\n"
+	}
+	if v, _ := checkRouteDeclared(spec("mobile-screen"), mapx.Node{}); v != Fail {
+		t.Errorf("a screen by its layer's tag is asked its route: %v", v)
+	}
+	if v, _ := checkRouteDeclared(spec("mobile-hook"), mapx.Node{}); v != Skip {
+		t.Errorf("a layer without the tag is no screen: %v", v)
+	}
+	if v, _ := checkRouteDeclared(spec("screen"), mapx.Node{}); v != Fail {
+		t.Errorf("the layer named screen stays a screen: %v", v)
 	}
 }

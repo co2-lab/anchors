@@ -2,7 +2,7 @@
 # @anchors
 #   code: LKFTL
 #   ref: LKPOU
-#   updated_at: 2026-12-23
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @LKPOU
@@ -55,3 +55,15 @@ Feature: Lookup — where a code lives, who uses a name, what a unit holds
     Given a map with a node whose file is gone
     When a citation is asked
     Then the answer comes without it
+
+  @LKPOU-B08 @unit-level
+  Scenario: The rules and judge views give each rule alone, cut short or with its tests' bodies
+    Given a unit whose rules are proven by a Go subtest and a TypeScript it block
+    When its rules are read in the rules view and in the judge view
+    Then the rules view cuts the texts and carries the proof; the judge view keeps them whole with each test's body, up to its end; another view is refused
+
+  @LKPOU-B09 @unit-level
+  Scenario: A unit shows the reasons kept on its files, stale when the file changed since
+    Given a reason kept on a file of the unit given at an older rev, and one on a file outside it
+    When the unit is read
+    Then it shows its own, marked stale

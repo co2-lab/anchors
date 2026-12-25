@@ -183,10 +183,11 @@ func (f *File) Upgrade(root string) map[string]string {
 	old := f.Demands
 	f.Demands = nil
 	for _, d := range old {
-		want := ""
+		want, planText := "", ""
 		if d.Plan != "" && root != "" {
 			if b, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(d.Plan))); err == nil {
 				want = planCode(string(b), d.Plan, root)
+				planText = string(b)
 			}
 		}
 		if want == "" {
@@ -215,7 +216,7 @@ func (f *File) Upgrade(root string) map[string]string {
 				n, _ := strconv.Atoi(m[2])
 				if !taken[n] {
 					taken[n] = true
-					s.num, s.ID = n, m[1]
+					s.num, s.ID, s.phase = n, m[1], true
 					if t := strings.TrimSpace(m[3]); t != "" {
 						f.v1Titles[s] = [2]string{s.Title, t}
 						s.Title = t
@@ -226,6 +227,7 @@ func (f *File) Upgrade(root string) map[string]string {
 			}
 			rest = append(rest, s)
 		}
+		rest = f.matchPhaseTitles(d, rest, planText, taken, renamed)
 		// The others take the numbers after the coded ones, as a stage added later does: the
 		// same file read again gives each the same code.
 		next := 0
@@ -314,6 +316,11 @@ func renderV1(f *File) string {
 			title := s.Title
 			if v, ok := f.v1Titles[s]; ok && v[1] == s.Title {
 				title = v[0]
+			} else if s.phase && !(ok && v[0] == s.Title) {
+				// A stage of a phase keeps its code at the head of its title: the next read
+				// places it by that code (a title without it was placed nowhere, and the
+				// phase added again, empty, on every write).
+				title = s.ID + " — " + s.Title
 			}
 			sd, stt := Totals(s.Tasks)
 			b.WriteString("### " + os + " — " + title + " — " + ratio(sd, stt) + ")\n")
@@ -325,6 +332,118 @@ func renderV1(f *File) string {
 	b.WriteString("\n")
 	content := b.String()
 	return content + "<!-- anchors:progress sum=" + sumOf(content) + " -->\n"
+}
+
+// matchPhaseTitles gives the stages read without a phase code the phase their title is the
+// plan's heading of, and drops an empty stage whose title another stage of the demand already
+// holds: what a v1 file written by 0.2.126 to 0.2.144 left — a stage retitled from its phase
+// lost the code its title started with, the next read could not place it, and each write
+// added the phase again as an empty stage (reported from a project: 318 of them). A stage
+// with tasks is placed before an empty one, so the work keeps the phase. It returns the
+// stages still to number.
+func (f *File) matchPhaseTitles(d *Demand, rest []*Stage, planText string, taken map[int]bool, renamed map[string]string) []*Stage {
+	if len(rest) == 0 {
+		return rest
+	}
+	phases := map[string]int{}
+	if planText != "" {
+		for _, m := range phaseRE().FindAllStringSubmatch(planText, -1) {
+			if n, ok := phaseNumber(m[1], d.ID); ok {
+				if t := cleanText(m[2]); t != "" {
+					if _, seen := phases[t]; !seen {
+						phases[t] = n
+					}
+				}
+			}
+		}
+	}
+	held := map[string]bool{}
+	for _, s := range d.Stages {
+		if taken[s.num] && s.ID != "" && strings.HasPrefix(s.ID, d.ID+"-") {
+			held[s.Title] = true
+		}
+	}
+	numbered := map[int]string{}
+	for t, n := range phases {
+		numbered[n] = t
+	}
+	ordered := append([]*Stage(nil), rest...)
+	sort.SliceStable(ordered, func(i, j int) bool { return len(ordered[i].Tasks) > 0 && len(ordered[j].Tasks) == 0 })
+	place := func(s *Stage, n int) {
+		f.v1Titles[s] = [2]string{s.Title, s.Title}
+		taken[n] = true
+		wasS := s.ID
+		s.num, s.ID, s.phase = n, stageID(d.ID, n), true
+		renamed[wasS] = s.ID
+		held[s.Title] = true
+		held[numbered[n]] = true
+	}
+	placed := map[*Stage]bool{}
+	// First the stage whose title is its phase's heading and whose old number is the phase's:
+	// a plan's stages were born one per phase, in order. Then a stage with work by its title
+	// alone; then a stage with work whose title is a phase another stage took — a title the
+	// defect moved — takes the phase of its old number, when that phase is free; and last an
+	// empty stage by its title.
+	for _, s := range ordered {
+		if n, ok := phases[s.Title]; ok && n == s.num && !taken[n] {
+			place(s, n)
+			placed[s] = true
+		}
+	}
+	byTitle := func(work bool) {
+		for _, s := range ordered {
+			if placed[s] || (len(s.Tasks) > 0) != work {
+				continue
+			}
+			if n, ok := phases[s.Title]; ok && !taken[n] {
+				place(s, n)
+				placed[s] = true
+			}
+		}
+	}
+	byTitle(true)
+	for _, s := range ordered {
+		if placed[s] || len(s.Tasks) == 0 {
+			continue
+		}
+		if _, ok := phases[s.Title]; ok && numbered[s.num] != "" && !taken[s.num] {
+			place(s, s.num)
+			placed[s] = true
+		}
+	}
+	byTitle(false)
+	var out []*Stage
+	dropped := map[*Stage]bool{}
+	for _, s := range ordered {
+		if placed[s] {
+			continue
+		}
+		if len(s.Tasks) == 0 && held[s.Title] {
+			dropped[s] = true
+			continue
+		}
+		held[s.Title] = true
+		out = append(out, s)
+	}
+	if len(dropped) > 0 {
+		kept := d.Stages[:0]
+		for _, s := range d.Stages {
+			if !dropped[s] {
+				kept = append(kept, s)
+			}
+		}
+		d.Stages = kept
+	}
+	// The stages to number keep the file's order.
+	var inOrder []*Stage
+	for _, s := range rest {
+		for _, o := range out {
+			if o == s {
+				inOrder = append(inOrder, s)
+			}
+		}
+	}
+	return inOrder
 }
 
 // barePhaseRE is a stage title that starts with a phase's number alone: `W01 — Base`.

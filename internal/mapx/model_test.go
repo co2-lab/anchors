@@ -148,3 +148,20 @@ func TestEdgeNavigatesTo(t *testing.T) {
 		t.Errorf("the navigation edge is its own type: %q", EdgeNavigatesTo)
 	}
 }
+
+func TestKeepReason(t *testing.T) {
+	t.Run("GRMDG-B05: A node keeps one reason per gate, the last; an empty one drops it", func(t *testing.T) {})
+	g := &Graph{Nodes: []Node{{ID: "a.go", Rev: "r1"}}}
+	g.KeepReason("a.go", "zeta", "fail", "z", "2026-12-25")
+	g.KeepReason("a.go", "alpha", "fail", "old", "2026-12-24")
+	g.KeepReason("a.go", "alpha", "waived", " new ", "2026-12-25")
+	r := g.Node("a.go").Reasons
+	if len(r) != 2 || r[0].Gate != "alpha" || r[0].Reason != "new" || r[0].Verdict != "waived" || r[0].Rev != "r1" || r[1].Gate != "zeta" {
+		t.Fatalf("one per gate, the last, in gate order: %+v", r)
+	}
+	g.KeepReason("a.go", "alpha", "pass", "", "2026-12-26")
+	g.KeepReason("a.go", "zeta", "pass", "", "2026-12-26")
+	if g.Node("a.go").Reasons != nil || g.KeepReason("gone.go", "alpha", "fail", "x", "") {
+		t.Errorf("an empty reason drops it; a node out of the map takes none: %+v", g.Node("a.go").Reasons)
+	}
+}
