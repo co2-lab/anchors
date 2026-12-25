@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:94ed08564a85b5e4 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:4e5aceea1208634b — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -871,6 +871,8 @@ is what the test proves.
 - [A card nobody can find, or a bad argument, is refused](layers/comando.md#crdsa--cardcommands--anchors-move-anchors-answer-and-the-queues-steps-in-the-boards-state) `CRDSA-E01`
 
 - [A hook that fails does not undo the move](layers/comando.md#crdsa--cardcommands--anchors-move-anchors-answer-and-the-queues-steps-in-the-boards-state) `CRDSA-E02`
+
+- [A progress task is moved by the progress](layers/comando.md#crdsa--cardcommands--anchors-move-anchors-answer-and-the-queues-steps-in-the-boards-state) `CRDSA-B07`
 
 - [An issue's column comes from its labels](layers/comando.md#crgtc--cardsongithub--the-flow-in-github-mode-moves-by-labels-and-the-guard) `CRGTC-B01`
 
@@ -2145,6 +2147,8 @@ is what the test proves.
 - [board serve serves the protocol beside the page](layers/comando.md#brjsb--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1) `BRJSB-B04`
 
 - [The phases, the demands and the cards that work a phase carry their progress groups](layers/comando.md#brjsb--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1) `BRJSB-B05`
+
+- [The progress file's tasks are on the board](layers/comando.md#brjsb--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1) `BRJSB-B06`
 
 - [The live payload says it is live and stamps the read time](layers/comando.md#brsrb--boardserve--the-board-page-served-locally-with-live-state-read-from-the-host-only-when-something-changed) `BRSRB-B01`
 
@@ -7774,6 +7778,8 @@ is what the test proves.
 
 - [A reader asks the board for the tickets open, those resolved lately, at most a number, and is told how many were left out](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it) `BRDPS-B33`
 
+- [A progress task is a ticket that carries the task](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it) `BRDPS-B34`
+
 - [The board names the resources it carries](layers/infra.md#rsrcp--resources--the-contracts-the-perspectives-share) `RSRCP-B01`
 
 - [Every contract has its schema](layers/infra.md#rsrcp--resources--the-contracts-the-perspectives-share) `RSRCP-B03`
@@ -9211,6 +9217,8 @@ is what the test proves.
 - [A plan with no history has no baseline, an unreadable one is skipped](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1) `RDMPO-E02`
 
 - [A release reads its work through its group, and tasks and phases carry their groups](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1) `RDMPO-B10`
+
+- [The progress tasks are read one way](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1) `RDMPO-B11`
 
 - [A runner under the project that no record accounts for is a run found running](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs) `MNTRS-B01`
 

@@ -204,6 +204,10 @@ type Ticket struct {
 	Brief   string   `json:"anchors:brief,omitempty"`
 	// Source is where a queue task came from: a gate (and which), a changed file, a person.
 	Source *TicketSource `json:"anchors:source,omitempty"`
+	// Task — of a progress ticket (`progress:<id>`): the task itself, as the roadmap lists it
+	// (`anchors.task/v1`): its demand, plan, phase, weight, state, start and end. One schema for
+	// the task wherever it is read.
+	Task *WorkTask `json:"anchors:task,omitempty"`
 }
 
 // TicketSource is where a queue task came from.
@@ -576,4 +580,38 @@ func (a *Action) Write(w interface{ Write([]byte) (int, error) }) error {
 	enc := json.NewEncoder(w)
 	enc.SetIndent("", "  ")
 	return enc.Encode(a)
+}
+
+// progressColumns are the board columns of a progress task's states.
+var progressColumns = map[string]string{"todo": "to-do", "doing": "in-progress", "done": "done", "cancelled": "discarded"}
+
+// FromWorkTasks are the progress file's tasks as tickets `progress:<id>`, of kind `progress`:
+// a task to do is `to-do`, one in progress `in-progress` — worked by whoever marked it —, a
+// done one `done` and resolved on its day, a cancelled one `discarded`. Each carries the task
+// itself (`anchors:task`), its phase and its groups; it was published when it started, and
+// last updated when it ended or started.
+func FromWorkTasks(tasks []WorkTask) []Ticket {
+	out := make([]Ticket, 0, len(tasks))
+	for i := range tasks {
+		t := tasks[i]
+		column := progressColumns[t.State]
+		if column == "" {
+			column = "to-do"
+		}
+		resolved := t.State == "done" || t.State == "cancelled"
+		agent := ""
+		if t.State == "doing" {
+			agent = t.By
+		}
+		tk := Ticket{
+			ID: "progress:" + t.ID, Type: "Ticket", Name: t.Title, AttributedTo: t.By, AssignedTo: agent,
+			IsResolved: resolved, Published: t.StartedAt, Updated: firstOf(t.DoneAt, t.StartedAt), Resolved: t.DoneAt,
+			DependsOn: []string{}, DependedBy: []string{},
+			Execution: Execution{State: ExecutionState(column, false, resolved && t.State == "done", t.State == "cancelled"), Agent: agent},
+			State:     column, Kind: "progress", Phase: t.Phase, Groups: t.Groups,
+			Since: firstOf(t.DoneAt, t.StartedAt), Task: &t,
+		}
+		out = append(out, tk)
+	}
+	return out
 }

@@ -345,19 +345,8 @@ func (d *Document) tasksAndActuals(f *progress.File) {
 	}
 	for _, dm := range f.Demands {
 		add := func(t *progress.Task, phase string) {
-			at := ""
-			if t.At != "" {
-				at = t.At[:min(10, len(t.At))]
-			}
-			wt := boardproto.WorkTask{ID: t.ID, Demand: dm.ID, Plan: dm.Plan, Phase: phase, Title: t.Title, Weight: t.Weight,
-				Estimate: t.Estimate, Unplanned: t.Unplanned, State: stateName(t.State), By: t.By, Spent: t.Spent, Groups: in[t.ID]}
-			switch t.State {
-			case progress.Doing:
-				wt.StartedAt = at
-			case progress.Done:
-				wt.DoneAt = at
-			}
-			d.Tasks = append(d.Tasks, wt)
+			at := dayOf(t.At)
+			d.Tasks = append(d.Tasks, workTaskOf(dm, t, phase, in[t.ID]))
 			if dm.Frozen != "" {
 				if d.frozen == nil {
 					d.frozen = map[string]bool{}
@@ -429,6 +418,44 @@ func (d *Document) tasksAndActuals(f *progress.File) {
 		apply(d.Phases[i].Plan+"#"+d.Phases[i].Code, &d.Phases[i].Dates)
 	}
 }
+
+// WorkTasks are the progress file's tasks as `anchors.task/v1` — each demand's own, then each
+// stage's with the stage's phase —, as the roadmap lists them: what a board shows as tickets.
+func WorkTasks(f *progress.File) []boardproto.WorkTask {
+	if f == nil {
+		return nil
+	}
+	in := f.GroupsOf()
+	var out []boardproto.WorkTask
+	for _, dm := range f.Demands {
+		for _, t := range dm.Tasks {
+			out = append(out, workTaskOf(dm, t, "", in[t.ID]))
+		}
+		for _, st := range dm.Stages {
+			for _, t := range st.Tasks {
+				out = append(out, workTaskOf(dm, t, st.Phase(), in[t.ID]))
+			}
+		}
+	}
+	return out
+}
+
+// workTaskOf is one task of a demand as `anchors.task/v1`, with the phase of its stage.
+func workTaskOf(dm *progress.Demand, t *progress.Task, phase string, groups []string) boardproto.WorkTask {
+	at := dayOf(t.At)
+	wt := boardproto.WorkTask{ID: t.ID, Demand: dm.ID, Plan: dm.Plan, Phase: phase, Title: t.Title, Weight: t.Weight,
+		Estimate: t.Estimate, Unplanned: t.Unplanned, State: stateName(t.State), By: t.By, Spent: t.Spent, Groups: groups}
+	switch t.State {
+	case progress.Doing:
+		wt.StartedAt = at
+	case progress.Done:
+		wt.DoneAt = at
+	}
+	return wt
+}
+
+// dayOf is the day of a task's mark, or nothing.
+func dayOf(at string) string { return at[:min(10, len(at))] }
 
 func stateName(s progress.State) string {
 	switch s {

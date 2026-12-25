@@ -2,7 +2,7 @@
 # @anchors
 #   code: RDFTD
 #   ref: RDMPO
-#   updated_at: 2026-12-23
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @RDMPO
@@ -79,3 +79,9 @@ Feature: Roadmap — the roadmap perspective, anchors.roadmap/v1
     Given a declared release, a group tied to it holding a plan's first stage, and a done task of the stage with its effort
     When the roadmap is built
     Then the release names the group with its work, effort and real start, the task carries its effort and group, and only the first phase carries the group
+
+  @RDMPO-B11 @unit-level
+  Scenario: The progress tasks are read one way
+    Given a progress file with a task of a demand, done on a day
+    When its tasks are read
+    Then it comes with its plan, its weight, its state and the day it ended

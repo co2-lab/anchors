@@ -61,3 +61,9 @@ Feature: BoardProtocol — the project's work in one shape, whatever backend hol
     Given a board with two open tickets and two resolved, one an hour ago and one a month ago
     When it is filtered open, then open and resolved within a day, then with a limit of one
     Then the open ones stay; the one resolved within the day joins them; the limit keeps one; each time the rest are counted as omitted
+
+  @BRDPS-B34 @unit-level
+  Scenario: A progress task is a ticket that carries the task
+    Given four progress tasks, one in each state
+    When they are read as tickets
+    Then each lands in its column with its execution state, and the done one is resolved on its day

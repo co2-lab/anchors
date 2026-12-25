@@ -9,6 +9,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 	"testing"
 	"time"
@@ -60,8 +61,8 @@ func TestBoardJSON_local(t *testing.T) {
 	for _, tk := range b.Tickets {
 		kinds[strings.SplitN(tk.ID, ":", 2)[0]+"/"+tk.Kind] = true
 	}
-	if !kinds["task/change"] || !kinds["issue/finding"] || len(b.Tickets) != 2 {
-		t.Errorf("the task and the finding: %+v", b.Tickets)
+	if !kinds["task/change"] || !kinds["issue/finding"] || !kinds["progress/progress"] || len(b.Tickets) != 4 {
+		t.Errorf("the task, the finding and the two progress tasks: %+v", b.Tickets)
 	}
 	if len(b.Plans) != 1 || b.Plans[0].Title != "Base plan" || strings.Join(b.Plans[0].Needs, ",") != "OTHER-W01" {
 		t.Errorf("the plan: %+v", b.Plans)
@@ -178,5 +179,28 @@ func TestBoardJSON_groups(t *testing.T) {
 	}
 	if len(b.Progress.Demands[0].Groups) != 0 {
 		t.Errorf("a demand only one of whose stages is grouped falls in no group: %+v", b.Progress.Demands[0])
+	}
+}
+
+func TestBoardJSON_progressTasks(t *testing.T) {
+	t.Run("BRJSB-B06: The progress file's tasks are on the board", func(t *testing.T) {})
+	root := boardProject(t, "version: 8\nlayers: {}\nworkflow:\n  mode: manual\n")
+	b, err := buildBoard(root, time.Date(2026, 12, 4, 12, 0, 0, 0, time.UTC))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got []string
+	for _, tk := range b.Tickets {
+		if tk.Kind != "progress" {
+			continue
+		}
+		if tk.Task == nil || tk.Task.Plan != "plans/01-base.md" || tk.Task.Weight != 2 || tk.ID != "progress:"+tk.Task.ID {
+			t.Errorf("the ticket carries its task: %+v", tk)
+		}
+		got = append(got, tk.Name+"/"+tk.State+"/"+tk.Resolved)
+	}
+	sort.Strings(got)
+	if strings.Join(got, " ") != "first/done/2026-12-03 second/to-do/" {
+		t.Errorf("one done on its day, one to do: %v", got)
 	}
 }

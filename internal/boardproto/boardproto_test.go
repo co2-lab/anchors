@@ -5,6 +5,7 @@
 package boardproto
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -220,5 +221,25 @@ func TestBoardFilterKeepsTheWorkInHand(t *testing.T) {
 	b.Filter(TicketFilter{Open: true, Limit: 1})
 	if ids(b) != "a" || b.Omitted != 3 {
 		t.Errorf("a limit of one: %s %d", ids(b), b.Omitted)
+	}
+}
+
+func TestFromWorkTasks(t *testing.T) {
+	t.Run("BRDPS-B34: A progress task is a ticket that carries the task", func(t *testing.T) {})
+	got := FromWorkTasks([]WorkTask{
+		{ID: "A-K01", Title: "a", State: "todo", Weight: 1},
+		{ID: "A-K02", Title: "b", State: "doing", By: "ana", StartedAt: "2026-12-01", Phase: "A-W01"},
+		{ID: "A-K03", Title: "c", State: "done", StartedAt: "2026-12-01", DoneAt: "2026-12-02"},
+		{ID: "A-K04", Title: "d", State: "cancelled"},
+	})
+	want := []string{"progress:A-K01 to-do submitted false  ", "progress:A-K02 in-progress working false ana ", "progress:A-K03 done completed true  2026-12-02", "progress:A-K04 discarded canceled true  "}
+	for i, tk := range got {
+		line := fmt.Sprintf("%s %s %s %v %s %s", tk.ID, tk.State, tk.Execution.State, tk.IsResolved, tk.AssignedTo, tk.Resolved)
+		if line != want[i] || tk.Kind != "progress" || tk.Task == nil || tk.Task.ID != tk.ID[len("progress:"):] {
+			t.Errorf("%d: %q %+v", i, line, tk)
+		}
+	}
+	if got[1].Phase != "A-W01" || got[1].Published != "2026-12-01" || got[2].Updated != "2026-12-02" {
+		t.Errorf("phase and dates: %+v %+v", got[1], got[2])
 	}
 }

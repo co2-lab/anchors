@@ -231,3 +231,15 @@ func TestMove_hookFails(t *testing.T) {
 		t.Errorf("state written, event waiting, failure said: %s %v %s", st.Card("c1").Column, waiting, msg)
 	}
 }
+
+func TestMove_progressTask(t *testing.T) {
+	t.Run("CRDSA-B07: A progress task is moved by the progress", func(t *testing.T) {})
+	root := cardsProject(t)
+	_, err := runCards(t, newTransitionCmd(), "progress:APBSP-K01", "in-progress", "--root", root)
+	if err == nil || !strings.Contains(err.Error(), "anchors progress start|done|cancel APBSP-K01") {
+		t.Fatalf("refused, naming the progress: %v", err)
+	}
+	if st, _ := cardstate.Load(root); st != nil && st.Card("progress:APBSP-K01") != nil {
+		t.Error("nothing written to the board's state")
+	}
+}

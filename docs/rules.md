@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:162306747fb384c7 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:11d7c231f7d52fe7 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -961,6 +961,8 @@ in `layers/`.
 - [CRDSA-B05 — A task the queue claims enters the column its flow's first claiming move takes it to, claimed by the worker; a task the queue closes moves to the flow's column that resolves it as done. (`recordQueueStep`, `recordDone`, `flowOf`)](layers/comando.md#crdsa--cardcommands--anchors-move-anchors-answer-and-the-queues-steps-in-the-boards-state)
 
 - [CRDSA-B06 — Outside github mode an escalation is a card of the state, or a question on the card named, waiting for a person when it is a decision. (`escalateLocal`)](layers/comando.md#crdsa--cardcommands--anchors-move-anchors-answer-and-the-queues-steps-in-the-boards-state)
+
+- [CRDSA-B07 — A card of the progress file (`progress:<id>`) is not moved on the board: its state is the file's, and the refusal names the `anchors progress` command that moves it; nothing is written to the board's state.](layers/comando.md#crdsa--cardcommands--anchors-move-anchors-answer-and-the-queues-steps-in-the-boards-state)
 
 - [CRDSA-E01 — The card is none the project holds, `--as` is neither agent nor human, the answer is empty, or the card holds no question.](layers/comando.md#crdsa--cardcommands--anchors-move-anchors-answer-and-the-queues-steps-in-the-boards-state)
 
@@ -2353,6 +2355,8 @@ in `layers/`.
 - [BRJSB-B04 — `anchors board serve` serves the same live read in the protocol at `/board.v1.json`, with the project's plans, phases and progress; a read that fails is the error, given to the client. (`boardV1Handler`)](layers/comando.md#brjsb--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1)
 
 - [BRJSB-B05 — With progress groups, each phase carries the groups of the stage that develops it, each demand the groups it falls in, and each card that works a phase (`anchors:phase`) that phase's groups as `anchors:groups`, inherited ones counted, in tree order: a board filters its cards by the groups the progress tree (`anchors.progress/v1`) shows. What falls in no group carries none. (`boardGroups`)](layers/comando.md#brjsb--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1)
+
+- [BRJSB-B06 — In local or manual mode the board holds the progress file's tasks too, each a ticket of kind `progress` that carries the task as the roadmap lists it (`anchors.task/v1`): one schema for the task wherever it is read; the board's filters (`--open`, `--resolved-since`, `--limit`) choose among them as among the others. (`buildBoardWith`)](layers/comando.md#brjsb--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1)
 
 - [BRJSB-E01 — The configuration does not load, the GitHub collection fails, or its answer is not the board it builds.](layers/comando.md#brjsb--boardjson--anchors-board---json-the-board-in-the-protocol-anchorsboardv1)
 
@@ -8588,6 +8592,8 @@ in `layers/`.
 
 - [BRDPS-B33 — A reader asks the board for part of its tickets (`board --open --resolved-since 7d --limit N`): with --open the tickets not resolved are kept; --resolved-since adds those resolved within the window — by `resolved`, or `updated` when it has none; a time that does not read keeps the ticket —; --limit caps how many, in the board's order. The tickets left out are counted in `anchors:omitted`; no filter keeps every ticket and writes no count. (`Board.Filter`)](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it)
 
+- [BRDPS-B34 — A task of the progress is a ticket `progress:<id>` of kind `progress`, named by its title, carrying the task itself (`anchors:task`, `anchors.task/v1`) with its phase and groups: to do is `to-do` and submitted; in progress `in-progress`, working, worked by whoever marked it; done `done`, resolved on its day and completed; cancelled `discarded`, resolved and canceled. It was published when it started and last updated when it ended or started. (`FromWorkTasks`, `Ticket.Task`)](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it)
+
 ### [RSRCP — Resources — the contracts the perspectives share](layers/infra.md#rsrcp--resources--the-contracts-the-perspectives-share)
 
 - [RSRCP-B01 — The board names the resources it carries — plan, phase, ticket, date, workflow, each at v1 — in `contracts`, and carries its flows once, under `workflows`. (`BoardContracts`)](layers/infra.md#rsrcp--resources--the-contracts-the-perspectives-share)
@@ -10181,6 +10187,8 @@ in `layers/`.
 - [RDMPO-B09 — The document names its protocol and every resource contract it carries. (`Contracts`)](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1)
 
 - [RDMPO-B10 — A release declared in `roadmap.releases` that a progress group ships (`anchors progress release`) names the group, and reads through it its work: the weight done and counted, the effort its done tasks recorded beside what they were estimated at (`spent`, `spentEstimate`), and its real dates, the first task started and, once nothing is open, the last one done. Each task carries its effort and the groups it falls in, inherited ones counted; each phase the groups of the stage that develops it. A release no group ships, a task or a phase in no group, goes out as before. (`tasksAndActuals`, `releases`)](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1)
+
+- [RDMPO-B11 — The progress file's tasks are read as `anchors.task/v1` one way, for the roadmap and the board: each demand's own tasks, then each stage's with the stage's phase, with the demand, plan, weight, state, the day it started or ended, who and the groups. (`WorkTasks`, `workTaskOf`)](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1)
 
 - [RDMPO-E01 — The progress file cannot be read (edited by hand).](layers/infra.md#rdmpo--roadmap--the-roadmap-perspective-anchorsroadmapv1)
 

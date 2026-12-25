@@ -2,7 +2,7 @@
 # @anchors
 #   code: CRFCC
 #   ref: CRDSA
-#   updated_at: 2026-12-14
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @CRDSA
@@ -55,3 +55,9 @@ Feature: CardCommands — anchors move, anchors answer, and the queue's steps in
     Given a project whose events go to a hook that fails
     When a card moves
     Then the state holds the move, the event waits in the outbox, and the failure is said
+
+  @CRDSA-B07 @unit-level
+  Scenario: A progress task is moved by the progress
+    Given a project with a progress task on the board
+    When anchors move is asked to take it to in-progress
+    Then it is refused, naming anchors progress, and the board state is unchanged

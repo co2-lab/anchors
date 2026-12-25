@@ -1,6 +1,6 @@
 <!-- @anchors
   code: RDMPO
-  updated_at: 2026-12-23
+  updated_at: 2026-12-25
   layer: infra
 -->
 # Roadmap — the roadmap perspective, anchors.roadmap/v1
@@ -50,6 +50,7 @@ reader that runs its own (a Monte Carlo, percentiles).
 | `RDMPO-B08` | The forecast gives each day's done weight and the remaining weight, the velocity of the window and its slowest and fastest week, and the days the remaining work ends at each — walked over the working days, around the blocked windows; with nothing done in the window it gives no day. (`forecast`) |
 | `RDMPO-B09` | The document names its protocol and every resource contract it carries. (`Contracts`) |
 | `RDMPO-B10` | A release declared in `roadmap.releases` that a progress group ships (`anchors progress release`) names the group, and reads through it its work: the weight done and counted, the effort its done tasks recorded beside what they were estimated at (`spent`, `spentEstimate`), and its real dates, the first task started and, once nothing is open, the last one done. Each task carries its effort and the groups it falls in, inherited ones counted; each phase the groups of the stage that develops it. A release no group ships, a task or a phase in no group, goes out as before. (`tasksAndActuals`, `releases`) |
+| `RDMPO-B11` | The progress file's tasks are read as `anchors.task/v1` one way, for the roadmap and the board: each demand's own tasks, then each stage's with the stage's phase, with the demand, plan, weight, state, the day it started or ended, who and the groups. (`WorkTasks`, `workTaskOf`) |
 
 ## Errors
 

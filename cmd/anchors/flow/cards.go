@@ -145,6 +145,9 @@ says. A card waiting for a person (needs-user) moves only once answered (` + "`a
 			}
 			var result transitionResult
 			var refused []flowmove.Unmet
+			if strings.HasPrefix(args[0], "progress:") {
+				return fmt.Errorf("%s is a task of the progress file: its state is the file's — `anchors progress start|done|cancel %s` moves it", args[0], strings.TrimPrefix(args[0], "progress:"))
+			}
 			err = cardstate.Update(absRoot, func(st *cardstate.File) error {
 				ref, ok := findCard(absRoot, cfg, args[0], st)
 				if !ok {

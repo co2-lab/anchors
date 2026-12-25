@@ -21,6 +21,7 @@ import (
 	"github.com/co2-lab/anchors/internal/mapx"
 	"github.com/co2-lab/anchors/internal/progress"
 	"github.com/co2-lab/anchors/internal/queue"
+	"github.com/co2-lab/anchors/internal/roadmap"
 )
 
 // collectGitHub is how the board reads a GitHub repository's cards; a test sets it.
@@ -85,6 +86,9 @@ func buildBoardWith(root string, source func(repo string) ([]byte, error), now t
 			return nil, err
 		}
 		b.Tickets = append(b.Tickets, issues...)
+		if f, err := progress.Load(root); err == nil {
+			b.Tickets = append(b.Tickets, boardproto.FromWorkTasks(roadmap.WorkTasks(f))...)
+		}
 	}
 	b.Workflows = cfg.FlowsOf()
 	if !cfg.GitHubMode() {

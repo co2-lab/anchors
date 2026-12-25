@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CRDSA
-  updated_at: 2026-12-14
+  updated_at: 2026-12-25
   layer: comando
 -->
 # CardCommands — `anchors move`, `anchors answer`, and the queue's steps in the board's state
@@ -35,6 +35,7 @@ where every card is.
 | `CRDSA-B04` | A card is found in the state, else among the queue's tasks and the issue files; a card the state does not hold yet is written in the column its backend puts it in, or where its flow has cards of its kind born. (`findCard`, `cardState`) |
 | `CRDSA-B05` | A task the queue claims enters the column its flow's first claiming move takes it to, claimed by the worker; a task the queue closes moves to the flow's column that resolves it as done. (`recordQueueStep`, `recordDone`, `flowOf`) |
 | `CRDSA-B06` | Outside github mode an escalation is a card of the state, or a question on the card named, waiting for a person when it is a decision. (`escalateLocal`) |
+| `CRDSA-B07` | A card of the progress file (`progress:<id>`) is not moved on the board: its state is the file's, and the refusal names the `anchors progress` command that moves it; nothing is written to the board's state. |
 
 ## Errors
 

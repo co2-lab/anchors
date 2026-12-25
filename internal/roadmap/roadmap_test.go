@@ -325,3 +325,18 @@ func TestBuild_releaseGroup(t *testing.T) {
 		}
 	}
 }
+
+func TestWorkTasksOneWay(t *testing.T) {
+	t.Run("RDMPO-B11: The progress tasks are read one way", func(t *testing.T) {})
+	f := &progress.File{Unit: "points"}
+	d, _ := f.AddDemand("Base", "plans/01-base.md")
+	a, _ := f.AddTask(d, "first", 2, false)
+	_ = f.Done(a, "w", "2026-12-03", 0)
+	got := WorkTasks(f)
+	if len(got) != 1 || got[0].Plan != "plans/01-base.md" || got[0].State != "done" || got[0].DoneAt != "2026-12-03" || got[0].Weight != 2 {
+		t.Errorf("the task as the roadmap lists it: %+v", got)
+	}
+	if WorkTasks(nil) != nil {
+		t.Error("no file, no task")
+	}
+}

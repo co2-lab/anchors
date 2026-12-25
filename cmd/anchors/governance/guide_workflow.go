@@ -85,6 +85,11 @@ claimed it, what holds it, the question it asks and the answer. Read it — or `
 built from it — before moving a card. A reader that shows the work in hand asks for it alone:
 ` + "`anchors board --json --open --resolved-since 7d --limit 500`" + ` keeps the tickets not resolved
 and those resolved in the window, at most 500, and counts the rest in ` + "`anchors:omitted`" + `.
+The board's tickets are the queue's tasks (` + "`task:<id>`" + `), the issue folders' findings
+(` + "`issue:<path>`" + `) and the progress file's tasks (` + "`progress:<id>`" + `, kind ` + "`progress`" + `): to do, in
+progress, done on its day, discarded. A progress ticket carries the task as the roadmap lists it
+(` + "`anchors:task`" + `, ` + "`anchors.task/v1`" + ` — demand, plan, phase, weight, start and end): the task
+has one schema wherever it is read. Its state is the progress file's: ` + "`anchors progress`" + ` moves it.
 Two branches merge it card by card (` + "`anchors install-hooks`" + `
 registers the driver).
 

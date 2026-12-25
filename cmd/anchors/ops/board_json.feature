@@ -2,7 +2,7 @@
 # @anchors
 #   code: BJFBR
 #   ref: BRJSB
-#   updated_at: 2026-12-23
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @BRJSB
@@ -43,3 +43,9 @@ Feature: BoardJSON — anchors board --json, the board in the protocol anchors.b
     Given a plan's demand whose first stage is in a group inside another, and a card working each phase
     When the board's groups are filled
     Then the first phase and its card carry both groups in tree order, the second phase and its card none, and the demand none
+
+  @BRJSB-B06 @unit-level
+  Scenario: The progress file's tasks are on the board
+    Given a manual-mode project whose progress has a task done on a day and one to do
+    When the board is built
+    Then both are tickets of kind progress, the done one resolved on its day, each carrying its task with plan and weight
