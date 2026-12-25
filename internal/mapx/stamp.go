@@ -664,22 +664,13 @@ func (g *Graph) EdgesJudged(id, gateName string, edgeType EdgeType, config bool,
 			continue
 		}
 		has = true
-		from, to := g.EndRevs(e)
-		held := false
-		for _, j := range e.Julgamentos {
-			if j.Gate != gateName || j.ValidatedFromRev != from || j.ValidatedToRev != to {
-				continue
-			}
-			if (config && j.ConfigRev != g.ConfigRev) || !rulerHolds(j.RulerRev, ruler) {
-				continue
-			}
-			held = true
-			if j.Verdict == "issue" {
-				issue = true
-			}
-		}
-		if !held {
+		// @no-guard: the ruler is checked by heldJudgment, as JudgedAgainst checks it
+		j, held := g.heldJudgment(e, gateName, config, ruler)
+		switch {
+		case !held:
 			pending = append(pending, e)
+		case j.Verdict == "issue":
+			issue = true
 		}
 	}
 	switch {
@@ -691,4 +682,18 @@ func (g *Graph) EdgesJudged(id, gateName string, edgeType EdgeType, config bool,
 		return "ok", nil, true
 	}
 	return "", pending, true
+}
+
+// heldJudgment is the judgment a gate gave an edge, when it still holds: given at the edge's
+// revisions as they are now (EndRevs), against the same configuration when the gate asks it,
+// and the same ruler.
+func (g *Graph) heldJudgment(e Edge, gateName string, config bool, ruler string) (Judgment, bool) {
+	from, to := g.EndRevs(e)
+	for _, j := range e.Julgamentos {
+		if j.Gate == gateName && j.ValidatedFromRev == from && j.ValidatedToRev == to &&
+			(!config || j.ConfigRev == g.ConfigRev) && rulerHolds(j.RulerRev, ruler) {
+			return j, true
+		}
+	}
+	return Judgment{}, false
 }
