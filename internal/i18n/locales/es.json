@@ -24,6 +24,7 @@
   "check.judge_task.reason": "gate '%s' — registra el veredicto con `anchors judge %s --gate %s --verdict pass|fail|waived --reason ...`",
   "check.judge_task.guide": " — lee %s",
   "check.judge_task.ask": " — pregunta: %s",
+  "check.judge_task.places": " — lugares a releer: %s",
   "report.health_needs_config": "_anchors.yaml no encontrado: el validador de salud lo necesita, así que sus hallazgos no se informan._ Ejecuta `anchors init`.",
   "check.pending_note": "Pendiente: el gate tenía qué confrontar y no pudo medirlo (una prueba que nunca corrió, un resultado de otra versión). Cada nivel — fallo, divergencia, pendiente — bloquea, informa o se ignora según el `severity` del gate; sin él, un gate bloqueante bloquea sus fallos e informa el resto. No desaparece solo.",
   "check.legend.pass": "pasó",
@@ -512,6 +513,10 @@
   "gate.judged_ai_passed": "juzgado por IA: aprobado",
   "gate.judged_ai_waived": "juzgado por IA: EXIMIDO — el objetivo de la pregunta no existe (pieza declarada `@TBD`)",
   "gate.judged_ai_verdict": "juzgado por IA con veredicto %s",
+  "gate.judges_none": "ninguna arista %s sale de este archivo: nada que juzgar",
+  "gate.judges_place_header": "%s en %s (la cabecera: el archivo entero)",
+  "gate.judges_place_line": "%s en %s (línea %d)",
+  "gate.judges_pending": "espera juicio de IA de cada arista %s cuyos lugares o reglas citadas cambiaron desde que se juzgó: %s. Lea cada lugar junto a lo que cita; registre el veredicto con `anchors judge <archivo> --gate <gate> --verdict pass|fail --reason \"...\"`",
   "gate.awaits_ai_judgment": "espera juicio de IA",
   "gate.awaits_ai_judgment_ruler_moved": "espera juicio de IA de nuevo: el objetivo está como fue juzgado, y la regla cambió desde entonces — la guía del gate, su pregunta o una guía de Anchors que nombra. `anchors judge` lo responde contra la guía como está ahora",
   "gate.no_run_or_check": "gate sin `run` ni `check` declarado",
@@ -1834,5 +1839,6 @@
   "health.native_denied_without_files": "la configuración de Claude Code niega %s, y el anchors.yaml no ofrece las herramientas `files`: el agente no tiene cómo escribir un archivo salvo por el shell. Añada `files` a mcp.toolsets, o retire la negación con `anchors install-hooks --plugin --deny-native off`",
   "health.nav_imports_whole": "las pantallas de %s importan archivos cuya navegación cuenta entera: el dialecto lee los imports, pero no los nombres que trae cada uno. Declare `import_names` (con `declarations`, o `definition`) en el dialecto, y un archivo importado por nombre cuenta solo las llamadas dentro de la declaración de ese nombre — `anchors guide navigation`",
   "health.map_cache_off": "la caché del mapa está apagada (ANCHORS_MAP_CACHE=off): cada comando lee el mapa entero y aplica las señales de nuevo — quite la variable para leer el mapa de .anchors/cache/ mientras sus archivos no cambian",
-  "health.nav_entry_layers": "las pantallas de %s se miden todas desde las mismas rutas de entrada (`navigation.entry`): la capa cuyas páginas se abren por su dirección — las de un sitio, por su URL — va en `navigation.entry_layers`, o sus páginas fallan nav-reachable"
+  "health.nav_entry_layers": "las pantallas de %s se miden todas desde las mismas rutas de entrada (`navigation.entry`): la capa cuyas páginas se abren por su dirección — las de un sitio, por su URL — va en `navigation.entry_layers`, o sus páginas fallan nav-reachable",
+  "health.mentions_unknown": "sus menciones citan %s, que ningún archivo declara (unidad) o que su spec no define (regla): nada alcanza el lugar cuando cambia lo que quería citar. Corrija el código en la marca `@mentions:` o en el `mentions:` de la cabecera, o elimínela"
 }

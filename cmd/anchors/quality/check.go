@@ -880,6 +880,9 @@ func enqueueJudgmentsBatched(root string, cfg *config.Config, p gate.Profile, va
 		if ask := askOf[r.Gate]; ask != "" {
 			reason += i18n.T("check.judge_task.ask", strings.TrimSpace(ask))
 		}
+		if r.Places != "" {
+			reason += i18n.T("check.judge_task.places", r.Places)
+		}
 		t := queue.Task{
 			ID:            judgeTaskID(r.Gate, r.Target),
 			Changed:       r.Target,
@@ -1799,7 +1802,11 @@ func printJudgmentBrief(judged []gate.Result, guideOf, askOf map[string]string) 
 		if _, seen := byGate[r.Gate]; !seen {
 			order = append(order, r.Gate)
 		}
-		byGate[r.Gate] = append(byGate[r.Gate], r.Target)
+		target := r.Target
+		if r.Places != "" {
+			target += " — " + r.Places
+		}
+		byGate[r.Gate] = append(byGate[r.Gate], target)
 	}
 	sort.Strings(order)
 

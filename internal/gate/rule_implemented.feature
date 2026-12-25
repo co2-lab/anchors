@@ -103,3 +103,9 @@ Feature: RuleImplemented — the spec catalogues rules, and the code shows it re
     Given a spec whose two rules are marked one in its page and one in a second component it specifies
     When the rules are confronted
     Then both are implemented
+
+  @RLIMR-B09 @unit-level
+  Scenario: A mention implements no rule
+    Given a spec with one rule whose code file cites it only in a mentions flag
+    When rule-implemented confronts it
+    Then the rule is missing

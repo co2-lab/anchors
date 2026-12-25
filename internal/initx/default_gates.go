@@ -1369,6 +1369,17 @@ func ImplicitCatalog() []config.Gate {
 		On:       []string{"spec", "feature", "code", "test", "guide", "doc", "plan", "product", "flag"},
 		Blocking: config.Bool(true),
 		Measures: "each code is one Anchors' rules give: a file's own code is the generator's for its name, and a rule's or scenario's code follows the grammar",
+	}, {
+		Name: "mentions-current", ID: "mentions-current",
+		On:       []string{"spec", "feature", "code", "test", "guide", "doc", "plan", "product", "flag"},
+		Blocking: config.Bool(false), Measures: config.MeasuresJudgment, Judges: "mentions",
+		Ask: "This file cites units or rules of the project in places marked `@mentions:` (a paragraph each) " +
+			"or `mentions:` in its header (the whole file), and what it cites, or the place itself, changed " +
+			"since it was last judged — the places to read are listed. Read each place beside the rule or the " +
+			"unit it cites, as the spec states it now, and answer: does the place still say what the cited " +
+			"rule says? Fail it naming each place that contradicts it, omits what changed, or names what no " +
+			"longer exists, quoting the passage and proposing the text that replaces it; pass it when every " +
+			"place agrees. Do not judge style: a short place that says nothing wrong passes.",
 	}}
 }
 

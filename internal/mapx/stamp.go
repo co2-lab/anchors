@@ -86,7 +86,8 @@ func (g *Graph) StampEdges(verdicts []NodeVerdict, now string) int {
 		if failed[e.From] || failed[e.To] {
 			verdict = "issue"
 		}
-		e.Stamp = stamp(e.Stamp, g.nodeRev(e.From), g.nodeRev(e.To), verdict, now)
+		from, to := g.EndRevs(*e)
+		e.Stamp = stamp(e.Stamp, from, to, verdict, now)
 		stamped++
 	}
 	return stamped
@@ -108,7 +109,8 @@ func (g *Graph) StampEdgeByGate(from, to, verdict, now, gateName string) bool {
 	for i := range g.Edges {
 		e := &g.Edges[i]
 		if e.From == from && e.To == to {
-			st := stamp(e.Stamp, g.nodeRev(e.From), g.nodeRev(e.To), verdict, now)
+			from, to := g.EndRevs(*e)
+			st := stamp(e.Stamp, from, to, verdict, now)
 			if gateName != "" {
 				st.Gate = gateName
 				g.recordJudgment(e, gateName, verdict, now)
@@ -159,7 +161,8 @@ func (g *Graph) StampNodeByGate(id, verdict, now, gateName string) int {
 		// O `Gate` entra depois: o helper decide a data, e o gate é de quem julgou.
 		// Um gate diferente sobre o mesmo estado NÃO é mudança da relação — é outra
 		// pergunta sobre ela —, então ele não faz a data avançar.
-		st := stamp(e.Stamp, g.nodeRev(e.From), g.nodeRev(e.To), verdict, now)
+		from, to := g.EndRevs(*e)
+		st := stamp(e.Stamp, from, to, verdict, now)
 		st.Gate = gateName
 		if !keepsWaiver(e.Stamp, verdict, gateName) {
 			e.Stamp = st
@@ -244,7 +247,7 @@ func (g *Graph) JudgedAgainst(id, gateName string, config bool, ruler string) (v
 			if j.Gate != gateName {
 				continue
 			}
-			if j.ValidatedFromRev != g.nodeRev(e.From) || j.ValidatedToRev != g.nodeRev(e.To) {
+			if from, to := g.EndRevs(e); j.ValidatedFromRev != from || j.ValidatedToRev != to {
 				continue // envelheceu: o alvo mudou depois do julgamento
 			}
 			if config && j.ConfigRev != g.ConfigRev {
@@ -285,11 +288,12 @@ func (g *Graph) StaleEdges() []Edge {
 // recordJudgment records on the edge the verdict a named gate gave it, at the ends' current
 // revs — what `JudgedBy` reads to know the judgment was answered. One entry per gate.
 func (g *Graph) recordJudgment(e *Edge, gateName, verdict, now string) {
+	from, to := g.EndRevs(*e)
 	j := Judgment{
 		Gate:             gateName,
 		Verdict:          verdict,
-		ValidatedFromRev: g.nodeRev(e.From),
-		ValidatedToRev:   g.nodeRev(e.To),
+		ValidatedFromRev: from,
+		ValidatedToRev:   to,
 		ChangedAt:        now,
 		ConfigRev:        g.ConfigRev,
 		RulerRev:         g.rulers[gateName],
@@ -646,4 +650,45 @@ func (g *Graph) JudgedTargets(gateName string) []string {
 	}
 	sort.Strings(out)
 	return out
+}
+
+// EdgesJudged reads the judgment of a gate that answers for each edge of a type going out of a
+// node (`judges:` in its configuration), each measured at the edge's revisions (EndRevs):
+// `issue` when one holds as an issue, `ok` when every one holds and passed; and the edges whose
+// judgment does not hold — never given, or given before the edge, the configuration or the
+// ruler moved. It says false when the node has no such edge: the gate has nothing to ask.
+func (g *Graph) EdgesJudged(id, gateName string, edgeType EdgeType, config bool, ruler string) (verdict string, pending []Edge, has bool) {
+	issue := false
+	for _, e := range g.Edges {
+		if e.From != id || e.Type != edgeType {
+			continue
+		}
+		has = true
+		from, to := g.EndRevs(e)
+		held := false
+		for _, j := range e.Julgamentos {
+			if j.Gate != gateName || j.ValidatedFromRev != from || j.ValidatedToRev != to {
+				continue
+			}
+			if (config && j.ConfigRev != g.ConfigRev) || !rulerHolds(j.RulerRev, ruler) {
+				continue
+			}
+			held = true
+			if j.Verdict == "issue" {
+				issue = true
+			}
+		}
+		if !held {
+			pending = append(pending, e)
+		}
+	}
+	switch {
+	case !has:
+		return "", nil, false
+	case issue:
+		return "issue", pending, true
+	case len(pending) == 0:
+		return "ok", nil, true
+	}
+	return "", pending, true
 }

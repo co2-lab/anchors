@@ -2,7 +2,7 @@
 # @anchors
 #   code: GTFTG
 #   ref: GTENG
-#   updated_at: 2026-12-12
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @GTENG
@@ -362,3 +362,9 @@ Feature: GateEngine — which gates reach which node, and what the run concludes
     Given a blocking gate failing on a spec of a layer
     When the layer declares no severity, a fail that informs, and a fail that blocks on an informative gate
     Then the first bars, the second informs, and the third does not bar
+
+  @GTENG-B48 @unit-level
+  Scenario: A judgment per edge asks only what moved
+    Given a judgment gate that judges mentions, a document citing a rule and a spec that cites nothing
+    When the gate runs on both, then after the document is judged
+    Then the spec is not its target, the document awaits judgment naming the rule and its line, and passes once judged

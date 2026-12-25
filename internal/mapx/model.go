@@ -12,6 +12,7 @@ package mapx
 
 import (
 	"sort"
+	"strconv"
 	"strings"
 
 	"github.com/co2-lab/anchors/internal/scan"
@@ -131,7 +132,23 @@ const (
 	// call names the screen, and the edge carries the rule that triggers it (`Method`). The
 	// map of the app's navigation is these edges.
 	EdgeNavigatesTo EdgeType = "navigates-to"
+
+	// EdgeMentions — a file cites a unit, or a rule of it, in a place that must be looked at
+	// again when what it cites changes: the `@mentions:` flag on a paragraph, `mentions:` in
+	// the header for the whole file. The edge carries each place (`Mentions`), and a judgment
+	// of it holds while every place and every cited rule are as they were (MentionRevs). It
+	// implements, covers and proves nothing.
+	EdgeMentions EdgeType = "mentions"
 )
+
+// MentionRef is one place of the citing file that a mentions edge carries: the code it cites
+// (a rule's, or the unit's), the flag's line (0 for the header's, the whole file) and the
+// place's revision when the map was built.
+type MentionRef struct {
+	Code string `yaml:"code"`
+	Line int    `yaml:"line,omitempty"`
+	Rev  string `yaml:"rev,omitempty"`
+}
 
 // SuiteCoverage is one suite's measurement of one file: which lines it instrumented,
 // which it covered, and the file's rev when it measured. Lines are stored as ranges
@@ -307,7 +324,10 @@ type Node struct {
 	EvidenceRev string            `yaml:"evidence_rev,omitempty"`
 	LineRev     string            `yaml:"line_rev,omitempty"`
 	RuleRevs    map[string]string `yaml:"rule_revs,omitempty,flow"`
-	RestRev     string            `yaml:"rest_rev,omitempty"`
+	// MentionsUnknown are the codes the file's mentions cite that resolve to no file: a unit no
+	// file declares, a rule its spec does not define (see mentionsEdges).
+	MentionsUnknown []string `yaml:"mentions_unknown,omitempty,flow"`
+	RestRev         string   `yaml:"rest_rev,omitempty"`
 	// KeptLines are the numbers of the lines EvidenceRev reads (scan.Evidence.Kept), as ranges,
 	// recorded when LineRev is: two contents with the same EvidenceRev hold the same lines of
 	// code in the same order, and a coverage measured on one is moved to the other line by line.
@@ -673,8 +693,10 @@ type Edge struct {
 	Kind string `yaml:"kind,omitempty"`
 	// Dep — o código local (DEPn) da linha da Tabela de Dependências que originou esta
 	// aresta. Vazio nas demais arestas. Liga a aresta de volta à célula do data contract.
-	Dep   string `yaml:"dep,omitempty"`
-	Stamp *Stamp `yaml:"stamp,omitempty"`
+	Dep string `yaml:"dep,omitempty"`
+	// Mentions — of a `mentions` edge: the places of the citing file and what each cites.
+	Mentions []MentionRef `yaml:"mentions,omitempty"`
+	Stamp    *Stamp       `yaml:"stamp,omitempty"`
 }
 
 // Graph — o mapa material inteiro. É o anchors.graph.yaml.
@@ -777,9 +799,53 @@ func (g *Graph) Stale(e Edge) bool {
 	if e.Stamp == nil {
 		return true // nunca validada
 	}
-	from := g.nodeRev(e.From)
-	to := g.nodeRev(e.To)
+	from, to := g.EndRevs(e)
 	return from != e.Stamp.ValidatedFromRev || to != e.Stamp.ValidatedToRev
+}
+
+// EndRevs are the revisions an edge's confrontation is measured at: its ends' — or, for a
+// `mentions` edge, the places it carries and what each cites (MentionRevs).
+func (g *Graph) EndRevs(e Edge) (from, to string) {
+	if e.Type == EdgeMentions {
+		return g.MentionRevs(e)
+	}
+	return g.nodeRev(e.From), g.nodeRev(e.To)
+}
+
+// MentionRevs are the revisions a `mentions` edge is judged at. From: every place it carries,
+// each at its revision — a header's, the whole file, at the file's. To: what each cites — a
+// rule at its revision in the spec (RuleRevs), the unit at the cited file's. An edit
+// elsewhere in either file leaves both as they were; a cited rule that changed, or the
+// paragraph that cites it, moves them.
+func (g *Graph) MentionRevs(e Edge) (from, to string) {
+	if e.Type != EdgeMentions {
+		return g.nodeRev(e.From), g.nodeRev(e.To) // an edge of another type is measured at its ends
+	}
+	var fs, ts []string
+	target := g.node(e.To)
+	for _, m := range e.Mentions {
+		rev := m.Rev
+		if m.Line == 0 {
+			rev = g.nodeRev(e.From)
+		}
+		fs = append(fs, m.Code+"@"+strconv.Itoa(m.Line)+"="+rev)
+		cited := ""
+		if target != nil {
+			cited = target.Rev
+			if _, _, isRule := strings.Cut(m.Code, "-"); isRule {
+				cited = target.RuleRevs[m.Code]
+			}
+		}
+		ts = append(ts, m.Code+"="+cited)
+	}
+	sort.Strings(fs)
+	sort.Strings(ts)
+	return revOf(fs), revOf(ts)
+}
+
+// revOf is the short revision of a list of lines.
+func revOf(lines []string) string {
+	return scan.ShortHash([]byte(strings.Join(lines, "\n")))
 }
 
 func (g *Graph) nodeRev(id string) string {

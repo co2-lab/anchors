@@ -4034,3 +4034,20 @@ func TestTheCIResultReadIsKept(t *testing.T) {
 		t.Error("the 20 latest stay")
 	}
 }
+
+func TestJudgmentTaskCarriesPlaces(t *testing.T) {
+	t.Run("CGPCH-B134: A judgment per edge queues the places to read", func(t *testing.T) {})
+	root := t.TempDir()
+	if err := os.WriteFile(filepath.Join(root, "a.md"), []byte("x\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	cfg := &config.Config{Gates: []config.Gate{{Name: "mentions-current", Measures: "judgment", Judges: "mentions"}}}
+	judged := []gate.Result{{Gate: "mentions-current", Target: "a.md", Verdict: gate.Judge, Places: "HELPX-B02 in help.spec.md (line 3)"}}
+	if n, _ := enqueueJudgmentsBatched(root, cfg, gate.Profile{Judged: judged}, false); n != 1 {
+		t.Fatalf("queued %d", n)
+	}
+	tasks, _ := queue.List(root)
+	if len(tasks) != 1 || !strings.Contains(tasks[0].Reason, "HELPX-B02 in help.spec.md (line 3)") {
+		t.Errorf("the task names the places: %+v", tasks)
+	}
+}

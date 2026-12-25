@@ -24,6 +24,7 @@
   "check.judge_task.reason": "gate '%s' — record the verdict with `anchors judge %s --gate %s --verdict pass|fail|waived --reason ...`",
   "check.judge_task.guide": " — read %s",
   "check.judge_task.ask": " — question: %s",
+  "check.judge_task.places": " — places to read again: %s",
   "report.health_needs_config": "_anchors.yaml not found: the health validator needs it, so its findings are not reported._ Run `anchors init`.",
   "check.pending_note": "Pending: the gate had something to confront and could not measure it (a test never run, a result of another version). Each level — failure, divergence, pending — blocks, informs or is ignored as the gate's `severity` says; unset, a blocking gate blocks its failures and informs the rest. It does not go away on its own.",
   "check.legend.pass": "passed",
@@ -512,6 +513,10 @@
   "gate.judged_ai_passed": "judged by AI: approved",
   "gate.judged_ai_waived": "judged by AI: WAIVED — target question does not exist (declared `@TBD`)",
   "gate.judged_ai_verdict": "judged by AI with verdict %s",
+  "gate.judges_none": "no %s edge goes out of this file: nothing to judge",
+  "gate.judges_place_header": "%s in %s (the header: the whole file)",
+  "gate.judges_place_line": "%s in %s (line %d)",
+  "gate.judges_pending": "awaits AI judgment of each %s edge whose places or cited rules changed since it was judged: %s. Read each place beside what it cites; record the verdict with `anchors judge <file> --gate <gate> --verdict pass|fail --reason \"...\"`",
   "gate.awaits_ai_judgment": "awaits AI judgment",
   "gate.awaits_ai_judgment_ruler_moved": "awaits AI judgment again: the target is as it was judged, and the ruler changed since — the gate's guide, its question or an Anchors guide it names. `anchors judge` answers it against the guide as it is now",
   "gate.no_run_or_check": "gate with neither `run` nor `check` declared",
@@ -1834,5 +1839,6 @@
   "health.native_denied_without_files": "the Claude Code settings deny %s, and anchors.yaml offers no `files` tools: the agent has no way to write a file but the shell. Add `files` to mcp.toolsets, or take the deny back with `anchors install-hooks --plugin --deny-native off`",
   "health.nav_imports_whole": "the screens of %s import files whose navigation counts whole: the dialect reads their imports but not the names each brings. Declare `import_names` (with `declarations`, or `definition`) on the dialect, and a file imported by a name counts only the calls inside that name's declaration — `anchors guide navigation`",
   "health.map_cache_off": "the map's cache is off (ANCHORS_MAP_CACHE=off): each command parses the whole map and lays its signals again — unset it to read the map from .anchors/cache/ while its files stay as they were",
-  "health.nav_entry_layers": "the screens of %s are all measured from the same entry routes (`navigation.entry`): a layer whose pages open by their address — a site's, by its URL — goes in `navigation.entry_layers`, or its pages fail nav-reachable"
+  "health.nav_entry_layers": "the screens of %s are all measured from the same entry routes (`navigation.entry`): a layer whose pages open by their address — a site's, by its URL — goes in `navigation.entry_layers`, or its pages fail nav-reachable",
+  "health.mentions_unknown": "its mentions cite %s, which no file declares (a unit) or its spec does not define (a rule): nothing reaches the place when what it meant to cite changes. Fix the code in the `@mentions:` flag or in the header's `mentions:`, or remove it"
 }

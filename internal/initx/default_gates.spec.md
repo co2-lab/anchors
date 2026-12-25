@@ -1,6 +1,6 @@
 <!-- @anchors
   code: DFGTD
-  updated_at: 2026-12-24
+  updated_at: 2026-12-25
   layer: infra
 -->
 # DefaultGates — the gates a project is born with, by artifact and by project age, and the canonical gate catalog
@@ -78,6 +78,7 @@ A judgment gate that asks whether the code or a test realises a rule carries the
 | `DFGTD-B23` | The seeded `spellcheck` runs typos with the map, its signals file and the signal deltas folder excluded — their keys and hashes read as misspellings —, the same line the doctor proposes. (`TyposRun`) |
 | `DFGTD-B24` | How much the seeded gates bar is the user's choice: `block` makes every one blocking but the gates that measure an ingested signal, which are named as left informative; `inform` makes every one informative. The severity chosen bars its level and the ones above it, and what waits for a person always informs; `MeasuresIngestedSignal` says which gates are left out of `block`. (`ApplyBlocking`, `SeverityFor`, `MeasuresIngestedSignal`) |
 | `DFGTD-B25` | The seeded spellcheck fits the project's language: English keeps typos, which knows English alone; pt-BR and es get cspell with that language's dictionary beside English — the code's names are in it —, less the files Anchors writes, and the install hint names the dictionary. (`SpellcheckFor`, `CspellRun`) |
+| `DFGTD-B26` | `mentions-current` runs in every project undeclared, informative: a judgment of each `mentions` edge, asking whether each citing place still says what the rule or unit it cites says now. It applies only to the files that cite; declared, the declaration rules. (`ImplicitCatalog`) |
 
 ## Invariants
 

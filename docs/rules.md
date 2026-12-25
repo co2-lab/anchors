@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:01c8a157eccbcc4d — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:162306747fb384c7 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -3602,6 +3602,8 @@ in `layers/`.
 
 - [CGPCH-B133 — Each CI result `check --last --ci` reads is kept on this machine by commit (`.anchors/cache/check-ci.json`, the 20 latest commits read), with `readAt`, when it was read. `--offline` gives the kept one and asks the forge nothing — none kept exits 4, saying how to read it —; a forge that does not answer gives the kept one too, saying so on stderr; with none kept, the error. (`printCICheck`, `keepCIResult`, `keptCIResult`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
+- [CGPCH-B134 — A judgment task of a gate that judges per edge (`judges:`) carries the places to read again, so the judge reads what moved and not the whole file; the brief for the reviewer names them beside the target. (`enqueueJudgmentsBatched`, `printJudgmentBrief`)](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
+
 - [CGPCH-I01 — The filtering axes are independent: declaring a perspective to skip does not change what phase, category or cost do.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
 
 - [CGPCH-I02 — The version warning compares by equality, never by order: two different names always warn and two equal names never do.](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile)
@@ -4605,6 +4607,8 @@ in `layers/`.
 - [CNFGO-B99 — `journal:` keeps the journal of command runs by default and none only with `enabled: false`; it names the variable holding the hosting session's id (`session_env`), how many runs are kept (`keep`, 1 or more) and the oldest kept (`max_age`, a duration); a `max_age` that is no duration or a negative `keep` is refused naming the key. (`JournalOff`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-B100 — `derived.mock_member_detect` finds the doubles written over a member of an imported binding: its `binding` group is resolved through the file's imports (the dialect's `imports` path and `import_names` names, `default` included) to the module, with the `member` group when captured; a binding no import brings is left out, and a pattern with no `binding` group does not load. (`MemberDoubles`, `MemberDouble`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+
+- [CNFGO-B104 — A gate's `judges:` names the type of edge each of whose edges its judgment answers; on a gate that is no judgment gate it stops the configuration from loading, and a declared canonical gate inherits it. (`Gate.Judges`, `validateJudges`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-I01 — What the configuration writer saves, the loader reads back with the same layers and gates (`Save`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
@@ -6240,6 +6244,8 @@ in `layers/`.
 
 - [GTENG-B24 — A target the gate's `no_signal` declares is skipped, naming the declared reason, and the gate's check does not run on it.](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes)
 
+- [GTENG-B48 — A judgment gate that declares `judges: <edge type>` applies only to the nodes with such an edge going out, and answers from each edge's judgment (`EdgesJudged`): Pass when every one holds and passed, Fail when every one holds and one is an issue, and else Judge naming the places to read again — for `mentions`, each cited code and the line that cites it, the header's for the whole file —, carried in the result's `Places` and into the judgment's task. (`judgedPerEdge`, `judgesSomething`)](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes)
+
 - [GTENG-I01 — A waiver by target is applied while the gate RUNS, never by removing the gate from the list. Removing it would erase the ruler for the whole repository, and a defect elsewhere would pass along.](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes)
 
 - [GTENG-I02 — Skip, Pending and Fail are three different answers and never collapse into two. Each says something the others do not: the gate does not apply, the gate could not measure, the gate measured and the target failed.](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes)
@@ -7715,6 +7721,8 @@ in `layers/`.
 - [RLIMR-B07 — With `data_states.required`, the code of the unit cites each data state its spec defines, as it cites a rule; off, the data states are not asked of the code.](layers/gate.md#rlimr--ruleimplemented--a-spec-catalogues-rules-and-the-code-shows-it-realized-them)
 
 - [RLIMR-B08 — The rules are looked for in every code file of the unit: the one named after the spec and every one the spec specifies in the map — a second file that joins the unit by its header's `ref:` marks the rules it implements as the first does. (`unitCodeFiles`)](layers/gate.md#rlimr--ruleimplemented--a-spec-catalogues-rules-and-the-code-shows-it-realized-them)
+
+- [RLIMR-B09 — A rule the unit's code cites only in a `@mentions:` flag is not implemented by it: the mention asks to be looked at again when the rule changes, and marks nothing.](layers/gate.md#rlimr--ruleimplemented--a-spec-catalogues-rules-and-the-code-shows-it-realized-them)
 
 - [RLIMR-I01 — Requiring the marking never punishes whoever already marks. Whoever did the work before the requirement cannot fail for having done it.](layers/gate.md#rlimr--ruleimplemented--a-spec-catalogues-rules-and-the-code-shows-it-realized-them)
 
@@ -9198,6 +9206,8 @@ in `layers/`.
 
 - [DCTRO-B57 — When `nav-reachable` is declared and two or more screen layers are measured from the same entry routes, with no `navigation.entry_layers`, the doctor tells it as an info naming the layers: a site's pages, opened by their URL, are reached by no navigation of the app. (`checkNavEntryLayers`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
+- [DCTRO-B58 — A file whose mentions cite a code that resolves to no file — a unit no file declares, a rule its spec does not define — is warned of (`mentions-unknown`), with the codes: no change of what it meant to cite reaches the place. (`checkMentionsUnknown`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
 - [DCTRO-I01 — A project with nothing wrong gives the doctor no warning: each check that finds nothing adds nothing.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-X01 — Code without a spec is never reported.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
@@ -9423,6 +9433,8 @@ in `layers/`.
 - [DFGTD-B24 — How much the seeded gates bar is the user's choice: `block` makes every one blocking but the gates that measure an ingested signal, which are named as left informative; `inform` makes every one informative. The severity chosen bars its level and the ones above it, and what waits for a person always informs; `MeasuresIngestedSignal` says which gates are left out of `block`. (`ApplyBlocking`, `SeverityFor`, `MeasuresIngestedSignal`)](layers/infra.md#dfgtd--defaultgates--the-gates-a-project-is-born-with-by-artifact-and-by-project-age-and-the-canonical-gate-catalog)
 
 - [DFGTD-B25 — The seeded spellcheck fits the project's language: English keeps typos, which knows English alone; pt-BR and es get cspell with that language's dictionary beside English — the code's names are in it —, less the files Anchors writes, and the install hint names the dictionary. (`SpellcheckFor`, `CspellRun`)](layers/infra.md#dfgtd--defaultgates--the-gates-a-project-is-born-with-by-artifact-and-by-project-age-and-the-canonical-gate-catalog)
+
+- [DFGTD-B26 — `mentions-current` runs in every project undeclared, informative: a judgment of each `mentions` edge, asking whether each citing place still says what the rule or unit it cites says now. It applies only to the files that cite; declared, the declaration rules. (`ImplicitCatalog`)](layers/infra.md#dfgtd--defaultgates--the-gates-a-project-is-born-with-by-artifact-and-by-project-age-and-the-canonical-gate-catalog)
 
 - [DFGTD-I01 — The list of seeded gates, and its order, does not change with the age of the project; only the maturation state does.](layers/infra.md#dfgtd--defaultgates--the-gates-a-project-is-born-with-by-artifact-and-by-project-age-and-the-canonical-gate-catalog)
 
@@ -10710,6 +10722,8 @@ in `layers/`.
 
 - [GRBLG-B40 — A code file whose header `ref:`s a unit is specified by that unit's spec — a `specifies` edge, declared —, as the file named after the spec is by the convention: the unit's second file (a client component beside its page, a helper split off) is read by the gates that read the spec's code and reached by the spec's impact. Only a file in the spec's own folder: a screen elsewhere that composes components `ref:`s their codes and is no piece of their units — code a spec describes outside its folder is linked by `derived.overrides`. A pair the convention already links is linked once; a `ref:` to a code no spec declares links nothing; a test or a feature that refs a unit is not its code. (`refSpecifiesEdges`)](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
 
+- [GRBLG-B41 — Each file's mentions give one `mentions` edge per cited file, carrying every place that cites it: a code resolves to the spec that declares it — to the file that declares it when no spec does —, a rule's code to its unit's spec when the spec defines the rule. What resolves to nothing is kept on the citing node (`MentionsUnknown`); a file citing itself gives nothing. (`mentionsEdges`, `EdgeMentions`, `MentionRef`)](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
+
 - [GRBLG-I01 — The same files and configuration always build the same graph, whatever order the files arrive in.](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
 
 - [GRBLG-I02 — The edges are in a total order — from, to, type, dependency code, method, origin —, so two graphs with the same edges are written the same whatever order they were built in.](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
@@ -11059,6 +11073,10 @@ in `layers/`.
 - [EDSTD-B28 — A judgment records the ruler revision its gate was given (`SetRuler`), on the edge and on a node with no edge, and holds only while a later check asks with the same ruler; a judgment recorded before rulers were — or a reader that asks none — holds as before, and `RulerMoved` says a judgment fell only because the ruler changed. (`SetRuler`, `JudgedAgainst`, `RulerMoved`)](layers/mapa.md#edstd--edgestamping--recording-on-each-relation-that-it-was-confronted-with-what-result-and-since-when)
 
 - [EDSTD-B14 — Judging a node or a single relation keeps a waived stamp recorded by another gate, or when no gate is named, and still records the judging gate's judgment; the gate that recorded the waiver replaces it, and a new waiver always replaces the stamp.](layers/mapa.md#edstd--edgestamping--recording-on-each-relation-that-it-was-confronted-with-what-result-and-since-when)
+
+- [EDSTD-B29 — A `mentions` edge is stamped and judged at its places and what each cites (`MentionRevs`), not at its ends' revisions: a place at its paragraph's revision — a header's at the citing file's —, a rule at its revision in the spec, a unit at the cited file's. An edit to another rule or paragraph leaves a judgment holding; an edit to a cited rule or a citing paragraph moves it. (`EndRevs`, `MentionRevs`)](layers/mapa.md#edstd--edgestamping--recording-on-each-relation-that-it-was-confronted-with-what-result-and-since-when)
+
+- [EDSTD-B30 — A judgment that answers for each edge of a type going out of a node (`EdgesJudged`) is `issue` when one holds as an issue, `ok` when every one holds and passed, and names the edges whose judgment does not hold; it says the node has none of them when no such edge goes out. (`EdgesJudged`)](layers/mapa.md#edstd--edgestamping--recording-on-each-relation-that-it-was-confronted-with-what-result-and-since-when)
 
 - [EDSTD-I01 — Two rounds over the same graph, with the same verdicts on the same date, produce the same stamps.](layers/mapa.md#edstd--edgestamping--recording-on-each-relation-that-it-was-confronted-with-what-result-and-since-when)
 
@@ -11489,6 +11507,12 @@ in `layers/`.
 - [RPSCR-B66 — A test file's doubles also include the modules its member doubles' bindings come from (`CNFGO-B100`), read with the comments blanked. (`doublesOf`)](layers/scan.md#rpscr--reposcan--the-repository-read-as-text-which-files-exist-of-which-layer-and-what-each-declares)
 
 - [RPSCR-B38 — `RuleDefinitionRE` matches a line that defines a rule in any of the three forms — a heading, a table row whose first cell is the code, a bold bullet — and captures the code; a code cited in prose is not a definition.](layers/scan.md#rpscr--reposcan--the-repository-read-as-text-which-files-exist-of-which-layer-and-what-each-declares)
+
+- [RPSCR-B67 — A file's mentions are the header's `mentions:`, about the whole file (line 0, no revision of its own), and each `@mentions:` flag, about its paragraph — a unit's code or a rule's, several with commas; a flag inside a fenced block of a Markdown file is an example and cites nothing. (`Mention`, `extractMentions`)](layers/scan.md#rpscr--reposcan--the-repository-read-as-text-which-files-exist-of-which-layer-and-what-each-declares)
+
+- [RPSCR-B68 — A flag's place is the paragraph — the run of non-blank lines — it is in or, when its paragraph holds nothing but flags, the paragraph right below; its revision leaves the flags out, so an edit to another paragraph, or one more code cited beside it, keeps it, and an edit of the paragraph moves it. (`mentionPlaceRev`)](layers/scan.md#rpscr--reposcan--the-repository-read-as-text-which-files-exist-of-which-layer-and-what-each-declares)
+
+- [RPSCR-B69 — A file's codes are read without its `@mentions:` flags: a mention asks to be looked at again, and implements, covers or proves nothing. (`WithoutMentions`)](layers/scan.md#rpscr--reposcan--the-repository-read-as-text-which-files-exist-of-which-layer-and-what-each-declares)
 
 - [RPSCR-I01 — The classification of a path is the same on every run with the same configuration.](layers/scan.md#rpscr--reposcan--the-repository-read-as-text-which-files-exist-of-which-layer-and-what-each-declares)
 

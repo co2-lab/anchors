@@ -913,3 +913,9 @@ Feature: CheckGatePipeline — confronts the map's nodes against the declared ga
     Given the CI results of 25 commits read one after the other
     When the kept result of each is asked
     Then the last 20 are kept with when they were read; the 5 oldest are gone
+
+  @CGPCH-B134 @unit-level
+  Scenario: A judgment per edge queues the places to read
+    Given a pending judgment of a gate that judges mentions, with the places to read
+    When it is queued
+    Then its task names the places

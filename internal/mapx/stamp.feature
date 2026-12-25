@@ -2,7 +2,7 @@
 # @anchors
 #   code: STFTE
 #   ref: EDSTD
-#   updated_at: 2026-12-12
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @EDSTD
@@ -188,3 +188,15 @@ Feature: EdgeStamping — recording on each relation that it was confronted, wit
     Given a map whose spec holds proofs, a stale scenario and a failure under the old code, and a flow rewritten by the recode
     When the recode is carried
     Then the codes are the new unit's, a neighbour code with the old one inside is left, and the flow's evidence is at its new revision
+
+  @EDSTD-B29 @unit-level
+  Scenario: A mention is judged at its places and the rules it cites
+    Given a document whose paragraph cites a rule of a spec, judged by a gate
+    When another rule of the spec changes, and then the cited rule
+    Then the judgment holds through the first change and not the second
+
+  @EDSTD-B30 @unit-level
+  Scenario: A judgment per edge answers for every edge of its type
+    Given a document with two mentions edges, one judged and one never judged
+    When its judgment per edge is read
+    Then it names the edge never judged; with both judged and one an issue, the verdict is issue

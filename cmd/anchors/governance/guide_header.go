@@ -276,6 +276,24 @@ name no header writes ties nothing, and the gate over the reads names it. A data
 different modules write together answers to a product rule naming it ('@data:',
 'shared-write-decided', 'anchors guide product').
 
+A PLACE THAT CITES ANOTHER — a help article telling what a rule does, a comment repeating a
+decision of a spec, a guide quoting a unit — is asked again when what it cites changes:
+- '` + flagAt + `mentions: <CODE>[, <CODE>...]' — in a comment on the paragraph, or alone on the
+  line above it: this paragraph tells what the rule (or the unit) says. A rule's code asks
+  the place again only when THAT rule changes in its spec; a unit's code, when the cited file
+  changes. An edit elsewhere — another rule, another paragraph — asks nothing.
+    <!-- ` + flagAt + `mentions: HLPXX-B02 -->
+    Type the article's title in the box, and it shows.
+- 'mentions: <CODE>[, <CODE>...]' in the header — the whole file tells it, and any edit of the
+  file asks again.
+The map ties the file to the spec ('mentions' edge), and 'mentions-current' — a judgment run in
+every project, informative — asks whoever judges to read each moved place beside the rule as it
+reads now, naming the places ('anchors judge --pending'). A mention implements, covers and
+proves nothing: it is no mark of a rule in its unit's code. A value repeated in several places
+of code is a different tool, checked with no judgment: '@code-reference-[KEY]-[VALUE]'
+('value-anchored'). 'anchors doctor' names a mention of a code that resolves to nothing
+('mentions-unknown').
+
 ## Header rules
 
 - ALWAYS at the top of the file (before the code), so it is the first thing read. Only

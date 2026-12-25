@@ -105,6 +105,10 @@ type Result struct {
 	// um `run:` externo que sobe um compilador custa mais em UMA execucao do que um
 	// checker interno em centenas.
 	Duracao time.Duration
+	// Places — of a judgment that answers for each edge of a type (`judges:`): the places to
+	// read again, each cited code with where it is cited, joined. Carried into the judgment's
+	// task, so the judge reads what moved, not the whole file.
+	Places string
 }
 
 // applies: o gate se aplica a um nó se o kind está no `on` do gate, E o nó não carrega
@@ -341,7 +345,7 @@ func runGate(g config.Gate, nodes []mapx.Node, root string, graph *mapx.Graph, c
 	// Os alvos deste gate — o mesmo filtro `on`/`tags` para qualquer escopo.
 	var alvos []mapx.Node
 	for _, n := range nodes {
-		if applies(g, n, root) {
+		if applies(g, n, root) && judgesSomething(g, n, graph) {
 			alvos = append(alvos, n)
 		}
 	}
@@ -540,6 +544,10 @@ func runOne(g config.Gate, n mapx.Node, root string, graph *mapx.Graph, cfg *con
 		// de pendências nunca descia e o trabalho já feito era invisível. O carimbo leva
 		// as revs das pontas, então um veredito envelhece se o alvo mudar depois — e
 		// nesse caso volta a ser pergunta, que é o comportamento certo.
+		if g.Judges != "" {
+			judgedPerEdge(g, n, root, graph, &r)
+			return r
+		}
 		if graph != nil {
 			if v, ok := graph.JudgedAgainst(n.ID, g.Name, g.StaleOnConfig, RulerRev(g, root)); ok {
 				switch v {
@@ -790,4 +798,57 @@ func legacyTarget(g config.Gate, root, target string) bool {
 	}
 	date, ok := lastCommitDate(root, target)
 	return ok && date < strings.TrimSpace(g.Legacy.Before)
+}
+
+// judgedPerEdge answers a judgment gate that judges each edge of a type going out of the
+// target (`judges:`): Skip with no such edge, the verdict when every edge's judgment holds,
+// and else Judge naming the places to look at again — for `mentions`, each cited code and the
+// line of the flag that cites it.
+func judgedPerEdge(g config.Gate, n mapx.Node, root string, graph *mapx.Graph, r *Result) {
+	if graph == nil {
+		r.Verdict, r.Detail = Pending, i18n.T("gate.no_map_loaded")
+		return
+	}
+	v, pending, has := graph.EdgesJudged(n.ID, g.Name, mapx.EdgeType(g.Judges), g.StaleOnConfig, RulerRev(g, root))
+	switch {
+	case !has:
+		r.Verdict, r.Detail = Skip, i18n.T("gate.judges_none", g.Judges)
+		return
+	case len(pending) == 0 && v == "issue":
+		r.Verdict, r.Detail = Fail, i18n.T("gate.judged_ai_failed")
+		return
+	case len(pending) == 0:
+		r.Verdict, r.Detail = Pass, i18n.T("gate.judged_ai_passed")
+		return
+	}
+	var places []string
+	for _, e := range pending {
+		for _, m := range e.Mentions {
+			if m.Line == 0 {
+				places = append(places, i18n.T("gate.judges_place_header", m.Code, e.To))
+			} else {
+				places = append(places, i18n.T("gate.judges_place_line", m.Code, e.To, m.Line))
+			}
+		}
+		if len(e.Mentions) == 0 {
+			places = append(places, e.To)
+		}
+	}
+	r.Verdict = Judge
+	r.Places = strings.Join(places, "; ")
+	r.Detail = i18n.T("gate.judges_pending", g.Judges, r.Places)
+	if g.Guide != "" {
+		r.Detail += " (guide: " + g.Guide + ")"
+	}
+}
+
+// judgesSomething says whether a gate that judges each edge of a type (`judges:`) has an edge
+// of it going out of the node: a file that cites nothing is not the gate's target, as a node
+// of another kind is not — with no map to tell, every node is.
+func judgesSomething(g config.Gate, n mapx.Node, graph *mapx.Graph) bool {
+	if g.Judges == "" || graph == nil {
+		return true
+	}
+	_, _, has := graph.EdgesJudged(n.ID, g.Name, mapx.EdgeType(g.Judges), false, "")
+	return has
 }

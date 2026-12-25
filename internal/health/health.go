@@ -112,6 +112,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkNavImportNames(cfg)...)
 	r.Findings = append(r.Findings, checkMapCache(os.Getenv)...)
 	r.Findings = append(r.Findings, checkNavEntryLayers(cfg)...)
+	r.Findings = append(r.Findings, checkMentionsUnknown(g)...)
 	r.Findings = append(r.Findings, checkProcessFlows(cfg, root)...)
 	r.Findings = append(r.Findings, checkJournalSession(cfg)...)
 	r.Findings = append(r.Findings, checkMemberDoubles(cfg)...)
@@ -1386,4 +1387,20 @@ func checkNavEntryLayers(cfg *config.Config) []Finding {
 	}
 	sort.Strings(layers)
 	return []Finding{{"nav-entry-layers", Info, "anchors.yaml", i18n.T("health.nav_entry_layers", strings.Join(layers, ", "))}}
+}
+
+// checkMentionsUnknown warns of each file whose mentions cite a code that resolves to no file —
+// a unit no file declares, a rule its spec does not define: the place is looked at again by
+// nothing, since no change of what it meant to cite reaches it.
+func checkMentionsUnknown(g *mapx.Graph) []Finding {
+	if g == nil {
+		return nil
+	}
+	var out []Finding
+	for _, n := range g.Nodes {
+		if len(n.MentionsUnknown) > 0 {
+			out = append(out, Finding{"mentions-unknown", Warn, n.ID, i18n.T("health.mentions_unknown", strings.Join(n.MentionsUnknown, ", "))})
+		}
+	}
+	return out
 }

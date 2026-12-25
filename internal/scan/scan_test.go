@@ -6,6 +6,7 @@ package scan
 
 import (
 	"errors"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -1600,5 +1601,53 @@ func TestDoublesOf_memberDoubles(t *testing.T) {
 	src := "import { Settings } from 'react-native'\nimport api from '../api'\njest.spyOn(Settings, 'get')\njest.spyOn(console, 'log')\n// jest.spyOn(api, 'old')\n"
 	if got := doublesOf("test", "src/a.test.ts", []byte(src), cfg); strings.Join(got, ",") != "react-native" {
 		t.Errorf("the imported binding's module, no global, no commented double: %v", got)
+	}
+}
+
+func TestMentionsAreRead(t *testing.T) {
+	t.Run("RPSCR-B67: A mentions flag cites its paragraph, and the header the whole file", func(t *testing.T) {})
+	src := "<!-- @anchors\n  code: ARTCL\n  mentions: HELPX\n-->\n# Search\n\n<!-- @mentions: HELPX-B02, HELPX-B01 -->\nType the title.\n\nThe box shows it. <!-- @mentions: SRCHX -->\n\n```\n<!-- @mentions: HELPX-B09 -->\n```\n"
+	got := extractMentions("docs/a.md", []byte(src), testkit.AnyComment())
+	var codes []string
+	for _, m := range got {
+		codes = append(codes, fmt.Sprintf("%s@%d", m.Code, m.Line))
+	}
+	if strings.Join(codes, " ") != "HELPX@0 HELPX-B02@7 HELPX-B01@7 SRCHX@10" {
+		t.Fatalf("the header, the two flags, not the fenced one: %v", codes)
+	}
+	if got[0].Rev != "" || got[1].Rev == "" || got[1].Rev != got[2].Rev || got[1].Rev == got[3].Rev {
+		t.Errorf("the header has no revision of its own; one flag, one place: %+v", got)
+	}
+}
+
+func TestMentionPlaceMovesWithItsParagraph(t *testing.T) {
+	t.Run("RPSCR-B68: A mention's place moves only with its paragraph", func(t *testing.T) {})
+	rev := func(src string) string {
+		ms := extractMentions("a.md", []byte(src), testkit.AnyComment())
+		if len(ms) == 0 {
+			t.Fatalf("no mention in %q", src)
+		}
+		return ms[0].Rev
+	}
+	base := rev("# A\n\n<!-- @mentions: HELPX-B02 -->\nType the title.\n\nOther.\n")
+	if rev("# A\n\n<!-- @mentions: HELPX-B02 -->\nType the title.\n\nOther, edited.\n") != base {
+		t.Error("another paragraph edited: the place is as it was")
+	}
+	if rev("# A\n\n<!-- @mentions: HELPX-B02, HELPX-B03 -->\nType the title.\n\nOther.\n") != base {
+		t.Error("one more code cited: the place is as it was")
+	}
+	if rev("# A\n\n<!-- @mentions: HELPX-B02 -->\nType the title or a tag.\n\nOther.\n") == base {
+		t.Error("the paragraph edited: the place moved")
+	}
+}
+
+func TestMentionIsNoCitation(t *testing.T) {
+	t.Run("RPSCR-B69: A mention is no citation of the rule", func(t *testing.T) {})
+	src := "<!-- @mentions: HELPX-B02 -->\nThe article cites HELPX-B01 in its prose.\n"
+	if got := extractCodes([]byte(src), nil); len(got) != 1 || got[0] != "HELPX-B01" {
+		t.Errorf("the prose's code, not the mention's: %v", got)
+	}
+	if WithoutMentions("x @mentions: HELPX-B02 y") != "x  y" {
+		t.Error("the flag is taken out of the text")
 	}
 }

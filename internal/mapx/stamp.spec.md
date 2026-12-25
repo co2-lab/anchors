@@ -1,6 +1,6 @@
 <!-- @anchors
   code: EDSTD
-  updated_at: 2026-12-12
+  updated_at: 2026-12-25
   layer: mapa
 -->
 # EdgeStamping — recording on each relation that it was confronted, with what result, and since when
@@ -76,6 +76,8 @@ an unrelated gate erase a person's decision, which is what the check already ref
 | `EDSTD-B27` | `CarryRecode` renames, in the map before a recode, every scenario code its signals hold under a renamed unit — proofs per suite and in union, stale scenarios, parked proofs, failures' rules — to the new unit's, and carries each rewritten file's evidence to its new revision as a mechanical repair does: only what held at its revision before. (`CarryRecode`) |
 | `EDSTD-B28` | A judgment records the ruler revision its gate was given (`SetRuler`), on the edge and on a node with no edge, and holds only while a later check asks with the same ruler; a judgment recorded before rulers were — or a reader that asks none — holds as before, and `RulerMoved` says a judgment fell only because the ruler changed. (`SetRuler`, `JudgedAgainst`, `RulerMoved`) |
 | `EDSTD-B14` | Judging a node or a single relation keeps a waived stamp recorded by another gate, or when no gate is named, and still records the judging gate's judgment; the gate that recorded the waiver replaces it, and a new waiver always replaces the stamp. |
+| `EDSTD-B29` | A `mentions` edge is stamped and judged at its places and what each cites (`MentionRevs`), not at its ends' revisions: a place at its paragraph's revision — a header's at the citing file's —, a rule at its revision in the spec, a unit at the cited file's. An edit to another rule or paragraph leaves a judgment holding; an edit to a cited rule or a citing paragraph moves it. (`EndRevs`, `MentionRevs`) |
+| `EDSTD-B30` | A judgment that answers for each edge of a type going out of a node (`EdgesJudged`) is `issue` when one holds as an issue, `ok` when every one holds and passed, and names the edges whose judgment does not hold; it says the node has none of them when no such edge goes out. (`EdgesJudged`) |
 
 ## Invariants
 

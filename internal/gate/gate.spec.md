@@ -13,7 +13,7 @@
 > `anchors doctor --fix` replaces whole. Decided by the user: those files are upstream-owned.
 >
 > **Revises:** `B15`
-> **Checked:** `B01`, `B02`, `B03`, `B04`, `B05`, `B06`, `B07`, `B08`, `B09`, `B10`, `B11`, `B12`, `B13`, `B14`, `B16`, `B17`, `B18`, `B19`, `B20`, `B21`, `B22`, `B23`, `B24`, `B25`, `B26`, `B27`, `B28`, `B29`, `B30`, `B31`, `B32`, `B33`, `B34`, `B35`, `B36`, `B37`, `B38`, `B39`, `B40`, `B41`, `B42`, `B43`, `B44`, `B45`, `B46`, `B47`, `I01`, `I02`, `I03`, `I04`, `I05`, `X01`, `X02`, `X03`, `E01`, `E02`
+> **Checked:** `B01`, `B02`, `B03`, `B04`, `B05`, `B06`, `B07`, `B08`, `B09`, `B10`, `B11`, `B12`, `B13`, `B14`, `B16`, `B17`, `B18`, `B19`, `B20`, `B21`, `B22`, `B23`, `B24`, `B25`, `B26`, `B27`, `B28`, `B29`, `B30`, `B31`, `B32`, `B33`, `B34`, `B35`, `B36`, `B37`, `B38`, `B39`, `B40`, `B41`, `B42`, `B43`, `B44`, `B45`, `B46`, `B47`, `B48`, `I01`, `I02`, `I03`, `I04`, `I05`, `X01`, `X02`, `X03`, `E01`, `E02`
 
 ## Overview
 
@@ -126,6 +126,7 @@ restricted to codes must leave the gate RUNNING to confront everybody else.
 | `GTENG-B22` | A vendored file — a pipeline Anchors seeded that still carries its template marker — is out of every internal ruler, whose unit, header and identity live upstream; an external command still reaches it, because what the file does in this repository is the project's concern. |
 | `GTENG-B23` | A gate declared with `run:` executes the custom runner, even when the canonical declaration specifies `check:`. |
 | `GTENG-B24` | A target the gate's `no_signal` declares is skipped, naming the declared reason, and the gate's check does not run on it. |
+| `GTENG-B48` | A judgment gate that declares `judges: <edge type>` applies only to the nodes with such an edge going out, and answers from each edge's judgment (`EdgesJudged`): Pass when every one holds and passed, Fail when every one holds and one is an issue, and else Judge naming the places to read again — for `mentions`, each cited code and the line that cites it, the header's for the whole file —, carried in the result's `Places` and into the judgment's task. (`judgedPerEdge`, `judgesSomething`) |
 
 ## Invariants
 

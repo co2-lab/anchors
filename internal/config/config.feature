@@ -2,7 +2,7 @@
 # @anchors
 #   code: CNFTC
 #   ref: CNFGO
-#   updated_at: 2026-12-24
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @CNFGO
@@ -744,3 +744,9 @@ Feature: Config — loads the project's anchors.yaml, refuses what it cannot hon
     Given an anchors.yaml with files.max_write 2048, and one with no files
     When MaxWrite is asked
     Then it is 2048, and 0 (the default) with no files
+
+  @CNFGO-B104 @unit-level
+  Scenario: Only a judgment gate judges per edge
+    Given an anchors.yaml with a deterministic gate that declares judges
+    When it is loaded
+    Then it does not load, naming the gate

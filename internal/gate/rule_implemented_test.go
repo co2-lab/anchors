@@ -383,3 +383,23 @@ func TestRulesAreLookedForInEveryFileOfTheUnit(t *testing.T) {
 		t.Error("with only the page, B02 is missing")
 	}
 }
+
+func TestMentionImplementsNoRule(t *testing.T) {
+	t.Run("RLIMR-B09: A mention implements no rule", func(t *testing.T) {})
+	root := t.TempDir()
+	spec := "<!-- @anchors\n  code: MNTNX\n-->\n# M\n\n| Effect | Description |\n| --- | --- |\n| `MNTNX-B01` | It works. |\n"
+	write := func(p, s string) {
+		if err := os.WriteFile(filepath.Join(root, p), []byte(s), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("m.spec.md", spec)
+	write("m.ts", "// @mentions: MNTNX-B01\nexport function f() {}\n")
+	if v, _ := checkRuleImplemented(spec, mapx.Node{ID: "m.spec.md", Kind: mapx.KindSpec}, root, nil, ruleCfg()); v == Pass {
+		t.Error("the mention marks nothing")
+	}
+	write("m.ts", "// MNTNX-B01: works\nexport function f() {}\n")
+	if v, msg := checkRuleImplemented(spec, mapx.Node{ID: "m.spec.md", Kind: mapx.KindSpec}, root, nil, ruleCfg()); v != Pass {
+		t.Errorf("a mark of the rule implements it: %s %s", v, msg)
+	}
+}

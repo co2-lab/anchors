@@ -1053,6 +1053,12 @@ type Gate struct {
 	// StaleOnConfig: the judgment is about the project's configuration too, so a change to
 	// anchors.yaml asks it again, as a change to the target does (guidance-honored).
 	StaleOnConfig bool `yaml:"stale_on_config,omitempty"`
+	// Judges — of a judgment gate: the type of edge each of whose edges the judgment answers
+	// (`mentions`), instead of the target as a whole. The gate applies to the nodes with such
+	// edges going out, and its judgment holds while each edge is as it was judged — measured at
+	// the edge's revisions, which for `mentions` are the citing places and the cited rules,
+	// not the whole files. Empty: the judgment answers for the target.
+	Judges string `yaml:"judges,omitempty"`
 
 	// Requires restringe o gate aos alvos cujo CONTEÚDO contém este texto.
 	//
@@ -2365,7 +2371,7 @@ func (c *Config) ApplicableUndeclared() []Gate {
 // they measure is Anchors' own grammar, the same in every project, so a project should not
 // have to know to ask for it. Declared, the declaration rules — `blocking`, `severity`,
 // `on` —; declared with `enabled: false`, the gate does not run.
-var ImplicitGates = []string{"code-conforms"}
+var ImplicitGates = []string{"code-conforms", "mentions-current"}
 
 // applyImplicitGates adds each implicit gate the project does not declare, and drops every
 // gate declared `enabled: false`, keeping its name so no suggestion asks for it again.
@@ -2557,6 +2563,9 @@ func Load(path string) (*Config, error) {
 		}
 	}
 	if err := c.validateNavigation(); err != nil {
+		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
+	}
+	if err := c.validateJudges(); err != nil {
 		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
 	}
 	if err := c.validateModules(); err != nil {
@@ -3049,6 +3058,9 @@ func mergeCanonical(g Gate) Gate {
 	// A judgment that is about the configuration stays so where the project declares it.
 	if base.StaleOnConfig {
 		g.StaleOnConfig = true
+	}
+	if g.Judges == "" {
+		g.Judges = base.Judges
 	}
 	// The premise travels with the question: a project inheriting the canonical `ask`
 	// inherits what the question presupposes.
@@ -3748,6 +3760,17 @@ type Navigation struct {
 	// pages, opened by their URL —: each is a root of reachability too, so an app with no
 	// navigation of its own is not measured by another app's entry routes.
 	EntryLayers []string `yaml:"entry_layers,omitempty"`
+}
+
+// validateJudges refuses `judges:` on a gate that judges nothing: it says what a judgment
+// answers, and a deterministic gate gives none.
+func (c *Config) validateJudges() error {
+	for _, g := range c.Gates {
+		if g.Judges != "" && !g.IsJudgment() {
+			return fmt.Errorf("gate %q: judges: is of a judgment gate (measures: judgment)", g.Name)
+		}
+	}
+	return nil
 }
 
 // validateNavigation refuses an entry layer the project does not declare.

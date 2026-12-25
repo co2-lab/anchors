@@ -135,6 +135,7 @@ same diagnosis and sorted into the same report.
 | `DCTRO-B46` | A progress file of format v1 is a warning `progress-format-v1`: it still reads, converted when loaded, and `anchors migrate` writes it with the codes, recording old → new. (`checkLooseDemands`) |
 | `DCTRO-B56` | With `ANCHORS_MAP_CACHE=off`, the doctor tells, as an info, that the map's cache is off — each command parses the whole map — and how to turn it on again. (`checkMapCache`) |
 | `DCTRO-B57` | When `nav-reachable` is declared and two or more screen layers are measured from the same entry routes, with no `navigation.entry_layers`, the doctor tells it as an info naming the layers: a site's pages, opened by their URL, are reached by no navigation of the app. (`checkNavEntryLayers`) |
+| `DCTRO-B58` | A file whose mentions cite a code that resolves to no file — a unit no file declares, a rule its spec does not define — is warned of (`mentions-unknown`), with the codes: no change of what it meant to cite reaches the place. (`checkMentionsUnknown`) |
 
 ## Invariants
 

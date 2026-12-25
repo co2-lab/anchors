@@ -87,6 +87,7 @@ func Build(files []scan.File, cfg *config.Config, updatedAt map[string]string) *
 	g.Edges = append(g.Edges, composesEdges(files)...)
 	g.Edges = append(g.Edges, readsFromEdges(files)...)
 	g.Edges = append(g.Edges, itemEdges(g)...)
+	mentionsEdges(g, files)
 	applyFreezes(g, files, ancoraDeDerivado, cfg)
 
 	sortGraph(g)
@@ -1323,4 +1324,58 @@ func uniqueStrings(in []string) []string {
 		}
 	}
 	return out
+}
+
+// mentionsEdges ties each file to what its mentions cite (EdgeMentions): one edge per cited
+// file, carrying every place of the citing file that cites it. A code resolves to the spec
+// that declares it — to the file that declares it when no spec does —, and a rule's code to
+// its unit's spec when the spec defines the rule. What resolves to nothing is kept on the
+// citing node (MentionsUnknown), for the doctor and the gate to name: an edge to a file that
+// does not exist would confront the void.
+func mentionsEdges(g *Graph, files []scan.File) {
+	specOf, fileOf := map[string]string{}, map[string]string{}
+	rules := map[string]map[string]string{}
+	for _, f := range files {
+		if !declaredCode(f) {
+			continue
+		}
+		if Kind(f.Kind) == KindSpec {
+			specOf[f.HeaderCode] = f.Path
+			rules[f.Path] = f.Evidence.Rules
+		} else if _, ok := fileOf[f.HeaderCode]; !ok {
+			fileOf[f.HeaderCode] = f.Path
+		}
+	}
+	for _, f := range files {
+		if len(f.Mentions) == 0 {
+			continue
+		}
+		byTarget := map[string]int{}
+		var unknown []string
+		for _, m := range f.Mentions {
+			unit, _, isRule := strings.Cut(m.Code, "-")
+			target := specOf[unit]
+			if target == "" && !isRule {
+				target = fileOf[unit]
+			}
+			if target == "" || target == f.Path || (isRule && rules[target][m.Code] == "") {
+				if target != f.Path {
+					unknown = append(unknown, m.Code)
+				}
+				continue
+			}
+			k, ok := byTarget[target]
+			if !ok {
+				g.Edges = append(g.Edges, Edge{From: f.Path, To: target, Type: EdgeMentions, Origin: OriginDeclared})
+				k = len(g.Edges) - 1
+				byTarget[target] = k
+			}
+			g.Edges[k].Mentions = append(g.Edges[k].Mentions, MentionRef{Code: m.Code, Line: m.Line, Rev: m.Rev})
+		}
+		if len(unknown) > 0 {
+			if n := g.node(f.Path); n != nil {
+				n.MentionsUnknown = unknown
+			}
+		}
+	}
 }

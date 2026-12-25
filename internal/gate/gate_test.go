@@ -1954,3 +1954,27 @@ func TestRunOne_rulerMovedAsksAgain(t *testing.T) {
 		t.Errorf("a changed guide asks again, saying the ruler changed: %v %s", r.Verdict, r.Detail)
 	}
 }
+
+func TestJudgmentPerEdge(t *testing.T) {
+	t.Run("GTENG-B48: A judgment per edge asks only what moved", func(t *testing.T) {})
+	g := config.Gate{Name: "mentions-current", On: []string{"doc", "spec"}, Measures: config.MeasuresJudgment, Judges: "mentions"}
+	doc := mapx.Node{ID: "docs/a.md", Kind: mapx.KindDoc, Rev: "d1"}
+	spec := mapx.Node{ID: "help.spec.md", Kind: mapx.KindSpec, Rev: "s1", RuleRevs: map[string]string{"HELPX-B02": "r2"}}
+	graph := &mapx.Graph{Nodes: []mapx.Node{doc, spec}, Edges: []mapx.Edge{{From: doc.ID, To: spec.ID, Type: mapx.EdgeMentions,
+		Mentions: []mapx.MentionRef{{Code: "HELPX-B02", Line: 3, Rev: "p"}, {Code: "HELPX"}}}}}
+	if judgesSomething(g, spec, graph) || !judgesSomething(g, doc, graph) {
+		t.Fatal("only who cites is the gate's target")
+	}
+	r := runOne(g, doc, t.TempDir(), graph, nil)
+	if r.Verdict != Judge || !strings.Contains(r.Places, "HELPX-B02 in help.spec.md (line 3)") || !strings.Contains(r.Places, "the whole file") {
+		t.Fatalf("awaits judgment, naming the places: %+v", r)
+	}
+	graph.StampNodeByGate(doc.ID, "ok", "now", g.Name)
+	if r := runOne(g, doc, t.TempDir(), graph, nil); r.Verdict != Pass {
+		t.Errorf("judged, passes: %+v", r)
+	}
+	graph.StampNodeByGate(doc.ID, "issue", "now", g.Name)
+	if r := runOne(g, doc, t.TempDir(), graph, nil); r.Verdict != Fail {
+		t.Errorf("judged an issue, fails: %+v", r)
+	}
+}

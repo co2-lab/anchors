@@ -125,6 +125,9 @@ type File struct {
 	// UsedBy are the `@used-by: CODE, CODE` flags above the file's exported symbols — the
 	// way back of `@dep:`: who uses each symbol.
 	UsedBy []UsedBy
+	// Mentions are the places of the file that cite a unit or a rule and are looked at again
+	// when it changes (see Mention). A mention proves nothing and implements nothing.
+	Mentions []Mention
 	// Navigates are the `@navigates: CODE [CODE-X01]` flags on the file's navigation calls —
 	// the screen each call leads to, and the rule that triggers it — and the `@no-nav:`
 	// waivers.
@@ -413,6 +416,7 @@ func fileOf(root, rel, layer, kind string, content []byte, cfg *config.Config) F
 		Composes:      composesFor(kind, content, cfg),
 		CodeDeps:      extractCodeDeps(content, rel, cfg.DialectAt(rel)),
 		UsedBy:        extractUsedBy(content, rel, cfg.DialectAt(rel)),
+		Mentions:      extractMentions(rel, content, cs),
 		Navigates:     extractNavigates(content, cs),
 		Writes:        headerList(headerWritesRE, content, cs),
 		Reads:         headerList(headerReadsRE, content, cs),
@@ -698,7 +702,7 @@ func matchGlob(pattern, path string) bool {
 // próprio Anchors — spec, feature —, ou um arquivo cujos comentários ninguém declarou) não
 // tira nada.
 func extractCodes(content []byte, cs *config.Comments) []string {
-	stripped := cs.Blank(string(content))
+	stripped := cs.Blank(WithoutMentions(string(content)))
 	matches := scenarioCodeRE.FindAllString(stripped, -1)
 	if len(matches) == 0 {
 		return nil

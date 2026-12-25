@@ -697,3 +697,14 @@ func TestSpellcheckFor(t *testing.T) {
 		t.Errorf("pt-BR gets cspell with its dictionary beside English, less Anchors' files: %+v", gates[0])
 	}
 }
+
+func TestMentionsCurrentIsImplicit(t *testing.T) {
+	t.Run("DFGTD-B26: Every project looks at its mentions again", func(t *testing.T) {})
+	g, ok := CanonicalGate("mentions-current")
+	if !ok || !g.IsJudgment() || g.IsBlocking() || g.Judges != "mentions" || g.Ask == "" {
+		t.Fatalf("an informative judgment of mentions edges: %+v", g)
+	}
+	if !slices.Contains(config.ImplicitGates, "mentions-current") {
+		t.Error("it runs undeclared")
+	}
+}

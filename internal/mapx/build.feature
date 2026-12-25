@@ -273,3 +273,9 @@ Feature: GraphBuild — projecting the declared structure onto the scanned files
     Given a spec of code ABCDX, its page named after it, a second component whose header refs ABCDX, and a test that refs it too
     When the map links them
     Then the spec specifies the page once and the component; the test is no code of it
+
+  @GRBLG-B41 @unit-level
+  Scenario: A mention ties the citing file to the spec of what it cites
+    Given a document citing two rules of a spec, a rule the spec does not define, a unit declared by a guide and a code no file declares
+    When the map is built
+    Then one edge goes to the spec with both places, one to the guide, and the two unknown codes are kept on the document

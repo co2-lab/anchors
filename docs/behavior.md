@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:9b9e827a88ad8c4d — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:94ed08564a85b5e4 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -3318,6 +3318,8 @@ is what the test proves.
 
 - [The CI's result read is kept by commit, and given offline or when the forge does not answer, with when it was read](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B133`
 
+- [A judgment per edge queues the places to read](layers/comando.md#cgpch--checkgatepipeline--confronts-the-maps-nodes-against-the-declared-gates-records-the-verdicts-and-reports-the-profile) `CGPCH-B134`
+
 - [The scenarios of one spec are listed as proven or not](layers/comando.md#cvcmc--coveragecommand--answers-the-confidence-questions-from-the-ingested-signals-by-scenario-by-line-of-the-diff-and-the-delta) `CVCMC-B01`
 
 - [A code another unit owns, cited in prose, is not a declared scenario](layers/comando.md#cvcmc--coveragecommand--answers-the-confidence-questions-from-the-ingested-signals-by-scenario-by-line-of-the-diff-and-the-delta) `CVCMC-B02`
@@ -4251,6 +4253,8 @@ is what the test proves.
 - [A path matches the managed entry whose globs cover it](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B102`
 
 - [files.max_write caps one write or edit](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B103`
+
+- [Only a judgment gate judges per edge](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B104`
 
 - [The declared containers come back as written, and a missing config has none](layers/config.md#cntnr--containers--what-runs-separately-and-which-layers-run-inside-each) `CNTNR-B01`
 
@@ -5642,6 +5646,8 @@ is what the test proves.
 
 - [A layer's severity lowers what each level of a gate's verdict does on its files, and never raises it](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes) `GTENG-B42`
 
+- [A judgment per edge asks only what moved](layers/gate.md#gteng--gateengine--which-gates-reach-which-node-and-what-the-run-concludes) `GTENG-B48`
+
 - [The guidance points to the agreement](layers/gate.md#gdgtg--guidance-gates--the-working-agreement-is-one-file-and-the-others-point-to-it) `GDGTG-B01`
 
 - [The catalog offers the guidance gates](layers/gate.md#gdgtg--guidance-gates--the-working-agreement-is-one-file-and-the-others-point-to-it) `GDGTG-B02`
@@ -6984,6 +6990,8 @@ is what the test proves.
 
 - [The rules are looked for in every code file of the unit](layers/gate.md#rlimr--ruleimplemented--a-spec-catalogues-rules-and-the-code-shows-it-realized-them) `RLIMR-B08`
 
+- [A mention implements no rule](layers/gate.md#rlimr--ruleimplemented--a-spec-catalogues-rules-and-the-code-shows-it-realized-them) `RLIMR-B09`
+
 - [A letter that is not declared in the vocabulary fails](layers/gate.md#rltyr--ruletypes--the-rule-vocabulary-is-extensible-but-it-must-be-declared) `RLTYR-B01`
 
 - [A declared letter under a claimed section passes](layers/gate.md#rltyr--ruletypes--the-rule-vocabulary-is-extensible-but-it-must-be-declared) `RLTYR-B02`
@@ -8324,6 +8332,8 @@ is what the test proves.
 
 - [Several screen layers measured from the same entry routes are told of](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B57`
 
+- [A mention of nothing is told](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B58`
+
 - [Events waiting for the hook are warned](layers/infra.md#obhlt--outboxhealth--the-doctor-warns-of-card-events-the-hook-did-not-take) `OBHLT-B01`
 
 - [A spec with two open decisions gives one warning carrying the count](layers/infra.md#pndcp--pendingdecisions--the-doctor-lists-the-specs-that-still-hold-open-decisions-the-heaviest-first) `PNDCP-B01`
@@ -8525,6 +8535,8 @@ is what the test proves.
 - [The user's choice sets how much the seeded gates bar](layers/infra.md#dfgtd--defaultgates--the-gates-a-project-is-born-with-by-artifact-and-by-project-age-and-the-canonical-gate-catalog) `DFGTD-B24`
 
 - [The spellcheck fits the project's language](layers/infra.md#dfgtd--defaultgates--the-gates-a-project-is-born-with-by-artifact-and-by-project-age-and-the-canonical-gate-catalog) `DFGTD-B25`
+
+- [Every project looks at its mentions again](layers/infra.md#dfgtd--defaultgates--the-gates-a-project-is-born-with-by-artifact-and-by-project-age-and-the-canonical-gate-catalog) `DFGTD-B26`
 
 - [The local board page is the published page](layers/infra.md#brexb--boardexposure--hand-the-local-board-the-same-page-and-the-same-collect-contract-the-pipeline-publishes) `BREXB-B01`
 
@@ -9706,6 +9718,8 @@ is what the test proves.
 
 - [A code file that joins a unit by its header's ref is specified by the unit's spec](layers/mapa.md#grblg-b40--a-code-file-that-joins-a-unit-by-its-headers-ref-is-specified-by-the-units-spec) `GRBLG-B40`
 
+- [A mention ties the citing file to the spec of what it cites](layers/mapa.md#grblg-b41--a-mention-ties-the-citing-file-to-the-spec-of-what-it-cites) `GRBLG-B41`
+
 - [A test that was never ingested has no verdict](layers/mapa.md#evfra-b01--a-test-that-was-never-ingested-has-no-verdict) `EVFRA-B01`
 
 - [The test's own change expires its evidence](layers/mapa.md#evfra-b02--the-tests-own-change-expires-its-evidence) `EVFRA-B02`
@@ -10027,6 +10041,10 @@ is what the test proves.
 - [A comment-only edit moves the coverage to the new line numbers, unless a coverage directive changed](layers/mapa.md#edstd-b26--a-comment-only-edit-moves-the-coverage-to-the-new-line-numbers-unless-a-coverage-directive-changed) `EDSTD-B26`
 
 - [A recode carries the proofs to the new codes and the rewritten files' evidence](layers/mapa.md#edstd-b27--a-recode-carries-the-proofs-to-the-new-codes-and-the-rewritten-files-evidence) `EDSTD-B27`
+
+- [A mention is judged at its places and the rules it cites](layers/mapa.md#edstd-b29--a-mention-is-judged-at-its-places-and-the-rules-it-cites) `EDSTD-B29`
+
+- [A judgment per edge answers for every edge of its type](layers/mapa.md#edstd-b30--a-judgment-per-edge-answers-for-every-edge-of-its-type) `EDSTD-B30`
 
 - [Saving stamps the current format and the running binary's release](layers/mapa.md#grprg-b01--saving-stamps-the-current-format-and-the-running-binarys-release) `GRPRG-B01`
 
@@ -10429,6 +10447,12 @@ is what the test proves.
 - [A line outside the rules that cites the spec's own rules moves their revisions, not the rest](layers/scan.md#rpscr-b65--a-line-outside-the-rules-that-cites-the-specs-own-rules-moves-their-revisions-not-the-rest) `RPSCR-B65`
 
 - [A test file's doubles include the modules its member doubles' bindings come from](layers/scan.md#rpscr-b66--a-test-files-doubles-include-the-modules-its-member-doubles-bindings-come-from) `RPSCR-B66`
+
+- [A mentions flag cites its paragraph, and the header the whole file](layers/scan.md#rpscr-b67--a-mentions-flag-cites-its-paragraph-and-the-header-the-whole-file) `RPSCR-B67`
+
+- [A mention's place moves only with its paragraph](layers/scan.md#rpscr-b68--a-mentions-place-moves-only-with-its-paragraph) `RPSCR-B68`
+
+- [A mention is no citation of the rule](layers/scan.md#rpscr-b69--a-mention-is-no-citation-of-the-rule) `RPSCR-B69`
 
 - [Only a marked workflow is owned upstream](layers/scan.md#upowp-b01--only-a-marked-workflow-is-owned-upstream) `UPOWP-B01`
 

@@ -2,7 +2,7 @@
 # @anchors
 #   code: DGFDF
 #   ref: DFGTD
-#   updated_at: 2026-12-24
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @DFGTD
@@ -209,3 +209,9 @@ Feature: DefaultGates — the gates a project is born with, by artifact and by p
     Given the seeded spellcheck gate on typos
     When the project's language is English, and then pt-BR
     Then English keeps typos, and pt-BR gets cspell with the pt-BR dictionary beside English
+
+  @DFGTD-B26 @unit-level
+  Scenario: Every project looks at its mentions again
+    Given the catalog of the gates that run undeclared
+    When mentions-current is read
+    Then it is an informative judgment that judges mentions edges

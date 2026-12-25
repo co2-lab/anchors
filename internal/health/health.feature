@@ -363,3 +363,9 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     Given nav-reachable declared, entry routes, and two screen layers
     When the doctor looks, then one layer is declared an entry layer
     Then it names both layers; declared, nothing
+
+  @DCTRO-B58 @unit-level
+  Scenario: A mention of nothing is told
+    Given a map whose document cites two codes that resolve to nothing
+    When the doctor diagnoses it
+    Then it warns of the document with both codes

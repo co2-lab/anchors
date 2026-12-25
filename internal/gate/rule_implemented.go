@@ -14,6 +14,7 @@ import (
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/i18n"
 	"github.com/co2-lab/anchors/internal/mapx"
+	"github.com/co2-lab/anchors/internal/scan"
 )
 
 // regra-implementada: a spec cataloga regras; o código tem de mostrar que as realizou.
@@ -81,7 +82,7 @@ func checkRuleImplemented(content string, n mapx.Node, root string, g *mapx.Grap
 		corpo.Write(cod)
 		corpo.WriteString("\n")
 	}
-	texto := corpo.String()
+	texto := scan.WithoutMentions(corpo.String())
 
 	// Regra a regra: cada uma que a spec NÃO dispensou precisa aparecer no código.
 	//

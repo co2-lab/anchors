@@ -5,10 +5,12 @@
 package mapx
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"reflect"
 	"slices"
+	"sort"
 	"strings"
 	"testing"
 
@@ -1319,5 +1321,35 @@ func TestRefSpecifiesEdges_theSecondFileOfAUnit(t *testing.T) {
 	if len(got) != 1 || got[0].From != "app/help/page.spec.md" || got[0].To != "app/help/HelpIndex.tsx" ||
 		got[0].Type != EdgeSpecifies || got[0].Origin != OriginDeclared {
 		t.Errorf("only the second component, declared — not a screen elsewhere that composes it: %+v", got)
+	}
+}
+
+func TestMentionsEdges(t *testing.T) {
+	t.Run("GRBLG-B41: A mention ties the citing file to the spec of what it cites", func(t *testing.T) {})
+	files := []scan.File{
+		{Path: "help/help.spec.md", Kind: "spec", HeaderCode: "HELPX", Evidence: scan.Evidence{Rules: map[string]string{"HELPX-B01": "r1", "HELPX-B02": "r2"}}},
+		{Path: "guides/style.md", Kind: "guide", HeaderCode: "STYLX"},
+		{Path: "docs/a.md", Kind: "doc", Mentions: []scan.Mention{
+			{Code: "HELPX-B02", Line: 3, Rev: "p1"}, {Code: "HELPX-B01", Line: 9, Rev: "p2"},
+			{Code: "HELPX-B09", Line: 12, Rev: "p3"}, {Code: "STYLX", Line: 15, Rev: "p4"}, {Code: "NOPEX", Line: 18, Rev: "p5"},
+		}},
+	}
+	g := Build(files, &config.Config{}, nil)
+	var got []string
+	for _, e := range g.Edges {
+		if e.Type == EdgeMentions {
+			got = append(got, fmt.Sprintf("%s>%s:%v", e.From, e.To, e.Mentions))
+		}
+	}
+	sort.Strings(got)
+	want := []string{
+		"docs/a.md>guides/style.md:[{STYLX 15 p4}]",
+		"docs/a.md>help/help.spec.md:[{HELPX-B02 3 p1} {HELPX-B01 9 p2}]",
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("one edge per cited file, with its places:\n got %v\nwant %v", got, want)
+	}
+	if n := g.Node("docs/a.md"); n == nil || !reflect.DeepEqual(n.MentionsUnknown, []string{"HELPX-B09", "NOPEX"}) {
+		t.Errorf("the codes that resolve to nothing are kept: %+v", n)
 	}
 }

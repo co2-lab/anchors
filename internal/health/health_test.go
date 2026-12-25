@@ -1349,3 +1349,12 @@ func TestSeveralScreenLayersFromOneEntryAreToldOf(t *testing.T) {
 		t.Errorf("no nav-reachable, nothing: %+v", f)
 	}
 }
+
+func TestMentionsUnknownIsTold(t *testing.T) {
+	t.Run("DCTRO-B58: A mention of nothing is told", func(t *testing.T) {})
+	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "docs/a.md", MentionsUnknown: []string{"HELPX-B09", "NOPEX"}}, {ID: "b.md"}}}
+	f := checkMentionsUnknown(g)
+	if len(f) != 1 || f[0].Check != "mentions-unknown" || f[0].Severity != Warn || f[0].Subject != "docs/a.md" || !strings.Contains(f[0].Detail, "HELPX-B09, NOPEX") {
+		t.Errorf("the document, with both codes: %+v", f)
+	}
+}

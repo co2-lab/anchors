@@ -139,6 +139,9 @@ heuristic decided.
 | `RPSCR-B65` | A line of a spec outside its rules that cites the spec's own rules goes into the revision of each rule it cites, and into the rest with those codes masked: renumbering a rule and its citations moves the rules involved and not the rest, so the proofs of the untouched rules are carried (`GRPRG`'s carry by rule); a line that says something else still moves the rest. (`citingOwnRules`) |
 | `RPSCR-B66` | A test file's doubles also include the modules its member doubles' bindings come from (`CNFGO-B100`), read with the comments blanked. (`doublesOf`) |
 | `RPSCR-B38` | `RuleDefinitionRE` matches a line that defines a rule in any of the three forms — a heading, a table row whose first cell is the code, a bold bullet — and captures the code; a code cited in prose is not a definition. |
+| `RPSCR-B67` | A file's mentions are the header's `mentions:`, about the whole file (line 0, no revision of its own), and each `@mentions:` flag, about its paragraph — a unit's code or a rule's, several with commas; a flag inside a fenced block of a Markdown file is an example and cites nothing. (`Mention`, `extractMentions`) |
+| `RPSCR-B68` | A flag's place is the paragraph — the run of non-blank lines — it is in or, when its paragraph holds nothing but flags, the paragraph right below; its revision leaves the flags out, so an edit to another paragraph, or one more code cited beside it, keeps it, and an edit of the paragraph moves it. (`mentionPlaceRev`) |
+| `RPSCR-B69` | A file's codes are read without its `@mentions:` flags: a mention asks to be looked at again, and implements, covers or proves nothing. (`WithoutMentions`) |
 
 ## Invariants
 

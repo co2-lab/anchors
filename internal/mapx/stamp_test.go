@@ -914,3 +914,63 @@ func TestJudgedAgainst_ruler(t *testing.T) {
 		t.Error("a target that changed is not a moved ruler")
 	}
 }
+
+func TestMentionJudgedAtItsPlaces(t *testing.T) {
+	t.Run("EDSTD-B29: A mention is judged at its places and the rules it cites", func(t *testing.T) {})
+	g := &Graph{
+		Nodes: []Node{
+			{ID: "docs/a.md", Kind: KindDoc, Rev: "d1"},
+			{ID: "help.spec.md", Kind: KindSpec, Rev: "s1", RuleRevs: map[string]string{"HELPX-B01": "r1", "HELPX-B02": "r2"}},
+		},
+		Edges: []Edge{{From: "docs/a.md", To: "help.spec.md", Type: EdgeMentions, Mentions: []MentionRef{{Code: "HELPX-B02", Line: 3, Rev: "p1"}}}},
+	}
+	g.StampNodeByGate("docs/a.md", "ok", "2026-12-25", "mentions-current")
+	holds := func() bool {
+		v, p, _ := g.EdgesJudged("docs/a.md", "mentions-current", EdgeMentions, false, "")
+		return v == "ok" && len(p) == 0
+	}
+	if !holds() {
+		t.Fatal("judged: holds")
+	}
+	g.Nodes[0].Rev, g.Nodes[1].Rev, g.Nodes[1].RuleRevs["HELPX-B01"] = "d2", "s2", "r1b"
+	if !holds() {
+		t.Error("another paragraph and another rule changed: still holds")
+	}
+	g.Nodes[1].RuleRevs["HELPX-B02"] = "r2b"
+	if holds() {
+		t.Error("the cited rule changed: asked again")
+	}
+	g.StampNodeByGate("docs/a.md", "ok", "2026-12-25", "mentions-current")
+	g.Edges[0].Mentions[0].Rev = "p1b"
+	if holds() {
+		t.Error("the citing paragraph changed: asked again")
+	}
+	g.Edges[0].Mentions = []MentionRef{{Code: "HELPX"}}
+	g.StampNodeByGate("docs/a.md", "ok", "2026-12-25", "mentions-current")
+	g.Nodes[0].Rev = "d3"
+	if holds() {
+		t.Error("the header cites from the whole file: its edit asks again")
+	}
+}
+
+func TestEdgesJudged(t *testing.T) {
+	t.Run("EDSTD-B30: A judgment per edge answers for every edge of its type", func(t *testing.T) {})
+	g := &Graph{
+		Nodes: []Node{{ID: "a.md", Rev: "1"}, {ID: "x.spec.md", Rev: "2"}, {ID: "y.spec.md", Rev: "3"}},
+		Edges: []Edge{
+			{From: "a.md", To: "x.spec.md", Type: EdgeMentions, Mentions: []MentionRef{{Code: "XXXXX", Line: 1, Rev: "p"}}},
+			{From: "a.md", To: "y.spec.md", Type: EdgeMentions, Mentions: []MentionRef{{Code: "YYYYY", Line: 5, Rev: "q"}}},
+		},
+	}
+	if _, _, has := g.EdgesJudged("x.spec.md", "m", EdgeMentions, false, ""); has {
+		t.Error("nothing goes out of the spec")
+	}
+	g.recordJudgment(&g.Edges[0], "m", "ok", "now")
+	if v, p, has := g.EdgesJudged("a.md", "m", EdgeMentions, false, ""); !has || v != "" || len(p) != 1 || p[0].To != "y.spec.md" {
+		t.Errorf("the edge never judged is named: %q %+v", v, p)
+	}
+	g.recordJudgment(&g.Edges[1], "m", "issue", "now")
+	if v, p, _ := g.EdgesJudged("a.md", "m", EdgeMentions, false, ""); v != "issue" || len(p) != 0 {
+		t.Errorf("one issue: %q %+v", v, p)
+	}
+}

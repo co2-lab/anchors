@@ -53,6 +53,7 @@ DECLARES, rule by rule, whether it has code.
 | `RLIMR-B06` | The waiver may name the rules it covers; naming none, it covers the rule its own line declares (a table row, a list item or a heading that opens with the code), and every rule of the spec only when written on a line that declares no rule. |
 | `RLIMR-B07` | With `data_states.required`, the code of the unit cites each data state its spec defines, as it cites a rule; off, the data states are not asked of the code. |
 | `RLIMR-B08` | The rules are looked for in every code file of the unit: the one named after the spec and every one the spec specifies in the map — a second file that joins the unit by its header's `ref:` marks the rules it implements as the first does. (`unitCodeFiles`) |
+| `RLIMR-B09` | A rule the unit's code cites only in a `@mentions:` flag is not implemented by it: the mention asks to be looked at again when the rule changes, and marks nothing. |
 
 ## Invariants
 

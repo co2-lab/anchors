@@ -2554,3 +2554,14 @@ func TestMaxWrite(t *testing.T) {
 		t.Errorf("max_write: %d", cfg.MaxWrite())
 	}
 }
+
+func TestJudgesOnlyOnAJudgment(t *testing.T) {
+	t.Run("CNFGO-B104: Only a judgment gate judges per edge", func(t *testing.T) {})
+	yml := filepath.Join(t.TempDir(), "anchors.yaml")
+	if err := os.WriteFile(yml, []byte("version: 6\ngates:\n  - name: odd\n    check: x\n    judges: mentions\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Load(yml); err == nil || !strings.Contains(err.Error(), `gate "odd": judges:`) {
+		t.Errorf("a deterministic gate judges nothing: %v", err)
+	}
+}

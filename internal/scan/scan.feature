@@ -2,7 +2,7 @@
 # @anchors
 #   code: SCFTC
 #   ref: RPSCR
-#   updated_at: 2026-12-22
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @RPSCR
@@ -444,3 +444,21 @@ Feature: RepoScan — the repository read as text: which files exist, of which l
     Given a test spying on an imported Settings, on console, and in a comment on api
     When its doubles are read
     Then only react-native comes
+
+  @RPSCR-B67 @unit-level
+  Scenario: A mentions flag cites its paragraph, and the header the whole file
+    Given a document with a mentions header, a flag above a paragraph, a flag inside a paragraph and a flag in a fenced block
+    When its mentions are read
+    Then the header cites the whole file, each flag its line, and the fenced flag nothing
+
+  @RPSCR-B68 @unit-level
+  Scenario: A mention's place moves only with its paragraph
+    Given a document whose flag stands alone above a paragraph
+    When another paragraph is edited, a code is added to the flag, and the paragraph is edited
+    Then the place keeps its revision through the first two and moves with the third
+
+  @RPSCR-B69 @unit-level
+  Scenario: A mention is no citation of the rule
+    Given a code file that cites a rule only in a mentions flag
+    When its codes are read
+    Then the rule is not among them
