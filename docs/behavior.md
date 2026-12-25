@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:7d65bbb497d68f0f — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:3cebc53f42619cac — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -2569,6 +2569,8 @@ is what the test proves.
 - [In a worktree the pre-commit defers to the commit-msg](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote) `INHKN-B19`
 
 - [The Anchors plugin is recommended in the project's settings](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote) `INHKN-B20`
+
+- [The native tools that write are denied for the MCP files tools](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote) `INHKN-B21`
 
 - [The latest runs in text](layers/comando.md#jrnle--journalcommand--anchors-journal-the-runs-of-anchors-commands-here) `JRNLE-B01`
 
@@ -8275,6 +8277,8 @@ is what the test proves.
 - [A lockfile managed: does not declare is said](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B52`
 
 - [The snapshots of discarded work are said, with their room](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B53`
+
+- [Native tools denied with no files tools are warned](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B54`
 
 - [Events waiting for the hook are warned](layers/infra.md#obhlt--outboxhealth--the-doctor-warns-of-card-events-the-hook-did-not-take) `OBHLT-B01`
 

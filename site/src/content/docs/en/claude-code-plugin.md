@@ -87,3 +87,19 @@ It writes the marketplace and `enabledPlugins` into `.claude/settings.json`. Com
 collaborator is offered the plugin when trusting the folder. `anchors doctor` tells a project
 that keeps a `CLAUDE.md` or `.claude/` without the plugin recommended, and `anchors guide plugin`
 says the same as this page.
+
+### Only the MCP tools write
+
+When sessions share a tree, the project can leave the agent no way to write a file but the MCP
+`read`, `write` and `edit` tools, whose hash refuses or rebases a change made over someone
+else's. Turn on the `files` group in `mcp.toolsets` of `anchors.yaml`, then:
+
+```sh
+anchors install-hooks --plugin --deny-native edit   # deny Edit, Write, MultiEdit, NotebookEdit
+anchors install-hooks --plugin --deny-native read   # and Read, so every read carries its hash
+anchors install-hooks --plugin --deny-native off    # take the entries back
+```
+
+The denies go into `permissions.deny` of `.claude/settings.json`; commit it. The shell is not
+covered: a `sed -i` or a `cat >` still writes. `anchors doctor` warns when the native tools are
+denied and the `files` group is not offered.

@@ -13,6 +13,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 
 	"github.com/co2-lab/anchors/internal/config"
@@ -32,6 +33,7 @@ import (
 func newInstallHooksCmd() *cobra.Command {
 	var root string
 	var force, agent, user, plugin bool
+	var denyNativeMode string
 	cmd := &cobra.Command{
 		Use:   "install-hooks",
 		Short: "Install the git pre-commit that runs the gates over staged files",
@@ -60,11 +62,20 @@ With --plugin it recommends the Anchors plugin for Claude Code in the project's 
 (.claude/settings.json): the marketplace (github co2-lab/anchors) and the plugin enabled, so
 each collaborator who trusts the folder is offered it. The plugin shows the branch's brief at a
 session's start, refuses a commit message the commit-msg hook would refuse before the gates
-run, and brings skills for the usual questions. 'anchors guide plugin' explains it.`,
+run, and brings skills for the usual questions. 'anchors guide plugin' explains it.
+
+With --plugin --deny-native edit, the same settings deny Claude Code's own tools that write a
+file (Edit, Write, MultiEdit, NotebookEdit): the agent edits through the plugin's MCP tools,
+read, write and edit, which refuse or rebase a change made over someone else's since the read.
+--deny-native read denies Read too, so every read carries its hash. It needs the 'files' group in
+mcp.toolsets of anchors.yaml. The shell is not covered. --deny-native off takes the entries back.`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			absRoot, err := config.AbsRoot(root)
 			if err != nil {
 				return err
+			}
+			if denyNativeMode != "" && !plugin {
+				return fmt.Errorf("--deny-native goes with --plugin: the plugin brings the MCP tools that edit in their place")
 			}
 			if user && !agent {
 				return fmt.Errorf("--user goes with --agent: it says where the agent's hook goes")
@@ -79,6 +90,17 @@ run, and brings skills for the usual questions. 'anchors guide plugin' explains 
 					return err
 				}
 				fmt.Fprintln(cmd.OutOrStdout(), msg)
+				if denyNativeMode != "" {
+					cfg, err := config.Load(filepath.Join(absRoot, config.DefaultFile))
+					if err != nil {
+						return err
+					}
+					msg, err := denyNative(path, denyNativeMode, slices.Contains(cfg.MCPToolsetsOn(), "files"))
+					if err != nil {
+						return err
+					}
+					fmt.Fprintln(cmd.OutOrStdout(), msg)
+				}
 				if !agent {
 					return nil
 				}
@@ -105,6 +127,7 @@ run, and brings skills for the usual questions. 'anchors guide plugin' explains 
 	cmd.Flags().BoolVar(&force, "force", false, "overwrite an existing pre-commit not managed by anchors")
 	cmd.Flags().BoolVar(&user, "user", false, "with --agent: write the hook into the user's own Claude Code settings, not the project's")
 	cmd.Flags().BoolVar(&plugin, "plugin", false, "recommend the Anchors plugin for Claude Code in the project's settings (marketplace and enabledPlugins)")
+	cmd.Flags().StringVar(&denyNativeMode, "deny-native", "", "with --plugin: deny Claude Code's native tools that write (edit) or also Read (read), for the MCP files tools; off takes it back")
 	cmd.Flags().BoolVar(&agent, "agent", false, "install the agent's hook (Claude Code) that records its long commands for `anchors monitor`")
 	return cmd
 }

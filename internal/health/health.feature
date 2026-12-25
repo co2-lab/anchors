@@ -2,7 +2,7 @@
 # @anchors
 #   code: HLFTH
 #   ref: DCTRO
-#   updated_at: 2026-12-24
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @DCTRO
@@ -339,3 +339,9 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     Given a folder with no git, then a repository with no snapshot, then one snapshot
     When doctor runs each time
     Then it says snapshots-held only the last time, as information
+
+  @DCTRO-B54 @unit-level
+  Scenario: Native tools denied with no files tools are warned
+    Given Claude Code settings that deny Edit and Write
+    When the doctor runs on a project that offers no files tools, then on one that does, then on settings that deny nothing
+    Then the first warns naming Edit and Write, and the others say nothing

@@ -2,7 +2,7 @@
 # @anchors
 #   code: IHFNS
 #   ref: INHKN
-#   updated_at: 2026-12-21
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @INHKN
@@ -164,3 +164,9 @@ Feature: InstallHooks — the git hooks that confront every commit and push with
     Given a project whose Claude Code settings have other keys, and then one whose team turned the plugin off
     When install-hooks runs with --plugin, twice
     Then the marketplace and the plugin are added keeping the other keys, the second run writes nothing, and a plugin turned off stays off
+
+  @INHKN-B21 @unit-level
+  Scenario: The native tools that write are denied for the MCP files tools
+    Given a project whose anchors.yaml offers no files tools, then one that does, its settings denying Bash(rm:*)
+    When install-hooks runs with --plugin --deny-native edit, read twice, off, then a mode it does not know, and --deny-native without --plugin
+    Then the first is refused naming mcp.toolsets, edit denies the four writing tools, read adds Read and the second run writes nothing, off leaves only Bash(rm:*), and the last two are refused

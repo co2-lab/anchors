@@ -90,7 +90,8 @@ gives a hash, and an edit names it. Read a range (offset/limit) of what you will
 edit then passes changes others made elsewhere in the file, and is refused only when they
 changed the lines you read — answered with what is there now, to read again. Chain edits with
 the hash each one returns. On the shell, ` + "`anchors read|write|edit`" + ` do the same; put texts
-in single quotes or in a file.
+in single quotes or in a file. A project can deny the native Edit and Write, and Read too, so
+only these tools write: ` + "`anchors install-hooks --plugin --deny-native edit|read`" + ` (off takes it back).
 
 ## The development flow
 

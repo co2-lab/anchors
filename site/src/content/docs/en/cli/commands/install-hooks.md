@@ -34,6 +34,12 @@ With --plugin it recommends the Anchors plugin for Claude Code in the project's 
 each collaborator who trusts the folder is offered it. The plugin shows the branch's brief at a
 session's start, refuses a commit message the commit-msg hook would refuse before the gates
 run, and brings skills for the usual questions. 'anchors guide plugin' explains it.
+
+With --plugin --deny-native edit, the same settings deny Claude Code's own tools that write a
+file (Edit, Write, MultiEdit, NotebookEdit): the agent edits through the plugin's MCP tools,
+read, write and edit, which refuse or rebase a change made over someone else's since the read.
+--deny-native read denies Read too, so every read carries its hash. It needs the 'files' group in
+mcp.toolsets of anchors.yaml. The shell is not covered. --deny-native off takes the entries back.
 ```
 
 ## Usage
@@ -47,6 +53,7 @@ anchors install-hooks [flags]
 | Flag | Default | What it does |
 | --- | --- | --- |
 | `--agent` |  | install the agent's hook (Claude Code) that records its long commands for `anchors monitor` |
+| `--deny-native` |  | with --plugin: deny Claude Code's native tools that write (edit) or also Read (read), for the MCP files tools; off takes it back |
 | `--force` |  | overwrite an existing pre-commit not managed by anchors |
 | `--plugin` |  | recommend the Anchors plugin for Claude Code in the project's settings (marketplace and enabledPlugins) |
 | `--root` | `.` | project root |

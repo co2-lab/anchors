@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:a5b62ff4cfb874f8 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:8a4bb6b4d573e378 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2813,6 +2813,8 @@ in `layers/`.
 - [INHKN-B19 — The installed pre-commit looks for the commit-msg, and for `pre-commit.d`, where git runs hooks from (`git rev-parse --git-path hooks`): in a worktree, whose git dir holds no hooks, it defers a gate failure to the commit-msg as in the main tree.](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote)
 
 - [INHKN-B20 — With `--plugin`, in a project with an anchors.yaml, the project's Claude Code settings get the Anchors marketplace (`extraKnownMarketplaces.anchors`, github `co2-lab/anchors`) and the plugin enabled (`enabledPlugins["anchors@anchors"]`); the rest of the settings is kept, an entry already there — enabled or turned off — is left as it is, and installing again writes nothing. (`installPlugin`)](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote)
+
+- [INHKN-B21 — With `--plugin --deny-native edit`, the project's Claude Code settings deny the native tools that write a file (`permissions.deny`: Edit, Write, MultiEdit, NotebookEdit); `read` denies Read as well; `off` takes those entries back, the others kept. The rest of the settings is kept, installing again writes nothing, and the message says the files go through the MCP tools and the shell is not covered. It is refused without `--plugin`, with a mode it does not know, and — unless `off` — when `mcp.toolsets` does not offer `files`. (`denyNative`, `NativeDenyModes`)](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote)
 
 - [INHKN-I01 — However many times the install runs, each merge attribute line appears once in `.gitattributes` and the user's own lines are kept intact.](layers/comando.md#inhkn--installhooks--the-git-hooks-that-confront-every-commit-and-push-with-the-gates-and-the-freeze-installed-without-taking-a-hook-the-user-wrote)
 
@@ -9119,6 +9121,8 @@ in `layers/`.
 - [DCTRO-B52 — A lockfile of a known package manager at the project's root that `managed:` does not declare is information `managed-undeclared`, with the entry to add. (`checkManagedUndeclared`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-B53 — When the guard holds snapshots of discarded work, their count, the room they take and the date of the oldest are informed, with the commands that list, restore and prune them: kept in the git dir, they are out of sight of the tree. (`checkSnapshotsHeld`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
+- [DCTRO-B54 — When the project's Claude Code settings deny a native tool that writes a file (Edit, Write, MultiEdit, NotebookEdit) and `mcp.toolsets` does not offer `files`, a warning names the denied tools and the two ways out: add `files`, or `install-hooks --plugin --deny-native off`. With `files` offered, or nothing denied, nothing is said. (`checkNativeDenied`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-B37 — A gate whose command is typos and names no signal deltas folder is a `spellcheck-reads-anchors` warning carrying the seeded line and the `_typos.toml` way out, unless the project's typos configuration names the folder. (`checkSpellcheckExcludes`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 

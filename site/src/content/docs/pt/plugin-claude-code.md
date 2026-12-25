@@ -87,3 +87,20 @@ Ele grava o marketplace e o `enabledPlugins` no `.claude/settings.json`. Commite
 colaborador recebe a oferta do plugin ao confiar na pasta. O `anchors doctor` avisa um projeto
 que tem `CLAUDE.md` ou `.claude/` sem o plugin recomendado, e o `anchors guide plugin` diz o
 mesmo que esta página.
+
+### Só as ferramentas do MCP escrevem
+
+Quando sessões dividem a mesma árvore, o projeto pode deixar o agente sem outro jeito de escrever
+um arquivo além das ferramentas `read`, `write` e `edit` do MCP, cujo hash recusa ou rebaseia uma
+mudança feita por cima da de outra pessoa. Ligue o grupo `files` em `mcp.toolsets` do
+`anchors.yaml` e rode:
+
+```sh
+anchors install-hooks --plugin --deny-native edit   # nega Edit, Write, MultiEdit, NotebookEdit
+anchors install-hooks --plugin --deny-native read   # e o Read, para toda leitura trazer o hash
+anchors install-hooks --plugin --deny-native off    # retira as entradas
+```
+
+As negações vão para o `permissions.deny` do `.claude/settings.json`; commite-o. O shell não é
+coberto: um `sed -i` ou um `cat >` ainda escreve. O `anchors doctor` avisa quando as ferramentas
+nativas estão negadas e o grupo `files` não está oferecido.

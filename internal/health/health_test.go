@@ -1274,3 +1274,22 @@ func TestCheckSnapshotsHeld(t *testing.T) {
 		t.Errorf("one snapshot is information: %+v", f)
 	}
 }
+
+func TestCheckNativeDenied(t *testing.T) {
+	t.Run("DCTRO-B54: Native tools denied with no files tools are warned", func(t *testing.T) {})
+	root := t.TempDir()
+	_ = os.MkdirAll(filepath.Join(root, ".claude"), 0o755)
+	settings := filepath.Join(root, ".claude", "settings.json")
+	_ = os.WriteFile(settings, []byte(`{"permissions":{"deny":["Edit","Write","Bash(rm:*)"]}}`), 0o644)
+	f := checkNativeDenied(root, &config.Config{})
+	if len(f) != 1 || f[0].Check != "native-denied-without-files" || f[0].Severity != Warn || !strings.Contains(f[0].Detail, "Edit, Write") {
+		t.Errorf("denied with no files tools: %+v", f)
+	}
+	if f := checkNativeDenied(root, &config.Config{MCP: &config.MCP{Toolsets: []string{"find", "files"}}}); len(f) != 0 {
+		t.Errorf("files offered, nothing: %+v", f)
+	}
+	_ = os.WriteFile(settings, []byte(`{"permissions":{"deny":["Bash(rm:*)"]}}`), 0o644)
+	if f := checkNativeDenied(root, &config.Config{}); len(f) != 0 {
+		t.Errorf("nothing denied, nothing: %+v", f)
+	}
+}

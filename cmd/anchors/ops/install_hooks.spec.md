@@ -1,6 +1,6 @@
 <!-- @anchors
   code: INHKN
-  updated_at: 2026-12-21
+  updated_at: 2026-12-25
   layer: comando
 -->
 # InstallHooks — the git hooks that confront every commit and push with the gates and the freeze, installed without taking a hook the user wrote
@@ -61,6 +61,7 @@ theirs and is not replaced without `--force`.
 | `INHKN-B18` | The installed pre-push hands the refs the push sends to `anchors push-review verify` before it reaches the network, and a refusal there stops the push; an accepted one lets it go on. |
 | `INHKN-B19` | The installed pre-commit looks for the commit-msg, and for `pre-commit.d`, where git runs hooks from (`git rev-parse --git-path hooks`): in a worktree, whose git dir holds no hooks, it defers a gate failure to the commit-msg as in the main tree. |
 | `INHKN-B20` | With `--plugin`, in a project with an anchors.yaml, the project's Claude Code settings get the Anchors marketplace (`extraKnownMarketplaces.anchors`, github `co2-lab/anchors`) and the plugin enabled (`enabledPlugins["anchors@anchors"]`); the rest of the settings is kept, an entry already there — enabled or turned off — is left as it is, and installing again writes nothing. (`installPlugin`) |
+| `INHKN-B21` | With `--plugin --deny-native edit`, the project's Claude Code settings deny the native tools that write a file (`permissions.deny`: Edit, Write, MultiEdit, NotebookEdit); `read` denies Read as well; `off` takes those entries back, the others kept. The rest of the settings is kept, installing again writes nothing, and the message says the files go through the MCP tools and the shell is not covered. It is refused without `--plugin`, with a mode it does not know, and — unless `off` — when `mcp.toolsets` does not offer `files`. (`denyNative`, `NativeDenyModes`) |
 
 ## Invariants
 

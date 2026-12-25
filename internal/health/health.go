@@ -108,6 +108,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkCaseTemplate(cfg)...)
 	r.Findings = append(r.Findings, checkPluginOffered(root)...)
 	r.Findings = append(r.Findings, checkMCPOffered(root)...)
+	r.Findings = append(r.Findings, checkNativeDenied(root, cfg)...)
 	r.Findings = append(r.Findings, checkProcessFlows(cfg, root)...)
 	r.Findings = append(r.Findings, checkJournalSession(cfg)...)
 	r.Findings = append(r.Findings, checkMemberDoubles(cfg)...)
@@ -1277,4 +1278,36 @@ func readHead(p string, limit int) ([]byte, error) {
 		return nil, err
 	}
 	return b[:n], nil
+}
+
+// checkNativeDenied warns a project whose Claude Code settings deny the native tools that
+// write a file while anchors.yaml offers no MCP `files` tools: the agent is left with no way to
+// write but the shell. `install-hooks --plugin --deny-native` refuses it; a settings file edited
+// by hand, or a toolset taken out since, gets here.
+func checkNativeDenied(root string, cfg *config.Config) []Finding {
+	if root == "" {
+		return nil
+	}
+	b, err := os.ReadFile(filepath.Join(root, ".claude", "settings.json"))
+	if err != nil {
+		return nil
+	}
+	var s struct {
+		Permissions struct {
+			Deny []string `json:"deny"`
+		} `json:"permissions"`
+	}
+	if json.Unmarshal(b, &s) != nil {
+		return nil
+	}
+	var denied []string
+	for _, d := range s.Permissions.Deny {
+		if d == "Edit" || d == "Write" || d == "MultiEdit" || d == "NotebookEdit" {
+			denied = append(denied, d)
+		}
+	}
+	if len(denied) == 0 || slices.Contains(cfg.MCPToolsetsOn(), "files") {
+		return nil
+	}
+	return []Finding{{"native-denied-without-files", Warn, ".claude/settings.json", i18n.T("health.native_denied_without_files", strings.Join(denied, ", "))}}
 }

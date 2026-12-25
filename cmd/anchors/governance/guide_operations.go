@@ -264,4 +264,15 @@ For the whole project, recommended to everyone who opens it:
 
 writes the marketplace and ` + "`enabledPlugins`" + ` into .claude/settings.json: commit it. Each collaborator
 is offered the plugin when trusting the folder.
+
+When sessions share a tree, only the MCP read, write and edit tools can be left to write a
+file — their hash refuses or rebases a change made over someone else's. With the ` + "`files`" + ` group
+in mcp.toolsets of anchors.yaml:
+
+    anchors install-hooks --plugin --deny-native edit   (Edit, Write, MultiEdit, NotebookEdit)
+    anchors install-hooks --plugin --deny-native read   (and Read: every read carries its hash)
+    anchors install-hooks --plugin --deny-native off    (takes the entries back)
+
+The denies go into permissions.deny of .claude/settings.json: commit it. The shell is not
+covered. ` + "`anchors doctor`" + ` warns when the native tools are denied and ` + "`files`" + ` is not offered.
 `

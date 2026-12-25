@@ -1,6 +1,6 @@
 <!-- @anchors
   code: DCTRO
-  updated_at: 2026-12-24
+  updated_at: 2026-12-25
   layer: infra
 -->
 # Doctor — the global health check that hunts the systemic loose ends of a project
@@ -118,6 +118,7 @@ same diagnosis and sorted into the same report.
 | `DCTRO-B51` | A formatter configured at the root whose exclusions do not name Anchors' files is a warning `formatter-over-anchors`, one per tool, saying what to exclude and where: run over the project, it rewrites the progress file and its sum fails. (`checkFormattersOverAnchors`) |
 | `DCTRO-B52` | A lockfile of a known package manager at the project's root that `managed:` does not declare is information `managed-undeclared`, with the entry to add. (`checkManagedUndeclared`) |
 | `DCTRO-B53` | When the guard holds snapshots of discarded work, their count, the room they take and the date of the oldest are informed, with the commands that list, restore and prune them: kept in the git dir, they are out of sight of the tree. (`checkSnapshotsHeld`) |
+| `DCTRO-B54` | When the project's Claude Code settings deny a native tool that writes a file (Edit, Write, MultiEdit, NotebookEdit) and `mcp.toolsets` does not offer `files`, a warning names the denied tools and the two ways out: add `files`, or `install-hooks --plugin --deny-native off`. With `files` offered, or nothing denied, nothing is said. (`checkNativeDenied`) |
 | `DCTRO-B37` | A gate whose command is typos and names no signal deltas folder is a `spellcheck-reads-anchors` warning carrying the seeded line and the `_typos.toml` way out, unless the project's typos configuration names the folder. (`checkSpellcheckExcludes`) |
 | `DCTRO-B38` | The CI's notes in the project's own repository with no `ledger:` are an informational `ledger-undeclared` saying how to declare one; a ledger with no `keep` an informational `ledger-keeps-forever` saying how to keep days. (`checkLedger`) |
 | `DCTRO-B39` | A `comments` entry of `dialect:` or of a named dialect that declares a line or block marker and no `strings:` is a `comments-without-strings` warning naming the entry and its files: a marker inside a string opens a comment that is not one and hides the code after it from the gates; it says how to declare the strings. (`checkCommentsWithoutStrings`) |

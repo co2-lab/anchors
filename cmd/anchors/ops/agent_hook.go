@@ -150,3 +150,118 @@ func hasHookCommand(list []any, command string) bool {
 	}
 	return false
 }
+
+// nativeEditTools are Claude Code's own tools that write a file; nativeReadTool reads one.
+var (
+	nativeEditTools = []string{"Edit", "Write", "MultiEdit", "NotebookEdit"}
+	nativeReadTool  = "Read"
+)
+
+// NativeDenyModes are what `install-hooks --plugin --deny-native` takes: edit denies the native
+// tools that write, read denies Read as well (an edit is then the MCP tools' alone, read with
+// their hash), and off takes back the entries this command wrote.
+var NativeDenyModes = []string{"edit", "read", "off"}
+
+// nativeDenied are the tools a mode denies.
+func nativeDenied(mode string) []string {
+	switch mode {
+	case "edit":
+		return nativeEditTools
+	case "read":
+		return append(append([]string(nil), nativeEditTools...), nativeReadTool)
+	}
+	return nil
+}
+
+// denyNative writes into the Claude Code settings at path the deny of the native tools a mode
+// names — permissions.deny, the rest of the settings kept —, or with off takes back the ones
+// a mode denies. filesOn says whether the project offers the MCP `files` tools: without them,
+// denying the native ones would leave the agent no way to write, and it is refused.
+func denyNative(path, mode string, filesOn bool) (string, error) {
+	known := false
+	for _, m := range NativeDenyModes {
+		known = known || m == mode
+	}
+	if !known {
+		return "", fmt.Errorf("--deny-native takes %s, not %q", strings.Join(NativeDenyModes, ", "), mode)
+	}
+	if mode != "off" && !filesOn {
+		return "", fmt.Errorf("the project offers no `files` tools: add `files` to mcp.toolsets in anchors.yaml first — denied the native tools, the agent would have no way to write")
+	}
+	settings := map[string]any{}
+	if b, err := os.ReadFile(path); err == nil {
+		if err := json.Unmarshal(b, &settings); err != nil {
+			return "", fmt.Errorf("%s is not valid JSON (%v) — fix it, then install again", path, err)
+		}
+	}
+	perms, _ := settings["permissions"].(map[string]any)
+	if perms == nil {
+		perms = map[string]any{}
+	}
+	deny, _ := perms["deny"].([]any)
+	has := func(x string) bool {
+		for _, d := range deny {
+			if s, _ := d.(string); s == x {
+				return true
+			}
+		}
+		return false
+	}
+	var changed []string
+	if mode == "off" {
+		all := nativeDenied("read")
+		var kept []any
+		for _, d := range deny {
+			s, _ := d.(string)
+			drop := false
+			for _, t := range all {
+				drop = drop || s == t
+			}
+			if drop {
+				changed = append(changed, s)
+				continue
+			}
+			kept = append(kept, d)
+		}
+		deny = kept
+	} else {
+		for _, t := range nativeDenied(mode) {
+			if !has(t) {
+				deny = append(deny, t)
+				changed = append(changed, t)
+			}
+		}
+	}
+	where := filepath.ToSlash(path)
+	if len(changed) == 0 {
+		if mode == "off" {
+			return fmt.Sprintf("✓ no native tool is denied in %s", where), nil
+		}
+		return fmt.Sprintf("✓ the native tools are already denied in %s", where), nil
+	}
+	if len(deny) == 0 {
+		delete(perms, "deny")
+	} else {
+		perms["deny"] = deny
+	}
+	if len(perms) == 0 {
+		delete(settings, "permissions")
+	} else {
+		settings["permissions"] = perms
+	}
+	b, err := json.MarshalIndent(settings, "", "  ")
+	if err != nil {
+		return "", err
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return "", err
+	}
+	if err := os.WriteFile(path, append(b, '\n'), 0o644); err != nil {
+		return "", err
+	}
+	if mode == "off" {
+		return fmt.Sprintf("✓ the native tools are allowed again in %s (%s taken off permissions.deny)", where, strings.Join(changed, ", ")), nil
+	}
+	tools := "the MCP read, write and edit tools"
+	return fmt.Sprintf("✓ %s denied in %s — files are now %s, against the hash they were read with; the shell is not covered. Commit it; `--deny-native off` takes it back", strings.Join(changed, ", "), where, tools), nil
+}

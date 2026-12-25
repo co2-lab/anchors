@@ -5,11 +5,13 @@
 package ops
 
 import (
+	"encoding/json"
 	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strings"
 	"testing"
 
@@ -744,5 +746,55 @@ func TestInstallHooks_plugin(t *testing.T) {
 	}
 	if b, _ := os.ReadFile(settings); !strings.Contains(string(b), `"anchors@anchors": false`) {
 		t.Errorf("a plugin the team turned off stays off:\n%s", b)
+	}
+}
+
+func TestInstallHooks_denyNative(t *testing.T) {
+	t.Run("INHKN-B21: The native tools that write are denied for the MCP files tools", func(t *testing.T) {})
+	dir := t.TempDir()
+	yaml := filepath.Join(dir, config.DefaultFile)
+	_ = os.WriteFile(yaml, []byte("version: 8\nlayers: {}\n"), 0o644)
+	settings := filepath.Join(dir, ".claude", "settings.json")
+	_ = os.MkdirAll(filepath.Dir(settings), 0o755)
+	_ = os.WriteFile(settings, []byte(`{"permissions":{"deny":["Bash(rm:*)"]}}`), 0o644)
+	run := func(args ...string) (string, error) {
+		var out strings.Builder
+		c := newInstallHooksCmd()
+		c.SetOut(&out)
+		c.SetErr(io.Discard)
+		c.SetArgs(append([]string{"--root", dir}, args...))
+		err := c.Execute()
+		return out.String(), err
+	}
+	if _, err := run("--plugin", "--deny-native", "edit"); err == nil || !strings.Contains(err.Error(), "mcp.toolsets") {
+		t.Fatalf("no files tools: refused naming mcp.toolsets: %v", err)
+	}
+	_ = os.WriteFile(yaml, []byte("version: 8\nlayers: {}\nmcp:\n  toolsets: [find, files]\n"), 0o644)
+	deny := func() []string {
+		var s struct {
+			Permissions struct{ Deny []string } `json:"permissions"`
+		}
+		b, _ := os.ReadFile(settings)
+		_ = json.Unmarshal(b, &s)
+		return s.Permissions.Deny
+	}
+	out, err := run("--plugin", "--deny-native", "edit")
+	if err != nil || !strings.Contains(out, "the shell is not covered") || strings.Join(deny(), ",") != "Bash(rm:*),Edit,Write,MultiEdit,NotebookEdit" {
+		t.Fatalf("edit: %v %q %v", err, out, deny())
+	}
+	if _, err := run("--plugin", "--deny-native", "read"); err != nil || !slices.Contains(deny(), "Read") || len(deny()) != 6 {
+		t.Errorf("read adds Read: %v %v", err, deny())
+	}
+	if out, _ := run("--plugin", "--deny-native", "read"); !strings.Contains(out, "already denied") {
+		t.Errorf("the second run writes nothing: %q", out)
+	}
+	if out, err := run("--plugin", "--deny-native", "off"); err != nil || !strings.Contains(out, "allowed again") || strings.Join(deny(), ",") != "Bash(rm:*)" {
+		t.Errorf("off takes ours back, theirs kept: %v %q %v", err, out, deny())
+	}
+	if _, err := run("--plugin", "--deny-native", "all"); err == nil {
+		t.Error("an unknown mode")
+	}
+	if _, err := run("--deny-native", "edit"); err == nil || !strings.Contains(err.Error(), "--plugin") {
+		t.Errorf("without --plugin: %v", err)
 	}
 }
