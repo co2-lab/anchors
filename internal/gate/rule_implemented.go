@@ -63,17 +63,25 @@ func checkRuleImplemented(content string, n mapx.Node, root string, g *mapx.Grap
 	if len(regras) == 0 {
 		return Skip, i18n.T("gate.rule_implemented.skip_no_rules")
 	}
-	alvo, achou := specTargetOnDisk(root, n.ID, cfg)
-	if !achou {
+	alvos := unitCodeFiles(root, n, g, cfg)
+	if len(alvos) == 0 {
 		// Sem código, quem acusa é o `unit-complete` — este gate confronta o código que
 		// existe, e duplicar a cobrança produziria dois gates apontando o mesmo dedo.
 		return Skip, i18n.T("gate.rule_implemented.skip_target_missing")
 	}
-	cod, err := readFile(root, alvo)
-	if err != nil {
-		return Pending, i18n.T("gate.rule_implemented.pending_read_target", alvo)
+	// Every code file of the unit: the one named after the spec and the ones the spec
+	// specifies — a unit's second file (`ref:` in its header) marks the rules it implements
+	// as the first does (reported from a project).
+	var corpo strings.Builder
+	for _, alvo := range alvos {
+		cod, err := readFile(root, alvo)
+		if err != nil {
+			return Pending, i18n.T("gate.rule_implemented.pending_read_target", alvo)
+		}
+		corpo.Write(cod)
+		corpo.WriteString("\n")
 	}
-	texto := string(cod)
+	texto := corpo.String()
 
 	// Regra a regra: cada uma que a spec NÃO dispensou precisa aparecer no código.
 	//
@@ -128,7 +136,7 @@ func checkRuleImplemented(content string, n mapx.Node, root string, g *mapx.Grap
 	if len(mostra) > 6 {
 		mostra = mostra[:6]
 	}
-	return Fail, i18n.T("gate.rule_implemented.missing", len(faltando), alvo, strings.Join(mostra, ", "),
+	return Fail, i18n.T("gate.rule_implemented.missing", len(faltando), strings.Join(alvos, ", "), strings.Join(mostra, ", "),
 		suffixRest(len(faltando)-len(mostra)))
 }
 
@@ -270,6 +278,26 @@ func declaredRules(content, unidade string) []string {
 
 // specTargetOnDisk finds the code file the spec describes by its name, in the extensions the
 // project's code layers declare.
+// unitCodeFiles are the code files of a spec's unit, once each: the one named after the spec,
+// on disk, then the ones the spec specifies in the map.
+func unitCodeFiles(root string, n mapx.Node, g *mapx.Graph, cfg *config.Config) []string {
+	var out []string
+	seen := map[string]bool{}
+	if alvo, ok := specTargetOnDisk(root, n.ID, cfg); ok {
+		out = append(out, alvo)
+		seen[alvo] = true
+	}
+	if g != nil {
+		for _, e := range g.Neighbors(n.ID).Out {
+			if e.Type == mapx.EdgeSpecifies && !seen[e.To] {
+				seen[e.To] = true
+				out = append(out, e.To)
+			}
+		}
+	}
+	return out
+}
+
 func specTargetOnDisk(root, specID string, cfg *config.Config) (string, bool) {
 	base := strings.TrimSuffix(specID, ".spec.md")
 	if base == specID {

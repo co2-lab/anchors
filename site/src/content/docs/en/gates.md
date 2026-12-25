@@ -230,7 +230,7 @@ Every gate below is generated from the catalog in the code. `anchors init` seeds
 | [`mutants-concluded`](/docs/gates/mutants-concluded/) | `code` | Every surviving mutant carries a conclusion: killed by a test, `@equivalent: <why>`, or `@spec-gap: <issue>` waiting for the spec |
 | [`nav-annotated`](/docs/gates/nav-annotated/) | `code` | Every navigation call — back and reset included — carries `@navigates:` naming the screen it leads to, or `@no-nav: <reason>` |
 | [`nav-matches-spec`](/docs/gates/nav-matches-spec/) | `spec` | A screen's Out table and its code's `@navigates:` flags name the same screens |
-| [`nav-reachable`](/docs/gates/nav-reachable/) | `spec` | Every screen is reachable from the app's entry routes (`navigation.entry`) |
+| [`nav-reachable`](/docs/gates/nav-reachable/) | `spec` | Every screen is reachable from the app's entry routes (`navigation.entry`), or is one: a page of a layer opened by its address (`navigation.entry_layers`) |
 | [`nav-symmetric`](/docs/gates/nav-symmetric/) | `spec` | A screen's Out leads to another exactly when that one's In comes from it |
 | [`operation-implemented`](/docs/gates/operation-implemented/) | `code` `contract` | Every operation of the contract has one handler marked @operationId, and every @operationId names an operation of the contract |
 | [`radar-rendered`](/docs/gates/radar-rendered/) | `adr` | The radar table an ADR shows is the one its data computes |

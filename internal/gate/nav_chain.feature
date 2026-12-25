@@ -66,3 +66,9 @@ Feature: NavigationChain — every navigation flagged with the screen it leads t
     Given a screen that imports a hook of the menu file, whose menu navigates and whose side nav uses a badge that navigates, and a card that navigates
     When the screen's navigation is read, then again with the menu file imported by a default it does not declare
     Then it leads where its own code and the card do, not where the menu or the badge do; and then the menu file counts whole
+
+  @NCGNV-B11 @unit-level
+  Scenario: A screen of an entry layer is entered by its address, and what it leads to is reached from it
+    Given the app whose entry route is Home, and a page Lonely of the layer site-page that nothing navigates to
+    When the site-page layer is declared an entry layer, then the entry routes are dropped
+    Then Lonely passes; GoalEdit still passes from Home; with only the entry layer, Lonely still passes and GoalEdit is reached by nothing

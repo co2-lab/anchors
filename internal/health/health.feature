@@ -357,3 +357,9 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     Given the variable set to off, then unset
     When the doctor looks
     Then it tells the cache is off; unset, nothing
+
+  @DCTRO-B57 @unit-level
+  Scenario: Several screen layers measured from the same entry routes are told of
+    Given nav-reachable declared, entry routes, and two screen layers
+    When the doctor looks, then one layer is declared an entry layer
+    Then it names both layers; declared, nothing

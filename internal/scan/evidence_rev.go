@@ -368,6 +368,7 @@ func captureCodes(rel string, content []byte, cs *config.Comments) []string {
 }
 
 // CaptureCodesIn exposes the capture codes a file names outside its comment lines.
+// @no-rule: exposes to other packages what the scan reads for the file (captureCodes)
 func CaptureCodesIn(rel string, content []byte, cs *config.Comments) []string {
 	return captureCodes(rel, content, cs)
 }

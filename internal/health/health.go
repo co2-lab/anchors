@@ -111,6 +111,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkNativeDenied(root, cfg)...)
 	r.Findings = append(r.Findings, checkNavImportNames(cfg)...)
 	r.Findings = append(r.Findings, checkMapCache(os.Getenv)...)
+	r.Findings = append(r.Findings, checkNavEntryLayers(cfg)...)
 	r.Findings = append(r.Findings, checkProcessFlows(cfg, root)...)
 	r.Findings = append(r.Findings, checkJournalSession(cfg)...)
 	r.Findings = append(r.Findings, checkMemberDoubles(cfg)...)
@@ -1355,4 +1356,34 @@ func checkMapCache(env func(string) string) []Finding {
 		return nil
 	}
 	return []Finding{{"map-cache-off", Info, "ANCHORS_MAP_CACHE", i18n.T("health.map_cache_off")}}
+}
+
+// checkNavEntryLayers tells, when nav-reachable is declared, of several screen layers measured
+// from the same entry routes with none declared an entry layer: a site's pages, opened by their
+// URL, are reached by no navigation of the app.
+func checkNavEntryLayers(cfg *config.Config) []Finding {
+	if cfg == nil || cfg.Navigation == nil || len(cfg.Navigation.EntryLayers) > 0 {
+		return nil
+	}
+	declared := false
+	for _, g := range cfg.Gates {
+		if g.Check == "nav-reachable" || (g.Check == "" && g.Name == "nav-reachable") {
+			declared = true
+			break
+		}
+	}
+	if !declared {
+		return nil
+	}
+	var layers []string
+	for name := range cfg.ScreenLayers() {
+		if _, ok := cfg.Layers[name]; ok {
+			layers = append(layers, name)
+		}
+	}
+	if len(layers) < 2 {
+		return nil
+	}
+	sort.Strings(layers)
+	return []Finding{{"nav-entry-layers", Info, "anchors.yaml", i18n.T("health.nav_entry_layers", strings.Join(layers, ", "))}}
 }

@@ -16,6 +16,7 @@ import (
 )
 
 // Size says bytes in the unit that reads best.
+// @no-rule: a size written for a person to read
 func Size(b int64) string {
 	switch {
 	case b >= 1<<40:
@@ -31,6 +32,7 @@ func Size(b int64) string {
 }
 
 // Age says how long ago, in the unit that reads best.
+// @no-rule: an age written for a person to read
 func Age(d time.Duration) string {
 	switch {
 	case d >= 48*time.Hour:

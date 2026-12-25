@@ -2,7 +2,7 @@
 # @anchors
 #   code: VBFVR
 #   ref: VRBSV
-#   updated_at: 2026-12-10
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @VRBSV
@@ -95,3 +95,9 @@ Feature: VRBaseline — ensures visual regression scenarios have captured refere
     And a visual scenario whose baseline is saved in that form beside the unit
     When the gate confronts the feature
     Then it passes, and with the image missing the failure names that form
+
+  @VRBSV-B11 @unit-level
+  Scenario: A baseline beside a unit in a directory with brackets is found
+    Given a feature with a visual scenario in the directory `app/[topic]`, and its baseline beside it
+    When the baseline is looked for
+    Then it is found

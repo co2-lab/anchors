@@ -680,7 +680,7 @@
   "check.fix_evidence_reason": "comments written by `anchors check --fix` (header, date, dependency or used-by flags)",
   "gate.nav_chain.pending_no_pattern": "the project declares no `dialect.navigation_call`: the core reads no syntax of a navigation — declare the pattern, its destination in the group `route` (`anchors doctor` shows the family's example)",
   "gate.nav_chain.skip_not_screen": "not a screen spec — the navigation chain does not apply",
-  "gate.nav_chain.pending_no_entry": "the app's entry routes are not declared (`navigation.entry` in anchors.yaml): nothing to reach from",
+  "gate.nav_chain.pending_no_entry": "the app's entry routes are not declared (`navigation.entry` in anchors.yaml, or `navigation.entry_layers` for the layers whose pages open by their address): nothing to reach from",
   "gate.nav_chain.call_unflagged": "line %d navigates (to %s) with no `@navigates:` flag — name the screen it leads to (`anchors check --fix` writes it when the route names one screen), or `@no-nav: <reason>`",
   "gate.nav_chain.call_wrong_screen": "line %d flags `@navigates: %s`, and the route `%s` leads to %s",
   "gate.nav_chain.out_unknown": "the Out table names `%s`, which is no screen of the app",
@@ -688,7 +688,7 @@
   "gate.nav_chain.flag_undeclared": "the code navigates to %s (%s), and the Out table does not say so",
   "gate.nav_chain.out_without_in": "the Out table leads to %s, and its In table does not come from %s",
   "gate.nav_chain.in_without_out": "the In table comes from %s, and its Out table does not lead to %s",
-  "gate.nav_chain.unreachable": "%s is reachable from no entry route (%s) — through the Out tables and the code's navigation, no path arrives",
+  "gate.nav_chain.unreachable": "%s is reachable from no entry route (%s) — through the Out tables and the code's navigation, no path arrives; a page opened by its address (a site's, by its URL) is an entry: name its layer in `navigation.entry_layers`",
   "gate.fix.nav_written": "@navigates flags written (line code): %s",
   "gate.dep_chain.guide": " — the flags and their form: `anchors guide header`",
   "gate.nav_chain.guide": " — the screens' In and Out and the flag on each call: `anchors guide navigation`",
@@ -1833,5 +1833,6 @@
   "health.snapshots_held": "%d snapshot(s) of discarded work, %d KB, the oldest from %s — kept in the git dir before a command discarded uncommitted files. `anchors snapshot list` shows them, `anchors snapshot restore <id>` brings one back, `anchors snapshot prune` drops those past the caps",
   "health.native_denied_without_files": "the Claude Code settings deny %s, and anchors.yaml offers no `files` tools: the agent has no way to write a file but the shell. Add `files` to mcp.toolsets, or take the deny back with `anchors install-hooks --plugin --deny-native off`",
   "health.nav_imports_whole": "the screens of %s import files whose navigation counts whole: the dialect reads their imports but not the names each brings. Declare `import_names` (with `declarations`, or `definition`) on the dialect, and a file imported by a name counts only the calls inside that name's declaration — `anchors guide navigation`",
-  "health.map_cache_off": "the map's cache is off (ANCHORS_MAP_CACHE=off): each command parses the whole map and lays its signals again — unset it to read the map from .anchors/cache/ while its files stay as they were"
+  "health.map_cache_off": "the map's cache is off (ANCHORS_MAP_CACHE=off): each command parses the whole map and lays its signals again — unset it to read the map from .anchors/cache/ while its files stay as they were",
+  "health.nav_entry_layers": "the screens of %s are all measured from the same entry routes (`navigation.entry`): a layer whose pages open by their address — a site's, by its URL — goes in `navigation.entry_layers`, or its pages fail nav-reachable"
 }

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:74640c4dcd138f9f — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:9b9e827a88ad8c4d — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -6090,6 +6090,8 @@ is what the test proves.
 
 - [In a file reached by an import that names its symbols, only the navigation inside those symbols' declarations counts](layers/gate.md#ncgnv--navigationchain--every-navigation-flagged-with-the-screen-it-leads-to-and-the-screens-tables-confronted-with-it) `NCGNV-B10`
 
+- [A screen of an entry layer is entered by its address, and what it leads to is reached from it](layers/gate.md#ncgnv--navigationchain--every-navigation-flagged-with-the-screen-it-leads-to-and-the-screens-tables-confronted-with-it) `NCGNV-B11`
+
 - [A node that carries the trigger and is absent from the demanded file fails](layers/gate.md#obhnb--obligationhonored--the-cross-cutting-duty-that-lives-outside-the-unit) `OBHNB-B01`
 
 - [A node that carries the trigger and does appear passes](layers/gate.md#obhnb--obligationhonored--the-cross-cutting-duty-that-lives-outside-the-unit) `OBHNB-B02`
@@ -6980,6 +6982,8 @@ is what the test proves.
 
 - [With data_states.required, the code cites each data state the spec defines](layers/gate.md#rlimr--ruleimplemented--a-spec-catalogues-rules-and-the-code-shows-it-realized-them) `RLIMR-B07`
 
+- [The rules are looked for in every code file of the unit](layers/gate.md#rlimr--ruleimplemented--a-spec-catalogues-rules-and-the-code-shows-it-realized-them) `RLIMR-B08`
+
 - [A letter that is not declared in the vocabulary fails](layers/gate.md#rltyr--ruletypes--the-rule-vocabulary-is-extensible-but-it-must-be-declared) `RLTYR-B01`
 
 - [A declared letter under a claimed section passes](layers/gate.md#rltyr--ruletypes--the-rule-vocabulary-is-extensible-but-it-must-be-declared) `RLTYR-B02`
@@ -7698,6 +7702,8 @@ is what the test proves.
 
 - [The baseline is looked for by the name the project declares](layers/gate.md#vrbsv--vrbaseline--ensures-visual-regression-scenarios-have-captured-reference-baseline-images) `VRBSV-B10`
 
+- [A baseline beside a unit in a directory with brackets is found](layers/gate.md#vrbsv--vrbaseline--ensures-visual-regression-scenarios-have-captured-reference-baseline-images) `VRBSV-B11`
+
 - [Nothing to confront leaves every gate without a verdict](layers/gate.md#vscvr--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways) `VSCVR-B01`
 
 - [Every state needs a VR scenario](layers/gate.md#vscvr--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways) `VSCVR-B02`
@@ -7737,6 +7743,8 @@ is what the test proves.
 - [The states registered are those of the States section](layers/gate.md#vscvr--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways) `VSCVR-B14`
 
 - [A @no-vr exempts the code of its own row, never a code its reason mentions](layers/gate.md#vscvr--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways) `VSCVR-B15`
+
+- [A VR scenario of a unit in a directory with brackets finds its baseline](layers/gate.md#vscvr--vrstatescovered--each-state-of-a-visual-unit-tied-to-its-visual-regression-both-ways) `VSCVR-B16`
 
 ## infra
 
@@ -8313,6 +8321,8 @@ is what the test proves.
 - [A screen layer whose dialect reads imports but not their names is told of, when a navigation gate is declared](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B55`
 
 - [The map's cache turned off is told of](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B56`
+
+- [Several screen layers measured from the same entry routes are told of](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B57`
 
 - [Events waiting for the hook are warned](layers/infra.md#obhlt--outboxhealth--the-doctor-warns-of-card-events-the-hook-did-not-take) `OBHLT-B01`
 
@@ -9693,6 +9703,8 @@ is what the test proves.
 - [A new file keeps the signal the signals file brought for it](layers/mapa.md#grblg-b38--a-new-file-keeps-the-signal-the-signals-file-brought-for-it) `GRBLG-B38`
 
 - [A document with no header owns no unit, whatever rules it cites](layers/mapa.md#grblg-b39--a-document-with-no-header-owns-no-unit-whatever-rules-it-cites) `GRBLG-B39`
+
+- [A code file that joins a unit by its header's ref is specified by the unit's spec](layers/mapa.md#grblg-b40--a-code-file-that-joins-a-unit-by-its-headers-ref-is-specified-by-the-units-spec) `GRBLG-B40`
 
 - [A test that was never ingested has no verdict](layers/mapa.md#evfra-b01--a-test-that-was-never-ingested-has-no-verdict) `EVFRA-B01`
 

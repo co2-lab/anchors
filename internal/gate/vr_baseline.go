@@ -58,7 +58,8 @@ func checkVRBaseline(content string, n mapx.Node, root string, g *mapx.Graph, cf
 		// `TCDTX-VR` matches `TCDTX-VR-loaded.png` as well as `TCDTX-VR.png`.
 		code, state, _ := strings.Cut(c, "-VR")
 		state = strings.TrimPrefix(state, "-")
-		achou, _ := doublestar.Glob(os.DirFS(root), cfg.BaselineStem(base, code, state)+"*."+baselineExts)
+		// The unit's path is data, not a pattern: a route directory `[slug]` is a folder.
+		achou, _ := doublestar.Glob(os.DirFS(root), mapx.GlobEscape(cfg.BaselineStem(base, code, state))+"*."+baselineExts)
 		if len(achou) == 0 {
 			semImagem = append(semImagem, c)
 		}

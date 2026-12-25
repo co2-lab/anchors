@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"path"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 	"sync"
@@ -37,6 +38,7 @@ type Screen struct {
 	Codes []string // every code that names it: the unit's, and its files' own
 	Name  string   // the spec's stem — `GoalEditScreen`
 	Route string   // the route the spec declares — `GoalEdit`
+	Layer string   // the spec's layer — what `navigation.entry_layers` names
 	Out   []NavRow // where it leads (the Out table)
 	In    []NavRow // where it comes from (the In table)
 }
@@ -146,7 +148,7 @@ func screensOf(root string, g *mapx.Graph) *screenIndex {
 		if err != nil || !isScreen(n, string(b)) {
 			continue
 		}
-		s := &Screen{Spec: n.ID, Code: n.Code, Name: strings.TrimSuffix(path.Base(n.ID), ".spec.md"), Route: declaredRoute(string(b))}
+		s := &Screen{Spec: n.ID, Code: n.Code, Name: strings.TrimSuffix(path.Base(n.ID), ".spec.md"), Route: declaredRoute(string(b)), Layer: layerOf(n, string(b))}
 		s.In, s.Out = navTables(string(b))
 		if s.Code != "" {
 			s.Codes = append(s.Codes, s.Code)
@@ -702,10 +704,10 @@ var (
 	reachableCache = map[string]*reachable{}
 )
 
-func reachableScreens(root string, g *mapx.Graph, idx *screenIndex, entries []string, cfg *config.Config) map[string]bool {
+func reachableScreens(root string, g *mapx.Graph, idx *screenIndex, entries, entryLayers []string, cfg *config.Config) map[string]bool {
 	reachableMu.Lock()
 	defer reachableMu.Unlock()
-	key := strings.Join(entries, "\x00")
+	key := strings.Join(entries, "\x00") + "\x01" + strings.Join(entryLayers, "\x00")
 	if r, ok := reachableCache[root]; ok && r.g == g && r.entry == key {
 		return r.seen
 	}
@@ -720,6 +722,13 @@ func reachableScreens(root string, g *mapx.Graph, idx *screenIndex, entries []st
 				seen[t.Spec] = true
 				queue = append(queue, t.Spec)
 			}
+		}
+	}
+	// A screen of an entry layer is entered by its address — a site's page, by its URL.
+	for _, s := range idx.screens {
+		if slices.Contains(entryLayers, s.Layer) && !seen[s.Spec] {
+			seen[s.Spec] = true
+			queue = append(queue, s.Spec)
 		}
 	}
 	for len(queue) > 0 {
@@ -742,10 +751,10 @@ func checkNavReachable(content string, n mapx.Node, root string, g *mapx.Graph, 
 	if s == nil {
 		return Skip, i18n.T("gate.nav_chain.skip_not_screen")
 	}
-	if cfg == nil || cfg.Navigation == nil || len(cfg.Navigation.Entry) == 0 {
+	if cfg == nil || cfg.Navigation == nil || len(cfg.Navigation.Entry)+len(cfg.Navigation.EntryLayers) == 0 {
 		return Pending, i18n.T("gate.nav_chain.pending_no_entry")
 	}
-	if reachableScreens(root, g, idx, cfg.Navigation.Entry, cfg)[s.Spec] {
+	if reachableScreens(root, g, idx, cfg.Navigation.Entry, cfg.Navigation.EntryLayers, cfg)[s.Spec] {
 		return Pass, ""
 	}
 	return Fail, i18n.T("gate.nav_chain.unreachable", s.Name, strings.Join(cfg.Navigation.Entry, ", ")) + i18n.T("gate.nav_chain.guide")

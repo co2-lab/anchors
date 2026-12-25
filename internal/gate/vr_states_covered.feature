@@ -2,7 +2,7 @@
 # @anchors
 #   code: VSCFV
 #   ref: VSCVR
-#   updated_at: 2026-12-05
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @VSCVR
@@ -128,3 +128,9 @@ Feature: VRStatesCovered — each state of a visual unit tied to its visual regr
     Given a spec whose S02 row and S03 heading are exempt with reasons that mention S01, and a VR scenario of S01
     When vr-scenarios-of-states and vr-states-covered run
     Then S01's capture is no contradiction, and S02 and S03 are the exempt ones
+
+  @VSCVR-B16 @unit-level
+  Scenario: A VR scenario of a unit in a directory with brackets finds its baseline
+    Given a Button unit in the directory `app/[topic]`, its VR scenario tested and its baseline beside it
+    When its VR scenarios are confronted
+    Then every scenario is tested and captured

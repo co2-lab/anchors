@@ -57,6 +57,7 @@ type Closed struct {
 }
 
 // ClosedFile is where each process the monitor ended is recorded.
+// @no-rule: the path of the closed processes' record, read by the report
 func ClosedFile(root string) string { return filepath.Join(root, ".anchors", "procs-closed.jsonl") }
 
 // WatchProcs finds the watched processes past a limit: a process of the project — its folder

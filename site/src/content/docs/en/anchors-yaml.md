@@ -346,6 +346,22 @@ navigation — reads its specs as screens.
 
 ---
 
+## `navigation` — where each app is entered
+
+```yaml
+navigation:
+  entry: [Splash, Home]          # the routes the app opens on
+  entry_layers: [site-page]      # the layers whose pages open by their address
+```
+
+[`nav-reachable`](/docs/gates/nav-reachable/) asks every screen for a path from a root, along
+the Out tables and the code's navigation. An app's roots are the routes it opens on. A site's
+page has no navigation leading to it: it opens by its URL, so name its layer in
+`entry_layers`. Each of its screens is then a root, and the screens it leads to are reached
+from it. A name there that is no layer of `layers:` stops the configuration from loading.
+
+---
+
 ## `concerns` — the subjects every plan answers
 
 ```yaml

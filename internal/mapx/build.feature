@@ -267,3 +267,9 @@ Feature: GraphBuild — projecting the declared structure onto the scanned files
     Given a document with no header that cites rules of two units
     When its identity is decided, then again with a header code
     Then it has none, and then the header's
+
+  @GRBLG-B40 @unit-level
+  Scenario: A code file that joins a unit by its header's ref is specified by the unit's spec
+    Given a spec of code ABCDX, its page named after it, a second component whose header refs ABCDX, and a test that refs it too
+    When the map links them
+    Then the spec specifies the page once and the component; the test is no code of it

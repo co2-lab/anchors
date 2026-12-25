@@ -86,6 +86,9 @@ identity of where it belongs: the spec's own code is its unit's; the rest of the
     - the TEST that proves the scenarios             → 'ref: DIVID'
   And a file may reference SEVERAL units: a util tested by scenarios of two
   screens → 'ref: TXDTS, MNDTS'; a screen that composes components → 'ref' with their codes.
+  A unit's SECOND code file in the spec's folder — the client component beside its page, a
+  helper the unit splits off — joins it with 'ref:' and is specified by the spec as the first
+  file is: the gates that read the unit's code read it too, and a change to the spec reaches it.
 - No header: a test, a feature or code beside a spec takes the spec's unit; any other code
   file the unit of the first rule its text cites. A DOCUMENT with no header (a review, a
   report, notes) belongs to no unit, whatever rules it cites: give it a header with a

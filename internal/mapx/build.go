@@ -77,6 +77,7 @@ func Build(files []scan.File, cfg *config.Config, updatedAt map[string]string) *
 	colo := colocationEdges(files, cfg)
 	g.Edges = append(g.Edges, colo...)
 	g.Edges = append(g.Edges, scenarioEdges(files, colo)...)
+	g.Edges = append(g.Edges, refSpecifiesEdges(files, colo)...)
 	g.Edges = append(g.Edges, governsEdges(files, cfg)...)
 	g.Edges = append(g.Edges, dependsOnEdges(files)...)
 	g.Edges = append(g.Edges, flagEdges(files, cfg)...)
@@ -468,6 +469,48 @@ func colocationEdges(files []scan.File, cfg *config.Config) []Edge {
 		}
 	}
 	return edges
+}
+
+// refSpecifiesEdges ties each spec to the code files that join its unit by their header's
+// `ref:`: a unit's second code file — the client component beside its page, a helper the
+// unit splits off — is specified by the unit's spec as its first is. The path convention
+// links only the file named after the spec; without this edge the other files of the unit
+// were read by no gate that reads the spec's code and reached by no impact of the spec
+// (reported from a project). A pair the convention already links is not linked twice.
+//
+// Only a file in the spec's own folder: a screen that composes components `ref:`s their codes
+// too, and it is no piece of their units — the spec of a component does not describe the
+// screen. Code a spec describes outside its folder is linked by `derived.overrides`.
+func refSpecifiesEdges(files []scan.File, colo []Edge) []Edge {
+	specsOf := map[string][]string{}
+	for _, f := range files {
+		if Kind(f.Kind) == KindSpec && declaredCode(f) {
+			specsOf[f.HeaderCode] = append(specsOf[f.HeaderCode], f.Path)
+		}
+	}
+	linked := map[string]bool{}
+	for _, e := range colo {
+		if e.Type == EdgeSpecifies {
+			linked[e.From+"\x00"+e.To] = true
+		}
+	}
+	var out []Edge
+	for _, f := range files {
+		if Kind(f.Kind) != KindCode {
+			continue
+		}
+		for _, r := range f.HeaderRefs {
+			for _, spec := range specsOf[r] {
+				key := spec + "\x00" + f.Path
+				if path.Dir(spec) != path.Dir(f.Path) || linked[key] {
+					continue
+				}
+				linked[key] = true
+				out = append(out, Edge{From: spec, To: f.Path, Type: EdgeSpecifies, Origin: OriginDeclared})
+			}
+		}
+	}
+	return out
 }
 
 // scenarioEdges liga encarnações de um mesmo código de cenário que a co-location

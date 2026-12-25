@@ -2556,6 +2556,9 @@ func Load(path string) (*Config, error) {
 			return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
 		}
 	}
+	if err := c.validateNavigation(); err != nil {
+		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
+	}
 	if err := c.validateModules(); err != nil {
 		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
 	}
@@ -3741,6 +3744,23 @@ func ExampleRunners() []MonitorRunner {
 type Navigation struct {
 	// Entry are the routes the app opens on — the roots of reachability.
 	Entry []string `yaml:"entry,omitempty"`
+	// EntryLayers are the layers whose every screen is entered by its address — a site's
+	// pages, opened by their URL —: each is a root of reachability too, so an app with no
+	// navigation of its own is not measured by another app's entry routes.
+	EntryLayers []string `yaml:"entry_layers,omitempty"`
+}
+
+// validateNavigation refuses an entry layer the project does not declare.
+func (c *Config) validateNavigation() error {
+	if c.Navigation == nil {
+		return nil
+	}
+	for _, l := range c.Navigation.EntryLayers {
+		if _, ok := c.Layers[l]; !ok {
+			return fmt.Errorf("navigation.entry_layers: %q is no layer of layers:", l)
+		}
+	}
+	return nil
 }
 
 // THE CANONICAL LAYERS — the ones Anchors knows without the project declaring them.

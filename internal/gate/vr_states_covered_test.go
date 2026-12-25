@@ -254,3 +254,19 @@ func TestVR_messagesAndRegisteredStates(t *testing.T) {
 		t.Errorf("S09 is cited, not registered: %v %s", v, d)
 	}
 }
+
+func TestVR_aUnitInABracketedDirectoryFindsItsBaseline(t *testing.T) {
+	t.Run("VSCVR-B16: A VR scenario of a unit in a directory with brackets finds its baseline", func(t *testing.T) {})
+	root := t.TempDir()
+	files := map[string]string{"app/[topic]/Button.spec.md": specVR, "app/[topic]/Button.feature": featureVRStates("S01"),
+		"app/[topic]/Button.vr.test.ts": "BUTTN-VR-S01", "app/[topic]/Button.BUTTN-VR-S01.png": "x", "app/[topic]/Button.tsx": "x"}
+	for rel, body := range files {
+		p := filepath.Join(root, filepath.FromSlash(rel))
+		must(t, os.MkdirAll(filepath.Dir(p), 0o755))
+		must(t, os.WriteFile(p, []byte(body), 0o644))
+	}
+	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "app/[topic]/Button.vr.test.ts", Kind: mapx.KindTest}}}
+	if v, d := checkVRScenariosTested("", mapx.Node{ID: "app/[topic]/Button.tsx", Kind: mapx.KindCode}, root, g, testkit.WithComments(nil)); v != Pass {
+		t.Errorf("tested and captured: %v %s", v, d)
+	}
+}

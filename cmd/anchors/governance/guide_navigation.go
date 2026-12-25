@@ -90,8 +90,12 @@ replace, goBack, reset, popToTop: a back navigation is a navigation too.
       navigation_call: '<pattern with a (?P<route>…) group>'   # the family's when omitted
     navigation:
       entry: [Home]                                            # the roots of reachability
+      entry_layers: [site-page]                                # layers whose pages open by their address
 
-With no entry declared, 'nav-reachable' is pending: there is nothing to reach from.
+A repository with several apps has several kinds of root. An app opens on its entry routes; a
+site's page opens by its URL, and no navigation of the app reaches it. Name the layer of such
+pages in 'entry_layers': each of its screens is a root, and what it leads to is reached from it.
+With neither declared, 'nav-reachable' is pending: there is nothing to reach from.
 
 ## Seeing it
 

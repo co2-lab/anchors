@@ -219,3 +219,15 @@ func TestVR_theProjectsBaselineName(t *testing.T) {
 		t.Errorf("saved in the declared form, it passes: %v %s", v, msg)
 	}
 }
+
+func TestVR_aBaselineInABracketedDirectoryIsFound(t *testing.T) {
+	t.Run("VRBSV-B11: A baseline beside a unit in a directory with brackets is found", func(t *testing.T) {})
+	root := t.TempDir()
+	dir := filepath.Join(root, "app", "[topic]")
+	must(t, os.MkdirAll(dir, 0o755))
+	must(t, os.WriteFile(filepath.Join(dir, "T.TCDTX-VR.png"), []byte("png"), 0o644))
+	v, msg := checkVRBaseline(featVR, mapx.Node{Kind: mapx.KindFeature, ID: "app/[topic]/T.feature"}, root, nil, testkit.WithComments(nil))
+	if v != Pass {
+		t.Fatalf("the baseline beside the unit: %v (%s)", v, msg)
+	}
+}

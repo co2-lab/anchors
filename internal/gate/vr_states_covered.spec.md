@@ -1,6 +1,6 @@
 <!-- @anchors
   code: VSCVR
-  updated_at: 2026-12-05
+  updated_at: 2026-12-25
   layer: gate
 -->
 # VRStatesCovered — each state of a visual unit tied to its visual regression, both ways
@@ -63,6 +63,7 @@ its text. A baseline is `<Unit>.{CODE}-VR-S01[-variant].<ext>` beside the unit.
 | `VSCVR-B14` | The states a spec registers are the codes in its States section — whose title may carry a note in parentheses — when it has one; a state code cited elsewhere registers nothing. |
 | `VSCVR-B15` | A `@no-vr` exempts the code its line declares — the first cell of a table row, or the code before the marker — and never a code its reason mentions: "same frame as M03" exempts the row's own state, not M03. |
 | `VSCVR-B12` | A state is exempted from visual regression by `@no-vr: <reason>` on a line that declares it — its heading or its row in a states table. An exemption with no reason does not exempt: the state is still asked, and the failure names it as an exemption with no reason. |
+| `VSCVR-B16` | The unit's path is data, not a pattern: a unit in a route directory named with brackets (`app/help/[topic]/`) finds its baselines beside it like any other. (`checkVRScenariosTested`) |
 
 ## Invariants
 

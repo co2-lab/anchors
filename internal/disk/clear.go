@@ -140,6 +140,7 @@ type Cleared struct {
 }
 
 // ClearedFile is where each removal is recorded.
+// @no-rule: the path of the removals' record, read by the report
 func ClearedFile(root string) string { return filepath.Join(root, ".anchors", "disk-cleared.jsonl") }
 
 // Clear removes the planned places, each confronted again at the moment of removing: still

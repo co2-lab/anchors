@@ -1327,3 +1327,25 @@ func TestTheMapCacheOffIsToldOf(t *testing.T) {
 		t.Errorf("on, nothing: %+v", f)
 	}
 }
+
+func TestSeveralScreenLayersFromOneEntryAreToldOf(t *testing.T) {
+	t.Run("DCTRO-B57: Several screen layers measured from the same entry routes are told of", func(t *testing.T) {})
+	cfg := &config.Config{
+		Layers:     map[string]config.Layer{"app-screen": {Kind: "code", Tags: []string{"screen"}}, "site-page": {Kind: "code", Tags: []string{"screen"}}},
+		Navigation: &config.Navigation{Entry: []string{"Home"}},
+		Gates:      []config.Gate{{Name: "nav-reachable", Check: "nav-reachable"}},
+	}
+	f := checkNavEntryLayers(cfg)
+	if len(f) != 1 || f[0].Check != "nav-entry-layers" || f[0].Severity != Info || !strings.Contains(f[0].Detail, "app-screen, site-page") {
+		t.Errorf("both layers named: %+v", f)
+	}
+	cfg.Navigation.EntryLayers = []string{"site-page"}
+	if f := checkNavEntryLayers(cfg); len(f) != 0 {
+		t.Errorf("declared, nothing: %+v", f)
+	}
+	cfg.Navigation.EntryLayers = nil
+	cfg.Gates = nil
+	if f := checkNavEntryLayers(cfg); len(f) != 0 {
+		t.Errorf("no nav-reachable, nothing: %+v", f)
+	}
+}

@@ -350,6 +350,23 @@ as specs dela como telas.
 
 ---
 
+## `navigation` — por onde cada app é aberto
+
+```yaml
+navigation:
+  entry: [Splash, Home]          # as rotas em que o app abre
+  entry_layers: [site-page]      # as camadas cujas páginas abrem pelo endereço
+```
+
+O [`nav-reachable`](/pt/docs/gates/nav-reachable/) pede a cada tela um caminho a partir de uma
+raiz, pelas tabelas de Saída e pela navegação do código. As raízes de um app são as rotas em que
+ele abre. A página de um site não tem navegação que leve a ela: abre pela URL, então nomeie a
+camada dela em `entry_layers`. Cada tela dessa camada vira raiz, e as telas a que ela leva são
+alcançadas a partir dela. Um nome ali que não é camada de `layers:` impede a configuração de
+carregar.
+
+---
+
 ## `concerns` — os assuntos que todo plano responde
 
 ```yaml

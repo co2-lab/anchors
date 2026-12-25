@@ -1,6 +1,6 @@
 <!-- @anchors
   code: RPSCR
-  updated_at: 2026-12-22
+  updated_at: 2026-12-25
   layer: scan
 -->
 # RepoScan — the repository read as text: which files exist, of which layer, and what each declares
@@ -120,7 +120,7 @@ heuristic decided.
 | `RPSCR-B46` | A dependency that is no import — `@dep[<kind>]: <name>` on the line that calls it — is read with its kind and name, apart from the import flags. (`CodeDep`) |
 | `RPSCR-B47` | A navigation flag may carry `@dormant` with a colon and its reason after it: the call is kept for a feature not turned on, and the flag is read with that reason; a marker with no reason is no dormancy, and the flag stays a plain one. (`Navigation`) |
 | `RPSCR-B48` | A spec's evidence revision is its content without its `@anchors` header, its navigation and change-history sections — in any language of the catalog, or as the project names them — and an Out table under any title, with its blank lines and trailing spaces normalized; each rule it defines has a revision of its definition — its heading and what is under it, its table rows, its bold bullet —, and the rest of what it reads has one of its own. (`EvidenceOf`) |
-| `RPSCR-B49` | Any other file's evidence revision is its content without its `@anchors` header and without its comments, in the syntax the project declares for it — the chain's flags with them —; its line revision keeps every line in place, the header and the lines that were only a comment blank. (`EvidenceOf`) |
+| `RPSCR-B49` | Any other file's evidence revision is its content without its `@anchors` header and without its comments, in the syntax the project declares for it — the chain's flags with them —; its line revision keeps every line in place, the header and the lines that were only a comment blank. (`EvidenceOf`, `ChainFlagOnly`, `StripChainFlag`) |
 | `RPSCR-B50` | `@dep[type]: CODE` on an import line is an import of types only: read with its code and the symbols the import brings, apart from the dependencies that are no import. (`CodeDep`, `TypeDepKind`) |
 | `RPSCR-B51` | The spec sections a project declares with no side effect (`evidence.no_side_effect.sections`) are the ones left out of its evidence, in place of navigation and change history. (`EvidenceOf`) |
 | `RPSCR-B52` | A comment, in the syntax the project declares for the file, is no evidence: a line that is only a comment — a block's inner lines included — is left out and blank in the line revision, and a comment at the end of a line of code leaves the line as its code; a marker inside a string is code. A file whose comments nobody declared is read whole. (`EvidenceOf`) |

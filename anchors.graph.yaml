@@ -2394,7 +2394,7 @@ nodes:
       kept_lines: 4-6,11-137
     - id: cmd/anchors/governance/guide_header.go
       kind: code
-      rev: ca42b9cd53cc
+      rev: 3599b7d8555b
       updated_at: "2026-12-25"
       code: GVGDG
       file_code: GHCGD
@@ -2404,9 +2404,9 @@ nodes:
         - comando
       no_propagation: true
       shared_code: true
-      evidence_rev: 59df2e25d66f
-      line_rev: 017dcdac511a
-      kept_lines: 4-6,14-306
+      evidence_rev: 6a72b79222cd
+      line_rev: 8817c5da7dcb
+      kept_lines: 4-6,14-309
     - id: cmd/anchors/governance/guide_journal.go
       kind: code
       rev: 37baead0a5c4
@@ -2461,7 +2461,7 @@ nodes:
       kept_lines: 4-6,9-108
     - id: cmd/anchors/governance/guide_navigation.go
       kind: code
-      rev: dbde164a7152
+      rev: 1b291fe07f20
       updated_at: "2026-12-25"
       code: GVGDG
       file_code: GNCGD
@@ -2469,9 +2469,9 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: f1c15096fa62
-      line_rev: fad18591e43c
-      kept_lines: 4-6,10-103
+      evidence_rev: 3bc9353e64d5
+      line_rev: 9c11569f1f9e
+      kept_lines: 4-6,10-107
     - id: cmd/anchors/governance/guide_operations.go
       kind: code
       rev: 32815036dba0
@@ -8146,8 +8146,8 @@ nodes:
       kept_lines: 4,15-28,44-45,52-58,61-65,67-73,76-84,86-94,96-100,102-109,113-128,133-142,144-145,147-157,159-160,166-167,171-174,176-177,182-188,190-193,196-197,200-203,205-206,211-244,246-249,252-258,260-280,282-288,290-296,298-301,303-307,311-315,318-328,330-334,336-346,350-353,355-358,361-364,368-388,393-407,409-440,446-447,454-455,461-478,481-492,494-509
     - id: internal/code/code.spec.md
       kind: spec
-      rev: f2f97fd514df
-      updated_at: "2026-12-24"
+      rev: b1ab31166345
+      updated_at: "2026-12-25"
       code: CDGNC
       file_code: CDGNC
       layer: spec
@@ -8160,8 +8160,8 @@ nodes:
           to: 461ec93a324c
           reason: the spec's Dependencies table moved to the code's @dep flags
           at: "2026-10-08"
-      evidence_rev: 660acaf6c759
-      rule_revs: {CDGNC-B01: 06f43138131e, CDGNC-B02: 62dde5a6193c, CDGNC-B03: a86356afef6a, CDGNC-B04: bde3186c227d, CDGNC-B05: 50deb50fb640, CDGNC-B06: 0391cbe51e90, CDGNC-B07: 09db894aa8d4, CDGNC-B08: 0d232f987ebb, CDGNC-B09: 24c8c8c16135, CDGNC-B10: 297407a74c66, CDGNC-B11: 4da2f0f42078, CDGNC-B12: 81ac8158d7df, CDGNC-B13: 386e34dab31c, CDGNC-B14: 5e07691c42d3, CDGNC-B15: cd4bc4445373, CDGNC-B16: ad01b5f23c7c, CDGNC-B17: 66f058b19523, CDGNC-I01: 62b3e6612dad, CDGNC-X01: e56e46029f85}
+      evidence_rev: aefdb5c81a70
+      rule_revs: {CDGNC-B01: 06f43138131e, CDGNC-B02: 62dde5a6193c, CDGNC-B03: a86356afef6a, CDGNC-B04: bde3186c227d, CDGNC-B05: 50deb50fb640, CDGNC-B06: 0391cbe51e90, CDGNC-B07: 09db894aa8d4, CDGNC-B08: 0d232f987ebb, CDGNC-B09: 24c8c8c16135, CDGNC-B10: 297407a74c66, CDGNC-B11: 4da2f0f42078, CDGNC-B12: 81ac8158d7df, CDGNC-B13: 386e34dab31c, CDGNC-B14: 5e07691c42d3, CDGNC-B15: cd4bc4445373, CDGNC-B16: ad01b5f23c7c, CDGNC-B17: a647b6e09ef1, CDGNC-I01: 62b3e6612dad, CDGNC-X01: e56e46029f85}
       rest_rev: 0c2a636a8faa
     - id: internal/code/code_test.go
       kind: test
@@ -8469,7 +8469,7 @@ nodes:
       kept_lines: 7-747
     - id: internal/config/config.go
       kind: code
-      rev: a7443e5c6b5f
+      rev: ffe2648b83aa
       updated_at: "2026-12-25"
       code: CNFGO
       file_code: CNCNC
@@ -8477,9 +8477,9 @@ nodes:
       tags:
         - nucleo
         - config
-      evidence_rev: 488321ec5c86
-      line_rev: 06749475f180
-      kept_lines: 4-29,31-32,36,45,49-50,68-69,80-81,95-96,102-103,120-124,126,129,131,133,136-139,143,146,150,153,159,162,165-168,174,180-182,185,188,192,195,197,201,204,208,219,223,227,230,235,239,243,247,252,256,262,265,269,273,276,279,282,286,289,291,293,295,298,301,304,311,315,327-328,333-334,336,340,344-345,347-348,351-352,354-356,358,364-366,368-369,379-380,387-389,407,417-418,422-423,427-428,439-440,449,458,468,484,487,489-491,497-503,509-515,521-524,526-529,531-541,545-547,554-557,563-576,578-587,598,601,604,608,612,617-619,638-639,642,644,649,655,659-661,675-676,684-700,703-726,729-730,732-746,751-754,766-767,778-780,793-807,809-817,820-823,856-857,863-864,886-887,889-890,899-902,906-911,919-927,933-941,944-963,966,972,976,981-983,990-991,1005-1007,1020-1022,1034,1038,1041,1045,1050-1052,1055-1056,1067-1068,1075-1076,1085-1086,1098-1099,1103-1104,1116-1119,1126-1127,1138-1139,1144-1145,1149-1150,1154-1155,1161-1162,1166-1167,1185-1186,1205-1206,1213-1214,1220-1221,1227,1232-1233,1240-1241,1246-1247,1254,1257-1258,1264-1265,1270-1271,1275-1276,1287-1288,1293-1294,1298-1300,1302-1304,1307-1309,1311-1314,1319,1322-1324,1327-1337,1340-1387,1389-1392,1397-1399,1401-1406,1408-1414,1416-1427,1431-1464,1466-1482,1487-1501,1503,1505-1507,1510-1520,1522-1533,1535-1539,1542-1543,1546-1562,1564-1578,1581-1582,1584-1590,1592-1596,1599-1612,1616-1629,1632-1635,1637,1641,1644-1646,1653-1664,1666-1667,1670-1671,1675-1676,1679-1680,1683-1684,1686,1689,1693,1698-1700,1702-1710,1715-1726,1732,1734,1736-1738,1746-1754,1756-1762,1773-1787,1790-1801,1803-1807,1810-1811,1814-1815,1818-1819,1823,1826-1827,1830,1833,1837,1840,1843,1846,1849,1853-1854,1858,1861,1863,1865,1868,1871,1874-1877,1885,1891,1895,1898,1901,1904,1909,1917,1930,1935,1939-1941,1950,1962,1968-1969,1975,1979,1982,1992-1993,2019,2023,2026-2027,2059,2078-2079,2108-2109,2118-2119,2134-2135,2139-2140,2158-2160,2163-2169,2180-2181,2187-2202,2205,2208,2219,2221-2223,2229-2232,2239-2243,2249-2250,2252-2253,2259-2260,2263-2264,2266-2270,2275-2282,2285-2299,2302-2313,2317-2341,2348-2363,2368-2369,2372-2404,2406-2407,2409-2414,2437-2441,2444-2458,2471-2577,2580-2584,2591-2596,2598-2599,2605-2625,2629-2635,2637-2638,2640-2641,2663-2688,2693-2724,2731-2737,2740-2759,2774-2994,3016-3045,3047-3049,3052-3057,3062-3070,3074-3097,3100-3133,3135,3138-3144,3147-3157,3161-3168,3170-3176,3180,3182,3188,3204,3210,3214-3216,3231,3240,3244,3247,3259,3266,3272,3277-3278,3281,3285,3288,3291,3297-3299,3301,3303,3305,3308-3310,3313-3324,3326-3332,3344-3368,3373-3398,3402-3409,3414-3431,3433-3434,3447-3453,3470-3484,3491-3492,3498-3499,3505-3506,3511-3522,3526,3528,3530-3532,3536-3550,3554-3571,3573,3576,3579,3583,3586-3588,3590-3591,3593-3599,3601-3610,3612,3614-3616,3621-3637,3639-3642,3646-3650,3653-3654,3657-3663,3667-3673,3676-3680,3683-3684,3687,3690,3693,3696,3699,3701-3704,3707-3716,3721-3739,3741,3743-3745,3752,3754-3755,3758-3759,3762-3763,3765-3769,3773-3785,3788-3792,3799-3801,3805-3809,3812-3850,3852-3858,3865-3881,3883-3914,3920-3954,3957-3975,3979-4002,4005-4011,4013-4025,4028-4034,4038-4050,4052,4054,4057-4059,4063,4066,4068,4071-4073,4075-4080,4083-4104,4106-4130,4132-4138,4142-4146,4148-4154,4159-4164,4166,4168,4171,4174-4176,4179-4220,4223-4234,4238-4243,4246-4251,4253-4263,4267-4290,4292-4293,4295-4303,4306-4326,4329-4333,4335-4349,4351-4361,4363-4377,4381-4384,4387-4393,4396-4406,4409-4410,4412-4421,4423,4425-4427,4430-4436,4438,4440,4443,4445,4447-4449,4451-4454,4457-4462,4467-4510,4512,4517-4519,4521-4524,4526-4529,4531-4537,4539-4544,4546-4559
+      evidence_rev: 94fd856db6ee
+      line_rev: 760b6dc431ec
+      kept_lines: 4-29,31-32,36,45,49-50,68-69,80-81,95-96,102-103,120-124,126,129,131,133,136-139,143,146,150,153,159,162,165-168,174,180-182,185,188,192,195,197,201,204,208,219,223,227,230,235,239,243,247,252,256,262,265,269,273,276,279,282,286,289,291,293,295,298,301,304,311,315,327-328,333-334,336,340,344-345,347-348,351-352,354-356,358,364-366,368-369,379-380,387-389,407,417-418,422-423,427-428,439-440,449,458,468,484,487,489-491,497-503,509-515,521-524,526-529,531-541,545-547,554-557,563-576,578-587,598,601,604,608,612,617-619,638-639,642,644,649,655,659-661,675-676,684-700,703-726,729-730,732-746,751-754,766-767,778-780,793-807,809-817,820-823,856-857,863-864,886-887,889-890,899-902,906-911,919-927,933-941,944-963,966,972,976,981-983,990-991,1005-1007,1020-1022,1034,1038,1041,1045,1050-1052,1055-1056,1067-1068,1075-1076,1085-1086,1098-1099,1103-1104,1116-1119,1126-1127,1138-1139,1144-1145,1149-1150,1154-1155,1161-1162,1166-1167,1185-1186,1205-1206,1213-1214,1220-1221,1227,1232-1233,1240-1241,1246-1247,1254,1257-1258,1264-1265,1270-1271,1275-1276,1287-1288,1293-1294,1298-1300,1302-1304,1307-1309,1311-1314,1319,1322-1324,1327-1337,1340-1387,1389-1392,1397-1399,1401-1406,1408-1414,1416-1427,1431-1464,1466-1482,1487-1501,1503,1505-1507,1510-1520,1522-1533,1535-1539,1542-1543,1546-1562,1564-1578,1581-1582,1584-1590,1592-1596,1599-1612,1616-1629,1632-1635,1637,1641,1644-1646,1653-1664,1666-1667,1670-1671,1675-1676,1679-1680,1683-1684,1686,1689,1693,1698-1700,1702-1710,1715-1726,1732,1734,1736-1738,1746-1754,1756-1762,1773-1787,1790-1801,1803-1807,1810-1811,1814-1815,1818-1819,1823,1826-1827,1830,1833,1837,1840,1843,1846,1849,1853-1854,1858,1861,1863,1865,1868,1871,1874-1877,1885,1891,1895,1898,1901,1904,1909,1917,1930,1935,1939-1941,1950,1962,1968-1969,1975,1979,1982,1992-1993,2019,2023,2026-2027,2059,2078-2079,2108-2109,2118-2119,2134-2135,2139-2140,2158-2160,2163-2169,2180-2181,2187-2202,2205,2208,2219,2221-2223,2229-2232,2239-2243,2249-2250,2252-2253,2259-2260,2263-2264,2266-2270,2275-2282,2285-2299,2302-2313,2317-2341,2348-2363,2368-2369,2372-2404,2406-2407,2409-2414,2437-2441,2444-2458,2471-2580,2583-2587,2594-2599,2601-2602,2608-2628,2632-2638,2640-2641,2643-2644,2666-2691,2696-2727,2734-2740,2743-2762,2777-2997,3019-3048,3050-3052,3055-3060,3065-3073,3077-3100,3103-3136,3138,3141-3147,3150-3160,3164-3171,3173-3179,3183,3185,3191,3207,3213,3217-3219,3234,3243,3247,3250,3262,3269,3275,3280-3281,3284,3288,3291,3294,3300-3302,3304,3306,3308,3311-3313,3316-3327,3329-3335,3347-3371,3376-3401,3405-3412,3417-3434,3436-3437,3450-3456,3473-3487,3494-3495,3501-3502,3508-3509,3514-3525,3529,3531,3533-3535,3539-3553,3557-3574,3576,3579,3582,3586,3589-3591,3593-3594,3596-3602,3604-3613,3615,3617-3619,3624-3640,3642-3645,3649-3653,3656-3657,3660-3666,3670-3676,3679-3683,3686-3687,3690,3693,3696,3699,3702,3704-3707,3710-3719,3724-3742,3744,3746,3750-3752,3754-3765,3772,3774-3775,3778-3779,3782-3783,3785-3789,3793-3805,3808-3812,3819-3821,3825-3829,3832-3870,3872-3878,3885-3901,3903-3934,3940-3974,3977-3995,3999-4022,4025-4031,4033-4045,4048-4054,4058-4070,4072,4074,4077-4079,4083,4086,4088,4091-4093,4095-4100,4103-4124,4126-4150,4152-4158,4162-4166,4168-4174,4179-4184,4186,4188,4191,4194-4196,4199-4240,4243-4254,4258-4263,4266-4271,4273-4283,4287-4310,4312-4313,4315-4323,4326-4346,4349-4353,4355-4369,4371-4381,4383-4397,4401-4404,4407-4413,4416-4426,4429-4430,4432-4441,4443,4445-4447,4450-4456,4458,4460,4463,4465,4467-4469,4471-4474,4477-4482,4487-4530,4532,4537-4539,4541-4544,4546-4549,4551-4557,4559-4564,4566-4579
       coverage_directives: 1d9440f3725f
       resources:
         - db:transactions`).
@@ -8616,8 +8616,8 @@ nodes:
       kept_lines: 4-16,27,31-32,36-39,43-318
     - id: internal/config/dialect_pattern.go
       kind: code
-      rev: c51963d8ed3b
-      updated_at: "2026-11-18"
+      rev: eb6f90ad8a6e
+      updated_at: "2026-12-25"
       code: DLCTI
       file_code: DLPTD
       layer: config
@@ -8625,8 +8625,8 @@ nodes:
         - nucleo
         - config
       evidence_rev: 05fec0f97425
-      line_rev: b5432af4e799
-      kept_lines: 4-17,32-40,42-43,45-57,59-66,68-72,74-76,79,81,83,85-87,89-108,111-118,121-149,151-170,173-183,185-191,196-234,236-244,246-252,255-267
+      line_rev: ce170019d4cf
+      kept_lines: 4-17,32-40,42-43,45-57,59-66,68-72,74-76,79,81,83,85-87,89-108,111-118,121-149,151-170,173-183,185-191,196-234,236-244,247-253,256-268
     - id: internal/config/dialect_test.go
       kind: test
       rev: 0a8fe9d38d6b
@@ -9898,16 +9898,16 @@ nodes:
       kept_lines: 4-96
     - id: internal/disk/clear.go
       kind: code
-      rev: ee211ba306e5
-      updated_at: "2026-12-10"
+      rev: 39eb0c6ec90c
+      updated_at: "2026-12-25"
       code: DSKIX
       file_code: CLAPC
       layer: apoio
       tags:
         - apoio
       evidence_rev: 7a33e115fc9b
-      line_rev: 299a94f156c6
-      kept_lines: 4-19,21-30,32-36,39-43,49-100,102-113,116-124,126-130,132-141,143-144,149-186,189-195,197-218,220-236,239-276
+      line_rev: cba9607b3ec7
+      kept_lines: 4-19,21-30,32-36,39-43,49-100,102-113,116-124,126-130,132-141,144-145,150-187,190-196,198-219,221-237,240-277
     - id: internal/disk/disk.feature
       kind: feature
       rev: 7bb5a279eb5e
@@ -9985,16 +9985,16 @@ nodes:
       kept_lines: 4,6-10,12-23
     - id: internal/disk/report.go
       kind: code
-      rev: d688f673d5eb
-      updated_at: "2026-12-10"
+      rev: 7b01d34603ac
+      updated_at: "2026-12-25"
       code: DSKIX
       file_code: RPAPR
       layer: apoio
       tags:
         - apoio
       evidence_rev: aa10613070b5
-      line_rev: 2c43de9bc277
-      kept_lines: 4-17,19-32,34-45,47,49-50,52,54-56,58-136,138-188
+      line_rev: 7fa656e7dd1c
+      kept_lines: 4-17,20-33,36-47,49,51-52,54,56-58,60-138,140-190
     - id: internal/doct/anchor.feature
       kind: feature
       rev: 468ab362ecf8
@@ -10802,8 +10802,8 @@ nodes:
       kept_lines: 4-18,23-24,32-33,35-44,55-58,64-65,82-85,90-91,93-94,99-102,106-116,119-120,124-140,143-164,170-192,197-213,221-222,224-240,242-253,256-267,270-281,283-294
     - id: internal/flowx/build.spec.md
       kind: spec
-      rev: 78436ea529db
-      updated_at: "2026-12-22"
+      rev: 1984250b0ec7
+      updated_at: "2026-12-25"
       code: FLBLF
       file_code: FLBLF
       layer: spec
@@ -10811,8 +10811,8 @@ nodes:
       tags:
         - spec
         - apoio
-      evidence_rev: fc19f5a4f181
-      rule_revs: {FLBLF-B01: 48922f372b5e, FLBLF-B02: b2447d1dc2c4, FLBLF-B03: cfd55c811a5a, FLBLF-B04: 60b8bc24b04e, FLBLF-B05: f3f733c28c93, FLBLF-B06: 79bb0bb26f41, FLBLF-B07: e71081124218, FLBLF-B08: 2dad8fa7ed6b, FLBLF-B09: f46ba35434b2, FLBLF-B10: e28cc3bd85b1, FLBLF-B11: 54cb71a3bd18, FLBLF-B12: 5c78e57dfdde, FLBLF-E01: 3eb115fa5c36}
+      evidence_rev: d3995f4e9e45
+      rule_revs: {FLBLF-B01: 48922f372b5e, FLBLF-B02: b2447d1dc2c4, FLBLF-B03: cfd55c811a5a, FLBLF-B04: 60b8bc24b04e, FLBLF-B05: f3f733c28c93, FLBLF-B06: 79bb0bb26f41, FLBLF-B07: e71081124218, FLBLF-B08: 2dad8fa7ed6b, FLBLF-B09: 19e95ed70e93, FLBLF-B10: e28cc3bd85b1, FLBLF-B11: 54cb71a3bd18, FLBLF-B12: 5c78e57dfdde, FLBLF-E01: 3eb115fa5c36}
       rest_rev: 115e003c0f7e
     - id: internal/flowx/build_test.go
       kind: test
@@ -13024,8 +13024,8 @@ nodes:
       kept_lines: 4,10-29,31-39,44-46,48-49,58-61,65-66,69-70,73,82,91,95,98,107-109,117-125,133-139,142-145,151-153,156-158,163-182,189-192,196-199,205-208,215,217-220,223,226,229-232,234-244,247-251,256-287,291-318,321-327,329-330,333-334,336-337,339-340,342-348,351-352,358-379,385-394,399-421,428-432,435-438,448-457,459-463,465-482,486-502,507-517,519-523,525-534,543-551,556,563-583,587-590,602-604,609-620,623-624,626-636,641-650,657-663,665-668,671-676,680-681,686-687,692-693,696-710,713-718,721-728,733-737,739-756,760-769,771-772,774-775,780-783,785-794
     - id: internal/gate/gate.spec.md
       kind: spec
-      rev: 1b88872444c6
-      updated_at: "2026-12-12"
+      rev: 30e45fa5f218
+      updated_at: "2026-12-25"
       code: GTENG
       file_code: GTENG
       layer: spec
@@ -13033,8 +13033,8 @@ nodes:
       tags:
         - spec
         - gate
-      evidence_rev: 9d8375b6d76c
-      rule_revs: {GTENG-B01: aa24fe2171ad, GTENG-B02: 2c1cf43f428a, GTENG-B03: efa65a5b93b6, GTENG-B04: 77ba528d17e4, GTENG-B05: 9e23c38860a9, GTENG-B06: 0d7668a5421a, GTENG-B07: d1bb508a57b0, GTENG-B08: 00ec41ba8aff, GTENG-B09: 8af839b04c62, GTENG-B10: ff8b507b8cb7, GTENG-B11: a5c4f8ab4c6d, GTENG-B12: d7864e61e6c2, GTENG-B13: 00ff12faaaa7, GTENG-B14: 731cc9ea5195, GTENG-B15: 78b6c5c2ddfa, GTENG-B16: 02bee6a8838c, GTENG-B17: a14450d35eef, GTENG-B18: 5d7a5ce87391, GTENG-B19: 1ffb75f8d406, GTENG-B20: 7f99337b1ed2, GTENG-B21: 319b010ef6f2, GTENG-B22: d4d088a5fdc2, GTENG-B23: e07dbebd1126, GTENG-B24: 65410ac8ab29, GTENG-B25: 10e8d020ab6b, GTENG-B26: 098c21d7d627, GTENG-B27: 693312adad32, GTENG-B28: 1f2cb4338406, GTENG-B29: 01587bdea176, GTENG-B30: 7a7c39c7a21a, GTENG-B31: 13cfcb6ca365, GTENG-B32: 9402d745f4fb, GTENG-B33: 4aec78e1ec48, GTENG-B34: 487e97a418d0, GTENG-B35: fd6f0e8dac5f, GTENG-B36: 74d133efde80, GTENG-B37: a5d8d1d71712, GTENG-B38: 71b435d20d44, GTENG-B39: 5d8708e3feb5, GTENG-B40: f835a687fee9, GTENG-B41: de02fe9462bf, GTENG-B42: 673e3bb3d218, GTENG-B43: 80bbabbe582d, GTENG-B44: d09ac0f91225, GTENG-B45: 079593e1fecb, GTENG-B46: 76154d0dc3b4, GTENG-B47: c30a6bb3500a, GTENG-E01: 3e6b1bb5900b, GTENG-E02: 3e4ccdea676a, GTENG-I01: "867133229826", GTENG-I02: f75b3d03b6f9, GTENG-I03: f0c283fd625b, GTENG-I04: c6d3a243de1e, GTENG-I05: 7cf98ad0da6b, GTENG-R0001: 599f6b49b5fe, GTENG-X01: 6c315545cf86, GTENG-X02: 1abf8aed7542, GTENG-X03: 5b122c7c55d4}
+      evidence_rev: 538966e8e93d
+      rule_revs: {GTENG-B01: aa24fe2171ad, GTENG-B02: 2c1cf43f428a, GTENG-B03: efa65a5b93b6, GTENG-B04: 77ba528d17e4, GTENG-B05: 9e23c38860a9, GTENG-B06: 0d7668a5421a, GTENG-B07: d1bb508a57b0, GTENG-B08: 00ec41ba8aff, GTENG-B09: 8af839b04c62, GTENG-B10: ff8b507b8cb7, GTENG-B11: a5c4f8ab4c6d, GTENG-B12: d7864e61e6c2, GTENG-B13: 00ff12faaaa7, GTENG-B14: 731cc9ea5195, GTENG-B15: 78b6c5c2ddfa, GTENG-B16: 02bee6a8838c, GTENG-B17: a14450d35eef, GTENG-B18: 5d7a5ce87391, GTENG-B19: 1ffb75f8d406, GTENG-B20: 7f99337b1ed2, GTENG-B21: 319b010ef6f2, GTENG-B22: d4d088a5fdc2, GTENG-B23: e07dbebd1126, GTENG-B24: 65410ac8ab29, GTENG-B25: 10e8d020ab6b, GTENG-B26: 4f0db5bc7b96, GTENG-B27: 693312adad32, GTENG-B28: 1f2cb4338406, GTENG-B29: 01587bdea176, GTENG-B30: 7a7c39c7a21a, GTENG-B31: 13cfcb6ca365, GTENG-B32: 9402d745f4fb, GTENG-B33: 4aec78e1ec48, GTENG-B34: 487e97a418d0, GTENG-B35: fd6f0e8dac5f, GTENG-B36: 74d133efde80, GTENG-B37: a5d8d1d71712, GTENG-B38: 71b435d20d44, GTENG-B39: 5d8708e3feb5, GTENG-B40: f835a687fee9, GTENG-B41: de02fe9462bf, GTENG-B42: 673e3bb3d218, GTENG-B43: 80bbabbe582d, GTENG-B44: d09ac0f91225, GTENG-B45: 079593e1fecb, GTENG-B46: 76154d0dc3b4, GTENG-B47: c30a6bb3500a, GTENG-E01: 3e6b1bb5900b, GTENG-E02: 3e4ccdea676a, GTENG-I01: "867133229826", GTENG-I02: f75b3d03b6f9, GTENG-I03: f0c283fd625b, GTENG-I04: c6d3a243de1e, GTENG-I05: 7cf98ad0da6b, GTENG-R0001: 599f6b49b5fe, GTENG-X01: 6c315545cf86, GTENG-X02: 1abf8aed7542, GTENG-X03: 5b122c7c55d4}
       rest_rev: 03ffe2e3416b
     - id: internal/gate/gate_test.go
       kind: test
@@ -13726,7 +13726,7 @@ nodes:
       kept_lines: 4-14,17-115
     - id: internal/gate/nav_chain.feature
       kind: feature
-      rev: 78fd55089613
+      rev: 3710fc5dcc49
       updated_at: "2026-12-25"
       code: NCGNV
       file_code: NCFNV
@@ -13734,12 +13734,12 @@ nodes:
       tags:
         - feature
         - gate
-      evidence_rev: 3a8cbf1161cb
-      line_rev: 3db4976d3d02
-      kept_lines: 6-69
+      evidence_rev: 9ff4e8bccfac
+      line_rev: 6ed0b2307790
+      kept_lines: 6-75
     - id: internal/gate/nav_chain.go
       kind: code
-      rev: 4bb4666c7631
+      rev: 896afad1c15e
       updated_at: "2026-12-25"
       code: NCGNV
       file_code: NCGNA
@@ -13747,12 +13747,12 @@ nodes:
       tags:
         - regra
         - gate
-      evidence_rev: 3fef1dbff4db
-      line_rev: 015dca2ba744
-      kept_lines: 4-20,32,34-43,45-49,53-67,69-115,117-129,131-181,187-207,209-212,214-222,224-237,239-244,247-278,281-328,335-362,366-370,378-390,393-451,456-481,484-511,516-533,536-545,548-589,591-598,600-631,634-667,669-690,694-714,717-738,740-753,756-778,784-800,803-806,809-847
+      evidence_rev: 930eb7927b1b
+      line_rev: a6efabf74c68
+      kept_lines: 4-21,33,35-45,47-51,55-69,71-117,119-131,133-183,189-209,211-214,216-224,226-239,241-246,249-280,283-330,337-364,368-372,380-392,395-453,458-483,486-513,518-535,538-547,550-591,593-600,602-633,636-669,671-692,696-716,719-726,728-747,749-762,765-787,793-809,812-815,818-856
     - id: internal/gate/nav_chain.spec.md
       kind: spec
-      rev: dd35160ab73d
+      rev: ac2e590a6b5a
       updated_at: "2026-12-25"
       code: NCGNV
       file_code: NCGNV
@@ -13761,21 +13761,21 @@ nodes:
       tags:
         - spec
         - gate
-      evidence_rev: 4b1d6135fac6
-      rule_revs: {NCGNV-B01: c30d01e13731, NCGNV-B02: fabcf0adbf27, NCGNV-B03: 39dabea27bb7, NCGNV-B04: ebc9499925f9, NCGNV-B05: b0ffd5f45c1b, NCGNV-B06: f1e63e6208b5, NCGNV-B07: 93d4fbc947d8, NCGNV-B08: c067076a19cc, NCGNV-B09: 3414a18f5367, NCGNV-B10: 64984b0f7fef}
+      evidence_rev: 3d631c14fc9c
+      rule_revs: {NCGNV-B01: c30d01e13731, NCGNV-B02: fabcf0adbf27, NCGNV-B03: 39dabea27bb7, NCGNV-B04: ebc9499925f9, NCGNV-B05: b0ffd5f45c1b, NCGNV-B06: f1e63e6208b5, NCGNV-B07: 93d4fbc947d8, NCGNV-B08: c067076a19cc, NCGNV-B09: 3414a18f5367, NCGNV-B10: 64984b0f7fef, NCGNV-B11: e2f79f282085}
       rest_rev: 297ed0ea7866
     - id: internal/gate/nav_chain_test.go
       kind: test
-      rev: 8090543e5a92
+      rev: 5672f7a12d9c
       updated_at: "2026-12-25"
       code: NCGNV
       file_code: NCTNV
       layer: teste
       tags:
         - test
-      evidence_rev: e42cc5bac1ad
-      line_rev: 00550d4934bf
-      kept_lines: 4-23,26-155,157-174,176-217,220-291,293-317,319-329
+      evidence_rev: d6e52dee771d
+      line_rev: 167a4aeaef6a
+      kept_lines: 4-23,26-155,157-174,176-217,220-291,293-317,319-368
     - id: internal/gate/obligation_honored.feature
       kind: feature
       rev: 0c76e7b3e643
@@ -15457,34 +15457,34 @@ nodes:
       rest_rev: 09408cf5acf5
     - id: internal/gate/rule_implemented.feature
       kind: feature
-      rev: ded8ea9075c9
-      updated_at: "2026-11-18"
+      rev: 952b643fca27
+      updated_at: "2026-12-25"
       code: RLIMR
       file_code: RIFRL
       layer: feature
       tags:
         - feature
         - gate
-      evidence_rev: 5f71f476be02
-      line_rev: 1e7133e0187d
-      kept_lines: 7-100
+      evidence_rev: 90cc6c1ad353
+      line_rev: b0b93078fb61
+      kept_lines: 7-106
     - id: internal/gate/rule_implemented.go
       kind: code
-      rev: 9c24ee53fa95
-      updated_at: "2026-12-05"
+      rev: 3782f5af6b5e
+      updated_at: "2026-12-25"
       code: RLIMR
       file_code: RIGRL
       layer: gate
       tags:
         - regra
         - gate
-      evidence_rev: f2fc6211630d
-      line_rev: 1484b6a5c829
-      kept_lines: 4-18,54-67,70-77,84-96,117-134,165-167,182-187,190-211,215-222,227-237,241-254,257-270,273-292,296-304,307-311
+      evidence_rev: 7eda942c30ab
+      line_rev: 51074a7740c1
+      kept_lines: 4-18,54-67,70-71,75-85,92-104,125-142,173-175,190-195,198-219,223-230,235-245,249-262,265-278,283-320,324-332,335-339
     - id: internal/gate/rule_implemented.spec.md
       kind: spec
-      rev: 54c23cb5cc51
-      updated_at: "2026-11-18"
+      rev: 554ffbf6becd
+      updated_at: "2026-12-25"
       code: RLIMR
       file_code: RLIMR
       layer: spec
@@ -15492,21 +15492,21 @@ nodes:
       tags:
         - spec
         - gate
-      evidence_rev: a6a34f3ce297
-      rule_revs: {RLIMR-B01: 819eea8be08b, RLIMR-B02: 8d5b9eb9b61d, RLIMR-B03: d54b15d102c4, RLIMR-B04: acd8dbd17c00, RLIMR-B05: 5474e02e4a99, RLIMR-B06: 16d071cf7520, RLIMR-B07: 62a5af02c3db, RLIMR-E01: 4bb30a536574, RLIMR-I01: "554621193e00", RLIMR-I02: 4a596f0d9455, RLIMR-X01: 23114c4b5482, RLIMR-X02: 7001d69f9afd}
+      evidence_rev: 36ddcc4b7394
+      rule_revs: {RLIMR-B01: 819eea8be08b, RLIMR-B02: 8d5b9eb9b61d, RLIMR-B03: d54b15d102c4, RLIMR-B04: acd8dbd17c00, RLIMR-B05: 5474e02e4a99, RLIMR-B06: 16d071cf7520, RLIMR-B07: 62a5af02c3db, RLIMR-B08: f09757e8d94d, RLIMR-E01: 4bb30a536574, RLIMR-I01: "554621193e00", RLIMR-I02: 4a596f0d9455, RLIMR-X01: 23114c4b5482, RLIMR-X02: 7001d69f9afd}
       rest_rev: 910e11273395
     - id: internal/gate/rule_implemented_test.go
       kind: test
-      rev: f9356df4873b
-      updated_at: "2026-11-18"
+      rev: 5254697dac52
+      updated_at: "2026-12-25"
       code: RLIMR
       file_code: RITRL
       layer: teste
       tags:
         - test
-      evidence_rev: 0f5c512a469c
-      line_rev: 5c29563f6d91
-      kept_lines: 4-17,20-31,37-38,42-64,68-96,99-104,108-122,125-139,147-154,156-159,161-170,173-186,193-204,206-209,211-215,217-229,233-247,254-268,270-275,279-296,299-301,303-310,314-365,367-370
+      evidence_rev: 7ac9aac40356
+      line_rev: 1a05647b6df9
+      kept_lines: 4-17,20-31,37-38,42-64,68-96,99-104,108-122,125-139,147-154,156-159,161-170,173-186,193-204,206-209,211-215,217-229,233-247,254-268,270-275,279-296,299-301,303-310,314-365,367-386
     - id: internal/gate/rule_test.go
       kind: test
       rev: 845493ec094c
@@ -17053,34 +17053,34 @@ nodes:
       kept_lines: 4-16,19-98
     - id: internal/gate/vr_baseline.feature
       kind: feature
-      rev: 312234fcd568
-      updated_at: "2026-12-10"
+      rev: 03af49b260de
+      updated_at: "2026-12-25"
       code: VRBSV
       file_code: VBFVR
       layer: feature
       tags:
         - feature
         - gate
-      evidence_rev: ed1cb054e751
-      line_rev: c1f188734e5a
-      kept_lines: 7-98
+      evidence_rev: dcdb9bddfe27
+      line_rev: 6033db74a877
+      kept_lines: 7-104
     - id: internal/gate/vr_baseline.go
       kind: code
-      rev: 5021cea66e02
-      updated_at: "2026-12-10"
+      rev: 94ccb47691df
+      updated_at: "2026-12-25"
       code: VRBSV
       file_code: VBGVR
       layer: gate
       tags:
         - regra
         - gate
-      evidence_rev: 83cb04fd9057
-      line_rev: 5963af0e912f
-      kept_lines: 4-18,44-55,59-73,85-93,96-104,106,111-121
+      evidence_rev: eddbc0651435
+      line_rev: dbb5c4231222
+      kept_lines: 4-18,44-55,59-60,62-74,86-94,97-105,107,112-122
     - id: internal/gate/vr_baseline.spec.md
       kind: spec
-      rev: 98fe4328cc11
-      updated_at: "2026-12-10"
+      rev: 35957f191b4a
+      updated_at: "2026-12-25"
       code: VRBSV
       file_code: VRBSV
       layer: spec
@@ -17088,51 +17088,51 @@ nodes:
       tags:
         - spec
         - gate
-      evidence_rev: 9ca80a7c4d5f
-      rule_revs: {VRBSV-B01: fe5929f6cbd6, VRBSV-B02: 49bdf8e861dc, VRBSV-B03: 6dd8b9fd4cbd, VRBSV-B04: 11425b4d60fe, VRBSV-B05: 6379483c2718, VRBSV-B06: 5bd5e3eaa849, VRBSV-B07: 9688ea3c29a7, VRBSV-B08: c2e7553c5f19, VRBSV-B09: "554789446001", VRBSV-B10: 4e523160bbd3, VRBSV-I01: 52a8a8288ba6, VRBSV-I02: 7295c2f2c910, VRBSV-X01: 8fbff87cd28e, VRBSV-X02: 175cbf6aeada}
+      evidence_rev: 1df2f0f7c362
+      rule_revs: {VRBSV-B01: fe5929f6cbd6, VRBSV-B02: 49bdf8e861dc, VRBSV-B03: 6dd8b9fd4cbd, VRBSV-B04: 11425b4d60fe, VRBSV-B05: 6379483c2718, VRBSV-B06: 5bd5e3eaa849, VRBSV-B07: 9688ea3c29a7, VRBSV-B08: c2e7553c5f19, VRBSV-B09: "554789446001", VRBSV-B10: 4e523160bbd3, VRBSV-B11: d4b597e19563, VRBSV-I01: 52a8a8288ba6, VRBSV-I02: 7295c2f2c910, VRBSV-X01: 8fbff87cd28e, VRBSV-X02: 175cbf6aeada}
       rest_rev: eb5c4e584565
     - id: internal/gate/vr_baseline_test.go
       kind: test
-      rev: ea269976757f
-      updated_at: "2026-12-10"
+      rev: e256cf70b862
+      updated_at: "2026-12-25"
       code: VRBSV
       file_code: VBTVR
       layer: teste
       tags:
         - test
-      evidence_rev: a25a3155071a
-      line_rev: 00ef95836d2c
-      kept_lines: 4-37,40-59,64-81,83-88,92-151,153-174,176-222
+      evidence_rev: "1638801080e7"
+      line_rev: 2923ef8ec2dc
+      kept_lines: 4-37,40-59,64-81,83-88,92-151,153-174,176-234
     - id: internal/gate/vr_states_covered.feature
       kind: feature
-      rev: 140ef880b299
-      updated_at: "2026-12-05"
+      rev: 00ab1c8c748a
+      updated_at: "2026-12-25"
       code: VSCVR
       file_code: VSCFV
       layer: feature
       tags:
         - feature
         - gate
-      evidence_rev: 1c1938342e8a
-      line_rev: 811791249deb
-      kept_lines: 7-131
+      evidence_rev: d5d96d6407af
+      line_rev: ebab028d9144
+      kept_lines: 7-137
     - id: internal/gate/vr_states_covered.go
       kind: code
-      rev: 1989c563eda2
-      updated_at: "2026-12-10"
+      rev: 6f4873b56fd6
+      updated_at: "2026-12-25"
       code: VSCVR
       file_code: VSCGV
       layer: gate
       tags:
         - regra
         - gate
-      evidence_rev: ccffef9e7080
-      line_rev: 71c5eca64ad9
+      evidence_rev: c5969ff9c901
+      line_rev: 0c01079e9cc1
       kept_lines: 4-19,21-22,41,43-54,56-59,62-73,76-125,129-143,151-177,179-208,210-246,248-267,270-286,290-296,298-311,313-314,318-328,333-350,353-384
     - id: internal/gate/vr_states_covered.spec.md
       kind: spec
-      rev: "893213819014"
-      updated_at: "2026-12-05"
+      rev: 1b80bba7b4b4
+      updated_at: "2026-12-25"
       code: VSCVR
       file_code: VSCVR
       layer: spec
@@ -17140,21 +17140,21 @@ nodes:
       tags:
         - spec
         - gate
-      evidence_rev: f34074b8fe79
-      rule_revs: {VSCVR-B01: e85e9da05a72, VSCVR-B02: 8b4155f7f528, VSCVR-B03: b81ec5dde2cb, VSCVR-B04: e4e6f36f7e2f, VSCVR-B05: 729ca942a06b, VSCVR-B06: 29f4415c2e7b, VSCVR-B07: 2cf831f5c160, VSCVR-B08: 7682ad0f47d2, VSCVR-B09: c27e4e1e2662, VSCVR-B10: ecb149bffcf5, VSCVR-B11: 0460a5496798, VSCVR-B12: 42951f5b9e7b, VSCVR-B13: b2e524368fc4, VSCVR-B14: 931571a75b5c, VSCVR-B15: 98e889a8fc7e, VSCVR-E01: 7aee849008c6, VSCVR-E02: 50c6b6747b61, VSCVR-E03: d82b3e375368, VSCVR-E04: 4d87beb57ca5, VSCVR-I01: 67ca5b684be2}
+      evidence_rev: c74758b3b2c8
+      rule_revs: {VSCVR-B01: e85e9da05a72, VSCVR-B02: 8b4155f7f528, VSCVR-B03: b81ec5dde2cb, VSCVR-B04: e4e6f36f7e2f, VSCVR-B05: 729ca942a06b, VSCVR-B06: 29f4415c2e7b, VSCVR-B07: 2cf831f5c160, VSCVR-B08: 7682ad0f47d2, VSCVR-B09: c27e4e1e2662, VSCVR-B10: ecb149bffcf5, VSCVR-B11: 0460a5496798, VSCVR-B12: 42951f5b9e7b, VSCVR-B13: b2e524368fc4, VSCVR-B14: 931571a75b5c, VSCVR-B15: 98e889a8fc7e, VSCVR-B16: c492c6c2f771, VSCVR-E01: 7aee849008c6, VSCVR-E02: 50c6b6747b61, VSCVR-E03: d82b3e375368, VSCVR-E04: 4d87beb57ca5, VSCVR-I01: 67ca5b684be2}
       rest_rev: 59c673863e94
     - id: internal/gate/vr_states_covered_test.go
       kind: test
-      rev: 59f3df0b0a7a
-      updated_at: "2026-12-05"
+      rev: 6cdf628c4fc3
+      updated_at: "2026-12-25"
       code: VSCVR
       file_code: VSCTV
       layer: teste
       tags:
         - test
-      evidence_rev: 7d6687e38d9e
-      line_rev: 49c74019ef31
-      kept_lines: 4-29,31-39,42-257
+      evidence_rev: 0b9dfdff6329
+      line_rev: 587ad2a1e96a
+      kept_lines: 4-29,31-39,42-273
     - id: internal/gitmeta/availability.feature
       kind: feature
       rev: 6c302b23d925
@@ -17571,7 +17571,7 @@ nodes:
       kept_lines: 4-26,28-55,57-79,81-96,98-107,109-131,133-151,153-308
     - id: internal/health/health.feature
       kind: feature
-      rev: 0e117f0cd3e7
+      rev: 55b790a737cb
       updated_at: "2026-12-25"
       code: DCTRO
       file_code: HLFTH
@@ -17579,12 +17579,12 @@ nodes:
       tags:
         - feature
         - infra
-      evidence_rev: 7bc68e5e0e5b
-      line_rev: 68b50546cc34
-      kept_lines: 7-360
+      evidence_rev: c518d6a4c528
+      line_rev: 34e46f06dbaa
+      kept_lines: 7-366
     - id: internal/health/health.go
       kind: code
-      rev: ba1f5624f954
+      rev: 33922b4a14ab
       updated_at: "2026-12-25"
       code: DCTRO
       file_code: HLINH
@@ -17593,12 +17593,12 @@ nodes:
         - infra
       regime: comportamental
       shared_code: true
-      evidence_rev: 140ca3b5ee75
-      line_rev: c85db291eaeb
-      kept_lines: 4,11-37,39-45,47-53,55-61,63-72,75-130,138,141-147,152-156,159-176,182-192,195-213,218-221,223-229,231-237,239-246,248-251,253-259,265,267-269,271-278,280-281,286-300,307-316,319-326,329-340,343-361,364-366,368-373,378-401,404-419,424-451,455-479,488-515,517-546,549-564,569-578,581-582,586-587,591-601,608-626,628-630,632-635,637-641,643-650,654-659,661-663,665-668,670-671,675-687,689-695,712-714,717-739,744-773,780-799,813-833,837-853,861-874,889-892,897-909,912-917,921-934,947-957,959-967,971-975,977-983,985-992,995-1007,1011-1026,1036-1100,1111-1131,1136-1153,1159-1176,1178-1182,1184,1186-1188,1190-1199,1203-1220,1222-1223,1225-1226,1231-1269,1271-1284,1289-1316,1321-1350,1353-1359
+      evidence_rev: ceebfd3b54fe
+      line_rev: 0377cc2368fa
+      kept_lines: 4,11-37,39-45,47-53,55-61,63-72,75-131,139,142-148,153-157,160-177,183-193,196-214,219-222,224-230,232-238,240-247,249-252,254-260,266,268-270,272-279,281-282,287-301,308-317,320-327,330-341,344-362,365-367,369-374,379-402,405-420,425-452,456-480,489-516,518-547,550-565,570-579,582-583,587-588,592-602,609-627,629-631,633-636,638-642,644-651,655-660,662-664,666-669,671-672,676-688,690-696,713-715,718-740,745-774,781-800,814-834,838-854,862-875,890-893,898-910,913-918,922-935,948-958,960-968,972-976,978-984,986-993,996-1008,1012-1027,1037-1101,1112-1132,1137-1154,1160-1177,1179-1183,1185,1187-1189,1191-1200,1204-1221,1223-1224,1226-1227,1232-1270,1272-1285,1290-1317,1322-1351,1354-1360,1364-1390
     - id: internal/health/health.spec.md
       kind: spec
-      rev: 195ebe6ae9c8
+      rev: c998aaef6417
       updated_at: "2026-12-25"
       code: DCTRO
       file_code: DCTRO
@@ -17608,12 +17608,12 @@ nodes:
         - spec
         - infra
       shared_code: true
-      evidence_rev: 9ec057dba3df
-      rule_revs: {DCTRO-B01: 7a5baa822c01, DCTRO-B02: c5079ac075f8, DCTRO-B03: 7f663503753c, DCTRO-B04: 202eaa953752, DCTRO-B05: bcfd67692c96, DCTRO-B06: 76a2c09130b5, DCTRO-B07: 7d92f3e1623f, DCTRO-B08: 91a8f8e1ae3e, DCTRO-B09: 8a133a327be6, DCTRO-B10: 43d9b87ee0a6, DCTRO-B11: c4527cb0e14c, DCTRO-B12: 503c1b10fa11, DCTRO-B13: 8c0dbab1cb19, DCTRO-B14: 56a97d228fb3, DCTRO-B15: a77109d53043, DCTRO-B16: b4c95c27e314, DCTRO-B17: 12f8158733e6, DCTRO-B18: fe86113670c4, DCTRO-B19: 05f9223ff9fc, DCTRO-B20: 56ae3989b642, DCTRO-B21: 327c3de4028d, DCTRO-B22: c2f35e3accb7, DCTRO-B23: eb8130f44080, DCTRO-B24: 656db926c337, DCTRO-B25: bfb4245cc867, DCTRO-B26: 5dfb4f908c36, DCTRO-B27: ca8fd500292a, DCTRO-B28: f86a299fded8, DCTRO-B29: 191b83b0573a, DCTRO-B30: f80129bd0491, DCTRO-B31: b48adaa0f243, DCTRO-B32: a6188aa68c63, DCTRO-B33: d1c19589da0d, DCTRO-B34: 480fcf18c72e, DCTRO-B35: 474bbcb98535, DCTRO-B36: 7519cf974adf, DCTRO-B37: 66e9968d93c8, DCTRO-B38: 3ded3268de75, DCTRO-B39: 522e2537ae8b, DCTRO-B40: 947e4f4b80cd, DCTRO-B41: 099f8e446f39, DCTRO-B42: fbd73e9e8c65, DCTRO-B43: 298859ad82b9, DCTRO-B44: 7f6794f7fe86, DCTRO-B45: 3f518b98a02a, DCTRO-B46: 877003bf7ac9, DCTRO-B47: 46df6b40bf4a, DCTRO-B48: 5bb8dedc3a64, DCTRO-B49: e48284e40091, DCTRO-B50: 85f08abe2e31, DCTRO-B51: 5e93532faea6, DCTRO-B52: ae0a4d4608f3, DCTRO-B53: 920f43432440, DCTRO-B54: 88702e01113d, DCTRO-B55: 814fd5fe7811, DCTRO-B56: ded4149bd1d2, DCTRO-I01: 0aa5c917b4cd, DCTRO-X01: 9f04eeed00b9}
+      evidence_rev: 6f6b7963ee66
+      rule_revs: {DCTRO-B01: 7a5baa822c01, DCTRO-B02: c5079ac075f8, DCTRO-B03: 7f663503753c, DCTRO-B04: 202eaa953752, DCTRO-B05: bcfd67692c96, DCTRO-B06: 76a2c09130b5, DCTRO-B07: 7d92f3e1623f, DCTRO-B08: 91a8f8e1ae3e, DCTRO-B09: 8a133a327be6, DCTRO-B10: 43d9b87ee0a6, DCTRO-B11: c4527cb0e14c, DCTRO-B12: 503c1b10fa11, DCTRO-B13: 8c0dbab1cb19, DCTRO-B14: 56a97d228fb3, DCTRO-B15: a77109d53043, DCTRO-B16: b4c95c27e314, DCTRO-B17: 12f8158733e6, DCTRO-B18: fe86113670c4, DCTRO-B19: 05f9223ff9fc, DCTRO-B20: 56ae3989b642, DCTRO-B21: 327c3de4028d, DCTRO-B22: c2f35e3accb7, DCTRO-B23: eb8130f44080, DCTRO-B24: 656db926c337, DCTRO-B25: bfb4245cc867, DCTRO-B26: 5dfb4f908c36, DCTRO-B27: ca8fd500292a, DCTRO-B28: f86a299fded8, DCTRO-B29: 191b83b0573a, DCTRO-B30: f80129bd0491, DCTRO-B31: b48adaa0f243, DCTRO-B32: a6188aa68c63, DCTRO-B33: d1c19589da0d, DCTRO-B34: 480fcf18c72e, DCTRO-B35: 474bbcb98535, DCTRO-B36: 7519cf974adf, DCTRO-B37: 66e9968d93c8, DCTRO-B38: 3ded3268de75, DCTRO-B39: 522e2537ae8b, DCTRO-B40: 947e4f4b80cd, DCTRO-B41: 099f8e446f39, DCTRO-B42: fbd73e9e8c65, DCTRO-B43: 298859ad82b9, DCTRO-B44: 7f6794f7fe86, DCTRO-B45: 3f518b98a02a, DCTRO-B46: 877003bf7ac9, DCTRO-B47: 46df6b40bf4a, DCTRO-B48: 5bb8dedc3a64, DCTRO-B49: e48284e40091, DCTRO-B50: 85f08abe2e31, DCTRO-B51: 5e93532faea6, DCTRO-B52: ae0a4d4608f3, DCTRO-B53: 920f43432440, DCTRO-B54: 88702e01113d, DCTRO-B55: 814fd5fe7811, DCTRO-B56: ded4149bd1d2, DCTRO-B57: 87a34c4bc945, DCTRO-I01: 0aa5c917b4cd, DCTRO-X01: 9f04eeed00b9}
       rest_rev: 14a61c0b147c
     - id: internal/health/health_test.go
       kind: test
-      rev: 705af81fe67b
+      rev: 9861fbff121f
       updated_at: "2026-12-25"
       code: DCTRO
       file_code: HLTSA
@@ -17621,9 +17621,9 @@ nodes:
       tags:
         - test
       no_propagation: true
-      evidence_rev: ac356563e157
-      line_rev: d26eb2160707
-      kept_lines: 4-36,39-41,43-96,98-106,108-112,114-179,181-182,184-185,187-188,190,192-198,201-203,205-218,221-268,272-291,296-313,316-320,322,325-333,336-350,352-359,361-375,377-394,397-410,413-434,438-439,442-451,453-459,461-474,477-493,496-507,509-513,516-528,530-535,537-589,591-621,624-648,650-656,660-719,721-744,746-804,807-854,856-1330
+      evidence_rev: a48d8277431e
+      line_rev: 37f1ea75c344
+      kept_lines: 4-36,39-41,43-96,98-106,108-112,114-179,181-182,184-185,187-188,190,192-198,201-203,205-218,221-268,272-291,296-313,316-320,322,325-333,336-350,352-359,361-375,377-394,397-410,413-434,438-439,442-451,453-459,461-474,477-493,496-507,509-513,516-528,530-535,537-589,591-621,624-648,650-656,660-719,721-744,746-804,807-854,856-1352
     - id: internal/health/outbox.feature
       kind: feature
       rev: e31ac14ab4ae
@@ -18210,16 +18210,16 @@ nodes:
       kept_lines: 7-212
     - id: internal/initx/default_gates.go
       kind: code
-      rev: c1506cd9dd55
-      updated_at: "2026-12-24"
+      rev: a9fb40b01034
+      updated_at: "2026-12-25"
       code: DFGTD
       file_code: DGIDF
       layer: infra
       tags:
         - infra
       regime: comportamental
-      evidence_rev: 6abb9d1db0fc
-      line_rev: efc34fe884df
+      evidence_rev: 7c3e2021bc55
+      line_rev: 0cc8744463b0
       kept_lines: 4-11,18-24,44-56,62,66-68,73-76,91-92,97-106,119-130,134-138,144-158,169-177,181-184,197-206,210-215,218-224,227-231,240-244,248-253,258,268-274,282-319,335-351,358-362,366-380,385-389,392-402,406-411,421-446,451-455,480-485,498-504,508-514,517-522,530-537,540-545,550-574,581-585,588-589,595-603,623-625,628-664,674-682,687-692,704-710,716,726-735,738-780,783-835,851-862,866-869,872-889,903-904,908-916,919-927,961-968,971-979,983-991,995-1001,1004-1010,1013-1022,1024-1040,1047,1050-1070,1082-1112,1117-1124,1127-1130,1133-1134,1137-1154,1156-1169,1171-1182,1184-1187,1189-1194,1196-1213,1215-1231,1233-1257,1260-1265,1268-1302,1305-1308,1311-1338,1344-1352,1355,1357-1362,1366-1374,1383-1387,1394-1395,1400-1408,1412-1415,1417-1418,1424-1437,1440-1444,1447-1448,1453-1463,1467-1479
     - id: internal/initx/default_gates.spec.md
       kind: spec
@@ -19208,7 +19208,7 @@ nodes:
       kept_lines: 4,6-14,16-29,31-38,40-47
     - id: internal/mapx/build.feature
       kind: feature
-      rev: 966719b283a5
+      rev: 90cb0b3adea6
       updated_at: "2026-12-25"
       code: GRBLG
       file_code: BLFTA
@@ -19216,12 +19216,12 @@ nodes:
       tags:
         - feature
         - mapa
-      evidence_rev: 9c55a6ce5708
-      line_rev: fbef789a3203
-      kept_lines: 7-270
+      evidence_rev: 5daf0ce951bf
+      line_rev: 1a5259b78893
+      kept_lines: 7-276
     - id: internal/mapx/build.go
       kind: code
-      rev: 982e8a01ffcf
+      rev: 0da41c0e8703
       updated_at: "2026-12-25"
       code: GRBLG
       file_code: BLMPB
@@ -19229,12 +19229,12 @@ nodes:
       tags:
         - nucleo
         - mapa
-      evidence_rev: 1d9071cd078b
-      line_rev: a96f34fd8fc5
-      kept_lines: 4-17,33-34,37-94,99-123,125-141,144-168,176-199,209-213,220-225,232-238,241-249,256-262,266-272,279-295,309-311,315-322,326-334,337-340,342-348,351-353,358-360,364-367,372,381-388,391-393,403-407,413-424,431-436,441-442,446-461,464-472,476,478-482,501-511,513-523,526-547,549-563,568,570-578,580-602,626-632,635-645,647-650,654-658,667,671-673,676-678,694-696,698-700,705-710,716-719,721-744,747-764,769-781,795-813,817-839,852-866,868-880,883-891,898-930,932-933,936-960,963-993,997-1019,1025-1033,1037-1044,1051-1062,1065-1066,1073-1079,1086-1112,1117-1123,1127-1146,1156-1215,1221-1271,1273-1284
+      evidence_rev: cdb90f0cb644
+      line_rev: 38d9e4331f0d
+      kept_lines: 4-17,33-34,37-95,100-124,126-142,145-169,177-200,210-214,221-226,233-239,242-250,257-263,267-273,280-296,310-312,316-323,327-335,338-341,343-349,352-354,359-361,365-368,373,382-389,392-394,404-408,414-425,432-437,442-443,447-462,465-473,484-515,519,521-525,544-554,556-566,569-590,592-606,611,613-621,623-645,669-675,678-688,690-693,697-701,710,714-716,719-721,737-739,741-743,748-753,759-762,764-787,790-807,812-824,838-856,860-882,895-909,911-923,926-934,941-973,975-976,979-1003,1006-1036,1040-1062,1068-1076,1080-1087,1094-1105,1108-1109,1116-1122,1129-1155,1160-1166,1170-1189,1199-1258,1264-1314,1316-1327
     - id: internal/mapx/build.spec.md
       kind: spec
-      rev: afda1d751e09
+      rev: 7d536f63a1e8
       updated_at: "2026-12-25"
       code: GRBLG
       file_code: GRBLG
@@ -19243,21 +19243,21 @@ nodes:
       tags:
         - spec
         - mapa
-      evidence_rev: c365adbeeee1
-      rule_revs: {GRBLG-B01: d1af55813e33, GRBLG-B02: 00d86948296b, GRBLG-B03: 95792e998a60, GRBLG-B04: 77042d59a86c, GRBLG-B05: 6751552b8557, GRBLG-B06: 05dd2e8f966e, GRBLG-B07: 120c5a192758, GRBLG-B08: 2b00f29180a2, GRBLG-B09: b9b3b0e6b37b, GRBLG-B10: 1667bbbda6c1, GRBLG-B11: 20e85802280a, GRBLG-B12: 42720c7e7f7e, GRBLG-B13: b3120bf372e9, GRBLG-B14: a5f76104855f, GRBLG-B15: ae0831fb5ec9, GRBLG-B16: 460a2dac5aae, GRBLG-B17: 92bafdee7372, GRBLG-B18: 2282e7a75474, GRBLG-B19: 50853df34d7e, GRBLG-B20: 9f17e0e7e56d, GRBLG-B21: d27d81eed875, GRBLG-B22: 7d28a794a331, GRBLG-B23: abcd0dfaf6ad, GRBLG-B24: d0b4c8e3a606, GRBLG-B25: b3387971f82f, GRBLG-B26: 4244740acb6f, GRBLG-B27: 67d3fda925c6, GRBLG-B28: 511c64c4a29c, GRBLG-B29: 88f880618c8d, GRBLG-B30: 86555b7a6a1f, GRBLG-B31: e51a517d2ef3, GRBLG-B32: 3b018d84de21, GRBLG-B33: 5abfe9691616, GRBLG-B34: 8a3e9929a2af, GRBLG-B35: 4e70cc78b6fc, GRBLG-B36: 47f1d65df78e, GRBLG-B37: e46032f63e7c, GRBLG-B38: 47d63461c233, GRBLG-B39: 3a4d6e1d1447, GRBLG-I01: 1ba5307b3b4c, GRBLG-I02: 0179aa1388d1, GRBLG-X01: 6b629d8255ae, GRBLG-X02: 8b765bf5484f}
+      evidence_rev: 65eb8a7bcb4d
+      rule_revs: {GRBLG-B01: d1af55813e33, GRBLG-B02: 00d86948296b, GRBLG-B03: 95792e998a60, GRBLG-B04: 77042d59a86c, GRBLG-B05: 6751552b8557, GRBLG-B06: 05dd2e8f966e, GRBLG-B07: 120c5a192758, GRBLG-B08: 2b00f29180a2, GRBLG-B09: b9b3b0e6b37b, GRBLG-B10: 1667bbbda6c1, GRBLG-B11: 20e85802280a, GRBLG-B12: 42720c7e7f7e, GRBLG-B13: b3120bf372e9, GRBLG-B14: a5f76104855f, GRBLG-B15: ae0831fb5ec9, GRBLG-B16: 460a2dac5aae, GRBLG-B17: 92bafdee7372, GRBLG-B18: 2282e7a75474, GRBLG-B19: 50853df34d7e, GRBLG-B20: 9f17e0e7e56d, GRBLG-B21: d27d81eed875, GRBLG-B22: 7d28a794a331, GRBLG-B23: abcd0dfaf6ad, GRBLG-B24: d0b4c8e3a606, GRBLG-B25: b3387971f82f, GRBLG-B26: 4244740acb6f, GRBLG-B27: 67d3fda925c6, GRBLG-B28: 511c64c4a29c, GRBLG-B29: 88f880618c8d, GRBLG-B30: 86555b7a6a1f, GRBLG-B31: e51a517d2ef3, GRBLG-B32: 0b6d9447f0a0, GRBLG-B33: 5abfe9691616, GRBLG-B34: 8a3e9929a2af, GRBLG-B35: 4e70cc78b6fc, GRBLG-B36: 47f1d65df78e, GRBLG-B37: e46032f63e7c, GRBLG-B38: 47d63461c233, GRBLG-B39: 3a4d6e1d1447, GRBLG-B40: ba4450941d06, GRBLG-I01: 1ba5307b3b4c, GRBLG-I02: 0179aa1388d1, GRBLG-X01: 6b629d8255ae, GRBLG-X02: 8b765bf5484f}
       rest_rev: 429125f6ac03
     - id: internal/mapx/build_test.go
       kind: test
-      rev: a4d9d5e5d29a
+      rev: 24003653553a
       updated_at: "2026-12-25"
       code: GRBLG
       file_code: BLTSA
       layer: teste
       tags:
         - test
-      evidence_rev: 40132a8d26bb
-      line_rev: b378bda962f9
-      kept_lines: 4-70,72-98,100-122,127-152,158-171,173-182,185-204,206-213,215-230,233-245,247-251,253-270,275-302,304-306,308-314,318-342,345-347,349-353,359-378,382-413,419-446,448-461,463-477,482-519,521-523,526-533,536-577,579-581,583-585,587-590,592-619,621-642,644-654,657-662,665-682,688-704,706-719,722-806,808-822,825-832,834-844,847-866,870-1045,1048-1063,1065-1077,1080-1306
+      evidence_rev: bbaa73befa06
+      line_rev: a74ba0add129
+      kept_lines: 4-70,72-98,100-122,127-152,158-171,173-182,185-204,206-213,215-230,233-245,247-251,253-270,275-302,304-306,308-314,318-342,345-347,349-353,359-378,382-413,419-446,448-461,463-477,482-519,521-523,526-533,536-577,579-581,583-585,587-590,592-619,621-642,644-654,657-662,665-682,688-704,706-719,722-806,808-822,825-832,834-844,847-866,870-1045,1048-1063,1065-1077,1080-1324
     - id: internal/mapx/cache.go
       kind: code
       rev: 191fba7df93d
@@ -19984,7 +19984,7 @@ nodes:
       kept_lines: 4-27,29-30,40-41,43,50-62,69,83-89,95-131,134-153,156-161,163-169,173-205,212-223,226-233,235-248,252-255,257-262,270-275,278-289,291-295,297-304,306-314,317-321,326-333,350,352-353,355-369,371-372,374-380,382-387,390-438,440-444,446-460,470,472-473,475-478,481-485,487-491,494-517,519-522,524-533,536-561,563-576,580-591,594-613,617-618,626-663,665-673,676-685,688-694,697-702,708-729,732-735,738-756,760-777,781-796,801-840,845-902,904-915
     - id: internal/mapx/store.spec.md
       kind: spec
-      rev: 583d57189187
+      rev: b8055458d98a
       updated_at: "2026-12-25"
       code: GRPRG
       file_code: GRPRG
@@ -19993,8 +19993,8 @@ nodes:
       tags:
         - spec
         - mapa
-      evidence_rev: 26affef0e919
-      rule_revs: {GRPRG-B01: 4d08ab6c400c, GRPRG-B02: 3be1abbf9c5c, GRPRG-B03: 9e90f73fde22, GRPRG-B04: 49a986bd632e, GRPRG-B05: a522fdb5438f, GRPRG-B06: 558f4cfb388b, GRPRG-B07: 1e29e6bd2f76, GRPRG-B08: 2479a1374b5e, GRPRG-B09: 99b650eab6e4, GRPRG-B10: 6dd03ea7dc45, GRPRG-B11: 28752e795c3b, GRPRG-B12: 30b821cbad2e, GRPRG-B13: 7b17cefa717d, GRPRG-B14: ca93a0b4e3ce, GRPRG-B15: 50c2ea61c9b0, GRPRG-B16: 7b258423fb27, GRPRG-B17: ca99f22237a2, GRPRG-B18: 42dd41a24391, GRPRG-B19: 07df087dd2a2, GRPRG-B20: 6a6a28b51053, GRPRG-B21: bce6e60ca929, GRPRG-B22: 028f31861fdf, GRPRG-E01: 2b5edbd411e5, GRPRG-E02: fa55000d3260, GRPRG-E03: 2def2dbe702d, GRPRG-E04: 3789e2c071aa, GRPRG-I01: 6b6528344d02, GRPRG-X01: 7e0a32ab7d41}
+      evidence_rev: c74ee3a6fd50
+      rule_revs: {GRPRG-B01: 4d08ab6c400c, GRPRG-B02: 3be1abbf9c5c, GRPRG-B03: 9e90f73fde22, GRPRG-B04: 49a986bd632e, GRPRG-B05: a522fdb5438f, GRPRG-B06: 558f4cfb388b, GRPRG-B07: 1e29e6bd2f76, GRPRG-B08: 2479a1374b5e, GRPRG-B09: 99b650eab6e4, GRPRG-B10: 6dd03ea7dc45, GRPRG-B11: 28752e795c3b, GRPRG-B12: 30b821cbad2e, GRPRG-B13: 7b17cefa717d, GRPRG-B14: ca93a0b4e3ce, GRPRG-B15: 50c2ea61c9b0, GRPRG-B16: 7b258423fb27, GRPRG-B17: ca99f22237a2, GRPRG-B18: 42dd41a24391, GRPRG-B19: 07df087dd2a2, GRPRG-B20: 6a6a28b51053, GRPRG-B21: bce6e60ca929, GRPRG-B22: 458d0d250159, GRPRG-E01: 2b5edbd411e5, GRPRG-E02: fa55000d3260, GRPRG-E03: 2def2dbe702d, GRPRG-E04: 3789e2c071aa, GRPRG-I01: 6b6528344d02, GRPRG-X01: 7e0a32ab7d41}
       rest_rev: 4cc7c5bdb667
     - id: internal/mapx/store_test.go
       kind: test
@@ -20787,7 +20787,7 @@ nodes:
       kept_lines: 4,7-31,34-35,37-38,40-41,43-51,53-58,61-65,68-70,72-74,77-81,83-88,92-94,96-109,112-113,118-134,140-150,152-156,159-254,256-273,275-319,321-333,335-342,344-351,353-363,366-429,431,433-434,436-458,463-469,472-489,492-504,507-527,530-539,543-546,550-580,583-588,590-595,597,599-610,613-616,619-633,635-643,645-661,663-692,694-709,712-713,716-723,726-740,742-756,758-772,775-784,786-794,796-807,809-820,824-828,831-839,845-882,885-904,908-935,940-955,957-964,969-986,989-991,994-996,1000-1019,1021-1027,1030-1052,1054,1056-1066,1068,1070,1073-1076,1079-1082,1084-1093,1096-1100,1103-1114,1117-1148,1150,1153-1164,1170-1179,1181-1193,1196-1203,1205-1224,1226-1235,1237-1275,1277-1301,1303-1320,1322-1335,1337-1340,1342,1345-1350,1354-1391,1393-1400
     - id: internal/progress/progress.spec.md
       kind: spec
-      rev: d29ff5294d01
+      rev: af10869387d2
       updated_at: "2026-12-25"
       code: DMLDD
       file_code: DMLDD
@@ -20796,8 +20796,8 @@ nodes:
       tags:
         - spec
         - infra
-      evidence_rev: 290c1837fae3
-      rule_revs: {DMLDD-B01: fb640d100c89, DMLDD-B02: 26a2e5292ead, DMLDD-B03: fff594ef8aca, DMLDD-B04: 2355e326806b, DMLDD-B05: 85a605382018, DMLDD-B06: 9c024dcb504c, DMLDD-B07: 40070d8c5407, DMLDD-B08: f45795e5feb1, DMLDD-B09: 757224990ec4, DMLDD-B10: fbd68ebac1f5, DMLDD-B11: 86270105e958, DMLDD-B12: 2209eee9c865, DMLDD-B13: 614cb064df09, DMLDD-B14: 64c417d9352b, DMLDD-B15: edb88a132163, DMLDD-B16: 76c855e19658, DMLDD-B17: 5d9167ebec3b, DMLDD-B18: 431e25d57459, DMLDD-B19: 8886aaa1764e, DMLDD-B20: 6e7f27c13322, DMLDD-B21: fac3d446b90f, DMLDD-B22: 4f522ea2d1f4, DMLDD-B23: dc523b466a8b, DMLDD-B24: 477a13546ec9, DMLDD-B25: 3c0c8d0499c7, DMLDD-B26: 473724b6159c, DMLDD-B27: eb691bef982c, DMLDD-B28: 3b94f26deb20, DMLDD-B29: 1107bc1e7ea1, DMLDD-B30: b677e0ce9b4b, DMLDD-B31: 124efcd76415, DMLDD-B32: 16db1ae05d50, DMLDD-B33: c43073ceeaaf, DMLDD-B34: a8cbe76c964e, DMLDD-B35: 3fc96ef25a1c, DMLDD-E01: 702bef74d04e, DMLDD-E02: ac8cb19639a8, DMLDD-E03: 2dd41e442472, DMLDD-E04: baf4891ad441}
+      evidence_rev: f73db7b5931f
+      rule_revs: {DMLDD-B01: fb640d100c89, DMLDD-B02: 26a2e5292ead, DMLDD-B03: fff594ef8aca, DMLDD-B04: 2355e326806b, DMLDD-B05: 85a605382018, DMLDD-B06: 9c024dcb504c, DMLDD-B07: 40070d8c5407, DMLDD-B08: f45795e5feb1, DMLDD-B09: 757224990ec4, DMLDD-B10: fbd68ebac1f5, DMLDD-B11: 86270105e958, DMLDD-B12: 2209eee9c865, DMLDD-B13: 614cb064df09, DMLDD-B14: 64c417d9352b, DMLDD-B15: edb88a132163, DMLDD-B16: 76c855e19658, DMLDD-B17: 5d9167ebec3b, DMLDD-B18: 431e25d57459, DMLDD-B19: 8886aaa1764e, DMLDD-B20: 6e7f27c13322, DMLDD-B21: 25c39f075a81, DMLDD-B22: 4f522ea2d1f4, DMLDD-B23: dc523b466a8b, DMLDD-B24: 173d1c0d6beb, DMLDD-B25: 3c0c8d0499c7, DMLDD-B26: 473724b6159c, DMLDD-B27: eb691bef982c, DMLDD-B28: 3b94f26deb20, DMLDD-B29: 1107bc1e7ea1, DMLDD-B30: b677e0ce9b4b, DMLDD-B31: 124efcd76415, DMLDD-B32: 16db1ae05d50, DMLDD-B33: c43073ceeaaf, DMLDD-B34: a8cbe76c964e, DMLDD-B35: 3fc96ef25a1c, DMLDD-E01: 702bef74d04e, DMLDD-E02: ac8cb19639a8, DMLDD-E03: 2dd41e442472, DMLDD-E04: baf4891ad441}
       rest_rev: 72e84ba4912c
     - id: internal/progress/progress_test.go
       kind: test
@@ -21322,8 +21322,8 @@ nodes:
       kept_lines: 4,6-15,17-18,22-47,49-50,52-59,61-62,64-65,67-88,91-94,96-99
     - id: internal/runs/procwatch.go
       kind: code
-      rev: dfa3232c95e7
-      updated_at: "2026-12-10"
+      rev: fa82fbe644bc
+      updated_at: "2026-12-25"
       code: MNTRS
       file_code: PRINC
       layer: infra
@@ -21331,8 +21331,8 @@ nodes:
         - infra
       regime: comportamental
       evidence_rev: eba23a4191cb
-      line_rev: b97c6492ad95
-      kept_lines: 4-20,22-23,27-35,37-41,44,46-48,50-58,60-61,68-135,138-195,197-222,226-254,256-261,263-266,270-291,294-310,313-339
+      line_rev: 0704ccca2634
+      kept_lines: 4-20,22-23,27-35,37-41,44,46-48,50-58,61-62,69-136,139-196,198-223,227-255,257-262,264-267,271-292,295-311,314-340
     - id: internal/runs/runs.feature
       kind: feature
       rev: 945592577c49
@@ -21492,8 +21492,8 @@ nodes:
       kept_lines: 4-64
     - id: internal/scan/evidence_rev.go
       kind: code
-      rev: becee1bd12b3
-      updated_at: "2026-12-09"
+      rev: f37c758c307c
+      updated_at: "2026-12-25"
       code: RPSCR
       file_code: ERSVD
       layer: scan
@@ -21501,8 +21501,8 @@ nodes:
         - nucleo
         - scan
       evidence_rev: 6254f7c37b56
-      line_rev: 03795531c83f
-      kept_lines: 4-15,21,23,29,33,38-39,44,49-52,54-58,61-64,67-84,92-120,123-145,151-178,181-188,191-199,205-206,208-247,249-264,266-304,311-345,347-348,350-369,371-374
+      line_rev: 07a52c6a7f65
+      kept_lines: 4-15,21,23,29,33,38-39,44,49-52,54-58,61-64,67-84,92-120,123-145,151-178,181-188,191-199,205-206,208-247,249-264,266-304,311-345,347-348,350-369,372-375
       coverage_directives: 29944c75be5f
     - id: internal/scan/frozen.go
       kind: code
@@ -21917,8 +21917,8 @@ nodes:
         - db:transactions`
     - id: internal/scan/scan.spec.md
       kind: spec
-      rev: ada5f3b9d591
-      updated_at: "2026-12-22"
+      rev: d53f0f809a66
+      updated_at: "2026-12-25"
       code: RPSCR
       file_code: RPSCR
       layer: spec
@@ -21928,8 +21928,8 @@ nodes:
         - scan
       no_propagation: true
       shared_code: true
-      evidence_rev: fc6b25e42611
-      rule_revs: {RPSCR-B01: b5d34ae06e67, RPSCR-B02: 9857a284994a, RPSCR-B03: 05f88893e67b, RPSCR-B04: 69eb49d164ba, RPSCR-B05: 565b7aec0c75, RPSCR-B06: 1611cf153df2, RPSCR-B07: e4ad3e836c12, RPSCR-B08: 86d347899eed, RPSCR-B09: 8625371bf959, RPSCR-B10: 64d64add56b5, RPSCR-B11: 361909b1cfc1, RPSCR-B12: 2d85fcbda595, RPSCR-B13: 73a13068366b, RPSCR-B14: 469725ad1268, RPSCR-B15: 7d0fccb85631, RPSCR-B16: af4c361ef0a8, RPSCR-B17: e7660396d113, RPSCR-B18: 2562ab28670a, RPSCR-B19: 9e24a51f8912, RPSCR-B20: 0c3006320cf0, RPSCR-B21: 89087d058baa, RPSCR-B22: bb6418ec5f2a, RPSCR-B23: 96eb34464e75, RPSCR-B24: 39f49d0ca969, RPSCR-B25: 18967b5da7f0, RPSCR-B26: 1ca39467a276, RPSCR-B27: def10dd22e80, RPSCR-B28: 185553820cc6, RPSCR-B29: b3fdc31539aa, RPSCR-B30: 1a0ee2de0a05, RPSCR-B31: 4c609ae59832, RPSCR-B32: 851ebe8566f3, RPSCR-B33: 2716130ce404, RPSCR-B34: 2a37b4e9000b, RPSCR-B35: ba1b5fdc002a, RPSCR-B36: 12b9cf7a1f82, RPSCR-B37: 1b1f87cf8caa, RPSCR-B38: 93be5c451a41, RPSCR-B39: f5ad0214e911, RPSCR-B40: f3b982af05b7, RPSCR-B41: 63f5fca08089, RPSCR-B42: dbcd67d119ec, RPSCR-B43: 166ad6e4836e, RPSCR-B44: e6b184e0cbf3, RPSCR-B45: ae732809f6ef, RPSCR-B46: 16e32201c37e, RPSCR-B47: ad6b54b162e1, RPSCR-B48: 1bc85d021c2d, RPSCR-B49: 1268e9aaf3d3, RPSCR-B50: f6d15ec8424b, RPSCR-B51: e9c1e13dce94, RPSCR-B52: 306e94a41046, RPSCR-B53: 9493859f1b26, RPSCR-B54: b48f3fe5b301, RPSCR-B55: 49585646c2ae, RPSCR-B56: e47e9135fec6, RPSCR-B57: afc9a9072857, RPSCR-B58: 1ac7cab2713f, RPSCR-B59: 9128836399f7, RPSCR-B60: bd877dc86c1a, RPSCR-B61: 5f2303b52684, RPSCR-B62: 0625e1b8f912, RPSCR-B63: 3e9dc414426b, RPSCR-B64: e27c0b1eb79a, RPSCR-B65: c19487ec8f66, RPSCR-B66: 8cbf893d8c98, RPSCR-E01: a6f5d0d3cda9, RPSCR-E02: ff849009f013, RPSCR-E03: c25e2407f89d, RPSCR-I01: 347b59951a94, RPSCR-X01: a335e36fa033, RPSCR-X02: 3764144de070}
+      evidence_rev: a426a2e821da
+      rule_revs: {RPSCR-B01: b5d34ae06e67, RPSCR-B02: 9857a284994a, RPSCR-B03: 05f88893e67b, RPSCR-B04: 69eb49d164ba, RPSCR-B05: 565b7aec0c75, RPSCR-B06: 1611cf153df2, RPSCR-B07: e4ad3e836c12, RPSCR-B08: 86d347899eed, RPSCR-B09: 8625371bf959, RPSCR-B10: 64d64add56b5, RPSCR-B11: 361909b1cfc1, RPSCR-B12: 2d85fcbda595, RPSCR-B13: 73a13068366b, RPSCR-B14: 469725ad1268, RPSCR-B15: 7d0fccb85631, RPSCR-B16: af4c361ef0a8, RPSCR-B17: e7660396d113, RPSCR-B18: 2562ab28670a, RPSCR-B19: 9e24a51f8912, RPSCR-B20: 0c3006320cf0, RPSCR-B21: 89087d058baa, RPSCR-B22: bb6418ec5f2a, RPSCR-B23: 96eb34464e75, RPSCR-B24: 39f49d0ca969, RPSCR-B25: 18967b5da7f0, RPSCR-B26: 1ca39467a276, RPSCR-B27: def10dd22e80, RPSCR-B28: 185553820cc6, RPSCR-B29: b3fdc31539aa, RPSCR-B30: 1a0ee2de0a05, RPSCR-B31: 4c609ae59832, RPSCR-B32: 851ebe8566f3, RPSCR-B33: 2716130ce404, RPSCR-B34: 2a37b4e9000b, RPSCR-B35: ba1b5fdc002a, RPSCR-B36: 12b9cf7a1f82, RPSCR-B37: 1b1f87cf8caa, RPSCR-B38: 93be5c451a41, RPSCR-B39: f5ad0214e911, RPSCR-B40: f3b982af05b7, RPSCR-B41: 63f5fca08089, RPSCR-B42: dbcd67d119ec, RPSCR-B43: 166ad6e4836e, RPSCR-B44: e6b184e0cbf3, RPSCR-B45: ae732809f6ef, RPSCR-B46: 16e32201c37e, RPSCR-B47: ad6b54b162e1, RPSCR-B48: 1bc85d021c2d, RPSCR-B49: 6710030e19c0, RPSCR-B50: f6d15ec8424b, RPSCR-B51: e9c1e13dce94, RPSCR-B52: 306e94a41046, RPSCR-B53: 9493859f1b26, RPSCR-B54: b48f3fe5b301, RPSCR-B55: 49585646c2ae, RPSCR-B56: e47e9135fec6, RPSCR-B57: afc9a9072857, RPSCR-B58: 1ac7cab2713f, RPSCR-B59: 9128836399f7, RPSCR-B60: bd877dc86c1a, RPSCR-B61: 5f2303b52684, RPSCR-B62: 0625e1b8f912, RPSCR-B63: 3e9dc414426b, RPSCR-B64: e27c0b1eb79a, RPSCR-B65: c19487ec8f66, RPSCR-B66: 8cbf893d8c98, RPSCR-E01: a6f5d0d3cda9, RPSCR-E02: ff849009f013, RPSCR-E03: c25e2407f89d, RPSCR-I01: 347b59951a94, RPSCR-X01: a335e36fa033, RPSCR-X02: 3764144de070}
       rest_rev: 4120ef8d6f5e
     - id: internal/scan/scan_test.go
       kind: test
@@ -26661,7 +26661,7 @@ edges:
       origin: declared
       stamp:
         validated_from_rev: 83fdad85c2e3
-        validated_to_rev: 98fe4328cc11
+        validated_to_rev: 35957f191b4a
         changed_at: "2026-09-28"
         verdict: ok
     - from: 7426c9e3a694
@@ -29579,7 +29579,7 @@ edges:
       origin: declared
       stamp:
         validated_from_rev: 2ba0ba1e8da9
-        validated_to_rev: 98fe4328cc11
+        validated_to_rev: 35957f191b4a
         changed_at: "2026-09-28"
         verdict: ok
     - from: 79e1907e9981
@@ -31401,6 +31401,10 @@ edges:
         changed_at: "2026-09-30"
         verdict: ok
     - from: 244c36504eda
+      to: 8a1ec48a8eb5
+      type: specifies
+      origin: declared
+    - from: 244c36504eda
       to: 9e20a3cf8445
       type: covered-by
       origin: convention
@@ -31879,6 +31883,10 @@ edges:
       type: tested-by
       origin: convention
     - from: e97c52f4f01c
+      to: 1fdec8c0a5a5
+      type: specifies
+      origin: declared
+    - from: e97c52f4f01c
       to: 8a6d4655bb44
       type: covered-by
       origin: convention
@@ -32217,6 +32225,10 @@ edges:
         changed_at: "2026-09-30"
         verdict: ok
     - from: a6459ba5f005
+      to: eec3ff469616
+      type: specifies
+      origin: declared
+    - from: a6459ba5f005
       to: e45dc7750977
       type: specifies
       origin: convention
@@ -32225,6 +32237,10 @@ edges:
         validated_to_rev: 877ea41390c1
         changed_at: "2026-09-30"
         verdict: ok
+    - from: a6459ba5f005
+      to: 0ba7ffd60b1a
+      type: specifies
+      origin: declared
     - from: a6459ba5f005
       to: fe44e4fece36
       type: specifies
@@ -32253,6 +32269,14 @@ edges:
         changed_at: "2026-09-30"
         verdict: ok
     - from: a6459ba5f005
+      to: 0e1ea689652f
+      type: specifies
+      origin: declared
+    - from: a6459ba5f005
+      to: 2f8a07aaabcd
+      type: specifies
+      origin: declared
+    - from: a6459ba5f005
       to: 851555f47f27
       type: specifies
       origin: convention
@@ -32271,6 +32295,10 @@ edges:
         changed_at: "2026-09-30"
         verdict: ok
     - from: a6459ba5f005
+      to: 5622a0a6d84c
+      type: specifies
+      origin: declared
+    - from: a6459ba5f005
       to: bab172795aec
       type: specifies
       origin: convention
@@ -32278,6 +32306,18 @@ edges:
       to: 3ad80331fb55
       type: specifies
       origin: convention
+    - from: a6459ba5f005
+      to: 91a7c8ee9cc5
+      type: specifies
+      origin: declared
+    - from: a6459ba5f005
+      to: 8c97ec202038
+      type: specifies
+      origin: declared
+    - from: a6459ba5f005
+      to: 0fa30f74dc1c
+      type: specifies
+      origin: declared
     - from: a6459ba5f005
       to: c2cb2e6eb0a3
       type: specifies
@@ -32287,6 +32327,10 @@ edges:
         validated_to_rev: 2e5557642bf6
         changed_at: "2026-09-30"
         verdict: ok
+    - from: a6459ba5f005
+      to: 5dc5c2ffa132
+      type: specifies
+      origin: declared
     - from: a6459ba5f005
       to: eb255d89c356
       type: specifies
@@ -32306,6 +32350,10 @@ edges:
         changed_at: "2026-09-30"
         verdict: ok
     - from: a6459ba5f005
+      to: 51901658415d
+      type: specifies
+      origin: declared
+    - from: a6459ba5f005
       to: 2c7a2af0cdf1
       type: specifies
       origin: convention
@@ -32314,6 +32362,10 @@ edges:
         validated_to_rev: 1e7471bc8ea8
         changed_at: "2026-09-30"
         verdict: ok
+    - from: a6459ba5f005
+      to: a0bdf97924a1
+      type: specifies
+      origin: declared
     - from: a6459ba5f005
       to: 72b592eeec88
       type: specifies
@@ -32341,6 +32393,10 @@ edges:
         validated_to_rev: c934aa91556c
         changed_at: "2026-09-30"
         verdict: ok
+    - from: a6459ba5f005
+      to: da2d2ba213fc
+      type: specifies
+      origin: declared
     - from: a6459ba5f005
       to: 95392774cb74
       type: specifies
@@ -32458,6 +32514,10 @@ edges:
         validated_to_rev: b721dde61648
         changed_at: "2026-09-28"
         verdict: ok
+    - from: c3c1013ee9b0
+      to: 923f119713c5
+      type: specifies
+      origin: declared
     - from: 1e37bcef242d
       to: cbbc2ae3124a
       type: tested-by
@@ -32578,6 +32638,10 @@ edges:
         validated_to_rev: 612ef48636e3
         changed_at: "2026-09-29"
         verdict: ok
+    - from: 6565be0240e6
+      to: 0554a0b74d95
+      type: specifies
+      origin: declared
     - from: 724c4d81043e
       to: edfec7a7fb16
       type: tested-by
@@ -32605,6 +32669,10 @@ edges:
         validated_to_rev: 7f8158cc2c7b
         changed_at: "2026-09-28"
         verdict: ok
+    - from: 5903becfc8a6
+      to: 0139aba35bb5
+      type: specifies
+      origin: declared
     - from: 25441b0b207c
       to: 136037fcb9d1
       type: tested-by
@@ -33088,6 +33156,14 @@ edges:
         validated_to_rev: 29d51b80333a
         changed_at: "2026-09-28"
         verdict: ok
+    - from: 764bd0ad4ffb
+      to: ea059029454e
+      type: specifies
+      origin: declared
+    - from: 764bd0ad4ffb
+      to: 8e5b61335fa3
+      type: specifies
+      origin: declared
     - from: 9ec18fad1215
       to: 96814fa86471
       type: tested-by
@@ -33197,6 +33273,10 @@ edges:
         changed_at: "2026-09-29"
         verdict: ok
     - from: 89e843e58885
+      to: ebac4f1ccaad
+      type: specifies
+      origin: declared
+    - from: 89e843e58885
       to: 6ec58f40d55d
       type: covered-by
       origin: convention
@@ -33289,6 +33369,10 @@ edges:
         validated_to_rev: 37449ac1669d
         changed_at: "2026-09-28"
         verdict: ok
+    - from: 0c99db22a696
+      to: e8ab285af338
+      type: specifies
+      origin: declared
     - from: 3f0996d68390
       to: 0b9fba2dbd53
       type: tested-by
@@ -33669,6 +33753,14 @@ edges:
         validated_to_rev: 31c2e47ce556
         changed_at: "2026-09-29"
         verdict: ok
+    - from: 767135788d07
+      to: 4ccbea8d35ad
+      type: specifies
+      origin: declared
+    - from: 767135788d07
+      to: 31b8dd27cdb0
+      type: specifies
+      origin: declared
     - from: b61462d6b8e0
       to: 17630f2ef7e2
       type: tested-by
@@ -33982,6 +34074,10 @@ edges:
         changed_at: "2026-09-28"
         verdict: ok
     - from: 5fd7f0a1c6e3
+      to: 497af8e95594
+      type: specifies
+      origin: declared
+    - from: 5fd7f0a1c6e3
       to: 81f968091498
       type: covered-by
       origin: convention
@@ -34108,6 +34204,10 @@ edges:
         changed_at: "2026-09-27"
         verdict: ok
     - from: 06c077c4f833
+      to: 4461d506fe41
+      type: specifies
+      origin: declared
+    - from: 06c077c4f833
       to: 66ce7eec43a8
       type: covered-by
       origin: convention
@@ -34125,6 +34225,10 @@ edges:
         validated_to_rev: 107a72db4a1b
         changed_at: "2026-09-29"
         verdict: ok
+    - from: 06c077c4f833
+      to: ec08a8bf2527
+      type: specifies
+      origin: declared
     - from: 5f61da2eece4
       to: 0105943d6692
       type: tested-by
@@ -34173,6 +34277,10 @@ edges:
         validated_to_rev: 29745ab16c57
         changed_at: "2026-09-29"
         verdict: ok
+    - from: 87534c047522
+      to: 42053fe51883
+      type: specifies
+      origin: declared
     - from: 87534c047522
       to: 6c8a9f11946b
       type: covered-by
@@ -34479,6 +34587,10 @@ edges:
         validated_to_rev: ce5eb25aa6aa
         changed_at: "2026-09-28"
         verdict: ok
+    - from: 3f93f18d07ac
+      to: 940c8f115acc
+      type: specifies
+      origin: declared
     - from: 23425801226b
       to: 2100dfd6fdfe
       type: tested-by
@@ -34665,6 +34777,14 @@ edges:
         validated_to_rev: cd2787a2c94b
         changed_at: "2026-11-02"
         verdict: issue
+    - from: b4e3f313382a
+      to: 3edb703ac572
+      type: specifies
+      origin: declared
+    - from: b4e3f313382a
+      to: 992e2ca81194
+      type: specifies
+      origin: declared
     - from: e6bcb58d7594
       to: 3fee9da03058
       type: tested-by
@@ -34917,6 +35037,18 @@ edges:
         validated_to_rev: 3cbb6f987969
         changed_at: "2026-09-28"
         verdict: ok
+    - from: 6df346b9f77a
+      to: a972c0063730
+      type: specifies
+      origin: declared
+    - from: 6df346b9f77a
+      to: 228c57b2b54c
+      type: specifies
+      origin: declared
+    - from: 6df346b9f77a
+      to: a0c4c23d6e8e
+      type: specifies
+      origin: declared
     - from: 4e5bd976d00a
       to: 7a23d9801a08
       type: tested-by
@@ -35060,6 +35192,10 @@ edges:
       type: tested-by
       origin: convention
     - from: eb0813ec3631
+      to: d4ca1ca24dd7
+      type: specifies
+      origin: declared
+    - from: eb0813ec3631
       to: 5bbeae000efa
       type: covered-by
       origin: convention
@@ -35067,6 +35203,18 @@ edges:
       to: 0d20800542ff
       type: specifies
       origin: convention
+    - from: eb0813ec3631
+      to: 87e7d87ac306
+      type: specifies
+      origin: declared
+    - from: eb0813ec3631
+      to: 0547113b4c8e
+      type: specifies
+      origin: declared
+    - from: eb0813ec3631
+      to: df51328bb05c
+      type: specifies
+      origin: declared
     - from: 4361a9f6eb76
       to: d51b570b8f95
       type: tested-by
@@ -35224,6 +35372,10 @@ edges:
         changed_at: "2026-10-07"
         verdict: ok
     - from: 0655ba720d06
+      to: 541d3d388cda
+      type: specifies
+      origin: declared
+    - from: 0655ba720d06
       to: a69212d9dce8
       type: covered-by
       origin: convention
@@ -35312,6 +35464,14 @@ edges:
       type: tested-by
       origin: convention
     - from: 84055826baf1
+      to: 8476d63d4f3d
+      type: specifies
+      origin: declared
+    - from: 84055826baf1
+      to: 8b7c7cede49b
+      type: specifies
+      origin: declared
+    - from: 84055826baf1
       to: d84f5b5bfb14
       type: covered-by
       origin: convention
@@ -35319,6 +35479,14 @@ edges:
       to: 33e654e4a454
       type: specifies
       origin: convention
+    - from: 84055826baf1
+      to: dc2d6bf80daf
+      type: specifies
+      origin: declared
+    - from: 84055826baf1
+      to: 093edfc9aa3d
+      type: specifies
+      origin: declared
     - from: 9c8937bc74f0
       to: 01c14bd9abd4
       type: tested-by
@@ -35412,6 +35580,10 @@ edges:
         validated_to_rev: 32c1155178dd
         changed_at: "2026-09-28"
         verdict: ok
+    - from: 8b209d5c007d
+      to: 13ecd5a2f3dc
+      type: specifies
+      origin: declared
     - from: b2965f167440
       to: 2ea54233639c
       type: tested-by
@@ -36034,6 +36206,14 @@ edges:
         validated_to_rev: e6b9d2f2dee4
         changed_at: "2026-10-07"
         verdict: issue
+    - from: 98c11115f797
+      to: 2e430f785f90
+      type: specifies
+      origin: declared
+    - from: 98c11115f797
+      to: eb8a55f9d6b6
+      type: specifies
+      origin: declared
     - from: 68c1e2486abf
       to: 66fa4e4754fa
       type: tested-by
@@ -36325,6 +36505,18 @@ edges:
         validated_to_rev: fad6fcb9f0ce
         changed_at: "2026-09-29"
         verdict: ok
+    - from: a1e39e59aed7
+      to: f4174c48a8c3
+      type: specifies
+      origin: declared
+    - from: a1e39e59aed7
+      to: fd5a22a163e3
+      type: specifies
+      origin: declared
+    - from: a1e39e59aed7
+      to: 72e7c4492bc2
+      type: specifies
+      origin: declared
     - from: dd2cc9d07b2c
       to: e994cd01ff78
       type: tested-by
@@ -38049,7 +38241,7 @@ edges:
       type: covered-by
       origin: convention
       stamp:
-        validated_from_rev: 98fe4328cc11
+        validated_from_rev: 35957f191b4a
         validated_to_rev: 28f61ab9d508
         changed_at: "2026-09-28"
         verdict: ok
@@ -38058,7 +38250,7 @@ edges:
       type: specifies
       origin: convention
       stamp:
-        validated_from_rev: 98fe4328cc11
+        validated_from_rev: 35957f191b4a
         validated_to_rev: 7c491d9418fc
         changed_at: "2026-09-28"
         verdict: ok
@@ -38903,6 +39095,10 @@ edges:
       to: d0caf3978c9a
       type: specifies
       origin: convention
+    - from: c61b07684449
+      to: 4e68d3f25580
+      type: specifies
+      origin: declared
     - from: 5bf223f97ca9
       to: b485dc76409f
       type: tested-by
@@ -38915,6 +39111,22 @@ edges:
       to: c363594c2148
       type: specifies
       origin: convention
+    - from: 6ffea6bace73
+      to: 9d2a65efe464
+      type: specifies
+      origin: declared
+    - from: 6ffea6bace73
+      to: c73a859aaf1e
+      type: specifies
+      origin: declared
+    - from: 6ffea6bace73
+      to: b666561dad38
+      type: specifies
+      origin: declared
+    - from: 6ffea6bace73
+      to: b34b120f450f
+      type: specifies
+      origin: declared
     - from: d441d548e201
       to: 9b37edfbf263
       type: tested-by
@@ -38942,6 +39154,10 @@ edges:
         validated_to_rev: 64fcb2c701b7
         changed_at: "2026-09-29"
         verdict: ok
+    - from: e09d567a51c3
+      to: 6b081e66a31f
+      type: specifies
+      origin: declared
     - from: 711ff3954769
       to: f2caa8b0eeb1
       type: tested-by
@@ -39143,6 +39359,14 @@ edges:
         validated_to_rev: 713aa09aee78
         changed_at: "2026-09-29"
         verdict: ok
+    - from: 6a9f856fc28d
+      to: 51f452c598bf
+      type: specifies
+      origin: declared
+    - from: 6a9f856fc28d
+      to: ca5ba17c96f7
+      type: specifies
+      origin: declared
     - from: 3aa1c3922200
       to: a3388489d238
       type: tested-by
@@ -39219,6 +39443,10 @@ edges:
         changed_at: "2026-09-29"
         verdict: ok
     - from: c4a82f0de60b
+      to: f2338be92c30
+      type: specifies
+      origin: declared
+    - from: c4a82f0de60b
       to: e54ece793280
       type: covered-by
       origin: convention
@@ -39245,6 +39473,10 @@ edges:
         validated_to_rev: e194dc6b07eb
         changed_at: "2026-09-29"
         verdict: ok
+    - from: 1de79a85d6b1
+      to: 67cb3bd59759
+      type: specifies
+      origin: declared
     - from: 1de79a85d6b1
       to: c9d6f8189973
       type: covered-by
@@ -39380,6 +39612,18 @@ edges:
       to: 802170ceead0
       type: specifies
       origin: convention
+    - from: 1bfe7cb4bce1
+      to: 7cfe8ffe82a6
+      type: specifies
+      origin: declared
+    - from: 1bfe7cb4bce1
+      to: 0b12f4b3691f
+      type: specifies
+      origin: declared
+    - from: 1bfe7cb4bce1
+      to: 40fbbb574cc0
+      type: specifies
+      origin: declared
     - from: 1bfe7cb4bce1
       to: 49992f191159
       type: covered-by
@@ -39517,6 +39761,22 @@ edges:
       to: 82673a4178c5
       type: tested-by
       origin: convention
+    - from: 3c9f998117d8
+      to: c50dc5884131
+      type: specifies
+      origin: declared
+    - from: 3c9f998117d8
+      to: 7a19a3307118
+      type: specifies
+      origin: declared
+    - from: 3c9f998117d8
+      to: f1b84685122d
+      type: specifies
+      origin: declared
+    - from: 3c9f998117d8
+      to: 4b0811fd0939
+      type: specifies
+      origin: declared
     - from: 3c9f998117d8
       to: 0774e3796321
       type: covered-by
@@ -39662,6 +39922,10 @@ edges:
       type: tested-by
       origin: convention
     - from: 8744aa02ee70
+      to: d4b0403a3735
+      type: specifies
+      origin: declared
+    - from: 8744aa02ee70
       to: 888a2dc424cf
       type: covered-by
       origin: convention
@@ -39674,6 +39938,14 @@ edges:
       type: tested-by
       origin: convention
     - from: f04495334b3b
+      to: 01b9b88ae504
+      type: specifies
+      origin: declared
+    - from: f04495334b3b
+      to: ce470eb40130
+      type: specifies
+      origin: declared
+    - from: f04495334b3b
       to: 44b5a3d605aa
       type: covered-by
       origin: convention
@@ -39681,10 +39953,30 @@ edges:
       to: 35ae88d9acb2
       type: specifies
       origin: convention
+    - from: f04495334b3b
+      to: 5a73e6e5ce25
+      type: specifies
+      origin: declared
+    - from: f04495334b3b
+      to: 446b510107f7
+      type: specifies
+      origin: declared
     - from: b51dc7fd0792
       to: 5910fc7a3f00
       type: tested-by
       origin: convention
+    - from: 13f7bc10dc64
+      to: 741a17b0c3b0
+      type: specifies
+      origin: declared
+    - from: 13f7bc10dc64
+      to: 9d4decfad2c3
+      type: specifies
+      origin: declared
+    - from: 13f7bc10dc64
+      to: 8ac0d007a042
+      type: specifies
+      origin: declared
     - from: 13f7bc10dc64
       to: b51dc7fd0792
       type: covered-by
@@ -39856,6 +40148,14 @@ edges:
         changed_at: "2026-09-29"
         verdict: ok
     - from: 45bca80c6dc0
+      to: c59a190cf20a
+      type: specifies
+      origin: declared
+    - from: 45bca80c6dc0
+      to: 5930e2179e2f
+      type: specifies
+      origin: declared
+    - from: 45bca80c6dc0
       to: 8c09fd0eb662
       type: covered-by
       origin: convention
@@ -40012,6 +40312,10 @@ edges:
       to: 1db10bb56601
       type: tested-by
       origin: convention
+    - from: b2e91e28f197
+      to: aec17d594e71
+      type: specifies
+      origin: declared
     - from: b2e91e28f197
       to: abe62521f4a5
       type: covered-by
@@ -40348,6 +40652,10 @@ edges:
       to: 02289e5d66bd
       type: tested-by
       origin: convention
+    - from: 6f64151e2fd7
+      to: 7b9f3a11f5d8
+      type: specifies
+      origin: declared
     - from: 6f64151e2fd7
       to: 7b2e56c459d3
       type: covered-by

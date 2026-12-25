@@ -189,7 +189,7 @@ func checkVRScenariosTested(_ string, n mapx.Node, root string, g *mapx.Graph, c
 		if len(u.tests[s]) == 0 {
 			noTest = append(noTest, u.code+"-VR-"+s)
 		}
-		if found, _ := doublestar.Glob(os.DirFS(root), cfg.BaselineStem(u.base, u.code, s)+"*."+baselineExts); len(found) == 0 {
+		if found, _ := doublestar.Glob(os.DirFS(root), mapx.GlobEscape(cfg.BaselineStem(u.base, u.code, s))+"*."+baselineExts); len(found) == 0 {
 			noImage = append(noImage, u.code+"-VR-"+s)
 		}
 	}

@@ -326,3 +326,42 @@ func TestNavChain_onlyTheImportedSymbolsNavigate(t *testing.T) {
 		t.Errorf("a symbol the file does not declare leaves it whole: %v", got)
 	}
 }
+
+func TestNavChain_anEntryLayerIsEnteredByItsAddress(t *testing.T) {
+	t.Run("NCGNV-B11: A screen of an entry layer is entered by its address, and what it leads to is reached from it", func(t *testing.T) {})
+	root, g, cfg := navProject(t)
+	prev := screenLayers
+	t.Cleanup(func() { screenLayers = prev })
+	screenLayers = map[string]bool{"screen": true, "site-page": true}
+	lonely := strings.Replace(read(t, root, "s/LonelyScreen.spec.md"), "layer: screen", "layer: site-page", 1)
+	if err := os.WriteFile(filepath.Join(root, "s/LonelyScreen.spec.md"), []byte(lonely), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	screensMu.Lock()
+	delete(screensCache, root)
+	screensMu.Unlock()
+	if v, _ := checkNavReachable("", navNode(g, "s/LonelyScreen.spec.md"), root, g, cfg); v != Fail {
+		t.Fatalf("not declared, the page is measured by the app's routes: %v", v)
+	}
+	cfg.Navigation.EntryLayers = []string{"site-page"}
+	if v, msg := checkNavReachable("", navNode(g, "s/LonelyScreen.spec.md"), root, g, cfg); v != Pass {
+		t.Errorf("a page of an entry layer is entered by its address: %v %s", v, msg)
+	}
+	if v, msg := checkNavReachable("", navNode(g, "s/GoalEditScreen.spec.md"), root, g, cfg); v != Pass {
+		t.Errorf("the app's screens are still reached from Home: %v %s", v, msg)
+	}
+	cfg.Navigation.Entry = nil
+	if v, _ := checkNavReachable("", navNode(g, "s/LonelyScreen.spec.md"), root, g, cfg); v != Pass {
+		t.Error("with only the entry layer, its page still passes")
+	}
+	if v, _ := checkNavReachable("", navNode(g, "s/GoalEditScreen.spec.md"), root, g, cfg); v != Fail {
+		t.Error("with no entry route, GoalEdit is reached by nothing")
+	}
+	yml := filepath.Join(t.TempDir(), "anchors.yaml")
+	if err := os.WriteFile(yml, []byte("version: 6\nnavigation:\n  entry_layers: [site-pages]\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := config.Load(yml); err == nil || !strings.Contains(err.Error(), "entry_layers") {
+		t.Errorf("an entry layer that is no layer does not load: %v", err)
+	}
+}

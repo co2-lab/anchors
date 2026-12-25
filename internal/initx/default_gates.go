@@ -1272,7 +1272,7 @@ func catalogChecks(chosen map[string]bool, projetoNovo bool) []config.Gate {
 	add("spec", config.Gate{Name: "nav-symmetric", On: []string{"spec"},
 		Measures: "a screen's Out leads to another exactly when that one's In comes from it"})
 	add("spec", config.Gate{Name: "nav-reachable", On: []string{"spec"},
-		Measures: "every screen is reachable from the app's entry routes (`navigation.entry`)"})
+		Measures: "every screen is reachable from the app's entry routes (`navigation.entry`), or is one: a page of a layer opened by its address (`navigation.entry_layers`)"})
 	add("spec", config.Gate{Name: "env-declared", On: []string{"spec"}, Presupposes: []string{"dialect.env_read"},
 		Measures: "the environment variables a unit's code reads are the ones its spec declares, and only those"})
 	add("spec", config.Gate{Name: "placeholder-filled", On: []string{"spec", "feature"},

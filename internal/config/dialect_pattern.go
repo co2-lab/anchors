@@ -243,6 +243,7 @@ func (ps Patterns) Validate(field string, groups []string) error {
 }
 
 // LineOf is the 1-based line of an offset in the content.
+// @no-rule: the line number of an offset, for the messages that point at a line
 func LineOf(src string, off int) int {
 	if off > len(src) {
 		off = len(src)

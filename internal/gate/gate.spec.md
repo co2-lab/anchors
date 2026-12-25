@@ -1,6 +1,6 @@
 <!-- @anchors
   code: GTENG
-  updated_at: 2026-12-12
+  updated_at: 2026-12-25
   layer: gate
 -->
 # GateEngine — which gates reach which node, and what the run concludes
@@ -85,7 +85,7 @@ restricted to codes must leave the gate RUNNING to confront everybody else.
 | `GTENG-B04` | Exclusion wins over the positive label filter, because layers carry transversal labels and the exception must hold exactly where it matters. |
 | `GTENG-B05` | A gate demanding a mark in the content reaches only the targets whose text carries it — otherwise the pending counter measures the size of the project, not the work. |
 | `GTENG-B25` | The same answer — kinds, labels, exclusions, required mark — is offered to the runs that choose what to measure for a gate, so a run never measures a node the gate would not confront. (`Applies`) |
-| `GTENG-B26` | The gates read the project's files through the source set with `SetFileSource` — the git index in the commit hook —, and from the tree when none is set; the function it returns restores the previous source. |
+| `GTENG-B26` | The gates read the project's files through the source set with `SetFileSource` — the git index in the commit hook —, and from the tree when none is set; the function it returns restores the previous source. (`SetFileSource`, `SetUnstagedSource`, `ReadFile`) |
 | `GTENG-B27` | Whether a file has changes not yet committed is asked through the source set with `SetChangedSource` — the staged changes in the commit hook —, and of the tree when none is set; `updated-at-current` reads it, so a file edited and not staged is judged by its last commit. |
 | `GTENG-B28` | A gate that breaks while measuring fails on that target, saying it broke and that the defect is Anchors'; the other gates and targets are still measured. (`runOne`, `runAggregate`, `recoverGate`) |
 | `GTENG-B29` | A gate whose `presupposes` names a configuration field the project does not declare is Pending on every target — and once, for a gate of the whole project or batch —, naming the field and the opt-out, and a judgment gate queues no question; when every missing field is in `dialect.opt_out` it is Skip; with all declared it runs as usual. (`presupposedMissing`) |

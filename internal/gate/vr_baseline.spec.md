@@ -1,6 +1,6 @@
 <!-- @anchors
   code: VRBSV
-  updated_at: 2026-12-10
+  updated_at: 2026-12-25
   layer: gate
 -->
 # VRBaseline — ensures visual regression scenarios have captured reference baseline images
@@ -47,6 +47,7 @@ Verifies that visual regression scenarios declared in feature files have corresp
 | `VRBSV-B08` | Multiple missing baseline scenario codes are sorted alphabetically in the failure diagnostic message. |
 | `VRBSV-B09` | Only scenario codes containing the visual regression suffix `-VR` are matched for baseline existence. |
 | `VRBSV-B10` | The baseline is looked for by the name the project declares in `derived.vr_baseline` (VRBSN) — `<Unit>-<CODE>-VR-<state>` as a test runner writes it —, and the failure names the form to save it in. (`checkVRBaseline`, `BaselineStem`) |
+| `VRBSV-B11` | The unit's path is data, not a pattern: a baseline beside a unit in a route directory named with brackets or braces (`app/help/[topic]/`, Next.js dynamic routes) is found like any other; only the variant after the name is a wildcard. (`checkVRBaseline`) |
 
 ## Invariants
 

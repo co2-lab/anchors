@@ -367,3 +367,19 @@ func TestRuleImplemented_dataStatesWhenRequired(t *testing.T) {
 func ruleCfg() *config.Config {
 	return testkit.WithComments(&config.Config{Layers: map[string]config.Layer{"code": {Pattern: "**/*.ts", Kind: "code"}}})
 }
+
+func TestRulesAreLookedForInEveryFileOfTheUnit(t *testing.T) {
+	t.Run("RLIMR-B08: The rules are looked for in every code file of the unit", func(t *testing.T) {})
+	root := t.TempDir()
+	must(t, os.WriteFile(filepath.Join(root, "page.tsx"), []byte("// HLPXX-B01: lists the topics\n"), 0o644))
+	must(t, os.WriteFile(filepath.Join(root, "HelpIndex.tsx"), []byte("// HLPXX-B02: filters by the query\n"), 0o644))
+	spec := "<!-- @anchors\n  code: HLPXX\n-->\n## Rules\n| Rule | Effect |\n| --- | --- |\n| `HLPXX-B01` | lists |\n| `HLPXX-B02` | filters |\n"
+	g := &mapx.Graph{Nodes: []mapx.Node{{ID: "page.spec.md", Kind: mapx.KindSpec}, {ID: "page.tsx", Kind: mapx.KindCode}, {ID: "HelpIndex.tsx", Kind: mapx.KindCode}},
+		Edges: []mapx.Edge{{From: "page.spec.md", To: "page.tsx", Type: mapx.EdgeSpecifies}, {From: "page.spec.md", To: "HelpIndex.tsx", Type: mapx.EdgeSpecifies}}}
+	if v, msg := checkRuleImplemented(spec, mapx.Node{Kind: mapx.KindSpec, ID: "page.spec.md"}, root, g, ruleCfg()); v != Pass {
+		t.Errorf("each rule is marked in one of the unit's files: %v %s", v, msg)
+	}
+	if v, _ := checkRuleImplemented(spec, mapx.Node{Kind: mapx.KindSpec, ID: "page.spec.md"}, root, nil, ruleCfg()); v == Pass {
+		t.Error("with only the page, B02 is missing")
+	}
+}

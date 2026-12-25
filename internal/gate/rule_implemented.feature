@@ -2,7 +2,7 @@
 # @anchors
 #   code: RIFRL
 #   ref: RLIMR
-#   updated_at: 2026-11-10
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @RLIMR
@@ -97,3 +97,9 @@ Feature: RuleImplemented — the spec catalogues rules, and the code shows it re
     Given a spec with a rule and two data states, and code citing the rule and one data state
     When rule-implemented runs off and then on
     Then off it does not ask for the data states, and on it names the one the code does not cite
+
+  @RLIMR-B08 @unit-level
+  Scenario: The rules are looked for in every code file of the unit
+    Given a spec whose two rules are marked one in its page and one in a second component it specifies
+    When the rules are confronted
+    Then both are implemented

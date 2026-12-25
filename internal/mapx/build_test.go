@@ -1303,3 +1303,21 @@ func TestPreserveStamps_placesTheSignalsOfNewFiles(t *testing.T) {
 		t.Errorf("a signal measured at another content is not given, got %+v", s)
 	}
 }
+
+func TestRefSpecifiesEdges_theSecondFileOfAUnit(t *testing.T) {
+	t.Run("GRBLG-B40: A code file that joins a unit by its header's ref is specified by the unit's spec", func(t *testing.T) {})
+	files := []scan.File{
+		{Path: "app/help/page.spec.md", Kind: "spec", HeaderCode: "ABCDX"},
+		{Path: "app/help/page.tsx", Kind: "code", HeaderCode: "PGHLP", HeaderRefs: []string{"ABCDX"}},
+		{Path: "app/help/HelpIndex.tsx", Kind: "code", HeaderCode: "HLPIX", HeaderRefs: []string{"ABCDX"}},
+		{Path: "app/help/page.test.tsx", Kind: "test", HeaderCode: "PGTST", HeaderRefs: []string{"ABCDX"}},
+		{Path: "lib/other.ts", Kind: "code", HeaderCode: "OTHRX", HeaderRefs: []string{"NONEX"}},
+		{Path: "app/home/page.tsx", Kind: "code", HeaderCode: "HMPGX", HeaderRefs: []string{"HOMEX", "ABCDX"}},
+	}
+	colo := []Edge{{From: "app/help/page.spec.md", To: "app/help/page.tsx", Type: EdgeSpecifies}}
+	got := refSpecifiesEdges(files, colo)
+	if len(got) != 1 || got[0].From != "app/help/page.spec.md" || got[0].To != "app/help/HelpIndex.tsx" ||
+		got[0].Type != EdgeSpecifies || got[0].Origin != OriginDeclared {
+		t.Errorf("only the second component, declared — not a screen elsewhere that composes it: %+v", got)
+	}
+}

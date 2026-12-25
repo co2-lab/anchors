@@ -134,6 +134,7 @@ same diagnosis and sorted into the same report.
 | `DCTRO-B47` | A dialect, `dialect:` or a named one, whose `tests:` declares a `pattern` or a `script` and no `case_template` is a `case-template-missing` note: `anchors rule add` then leaves the test case to write. It says the placeholders and an example. (`checkCaseTemplate`) |
 | `DCTRO-B46` | A progress file of format v1 is a warning `progress-format-v1`: it still reads, converted when loaded, and `anchors migrate` writes it with the codes, recording old → new. (`checkLooseDemands`) |
 | `DCTRO-B56` | With `ANCHORS_MAP_CACHE=off`, the doctor tells, as an info, that the map's cache is off — each command parses the whole map — and how to turn it on again. (`checkMapCache`) |
+| `DCTRO-B57` | When `nav-reachable` is declared and two or more screen layers are measured from the same entry routes, with no `navigation.entry_layers`, the doctor tells it as an info naming the layers: a site's pages, opened by their URL, are reached by no navigation of the app. (`checkNavEntryLayers`) |
 
 ## Invariants
 

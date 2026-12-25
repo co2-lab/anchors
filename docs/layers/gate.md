@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:f454324f7a3b8201 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:0caf9c64a7e74072 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 112 units and 1627 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 112 units and 1631 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APSPP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -1811,7 +1811,7 @@ restricted to codes must leave the gate RUNNING to confront everybody else.
 
 - **GTENG-B25** — The same answer — kinds, labels, exclusions, required mark — is offered to the runs that choose what to measure for a gate, so a run never measures a node the gate would not confront. (`Applies`)
 
-- **GTENG-B26** — The gates read the project's files through the source set with `SetFileSource` — the git index in the commit hook —, and from the tree when none is set; the function it returns restores the previous source.
+- **GTENG-B26** — The gates read the project's files through the source set with `SetFileSource` — the git index in the commit hook —, and from the tree when none is set; the function it returns restores the previous source. (`SetFileSource`, `SetUnstagedSource`, `ReadFile`)
 
 - **GTENG-B27** — Whether a file has changes not yet committed is asked through the source set with `SetChangedSource` — the staged changes in the commit hook —, and of the tree when none is set; `updated-at-current` reads it, so a file edited and not staged is judged by its last commit.
 
@@ -2648,6 +2648,8 @@ route.
 - **NCGNV-B09** — A screen name or route several screens share — two apps of one repository, each with its Profile — names the one nearest the file that cites it, the screen sharing the longest folder with it; a screen's code in a Destination names that screen wherever it is; an entry route names every screen it fits, each app entering at its own. (`screenNamed`, `screensNamed`)
 
 - **NCGNV-B10** — In a file reached along the chain by imports that name their symbols (the dialect's `import_names`), only the navigation inside the declarations of those symbols counts — from where a declaration starts (`declarations`, or `definition` at the top of the file) to the line before the next —, and the chain goes on from it only through the imports those declarations use. A file imported whole — by a default it does not declare, a namespace, a dependency no import statement names — counts whole, as before. (`flaggedTargets`, `screenFiles`, `declaredSpans`)
+
+- **NCGNV-B11** — Each screen of a layer `navigation.entry_layers` names is a root of reachability as an entry route is — a site's page, opened by its URL, is not measured by an app's entry routes —, and the screens it leads to are reached from it. With entry layers and no entry route, `nav-reachable` measures from those alone. A name in `entry_layers` that is no layer of `layers:` makes the configuration not load. (`reachableScreens`, `validateNavigation`)
 
 
 ## OBHNB — ObligationHonored — the cross-cutting duty that lives OUTSIDE the unit
@@ -4315,6 +4317,8 @@ DECLARES, rule by rule, whether it has code.
 
 - **RLIMR-B07** — With `data_states.required`, the code of the unit cites each data state its spec defines, as it cites a rule; off, the data states are not asked of the code.
 
+- **RLIMR-B08** — The rules are looked for in every code file of the unit: the one named after the spec and every one the spec specifies in the map — a second file that joins the unit by its header's `ref:` marks the rules it implements as the first does. (`unitCodeFiles`)
+
 - **RLIMR-I01** — Requiring the marking never punishes whoever already marks. Whoever did the work before the requirement cannot fail for having done it.
 
 - **RLIMR-I02** — Identity survives the rename: code marked with the previous name keeps counting. Losing the mark in a rename would turn identity stability into new debt.
@@ -5648,6 +5652,8 @@ Verifies that visual regression scenarios declared in feature files have corresp
 
 - **VRBSV-B10** — The baseline is looked for by the name the project declares in `derived.vr_baseline` (VRBSN) — `<Unit>-<CODE>-VR-<state>` as a test runner writes it —, and the failure names the form to save it in. (`checkVRBaseline`, `BaselineStem`)
 
+- **VRBSV-B11** — The unit's path is data, not a pattern: a baseline beside a unit in a route directory named with brackets or braces (`app/help/[topic]/`, Next.js dynamic routes) is found like any other; only the variant after the name is a wildcard. (`checkVRBaseline`)
+
 - **VRBSV-I01** — Every visual regression scenario declared in a feature must correspond to at least one baseline image on disk.
 
 - **VRBSV-I02** — The visual regime tag mapping treats the map key as the tag in the feature and the map value as the regime name.
@@ -5714,6 +5720,8 @@ its text. A baseline is `<Unit>.{CODE}-VR-S01[-variant].<ext>` beside the unit.
 - **VSCVR-B15** — A `@no-vr` exempts the code its line declares — the first cell of a table row, or the code before the marker — and never a code its reason mentions: "same frame as M03" exempts the row's own state, not M03.
 
 - **VSCVR-B12** — A state is exempted from visual regression by `@no-vr: <reason>` on a line that declares it — its heading or its row in a states table. An exemption with no reason does not exempt: the state is still asked, and the failure names it as an exemption with no reason.
+
+- **VSCVR-B16** — The unit's path is data, not a pattern: a unit in a route directory named with brackets (`app/help/[topic]/`) finds its baselines beside it like any other. (`checkVRScenariosTested`)
 
 - **VSCVR-I01** — One state's scenario, test or image never answers for another state.
 
