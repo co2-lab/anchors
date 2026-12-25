@@ -276,3 +276,53 @@ func TestNavChain_aNameTwoAppsShareIsTheNearest(t *testing.T) {
 		t.Errorf("each app's Home is an entry, so each Profile is reached: %v %s", v, msg)
 	}
 }
+
+func TestNavChain_onlyTheImportedSymbolsNavigate(t *testing.T) {
+	t.Run("NCGNV-B10: In a file reached by an import that names its symbols, only the navigation inside those symbols' declarations counts", func(t *testing.T) {})
+	root, g, cfg := navProject(t)
+	ident := `[A-Za-z_$][\w$]*`
+	cfg.Dialect.Imports = config.Patterns{{Re: `(?m)^\s*import\s[^;]*?from\s+['"](?P<path>[.][^'"]*)['"]`}}
+	cfg.Dialect.ImportNames = config.Patterns{
+		{Within: `^\s*import\b[^{'"]*\{(?P<within>[^}]*)\}`, Each: `(?:^|,)\s*(?P<name>` + ident + `)`},
+		{Re: `^\s*import\s+(?P<default>` + ident + `)\s*(?:,|\s+from\b)`},
+	}
+	cfg.Dialect.ImportResolve = &config.ImportResolve{Extensions: []string{".tsx"}}
+	cfg.Dialect.Definition = `(?m)^[ \t]*(?:export\s+)?(?:default\s+)?(?:function|const)\s+([A-Za-z_$][\w$]*)`
+	files := map[string]string{
+		// Home imports a hook of the menu file, and the card of the list.
+		"s/HomeScreen.tsx": "import { useMe } from './Shell'\nimport { Card } from './Card'\nnavigation.navigate('GoalDetail') // @navigates: GLDTG\n",
+		"s/Shell.tsx": "import { Badge } from './Badge'\nexport function useMe() {\n  const me = 1\n  return me\n}\n" +
+			"export const MENU = [\n  { to: '/lonely' }, // @navigates: LNLYS\n]\nexport function SideNav() {\n  return Badge\n}\n",
+		"s/Badge.tsx": "export const Badge = 1 // @navigates: GLETG\n",
+		"s/Card.tsx":  "export function Card() {\n  const go = 1\n  navigation.navigate('Lonely') // @navigates: LNLYS\n}\n",
+	}
+	for rel, body := range files {
+		if err := os.WriteFile(filepath.Join(root, rel), []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	g.Nodes = append(g.Nodes, mapx.Node{ID: "s/Shell.tsx", Kind: mapx.KindCode, FileCode: "SHLLC"},
+		mapx.Node{ID: "s/Badge.tsx", Kind: mapx.KindCode, FileCode: "BDGEC"}, mapx.Node{ID: "s/Card.tsx", Kind: mapx.KindCode, FileCode: "CARDC"})
+	g.Edges = append(g.Edges,
+		mapx.Edge{From: "s/HomeScreen.tsx", To: "s/Shell.tsx", Type: mapx.EdgeDependsOn},
+		mapx.Edge{From: "s/HomeScreen.tsx", To: "s/Card.tsx", Type: mapx.EdgeDependsOn},
+		mapx.Edge{From: "s/Shell.tsx", To: "s/Badge.tsx", Type: mapx.EdgeDependsOn})
+	screensMu.Lock()
+	delete(screensCache, root)
+	screensMu.Unlock()
+	idx := screensOf(root, g)
+	got := flaggedTargets(idx.bySpec["s/HomeScreen.spec.md"], root, idx, cfg)
+	if !got["s/GoalDetailScreen.spec.md"] || !got["s/LonelyScreen.spec.md"] || got["s/GoalEditScreen.spec.md"] || len(got) != 2 {
+		t.Errorf("Home leads where its own code and the Card it renders do, not where the menu or the badge SideNav uses do: %v", got)
+	}
+	// Imported whole — the menu imported by its default, unknown here — the file counts whole.
+	_ = os.WriteFile(filepath.Join(root, "s/HomeScreen.tsx"), []byte("import Shell from './Shell'\n"), 0o644)
+	_ = os.WriteFile(filepath.Join(root, "s/Card.tsx"), []byte("export const Card = 1\n"), 0o644)
+	screensMu.Lock()
+	delete(screensCache, root)
+	screensMu.Unlock()
+	idx = screensOf(root, g)
+	if got := flaggedTargets(idx.bySpec["s/HomeScreen.spec.md"], root, idx, cfg); !got["s/LonelyScreen.spec.md"] || !got["s/GoalEditScreen.spec.md"] {
+		t.Errorf("a symbol the file does not declare leaves it whole: %v", got)
+	}
+}

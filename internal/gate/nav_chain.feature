@@ -60,3 +60,9 @@ Feature: NavigationChain — every navigation flagged with the screen it leads t
     Given two apps of one repository, each with a Home leading to its own Profile, the same name and route in both
     When the navigation gates confront each app's Home, its code and its Profile
     Then each Out row, flag and In resolves to the screen of its own app, a screen's code names it from anywhere, and each Profile is reached from its app's Home
+
+  @NCGNV-B10 @unit-level
+  Scenario: In a file reached by an import that names its symbols, only the navigation inside those symbols' declarations counts
+    Given a screen that imports a hook of the menu file, whose menu navigates and whose side nav uses a badge that navigates, and a card that navigates
+    When the screen's navigation is read, then again with the menu file imported by a default it does not declare
+    Then it leads where its own code and the card do, not where the menu or the badge do; and then the menu file counts whole

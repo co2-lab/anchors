@@ -1293,3 +1293,26 @@ func TestCheckNativeDenied(t *testing.T) {
 		t.Errorf("nothing denied, nothing: %+v", f)
 	}
 }
+
+func TestCheckNavImportNames(t *testing.T) {
+	t.Run("DCTRO-B55: A screen layer whose dialect reads imports but not their names is told of, when a navigation gate is declared", func(t *testing.T) {})
+	imp := config.Patterns{{Re: `import\s+.*from\s+'(?P<path>[^']+)'`}}
+	cfg := &config.Config{
+		Layers:  map[string]config.Layer{"web-screen": {Kind: "code", Tags: []string{"screen"}}, "web-hook": {Kind: "code"}},
+		Dialect: &config.Dialect{Imports: imp},
+		Gates:   []config.Gate{{Name: "nav-matches-spec", Check: "nav-matches-spec"}},
+	}
+	f := checkNavImportNames(cfg)
+	if len(f) != 1 || f[0].Check != "nav-imports-whole" || f[0].Severity != Info || !strings.Contains(f[0].Detail, "web-screen") || strings.Contains(f[0].Detail, "web-hook") {
+		t.Errorf("the screen layer that imports whole: %+v", f)
+	}
+	cfg.Dialect.ImportNames = config.Patterns{{Re: `import\s+(?P<default>\w+)`}}
+	if f := checkNavImportNames(cfg); len(f) != 0 {
+		t.Errorf("names read, nothing: %+v", f)
+	}
+	cfg.Dialect.ImportNames = nil
+	cfg.Gates = nil
+	if f := checkNavImportNames(cfg); len(f) != 0 {
+		t.Errorf("no navigation gate, nothing: %+v", f)
+	}
+}

@@ -2,7 +2,7 @@
 # @anchors
 #   code: BLFTA
 #   ref: GRBLG
-#   updated_at: 2026-12-10
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @GRBLG
@@ -261,3 +261,9 @@ Feature: GraphBuild — projecting the declared structure onto the scanned files
     Given a signals file with lines for two files the previous map has no node for, one measured at the file's current content and one at another
     When the map is rebuilt with both files
     Then the file measured at its current content has the signal, and the other has none
+
+  @GRBLG-B39 @unit-level
+  Scenario: A document with no header owns no unit, whatever rules it cites
+    Given a document with no header that cites rules of two units
+    When its identity is decided, then again with a header code
+    Then it has none, and then the header's

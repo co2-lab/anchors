@@ -109,6 +109,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkPluginOffered(root)...)
 	r.Findings = append(r.Findings, checkMCPOffered(root)...)
 	r.Findings = append(r.Findings, checkNativeDenied(root, cfg)...)
+	r.Findings = append(r.Findings, checkNavImportNames(cfg)...)
 	r.Findings = append(r.Findings, checkProcessFlows(cfg, root)...)
 	r.Findings = append(r.Findings, checkJournalSession(cfg)...)
 	r.Findings = append(r.Findings, checkMemberDoubles(cfg)...)
@@ -1310,4 +1311,38 @@ func checkNativeDenied(root string, cfg *config.Config) []Finding {
 		return nil
 	}
 	return []Finding{{"native-denied-without-files", Warn, ".claude/settings.json", i18n.T("health.native_denied_without_files", strings.Join(denied, ", "))}}
+}
+
+// checkNavImportNames tells, when a navigation gate is declared, of a screen layer whose
+// dialect reads imports but not the names they bring: a file its screens import counts
+// whole for their navigation, every call in it — a hook imported from the router brings
+// every route (NCGNV-B10).
+func checkNavImportNames(cfg *config.Config) []Finding {
+	if cfg == nil {
+		return nil
+	}
+	nav := false
+	for _, g := range cfg.Gates {
+		if strings.HasPrefix(g.Check, "nav-") {
+			nav = true
+			break
+		}
+	}
+	if !nav {
+		return nil
+	}
+	var layers []string
+	for name := range cfg.ScreenLayers() {
+		if _, ok := cfg.Layers[name]; !ok {
+			continue
+		}
+		if d := cfg.DialectOfLayer(name); len(d.Imports) > 0 && len(d.ImportNames) == 0 {
+			layers = append(layers, name)
+		}
+	}
+	if len(layers) == 0 {
+		return nil
+	}
+	sort.Strings(layers)
+	return []Finding{{"nav-imports-whole", Info, "anchors.yaml", i18n.T("health.nav_imports_whole", strings.Join(layers, ", "))}}
 }

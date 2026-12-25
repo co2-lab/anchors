@@ -327,20 +327,28 @@ func anyIn(xs, ys []string) bool {
 }
 
 // flaggedTargets are the screens the `@navigates:` flags of a screen's code name — its own
-// files and the components they render (screenFiles).
+// files and the components they render (screenFiles). In a file reached by an import that
+// names its symbols, only the flags inside those symbols' declarations count: a screen that
+// imports a hook from the app's router does not lead where every route does (reported from
+// a project: 26 screens importing `useMe` from the router and `initials` from the menu each
+// "navigated" to every menu item).
 func flaggedTargets(s *Screen, root string, idx *screenIndex, cfg *config.Config) map[string]bool {
 	out := map[string]bool{}
 	if idx.g == nil {
 		return out
 	}
-	for _, f := range screenFiles(s, idx) {
-		b, err := readFile(root, f)
+	for _, r := range screenFiles(s, root, idx, cfg) {
+		b, err := readFile(root, r.file)
 		if err != nil {
 			continue
 		}
-		for _, fl := range scan.NavigatesIn(b, cfg.CommentsFor(f)) {
+		keep := declaredSpans(string(b), r.file, cfg, r.syms)
+		for _, fl := range scan.NavigatesIn(b, cfg.CommentsFor(r.file)) {
 			if fl.Dormant != "" {
 				continue // a call kept for a feature not turned on: no edge yet
+			}
+			if keep != nil && !keep(fl.Line) {
+				continue
 			}
 			for _, c := range fl.Codes {
 				if t := idx.byCode[c]; t != nil {
@@ -352,30 +360,70 @@ func flaggedTargets(s *Screen, root string, idx *screenIndex, cfg *config.Config
 	return out
 }
 
+// reached is a file a screen's code reaches, and the symbols the imports that reach it name:
+// nil when it counts whole — a file the spec specifies, a default-less import of the whole
+// module, a dependency no import statement names.
+type reached struct {
+	file string
+	syms map[string]bool
+}
+
 // screenFiles are the code files a screen navigates from: the files its spec specifies, and
 // every file they reach along the `@dep:` chain — a card, a header, a gate overlay, and the
 // components those render —, stopping at a file another screen specifies: a navigation call
 // in a component counts for every screen that renders it (reported from a project: a card's flags
-// were nobody's, and the screen it alone led to was unreachable).
-func screenFiles(s *Screen, idx *screenIndex) []string {
-	var out []string
-	seen := map[string]bool{}
+// were nobody's, and the screen it alone led to was unreachable). A file reached by imports
+// that name their symbols carries those symbols, and is followed on only through the imports
+// those symbols' declarations use.
+func screenFiles(s *Screen, root string, idx *screenIndex, cfg *config.Config) []reached {
+	at := map[string]int{}
+	var out []reached
 	var queue []string
 	for _, e := range idx.g.Neighbors(s.Spec).Out {
-		if e.Type == mapx.EdgeSpecifies && !seen[e.To] {
-			seen[e.To] = true
-			out = append(out, e.To)
-			queue = append(queue, e.To)
+		if e.Type == mapx.EdgeSpecifies {
+			if _, ok := at[e.To]; !ok {
+				at[e.To] = len(out)
+				out = append(out, reached{file: e.To})
+				queue = append(queue, e.To)
+			}
 		}
+	}
+	// grow merges what a new import brings into a file already reached; it says whether the
+	// file now counts for more.
+	grow := func(r *reached, syms map[string]bool) bool {
+		if r.syms == nil {
+			return false
+		}
+		if syms == nil {
+			r.syms = nil
+			return true
+		}
+		more := false
+		for k := range syms {
+			if !r.syms[k] {
+				r.syms[k] = true
+				more = true
+			}
+		}
+		return more
 	}
 	for len(queue) > 0 {
 		cur := queue[0]
 		queue = queue[1:]
+		from := out[at[cur]]
+		content, _ := readFile(root, cur)
+		d := cfg.DialectAt(cur)
+		used := usedText(string(content), cur, cfg, from.syms)
+		byTarget := map[string][]RealImport{}
+		for _, imp := range ImportsOf(string(content), cur, d, idx.g) {
+			if imp.Target != "" {
+				byTarget[imp.Target] = append(byTarget[imp.Target], imp)
+			}
+		}
 		for _, e := range idx.g.Neighbors(cur).Out {
-			if e.Type != mapx.EdgeDependsOn || seen[e.To] {
+			if e.Type != mapx.EdgeDependsOn {
 				continue
 			}
-			seen[e.To] = true
 			n := idx.g.Node(e.To)
 			if n == nil || n.Kind != mapx.KindCode {
 				continue
@@ -383,11 +431,160 @@ func screenFiles(s *Screen, idx *screenIndex) []string {
 			if other := idx.screenOfNode(e.To); other != nil && other != s {
 				continue
 			}
-			out = append(out, e.To)
+			syms, follow := importedSymbols(byTarget[e.To], used)
+			if !follow {
+				continue
+			}
+			if k, ok := at[e.To]; ok {
+				if grow(&out[k], syms) {
+					queue = append(queue, e.To)
+				}
+				continue
+			}
+			at[e.To] = len(out)
+			out = append(out, reached{file: e.To, syms: syms})
 			queue = append(queue, e.To)
 		}
 	}
 	return out
+}
+
+// importedSymbols are the symbols the imports of one file bring, nil when one brings the whole
+// module or no import statement names the dependency; and whether the dependency is followed
+// at all: with `used` — the text of the declarations the importer counts by — an import is
+// followed only when one of its symbols appears there.
+func importedSymbols(imps []RealImport, used *regexp.Regexp) (map[string]bool, bool) {
+	if len(imps) == 0 {
+		return nil, true
+	}
+	syms := map[string]bool{}
+	follow := used == nil
+	whole := false
+	for _, imp := range imps {
+		if len(imp.Symbols) == 0 {
+			whole = true
+			follow = true
+			continue
+		}
+		for _, sym := range imp.Symbols {
+			syms[sym] = true
+		}
+		if used != nil && used.MatchString(strings.Join(imp.Symbols, " ")) {
+			follow = true
+		}
+	}
+	if whole {
+		return nil, follow
+	}
+	return syms, follow
+}
+
+// usedText is a matcher of the words the declarations of the symbols use, so an import is
+// followed only when they name one of its symbols; nil when the file counts whole.
+func usedText(content, rel string, cfg *config.Config, syms map[string]bool) *regexp.Regexp {
+	if syms == nil {
+		return nil
+	}
+	keep := declaredSpans(content, rel, cfg, syms)
+	if keep == nil {
+		return nil
+	}
+	words := map[string]bool{}
+	wordRE := regexp.MustCompile(`[A-Za-z_$][A-Za-z0-9_$]*`)
+	for i, l := range strings.Split(content, "\n") {
+		if keep(i + 1) {
+			for _, w := range wordRE.FindAllString(l, -1) {
+				words[w] = true
+			}
+		}
+	}
+	list := make([]string, 0, len(words))
+	for w := range words {
+		list = append(list, regexp.QuoteMeta(w))
+	}
+	if len(list) == 0 {
+		return regexp.MustCompile(`$^`)
+	}
+	sort.Strings(list)
+	return regexp.MustCompile(`(?:^|[^A-Za-z0-9_$])(?:` + strings.Join(list, "|") + `)(?:$|[^A-Za-z0-9_$])`)
+}
+
+// declaredSpans says whether a line (1-based) stands in the declaration of one of the
+// symbols: from the line it starts to the line before the next declaration of the file.
+// nil when the file counts whole — no symbols, or none of them declared where the dialect
+// reads declarations.
+func declaredSpans(content, rel string, cfg *config.Config, syms map[string]bool) func(int) bool {
+	if syms == nil {
+		return nil
+	}
+	d := cfg.DialectAt(rel)
+	code := blankComments(content, rel, d)
+	type decl struct {
+		line int
+		name string
+	}
+	var decls []decl
+	for _, m := range d.Declarations.FindAll(code, rel) {
+		name := m.Groups["name"].Value
+		if m.Has("default") {
+			name = "default"
+		}
+		decls = append(decls, decl{config.LineOf(code, m.Region), name})
+	}
+	// With no `declarations`, the dialect's `definition` — the names the code defines, at
+	// the top of the file — tells the declarations apart as well.
+	if len(decls) == 0 && d.Definition != "" {
+		if re := d.Compile(d.Definition); re != nil {
+			for _, m := range re.FindAllStringSubmatchIndex(code, -1) {
+				name := ""
+				for g := 2; g+1 < len(m); g += 2 {
+					if m[g] >= 0 {
+						name = code[m[g]:m[g+1]]
+						break
+					}
+				}
+				// Only a definition at the top of the file starts a declaration: a `const`
+				// inside a function body is part of it.
+				if st := m[0]; st < len(code) && (code[st] == ' ' || code[st] == '\t') {
+					continue
+				}
+				line := config.LineOf(code, m[0])
+				if strings.Contains(code[m[0]:m[1]], "default") {
+					decls = append(decls, decl{line, "default"})
+				}
+				if name != "" {
+					decls = append(decls, decl{line, name})
+				}
+			}
+		}
+	}
+	sort.SliceStable(decls, func(i, j int) bool { return decls[i].line < decls[j].line })
+	type span struct{ from, to int }
+	var spans []span
+	for i, dc := range decls {
+		if !syms[dc.name] {
+			continue
+		}
+		to := 1 << 30
+		for _, nx := range decls[i+1:] {
+			if nx.line > dc.line {
+				to = nx.line - 1
+				break
+			}
+		}
+		spans = append(spans, span{dc.line, to})
+	}
+	if len(spans) == 0 {
+		return nil
+	}
+	return func(line int) bool {
+		for _, sp := range spans {
+			if line >= sp.from && line <= sp.to {
+				return true
+			}
+		}
+		return false
+	}
 }
 
 // screenSpec reads a screen spec node into its screen, or nil when the node is no screen.

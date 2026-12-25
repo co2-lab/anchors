@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:cdce1d88eea3609c — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:febe6c335abd76e2 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -6078,6 +6078,8 @@ is what the test proves.
 
 - [A name two apps share names the screen nearest the file that cites it](layers/gate.md#ncgnv--navigationchain--every-navigation-flagged-with-the-screen-it-leads-to-and-the-screens-tables-confronted-with-it) `NCGNV-B09`
 
+- [In a file reached by an import that names its symbols, only the navigation inside those symbols' declarations counts](layers/gate.md#ncgnv--navigationchain--every-navigation-flagged-with-the-screen-it-leads-to-and-the-screens-tables-confronted-with-it) `NCGNV-B10`
+
 - [A node that carries the trigger and is absent from the demanded file fails](layers/gate.md#obhnb--obligationhonored--the-cross-cutting-duty-that-lives-outside-the-unit) `OBHNB-B01`
 
 - [A node that carries the trigger and does appear passes](layers/gate.md#obhnb--obligationhonored--the-cross-cutting-duty-that-lives-outside-the-unit) `OBHNB-B02`
@@ -8294,6 +8296,8 @@ is what the test proves.
 
 - [Native tools denied with no files tools are warned](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B54`
 
+- [A screen layer whose dialect reads imports but not their names is told of, when a navigation gate is declared](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B55`
+
 - [Events waiting for the hook are warned](layers/infra.md#obhlt--outboxhealth--the-doctor-warns-of-card-events-the-hook-did-not-take) `OBHLT-B01`
 
 - [A spec with two open decisions gives one warning carrying the count](layers/infra.md#pndcp--pendingdecisions--the-doctor-lists-the-specs-that-still-hold-open-decisions-the-heaviest-first) `PNDCP-B01`
@@ -9671,6 +9675,8 @@ is what the test proves.
 - [The feature is tested by every test its patterns find](layers/mapa.md#grblg-b37--the-feature-is-tested-by-every-test-its-patterns-find) `GRBLG-B37`
 
 - [A new file keeps the signal the signals file brought for it](layers/mapa.md#grblg-b38--a-new-file-keeps-the-signal-the-signals-file-brought-for-it) `GRBLG-B38`
+
+- [A document with no header owns no unit, whatever rules it cites](layers/mapa.md#grblg-b39--a-document-with-no-header-owns-no-unit-whatever-rules-it-cites) `GRBLG-B39`
 
 - [A test that was never ingested has no verdict](layers/mapa.md#evfra-b01--a-test-that-was-never-ingested-has-no-verdict) `EVFRA-B01`
 

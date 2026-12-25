@@ -86,6 +86,10 @@ identity of where it belongs: the spec's own code is its unit's; the rest of the
     - the TEST that proves the scenarios             → 'ref: DIVID'
   And a file may reference SEVERAL units: a util tested by scenarios of two
   screens → 'ref: TXDTS, MNDTS'; a screen that composes components → 'ref' with their codes.
+- No header: a test, a feature or code beside a spec takes the spec's unit; any other code
+  file the unit of the first rule its text cites. A DOCUMENT with no header (a review, a
+  report, notes) belongs to no unit, whatever rules it cites: give it a header with a
+  'code:' of its own to name it, and a 'ref:' to join a unit.
 
 Why it matters: a test whose 'code:' were the spec's would be a second file at the spec's
 address — gate 'header-valid' fails a code two files carry. The unit is said by 'ref:'; the

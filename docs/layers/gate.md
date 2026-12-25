@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:d19ec224792ed3da — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:5a9a3918f2a2b03d — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 112 units and 1626 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 112 units and 1627 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APSPP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -2646,6 +2646,8 @@ route.
 - **NCGNV-B08** — A dormant navigation — its flag carrying `@dormant` and a reason — annotates its call and is no edge: no screen that renders the component leads anywhere by it, in `nav-matches-spec`, `nav-reachable` and the map, until the marker is removed.
 
 - **NCGNV-B09** — A screen name or route several screens share — two apps of one repository, each with its Profile — names the one nearest the file that cites it, the screen sharing the longest folder with it; a screen's code in a Destination names that screen wherever it is; an entry route names every screen it fits, each app entering at its own. (`screenNamed`, `screensNamed`)
+
+- **NCGNV-B10** — In a file reached along the chain by imports that name their symbols (the dialect's `import_names`), only the navigation inside the declarations of those symbols counts — from where a declaration starts (`declarations`, or `definition` at the top of the file) to the line before the next —, and the chain goes on from it only through the imports those declarations use. A file imported whole — by a default it does not declare, a namespace, a dependency no import statement names — counts whole, as before. (`flaggedTargets`, `screenFiles`, `declaredSpans`)
 
 
 ## OBHNB — ObligationHonored — the cross-cutting duty that lives OUTSIDE the unit

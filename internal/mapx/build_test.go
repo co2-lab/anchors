@@ -190,6 +190,18 @@ func TestNodeCode_noAnchorFallsBack(t *testing.T) {
 	}
 }
 
+func TestNodeCode_aDocumentCitesNoOwner(t *testing.T) {
+	t.Run("GRBLG-B39: A document with no header owns no unit, whatever rules it cites", func(t *testing.T) {})
+	f := scan.File{Path: "reviews/2026-12-20.md", Kind: "doc", Codes: []string{"ABCDX-B01", "EFGHX-B02"}}
+	if got := nodeCode(f, map[string]string{}); got != "" {
+		t.Errorf("a review citing rules is no piece of their unit: %q", got)
+	}
+	f.HeaderCode = "RVWSX"
+	if got := nodeCode(f, map[string]string{}); got != "RVWSX" {
+		t.Errorf("its header still names it: %q", got)
+	}
+}
+
 // anchorCodeByDerived links each derived file to its anchor's code by the STEM.
 func TestAnchorCodeByDerived_linksByTheStem(t *testing.T) {
 	t.Run("GRBLG-B03: A derived file takes its sibling anchor's identity", func(t *testing.T) {})

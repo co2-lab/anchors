@@ -1,6 +1,6 @@
 <!-- @anchors
   code: GRBLG
-  updated_at: 2026-12-10
+  updated_at: 2026-12-25
   layer: mapa
 -->
 # GraphBuild — projecting the declared structure onto the scanned files: one node per file, and the relations between them
@@ -19,7 +19,8 @@ A node's identity is decided in a fixed order. What the author DECLARES in the h
 the author says whose file this is. A derived artefact (a test, a feature, the code) with no header takes
 the declared identity of its anchor — the spec with the same stem in the same directory — because a test
 proves a unit and does not own one; reading its text would take test data for a declaration. Only when
-neither exists is the identity inferred from the first rule code in the text. A vendored copy that Anchors
+neither exists is the identity inferred from the first rule code in the text — except for a document,
+which cites units and owns none. A vendored copy that Anchors
 seeded and still owns gets no local identity at all.
 
 Relations come from four sources:
@@ -109,6 +110,7 @@ of the nodes whose content did not change.
 | `GRBLG-B36` | A file's records (DCRCD) are its node's, and a file that cites a record references, once, the file that declares it. (`itemEdges`) |
 | `GRBLG-B37` | The feature is tested by every test its unit's patterns find, each once — a unit proven by a unit test and by a test in the browser declares both patterns —, and, with no feature, so is the spec. (`Build`, `uniqueStrings`) |
 | `GRBLG-B38` | A rebuild gives a file the previous map had no node for the line the signals file holds for it, when that evidence was measured at the file's current content; measured at another content, the file gets nothing, as an edited file's signal is dropped. In a merge the signals file brings the incoming side's new files before the map has their nodes. (`placeUnplaced`) |
+| `GRBLG-B39` | A document (`kind: doc`) with no header owns no unit: the rules its text cites — a review, a report, notes — leave its identity empty. Its header, when it has one, still names it. |
 | `GRBLG-B23` | Filling signals from another map gives each node that has none the signal that map holds for the same file at the same revision, with its declarations of kept evidence; a node that has a signal keeps it, and a file at another revision gets nothing. (`FillSignals`) |
 
 ## Invariants

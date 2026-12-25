@@ -698,6 +698,13 @@ func nodeCode(f scan.File, anchors map[string]string) string {
 	if f.HeaderCode != "" && len(f.HeaderRefs) > 0 {
 		return f.HeaderRefs[0]
 	}
+	// A document with no header owns no unit: it cites them. A review, a report, a plan's
+	// notes name the rules they speak of, and the first one cited made the file a piece of
+	// that unit (reported from a project: 404 documents, a report of judgments among them,
+	// each a piece of the first unit it quoted).
+	if Kind(f.Kind) == KindDoc {
+		return ""
+	}
 	return primaryCode(f.Codes)
 }
 

@@ -345,3 +345,9 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     Given Claude Code settings that deny Edit and Write
     When the doctor runs on a project that offers no files tools, then on one that does, then on settings that deny nothing
     Then the first warns naming Edit and Write, and the others say nothing
+
+  @DCTRO-B55 @unit-level
+  Scenario: A screen layer whose dialect reads imports but not their names is told of, when a navigation gate is declared
+    Given a layer tagged screen whose dialect reads imports, and a navigation gate
+    When the doctor reads the config, then with import_names declared, then with no navigation gate
+    Then it tells of the layer, and then of nothing

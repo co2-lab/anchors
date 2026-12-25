@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:7643507daa078c1f — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:d198aaa424ca30b7 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -6720,6 +6720,8 @@ in `layers/`.
 
 - [NCGNV-B09 — A screen name or route several screens share — two apps of one repository, each with its Profile — names the one nearest the file that cites it, the screen sharing the longest folder with it; a screen's code in a Destination names that screen wherever it is; an entry route names every screen it fits, each app entering at its own. (`screenNamed`, `screensNamed`)](layers/gate.md#ncgnv--navigationchain--every-navigation-flagged-with-the-screen-it-leads-to-and-the-screens-tables-confronted-with-it)
 
+- [NCGNV-B10 — In a file reached along the chain by imports that name their symbols (the dialect's `import_names`), only the navigation inside the declarations of those symbols counts — from where a declaration starts (`declarations`, or `definition` at the top of the file) to the line before the next —, and the chain goes on from it only through the imports those declarations use. A file imported whole — by a default it does not declare, a namespace, a dependency no import statement names — counts whole, as before. (`flaggedTargets`, `screenFiles`, `declaredSpans`)](layers/gate.md#ncgnv--navigationchain--every-navigation-flagged-with-the-screen-it-leads-to-and-the-screens-tables-confronted-with-it)
+
 ### [OBHNB — ObligationHonored — the cross-cutting duty that lives OUTSIDE the unit](layers/gate.md#obhnb--obligationhonored--the-cross-cutting-duty-that-lives-outside-the-unit)
 
 - [OBHNB-B01 — A node that carries the trigger and does not appear in the demanded file fails, and the verdict carries the declared REASON for the duty.](layers/gate.md#obhnb--obligationhonored--the-cross-cutting-duty-that-lives-outside-the-unit)
@@ -9138,6 +9140,8 @@ in `layers/`.
 
 - [DCTRO-B54 — When the project's Claude Code settings deny a native tool that writes a file (Edit, Write, MultiEdit, NotebookEdit) and `mcp.toolsets` does not offer `files`, a warning names the denied tools and the two ways out: add `files`, or `install-hooks --plugin --deny-native off`. With `files` offered, or nothing denied, nothing is said. (`checkNativeDenied`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
+- [DCTRO-B55 — When a navigation gate is declared, a screen layer (named `screen` or tagged so) whose dialect reads imports but not the names each brings (`import_names`) is told of, as an info naming the layers: a file its screens import counts whole for their navigation. (`checkNavImportNames`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
 - [DCTRO-B37 — A gate whose command is typos and names no signal deltas folder is a `spellcheck-reads-anchors` warning carrying the seeded line and the `_typos.toml` way out, unless the project's typos configuration names the folder. (`checkSpellcheckExcludes`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-B38 — The CI's notes in the project's own repository with no `ledger:` are an informational `ledger-undeclared` saying how to declare one; a ledger with no `keep` an informational `ledger-keeps-forever` saying how to keep days. (`checkLedger`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
@@ -10669,6 +10673,8 @@ in `layers/`.
 - [GRBLG-B37 — The feature is tested by every test its unit's patterns find, each once — a unit proven by a unit test and by a test in the browser declares both patterns —, and, with no feature, so is the spec. (`Build`, `uniqueStrings`)](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
 
 - [GRBLG-B38 — A rebuild gives a file the previous map had no node for the line the signals file holds for it, when that evidence was measured at the file's current content; measured at another content, the file gets nothing, as an edited file's signal is dropped. In a merge the signals file brings the incoming side's new files before the map has their nodes. (`placeUnplaced`)](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
+
+- [GRBLG-B39 — A document (`kind: doc`) with no header owns no unit: the rules its text cites — a review, a report, notes — leave its identity empty. Its header, when it has one, still names it.](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
 
 - [GRBLG-B23 — Filling signals from another map gives each node that has none the signal that map holds for the same file at the same revision, with its declarations of kept evidence; a node that has a signal keeps it, and a file at another revision gets nothing. (`FillSignals`)](layers/mapa.md#grblg--graphbuild--projecting-the-declared-structure-onto-the-scanned-files-one-node-per-file-and-the-relations-between-them)
 
