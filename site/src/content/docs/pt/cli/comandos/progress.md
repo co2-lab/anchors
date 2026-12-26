@@ -44,6 +44,7 @@ marked so it is seen:
   anchors progress replan CHKOP plans/x.md      point a demand at another plan (one plan, one demand)
   anchors progress --json               the whole progress as anchors.progress/v1: the total, the
                                         groups as a tree, the demands with their stages
+                                        and, as own, their tasks outside the stages
   anchors progress summary              the demands and their stages, with their progress
   anchors progress show [CHKOP] [--json]  every task
 Both warn of a demand whose plan is gone or developed by another demand, with the way out.
@@ -100,7 +101,7 @@ anchors progress [flags]
 
 | Flag | Padrão | O que faz |
 | --- | --- | --- |
-| `--json` |  | print the whole progress as anchors.progress/v1: the total, the groups as a tree, the demands with their stages |
+| `--json` |  | print the whole progress as anchors.progress/v1: the total, the groups as a tree, the demands with their stages and their tasks outside the stages (own) |
 | `--root` | `.` | project root |
 
 ## Subcomandos

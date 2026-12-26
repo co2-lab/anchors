@@ -2,7 +2,7 @@
 # @anchors
 #   code: PRFTP
 #   ref: DMLDD
-#   updated_at: 2026-12-25
+#   updated_at: 2026-12-26
 #   layer: feature
 
 @DMLDD
@@ -249,3 +249,9 @@ Feature: DemandLedger — the project's progress file
     Given a progress file whose demand has two tasks
     When its judgments are counted, three open and one answered, each weighing 0.5, and later none open
     Then the file reads back the same line, the demand weighs 2 more with 0.5 done, the line is done when none is open, and marking it done by hand is refused
+
+  @DMLDD-B37 @unit-level
+  Scenario: The tree says the progress of a demand's tasks outside its stages
+    Given a demand with two stages and two tasks of no stage, one done, and a demand whose tasks all sit in stages
+    When the tree is built
+    Then the first demand's own says 1 of 3, one open and its unplanned weight, and the second carries no own

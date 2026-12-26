@@ -740,6 +740,28 @@ type TreeDemand struct {
 	In     []string    `json:"groups"`
 	Flags  []string    `json:"flags"`
 	Stages []TreeStage `json:"stages"`
+	// Own is the progress of the tasks the demand holds outside its stages; absent when it holds none.
+	Own *TreeOwn `json:"own,omitempty"`
+}
+
+// TreeOwn is the progress of a demand's tasks of no stage: with its stages, it makes the
+// demand's row (requested from a project).
+type TreeOwn struct {
+	Done      float64 `json:"done"`
+	Total     float64 `json:"total"`
+	Percent   string  `json:"percent"`
+	Open      int     `json:"open"`
+	Doing     int     `json:"doing"`
+	Unplanned float64 `json:"unplanned,omitempty"`
+}
+
+// ownOf is the progress of a demand's tasks of no stage, or nil when it holds none.
+func ownOf(d *Demand) *TreeOwn {
+	if d == nil || len(d.Tasks) == 0 {
+		return nil
+	}
+	r := summaryRow(d.Tasks)
+	return &TreeOwn{Done: r.Done, Total: r.Total, Percent: r.Percent, Open: r.Open, Doing: r.Doing, Unplanned: r.Unplanned}
 }
 
 // TreeStage is a stage's summary row and the groups it is in.
@@ -831,7 +853,7 @@ func Tree(f *File) TreeView {
 	var cur *TreeDemand
 	for _, r := range Summary(f) {
 		if !r.Stage {
-			v.Demands = append(v.Demands, TreeDemand{Row: r, In: groupsOf(r.ID), Flags: flagsOf(r.ID), Stages: []TreeStage{}})
+			v.Demands = append(v.Demands, TreeDemand{Row: r, In: groupsOf(r.ID), Flags: flagsOf(r.ID), Stages: []TreeStage{}, Own: ownOf(f.Demand(r.ID))})
 			cur = &v.Demands[len(v.Demands)-1]
 			continue
 		}

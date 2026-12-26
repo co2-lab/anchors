@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:e28fcae9eaffbd55 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:cf9b24b9f928412d — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -9051,6 +9051,8 @@ is what the test proves.
 - [A v1 file keeps its phases' stages across writes, and the empty copies are dropped](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B35`
 
 - [A plan counts its judgments in one line](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B36`
+
+- [The tree says the progress of a demand's tasks outside its stages](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B37`
 
 - [A review is written as an entry](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them) `PSHRV-B01`
 

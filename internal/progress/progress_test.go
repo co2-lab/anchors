@@ -1495,3 +1495,26 @@ func TestTallyInAV1File(t *testing.T) {
 		t.Errorf("open judgments neither keep a plan open nor count as an open task: %+v", Summary(back)[0])
 	}
 }
+
+func TestTreeOwn(t *testing.T) {
+	t.Run("DMLDD-B37: The tree says the progress of a demand's tasks outside its stages", func(t *testing.T) {})
+	f := &File{}
+	d, _ := f.AddDemand("Checkout", "")
+	s, _ := f.AddStage(d, "one")
+	_, _ = f.AddTask(s, "a", 4, false)
+	k, _ := f.AddTask(d, "loose", 1, false)
+	u, _ := f.AddTask(d, "found", 2, false)
+	f.Task(u).Unplanned = true
+	_ = f.Done(k, "x", "2026-12-26", 0)
+	o, _ := f.AddDemand("Staged", "")
+	os, _ := f.AddStage(o, "one")
+	_, _ = f.AddTask(os, "b", 1, false)
+	v := Tree(f)
+	own := v.Demands[0].Own
+	if own == nil || own.Done != 1 || own.Total != 3 || own.Open != 1 || own.Unplanned != 2 || own.Percent != Percent(1, 3) {
+		t.Fatalf("own: %+v", own)
+	}
+	if v.Demands[1].Own != nil {
+		t.Fatalf("a demand of stages only carries no own: %+v", v.Demands[1].Own)
+	}
+}

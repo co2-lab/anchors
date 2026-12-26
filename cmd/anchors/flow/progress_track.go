@@ -68,6 +68,7 @@ marked so it is seen:
   anchors progress replan CHKOP plans/x.md      point a demand at another plan (one plan, one demand)
   anchors progress --json               the whole progress as anchors.progress/v1: the total, the
                                         groups as a tree, the demands with their stages
+                                        and, as own, their tasks outside the stages
   anchors progress summary              the demands and their stages, with their progress
   anchors progress show [CHKOP] [--json]  every task
 Both warn of a demand whose plan is gone or developed by another demand, with the way out.
@@ -628,7 +629,7 @@ Each change takes the file's lock, so agents working at once lose nothing.`,
 	cmd.AddCommand(progressFlagCmds(change, read)...)
 	// The whole progress as one versioned answer, for a reader that checks the protocol.
 	var tree bool
-	cmd.Flags().BoolVar(&tree, "json", false, "print the whole progress as anchors.progress/v1: the total, the groups as a tree, the demands with their stages")
+	cmd.Flags().BoolVar(&tree, "json", false, "print the whole progress as anchors.progress/v1: the total, the groups as a tree, the demands with their stages and their tasks outside the stages (own)")
 	cmd.Args = cobra.NoArgs
 	cmd.RunE = func(c *cobra.Command, args []string) error {
 		if !tree {

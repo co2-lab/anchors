@@ -341,6 +341,31 @@ func Totals(tasks []*Task) (done, total float64) {
 	return done, total
 }
 
+// summaryRow counts tasks as a summary row does: their progress, the open and in-progress
+// tasks, the estimates, the unplanned weight and the effort spent. A judgments line weighs in
+// the progress only.
+func summaryRow(tasks []*Task) Row {
+	done, total := Totals(tasks)
+	r := Row{Done: done, Total: total, Percent: Percent(done, total)}
+	r.Spent, r.SpentEstimate = SpentTotals(tasks)
+	for _, t := range planned(tasks) {
+		switch t.State {
+		case Todo:
+			r.Open++
+		case Doing:
+			r.Open++
+			r.Doing++
+		}
+		if t.Estimate && t.State != Cancelled {
+			r.Estimate++
+		}
+		if t.Unplanned && t.State != Cancelled {
+			r.Unplanned += t.Weight
+		}
+	}
+	return r
+}
+
 // AllTasks are a demand's tasks, its stages' included.
 func (d *Demand) AllTasks() []*Task {
 	out := append([]*Task{}, d.Tasks...)
@@ -1148,24 +1173,8 @@ func (f *File) PlanClosed(plan string) bool {
 func Summary(f *File) []Row {
 	var out []Row
 	row := func(id, title, plan, frozen string, stage bool, tasks []*Task) Row {
-		done, total := Totals(tasks)
-		r := Row{ID: id, Title: title, Plan: plan, Stage: stage, Done: done, Total: total, Percent: Percent(done, total), Frozen: frozen}
-		r.Spent, r.SpentEstimate = SpentTotals(tasks)
-		for _, t := range planned(tasks) {
-			switch t.State {
-			case Todo:
-				r.Open++
-			case Doing:
-				r.Open++
-				r.Doing++
-			}
-			if t.Estimate && t.State != Cancelled {
-				r.Estimate++
-			}
-			if t.Unplanned && t.State != Cancelled {
-				r.Unplanned += t.Weight
-			}
-		}
+		r := summaryRow(tasks)
+		r.ID, r.Title, r.Plan, r.Stage, r.Frozen = id, title, plan, stage, frozen
 		return r
 	}
 	for _, d := range f.Demands {
