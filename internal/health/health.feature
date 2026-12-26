@@ -387,3 +387,9 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     Given a project with a progress file and an issue to do, and no weight of findings
     When the doctor runs
     Then it says once that the findings weigh nothing, and says nothing once a weight is declared or with no issue
+
+  @DCTRO-B62 @unit-level
+  Scenario: The doctor warns of a query.dir that is not a folder
+    Given a configuration whose query.dir names a folder that is not there
+    When the doctor runs
+    Then it warns of the folder, and says nothing once the folder exists or with no query.dir

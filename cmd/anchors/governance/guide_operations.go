@@ -228,6 +228,9 @@ for it. It needs the anchors CLI on PATH; without it, the plugin does nothing.
 - MCP tools, from ` + "`anchors mcp`" + `, each answering JSON from the project's map — call them instead of
   grep and Read:
   - ` + "`where`" + `: where a unit or rule code lives — pieces, spec line, scenarios, tests, last proof, citers;
+  - ` + "`query`" + `: SQL over the map, the rules and their proof, the last check, the issues, the
+    progress and grep() of the files — a named query and its params, or a SELECT
+    (` + "`anchors guide query`" + `);
   - ` + "`refs`" + `: where a name the code defines is defined and used, with the lines around and the tests to run;
   - ` + "`unit_show`" + `: a unit's pieces, rules and proofs, citers, open findings and the reasons judges
     left; ` + "`view: rules`" + ` gives each rule alone, its proof and its test lines cut short — a large
@@ -241,8 +244,8 @@ for it. It needs the anchors CLI on PATH; without it, the plugin does nothing.
   - ` + "`progress`" + `: the progress file read (summary, groups, show) and a task marked (start, done);
   - ` + "`close`" + `: what is staged closed in one call — the message, the tests, the gates, the commit.
   - ` + "`ready`" + `, ` + "`judge_pending`" + `, ` + "`judge`" + `: whether the branch passes its merge; the judgments awaited, and a verdict.
-  The project offers the groups its agents use — ` + "`mcp.toolsets`" + ` in anchors.yaml: find (where, refs,
-  unit_show), work (test_changed, check, close), units, progress, review, files; find and work by default.
+  The project offers the groups its agents use — ` + "`mcp.toolsets`" + ` in anchors.yaml: find (where, query,
+  refs, unit_show), work (test_changed, check, close), units, progress, review, files; find and work by default.
   - ` + "`read`" + `, ` + "`write`" + `, ` + "`edit`" + ` (files, opt-in): a file read with its hash, and written or edited against it
     — an edit over another session's change since the read is rebased or refused, never laid over it.
   The long tools report progress and stop when cancelled; the guides are resources,

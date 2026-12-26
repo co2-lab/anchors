@@ -209,3 +209,20 @@ func TestUnitOf_reasons(t *testing.T) {
 		t.Errorf("the unit's reasons, stale since the file changed: %+v", u.Reasons)
 	}
 }
+
+func TestRulesOf(t *testing.T) {
+	t.Run("LKPOU-B10: A unit's rules are read without who cites them", func(t *testing.T) {})
+	in, _ := project()
+	got, want := RulesOf(in, "LOGIN"), UnitOf(in, "LOGIN").Rules
+	if len(got) == 0 || len(got) != len(want) {
+		t.Fatalf("the rules: %+v want %+v", got, want)
+	}
+	for i := range got {
+		if got[i].Code != want[i].Code || got[i].Proof.State != want[i].Proof.State || len(got[i].Tests) != len(want[i].Tests) {
+			t.Errorf("rule %d: %+v want %+v", i, got[i], want[i])
+		}
+	}
+	if RulesOf(in, "NOPEX") != nil {
+		t.Error("no spec, no rules")
+	}
+}

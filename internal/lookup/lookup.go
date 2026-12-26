@@ -164,15 +164,7 @@ func UnitOf(in Inputs, code string) Unit {
 		}
 	}
 	sort.SliceStable(u.Pieces, func(i, j int) bool { return kindRank(u.Pieces[i].Kind) < kindRank(u.Pieces[j].Kind) })
-	if spec != nil {
-		if content, ok := in.read(spec.ID); ok {
-			codes := gate.SpecRequirements(content, in.Config)
-			sort.Strings(codes)
-			for _, c := range codes {
-				u.Rules = append(u.Rules, ruleOf(in, spec, c))
-			}
-		}
-	}
+	u.Rules = rulesOf(in, spec)
 	u.CitedBy = Citations(in, code, own)
 	for _, f := range in.Findings {
 		if own[f.Target] && f.Verdict != "pass" && f.Verdict != "skip" {
@@ -180,6 +172,36 @@ func UnitOf(in Inputs, code string) Unit {
 		}
 	}
 	return u
+}
+
+// RulesOf are the rules of a unit, with their scenarios, tests and proof, without reading who
+// cites them: the rows a query reads.
+func RulesOf(in Inputs, code string) []Rule {
+	for i, n := range in.Graph.Nodes {
+		if n.Code == code && n.Kind == mapx.KindSpec {
+			return rulesOf(in, &in.Graph.Nodes[i])
+		}
+	}
+	return nil
+}
+
+// rulesOf are the rules the spec writes, each read as RuleOf reads one.
+func rulesOf(in Inputs, spec *mapx.Node) []Rule {
+	if spec == nil {
+		return nil
+	}
+	in = in.cached()
+	content, ok := in.read(spec.ID)
+	if !ok {
+		return nil
+	}
+	codes := gate.SpecRequirements(content, in.Config)
+	sort.Strings(codes)
+	var out []Rule
+	for _, c := range codes {
+		out = append(out, ruleOf(in, spec, c))
+	}
+	return out
 }
 
 // RuleOf is the rule of the code, read from its unit's spec, with who cites it outside the
@@ -220,16 +242,16 @@ func ruleOf(in Inputs, spec *mapx.Node, code string) Rule {
 		switch n.Kind {
 		case mapx.KindSpec:
 			if r.Spec == nil {
-				if p := firstLine(n.ID, content, word); p != nil {
+				if p := firstLine(n.ID, content, code, word); p != nil {
 					p.Unit = unit
 					r.Spec = p
 				}
 			}
 		case mapx.KindFeature:
-			r.Scenarios = append(r.Scenarios, lines(n.ID, unit, content, tag)...)
+			r.Scenarios = append(r.Scenarios, lines(n.ID, unit, content, code, tag)...)
 			scenarioText = append(scenarioText, testsig.FeatureScenarios(content)...)
 		case mapx.KindTest:
-			r.Tests = append(r.Tests, lines(n.ID, unit, content, word)...)
+			r.Tests = append(r.Tests, lines(n.ID, unit, content, code, word)...)
 		}
 	}
 	if spec == nil {
@@ -278,7 +300,7 @@ func Citations(in Inputs, code string, skip map[string]bool) []Place {
 		if !ok || !strings.Contains(content, code) {
 			continue
 		}
-		out = append(out, lines(n.ID, n.Code, content, re)...)
+		out = append(out, lines(n.ID, n.Code, content, code, re)...)
 	}
 	return out
 }
@@ -287,19 +309,27 @@ func codeRE(code string) *regexp.Regexp {
 	return regexp.MustCompile(`(?:^|[^A-Za-z0-9_])` + regexp.QuoteMeta(code) + `(?:[^A-Za-z0-9_]|$)`)
 }
 
-func lines(file, unit, content string, re *regexp.Regexp) []Place {
+// lines are the lines of the content that carry lit and match re; lit is the text every match
+// holds, read first so the expression runs only on the lines that may match.
+func lines(file, unit, content, lit string, re *regexp.Regexp) []Place {
 	var out []Place
+	if !strings.Contains(content, lit) {
+		return nil
+	}
 	for i, l := range strings.Split(content, "\n") {
-		if re.MatchString(l) {
+		if strings.Contains(l, lit) && re.MatchString(l) {
 			out = append(out, Place{File: file, Line: i + 1, Text: clip(l), Unit: unit})
 		}
 	}
 	return out
 }
 
-func firstLine(file, content string, re *regexp.Regexp) *Place {
+func firstLine(file, content, lit string, re *regexp.Regexp) *Place {
+	if !strings.Contains(content, lit) {
+		return nil
+	}
 	for i, l := range strings.Split(content, "\n") {
-		if re.MatchString(l) {
+		if strings.Contains(l, lit) && re.MatchString(l) {
 			return &Place{File: file, Line: i + 1, Text: clip(l)}
 		}
 	}
@@ -335,6 +365,25 @@ func contains(xs []string, x string) bool {
 		}
 	}
 	return false
+}
+
+// cached reads each file once: the rules of a unit read the same files for each rule.
+func (in Inputs) cached() Inputs {
+	type got struct {
+		s  string
+		ok bool
+	}
+	seen := map[string]got{}
+	base := in
+	in.ReadFile = func(rel string) (string, bool) {
+		if g, ok := seen[rel]; ok {
+			return g.s, g.ok
+		}
+		s, ok := base.read(rel)
+		seen[rel] = got{s, ok}
+		return s, ok
+	}
+	return in
 }
 
 func (in Inputs) read(rel string) (string, bool) {

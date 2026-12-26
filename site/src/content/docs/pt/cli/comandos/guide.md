@@ -31,6 +31,7 @@ Subcommands print the guides for the specific rulers:
   anchors guide measure  targets, limits and their headroom, triggers and values a record measures
   anchors guide monitor     waiting on a long process: watch 'anchors monitor' and react to each line
   anchors guide journal     the journal of command runs: what each event holds, reading it with a cursor
+  anchors guide query       asking the project in SQL: the tables, grep(), named queries and parameters
   anchors guide disk        what the project writes on disk: the outputs to watch, their importance, the worktrees
   anchors guide workflow    the board's flow: the columns, their roles, the moves and what each requires
   anchors guide processes   the processes the project starts and may forget: patterns, limits by machine, closing
@@ -324,6 +325,16 @@ how to discover a project that does not yet exist (PROJECT.md + INSIGHTS.md).
 
 ```bash
 anchors guide project
+```
+
+### `anchors guide query`
+
+asking the project in SQL: the tables, grep(), named queries and parameters.
+
+#### Uso
+
+```bash
+anchors guide query
 ```
 
 ### `anchors guide report-bug`

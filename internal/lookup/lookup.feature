@@ -2,7 +2,7 @@
 # @anchors
 #   code: LKFTL
 #   ref: LKPOU
-#   updated_at: 2026-12-25
+#   updated_at: 2026-12-26
 #   layer: feature
 
 @LKPOU
@@ -67,3 +67,9 @@ Feature: Lookup — where a code lives, who uses a name, what a unit holds
     Given a reason kept on a file of the unit given at an older rev, and one on a file outside it
     When the unit is read
     Then it shows its own, marked stale
+
+  @LKPOU-B10 @unit-level
+  Scenario: A unit's rules are read without who cites them
+    Given a unit with two rules, one proven
+    When its rules are read alone
+    Then they are the rules UnitOf gives, and an unknown code gives none

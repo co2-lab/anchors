@@ -11,6 +11,7 @@ The plugin's MCP server (`anchors mcp`) offers each tool below. Each one answers
 | grep or Read for a unit code (LOGIN) or a rule code (LOGIN-B01) | `where` | `anchors where <code>` |
 | grep for a function, type or name the code defines | `refs` | `anchors refs <name>` |
 | read a unit's spec, feature, test and code to find your way | `unit_show` | `anchors unit show <file>` |
+| chain greps and a script to join or count what they found | `query` | `anchors query <name> \| "<SELECT …>"` (`--schema`, `--list`) |
 | run impact, then the runner, then `anchors ingest` after an edit | `test_changed` | `anchors test --changed` |
 | run `anchors check` with a file list, or read `.anchors/check-changed.txt` | `check` | `anchors check --changed` |
 | pick the next rule code and edit the spec, the feature and the test | `rule_add` | `anchors rule add <unit> "<rule>"` |

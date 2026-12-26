@@ -1421,3 +1421,19 @@ func TestCheckFindingsUnweighed(t *testing.T) {
 		}
 	}
 }
+
+func TestCheckQueryDir(t *testing.T) {
+	t.Run("DCTRO-B62: The doctor warns of a query.dir that is not a folder", func(t *testing.T) {})
+	root := t.TempDir()
+	cfg := &config.Config{Query: &config.QueryConfig{Dir: "sql"}}
+	if got := checkQueryDir(cfg, root); len(got) != 1 || got[0].Check != "query-dir-missing" || got[0].Severity != Warn || !strings.Contains(got[0].Detail, "sql") {
+		t.Errorf("missing: %+v", got)
+	}
+	_ = os.MkdirAll(filepath.Join(root, "sql"), 0o755)
+	if got := checkQueryDir(cfg, root); len(got) != 0 {
+		t.Errorf("there: %+v", got)
+	}
+	if got := checkQueryDir(&config.Config{}, t.TempDir()); len(got) != 0 {
+		t.Errorf("not declared: %+v", got)
+	}
+}

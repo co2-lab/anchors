@@ -99,6 +99,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkProgressRequired(cfg, root)...)
 	r.Findings = append(r.Findings, checkJudgmentsUnweighed(cfg, root)...)
 	r.Findings = append(r.Findings, checkFindingsUnweighed(cfg, root)...)
+	r.Findings = append(r.Findings, checkQueryDir(cfg, root)...)
 	r.Findings = append(r.Findings, checkMachineQueue()...)
 	r.Findings = append(r.Findings, checkSlowOnCommit(cfg)...)
 	r.Findings = append(r.Findings, checkMinVersion(cfg)...)
@@ -1092,6 +1093,18 @@ func checkFindingsUnweighed(cfg *config.Config, root string) []Finding {
 		}
 	}
 	return nil
+}
+
+// checkQueryDir warns of a query.dir declared whose folder is not there: `anchors query <name>`
+// finds none of the project's queries in it.
+func checkQueryDir(cfg *config.Config, root string) []Finding {
+	if root == "" || cfg == nil || cfg.Query == nil || strings.TrimSpace(cfg.Query.Dir) == "" {
+		return nil
+	}
+	if st, err := os.Stat(filepath.Join(root, cfg.QueryDir())); err == nil && st.IsDir() {
+		return nil
+	}
+	return []Finding{{"query-dir-missing", Warn, "query.dir", i18n.T("health.query_dir_missing", cfg.QueryDir())}}
 }
 
 // checkProgressRequired warns, per requirement of progress.require, of the items older than it

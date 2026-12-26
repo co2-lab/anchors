@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:8a57b83bb03d1336 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:e1cb0a7c4bb98cb6 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -427,6 +427,8 @@ is what the test proves.
 - [The rules and judge views give each rule alone, cut short or with its tests' bodies](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds) `LKPOU-B08`
 
 - [A unit shows the reasons kept on its files, stale when the file changed since](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds) `LKPOU-B09`
+
+- [A unit's rules are read without who cites them](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds) `LKPOU-B10`
 
 - [The renames of the steps crossed](layers/apoio.md#lttrs--codeletters--rewriting-the-letter-of-the-codes-of-one-kind-of-unit) `LTTRS-B01`
 
@@ -3598,6 +3600,16 @@ is what the test proves.
 
 - [The map's signals never make a commit owe a review](layers/comando.md#psrvp--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook) `PSRVP-B14`
 
+- [A statement is given, read from a file or named](layers/comando.md#qryue--querycommand--anchors-query) `QRYUE-B01`
+
+- [The rows print as columns, or as anchors.query/v1](layers/comando.md#qryue--querycommand--anchors-query) `QRYUE-B02`
+
+- [The named queries and the schema are listed](layers/comando.md#qryue--querycommand--anchors-query) `QRYUE-B03`
+
+- [A parameter reaches the statement](layers/comando.md#qryue--querycommand--anchors-query) `QRYUE-B04`
+
+- [An unknown name, a bad parameter or no statement is refused](layers/comando.md#qryue--querycommand--anchors-query) `QRYUE-E01`
+
 - [The quality domain registers exactly its fifteen commands](layers/comando.md#qlcmq--qualitycommands--the-quality-domain-puts-its-thirteen-commands-under-the-root-command) `QLCMQ-B01`
 
 - [Each quality command is reachable by its name](layers/comando.md#qlcmq--qualitycommands--the-quality-domain-puts-its-thirteen-commands-under-the-root-command) `QLCMQ-B02`
@@ -4273,6 +4285,8 @@ is what the test proves.
 - [Only a judgment gate judges per edge](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B104`
 
 - [The progress weighs what it counts by kind](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B105`
+
+- [query.dir names the folder of the named queries](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default) `CNFGO-B106`
 
 - [The declared containers come back as written, and a missing config has none](layers/config.md#cntnr--containers--what-runs-separately-and-which-layers-run-inside-each) `CNTNR-B01`
 
@@ -8360,6 +8374,8 @@ is what the test proves.
 
 - [The doctor says the findings are counted but weigh nothing](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B61`
 
+- [The doctor warns of a query.dir that is not a folder](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B62`
+
 - [Events waiting for the hook are warned](layers/infra.md#obhlt--outboxhealth--the-doctor-warns-of-card-events-the-hook-did-not-take) `OBHLT-B01`
 
 - [A spec with two open decisions gives one warning carrying the count](layers/infra.md#pndcp--pendingdecisions--the-doctor-lists-the-specs-that-still-hold-open-decisions-the-heaviest-first) `PNDCP-B01`
@@ -9075,6 +9091,20 @@ is what the test proves.
 - [A commit git gives no files or patch id is covered by hash and owes a review](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them) `PSHRV-E02`
 
 - [A folder of reviews exempts every file inside it, and its entries are read newest first](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them) `PSHRV-B07`
+
+- [The tables are built from the map, the check, the issues, the progress and the gates](layers/infra.md#qryua--query--sql-over-what-anchors-keeps-of-the-project) `QRYUA-B01`
+
+- [A statement that writes is refused](layers/infra.md#qryua--query--sql-over-what-anchors-keeps-of-the-project) `QRYUA-B02`
+
+- [Named parameters take their values](layers/infra.md#qryua--query--sql-over-what-anchors-keeps-of-the-project) `QRYUA-B03`
+
+- [grep reads the files' lines with their named groups](layers/infra.md#qryua--query--sql-over-what-anchors-keeps-of-the-project) `QRYUA-B04`
+
+- [The rules are built only when named](layers/infra.md#qryua--query--sql-over-what-anchors-keeps-of-the-project) `QRYUA-B05`
+
+- [The schema names every table and column](layers/infra.md#qryua--query--sql-over-what-anchors-keeps-of-the-project) `QRYUA-B06`
+
+- [A pattern that does not compile fails the statement](layers/infra.md#qryua--query--sql-over-what-anchors-keeps-of-the-project) `QRYUA-E01`
 
 - [An enqueued task is born pending](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it) `TSQUT-B01`
 

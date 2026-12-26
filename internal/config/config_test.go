@@ -2586,3 +2586,14 @@ func TestProgressWeights(t *testing.T) {
 		t.Error("a negative weight")
 	}
 }
+
+func TestQueryDir(t *testing.T) {
+	t.Run("CNFGO-B106: query.dir names the folder of the named queries", func(t *testing.T) {})
+	if got := (&Config{Query: &QueryConfig{Dir: " ops/sql "}}).QueryDir(); got != "ops/sql" {
+		t.Errorf("declared: %q", got)
+	}
+	var none *Config
+	if none.QueryDir() != DefaultQueryDir || (&Config{}).QueryDir() != "queries" {
+		t.Error("not declared: queries")
+	}
+}

@@ -53,6 +53,7 @@ Commands of the same family — what tells each apart:
 | --- | --- |
 | [`anchors where`](/docs/cli/commands/where/) | Where a code lives: a unit's pieces and rules, or a rule's spec line, scenarios, tests, proof and citers |
 | [`anchors refs`](/docs/cli/commands/refs/) | Where a name is defined and used, each hit with its lines around, its unit and its tests |
+| [`anchors query`](/docs/cli/commands/query/) | Ask the project in SQL: the map, the rules, the last check, the issues, the progress and the files' text |
 | [`anchors unit`](/docs/cli/commands/unit/) | A unit: show its pieces, rules, proofs and citers; move, rename or remove them together |
 | [`anchors rule`](/docs/cli/commands/rule/) | Add a rule to a unit: its spec row, its scenario and its test case |
 | **`anchors mcp`** | Serve Anchors to an agent as MCP tools and guides, over stdin/stdout |

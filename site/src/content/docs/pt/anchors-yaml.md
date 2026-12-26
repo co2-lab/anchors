@@ -445,6 +445,21 @@ vez (`judgments-unweighed`). O board e o roadmap trazem a mesma linha, com as co
 
 ---
 
+## `query` — a pasta das consultas nomeadas
+
+```yaml
+query:
+  dir: queries          # um <nome>.sql por consulta; padrão queries
+```
+
+`anchors query <nome>` roda `<dir>/<nome>.sql`, antes de uma receita que o Anchors traz com o
+mesmo nome; `anchors query --list` nomeia todas. Uma consulta é SQL no dialeto do SQLite sobre o
+mapa, as regras, o último check, as issues, o progresso e o `grep()` dos arquivos — veja
+[Perguntar ao projeto em SQL](/pt/docs/queries/). Um `query.dir` que não é uma pasta do projeto
+é avisado pelo `anchors doctor` (`query-dir-missing`).
+
+---
+
 ## `roadmap` — versões, marcos e o calendário de trabalho
 
 ```yaml

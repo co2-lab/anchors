@@ -189,6 +189,7 @@ patterns a spec governs.
 | `CNFGO-B100` | `derived.mock_member_detect` finds the doubles written over a member of an imported binding: its `binding` group is resolved through the file's imports (the dialect's `imports` path and `import_names` names, `default` included) to the module, with the `member` group when captured; a binding no import brings is left out, and a pattern with no `binding` group does not load. (`MemberDoubles`, `MemberDouble`) |
 | `CNFGO-B104` | A gate's `judges:` names the type of edge each of whose edges its judgment answers; on a gate that is no judgment gate it stops the configuration from loading, and a declared canonical gate inherits it. (`Gate.Judges`, `validateJudges`) |
 | `CNFGO-B105` | `progress.weights` gives the weight of one item of each kind the progress counts without listing it — `judgment`, `finding` —, 0 for a kind not declared; a kind it does not count, or a weight below 0, stops the configuration from loading. (`ProgressConfig.Weights`, `ProgressWeight`, `ProgressKinds`, `validateProgressWeights`) |
+| `CNFGO-B106` | `query.dir` names the folder, from the root, of the project's named queries — one `<name>.sql` each, run by `anchors query <name>` —; not declared, it is `queries`. (`QueryConfig`, `QueryDir`, `DefaultQueryDir`) |
 
 ## Invariants
 

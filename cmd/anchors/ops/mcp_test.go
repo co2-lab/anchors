@@ -97,7 +97,7 @@ func TestMCP_tools(t *testing.T) {
 	t.Run("MCSPM-B02: The tools are listed with their schemas", func(t *testing.T) {})
 	got, _ := session(t, false, `{"jsonrpc":"2.0","id":1,"method":"tools/list"}`)
 	tools := got[0]["result"].(map[string]any)["tools"].([]any)
-	want := map[string]string{"where": "code", "refs": "symbol", "unit_show": "target", "check": "", "test_changed": "", "close": "message",
+	want := map[string]string{"where": "code", "query": "", "refs": "symbol", "unit_show": "target", "check": "", "test_changed": "", "close": "message",
 		"rule_add": "unit", "unit_move": "unit", "unit_rename": "unit", "progress": "action", "ready": "", "judge_pending": "", "judge": ""}
 	if len(tools) != len(want) {
 		t.Fatalf("tools: %v", tools)
@@ -192,14 +192,14 @@ func TestMCP_toolsets(t *testing.T) {
 	root := t.TempDir()
 	var stderr bytes.Buffer
 	sets, err := offeredToolsets(root, nil, &stderr)
-	if err != nil || names(toolsFor(sets)) != "where,refs,unit_show,test_changed,check,close" {
+	if err != nil || names(toolsFor(sets)) != "where,query,refs,unit_show,test_changed,check,close" {
 		t.Errorf("no anchors.yaml: the default groups: %v %s", err, names(toolsFor(sets)))
 	}
 	if err := os.WriteFile(filepath.Join(root, "anchors.yaml"), []byte("version: 2\nmcp:\n  toolsets: [find, review]\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	sets, _ = offeredToolsets(root, nil, &stderr)
-	if names(toolsFor(sets)) != "where,refs,unit_show,ready,judge_pending,judge" {
+	if names(toolsFor(sets)) != "where,query,refs,unit_show,ready,judge_pending,judge" {
 		t.Errorf("the project's groups: %s", names(toolsFor(sets)))
 	}
 	sets, _ = offeredToolsets(root, []string{"units"}, &stderr)
@@ -213,7 +213,7 @@ func TestMCP_toolsets(t *testing.T) {
 		t.Fatal(err)
 	}
 	sets, _ = offeredToolsets(root, nil, &stderr)
-	if names(toolsFor(sets)) != "where,refs,unit_show,test_changed,check,close" || !strings.Contains(stderr.String(), "offering the default groups") {
+	if names(toolsFor(sets)) != "where,query,refs,unit_show,test_changed,check,close" || !strings.Contains(stderr.String(), "offering the default groups") {
 		t.Errorf("an anchors.yaml that does not load: the default, said: %s / %s", names(toolsFor(sets)), stderr.String())
 	}
 	s := &mcpServer{tools: toolsFor([]string{"find"})}

@@ -2,7 +2,7 @@
 # @anchors
 #   code: CNFTC
 #   ref: CNFGO
-#   updated_at: 2026-12-25
+#   updated_at: 2026-12-26
 #   layer: feature
 
 @CNFGO
@@ -756,3 +756,9 @@ Feature: Config — loads the project's anchors.yaml, refuses what it cannot hon
     Given anchors.yaml files declaring a judgment weight, an unknown kind, and a negative weight
     When each is loaded
     Then the first weighs each judgment, the other two do not load
+
+  @CNFGO-B106 @unit-level
+  Scenario: query.dir names the folder of the named queries
+    Given a configuration with query.dir and one without
+    When the folder of the queries is read
+    Then the first gives its folder and the second queries

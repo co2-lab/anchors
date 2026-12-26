@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:a9b1cb27cdc6db9d — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:5d3d5ac73b451dfc — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -471,6 +471,8 @@ in `layers/`.
 - [LKPOU-B08 — A unit's rules come in a view alone (`unit show --view`): `rules` gives each rule's code, its proof's state, its spec line cut to 200 characters and its tests' lines cut to 110 — a unit that fits a reader's context —; `judge` gives each rule's spec line and its tests' lines whole, each test with its body: the lines below it up to the first less indented, a closing bracket as indented, the next line carrying a rule's code, or 60 lines. Any other view is refused. (`RulesView`, `testBody`)](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds)
 
 - [LKPOU-B09 — A unit shows the reasons judges left kept in the map on its files — gate, verdict, reason, date —, each marked stale when its file's rev moved since. (`UnitOf`)](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds)
+
+- [LKPOU-B10 — `RulesOf` gives a unit's rules as `UnitOf` gives them — each with its places and proof — without reading who cites the unit, for a reader that needs only the rules (a query); a code no spec of the map has gives none. Each file of the unit is read once, and a line is matched against a rule's expression only when it carries the code. (`RulesOf`, `rulesOf`, `cached`, `lines`, `firstLine`)](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds)
 
 - [LKPOU-E01 — A file of the map cannot be read.](layers/apoio.md#lkpou--lookup--where-a-code-lives-who-uses-a-name-what-a-unit-holds)
 
@@ -1684,7 +1686,7 @@ in `layers/`.
 
 - [GVGDG-B01 — `anchors guide` with no subcommand prints the operating playbook.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
-- [GVGDG-B02 — `anchors guide` has its subcommands — changelog, code, codes, evidence, feature, flag, flow, gates, guidance, guide, header, journey, measure, merge, monitor, navigation, plugin, plan, product, project, report-bug, review, spec, test, units, waivers, work, workflow — each with a short description, each printing its own guide.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
+- [GVGDG-B02 — `anchors guide` has its subcommands — changelog, code, codes, evidence, feature, flag, flow, gates, guidance, guide, header, journey, measure, merge, monitor, navigation, plugin, plan, product, project, query, report-bug, review, spec, test, units, waivers, work, workflow — each with a short description, each printing its own guide.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
 - [GVGDG-B51 — The operation guides answer what agents rediscovered on every branch: `waivers` — the marker's form, that the reason is mandatory, where it counts (the commit-msg hook, the branch's commits under `--base` and the push, the CI with `--branch-waivers`, one run with `--skip-rule`) and `commit-msg -m` to check it first; `evidence` — touch, stamp, map build, then the tests and their ingestion, and what stales a proof; `codes` — `code`, `code --check`, `code list`, `recode`, `code-conforms`, `@code-chosen`; `merge` — `brief` and `ready` before merging, the merge drivers and, where a forge does not run them, how to resolve the map and the progress; `units` — `derived.files` ties a file of another language to its spec, `@no-code` waives code, feature and test together; `plugin` — what the Claude Code plugin's hooks and skills do, that they call `anchors agent-guard`, and `install-hooks --plugin` to recommend it to a project.](layers/comando.md#gvgdg--governanceguides--the-guides-an-agent-reads-to-operate-anchors-and-the-contracts-other-code-relies-on)
 
@@ -2878,7 +2880,7 @@ in `layers/`.
 
 - [MCSPM-B01 — `initialize` answers the protocol version the client asked for (else `2025-06-18`), the tools capability (and resources, with guides), the server's name and version, and the instructions: one line per tool offered saying when to call it instead of a search, a read or a chain of commands, and where the guides are. A notification gets no answer, and a blank line is skipped. (`serve`, `handle`, `instructions`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
 
-- [MCSPM-B02 — `tools/list` names each tool offered with a description of one sentence and an object schema of its parameters, the required ones listed. A list parameter names its items as strings, and a parameter of few values lists them (`enum`). The tools are `where`, `refs`, `unit_show` (find); `test_changed`, `check`, `close` (work); `rule_add`, `unit_move`, `unit_rename` (units); `progress` (progress); `ready`, `judge_pending`, `judge` (review). (`mcpTools`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
+- [MCSPM-B02 — `tools/list` names each tool offered with a description of one sentence and an object schema of its parameters, the required ones listed. A list parameter names its items as strings, and a parameter of few values lists them (`enum`). The tools are `where`, `query`, `refs`, `unit_show` (find); `test_changed`, `check`, `close` (work); `rule_add`, `unit_move`, `unit_rename` (units); `progress` (progress); `ready`, `judge_pending`, `judge` (review). (`mcpTools`)](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
 
 - [MCSPM-B03 — `tools/call` runs the tool's command line: `where <code> --json`, `refs <symbol> --json [--context N]`, `unit show <target> --json`, `check --changed [files] [--gate G]` (the short listing, as text), `test --changed [files] --json`, `close -m <message> [--dry-run]`, `rule add <unit> <rule>`, `unit move <unit> <folder>`, `unit rename <unit> <name>`, `progress summary`, `progress --json` (tree), `progress missing --json`, `progress groups\](layers/comando.md#mcspm--mcpserver--anchors-mcp-anchors-as-mcp-tools-over-stdio)
 
@@ -3954,6 +3956,18 @@ in `layers/`.
 
 - [PSRVP-E01 — No verdict, both verdicts, no `--by`, or a range with no commit that owes a review.](layers/comando.md#psrvp--pushreview--the-review-of-what-a-push-sends-recorded-by-whoever-pushes-and-confronted-by-the-pre-push-hook)
 
+### [QRYUE — QueryCommand — `anchors query`](layers/comando.md#qryue--querycommand--anchors-query)
+
+- [QRYUE-B01 — The statement is the argument's text, the file `-f` names, or a named query: the project's `<query.dir>/<name>.sql` (`queries/` when not declared) before a recipe of the same name. (`ResolveQuery`, `namedQuery`, `Recipes`)](layers/comando.md#qryue--querycommand--anchors-query)
+
+- [QRYUE-B02 — The answer prints its columns aligned, each value cut at 120 characters on one line, with how many rows; `--json` prints `anchors.query/v1`. (`printTable`, `newQueryCmd`)](layers/comando.md#qryue--querycommand--anchors-query)
+
+- [QRYUE-B03 — `--list` names the project's queries and the recipes, each once, saying which is whose; `--schema` prints every table, column and function, as JSON with `--json`. (`queryNames`, `newQueryCmd`)](layers/comando.md#qryue--querycommand--anchors-query)
+
+- [QRYUE-B04 — Each `--param name=value` is given to the statement's `:name`. (`parseParams`, `RunQuery`)](layers/comando.md#qryue--querycommand--anchors-query)
+
+- [QRYUE-E01 — A name no query of the project nor recipe has, a `--param` with no `=`, or no statement at all](layers/comando.md#qryue--querycommand--anchors-query)
+
 ### [QLCMQ — QualityCommands — the quality domain puts its thirteen commands under the root command](layers/comando.md#qlcmq--qualitycommands--the-quality-domain-puts-its-thirteen-commands-under-the-root-command)
 
 - [QLCMQ-B01 — Registers exactly fifteen commands under the root: check, verify, doctor, status, stale, drift, affected-tests, coverage, report, test, mutation, stamp, touch, keep-evidence and push-review.](layers/comando.md#qlcmq--qualitycommands--the-quality-domain-puts-its-thirteen-commands-under-the-root-command)
@@ -4631,6 +4645,8 @@ in `layers/`.
 - [CNFGO-B104 — A gate's `judges:` names the type of edge each of whose edges its judgment answers; on a gate that is no judgment gate it stops the configuration from loading, and a declared canonical gate inherits it. (`Gate.Judges`, `validateJudges`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-B105 — `progress.weights` gives the weight of one item of each kind the progress counts without listing it — `judgment`, `finding` —, 0 for a kind not declared; a kind it does not count, or a weight below 0, stops the configuration from loading. (`ProgressConfig.Weights`, `ProgressWeight`, `ProgressKinds`, `validateProgressWeights`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+
+- [CNFGO-B106 — `query.dir` names the folder, from the root, of the project's named queries — one `<name>.sql` each, run by `anchors query <name>` —; not declared, it is `queries`. (`QueryConfig`, `QueryDir`, `DefaultQueryDir`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-I01 — What the configuration writer saves, the loader reads back with the same layers and gates (`Save`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
@@ -9238,6 +9254,8 @@ in `layers/`.
 
 - [DCTRO-B61 — A project with a progress file and a finding in `issues/` that declares no `progress.weights.finding` is told once (`findings-unweighed`, info) that the file counts each plan's findings and weighs none, and how to weigh them; a weight declared — 0 included — says nothing. (`checkFindingsUnweighed`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
+- [DCTRO-B62 — A `query.dir` declared whose folder the project does not hold is warned (`query-dir-missing`), saying the folder and how to create it or fix the key; a folder there, or no `query.dir`, says nothing. (`checkQueryDir`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
 - [DCTRO-I01 — A project with nothing wrong gives the doctor no warning: each check that finds nothing adds nothing.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-X01 — Code without a spec is never reported.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
@@ -10033,6 +10051,22 @@ in `layers/`.
 - [PSHRV-E01 — git cannot list the range: a revision it does not know, or no repository.](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
 
 - [PSHRV-E02 — git gives a commit no files or no patch id: an empty commit, or git failing on it.](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them)
+
+### [QRYUA — Query — SQL over what Anchors keeps of the project](layers/infra.md#qryua--query--sql-over-what-anchors-keeps-of-the-project)
+
+- [QRYUA-B01 — The tables are built from the inputs: `nodes` and `edges` from the map; `judgments` from each node's verdicts, `current` when given at the node's revision; `evidence` from each test node with results; `findings` from the last check; `issues` from each file of `issues/` by its state and header; `tasks` from the progress file, by demand and stage, a counting line saying its kind; `gates` from anchors.yaml; `rules` from each unit's spec, with its line, proof and how many scenarios and tests carry it. (`Open`, `fill`, `issueHead`)](layers/infra.md#qryua--query--sql-over-what-anchors-keeps-of-the-project)
+
+- [QRYUA-B02 — A statement reads only: one that opens — past comments — with anything but SELECT, WITH, VALUES or EXPLAIN is refused before it runs, and the database is opened read only besides. (`Run`, `readOnly`, `ErrWrite`)](layers/infra.md#qryua--query--sql-over-what-anchors-keeps-of-the-project)
+
+- [QRYUA-B03 — A statement's `:name` parameters take the values given by name, and its answer is its columns and its rows, text as text. (`Run`, `Result`)](layers/infra.md#qryua--query--sql-over-what-anchors-keeps-of-the-project)
+
+- [QRYUA-B04 — `grep(pattern, glob)` answers a JSON array of `{file, line, text}` and one field per named group, for each line of a file the glob takes that the pattern matches; it skips `.git`, `node_modules`, `.anchors`, `vendor`, hidden folders and binary files. A glob takes `*` within a folder, `**` across folders, `?` one character and `{a,b}` either. (`grep`, `globRE`)](layers/infra.md#qryua--query--sql-over-what-anchors-keeps-of-the-project)
+
+- [QRYUA-B05 — The rules are built only when the statement names their table: the other tables answer without reading the units' files. (`Needs`, `Inputs.Need`)](layers/infra.md#qryua--query--sql-over-what-anchors-keeps-of-the-project)
+
+- [QRYUA-B06 — The schema says every table, column and function with what it holds, for `--schema` and the guide. (`Schema`, `Functions`, `SchemaText`)](layers/infra.md#qryua--query--sql-over-what-anchors-keeps-of-the-project)
+
+- [QRYUA-E01 — grep's pattern or glob does not compile](layers/infra.md#qryua--query--sql-over-what-anchors-keeps-of-the-project)
 
 ### [TSQUT — TaskQueue — the file-backed queue between "something changed" and "someone works on it"](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it)
 

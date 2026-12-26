@@ -14,6 +14,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"sort"
 	"strings"
 	"sync"
 	"time"
@@ -107,6 +108,37 @@ func mcpTools() []mcpTool {
 			Argv: func(a map[string]any) ([]string, error) {
 				c, err := need(a, "code")
 				return []string{"where", c, "--json"}, err
+			},
+		},
+		{
+			Name: "query", Toolset: "find",
+			Description: "Answers SQL over the map, the rules and proofs, the last check, issues, progress and grep() of files.",
+			When:        "instead of a chain of greps and a script that joins or counts what they found",
+			Params: []mcpParam{
+				{Name: "name", Type: "string", Description: "a named query: unproven-rules, blocking-findings, open-tasks, grep… or the project's queries/<name>.sql"},
+				{Name: "sql", Type: "string", Description: "a statement that reads (SELECT, WITH), when no name fits"},
+				{Name: "params", Type: "object", Description: "the statement's :name parameters, as {name: value}"},
+			},
+			Argv: func(a map[string]any) ([]string, error) {
+				q := str(a, "name")
+				if q == "" {
+					q = str(a, "sql")
+				}
+				if q == "" {
+					return nil, fmt.Errorf("give name or sql")
+				}
+				argv := []string{"query", q, "--json"}
+				if ps, ok := a["params"].(map[string]any); ok {
+					keys := make([]string, 0, len(ps))
+					for k := range ps {
+						keys = append(keys, k)
+					}
+					sort.Strings(keys)
+					for _, k := range keys {
+						argv = append(argv, "--param", fmt.Sprintf("%s=%v", k, ps[k]))
+					}
+				}
+				return argv, nil
 			},
 		},
 		{

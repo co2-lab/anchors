@@ -63,6 +63,7 @@ user's explicit approval. The conversation is theirs, not yours to monopolize.
 Anchors serves its map as MCP tools (` + "`anchors mcp`" + `). Each tool answers in one call, in JSON,
 what would otherwise take a grep, several reads, or a chain of commands:
   • where, refs, unit_show   where a code, a name or a unit lives, and who cites it
+  • query                    SQL over the map, the rules, the last check, the progress, grep()
   • test_changed             the tests a change can break, run and recorded in the map
   • check, close             the gates over a change; what is staged, committed in one call
   • rule_add, unit_move, unit_rename, progress, ready, judge_pending, judge   (other groups)
@@ -371,6 +372,7 @@ Subcommands print the guides for the specific rulers:
   anchors guide measure  targets, limits and their headroom, triggers and values a record measures
   anchors guide monitor     waiting on a long process: watch 'anchors monitor' and react to each line
   anchors guide journal     the journal of command runs: what each event holds, reading it with a cursor
+  anchors guide query       asking the project in SQL: the tables, grep(), named queries and parameters
   anchors guide disk        what the project writes on disk: the outputs to watch, their importance, the worktrees
   anchors guide workflow    the board's flow: the columns, their roles, the moves and what each requires
   anchors guide processes   the processes the project starts and may forget: patterns, limits by machine, closing
@@ -421,6 +423,7 @@ Subcommands print the guides for the specific rulers:
 		newGuideSubCmd("disk", "what the project writes on disk: the outputs to watch, their importance, the worktrees", diskGuide),
 		newGuideSubCmd("workflow", "the board's flow: the columns by id and name, their roles, the moves and what each requires", workflowGuide),
 		newGuideSubCmd("monitor", "waiting on a long process: watch `anchors monitor` and react to each line", monitorGuide),
+		newGuideSubCmd("query", "asking the project in SQL: the tables, grep(), named queries and parameters", queryGuide),
 		newGuideSubCmd("journal", "the journal of command runs: what each event holds, where it lives, reading it with a cursor", journalGuide),
 		newGuideGatesCmd(),
 		newGuideSubCmd("waivers", "sparing a gate on the record: the form, where it counts, checking it before the commit", waiversGuide),

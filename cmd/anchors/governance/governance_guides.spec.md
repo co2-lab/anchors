@@ -1,6 +1,6 @@
 <!-- @anchors
   code: GVGDG
-  updated_at: 2026-12-21
+  updated_at: 2026-12-26
   layer: comando
 -->
 # GovernanceGuides — the guides an agent reads to operate Anchors, and the contracts other code relies on
@@ -33,7 +33,7 @@ The review and work guides are also the two that tell an agent what to do with w
 | Effect | Description |
 | --- | --- |
 | `GVGDG-B01` | `anchors guide` with no subcommand prints the operating playbook. |
-| `GVGDG-B02` | `anchors guide` has its subcommands — changelog, code, codes, evidence, feature, flag, flow, gates, guidance, guide, header, journey, measure, merge, monitor, navigation, plugin, plan, product, project, report-bug, review, spec, test, units, waivers, work, workflow — each with a short description, each printing its own guide. |
+| `GVGDG-B02` | `anchors guide` has its subcommands — changelog, code, codes, evidence, feature, flag, flow, gates, guidance, guide, header, journey, measure, merge, monitor, navigation, plugin, plan, product, project, query, report-bug, review, spec, test, units, waivers, work, workflow — each with a short description, each printing its own guide. |
 | `GVGDG-B51` | The operation guides answer what agents rediscovered on every branch: `waivers` — the marker's form, that the reason is mandatory, where it counts (the commit-msg hook, the branch's commits under `--base` and the push, the CI with `--branch-waivers`, one run with `--skip-rule`) and `commit-msg -m` to check it first; `evidence` — touch, stamp, map build, then the tests and their ingestion, and what stales a proof; `codes` — `code`, `code --check`, `code list`, `recode`, `code-conforms`, `@code-chosen`; `merge` — `brief` and `ready` before merging, the merge drivers and, where a forge does not run them, how to resolve the map and the progress; `units` — `derived.files` ties a file of another language to its spec, `@no-code` waives code, feature and test together; `plugin` — what the Claude Code plugin's hooks and skills do, that they call `anchors agent-guard`, and `install-hooks --plugin` to recommend it to a project. |
 | `GVGDG-B03` | `guide review` and `guide work` print their guide followed by the autonomy section of the root given by `--root`; a root that is not a project still prints, with the section for no role declared. |
 | `GVGDG-B04` | Registering this package adds exactly `guide`, `audit`, `governs` and `compliance` to the root. |

@@ -50,7 +50,8 @@ with the lines around each and the tests to run after changing it. ` + "`anchors
 answers what reading the unit's four files would; ` + "`--view rules`" + ` gives each rule alone, cut
 short, and ` + "`--view judge`" + ` each rule's spec line with its tests' lines and bodies, whole — what
 judging a rule against its tests reads. The plugin offers the same as the MCP tools
-` + "`where`" + `, ` + "`refs`" + ` and ` + "`unit_show`" + `.
+` + "`where`" + `, ` + "`refs`" + ` and ` + "`unit_show`" + `. A question that joins or counts what several searches would
+find is one ` + "`anchors query`" + ` in SQL (` + "`anchors guide query`" + `).
 
 **Change a unit as a whole.** ` + "`anchors rule add <unit> \"<rule>\"`" + ` allocates the next rule code and
 writes its spec row, its scenario and (with ` + "`dialect.tests.case_template`" + `) its test case.

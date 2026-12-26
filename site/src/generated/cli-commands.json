@@ -236,6 +236,10 @@
     "slug": "docs/cli/commands/push-review"
   },
   {
+    "label": "anchors query",
+    "slug": "docs/cli/commands/query"
+  },
+  {
     "label": "anchors queue",
     "slug": "docs/cli/commands/queue"
   },

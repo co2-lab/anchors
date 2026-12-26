@@ -1,6 +1,6 @@
 <!-- @anchors
   code: MCSPM
-  updated_at: 2026-12-24
+  updated_at: 2026-12-26
   layer: comando
 -->
 # MCPServer — `anchors mcp`, Anchors as MCP tools over stdio
@@ -28,7 +28,7 @@ line to allow.
 | Code | Effect |
 | --- | --- |
 | `MCSPM-B01` | `initialize` answers the protocol version the client asked for (else `2025-06-18`), the tools capability (and resources, with guides), the server's name and version, and the instructions: one line per tool offered saying when to call it instead of a search, a read or a chain of commands, and where the guides are. A notification gets no answer, and a blank line is skipped. (`serve`, `handle`, `instructions`) |
-| `MCSPM-B02` | `tools/list` names each tool offered with a description of one sentence and an object schema of its parameters, the required ones listed. A list parameter names its items as strings, and a parameter of few values lists them (`enum`). The tools are `where`, `refs`, `unit_show` (find); `test_changed`, `check`, `close` (work); `rule_add`, `unit_move`, `unit_rename` (units); `progress` (progress); `ready`, `judge_pending`, `judge` (review). (`mcpTools`) |
+| `MCSPM-B02` | `tools/list` names each tool offered with a description of one sentence and an object schema of its parameters, the required ones listed. A list parameter names its items as strings, and a parameter of few values lists them (`enum`). The tools are `where`, `query`, `refs`, `unit_show` (find); `test_changed`, `check`, `close` (work); `rule_add`, `unit_move`, `unit_rename` (units); `progress` (progress); `ready`, `judge_pending`, `judge` (review). (`mcpTools`) |
 | `MCSPM-B03` | `tools/call` runs the tool's command line: `where <code> --json`, `refs <symbol> --json [--context N]`, `unit show <target> --json`, `check --changed [files] [--gate G]` (the short listing, as text), `test --changed [files] --json`, `close -m <message> [--dry-run]`, `rule add <unit> <rule>`, `unit move <unit> <folder>`, `unit rename <unit> <name>`, `progress summary`, `progress --json` (tree), `progress missing --json`, `progress groups\|show [id] --json`, `progress start\|done <id> [--spent N]`, `ready [target] [--only-blocking]`, `judge --pending`, `judge <target> --gate G --verdict V [--reason R]` (the reason as given, many lines and quotes kept); a list argument, or a single string, gives its non-blank items. A tool missing what it needs (`start`/`done` with no id, `judge` with no verdict) is an error that runs nothing. It answers the command's output as text; when the command fails, its output and error are marked as an error. Calls run apart, each answered when it ends. (`call`, `runSelf`) |
 | `MCSPM-B04` | `--list` prints every tool with its group, marking the ones offered here, and the groups offered, and exits. |
 | `MCSPM-B05` | The tools offered are those of the groups `--toolsets` names, else those `mcp.toolsets` of the root's `anchors.yaml` names (MCPXX), else `find` and `work`. An unknown group in `--toolsets` is refused, naming the groups. An `anchors.yaml` that does not load gives the default, said on stderr. (`offeredToolsets`, `toolsFor`) |

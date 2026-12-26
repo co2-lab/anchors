@@ -439,6 +439,21 @@ task's `tally`.
 
 ---
 
+## `query` — the folder of the named queries
+
+```yaml
+query:
+  dir: queries          # one <name>.sql per query; default queries
+```
+
+`anchors query <name>` runs `<dir>/<name>.sql`, before a recipe Anchors ships under the same
+name; `anchors query --list` names them all. A query is SQL in SQLite's dialect over the map,
+the rules, the last check, the issues, the progress and `grep()` of the files — see
+[Asking the project in SQL](/docs/queries/). A `query.dir` that is not a folder of the project is
+warned by `anchors doctor` (`query-dir-missing`).
+
+---
+
 ## `roadmap` — releases, milestones and the working calendar
 
 ```yaml

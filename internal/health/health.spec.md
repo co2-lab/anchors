@@ -139,6 +139,7 @@ same diagnosis and sorted into the same report.
 | `DCTRO-B59` | A project with a judgment gate and a progress file that declares no `progress.weights.judgment` is told once (`judgments-unweighed`, info) that the file counts each plan's judgments and weighs none, and how to weigh them; a weight declared — 0 included — says nothing. (`checkJudgmentsUnweighed`) |
 | `DCTRO-B60` | A machine file (`~/.anchors/machine.yaml`) that does not read is warned (`machine-queue-invalid`), with the error and the commands that fix it: until then every command runs unqueued. No file, or one that reads, says nothing. (`checkMachineQueue`) |
 | `DCTRO-B61` | A project with a progress file and a finding in `issues/` that declares no `progress.weights.finding` is told once (`findings-unweighed`, info) that the file counts each plan's findings and weighs none, and how to weigh them; a weight declared — 0 included — says nothing. (`checkFindingsUnweighed`) |
+| `DCTRO-B62` | A `query.dir` declared whose folder the project does not hold is warned (`query-dir-missing`), saying the folder and how to create it or fix the key; a folder there, or no `query.dir`, says nothing. (`checkQueryDir`) |
 
 ## Invariants
 

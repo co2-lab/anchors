@@ -26,7 +26,7 @@ func EmbeddedGuides() map[string]string {
 		"merge": mergeGuide, "plugin": pluginGuide, "units": unitsGuide, "waivers": waiversGuide, "disk": diskGuide, "feature": featureGuide,
 		"flag": flagGuide, "flow": flowGuide, "guidance": guidanceGuide, "guide": guideGuide,
 		"header": headerGuide, "journal": journalGuide, "journey": journeyGuide, "measure": measureGuide, "monitor": monitorGuide,
-		"navigation": navigationGuide, "plan": planGuide, "processes": processesGuide,
+		"navigation": navigationGuide, "plan": planGuide, "processes": processesGuide, "query": queryGuide,
 		"product": productGuide, "project": projectGuide, "report-bug": reportBugGuide,
 		"review": reviewGuide, "spec": specGuide, "test": testGuide, "work": WorkGuide, "workflow": workflowGuide,
 	}

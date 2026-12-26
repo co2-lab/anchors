@@ -129,6 +129,8 @@ type Config struct {
 	Guidance *bool `yaml:"guidance,omitempty"`
 	// Progress configures the progress file, anchors.progress.md.
 	Progress *ProgressConfig `yaml:"progress,omitempty"`
+	// Query is where the project keeps its named queries for `anchors query <name>`.
+	Query *QueryConfig `yaml:"query,omitempty"`
 	// rev is the revision of the file the configuration was loaded from (Rev).
 	rev string
 	// disabledGates are the gates declared `enabled: false`, dropped from Gates at load and
@@ -4202,6 +4204,23 @@ func validateProgressRequire(p *ProgressConfig) error {
 		return err
 	}
 	return check("add_demand", p.Require.AddDemand)
+}
+
+// QueryConfig is the project's named queries: `dir` holds one `<name>.sql` per query, read by
+// `anchors query <name>`.
+type QueryConfig struct {
+	Dir string `yaml:"dir,omitempty"`
+}
+
+// DefaultQueryDir is the folder of named queries when `query.dir` is not declared.
+const DefaultQueryDir = "queries"
+
+// QueryDir is the folder of the project's named queries, from the root.
+func (c *Config) QueryDir() string {
+	if c == nil || c.Query == nil || strings.TrimSpace(c.Query.Dir) == "" {
+		return DefaultQueryDir
+	}
+	return strings.TrimSpace(c.Query.Dir)
 }
 
 // ProgressUnit is the unit of the tasks' weights the project names, or empty.

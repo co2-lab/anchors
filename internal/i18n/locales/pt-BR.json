@@ -798,6 +798,7 @@
   "health.progress_required_missing": "%d item(ns) são anteriores a progress.require.%s e não o têm (%s…) — `anchors progress missing` lista cada um com o comando que o preenche",
   "health.judgments_unweighed": "o arquivo de progresso conta os julgamentos de cada plano, mas não pesa nenhum: declare progress.weights.judgment no anchors.yaml (ex.: 0.5) para contá-los no percentual, ou 0 para só mostrá-los",
   "health.findings_unweighed": "o arquivo de progresso conta os achados de issues/ por plano, mas não pesa nenhum: declare progress.weights.finding no anchors.yaml (ex.: 1) para contá-los no percentual, ou 0 para só mostrá-los",
+  "health.query_dir_missing": "query.dir nomeia %s, que não é uma pasta do projeto: o `anchors query <nome>` não acha nenhuma consulta lá — crie a pasta com um <nome>.sql por consulta, ou corrija query.dir no anchors.yaml",
   "health.machine_queue_invalid": "a fila da máquina não lê, então todo comando roda fora dela: %v — corrija com `anchors machine queue set|clear <classe>`",
   "health.progress_format_v1": "%s está no formato v1 (D13, D13.S1, D13.T310): ainda é lido, convertido ao carregar, mas `anchors migrate` o grava com os códigos (CHKOP, CHKOP-W01, CHKOP-K310) e registra velho → novo em anchors.renames.yaml",
   "health.demand_plan_missing": "o plano %s de %s não está no disco — `anchors progress replan` aponta a demanda para o caminho do plano, ou `anchors progress drop` a remove quando não tem tarefa",
