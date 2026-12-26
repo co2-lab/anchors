@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:1df13a852c0010e2 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:ed4bbf057d8a40e7 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -10001,6 +10001,8 @@ in `layers/`.
 - [DMLDD-B36 — A demand's judgments are one task that counts them (`Tally`), written `judgments · <weight> each · <n> open · <n> answered` and read back: its done weight is the answered judgments', the weight that counts every one's; it is done when none is open, set again by count (`SetTally`) — created when it first counts one, dropped when it counts none —, and refused to every command that would move it by hand, since its state follows the count; it weighs in the percentage only — it neither keeps a plan open nor settled, nor counts as an open task —, and a file of format v1 carries and reads it as well (reported from a project). A merge keeps the side that answered more. (`Tally`, `SetTally`, `Tallies`, `parseTally`, `tallyLine`, `tallyWeights`, `planned`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 - [DMLDD-B37 — In the tree, each demand that holds tasks outside its stages carries `own`: their progress, open and in-progress counts and unplanned weight, counted as its summary row counts — with its stages, it makes the demand's row, so a reader shows the work outside the stages without subtracting. A demand whose tasks all sit in stages carries no `own` (requested from a project). (`TreeOwn`, `ownOf`, `summaryRow`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+
+- [DMLDD-B38 — In the tree, a demand's part inside a group carries `own` as the demand does (DMLDD-B37), counted over only the demand's tasks of no stage that fall in the group, so a plan split across groups shows in each the work outside its stages that is there; a part with none of them carries no `own` (requested from a project). (`Tree`, `ownOf`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 - [DMLDD-E01 — The file's content does not match its sum, or holds a line this unit does not write.](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 

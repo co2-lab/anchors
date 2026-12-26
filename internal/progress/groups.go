@@ -715,6 +715,9 @@ type TreeGroup struct {
 type TreeGroupDemand struct {
 	GroupPart
 	Stages []GroupPart `json:"stages"`
+	// Own is the progress of the demand's tasks of no stage that fall in the group; absent
+	// when none does (requested from a project).
+	Own *TreeOwn `json:"own,omitempty"`
 }
 
 // TreeTask is a task put in a group directly, with where it lives.
@@ -819,6 +822,13 @@ func Tree(f *File) TreeView {
 		for _, part := range r.Demands {
 			gd := TreeGroupDemand{GroupPart: part, Stages: []GroupPart{}}
 			if d := f.Demand(part.ID); d != nil {
+				var loose []*Task
+				for _, t := range d.Tasks {
+					if own[t] {
+						loose = append(loose, t)
+					}
+				}
+				gd.Own = ownOf(&Demand{Tasks: loose})
 				for _, st := range d.Stages {
 					var local []*Task
 					for _, t := range st.Tasks {

@@ -255,3 +255,9 @@ Feature: DemandLedger — the project's progress file
     Given a demand with two stages and two tasks of no stage, one done, and a demand whose tasks all sit in stages
     When the tree is built
     Then the first demand's own says 1 of 3, one open and its unplanned weight, and the second carries no own
+
+  @DMLDD-B38 @unit-level
+  Scenario: A group's part of a plan says the progress of its tasks outside the stages
+    Given a demand with two tasks of no stage, one put in a group, and a stage put in another group
+    When the tree is built
+    Then the first group's part says 1 of 1 outside the stages, and the second group's part carries no own

@@ -101,7 +101,7 @@ anchors progress [flags]
 
 | Flag | Padrão | O que faz |
 | --- | --- | --- |
-| `--json` |  | print the whole progress as anchors.progress/v1: the total, the groups as a tree, the demands with their stages and their tasks outside the stages (own) |
+| `--json` |  | print the whole progress as anchors.progress/v1: the total, the groups as a tree, the demands with their stages and their tasks outside the stages (own, in each group part too) |
 | `--root` | `.` | project root |
 
 ## Subcomandos

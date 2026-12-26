@@ -629,7 +629,7 @@ Each change takes the file's lock, so agents working at once lose nothing.`,
 	cmd.AddCommand(progressFlagCmds(change, read)...)
 	// The whole progress as one versioned answer, for a reader that checks the protocol.
 	var tree bool
-	cmd.Flags().BoolVar(&tree, "json", false, "print the whole progress as anchors.progress/v1: the total, the groups as a tree, the demands with their stages and their tasks outside the stages (own)")
+	cmd.Flags().BoolVar(&tree, "json", false, "print the whole progress as anchors.progress/v1: the total, the groups as a tree, the demands with their stages and their tasks outside the stages (own, in each group part too)")
 	cmd.Args = cobra.NoArgs
 	cmd.RunE = func(c *cobra.Command, args []string) error {
 		if !tree {

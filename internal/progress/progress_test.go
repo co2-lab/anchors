@@ -1518,3 +1518,36 @@ func TestTreeOwn(t *testing.T) {
 		t.Fatalf("a demand of stages only carries no own: %+v", v.Demands[1].Own)
 	}
 }
+
+func TestTreeGroupOwn(t *testing.T) {
+	t.Run("DMLDD-B38: A group's part of a plan says the progress of its tasks outside the stages", func(t *testing.T) {})
+	f := &File{}
+	d, _ := f.AddDemand("Checkout", "")
+	s, _ := f.AddStage(d, "one")
+	_, _ = f.AddTask(s, "a", 4, false)
+	k, _ := f.AddTask(d, "loose", 1, false)
+	_, _ = f.AddTask(d, "other", 2, false)
+	_ = f.Done(k, "x", "2026-12-26", 0)
+	g1, _ := f.AddGroup("Here", "")
+	g2, _ := f.AddGroup("There", "")
+	if _, err := f.Put(g1, k); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := f.Put(g2, s); err != nil {
+		t.Fatal(err)
+	}
+	v := Tree(f)
+	parts := map[string]TreeGroupDemand{}
+	for _, g := range v.Groups {
+		if len(g.Demands) != 1 {
+			t.Fatalf("group %s demands: %+v", g.ID, g.Demands)
+		}
+		parts[g.ID] = g.Demands[0]
+	}
+	if o := parts[g1].Own; o == nil || o.Done != 1 || o.Total != 1 || o.Open != 0 {
+		t.Fatalf("the part with a loose task: %+v", o)
+	}
+	if parts[g2].Own != nil {
+		t.Fatalf("the part of a stage only carries no own: %+v", parts[g2].Own)
+	}
+}
