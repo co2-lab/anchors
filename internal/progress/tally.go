@@ -11,7 +11,7 @@ import (
 )
 
 // Tally is a task that stands for many items the project does not list one by one — the open
-// and answered judgments of a plan's units —: a count of each, and the weight of one item in
+// and answered judgments of a plan's units, or its findings open and handled —: a count of each, and the weight of one item in
 // its task's Weight. Its done weight is the answered items', and the weight that counts every
 // item's, so the file's sum moves as judgments are answered without a line for each of them.
 // The items themselves are derived (the queue, the map), never written here.
@@ -23,7 +23,7 @@ type Tally struct {
 
 // tallyTitles are the titles a tally's task is written with, by kind: the title says what the
 // line counts, and reads it back.
-var tallyTitles = map[string]string{"judgment": "judgments"}
+var tallyTitles = map[string]string{"judgment": "judgments", "finding": "findings"}
 
 var tallyRE = regexp.MustCompile(`^([0-9.]+) each · (\d+) open · (\d+) answered$`)
 

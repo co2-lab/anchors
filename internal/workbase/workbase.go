@@ -4,23 +4,28 @@
 
 // Package workbase is the one base of the project's work that the progress, the board and the
 // roadmap read, each in its own shape: the tasks people planned, and the judgments the gates
-// ask, counted in the progress file by plan.
+// ask and the findings recorded in issues/, counted in the progress file by plan.
 package workbase
 
 import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strings"
 
 	"github.com/co2-lab/anchors/internal/config"
 	"github.com/co2-lab/anchors/internal/gate"
+	"github.com/co2-lab/anchors/internal/issue"
 	"github.com/co2-lab/anchors/internal/mapx"
 	"github.com/co2-lab/anchors/internal/progress"
 )
 
-// UnplannedTitle is the demand that counts the judgments no plan's unit and no task in
-// progress takes.
-const UnplannedTitle = "Unplanned judgments"
+// UnplannedTitle is the demand that counts the judgments and findings no plan's unit and no
+// task in progress takes.
+const UnplannedTitle = "Unplanned work"
+
+// oldUnplannedTitle is the title v0.2.151 gave that demand, still read as it.
+const oldUnplannedTitle = "Unplanned judgments"
 
 // Judgment is one judgment a gate asks of a target, and whether it holds an answer.
 type Judgment struct {
@@ -135,10 +140,16 @@ func CountJudgments(f *progress.File, g *mapx.Graph, js []Judgment) Counts {
 // declared: seen, not counted). It says whether the file changed; a project with no progress
 // file is left as it is.
 func WriteTallies(root string, cfg *config.Config, counts Counts) (bool, error) {
+	return WriteKind(root, cfg, "judgment", counts)
+}
+
+// WriteKind writes the counts of one kind of item — judgment, finding — into the progress file
+// as WriteTallies does, each item weighing `progress.weights.<kind>`.
+func WriteKind(root string, cfg *config.Config, kind string, counts Counts) (bool, error) {
 	if _, err := os.Stat(filepath.Join(root, progress.FileName)); err != nil {
 		return false, nil
 	}
-	weight := cfg.ProgressWeight("judgment")
+	weight := cfg.ProgressWeight(kind)
 	unit := cfg.ProgressUnit()
 	changed := false
 	err := progress.Update(root, unit, func(f *progress.File) error {
@@ -161,15 +172,15 @@ func WriteTallies(root string, cfg *config.Config, counts Counts) (bool, error) 
 				}
 			}
 			touched[id] = true
-			ch, err := f.SetTally(id, "judgment", c[0], c[1], weight)
+			ch, err := f.SetTally(id, kind, c[0], c[1], weight)
 			if err != nil {
 				return err
 			}
 			changed = changed || ch
 		}
 		for d, kinds := range f.Tallies() {
-			if _, ok := kinds["judgment"]; ok && !touched[d] {
-				ch, err := f.SetTally(d, "judgment", 0, 0, weight)
+			if _, ok := kinds[kind]; ok && !touched[d] {
+				ch, err := f.SetTally(d, kind, 0, 0, weight)
 				if err != nil {
 					return err
 				}
@@ -181,10 +192,65 @@ func WriteTallies(root string, cfg *config.Config, counts Counts) (bool, error) 
 	return changed, err
 }
 
+// Finding is one finding recorded in issues/: its target, and whether it was handled (done/).
+type Finding struct {
+	Target string
+	Done   bool
+}
+
+// Findings are the project's findings in issues/: those to do or being done open, those done
+// handled. A finding deferred (future/) is not counted until it falls due; one whose file names
+// no target is left out.
+func Findings(root string) []Finding {
+	var out []Finding
+	for _, st := range []issue.State{issue.Todo, issue.Doing, issue.Done} {
+		names, _ := issue.List(root, st)
+		for _, name := range names {
+			b, err := os.ReadFile(filepath.Join(root, issue.Dir, string(st), name))
+			if err != nil {
+				continue
+			}
+			if t := targetOf(string(b)); t != "" {
+				out = append(out, Finding{Target: t, Done: st == issue.Done})
+			}
+		}
+	}
+	return out
+}
+
+// targetOf reads the target an issue file names (`- **target (ruled):** <id>`).
+func targetOf(body string) string {
+	const mark = "- **target (ruled):** "
+	for _, line := range strings.Split(body, "\n") {
+		if strings.HasPrefix(line, mark) {
+			return strings.TrimSpace(strings.TrimPrefix(line, mark))
+		}
+	}
+	return ""
+}
+
+// CountFindings places each finding in the demand of its target (DemandOf); a target the map
+// does not hold — the project itself — counts in none.
+func CountFindings(f *progress.File, g *mapx.Graph, fs []Finding) Counts {
+	out := Counts{}
+	for _, x := range fs {
+		d := DemandOf(f, g, x.Target)
+		if out[d] == nil {
+			out[d] = &[2]int{}
+		}
+		if x.Done {
+			out[d][1]++
+		} else {
+			out[d][0]++
+		}
+	}
+	return out
+}
+
 // unplannedDemand is the demand that counts the judgments of no plan, when the file has it.
 func unplannedDemand(f *progress.File) string {
 	for _, d := range f.Demands {
-		if d.Title == UnplannedTitle && d.Plan == "" {
+		if (d.Title == UnplannedTitle || d.Title == oldUnplannedTitle) && d.Plan == "" {
 			return d.ID
 		}
 	}
@@ -212,7 +278,8 @@ func TaskInProgress(f *progress.File, actor string) string {
 	return ""
 }
 
-// Refresh brings the progress file's judgment tallies to what the map says: each open judgment
+// Refresh brings the progress file's tallies — judgments, then findings — to what the map and
+// issues/ say: each open judgment
 // of a file no task took yet is given the task in progress here (recorded in the map, so every
 // machine counts it there), and every demand's tally is written again. A project with no
 // progress file, or no map, is left as it is.
@@ -251,5 +318,14 @@ func Refresh(root string, cfg *config.Config, actor string) (bool, error) {
 			}
 		}
 	}
-	return WriteTallies(root, cfg, CountJudgments(f, g, js))
+	changed, err := WriteTallies(root, cfg, CountJudgments(f, g, js))
+	if err != nil {
+		return changed, err
+	}
+	f2, err := progress.Load(root)
+	if err != nil {
+		return changed, err
+	}
+	more, err := WriteKind(root, cfg, "finding", CountFindings(f2, g, Findings(root)))
+	return changed || more, err
 }

@@ -2,7 +2,7 @@
 # @anchors
 #   code: HLFTH
 #   ref: DCTRO
-#   updated_at: 2026-12-25
+#   updated_at: 2026-12-26
 #   layer: feature
 
 @DCTRO
@@ -381,3 +381,9 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     Given a machine with no queue file, one that reads, and one with an unknown key
     When the doctor runs on each
     Then only the last warns machine-queue-invalid, naming the file
+
+  @DCTRO-B61 @unit-level
+  Scenario: The doctor says the findings are counted but weigh nothing
+    Given a project with a progress file and an issue to do, and no weight of findings
+    When the doctor runs
+    Then it says once that the findings weigh nothing, and says nothing once a weight is declared or with no issue

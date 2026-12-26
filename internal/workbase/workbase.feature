@@ -2,7 +2,7 @@
 # @anchors
 #   code: WRFTC
 #   ref: WRBSW
-#   updated_at: 2026-12-25
+#   updated_at: 2026-12-26
 #   layer: feature
 
 @WRBSW
@@ -24,7 +24,7 @@ Feature: Work base — the one base the progress, the board and the roadmap read
   Scenario: The counts are written in the progress file
     Given a progress file with one demand and counts for it and for no demand, judgments weighing 0.5
     When the counts are written, and written again with the demand counting none
-    Then the demand and the Unplanned judgments demand carry their tallies, and the second time the demand's tally is gone
+    Then the demand and the Unplanned work demand carry their tallies, and the second time the demand's tally is gone
 
   @WRBSW-B04 @unit-level
   Scenario: An open judgment records the task in progress
@@ -37,3 +37,9 @@ Feature: Work base — the one base the progress, the board and the roadmap read
     Given a project whose progress file was changed outside anchors progress
     When the judgments are counted again
     Then an error says it was edited, and the file is as it was
+
+  @WRBSW-B05 @unit-level
+  Scenario: The findings in issues/ are counted by their target's demand
+    Given a finding of a plan's spec to do, one done, one deferred and one of the project
+    When the progress is refreshed
+    Then the plan's demand counts 1 open and 1 answered finding, the project's falls in the unplanned demand, and the deferred one is not counted

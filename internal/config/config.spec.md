@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CNFGO
-  updated_at: 2026-12-25
+  updated_at: 2026-12-26
   layer: config
 -->
 # Config — loads the project's anchors.yaml, refuses what it cannot honour, and answers every setting with its default
@@ -188,7 +188,7 @@ patterns a spec governs.
 | `CNFGO-B99` | `journal:` keeps the journal of command runs by default and none only with `enabled: false`; it names the variable holding the hosting session's id (`session_env`), how many runs are kept (`keep`, 1 or more) and the oldest kept (`max_age`, a duration); a `max_age` that is no duration or a negative `keep` is refused naming the key. (`JournalOff`) |
 | `CNFGO-B100` | `derived.mock_member_detect` finds the doubles written over a member of an imported binding: its `binding` group is resolved through the file's imports (the dialect's `imports` path and `import_names` names, `default` included) to the module, with the `member` group when captured; a binding no import brings is left out, and a pattern with no `binding` group does not load. (`MemberDoubles`, `MemberDouble`) |
 | `CNFGO-B104` | A gate's `judges:` names the type of edge each of whose edges its judgment answers; on a gate that is no judgment gate it stops the configuration from loading, and a declared canonical gate inherits it. (`Gate.Judges`, `validateJudges`) |
-| `CNFGO-B105` | `progress.weights` gives the weight of one item of each kind the progress counts without listing it — `judgment` —, 0 for a kind not declared; a kind it does not count, or a weight below 0, stops the configuration from loading. (`ProgressConfig.Weights`, `ProgressWeight`, `ProgressKinds`, `validateProgressWeights`) |
+| `CNFGO-B105` | `progress.weights` gives the weight of one item of each kind the progress counts without listing it — `judgment`, `finding` —, 0 for a kind not declared; a kind it does not count, or a weight below 0, stops the configuration from loading. (`ProgressConfig.Weights`, `ProgressWeight`, `ProgressKinds`, `validateProgressWeights`) |
 
 ## Invariants
 

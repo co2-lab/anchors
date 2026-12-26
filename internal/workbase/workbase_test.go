@@ -75,7 +75,7 @@ func TestWriteTallies(t *testing.T) {
 		t.Fatalf("written: %v", err)
 	}
 	out, _ := os.ReadFile(filepath.Join(root, progress.FileName))
-	for _, want := range []string{"judgments · 0.5 each · 2 open · 3 answered", "Unplanned judgments", "judgments · 0.5 each · 1 open · 0 answered"} {
+	for _, want := range []string{"judgments · 0.5 each · 2 open · 3 answered", "Unplanned work", "judgments · 0.5 each · 1 open · 0 answered"} {
 		if !strings.Contains(string(out), want) {
 			t.Errorf("missing %q:\n%s", want, out)
 		}
@@ -132,5 +132,52 @@ func TestRefreshEditedFile(t *testing.T) {
 	}
 	if b, _ := os.ReadFile(p); string(b) != edited {
 		t.Error("the file is as it was")
+	}
+}
+
+func TestFindings(t *testing.T) {
+	t.Run("WRBSW-B05: The findings in issues/ are counted by their target's demand", func(t *testing.T) {})
+	root := t.TempDir()
+	write := func(state, name, target string) {
+		dir := filepath.Join(root, "issues", state)
+		_ = os.MkdirAll(dir, 0o755)
+		body := "# VIOLATION: " + target + "\n\n- **kind:** violation\n- **target (ruled):** " + target + "\n"
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("todo", "2026-12-26--violation--x--a.spec.md.md", "a.spec.md")
+	write("done", "2026-12-26--violation--y--a.spec.md.md", "a.spec.md")
+	write("future", "2026-12-26--violation--z--a.spec.md.md", "a.spec.md")
+	write("todo", "2026-12-26--violation--w--(project).md", "(project)")
+	fs := Findings(root)
+	if len(fs) != 3 {
+		t.Fatalf("todo, done and the project's; future waits: %+v", fs)
+	}
+	f, g := baseFile(), graph()
+	base := f.Demands[0].ID
+	c := CountFindings(f, g, fs)
+	if c[base] == nil || *c[base] != [2]int{1, 1} || c[""] == nil || *c[""] != [2]int{1, 0} {
+		t.Fatalf("the plan's 1 open 1 answered, the project's in none: %v %v", c[base], c[""])
+	}
+	if err := os.WriteFile(filepath.Join(root, progress.FileName), []byte(progress.Render(f)), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	cfg := &config.Config{Progress: &config.ProgressConfig{Weights: map[string]float64{"finding": 1}}}
+	if _, err := WriteKind(root, cfg, "finding", c); err != nil {
+		t.Fatal(err)
+	}
+	out, _ := os.ReadFile(filepath.Join(root, progress.FileName))
+	for _, want := range []string{"findings · 1 each · 1 open · 1 answered", "Unplanned work", "findings · 1 each · 1 open · 0 answered"} {
+		if !strings.Contains(string(out), want) {
+			t.Errorf("missing %q:\n%s", want, out)
+		}
+	}
+	back, err := progress.Load(root)
+	if err != nil {
+		t.Fatalf("the file reads back: %v", err)
+	}
+	if k := back.Tallies()[base]; k == nil || k["finding"] == nil {
+		t.Errorf("the finding tally reads back: %v", back.Tallies()[base])
 	}
 }

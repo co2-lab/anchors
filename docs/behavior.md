@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:9241975301ff32c5 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:8a57b83bb03d1336 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -8358,6 +8358,8 @@ is what the test proves.
 
 - [The doctor warns of a machine queue that does not read](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B60`
 
+- [The doctor says the findings are counted but weigh nothing](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B61`
+
 - [Events waiting for the hook are warned](layers/infra.md#obhlt--outboxhealth--the-doctor-warns-of-card-events-the-hook-did-not-take) `OBHLT-B01`
 
 - [A spec with two open decisions gives one warning carrying the count](layers/infra.md#pndcp--pendingdecisions--the-doctor-lists-the-specs-that-still-hold-open-decisions-the-heaviest-first) `PNDCP-B01`
@@ -9679,6 +9681,8 @@ is what the test proves.
 - [An open judgment records the task in progress](layers/infra.md#wrbsw--work-base--the-one-base-the-progress-the-board-and-the-roadmap-read) `WRBSW-B04`
 
 - [A progress file edited by hand is not counted in](layers/infra.md#wrbsw--work-base--the-one-base-the-progress-the-board-and-the-roadmap-read) `WRBSW-E01`
+
+- [The findings in issues/ are counted by their target's demand](layers/infra.md#wrbsw--work-base--the-one-base-the-progress-the-board-and-the-roadmap-read) `WRBSW-B05`
 
 ## mapa
 

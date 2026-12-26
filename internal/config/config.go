@@ -4123,7 +4123,7 @@ type ProgressConfig struct {
 }
 
 // ProgressKinds are the kinds of item `progress.weights` weighs.
-var ProgressKinds = []string{"judgment"}
+var ProgressKinds = []string{"judgment", "finding"}
 
 // ProgressWeight is the weight of one item of a kind (`progress.weights`), 0 when not declared.
 func (c *Config) ProgressWeight(kind string) float64 {

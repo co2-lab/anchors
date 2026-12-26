@@ -1398,3 +1398,26 @@ func TestCheckMachineQueue(t *testing.T) {
 		t.Errorf("warned, naming the file: %+v", got)
 	}
 }
+
+func TestCheckFindingsUnweighed(t *testing.T) {
+	t.Run("DCTRO-B61: The doctor says the findings are counted but weigh nothing", func(t *testing.T) {})
+	root := t.TempDir()
+	if err := os.WriteFile(progress.Path(root), []byte(progress.Render(&progress.File{Unit: "points"})), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if got := checkFindingsUnweighed(&config.Config{}, root); len(got) != 0 {
+		t.Errorf("no issue: %+v", got)
+	}
+	dir := filepath.Join(root, "issues", "todo")
+	_ = os.MkdirAll(dir, 0o755)
+	_ = os.WriteFile(filepath.Join(dir, "2026-12-26--violation--x--a.md"), []byte("# x\n"), 0o644)
+	if got := checkFindingsUnweighed(&config.Config{}, root); len(got) != 1 || got[0].Check != "findings-unweighed" {
+		t.Errorf("undeclared: %+v", got)
+	}
+	for _, w := range []float64{1, 0} {
+		cfg := &config.Config{Progress: &config.ProgressConfig{Weights: map[string]float64{"finding": w}}}
+		if got := checkFindingsUnweighed(cfg, root); len(got) != 0 {
+			t.Errorf("declared %v: %+v", w, got)
+		}
+	}
+}

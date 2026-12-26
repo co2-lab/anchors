@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:ed4bbf057d8a40e7 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:a9b1cb27cdc6db9d — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -4630,7 +4630,7 @@ in `layers/`.
 
 - [CNFGO-B104 — A gate's `judges:` names the type of edge each of whose edges its judgment answers; on a gate that is no judgment gate it stops the configuration from loading, and a declared canonical gate inherits it. (`Gate.Judges`, `validateJudges`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
-- [CNFGO-B105 — `progress.weights` gives the weight of one item of each kind the progress counts without listing it — `judgment` —, 0 for a kind not declared; a kind it does not count, or a weight below 0, stops the configuration from loading. (`ProgressConfig.Weights`, `ProgressWeight`, `ProgressKinds`, `validateProgressWeights`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
+- [CNFGO-B105 — `progress.weights` gives the weight of one item of each kind the progress counts without listing it — `judgment`, `finding` —, 0 for a kind not declared; a kind it does not count, or a weight below 0, stops the configuration from loading. (`ProgressConfig.Weights`, `ProgressWeight`, `ProgressKinds`, `validateProgressWeights`)](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
 - [CNFGO-I01 — What the configuration writer saves, the loader reads back with the same layers and gates (`Save`).](layers/config.md#cnfgo--config--loads-the-projects-anchorsyaml-refuses-what-it-cannot-honour-and-answers-every-setting-with-its-default)
 
@@ -9236,6 +9236,8 @@ in `layers/`.
 
 - [DCTRO-B60 — A machine file (`~/.anchors/machine.yaml`) that does not read is warned (`machine-queue-invalid`), with the error and the commands that fix it: until then every command runs unqueued. No file, or one that reads, says nothing. (`checkMachineQueue`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
+- [DCTRO-B61 — A project with a progress file and a finding in `issues/` that declares no `progress.weights.finding` is told once (`findings-unweighed`, info) that the file counts each plan's findings and weighs none, and how to weigh them; a weight declared — 0 included — says nothing. (`checkFindingsUnweighed`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
 - [DCTRO-I01 — A project with nothing wrong gives the doctor no warning: each check that finds nothing adds nothing.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-X01 — Code without a spec is never reported.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
@@ -9998,7 +10000,7 @@ in `layers/`.
 
 - [DMLDD-B34 — The tree carries `flags`, every flag in the file's list order with its description, its progress over the counted tasks it falls on, its members by kind and those tasks with their demand and stage. It also carries `flagged`, each demand, stage and task that carries a flag with every flag it carries. Each demand and stage of the tree has its `flags`. The lists are empty, never null. (`Tree`, `TreeFlag`, `treeFlags`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
-- [DMLDD-B36 — A demand's judgments are one task that counts them (`Tally`), written `judgments · <weight> each · <n> open · <n> answered` and read back: its done weight is the answered judgments', the weight that counts every one's; it is done when none is open, set again by count (`SetTally`) — created when it first counts one, dropped when it counts none —, and refused to every command that would move it by hand, since its state follows the count; it weighs in the percentage only — it neither keeps a plan open nor settled, nor counts as an open task —, and a file of format v1 carries and reads it as well (reported from a project). A merge keeps the side that answered more. (`Tally`, `SetTally`, `Tallies`, `parseTally`, `tallyLine`, `tallyWeights`, `planned`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+- [DMLDD-B36 — A demand's judgments are one task that counts them (`Tally`), written `judgments · <weight> each · <n> open · <n> answered` and read back — its findings likewise, `findings · …` —: its done weight is the answered judgments', the weight that counts every one's; it is done when none is open, set again by count (`SetTally`) — created when it first counts one, dropped when it counts none —, and refused to every command that would move it by hand, since its state follows the count; it weighs in the percentage only — it neither keeps a plan open nor settled, nor counts as an open task —, and a file of format v1 carries and reads it as well (reported from a project). A merge keeps the side that answered more. (`Tally`, `SetTally`, `Tallies`, `parseTally`, `tallyLine`, `tallyWeights`, `planned`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 - [DMLDD-B37 — In the tree, each demand that holds tasks outside its stages carries `own`: their progress, open and in-progress counts and unplanned weight, counted as its summary row counts — with its stages, it makes the demand's row, so a reader shows the work outside the stages without subtracting. A demand whose tasks all sit in stages carries no `own` (requested from a project). (`TreeOwn`, `ownOf`, `summaryRow`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
@@ -10692,7 +10694,9 @@ in `layers/`.
 
 - [WRBSW-B02 — A judgment counts in the demand of the task its file recorded, else in the demand that develops a plan seeding the file's unit, else in no demand. (`DemandOf`, `CountJudgments`)](layers/infra.md#wrbsw--work-base--the-one-base-the-progress-the-board-and-the-roadmap-read)
 
-- [WRBSW-B03 — The counts are written in each demand's tally of judgments, those of no demand in the `Unplanned judgments` demand — created when it has one —, a tally whose demand counts none dropped, each judgment weighing `progress.weights.judgment`; it says whether the file changed, and a project with no progress file is left as it is. (`WriteTallies`)](layers/infra.md#wrbsw--work-base--the-one-base-the-progress-the-board-and-the-roadmap-read)
+- [WRBSW-B03 — The counts are written in each demand's tally of judgments, those of no demand in the `Unplanned work` demand (or the one a file keeps under its old title, `Unplanned judgments`) — created when it has one —, a tally whose demand counts none dropped, each judgment weighing `progress.weights.judgment`; it says whether the file changed, and a project with no progress file is left as it is. (`WriteTallies`, `WriteKind`, `unplannedDemand`)](layers/infra.md#wrbsw--work-base--the-one-base-the-progress-the-board-and-the-roadmap-read)
+
+- [WRBSW-B05 — The findings of a project are those recorded in `issues/`: to do or being done, open; done, handled; deferred (`future/`), not counted until they fall due; one whose file names no target, left out. Each counts in the demand of its target as a judgment does — a target the map does not hold, in none —, and the counts are written as the judgments' are, in a tally of findings (`findings · <weight> each · <n> open · <n> answered`), each weighing `progress.weights.finding`. A check and a verdict write both tallies. (`Findings`, `targetOf`, `CountFindings`, `Refresh`)](layers/infra.md#wrbsw--work-base--the-one-base-the-progress-the-board-and-the-roadmap-read)
 
 - [WRBSW-B04 — An open judgment of a file that recorded no task records the task in progress here — the only one, or the only one the actor holds —, so every machine counts it there; when that does not decide, none is recorded. (`TaskInProgress`, `Refresh`)](layers/infra.md#wrbsw--work-base--the-one-base-the-progress-the-board-and-the-roadmap-read)
 

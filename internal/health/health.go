@@ -29,6 +29,7 @@ import (
 	"github.com/co2-lab/anchors/internal/gitmeta"
 	"github.com/co2-lab/anchors/internal/i18n"
 	"github.com/co2-lab/anchors/internal/initx"
+	"github.com/co2-lab/anchors/internal/issue"
 	"github.com/co2-lab/anchors/internal/load"
 	"github.com/co2-lab/anchors/internal/mapx"
 	"github.com/co2-lab/anchors/internal/progress"
@@ -97,6 +98,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkLooseDemands(root)...)
 	r.Findings = append(r.Findings, checkProgressRequired(cfg, root)...)
 	r.Findings = append(r.Findings, checkJudgmentsUnweighed(cfg, root)...)
+	r.Findings = append(r.Findings, checkFindingsUnweighed(cfg, root)...)
 	r.Findings = append(r.Findings, checkMachineQueue()...)
 	r.Findings = append(r.Findings, checkSlowOnCommit(cfg)...)
 	r.Findings = append(r.Findings, checkMinVersion(cfg)...)
@@ -1064,6 +1066,29 @@ func checkJudgmentsUnweighed(cfg *config.Config, root string) []Finding {
 	for _, g := range cfg.Gates {
 		if g.IsJudgment() {
 			return []Finding{{"judgments-unweighed", Info, "progress.weights.judgment", i18n.T("health.judgments_unweighed")}}
+		}
+	}
+	return nil
+}
+
+// checkFindingsUnweighed says, once, that the progress file counts the findings of issues/ by
+// plan and weighs none, when the project keeps a progress file and an issue, and declares no
+// progress.weights.finding; a weight declared, 0 included, says nothing.
+func checkFindingsUnweighed(cfg *config.Config, root string) []Finding {
+	if root == "" || cfg == nil {
+		return nil
+	}
+	if cfg.Progress != nil {
+		if _, declared := cfg.Progress.Weights["finding"]; declared {
+			return nil
+		}
+	}
+	if _, err := os.Stat(progress.Path(root)); err != nil {
+		return nil
+	}
+	for _, st := range issue.States {
+		if names, _ := issue.List(root, st); len(names) > 0 {
+			return []Finding{{"findings-unweighed", Info, "progress.weights.finding", i18n.T("health.findings_unweighed")}}
 		}
 	}
 	return nil

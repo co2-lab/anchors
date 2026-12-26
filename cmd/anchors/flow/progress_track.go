@@ -77,9 +77,12 @@ The judgments the gates ask are counted too, one line per demand, not one per ju
   - [ ] CHKOP-K13 — judgments · 0.5 each · 3 open · 12 answered
 'anchors check' and 'anchors judge' keep it: a judgment counts in the demand of the task that
 was in progress when it was first asked, else in the demand whose plan seeds its unit, else in
-the "Unplanned judgments" demand. Each weighs progress.weights.judgment in anchors.yaml (0 when
+the "Unplanned work" demand. Each weighs progress.weights.judgment in anchors.yaml (0 when
 not declared: counted, not weighed); the answered ones are done. The line moves with the
 count, never by hand: 'anchors judge' answers them; the queue holds each one.
+The findings in issues/ are counted the same way, by their target, in a line of findings
+(findings · 1 each · 2 open · 5 answered): to do or doing are open, done are answered, future/
+waits; each weighs progress.weights.finding.
 
 Groups are views the project organizes its work in — a product of a monorepo, a version,
 anything, at any level. A group sits in one group; a demand, a stage or a task is put in as

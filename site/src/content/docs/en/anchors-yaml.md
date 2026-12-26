@@ -412,6 +412,7 @@ progress:
     add_demand: [plan_dates]      # a --plan whose header declares @start: and @target:
   weights:                        # optional: the weight of one item the progress counts unlisted
     judgment: 0.5                 # each judgment a gate asks; undeclared, 0: counted, not weighed
+    finding: 1                    # each finding in issues/; undeclared, 0
 ```
 
 `unit` names what the weights measure: estimate (`--weight`) and effort spent (`done --spent`)
@@ -427,7 +428,11 @@ progress release <group> <name>`.
 a gate asks. The file counts them in one line per demand — `judgments · 0.5 each · 3 open · 12
 answered` —, kept by `anchors check` and `anchors judge`: a judgment counts in the demand of the
 task in progress when it was first asked, else in the demand whose plan seeds its unit, else in
-the `Unplanned judgments` demand. The answered ones are done. Undeclared, a judgment weighs 0:
+the `Unplanned work` demand (a file of v0.2.151 keeps it as `Unplanned judgments`). The
+answered ones are done. `finding` weighs each finding recorded in `issues/`, counted the same
+way by its target in a line of findings (`findings · 1 each · 2 open · 5 answered`): to do and
+doing are open, done are answered, and `future/` waits until it falls due; undeclared, a
+finding weighs 0 and `anchors doctor` says so once (`findings-unweighed`). Undeclared, a judgment weighs 0:
 the line is shown and moves no percentage, and `anchors doctor` says so once
 (`judgments-unweighed`). The board and the roadmap carry the same line, its counts in the
 task's `tally`.
