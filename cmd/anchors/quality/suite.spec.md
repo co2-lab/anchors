@@ -1,6 +1,6 @@
 <!-- @anchors
   code: STPRS
-  updated_at: 2026-12-24
+  updated_at: 2026-12-25
   layer: comando
 -->
 # SuiteProxy — runs the test and mutation suites the project declared, and binds their reports to the map
@@ -69,6 +69,7 @@ coverage, or the check over the run's own scope: the same changed files, or the 
 | `STPRS-B24` | With `--changed`, a changed test file runs itself and nothing else, and a test suite is handed only the code that changed, with every test of the impact path: the code the change imports, on the path for the gates, is not handed — `--findRelatedTests` ran the tests of each dependency. Mutation keeps the path's code. (`splitChangedTests`, `keepChangedCode`) |
 | `STPRS-B25` | With `--changed`, when every changed file is outside the layers (or is a file Anchors writes) and none is a test, nothing runs: the command says so and ends with success. The exit 3 of "not governed" is for confronting gates, not for tests, and `close` would stop at its tests on a commit of CI files alone. (`newTestCmd`) |
 | `STPRS-B12` | An incremental run hands each suite only the impact files its `paths:` cover; a suite the impact path does not reach says so and runs nothing. |
+| `STPRS-B26` | `anchors test --changed --skip-fresh` runs nothing, saying so and from which suites the evidence came, when the map is at the staged tree — each changed file's revision in the map is its staged content's —, every code file on the impact path is reached by a test's recorded evidence, and every such test and every test on the path holds passing evidence whose closure is the files as they are; anything short of it runs the tests. `anchors close` passes it, so a suite run elsewhere and ingested is not run again here; the evidence gates still guard the commit. (`freshEvidence`, `stagedContent`) |
 
 ## Invariants
 

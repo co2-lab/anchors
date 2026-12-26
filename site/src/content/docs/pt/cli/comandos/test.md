@@ -49,6 +49,7 @@ anchors test [layers...] [flags]
 | `--json` |  | print anchors.test/v1 when it ends — each suite's command, result, counts, failures and log —, everything else going to stderr |
 | `--root` | `.` | project root |
 | `--scope` |  | filters by the declared SCOPE (`isolated`, `full`) — only on mutation. Without this, runs whichever are declared |
+| `--skip-fresh` |  | with --changed: run nothing when every test the change can break already holds passing evidence at the staged tree — ingested from a run elsewhere; `anchors close` passes it |
 | `--skip-unmeasured` |  | leave out the files never measured (by default they run) |
 | `--target` |  | target that replaces `{{target}}` in the declared `run:` (e.g. the file to mutate) |
 | `--then` |  | on PASSING, chains Anchors commands: `check`, `coverage` (separate by comma). Opt-in — without this, it runs and stops |

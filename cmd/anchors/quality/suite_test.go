@@ -6,6 +6,7 @@ package quality
 
 import (
 	"encoding/json"
+	"github.com/co2-lab/anchors/internal/scan"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -951,5 +952,41 @@ func TestSuiteChangedOutsideTheLayersRunsNothing(t *testing.T) {
 	}
 	if _, err := os.Stat(filepath.Join(dir, "ran.txt")); err == nil {
 		t.Error("no suite runs")
+	}
+}
+
+func TestFreshEvidence(t *testing.T) {
+	t.Run("STPRS-B26: A change's tests already proven at the staged tree are not run again", func(t *testing.T) {})
+	root := t.TempDir()
+	code := []byte("export const a = 1\n")
+	if err := os.WriteFile(filepath.Join(root, "a.ts"), code, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	rev := scan.ShortHash(code)
+	graph := func(failed int, reach bool) *mapx.Graph {
+		closure := map[string]string{}
+		if reach {
+			closure["a.ts"] = rev
+		}
+		return &mapx.Graph{Nodes: []mapx.Node{
+			{ID: "a.ts", Kind: mapx.KindCode, Rev: rev},
+			{ID: "a.test.ts", Kind: mapx.KindTest, Rev: "t1", Signal: &mapx.TestSignal{AtRev: "t1", Passed: 3, Failed: failed,
+				ClosureRev: closure, ProvenBySuite: map[string][]string{"junit-remote.xml": {"AAAAA-B01"}}}},
+		}}
+	}
+	impact := []string{filepath.ToSlash(filepath.Join(root, "a.ts"))}
+	ok, why := freshEvidence(graph(0, true), root, impact, []string{"a.ts"})
+	if !ok || !strings.Contains(why, "1 test(s)") || !strings.Contains(why, "junit-remote.xml") {
+		t.Errorf("proven at the staged tree: %v %q", ok, why)
+	}
+	if ok, _ := freshEvidence(graph(1, true), root, impact, []string{"a.ts"}); ok {
+		t.Error("a failed test runs again")
+	}
+	if ok, _ := freshEvidence(graph(0, false), root, impact, []string{"a.ts"}); ok {
+		t.Error("code no evidence reaches runs its tests")
+	}
+	_ = os.WriteFile(filepath.Join(root, "a.ts"), []byte("export const a = 2\n"), 0o644)
+	if ok, _ := freshEvidence(graph(0, true), root, impact, []string{"a.ts"}); ok {
+		t.Error("a file changed since the map was built runs its tests")
 	}
 }

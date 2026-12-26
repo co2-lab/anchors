@@ -55,6 +55,13 @@ outcome as the last line — for a watch that should end with the work.
   to the user: its limits may be too tight. '⚠ process … — only said' — closing is off for it.
 - '⚠ machine memory …' / '⚠ machine load …' — the machine went past a limit the project declared:
   heavy runs now will be slow; wait or free memory before starting one.
+- 'load: waiting for <class> — held by <project> ` + "`<command>`" + ` since <hh:mm> (pid N)' — the machine's
+  queue (` + "`anchors machine queue`" + `) holds your command until the class has a slot: another session
+  runs one of the same class. Wait. Do not kill it, run it again in parallel, or pass ` + "`--queue off`" + `
+  to jump the line — off is for an emergency the user asks for. A loop that must not block runs
+  with ` + "`--queue try`" + `: a full class exits 75 with a JSON line naming who holds it; try again later.
+- 'load: <class> ` + "`<command>`" + ` turned heavy (…)' — an ` + "`auto`" + ` class: your run passed its time, CPU or memory
+  and now holds the class's slot; the next ones of the class wait behind it.
 
 ## What the monitor sees
 

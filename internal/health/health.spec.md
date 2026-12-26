@@ -137,6 +137,7 @@ same diagnosis and sorted into the same report.
 | `DCTRO-B57` | When `nav-reachable` is declared and two or more screen layers are measured from the same entry routes, with no `navigation.entry_layers`, the doctor tells it as an info naming the layers: a site's pages, opened by their URL, are reached by no navigation of the app. (`checkNavEntryLayers`) |
 | `DCTRO-B58` | A file whose mentions cite a code that resolves to no file — a unit no file declares, a rule its spec does not define — is warned of (`mentions-unknown`), with the codes: no change of what it meant to cite reaches the place. (`checkMentionsUnknown`) |
 | `DCTRO-B59` | A project with a judgment gate and a progress file that declares no `progress.weights.judgment` is told once (`judgments-unweighed`, info) that the file counts each plan's judgments and weighs none, and how to weigh them; a weight declared — 0 included — says nothing. (`checkJudgmentsUnweighed`) |
+| `DCTRO-B60` | A machine file (`~/.anchors/machine.yaml`) that does not read is warned (`machine-queue-invalid`), with the error and the commands that fix it: until then every command runs unqueued. No file, or one that reads, says nothing. (`checkMachineQueue`) |
 
 ## Invariants
 

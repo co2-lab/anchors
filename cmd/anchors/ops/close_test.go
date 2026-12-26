@@ -72,7 +72,7 @@ func TestClose_plan(t *testing.T) {
 		}
 		return strings.Join(out, " | ")
 	}
-	if got := join(closePlan([]string{"a.go", "b.go"}, "/m", true, true)); got != "tests=anchors test --changed a.go b.go | commit=git commit -F /m" {
+	if got := join(closePlan([]string{"a.go", "b.go"}, "/m", true, true)); got != "tests=anchors test --skip-fresh --changed a.go b.go | commit=git commit -F /m" {
 		t.Errorf("with the hook: %s", got)
 	}
 	if got := join(closePlan([]string{"a.go"}, "/m", false, false)); got != "touch=anchors touch --staged | gates=anchors verify --phase pre-commit --staged --no-record | commit=git commit -F /m" {
@@ -86,7 +86,7 @@ func TestClose_plan(t *testing.T) {
 
 func TestClose_run(t *testing.T) {
 	t.Run("CLSPC-B03: The first failing step stops the close", func(t *testing.T) {})
-	_, ran, err := closeWith(t, withSuite, []string{"a.go"}, true, "test --changed", "-m", "fix(a): the thing")
+	_, ran, err := closeWith(t, withSuite, []string{"a.go"}, true, "test --skip-fresh --changed", "-m", "fix(a): the thing")
 	if err == nil || !strings.Contains(err.Error(), "close stopped at tests") || len(ran) != 1 {
 		t.Errorf("stopped at the tests, the commit never ran: %v %v", err, ran)
 	}
@@ -102,7 +102,7 @@ func TestClose_dryRun(t *testing.T) {
 	if err != nil || len(ran) != 0 {
 		t.Fatalf("nothing runs: %v %v", err, ran)
 	}
-	for _, want := range []string{"· close: 2 staged file(s); the commit's hook runs the gates", "  1. tests   anchors test --changed a.go b.go", "  2. commit  git commit -F "} {
+	for _, want := range []string{"· close: 2 staged file(s); the commit's hook runs the gates", "  1. tests   anchors test --skip-fresh --changed a.go b.go", "  2. commit  git commit -F "} {
 		if !strings.Contains(out, want) {
 			t.Errorf("missing %q:\n%s", want, out)
 		}

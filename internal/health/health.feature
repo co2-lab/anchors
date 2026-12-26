@@ -375,3 +375,9 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     Given a project with a judgment gate and a progress file
     When the doctor runs with no weight, with 0.5 and with 0 declared
     Then only the first says judgments-unweighed
+
+  @DCTRO-B60 @unit-level
+  Scenario: The doctor warns of a machine queue that does not read
+    Given a machine with no queue file, one that reads, and one with an unknown key
+    When the doctor runs on each
+    Then only the last warns machine-queue-invalid, naming the file

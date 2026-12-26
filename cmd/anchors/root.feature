@@ -2,7 +2,7 @@
 # @anchors
 #   code: RTFTR
 #   ref: CLRTC
-#   updated_at: 2026-12-21
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @CLRTC
@@ -86,3 +86,9 @@ Feature: CliRoot — every command passes through one root that speaks the proje
     Given a project with telemetry on and no notice shown yet
     When the agent's hook runs in it
     Then no notice is marked as shown
+
+  @CLRTC-B10 @unit-level
+  Scenario: Every heavy command takes its class's slot on the machine's queue before it runs
+    Given the command tree, and a machine whose map-build class always queues, held by another run
+    When each command is classed, and map build is run with --queue try
+    Then the heavy commands carry their class and the others none, and map build leaves with exit 75 naming the holder

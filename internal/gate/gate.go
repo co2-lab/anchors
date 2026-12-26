@@ -488,8 +488,15 @@ func runAggregate(g config.Gate, alvos []mapx.Node, root string, completa bool, 
 // batch — a typecheck, a linter — and returns what releases it. With no `load:`, in the
 // commit hook, or when the queue cannot be read, the tool runs at once.
 func admitTool(root string, cfg *config.Config, gate string, targets []string) func() {
+	// The machine's `tool` class first: a slot every project's tools share, whatever their
+	// `load:` (anchors machine queue).
+	releaseClass, err := load.AcquireClass(load.ClassRequest{Class: "tool", Project: root, Command: "gate " + gate, Inner: true,
+		Notify: func(s string) { fmt.Fprintln(os.Stderr, s) }})
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "load: the machine's queue could not be read (%v): %s runs at once\n", err, gate)
+	}
 	if cfg == nil || !load.Enabled(cfg.Load) {
-		return func() {}
+		return releaseClass
 	}
 	level := cfg.Load.LevelFor("gate", targets)
 	cpu, mem, _ := cfg.Load.LevelCost(level)
@@ -501,7 +508,7 @@ func admitTool(root string, cfg *config.Config, gate string, targets []string) f
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "load: the queue could not be read (%v): %s runs at once\n", err, gate)
 	}
-	return release
+	return func() { release(); releaseClass() }
 }
 
 // presupposedMissing answers for a gate whose presupposed fields are not all declared:

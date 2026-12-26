@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CLRTC
-  updated_at: 2026-12-23
+  updated_at: 2026-12-25
   layer: comando
 -->
 # CliRoot — every command passes through one root that speaks the project's language and honours the freeze
@@ -49,6 +49,7 @@ leaves printing to the entry point, which prints the error once and decides the 
 | `CLRTC-B07` | The root prints neither the error nor the usage of a failing command. |
 | `CLRTC-B08` | The project's `lang:` is read from a line ending in `\r\n` as from one ending in `\n`. |
 | `CLRTC-B09` | A hidden command — called by a machine: the agent's hook, the watcher's loop — shows no telemetry notice, for nobody reads its output to see it. |
+| `CLRTC-B10` | Before a command runs, its class of the machine's queue (LDQUS) is taken: `check`, `map build`, `test`, `mutation`, `verify`, and `board` and `panel` (one slot for the panel's whole run, none for its parts); any other command takes none. `--queue wait|try|off` gives how a full class is met; with `try` a full class leaves at once, the JSON line on stderr and exit 75. The commit hook's commands — a check of the index, a verify of the pre-commit phase — run as `off`, so a commit never waits. The slot is given back when the command ends. (`classOfCommand`, `takeQueueSlot`, `inHook`, `asFull`, `releaseQueue`) |
 
 ## Invariants
 

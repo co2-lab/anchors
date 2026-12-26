@@ -1013,6 +1013,38 @@ Os custos padrão são light 1 CPU / 512 MB, medium 2 CPU / 2 GB, heavy 4 CPU / 
 `$ANCHORS_LOAD_CAPACITY=cpu=8,memory=16GB` define a capacidade de uma máquina, e
 `$ANCHORS_LOAD=off` desliga a fila.
 
+### A fila da máquina — definida na máquina, não no anchors.yaml
+
+`load:` pesa as execuções de um projeto. Quando muitos agentes e sessões rodam vários projetos
+numa máquina só, a própria máquina espaça os comandos pesados por classe, seja qual for o
+projeto. As regras ficam em `~/.anchors/machine.yaml`, gravado por `anchors machine queue set`:
+
+```yaml
+queue:
+  classes:
+    check:     {mode: auto, after: 2m, cpu: 400%, memory: 4GB}   # pesado ao passar de qualquer um
+    map-build: {mode: always, slots: 1}                         # sempre ocupa uma vaga
+    test:      {mode: always, slots: 2}
+```
+
+As classes são `check`, `map-build`, `test`, `mutation`, `verify`, `board` (`anchors board`,
+`anchors panel`) e `tool` (a ferramenta externa de um gate, dentro de um check). No modo
+`never`, o padrão, a classe não entra na fila. No modo `always`, o comando ocupa uma vaga antes
+de começar e espera enquanto elas estão ocupadas, dizendo a cada 30 segundos quem as ocupa. No
+modo `auto`, o comando começa na hora e ocupa a vaga quando fica pesado: passa de `after`, ou a
+árvore de processos dele passa de `cpu` (percentual de um núcleo) ou de `memory`. Os próximos
+comandos da classe esperam atrás dele.
+
+`--queue` (ou `$ANCHORS_LOAD`) diz como um comando encontra uma classe cheia:
+- `wait` é o padrão.
+- `try` sai na hora com código 75 e uma linha JSON no stderr (`anchors:queue: full`, a classe,
+  quem a ocupa, quantos esperam). Serve para um laço que tenta de novo depois.
+- `off` roda na hora, ocupando a vaga mesmo assim.
+
+Os comandos do hook de commit rodam como `off`: um commit nunca espera, e os outros esperam por
+ele. Um comando cujo pai já ocupa a classe (`close` rodando `test`) não espera por ele.
+`anchors machine queue [--json]` mostra cada classe, quem a ocupa e quem espera.
+
 ---
 
 ## `disk` — o que o projeto grava no disco, e quanto disso pode sair

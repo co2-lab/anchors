@@ -82,6 +82,10 @@ propagates changes, runs the quality gates and reports the project's health.`,
 			if panel.Nested {
 				return nil
 			}
+			// The machine's queue: a heavy class waits for its slot (anchors machine queue).
+			if err := takeQueueSlot(cmd, args); err != nil {
+				return err
+			}
 			// A long command records its run, for the monitor.
 			flow.BeginOwnRun(cmd)
 			openJournal(cmd, args)
@@ -89,6 +93,7 @@ propagates changes, runs the quality gates and reports the project's health.`,
 		},
 	}
 
+	root.PersistentFlags().String("queue", "wait", "how a command meets a full class of the machine's queue: wait, try (leave at once, exit 75) or off (run at once, holding its slot)")
 	governance.Register(root)
 	mapcmd.Register(root)
 	quality.Register(root)

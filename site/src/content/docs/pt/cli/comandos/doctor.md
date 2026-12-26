@@ -54,6 +54,7 @@ Comandos da mesma família — o que distingue cada um:
 | [`anchors compliance`](/pt/docs/cli/commands/compliance/) | The state of each regulatory duty: how many nodes subject, how many comply |
 | [`anchors governs`](/pt/docs/cli/commands/governs/) | Show who each guide governs (and how many) — sizes the audit per guide |
 | [`anchors load`](/pt/docs/cli/commands/load/) | Show what the machine lends its runs, the runs holding it and the runs waiting (`load:`) |
+| [`anchors machine`](/pt/docs/cli/commands/machine/) | What this machine — not a project — says of its runs: the queue of its heavy commands |
 | [`anchors remote`](/pt/docs/cli/commands/remote/) | Run a project's command on another machine you keep, and bring its reports back |
 | [`anchors radar`](/pt/docs/cli/commands/radar/) | Write each ADR's radar table and chart from its data, or recompute every radar and say the winners that moved |
 | [`anchors module`](/pt/docs/cli/commands/module/) | Say the conformance modules, the gates each holds, and the block that adopts one |

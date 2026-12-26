@@ -2,7 +2,7 @@
 # @anchors
 #   code: STFTD
 #   ref: STPRS
-#   updated_at: 2026-12-24
+#   updated_at: 2026-12-25
 #   layer: feature
 
 @STPRS
@@ -242,3 +242,9 @@ Feature: SuiteProxy — runs the test and mutation suites the project declared, 
     Given a project whose suite declares run_changed
     When test --changed names .github/ci.yml and anchors.yaml
     Then it says there is nothing to run, runs no suite, and ends with success
+
+  @STPRS-B26 @unit-level
+  Scenario: A change's tests already proven at the staged tree are not run again
+    Given a map whose code file a passing test reaches, both at their current revisions, and the same with the test failed, with no test reaching the code, and with the code edited since
+    When fresh evidence is asked for the change of the code file
+    Then only the first holds, naming the suite; the others run the tests

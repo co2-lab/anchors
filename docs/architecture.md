@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/architecture.md.tmpl — inputs:96622e7bf9c05d06 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/architecture.md.tmpl — inputs:6ddc6b07c83fe8ee — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Architecture
@@ -70,6 +70,7 @@ These layers exist in the project and no container declares them — they show i
 diagram. Either they still have to be declared, or they run nowhere:
 
 - `apoio`
+- `cli`
 - `comando`
 - `config`
 - `doct`

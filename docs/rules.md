@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:9dde33ab691085dd — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:a53bc4faac73df81 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -757,6 +757,18 @@ in `layers/`.
 - [TLEMT-E01 — REF[TLEMT-B04]: an unreachable collector is the failure B04 answers: the send fails in the background and the caller is never told](layers/apoio.md#tlemt--telemetryemitter--decision-events-leave-as-otlp-logs-never-block-the-work-and-never-carry-who-uses-the-product)
 
 - [TLEMT-E02 — The collector answers with an error status.](layers/apoio.md#tlemt--telemetryemitter--decision-events-leave-as-otlp-logs-never-block-the-work-and-never-carry-who-uses-the-product)
+
+## cli
+
+### [MCQUM — Machine queue — `anchors machine queue`, the queue of the machine's heavy commands](layers/cli.md#mcqum--machine-queue--anchors-machine-queue-the-queue-of-the-machines-heavy-commands)
+
+- [MCQUM-B01 — `anchors machine queue` shows each class with its rule, how many of its slots are held, and each run of it — project, command, light or holding a slot, for how long, pid — and each run waiting; `--json` writes the same as `anchors.queue/v1` (`protocol`, `file`, `classes` with `class`, `rule`, `holders`, `running`, `waiting`). (`newMachineQueueCmd`, `queueView`, `printQueue`, `queueClass`, `queueRun`, `queueDoc`)](layers/cli.md#mcqum--machine-queue--anchors-machine-queue-the-queue-of-the-machines-heavy-commands)
+
+- [MCQUM-B02 — `anchors machine queue set <class>` changes only the flags given of the class's rule and writes the file, saying the rule as it now reads; `clear <class>` takes the rule off, so the class does not queue. A rule the queue does not accept is refused and nothing is written. (`newMachineQueueSetCmd`, `newMachineQueueClearCmd`, `ruleText`, `newMachineCmd`)](layers/cli.md#mcqum--machine-queue--anchors-machine-queue-the-queue-of-the-machines-heavy-commands)
+
+- [MCQUM-E01 — REF[MCQUM-B02]: a rule the queue does not accept](layers/cli.md#mcqum--machine-queue--anchors-machine-queue-the-queue-of-the-machines-heavy-commands)
+
+- [MCQUM-E02 — The machine's file or the leases do not read.](layers/cli.md#mcqum--machine-queue--anchors-machine-queue-the-queue-of-the-machines-heavy-commands)
 
 ## comando
 
@@ -2474,7 +2486,7 @@ in `layers/`.
 
 - [CLSPC-B01 — The message is checked the way the commit-msg hook reads it (subject, Bug footer, waivers) before anything runs. A message the hook would refuse stops the close and names each problem. (`messageProblems`)](layers/comando.md#clspc--close--anchors-close-what-is-staged-closed-in-one-command)
 
-- [CLSPC-B02 — The steps, in order: the tests the staged files can break (`anchors test --changed <files>`), when a suite declares `run_changed:`; `anchors touch --staged` and `anchors verify --phase pre-commit --staged --no-record` when the pre-commit Anchors installed is not there; then `git commit -F <message file>`. With the hook, the commit runs the gates itself and they are not run twice. (`closePlan`, `hooksInstalled`, `testsDeclared`)](layers/comando.md#clspc--close--anchors-close-what-is-staged-closed-in-one-command)
+- [CLSPC-B02 — The steps, in order: the tests the staged files can break (`anchors test --skip-fresh --changed <files>`: not run again when they already hold passing evidence at the staged tree, STPRS-B26), when a suite declares `run_changed:`; `anchors touch --staged` and `anchors verify --phase pre-commit --staged --no-record` when the pre-commit Anchors installed is not there; then `git commit -F <message file>`. With the hook, the commit runs the gates itself and they are not run twice. (`closePlan`, `hooksInstalled`, `testsDeclared`)](layers/comando.md#clspc--close--anchors-close-what-is-staged-closed-in-one-command)
 
 - [CLSPC-B03 — Each step runs at the root under a header naming it. The first one that fails stops the close, naming the step and its command, and nothing after it runs. When every step passes, the close says it committed.](layers/comando.md#clspc--close--anchors-close-what-is-staged-closed-in-one-command)
 
@@ -3074,7 +3086,7 @@ in `layers/`.
 
 ### [OPRGP — OpsRegister — the operation commands reach the CLI through one registration point](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point)
 
-- [OPRGP-B01 — The root receives the operation commands: board, branch, changelog, code, commit-msg, docs, freeze, generated-paths, init, install-hooks, journey, load, migrate, module, new, pipeline, radar, remote, roadmap, settings, suggest, synthesize, thaw, version and workflow.](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point)
+- [OPRGP-B01 — The root receives the operation commands: board, branch, changelog, code, commit-msg, docs, freeze, generated-paths, init, install-hooks, journey, load, machine, migrate, module, new, pipeline, radar, remote, roadmap, settings, suggest, synthesize, thaw, version and workflow.](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point)
 
 - [OPRGP-I01 — Each operation command is registered exactly once.](layers/comando.md#oprgp--opsregister--the-operation-commands-reach-the-cli-through-one-registration-point)
 
@@ -4180,6 +4192,8 @@ in `layers/`.
 
 - [STPRS-B12 — An incremental run hands each suite only the impact files its `paths:` cover; a suite the impact path does not reach says so and runs nothing.](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map)
 
+- [STPRS-B26 — `anchors test --changed --skip-fresh` runs nothing, saying so and from which suites the evidence came, when the map is at the staged tree — each changed file's revision in the map is its staged content's —, every code file on the impact path is reached by a test's recorded evidence, and every such test and every test on the path holds passing evidence whose closure is the files as they are; anything short of it runs the tests. `anchors close` passes it, so a suite run elsewhere and ingested is not run again here; the evidence gates still guard the commit. (`freshEvidence`, `stagedContent`)](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map)
+
 - [STPRS-I01 — Only a report written during this run reaches the map; one older than the run's start is left out and named.](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map)
 
 - [STPRS-X01 — The command that runs is exactly the declared one with only its placeholders filled: nothing is appended, reordered or guessed.](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map)
@@ -4329,6 +4343,8 @@ in `layers/`.
 - [CLRTC-B08 — The project's `lang:` is read from a line ending in `\r\n` as from one ending in `\n`.](layers/comando.md#clrtc--cliroot--every-command-passes-through-one-root-that-speaks-the-projects-language-and-honours-the-freeze)
 
 - [CLRTC-B09 — A hidden command — called by a machine: the agent's hook, the watcher's loop — shows no telemetry notice, for nobody reads its output to see it.](layers/comando.md#clrtc--cliroot--every-command-passes-through-one-root-that-speaks-the-projects-language-and-honours-the-freeze)
+
+- [CLRTC-B10 — Before a command runs, its class of the machine's queue (LDQUS) is taken: `check`, `map build`, `test`, `mutation`, `verify`, and `board` and `panel` (one slot for the panel's whole run, none for its parts); any other command takes none. `--queue wait](layers/comando.md#clrtc--cliroot--every-command-passes-through-one-root-that-speaks-the-projects-language-and-honours-the-freeze)
 
 - [CLRTC-I01 — Every `anchors <command>` that the work guide and the pipeline workflows teach is a registered command.](layers/comando.md#clrtc--cliroot--every-command-passes-through-one-root-that-speaks-the-projects-language-and-honours-the-freeze)
 
@@ -9218,6 +9234,8 @@ in `layers/`.
 
 - [DCTRO-B59 — A project with a judgment gate and a progress file that declares no `progress.weights.judgment` is told once (`judgments-unweighed`, info) that the file counts each plan's judgments and weighs none, and how to weigh them; a weight declared — 0 included — says nothing. (`checkJudgmentsUnweighed`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
+- [DCTRO-B60 — A machine file (`~/.anchors/machine.yaml`) that does not read is warned (`machine-queue-invalid`), with the error and the commands that fix it: until then every command runs unqueued. No file, or one that reads, says nothing. (`checkMachineQueue`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
 - [DCTRO-I01 — A project with nothing wrong gives the doctor no warning: each check that finds nothing adds nothing.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-X01 — Code without a spec is never reported.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
@@ -9857,6 +9875,16 @@ in `layers/`.
 - [LDQUS-B05 — Runs share the machine's leases through one file under a lock: a run that does not fit is recorded as waiting and says, then every 30 seconds, what holds the machine; a released lease admits it. (`Acquire`, `Read`, `Sorted`, `Dir`)](layers/infra.md#ldqus--loadqueue--the-machines-runs-admitted-by-what-they-cost)
 
 - [LDQUS-B06 — A lease or a waiter whose process died is dropped at the next read under the lock.](layers/infra.md#ldqus--loadqueue--the-machines-runs-admitted-by-what-they-cost)
+
+- [LDQUS-B07 — The machine's queue tells seven classes of command apart — check, map-build, test, mutation, verify, board, tool —, each with a mode in `~/.anchors/machine.yaml` (beside the leases' folder): `never` when not given, `always` or `auto`, and its slots (1 when not given); an `auto` class names when a run turns heavy (`after`, `cpu` in percent of one core, `memory`). A file that names an unknown class, mode or limit, or an `auto` class with no limit, does not load, naming what to write. (`Classes`, `MachineConfig`, `ClassRule`, `MachineFile`, `LoadMachine`, `SaveMachine`, `Rule`, `validate`, `Thresholds`)](layers/infra.md#ldqus--loadqueue--the-machines-runs-admitted-by-what-they-cost)
+
+- [LDQUS-B08 — A command of an `always` class takes one of its slots before it starts; with them all held — by the class's heavy runs and by the runs of the class that waited longer — it is recorded as waiting and says, then every 30 seconds, the class, the project and command holding it, since when, its pid and how many more wait; a released slot admits it. (`AcquireClass`, `tryClass`, `AdmitClass`, `fullOf`, `waitingLine`)](layers/infra.md#ldqus--loadqueue--the-machines-runs-admitted-by-what-they-cost)
+
+- [LDQUS-B09 — A command of an `auto` class starts at once, light, and is measured every two seconds: once it ran past `after`, or its process tree — the process and every one under it, as `ps` says — is above `cpu` or `memory`, it turns heavy, takes the class's slot and says so; the next runs of the class wait behind it. (`watchHeavy`, `heavyBecause`, `treeUsage`, `sumTree`)](layers/infra.md#ldqus--loadqueue--the-machines-runs-admitted-by-what-they-cost)
+
+- [LDQUS-B10 — How a command meets a full class is `$ANCHORS_LOAD` (`--queue`): `wait`, the default; `try`, which leaves at once — recording no waiter — with the class, the run holding it and how many wait, as one JSON line (`anchors:queue: full`), exit 75; `off`, which runs at once holding its slot all the same, as the commit hook's commands do. A slot taken inside a running command (a gate's tool) waits even under `try`; a class a parent process holds is not waited for; a `never` class neither waits nor leaves. (`QueueMode`, `ErrFull`, `Full`, `Holder`, `ExitFull`, `held`, `markHeld`)](layers/infra.md#ldqus--loadqueue--the-machines-runs-admitted-by-what-they-cost)
+
+- [LDQUS-E01 — REF[LDQUS-B07]: the machine's file does not read, or says what the queue does not know](layers/infra.md#ldqus--loadqueue--the-machines-runs-admitted-by-what-they-cost)
 
 ### [MCHNA — Machine — the machine a limit is read against](layers/infra.md#mchna--machine--the-machine-a-limit-is-read-against)
 

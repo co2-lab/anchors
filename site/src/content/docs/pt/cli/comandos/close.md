@@ -13,7 +13,9 @@ Commits what is staged, after what a commit would refuse and what the change can
   1. the message, as the commit-msg hook reads it (subject, Bug footer, waivers) — refused
      at once, before anything runs;
   2. the tests the staged files can break (`anchors test --changed <files>`), when anchors.yaml
-     declares a suite with `run_changed:`;
+     declares a suite with `run_changed:` — skipped, saying so, when every test the change can
+     break already holds passing evidence at the staged tree (a run elsewhere, ingested;
+     `--skip-fresh`), the evidence gates still guarding the commit;
   3. the gates of the pre-commit phase — by the commit's own hook when `anchors install-hooks`
      installed it, else here (`anchors touch --staged`, `anchors verify --phase pre-commit --staged`);
   4. `git commit -F` with the message.

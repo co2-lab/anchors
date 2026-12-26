@@ -58,6 +58,11 @@ type Lease struct {
 	Cost    Cost      `json:"cost"`
 	Since   time.Time `json:"since"`
 	Limit   float64   `json:"limit_seconds,omitempty"` // a waiter's wait limit
+	// Class is the kind of command of a lease the machine's queue gives (classes.go), and
+	// Heavy says it takes its class's slot: from the start (`always`), or once it turned
+	// heavy (`auto`).
+	Class string `json:"class,omitempty"`
+	Heavy bool   `json:"heavy,omitempty"`
 }
 
 // State is the machine's leases and the runs waiting for one.

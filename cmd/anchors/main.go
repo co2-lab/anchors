@@ -53,6 +53,7 @@ func main() {
 	stopProfile := startProfile()
 
 	err := newRootCmd().Execute()
+	releaseQueue()
 	stopProfile()
 	exit := exitCodeOf(err)
 	// The run of a long command is recorded for the monitor, with how it ended.

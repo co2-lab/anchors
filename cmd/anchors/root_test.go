@@ -7,7 +7,9 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"github.com/co2-lab/anchors/cmd/anchors/common"
+	"github.com/co2-lab/anchors/internal/load"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -351,5 +353,45 @@ func readJSON(t *testing.T, path string, v any) {
 	}
 	if err := json.Unmarshal(b, v); err != nil {
 		t.Fatalf("%s: %v", path, err)
+	}
+}
+
+func TestQueueClassOfCommand(t *testing.T) {
+	t.Run("CLRTC-B10: Every heavy command takes its class's slot on the machine's queue before it runs", func(t *testing.T) {})
+	root := newRootCmd()
+	want := map[string]string{"check": "check", "map build": "map-build", "test": "test", "mutation": "mutation", "verify": "verify", "board": "board", "panel": "board", "status": "", "map": "", "progress": ""}
+	for path, class := range want {
+		c, _, err := root.Find(strings.Fields(path))
+		if err != nil {
+			t.Fatalf("%s: %v", path, err)
+		}
+		if got := classOfCommand(c); got != class {
+			t.Errorf("%s: %q, want %q", path, got, class)
+		}
+	}
+	dir := t.TempDir()
+	t.Setenv("ANCHORS_LOAD_DIR", filepath.Join(dir, "load"))
+	t.Setenv("ANCHORS_LOAD", "")
+	t.Setenv("ANCHORS_QUEUE_HELD", "")
+	var mc load.MachineConfig
+	mc.Queue.Classes = map[string]load.ClassRule{"map-build": {Mode: load.ModeAlways}}
+	if err := load.SaveMachine(mc); err != nil {
+		t.Fatal(err)
+	}
+	st := load.State{Leases: []load.Lease{{ID: "h", PID: os.Getpid(), Project: "/p/shop", Task: "map build", Class: "map-build", Heavy: true}}}
+	b, _ := json.Marshal(st)
+	_ = os.MkdirAll(load.Dir(), 0o755)
+	_ = os.WriteFile(filepath.Join(load.Dir(), "leases.json"), b, 0o644)
+	r := newRootCmd()
+	r.SetArgs([]string{"map", "build", "--queue", "try", "--root", dir})
+	err := r.Execute()
+	var ec common.ExitCode
+	if !errors.As(err, &ec) || ec.Code != 75 {
+		t.Errorf("a full class under try leaves with 75: %v", err)
+	}
+	c, _, _ := newRootCmd().Find([]string{"check"})
+	_ = c.Flags().Set("index", "true")
+	if !inHook(c) {
+		t.Error("a check of the index is the commit hook's")
 	}
 }

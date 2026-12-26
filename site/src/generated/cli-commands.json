@@ -164,6 +164,10 @@
     "slug": "docs/cli/commands/load"
   },
   {
+    "label": "anchors machine",
+    "slug": "docs/cli/commands/machine"
+  },
+  {
     "label": "anchors map",
     "slug": "docs/cli/commands/map"
   },

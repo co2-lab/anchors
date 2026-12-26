@@ -1005,6 +1005,38 @@ The default costs are light 1 CPU / 512 MB, medium 2 CPU / 2 GB, heavy 4 CPU / 6
 `$ANCHORS_LOAD_CAPACITY=cpu=8,memory=16GB` sets a machine's capacity, and `$ANCHORS_LOAD=off`
 turns the queue off.
 
+### The machine's queue — set on the machine, not in anchors.yaml
+
+`load:` weighs one project's runs. When many agents and sessions run several projects on one
+machine, the machine itself spaces out their heavy commands, by class, whatever project runs
+them. Its rules live in `~/.anchors/machine.yaml`, written by `anchors machine queue set`:
+
+```yaml
+queue:
+  classes:
+    check:     {mode: auto, after: 2m, cpu: 400%, memory: 4GB}   # heavy past any of these
+    map-build: {mode: always, slots: 1}                         # always takes a slot
+    test:      {mode: always, slots: 2}
+```
+
+The classes are `check`, `map-build`, `test`, `mutation`, `verify`, `board` (`anchors board`,
+`anchors panel`) and `tool` (a gate's external tool, inside a check). In `never` mode, the
+default, a class does not queue. In `always` mode, a command takes one of its slots before it
+starts and waits while they are held, saying who holds them every 30 seconds. In `auto` mode, a
+command starts at once and takes its slot once it turns heavy: past `after`, or its process tree
+above `cpu` (percent of one core) or above `memory`. The next commands of the class then wait
+behind it.
+
+`--queue` (or `$ANCHORS_LOAD`) says how a command meets a full class:
+- `wait` is the default.
+- `try` leaves at once with exit 75 and one JSON line on stderr (`anchors:queue: full`, the
+  class, the run holding it, how many wait). It is meant for a loop that tries again later.
+- `off` runs at once, holding its slot all the same.
+
+The commit hook's commands run as `off`: a commit never waits, and the others wait for it. A
+command its parent already holds the class for (`close` running `test`) does not wait for it.
+`anchors machine queue [--json]` shows each class, who holds it and who waits.
+
 ---
 
 ## `disk` — what the project writes on disk, and how much of it can go

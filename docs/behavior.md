@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:c43dd240aa9326dd — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:e28fcae9eaffbd55 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -683,6 +683,14 @@ is what the test proves.
 - [The resource carries only the product name and version](layers/apoio.md#tlemt--telemetryemitter--decision-events-leave-as-otlp-logs-never-block-the-work-and-never-carry-who-uses-the-product) `TLEMT-X01`
 
 - [An error status from the collector is discarded](layers/apoio.md#tlemt--telemetryemitter--decision-events-leave-as-otlp-logs-never-block-the-work-and-never-carry-who-uses-the-product) `TLEMT-E02`
+
+## cli
+
+- [The queue shows each class, who holds it and who waits](layers/cli.md#mcqum-b01--the-queue-shows-each-class-who-holds-it-and-who-waits) `MCQUM-B01`
+
+- [A class's rule is set and cleared](layers/cli.md#mcqum-b02--a-classs-rule-is-set-and-cleared) `MCQUM-B02`
+
+- [A machine file that does not read fails the command](layers/cli.md#mcqum-e02--a-machine-file-that-does-not-read-fails-the-command) `MCQUM-E02`
 
 ## comando
 
@@ -3838,6 +3846,8 @@ is what the test proves.
 
 - [Changed files all outside the layers run nothing, and that is no failure](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map) `STPRS-B25`
 
+- [A change's tests already proven at the staged tree are not run again](layers/comando.md#stprs--suiteproxy--runs-the-test-and-mutation-suites-the-project-declared-and-binds-their-reports-to-the-map) `STPRS-B26`
+
 - [Only a date inside the header at the top of the file is bumped](layers/comando.md#hdthd--headerdatetouch--bumps-the-header-date-of-the-files-that-changed-and-only-of-those) `HDTHD-B01`
 
 - [A real change and a new file are bumped to the date](layers/comando.md#hdthd--headerdatetouch--bumps-the-header-date-of-the-files-that-changed-and-only-of-those) `HDTHD-B02`
@@ -3963,6 +3973,8 @@ is what the test proves.
 - [Every command that takes several files reads them the same way](layers/comando.md#clrtc--cliroot--every-command-passes-through-one-root-that-speaks-the-projects-language-and-honours-the-freeze) `CLRTC-I02`
 
 - [A hidden command shows no telemetry notice](layers/comando.md#clrtc--cliroot--every-command-passes-through-one-root-that-speaks-the-projects-language-and-honours-the-freeze) `CLRTC-B09`
+
+- [Every heavy command takes its class's slot on the machine's queue before it runs](layers/comando.md#clrtc--cliroot--every-command-passes-through-one-root-that-speaks-the-projects-language-and-honours-the-freeze) `CLRTC-B10`
 
 ## config
 
@@ -8344,6 +8356,8 @@ is what the test proves.
 
 - [The doctor says the judgments are counted but weigh nothing](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B59`
 
+- [The doctor warns of a machine queue that does not read](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B60`
+
 - [Events waiting for the hook are warned](layers/infra.md#obhlt--outboxhealth--the-doctor-warns-of-card-events-the-hook-did-not-take) `OBHLT-B01`
 
 - [A spec with two open decisions gives one warning carrying the count](layers/infra.md#pndcp--pendingdecisions--the-doctor-lists-the-specs-that-still-hold-open-decisions-the-heaviest-first) `PNDCP-B01`
@@ -8915,6 +8929,14 @@ is what the test proves.
 - [Runs share the machine's leases: a run that does not fit waits, saying for what, until a lease is released](layers/infra.md#ldqus--loadqueue--the-machines-runs-admitted-by-what-they-cost) `LDQUS-B05`
 
 - [A lease whose process died is reclaimed](layers/infra.md#ldqus--loadqueue--the-machines-runs-admitted-by-what-they-cost) `LDQUS-B06`
+
+- [The machine says, per class of command, how it queues](layers/infra.md#ldqus--loadqueue--the-machines-runs-admitted-by-what-they-cost) `LDQUS-B07`
+
+- [A class that always queues waits for its slot](layers/infra.md#ldqus--loadqueue--the-machines-runs-admitted-by-what-they-cost) `LDQUS-B08`
+
+- [An auto class takes its slot once a run turns heavy](layers/infra.md#ldqus--loadqueue--the-machines-runs-admitted-by-what-they-cost) `LDQUS-B09`
+
+- [A run can leave a full class at once, or run holding its slot](layers/infra.md#ldqus--loadqueue--the-machines-runs-admitted-by-what-they-cost) `LDQUS-B10`
 
 - [The machine's free memory is read](layers/infra.md#mchna--machine--the-machine-a-limit-is-read-against) `MCHNA-B01`
 

@@ -209,7 +209,7 @@ func newSuiteCommand(cs suiteCommand) *cobra.Command {
 	var root, target, then string
 	var workspaces, changed, escopos []string
 	var budget time.Duration
-	var all, full, asJSON bool
+	var all, full, asJSON, skipFresh bool
 	var picked runSelection
 	cmd := &cobra.Command{
 		Use:   cs.nome + " [layers...]",
@@ -354,6 +354,12 @@ func newSuiteCommand(cs suiteCommand) *cobra.Command {
 						map[bool]string{true: "code", false: "code or test"}[cs.secao == "mutation"])
 					return nil
 				}
+				if skipFresh && cs.secao != "mutation" {
+					if ok, why := freshEvidence(g, absRoot, alvos, changed); ok {
+						fmt.Println("· tests skipped: " + why)
+						return runChained(then, absRoot, changed)
+					}
+				}
 				fmt.Printf("incremental: %d file(s) on the impact path\n\n", len(alvos))
 			}
 
@@ -389,6 +395,9 @@ func newSuiteCommand(cs suiteCommand) *cobra.Command {
 	cmd.Flags().BoolVar(&full, "full", false, "stream the runner's output live; without it each run's output goes to .anchors/"+cs.nome+"-<layer>.log and the screen gets one line per suite, with the failing tests and their message")
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print anchors."+cs.nome+"/v1 when it ends — each suite's command, result, counts, failures and log —, everything else going to stderr")
 	cmd.Flags().StringVar(&then, "then", "", "on PASSING, chains Anchors commands: `check`, `coverage` (separate by comma). Opt-in — without this, it runs and stops")
+	if cs.secao != "mutation" {
+		cmd.Flags().BoolVar(&skipFresh, "skip-fresh", false, "with --changed: run nothing when every test the change can break already holds passing evidence at the staged tree — ingested from a run elsewhere; `anchors close` passes it")
+	}
 	return cmd
 }
 

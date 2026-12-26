@@ -29,6 +29,7 @@ import (
 	"github.com/co2-lab/anchors/internal/gitmeta"
 	"github.com/co2-lab/anchors/internal/i18n"
 	"github.com/co2-lab/anchors/internal/initx"
+	"github.com/co2-lab/anchors/internal/load"
 	"github.com/co2-lab/anchors/internal/mapx"
 	"github.com/co2-lab/anchors/internal/progress"
 	"github.com/co2-lab/anchors/internal/roadmap"
@@ -96,6 +97,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkLooseDemands(root)...)
 	r.Findings = append(r.Findings, checkProgressRequired(cfg, root)...)
 	r.Findings = append(r.Findings, checkJudgmentsUnweighed(cfg, root)...)
+	r.Findings = append(r.Findings, checkMachineQueue()...)
 	r.Findings = append(r.Findings, checkSlowOnCommit(cfg)...)
 	r.Findings = append(r.Findings, checkMinVersion(cfg)...)
 	r.Findings = append(r.Findings, checkSignalsUntracked(root)...)
@@ -1034,6 +1036,15 @@ func checkPlanNeeds(g *mapx.Graph) []Finding {
 // counted against nothing, or split in two counts. No gate sees it, since the progress file is
 // confronted only for being intact; the doctor says it once, with the way out. Warn: the
 // progress the project reads is not the one it has.
+// checkMachineQueue warns of a machine file (~/.anchors/machine.yaml) that does not read: every
+// command then runs at once, unqueued, and nothing else says why.
+func checkMachineQueue() []Finding {
+	if _, err := load.LoadMachine(); err != nil {
+		return []Finding{{"machine-queue-invalid", Warn, load.MachineFile(), i18n.T("health.machine_queue_invalid", err)}}
+	}
+	return nil
+}
+
 // checkJudgmentsUnweighed says, once, that the progress file counts the judgments of each plan
 // but weighs none: a project with judgment gates and a progress file that declared no
 // `progress.weights.judgment`. Info: counting them is the design, weighing them the project's

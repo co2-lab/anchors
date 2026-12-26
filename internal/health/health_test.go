@@ -8,6 +8,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
+	"github.com/co2-lab/anchors/internal/load"
 	"github.com/co2-lab/anchors/internal/snapshot"
 	"os"
 	"os/exec"
@@ -1377,5 +1378,23 @@ func TestCheckJudgmentsUnweighed(t *testing.T) {
 	}
 	if got := checkJudgmentsUnweighed(&config.Config{Gates: gates}, t.TempDir()); len(got) != 0 {
 		t.Errorf("no progress file: %+v", got)
+	}
+}
+
+func TestCheckMachineQueue(t *testing.T) {
+	t.Run("DCTRO-B60: The doctor warns of a machine queue that does not read", func(t *testing.T) {})
+	t.Setenv("ANCHORS_LOAD_DIR", filepath.Join(t.TempDir(), "load"))
+	if got := checkMachineQueue(); len(got) != 0 {
+		t.Errorf("no file: %+v", got)
+	}
+	var mc load.MachineConfig
+	mc.Queue.Classes = map[string]load.ClassRule{"check": {Mode: load.ModeAlways}}
+	_ = load.SaveMachine(mc)
+	if got := checkMachineQueue(); len(got) != 0 {
+		t.Errorf("a file that reads: %+v", got)
+	}
+	_ = os.WriteFile(load.MachineFile(), []byte("queue:\n  slots: 1\n"), 0o644)
+	if got := checkMachineQueue(); len(got) != 1 || got[0].Check != "machine-queue-invalid" || got[0].Subject != load.MachineFile() {
+		t.Errorf("warned, naming the file: %+v", got)
 	}
 }

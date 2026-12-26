@@ -1,6 +1,6 @@
 <!-- @anchors
   code: CLSPC
-  updated_at: 2026-12-23
+  updated_at: 2026-12-25
   layer: comando
 -->
 # Close — `anchors close`, what is staged closed in one command
@@ -25,7 +25,7 @@ After its last edit an agent made a median of 7 calls before committing, in no f
 | Code | Effect |
 | --- | --- |
 | `CLSPC-B01` | The message is checked the way the commit-msg hook reads it (subject, Bug footer, waivers) before anything runs. A message the hook would refuse stops the close and names each problem. (`messageProblems`) |
-| `CLSPC-B02` | The steps, in order: the tests the staged files can break (`anchors test --changed <files>`), when a suite declares `run_changed:`; `anchors touch --staged` and `anchors verify --phase pre-commit --staged --no-record` when the pre-commit Anchors installed is not there; then `git commit -F <message file>`. With the hook, the commit runs the gates itself and they are not run twice. (`closePlan`, `hooksInstalled`, `testsDeclared`) |
+| `CLSPC-B02` | The steps, in order: the tests the staged files can break (`anchors test --skip-fresh --changed <files>`: not run again when they already hold passing evidence at the staged tree, STPRS-B26), when a suite declares `run_changed:`; `anchors touch --staged` and `anchors verify --phase pre-commit --staged --no-record` when the pre-commit Anchors installed is not there; then `git commit -F <message file>`. With the hook, the commit runs the gates itself and they are not run twice. (`closePlan`, `hooksInstalled`, `testsDeclared`) |
 | `CLSPC-B03` | Each step runs at the root under a header naming it. The first one that fails stops the close, naming the step and its command, and nothing after it runs. When every step passes, the close says it committed. |
 | `CLSPC-B04` | `--dry-run` lists the steps with their command lines and runs none. A first line says how many files are staged, whether tests will run, and whether the commit's hook runs the gates. |
 
