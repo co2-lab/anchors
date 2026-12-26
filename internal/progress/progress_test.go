@@ -1462,3 +1462,36 @@ func TestTally_aPlanCountsItsJudgments(t *testing.T) {
 		}
 	}
 }
+
+func TestTallyInAV1File(t *testing.T) {
+	t.Run("DMLDD-B36: A plan counts its judgments in one line", func(t *testing.T) {})
+	root := t.TempDir()
+	v1 := headerLineV1 + "\n# Progress — 0% (0/1 points)\n\n## D01 — Checkout (plan: plans/chk.md) — 0% (0/1)\n" +
+		"### D01.S1 — CHKOP-W01 — Foundation — 0% (0/1)\n- [ ] D01.T1 — cart · 1\n\n"
+	if err := os.WriteFile(Path(root), []byte(v1+"<!-- anchors:progress sum="+sumOf(v1)+" -->\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := Update(root, "", func(f *File) error {
+		_, err := f.SetTally(f.Demands[0].ID, "judgment", 2, 1, 0)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	b, _ := os.ReadFile(Path(root))
+	out := string(b)
+	if !IsLegacyFile(out) || !strings.Contains(out, "judgments · 0 each · 2 open · 1 answered") {
+		t.Fatalf("the v1 file stays v1, carrying the line:\n%s", out)
+	}
+	back, err := Load(root)
+	if err != nil {
+		t.Fatalf("and reads it back (progress-intact): %v\n%s", err, out)
+	}
+	if tl := back.Tallies()[back.Demands[0].ID]["judgment"]; tl == nil || tl.Tally.Open != 2 {
+		t.Errorf("as a count: %+v", back.Tallies())
+	}
+	_ = Update(root, "", func(f *File) error { return f.Done(f.Demands[0].Stages[0].Tasks[0].ID, "a", "2026-12-25", 0) })
+	back, _ = Load(root)
+	if !back.Demands[0].Closed() || Summary(back)[0].Open != 0 {
+		t.Errorf("open judgments neither keep a plan open nor count as an open task: %+v", Summary(back)[0])
+	}
+}

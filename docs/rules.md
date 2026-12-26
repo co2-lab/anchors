@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:5c3d7d723be96c1f — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:9dde33ab691085dd — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -9970,7 +9970,7 @@ in `layers/`.
 
 - [DMLDD-B34 — The tree carries `flags`, every flag in the file's list order with its description, its progress over the counted tasks it falls on, its members by kind and those tasks with their demand and stage. It also carries `flagged`, each demand, stage and task that carries a flag with every flag it carries. Each demand and stage of the tree has its `flags`. The lists are empty, never null. (`Tree`, `TreeFlag`, `treeFlags`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
-- [DMLDD-B36 — A demand's judgments are one task that counts them (`Tally`), written `judgments · <weight> each · <n> open · <n> answered` and read back: its done weight is the answered judgments', the weight that counts every one's; it is done when none is open, set again by count (`SetTally`) — created when it first counts one, dropped when it counts none —, and refused to every command that would move it by hand, since its state follows the count. A merge keeps the side that answered more. (`Tally`, `SetTally`, `Tallies`, `parseTally`, `tallyLine`, `tallyWeights`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+- [DMLDD-B36 — A demand's judgments are one task that counts them (`Tally`), written `judgments · <weight> each · <n> open · <n> answered` and read back: its done weight is the answered judgments', the weight that counts every one's; it is done when none is open, set again by count (`SetTally`) — created when it first counts one, dropped when it counts none —, and refused to every command that would move it by hand, since its state follows the count; it weighs in the percentage only — it neither keeps a plan open nor settled, nor counts as an open task —, and a file of format v1 carries and reads it as well (reported from a project). A merge keeps the side that answered more. (`Tally`, `SetTally`, `Tallies`, `parseTally`, `tallyLine`, `tallyWeights`, `planned`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 - [DMLDD-E01 — The file's content does not match its sum, or holds a line this unit does not write.](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 

@@ -272,7 +272,7 @@ func parseTask(line string, legacy bool) (*Task, string, error) {
 		return nil, "", fmt.Errorf("task %s has no weight", id)
 	}
 	t := &Task{ID: id, num: tn, Title: parts[0], State: State(m[1])}
-	if !legacy && parseTally(t, strings.Join(parts[1:], " · ")) {
+	if parseTally(t, strings.Join(parts[1:], " · ")) {
 		return t, dn, nil
 	}
 	w := parts[1]
@@ -1113,7 +1113,7 @@ func (r Row) Settled() bool {
 
 // Settled says whether a demand has nothing in motion to detail (see Row.Settled).
 func (d *Demand) Settled() bool {
-	done, total := Totals(d.AllTasks())
+	done, total := Totals(planned(d.AllTasks()))
 	for _, t := range d.AllTasks() {
 		if t.State == Doing {
 			return false
@@ -1125,7 +1125,7 @@ func (d *Demand) Settled() bool {
 // Closed says whether a demand's work is over: it holds work, and every task that counts is
 // done — a cancelled task does not count.
 func (d *Demand) Closed() bool {
-	done, total := Totals(d.AllTasks())
+	done, total := Totals(planned(d.AllTasks()))
 	return total > 0 && done >= total
 }
 
@@ -1151,7 +1151,7 @@ func Summary(f *File) []Row {
 		done, total := Totals(tasks)
 		r := Row{ID: id, Title: title, Plan: plan, Stage: stage, Done: done, Total: total, Percent: Percent(done, total), Frozen: frozen}
 		r.Spent, r.SpentEstimate = SpentTotals(tasks)
-		for _, t := range tasks {
+		for _, t := range planned(tasks) {
 			switch t.State {
 			case Todo:
 				r.Open++

@@ -130,3 +130,15 @@ func onlyTallies(d *Demand) bool {
 	}
 	return len(ts) > 0
 }
+
+// planned are the tasks people planned, the counts left out: a plan's work is over, settled or
+// open by them, while the judgments it still has open weigh only in its percentage.
+func planned(ts []*Task) []*Task {
+	out := make([]*Task, 0, len(ts))
+	for _, t := range ts {
+		if t.Tally == nil {
+			out = append(out, t)
+		}
+	}
+	return out
+}
