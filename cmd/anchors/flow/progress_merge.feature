@@ -2,7 +2,7 @@
 # @anchors
 #   code: PMFPR
 #   ref: PRMRP
-#   updated_at: 2026-10-12
+#   updated_at: 2026-12-26
 #   layer: feature
 
 @PRMRP
@@ -70,3 +70,8 @@ Feature: ProgressMerge — the git merge driver of a plan's progress file: unite
     When the driver runs, and then with their side edited by hand
     Then our side holds the finished task and theirs, readable by Anchors, and the hand edit fails the merge
 
+  @PRMRP-B06 @unit-level
+  Scenario: A side of the codes writes the codes
+    Given our side of format v1 and their side converted to the codes
+    When the driver merges them
+    Then the result is written with the codes, its tasks under their codes

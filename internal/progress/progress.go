@@ -1275,24 +1275,52 @@ func renumberDemand(d *Demand, id string) {
 
 // mergeDemand brings their side of one demand into ours.
 func mergeDemand(bd, od, td *Demand) {
-	baseTask := func(id string) *Task {
-		if bd == nil {
+	// A tally is matched by its kind, never by its id: a tally takes the next number when it is
+	// first written, so two branches give it different ids — and the id one side gave a tally
+	// may be a task's on the other, once a side of format v1 is converted.
+	tallyOf := func(d *Demand, kind string) *Task {
+		if d == nil {
 			return nil
 		}
-		for _, t := range bd.AllTasks() {
-			if t.ID == id {
+		for _, t := range d.Tasks {
+			if t.Tally != nil && t.Tally.Kind == kind {
 				return t
 			}
 		}
 		return nil
 	}
-	ourTask := func(id string) *Task {
-		for _, t := range od.AllTasks() {
-			if t.ID == id {
+	baseTask := func(tt *Task) *Task {
+		if bd == nil {
+			return nil
+		}
+		if tt.Tally != nil {
+			return tallyOf(bd, tt.Tally.Kind)
+		}
+		for _, t := range bd.AllTasks() {
+			if t.ID == tt.ID && t.Tally == nil {
 				return t
 			}
 		}
 		return nil
+	}
+	ourTask := func(tt *Task) *Task {
+		if tt.Tally != nil {
+			return tallyOf(od, tt.Tally.Kind)
+		}
+		for _, t := range od.AllTasks() {
+			if t.ID == tt.ID && t.Tally == nil {
+				return t
+			}
+		}
+		return nil
+	}
+	idTaken := func(id string) bool {
+		for _, t := range od.AllTasks() {
+			if t.ID == id {
+				return true
+			}
+		}
+		return false
 	}
 	nextTask := func() int {
 		n := 0
@@ -1333,10 +1361,15 @@ func mergeDemand(bd, od, td *Demand) {
 		od.Tasks = append(od.Tasks, t)
 	}
 	visit := func(ts *Stage, tt *Task) {
-		ot := ourTask(tt.ID)
-		bt := baseTask(tt.ID)
+		ot := ourTask(tt)
+		bt := baseTask(tt)
 		switch {
 		case ot == nil:
+			if idTaken(tt.ID) {
+				// Their id is ours for other work — a tally, or a task under another kind.
+				tt.num = nextTask()
+				tt.ID = taskID(od.ID, tt.num)
+			}
 			add(ts, tt)
 		case bt == nil && ot.Title != tt.Title:
 			// Both sides created this id for different tasks: theirs takes the next one.

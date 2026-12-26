@@ -163,6 +163,8 @@ servers (GitHub's merge button) does not run them, and the conflict comes back:
   either side, run ` + "`anchors map build`" + `, and commit the result.
 - ` + "`anchors.progress.md`" + `: take the target's file, keeping its numbering, and add your branch's items
   again with ` + "`anchors progress add`" + ` and ` + "`anchors progress done`" + `. Two branches never number by hand.
+  A tally a merge left twice, or that took a task's weight, is counted again — the duplicate
+  dropped — by the next ` + "`anchors check`" + ` that records.
 
 ## After a merge or a pull
 

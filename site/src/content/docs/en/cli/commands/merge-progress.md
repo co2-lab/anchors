@@ -24,6 +24,11 @@ git asks for manual resolution every time. Measured: three consecutive PRs, iden
 resolution in all three. The rule is `[x]` beats `[ ]` — unmarking by merge would
 erase a delivery that already happened.
 
+anchors.progress.md is merged by id over the base. A tally meets the other side's tally of its
+kind, whatever id each gave it. When the base or a side is already of the codes, the result is
+written with the codes, never in v1 again. A result that would not read back is not written:
+the merge fails and is left to a person.
+
 The result is written to <ours>, which is what git expects.
 ```
 

@@ -166,6 +166,10 @@ func IsLegacyFile(text string) bool {
 // Legacy says whether the file was read in format v1 and not converted yet.
 func (f *File) Legacy() bool { return f.legacy }
 
+// WriteCodes makes a file converted from format v1 be written with the codes: a merge one of
+// whose sides is already of the codes writes the codes, never v1 back.
+func (f *File) WriteCodes() { f.keepV1 = false }
+
 // Upgrade converts a file read in format v1 to the codes: each demand takes its plan's code
 // (read under root; one generated from its title when the plan names none), each stage the
 // plan's phase code its title starts with (the next free number otherwise), each task its

@@ -1,6 +1,6 @@
 <!-- @anchors
   code: PRMRP
-  updated_at: 2026-10-12
+  updated_at: 2026-12-26
   layer: comando
 -->
 # ProgressMerge — the git merge driver of a plan's progress file: unite both sides, done beats pending
@@ -39,6 +39,7 @@ edits the file, and that edit arrives as one side.
 | `PRMRP-B03` | For a per-plan progress file the base is not read: a missing base does not stop the merge. |
 | `PRMRP-B04` | Standard error reports how many items are done after the merge, and how many came from the other side when it added any. |
 | `PRMRP-B05` | `anchors.progress.md` — known by its header — is merged by id over the base: what each side added stays, the further state wins, and an id both sides created for different work is renumbered on their side; a side that is not a file Anchors wrote fails the merge, left to a person. (`mergeProgressFile`) |
+| `PRMRP-B06` | When the base or a side of the merge is already of the codes (format v2), the merged `anchors.progress.md` is written with the codes, even when ours is of format v1: a merge never brings the old ids back to a project that converted. (`mergeProgressFile`, `File.WriteCodes`) |
 
 ## Invariants
 

@@ -261,3 +261,9 @@ Feature: DemandLedger — the project's progress file
     Given a demand with two tasks of no stage, one put in a group, and a stage put in another group
     When the tree is built
     Then the first group's part says 1 of 1 outside the stages, and the second group's part carries no own
+
+  @DMLDD-B39 @unit-level
+  Scenario: A tally is merged by its kind
+    Given a tally at K02 on the base and ours, and on their side a new task at K02 with the tally at K03
+    When the sides merge
+    Then the new task stays with its weight under another id, and there is one judgment tally, with its weight

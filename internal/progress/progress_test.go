@@ -1551,3 +1551,40 @@ func TestTreeGroupOwn(t *testing.T) {
 		t.Fatalf("the part of a stage only carries no own: %+v", parts[g2].Own)
 	}
 }
+
+func TestMerge_tallyByKind(t *testing.T) {
+	t.Run("DMLDD-B39: A tally is merged by its kind", func(t *testing.T) {})
+	base := &File{}
+	d, _ := base.AddDemand("A", "")
+	_, _ = base.AddTask(d, "first", 1, false)
+	_, _ = base.SetTally(d, "judgment", 3, 1, 0)
+	ours, _ := Parse(Render(base))
+	theirs := &File{}
+	td, _ := theirs.AddDemand("A", "")
+	_, _ = theirs.AddTask(td, "first", 1, false)
+	_, _ = theirs.AddTask(td, "found on the way", 3, false)
+	_ = theirs.Done(td+"-K02", "a", "2026-12-25", 0)
+	_, _ = theirs.SetTally(td, "judgment", 3, 1, 0)
+	m := Merge(base, ours, theirs)
+	tallies, found := 0, 0
+	for _, task := range m.Demand(d).AllTasks() {
+		switch {
+		case task.Tally != nil:
+			tallies++
+			if task.Weight != 0 || task.State == Done {
+				t.Errorf("the tally keeps its weight and state: %+v", task)
+			}
+		case task.Title == "found on the way":
+			found++
+			if task.Weight != 3 || task.State != Done || task.ID == d+"-K02" {
+				t.Errorf("the task stays, under another id: %+v", task)
+			}
+		}
+	}
+	if tallies != 1 || found != 1 {
+		t.Errorf("one tally and the task: %d %d\n%s", tallies, found, Render(m))
+	}
+	if _, err := Parse(Render(m)); err != nil {
+		t.Error(err)
+	}
+}

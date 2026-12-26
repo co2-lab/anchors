@@ -52,6 +52,11 @@ git asks for manual resolution every time. Measured: three consecutive PRs, iden
 resolution in all three. The rule is ` + "`[x]` beats `[ ]`" + ` — unmarking by merge would
 erase a delivery that already happened.
 
+anchors.progress.md is merged by id over the base. A tally meets the other side's tally of its
+kind, whatever id each gave it. When the base or a side is already of the codes, the result is
+written with the codes, never in v1 again. A result that would not read back is not written:
+the merge fails and is left to a person.
+
 The result is written to <ours>, which is what git expects.`,
 		Args: cobra.ExactArgs(3),
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -103,6 +108,7 @@ The result is written to <ours>, which is what git expects.`,
 // mergeProgressFile merges two sides of anchors.progress.md over their base. A side that is
 // not a file Anchors wrote — edited by hand — leaves the merge to a person.
 func mergeProgressFile(basePath, ours, theirs string) (string, error) {
+	codes := false // a side already of the codes: the result is written with them
 	parse := func(name, text string) (*progress.File, error) {
 		if strings.TrimSpace(text) == "" {
 			return &progress.File{}, nil
@@ -111,6 +117,7 @@ func mergeProgressFile(basePath, ours, theirs string) (string, error) {
 		if err != nil {
 			return nil, fmt.Errorf("%s side: %w", name, err)
 		}
+		codes = codes || !f.Legacy()
 		// A side of format v1 is converted with the plans of the repository the merge runs
 		// in, so both sides name the same work by the same codes.
 		f.Upgrade(".")
@@ -130,5 +137,14 @@ func mergeProgressFile(basePath, ours, theirs string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return progress.Render(progress.Merge(base, o, t)), nil
+	out := progress.Merge(base, o, t)
+	if codes {
+		out.WriteCodes()
+	}
+	res := progress.Render(out)
+	// A result the next reader would refuse is never written: the merge is left to a person.
+	if _, err := progress.Parse(res); err != nil {
+		return "", fmt.Errorf("the merged %s would not read back (%v): resolve it by hand", progress.FileName, err)
+	}
+	return res, nil
 }

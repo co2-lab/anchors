@@ -5,12 +5,14 @@
 package flow
 
 import (
-	"github.com/co2-lab/anchors/internal/progress"
+	"crypto/sha256"
+	"encoding/hex"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 
+	"github.com/co2-lab/anchors/internal/progress"
 	"github.com/co2-lab/anchors/internal/scan"
 )
 
@@ -162,5 +164,31 @@ func TestProgressMergeCmd_mergesTheProgressFileByID(t *testing.T) {
 	writeFile(t, dir, "theirs", progress.Render(theirs)+"hand edit\n")
 	if _, err := runProgressMerge(t, filepath.Join(dir, "base"), oursPath, filepath.Join(dir, "theirs")); err == nil {
 		t.Error("a hand-edited side fails the merge")
+	}
+}
+
+func TestProgressMergeCmd_writesTheCodes(t *testing.T) {
+	t.Run("PRMRP-B06: A side of the codes writes the codes", func(t *testing.T) {})
+	dir := t.TempDir()
+	v1 := "<!-- anchors:progress v1 — written by `anchors progress`; never edit by hand -->\n# Progress — 0% (0/1 points)\n\n" +
+		"## D01 — Bugs — 0% (0/1)\n- [ ] D01.T1 — flaky · 1\n\n"
+	h := sha256.Sum256([]byte(v1))
+	v1 += "<!-- anchors:progress sum=" + hex.EncodeToString(h[:])[:12] + " -->\n"
+	theirs, err := progress.Parse(v1)
+	if err != nil {
+		t.Fatal(err)
+	}
+	theirs.Upgrade("")
+	theirs.WriteCodes()
+	writeFile(t, dir, "base", v1)
+	writeFile(t, dir, "ours", v1)
+	writeFile(t, dir, "theirs", progress.Render(theirs))
+	oursPath := filepath.Join(dir, "ours")
+	if _, err := runProgressMerge(t, filepath.Join(dir, "base"), oursPath, filepath.Join(dir, "theirs")); err != nil {
+		t.Fatal(err)
+	}
+	b, _ := os.ReadFile(oursPath)
+	if !strings.HasPrefix(string(b), "<!-- anchors:progress v2") || strings.Contains(string(b), "D01.T1") {
+		t.Errorf("written with the codes:\n%s", b)
 	}
 }
