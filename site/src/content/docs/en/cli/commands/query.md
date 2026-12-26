@@ -27,8 +27,12 @@ the same name. grep(pattern, glob) gives a JSON array of {file, line, text, and 
 group}: read it with json_each —
   SELECT j.value->>'file', j.value->>'n' FROM json_each(grep('v(?P<n>\d+)', '**/*.md')) j
 
-The map is read as it stands: rebuild it (anchors map build) after editing. 'anchors guide
-query' explains each table with examples.
+The map is read as it stands: rebuild it (anchors map build) after editing. An answer is kept
+in .anchors/query-cache/ and given again, without loading the map, while the map, anchors.yaml,
+the progress file, the last checks, issues/ and Anchors itself did not change — never for a
+statement that calls grep(); --fresh asks again. --save <name> keeps the answer as the table
+saved_<name>, read by a later query. The last answer is also in .anchors/query-last.txt, to read
+again instead of asking. 'anchors guide query' explains each table with examples.
 
   --json   anchors.query/v1: {protocol, columns, rows}
 ```
@@ -44,10 +48,12 @@ anchors query [<sql>|<name>] [flags]
 | Flag | Default | What it does |
 | --- | --- | --- |
 | `-f`, `--file` |  | read the statement from a file |
+| `--fresh` |  | ask again even when the cache holds the answer |
 | `--json` |  | print anchors.query/v1 |
 | `--list` |  | list the named queries and the recipes |
 | `--param` |  | a parameter of the statement, name=value (repeatable) |
 | `--root` | `.` | the project's root |
+| `--save` |  | keep the answer as the table saved_<name> for later queries |
 | `--schema` |  | print every table, column and function |
 
 ## Finding your way: codes, names, units, and the MCP tools — family

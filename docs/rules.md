@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:5d3d5ac73b451dfc — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:36d535d835703b3f — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -3965,6 +3965,8 @@ in `layers/`.
 - [QRYUE-B03 — `--list` names the project's queries and the recipes, each once, saying which is whose; `--schema` prints every table, column and function, as JSON with `--json`. (`queryNames`, `newQueryCmd`)](layers/comando.md#qryue--querycommand--anchors-query)
 
 - [QRYUE-B04 — Each `--param name=value` is given to the statement's `:name`. (`parseParams`, `RunQuery`)](layers/comando.md#qryue--querycommand--anchors-query)
+
+- [QRYUE-B05 — A statement asked again while the map, anchors.yaml, the progress file, the last checks, `issues/`, the saved answers it reads and Anchors itself did not change is answered from the cache without loading the map, saying so; `--fresh` asks again. `--save <name>` keeps the answer as `saved_<name>`, and the last answer is written to `.anchors/query-last.txt`. (`RunQuery`, `queryInputs`, `binaryStamp`)](layers/comando.md#qryue--querycommand--anchors-query)
 
 - [QRYUE-E01 — A name no query of the project nor recipe has, a `--param` with no `=`, or no statement at all](layers/comando.md#qryue--querycommand--anchors-query)
 
@@ -10065,6 +10067,10 @@ in `layers/`.
 - [QRYUA-B05 — The rules are built only when the statement names their table: the other tables answer without reading the units' files. (`Needs`, `Inputs.Need`)](layers/infra.md#qryua--query--sql-over-what-anchors-keeps-of-the-project)
 
 - [QRYUA-B06 — The schema says every table, column and function with what it holds, for `--schema` and the guide. (`Schema`, `Functions`, `SchemaText`)](layers/infra.md#qryua--query--sql-over-what-anchors-keeps-of-the-project)
+
+- [QRYUA-B07 — An answer is kept under a key of its statement, its parameters and the fingerprint of its inputs — the path, size and time of change of each input file and of each file under each input folder, a missing one counted too —, and given again while the key holds; past 200 answers the oldest go. A statement that calls grep() is never kept: it reads files the fingerprint does not follow. (`Fingerprint`, `CacheKey`, `Cacheable`, `Cached`, `Keep`)](layers/infra.md#qryua--query--sql-over-what-anchors-keeps-of-the-project)
+
+- [QRYUA-B08 — An answer saved under a name of lowercase letters, digits and `_` is read by a later statement that names `saved_<name>` as a table with its columns and rows; a name never saved is refused, saying how to save it. (`Save`, `SavedNames`, `loadSaved`, `Inputs.Saved`)](layers/infra.md#qryua--query--sql-over-what-anchors-keeps-of-the-project)
 
 - [QRYUA-E01 — grep's pattern or glob does not compile](layers/infra.md#qryua--query--sql-over-what-anchors-keeps-of-the-project)
 

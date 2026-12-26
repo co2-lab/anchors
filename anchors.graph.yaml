@@ -2539,7 +2539,7 @@ nodes:
       kept_lines: 4-6,23-271
     - id: cmd/anchors/governance/guide_query.go
       kind: code
-      rev: b618f8a46165
+      rev: ef9992d34e04
       updated_at: "2026-12-26"
       code: GVGDG
       file_code: GQRYG
@@ -2547,9 +2547,9 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: 22d357060b84
-      line_rev: 1946a34404e9
-      kept_lines: 4-8,11-90,92-93
+      evidence_rev: 5f53a363f91f
+      line_rev: bb24aa7a5a96
+      kept_lines: 4-8,11-107,109-110
     - id: cmd/anchors/governance/guide_report_bug.go
       kind: code
       rev: 52e947fe6b9f
@@ -6882,7 +6882,7 @@ nodes:
       kept_lines: 4-19,22-26,28-326,328-355
     - id: cmd/anchors/quality/query.feature
       kind: feature
-      rev: bbe21534f924
+      rev: 018f972f2019
       updated_at: "2026-12-26"
       code: QRYUE
       file_code: QRYFT
@@ -6890,12 +6890,12 @@ nodes:
       tags:
         - feature
         - comando
-      evidence_rev: e6e4612e8e37
-      line_rev: 89564e19ed58
-      kept_lines: 7-40
+      evidence_rev: a774453349f5
+      line_rev: b130a75ef9c3
+      kept_lines: 7-46
     - id: cmd/anchors/quality/query.go
       kind: code
-      rev: 5d0dc2054c70
+      rev: 1feaf70e62ff
       updated_at: "2026-12-26"
       code: QRYUE
       file_code: QRYCM
@@ -6903,12 +6903,12 @@ nodes:
       tags:
         - cli
         - comando
-      evidence_rev: ed188fe99525
-      line_rev: db7c4f1fae0c
-      kept_lines: 4-22,24-29,32-45,47-58,60-79,81-92,95-111,114-135,137-270
+      evidence_rev: 1aff1737a685
+      line_rev: 0d1664e37109
+      kept_lines: 4-26,28-33,36-49,51-62,64-83,85-96,99-107,109-120,125-158,161-182,184-340
     - id: cmd/anchors/quality/query.spec.md
       kind: spec
-      rev: bc0e99b68da3
+      rev: a51302979fe7
       updated_at: "2026-12-26"
       code: QRYUE
       file_code: QRYUE
@@ -6917,21 +6917,21 @@ nodes:
       tags:
         - spec
         - comando
-      evidence_rev: 67c9863d3c7a
-      rule_revs: {QRYUE-B01: 356929ee8e4d, QRYUE-B02: 8755b8752fbf, QRYUE-B03: bdb315bffebb, QRYUE-B04: 6d11e1a80077, QRYUE-E01: 054c6551ac27}
+      evidence_rev: cd803e933afd
+      rule_revs: {QRYUE-B01: 356929ee8e4d, QRYUE-B02: 8755b8752fbf, QRYUE-B03: bdb315bffebb, QRYUE-B04: 6d11e1a80077, QRYUE-B05: 8fe0d4cf379d, QRYUE-E01: 054c6551ac27}
       rest_rev: b55d5525cd7b
     - id: cmd/anchors/quality/query_test.go
       kind: test
-      rev: 7647116a3c85
+      rev: 62c35323fa02
       updated_at: "2026-12-26"
       code: QRYUE
       file_code: QRYGO
       layer: teste
       tags:
         - test
-      evidence_rev: c437e3569ad2
-      line_rev: 1840a9575ff8
-      kept_lines: 4-104
+      evidence_rev: c134f3de7637
+      line_rev: 8e9220ace5e8
+      kept_lines: 4-136
     - id: cmd/anchors/quality/register.feature
       kind: feature
       rev: 61eeeeec60f6
@@ -21074,9 +21074,22 @@ nodes:
       evidence_rev: aeb7c1f3a211
       line_rev: 60970d529ab3
       kept_lines: 4-175
+    - id: internal/query/cache.go
+      kind: code
+      rev: a916bca027de
+      updated_at: "2026-12-26"
+      code: QRYUA
+      file_code: CCHIN
+      layer: infra
+      tags:
+        - infra
+      regime: comportamental
+      evidence_rev: fd24709b66df
+      line_rev: adacf6d3a7a5
+      kept_lines: 4-20,22-23,25-26,28-29,33-63,66-69,71-84,86-97,99-100,103-138,140-154,156-157,159-171,174-200
     - id: internal/query/query.feature
       kind: feature
-      rev: 43a222d6b269
+      rev: 8ac839f9ad3c
       updated_at: "2026-12-26"
       code: QRYUA
       file_code: QRFTR
@@ -21084,12 +21097,12 @@ nodes:
       tags:
         - feature
         - infra
-      evidence_rev: 8ce6b5c760ec
-      line_rev: 395d7572e6dc
-      kept_lines: 7-52
+      evidence_rev: 2ef26b578493
+      line_rev: 699c315a79fc
+      kept_lines: 7-64
     - id: internal/query/query.go
       kind: code
-      rev: c870900b193a
+      rev: 9972dc637bb8
       updated_at: "2026-12-26"
       code: QRYUA
       file_code: QRYIN
@@ -21097,12 +21110,12 @@ nodes:
       tags:
         - infra
       regime: comportamental
-      evidence_rev: fb0c80f2a728
-      line_rev: 13fda8c6cc7e
-      kept_lines: 4,9-31,33-34,36-41,43-48,50-131,133-136,138-143,145-147,150-152,154-170,172-175,177-190,192-220,223-240,242-283,285-400,402-416,418-419,421-488,491-529,531-546
+      evidence_rev: 8be86601d9cb
+      line_rev: 41ef379f5767
+      kept_lines: 4,9-31,33-34,36-41,43-48,50-131,133-136,138-143,145-147,149,152-154,156-172,174-177,179-192,194-226,229-246,248-289,291-406,408-422,424-425,427-494,497-535,537-552
     - id: internal/query/query.spec.md
       kind: spec
-      rev: b07563affb52
+      rev: 395a29cfacc8
       updated_at: "2026-12-26"
       code: QRYUA
       file_code: QRYUA
@@ -21111,21 +21124,21 @@ nodes:
       tags:
         - spec
         - infra
-      evidence_rev: f6023da3a20a
-      rule_revs: {QRYUA-B01: 2ce928d1fd1c, QRYUA-B02: 7642fbef7a18, QRYUA-B03: 63fb5f6c89a9, QRYUA-B04: 23026e0f753b, QRYUA-B05: 98d4f6c77c94, QRYUA-B06: 3d856353407d, QRYUA-E01: d2a61b5b52c2}
+      evidence_rev: 326f15d1040b
+      rule_revs: {QRYUA-B01: 2ce928d1fd1c, QRYUA-B02: 7642fbef7a18, QRYUA-B03: 63fb5f6c89a9, QRYUA-B04: 23026e0f753b, QRYUA-B05: 98d4f6c77c94, QRYUA-B06: 3d856353407d, QRYUA-B07: 277a73992108, QRYUA-B08: 958be69aeb4a, QRYUA-E01: d2a61b5b52c2}
       rest_rev: 0d9ee0eb2a36
     - id: internal/query/query_test.go
       kind: test
-      rev: 696d07a0a51e
+      rev: e95bee14a50a
       updated_at: "2026-12-26"
       code: QRYUA
       file_code: QRYTS
       layer: teste
       tags:
         - test
-      evidence_rev: b1b1961eb97a
-      line_rev: 9ea6bc924d1b
-      kept_lines: 4-199
+      evidence_rev: 37be9013406a
+      line_rev: 4b049529883c
+      kept_lines: 4-257
     - id: internal/queue/queue.feature
       kind: feature
       rev: 38e247e7b23e
@@ -33784,6 +33797,10 @@ edges:
         changed_at: "2026-12-25"
         verdict: ok
     - from: 5d8316895533
+      to: 9ed2858b3ce3
+      type: governs
+      origin: declared
+    - from: 5d8316895533
       to: c98ebe423d42
       type: governs
       origin: declared
@@ -45016,6 +45033,10 @@ edges:
       to: 0c590088f372
       type: tested-by
       origin: convention
+    - from: 7699fda893e0
+      to: 9ed2858b3ce3
+      type: specifies
+      origin: declared
     - from: 7699fda893e0
       to: eccfa30c6b88
       type: covered-by

@@ -29,6 +29,7 @@ rows as columns, or `anchors.query/v1` with `--json`; `--schema` says every tabl
 | `QRYUE-B02` | The answer prints its columns aligned, each value cut at 120 characters on one line, with how many rows; `--json` prints `anchors.query/v1`. (`printTable`, `newQueryCmd`) |
 | `QRYUE-B03` | `--list` names the project's queries and the recipes, each once, saying which is whose; `--schema` prints every table, column and function, as JSON with `--json`. (`queryNames`, `newQueryCmd`) |
 | `QRYUE-B04` | Each `--param name=value` is given to the statement's `:name`. (`parseParams`, `RunQuery`) |
+| `QRYUE-B05` | A statement asked again while the map, anchors.yaml, the progress file, the last checks, `issues/`, the saved answers it reads and Anchors itself did not change is answered from the cache without loading the map, saying so; `--fresh` asks again. `--save <name>` keeps the answer as `saved_<name>`, and the last answer is written to `.anchors/query-last.txt`. (`RunQuery`, `queryInputs`, `binaryStamp`) |
 
 ## Errors
 

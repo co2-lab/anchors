@@ -37,3 +37,9 @@ Feature: QueryCommand — `anchors query`
     Given a project
     When the query names nothing known, gives a parameter without =, or gives nothing
     Then each is refused with its way out
+
+  @QRYUE-B05 @unit-level
+  Scenario: The answer comes from the cache while nothing changed
+    Given a project asked a query once
+    When it is asked again, with --fresh, after the map changed, and with --save
+    Then the second answer comes from the cache, --fresh and the changed map ask again, and the saved answer is read as a table

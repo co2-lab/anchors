@@ -36,6 +36,23 @@ anchors query --list
 ` + "`--json`" + ` prints ` + "`anchors.query/v1`" + `: ` + "`{protocol, columns, rows}`" + `. The MCP tool
 ` + "`query`" + ` takes a ` + "`name`" + ` and its ` + "`params`" + ` — or a ` + "`sql`" + ` statement — and answers the same.
 
+## The cache, saved answers and the last answer
+
+An answer is kept in ` + "`.anchors/query-cache/`" + ` and given again — without loading the map, in a
+second where the first asking took many — while its inputs stand: the map, anchors.yaml, the
+progress file, the last checks, ` + "`issues/`" + `, the saved answers it reads and Anchors itself.
+A statement that calls ` + "`grep()`" + ` is asked each time, since it reads any file. ` + "`--fresh`" + `
+asks again.
+
+` + "`--save <name>`" + ` keeps an answer as the table ` + "`saved_<name>`" + `: a costly question asked once,
+then joined by the next ones. The last answer is also written to ` + "`.anchors/query-last.txt`" + `:
+read it again instead of asking again.
+
+` + "```" + `
+anchors query "SELECT code, unit FROM rules WHERE tests = 0" --save untested
+anchors query "SELECT unit, count(*) FROM saved_untested GROUP BY unit"
+` + "```" + `
+
 ## Named queries and parameters
 
 A query the project asks often is a file: ` + "`queries/<name>.sql`" + ` (the folder is

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:e1cb0a7c4bb98cb6 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:8def1599a6386042 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -3609,6 +3609,8 @@ is what the test proves.
 - [A parameter reaches the statement](layers/comando.md#qryue--querycommand--anchors-query) `QRYUE-B04`
 
 - [An unknown name, a bad parameter or no statement is refused](layers/comando.md#qryue--querycommand--anchors-query) `QRYUE-E01`
+
+- [The answer comes from the cache while nothing changed](layers/comando.md#qryue--querycommand--anchors-query) `QRYUE-B05`
 
 - [The quality domain registers exactly its fifteen commands](layers/comando.md#qlcmq--qualitycommands--the-quality-domain-puts-its-thirteen-commands-under-the-root-command) `QLCMQ-B01`
 
@@ -9105,6 +9107,10 @@ is what the test proves.
 - [The schema names every table and column](layers/infra.md#qryua--query--sql-over-what-anchors-keeps-of-the-project) `QRYUA-B06`
 
 - [A pattern that does not compile fails the statement](layers/infra.md#qryua--query--sql-over-what-anchors-keeps-of-the-project) `QRYUA-E01`
+
+- [An answer is kept while its inputs stand](layers/infra.md#qryua--query--sql-over-what-anchors-keeps-of-the-project) `QRYUA-B07`
+
+- [A saved answer is read as a table](layers/infra.md#qryua--query--sql-over-what-anchors-keeps-of-the-project) `QRYUA-B08`
 
 - [An enqueued task is born pending](layers/infra.md#tsqut--taskqueue--the-file-backed-queue-between-something-changed-and-someone-works-on-it) `TSQUT-B01`
 

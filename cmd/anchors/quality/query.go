@@ -16,6 +16,10 @@ import (
 
 	"github.com/spf13/cobra"
 
+	"github.com/co2-lab/anchors/internal/checklog"
+	"github.com/co2-lab/anchors/internal/config"
+	"github.com/co2-lab/anchors/internal/issue"
+	"github.com/co2-lab/anchors/internal/mapx"
 	"github.com/co2-lab/anchors/internal/progress"
 	"github.com/co2-lab/anchors/internal/query"
 )
@@ -90,23 +94,66 @@ func parseParams(pairs []string) (map[string]string, error) {
 	return out, nil
 }
 
+// queryInputs are the files and folders a query's tables are built from, from the root: what
+// the cache's fingerprint follows.
+func queryInputs(saved []string) (files, dirs []string) {
+	files = []string{mapx.DefaultPath, config.DefaultFile, progress.FileName,
+		filepath.ToSlash(filepath.Join(checklog.Dir, checklog.LastName(false))), filepath.ToSlash(filepath.Join(checklog.Dir, checklog.LastName(true)))}
+	for _, n := range saved {
+		files = append(files, query.SavedDir+"/"+n+".json")
+	}
+	return files, []string{issue.Dir}
+}
+
+// binaryStamp tells one build of Anchors from another, so a new version asks again.
+func binaryStamp() string {
+	exe, err := os.Executable()
+	if err != nil {
+		return ""
+	}
+	st, err := os.Stat(exe)
+	if err != nil {
+		return exe
+	}
+	return fmt.Sprintf("%s:%d:%d", exe, st.Size(), st.ModTime().UnixNano())
+}
+
 // RunQuery answers a statement over the project at root: the map, the last check, the issues,
-// the progress file and the gates, read once.
-func RunQuery(root, sql string, params map[string]string) (query.Result, error) {
+// the progress file and the gates, read once. An answer whose inputs did not change since it
+// was given is read from the cache, without loading the map, unless fresh is set or the
+// statement calls grep(); it says whether it came from there.
+func RunQuery(root, sql string, params map[string]string, fresh bool) (query.Result, bool, error) {
+	absRoot, err := config.AbsRoot(root)
+	if err != nil {
+		return query.Result{}, false, err
+	}
+	saved := query.SavedNames(sql)
+	key := ""
+	if query.Cacheable(sql) {
+		files, dirs := queryInputs(saved)
+		key = query.CacheKey(sql, params, binaryStamp()+query.Fingerprint(absRoot, files, dirs))
+		if r, ok := query.Cached(absRoot, key); ok && !fresh {
+			return r, true, nil
+		}
+	}
 	in, err := lookupInputs(root)
 	if err != nil {
-		return query.Result{}, err
+		return query.Result{}, false, err
 	}
-	qi := query.Inputs{Lookup: in, Need: query.Needs(sql)}
+	qi := query.Inputs{Lookup: in, Need: query.Needs(sql), Saved: saved}
 	if f, err := progress.Load(in.Root); err == nil {
 		qi.Progress = f
 	}
 	db, err := query.Open(qi)
 	if err != nil {
-		return query.Result{}, err
+		return query.Result{}, false, err
 	}
 	defer db.Close()
-	return query.Run(db, sql, params)
+	r, err := query.Run(db, sql, params)
+	if err == nil && key != "" {
+		query.Keep(absRoot, key, r)
+	}
+	return r, false, err
 }
 
 // ResolveQuery is the SQL a query names: the text itself, a file (-f), or a named query of the
@@ -171,7 +218,8 @@ func printTable(w io.Writer, r query.Result) {
 }
 
 func newQueryCmd() *cobra.Command {
-	var root, file string
+	var root, file, save string
+	var fresh bool
 	var asJSON, schema, list bool
 	var params []string
 	cmd := &cobra.Command{
@@ -196,8 +244,12 @@ the same name. grep(pattern, glob) gives a JSON array of {file, line, text, and 
 group}: read it with json_each —
   SELECT j.value->>'file', j.value->>'n' FROM json_each(grep('v(?P<n>\d+)', '**/*.md')) j
 
-The map is read as it stands: rebuild it (anchors map build) after editing. 'anchors guide
-query' explains each table with examples.
+The map is read as it stands: rebuild it (anchors map build) after editing. An answer is kept
+in .anchors/query-cache/ and given again, without loading the map, while the map, anchors.yaml,
+the progress file, the last checks, issues/ and Anchors itself did not change — never for a
+statement that calls grep(); --fresh asks again. --save <name> keeps the answer as the table
+saved_<name>, read by a later query. The last answer is also in .anchors/query-last.txt, to read
+again instead of asking. 'anchors guide query' explains each table with examples.
 
   --json   anchors.query/v1: {protocol, columns, rows}`,
 		Args: cobra.MaximumNArgs(1),
@@ -243,10 +295,20 @@ query' explains each table with examples.
 			if err != nil {
 				return err
 			}
-			res, err := RunQuery(root, sql, ps)
+			res, cached, err := RunQuery(root, sql, ps, fresh)
 			if err != nil {
 				return fmt.Errorf("query: %w", err)
 			}
+			absRoot, _ := config.AbsRoot(root)
+			if save != "" {
+				if err := query.Save(absRoot, save, res); err != nil {
+					return err
+				}
+			}
+			var text strings.Builder
+			printTable(&text, res)
+			_ = os.MkdirAll(filepath.Dir(filepath.Join(absRoot, query.LastFile)), 0o755)
+			_ = os.WriteFile(filepath.Join(absRoot, query.LastFile), []byte(text.String()), 0o644)
 			if asJSON {
 				b, err := json.Marshal(res)
 				if err != nil {
@@ -255,7 +317,13 @@ query' explains each table with examples.
 				fmt.Fprintln(out, string(b))
 				return nil
 			}
-			printTable(out, res)
+			fmt.Fprint(out, text.String())
+			if cached {
+				fmt.Fprintln(cmd.ErrOrStderr(), "· from the cache: the map, the check, the issues and the progress did not change since it was asked (--fresh asks again)")
+			}
+			if save != "" {
+				fmt.Fprintf(cmd.ErrOrStderr(), "· kept as saved_%s: a later query reads it as a table\n", save)
+			}
 			return nil
 		},
 	}
@@ -265,5 +333,7 @@ query' explains each table with examples.
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print anchors.query/v1")
 	cmd.Flags().BoolVar(&schema, "schema", false, "print every table, column and function")
 	cmd.Flags().BoolVar(&list, "list", false, "list the named queries and the recipes")
+	cmd.Flags().StringVar(&save, "save", "", "keep the answer as the table saved_<name> for later queries")
+	cmd.Flags().BoolVar(&fresh, "fresh", false, "ask again even when the cache holds the answer")
 	return cmd
 }

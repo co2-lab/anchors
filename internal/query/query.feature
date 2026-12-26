@@ -49,3 +49,15 @@ Feature: Query — SQL over what Anchors keeps of the project
     Given the database
     When grep runs with an unbalanced pattern
     Then the statement fails saying grep
+
+  @QRYUA-B07 @unit-level
+  Scenario: An answer is kept while its inputs stand
+    Given an answer kept under its key
+    When an input file changes, a file appears in an input folder, or a parameter changes
+    Then the key changes each time, the same inputs give the kept answer, and a statement with grep is not kept
+
+  @QRYUA-B08 @unit-level
+  Scenario: A saved answer is read as a table
+    Given an answer saved as kinds
+    When a statement reads saved_kinds, and another saved_none
+    Then the first answers its rows, the second is refused saying --save

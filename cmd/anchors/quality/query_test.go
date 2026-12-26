@@ -101,3 +101,35 @@ func TestQueryRefusals(t *testing.T) {
 		t.Errorf("nothing: %v", err)
 	}
 }
+
+func TestQueryCache(t *testing.T) {
+	t.Run("QRYUE-B05: The answer comes from the cache while nothing changed", func(t *testing.T) {})
+	dir := queryProject(t)
+	q := "SELECT count(*) AS n FROM nodes"
+	if _, cached, err := RunQuery(dir, q, nil, false); err != nil || cached {
+		t.Fatalf("first: %v %v", cached, err)
+	}
+	if _, cached, _ := RunQuery(dir, q, nil, false); !cached {
+		t.Error("asked again: from the cache")
+	}
+	if _, cached, _ := RunQuery(dir, q, nil, true); cached {
+		t.Error("--fresh asks again")
+	}
+	mp := filepath.Join(dir, "anchors.graph.yaml")
+	b, _ := os.ReadFile(mp)
+	_ = os.WriteFile(mp, append(b, '\n'), 0o644)
+	if _, cached, _ := RunQuery(dir, q, nil, false); cached {
+		t.Error("the map changed: asked again")
+	}
+	if _, err := runQ(t, newQueryCmd(), "nodes-by-kind", "--save", "kinds", "--root", dir); err != nil {
+		t.Fatal(err)
+	}
+	out, err := runQ(t, newQueryCmd(), "SELECT kind FROM saved_kinds ORDER BY kind LIMIT 1", "--root", dir)
+	if err != nil || !strings.Contains(out, "code") {
+		t.Errorf("saved: %v\n%s", err, out)
+	}
+	last, _ := os.ReadFile(filepath.Join(dir, ".anchors", "query-last.txt"))
+	if !strings.Contains(string(last), "(1 row(s))") {
+		t.Errorf("the last answer is kept as text:\n%s", last)
+	}
+}

@@ -56,6 +56,20 @@ JOIN nodes n ON n.id = j.value->>'file'
 GROUP BY n.code ORDER BY todos DESC;
 ```
 
+## O cache, as respostas salvas e a última resposta
+
+Uma resposta fica em `.anchors/query-cache/` e é dada de novo, sem carregar o mapa, enquanto as
+entradas não mudam: o mapa, o anchors.yaml, o arquivo de progresso, os últimos checks, `issues/`,
+as respostas salvas que ela lê e o próprio Anchors. Uma instrução que chama `grep()` é perguntada
+toda vez. `--fresh` pergunta de novo. `--save <nome>` guarda a resposta como a tabela
+`saved_<nome>`, que consultas seguintes juntam, e a última resposta fica em
+`.anchors/query-last.txt` para ser lida de novo.
+
+```bash
+anchors query "SELECT code, unit FROM rules WHERE tests = 0" --save untested
+anchors query "SELECT unit, count(*) FROM saved_untested GROUP BY unit"
+```
+
 ## Consultas nomeadas e parâmetros
 
 Uma consulta que o projeto faz sempre é um arquivo, `queries/<nome>.sql` (a pasta é `query.dir`

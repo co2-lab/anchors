@@ -145,6 +145,8 @@ type Result struct {
 type Inputs struct {
 	Lookup   lookup.Inputs
 	Progress *progress.File
+	// Saved are the saved answers the statement reads, each as the table saved_<name>.
+	Saved []string
 	// Need names the tables the statement reads; nil fills every one. The rules are the costly
 	// table: a statement that does not name it does not build it.
 	Need map[string]bool
@@ -208,6 +210,10 @@ func Open(in Inputs) (*sql.DB, error) {
 		}
 	}
 	if err := fill(db, in); err != nil {
+		db.Close()
+		return nil, err
+	}
+	if err := loadSaved(db, in.Lookup.Root, in.Saved); err != nil {
 		db.Close()
 		return nil, err
 	}

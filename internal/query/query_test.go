@@ -196,3 +196,61 @@ func TestGrepBadPattern(t *testing.T) {
 		t.Errorf("unbalanced: %v", err)
 	}
 }
+
+func TestCache(t *testing.T) {
+	t.Run("QRYUA-B07: An answer is kept while its inputs stand", func(t *testing.T) {})
+	root := t.TempDir()
+	write(t, root, "m.yaml", "a")
+	fp := func() string { return Fingerprint(root, []string{"m.yaml", "gone.yaml"}, []string{"issues"}) }
+	k1 := CacheKey("SELECT 1", nil, fp())
+	r := Result{Protocol: Protocol, Columns: []string{"x"}, Rows: [][]any{{float64(1)}}}
+	Keep(root, k1, r)
+	if got, ok := Cached(root, k1); !ok || len(got.Rows) != 1 {
+		t.Fatalf("kept: %+v %v", got, ok)
+	}
+	if CacheKey("SELECT 1", nil, fp()) != k1 {
+		t.Error("the same inputs, the same key")
+	}
+	write(t, root, "issues/todo/x.md", "x")
+	k2 := CacheKey("SELECT 1", nil, fp())
+	if k2 == k1 {
+		t.Error("a file in an input folder changes the key")
+	}
+	write(t, root, "m.yaml", "abc")
+	if CacheKey("SELECT 1", nil, fp()) == k2 {
+		t.Error("an input file that changed changes the key")
+	}
+	if CacheKey("SELECT 1", map[string]string{"a": "1"}, "f") == CacheKey("SELECT 1", map[string]string{"a": "2"}, "f") {
+		t.Error("a parameter changes the key")
+	}
+	if _, ok := Cached(root, "nokey"); ok {
+		t.Error("no answer under an unknown key")
+	}
+	if Cacheable("SELECT * FROM json_each(grep('x', '**'))") || !Cacheable("SELECT 1 -- grep(") {
+		t.Error("grep is never kept; a comment does not count")
+	}
+}
+
+func TestSaved(t *testing.T) {
+	t.Run("QRYUA-B08: A saved answer is read as a table", func(t *testing.T) {})
+	in := inputs(t)
+	root := in.Lookup.Root
+	if err := Save(root, "kinds", Result{Protocol: Protocol, Columns: []string{"kind", "n"}, Rows: [][]any{{"spec", float64(1)}, {"code", float64(2)}}}); err != nil {
+		t.Fatal(err)
+	}
+	if Save(root, "Bad-Name", Result{}) == nil {
+		t.Error("a name of lowercase letters, digits and _")
+	}
+	q := "SELECT kind FROM saved_kinds WHERE n > 1"
+	if got := SavedNames(q + " UNION SELECT kind FROM SAVED_KINDS"); len(got) != 1 || got[0] != "kinds" {
+		t.Errorf("named once: %v", got)
+	}
+	in.Saved = SavedNames(q)
+	if r := one(t, in, q); len(r) != 1 || r[0][0] != "code" {
+		t.Errorf("read as a table: %v", r)
+	}
+	in.Saved = []string{"none"}
+	if _, err := Open(in); err == nil || !strings.Contains(err.Error(), "--save none") {
+		t.Errorf("never saved: %v", err)
+	}
+}
