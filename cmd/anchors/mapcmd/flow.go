@@ -24,20 +24,20 @@ import (
 
 func newFlowCmd() *cobra.Command {
 	cmd := &cobra.Command{
-		Use:   "flow",
-		Short: "Operate the work flows (the puzzle of actions and results)",
-		Long: `A FLOW is work driven by shape rather than by memory.
+		Use:   "process",
+		Short: "Operate the process flows (the puzzle of actions and results)",
+		Long: `A PROCESS FLOW is work driven by shape rather than by memory.
 
-An ACTION (flows/actions/*.action.md) declares what it does and which RESULTS it
-offers. A FLOW (flows/*.flow.md) fits actions together and says where each result
+An ACTION (process/actions/*.action.md) declares what it does and which RESULTS it
+offers. A PROCESS FLOW (process/*.process.md) fits actions together and says where each result
 goes. What used to be a rule to remember ("NEVER close with a blocking gate red")
 becomes the absence of a fitting: the BARRED result has no link to ` + "`done`" + `.
 
 Anchors carries its own flows in the binary — the process every project follows,
-from adoption to a release (` + "`anchors flow show process`" + `). A project replaces one
-by writing a file with the same code under flows/, adds its own beside them, and
+from adoption to a release (` + "`anchors process show lifecycle`" + `). A project replaces one
+by writing a file with the same code under process/, adds its own beside them, and
 places its own steps before the plan with ` + "`process.before_plan`" + ` in anchors.yaml
-(` + "`anchors guide flow`" + `).`,
+(` + "`anchors guide process`" + `).`,
 	}
 	cmd.AddCommand(newFlowBuildCmd(), newFlowShowCmd(), newFlowNextCmd(), newFlowMarkCmd(), newFlowMarksCmd())
 	return cmd
@@ -80,7 +80,7 @@ func newFlowBuildCmd() *cobra.Command {
 					steps++
 				}
 			}
-			fmt.Printf("flow built: %d step(s), %d result(s), %d link(s)\n",
+			fmt.Printf("process built: %d step(s), %d result(s), %d link(s)\n",
 				steps, results, len(fg.Transitions))
 			// The FINDING the puzzle shape makes possible: an action declares everything
 			// it can answer, and a result no flow routes is a hole — whoever gets it
@@ -101,7 +101,7 @@ func newFlowBuildCmd() *cobra.Command {
 			}
 			if unk := flowx.UnknownSlotFlows(fg, cfg.BeforePlanFlows()); len(unk) > 0 {
 				fmt.Printf("\n✗ process.before_plan names flow(s) that do not exist: %s\n", strings.Join(unk, ", "))
-				fmt.Println("  Write flows/<name>.flow.md with that code in its header, or take the code out of anchors.yaml.")
+				fmt.Println("  Write process/<name>.process.md with that code in its header, or take the code out of anchors.yaml.")
 			}
 			return nil
 		},
@@ -123,7 +123,7 @@ A versioned diagram ages against the flow it describes, and the repository alrea
 measured what that costs (see the docs-fresh gate). Here the drawing is derived,
 so it cannot diverge.
 
---json prints the whole definition as anchors.flow/v1 (protocols/anchors.flow.v1.schema.json):
+--json prints the whole definition as anchors.process/v1 (protocols/anchors.process.v1.schema.json):
 every flow and action, where it came from, each step's piece and exits, which steps
 each command is the work of, and a fingerprint that changes with the definition.`,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -164,7 +164,7 @@ each command is the work of, and a fingerprint that changes with the definition.
 	}
 	cmd.Flags().StringVar(&root, "root", ".", "project root")
 	cmd.Flags().BoolVar(&asJSON, "json", false,
-		"print the whole definition as anchors.flow/v1, for a reader that draws it")
+		"print the whole definition as anchors.process/v1, for a reader that draws it")
 	cmd.Flags().BoolVar(&asMermaid, "mermaid", false,
 		"emit the diagram as mermaid (boxes and arrows, for rendering)")
 	cmd.Flags().StringVar(&direction, "direction", "TD",
@@ -182,7 +182,7 @@ func newFlowNextCmd() *cobra.Command {
 asking someone to choose. It is what separates having a flow from having one more
 document.
 
---json prints the step as anchors.flow/v1: its piece, its exits with their titles and
+--json prints the step as anchors.process/v1: its piece, its exits with their titles and
 suggestions, and whether it is stuck.`,
 		Args: cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -265,13 +265,13 @@ suggestions, and whether it is stuck.`,
 			return nil
 		},
 	}
-	cmd.Flags().BoolVar(&asJSON, "json", false, "print the step as anchors.flow/v1")
+	cmd.Flags().BoolVar(&asJSON, "json", false, "print the step as anchors.process/v1")
 	cmd.Flags().StringVar(&root, "root", ".", "project root")
 	return cmd
 }
 
 // readFlows reads the flows at the moment, never from a stored copy: Anchors' own travel in
-// the binary, and a project that never ran `flow build` follows them all the same.
+// the binary, and a project that never ran `process build` follows them all the same.
 func readFlows(root string) (*flowx.Reading, error) {
 	absRoot, err := config.AbsRoot(root)
 	if err != nil {
@@ -459,12 +459,12 @@ func newFlowMarkCmd() *cobra.Command {
 review done in a meeting, a step of the project's own flow before the plan. The mark
 says it, with who and the evidence (a link, a document):
 
-    anchors flow mark 303 PROTO-T02 --approved --by ana --evidence https://…
+    anchors process mark 303 PROTO-T02 --approved --by ana --evidence https://…
 
 Each mark is one file under anchors.marks.d/, committed with the work: two branches
 that mark at once never conflict. The newest mark of a card's step is its state;
-` + "`anchors flow marks [card]`" + ` lists them, and ` + "`anchors position --card`" + ` carries them.
-The step must be one the process knows (` + "`anchors flow show`" + `).`,
+` + "`anchors process marks [card]`" + ` lists them, and ` + "`anchors position --card`" + ` carries them.
+The step must be one the process knows (` + "`anchors process show`" + `).`,
 		Args: cobra.ExactArgs(2),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			absRoot, err := config.AbsRoot(root)
@@ -489,7 +489,7 @@ The step must be one the process knows (` + "`anchors flow show`" + `).`,
 			}
 			step := strings.ToUpper(args[1])
 			if st, ok := flowx.StateByCode(r.Graph, step); !ok || flowx.IsResult(st.Code) {
-				return fmt.Errorf("%s is no step of the process — `anchors flow show` lists them", step)
+				return fmt.Errorf("%s is no step of the process — `anchors process show` lists them", step)
 			}
 			m, err := declare.Write(absRoot, declare.Mark{Card: args[0], Step: step, State: states[0], By: by, Evidence: evidence}, time.Now())
 			if err != nil {
@@ -539,7 +539,7 @@ func newFlowMarksCmd() *cobra.Command {
 				return printFlowJSON(cmd, map[string]any{"protocol": "anchors.marks/v1", "marks": marks})
 			}
 			if len(marks) == 0 {
-				fmt.Println("no mark declared — `anchors flow mark <card> <step> --done --by <who>`")
+				fmt.Println("no mark declared — `anchors process mark <card> <step> --done --by <who>`")
 				return nil
 			}
 			for _, m := range marks {

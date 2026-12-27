@@ -128,8 +128,8 @@ func TestMigrateRewritesTheCodeLettersOfPlansFlowsAndActions(t *testing.T) {
 	action := "<!-- @anchors\n  code: ACTNA\n-->\n# Action\n\n### ACTNA-R01 — PROMOTABLE: ok\n"
 	spec := "<!-- @anchors\n  code: LOGIN\n  needs: PLANA-F02\n-->\n# Login\n\n### LOGIN-R01 — only anonymous\n\nRevision LOGIN-R0001.\n"
 	writeFile(t, root, "plans/0001-foundation.md", plan)
-	writeFile(t, root, "flows/work.flow.md", flow)
-	writeFile(t, root, "flows/actions/check.action.md", action)
+	writeFile(t, root, "process/work.process.md", flow)
+	writeFile(t, root, "process/actions/check.action.md", action)
 	writeFile(t, root, "src/login.spec.md", spec)
 	read := func(rel string) string { b, _ := os.ReadFile(filepath.Join(root, rel)); return string(b) }
 
@@ -146,10 +146,10 @@ func TestMigrateRewritesTheCodeLettersOfPlansFlowsAndActions(t *testing.T) {
 		t.Fatalf("%v\n%s", err, out)
 	}
 	for rel, want := range map[string]string{
-		"plans/0001-foundation.md":      "### PLANA-W02 — rules (depende de PLANA-W01)",
-		"flows/work.flow.md":            "- `ACTNA-O01` PROMOTABLE → `FLOWA-T02`",
-		"flows/actions/check.action.md": "### ACTNA-O01 — PROMOTABLE",
-		"src/login.spec.md":             "needs: PLANA-W02",
+		"plans/0001-foundation.md":        "### PLANA-W02 — rules (depende de PLANA-W01)",
+		"process/work.process.md":         "- `ACTNA-O01` PROMOTABLE → `FLOWA-T02`",
+		"process/actions/check.action.md": "### ACTNA-O01 — PROMOTABLE",
+		"src/login.spec.md":               "needs: PLANA-W02",
 	} {
 		if !strings.Contains(read(rel), want) {
 			t.Errorf("%s should read %q:\n%s", rel, want, read(rel))
@@ -534,4 +534,25 @@ func TestMigrateConvertsTheProgressFile(t *testing.T) {
 	if _, out = runCmd(t, newMigrateCmd(), "--root", root); strings.Contains(out, "converted to the codes") {
 		t.Errorf("a file of the codes is left alone:\n%s", out)
 	}
+}
+
+func TestMigrateMovesTheProcessFlows(t *testing.T) {
+	t.Run("MGCMM-B23: The migration moves the process flows to their new place", func(t *testing.T) {
+		root := t.TempDir()
+		writeFile(t, root, "flows/work.flow.md", "w")
+		err, out := runCmd(t, newMigrateCmd(), "--root", root, "--dry-run")
+		if err != nil || !strings.Contains(out, "flows/work.flow.md would be moved to process/work.process.md") {
+			t.Fatalf("dry run: %v\n%s", err, out)
+		}
+		if _, err := os.Stat(filepath.Join(root, "flows", "work.flow.md")); err != nil {
+			t.Fatal("the dry run moved it")
+		}
+		err, out = runCmd(t, newMigrateCmd(), "--root", root)
+		if err != nil || !strings.Contains(out, "flows/work.flow.md moved to process/work.process.md") {
+			t.Fatalf("run: %v\n%s", err, out)
+		}
+		if b, err := os.ReadFile(filepath.Join(root, "process", "work.process.md")); err != nil || string(b) != "w" {
+			t.Errorf("moved: %q %v", b, err)
+		}
+	})
 }

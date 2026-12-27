@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:cdd12376970f94eb — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:bd99e8f0b6f7150a — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -308,19 +308,21 @@ is what the test proves.
 
 - [The flows the binary carries have no dangling link, unreachable step or end leading nowhere](layers/apoio.md#flblf--flowbuild--assembling-the-work-flow-graph-from-the-projects-flow-and-action-files) `FLBLF-B12`
 
-- [The document names its protocol, fingerprint and process](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsflowv1) `FLDCF-B01`
+- [The process flows at the old place are listed and moved to process/](layers/apoio.md#flblf--flowbuild--assembling-the-work-flow-graph-from-the-projects-flow-and-action-files) `FLBLF-B13`
 
-- [Flows and actions carry where they came from](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsflowv1) `FLDCF-B02`
+- [The document names its protocol, fingerprint and process](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsprocessv1) `FLDCF-B01`
 
-- [A step says what it fits and where each exit goes](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsflowv1) `FLDCF-B03`
+- [Flows and actions carry where they came from](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsprocessv1) `FLDCF-B02`
 
-- [A command maps to the steps that fit its action](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsflowv1) `FLDCF-B04`
+- [A step says what it fits and where each exit goes](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsprocessv1) `FLDCF-B03`
 
-- [The document of one step says when it is stuck](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsflowv1) `FLDCF-B05`
+- [A command maps to the steps that fit its action](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsprocessv1) `FLDCF-B04`
 
-- [The fingerprint follows the definition](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsflowv1) `FLDCF-B06`
+- [The document of one step says when it is stuck](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsprocessv1) `FLDCF-B05`
 
-- [The schema in protocols names every field the document writes](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsflowv1) `FLDCF-B07`
+- [The fingerprint follows the definition](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsprocessv1) `FLDCF-B06`
+
+- [The schema in protocols names every field the document writes](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsprocessv1) `FLDCF-B07`
 
 - [From a state, only its declared exits](layers/apoio.md#flmdf--flowmodel--the-questions-a-work-flow-graph-answers-what-comes-next-and-what-is-broken) `FLMDF-B01`
 
@@ -1758,7 +1760,7 @@ is what the test proves.
 
 - [A step that fits a flow names it, and its ends return there](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map) `FLWOX-B10`
 
-- [show --json and next --json print anchors.flow/v1](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map) `FLWOX-B11`
+- [show --json and next --json print anchors.process/v1](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map) `FLWOX-B11`
 
 - [A step of a card is marked](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map) `FLWOX-B12`
 
@@ -2689,6 +2691,8 @@ is what the test proves.
 - [Crossing format 9 moves the map's evidence to its signals file and names its nodes by key](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format) `MGCMM-B21`
 
 - [A progress file of format v1 is converted](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format) `MGCMM-B22`
+
+- [The migration moves the process flows to their new place](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format) `MGCMM-B23`
 
 - [The modules Anchors has](layers/comando.md#mdlou--module--the-conformance-modules-their-gates-and-the-block-that-adopts-one) `MDLOU-B01`
 
@@ -8387,6 +8391,8 @@ is what the test proves.
 - [The doctor says the findings are counted but weigh nothing](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B61`
 
 - [The doctor warns of a query.dir that is not a folder](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B62`
+
+- [Process flows at the old place are warned](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B63`
 
 - [Events waiting for the hook are warned](layers/infra.md#obhlt--outboxhealth--the-doctor-warns-of-card-events-the-hook-did-not-take) `OBHLT-B01`
 

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:c19f64fcf76e2bfb — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:6927c61978669a75 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -316,7 +316,7 @@ in `layers/`.
 
 ### [FLBLF — FlowBuild — assembling the work-flow graph from the project's flow and action files](layers/apoio.md#flblf--flowbuild--assembling-the-work-flow-graph-from-the-projects-flow-and-action-files)
 
-- [FLBLF-B01 — The graph is built from every `flows/actions/*.action.md` and then every `flows/*.flow.md`, each set sorted by file name; a project without flows gives no graph and no error.](layers/apoio.md#flblf--flowbuild--assembling-the-work-flow-graph-from-the-projects-flow-and-action-files)
+- [FLBLF-B01 — The graph is built from every `process/actions/*.action.md` and then every `process/*.process.md`, each set sorted by file name; a project without flows gives no graph and no error.](layers/apoio.md#flblf--flowbuild--assembling-the-work-flow-graph-from-the-projects-flow-and-action-files)
 
 - [FLBLF-B02 — A state is a heading carrying a code, recorded with its title and the file it comes from.](layers/apoio.md#flblf--flowbuild--assembling-the-work-flow-graph-from-the-projects-flow-and-action-files)
 
@@ -332,7 +332,7 @@ in `layers/`.
 
 - [FLBLF-B08 — The condition of a routed result is the prose of its line before, between and after the two codes, without the codes, their backticks, the arrow (`→` or `->`), the bullet and trailing punctuation.](layers/apoio.md#flblf--flowbuild--assembling-the-work-flow-graph-from-the-projects-flow-and-action-files)
 
-- [FLBLF-B09 — The flows a project follows (`Load`) are Anchors' own, carried in the binary with paths marked `anchors:`, each replaced in its place by the project's file under `flows/` whose header declares the same code, and then the project's other flows and actions. A project with no `flows/` follows Anchors' own. (`Load`, `Read`)](layers/apoio.md#flblf--flowbuild--assembling-the-work-flow-graph-from-the-projects-flow-and-action-files)
+- [FLBLF-B09 — The flows a project follows (`Load`) are Anchors' own, carried in the binary with paths marked `anchors:`, each replaced in its place by the project's file under `process/` whose header declares the same code, and then the project's other flows and actions. A project with no `process/` follows Anchors' own. (`Load`, `Read`)](layers/apoio.md#flblf--flowbuild--assembling-the-work-flow-graph-from-the-projects-flow-and-action-files)
 
 - [FLBLF-B10 — A step's slot is read from its section's `@slot: <name>` line; a step without one has no slot.](layers/apoio.md#flblf--flowbuild--assembling-the-work-flow-graph-from-the-projects-flow-and-action-files)
 
@@ -340,23 +340,25 @@ in `layers/`.
 
 - [FLBLF-B12 — The flows the binary carries have no link to a state that does not exist, no step that no link reaches, and no step fitting a flow that leads one of its ends nowhere.](layers/apoio.md#flblf--flowbuild--assembling-the-work-flow-graph-from-the-projects-flow-and-action-files)
 
-- [FLBLF-E01 — `flows/` or `flows/actions/` exists but cannot be read as a folder, or a flow or action file in them cannot be read.](layers/apoio.md#flblf--flowbuild--assembling-the-work-flow-graph-from-the-projects-flow-and-action-files)
+- [FLBLF-B13 — The process flows and actions at their old place — `flows/<name>.flow.md`, `flows/actions/<name>.action.md` — are listed with where each goes (`process/<name>.process.md`, `process/actions/<name>.action.md`), sorted; anything else under `flows/` stays. Moving them leaves a file whose new place is taken where it is, reported with no destination, and removes the old folders the move left empty. (`LegacyFiles`, `RelocateLegacy`)](layers/apoio.md#flblf--flowbuild--assembling-the-work-flow-graph-from-the-projects-flow-and-action-files)
 
-### [FLDCF — FlowDocument — the flows as a contract, `anchors.flow/v1`](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsflowv1)
+- [FLBLF-E01 — `process/` or `process/actions/` exists but cannot be read as a folder, or a flow or action file in them cannot be read.](layers/apoio.md#flblf--flowbuild--assembling-the-work-flow-graph-from-the-projects-flow-and-action-files)
 
-- [FLDCF-B01 — The document names its protocol (`anchors.flow/v1`) and the reading's fingerprint, and names the process flow (`PROCS`) when the reading has it. (`Describe`)](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsflowv1)
+### [FLDCF — FlowDocument — the flows as a contract, `anchors.process/v1`](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsprocessv1)
 
-- [FLDCF-B02 — Each flow carries its code, short name, title, path, source (`anchors` for the binary's, `project` for the project's), entry step and steps in written order; each action carries the same, its command and its results with what each suggests.](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsflowv1)
+- [FLDCF-B01 — The document names its protocol (`anchors.process/v1`) and the reading's fingerprint, and names the process flow (`PROCS`) when the reading has it. (`Describe`)](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsprocessv1)
 
-- [FLDCF-B03 — Each step says what it fits and whether that is an `action`, a `flow` or `missing` (no file declares it), its slot, and its exits, each with destination and its title, the result that takes it and its title, the condition, and what the result suggests.](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsflowv1)
+- [FLDCF-B02 — Each flow carries its code, short name, title, path, source (`anchors` for the binary's, `project` for the project's), entry step and steps in written order; each action carries the same, its command and its results with what each suggests.](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsprocessv1)
 
-- [FLDCF-B04 — The document maps each action's command to the steps that fit the action, so a reader that saw the command run knows the steps it may be at; an action no step fits is not mapped. (`Commands`)](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsflowv1)
+- [FLDCF-B03 — Each step says what it fits and whether that is an `action`, a `flow` or `missing` (no file declares it), its slot, and its exits, each with destination and its title, the result that takes it and its title, the condition, and what the result suggests.](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsprocessv1)
 
-- [FLDCF-B05 — The document of one step names the protocol, fingerprint and flow, the step as in B03, and whether it is stuck: no exit and not terminal. A code no flow has gives no document. (`DescribeStep`) The end of a flow another one fits names where the work returns (`returns`), each with the fitting step.](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsflowv1)
+- [FLDCF-B04 — The document maps each action's command to the steps that fit the action, so a reader that saw the command run knows the steps it may be at; an action no step fits is not mapped. (`Commands`)](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsprocessv1)
 
-- [FLDCF-B06 — The fingerprint changes when a flow's content or the project's flows before the plan change, and is the same for the same reading.](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsflowv1)
+- [FLDCF-B05 — The document of one step names the protocol, fingerprint and flow, the step as in B03, and whether it is stuck: no exit and not terminal. A code no flow has gives no document. (`DescribeStep`) The end of a flow another one fits names where the work returns (`returns`), each with the fitting step.](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsprocessv1)
 
-- [FLDCF-B07 — `protocols/anchors.flow.v1.schema.json` names every field the documents write, and no other.](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsflowv1)
+- [FLDCF-B06 — The fingerprint changes when a flow's content or the project's flows before the plan change, and is the same for the same reading.](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsprocessv1)
+
+- [FLDCF-B07 — `protocols/anchors.process.v1.schema.json` names every field the documents write, and no other.](layers/apoio.md#fldcf--flowdocument--the-flows-as-a-contract-anchorsprocessv1)
 
 ### [FLMDF — FlowModel — the questions a work-flow graph answers: what comes next, and what is broken](layers/apoio.md#flmdf--flowmodel--the-questions-a-work-flow-graph-answers-what-comes-next-and-what-is-broken)
 
@@ -1926,11 +1928,11 @@ in `layers/`.
 
 - [FLWOX-B10 — Navigating a step that fits a flow names the flow and says its end steps lead on below; building names, as a warning, each end of a fitted flow its step leads nowhere.](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
 
-- [FLWOX-B11 — `show --json` prints the whole definition and `next <step> --json` one step, both as `anchors.flow/v1` (`FLDCF`).](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
+- [FLWOX-B11 — `show --json` prints the whole definition and `next <step> --json` one step, both as `anchors.process/v1` (`FLDCF`).](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
 
-- [FLWOX-B12 — `flow mark <card> <step>` writes a mark (`DCLRA-B04`) with exactly one of `--done`, `--approved`, `--blocked`, `--reopen`, `--by` and `--evidence`; a step the process does not know, a result, no state or two, or no `--by` is refused.](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
+- [FLWOX-B12 — `process mark <card> <step>` writes a mark (`DCLRA-B04`) with exactly one of `--done`, `--approved`, `--blocked`, `--reopen`, `--by` and `--evidence`; a step the process does not know, a result, no state or two, or no `--by` is refused.](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
 
-- [FLWOX-B13 — `flow marks [card]` lists the newest mark of each step, of one card or all, or every mark with `--all`; `--json` prints `anchors.marks/v1`; with none, it says how to mark.](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
+- [FLWOX-B13 — `process marks [card]` lists the newest mark of each step, of one card or all, or every mark with `--all`; `--json` prints `anchors.marks/v1`; with none, it says how to mark.](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
 
 - [FLWOX-I01 — Drawing and navigating read the flows at the moment — Anchors' own and the project's, with `process.before_plan` placed —, never a stored copy: a project that never built them follows them all the same, and an edited flow file is read at once.](layers/comando.md#flwox--flow--build-draw-and-navigate-the-work-flows-kept-in-the-map)
 
@@ -2914,7 +2916,7 @@ in `layers/`.
 
 - [MGCMM-B05 — With `--dry-run` the command reports what would be migrated, writes nothing, and says that nothing was written.](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
 
-- [MGCMM-B07 — When the project crosses a step that renames code letters, the codes of its plans (files of a `kind: plan` layer), flows (`.flow.md`) and actions (`.action.md`), found by the code their header declares, are rewritten in every versioned text file, each file listed with its rewrites; with `--dry-run` they are listed and not written; codes of other units are not touched, and a second run rewrites nothing. The installed pipelines are not rewritten: the command points to `anchors doctor --fix`, which updates the ones nobody edited.](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
+- [MGCMM-B07 — When the project crosses a step that renames code letters, the codes of its plans (files of a `kind: plan` layer), flows (`.process.md`) and actions (`.action.md`), found by the code their header declares, are rewritten in every versioned text file, each file listed with its rewrites; with `--dry-run` they are listed and not written; codes of other units are not touched, and a second run rewrites nothing. The installed pipelines are not rewritten: the command points to `anchors doctor --fix`, which updates the ones nobody edited.](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
 
 - [MGCMM-B08 — When the project crosses format 7, each four-character code a file owns is widened to five — the old code kept as the prefix — wherever it is cited as a code (MGCMM-B16): the project's files, the names of the files that carry it (with or without a `recode:` block), the config and the map; the config's `code_lengths` becomes `[5]`.](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
 
@@ -2947,6 +2949,8 @@ in `layers/`.
 - [MGCMM-B21 — When the project crosses format 9, the map is read and written back: its evidence moves to the signals file beside it and its edges name the nodes by key (GRPRG-B10, B11), and the command says the map's size before and after and the signals file's, asking to commit both; a dry run says it and writes nothing. (`migrateToSplitMap`)](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
 
 - [MGCMM-B06 — After a real migration the command tells the user to commit it.](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
+
+- [MGCMM-B23 — Each run of `anchors migrate` moves the process flows and actions still under `flows/` to `process/`, saying each move; with `--dry-run` it says what it would move and moves nothing; a file whose new place is taken stays and is named. (`flowx.RelocateLegacy`)](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
 
 - [MGCMM-I01 — The migration is idempotent: a second run reports the files as current, asks for no commit, and leaves them byte for byte as the first run wrote them.](layers/comando.md#mgcmm--migratecommand--the-command-the-format-error-promises-bringing-the-map-and-the-config-up-to-this-binarys-format)
 
@@ -9236,7 +9240,7 @@ in `layers/`.
 
 - [DCTRO-B40 — A project that works with Claude Code — it keeps `.claude/` or a `CLAUDE.md` — and whose `.claude/settings.json` has no `anchors@anchors` in `enabledPlugins` is informed (`plugin-not-offered`, info) that `anchors install-hooks --plugin` recommends the Anchors plugin; a plugin the team turned off is a decision and is not spoken of, nor is a project with no sign of Claude Code. (`checkPluginOffered`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
-- [DCTRO-B41 — A code in `process.before_plan` that no flow declares — neither Anchors' own nor one under the project's `flows/` — is warned (`process-flow-unknown`, warn) with the way out: write the flow with that code, or take the code out. A project with no `process:` block is not spoken of. (`checkProcessFlows`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+- [DCTRO-B41 — A code in `process.before_plan` that no flow declares — neither Anchors' own nor one under the project's `process/` — is warned (`process-flow-unknown`, warn) with the way out: write the flow with that code, or take the code out. A project with no `process:` block is not spoken of. (`checkProcessFlows`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-B42 — A project whose `journal.session_env` names a variable the environment does not have is informed (`journal-session-unset`, info) that its runs go to the journal without the hosting session; a journal turned off, no `session_env`, or the variable set, is not spoken of. (`checkJournalSession`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
@@ -9267,6 +9271,8 @@ in `layers/`.
 - [DCTRO-B61 — A project with a progress file and a finding in `issues/` that declares no `progress.weights.finding` is told once (`findings-unweighed`, info) that the file counts each plan's findings and weighs none, and how to weigh them; a weight declared — 0 included — says nothing. (`checkFindingsUnweighed`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-B62 — A `query.dir` declared whose folder the project does not hold is warned (`query-dir-missing`), saying the folder and how to create it or fix the key; a folder there, or no `query.dir`, says nothing. (`checkQueryDir`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
+- [DCTRO-B63 — Process flows or actions still at their old place under `flows/` are warned (`process-flow-legacy`, warn), counted, naming the first and where it goes: they are not read, and `anchors migrate` moves them to `process/`. Other files under `flows/` are not spoken of. (`checkProcessFlows`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-I01 — A project with nothing wrong gives the doctor no warning: each check that finds nothing adds nothing.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 

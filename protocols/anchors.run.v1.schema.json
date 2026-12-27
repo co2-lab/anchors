@@ -13,7 +13,7 @@
     "worktree": { "type": "string", "description": "The root the command ran in: the worktrees of a repository share one journal." },
     "flags": { "type": "array", "items": { "type": "string" }, "description": "The flags given, by name." },
     "files": { "type": "array", "items": { "type": "string" }, "description": "The arguments and flag values that name a file of the project." },
-    "steps": { "type": "array", "items": { "type": "string" }, "description": "The process steps this command is the work of (anchors.flow/v1 commands)." },
+    "steps": { "type": "array", "items": { "type": "string" }, "description": "The process steps this command is the work of (anchors.process/v1 commands)." },
     "ref": { "type": "string" },
     "commit": { "type": "string" },
     "exit": { "type": "integer" },

@@ -360,7 +360,7 @@ Subcommands print the guides for the specific rulers:
   anchors guide product  the product doctrine (the rule that cuts across targets)
   anchors guide guidance what README, CONTRIBUTING, AGENTS and CLAUDE must say (the working agreement)
   anchors guide flag     the feature flag (the scenarios a flag's value opens)
-  anchors guide flow     actions and flows (work driven by shape, not by memory)
+  anchors guide process     actions and flows (work driven by shape, not by memory)
   anchors guide spec     how to write a spec (the source of truth)
   anchors guide code     how to implement the code guided by the spec
   anchors guide feature  how to write the feature (the behaviour scenarios)
@@ -455,10 +455,10 @@ func newGuideSubCmd(use, short, body string) *cobra.Command {
 
 func newGuideFlowCmd() *cobra.Command {
 	return &cobra.Command{
-		Use:   "flow",
-		Short: "Print the flow guide (work driven by shape, not by memory)",
-		Long: `The flow guide is the ruler for ACTIONS (the puzzle pieces, each declaring
-its results) and FLOWS (the assembly that says where each result goes).`,
+		Use:   "process",
+		Short: "Print the process guide (work driven by shape, not by memory)",
+		Long: `The process guide is the ruler for ACTIONS (the puzzle pieces, each declaring
+its results) and PROCESS FLOWS (the assembly that says where each result goes).`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			fmt.Print(flowGuide)
 			return nil

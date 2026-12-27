@@ -2,7 +2,7 @@
 # @anchors
 #   code: HLFTH
 #   ref: DCTRO
-#   updated_at: 2026-12-26
+#   updated_at: 2026-12-27
 #   layer: feature
 
 @DCTRO
@@ -393,3 +393,9 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     Given a configuration whose query.dir names a folder that is not there
     When the doctor runs
     Then it warns of the folder, and says nothing once the folder exists or with no query.dir
+
+  @DCTRO-B63 @unit-level
+  Scenario: Process flows at the old place are warned
+    Given a project with flows/work.flow.md and flows/login.yaml
+    When the doctor checks the process flows
+    Then it warns of one file at the old place, naming process/work.process.md and anchors migrate

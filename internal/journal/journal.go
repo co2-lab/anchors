@@ -339,7 +339,7 @@ func Read(dir, since string, limit int) (List, error) {
 }
 
 // Open starts the run of a command in the project at root, reading what the project says of
-// its journal: the steps the command is the work of come from the process (`anchors.flow/v1`),
+// its journal: the steps the command is the work of come from the process (`anchors.process/v1`),
 // and the files are the arguments and flag values that name a file of the project. A folder
 // with no anchors.yaml is no project, and keeps no journal.
 func Open(root, command string, flags, values []string, now time.Time) {

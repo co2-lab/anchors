@@ -1,6 +1,6 @@
 <!-- @anchors
   code: MPCMM
-  updated_at: 2026-12-08
+  updated_at: 2026-12-27
   layer: comando
 -->
 # MapCommand — builds the dependency map from the project and answers questions about it
@@ -16,7 +16,7 @@ islands, how big the map is, and in which order to work through it.
 
 A rebuild must not erase what the map remembers. The workflow runs `map build` before every `check`, so
 a rebuild that started from nothing would wipe the judgment stamps of the previous step, and with them
-the evidence that someone already judged the work; the flow graph, which only `flow build` fills from
+the evidence that someone already judged the work; the flow graph, which only `process build` fills from
 files `map build` does not walk, would vanish too. So the build carries both from the previous map. And
 because a stamp can still be lost for good reasons — a node was removed — or bad ones — a merge resolved
 the wrong way — the build compares the stamps per gate and warns when a gate has fewer than before.

@@ -36,8 +36,8 @@ const pullAction = "# pull\n\n" +
 func flowProject(t *testing.T) string {
 	t.Helper()
 	root := fixtureProject(t)
-	writeProjectFile(t, root, "flows/toy.flow.md", workerFlow)
-	writeProjectFile(t, root, "flows/actions/pull.action.md", pullAction)
+	writeProjectFile(t, root, "process/toy.process.md", workerFlow)
+	writeProjectFile(t, root, "process/actions/pull.action.md", pullAction)
 	return root
 }
 
@@ -58,7 +58,7 @@ func TestFlowBuild_writesTheFlowAndNamesTheHole(t *testing.T) {
 			steps++
 		}
 	}
-	if want := fmt.Sprintf("flow built: %d step(s), %d result(s)", steps+4, results+3); !strings.Contains(out, want) {
+	if want := fmt.Sprintf("process built: %d step(s), %d result(s)", steps+4, results+3); !strings.Contains(out, want) {
 		t.Errorf("Anchors' flows and the project's four steps and three results, %q:\n%s", want, out)
 	}
 	if !strings.Contains(out, "1 result(s) no flow handles") || !strings.Contains(out, "TOYPL-O03") {
@@ -79,25 +79,25 @@ func TestFlowBuild_withoutFlowsOrMap(t *testing.T) {
 	t.Run("FLWOX-E01: Building a flow without a map is refused and no map is created", func(t *testing.T) {})
 	root := fixtureProject(t)
 	out := runCmd(t, newFlowCmd(), "build", "--root", root)
-	if !strings.Contains(out, "flow built:") {
-		t.Errorf("a project with no flows/ builds Anchors' own:\n%s", out)
+	if !strings.Contains(out, "process built:") {
+		t.Errorf("a project with no process/ builds Anchors' own:\n%s", out)
 	}
-	if show := runCmd(t, newFlowCmd(), "show", "process", "--root", root); !strings.Contains(show, "anchors:flows/process.flow.md") || !strings.Contains(show, "PROCS-T01") {
+	if show := runCmd(t, newFlowCmd(), "show", "process", "--root", root); !strings.Contains(show, "anchors:process/lifecycle.process.md") || !strings.Contains(show, "PROCS-T01") {
 		t.Errorf("Anchors' process is drawn, marked as Anchors' own:\n%s", show)
 	}
 
 	bare := t.TempDir()
-	writeProjectFile(t, bare, "flows/toy.flow.md", workerFlow)
+	writeProjectFile(t, bare, "process/toy.process.md", workerFlow)
 	if _, err := runCmdErr(newFlowCmd(), t, "build", "--root", bare); err == nil ||
 		!strings.Contains(err.Error(), "build the map first") {
 		t.Errorf("a flow with no map must ask for the map first, got %v", err)
 	}
 	if _, err := os.Stat(filepath.Join(bare, mapx.DefaultPath)); !os.IsNotExist(err) {
-		t.Errorf("a refused flow build must not create a map (stat: %v)", err)
+		t.Errorf("a refused process build must not create a map (stat: %v)", err)
 	}
 }
 
-// `flow next` answers the valid exits of a step, with the suggestion the result carries.
+// `process next` answers the valid exits of a step, with the suggestion the result carries.
 func TestFlowNext_theValidExits(t *testing.T) {
 	t.Run("FLWOX-B04: The next command lists the valid exits of a step with the suggestion of each result", func(t *testing.T) {})
 	t.Run("FLWOX-B05: A step that fits an action no file declares is flagged", func(t *testing.T) {})
@@ -211,7 +211,7 @@ func TestFlowShow_mermaid(t *testing.T) {
 	}
 }
 
-// Only `flow build` writes: drawing and navigating read the map and leave it as it was.
+// Only `process build` writes: drawing and navigating read the map and leave it as it was.
 func TestFlow_showAndNextWriteNothing(t *testing.T) {
 	t.Run("FLWOX-X01: Showing and navigating the flow leave the map unchanged", func(t *testing.T) {})
 	root := flowProject(t)
@@ -231,16 +231,16 @@ func TestFlow_showAndNextWriteNothing(t *testing.T) {
 }
 
 // A step that fits a flow names it; the end of the fitted flow says where the work returns;
-// --json prints anchors.flow/v1; a code in process.before_plan no flow declares is warned.
+// --json prints anchors.process/v1; a code in process.before_plan no flow declares is warned.
 func TestFlow_fitsAFlowAndPrintsTheContract(t *testing.T) {
 	t.Run("FLWOX-B10: A step that fits a flow names it, and its ends return there", func(t *testing.T) {})
-	t.Run("FLWOX-B11: show --json and next --json print anchors.flow/v1", func(t *testing.T) {})
+	t.Run("FLWOX-B11: show --json and next --json print anchors.process/v1", func(t *testing.T) {})
 	t.Run("FLWOX-E04: A flow before the plan no flow declares is warned by the build", func(t *testing.T) {})
 	root := fixtureProjectWith(t, "\nprocess:\n  before_plan: [NOPEX]\n", fixtureSpec)
 	if out := runCmd(t, newFlowCmd(), "next", "PROCS-T04", "--root", root); !strings.Contains(out, "fits the flow WORKR (worker)") {
 		t.Errorf("PROCS-T04 fits the worker flow:\n%s", out)
 	}
-	ends := flowx.Terminals(mustLoad(t, root), "anchors:flows/judge.flow.md")
+	ends := flowx.Terminals(mustLoad(t, root), "anchors:process/judge.process.md")
 	if len(ends) == 0 {
 		t.Fatal("the judge flow has ends")
 	}

@@ -293,7 +293,7 @@ func mergeFailures(nossas, delas []mapx.FailureSignal) []mapx.FailureSignal {
 }
 
 // mergeFlow une os dois grafos de fluxo: estados por código e transições por valor, o
-// nosso primeiro. O fluxo é derivado de `flows/*.flow.md`, e o `flow build` seguinte o
+// nosso primeiro. O fluxo é derivado de `process/*.process.md`, e o `process build` seguinte o
 // reconstrói da árvore mesclada; até lá, perder o que o outro branch construiu faria
 // o fluxo inteiro desaparecer sem aviso.
 func mergeFlow(nosso, deles *mapx.FlowGraph) *mapx.FlowGraph {

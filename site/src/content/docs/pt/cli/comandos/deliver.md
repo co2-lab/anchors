@@ -76,7 +76,7 @@ Comandos da mesma família — o que distingue cada um:
 | [`anchors synthesize`](/pt/docs/cli/commands/synthesize/) | Two PRs conflicting in CONTENT become a synthesis card |
 | [`anchors watch`](/pt/docs/cli/commands/watch/) | The background watcher: sees changes and QUEUES work |
 | [`anchors monitor`](/pt/docs/cli/commands/monitor/) | Watch the project's long processes: one line when one starts, stalls, dies or ends |
-| [`anchors flow`](/pt/docs/cli/commands/flow/) | Operate the work flows (the puzzle of actions and results) |
+| [`anchors process`](/pt/docs/cli/commands/process/) | Operate the process flows (the puzzle of actions and results) |
 | [`anchors board`](/pt/docs/cli/commands/board/) | The project board — published by the pipeline, or served live |
 | [`anchors roadmap`](/pt/docs/cli/commands/roadmap/) | Print the roadmap: plans, phases and tasks with planned, baseline and actual dates, and a forecast |
 | [`anchors workflow`](/pt/docs/cli/commands/workflow/) | Print the board's flows: the columns, their roles and the moves between them |

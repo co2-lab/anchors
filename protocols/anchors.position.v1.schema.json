@@ -11,7 +11,7 @@
     "ref": { "type": "string" },
     "commit": { "type": "string" },
     "card": { "type": "integer" },
-    "flowFingerprint": { "type": "string", "description": "The anchors.flow/v1 fingerprint the step was read against." },
+    "flowFingerprint": { "type": "string", "description": "The anchors.process/v1 fingerprint the step was read against." },
     "files": { "type": "array", "items": { "type": "string" } },
     "step": {
       "type": "object",
@@ -26,7 +26,7 @@
               "code": { "type": "string" },
               "title": { "type": "string" },
               "flow": { "type": "string" },
-              "exits": { "type": "array", "items": { "$ref": "anchors.flow.v1.schema.json#/$defs/Exit" } }
+              "exits": { "type": "array", "items": { "$ref": "anchors.process.v1.schema.json#/$defs/Exit" } }
             }
           }
         },

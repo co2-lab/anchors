@@ -1,6 +1,6 @@
 <!-- @anchors
   code: DCTRO
-  updated_at: 2026-12-26
+  updated_at: 2026-12-27
   layer: infra
 -->
 # Doctor — the global health check that hunts the systemic loose ends of a project
@@ -124,7 +124,7 @@ same diagnosis and sorted into the same report.
 | `DCTRO-B38` | The CI's notes in the project's own repository with no `ledger:` are an informational `ledger-undeclared` saying how to declare one; a ledger with no `keep` an informational `ledger-keeps-forever` saying how to keep days. (`checkLedger`) |
 | `DCTRO-B39` | A `comments` entry of `dialect:` or of a named dialect that declares a line or block marker and no `strings:` is a `comments-without-strings` warning naming the entry and its files: a marker inside a string opens a comment that is not one and hides the code after it from the gates; it says how to declare the strings. (`checkCommentsWithoutStrings`) |
 | `DCTRO-B40` | A project that works with Claude Code — it keeps `.claude/` or a `CLAUDE.md` — and whose `.claude/settings.json` has no `anchors@anchors` in `enabledPlugins` is informed (`plugin-not-offered`, info) that `anchors install-hooks --plugin` recommends the Anchors plugin; a plugin the team turned off is a decision and is not spoken of, nor is a project with no sign of Claude Code. (`checkPluginOffered`) |
-| `DCTRO-B41` | A code in `process.before_plan` that no flow declares — neither Anchors' own nor one under the project's `flows/` — is warned (`process-flow-unknown`, warn) with the way out: write the flow with that code, or take the code out. A project with no `process:` block is not spoken of. (`checkProcessFlows`) |
+| `DCTRO-B41` | A code in `process.before_plan` that no flow declares — neither Anchors' own nor one under the project's `process/` — is warned (`process-flow-unknown`, warn) with the way out: write the flow with that code, or take the code out. A project with no `process:` block is not spoken of. (`checkProcessFlows`) |
 | `DCTRO-B42` | A project whose `journal.session_env` names a variable the environment does not have is informed (`journal-session-unset`, info) that its runs go to the journal without the hosting session; a journal turned off, no `session_env`, or the variable set, is not spoken of. (`checkJournalSession`) |
 | `DCTRO-B43` | `derived.mock_member_detect` declared where no dialect declares both `imports` and `import_names` is warned (`mock-member-unresolvable`): every member double would drop out. (`checkMemberDoubles`) |
 | `DCTRO-B44` | A spec whose `ref:` makes another code its unit's, and that numbers no rule from that code, is warned (`spec-ref-not-unit`), naming both codes: its rules belong to no unit and no test proves them. A spec that numbers rules from the code its `ref:` names is not. (`checkSpecRefUnit`) |
@@ -140,6 +140,7 @@ same diagnosis and sorted into the same report.
 | `DCTRO-B60` | A machine file (`~/.anchors/machine.yaml`) that does not read is warned (`machine-queue-invalid`), with the error and the commands that fix it: until then every command runs unqueued. No file, or one that reads, says nothing. (`checkMachineQueue`) |
 | `DCTRO-B61` | A project with a progress file and a finding in `issues/` that declares no `progress.weights.finding` is told once (`findings-unweighed`, info) that the file counts each plan's findings and weighs none, and how to weigh them; a weight declared — 0 included — says nothing. (`checkFindingsUnweighed`) |
 | `DCTRO-B62` | A `query.dir` declared whose folder the project does not hold is warned (`query-dir-missing`), saying the folder and how to create it or fix the key; a folder there, or no `query.dir`, says nothing. (`checkQueryDir`) |
+| `DCTRO-B63` | Process flows or actions still at their old place under `flows/` are warned (`process-flow-legacy`, warn), counted, naming the first and where it goes: they are not read, and `anchors migrate` moves them to `process/`. Other files under `flows/` are not spoken of. (`checkProcessFlows`) |
 
 ## Invariants
 

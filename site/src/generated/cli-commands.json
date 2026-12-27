@@ -104,10 +104,6 @@
     "slug": "docs/cli/commands/failures"
   },
   {
-    "label": "anchors flow",
-    "slug": "docs/cli/commands/flow"
-  },
-  {
     "label": "anchors freeze",
     "slug": "docs/cli/commands/freeze"
   },
@@ -226,6 +222,10 @@
   {
     "label": "anchors pr-body",
     "slug": "docs/cli/commands/pr-body"
+  },
+  {
+    "label": "anchors process",
+    "slug": "docs/cli/commands/process"
   },
   {
     "label": "anchors progress",

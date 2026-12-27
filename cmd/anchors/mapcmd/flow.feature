@@ -2,7 +2,7 @@
 # @anchors
 #   code: FLFTA
 #   ref: FLWOX
-#   updated_at: 2026-12-22
+#   updated_at: 2026-12-27
 #   layer: feature
 
 @FLWOX
@@ -11,20 +11,20 @@ Feature: Flow — build, draw and navigate the work flows kept in the map
   @FLWOX-B01 @unit-level
   Scenario: A project with no flows of its own follows Anchors' flows
     Given a project with a map and no flow file
-    When the flow build runs and the process is shown
+    When the process build runs and the process is shown
     Then the build succeeds and the process is drawn from Anchors' own files
 
   @FLWOX-B02 @unit-level
   Scenario: Building the flow writes it into the map and keeps the map nodes
     Given a project with a map of five nodes, a flow of four steps and a pull action of three results
-    When the flow build runs
+    When the process build runs
     Then it reports Anchors' steps and results plus the project's four and three
     And the map holds all those flow states and still its five nodes
 
   @FLWOX-B03 @unit-level
   Scenario: A result no flow routes is named as a warning and the build still succeeds
     Given a pull action whose third result no flow routes
-    When the flow build runs
+    When the process build runs
     Then it warns of one result no flow handles, naming it, and succeeds
 
   @FLWOX-B04 @unit-level
@@ -81,7 +81,7 @@ Feature: Flow — build, draw and navigate the work flows kept in the map
   @FLWOX-E01 @unit-level
   Scenario: Building a flow without a map is refused and no map is created
     Given a directory with a worker flow and no map
-    When the flow build runs
+    When the process build runs
     Then it fails asking to build the map first
     And no map file exists afterwards
 
@@ -100,7 +100,7 @@ Feature: Flow — build, draw and navigate the work flows kept in the map
   @FLWOX-E04 @unit-level
   Scenario: A flow before the plan no flow declares is warned by the build
     Given a project whose process.before_plan names NOPEX
-    When the flow build runs
+    When the process build runs
     Then it warns that NOPEX names no flow and says how to fix it
 
   @FLWOX-B10 @unit-level
@@ -110,10 +110,10 @@ Feature: Flow — build, draw and navigate the work flows kept in the map
     Then the first names the worker flow and the second says where the work goes on
 
   @FLWOX-B11 @unit-level
-  Scenario: show --json and next --json print anchors.flow/v1
+  Scenario: show --json and next --json print anchors.process/v1
     Given Anchors' flows
     When the definition and a step are asked as JSON
-    Then both name anchors.flow/v1, and the step says it fits a flow
+    Then both name anchors.process/v1, and the step says it fits a flow
 
   @FLWOX-B12 @unit-level
   Scenario: A step of a card is marked

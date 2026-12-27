@@ -1,6 +1,6 @@
 <!-- @anchors
   code: MGCMM
-  updated_at: 2026-12-23
+  updated_at: 2026-12-27
   layer: comando
 -->
 # MigrateCommand — the command the format error promises, bringing the map and the config up to this binary's format
@@ -42,7 +42,7 @@ machine makes the next agent migrate again and produce the same diff.
 | `MGCMM-B03` | A file already in the current format is reported as such and left untouched. |
 | `MGCMM-B04` | For each migrated file, the renamed keys are listed in alphabetical order, each with its number of occurrences. |
 | `MGCMM-B05` | With `--dry-run` the command reports what would be migrated, writes nothing, and says that nothing was written. |
-| `MGCMM-B07` | When the project crosses a step that renames code letters, the codes of its plans (files of a `kind: plan` layer), flows (`.flow.md`) and actions (`.action.md`), found by the code their header declares, are rewritten in every versioned text file, each file listed with its rewrites; with `--dry-run` they are listed and not written; codes of other units are not touched, and a second run rewrites nothing. The installed pipelines are not rewritten: the command points to `anchors doctor --fix`, which updates the ones nobody edited. |
+| `MGCMM-B07` | When the project crosses a step that renames code letters, the codes of its plans (files of a `kind: plan` layer), flows (`.process.md`) and actions (`.action.md`), found by the code their header declares, are rewritten in every versioned text file, each file listed with its rewrites; with `--dry-run` they are listed and not written; codes of other units are not touched, and a second run rewrites nothing. The installed pipelines are not rewritten: the command points to `anchors doctor --fix`, which updates the ones nobody edited. |
 | `MGCMM-B08` | When the project crosses format 7, each four-character code a file owns is widened to five — the old code kept as the prefix — wherever it is cited as a code (MGCMM-B16): the project's files, the names of the files that carry it (with or without a `recode:` block), the config and the map; the config's `code_lengths` becomes `[5]`. |
 | `MGCMM-B09` | When the project crosses format 7, every governed file that can carry a comment and has no `code:` gets one in its `@anchors` header, generated from its name and its type (layer or kind), unique in the project; the `ref:` it had stays. |
 | `MGCMM-B10` | When the project crosses format 7, each file the migration rewrote and the map had measured at the content it found has its measurements carried to its new revision. |
@@ -59,6 +59,7 @@ machine makes the next agent migrate again and produce the same diff.
 | `MGCMM-B22` | A progress file of format v1 is converted to the codes and written (DMLDD-B21), and the command says so and where old → new is recorded; a dry run says it would and writes nothing; a file already of the codes is left alone. |
 | `MGCMM-B21` | When the project crosses format 9, the map is read and written back: its evidence moves to the signals file beside it and its edges name the nodes by key (GRPRG-B10, B11), and the command says the map's size before and after and the signals file's, asking to commit both; a dry run says it and writes nothing. (`migrateToSplitMap`) |
 | `MGCMM-B06` | After a real migration the command tells the user to commit it. |
+| `MGCMM-B23` | Each run of `anchors migrate` moves the process flows and actions still under `flows/` to `process/`, saying each move; with `--dry-run` it says what it would move and moves nothing; a file whose new place is taken stays and is named. (`flowx.RelocateLegacy`) |
 
 ## Invariants
 

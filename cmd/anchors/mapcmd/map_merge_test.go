@@ -319,9 +319,9 @@ func TestMapMerge_keepsTheOtherSidesFlowAndFailures(t *testing.T) {
 	t.Run("MPMRM-B08: The other side's flow states and transitions and the failures of a shared node reach the merged map", func(t *testing.T) {})
 	dir := t.TempDir()
 	st := func(code string) mapx.FlowState {
-		return mapx.FlowState{Code: code, Title: code, Flow: "flows/w.flow.md"}
+		return mapx.FlowState{Code: code, Title: code, Flow: "process/w.process.md"}
 	}
-	tr := mapx.FlowTransition{From: "WORKR-T01", To: "WORKR-T02", Flow: "flows/w.flow.md"}
+	tr := mapx.FlowTransition{From: "WORKR-T01", To: "WORKR-T02", Flow: "process/w.process.md"}
 	node := func(fs ...mapx.FailureSignal) mapx.Node {
 		return mapx.Node{ID: "a.spec.md", Kind: "spec", Rev: "r1", Failures: fs}
 	}

@@ -21,7 +21,7 @@
 //
 // The GRAPH lives in the same file as the map (`anchors.graph.yaml`), under a separate key
 // — see `mapx.FlowGraph`, where the reasons for both decisions are written. Here lives the
-// LOGIC: scan the `flows/*.flow.md`, assemble, and answer "what comes after here".
+// LOGIC: scan the `process/*.process.md`, assemble, and answer "what comes after here".
 package flowx
 
 import (
@@ -43,13 +43,13 @@ import (
 const ActionSuffix = ".action.md"
 
 // DirAcoes is where the reusable pieces live.
-const ActionsDir = "flows/actions"
+const ActionsDir = "process/actions"
 
 // Dir is where the project's flows live.
-const Dir = "flows"
+const Dir = "process"
 
 // SufixoFluxo is the extension that marks a flow file.
-const FlowSuffix = ".flow.md"
+const FlowSuffix = ".process.md"
 
 // Next returns the VALID exits of a state — the heart of the feature.
 //
@@ -126,7 +126,7 @@ func ActionTitle(g *mapx.FlowGraph, action string) (string, bool) {
 	}
 	for _, s := range g.States {
 		if pre, _, ok := strings.Cut(s.Code, "-"); ok && pre == action {
-			// The action's file is `flows/actions/<name>.action.md`; the name is what the
+			// The action's file is `process/actions/<name>.action.md`; the name is what the
 			// reader recognises, not the code.
 			base := s.Flow
 			if i := strings.LastIndex(base, "/"); i >= 0 {
@@ -270,7 +270,7 @@ func FlowFile(g *mapx.FlowGraph, code string) (string, bool) {
 }
 
 // FlowName is the short name of a flow or action file: `worker` for
-// `anchors:flows/worker.flow.md`.
+// `anchors:process/worker.process.md`.
 func FlowName(path string) string {
 	base := path
 	if i := strings.LastIndex(base, "/"); i >= 0 {

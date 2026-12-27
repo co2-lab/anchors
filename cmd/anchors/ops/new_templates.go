@@ -23,7 +23,7 @@ var templates = map[string]template{
 	"test":    testTemplate,
 	"plan":    planTemplate,
 	"product": productTemplate,
-	"flow":    flowTemplate,
+	"process": flowTemplate,
 	"action":  actionTemplate,
 }
 
@@ -753,7 +753,7 @@ func productHeader(id, outPath string, _ *config.Comments) string {
 // formulário em vez de desenhar a ligação.
 var flowTemplate = template{
 	kind:     "flow",
-	ext:      ".flow.md",
+	ext:      ".process.md",
 	idField:  "code",
 	headerFn: productHeader,
 	sections: []section{

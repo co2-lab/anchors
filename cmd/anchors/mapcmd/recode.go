@@ -163,7 +163,7 @@ OLD may be given as a file of the unit: its code is read from the map.
 			mapPath := filepath.Join(absRoot, mapx.DefaultPath)
 			// O rebuild segue o do `map build`: carrega o mapa anterior e preserva o que
 			// os headers não contêm — carimbos e julgamentos das arestas que sobreviveram,
-			// e o grafo de FLUXO, que só o `flow build` preenche. Antes o recode
+			// e o grafo de FLUXO, que só o `process build` preenche. Antes o recode
 			// construía do zero e salvava: todo julgamento de IA e o fluxo inteiro sumiam
 			// em silêncio (medido: julgamentos 1→0, flow nil).
 			var perdidos string

@@ -555,6 +555,18 @@ func checkPluginOffered(root string) []Finding {
 // checkProcessFlows warns of a code in `process.before_plan` that no flow declares: the
 // project meant a step of its own before the plan, and the process skips it in silence.
 func checkProcessFlows(cfg *config.Config, root string) []Finding {
+	var out []Finding
+	// Process flows at the old place are not read: the project's steps would be skipped.
+	if root != "" {
+		if legacy := flowx.LegacyFiles(root); len(legacy) > 0 {
+			out = append(out, Finding{"process-flow-legacy", Warn, legacy[0].From, i18n.T("health.process_flow_legacy", len(legacy), legacy[0].From, legacy[0].To)})
+		}
+	}
+	return append(out, checkBeforePlanFlows(cfg, root)...)
+}
+
+// checkBeforePlanFlows warns of a code in `process.before_plan` that no flow declares.
+func checkBeforePlanFlows(cfg *config.Config, root string) []Finding {
 	codes := cfg.BeforePlanFlows()
 	if len(codes) == 0 || root == "" {
 		return nil

@@ -103,7 +103,7 @@ func TestModelKeysAreFixed(t *testing.T) {
 		v    any
 		want []string
 	}{
-		{"graph", graph, sorted("version", "generated_by", "nodes", "edges", "flow")},
+		{"graph", graph, sorted("version", "generated_by", "nodes", "edges", "process")},
 		{"edge", edge, sorted("from", "to", "judgments", "type", "origin", "method", "dep", "stamp")},
 		{"stamp", stamp, sorted("validated_from_rev", "validated_to_rev", "changed_at", "verdict", "gate")},
 		{"judgment", judgment, sorted("gate", "verdict", "validated_from_rev", "validated_to_rev", "changed_at")},

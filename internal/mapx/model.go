@@ -742,8 +742,8 @@ type Graph struct {
 	// inteira — um fluxo que não fosse campo seria apagado no `map build` seguinte, sem
 	// nada acusar.
 	//
-	// Quem o PREENCHE é o `flow build`; o `map build` apenas o preserva. Ver internal/flowx.
-	Flow *FlowGraph `yaml:"flow,omitempty"`
+	// Quem o PREENCHE é o `process build`; o `map build` apenas o preserva. Ver internal/flowx.
+	Flow *FlowGraph `yaml:"process,omitempty"`
 }
 
 // FlowGraph — os fluxos de trabalho dentro do mapa, em chave própria.

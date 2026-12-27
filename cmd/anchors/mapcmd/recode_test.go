@@ -134,7 +134,7 @@ func TestRecode_partialApplySaysHalfConverted(t *testing.T) {
 
 // The rebuild after --apply must keep what the map knew beyond the headers: the
 // judgments and stamps of the edges that survive, and the flow graph that only
-// `flow build` fills. It used to build the map from scratch, and a recode silently
+// `process build` fills. It used to build the map from scratch, and a recode silently
 // erased every AI judgment and the whole flow.
 func TestRecode_applyKeepsJudgmentsAndFlow(t *testing.T) {
 	t.Run("RCDEO-B06: Applying keeps the judgments, stamps and flow of the previous map", func(t *testing.T) {})
@@ -152,7 +152,7 @@ func TestRecode_applyKeepsJudgmentsAndFlow(t *testing.T) {
 	}
 	g.Edges[judged].Julgamentos = []mapx.Judgment{{Gate: "atomic", Verdict: "ok"}}
 	g.Edges[judged].Stamp = &mapx.Stamp{Verdict: "ok"}
-	g.Flow = &mapx.FlowGraph{States: []mapx.FlowState{{Code: "WORKR-T01", Title: "pull", Flow: "flows/w.flow.md"}}}
+	g.Flow = &mapx.FlowGraph{States: []mapx.FlowState{{Code: "WORKR-T01", Title: "pull", Flow: "process/w.process.md"}}}
 	// An edge between files that do not exist: the rebuild cannot keep it, and its judgment
 	// is lost — which the report must say.
 	g.Edges = append(g.Edges, mapx.Edge{From: "src/ghost.ts", To: "src/ghost.spec.md", Type: g.Edges[judged].Type,

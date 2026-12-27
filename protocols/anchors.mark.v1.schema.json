@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://anchors.co2lab.io/protocols/anchors.mark.v1.schema.json",
   "title": "anchors.mark.v1",
-  "description": "A declaration that a step of a card's work with no machine evidence was done, approved, blocked or reopened (`anchors flow mark`): one file under anchors.marks.d/, committed with the work. `anchors flow marks --json` lists them as {protocol: anchors.marks/v1, marks: [...]}.",
+  "description": "A declaration that a step of a card's work with no machine evidence was done, approved, blocked or reopened (`anchors process mark`): one file under anchors.marks.d/, committed with the work. `anchors process marks --json` lists them as {protocol: anchors.marks/v1, marks: [...]}.",
   "type": "object",
   "required": ["protocol", "id", "card", "step", "state", "by", "at"],
   "properties": {

@@ -1075,11 +1075,11 @@ func TestCheckProcessFlows(t *testing.T) {
 	if got := checkProcessFlows(&config.Config{}, root); got != nil {
 		t.Errorf("no process block, nothing said: %v", got)
 	}
-	if err := os.MkdirAll(filepath.Join(root, "flows"), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Join(root, "process"), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	flow := "<!-- @anchors\n  code: PROTO\n-->\n# Prototype\n\n### PROTO-T01 — approved\n\n> @terminal\n"
-	if err := os.WriteFile(filepath.Join(root, "flows", "proto.flow.md"), []byte(flow), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(root, "process", "proto.process.md"), []byte(flow), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	cfg := &config.Config{Process: &config.Process{BeforePlan: []string{"PROTO", "NOPEX"}}}
@@ -1436,4 +1436,21 @@ func TestCheckQueryDir(t *testing.T) {
 	if got := checkQueryDir(&config.Config{}, t.TempDir()); len(got) != 0 {
 		t.Errorf("not declared: %+v", got)
 	}
+}
+
+func TestCheckProcessFlows_legacy(t *testing.T) {
+	t.Run("DCTRO-B63: Process flows at the old place are warned", func(t *testing.T) {
+		root := t.TempDir()
+		os.MkdirAll(filepath.Join(root, "flows"), 0o755)
+		os.WriteFile(filepath.Join(root, "flows", "login.yaml"), []byte("e2e"), 0o644)
+		if got := checkProcessFlows(&config.Config{}, root); got != nil {
+			t.Errorf("an end-to-end script is not a process flow: %v", got)
+		}
+		os.WriteFile(filepath.Join(root, "flows", "work.flow.md"), []byte("w"), 0o644)
+		got := checkProcessFlows(&config.Config{}, root)
+		if len(got) != 1 || got[0].Check != "process-flow-legacy" || got[0].Severity != Warn ||
+			!strings.Contains(got[0].Detail, "process/work.process.md") || !strings.Contains(got[0].Detail, "anchors migrate") {
+			t.Errorf("one file at the old place: %+v", got)
+		}
+	})
 }

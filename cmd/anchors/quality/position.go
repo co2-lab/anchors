@@ -37,7 +37,7 @@ func newPositionCmd() *cobra.Command {
 		Long: `Computes, on each call and storing nothing, where the work on some files stands:
 
   step       the process step the latest journal run on these files was the work of,
-             and its ways out (anchors.flow/v1)
+             and its ways out (anchors.process/v1)
   units      for each unit of the files: the files the map is behind on, what the last
              check said of them — what bars by gate, what informs, what a waiver spared
              and by whom, the judgments that wait —, whether a file changed after that
@@ -196,7 +196,7 @@ func printPosition(p position.Position) {
 		for _, c := range s.Candidates {
 			fmt.Printf("  %s — %s  [%s]\n", c.Code, c.Title, c.Flow)
 			if len(s.Candidates) > 1 {
-				continue // several steps run the same command: `anchors flow next <step>` gives each one's exits
+				continue // several steps run the same command: `anchors process next <step>` gives each one's exits
 			}
 			for _, e := range c.Exits {
 				label := e.On
@@ -207,7 +207,7 @@ func printPosition(p position.Position) {
 			}
 		}
 		if len(s.Candidates) > 1 {
-			fmt.Println("  (the same command is the work of each; `anchors flow next <step>` gives its exits)")
+			fmt.Println("  (the same command is the work of each; `anchors process next <step>` gives its exits)")
 		}
 	} else {
 		fmt.Println("step: no journaled run touched these files yet")

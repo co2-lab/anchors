@@ -119,7 +119,7 @@ func marshalGraph(g *Graph) ([]byte, error) {
 	}
 	if g.Flow != nil {
 		flow, err := yaml.Marshal(struct {
-			Flow *FlowGraph `yaml:"flow,omitempty"`
+			Flow *FlowGraph `yaml:"process,omitempty"`
 		}{g.Flow})
 		if err != nil {
 			return nil, err

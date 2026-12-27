@@ -119,13 +119,13 @@ func TestStatesOfAndFlows_keepTheFileOrder(t *testing.T) {
 	t.Run("FLMDF-B03: States keep the file's order and flows are listed once", func(t *testing.T) {})
 	g := pieceProject(t)
 	var codes []string
-	for _, s := range StatesOf(g, "flows/f.flow.md") {
+	for _, s := range StatesOf(g, "process/f.process.md") {
 		codes = append(codes, s.Code)
 	}
 	if want := []string{"FLOWX-T03", "FLOWX-T01"}; !reflect.DeepEqual(codes, want) {
 		t.Errorf("StatesOf = %v, want the file order %v, never alphabetical", codes, want)
 	}
-	if got, want := Flows(g), []string{"flows/actions/check-it.action.md", "flows/f.flow.md"}; !reflect.DeepEqual(got, want) {
+	if got, want := Flows(g), []string{"process/actions/check-it.action.md", "process/f.process.md"}; !reflect.DeepEqual(got, want) {
 		t.Errorf("Flows = %v, want %v", got, want)
 	}
 }
@@ -133,10 +133,10 @@ func TestStatesOfAndFlows_keepTheFileOrder(t *testing.T) {
 func TestEntry_isTheFirstDeclaredStep(t *testing.T) {
 	t.Run("FLMDF-B04: The entry is the first declared step, never a result", func(t *testing.T) {})
 	g := pieceProject(t)
-	if s, ok := Entry(g, "flows/f.flow.md"); !ok || s.Code != "FLOWX-T03" {
+	if s, ok := Entry(g, "process/f.process.md"); !ok || s.Code != "FLOWX-T03" {
 		t.Errorf("Entry(flow) = %+v, %v; want FLOWX-T03", s, ok)
 	}
-	if s, ok := Entry(g, "flows/actions/check-it.action.md"); ok {
+	if s, ok := Entry(g, "process/actions/check-it.action.md"); ok {
 		t.Errorf("an action file declares only results and has no entry step, got %+v", s)
 	}
 }
@@ -176,19 +176,19 @@ func TestFlowFile_andUncovered(t *testing.T) {
 	t.Run("FLMDF-B12: A slot code that names no flow is unknown", func(t *testing.T) {})
 	g := &mapx.FlowGraph{
 		States: []mapx.FlowState{
-			{Code: "ACTNX-O01", Title: "done", Flow: "flows/actions/a.action.md"},
-			{Code: "INNER-T01", Title: "work", Flow: "flows/inner.flow.md"},
-			{Code: "INNER-T02", Title: "closed", Flow: "flows/inner.flow.md", Terminal: true},
-			{Code: "INNER-T03", Title: "dropped", Flow: "flows/inner.flow.md", Terminal: true},
-			{Code: "OUTER-T01", Title: "do the inner work", Flow: "flows/outer.flow.md", Fits: "INNER"},
-			{Code: "OUTER-T02", Title: "end", Flow: "flows/outer.flow.md", Terminal: true},
+			{Code: "ACTNX-O01", Title: "done", Flow: "process/actions/a.action.md"},
+			{Code: "INNER-T01", Title: "work", Flow: "process/inner.process.md"},
+			{Code: "INNER-T02", Title: "closed", Flow: "process/inner.process.md", Terminal: true},
+			{Code: "INNER-T03", Title: "dropped", Flow: "process/inner.process.md", Terminal: true},
+			{Code: "OUTER-T01", Title: "do the inner work", Flow: "process/outer.process.md", Fits: "INNER"},
+			{Code: "OUTER-T02", Title: "end", Flow: "process/outer.process.md", Terminal: true},
 		},
 		Transitions: []mapx.FlowTransition{
 			{From: "INNER-T01", To: "INNER-T02"},
 			{From: "OUTER-T01", To: "OUTER-T02", On: "INNER-T02"},
 		},
 	}
-	if f, ok := FlowFile(g, "INNER"); !ok || f != "flows/inner.flow.md" {
+	if f, ok := FlowFile(g, "INNER"); !ok || f != "process/inner.process.md" {
 		t.Errorf("INNER is a flow: %q %v", f, ok)
 	}
 	if _, ok := FlowFile(g, "ACTNX"); ok {
@@ -201,7 +201,7 @@ func TestFlowFile_andUncovered(t *testing.T) {
 	if got := UnknownSlotFlows(g, []string{"INNER", "NOPEX"}); !reflect.DeepEqual(got, []string{"NOPEX"}) {
 		t.Errorf("only NOPEX is unknown: %v", got)
 	}
-	if FlowName("anchors:flows/worker.flow.md") != "worker" || FlowName("flows/actions/check.action.md") != "check" {
+	if FlowName("anchors:process/worker.process.md") != "worker" || FlowName("process/actions/check.action.md") != "check" {
 		t.Error("the short name drops the folder and the suffix")
 	}
 }
@@ -210,10 +210,10 @@ func TestReturns(t *testing.T) {
 	t.Run("FLMDF-B13: The end of a fitted flow returns where it was fitted", func(t *testing.T) {})
 	g := &mapx.FlowGraph{
 		States: []mapx.FlowState{
-			{Code: "INNER-T01", Title: "closed", Flow: "flows/inner.flow.md", Terminal: true},
-			{Code: "OUTER-T01", Title: "do it", Flow: "flows/outer.flow.md", Fits: "INNER"},
-			{Code: "OUTER-T02", Title: "end", Flow: "flows/outer.flow.md", Terminal: true},
-			{Code: "ACTNX-O01", Title: "done", Flow: "flows/actions/a.action.md"},
+			{Code: "INNER-T01", Title: "closed", Flow: "process/inner.process.md", Terminal: true},
+			{Code: "OUTER-T01", Title: "do it", Flow: "process/outer.process.md", Fits: "INNER"},
+			{Code: "OUTER-T02", Title: "end", Flow: "process/outer.process.md", Terminal: true},
+			{Code: "ACTNX-O01", Title: "done", Flow: "process/actions/a.action.md"},
 		},
 		Transitions: []mapx.FlowTransition{{From: "OUTER-T01", To: "OUTER-T02", On: "INNER-T01"}},
 	}

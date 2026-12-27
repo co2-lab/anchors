@@ -213,6 +213,22 @@ running it again changes nothing.
 				}
 				mudou = true
 			}
+			// The process flows' old place: no format step — each run moves what is left.
+			flowMoves, err := flowx.RelocateLegacy(absRoot, dryRun)
+			if err != nil {
+				return err
+			}
+			for _, m := range flowMoves {
+				switch {
+				case m.To == "":
+					fmt.Printf("· %s stays: its new place is taken — reconcile the two by hand\n", m.From)
+				case dryRun:
+					fmt.Printf("✓ %s would be moved to %s (the process flows' new place)\n", m.From, m.To)
+				default:
+					fmt.Printf("✓ %s moved to %s (the process flows' new place)\n", m.From, m.To)
+				}
+			}
+			mudou = mudou || len(flowMoves) > 0
 			reports, err := migrateSpecDependencies(absRoot, cfg, dryRun)
 			if err != nil {
 				return err
@@ -243,7 +259,7 @@ running it again changes nothing.
 
 // migrateCodeLetters rewrites, in the project's versioned files, the codes whose letter a
 // migration step renamed. The units are found by what they are: a plan is a file of a
-// `kind: plan` layer, a flow a `.flow.md`, an action a `.action.md` — each by the code its
+// `kind: plan` layer, a flow a `.process.md`, an action a `.action.md` — each by the code its
 // header declares. Only those units' codes change: the same letter in a spec means
 // something else. Every versioned text file is read, because a phase is cited from specs'
 // `needs:`, a result from flows, and both from docs.

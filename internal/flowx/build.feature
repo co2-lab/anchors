@@ -2,7 +2,7 @@
 # @anchors
 #   code: BLFTB
 #   ref: FLBLF
-#   updated_at: 2026-12-22
+#   updated_at: 2026-12-27
 #   layer: feature
 
 @FLBLF
@@ -10,7 +10,7 @@ Feature: FlowBuild — assembling the work-flow graph from the project's flow an
 
   @FLBLF-B01 @unit-level
   Scenario: Actions then flows are read in a stable order, and no flows give no graph
-    Given a project with no "flows/" folder, and a project with the actions "b" and "a" and the flows "z" and "m"
+    Given a project with no "process/" folder, and a project with the actions "b" and "a" and the flows "z" and "m"
     When each flow graph is built
     Then the first has no graph and no error, and the second reads "a", "b", then "m", "z"
 
@@ -58,7 +58,7 @@ Feature: FlowBuild — assembling the work-flow graph from the project's flow an
 
   @FLBLF-E01 @unit-level
   Scenario: A flows folder, actions folder or flow file that cannot be read is an error
-    Given a project whose "flows" is a file, one whose "flows/actions" is a file, and ones with a flow file and an action file that cannot be read
+    Given a project whose "flows" is a file, one whose "process/actions" is a file, and ones with a flow file and an action file that cannot be read
     When each is built
     Then each build returns an error
 
@@ -85,3 +85,8 @@ Feature: FlowBuild — assembling the work-flow graph from the project's flow an
     When Anchors' own flows are loaded
     Then no link is dangling, no step is unreached, and no fitted flow's end is left without a way on
 
+  @FLBLF-B13 @unit-level
+  Scenario: The process flows at the old place are listed and moved to process/
+    Given a project with flows/work.flow.md, flows/actions/check.action.md and an end-to-end script flows/login.yaml
+    When the old place is listed and moved
+    Then the flow and the action go to process/, the script stays, and a second run finds nothing

@@ -60,7 +60,7 @@ func TestCatalogKindsAreAllBornByNew(t *testing.T) {
 		kinds = append(kinds, k)
 	}
 	sort.Strings(kinds)
-	if got := strings.Join(kinds, ","); got != "action,feature,flow,plan,product,spec,test" {
+	if got := strings.Join(kinds, ","); got != "action,feature,plan,process,product,spec,test" {
 		t.Fatalf("kinds = %s", got)
 	}
 	root := t.TempDir()

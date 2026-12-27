@@ -92,7 +92,7 @@ var terminalRE = regexp.MustCompile(`(?im)^\s*>?\s*@terminal\b`)
 // slotRE reads `@slot: <name>`: the step a project fills with flows of its own.
 var slotRE = regexp.MustCompile(`(?im)^\s*>?\s*@slot:\s*([a-z_]+)`)
 
-// Build scans the project's `flows/*.flow.md` and assembles the flow graph.
+// Build scans the project's `process/*.process.md` and assembles the flow graph.
 //
 // Separate from `mapx.Build` because it scans other files and produces other content — but
 // it writes into the SAME graph, under its own key. See `mapx.FlowGraph`.
@@ -100,9 +100,9 @@ func Build(root string) (*mapx.FlowGraph, error) {
 	dir := filepath.Join(root, Dir)
 	entries, err := os.ReadDir(dir)
 	if err != nil {
-		// A project with no `flows/` is not an error: it is a project that has not declared
+		// A project with no `process/` is not an error: it is a project that has not declared
 		// any flow yet. Any OTHER failure is: it used to be read as "no flow" too, and a
-		// `flows/` that could not be read gave an empty graph with nothing said.
+		// `process/` that could not be read gave an empty graph with nothing said.
 		if os.IsNotExist(err) {
 			return nil, nil
 		}

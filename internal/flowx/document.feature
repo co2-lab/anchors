@@ -2,7 +2,7 @@
 # @anchors
 #   code: DCMNC
 #   ref: FLDCF
-#   updated_at: 2026-12-22
+#   updated_at: 2026-12-27
 #   layer: feature
 
 @FLDCF
@@ -12,7 +12,7 @@ Feature: FlowDocument — the flows as a contract
   Scenario: The document names its protocol, fingerprint and process
     Given the flows a project follows, with the process flow
     When they are described
-    Then the document says anchors.flow/v1, the fingerprint and PROCS
+    Then the document says anchors.process/v1, the fingerprint and PROCS
 
   @FLDCF-B02 @unit-level
   Scenario: Flows and actions carry where they came from
@@ -46,7 +46,7 @@ Feature: FlowDocument — the flows as a contract
 
   @FLDCF-B07 @unit-level
   Scenario: The schema in protocols names every field the document writes
-    Given the schema anchors.flow.v1 and the document's types
+    Given the schema anchors.process.v1 and the document's types
     When their fields are compared
     Then each field written is in the schema and the schema names no other
 

@@ -18,7 +18,7 @@ down each step it was asked for.
 
     command     anchors check
     worktree    the root it ran in — the worktrees of a repository share one journal
-    steps       the process steps this command is the work of (anchors flow show --json)
+    steps       the process steps this command is the work of (anchors process show --json)
     files       the arguments and flag values that name a file of the project
     flags       the flags given, by NAME — never their values
     ref/commit  the branch and the commit
@@ -30,7 +30,7 @@ down each step it was asked for.
     session     ANCHORS_SESSION, the hosting session's id, the machine
 
 Summaries only: no file content, no commit message, no free text. A reader that needs
-more asks the command that knows (check --json, board --json, flow show --json).
+more asks the command that knows (check --json, board --json, process show --json).
 
 ## Where it lives
 

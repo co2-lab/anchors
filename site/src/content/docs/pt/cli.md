@@ -51,5 +51,5 @@ anchors watch
 - [**anchors doctor & audit**](/pt/docs/cli/commands/doctor/) — Raio-X do ecossistema, artefatos órfãos e auditoria de arquivos.
 - [**anchors map & impact**](/pt/docs/cli/commands/map/) — Grafo de dependências, raio de impacto e recodificação.
 - [**anchors init & new**](/pt/docs/cli/commands/init/) — Assistente de setup, descoberta de camadas e geração de artefatos.
-- [**anchors flow & queue**](/pt/docs/cli/commands/flow/) — Watcher em background, fila de tarefas e entregas autônomas.
+- [**anchors process & queue**](/pt/docs/cli/commands/flow/) — Watcher em background, fila de tarefas e entregas autônomas.
 - [**anchors freeze & thaw**](/pt/docs/cli/commands/freeze/) — Bloqueio de releases e congelamento de governança.

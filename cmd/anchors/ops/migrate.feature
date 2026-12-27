@@ -2,7 +2,7 @@
 # @anchors
 #   code: MGFTM
 #   ref: MGCMM
-#   updated_at: 2026-12-23
+#   updated_at: 2026-12-27
 #   layer: feature
 
 @MGCMM
@@ -169,3 +169,9 @@ Feature: MigrateCommand — the command the format error promises, bringing the 
     Given a project whose progress file is of format v1, with a demand on a plan of a known code
     When the migration runs dry, then for real, then again
     Then the dry run says it would convert and writes nothing, the run converts it naming the renames file, and the next run leaves it alone
+
+  @MGCMM-B23 @unit-level
+  Scenario: The migration moves the process flows to their new place
+    Given a project with flows/work.flow.md
+    When anchors migrate runs, first with --dry-run
+    Then the dry run moves nothing and says where it would go, and the run moves it to process/work.process.md

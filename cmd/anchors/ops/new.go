@@ -25,7 +25,7 @@ import (
 )
 
 // kindList names every kind of the catalog, sorted. The help and the refusal named 3 of
-// the 7 (spec, feature, test), hiding plan, product, flow and action; reading the catalog
+// the 7 (spec, feature, test), hiding plan, product, process and action; reading the catalog
 // keeps them from drifting again.
 func kindList() string {
 	kinds := make([]string, 0, len(templates))
@@ -65,7 +65,7 @@ identity already resolved:
 --out is mandatory: the artifact is born NEXT TO the unit it describes (the spec beside
 the code, the feature beside the spec) — never at the repository root.
 
-Kinds: ` + kindList() + `. A spec, plan, product, flow or action gets a new CODE
+Kinds: ` + kindList() + `. A spec, plan, product, process flow or action gets a new CODE
 (unique in the map); feature and test get a REF (pointing at the spec). Use --code to pin
 the identity by hand.`,
 		Args: cobra.MinimumNArgs(1),

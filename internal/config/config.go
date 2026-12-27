@@ -338,7 +338,7 @@ type Config struct {
 	Workflow *Workflow `yaml:"workflow,omitempty"`
 	// Process says where the project's own flows enter Anchors' process: `before_plan` lists
 	// the codes of the flows a project runs between adoption and the plan (a prototype, a
-	// validation with users), in order. See `anchors guide flow`.
+	// validation with users), in order. See `anchors guide process`.
 	Process *Process `yaml:"process,omitempty"`
 	// Journal is what the project says of the journal of its command runs (`anchors journal`):
 	// whether it is kept, the variable holding the id of the session that hosts the agent,

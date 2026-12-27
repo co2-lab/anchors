@@ -51,5 +51,5 @@ anchors watch
 - [**anchors doctor & audit**](/docs/cli/commands/doctor/) — Ecosystem health, orphaned artifacts, and single-file audits.
 - [**anchors map & impact**](/docs/cli/commands/map/) — Dependency DAG analysis, blast radius calculation, and code renaming.
 - [**anchors init & new**](/docs/cli/commands/init/) — Project setup wizard, layer discovery, and artifact scaffolding.
-- [**anchors flow & queue**](/docs/cli/commands/flow/) — Background watcher, task claiming, and autonomous stage deliveries.
+- [**anchors process & queue**](/docs/cli/commands/flow/) — Background watcher, task claiming, and autonomous stage deliveries.
 - [**anchors freeze & thaw**](/docs/cli/commands/freeze/) — Release baseline locking and security freezes.

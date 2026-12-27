@@ -35,7 +35,7 @@ var guideTitles = map[string]string{
 	"code":       "# Code guide",
 	"feature":    "# Feature guide",
 	"flag":       "# Feature flag guide",
-	"flow":       "# Flow guide",
+	"process":    "# Process guide",
 	"guide":      "# Guide guide",
 	"header":     "# Header guide",
 	"navigation": "# Navigation guide",
@@ -779,7 +779,7 @@ func TestGuideGuide_rulerAsksAgain(t *testing.T) {
 func TestEmbeddedGuides_byName(t *testing.T) {
 	t.Run("GVGDG-B46: The Anchors guides are handed to the gates by name", func(t *testing.T) {})
 	m := governance.EmbeddedGuides()
-	for _, name := range []string{"plan", "guidance", "flow", "product"} {
+	for _, name := range []string{"plan", "guidance", "process", "product"} {
 		if m[name] != guideOut(t, name) {
 			t.Errorf("%s is under the name its subcommand prints it", name)
 		}

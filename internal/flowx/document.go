@@ -11,7 +11,7 @@ import (
 )
 
 // Protocol is the contract of the flows as a reader outside Anchors sees them.
-const Protocol = "anchors.flow/v1"
+const Protocol = "anchors.process/v1"
 
 // ProcessCode is the flow every project follows: each of its steps fits a whole flow.
 const ProcessCode = "PROCS"
@@ -155,7 +155,7 @@ func describeStep(g *mapx.FlowGraph, s mapx.FlowState) DocStep {
 	return st
 }
 
-// StepDocument is what `flow next --json` answers: one step, the piece it fits and its exits.
+// StepDocument is what `process next --json` answers: one step, the piece it fits and its exits.
 type StepDocument struct {
 	Protocol    string  `json:"protocol"`
 	Fingerprint string  `json:"fingerprint"`

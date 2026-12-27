@@ -94,7 +94,7 @@ func TestBuild_terminalIsDeclared(t *testing.T) {
 	}
 }
 
-// A project with no `flows/` has not declared any flow — that is not an error.
+// A project with no `process/` has not declared any flow — that is not an error.
 func TestBuild_projectWithoutFlowsIsNotAnError(t *testing.T) {
 	t.Run("FLBLF-B01: Actions then flows are read in a stable order, and no flows give no graph", func(t *testing.T) {})
 	g, err := Build(t.TempDir())
@@ -210,7 +210,7 @@ func TestBuild_readsActionsThenFlowsSorted(t *testing.T) {
 	for _, s := range g.States {
 		files = append(files, s.Flow)
 	}
-	want := []string{"flows/actions/a.action.md", "flows/actions/b.action.md", "flows/m.flow.md", "flows/z.flow.md"}
+	want := []string{"process/actions/a.action.md", "process/actions/b.action.md", "process/m.process.md", "process/z.process.md"}
 	if strings.Join(files, ",") != strings.Join(want, ",") {
 		t.Errorf("read order = %v, want %v", files, want)
 	}
@@ -242,18 +242,18 @@ func TestBuild_aRoutedResultKeepsItsCondition(t *testing.T) {
 func TestBuild_aReadFailureIsAnError(t *testing.T) {
 	t.Run("FLBLF-E01: A flows folder, actions folder or flow file that cannot be read is an error", func(t *testing.T) {})
 	testkit.SkipWithoutPOSIXPermissions(t)
-	// flows/ exists but is a file: reading it fails with something other than "does not exist".
+	// process/ exists but is a file: reading it fails with something other than "does not exist".
 	root := t.TempDir()
 	os.WriteFile(filepath.Join(root, Dir), []byte("x"), 0o644)
 	if g, err := Build(root); err == nil {
-		t.Errorf("Build over an unreadable flows/ = %+v, nil; want the error", g)
+		t.Errorf("Build over an unreadable process/ = %+v, nil; want the error", g)
 	}
 
-	// flows/actions exists but is a file.
+	// process/actions exists but is a file.
 	root = projectWithFlow(t, destravar)
 	os.WriteFile(filepath.Join(root, ActionsDir), []byte("x"), 0o644)
 	if g, err := Build(root); err == nil {
-		t.Errorf("Build over an unreadable flows/actions/ = %+v, nil; want the error", g)
+		t.Errorf("Build over an unreadable process/actions/ = %+v, nil; want the error", g)
 	}
 
 	// A flow file that cannot be read: before, it was skipped and its states vanished.
@@ -285,15 +285,15 @@ func miniFlow(code, body string) string {
 func TestLoad_projectOverridesByCode(t *testing.T) {
 	t.Run("FLBLF-B09: The project's flows replace Anchors' by code and add to them", func(t *testing.T) {})
 	base := []source{
-		{DefaultPrefix + "flows/a.flow.md", miniFlow("AAAAA", "### AAAAA-T01 — from Anchors\n\n> @terminal\n")},
-		{DefaultPrefix + "flows/b.flow.md", miniFlow("BBBBB", "### BBBBB-T01 — b\n\n> @terminal\n")},
+		{DefaultPrefix + "process/a.process.md", miniFlow("AAAAA", "### AAAAA-T01 — from Anchors\n\n> @terminal\n")},
+		{DefaultPrefix + "process/b.process.md", miniFlow("BBBBB", "### BBBBB-T01 — b\n\n> @terminal\n")},
 	}
 	project := []source{
-		{"flows/mine.flow.md", miniFlow("AAAAA", "### AAAAA-T01 — from the project\n\n> @terminal\n")},
-		{"flows/c.flow.md", miniFlow("CCCCC", "### CCCCC-T01 — c\n\n> @terminal\n")},
+		{"process/mine.process.md", miniFlow("AAAAA", "### AAAAA-T01 — from the project\n\n> @terminal\n")},
+		{"process/c.process.md", miniFlow("CCCCC", "### CCCCC-T01 — c\n\n> @terminal\n")},
 	}
 	out := overlay(base, project)
-	if len(out) != 3 || out[0].rel != "flows/mine.flow.md" || out[1].rel != DefaultPrefix+"flows/b.flow.md" || out[2].rel != "flows/c.flow.md" {
+	if len(out) != 3 || out[0].rel != "process/mine.process.md" || out[1].rel != DefaultPrefix+"process/b.process.md" || out[2].rel != "process/c.process.md" {
 		t.Fatalf("the project's AAAAA replaces Anchors' in place and CCCCC comes after: %+v", out)
 	}
 	g := assemble(nil, out, Options{})
@@ -315,7 +315,7 @@ func TestLoad_projectOverridesByCode(t *testing.T) {
 // `@slot: <name>` marks the step a project fills.
 func TestBuild_readsTheSlot(t *testing.T) {
 	t.Run("FLBLF-B10: A step's slot is read from its section", func(t *testing.T) {})
-	states, _ := parse(miniFlow("PRCSS", "### PRCSS-T01 — before the plan\n\n> @slot: before_plan\n\n- `PRCSS-T02` when the project declares none\n\n### PRCSS-T02 — plan\n\n> @terminal\n"), "x.flow.md")
+	states, _ := parse(miniFlow("PRCSS", "### PRCSS-T01 — before the plan\n\n> @slot: before_plan\n\n- `PRCSS-T02` when the project declares none\n\n### PRCSS-T02 — plan\n\n> @terminal\n"), "x.process.md")
 	if len(states) != 2 || states[0].Slot != "before_plan" || states[1].Slot != "" {
 		t.Errorf("only the step that declares it has the slot: %+v", states)
 	}
@@ -324,9 +324,9 @@ func TestBuild_readsTheSlot(t *testing.T) {
 // The project's flows before the plan are chained into the slot.
 func TestLoad_fillsTheSlotWithTheProjectsFlows(t *testing.T) {
 	t.Run("FLBLF-B11: The project's flows before the plan fill the slot in order", func(t *testing.T) {})
-	procs := source{"flows/p.flow.md", miniFlow("PRCSS", "### PRCSS-T01 — before the plan\n\n> @slot: before_plan\n\n- `PRCSS-T02` when the project declares none\n\n### PRCSS-T02 — plan\n\n> @terminal\n")}
-	proto := source{"flows/proto.flow.md", miniFlow("PROTO", "### PROTO-T01 — sketch\n\n- `PROTO-T02` always\n\n### PROTO-T02 — approved\n\n> @terminal\n")}
-	valid := source{"flows/valid.flow.md", miniFlow("VALID", "### VALID-T01 — with users\n\n> @terminal\n")}
+	procs := source{"process/p.process.md", miniFlow("PRCSS", "### PRCSS-T01 — before the plan\n\n> @slot: before_plan\n\n- `PRCSS-T02` when the project declares none\n\n### PRCSS-T02 — plan\n\n> @terminal\n")}
+	proto := source{"process/proto.process.md", miniFlow("PROTO", "### PROTO-T01 — sketch\n\n- `PROTO-T02` always\n\n### PROTO-T02 — approved\n\n> @terminal\n")}
+	valid := source{"process/valid.process.md", miniFlow("VALID", "### VALID-T01 — with users\n\n> @terminal\n")}
 	has := func(g []string, want string) bool {
 		for _, x := range g {
 			if x == want {
@@ -378,4 +378,37 @@ func TestLoad_defaultFlowsAreWhole(t *testing.T) {
 	for _, u := range Uncovered(g) {
 		t.Errorf("%s fits a flow whose end %s it leads nowhere", u.Step, u.Terminal.Code)
 	}
+}
+
+func TestMoveLegacy(t *testing.T) {
+	t.Run("FLBLF-B13: The process flows at the old place are listed and moved to process/", func(t *testing.T) {
+		root := t.TempDir()
+		for rel, body := range map[string]string{"flows/work.flow.md": "w", "flows/actions/check.action.md": "c", "flows/login.yaml": "e2e"} {
+			p := filepath.Join(root, filepath.FromSlash(rel))
+			os.MkdirAll(filepath.Dir(p), 0o755)
+			os.WriteFile(p, []byte(body), 0o644)
+		}
+		want := []Relocation{{"flows/actions/check.action.md", "process/actions/check.action.md"}, {"flows/work.flow.md", "process/work.process.md"}}
+		if got := LegacyFiles(root); len(got) != 2 || got[0] != want[0] || got[1] != want[1] {
+			t.Fatalf("listed: %+v", got)
+		}
+		if _, err := RelocateLegacy(root, false); err != nil {
+			t.Fatal(err)
+		}
+		for rel, body := range map[string]string{"process/work.process.md": "w", "process/actions/check.action.md": "c", "flows/login.yaml": "e2e"} {
+			if b, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(rel))); err != nil || string(b) != body {
+				t.Errorf("%s: %q %v", rel, b, err)
+			}
+		}
+		if _, err := os.Stat(filepath.Join(root, "flows", "actions")); err == nil {
+			t.Error("the emptied actions folder stays")
+		}
+		if again := LegacyFiles(root); len(again) != 0 {
+			t.Errorf("a second run finds %v", again)
+		}
+		os.WriteFile(filepath.Join(root, "flows", "work.flow.md"), []byte("again"), 0o644)
+		if got, _ := RelocateLegacy(root, false); len(got) != 1 || got[0].To != "" {
+			t.Errorf("a taken place is left and reported: %+v", got)
+		}
+	})
 }

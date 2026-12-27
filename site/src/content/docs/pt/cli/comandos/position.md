@@ -11,7 +11,7 @@ Where the work on these files stands now: the step, what bars, what was waived, 
 Computes, on each call and storing nothing, where the work on some files stands:
 
   step       the process step the latest journal run on these files was the work of,
-             and its ways out (anchors.flow/v1)
+             and its ways out (anchors.process/v1)
   units      for each unit of the files: the files the map is behind on, what the last
              check said of them — what bars by gate, what informs, what a waiver spared
              and by whom, the judgments that wait —, whether a file changed after that

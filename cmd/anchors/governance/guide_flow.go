@@ -6,7 +6,11 @@ package governance
 
 // flowGuide é a régua do TRABALHO DIRIGIDO POR FLUXO — ações como peças, fluxos como
 // montagem. Este guia embutido casa com a versão do binário.
-const flowGuide = `# Flow guide (work driven by shape, not by memory)
+const flowGuide = `# Process guide (work driven by shape, not by memory)
+
+This guide is about PROCESS FLOWS: how the WORK goes, from adoption to a release. A
+product flow — how a product's doctrine runs end to end through its screens and services
+— is another thing, written in the doctrine ('anchors guide product').
 
 A document that says "what to do in case X" is INPUT: it requires whoever works to
 REMEMBER to consult it, CHOOSE right among the options, and NOT SKIP a step. Three
@@ -17,7 +21,7 @@ approaches for getting unstuck, with the two-attempts rule written on line 11 �
 dossier that opens by warning "five passes, each one re-aimed the previous one's
 target... two already sent a round to the wrong site".
 
-A FLOW inverts the burden. Instead of "here are eight approaches, choose", it answers
+A PROCESS FLOW inverts the burden. Instead of "here are eight approaches, choose", it answers
 "from here, the valid exits are these three". The rule stops depending on memory and
 becomes the only way out.
 
@@ -26,8 +30,8 @@ the test" became 'unit-complete'), applied to the PROCESS.
 
 ## Two artifacts, and the difference is the whole idea
 
-  flows/actions/<name>.action.md    an ACTION — the puzzle piece
-  flows/<name>.flow.md              a FLOW — the assembly
+  process/actions/<name>.action.md    an ACTION — the puzzle piece
+  process/<name>.process.md           a PROCESS FLOW — the assembly
 
 An ACTION declares WHAT IT DOES and WHICH RESULTS it offers. It deliberately does not
 know who comes next, and that is what makes it reusable: 'map build' is a step of the
@@ -113,10 +117,10 @@ follows, from an empty folder to a release.
 
 A step can fit a FLOW as it fits an action: its results are the fitted flow's end steps
 (the ones that declare ` + "`> @terminal`" + `), and the step must lead each of them on —
-'flow build' names an end left without a way on.
+'process build' names an end left without a way on.
 
 A project REPLACES one of Anchors' flows or actions by writing its own file with the same
-code in the header under 'flows/', and ADDS flows of its own beside them. A new version of
+code in the header under 'process/', and ADDS flows of its own beside them. A new version of
 Anchors improves the flows it carries in every project at once; a project's own file
 stays its own.
 
@@ -158,21 +162,21 @@ What nothing can deduce is declared, and nothing else:
 
     [spec-follows-code@<CODE>: why]   in the commit message: a rule changed to match the code
     [fix-turn: what the check said]   in the commit message: fixing, not new work
-    anchors flow mark <card> <step> --done|--approved|--blocked|--reopen --by <who> [--evidence <link>]
+    anchors process mark <card> <step> --done|--approved|--blocked|--reopen --by <who> [--evidence <link>]
                                       a step with no machine evidence: a prototype approved
 
 A mark is one file under anchors.marks.d/, committed with the work, so two branches never
-conflict on it; the newest of a card's step is its state (` + "`anchors flow marks`" + `), and
+conflict on it; the newest of a card's step is its state (` + "`anchors process marks`" + `), and
 ` + "`anchors position --card`" + ` carries it. A pause waiting for a person or another machine is
 the stalled flow's (TRAVA): escalate, decided, unblock.
 
 ## The commands
 
-    anchors flow build                    check Anchors' flows and the project's, and write the graph into the map
-    anchors flow show <flow>              draw it (--mermaid for boxes and arrows)
-    anchors flow next <step>              the VALID exits from here — the one that drives
+    anchors process build                    check Anchors' flows and the project's, and write the graph into the map
+    anchors process show <flow>              draw it (--mermaid for boxes and arrows)
+    anchors process next <step>              the VALID exits from here — the one that drives
 
-'flow build' reports the RESULTS no flow handles. It is the finding the puzzle shape
+'process build' reports the RESULTS no flow handles. It is the finding the puzzle shape
 makes possible and a linear drawing hides: an action declares everything it can answer,
 and a result nobody routes is a hole — whoever gets it improvises, which is the whole
 problem.
@@ -182,9 +186,9 @@ What it must not do is not know.
 
 ## Where the flow lives
 
-'flow show' and 'flow next' read the flows at the moment — Anchors' own and the
-project's — so a project that never ran 'flow build' follows the process all the same.
-'flow build' also writes the graph into the map ('anchors.graph.yaml'), under its own
+'process show' and 'process next' read the flows at the moment — Anchors' own and the
+project's — so a project that never ran 'process build' follows the process all the same.
+'process build' also writes the graph into the map ('anchors.graph.yaml'), under its own
 'flow:' key — one graph, two contents that do not mix. The map links ARTIFACTS and is what 'impact' walks; a process state is
 nobody's artifact, and crossing it would have 'impact' answer that changing a file
 affects a decision.

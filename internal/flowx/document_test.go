@@ -14,9 +14,9 @@ import (
 )
 
 func docFixture(opt Options) *Reading {
-	act := source{DefaultPrefix + "flows/actions/check.action.md", "<!-- @anchors\n  code: ACHCK\n-->\n# Action: `anchors check` — confront\n\n### ACHCK-O01 — PROMOTABLE: nothing bars\n\nSuggests: close the task\n\n### ACHCK-O02 — BARRED: a gate failed\n"}
-	inner := source{"flows/inner.flow.md", miniFlow("INNER", "### INNER-T01 — confront\n\nFits: `ACHCK`\n\n- `ACHCK-O01` PROMOTABLE → `INNER-T02`\n- `ACHCK-O02` BARRED → `INNER-T03`\n\n### INNER-T02 — closed\n\n> @terminal\n\n### INNER-T03 — lost\n")}
-	procs := source{DefaultPrefix + "flows/process.flow.md", miniFlow("PROCS", "### PROCS-T01 — the work\n\nFits: `INNER`\n\n- `INNER-T02` CLOSED → `PROCS-T02`\n\n### PROCS-T02 — missing piece\n\nFits: `NOPEX`\n\n> @terminal\n")}
+	act := source{DefaultPrefix + "process/actions/check.action.md", "<!-- @anchors\n  code: ACHCK\n-->\n# Action: `anchors check` — confront\n\n### ACHCK-O01 — PROMOTABLE: nothing bars\n\nSuggests: close the task\n\n### ACHCK-O02 — BARRED: a gate failed\n"}
+	inner := source{"process/inner.process.md", miniFlow("INNER", "### INNER-T01 — confront\n\nFits: `ACHCK`\n\n- `ACHCK-O01` PROMOTABLE → `INNER-T02`\n- `ACHCK-O02` BARRED → `INNER-T03`\n\n### INNER-T02 — closed\n\n> @terminal\n\n### INNER-T03 — lost\n")}
+	procs := source{DefaultPrefix + "process/process.process.md", miniFlow("PROCS", "### PROCS-T01 — the work\n\nFits: `INNER`\n\n- `INNER-T02` CLOSED → `PROCS-T02`\n\n### PROCS-T02 — missing piece\n\nFits: `NOPEX`\n\n> @terminal\n")}
 	actions, flows := []source{act}, []source{inner, procs}
 	r := &Reading{Graph: assemble(actions, flows, opt), Fingerprint: "f"}
 	for _, list := range [][]source{actions, flows} {
@@ -92,7 +92,7 @@ func TestReadFingerprint(t *testing.T) {
 
 func TestFlowSchemaMatchesTheDocument(t *testing.T) {
 	t.Run("FLDCF-B07: The schema in protocols names every field the document writes", func(t *testing.T) {})
-	b, err := os.ReadFile(filepath.Join("..", "..", "protocols", "anchors.flow.v1.schema.json"))
+	b, err := os.ReadFile(filepath.Join("..", "..", "protocols", "anchors.process.v1.schema.json"))
 	if err != nil {
 		t.Fatal(err)
 	}

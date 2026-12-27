@@ -21,7 +21,7 @@ identity already resolved:
 --out is mandatory: the artifact is born NEXT TO the unit it describes (the spec beside
 the code, the feature beside the spec) — never at the repository root.
 
-Kinds: action, feature, flow, plan, product, spec, test. A spec, plan, product, flow or action gets a new CODE
+Kinds: action, feature, plan, process, product, spec, test. A spec, plan, product, process flow or action gets a new CODE
 (unique in the map); feature and test get a REF (pointing at the spec). Use --code to pin
 the identity by hand.
 ```

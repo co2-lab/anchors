@@ -35,7 +35,7 @@ type Position struct {
 	Units           []Unit    `json:"units"`
 	// OutsideMap are the files the map has no node for: new, or in no layer.
 	OutsideMap []string `json:"outsideMap,omitempty"`
-	// Marks are the newest mark of each step of the card (`anchors flow mark`): what a person
+	// Marks are the newest mark of each step of the card (`anchors process mark`): what a person
 	// declared of steps with no machine evidence.
 	Marks []declare.Mark `json:"marks,omitempty"`
 }

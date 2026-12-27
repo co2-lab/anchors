@@ -22,7 +22,7 @@ import (
 // defaultsFS carries the flows and actions every project follows: the process is Anchors'
 // rule, so it travels in the binary, and a new version improves it everywhere at once. A
 // project overrides a flow or an action by writing one with the same code under its own
-// `flows/`, and adds flows of its own beside them.
+// `process/`, and adds flows of its own beside them.
 //
 //go:embed all:defaults
 var defaultsFS embed.FS
@@ -70,7 +70,7 @@ func Load(root string, opt Options) (*mapx.FlowGraph, error) {
 
 // File is one flow or action file as the process reads it.
 type File struct {
-	Path    string // `anchors:flows/worker.flow.md` for Anchors' own, `flows/x.flow.md` for the project's
+	Path    string // `anchors:process/worker.process.md` for Anchors' own, `process/x.process.md` for the project's
 	Code    string // the code its header declares
 	Action  bool   // an action; otherwise a flow
 	Title   string // its first heading

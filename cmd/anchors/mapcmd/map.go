@@ -182,8 +182,8 @@ map's edges by co-location (file names) and by scenario code
 					mapx.FillOldEvidence(g, anterior, AtHeadReader(absRoot), cfg)
 					mapx.PreserveStamps(g, anterior)
 					// O FLUXO sobrevive ao rebuild do mapa, pela mesma razão dos carimbos e
-					// com um risco maior: quem o preenche é o `flow build`, que lê
-					// `flows/*.flow.md` — arquivos que o `map build` não varre.
+					// com um risco maior: quem o preenche é o `process build`, que lê
+					// `process/*.process.md` — arquivos que o `map build` não varre.
 					//
 					// Sem esta linha, rodar `map build` apagaria o grafo de fluxo inteiro e
 					// nada acusaria: o arquivo continuaria válido, só sem a chave. É o modo

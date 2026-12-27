@@ -679,10 +679,10 @@ the event waits in `.anchors/outbox` and `anchors doctor` says how many wait.
 ## `process` — your own steps before the plan
 
 Anchors carries the process every project follows as flows in the binary: adoption, the plan,
-the worker cycle, review, delivery and the pipeline (`anchors guide flow`, `anchors flow show
+the worker cycle, review, delivery and the pipeline (`anchors guide process`, `anchors process show
 process`). Between adoption and the plan each project has steps Anchors does not know — a
 prototype, a validation with the people who will use it. Write each as a flow of yours under
-`flows/`, and say where they go:
+`process/`, and say where they go:
 
 ```yaml
 process:
@@ -694,7 +694,7 @@ from the last one's to the plan. Without this block it goes straight from adopti
 A code no flow declares is skipped, and `anchors doctor` warns of it.
 
 To change one of Anchors' own flows, write a file with the same code in its header under
-`flows/`: yours replaces it.
+`process/`: yours replaces it.
 
 ## `journal` — one event for each command run
 
