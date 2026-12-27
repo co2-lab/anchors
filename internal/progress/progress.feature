@@ -267,3 +267,9 @@ Feature: DemandLedger — the project's progress file
     Given a tally at K02 on the base and ours, and on their side a new task at K02 with the tally at K03
     When the sides merge
     Then the new task stays with its weight under another id, and there is one judgment tally, with its weight
+
+  @DMLDD-B40 @unit-level
+  Scenario: Two tasks under one id of the base are both kept
+    Given a base task at K02 that each side moved to K03, putting its own new task at K02
+    When the sides merge
+    Then both new tasks stay, theirs under another id, and a title changed on one side only is merged as a rename

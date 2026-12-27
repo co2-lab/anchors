@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:cbe390608e881c5d — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:1553c7f182501de6 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -9079,6 +9079,8 @@ is what the test proves.
 - [A group's part of a plan says the progress of its tasks outside the stages](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B38`
 
 - [A tally is merged by its kind](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B39`
+
+- [Two tasks under one id of the base are both kept](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B40`
 
 - [A review is written as an entry](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them) `PSHRV-B01`
 

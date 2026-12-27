@@ -1588,3 +1588,30 @@ func TestMerge_tallyByKind(t *testing.T) {
 		t.Error(err)
 	}
 }
+
+func TestMerge_sameIDOtherWork(t *testing.T) {
+	t.Run("DMLDD-B40: Two tasks under one id of the base are both kept", func(t *testing.T) {})
+	side := func(second, third string) *File {
+		f := &File{}
+		d, _ := f.AddDemand("A", "")
+		_, _ = f.AddTask(d, "first", 1, false)
+		_, _ = f.AddTask(d, second, 2, false)
+		if third != "" {
+			_, _ = f.AddTask(d, third, 2, false)
+		}
+		return f
+	}
+	base := side("moved", "")
+	m := Merge(base, side("ours new", "moved"), side("theirs new", "moved"))
+	titles := map[string]int{}
+	for _, task := range m.AllTasks() {
+		titles[task.Title]++
+	}
+	if titles["ours new"] != 1 || titles["theirs new"] != 1 || titles["moved"] != 1 {
+		t.Errorf("both kept, the moved task once: %v\n%s", titles, Render(m))
+	}
+	renamed := Merge(base, side("moved, renamed", ""), side("moved", ""))
+	if n := len(renamed.AllTasks()); n != 2 || renamed.Task("AXXXX-K02").Title != "moved, renamed" {
+		t.Errorf("a rename on one side is the same task:\n%s", Render(renamed))
+	}
+}

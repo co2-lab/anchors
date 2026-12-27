@@ -1371,8 +1371,10 @@ func mergeDemand(bd, od, td *Demand) {
 				tt.ID = taskID(od.ID, tt.num)
 			}
 			add(ts, tt)
-		case bt == nil && ot.Title != tt.Title:
-			// Both sides created this id for different tasks: theirs takes the next one.
+		case ot.Title != tt.Title && (bt == nil || (bt.Title != ot.Title && bt.Title != tt.Title)):
+			// Both sides gave this id to different tasks — new on both, or each moved the base's
+			// task away and put its own here: theirs takes the next one. A title only one side
+			// changed from the base's is a rename, and stays the same task.
 			tt.num = nextTask()
 			tt.ID = taskID(od.ID, tt.num)
 			add(ts, tt)

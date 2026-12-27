@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:ade68e9894c9bd0f — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:72b6f48a845fdf77 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -10029,6 +10029,8 @@ in `layers/`.
 - [DMLDD-B38 — In the tree, a demand's part inside a group carries `own` as the demand does (DMLDD-B37), counted over only the demand's tasks of no stage that fall in the group, so a plan split across groups shows in each the work outside its stages that is there; a part with none of them carries no `own` (requested from a project). (`Tree`, `ownOf`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 - [DMLDD-B39 — In a merge a tally meets the other side's tally of the same kind, whatever id each gave it, and a task never meets a tally: a task of their side whose id is a tally's on ours — a branch added it before the tally took the next number — takes the next free number, so it stays with its weight and the demand keeps one tally of the kind. (`Merge`, `mergeDemand`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+
+- [DMLDD-B40 — When both sides hold an id of the base under titles that differ from each other and from the base's — each moved the base's task away and put its own there —, the two are different work: theirs takes the next free number and both stay. A title only one side changed from the base's is a rename of the same task, merged as one. (`mergeDemand`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 - [DMLDD-E01 — The file's content does not match its sum, or holds a line this unit does not write.](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
