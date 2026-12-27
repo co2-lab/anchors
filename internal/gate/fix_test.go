@@ -328,3 +328,35 @@ func TestFix_oneRunGivesNoCodeTwice(t *testing.T) {
 		seen[m[1]] = n.ID
 	}
 }
+
+func TestFixUpdatedAt_dateOnlyGoesBackToHead(t *testing.T) {
+	t.Run("FXIXX-B14: The fix gives a date-only change HEAD's date back", func(t *testing.T) {
+		dir := t.TempDir()
+		git := func(args ...string) {
+			t.Helper()
+			c := exec.Command("git", append([]string{"-C", dir}, args...)...)
+			c.Env = append(shell.WithoutRepoEnv(os.Environ()), "GIT_AUTHOR_DATE=2026-12-25T12:00:00", "GIT_COMMITTER_DATE=2026-12-25T12:00:00")
+			if out, err := c.CombinedOutput(); err != nil {
+				t.Skipf("git %v: %v %s", args, err, out)
+			}
+		}
+		git("init", "-q")
+		git("config", "user.email", "t@t.co")
+		git("config", "user.name", "t")
+		head := "<!-- @anchors\n  updated_at: 2026-12-25\n-->\nbody\n"
+		os.WriteFile(filepath.Join(dir, "a.md"), []byte(head), 0o644)
+		git("add", "a.md")
+		git("commit", "-q", "-m", "one")
+		dated := strings.Replace(head, "2026-12-25", "2026-12-26", 1)
+		os.WriteFile(filepath.Join(dir, "a.md"), []byte(dated), 0o644)
+		n := mapx.Node{ID: "a.md"}
+
+		if out, changed := fixUpdatedAt(dated, n, dir); !changed || out != head {
+			t.Errorf("HEAD's date back: changed=%v\n%s", changed, out)
+		}
+		today := strings.Replace(head, "2026-12-25", gitmeta.Today(), 1)
+		if _, changed := fixUpdatedAt(today, n, dir); changed {
+			t.Error("today's date, already written, is left as it is")
+		}
+	})
+}

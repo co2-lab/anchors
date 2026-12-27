@@ -10,7 +10,9 @@ package gitmeta
 import (
 	"bufio"
 	"encoding/json"
+	"fmt"
 	"io"
+	"math/bits"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -86,8 +88,8 @@ func AllCommitDates(root string) map[string]string {
 	if out, err := exec.Command("git", "-C", root, "rev-parse", "--show-toplevel").Output(); err == nil {
 		top = strings.TrimSpace(string(out))
 	}
-	// `commit-dates-2`: the answers kept before the history was simplified are not read again.
-	dir := filepath.Join(common, "anchors", "commit-dates-2")
+	// `commit-dates-3`: the answers kept before each file walked its own history are not read again.
+	dir := filepath.Join(common, "anchors", "commit-dates-3")
 	file := filepath.Join(dir, head+".json")
 	if b, err := os.ReadFile(file); err == nil {
 		var dates map[string]string
@@ -132,34 +134,212 @@ func pruneCommitDates(dir string, keep int) {
 }
 
 func allCommitDates(root string) map[string]string {
-	// `-c`: a merge lists the files it changed against every parent — a conflict resolved, a
-	// header the hook dated in it — as `git log -- <file>` counts it. Without it a merge lists
-	// nothing, and a file dated in a merge read the date of the commit before (reported from a project).
-	// A file that came from one side unchanged is not listed: its date is that side's commit.
-	// `-- :/`: the whole tree as the pathspec turns on git's history simplification, as
-	// `git log -- <file>` has it. A merge whose tree is one parent's follows that parent alone:
-	// a merge-back that keeps the branch's tree (`-s ours`) brings in no date from the other
-	// side's commits. Without it a squash reached only through the second parent dated
-	// thousands of files the branch never changed (reported from a project).
-	cmd := exec.Command("git", "-C", root, "log", "-c", "--format=D:%ad", "--date=short", "--name-only", "--", ":/")
-	out, err := cmd.Output()
-	if err != nil {
+	commits, ok := readCommits(root)
+	if !ok {
 		return map[string]string{}
 	}
-	dates := map[string]string{}
-	var cur string
+	return datesByFile(commits)
+}
+
+// THE DAY EACH FILE LAST CHANGED, AS `git log -1 -- <file>` HAS IT, FOR EVERY FILE AT ONCE.
+// One log of the whole history reads each commit, its parents and the files it changed; a
+// merge's files are read against each parent apart. Then each file walks the history git's
+// way for that one file: at a merge that kept the file as one parent had it, it follows that
+// parent alone; a merge that matches no parent changed the file itself — a conflict resolved,
+// a header dated in it. The first commit that changed it, in the log's order, gives its day.
+//
+// One log for the whole tree simplified by the TREE: a merge that kept develop's copy of a
+// file, among other changes from production, still walked production's side, and the file
+// took the day of production's commit — a day `git log -- <file>` does not give, that the
+// `updated-at-atual` gate charged and that `anchors touch` rightly refused to write: only
+// the date would have differed from HEAD (reported from a project). A merge-back that keeps
+// the branch's tree is the case where every file follows the first parent.
+
+// commitRow is one commit of the log: its day, its parents (indexes into the rows) and the
+// files it changed — against its parent; for a merge, against each parent in order.
+type commitRow struct {
+	date    string
+	parents []int
+	files   []int   // a commit with at most one parent
+	against [][]int // a merge: the files that differ from each parent
+}
+
+type commitLog struct {
+	rows  []commitRow
+	names []string // file index → path relative to the top
+}
+
+// readCommits reads the history from HEAD: one `git log` in date order (no parent before its
+// children), and one `git diff-tree` for every merge against each of its parents.
+func readCommits(root string) (commitLog, bool) {
+	var lg commitLog
+	ids := map[string]int{}
+	file := map[string]int{}
+	fileOf := func(p string) int {
+		i, ok := file[p]
+		if !ok {
+			i = len(lg.names)
+			file[p] = i
+			lg.names = append(lg.names, p)
+		}
+		return i
+	}
+	out, err := exec.Command("git", "-C", root, "log", "--date-order", "--no-renames", "--format=C %H %ad %P", "--date=short", "--name-only").Output()
+	if err != nil {
+		return lg, false
+	}
+	type parsed struct {
+		hash    string
+		parents []string
+	}
+	var pending []parsed
+	cur := -1
 	for _, line := range strings.Split(string(out), "\n") {
-		if strings.HasPrefix(line, "D:") {
-			cur = strings.TrimPrefix(line, "D:")
+		if strings.HasPrefix(line, "C ") {
+			f := strings.Fields(line[2:])
+			if len(f) < 2 {
+				cur = -1
+				continue
+			}
+			cur = len(lg.rows)
+			ids[f[0]] = cur
+			lg.rows = append(lg.rows, commitRow{date: f[1]})
+			pending = append(pending, parsed{f[0], f[2:]})
 			continue
 		}
-		f := strings.TrimSpace(line)
-		if f == "" || cur == "" {
+		p := strings.TrimSpace(line)
+		if p == "" || cur < 0 || len(pending[cur].parents) > 1 {
+			continue // a merge's names, if the log printed any, are read against each parent below
+		}
+		lg.rows[cur].files = append(lg.rows[cur].files, fileOf(p))
+	}
+	var pairs strings.Builder
+	for i, pr := range pending {
+		for _, h := range pr.parents {
+			if j, ok := ids[h]; ok {
+				lg.rows[i].parents = append(lg.rows[i].parents, j)
+			} else {
+				lg.rows[i].parents = append(lg.rows[i].parents, -1) // beyond a shallow clone's edge
+			}
+		}
+		if len(pr.parents) > 1 {
+			lg.rows[i].against = make([][]int, len(pr.parents))
+			for k, h := range pr.parents {
+				// A marker line is echoed by diff-tree as it is: an empty diff prints nothing else.
+				fmt.Fprintf(&pairs, "@ %d %d\n%s %s\n", i, k, h, pr.hash)
+			}
+		}
+	}
+	if pairs.Len() == 0 {
+		return lg, true
+	}
+	cmd := exec.Command("git", "-C", root, "diff-tree", "--stdin", "-r", "--no-renames", "--name-only")
+	cmd.Stdin = strings.NewReader(pairs.String())
+	dt, err := cmd.Output()
+	if err != nil {
+		return lg, false
+	}
+	row, k, header := -1, -1, false
+	for _, line := range strings.Split(string(dt), "\n") {
+		if strings.HasPrefix(line, "@ ") {
+			f := strings.Fields(line[2:])
+			row, k, header = -1, -1, true
+			if len(f) == 2 {
+				row, _ = strconv.Atoi(f[0])
+				k, _ = strconv.Atoi(f[1])
+			}
 			continue
 		}
-		if _, seen := dates[f]; !seen { // 1º aparecimento = commit mais recente
-			dates[f] = cur
+		if header { // the first line after a marker names the pair's first tree
+			header = false
+			continue
 		}
+		p := strings.TrimSpace(line)
+		if p == "" || row < 0 || row >= len(lg.rows) || k < 0 || k >= len(lg.rows[row].against) {
+			continue
+		}
+		lg.rows[row].against[k] = append(lg.rows[row].against[k], fileOf(p))
+	}
+	return lg, true
+}
+
+// datesByFile walks the history once, every file at a time: `live[c]` holds the files whose
+// own history reaches commit c without having met a change. The rows are in date order, no
+// parent before its children, so a commit's set is whole when it is read.
+func datesByFile(lg commitLog) map[string]string {
+	n := len(lg.names)
+	dates := map[string]string{}
+	if len(lg.rows) == 0 || n == 0 {
+		return dates
+	}
+	words := (n + 63) / 64
+	set := func(b []uint64, i int) { b[i/64] |= 1 << (uint(i) % 64) }
+	has := func(b []uint64, i int) bool { return b[i/64]&(1<<(uint(i)%64)) != 0 }
+	live := make([][]uint64, len(lg.rows))
+	all := make([]uint64, words)
+	for i := 0; i < n; i++ {
+		set(all, i)
+	}
+	live[0] = all
+	found := func(b []uint64, row int) {
+		for w, v := range b {
+			for v != 0 {
+				bit := v & -v
+				i := w*64 + bits.TrailingZeros64(v)
+				if _, seen := dates[lg.names[i]]; !seen {
+					dates[lg.names[i]] = lg.rows[row].date
+				}
+				v ^= bit
+			}
+		}
+	}
+	give := func(p int, b []uint64) {
+		if p < 0 || p >= len(live) {
+			return
+		}
+		if live[p] == nil {
+			live[p] = make([]uint64, words)
+		}
+		for w, v := range b {
+			live[p][w] |= v
+		}
+	}
+	for c, r := range lg.rows {
+		l := live[c]
+		live[c] = nil
+		if l == nil {
+			continue
+		}
+		if r.against == nil { // a commit with one parent, or none
+			changed := make([]uint64, words)
+			for _, f := range r.files {
+				if has(l, f) {
+					set(changed, f)
+				}
+			}
+			found(changed, c)
+			for w := range l {
+				l[w] &^= changed[w]
+			}
+			for _, p := range r.parents {
+				give(p, l)
+			}
+			continue
+		}
+		// A merge: each file follows the first parent it is the same as, and only it.
+		for k, p := range r.parents {
+			differs := make([]uint64, words)
+			for _, f := range r.against[k] {
+				set(differs, f)
+			}
+			same := make([]uint64, words)
+			for w := range l {
+				same[w] = l[w] &^ differs[w]
+				l[w] &^= same[w]
+			}
+			give(p, same)
+		}
+		found(l, c) // the same as no parent: the merge changed it
 	}
 	return dates
 }

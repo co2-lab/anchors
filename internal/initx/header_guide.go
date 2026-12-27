@@ -80,7 +80,8 @@ func RenderHeaderGuide(family string, moduleNames []string) string {
 	b.WriteString("  `anchors code fix --dry` lists the codes off the rules, and without `--dry` renames them).\n")
 	b.WriteString("- `updated_at:` — the day of the last change. Whoever changes it updates it; the gate\n")
 	b.WriteString("  `updated-at-atual` checks against git (year-month-day only) and `anchors check --fix`\n")
-	b.WriteString("  fixes it. Do NOT make up the date — let it match the commit.\n")
+	b.WriteString("  fixes it. Do NOT make up the date — let it match the commit. A file whose only change\n")
+	b.WriteString("  from HEAD is the date goes back to HEAD's (`git checkout HEAD -- <file>` or `--fix`).\n")
 	b.WriteString("- `layer:` — the layer; normally inferred from the path, declare it only to override.\n")
 	// A tag AGRUPA e nao e' confrontada; a doutrina de produto DECIDE e e' confrontada.
 	//

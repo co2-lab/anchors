@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:d1d47d0e54f35d4d — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:4982d6fc3866da6e — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 112 units and 1633 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 112 units and 1635 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APSPP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -1609,8 +1609,10 @@ repairs, and this unit is what it calls. It holds a registry of fixers, one per 
 no registered fixer is only reported, never repaired.
 
 Today the registry holds one fixer, for the `updated-at-atual` check. It rewrites only the date
-inside an existing field: the right date is today when the file has an uncommitted edit, and the
-date of its last commit otherwise. When there is no way to know the right date (no git, no commit
+inside an existing field: the right date is today when the file has an uncommitted edit, HEAD's
+date when its only difference from HEAD is that date (the content did not change, and
+`anchors touch` bumps no date alone), and the date of its last commit otherwise — the day
+`git log -1 -- <file>` gives, so a file a merge kept from one side takes that side's day. When there is no way to know the right date (no git, no commit
 and no edit) the file is left alone, because a guessed date would be worse than a stale one.
 
 The repair is driven by the gate's scope, not by its verdict: every node the gate applies to is
@@ -1643,6 +1645,8 @@ reported. Each repair written, or attempted and failed, is returned for the call
 - **FXIXX-B12** — Each repair says whether it added or removed lines (`LinesMoved`), so whoever carries the file's evidence knows whether the line-level signals still name the right lines.
 
 - **FXIXX-B13** — A run of the fixers that includes the date repair reads the repository's state once — the files with uncommitted changes and each file's last commit date —, and the date repair answers each file from it, with the same rule as one git question per file.
+
+- **FXIXX-B14** — The `updated-at-atual` fixer writes HEAD's date into a file whose only difference from HEAD is its own `updated_at`, as the gate asks; one already dated today is left as it is, and a file whose body changed still gets today's date.
 
 - **FXIXX-I01** — A repair replaces only the date inside the field; every other byte of the file stays as it was.
 
@@ -2172,6 +2176,8 @@ looked at.
 - **INCHN-B31** — The skeletons `anchors new` emits are born conforming: the spec passes the header and spec-sections rulers, and the feature and the test pass the header ruler.
 
 - **INCHN-B32** — When the share of a file's mutants killed by the time limit is above the gate's `timeout_ceiling` (0.2 by default), its mutation score is Pending as measured under load, whatever the score, and the verdict says to measure again first with fewer workers and with the test cache off — the usual causes are the tool's own parallelism and a time limit taken from a cached run —, and then with no time limit to learn how long a mutant takes; below the ceiling the score decides, and a failure says how many were killed by the time limit.
+
+- **INCHN-B51** — A file with uncommitted changes whose only difference from HEAD is its own `updated_at` fails `updated-at-atual` by HEAD's date, not by today's: the message names HEAD's date and the ways back to it (`anchors check --fix`, `git checkout HEAD -- <file>`), since `anchors touch` bumps no date alone; today's date, already written, passes, as the commit will make it true; a real edit is still owed today's date.
 
 - **INCHN-I01** — A check name that does not resolve NEVER approves. Approving would stamp green over a verification that never ran, and the project would read coverage where there is none.
 

@@ -5,6 +5,7 @@
 package gate
 
 import (
+	"github.com/co2-lab/anchors/internal/shell"
 	"github.com/co2-lab/anchors/internal/testkit"
 	"go/ast"
 	"go/parser"
@@ -2104,4 +2105,42 @@ func TestTestsPassNamesTheFailingLayer(t *testing.T) {
 	if got := failedByLayer(green); got != "" {
 		t.Fatalf("no failing layer names nothing, got %q", got)
 	}
+}
+
+func TestUpdatedAt_dateOnlyChangeGoesBackToHead(t *testing.T) {
+	t.Run("INCHN-B51: A file whose only change from HEAD is its updated_at is sent back to HEAD's date", func(t *testing.T) {
+		dir := t.TempDir()
+		git := func(args ...string) {
+			t.Helper()
+			c := exec.Command("git", append([]string{"-C", dir}, args...)...)
+			c.Env = append(shell.WithoutRepoEnv(os.Environ()), "GIT_AUTHOR_DATE=2026-12-25T12:00:00", "GIT_COMMITTER_DATE=2026-12-25T12:00:00")
+			if out, err := c.CombinedOutput(); err != nil {
+				t.Skipf("git %v: %v %s", args, err, out)
+			}
+		}
+		git("init", "-q")
+		git("config", "user.email", "t@t.co")
+		git("config", "user.name", "t")
+		head := "<!-- @anchors\n  updated_at: 2026-12-25\n-->\nbody\n"
+		os.WriteFile(filepath.Join(dir, "a.md"), []byte(head), 0o644)
+		git("add", "a.md")
+		git("commit", "-q", "-m", "one")
+		ForgetRunState()
+		dated := strings.Replace(head, "2026-12-25", "2026-12-26", 1)
+		os.WriteFile(filepath.Join(dir, "a.md"), []byte(dated), 0o644)
+		n := mapx.Node{ID: "a.md"}
+
+		v, msg := checkUpdatedAt(dated, n, dir)
+		if v != Fail || !strings.Contains(msg, "2026-12-25") || !strings.Contains(msg, "git checkout HEAD -- a.md") || strings.Contains(msg, "run `anchors touch`") {
+			t.Errorf("the date alone goes back to HEAD's, got %s: %s", v, msg)
+		}
+		today := strings.Replace(head, "2026-12-25", gitmeta.Today(), 1)
+		if v, msg := checkUpdatedAt(today, n, dir); v != Pass {
+			t.Errorf("today's date, already written, passes: %s %s", v, msg)
+		}
+		edited := dated + "more\n"
+		if v, msg := checkUpdatedAt(edited, n, dir); v != Fail || !strings.Contains(msg, gitmeta.Today()) {
+			t.Errorf("an edit of the body is owed today: %s %s", v, msg)
+		}
+	})
 }

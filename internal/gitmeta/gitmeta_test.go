@@ -629,7 +629,7 @@ func TestAllCommitDates_keptPerHead(t *testing.T) {
 			t.Fatalf("first read: %v", got)
 		}
 		head, _ := Commit(d, "HEAD")
-		kept := filepath.Join(d, ".git", "anchors", "commit-dates-2", head+".json")
+		kept := filepath.Join(d, ".git", "anchors", "commit-dates-3", head+".json")
 		if _, err := os.Stat(kept); err != nil {
 			t.Fatalf("the answer is kept: %v", err)
 		}
@@ -757,4 +757,36 @@ func TestCommitReader(t *testing.T) {
 	if b, ok := broken.Read("sub/a.md"); !ok || string(b) != "v1\nno newline at end" {
 		t.Errorf("a broken reader answers as AtCommit: %q %v", b, ok)
 	}
+}
+
+func TestAllCommitDates_keptFromOneSide(t *testing.T) {
+	t.Run("GTMTG-B25: A file a merge kept from one parent follows that parent alone", func(t *testing.T) {
+		d := gitRepo(t)
+		git := func(date string, args ...string) {
+			t.Helper()
+			c := exec.Command("git", append([]string{"-C", d}, args...)...)
+			c.Env = append(shell.WithoutRepoEnv(os.Environ()), "GIT_AUTHOR_DATE="+date+"T12:00:00", "GIT_COMMITTER_DATE="+date+"T12:00:00")
+			if out, err := c.CombinedOutput(); err != nil {
+				t.Fatalf("git %v: %v %s", args, err, out)
+			}
+		}
+		os.WriteFile(filepath.Join(d, "a.md"), []byte("updated_at: 2026-12-25\nbody"), 0o644)
+		commitOn(t, d, "2026-12-25", "base")
+		git("2026-12-25", "checkout", "-q", "-b", "production")
+		os.WriteFile(filepath.Join(d, "a.md"), []byte("updated_at: 2026-12-26\nbody"), 0o644)
+		os.WriteFile(filepath.Join(d, "p.txt"), []byte("p"), 0o644)
+		commitOn(t, d, "2026-12-26", "production")
+		git("2026-12-26", "checkout", "-q", "-")
+		os.WriteFile(filepath.Join(d, "dev.txt"), []byte("d"), 0o644)
+		commitOn(t, d, "2026-12-26", "develop")
+		git("2026-12-27", "merge", "-q", "--no-ff", "--no-commit", "production")
+		git("2026-12-27", "checkout", "HEAD", "--", "a.md")
+		commitOn(t, d, "2026-12-27", "merge")
+
+		got := AllCommitDates(d)
+		one, _ := LastCommitDate(d, "a.md")
+		if got["a.md"] != "2026-12-25" || one != "2026-12-25" || got["p.txt"] != "2026-12-26" || got["dev.txt"] != "2026-12-26" {
+			t.Errorf("kept from develop, brought from production: %v (one-file reader: %s)", got, one)
+		}
+	})
 }

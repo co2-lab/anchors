@@ -1,6 +1,6 @@
 <!-- @anchors
   code: FXIXX
-  updated_at: 2026-11-10
+  updated_at: 2026-12-27
   layer: gate
 -->
 # Fix — the self-healer that applies the mechanical, safe repairs of `check --fix`
@@ -15,8 +15,10 @@ repairs, and this unit is what it calls. It holds a registry of fixers, one per 
 no registered fixer is only reported, never repaired.
 
 Today the registry holds one fixer, for the `updated-at-atual` check. It rewrites only the date
-inside an existing field: the right date is today when the file has an uncommitted edit, and the
-date of its last commit otherwise. When there is no way to know the right date (no git, no commit
+inside an existing field: the right date is today when the file has an uncommitted edit, HEAD's
+date when its only difference from HEAD is that date (the content did not change, and
+`anchors touch` bumps no date alone), and the date of its last commit otherwise — the day
+`git log -1 -- <file>` gives, so a file a merge kept from one side takes that side's day. When there is no way to know the right date (no git, no commit
 and no edit) the file is left alone, because a guessed date would be worse than a stale one.
 
 The repair is driven by the gate's scope, not by its verdict: every node the gate applies to is
@@ -48,6 +50,7 @@ reported. Each repair written, or attempted and failed, is returned for the call
 | `FXIXX-B11` | `FixWithConfig` runs the fixers with the project's config, so the ones that read the code by the dialect — the dependency chain's — have it; the config is theirs only for that run. |
 | `FXIXX-B12` | Each repair says whether it added or removed lines (`LinesMoved`), so whoever carries the file's evidence knows whether the line-level signals still name the right lines. |
 | `FXIXX-B13` | A run of the fixers that includes the date repair reads the repository's state once — the files with uncommitted changes and each file's last commit date —, and the date repair answers each file from it, with the same rule as one git question per file. |
+| `FXIXX-B14` | The `updated-at-atual` fixer writes HEAD's date into a file whose only difference from HEAD is its own `updated_at`, as the gate asks; one already dated today is left as it is, and a file whose body changed still gets today's date. |
 
 ## Invariants
 

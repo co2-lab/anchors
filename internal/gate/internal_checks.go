@@ -454,7 +454,17 @@ func checkUpdatedAt(content string, n mapx.Node, root string) (Verdict, string) 
 		if declared == today {
 			return Pass, "" // atualizado para hoje (a alteração em curso)
 		}
-		return Fail, i18n.T("gate.updated_at.uncommitted_diff", declared, today, today)
+		// Only the date differs from HEAD: today is not owed — the content did not change, and
+		// `anchors touch` rightly bumps no date alone. Sending the author to it was a dead end
+		// (reported from a project): HEAD's date is the way back. The very content of HEAD is
+		// judged as HEAD is, by its last commit.
+		headDate, dateOnly := dateOnlyChange(content, root, n.ID)
+		switch {
+		case !dateOnly:
+			return Fail, i18n.T("gate.updated_at.uncommitted_diff", declared, today, today)
+		case headDate != declared:
+			return Fail, i18n.T("gate.updated_at.date_only", declared, headDate, headDate, n.ID)
+		}
 	}
 
 	// COMMITADO: compara com a data do último commit que tocou o arquivo (só o dia).
@@ -466,6 +476,20 @@ func checkUpdatedAt(content string, n mapx.Node, root string) (Verdict, string) 
 		return Fail, i18n.T("gate.updated_at.diff", declared, gitDate, gitDate)
 	}
 	return Pass, ""
+}
+
+// dateOnlyChange says whether `content` differs from the file at HEAD only by its
+// `updated_at`, and gives HEAD's date.
+func dateOnlyChange(content, root, rel string) (headDate string, ok bool) {
+	base, inHead := gitmeta.AtHead(root, rel)
+	if !inHead {
+		return "", false
+	}
+	m := updatedAtRE.FindStringSubmatch(base)
+	if m == nil || updatedAtRE.ReplaceAllString(base, "updated_at: ") != updatedAtRE.ReplaceAllString(content, "updated_at: ") {
+		return "", false
+	}
+	return m[1], true
 }
 
 // identidade no header: `code:` (posse — o dono, ex.: a spec) OU `ref:` (referência —

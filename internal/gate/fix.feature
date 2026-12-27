@@ -2,7 +2,7 @@
 # @anchors
 #   code: FXFTF
 #   ref: FXIXX
-#   updated_at: 2026-11-10
+#   updated_at: 2026-12-27
 #   layer: feature
 
 @FXIXX
@@ -111,3 +111,9 @@ Feature: Fix — the self-healer that applies the mechanical, safe repairs of `c
     Given a repository with committed and edited files carrying stale dates
     When the fixers run with the date repair
     Then each date is the one the per-file rule gives, from a single read of the repository
+
+  @FXIXX-B14 @unit-level
+  Scenario: The fix gives a date-only change HEAD's date back
+    Given a file committed dated the 25th whose header alone now says the 26th
+    When the fixer repairs it
+    Then the header says the 25th again, the file equals HEAD, and a file dated today is left alone

@@ -144,11 +144,20 @@ func fixUpdatedAt(content string, n mapx.Node, root string) (string, bool) {
 	if !sabido {
 		return content, false // sem git: não há data correta a apurar, e chutar seria pior
 	}
-	if mudou {
+	headDate, dateOnly := "", false
+	if mudou && content[m[2]:m[3]] != gitmeta.Today() {
+		headDate, dateOnly = dateOnlyChange(content, root, n.ID)
+	}
+	switch {
+	case dateOnly && headDate != content[m[2]:m[3]]:
+		// Only the date differs from HEAD: HEAD's date, as the gate asks. Today, already
+		// written, the commit will make true.
+		correct = headDate
+	case mudou && !dateOnly:
 		correct = gitmeta.Today()
-	} else if hasDate {
+	case hasDate:
 		correct = lastDate
-	} else {
+	default:
 		return content, false // sem commit e sem edição — nada a comparar
 	}
 	// m[2]:m[3] é o grupo capturado (a data). Substitui só ela se diverge.

@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:7c2c3c4d6a7a5d17 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:c19f64fcf76e2bfb — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -6114,6 +6114,8 @@ in `layers/`.
 
 - [FXIXX-B13 — A run of the fixers that includes the date repair reads the repository's state once — the files with uncommitted changes and each file's last commit date —, and the date repair answers each file from it, with the same rule as one git question per file.](layers/gate.md#fxixx--fix--the-self-healer-that-applies-the-mechanical-safe-repairs-of-check---fix)
 
+- [FXIXX-B14 — The `updated-at-atual` fixer writes HEAD's date into a file whose only difference from HEAD is its own `updated_at`, as the gate asks; one already dated today is left as it is, and a file whose body changed still gets today's date.](layers/gate.md#fxixx--fix--the-self-healer-that-applies-the-mechanical-safe-repairs-of-check---fix)
+
 - [FXIXX-I01 — A repair replaces only the date inside the field; every other byte of the file stays as it was.](layers/gate.md#fxixx--fix--the-self-healer-that-applies-the-mechanical-safe-repairs-of-check---fix)
 
 - [FXIXX-X01 — Does not create a missing `updated_at` field; it only corrects the value of one that exists.](layers/gate.md#fxixx--fix--the-self-healer-that-applies-the-mechanical-safe-repairs-of-check---fix)
@@ -6469,6 +6471,8 @@ in `layers/`.
 - [INCHN-B31 — The skeletons `anchors new` emits are born conforming: the spec passes the header and spec-sections rulers, and the feature and the test pass the header ruler.](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function)
 
 - [INCHN-B32 — When the share of a file's mutants killed by the time limit is above the gate's `timeout_ceiling` (0.2 by default), its mutation score is Pending as measured under load, whatever the score, and the verdict says to measure again first with fewer workers and with the test cache off — the usual causes are the tool's own parallelism and a time limit taken from a cached run —, and then with no time limit to learn how long a mutant takes; below the ceiling the score decides, and a failure says how many were killed by the time limit.](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function)
+
+- [INCHN-B51 — A file with uncommitted changes whose only difference from HEAD is its own `updated_at` fails `updated-at-atual` by HEAD's date, not by today's: the message names HEAD's date and the ways back to it (`anchors check --fix`, `git checkout HEAD -- <file>`), since `anchors touch` bumps no date alone; today's date, already written, passes, as the commit will make it true; a real edit is still owed today's date.](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function)
 
 - [INCHN-I01 — A check name that does not resolve NEVER approves. Approving would stamp green over a verification that never ran, and the project would read coverage where there is none.](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function)
 
@@ -9031,6 +9035,8 @@ in `layers/`.
 - [GTMTG-B19 — The paths each file had before are read from the renames git finds in the history of HEAD, followed back to the first, with the moves since HEAD, newest first; read once per root and HEAD, none outside git or before a first commit. (`PastPaths`)](layers/infra.md#gtmtg--gitmeta--what-git-knows-about-the-files-last-commit-dates-pending-changes-head-dirty-count)
 
 - [GTMTG-B20 — The bulk reader simplifies the history as the one-file reader does: a merge whose tree is one parent's follows that parent alone, so a merge-back that keeps the branch's tree brings in no date from the commits only the other side has. A squash reached through the second parent dated thousands of files the branch never changed. (`AllCommitDates`)](layers/infra.md#gtmtg--gitmeta--what-git-knows-about-the-files-last-commit-dates-pending-changes-head-dirty-count)
+
+- [GTMTG-B25 — Each file walks the history as the one-file reader walks it for that file alone: a merge that kept the file as one parent had it follows that parent only, even when the merge's tree matches neither parent, so a file the merge kept from develop does not take the day of a commit that only production's side has; the bulk reader and `git log -1 -- <file>` give the same day. (`AllCommitDates`)](layers/infra.md#gtmtg--gitmeta--what-git-knows-about-the-files-last-commit-dates-pending-changes-head-dirty-count)
 
 - [GTMTG-X01 — The dirty count never answers 0 when it could not count: outside a repository or without git it answers a negative number.](layers/infra.md#gtmtg--gitmeta--what-git-knows-about-the-files-last-commit-dates-pending-changes-head-dirty-count)
 

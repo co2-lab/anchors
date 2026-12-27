@@ -22,8 +22,10 @@ repairs, and this unit is what it calls. It holds a registry of fixers, one per 
 no registered fixer is only reported, never repaired.
 
 Today the registry holds one fixer, for the `updated-at-atual` check. It rewrites only the date
-inside an existing field: the right date is today when the file has an uncommitted edit, and the
-date of its last commit otherwise. When there is no way to know the right date (no git, no commit
+inside an existing field: the right date is today when the file has an uncommitted edit, HEAD's
+date when its only difference from HEAD is that date (the content did not change, and
+`anchors touch` bumps no date alone), and the date of its last commit otherwise — the day
+`git log -1 -- <file>` gives, so a file a merge kept from one side takes that side's day. When there is no way to know the right date (no git, no commit
 and no edit) the file is left alone, because a guessed date would be worse than a stale one.
 
 The repair is driven by the gate's scope, not by its verdict: every node the gate applies to is

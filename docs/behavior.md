@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:d605c64d5d058bc3 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:cdd12376970f94eb — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -5510,6 +5510,8 @@ is what the test proves.
 
 - [The date repair answers each file from one snapshot of the repository](layers/gate.md#fxixx--fix--the-self-healer-that-applies-the-mechanical-safe-repairs-of-check---fix) `FXIXX-B13`
 
+- [The fix gives a date-only change HEAD's date back](layers/gate.md#fxixx--fix--the-self-healer-that-applies-the-mechanical-safe-repairs-of-check---fix) `FXIXX-B14`
+
 - [The flag gates skip what is not a flag, and a flag with no scenario](layers/gate.md#flscf--flagscenarios--the-scenarios-a-feature-flag-declares-are-written-complete-cited-and-tested) `FLSCF-B01`
 
 - [A flag whose every condition is in the grammar passes](layers/gate.md#flscf--flagscenarios--the-scenarios-a-feature-flag-declares-are-written-complete-cited-and-tested) `FLSCF-B02`
@@ -5853,6 +5855,8 @@ is what the test proves.
 - [Only a check of the file's own text is listed as one](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function) `INCHN-B48`
 
 - [A failure ingested in another layer names the layer](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function) `INCHN-B49`
+
+- [A file whose only change from HEAD is its updated_at is sent back to HEAD's date](layers/gate.md#inchn--internalchecks--the-registry-that-routes-a-declared-check-name-to-a-function) `INCHN-B51`
 
 - [An artifact that is not code leaves without a verdict](layers/gate.md#lybnl--layerboundary--a-layer-does-not-reach-what-is-not-its-own) `LYBNL-B01`
 
@@ -8171,6 +8175,8 @@ is what the test proves.
 - [The paths a file had before are read from the history and the moves since HEAD](layers/infra.md#gtmtg--gitmeta--what-git-knows-about-the-files-last-commit-dates-pending-changes-head-dirty-count) `GTMTG-B19`
 
 - [Many files are read as a commit has them through one process](layers/infra.md#gtmtg--gitmeta--what-git-knows-about-the-files-last-commit-dates-pending-changes-head-dirty-count) `GTMTG-B24`
+
+- [A file a merge kept from one parent follows that parent alone](layers/infra.md#gtmtg--gitmeta--what-git-knows-about-the-files-last-commit-dates-pending-changes-head-dirty-count) `GTMTG-B25`
 
 - [Only an administrator whose protection spares administrators can bypass it](layers/infra.md#aprcp--approvalreachable--the-doctor-says-when-the-required-approval-can-never-be-given-and-how-to-get-out) `APRCP-B01`
 

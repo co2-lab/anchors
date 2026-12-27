@@ -1,6 +1,6 @@
 <!-- @anchors
   code: GTMTG
-  updated_at: 2026-12-17
+  updated_at: 2026-12-27
   layer: infra
 -->
 # GitMeta — what git knows about the files: last commit dates, pending changes, HEAD, dirty count
@@ -59,6 +59,7 @@ snapshot that never existed.
 | `GTMTG-B18` | A merge commit counts, in the bulk reader, for the files it changed against every parent — a conflict resolved, a header dated in the merge —, as the one-file reader counts it; a file that came from one side unchanged keeps the day of that side's commit. (`AllCommitDates`) |
 | `GTMTG-B19` | The paths each file had before are read from the renames git finds in the history of HEAD, followed back to the first, with the moves since HEAD, newest first; read once per root and HEAD, none outside git or before a first commit. (`PastPaths`) |
 | `GTMTG-B20` | The bulk reader simplifies the history as the one-file reader does: a merge whose tree is one parent's follows that parent alone, so a merge-back that keeps the branch's tree brings in no date from the commits only the other side has. A squash reached through the second parent dated thousands of files the branch never changed. (`AllCommitDates`) |
+| `GTMTG-B25` | Each file walks the history as the one-file reader walks it for that file alone: a merge that kept the file as one parent had it follows that parent only, even when the merge's tree matches neither parent, so a file the merge kept from develop does not take the day of a commit that only production's side has; the bulk reader and `git log -1 -- <file>` give the same day. (`AllCommitDates`) |
 
 ## Constraints
 

@@ -530,6 +530,7 @@
   "error": "erro",
   "gate.updated_at.no_git": "sem repositório git — o updated_at não tem contra o que ser conferido",
   "gate.updated_at.uncommitted_diff": "updated_at do header (%s) ≠ hoje (%s), e o arquivo tem alterações não-commitadas — atualize para o dia da alteração (%s), ou rode `anchors touch` (todos os arquivos alterados) / `anchors check --fix`.",
+  "gate.updated_at.date_only": "o updated_at do header (%s) é a única diferença do HEAD, que tem %s — o conteúdo não mudou, e o `anchors touch` não muda só a data. Volte para %s (o `anchors check --fix` escreve, ou `git checkout HEAD -- %s`).",
   "gate.updated_at.no_commit": "arquivo sem commit no git (novo/untracked) — nada a comparar",
   "gate.updated_at.diff": "updated_at do header (%s) ≠ data do último commit (%s). Atualize para %s (ou rode `anchors check --fix`).",
   "gate.header.binary": "arquivo binário — a identidade está no nome, não em cabeçalho",

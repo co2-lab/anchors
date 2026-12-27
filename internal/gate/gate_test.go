@@ -1256,19 +1256,21 @@ func TestChangedSource_updatedAt(t *testing.T) {
 	}
 	run("add", ".")
 	run("commit", "-q", "-m", "one")
-	if err := os.WriteFile(filepath.Join(root, "a.ts"), []byte(src+"edited\n"), 0o644); err != nil {
+	// The gates read what the tree holds: the edit (HEAD's very content is judged by its commit).
+	edited := src + "edited\n"
+	if err := os.WriteFile(filepath.Join(root, "a.ts"), []byte(edited), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	n := mapx.Node{ID: "a.ts", Kind: mapx.KindCode}
-	if v, _ := checkUpdatedAt(src, n, root); v != Fail {
+	if v, _ := checkUpdatedAt(edited, n, root); v != Fail {
 		t.Errorf("asking the tree, an edit not dated today fails, got %v", v)
 	}
 	restore := SetChangedSource(func(string, string) (bool, bool) { return false, true })
-	if v, msg := checkUpdatedAt(src, n, root); v != Pass {
+	if v, msg := checkUpdatedAt(edited, n, root); v != Pass {
 		t.Errorf("a source that sees no change judges by the last commit, got %v: %s", v, msg)
 	}
 	restore()
-	if v, _ := checkUpdatedAt(src, n, root); v != Fail {
+	if v, _ := checkUpdatedAt(edited, n, root); v != Fail {
 		t.Errorf("restoring asks the tree again, got %v", v)
 	}
 }

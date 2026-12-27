@@ -2,7 +2,7 @@
 # @anchors
 #   code: ICFNT
 #   ref: INCHN
-#   updated_at: 2026-12-25
+#   updated_at: 2026-12-27
 #   layer: feature
 
 @INCHN
@@ -393,3 +393,9 @@ Feature: InternalChecks — the registry that routes a declared check name to a 
     Given a test failing in the backend layer and green in the unit layer, and a test failing in its only layer
     When tests-pass judges each
     Then the first names the backend layer, the unit layer's count and --layer backend, and the second keeps the plain count
+
+  @INCHN-B51 @unit-level
+  Scenario: A file whose only change from HEAD is its updated_at is sent back to HEAD's date
+    Given a file committed dated the 25th whose header alone now says the 26th
+    When `updated-at-atual` judges it
+    Then it fails naming the 25th and `git checkout HEAD --`, passes with today's date, and an edit of its body still asks for today

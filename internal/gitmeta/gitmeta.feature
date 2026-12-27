@@ -2,7 +2,7 @@
 # @anchors
 #   code: GTFTA
 #   ref: GTMTG
-#   updated_at: 2026-12-17
+#   updated_at: 2026-12-27
 #   layer: feature
 
 @GTMTG
@@ -163,3 +163,9 @@ Feature: GitMeta — what git knows about the files: last commit dates, pending 
     Given a repository whose first commit has a file and lacks another
     When a commit reader of the first commit reads both, the first twice
     Then the file comes as the commit has it each time, and the one it lacks has none
+
+  @GTMTG-B25 @unit-level
+  Scenario: A file a merge kept from one parent follows that parent alone
+    Given a file dated on the 25th on develop and only re-dated on the 26th on production, merged with develop's copy kept and production's other file brought in
+    When the bulk reader reads the dates
+    Then the kept file has develop's 25th, the other file production's 26th, as the one-file reader says
