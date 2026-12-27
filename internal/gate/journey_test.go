@@ -164,3 +164,20 @@ func TestJourney(t *testing.T) {
 		}
 	})
 }
+
+func TestJourney_decidedByALeg(t *testing.T) {
+	t.Run("JRNYO-B11: A journey's row may be decided by a product flow's leg", func(t *testing.T) {
+		root, g := journeyProject(t)
+		writeFile(t, root, "goals.doctrine.md", "<!-- @anchors\n  code: GOALS\n-->\n## Flow: f\n\nEntry: A\n\n| `GOALS-L01` | A | taps | end: x | `SEATS-B04` |\n")
+		g.Nodes = append(g.Nodes, mapx.Node{ID: "goals.doctrine.md", Kind: mapx.KindProduct, Code: "GOALS"})
+		doc := mapx.Node{ID: "invites.doctrine.md", Kind: mapx.KindProduct, Code: "INVTJ"}
+		j := "## Journey: j\n\nDimensions:\n- account: none\n\n| `INVTJ-J01` | account=none | `GOALS-L01` |\n"
+		if v, msg := checkJourneyDecided(j, doc, root, g, nil); v != Pass {
+			t.Errorf("decided by the leg: %v %s", v, msg)
+		}
+		missing := strings.Replace(j, "GOALS-L01", "GOALS-L09", 1)
+		if v, msg := checkJourneyDecided(missing, doc, root, g, nil); v != Fail || !strings.Contains(msg, "GOALS-L09") {
+			t.Errorf("a leg no flow has: %v %s", v, msg)
+		}
+	})
+}

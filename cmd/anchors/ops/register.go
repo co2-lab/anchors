@@ -28,6 +28,7 @@ func Register(root *cobra.Command) {
 	root.AddCommand(newSynthesizeCmd())
 	root.AddCommand(newCodeCmd())
 	root.AddCommand(newJourneyCmd())
+	root.AddCommand(newProductFlowCmd())
 	root.AddCommand(newGeneratedPathsCmd())
 	root.AddCommand(newBranchCmd())
 	root.AddCommand(newPipelineCmd())

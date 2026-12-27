@@ -306,6 +306,17 @@ func DefaultGates(chosen map[string]bool, projetoNovo bool) []config.Gate {
 			Check: "journey-proven", Blocking: config.Bool(false),
 			Measures: "every decided combination of a journey has a scenario tagged with its code",
 		})
+		for _, fg := range []struct{ name, measures string }{
+			{"flow-linked", "every step of a product flow names a unit of the map, and every leg between two screens follows a navigation the app has"},
+			{"flow-decided", "every leg of a product flow is decided by rules that exist; the doctrine's rules a step realizes and no leg names are a divergence"},
+			{"flow-complete", "a product flow reaches every step from its entry, ends, has no dead end, and every navigation out of its screens is a leg or said to be out of it"},
+			{"flow-proven", "every leg of a product flow has a scenario tagged with its code"},
+		} {
+			gates = append(gates, config.Gate{
+				Name: fg.name, ID: fg.name, On: []string{"product"},
+				Check: fg.name, Blocking: config.Bool(false), Measures: fg.measures,
+			})
+		}
 		gates = append(gates, config.Gate{
 			Name: "doctrine-realized", ID: "doctrine-realized", On: []string{"product"},
 			Check: "doctrine-realized", Blocking: config.Bool(false),

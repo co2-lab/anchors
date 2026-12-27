@@ -130,6 +130,49 @@ that decide it, or said to be impossible. Its rows carry the letter ` + "`J`" + 
 by themselves: the rules they name do. ` + "`anchors guide journey`" + ` explains how to write one,
 and ` + "`anchors journey plan <doctrine>`" + ` proposes the rows that are open.
 
+## Product flows: the doctrine end to end, every branch decided
+
+A journey decides combinations; it does not say the way through. A product flow does: from
+where the person comes in, step by step, through every branch, to where each way ends — and
+which rule decides each turn. It is a section of the doctrine:
+
+    ## Flow: checkout
+
+    Entry: CartScreen
+    Out of flow: HelpScreen, SettingsScreen
+
+    | Leg | Step | When | Next | Decided by |
+    | --- | --- | --- | --- | --- |
+    | CHKOT-L01 | CartScreen | pays | PaymentScreen | CARTS-A01 |
+    | CHKOT-L02 | PaymentScreen | the card is refused | end: nothing is charged | CHKOT-I01 |
+    | CHKOT-L03 | PaymentScreen | the card is accepted | ReceiptScreen | CHKOT-R02 |
+    | CHKOT-L04 | ReceiptScreen | closes | end: the order is placed | RCPTS-B01 |
+
+- A step is a screen — by its name, route or code — or any unit by its code (a service, a
+  job): a flow goes through what is not a screen too.
+- One row per LEG — one way out of one step. Several legs from the same step are its
+  branches. The next is another step, or ` + "`end: <outcome>`" + ` where that way finishes.
+- Each leg names the rules that decide it: the screen's Out rule that makes the move, and
+  the doctrine's rules that turn the flow there. Its code carries the letter ` + "`L`" + ` and,
+  like a journey's row, realizes nothing by itself: the rules it names do. A project that
+  declares ` + "`rule_types`" + ` adds ` + "`- { letter: L, term: Leg }`" + `.
+- ` + "`Out of flow:`" + ` lists the screens the flow's screens can reach and the flow leaves aside.
+
+The gates, informative by default (` + "`on: [product]`" + `):
+
+- ` + "`flow-linked`" + ` — every step names a unit of the map, and a leg between two screens
+  follows a navigation the app has (an Out row, or a navigation flag in the code);
+- ` + "`flow-decided`" + ` — every leg is decided by rules that exist; a rule of this doctrine that
+  a step's spec realizes and no leg names is a divergence: the flow passes through it and
+  does not say where it turns;
+- ` + "`flow-complete`" + ` — the entry reaches every leg, the flow ends, no step is a dead end,
+  and every navigation out of a screen of the flow is a leg or goes to a screen out of flow;
+- ` + "`flow-proven`" + ` — every leg has a scenario tagged ` + "`@<CODE>-L<NN>`" + `, end to end, from
+  the entry through the leg.
+
+The process flows — how the WORK goes, from adoption to a release — are another thing:
+` + "`anchors guide process`" + `.
+
 ## Freezes: what is kept as it is, recorded here
 
 A FREEZE keeps a part of the project as it is, by decision, until someone thaws it — and the

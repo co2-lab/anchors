@@ -399,3 +399,9 @@ Feature: Doctor — the global health check that hunts the systemic loose ends o
     Given a project with flows/work.flow.md and flows/login.yaml
     When the doctor checks the process flows
     Then it warns of one file at the old place, naming process/work.process.md and anchors migrate
+
+  @DCTRO-B64 @unit-level
+  Scenario: A doctrine with screens and no product flow is offered the draft
+    Given a project with a doctrine and a screen with an Out table, then the same with a flow, then with rule_types lacking L
+    When the doctor checks the product flows
+    Then the first is offered anchors flow plan with the entry, the second says nothing, the third warns of the letter

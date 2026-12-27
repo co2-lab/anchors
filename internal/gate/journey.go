@@ -314,6 +314,10 @@ func checkJourneyDecided(content string, n mapx.Node, root string, g *mapx.Graph
 		return pendingNoMap()
 	}
 	rules := definedRules(root, g)
+	// A row may name a product flow's leg: the combination is decided where the flow turns.
+	for c := range flowLegCodes(root, g) {
+		rules[c] = true
+	}
 	var findings []string
 	for _, j := range journeys {
 		name := j.Name

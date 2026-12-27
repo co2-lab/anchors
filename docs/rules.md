@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:6927c61978669a75 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:39c949ca3fff63e6 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -9274,6 +9274,8 @@ in `layers/`.
 
 - [DCTRO-B63 — Process flows or actions still at their old place under `flows/` are warned (`process-flow-legacy`, warn), counted, naming the first and where it goes: they are not read, and `anchors migrate` moves them to `process/`. Other files under `flows/` are not spoken of. (`checkProcessFlows`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
+- [DCTRO-B64 — A project with product doctrines and specs that declare an Out table, and no `## Flow:` in any doctrine, is informed (`product-flow-none`, info) with the command that drafts one — `anchors flow plan <the first doctrine> --entry <the first entry route>`. A project whose doctrines have flows and whose `rule_types` has no `L` is warned (`product-flow-letter`, warn) with the entry to add. With no doctrine, nothing is said. (`checkProductFlows`)](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
+
 - [DCTRO-I01 — A project with nothing wrong gives the doctor no warning: each check that finds nothing adds nothing.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
 
 - [DCTRO-X01 — Code without a spec is never reported.](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project)
@@ -11750,6 +11752,16 @@ in `layers/`.
 
 - [CDFXC-E01 — No map built](layers/spec.md#cdfxc--codefix--anchors-code-fix-every-code-that-leaves-anchors-rules-rewritten-into-the-one-they-give)
 
+### [FLPLF — FlowPlan — `anchors flow plan`: a product flow drafted from the app's navigation](layers/spec.md#flplf--flowplan--anchors-flow-plan-a-product-flow-drafted-from-the-apps-navigation)
+
+- [FLPLF-B01 — The command prints the flow section — its name (the entry's, or `--name`), `Entry:`, an `Out of flow:` to fill, and a row per proposed leg numbered after the doctrine's last `-L` and carrying its code: the Out action as its `when` (or a placeholder), `end: <outcome>` for an end, and the Out rule as what decides it (or a placeholder) —, then the doctrine's rules each step realizes, by step. (`flowPlanText`)](layers/spec.md#flplf--flowplan--anchors-flow-plan-a-product-flow-drafted-from-the-apps-navigation)
+
+- [FLPLF-B02 — A flow whose every navigation is already a leg says so.](layers/spec.md#flplf--flowplan--anchors-flow-plan-a-product-flow-drafted-from-the-apps-navigation)
+
+- [FLPLF-B03 — Without `--entry` the plan starts at the first route of `navigation.entry`.](layers/spec.md#flplf--flowplan--anchors-flow-plan-a-product-flow-drafted-from-the-apps-navigation)
+
+- [FLPLF-E01 — No `--entry` and no `navigation.entry`, or a doctrine that cannot be read.](layers/spec.md#flplf--flowplan--anchors-flow-plan-a-product-flow-drafted-from-the-apps-navigation)
+
 ### [JRPLJ — JourneyPlan — `anchors journey plan`: the rows that decide what a journey leaves open](layers/spec.md#jrplj--journeyplan--anchors-journey-plan-the-rows-that-decide-what-a-journey-leaves-open)
 
 - [JRPLJ-B01 — For each journey with open combinations, the command prints how many are open and the rows that decide them, numbered after the doctrine's last `-J` and carrying the doctrine's code, each fixing every dimension, the last column left to decide. (`journeyPlanText`)](layers/spec.md#jrplj--journeyplan--anchors-journey-plan-the-rows-that-decide-what-a-journey-leaves-open)
@@ -11846,6 +11858,8 @@ in `layers/`.
 
 - [JRNYO-B10 — The catalog holds both gates for product doctrines, informative.](layers/spec.md#jrnyo--journey--the-combinations-no-single-unit-decides-each-decided-by-a-rule)
 
+- [JRNYO-B11 — A journey's row may name, among what decides it, a leg of a product flow of any doctrine of the map (`-L`): `journey-decided` reads it as existing, and a code no spec defines and no flow has is still missing. (`flowLegCodes`)](layers/spec.md#jrnyo--journey--the-combinations-no-single-unit-decides-each-decided-by-a-rule)
+
 ### [MTCNM — MutantsConcluded — every surviving mutant carries its answer](layers/spec.md#mtcnm--mutantsconcluded--every-surviving-mutant-carries-its-answer)
 
 - [MTCNM-B01 — A survivor with no conclusion on its line or the line above fails, naming how many and their lines, with the three ways out. (`checkMutantsConcluded`)](layers/spec.md#mtcnm--mutantsconcluded--every-surviving-mutant-carries-its-answer)
@@ -11863,6 +11877,26 @@ in `layers/`.
 - [MTCNM-B07 — The catalog holds the gate for code, informative and among the gates that wait for an ingested signal.](layers/spec.md#mtcnm--mutantsconcluded--every-surviving-mutant-carries-its-answer)
 
 - [MTCNM-B08 — The survivors asked a conclusion are read as `mutation-score` reads the score: the isolated run's when current, else the full run's, else the last ingestion's; a scope kept before its lines were recorded gives none, and the signal's are read. (`survivedLines`)](layers/spec.md#mtcnm--mutantsconcluded--every-surviving-mutant-carries-its-answer)
+
+### [PRFLA — Product flow — the doctrine end to end, every branch decided by a rule](layers/spec.md#prfla--product-flow--the-doctrine-end-to-end-every-branch-decided-by-a-rule)
+
+- [PRFLA-B01 — A flow's section is read into its name, its `Entry:`, its `Out of flow:` screens and its legs — code, step, when, next, the rules that decide it —; a next written `end: <outcome>` (`fim:`, `fin:`) ends the flow with that outcome; a section ends at the next heading of its level or above. (`ParseProductFlows`)](layers/spec.md#prfla--product-flow--the-doctrine-end-to-end-every-branch-decided-by-a-rule)
+
+- [PRFLA-B02 — `flow-linked` fails naming each step that is no screen and no unit code of the map, each leg between two screens the app's navigation does not lead along, a flow with no entry and a flow with no leg; with all linked it passes. (`checkFlowLinked`)](layers/spec.md#prfla--product-flow--the-doctrine-end-to-end-every-branch-decided-by-a-rule)
+
+- [PRFLA-B03 — `flow-decided` fails naming each leg decided by no rule and each rule a leg names that no spec defines; the rules of the doctrine that a step's spec realizes and no leg of the flow names are a divergence, named. (`checkFlowDecided`)](layers/spec.md#prfla--product-flow--the-doctrine-end-to-end-every-branch-decided-by-a-rule)
+
+- [PRFLA-B04 — `flow-complete` fails naming a flow with no end, each leg leading to a step with no leg of its own, each leg the entry does not reach, and each navigation out of a screen of the flow that is no leg and leads to no screen listed `Out of flow:`. (`checkFlowComplete`)](layers/spec.md#prfla--product-flow--the-doctrine-end-to-end-every-branch-decided-by-a-rule)
+
+- [PRFLA-B05 — `flow-proven` fails naming each leg no feature scenario carries as a tag. (`checkFlowProven`)](layers/spec.md#prfla--product-flow--the-doctrine-end-to-end-every-branch-decided-by-a-rule)
+
+- [PRFLA-B06 — A document with no flow leaves the four gates without a verdict; with no map they are pending.](layers/spec.md#prfla--product-flow--the-doctrine-end-to-end-every-branch-decided-by-a-rule)
+
+- [PRFLA-B07 — A flow's legs (`-L`) realize no doctrine and use no field: `doctrine-realized`, `doctrine-not-duplicated` and `rule-uses-declared` leave them out, as a journey's combinations. (`isCombinationCode`)](layers/spec.md#prfla--product-flow--the-doctrine-end-to-end-every-branch-decided-by-a-rule)
+
+- [PRFLA-B08 — The catalog holds the four gates for product doctrines, informative.](layers/spec.md#prfla--product-flow--the-doctrine-end-to-end-every-branch-decided-by-a-rule)
+
+- [PRFLA-B09 — `PlanProductFlow` walks the app's navigation from the entry screen — the Out tables and the code's navigation flags — and proposes a leg for every navigation out of every screen it reaches, with the Out row's action as its `when` and its rule as what decides it, and an end where a screen leads nowhere or a stop is reached, not walking past it; the rules of the doctrine each step's spec realizes are listed by step; a leg the doctrine's flow of the same name already has is not proposed again; an entry that is no screen is an error. (`PlanProductFlow`)](layers/spec.md#prfla--product-flow--the-doctrine-end-to-end-every-branch-decided-by-a-rule)
 
 ### [SHSTS — SharedState — what two units write answers to a rule above both, and a copy says what happens when the item is gone](layers/spec.md#shsts--sharedstate--what-two-units-write-answers-to-a-rule-above-both-and-a-copy-says-what-happens-when-the-item-is-gone)
 

@@ -141,6 +141,7 @@ same diagnosis and sorted into the same report.
 | `DCTRO-B61` | A project with a progress file and a finding in `issues/` that declares no `progress.weights.finding` is told once (`findings-unweighed`, info) that the file counts each plan's findings and weighs none, and how to weigh them; a weight declared — 0 included — says nothing. (`checkFindingsUnweighed`) |
 | `DCTRO-B62` | A `query.dir` declared whose folder the project does not hold is warned (`query-dir-missing`), saying the folder and how to create it or fix the key; a folder there, or no `query.dir`, says nothing. (`checkQueryDir`) |
 | `DCTRO-B63` | Process flows or actions still at their old place under `flows/` are warned (`process-flow-legacy`, warn), counted, naming the first and where it goes: they are not read, and `anchors migrate` moves them to `process/`. Other files under `flows/` are not spoken of. (`checkProcessFlows`) |
+| `DCTRO-B64` | A project with product doctrines and specs that declare an Out table, and no `## Flow:` in any doctrine, is informed (`product-flow-none`, info) with the command that drafts one — `anchors flow plan <the first doctrine> --entry <the first entry route>`. A project whose doctrines have flows and whose `rule_types` has no `L` is warned (`product-flow-letter`, warn) with the entry to add. With no doctrine, nothing is said. (`checkProductFlows`) |
 
 ## Invariants
 

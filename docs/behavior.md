@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:bd99e8f0b6f7150a — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:65f165e25e49d6e8 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -8394,6 +8394,8 @@ is what the test proves.
 
 - [Process flows at the old place are warned](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B63`
 
+- [A doctrine with screens and no product flow is offered the draft](layers/infra.md#dctro--doctor--the-global-health-check-that-hunts-the-systemic-loose-ends-of-a-project) `DCTRO-B64`
+
 - [Events waiting for the hook are warned](layers/infra.md#obhlt--outboxhealth--the-doctor-warns-of-card-events-the-hook-did-not-take) `OBHLT-B01`
 
 - [A spec with two open decisions gives one warning carrying the count](layers/infra.md#pndcp--pendingdecisions--the-doctor-lists-the-specs-that-still-hold-open-decisions-the-heaviest-first) `PNDCP-B01`
@@ -10656,6 +10658,14 @@ is what the test proves.
 
 - [The report lists the files the fix writes, in --dry too](layers/spec.md#cdfxc-b09--the-report-lists-the-files-the-fix-writes-in---dry-too) `CDFXC-B09`
 
+- [The plan prints the section to write, numbered after the last leg](layers/spec.md#flplf-b01--the-plan-prints-the-section-to-write-numbered-after-the-last-leg) `FLPLF-B01`
+
+- [A flow with nothing to add says so](layers/spec.md#flplf-b02--a-flow-with-nothing-to-add-says-so) `FLPLF-B02`
+
+- [The entry defaults to the first entry route](layers/spec.md#flplf-b03--the-entry-defaults-to-the-first-entry-route) `FLPLF-B03`
+
+- [No entry, or an unreadable doctrine, fails](layers/spec.md#flplf-e01--no-entry-or-an-unreadable-doctrine-fails) `FLPLF-E01`
+
 - [Open combinations are proposed as rows to decide](layers/spec.md#jrplj-b01--open-combinations-are-proposed-as-rows-to-decide) `JRPLJ-B01`
 
 - [A journey with nothing open says so](layers/spec.md#jrplj-b02--a-journey-with-nothing-open-says-so) `JRPLJ-B02`
@@ -10744,6 +10754,8 @@ is what the test proves.
 
 - [The catalog holds both gates for product doctrines](layers/spec.md#jrnyo-b10--the-catalog-holds-both-gates-for-product-doctrines) `JRNYO-B10`
 
+- [A journey's row may be decided by a product flow's leg](layers/spec.md#jrnyo-b11--a-journeys-row-may-be-decided-by-a-product-flows-leg) `JRNYO-B11`
+
 - [A survivor with no conclusion fails, naming its lines and the ways out](layers/spec.md#mtcnm-b01--a-survivor-with-no-conclusion-fails-naming-its-lines-and-the-ways-out) `MTCNM-B01`
 
 - [A survivor marked equivalent is concluded](layers/spec.md#mtcnm-b02--a-survivor-marked-equivalent-is-concluded) `MTCNM-B02`
@@ -10759,6 +10771,24 @@ is what the test proves.
 - [The catalog holds the gate, informative, waiting for an ingested signal](layers/spec.md#mtcnm-b07--the-catalog-holds-the-gate-informative-waiting-for-an-ingested-signal) `MTCNM-B07`
 
 - [The survivors are read by the current scope, not by the last run](layers/spec.md#mtcnm-b08--the-survivors-are-read-by-the-current-scope-not-by-the-last-run) `MTCNM-B08`
+
+- [A flow's section is read into its entry, the screens aside and its legs](layers/spec.md#prfla-b01--a-flows-section-is-read-into-its-entry-the-screens-aside-and-its-legs) `PRFLA-B01`
+
+- [A step that is no unit and a leg with no navigation fail flow-linked](layers/spec.md#prfla-b02--a-step-that-is-no-unit-and-a-leg-with-no-navigation-fail-flow-linked) `PRFLA-B02`
+
+- [Undecided legs and missing rules fail, a rule passed through and not named diverges](layers/spec.md#prfla-b03--undecided-legs-and-missing-rules-fail-a-rule-passed-through-and-not-named-diverges) `PRFLA-B03`
+
+- [No end, a dead end, an unreached leg and an untaken navigation fail flow-complete](layers/spec.md#prfla-b04--no-end-a-dead-end-an-unreached-leg-and-an-untaken-navigation-fail-flow-complete) `PRFLA-B04`
+
+- [A leg with no tagged scenario fails flow-proven](layers/spec.md#prfla-b05--a-leg-with-no-tagged-scenario-fails-flow-proven) `PRFLA-B05`
+
+- [No flow, no verdict; no map, pending](layers/spec.md#prfla-b06--no-flow-no-verdict-no-map-pending) `PRFLA-B06`
+
+- [A leg realizes no doctrine](layers/spec.md#prfla-b07--a-leg-realizes-no-doctrine) `PRFLA-B07`
+
+- [The catalog holds the four flow gates](layers/spec.md#prfla-b08--the-catalog-holds-the-four-flow-gates) `PRFLA-B08`
+
+- [The plan walks the navigation from the entry and proposes the legs](layers/spec.md#prfla-b09--the-plan-walks-the-navigation-from-the-entry-and-proposes-the-legs) `PRFLA-B09`
 
 - [Data written by two units with no product rule fails](layers/spec.md#shsts-b01--data-written-by-two-units-with-no-product-rule-fails) `SHSTS-B01`
 

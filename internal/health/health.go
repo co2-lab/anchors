@@ -14,6 +14,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/co2-lab/anchors/internal/flowx"
+	"github.com/co2-lab/anchors/internal/gate"
 	"github.com/co2-lab/anchors/internal/snapshot"
 	"io"
 	"os"
@@ -120,6 +121,7 @@ func Diagnose(g *mapx.Graph, cfg *config.Config, root string) Report {
 	r.Findings = append(r.Findings, checkNavEntryLayers(cfg)...)
 	r.Findings = append(r.Findings, checkMentionsUnknown(g)...)
 	r.Findings = append(r.Findings, checkProcessFlows(cfg, root)...)
+	r.Findings = append(r.Findings, checkProductFlows(g, cfg, root)...)
 	r.Findings = append(r.Findings, checkJournalSession(cfg)...)
 	r.Findings = append(r.Findings, checkMemberDoubles(cfg)...)
 	r.Findings = append(r.Findings, checkSpecRefUnit(g, root)...)
@@ -563,6 +565,52 @@ func checkProcessFlows(cfg *config.Config, root string) []Finding {
 		}
 	}
 	return append(out, checkBeforePlanFlows(cfg, root)...)
+}
+
+// navOutRE finds a screen's Out table: the navigation a product flow is drafted from.
+var navOutRE = regexp.MustCompile(`(?mi)^###\s+(?:out|saída|saida|salida)\s*$`)
+
+// checkProductFlows speaks of the product flows. A project with doctrine and screens that
+// declare where they lead, and no flow, is offered the draft: the way through is already
+// declared, piece by piece, and nothing tied it (reported from a project). A project whose
+// flows have legs and whose `rule_types` has no `L` is warned: its legs are read as no rule.
+func checkProductFlows(g *mapx.Graph, cfg *config.Config, root string) []Finding {
+	if g == nil || root == "" {
+		return nil
+	}
+	var doctrines []string
+	flows, screens := 0, 0
+	for _, n := range g.Nodes {
+		switch {
+		case n.Kind == mapx.KindProduct && strings.HasSuffix(n.ID, ".doctrine.md"):
+			doctrines = append(doctrines, n.ID)
+			if b, err := os.ReadFile(filepath.Join(root, n.ID)); err == nil {
+				flows += len(gate.ParseProductFlows(string(b)))
+			}
+		case n.Kind == mapx.KindSpec && screens == 0:
+			if b, err := os.ReadFile(filepath.Join(root, n.ID)); err == nil && navOutRE.Match(b) {
+				screens++
+			}
+		}
+	}
+	if len(doctrines) == 0 {
+		return nil
+	}
+	sort.Strings(doctrines)
+	if flows > 0 {
+		if cfg != nil && len(cfg.RuleTypes) > 0 && !strings.Contains(cfg.RuleLetters(), "L") {
+			return []Finding{{"product-flow-letter", Warn, config.DefaultFile, i18n.T("health.product_flow_letter")}}
+		}
+		return nil
+	}
+	if screens == 0 {
+		return nil
+	}
+	entry := "<screen>"
+	if cfg != nil && cfg.Navigation != nil && len(cfg.Navigation.Entry) > 0 {
+		entry = cfg.Navigation.Entry[0]
+	}
+	return []Finding{{"product-flow-none", Info, doctrines[0], i18n.T("health.product_flow_none", len(doctrines), doctrines[0], entry)}}
 }
 
 // checkBeforePlanFlows warns of a code in `process.before_plan` that no flow declares.

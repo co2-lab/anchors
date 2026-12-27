@@ -855,7 +855,9 @@ func normalizeTitle(s string) string {
 // `F` (Freeze) is a doctrine entry that keeps a part of the project as it is until someone
 // thaws it (`FreezeLetter`): no section realizes it, and the marks
 // that cite it — `frozen: QLDTQ-F01` — need it canonical.
-var DefaultRuleLetters = "SRVAXBNMDEIQWGPFJ"
+// `L` (Leg) is a leg of a product flow (`## Flow:` in a doctrine): one way out of one step,
+// decided by the rules it names, as a journey's row (`J`) is one combination.
+var DefaultRuleLetters = "SRVAXBNMDEIQWGPFJL"
 
 // RuleNumber is a rule's number in its code: two digits up to 99, three from 100 —
 // `CODE-B01`, `CODE-B100` —, never a leading zero beyond two (`CODE-B001` is no code). It is

@@ -1,6 +1,6 @@
 <!-- @anchors
   code: JRNYO
-  updated_at: 2026-12-05
+  updated_at: 2026-12-27
   layer: spec
 -->
 # Journey — the combinations no single unit decides, each decided by a rule
@@ -54,6 +54,7 @@ journey's rows realize no doctrine by themselves and use no field: the rules the
 | `JRNYO-B08` | `PlanJourney` proposes rows that, decided, leave nothing open; each fixes every dimension, and none falls in a combination an impossible row fixes. (`PlanJourney`) |
 | `JRNYO-B09` | A journey's rows (`-J`) realize no doctrine and use no field: `doctrine-realized`, `spec-realizes-doctrine` and `rule-uses-declared` leave them out. (`isJourneyCode`) |
 | `JRNYO-B10` | The catalog holds both gates for product doctrines, informative. |
+| `JRNYO-B11` | A journey's row may name, among what decides it, a leg of a product flow of any doctrine of the map (`-L`): `journey-decided` reads it as existing, and a code no spec defines and no flow has is still missing. (`flowLegCodes`) |
 
 ## Errors
 

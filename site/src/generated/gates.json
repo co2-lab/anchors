@@ -196,6 +196,30 @@
         "slug": "docs/gates/spec-realizes-doctrine"
       },
       {
+        "label": "journey-decided",
+        "slug": "docs/gates/journey-decided"
+      },
+      {
+        "label": "journey-proven",
+        "slug": "docs/gates/journey-proven"
+      },
+      {
+        "label": "flow-linked",
+        "slug": "docs/gates/flow-linked"
+      },
+      {
+        "label": "flow-decided",
+        "slug": "docs/gates/flow-decided"
+      },
+      {
+        "label": "flow-complete",
+        "slug": "docs/gates/flow-complete"
+      },
+      {
+        "label": "flow-proven",
+        "slug": "docs/gates/flow-proven"
+      },
+      {
         "label": "freeze-consistent",
         "slug": "docs/gates/freeze-consistent"
       },
@@ -728,14 +752,6 @@
       {
         "label": "inventory-specified",
         "slug": "docs/gates/inventory-specified"
-      },
-      {
-        "label": "journey-decided",
-        "slug": "docs/gates/journey-decided"
-      },
-      {
-        "label": "journey-proven",
-        "slug": "docs/gates/journey-proven"
       },
       {
         "label": "layer-in-container",

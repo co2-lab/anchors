@@ -1454,3 +1454,29 @@ func TestCheckProcessFlows_legacy(t *testing.T) {
 		}
 	})
 }
+
+func TestCheckProductFlows(t *testing.T) {
+	t.Run("DCTRO-B64: A doctrine with screens and no product flow is offered the draft", func(t *testing.T) {
+		root := t.TempDir()
+		os.MkdirAll(filepath.Join(root, "product"), 0o755)
+		os.WriteFile(filepath.Join(root, "product", "goals.doctrine.md"), []byte("# Goals\n"), 0o644)
+		os.WriteFile(filepath.Join(root, "Home.spec.md"), []byte("# Home\n\n### Out\n\n| Rule | Destination |\n"), 0o644)
+		g := &mapx.Graph{Nodes: []mapx.Node{{ID: "product/goals.doctrine.md", Kind: mapx.KindProduct}, {ID: "Home.spec.md", Kind: mapx.KindSpec}}}
+		if got := checkProductFlows(&mapx.Graph{}, &config.Config{}, root); got != nil {
+			t.Errorf("no doctrine, nothing said: %v", got)
+		}
+		cfg := &config.Config{Navigation: &config.Navigation{Entry: []string{"Home"}}}
+		got := checkProductFlows(g, cfg, root)
+		if len(got) != 1 || got[0].Check != "product-flow-none" || got[0].Severity != Info || !strings.Contains(got[0].Detail, "anchors flow plan product/goals.doctrine.md --entry Home") {
+			t.Errorf("the draft is offered: %+v", got)
+		}
+		os.WriteFile(filepath.Join(root, "product", "goals.doctrine.md"), []byte("## Flow: f\n\nEntry: Home\n\n| `GOALS-L01` | Home | taps | end: x | `HOMEH-B01` |\n"), 0o644)
+		if got := checkProductFlows(g, cfg, root); got != nil {
+			t.Errorf("a flow written, nothing said: %v", got)
+		}
+		cfg.RuleTypes = []config.RuleType{{Letter: "B"}}
+		if got := checkProductFlows(g, cfg, root); len(got) != 1 || got[0].Check != "product-flow-letter" || got[0].Severity != Warn || !strings.Contains(got[0].Detail, "letter: L") {
+			t.Errorf("legs with no L declared: %+v", got)
+		}
+	})
+}

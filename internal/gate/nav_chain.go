@@ -45,8 +45,9 @@ type Screen struct {
 
 // NavRow is a row of a navigation table: the screen it names, and the rule of the row.
 type NavRow struct {
-	Name string // as written: a screen's name or route
-	Rule string
+	Name   string // as written: a screen's name or route
+	Rule   string
+	Action string // what the person does, as the table says it — a product flow's `when`
 }
 
 // navigationCallRE is the pattern of a navigation call: the project's `navigation_call`, or
@@ -110,7 +111,8 @@ func navTables(content string) (in, out []NavRow) {
 		if name == "" || blank(name) {
 			continue
 		}
-		*cur = append(*cur, NavRow{Name: name, Rule: strings.Trim(citedCodeRE.FindString(rule), "`")})
+		action, _ := col(row, "action", "ação", "acao", "acción", "accion", "trigger", "gatilho")
+		*cur = append(*cur, NavRow{Name: name, Rule: strings.Trim(citedCodeRE.FindString(rule), "`"), Action: strings.TrimSpace(action)})
 	}
 	return in, out
 }

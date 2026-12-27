@@ -66,3 +66,9 @@ Feature: Journey — the combinations no single unit decides, each decided by a 
     Given the catalog
     When it is read
     Then journey-decided and journey-proven confront product doctrines, informative
+
+  @JRNYO-B11 @unit-level
+  Scenario: A journey's row may be decided by a product flow's leg
+    Given a journey row decided by a leg of the goals flow, and another by a leg no flow has
+    When journey-decided confronts them
+    Then the first is decided, the second names the missing leg

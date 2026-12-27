@@ -104,6 +104,10 @@
     "slug": "docs/cli/commands/failures"
   },
   {
+    "label": "anchors flow",
+    "slug": "docs/cli/commands/flow"
+  },
+  {
     "label": "anchors freeze",
     "slug": "docs/cli/commands/freeze"
   },
