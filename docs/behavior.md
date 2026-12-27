@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:bf39c189aa68ba66 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:b484b79e6b8e15c5 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -10803,6 +10803,8 @@ is what the test proves.
 - [The plan proposes a leg for each error left open](layers/spec.md#prfla-b13--the-plan-proposes-a-leg-for-each-error-left-open) `PRFLA-B13`
 
 - [The tree draws every way, the exceptions, the splices and the cycles](layers/spec.md#prfla-b14--the-tree-draws-every-way-the-exceptions-the-splices-and-the-cycles) `PRFLA-B14`
+
+- [A leg back to its own step needs no navigation](layers/spec.md#prfla-b15--a-leg-back-to-its-own-step-needs-no-navigation) `PRFLA-B15`
 
 - [Data written by two units with no product rule fails](layers/spec.md#shsts-b01--data-written-by-two-units-with-no-product-rule-fails) `SHSTS-B01`
 

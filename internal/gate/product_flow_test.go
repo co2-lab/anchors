@@ -330,3 +330,13 @@ func TestFlowTree(t *testing.T) {
 		}
 	})
 }
+
+func TestProductFlow_retry(t *testing.T) {
+	t.Run("PRFLA-B15: A leg back to its own step needs no navigation", func(t *testing.T) {
+		root, g, cfg, doc := flowProject(t)
+		f := withLeg(goalsFlow, "| `GOALS-L06` | GoalEditScreen | the save fails | GoalEditScreen | `GLETG-A02` |")
+		if v, msg := checkFlowLinked(f, doc, root, g, cfg); v != Pass {
+			t.Errorf("trying again stays on the screen: %v %s", v, msg)
+		}
+	})
+}

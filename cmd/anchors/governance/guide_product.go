@@ -169,7 +169,7 @@ which rule decides each turn. It is a section of the doctrine:
 The gates, informative by default (` + "`on: [product]`" + `):
 
 - ` + "`flow-linked`" + ` — every step names a unit of the map, and a leg between two screens
-  follows a navigation the app has (an Out row, or a navigation flag in the code — in a
+  follows a navigation the app has (an Out row, or a navigation flag in the code; a leg back to its own step, trying again, needs none — in a
   file no screen specifies, such as a route file, a flag counts for the screen whose rule it
   names: ` + "`@navigates: PYMNT [CARTS-B04]`" + `), and every flow a leg goes on in exists;
 - ` + "`flow-decided`" + ` — every leg is decided by rules that exist; a rule of this doctrine that

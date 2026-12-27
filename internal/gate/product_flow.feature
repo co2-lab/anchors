@@ -90,3 +90,9 @@ Feature: Product flow — the doctrine end to end, every branch decided by a rul
     Given the goals flow with an exception that tries again, its saving leg going on in the flow recover
     When the tree is drawn
     Then it shows the legs nested, the exception, the cycles back, the recover flow opened, and asking an absent flow fails
+
+  @PRFLA-B15 @unit-level
+  Scenario: A leg back to its own step needs no navigation
+    Given the goals flow with a leg from GoalEdit back to GoalEdit, an app with no navigation from that screen to itself
+    When flow-linked confronts it
+    Then it passes

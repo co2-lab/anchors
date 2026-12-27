@@ -57,6 +57,7 @@ service, a job). Four gates confront it:
 | `PRFLA-B12` | `flow-exceptions` asks, for each flow, that every error the spec of a step declares (its defined rules of the error letter, `-E`) decide a leg out of that step — an exception, which goes to a screen, back to a step, to an end or into another flow; the errors no leg takes are named by step. A flow with no error to take passes. (`checkFlowExceptions`, `specErrors`) |
 | `PRFLA-B13` | `PlanProductFlow` proposes, for each screen it reaches, a leg for every error its spec declares that the flow of the same name takes nowhere out of it — marked an exception, the error's condition as its `when`, the error's rule as what decides it, where it goes left to whoever writes the flow. (`PlanProductFlow`) |
 | `PRFLA-B14` | `FlowTree` draws each flow from its entry — every leg out of every step, an exception marked `!`, an end `■`, a leg into another flow opening that flow there from its entry —; a step already on the way is a cycle `↺`, a step already drawn is pointed at `↑`, a flow already open on the way is a cycle; a document with no flow, or no flow of the name asked, is an error. (`FlowTree`) |
+| `PRFLA-B15` | A leg whose next is its own step — the way an error takes to try again — stays on the screen: `flow-linked` asks it no navigation. (`checkFlowLinked`) |
 
 ## Errors
 

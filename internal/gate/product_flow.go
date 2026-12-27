@@ -225,7 +225,9 @@ func checkFlowLinked(content string, n mapx.Node, root string, g *mapx.Graph, cf
 				continue
 			}
 			to, okTo := resolve(l.Next)
-			if okFrom && okTo && from.Screen != nil && to.Screen != nil && !edges[from.Spec][to.Spec] {
+			// A leg back to its own step — trying again after an error — stays on the screen:
+			// there is no move to declare (reported from a project).
+			if okFrom && okTo && from.Screen != nil && to.Screen != nil && from.Spec != to.Spec && !edges[from.Spec][to.Spec] {
 				findings = append(findings, i18n.T("gate.product_flow.no_navigation", l.Code, l.Line, l.Step, l.Next))
 			}
 		}

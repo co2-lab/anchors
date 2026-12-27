@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:36fd5045806e8066 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:1db0798ebdd5e2ab — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -11911,6 +11911,8 @@ in `layers/`.
 - [PRFLA-B13 — `PlanProductFlow` proposes, for each screen it reaches, a leg for every error its spec declares that the flow of the same name takes nowhere out of it — marked an exception, the error's condition as its `when`, the error's rule as what decides it, where it goes left to whoever writes the flow. (`PlanProductFlow`)](layers/spec.md#prfla--product-flow--the-doctrine-end-to-end-every-branch-decided-by-a-rule)
 
 - [PRFLA-B14 — `FlowTree` draws each flow from its entry — every leg out of every step, an exception marked `!`, an end `■`, a leg into another flow opening that flow there from its entry —; a step already on the way is a cycle `↺`, a step already drawn is pointed at `↑`, a flow already open on the way is a cycle; a document with no flow, or no flow of the name asked, is an error. (`FlowTree`)](layers/spec.md#prfla--product-flow--the-doctrine-end-to-end-every-branch-decided-by-a-rule)
+
+- [PRFLA-B15 — A leg whose next is its own step — the way an error takes to try again — stays on the screen: `flow-linked` asks it no navigation. (`checkFlowLinked`)](layers/spec.md#prfla--product-flow--the-doctrine-end-to-end-every-branch-decided-by-a-rule)
 
 ### [SHSTS — SharedState — what two units write answers to a rule above both, and a copy says what happens when the item is gone](layers/spec.md#shsts--sharedstate--what-two-units-write-answers-to-a-rule-above-both-and-a-copy-says-what-happens-when-the-item-is-gone)
 
