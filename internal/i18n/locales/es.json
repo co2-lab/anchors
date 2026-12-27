@@ -641,6 +641,7 @@
   "gate.product_flow.splice_ambiguous": "y ese nombre es flujo de varias doctrinas (%s): dé al flujo un nombre propio",
   "gate.product_flow.exception_missing": "flujo %s: la spec de %s declara errores que ningún tramo que sale de ella toma: %s",
   "gate.product_flow.exception_ways_out": "Salidas: un tramo por error, saliendo de ese paso, decidido por la regla del error — `| CODE-Lnn | <paso> | <la condición del error> | <una pantalla, el mismo paso de nuevo, fin: <resultado>, o flujo: <nombre>> | `UNIT-E01` |`; `anchors flow plan` los propone (`anchors guide product`).",
+  "gate.product_flow.unrun": "%d escenario(s) con etiqueta que ninguna ejecución ingerida prueba: %s — ejecútelos e ingiera el informe (`anchors test`, o `anchors ingest --junit <informe>` para una suite e2e); una ejecución que falló también los deja aquí.",
   "gate.product_flow.unproven": "%d tramo(s) sin escenario etiquetado con su código: %s. Escriba el escenario — de punta a punta, desde la entrada pasando por el tramo — en una feature, etiquetado `@<CODE>-L<NN>`; su test sigue como el de cualquier escenario.",
   "gate.journey.none": "el documento no declara recorrido",
   "gate.journey.no_dimensions": "el recorrido %s no declara dimensión: `Entries:` y `Dimensions:` dicen qué varía.",

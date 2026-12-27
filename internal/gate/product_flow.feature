@@ -96,3 +96,9 @@ Feature: Product flow — the doctrine end to end, every branch decided by a rul
     Given the goals flow with a leg from GoalEdit back to GoalEdit, an app with no navigation from that screen to itself
     When flow-linked confronts it
     Then it passes
+
+  @PRFLA-B16 @unit-level
+  Scenario: A tagged leg needs a run that proved it
+    Given the goals flow with every leg tagged, then the doctrine's signal proving four of the five legs, then all five
+    When flow-proven confronts it
+    Then it is pending with no run, fails naming the leg no run proves, then passes

@@ -114,7 +114,8 @@ func TestJourney(t *testing.T) {
 	t.Run("JRNYO-B06: A decided row asks a scenario tagged with its code", func(t *testing.T) {
 		root, g := journeyProject(t)
 		v, msg := checkJourneyProven(inviteJourney, doc, root, g, nil)
-		if v != Fail || !strings.Contains(msg, "`INVTJ-J03`") || strings.Contains(msg, "J01") || strings.Contains(msg, "J02") {
+		unwritten, _, _ := strings.Cut(msg, "\n")
+		if v != Fail || !strings.Contains(unwritten, "`INVTJ-J03`") || strings.Contains(unwritten, "J01") || strings.Contains(msg, "J02") {
 			t.Errorf("%v %s", v, msg)
 		}
 	})

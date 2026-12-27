@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:b484b79e6b8e15c5 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:d836b1703b59b353 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -1889,6 +1889,8 @@ is what the test proves.
 - [A partial lcov ingested by hand is taken only for the files its run's tests measured whole](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B35`
 
 - [A suite's lcov ingested by hand is whole only when its JUnit ran the whole suite](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B36`
+
+- [A report proves a doctrine's flow legs and journey rows](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map) `NGSTI-B37`
 
 - [The legacy spelling of the waiver is a waiver all the way to the stamp](layers/comando.md#jdgue--judge--records-an-ais-verdict-on-a-judgment-gate-with-the-same-bookkeeping-as-a-deterministic-gate) `JDGUE-B01`
 
@@ -10805,6 +10807,8 @@ is what the test proves.
 - [The tree draws every way, the exceptions, the splices and the cycles](layers/spec.md#prfla-b14--the-tree-draws-every-way-the-exceptions-the-splices-and-the-cycles) `PRFLA-B14`
 
 - [A leg back to its own step needs no navigation](layers/spec.md#prfla-b15--a-leg-back-to-its-own-step-needs-no-navigation) `PRFLA-B15`
+
+- [A tagged leg needs a run that proved it](layers/spec.md#prfla-b16--a-tagged-leg-needs-a-run-that-proved-it) `PRFLA-B16`
 
 - [Data written by two units with no product rule fails](layers/spec.md#shsts-b01--data-written-by-two-units-with-no-product-rule-fails) `SHSTS-B01`
 

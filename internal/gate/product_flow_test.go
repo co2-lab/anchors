@@ -133,7 +133,8 @@ func TestProductFlow(t *testing.T) {
 	t.Run("PRFLA-B05: A leg with no tagged scenario fails flow-proven", func(t *testing.T) {
 		root, g, cfg, doc := flowProject(t)
 		v, msg := checkFlowProven(goalsFlow, doc, root, g, cfg)
-		if v != Fail || strings.Contains(msg, "GOALS-L01") || !strings.Contains(msg, "GOALS-L02") || !strings.Contains(msg, "GOALS-L05") {
+		unwritten, _, _ := strings.Cut(msg, "\n")
+		if v != Fail || strings.Contains(unwritten, "GOALS-L01") || !strings.Contains(unwritten, "GOALS-L02") || !strings.Contains(unwritten, "GOALS-L05") {
 			t.Errorf("four legs with no scenario: %v %s", v, msg)
 		}
 	})
@@ -337,6 +338,25 @@ func TestProductFlow_retry(t *testing.T) {
 		f := withLeg(goalsFlow, "| `GOALS-L06` | GoalEditScreen | the save fails | GoalEditScreen | `GLETG-A02` |")
 		if v, msg := checkFlowLinked(f, doc, root, g, cfg); v != Pass {
 			t.Errorf("trying again stays on the screen: %v %s", v, msg)
+		}
+	})
+}
+
+func TestProductFlow_run(t *testing.T) {
+	t.Run("PRFLA-B16: A tagged leg needs a run that proved it", func(t *testing.T) {
+		root, g, cfg, doc := flowProject(t)
+		writeFile(t, root, "s/goals.feature", "Feature: goals\n\n  @GOALS-L01 @GOALS-L02 @GOALS-L03 @GOALS-L04 @GOALS-L05\n  Scenario: every way\n")
+		if v, msg := checkFlowProven(goalsFlow, doc, root, g, cfg); v != Pending || !strings.Contains(msg, "anchors ingest") {
+			t.Errorf("tagged, never run: %v %s", v, msg)
+		}
+		doc.Signal = &mapx.TestSignal{ProvenCodes: []string{"GOALS-L01", "GOALS-L02", "GOALS-L03", "GOALS-L04#01"}}
+		v, msg := checkFlowProven(goalsFlow, doc, root, g, cfg)
+		if v != Fail || !strings.Contains(msg, "`GOALS-L05`") || strings.Contains(msg, "`GOALS-L04`") {
+			t.Errorf("the leg no run proves: %v %s", v, msg)
+		}
+		doc.Signal.ProvenCodes = append(doc.Signal.ProvenCodes, "GOALS-L05")
+		if v, msg := checkFlowProven(goalsFlow, doc, root, g, cfg); v != Pass {
+			t.Errorf("every leg run and green: %v %s", v, msg)
 		}
 	})
 }

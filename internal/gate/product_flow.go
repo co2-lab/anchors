@@ -435,18 +435,51 @@ func checkFlowProven(content string, n mapx.Node, root string, g *mapx.Graph, _ 
 			tagged[m[1]] = true
 		}
 	}
-	var open []string
+	var codes []string
 	for _, f := range flows {
 		for _, l := range f.Legs {
-			if !tagged[l.Code] {
-				open = append(open, "`"+l.Code+"`")
-			}
+			codes = append(codes, l.Code)
 		}
 	}
-	if len(open) == 0 {
-		return Pass, ""
+	return provenVerdict(codes, tagged, n, "gate.product_flow.unproven")
+}
+
+// provenVerdict is the verdict of the proven gates of a doctrine, over its legs or journey
+// rows: each needs a scenario tagged with its code (WRITTEN), and a run of it ingested into
+// the map that passed (GREEN) — a tag on a scenario no one ran proved nothing (reported
+// from a project). The doctrine's signal holds what the runs proved. Unwritten fails; written
+// and unproven fails when some run was ingested, and is pending when none was.
+func provenVerdict(codes []string, tagged map[string]bool, n mapx.Node, unwrittenKey string) (Verdict, string) {
+	green := map[string]bool{}
+	if n.Signal != nil {
+		for _, c := range n.Signal.FreshProven() {
+			base, _, _ := strings.Cut(c, "#")
+			green[base] = true
+		}
 	}
-	return Fail, i18n.T("gate.product_flow.unproven", len(open), strings.Join(open, ", "))
+	var unwritten, unrun []string
+	for _, c := range codes {
+		switch {
+		case !tagged[c]:
+			unwritten = append(unwritten, "`"+c+"`")
+		case !green[c]:
+			unrun = append(unrun, "`"+c+"`")
+		}
+	}
+	var msgs []string
+	if len(unwritten) > 0 {
+		msgs = append(msgs, i18n.T(unwrittenKey, len(unwritten), strings.Join(unwritten, ", ")))
+	}
+	if len(unrun) > 0 {
+		msgs = append(msgs, i18n.T("gate.product_flow.unrun", len(unrun), strings.Join(unrun, ", ")))
+	}
+	switch {
+	case len(msgs) == 0:
+		return Pass, ""
+	case len(unwritten) == 0 && n.Signal == nil:
+		return Pending, strings.Join(msgs, "\n")
+	}
+	return Fail, strings.Join(msgs, "\n")
 }
 
 // isCombinationCode says a code is a journey's combination (`-J`) or a flow's leg (`-L`):

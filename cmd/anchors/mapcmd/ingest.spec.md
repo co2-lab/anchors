@@ -1,6 +1,6 @@
 <!-- @anchors
   code: NGSTI
-  updated_at: 2026-12-23
+  updated_at: 2026-12-27
   layer: comando
 -->
 # Ingest — binds the test and log signals the project produced to the nodes of the map
@@ -70,6 +70,7 @@ spec declares is reported, never bound to an invented owner.
 | `NGSTI-B26` | A partial run's coverage is taken for the files its runner was handed — the impact path `anchors test --changed` gives `{{files}}` — and every other file in its report is left as it was, the count said. The tests related to a file are every test that can reach it, so its measurement is whole; another file was measured by a few of its tests, or reported at 0% unloaded (jest's `collectCoverageFrom`). The budget, selection and retry runs hand their batches the same way. A partial ingestion by hand names no targets, and NGSTI-B35 says what it takes. (`CoverageTargets`) |
 | `NGSTI-B19` | A JUnit case with no `file` finds its test file from its class and name: the class names a test folder of the map by path suffix (segments split by `/`, or by `.` when it has none, dropped from the front until one exists; the root's folder when none does), and the case's file is the one test file there whose dialect `definition` defines the case's top-level test, the name before `/`; no folder, no file, or two files give the case no file. (`caseFileResolver`) |
 | `NGSTI-B15` | A report's signals are kept under its path relative to the root; a report outside the repository is kept under `external/` and its file name. (`SuiteKey`) |
+| `NGSTI-B37` | The codes a report passed are crossed with the journey rows (`-J`) and flow legs (`-L`) a product doctrine declares, as with a spec's scenarios: the doctrine's signal holds the ones proven — what `flow-proven` and `journey-proven` read. Its other rules are not: they are proven through the specs that realize them. |
 
 ## Domain
 

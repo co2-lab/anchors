@@ -641,6 +641,7 @@
   "gate.product_flow.splice_ambiguous": "and that name is a flow of several doctrines (%s): give the flow a name of its own",
   "gate.product_flow.exception_missing": "flow %s: the spec of %s declares errors no leg out of it takes: %s",
   "gate.product_flow.exception_ways_out": "Ways out: a leg per error, out of that step, decided by the error's rule — `| CODE-Lnn | <step> | <the error's condition> | <a screen, the step again, end: <outcome>, or flow: <name>> | `UNIT-E01` |`; `anchors flow plan` proposes them (`anchors guide product`).",
+  "gate.product_flow.unrun": "%d tagged scenario(s) no ingested run proves: %s — run them and ingest the report (`anchors test`, or `anchors ingest --junit <report>` for an end-to-end suite); a run that failed leaves them here too.",
   "gate.product_flow.unproven": "%d leg(s) with no scenario tagged with their code: %s. Write the scenario — end to end, from the entry through the leg — in a feature, tagged `@<CODE>-L<NN>`; its test follows as for any scenario.",
   "gate.journey.none": "the document declares no journey",
   "gate.journey.no_dimensions": "the journey %s declares no dimension: `Entries:` and `Dimensions:` say what varies.",

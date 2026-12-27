@@ -330,6 +330,25 @@ func IngestArtifactsLate(absRoot, mapPath, junit, lcov, mutation, layer, scope, 
 					// chegavam ao mapa: o teste nomeava o codigo, o relatorio o trazia, e o
 					// cruzamento o descartava por o no' nao ser spec. O `flag-covered`
 					// respondia "nenhuma execucao ingerida" com a suite verde na mao.
+					//
+					// And the DOCTRINE: its journey rows (`-J`) and flow legs (`-L`) are scenarios
+					// an end-to-end test proves, and without it a green e2e of a leg proved
+					// nothing (reported from a project). Only those: the doctrine's rules are
+					// proven through the specs that realize them.
+					if n.Kind == mapx.KindProduct {
+						if codes, err := common.CodesInFileOfUnit(filepath.Join(absRoot, n.ID), n.Code); err == nil {
+							var comb []string
+							for _, c := range codes {
+								if _, rest, ok := strings.Cut(c, "-"); ok && (strings.HasPrefix(rest, "J") || strings.HasPrefix(rest, "L")) {
+									comb = append(comb, c)
+								}
+							}
+							if len(comb) > 0 {
+								declaredByNode[n.ID] = comb
+							}
+						}
+						continue
+					}
 					if n.Kind != mapx.KindSpec && n.Kind != mapx.KindFlag {
 						continue
 					}

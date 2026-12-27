@@ -641,6 +641,7 @@
   "gate.product_flow.splice_ambiguous": "e esse nome é fluxo de várias doutrinas (%s): dê ao fluxo um nome só dele",
   "gate.product_flow.exception_missing": "fluxo %s: a spec de %s declara erros que nenhuma perna que sai dela toma: %s",
   "gate.product_flow.exception_ways_out": "Saídas: uma perna por erro, saindo desse passo, decidida pela regra do erro — `| CODE-Lnn | <passo> | <a condição do erro> | <uma tela, o mesmo passo de novo, fim: <resultado>, ou fluxo: <nome>> | `UNIT-E01` |`; o `anchors flow plan` as propõe (`anchors guide product`).",
+  "gate.product_flow.unrun": "%d cenário(s) com tag que nenhuma execução ingerida prova: %s — rode-os e ingira o relatório (`anchors test`, ou `anchors ingest --junit <relatório>` para uma suíte e2e); uma execução que falhou também os deixa aqui.",
   "gate.product_flow.unproven": "%d perna(s) sem cenário marcado com o código: %s. Escreva o cenário — de ponta a ponta, da entrada passando pela perna — numa feature, marcado `@<CODE>-L<NN>`; o teste segue como de qualquer cenário.",
   "gate.journey.none": "o documento não declara jornada",
   "gate.journey.no_dimensions": "a jornada %s não declara dimensão: `Entries:` e `Dimensions:` dizem o que varia.",

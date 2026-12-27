@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:1db0798ebdd5e2ab — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:335548379c05666a — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -2055,6 +2055,8 @@ in `layers/`.
 - [NGSTI-B19 — A JUnit case with no `file` finds its test file from its class and name: the class names a test folder of the map by path suffix (segments split by `/`, or by `.` when it has none, dropped from the front until one exists; the root's folder when none does), and the case's file is the one test file there whose dialect `definition` defines the case's top-level test, the name before `/`; no folder, no file, or two files give the case no file. (`caseFileResolver`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
 - [NGSTI-B15 — A report's signals are kept under its path relative to the root; a report outside the repository is kept under `external/` and its file name. (`SuiteKey`)](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
+
+- [NGSTI-B37 — The codes a report passed are crossed with the journey rows (`-J`) and flow legs (`-L`) a product doctrine declares, as with a spec's scenarios: the doctrine's signal holds the ones proven — what `flow-proven` and `journey-proven` read. Its other rules are not: they are proven through the specs that realize them.](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
 - [NGSTI-I01 — Ingesting the logs replaces the occurrences bound before on every spec: the same logs ingested twice leave the same counts.](layers/comando.md#ngsti--ingest--binds-the-test-and-log-signals-the-project-produced-to-the-nodes-of-the-map)
 
@@ -11913,6 +11915,8 @@ in `layers/`.
 - [PRFLA-B14 — `FlowTree` draws each flow from its entry — every leg out of every step, an exception marked `!`, an end `■`, a leg into another flow opening that flow there from its entry —; a step already on the way is a cycle `↺`, a step already drawn is pointed at `↑`, a flow already open on the way is a cycle; a document with no flow, or no flow of the name asked, is an error. (`FlowTree`)](layers/spec.md#prfla--product-flow--the-doctrine-end-to-end-every-branch-decided-by-a-rule)
 
 - [PRFLA-B15 — A leg whose next is its own step — the way an error takes to try again — stays on the screen: `flow-linked` asks it no navigation. (`checkFlowLinked`)](layers/spec.md#prfla--product-flow--the-doctrine-end-to-end-every-branch-decided-by-a-rule)
+
+- [PRFLA-B16 — `flow-proven` and `journey-proven` ask each leg, and each decided journey row, a run that proved it too: the doctrine's signal holds the legs and rows an ingested report passed (`anchors ingest` crosses a report's codes with the doctrine's `-L` and `-J`). A tagged code no run proves is named, with how to run and ingest it; with no run ingested into the doctrine at all the verdict is pending, after one it fails. (`provenVerdict`)](layers/spec.md#prfla--product-flow--the-doctrine-end-to-end-every-branch-decided-by-a-rule)
 
 ### [SHSTS — SharedState — what two units write answers to a rule above both, and a copy says what happens when the item is gone](layers/spec.md#shsts--sharedstate--what-two-units-write-answers-to-a-rule-above-both-and-a-copy-says-what-happens-when-the-item-is-gone)
 

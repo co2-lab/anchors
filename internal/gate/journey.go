@@ -395,18 +395,15 @@ func checkJourneyProven(content string, n mapx.Node, root string, g *mapx.Graph,
 			tagged[m[1]] = true
 		}
 	}
-	var open []string
+	var codes []string
 	for _, j := range journeys {
 		for _, r := range j.Rows {
-			if len(r.DecidedBy) > 0 && !tagged[r.Code] {
-				open = append(open, "`"+r.Code+"`")
+			if len(r.DecidedBy) > 0 {
+				codes = append(codes, r.Code)
 			}
 		}
 	}
-	if len(open) == 0 {
-		return Pass, ""
-	}
-	return Fail, i18n.T("gate.journey.unproven", len(open), strings.Join(open, ", "))
+	return provenVerdict(codes, tagged, n, "gate.journey.unproven")
 }
 
 // isJourneyCode says a code is a journey's combination (`-J`): it is decided by the rules it

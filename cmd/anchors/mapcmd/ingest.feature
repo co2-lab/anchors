@@ -2,7 +2,7 @@
 # @anchors
 #   code: INFTN
 #   ref: NGSTI
-#   updated_at: 2026-12-23
+#   updated_at: 2026-12-27
 #   layer: feature
 
 @NGSTI
@@ -281,3 +281,9 @@ Feature: Ingest — binds the test and log signals the project produced to the n
     When its lcov is ingested by hand with the JUnit of one test, with no JUnit, with the JUnit of both, and with --partial and --whole together
     Then with one test it is taken as a partial run and the file the other test holds keeps its measure
     And with no JUnit it is refused naming --junit, --partial and --whole, with both tests it is taken whole, and the two flags together are refused
+
+  @NGSTI-B37 @unit-level
+  Scenario: A report proves a doctrine's flow legs and journey rows
+    Given a doctrine with the leg GOALS-L01 and the rule GOALS-B01, and an end-to-end report passing both codes
+    When the report is ingested
+    Then the doctrine proves GOALS-L01, and only it

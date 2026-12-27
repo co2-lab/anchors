@@ -1140,3 +1140,26 @@ func TestIngest_aRuleAFeatureTagsIsDeclared(t *testing.T) {
 		t.Errorf("the list item a feature tags is declared, the sentence no feature tags is not: %v", got)
 	}
 }
+
+func TestIngest_provesDoctrineLegs(t *testing.T) {
+	t.Run("NGSTI-B37: A report proves a doctrine's flow legs and journey rows", func(t *testing.T) {
+		root := fixtureProject(t)
+		writeProjectFile(t, root, "product/goals.doctrine.md", "<!-- @anchors\n  code: GOALS\n-->\n# Goals\n\n## Rules\n\n| `GOALS-B01` | a rule |\n\n## Flow: edit\n\nEntry: Home\n\n| `GOALS-L01` | Home | taps | end: done | `GOALS-B01` |\n")
+		writeProjectFile(t, root, "e2e/goals.test.ts", "test('GOALS-L01: edit a goal', () => {})\n")
+		writeProjectFile(t, root, "anchors.yaml", strings.Replace(fixtureYAML, "layers:\n", "layers:\n  product: {pattern: \"product/*.doctrine.md\", kind: product}\n  e2e: {pattern: \"e2e/*.test.ts\", kind: test}\n", 1))
+		runCmd(t, newMapCmd(), "build", "--root", root)
+		writeProjectFile(t, root, "reports/e2e.xml", `<?xml version="1.0"?>
+<testsuites><testsuite name="e2e" file="e2e/goals.test.ts">
+<testcase name="GOALS-L01: edit a goal" file="e2e/goals.test.ts"/>
+<testcase name="GOALS-B01: a rule" file="e2e/goals.test.ts"/>
+</testsuite></testsuites>`)
+		runCmd(t, newIngestCmd(), "--root", root, "--layer", "e2e", "--junit", filepath.Join(root, "reports/e2e.xml"))
+		doc := node(t, root, "product/goals.doctrine.md")
+		if doc.Kind != mapx.KindProduct {
+			t.Fatalf("the doctrine is a product node: %+v", doc)
+		}
+		if doc.Signal == nil || strings.Join(doc.Signal.ProvenCodes, ",") != "GOALS-L01" {
+			t.Errorf("the leg proven, the rule not: %+v", doc.Signal)
+		}
+	})
+}

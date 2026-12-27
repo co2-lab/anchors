@@ -56,7 +56,11 @@ where a rule that crosses units lives. A journey is a section of it:
   names exists, and every value it fixes is declared.
 - ` + "`journey-proven`" + `: every row decided by rules has a scenario tagged with its code
   (` + "`@INVTJ-J01`" + `) in the feature of the unit that realizes it; the test follows as for any
-  scenario, at the level its regime asks (an e2e flow where there is a screen).
+  scenario, at the level its regime asks (an e2e flow where there is a screen) — and a run
+  of it that passed, ingested into the map: the test named after the row's code
+  (` + "`INVTJ-J01: …`" + `), its report ingested (` + "`anchors test`" + `, or ` + "`anchors ingest --junit`" + ` for an
+  e2e suite), proves the row on the doctrine. Written and never run is pending; once a run
+  was ingested, a row no run proves fails.
 
 ## How to write one
 

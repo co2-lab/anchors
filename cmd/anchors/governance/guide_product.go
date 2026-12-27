@@ -179,7 +179,10 @@ The gates, informative by default (` + "`on: [product]`" + `):
   and every navigation out of a screen of the flow is a leg or goes to a screen out of flow;
 - ` + "`flow-exceptions`" + ` — every error the spec of a step declares is a leg out of that step;
 - ` + "`flow-proven`" + ` — every leg has a scenario tagged ` + "`@<CODE>-L<NN>`" + `, end to end, from
-  the entry through the leg.
+  the entry through the leg, and a run of it that passed, ingested into the map (the test
+  named after the leg's code; ` + "`anchors ingest --junit <report>`" + ` for an e2e suite proves the
+  leg on the doctrine). Written and never run is pending; once a run was ingested, a leg no
+  run proves fails.
 
 Two commands help, and write nothing:
 
