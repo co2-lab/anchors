@@ -30,3 +30,9 @@ Feature: FlowPlan — `anchors flow plan`: a product flow drafted from the app's
     Given a project with no navigation.entry
     When the command runs with no --entry, and then on a doctrine that does not exist
     Then both fail
+
+  @FLPLF-B04 @unit-level
+  Scenario: The tree command draws a doctrine's flows
+    Given a project with the checkout doctrine and its one leg
+    When the tree command runs on it
+    Then it prints the flow and its end

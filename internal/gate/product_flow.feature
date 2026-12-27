@@ -50,13 +50,43 @@ Feature: Product flow — the doctrine end to end, every branch decided by a rul
     Then the leg and the combination are, the rule is not
 
   @PRFLA-B08 @unit-level
-  Scenario: The catalog holds the four flow gates
+  Scenario: The catalog holds the five flow gates
     Given the catalog of gates
     When its product gates are read
-    Then flow-linked, flow-decided, flow-complete and flow-proven are there, informative
+    Then flow-linked, flow-decided, flow-complete, flow-exceptions and flow-proven are there, informative
 
   @PRFLA-B09 @unit-level
   Scenario: The plan walks the navigation from the entry and proposes the legs
     Given navProject's app and the goals doctrine, whose flow already has the leg from Home
     When the plan walks from Home, once with GoalEdit as a stop
     Then it proposes GoalDetail → GoalEdit with its rule and GoalEdit's ways out, not Home's leg again, the stop as an end, and a missing entry fails
+
+  @PRFLA-B10 @unit-level
+  Scenario: A doctrine's own rule decides a leg
+    Given the goals flow with a leg decided also by the doctrine's own rule GOALS-B01
+    When flow-decided confronts it
+    Then it passes
+
+  @PRFLA-B11 @unit-level
+  Scenario: A leg goes on in another flow
+    Given a flow whose last leg goes on in the flow `recover`, then in `nowhere`, then in a name two other doctrines share
+    When it is parsed and confronted
+    Then the leg holds the splice, the flow is complete and linked, the missing flow and the ambiguous name fail flow-linked
+
+  @PRFLA-B12 @unit-level
+  Scenario: Every error of a step's spec is a leg out of it
+    Given the goals flow, and GoalEdit's spec declaring GLETG-E01 and GLETG-E02 in its Errors table
+    When flow-exceptions confronts the flow, then the flow with a leg for GLETG-E01
+    Then it passes with no error, fails naming both, then only GLETG-E02
+
+  @PRFLA-B13 @unit-level
+  Scenario: The plan proposes a leg for each error left open
+    Given GoalEdit's spec declaring GLETG-E01, and a flow that has no leg for it, then one that has
+    When the plan walks from Home
+    Then it proposes GLETG-E01 out of GoalEdit with its condition, then not again
+
+  @PRFLA-B14 @unit-level
+  Scenario: The tree draws every way, the exceptions, the splices and the cycles
+    Given the goals flow with an exception that tries again, its saving leg going on in the flow recover
+    When the tree is drawn
+    Then it shows the legs nested, the exception, the cycles back, the recover flow opened, and asking an absent flow fails

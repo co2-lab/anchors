@@ -30,7 +30,52 @@ confront it. ` + "`anchors guide product`" + ` explains how to write one.
 
 The process flows — how the work goes — are ` + "`anchors process`" + `.`,
 	}
-	cmd.AddCommand(newFlowPlanCmd())
+	cmd.AddCommand(newFlowPlanCmd(), newFlowTreeCmd())
+	return cmd
+}
+
+func newFlowTreeCmd() *cobra.Command {
+	var root, only string
+	cmd := &cobra.Command{
+		Use:   "tree <doctrine file>",
+		Short: "Draw the product flows of a doctrine as the tree of their possibilities",
+		Long: `Draws each product flow of the doctrine (or the one --flow names) from its entry: every leg out
+of every step, the exceptions — legs an error decides — marked '!', each way to its end
+('■'). A leg that goes on in another flow ('flow: <name>') opens that flow there, from its
+entry, whatever doctrine holds it. A step already on the way is a cycle ('↺'), one already
+drawn is pointed at ('↑').`,
+		Args: cobra.ExactArgs(1),
+		RunE: func(cmd *cobra.Command, args []string) error {
+			absRoot, err := config.AbsRoot(root)
+			if err != nil {
+				return err
+			}
+			if _, err := config.Load(filepath.Join(absRoot, config.DefaultFile)); err != nil {
+				return fmt.Errorf("load %s: %w%s", config.DefaultFile, err, config.InitHint(err))
+			}
+			g, err := mapx.Load(filepath.Join(absRoot, mapx.DefaultPath))
+			if err != nil {
+				return fmt.Errorf("load the map (`anchors map build` writes it): %w", err)
+			}
+			p := args[0]
+			if !filepath.IsAbs(p) {
+				p = filepath.Join(absRoot, p)
+			}
+			b, err := os.ReadFile(p)
+			if err != nil {
+				return err
+			}
+			rel, _ := filepath.Rel(absRoot, p)
+			out, err := gate.FlowTree(string(b), filepath.ToSlash(rel), absRoot, g, only)
+			if err != nil {
+				return err
+			}
+			fmt.Print(out)
+			return nil
+		},
+	}
+	cmd.Flags().StringVar(&root, "root", ".", "project root")
+	cmd.Flags().StringVar(&only, "flow", "", "draw only the flow of this name")
 	return cmd
 }
 
@@ -123,6 +168,9 @@ func flowPlanText(content, name string, plan gate.FlowPlan) string {
 		to := l.Next
 		if l.End {
 			to = "end: <outcome>"
+		}
+		if l.Error {
+			to = "<a step, the same again, end: <outcome>, or flow: <name>>"
 		}
 		rules := "<the rules that decide it>"
 		if len(l.Rules) > 0 {

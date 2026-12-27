@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:65f165e25e49d6e8 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:bf39c189aa68ba66 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -6142,6 +6142,8 @@ is what the test proves.
 
 - [A screen of an entry layer is entered by its address, and what it leads to is reached from it](layers/gate.md#ncgnv--navigationchain--every-navigation-flagged-with-the-screen-it-leads-to-and-the-screens-tables-confronted-with-it) `NCGNV-B11`
 
+- [A flag that names its rule counts for that rule's screen](layers/gate.md#ncgnv--navigationchain--every-navigation-flagged-with-the-screen-it-leads-to-and-the-screens-tables-confronted-with-it) `NCGNV-B12`
+
 - [A node that carries the trigger and is absent from the demanded file fails](layers/gate.md#obhnb--obligationhonored--the-cross-cutting-duty-that-lives-outside-the-unit) `OBHNB-B01`
 
 - [A node that carries the trigger and does appear passes](layers/gate.md#obhnb--obligationhonored--the-cross-cutting-duty-that-lives-outside-the-unit) `OBHNB-B02`
@@ -10666,6 +10668,8 @@ is what the test proves.
 
 - [No entry, or an unreadable doctrine, fails](layers/spec.md#flplf-e01--no-entry-or-an-unreadable-doctrine-fails) `FLPLF-E01`
 
+- [The tree command draws a doctrine's flows](layers/spec.md#flplf-b04--the-tree-command-draws-a-doctrines-flows) `FLPLF-B04`
+
 - [Open combinations are proposed as rows to decide](layers/spec.md#jrplj-b01--open-combinations-are-proposed-as-rows-to-decide) `JRPLJ-B01`
 
 - [A journey with nothing open says so](layers/spec.md#jrplj-b02--a-journey-with-nothing-open-says-so) `JRPLJ-B02`
@@ -10786,9 +10790,19 @@ is what the test proves.
 
 - [A leg realizes no doctrine](layers/spec.md#prfla-b07--a-leg-realizes-no-doctrine) `PRFLA-B07`
 
-- [The catalog holds the four flow gates](layers/spec.md#prfla-b08--the-catalog-holds-the-four-flow-gates) `PRFLA-B08`
+- [The catalog holds the five flow gates](layers/spec.md#prfla-b08--the-catalog-holds-the-five-flow-gates) `PRFLA-B08`
 
 - [The plan walks the navigation from the entry and proposes the legs](layers/spec.md#prfla-b09--the-plan-walks-the-navigation-from-the-entry-and-proposes-the-legs) `PRFLA-B09`
+
+- [A doctrine's own rule decides a leg](layers/spec.md#prfla-b10--a-doctrines-own-rule-decides-a-leg) `PRFLA-B10`
+
+- [A leg goes on in another flow](layers/spec.md#prfla-b11--a-leg-goes-on-in-another-flow) `PRFLA-B11`
+
+- [Every error of a step's spec is a leg out of it](layers/spec.md#prfla-b12--every-error-of-a-steps-spec-is-a-leg-out-of-it) `PRFLA-B12`
+
+- [The plan proposes a leg for each error left open](layers/spec.md#prfla-b13--the-plan-proposes-a-leg-for-each-error-left-open) `PRFLA-B13`
+
+- [The tree draws every way, the exceptions, the splices and the cycles](layers/spec.md#prfla-b14--the-tree-draws-every-way-the-exceptions-the-splices-and-the-cycles) `PRFLA-B14`
 
 - [Data written by two units with no product rule fails](layers/spec.md#shsts-b01--data-written-by-two-units-with-no-product-rule-fails) `SHSTS-B01`
 

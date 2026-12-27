@@ -58,6 +58,31 @@ anchors flow plan <doctrine file> [flags]
 | `--root` | `.` | project root |
 | `--stop` |  | screens where the way ends: the walk does not go past them (repeatable or comma-separated) |
 
+### `anchors flow tree`
+
+Draw the product flows of a doctrine as the tree of their possibilities.
+
+```text
+Draws each product flow of the doctrine (or the one --flow names) from its entry: every leg out
+of every step, the exceptions — legs an error decides — marked '!', each way to its end
+('■'). A leg that goes on in another flow ('flow: <name>') opens that flow there, from its
+entry, whatever doctrine holds it. A step already on the way is a cycle ('↺'), one already
+drawn is pointed at ('↑').
+```
+
+#### Usage
+
+```bash
+anchors flow tree <doctrine file> [flags]
+```
+
+#### Flags
+
+| Flag | Default | What it does |
+| --- | --- | --- |
+| `--flow` |  | draw only the flow of this name |
+| `--root` | `.` | project root |
+
 ## Setup and artifacts — family
 
 Commands of the same family — what tells each apart:

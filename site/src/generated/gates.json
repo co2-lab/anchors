@@ -216,6 +216,10 @@
         "slug": "docs/gates/flow-complete"
       },
       {
+        "label": "flow-exceptions",
+        "slug": "docs/gates/flow-exceptions"
+      },
+      {
         "label": "flow-proven",
         "slug": "docs/gates/flow-proven"
       },

@@ -1,11 +1,11 @@
-<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:5b52df8a133e7148 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/layers/gate.md.tmpl — inputs:236aaa4b13f3d1fc — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Layer: gate
 
 
 
-> This layer has 112 units and 1635 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
+> This layer has 112 units and 1636 rules — above the cut of 20 units / 2000 lines, so this page brings the SUMMARY of each unit. The full text is in the spec.
 
 
 ## APSPP — APISpec — the coherence of an API spec, and its error codes in the code
@@ -2658,6 +2658,8 @@ route.
 - **NCGNV-B10** — In a file reached along the chain by imports that name their symbols (the dialect's `import_names`), only the navigation inside the declarations of those symbols counts — from where a declaration starts (`declarations`, or `definition` at the top of the file) to the line before the next —, and the chain goes on from it only through the imports those declarations use. A file imported whole — by a default it does not declare, a namespace, a dependency no import statement names — counts whole, as before. (`flaggedTargets`, `screenFiles`, `declaredSpans`)
 
 - **NCGNV-B11** — Each screen of a layer `navigation.entry_layers` names is a root of reachability as an entry route is — a site's page, opened by its URL, is not measured by an app's entry routes —, and the screens it leads to are reached from it. With entry layers and no entry route, `nav-reachable` measures from those alone. A name in `entry_layers` that is no layer of `layers:` makes the configuration not load. (`reachableScreens`, `validateNavigation`)
+
+- **NCGNV-B12** — A navigation flag in code no screen specifies — a route file, a navigator — that names the rule it realizes (`@navigates: CODE [UNIT-B04]`) is a move of the screen whose rule it is, in the app's navigation (`NavEdges`: `nav-reachable`, the product flows); one with no rule there, or a rule of no screen, is nobody's. (`ruledFlags`)
 
 
 ## OBHNB — ObligationHonored — the cross-cutting duty that lives OUTSIDE the unit

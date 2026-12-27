@@ -50,8 +50,13 @@ service, a job). Four gates confront it:
 | `PRFLA-B05` | `flow-proven` fails naming each leg no feature scenario carries as a tag. (`checkFlowProven`) |
 | `PRFLA-B06` | A document with no flow leaves the four gates without a verdict; with no map they are pending. |
 | `PRFLA-B07` | A flow's legs (`-L`) realize no doctrine and use no field: `doctrine-realized`, `doctrine-not-duplicated` and `rule-uses-declared` leave them out, as a journey's combinations. (`isCombinationCode`) |
-| `PRFLA-B08` | The catalog holds the four gates for product doctrines, informative. |
+| `PRFLA-B08` | The catalog holds the five gates for product doctrines, informative. |
 | `PRFLA-B09` | `PlanProductFlow` walks the app's navigation from the entry screen — the Out tables and the code's navigation flags — and proposes a leg for every navigation out of every screen it reaches, with the Out row's action as its `when` and its rule as what decides it, and an end where a screen leads nowhere or a stop is reached, not walking past it; the rules of the doctrine each step's spec realizes are listed by step; a leg the doctrine's flow of the same name already has is not proposed again; an entry that is no screen is an error. (`PlanProductFlow`) |
+| `PRFLA-B10` | A leg may be decided by a rule of a doctrine of the map — its own or another's: `flow-decided` (and `journey-decided`) read the rules the specs and the doctrines define, not their journey rows or legs. (`definedRules`) |
+| `PRFLA-B11` | A leg's next may be `flow: <name>` (`fluxo:`, `flujo:`): the way goes on in that flow, from its entry — one of the same doctrine first, then the one of any doctrine of the map. To `flow-complete` the leg ends this flow; `flow-linked` names a flow no doctrine has, or a name several doctrines give their flows. (`ParseProductFlows`, `mapFlows`) |
+| `PRFLA-B12` | `flow-exceptions` asks, for each flow, that every error the spec of a step declares (its defined rules of the error letter, `-E`) decide a leg out of that step — an exception, which goes to a screen, back to a step, to an end or into another flow; the errors no leg takes are named by step. A flow with no error to take passes. (`checkFlowExceptions`, `specErrors`) |
+| `PRFLA-B13` | `PlanProductFlow` proposes, for each screen it reaches, a leg for every error its spec declares that the flow of the same name takes nowhere out of it — marked an exception, the error's condition as its `when`, the error's rule as what decides it, where it goes left to whoever writes the flow. (`PlanProductFlow`) |
+| `PRFLA-B14` | `FlowTree` draws each flow from its entry — every leg out of every step, an exception marked `!`, an end `■`, a leg into another flow opening that flow there from its entry —; a step already on the way is a cycle `↺`, a step already drawn is pointed at `↑`, a flow already open on the way is a cycle; a document with no flow, or no flow of the name asked, is an error. (`FlowTree`) |
 
 ## Errors
 

@@ -26,8 +26,13 @@ import (
 //
 // A flow is a section of the doctrine, `## Flow: <name>`: its `Entry:`, the screens it leaves
 // aside (`Out of flow:`), and a table of LEGS, one per way out of a step —
-// `| <CODE>-L<NN> | <step> | <when> | <next step, or end: <outcome>> | <the rules that decide it> |`.
+// `| <CODE>-L<NN> | <step> | <when> | <next step, end: <outcome>, or flow: <name>> | <the rules that decide it> |`.
 // A step is a screen, by its name, route or code, or any unit by its code (a service).
+//
+// A flow is a tree of possibilities, not a happy path: each error the spec of a step declares
+// is a leg out of that step — an EXCEPTION, decided by the error's rule —, that goes to a
+// screen, back to a step to try again, to an end, or on into another flow (`flow: <name>`),
+// where the way continues from that flow's entry: flows splice into one another.
 
 // ProductFlow is one `## Flow:` section of a document.
 type ProductFlow struct {
@@ -44,9 +49,26 @@ type FlowLeg struct {
 	Line      int
 	Step      string
 	When      string
-	Next      string // the next step; empty when the leg ends the flow
+	Next      string // the next step; empty when the leg ends the flow or goes on in another
 	End       string // the outcome, when the leg ends the flow
+	Splice    string // the flow the way goes on in (`flow: <name>`), from its entry
 	DecidedBy []string
+}
+
+// Exception says the leg is the way an error takes: a rule of the error letter decides it.
+func (l FlowLeg) Exception() bool {
+	for _, c := range l.DecidedBy {
+		if isErrorCode(c) {
+			return true
+		}
+	}
+	return false
+}
+
+// isErrorCode says a rule code is an error's (`-E`).
+func isErrorCode(code string) bool {
+	_, rest, ok := strings.Cut(code, "-")
+	return ok && strings.HasPrefix(rest, "E")
 }
 
 var (
@@ -54,6 +76,7 @@ var (
 	flowEntryRE   = regexp.MustCompile(`(?i)^\s*(?:entry|entrada):\s*(.+?)\s*$`)
 	flowOutRE     = regexp.MustCompile(`(?i)^\s*(?:out of flow|fora do fluxo|fuera del flujo):\s*(.+?)\s*$`)
 	flowEndRE     = regexp.MustCompile(`(?i)^(?:end|fim|fin):\s*(.*)$`)
+	flowSpliceRE  = regexp.MustCompile(`(?i)^(?:flow|fluxo|flujo):\s*(.+)$`)
 )
 
 func flowLegRE() *regexp.Regexp {
@@ -101,7 +124,9 @@ func ParseProductFlows(content string) []ProductFlow {
 		}
 		leg := FlowLeg{Code: code, Line: i + 1, Step: cleanCell(cells[1]), When: strings.TrimSpace(cells[2])}
 		next := cleanCell(cells[3])
-		if m := flowEndRE.FindStringSubmatch(next); m != nil {
+		if m := flowSpliceRE.FindStringSubmatch(next); m != nil {
+			leg.Splice = cleanCell(m[1])
+		} else if m := flowEndRE.FindStringSubmatch(next); m != nil {
 			leg.End = strings.TrimSpace(m[1])
 			if leg.End == "" {
 				leg.End = "end"
@@ -190,6 +215,12 @@ func checkFlowLinked(content string, n mapx.Node, root string, g *mapx.Graph, cf
 		}
 		for _, l := range f.Legs {
 			from, okFrom := resolve(l.Step)
+			if l.Splice != "" {
+				if _, msg := mapFlows(root, g).find(l.Splice, n.ID); msg != "" {
+					findings = append(findings, i18n.T("gate.product_flow.splice_unknown", l.Code, l.Line, l.Splice, msg))
+				}
+				continue
+			}
 			if l.Next == "" {
 				continue
 			}
@@ -428,9 +459,12 @@ func isCombinationCode(code string) bool {
 // the flow's to place, and the plan lists them apart.
 type PlannedLeg struct {
 	Step, Next string
-	When       string // the Out row's action
+	When       string // the Out row's action, or the error's condition
 	End        bool
-	Rules      []string
+	// Error says the leg is an exception: the way the error in Rules takes, where it goes
+	// left to whoever writes the flow.
+	Error bool
+	Rules []string
 }
 
 // FlowPlan is what PlanProductFlow proposes for one flow.
@@ -467,6 +501,11 @@ func PlanProductFlow(content, docPath, root string, g *mapx.Graph, cfg *config.C
 		}
 		for _, l := range f.Legs {
 			a, _ := resolveStep(l.Step, docPath, idx, g)
+			for _, c := range l.DecidedBy {
+				if isErrorCode(c) {
+					have[[2]string{a.Spec, "!" + c}] = true
+				}
+			}
 			b := "" // an end: whatever its outcome
 			if l.Next != "" {
 				if s, ok := resolveStep(l.Next, docPath, idx, g); ok {
@@ -490,6 +529,11 @@ func PlanProductFlow(content, docPath, root string, g *mapx.Graph, cfg *config.C
 		s := queue[0]
 		queue = queue[1:]
 		if b, err := readFile(root, s.Spec); err == nil {
+			for _, e := range specErrors(string(b)) {
+				if !have[[2]string{s.Spec, "!" + e.Code}] {
+					plan.Legs = append(plan.Legs, PlannedLeg{Step: s.Name, When: e.When, Error: true, Rules: []string{e.Code}})
+				}
+			}
 			got := map[string]bool{}
 			for _, m := range realizesTagRE().FindAllStringSubmatch(string(b), -1) {
 				if own[m[1]] && !got[m[1]] {
@@ -567,4 +611,260 @@ func flowLegCodes(root string, g *mapx.Graph) map[string]bool {
 		}
 	}
 	return out
+}
+
+// docFlow is a flow and the doctrine that holds it.
+type docFlow struct {
+	Doc  string
+	Flow ProductFlow
+}
+
+// flowsIndex is every product flow of the map's doctrines.
+type flowsIndex struct{ flows []docFlow }
+
+// mapFlows reads the flows of every doctrine of the map.
+func mapFlows(root string, g *mapx.Graph) flowsIndex {
+	var idx flowsIndex
+	if g == nil {
+		return idx
+	}
+	for _, x := range g.Nodes {
+		if x.Kind != mapx.KindProduct {
+			continue
+		}
+		b, err := readFile(root, x.ID)
+		if err != nil {
+			continue
+		}
+		for _, f := range ParseProductFlows(string(b)) {
+			idx.flows = append(idx.flows, docFlow{x.ID, f})
+		}
+	}
+	return idx
+}
+
+// find is the flow a splice names, read from the doctrine at `from`: one of that doctrine
+// first, then the one of any doctrine; the message says why none is.
+func (x flowsIndex) find(name, from string) (docFlow, string) {
+	var here, there []docFlow
+	for _, f := range x.flows {
+		if !strings.EqualFold(f.Flow.Name, name) {
+			continue
+		}
+		if f.Doc == from {
+			here = append(here, f)
+		} else {
+			there = append(there, f)
+		}
+	}
+	switch {
+	case len(here) > 0:
+		return here[0], ""
+	case len(there) == 1:
+		return there[0], ""
+	case len(there) > 1:
+		var docs []string
+		for _, f := range there {
+			docs = append(docs, f.Doc)
+		}
+		return docFlow{}, i18n.T("gate.product_flow.splice_ambiguous", strings.Join(docs, ", "))
+	}
+	return docFlow{}, i18n.T("gate.product_flow.splice_none")
+}
+
+// SpecError is an error a spec declares: its rule and the condition that raises it.
+type SpecError struct{ Code, When string }
+
+// specErrors are the errors a spec declares — its defined rules of the error letter (`-E`) —,
+// each with its condition when a table says it: the cell under a Condition or When column of
+// the row the error opens.
+func specErrors(content string) []SpecError {
+	errRE := regexp.MustCompile(`^[A-Z0-9]` + config.CodeLengthPattern() + `-E` + config.RuleNumber + `$`)
+	when := map[string]string{}
+	col := -1
+	for _, line := range strings.Split(content, "\n") {
+		t := strings.TrimSpace(line)
+		if !strings.HasPrefix(t, "|") {
+			col = -1
+			continue
+		}
+		cells := strings.Split(strings.Trim(t, "|"), "|")
+		if strings.Trim(strings.Join(cells, ""), ":- ") == "" {
+			continue
+		}
+		if col == -1 {
+			col = -2 // a header with no condition column
+			for i, c := range cells {
+				switch strings.ToLower(strings.TrimSpace(c)) {
+				case "condition", "condição", "condicao", "condición", "condicion", "when", "quando", "cuando":
+					col = i
+				}
+			}
+			continue
+		}
+		if col < 0 || col >= len(cells) {
+			continue
+		}
+		if m := citedCodeRE.FindStringSubmatch(cells[0]); m != nil && errRE.MatchString(m[1]) && when[m[1]] == "" {
+			when[m[1]] = strings.TrimSpace(cells[col])
+		}
+	}
+	var out []SpecError
+	for _, c := range definedRequirements(content) {
+		if errRE.MatchString(c) {
+			out = append(out, SpecError{c, when[c]})
+		}
+	}
+	return out
+}
+
+// flow-exceptions: is every error the spec of a step declares a leg out of that step? A flow
+// that names only the way things go well says nothing of where the person lands when they
+// go wrong.
+func checkFlowExceptions(content string, n mapx.Node, root string, g *mapx.Graph, _ *config.Config) (Verdict, string) {
+	flows := ParseProductFlows(content)
+	if len(flows) == 0 {
+		return Skip, i18n.T("gate.product_flow.none")
+	}
+	if g == nil {
+		return pendingNoMap()
+	}
+	idx := screensOf(root, g)
+	var findings []string
+	for _, f := range flows {
+		cited := map[string]map[string]bool{}
+		var steps []string
+		for _, l := range f.Legs {
+			s, ok := resolveStep(l.Step, n.ID, idx, g)
+			if !ok {
+				continue
+			}
+			if cited[s.Spec] == nil {
+				cited[s.Spec] = map[string]bool{}
+				steps = append(steps, l.Step)
+			}
+			for _, c := range l.DecidedBy {
+				cited[s.Spec][strings.SplitN(c, "#", 2)[0]] = true
+			}
+		}
+		for _, step := range steps {
+			s, _ := resolveStep(step, n.ID, idx, g)
+			b, err := readFile(root, s.Spec)
+			if err != nil {
+				continue
+			}
+			var open []string
+			for _, e := range specErrors(string(b)) {
+				if !cited[s.Spec][e.Code] {
+					open = append(open, "`"+e.Code+"`")
+				}
+			}
+			if len(open) > 0 {
+				findings = append(findings, i18n.T("gate.product_flow.exception_missing", flowName(f), step, strings.Join(open, ", ")))
+			}
+		}
+	}
+	if len(findings) == 0 {
+		return Pass, ""
+	}
+	return Fail, strings.Join(findings, "\n") + "\n" + i18n.T("gate.product_flow.exception_ways_out")
+}
+
+// FlowTree draws the flows of a doctrine — or the one named `only` — as the tree of their
+// possibilities: from the entry, every leg out of every step, the exceptions marked `!`,
+// each way to its end; a leg that goes on in another flow opens that flow there, from its
+// entry. A step already on the way is a cycle (`↺`), one already drawn is pointed at (`↑`),
+// so the tree ends however the flows loop.
+func FlowTree(content, docPath, root string, g *mapx.Graph, only string) (string, error) {
+	idx := screensOf(root, g)
+	all := mapFlows(root, g)
+	var b strings.Builder
+	drawn := 0
+	for _, f := range ParseProductFlows(content) {
+		if only != "" && !strings.EqualFold(f.Name, only) {
+			continue
+		}
+		drawn++
+		t := &flowTree{idx: idx, g: g, all: all, b: &b, drawn: map[string]bool{}}
+		fmt.Fprintf(&b, "flow %s — entry %s\n", flowName(f), f.Entry)
+		t.flow(docFlow{docPath, f}, "", map[string]bool{})
+		b.WriteString("\n")
+	}
+	if drawn == 0 {
+		if only != "" {
+			return "", fmt.Errorf("no flow %q in this document", only)
+		}
+		return "", fmt.Errorf("no flow in this document — `anchors guide product` explains how to write one")
+	}
+	return b.String(), nil
+}
+
+type flowTree struct {
+	idx   *screenIndex
+	g     *mapx.Graph
+	all   flowsIndex
+	b     *strings.Builder
+	drawn map[string]bool // flow name + step, drawn once
+}
+
+func (t *flowTree) key(df docFlow, step string) string {
+	if s, ok := resolveStep(step, df.Doc, t.idx, t.g); ok {
+		return s.Spec
+	}
+	return "?" + strings.ToLower(step)
+}
+
+// flow draws a flow from its entry; open are the flows already open on this way.
+func (t *flowTree) flow(df docFlow, indent string, open map[string]bool) {
+	open[strings.ToLower(df.Flow.Name)] = true
+	defer delete(open, strings.ToLower(df.Flow.Name))
+	fmt.Fprintf(t.b, "%s%s\n", indent, df.Flow.Entry)
+	t.step(df, df.Flow.Entry, indent, map[string]bool{}, open)
+}
+
+// step draws the legs out of a step; path are the steps of this flow on the way here.
+func (t *flowTree) step(df docFlow, step, indent string, path, open map[string]bool) {
+	k := t.key(df, step)
+	path[k] = true
+	defer delete(path, k)
+	t.drawn[df.Flow.Name+"\x00"+k] = true
+	var legs []FlowLeg
+	for _, l := range df.Flow.Legs {
+		if t.key(df, l.Step) == k {
+			legs = append(legs, l)
+		}
+	}
+	for i, l := range legs {
+		branch, more := "├─ ", "│  "
+		if i == len(legs)-1 {
+			branch, more = "└─ ", "   "
+		}
+		mark := ""
+		if l.Exception() {
+			mark = "! "
+		}
+		head := fmt.Sprintf("%s%s%s %s%s →", indent, branch, l.Code, mark, strings.TrimSpace(l.When))
+		switch {
+		case l.Splice != "":
+			next, msg := t.all.find(l.Splice, df.Doc)
+			switch {
+			case msg != "":
+				fmt.Fprintf(t.b, "%s flow %s (?)\n", head, l.Splice)
+			case open[strings.ToLower(next.Flow.Name)]:
+				fmt.Fprintf(t.b, "%s ↺ flow %s\n", head, next.Flow.Name)
+			default:
+				fmt.Fprintf(t.b, "%s flow %s\n", head, next.Flow.Name)
+				t.flow(next, indent+more, open)
+			}
+		case l.Next == "":
+			fmt.Fprintf(t.b, "%s ■ %s\n", head, l.End)
+		case path[t.key(df, l.Next)]:
+			fmt.Fprintf(t.b, "%s ↺ %s\n", head, l.Next)
+		case t.drawn[df.Flow.Name+"\x00"+t.key(df, l.Next)]:
+			fmt.Fprintf(t.b, "%s ↑ %s\n", head, l.Next)
+		default:
+			fmt.Fprintf(t.b, "%s %s\n", head, l.Next)
+			t.step(df, l.Next, indent+more, path, open)
+		}
+	}
 }

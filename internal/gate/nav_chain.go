@@ -5,6 +5,7 @@
 package gate
 
 import (
+	"bytes"
 	"fmt"
 	"path"
 	"regexp"
@@ -687,6 +688,76 @@ func NavEdges(root string, g *mapx.Graph, cfg *config.Config) map[string]map[str
 		}
 		for t := range flaggedTargets(s, root, idx, cfg) {
 			add(s.Spec, t)
+		}
+	}
+	for from, tos := range ruledFlags(root, idx, cfg) {
+		for t := range tos {
+			add(from, t)
+		}
+	}
+	return out
+}
+
+// ruledEdges is ruledFlags of one map, read once: every flow and every gate walks the same.
+type ruledEdges struct {
+	g     *mapx.Graph
+	edges map[string]map[string]bool
+}
+
+var (
+	ruledMu    sync.Mutex
+	ruledCache = map[string]ruledEdges{}
+)
+
+// ruledFlags are the navigation flags of code no screen specifies — a route wrapper, a
+// navigator — that name the rule they realize (`@navigates: CODE [UNIT-B04]`): the move
+// is the screen's whose rule it is. A flag with no rule there is nobody's: which screen it
+// leaves from is not said (reported from a project: a route file rendered the screens and
+// held their navigation, and none of it counted).
+func ruledFlags(root string, idx *screenIndex, cfg *config.Config) map[string]map[string]bool {
+	ruledMu.Lock()
+	defer ruledMu.Unlock()
+	if r, ok := ruledCache[root]; ok && r.g == idx.g {
+		return r.edges
+	}
+	out := map[string]map[string]bool{}
+	if idx.g == nil {
+		return out
+	}
+	defer func() { ruledCache[root] = ruledEdges{idx.g, out} }()
+	owned := map[string]bool{}
+	for _, s := range idx.screens {
+		for _, e := range idx.g.Neighbors(s.Spec).Out {
+			if e.Type == mapx.EdgeSpecifies {
+				owned[e.To] = true
+			}
+		}
+	}
+	for _, n := range idx.g.Nodes {
+		if n.Kind != mapx.KindCode || owned[n.ID] {
+			continue
+		}
+		b, err := readFile(root, n.ID)
+		if err != nil || !bytes.Contains(b, []byte("@navigates:")) {
+			continue
+		}
+		for _, fl := range scan.NavigatesIn(b, cfg.CommentsFor(n.ID)) {
+			if fl.Dormant != "" || fl.Rule == "" {
+				continue
+			}
+			unit, _, _ := strings.Cut(fl.Rule, "-")
+			from := idx.byCode[unit]
+			if from == nil {
+				continue
+			}
+			for _, c := range fl.Codes {
+				if t := idx.byCode[c]; t != nil {
+					if out[from.Spec] == nil {
+						out[from.Spec] = map[string]bool{}
+					}
+					out[from.Spec][t.Spec] = true
+				}
+			}
 		}
 	}
 	return out

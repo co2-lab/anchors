@@ -90,6 +90,7 @@ var checkersWithGraph = map[string]func(content string, n mapx.Node, root string
 	"flow-decided":                    checkFlowDecided,
 	"flow-complete":                   checkFlowComplete,
 	"flow-proven":                     checkFlowProven,
+	"flow-exceptions":                 checkFlowExceptions,
 	"shared-write-decided":            checkSharedWriteDecided,
 	"cache-gone-decided":              checkCacheGoneDecided,
 	"failure-cause-closed":            checkFailureCauseClosed,

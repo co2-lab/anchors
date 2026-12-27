@@ -282,14 +282,17 @@ func (j Journey) Uncovered() []Combination {
 	return out
 }
 
-// definedRules are the rules the map's specs define.
+// definedRules are the rules the map's specs and doctrines define — not their journey rows or flow legs.
 func definedRules(root string, g *mapx.Graph) map[string]bool {
 	out := map[string]bool{}
 	if g == nil {
 		return out
 	}
 	for _, x := range g.Nodes {
-		if x.Kind != mapx.KindSpec {
+		// A doctrine's own rules decide too: a flow turns, a combination falls, where the
+		// doctrine says (reported from a project: a leg naming its doctrine's invariant read
+		// as a rule nobody defines).
+		if x.Kind != mapx.KindSpec && x.Kind != mapx.KindProduct {
 			continue
 		}
 		b, err := readFile(root, x.ID)
@@ -297,7 +300,9 @@ func definedRules(root string, g *mapx.Graph) map[string]bool {
 			continue
 		}
 		for _, c := range definedRequirements(string(b)) {
-			out[c] = true
+			if !isCombinationCode(c) {
+				out[c] = true
+			}
 		}
 	}
 	return out

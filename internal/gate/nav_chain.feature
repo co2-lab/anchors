@@ -72,3 +72,9 @@ Feature: NavigationChain — every navigation flagged with the screen it leads t
     Given the app whose entry route is Home, and a page Lonely of the layer site-page that nothing navigates to
     When the site-page layer is declared an entry layer, then the entry routes are dropped
     Then Lonely passes; GoalEdit still passes from Home; with only the entry layer, Lonely still passes and GoalEdit is reached by nothing
+
+  @NCGNV-B12 @unit-level
+  Scenario: A flag that names its rule counts for that rule's screen
+    Given a route file no screen specifies, with a flag from Lonely to Home naming LNLYS-B01, and one naming no rule
+    When the app's navigation is read
+    Then Lonely leads to Home, and the flag without its rule adds nothing

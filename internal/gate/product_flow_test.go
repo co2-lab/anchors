@@ -39,6 +39,11 @@ func flowProject(t *testing.T) (string, *mapx.Graph, *config.Config, mapx.Node) 
 	return root, g, cfg, doc
 }
 
+// withLeg is a flow document with one more leg at the end of its first flow's table.
+func withLeg(doc, row string) string {
+	return strings.Replace(doc, "\n\n## Other", "\n"+row+"\n\n## Other", 1)
+}
+
 func TestProductFlow(t *testing.T) {
 	t.Run("PRFLA-B01: A flow's section is read into its entry, the screens aside and its legs", func(t *testing.T) {
 		fs := ParseProductFlows(goalsFlow)
@@ -156,8 +161,8 @@ func TestProductFlow(t *testing.T) {
 		}
 	})
 
-	t.Run("PRFLA-B08: The catalog holds the four flow gates", func(t *testing.T) {
-		for _, name := range []string{"flow-linked", "flow-decided", "flow-complete", "flow-proven"} {
+	t.Run("PRFLA-B08: The catalog holds the five flow gates", func(t *testing.T) {
+		for _, name := range []string{"flow-linked", "flow-decided", "flow-complete", "flow-exceptions", "flow-proven"} {
 			gt, ok := initx.CanonicalGate(name)
 			if !ok || gt.IsBlocking() || len(gt.On) != 1 || gt.On[0] != "product" || gt.Check != name {
 				t.Errorf("%s: %+v %v", name, gt, ok)
@@ -195,6 +200,133 @@ func TestPlanProductFlow(t *testing.T) {
 		}
 		if _, err := PlanProductFlow(only, doc.ID, root, g, cfg, "NowhereScreen", "x", nil); err == nil {
 			t.Error("an entry that is no screen is an error")
+		}
+	})
+}
+
+func TestProductFlow_doctrineRule(t *testing.T) {
+	t.Run("PRFLA-B10: A doctrine's own rule decides a leg", func(t *testing.T) {
+		root, g, cfg, doc := flowProject(t)
+		f := strings.Replace(goalsFlow, "| `GLETG-A02` |\n| `GOALS-L04`", "| `GLETG-A02`, `GOALS-B01` |\n| `GOALS-L04`", 1)
+		if v, msg := checkFlowDecided(f, doc, root, g, cfg); v != Pass {
+			t.Errorf("the doctrine's rule exists: %v %s", v, msg)
+		}
+		if definedRules(root, g)["GOALS-L01"] {
+			t.Error("a leg is no rule that decides")
+		}
+	})
+}
+
+func TestProductFlow_splice(t *testing.T) {
+	t.Run("PRFLA-B11: A leg goes on in another flow", func(t *testing.T) {
+		root, g, cfg, doc := flowProject(t)
+		spliced := strings.Replace(goalsFlow, "end: the goal is saved", "flow: recover", 1) + "\n## Flow: recover\n\nEntry: LonelyScreen\n\n| `GOALS-L09` | LonelyScreen | waits | end: back home | `HOMEH-A01` |\n"
+		writeFile(t, root, doc.ID, spliced)
+		fs := ParseProductFlows(spliced)
+		if l := fs[0].Legs[2]; l.Splice != "recover" || l.Next != "" || l.End != "" {
+			t.Fatalf("the splice: %+v", l)
+		}
+		if v, msg := checkFlowLinked(spliced, doc, root, g, cfg); v != Pass {
+			t.Errorf("the flow it goes on in exists: %v %s", v, msg)
+		}
+		if v, msg := checkFlowComplete(spliced, doc, root, g, cfg); v != Pass {
+			t.Errorf("going on in another flow ends this one: %v %s", v, msg)
+		}
+		lost := strings.Replace(spliced, "flow: recover", "flow: nowhere", 1)
+		if v, msg := checkFlowLinked(lost, doc, root, g, cfg); v != Fail || !strings.Contains(msg, "nowhere") || !strings.Contains(msg, "no doctrine") {
+			t.Errorf("a flow no doctrine has: %v %s", v, msg)
+		}
+		for _, d := range []string{"product/a.doctrine.md", "product/b.doctrine.md"} {
+			writeFile(t, root, d, "## Flow: shared\n\nEntry: HomeScreen\n")
+			g.Nodes = append(g.Nodes, mapx.Node{ID: d, Kind: mapx.KindProduct})
+		}
+		both := strings.Replace(goalsFlow, "end: the goal is saved", "flow: shared", 1)
+		if v, msg := checkFlowLinked(both, doc, root, g, cfg); v != Fail || !strings.Contains(msg, "product/a.doctrine.md, product/b.doctrine.md") {
+			t.Errorf("a name two doctrines share: %v %s", v, msg)
+		}
+	})
+}
+
+func TestProductFlow_exceptions(t *testing.T) {
+	t.Run("PRFLA-B12: Every error of a step's spec is a leg out of it", func(t *testing.T) {
+		root, g, cfg, doc := flowProject(t)
+		if v, msg := checkFlowExceptions(goalsFlow, doc, root, g, cfg); v != Pass {
+			t.Errorf("no error declared: %v %s", v, msg)
+		}
+		writeFile(t, root, "s/GoalEditScreen.spec.md", read(t, root, "s/GoalEditScreen.spec.md")+
+			"\n## Errors\n\n| Code | Condition | Response |\n| --- | --- | --- |\n| `GLETG-E01` | the save fails | says so |\n| `GLETG-E02` | the goal was removed | goes back |\n")
+		v, msg := checkFlowExceptions(goalsFlow, doc, root, g, cfg)
+		if v != Fail || !strings.Contains(msg, "GoalEditScreen") || !strings.Contains(msg, "GLETG-E01") || !strings.Contains(msg, "GLETG-E02") || !strings.Contains(msg, "flow: <name>") {
+			t.Errorf("both errors open: %v %s", v, msg)
+		}
+		one := withLeg(goalsFlow, "| `GOALS-L06` | GoalEditScreen | the save fails | GoalEditScreen | `GLETG-E01` |")
+		if ParseProductFlows(one)[0].Legs[5].Exception() != true {
+			t.Error("a leg an error decides is an exception")
+		}
+		v, msg = checkFlowExceptions(one, doc, root, g, cfg)
+		if v != Fail || strings.Contains(msg, "GLETG-E01") || !strings.Contains(msg, "GLETG-E02") {
+			t.Errorf("only the second open: %v %s", v, msg)
+		}
+		if es := specErrors(read(t, root, "s/GoalEditScreen.spec.md")); len(es) != 2 || es[0].When != "the save fails" {
+			t.Errorf("the errors and their conditions: %+v", es)
+		}
+	})
+}
+
+func TestPlanProductFlow_errors(t *testing.T) {
+	t.Run("PRFLA-B13: The plan proposes a leg for each error left open", func(t *testing.T) {
+		root, g, cfg, doc := flowProject(t)
+		writeFile(t, root, "s/GoalEditScreen.spec.md", read(t, root, "s/GoalEditScreen.spec.md")+
+			"\n## Errors\n\n| Code | Condition | Response |\n| --- | --- | --- |\n| `GLETG-E01` | the save fails | says so |\n")
+		p, err := PlanProductFlow(goalsFlow, doc.ID, root, g, cfg, "HomeScreen", "edit a goal", nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var errs []PlannedLeg
+		for _, l := range p.Legs {
+			if l.Error {
+				errs = append(errs, l)
+			}
+		}
+		if len(errs) != 1 || errs[0].Step != "GoalEditScreen" || errs[0].When != "the save fails" || errs[0].Rules[0] != "GLETG-E01" {
+			t.Errorf("the open error: %+v", errs)
+		}
+		taken := withLeg(goalsFlow, "| `GOALS-L06` | GoalEditScreen | the save fails | GoalEditScreen | `GLETG-E01` |")
+		p, _ = PlanProductFlow(taken, doc.ID, root, g, cfg, "HomeScreen", "edit a goal", nil)
+		for _, l := range p.Legs {
+			if l.Error {
+				t.Errorf("an error the flow takes is not proposed again: %+v", l)
+			}
+		}
+	})
+}
+
+func TestFlowTree(t *testing.T) {
+	t.Run("PRFLA-B14: The tree draws every way, the exceptions, the splices and the cycles", func(t *testing.T) {
+		root, g, _, doc := flowProject(t)
+		f := withLeg(strings.Replace(goalsFlow, "end: the goal is saved", "flow: recover", 1),
+			"| `GOALS-L06` | GoalEditScreen | the save fails | GoalEditScreen | `GLETG-E01` |") +
+			"\n## Flow: recover\n\nEntry: LonelyScreen\n\n| `GOALS-L09` | LonelyScreen | waits | end: back home | `HOMEH-A01` |\n"
+		writeFile(t, root, doc.ID, f)
+		out, err := FlowTree(f, doc.ID, root, g, "edit a goal")
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, want := range []string{"flow edit a goal — entry HomeScreen", "└─ GOALS-L01 taps a goal → GoalDetailScreen",
+			"GOALS-L03 saves → flow recover", "LonelyScreen", "GOALS-L09 waits → ■ back home",
+			"GOALS-L04 goes back → ↺ GoalDetailScreen", "GOALS-L05 leaves → ↺ HomeScreen", "GOALS-L06 ! the save fails → ↺ GoalEditScreen"} {
+			if !strings.Contains(out, want) {
+				t.Errorf("%q missing:\n%s", want, out)
+			}
+		}
+		if strings.Contains(out, "flow recover — entry") {
+			t.Errorf("only the flow asked is drawn:\n%s", out)
+		}
+		if _, err := FlowTree(f, doc.ID, root, g, "absent"); err == nil {
+			t.Error("a flow not in the document is an error")
+		}
+		if _, err := FlowTree("# none\n", doc.ID, root, g, ""); err == nil {
+			t.Error("a document with no flow is an error")
 		}
 	})
 }

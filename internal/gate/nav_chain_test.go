@@ -365,3 +365,20 @@ func TestNavChain_anEntryLayerIsEnteredByItsAddress(t *testing.T) {
 		t.Errorf("an entry layer that is no layer does not load: %v", err)
 	}
 }
+
+func TestNavEdges_ruledFlags(t *testing.T) {
+	t.Run("NCGNV-B12: A flag that names its rule counts for that rule's screen", func(t *testing.T) {
+		root, g, cfg := navProject(t)
+		writeFile(t, root, "s/routes.ts", "navigation.navigate('Home') // @navigates: HOMEH [LNLYS-B01]\nnavigation.navigate('GoalEdit') // @navigates: GLETG\n")
+		g.Nodes = append(g.Nodes, mapx.Node{ID: "s/routes.ts", Kind: mapx.KindCode, FileCode: "RTSRT"})
+		edges := NavEdges(root, g, cfg)
+		if !edges["s/LonelyScreen.spec.md"]["s/HomeScreen.spec.md"] {
+			t.Errorf("Lonely leads home by the ruled flag: %v", edges["s/LonelyScreen.spec.md"])
+		}
+		for from, tos := range edges {
+			if tos["s/GoalEditScreen.spec.md"] && from != "s/GoalDetailScreen.spec.md" {
+				t.Errorf("the flag with no rule is nobody's, yet %s leads to GoalEdit", from)
+			}
+		}
+	})
+}

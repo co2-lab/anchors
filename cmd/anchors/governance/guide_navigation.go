@@ -66,6 +66,10 @@ replace, goBack, reset, popToTop: a back navigation is a navigation too.
   It annotates the call and is no edge: no screen that renders the component inherits it,
   until the marker goes with the feature.
     navigation.navigate('Paywall') // ` + flagAt + `navigates: PAWAP [AGOCC-B03] ` + flagAt + `dormant: plan mode is off
+- In code no screen specifies — a route file, a navigator that renders the screens and
+  holds their calls — a flag counts for the screen whose rule it names: '<RULE>' says where
+  the move leaves from. With no rule there, the call is nobody's.
+    onBuy: () => navigation.navigate('payment') // ` + flagAt + `navigates: PYMNT [CARTS-B04]
 - A screen's code is its own files and the files they import, transitively, up to another
   screen's: a component's call counts for every screen that renders it. From a file imported
   by name, only the calls inside the declarations of the names imported count — a hook

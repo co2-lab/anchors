@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:39c949ca3fff63e6 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:36fd5045806e8066 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -6794,6 +6794,8 @@ in `layers/`.
 
 - [NCGNV-B11 — Each screen of a layer `navigation.entry_layers` names is a root of reachability as an entry route is — a site's page, opened by its URL, is not measured by an app's entry routes —, and the screens it leads to are reached from it. With entry layers and no entry route, `nav-reachable` measures from those alone. A name in `entry_layers` that is no layer of `layers:` makes the configuration not load. (`reachableScreens`, `validateNavigation`)](layers/gate.md#ncgnv--navigationchain--every-navigation-flagged-with-the-screen-it-leads-to-and-the-screens-tables-confronted-with-it)
 
+- [NCGNV-B12 — A navigation flag in code no screen specifies — a route file, a navigator — that names the rule it realizes (`@navigates: CODE [UNIT-B04]`) is a move of the screen whose rule it is, in the app's navigation (`NavEdges`: `nav-reachable`, the product flows); one with no rule there, or a rule of no screen, is nobody's. (`ruledFlags`)](layers/gate.md#ncgnv--navigationchain--every-navigation-flagged-with-the-screen-it-leads-to-and-the-screens-tables-confronted-with-it)
+
 ### [OBHNB — ObligationHonored — the cross-cutting duty that lives OUTSIDE the unit](layers/gate.md#obhnb--obligationhonored--the-cross-cutting-duty-that-lives-outside-the-unit)
 
 - [OBHNB-B01 — A node that carries the trigger and does not appear in the demanded file fails, and the verdict carries the declared REASON for the duty.](layers/gate.md#obhnb--obligationhonored--the-cross-cutting-duty-that-lives-outside-the-unit)
@@ -11760,6 +11762,8 @@ in `layers/`.
 
 - [FLPLF-B03 — Without `--entry` the plan starts at the first route of `navigation.entry`.](layers/spec.md#flplf--flowplan--anchors-flow-plan-a-product-flow-drafted-from-the-apps-navigation)
 
+- [FLPLF-B04 — `anchors flow tree <doctrine> [--flow <name>]` prints the tree of the doctrine's flows (`FlowTree`), or fails when the document has none.](layers/spec.md#flplf--flowplan--anchors-flow-plan-a-product-flow-drafted-from-the-apps-navigation)
+
 - [FLPLF-E01 — No `--entry` and no `navigation.entry`, or a doctrine that cannot be read.](layers/spec.md#flplf--flowplan--anchors-flow-plan-a-product-flow-drafted-from-the-apps-navigation)
 
 ### [JRPLJ — JourneyPlan — `anchors journey plan`: the rows that decide what a journey leaves open](layers/spec.md#jrplj--journeyplan--anchors-journey-plan-the-rows-that-decide-what-a-journey-leaves-open)
@@ -11894,9 +11898,19 @@ in `layers/`.
 
 - [PRFLA-B07 — A flow's legs (`-L`) realize no doctrine and use no field: `doctrine-realized`, `doctrine-not-duplicated` and `rule-uses-declared` leave them out, as a journey's combinations. (`isCombinationCode`)](layers/spec.md#prfla--product-flow--the-doctrine-end-to-end-every-branch-decided-by-a-rule)
 
-- [PRFLA-B08 — The catalog holds the four gates for product doctrines, informative.](layers/spec.md#prfla--product-flow--the-doctrine-end-to-end-every-branch-decided-by-a-rule)
+- [PRFLA-B08 — The catalog holds the five gates for product doctrines, informative.](layers/spec.md#prfla--product-flow--the-doctrine-end-to-end-every-branch-decided-by-a-rule)
 
 - [PRFLA-B09 — `PlanProductFlow` walks the app's navigation from the entry screen — the Out tables and the code's navigation flags — and proposes a leg for every navigation out of every screen it reaches, with the Out row's action as its `when` and its rule as what decides it, and an end where a screen leads nowhere or a stop is reached, not walking past it; the rules of the doctrine each step's spec realizes are listed by step; a leg the doctrine's flow of the same name already has is not proposed again; an entry that is no screen is an error. (`PlanProductFlow`)](layers/spec.md#prfla--product-flow--the-doctrine-end-to-end-every-branch-decided-by-a-rule)
+
+- [PRFLA-B10 — A leg may be decided by a rule of a doctrine of the map — its own or another's: `flow-decided` (and `journey-decided`) read the rules the specs and the doctrines define, not their journey rows or legs. (`definedRules`)](layers/spec.md#prfla--product-flow--the-doctrine-end-to-end-every-branch-decided-by-a-rule)
+
+- [PRFLA-B11 — A leg's next may be `flow: <name>` (`fluxo:`, `flujo:`): the way goes on in that flow, from its entry — one of the same doctrine first, then the one of any doctrine of the map. To `flow-complete` the leg ends this flow; `flow-linked` names a flow no doctrine has, or a name several doctrines give their flows. (`ParseProductFlows`, `mapFlows`)](layers/spec.md#prfla--product-flow--the-doctrine-end-to-end-every-branch-decided-by-a-rule)
+
+- [PRFLA-B12 — `flow-exceptions` asks, for each flow, that every error the spec of a step declares (its defined rules of the error letter, `-E`) decide a leg out of that step — an exception, which goes to a screen, back to a step, to an end or into another flow; the errors no leg takes are named by step. A flow with no error to take passes. (`checkFlowExceptions`, `specErrors`)](layers/spec.md#prfla--product-flow--the-doctrine-end-to-end-every-branch-decided-by-a-rule)
+
+- [PRFLA-B13 — `PlanProductFlow` proposes, for each screen it reaches, a leg for every error its spec declares that the flow of the same name takes nowhere out of it — marked an exception, the error's condition as its `when`, the error's rule as what decides it, where it goes left to whoever writes the flow. (`PlanProductFlow`)](layers/spec.md#prfla--product-flow--the-doctrine-end-to-end-every-branch-decided-by-a-rule)
+
+- [PRFLA-B14 — `FlowTree` draws each flow from its entry — every leg out of every step, an exception marked `!`, an end `■`, a leg into another flow opening that flow there from its entry —; a step already on the way is a cycle `↺`, a step already drawn is pointed at `↑`, a flow already open on the way is a cycle; a document with no flow, or no flow of the name asked, is an error. (`FlowTree`)](layers/spec.md#prfla--product-flow--the-doctrine-end-to-end-every-branch-decided-by-a-rule)
 
 ### [SHSTS — SharedState — what two units write answers to a rule above both, and a copy says what happens when the item is gone](layers/spec.md#shsts--sharedstate--what-two-units-write-answers-to-a-rule-above-both-and-a-copy-says-what-happens-when-the-item-is-gone)
 

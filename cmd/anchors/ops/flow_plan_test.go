@@ -76,3 +76,13 @@ func flowPlanProject(t *testing.T, yaml string) string {
 	}
 	return root
 }
+
+func TestFlowTreeCmd(t *testing.T) {
+	t.Run("FLPLF-B04: The tree command draws a doctrine's flows", func(t *testing.T) {
+		root := flowPlanProject(t, "")
+		err, out := runCmd(t, newFlowTreeCmd(), "--root", root, "product/checkout.doctrine.md")
+		if err != nil || !strings.Contains(out, "flow checkout — entry CartScreen") || !strings.Contains(out, "CHKOT-L04 pays → ■ paid") {
+			t.Errorf("%v %s", err, out)
+		}
+	})
+}

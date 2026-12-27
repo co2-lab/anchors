@@ -146,12 +146,20 @@ which rule decides each turn. It is a section of the doctrine:
     | CHKOT-L01 | CartScreen | pays | PaymentScreen | CARTS-A01 |
     | CHKOT-L02 | PaymentScreen | the card is refused | end: nothing is charged | CHKOT-I01 |
     | CHKOT-L03 | PaymentScreen | the card is accepted | ReceiptScreen | CHKOT-R02 |
-    | CHKOT-L04 | ReceiptScreen | closes | end: the order is placed | RCPTS-B01 |
+    | CHKOT-L04 | PaymentScreen | the payment service is down | PaymentScreen | PYMNT-E01 |
+    | CHKOT-L05 | PaymentScreen | the session expired | flow: sign in | PYMNT-E02 |
+    | CHKOT-L06 | ReceiptScreen | closes | end: the order is placed | RCPTS-B01 |
 
 - A step is a screen — by its name, route or code — or any unit by its code (a service, a
   job): a flow goes through what is not a screen too.
 - One row per LEG — one way out of one step. Several legs from the same step are its
-  branches. The next is another step, or ` + "`end: <outcome>`" + ` where that way finishes.
+  branches. The next is another step, ` + "`end: <outcome>`" + ` where that way finishes, or
+  ` + "`flow: <name>`" + ` where it goes on in another flow, from that flow's entry — of this doctrine
+  first, then of any: flows splice into one another.
+- A flow is the tree of what can happen, not the way things go well: every error the spec of
+  a step declares (` + "`-E`" + `) is a leg out of it — an EXCEPTION, decided by the error's rule —
+  that goes to a screen, back to the same step to try again, to an end, or into another
+  flow.
 - Each leg names the rules that decide it: the screen's Out rule that makes the move, and
   the doctrine's rules that turn the flow there. Its code carries the letter ` + "`L`" + ` and,
   like a journey's row, realizes nothing by itself: the rules it names do. A project that
@@ -161,14 +169,29 @@ which rule decides each turn. It is a section of the doctrine:
 The gates, informative by default (` + "`on: [product]`" + `):
 
 - ` + "`flow-linked`" + ` — every step names a unit of the map, and a leg between two screens
-  follows a navigation the app has (an Out row, or a navigation flag in the code);
+  follows a navigation the app has (an Out row, or a navigation flag in the code — in a
+  file no screen specifies, such as a route file, a flag counts for the screen whose rule it
+  names: ` + "`@navigates: PYMNT [CARTS-B04]`" + `), and every flow a leg goes on in exists;
 - ` + "`flow-decided`" + ` — every leg is decided by rules that exist; a rule of this doctrine that
   a step's spec realizes and no leg names is a divergence: the flow passes through it and
   does not say where it turns;
 - ` + "`flow-complete`" + ` — the entry reaches every leg, the flow ends, no step is a dead end,
   and every navigation out of a screen of the flow is a leg or goes to a screen out of flow;
+- ` + "`flow-exceptions`" + ` — every error the spec of a step declares is a leg out of that step;
 - ` + "`flow-proven`" + ` — every leg has a scenario tagged ` + "`@<CODE>-L<NN>`" + `, end to end, from
   the entry through the leg.
+
+Two commands help, and write nothing:
+
+- ` + "`anchors flow plan <doctrine> --entry <screen> [--stop <screen>,…] [--name <flow>]`" + ` drafts a
+  flow from the navigation already declared: a leg for every Out row and flag reached from
+  the entry, with its action and rule; a leg for every error each screen declares, with its
+  condition; an end where a screen leads nowhere or a stop is reached; and, under the table,
+  the doctrine's rules each step realizes. Legs the flow of that name already has are left
+  out. Without ` + "`--stop`" + ` it walks the whole app: cut each flow where its way ends.
+- ` + "`anchors flow tree <doctrine> [--flow <name>]`" + ` draws the flows as the tree of their
+  possibilities — exceptions marked ` + "`!`" + `, ends ` + "`■`" + `, a splice opening the flow it goes on
+  in, ` + "`↺`" + ` for a cycle and ` + "`↑`" + ` for a step already drawn.
 
 The process flows — how the WORK goes, from adoption to a release — are another thing:
 ` + "`anchors guide process`" + `.

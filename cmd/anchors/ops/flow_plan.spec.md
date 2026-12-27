@@ -34,6 +34,7 @@ nothing: the steps, the moves and the rules are the project's.
 | `FLPLF-B01` | The command prints the flow section — its name (the entry's, or `--name`), `Entry:`, an `Out of flow:` to fill, and a row per proposed leg numbered after the doctrine's last `-L` and carrying its code: the Out action as its `when` (or a placeholder), `end: <outcome>` for an end, and the Out rule as what decides it (or a placeholder) —, then the doctrine's rules each step realizes, by step. (`flowPlanText`) |
 | `FLPLF-B02` | A flow whose every navigation is already a leg says so. |
 | `FLPLF-B03` | Without `--entry` the plan starts at the first route of `navigation.entry`. |
+| `FLPLF-B04` | `anchors flow tree <doctrine> [--flow <name>]` prints the tree of the doctrine's flows (`FlowTree`), or fails when the document has none. |
 
 ## Errors
 

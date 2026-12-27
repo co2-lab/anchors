@@ -65,9 +65,10 @@ Every gate below is generated from the catalog in the code. `anchors init` seeds
 | [`spec-realizes-doctrine`](/docs/gates/spec-realizes-doctrine/) | `spec` | The spec's rules declare the product doctrine they realise |
 | [`journey-decided`](/docs/gates/journey-decided/) | `product` | Every pair of values of a journey's dimensions, and every combination of its critical ones, is decided by existing rules or said to be impossible |
 | [`journey-proven`](/docs/gates/journey-proven/) | `product` | Every decided combination of a journey has a scenario tagged with its code |
-| [`flow-linked`](/docs/gates/flow-linked/) | `product` | Every step of a product flow names a unit of the map, and every leg between two screens follows a navigation the app has |
+| [`flow-linked`](/docs/gates/flow-linked/) | `product` | Every step of a product flow names a unit of the map, every leg between two screens follows a navigation the app has, and every flow a leg goes on in exists |
 | [`flow-decided`](/docs/gates/flow-decided/) | `product` | Every leg of a product flow is decided by rules that exist; the doctrine's rules a step realizes and no leg names are a divergence |
 | [`flow-complete`](/docs/gates/flow-complete/) | `product` | A product flow reaches every step from its entry, ends, has no dead end, and every navigation out of its screens is a leg or said to be out of it |
+| [`flow-exceptions`](/docs/gates/flow-exceptions/) | `product` | Every error the spec of a product flow's step declares is a leg out of that step: where the person lands when it goes wrong |
 | [`flow-proven`](/docs/gates/flow-proven/) | `product` | Every leg of a product flow has a scenario tagged with its code |
 | [`freeze-consistent`](/docs/gates/freeze-consistent/) | `spec` `product` `feature` `code` `test` | Every freeze mark names a freeze the doctrine records, and every recorded freeze marks something |
 | [`frozen-touched`](/docs/gates/frozen-touched/) | `spec` `product` `feature` `code` `test` | A change to a frozen part is told, with the freeze's reason; it informs and never bars |
