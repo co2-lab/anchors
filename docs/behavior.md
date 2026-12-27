@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:1553c7f182501de6 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:d605c64d5d058bc3 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -7812,6 +7812,8 @@ is what the test proves.
 
 - [A progress task is a ticket that carries the task](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it) `BRDPS-B34`
 
+- [The limit cuts the resolved first and never empties a kind](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it) `BRDPS-B35`
+
 - [The board names the resources it carries](layers/infra.md#rsrcp--resources--the-contracts-the-perspectives-share) `RSRCP-B01`
 
 - [Every contract has its schema](layers/infra.md#rsrcp--resources--the-contracts-the-perspectives-share) `RSRCP-B03`
@@ -9081,6 +9083,8 @@ is what the test proves.
 - [A tally is merged by its kind](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B39`
 
 - [Two tasks under one id of the base are both kept](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B40`
+
+- [A task started in another worktree is seen in progress](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors) `DMLDD-B41`
 
 - [A review is written as an entry](layers/infra.md#pshrv--pushreview--the-reviews-a-push-carries-as-the-repository-keeps-them) `PSHRV-B01`
 

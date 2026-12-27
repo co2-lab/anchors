@@ -1,6 +1,6 @@
 <!-- @anchors
   code: BRDPS
-  updated_at: 2026-12-25
+  updated_at: 2026-12-26
   layer: infra
 -->
 # BoardProtocol — the project's work in one shape, whatever backend holds it
@@ -41,8 +41,9 @@ work, the unit code, the plan phase, the gate — carries the `anchors:` prefix.
 | `BRDPS-B05` | A local issue is a ticket `issue:<path>`: its folder the state (`future`, `to-do`, `in-progress`, `done`), its title the name, its bullets the kind (`decision`, else `finding`), the gate, the target and the date; an open issue a person owns waits for input. (`FromIssues`) |
 | `BRDPS-B06` | Two reads of the same state are the same document: tickets ordered by id, plans by path, phases by code. (`Sort`) |
 | `BRDPS-B07` | An action's answer names the protocol, the action and the mode, the ticket it acted on — or none —, the preference asked with whether it was honored, where a delivery was recorded, and what the backend said; it is written as indented JSON. (`Action`, `NewAction`, `Preference`) |
-| `BRDPS-B33` | A reader asks the board for part of its tickets (`board --open --resolved-since 7d --limit N`): with --open the tickets not resolved are kept; --resolved-since adds those resolved within the window — by `resolved`, or `updated` when it has none; a time that does not read keeps the ticket —; --limit caps how many, in the board's order. The tickets left out are counted in `anchors:omitted`; no filter keeps every ticket and writes no count. (`Board.Filter`) |
+| `BRDPS-B33` | A reader asks the board for part of its tickets (`board --open --resolved-since 7d --limit N`): with --open the tickets not resolved are kept; --resolved-since adds those resolved within the window — by `resolved`, or `updated` when it has none; a time that does not read keeps the ticket —; --limit caps how many, as `BRDPS-B35` cuts. The tickets left out are counted in `anchors:omitted`; no filter keeps every ticket and writes no count. (`Board.Filter`) |
 | `BRDPS-B34` | A task of the progress is a ticket `progress:<id>` of kind `progress`, named by its title, carrying the task itself (`anchors:task`, `anchors.task/v1`) with its phase and groups: to do is `to-do` and submitted; in progress `in-progress`, working, worked by whoever marked it; done `done`, resolved on its day and completed; cancelled `discarded`, resolved and canceled. It was published when it started and last updated when it ended or started. (`FromWorkTasks`, `Ticket.Task`) |
+| `BRDPS-B35` | When more tickets than --limit pass the filter, the resolved go first — the longest resolved before the others —, and an open ticket goes only when the open ones alone pass the limit; then each kind keeps its share of the limit, as its part of the open ones, the leftover places to the largest remainders, and its first tickets in the board's order. The kept stay in the board's order, the cut counted in `anchors:omitted`. (`Board.Filter`, `limitDrop`) |
 
 ## Errors
 

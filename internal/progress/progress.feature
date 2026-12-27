@@ -273,3 +273,9 @@ Feature: DemandLedger — the project's progress file
     Given a base task at K02 that each side moved to K03, putting its own new task at K02
     When the sides merge
     Then both new tasks stay, theirs under another id, and a title changed on one side only is merged as a rename
+
+  @DMLDD-B41 @unit-level
+  Scenario: A task started in another worktree is seen in progress
+    Given a repository and a worktree of it, each with the same progress file
+    When a task is started in the worktree, the repository's file is written, and the worktree marks it done
+    Then the repository reads it in progress until it is done, without keeping the mark itself

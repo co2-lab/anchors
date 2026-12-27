@@ -243,3 +243,44 @@ func TestFromWorkTasks(t *testing.T) {
 		t.Errorf("phase and dates: %+v %+v", got[1], got[2])
 	}
 }
+
+func TestFilterLimitByKind(t *testing.T) {
+	t.Run("BRDPS-B35: The limit cuts the resolved first and never empties a kind", func(t *testing.T) {})
+	tk := func(id, kind string, resolved string) Ticket {
+		return Ticket{ID: id, Kind: kind, IsResolved: resolved != "", Resolved: resolved}
+	}
+	board := func() *Board {
+		return &Board{Tickets: []Ticket{
+			tk("p1", "progress", ""), tk("p2", "progress", ""), tk("p3", "progress", ""), tk("p4", "progress", ""),
+			tk("p5", "progress", "2026-12-20T00:00:00Z"), tk("p6", "progress", "2026-12-25T00:00:00Z"),
+			tk("j1", "judgment", ""), tk("j2", "judgment", ""),
+		}}
+	}
+	ids := func(b *Board) string {
+		var s []string
+		for _, t := range b.Tickets {
+			s = append(s, t.ID)
+		}
+		return strings.Join(s, ",")
+	}
+	b := board()
+	b.Filter(TicketFilter{Limit: 7})
+	if ids(b) != "p1,p2,p3,p4,p6,j1,j2" || b.Omitted != 1 {
+		t.Errorf("the longest resolved goes first: %s %d", ids(b), b.Omitted)
+	}
+	b = board()
+	b.Filter(TicketFilter{Limit: 6})
+	if ids(b) != "p1,p2,p3,p4,j1,j2" || b.Omitted != 2 {
+		t.Errorf("every resolved before an open one: %s %d", ids(b), b.Omitted)
+	}
+	b = board()
+	b.Filter(TicketFilter{Limit: 3})
+	if ids(b) != "p1,p2,j1" || b.Omitted != 5 {
+		t.Errorf("the open shared among the kinds: %s %d", ids(b), b.Omitted)
+	}
+	b = board()
+	b.Filter(TicketFilter{Limit: 1})
+	if len(b.Tickets) != 1 || b.Omitted != 7 {
+		t.Errorf("a limit of one keeps one: %s %d", ids(b), b.Omitted)
+	}
+}

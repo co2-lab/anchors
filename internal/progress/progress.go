@@ -51,11 +51,14 @@ const (
 
 // Task is one piece of work, with its weight — an estimate of its effort.
 type Task struct {
-	ID       string  `json:"id"`
-	num      int     // its number in the demand
-	Title    string  `json:"title"`
-	Weight   float64 `json:"weight"`
-	Estimate bool    `json:"estimate,omitempty"` // a weight nobody estimated yet (a migrated task)
+	ID  string `json:"id"`
+	num int    // its number in the demand
+	// elsewhere is a start read from another worktree of the repository: shown, never written
+	// into this copy's marks — the worktree that started it keeps it, and drops it when done.
+	elsewhere bool
+	Title     string  `json:"title"`
+	Weight    float64 `json:"weight"`
+	Estimate  bool    `json:"estimate,omitempty"` // a weight nobody estimated yet (a migrated task)
 	// Unplanned is work the plan did not list, done for it: kept where it arose, marked so it
 	// is seen.
 	Unplanned bool   `json:"unplanned,omitempty"`
@@ -516,24 +519,101 @@ type doingMark struct {
 	At string `json:"at"`
 }
 
-// applyDoing lays the tasks in progress kept on this machine over the file's open tasks. A mark
-// whose task is no longer open is stale and ignored; the next write drops it.
+// applyDoing lays the tasks in progress over the file's open tasks: the marks kept in this
+// copy, then those of the repository's other worktrees on this machine — an agent starts work
+// in its own worktree, and the board of another copy sees it under way (reported from a
+// project). A mark whose task is no longer open is stale and ignored; the next write drops it.
 func applyDoing(root string, f *File) {
-	b, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(DoingFile)))
-	if err != nil {
-		return
-	}
-	var marks map[string]doingMark
-	if json.Unmarshal(b, &marks) != nil {
-		return
-	}
-	for _, d := range f.Demands {
-		for _, t := range d.AllTasks() {
-			if m, ok := marks[t.ID]; ok && t.State == Todo {
-				t.State, t.By, t.At = Doing, m.By, m.At
+	apply := func(dir string, elsewhere bool) {
+		b, err := os.ReadFile(filepath.Join(dir, filepath.FromSlash(DoingFile)))
+		if err != nil {
+			return
+		}
+		var marks map[string]doingMark
+		if json.Unmarshal(b, &marks) != nil {
+			return
+		}
+		for _, d := range f.Demands {
+			for _, t := range d.AllTasks() {
+				if m, ok := marks[t.ID]; ok && t.State == Todo {
+					t.State, t.By, t.At, t.elsewhere = Doing, m.By, m.At, elsewhere
+				}
 			}
 		}
 	}
+	apply(root, false)
+	for _, dir := range otherWorktrees(root) {
+		apply(dir, true)
+	}
+}
+
+// otherWorktrees are the same project's folder in the repository's other worktrees on this
+// machine, read from git's own files — no git process for each load. A folder that is no git
+// repository has none.
+func otherWorktrees(root string) []string {
+	abs, err := filepath.Abs(root)
+	if err != nil {
+		return nil
+	}
+	top := abs
+	for {
+		if _, err := os.Stat(filepath.Join(top, ".git")); err == nil {
+			break
+		}
+		up := filepath.Dir(top)
+		if up == top {
+			return nil
+		}
+		top = up
+	}
+	rel, _ := filepath.Rel(top, abs)
+	common := filepath.Join(top, ".git")
+	if st, err := os.Stat(common); err == nil && !st.IsDir() {
+		b, err := os.ReadFile(common)
+		if err != nil {
+			return nil
+		}
+		gitdir := strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(string(b)), "gitdir:"))
+		if !filepath.IsAbs(gitdir) {
+			gitdir = filepath.Join(top, gitdir)
+		}
+		common = gitdir
+		if c, err := os.ReadFile(filepath.Join(gitdir, "commondir")); err == nil {
+			cd := strings.TrimSpace(string(c))
+			if !filepath.IsAbs(cd) {
+				cd = filepath.Join(gitdir, cd)
+			}
+			common = cd
+		}
+	}
+	var tops []string
+	if filepath.Base(common) == ".git" {
+		tops = append(tops, filepath.Dir(common))
+	}
+	entries, _ := os.ReadDir(filepath.Join(common, "worktrees"))
+	for _, e := range entries {
+		b, err := os.ReadFile(filepath.Join(common, "worktrees", e.Name(), "gitdir"))
+		if err != nil {
+			continue
+		}
+		tops = append(tops, filepath.Dir(strings.TrimSpace(string(b))))
+	}
+	same := func(a, b string) bool {
+		ra, err1 := filepath.EvalSymlinks(a)
+		rb, err2 := filepath.EvalSymlinks(b)
+		if err1 != nil || err2 != nil {
+			return filepath.Clean(a) == filepath.Clean(b)
+		}
+		return ra == rb
+	}
+	var out []string
+	for _, t := range tops {
+		if same(t, top) {
+			continue
+		}
+		out = append(out, filepath.Join(t, rel))
+	}
+	return out
 }
 
 // splitDoing takes the tasks in progress out of the file, as open, and gives them to keep on
@@ -543,8 +623,10 @@ func splitDoing(f *File) map[string]doingMark {
 	for _, d := range f.Demands {
 		for _, t := range d.AllTasks() {
 			if t.State == Doing {
-				marks[t.ID] = doingMark{By: t.By, At: t.At}
-				t.State, t.By, t.At = Todo, "", ""
+				if !t.elsewhere {
+					marks[t.ID] = doingMark{By: t.By, At: t.At}
+				}
+				t.State, t.By, t.At, t.elsewhere = Todo, "", "", false
 			}
 		}
 	}
@@ -777,8 +859,8 @@ func (t *Task) Since() (time.Time, bool) {
 	return at, err == nil
 }
 
-// Start marks a task in progress, held by who. A task another agent holds is refused
-// unless take.
+// Start marks a task in progress, held by who, kept in this copy's marks. A task another agent
+// holds — in this copy or another worktree — is refused unless take.
 func (f *File) Start(id, who, date string, take bool) error {
 	t, err := f.task(id)
 	if err != nil {
@@ -790,7 +872,7 @@ func (f *File) Start(id, who, date string, take bool) error {
 	case t.State == Doing && t.By != who && !take:
 		return fmt.Errorf("%s is held by %s since %s — take it over with --take", id, t.By, t.At)
 	}
-	t.State, t.By, t.At, t.Reason = Doing, who, date, ""
+	t.State, t.By, t.At, t.Reason, t.elsewhere = Doing, who, date, "", false
 	return nil
 }
 

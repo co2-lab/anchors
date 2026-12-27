@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:72b6f48a845fdf77 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:7c2c3c4d6a7a5d17 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -8628,9 +8628,11 @@ in `layers/`.
 
 - [BRDPS-B07 — An action's answer names the protocol, the action and the mode, the ticket it acted on — or none —, the preference asked with whether it was honored, where a delivery was recorded, and what the backend said; it is written as indented JSON. (`Action`, `NewAction`, `Preference`)](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it)
 
-- [BRDPS-B33 — A reader asks the board for part of its tickets (`board --open --resolved-since 7d --limit N`): with --open the tickets not resolved are kept; --resolved-since adds those resolved within the window — by `resolved`, or `updated` when it has none; a time that does not read keeps the ticket —; --limit caps how many, in the board's order. The tickets left out are counted in `anchors:omitted`; no filter keeps every ticket and writes no count. (`Board.Filter`)](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it)
+- [BRDPS-B33 — A reader asks the board for part of its tickets (`board --open --resolved-since 7d --limit N`): with --open the tickets not resolved are kept; --resolved-since adds those resolved within the window — by `resolved`, or `updated` when it has none; a time that does not read keeps the ticket —; --limit caps how many, as `BRDPS-B35` cuts. The tickets left out are counted in `anchors:omitted`; no filter keeps every ticket and writes no count. (`Board.Filter`)](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it)
 
 - [BRDPS-B34 — A task of the progress is a ticket `progress:<id>` of kind `progress`, named by its title, carrying the task itself (`anchors:task`, `anchors.task/v1`) with its phase and groups: to do is `to-do` and submitted; in progress `in-progress`, working, worked by whoever marked it; done `done`, resolved on its day and completed; cancelled `discarded`, resolved and canceled. It was published when it started and last updated when it ended or started. (`FromWorkTasks`, `Ticket.Task`)](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it)
+
+- [BRDPS-B35 — When more tickets than --limit pass the filter, the resolved go first — the longest resolved before the others —, and an open ticket goes only when the open ones alone pass the limit; then each kind keeps its share of the limit, as its part of the open ones, the leftover places to the largest remainders, and its first tickets in the board's order. The kept stay in the board's order, the cut counted in `anchors:omitted`. (`Board.Filter`, `limitDrop`)](layers/infra.md#brdps--boardprotocol--the-projects-work-in-one-shape-whatever-backend-holds-it)
 
 ### [RSRCP — Resources — the contracts the perspectives share](layers/infra.md#rsrcp--resources--the-contracts-the-perspectives-share)
 
@@ -10031,6 +10033,8 @@ in `layers/`.
 - [DMLDD-B39 — In a merge a tally meets the other side's tally of the same kind, whatever id each gave it, and a task never meets a tally: a task of their side whose id is a tally's on ours — a branch added it before the tally took the next number — takes the next free number, so it stays with its weight and the demand keeps one tally of the kind. (`Merge`, `mergeDemand`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 - [DMLDD-B40 — When both sides hold an id of the base under titles that differ from each other and from the base's — each moved the base's task away and put its own there —, the two are different work: theirs takes the next free number and both stay. A title only one side changed from the base's is a rename of the same task, merged as one. (`mergeDemand`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
+
+- [DMLDD-B41 — Every read lays over the file the tasks in progress of the repository's other worktrees on this machine — their `.anchors/progress-doing.json`, found through git's own files —, after this copy's marks: the task reads in progress, held by who started it, and a start of it here asks for --take. Those marks are never written into this copy's: the worktree that started a task keeps it, and drops it when the task is done. (`applyDoing`, `otherWorktrees`, `Start`)](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 
 - [DMLDD-E01 — The file's content does not match its sum, or holds a line this unit does not write.](layers/infra.md#dmldd--demandledger--the-projects-progress-file-demands-stages-and-weighted-tasks-written-only-by-anchors)
 

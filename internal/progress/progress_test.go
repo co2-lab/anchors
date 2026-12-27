@@ -1615,3 +1615,55 @@ func TestMerge_sameIDOtherWork(t *testing.T) {
 		t.Errorf("a rename on one side is the same task:\n%s", Render(renamed))
 	}
 }
+
+func TestDoing_otherWorktrees(t *testing.T) {
+	t.Run("DMLDD-B41: A task started in another worktree is seen in progress", func(t *testing.T) {})
+	main, wt := t.TempDir(), t.TempDir()
+	meta := filepath.Join(main, ".git", "worktrees", "wt")
+	if err := os.MkdirAll(meta, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	_ = os.WriteFile(filepath.Join(meta, "gitdir"), []byte(filepath.Join(wt, ".git")+"\n"), 0o644)
+	_ = os.WriteFile(filepath.Join(meta, "commondir"), []byte("../..\n"), 0o644)
+	_ = os.WriteFile(filepath.Join(wt, ".git"), []byte("gitdir: "+meta+"\n"), 0o644)
+	var id string
+	for _, root := range []string{main, wt} {
+		if err := Update(root, "", func(f *File) error {
+			d, err := f.AddDemand("Checkout", "")
+			if err == nil {
+				id, err = f.AddTask(d, "pay", 2, false)
+			}
+			return err
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := Update(wt, "", func(f *File) error { return f.Start(id, "agent", "2026-12-27", false) }); err != nil {
+		t.Fatal(err)
+	}
+	f, _ := Load(main)
+	if task := f.Task(id); task.State != Doing || task.By != "agent" {
+		t.Fatalf("seen in progress from the worktree: %+v", task)
+	}
+	if f.Start(id, "other", "2026-12-27", false) == nil {
+		t.Error("held in another worktree: a start here asks for --take")
+	}
+	if err := Update(main, "", func(f *File) error {
+		_, err := f.AddTask(f.Demands[0].ID, "ship", 1, false)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if b, _ := os.ReadFile(filepath.Join(main, filepath.FromSlash(DoingFile))); strings.Contains(string(b), id) {
+		t.Errorf("the worktree's mark is not kept here: %s", b)
+	}
+	if err := Update(wt, "", func(f *File) error { return f.Done(id, "agent", "2026-12-27", 0) }); err != nil {
+		t.Fatal(err)
+	}
+	if f, _ := Load(main); f.Task(id).State != Todo {
+		t.Errorf("done there, its mark gone: %+v", f.Task(id))
+	}
+	if got := otherWorktrees(t.TempDir()); got != nil {
+		t.Errorf("no git repository, no worktree: %v", got)
+	}
+}

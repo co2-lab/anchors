@@ -2,7 +2,7 @@
 # @anchors
 #   code: BRFTC
 #   ref: BRDPS
-#   updated_at: 2026-12-25
+#   updated_at: 2026-12-26
 #   layer: feature
 
 @BRDPS
@@ -67,3 +67,9 @@ Feature: BoardProtocol — the project's work in one shape, whatever backend hol
     Given four progress tasks, one in each state
     When they are read as tickets
     Then each lands in its column with its execution state, and the done one is resolved on its day
+
+  @BRDPS-B35 @unit-level
+  Scenario: The limit cuts the resolved first and never empties a kind
+    Given a board with progress tasks first, then judgments, some resolved at different times
+    When a reader asks for fewer tickets than the board holds
+    Then the oldest resolved go first, then the open are shared among the kinds and no kind is emptied

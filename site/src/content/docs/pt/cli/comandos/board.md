@@ -22,7 +22,9 @@ A panel that shows the work in hand asks for it alone:
   anchors board --json --open --resolved-since 7d --limit 500
 
 --open keeps the tickets not resolved; --resolved-since adds those resolved in that window
-(a duration: 7d, 48h); --limit caps how many. The board says how many it left out
+(a duration: 7d, 48h); --limit caps how many: the resolved go first, the longest resolved
+first, and an open ticket only when the open ones alone pass the limit — then shared among the
+kinds as their numbers are, so no kind is emptied. The board says how many it left out
 (anchors:omitted).
 ```
 

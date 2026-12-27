@@ -84,24 +84,112 @@ type TicketFilter struct {
 
 // Filter keeps the tickets the filter asks for, in the board's order, and counts the rest in
 // Omitted. With Open, an unresolved ticket is kept, and a resolved one only when it was
-// resolved at or after ResolvedSince; Limit caps how many are kept.
+// resolved at or after ResolvedSince. Limit caps how many are kept, never in the list's order —
+// which emptied the kinds that come last (reported from a project): the resolved go first,
+// the longest resolved before the others, and an open ticket only when the open ones alone pass
+// the limit, then shared among the kinds as their numbers are, so none is emptied.
 func (b *Board) Filter(f TicketFilter) {
 	if !f.Open && f.ResolvedSince.IsZero() && f.Limit <= 0 {
 		return
 	}
 	kept := b.Tickets[:0:0]
 	for _, t := range b.Tickets {
-		keep := true
 		if f.Open || !f.ResolvedSince.IsZero() {
-			keep = !t.IsResolved || (!f.ResolvedSince.IsZero() && resolvedSince(t, f.ResolvedSince))
+			if t.IsResolved && (f.ResolvedSince.IsZero() || !resolvedSince(t, f.ResolvedSince)) {
+				b.Omitted++
+				continue
+			}
 		}
-		if keep && (f.Limit <= 0 || len(kept) < f.Limit) {
-			kept = append(kept, t)
-			continue
+		kept = append(kept, t)
+	}
+	if f.Limit > 0 && len(kept) > f.Limit {
+		drop := limitDrop(kept, f.Limit)
+		cut := kept[:0:0]
+		for i, t := range kept {
+			if drop[i] {
+				b.Omitted++
+				continue
+			}
+			cut = append(cut, t)
 		}
-		b.Omitted++
+		kept = cut
 	}
 	b.Tickets = kept
+}
+
+// limitDrop picks which of the tickets go, by index, so that limit stay: the resolved first,
+// the longest resolved first; then, if the open ones alone pass the limit, each kind keeps its
+// share of the limit — its part of the open ones, the leftover seats to the largest remainders
+// — and its first tickets in the board's order.
+func limitDrop(ts []Ticket, limit int) map[int]bool {
+	drop := map[int]bool{}
+	var resolved, open []int
+	for i, t := range ts {
+		if t.IsResolved {
+			resolved = append(resolved, i)
+		} else {
+			open = append(open, i)
+		}
+	}
+	sort.SliceStable(resolved, func(a, b int) bool { return resolvedAt(ts[resolved[a]]).Before(resolvedAt(ts[resolved[b]])) })
+	over := len(ts) - limit
+	for _, i := range resolved {
+		if over == 0 {
+			return drop
+		}
+		drop[i] = true
+		over--
+	}
+	if over == 0 {
+		return drop
+	}
+	byKind := map[string][]int{}
+	var kinds []string
+	for _, i := range open {
+		k := ts[i].Kind
+		if _, ok := byKind[k]; !ok {
+			kinds = append(kinds, k)
+		}
+		byKind[k] = append(byKind[k], i)
+	}
+	seats := map[string]int{}
+	given := 0
+	for _, k := range kinds {
+		seats[k] = limit * len(byKind[k]) / len(open)
+		given += seats[k]
+	}
+	rest := append([]string(nil), kinds...)
+	sort.SliceStable(rest, func(a, b int) bool {
+		ra := limit * len(byKind[rest[a]]) % len(open)
+		rb := limit * len(byKind[rest[b]]) % len(open)
+		return ra > rb
+	})
+	for _, k := range rest {
+		if given >= limit {
+			break
+		}
+		seats[k]++
+		given++
+	}
+	for _, k := range kinds {
+		for j, i := range byKind[k] {
+			if j >= seats[k] {
+				drop[i] = true
+			}
+		}
+	}
+	return drop
+}
+
+// resolvedAt is when a resolved ticket was resolved; one whose time does not read sorts
+// first, the first to go.
+func resolvedAt(t Ticket) time.Time {
+	at := t.Resolved
+	if at == "" {
+		at = t.Updated
+	}
+	when, _ := time.Parse(time.RFC3339, at)
+	return when
 }
 
 // resolvedSince says whether a resolved ticket was resolved at or after the time; one whose
