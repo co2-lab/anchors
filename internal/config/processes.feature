@@ -2,7 +2,7 @@
 # @anchors
 #   code: PRFTG
 #   ref: PRCSS
-#   updated_at: 2026-12-10
+#   updated_at: 2026-12-29
 #   layer: feature
 
 @PRCSS
@@ -19,6 +19,12 @@ Feature: Processes — the processes the project starts and may forget, and the 
     Given a kind with no clear and one with clear never
     When whether each closes is asked
     Then the first closes and the second does not
+
+  @PRCSS-B03 @unit-level
+  Scenario: A pattern is anchored when every way it matches starts the command line
+    Given patterns starting with ^, in a group and in each alternative, and patterns with a way that does not
+    When each is asked whether it is anchored
+    Then the first ones are, and the others are not
 
   @PRCSS-E01 @unit-level
   Scenario: A kind that cannot be watched refuses the configuration

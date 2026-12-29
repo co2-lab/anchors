@@ -187,3 +187,9 @@ Feature: RunMonitor — reading the project's runs tick by tick: what started, s
     Given a kind with limits in tiers and a process of the project it matches
     When the rows are asked on a machine of 8 CPUs
     Then the process is said with its age and memory, and the limit with the tier it came from
+
+  @MNTRS-B29 @unit-level
+  Scenario: A shell whose script only cites the pattern is not watched
+    Given a sleep run by a zsh -c whose text names it, shells with options before their -c, and a shell running a script file
+    When a pattern naming them is read against each
+    Then the sleep and the script file match, and no shell given text does

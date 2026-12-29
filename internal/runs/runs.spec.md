@@ -39,6 +39,7 @@ its command line.
 | `RNSUX-B09` | A session marked active keeps the latest moment it was marked; reading them gives each session's last mark; a session with no name marks nothing. (`MarkSeen`, `LastSeen`) |
 | `RNSUX-B10` | The working directories are read by the PATH's `lsof`, else by the system's own (`/usr/sbin/lsof` on macOS): a short PATH — a git hook's, a CI step's — still reads them. (`lsofPath`) |
 | `RNSUX-B11` | Each process's resident memory and age are read from the system — `ps` where there is one, the process table on Windows —, and a process is asked to end, or ended by force, the same way on each system. (`Stats`, `parsePSStats`, `Terminate`, `Kill`) |
+| `RNSUX-B12` | The memory of the processes asked for is what each answers for, not only what is resident: the physical footprint on macOS, resident plus swapped out on Linux; where the system does not say it, the resident memory stays. (`WithFootprint`, `footprint`, `parseProcStatus`) |
 
 ## Invariants
 

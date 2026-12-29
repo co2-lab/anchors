@@ -59,6 +59,7 @@ configuration too.
 | `MNTRS-B26` | A process past a limit is asked to end, said and recorded, and ended by force when it is still there after 10 seconds; with `clear: never`, or where the system does not say the processes' folders, it is only said, once. (`ProcLines`, `Terminate`, `Kill`) |
 | `MNTRS-B27` | Each machine limit the project declared — free memory below `warn_free_memory`, the load past `warn_load` — is said once while it lasts, and again when it is back within. (`MachineTick`) |
 | `MNTRS-B28` | The project's watched processes are said with their age, memory and limits as they read on this machine, each limit with the tier it came from. (`ProcRows`, `LimitsFor`, `ReadProcRows`) |
+| `MNTRS-B29` | A pattern reads a process's own command line: of a shell given its script as text (`-c`), the shell and its options, never the text — what it names runs as a process of its own, and the shell may be an agent's that only cites it; a shell running a script file is read whole. (`ownCommand`, `WatchedPIDs`) |
 
 ## Invariants
 

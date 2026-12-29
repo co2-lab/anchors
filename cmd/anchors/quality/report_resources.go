@@ -75,7 +75,7 @@ func renderResources(ctx reportCtx) string {
 	default:
 		b.WriteString("\n| kind | pid | age | memory | past max_age |\n|---|---|---|---|---|\n")
 		for _, r := range rows {
-			fmt.Fprintf(&b, "| %s | %d | %s | %s | %v |\n", r.Watch, r.PID, disk.Age(r.Age), disk.Size(r.RSS), r.PastAge)
+			fmt.Fprintf(&b, "| %s | %d | %s | %s | %v |\n", r.Watch, r.PID, disk.Age(r.Age), disk.Size(r.Memory), r.PastAge)
 		}
 	}
 	if mach := ctx.cfg.Processes.Machine; mach != nil {

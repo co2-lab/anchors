@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/rules.md.tmpl — inputs:335548379c05666a — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/rules.md.tmpl — inputs:79e3a4880d9d32e7 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Rules
@@ -4940,6 +4940,8 @@ in `layers/`.
 
 - [PRCSS-B02 — A process past a limit is closed by default; `clear: never` only says it. (`AutoClose`)](layers/config.md#prcss--processes--the-processes-the-project-starts-and-may-forget-and-the-machines-limits)
 
+- [PRCSS-B03 — A pattern is anchored when every way it matches starts at the beginning of the command line. (`Anchored`)](layers/config.md#prcss--processes--the-processes-the-project-starts-and-may-forget-and-the-machines-limits)
+
 - [PRCSS-E01 — A kind with no name or one twice, no pattern or one that does not compile, no limit at all, a window that does not read, or a clear that is neither auto nor never.](layers/config.md#prcss--processes--the-processes-the-project-starts-and-may-forget-and-the-machines-limits)
 
 ### [PBCNP — PublishConfig — where each gate's commit status goes](layers/config.md#pbcnp--publishconfig--where-each-gates-commit-status-goes)
@@ -9310,6 +9312,8 @@ in `layers/`.
 
 - [PRHLP-B02 — Each watched process past its `max_age` is a warning with its age, its limits on this machine, its command and how to end it. (`checkProcesses`)](layers/infra.md#prhlp--processhealth--the-doctor-says-the-projects-processes-past-their-age)
 
+- [PRHLP-B03 — A kind the monitor closes whose pattern is not anchored at the program is observed, with how to anchor it; one with `clear: never` is not. (`checkProcesses`)](layers/infra.md#prhlp--processhealth--the-doctor-says-the-projects-processes-past-their-age)
+
 - [PRHLP-E01 — The process table cannot be read.](layers/infra.md#prhlp--processhealth--the-doctor-says-the-projects-processes-past-their-age)
 
 ### [RDHLT — RoadmapHealth — the doctor warns of a plan date that is no date](layers/infra.md#rdhlt--roadmaphealth--the-doctor-warns-of-a-plan-date-that-is-no-date)
@@ -10366,6 +10370,8 @@ in `layers/`.
 
 - [MNTRS-B28 — The project's watched processes are said with their age, memory and limits as they read on this machine, each limit with the tier it came from. (`ProcRows`, `LimitsFor`, `ReadProcRows`)](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
 
+- [MNTRS-B29 — A pattern reads a process's own command line: of a shell given its script as text (`-c`), the shell and its options, never the text — what it names runs as a process of its own, and the shell may be an agent's that only cites it; a shell running a script file is read whole. (`ownCommand`, `WatchedPIDs`)](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
+
 - [MNTRS-I01 — Every run that ended is said, and said once: across ticks and re-armed monitors, no ended run is silent and none is repeated.](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
 
 - [MNTRS-E01 — A `monitor:` value that does not read — a duration that is not positive, a pattern that does not compile.](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs)
@@ -10393,6 +10399,8 @@ in `layers/`.
 - [RNSUX-B10 — The working directories are read by the PATH's `lsof`, else by the system's own (`/usr/sbin/lsof` on macOS): a short PATH — a git hook's, a CI step's — still reads them. (`lsofPath`)](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
 
 - [RNSUX-B11 — Each process's resident memory and age are read from the system — `ps` where there is one, the process table on Windows —, and a process is asked to end, or ended by force, the same way on each system. (`Stats`, `parsePSStats`, `Terminate`, `Kill`)](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
+
+- [RNSUX-B12 — The memory of the processes asked for is what each answers for, not only what is resident: the physical footprint on macOS, resident plus swapped out on Linux; where the system does not say it, the resident memory stays. (`WithFootprint`, `footprint`, `parseProcStatus`)](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
 
 - [RNSUX-I01 — A reader never sees half a record: a record is written to a temporary file and renamed.](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them)
 

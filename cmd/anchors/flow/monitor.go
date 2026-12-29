@@ -866,15 +866,7 @@ func watchProcesses(st *runs.State, root string, set runs.Settings, procs []runs
 	m := config.Machine{CPUs: float64(runtime.NumCPU()), Memory: machine.TotalMemory()}
 	var lines []string
 	if len(p.Watch) > 0 {
-		var pids []int
-		for _, pr := range procs {
-			for _, w := range p.Watch {
-				if re := w.Regexp(); re != nil && re.MatchString(pr.Cmd) {
-					pids = append(pids, pr.PID)
-					break
-				}
-			}
-		}
+		pids := runs.WatchedPIDs(p, procs)
 		if len(pids) > 0 {
 			cwds := runs.Cwds(pids)
 			for i := range procs {
@@ -887,7 +879,7 @@ func watchProcesses(st *runs.State, root string, set runs.Settings, procs []runs
 		if set.Disk != nil {
 			wt = set.Disk.Worktrees
 		}
-		found := runs.WatchProcs(st, p, procs, runs.Stats(), disk.WorktreeDirs(root, wt), m, os.Getpid(), now)
+		found := runs.WatchProcs(st, p, procs, runs.WithFootprint(runs.Stats(), pids), disk.WorktreeDirs(root, wt), m, os.Getpid(), now)
 		lines = append(lines, runs.ProcLines(st, root, found, now, runs.Terminate, runs.Kill)...)
 	}
 	free, hasFree := machine.FreeMemory()

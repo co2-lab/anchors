@@ -353,7 +353,7 @@ func runProcs(cmd *cobra.Command) error {
 		if r.PastAge {
 			past = " ⚠ past max_age"
 		}
-		fmt.Fprintf(w, "running    %s pid %d, %s old, %s%s — %s\n", r.Watch, r.PID, disk.Age(r.Age), disk.Size(r.RSS), past, clip(r.Cmd))
+		fmt.Fprintf(w, "running    %s pid %d, %s old, %s%s — %s\n", r.Watch, r.PID, disk.Age(r.Age), disk.Size(r.Memory), past, clip(r.Cmd))
 	}
 	return nil
 }

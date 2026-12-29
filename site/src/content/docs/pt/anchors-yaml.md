@@ -1136,7 +1136,7 @@ o monitor fecha o que passar de um limite, a menos que diga `clear: never`.
 processes:
   watch:
     - name: workers de teste
-      pattern: 'jest-worker'
+      pattern: '^\S*node( -\S+)* \S*/jest-worker/'
       max_age: 2h
       max_memory: 25%           # da memória da máquina, ou um tamanho
       max_cpu:                  # pela máquina onde roda
@@ -1150,6 +1150,11 @@ processes:
     warn_free_memory: 10%
     warn_load: 100%             # das CPUs da máquina
 ```
+
+A memória é a que o processo responde por, contando a comprimida e a que foi para o swap (o
+physical footprint no macOS, residente mais swap no Linux). Ancore o padrão no programa: o que ele
+casa é fechado, e um `jest-worker` solto casa também com um comando que só cita o nome. O texto que
+um shell recebe depois de `-c` nunca é lido; o `anchors doctor` observa um padrão solto.
 
 Todo limite — aqui e no `disk:` — é um valor, uma proporção (`50%` da máquina, ou do volume num
 limite de disco) ou faixas pelas `cpus` e `memory` da máquina, vencendo a primeira que vale. Um

@@ -2,7 +2,7 @@
 # @anchors
 #   code: PRFTH
 #   ref: PRHLP
-#   updated_at: 2026-12-10
+#   updated_at: 2026-12-29
 #   layer: feature
 
 @PRHLP
@@ -25,3 +25,9 @@ Feature: ProcessHealth — the doctor says the project's processes past their ag
     Given a project whose process table cannot be read
     When the doctor diagnoses it
     Then it says nothing of the processes
+
+  @PRHLP-B03 @unit-level
+  Scenario: A loose pattern of a kind the monitor closes is observed
+    Given a bare pattern, the same with clear never, and an anchored one
+    When the doctor diagnoses
+    Then only the first is observed, with how to anchor it

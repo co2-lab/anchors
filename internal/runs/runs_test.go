@@ -243,7 +243,7 @@ func TestLsofPath(t *testing.T) {
 func TestStatsAndClosing(t *testing.T) {
 	t.Run("RNSUX-B11: A process's memory and age are read, and it is asked to end, then forced", func(t *testing.T) {})
 	st := parsePSStats("  12  2048  01:02:03\n  13  10  05\nbad\n")
-	if st[12].RSS != 2048*1024 || st[12].Age != time.Hour+2*time.Minute+3*time.Second || st[13].Age != 5*time.Second {
+	if st[12].Memory != 2048*1024 || st[12].Age != time.Hour+2*time.Minute+3*time.Second || st[13].Age != 5*time.Second {
 		t.Errorf("memory in bytes, age from elapsed: %+v", st)
 	}
 	if runtime.GOOS == "windows" {
@@ -257,7 +257,7 @@ func TestStatsAndClosing(t *testing.T) {
 		}
 		cmds = append(cmds, c)
 	}
-	if s, ok := Stats()[cmds[0].Process.Pid]; !ok || s.RSS <= 0 {
+	if s, ok := Stats()[cmds[0].Process.Pid]; !ok || s.Memory <= 0 {
 		t.Errorf("a live process says its memory: %+v", s)
 	}
 	if err := Terminate(cmds[0].Process.Pid); err != nil {
@@ -270,5 +270,35 @@ func TestStatsAndClosing(t *testing.T) {
 		if err := c.Wait(); err == nil {
 			t.Error("the process ended by a signal")
 		}
+	}
+}
+
+func TestWithFootprint(t *testing.T) {
+	t.Run("RNSUX-B12: A process's memory counts what was swapped out", func(t *testing.T) {})
+	if n, ok := parseProcStatus("Name:\tgit\nVmRSS:\t  1024 kB\nRssAnon:\t 9 kB\nVmSwap:\t  3072 kB\n"); !ok || n != 4096*1024 {
+		t.Errorf("resident plus swap: %d %v", n, ok)
+	}
+	if _, ok := parseProcStatus("Name:\tkthreadd\n"); ok {
+		t.Error("a status with no resident memory says nothing")
+	}
+	held := make([]byte, 64<<20)
+	for i := range held {
+		held[i] = byte(i*7 + 1)
+	}
+	self, none := os.Getpid(), 1<<30
+	got := WithFootprint(map[int]ProcStat{self: {Memory: 1, Age: time.Hour}, none: {Memory: 7}}, []int{self, none})
+	runtime.KeepAlive(held)
+	if got[none].Memory != 7 {
+		t.Errorf("a process the system does not say keeps its resident memory: %+v", got[none])
+	}
+	if got[self].Age != time.Hour {
+		t.Errorf("the age stays: %+v", got[self])
+	}
+	if runtime.GOOS == "darwin" || runtime.GOOS == "linux" {
+		if got[self].Memory < 64<<20 {
+			t.Errorf("this process answers for the 64 MB it touched: %d", got[self].Memory)
+		}
+	} else if got[self].Memory != 1 {
+		t.Errorf("elsewhere the resident memory stays: %+v", got[self])
 	}
 }

@@ -59,7 +59,8 @@ func WatchSuggestion(root string) (*config.DiskWatch, *config.Processes) {
 }
 
 // jsTestRunners are the workers of the test runners a package.json declares, each with limits
-// that fit a laptop and a server alike.
+// that fit a laptop and a server alike. The patterns are anchored at the program: a command that
+// only cites the runner's name — an agent's prompt, a log being followed — is no worker.
 func jsTestRunners(pkg string) []config.ProcessWatch {
 	b, err := os.ReadFile(pkg)
 	if err != nil {
@@ -83,11 +84,11 @@ func jsTestRunners(pkg string) []config.ProcessWatch {
 	}}
 	var out []config.ProcessWatch
 	if uses("jest") {
-		out = append(out, config.ProcessWatch{Name: "jest workers", Pattern: `jest-worker|jest/build`,
+		out = append(out, config.ProcessWatch{Name: "jest workers", Pattern: `^\S*node( -\S+)* \S*/(jest-worker|jest/build)/`,
 			MaxAge: "2h", MaxMemory: config.Single("25%"), MaxCPU: cpu})
 	}
 	if uses("vitest") {
-		out = append(out, config.ProcessWatch{Name: "vitest workers", Pattern: `vitest`,
+		out = append(out, config.ProcessWatch{Name: "vitest workers", Pattern: `^\S*node( \(vitest|( -\S+)* \S*/vitest(/|\s|$))`,
 			MaxAge: "2h", MaxMemory: config.Single("25%"), MaxCPU: cpu})
 	}
 	return out

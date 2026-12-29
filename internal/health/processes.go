@@ -22,7 +22,8 @@ var readProcRows = runs.ReadProcRows
 // checkProcesses says the project's watched processes past their age, from one reading of the
 // system — whether one stays over a memory or CPU limit takes the monitor's ticks, and it is the
 // monitor that closes. A project that declares no `processes:` is told once how to; its
-// forgotten processes are otherwise nobody's to find.
+// forgotten processes are otherwise nobody's to find. A pattern not anchored at the program, of a
+// kind the monitor closes, is observed: it also matches a command that only cites the name.
 func checkProcesses(cfg *config.Config, root string) []Finding {
 	if cfg == nil || root == "" {
 		return nil
@@ -30,12 +31,17 @@ func checkProcesses(cfg *config.Config, root string) []Finding {
 	if cfg.Processes == nil {
 		return []Finding{{"processes-undeclared", Info, "processes", i18n.T("health.processes_undeclared")}}
 	}
+	var out []Finding
+	for _, w := range cfg.Processes.Watch {
+		if w.AutoClose() && !w.Anchored() {
+			out = append(out, Finding{"process-pattern-loose", Info, w.Name, i18n.T("health.process_pattern_loose", w.Pattern)})
+		}
+	}
 	m := config.Machine{CPUs: float64(runtime.NumCPU()), Memory: machine.TotalMemory()}
 	rows, ok := readProcRows(root, cfg, m)
 	if !ok {
-		return nil
+		return out
 	}
-	var out []Finding
 	for _, r := range rows {
 		if !r.PastAge {
 			continue

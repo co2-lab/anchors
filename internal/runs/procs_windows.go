@@ -81,7 +81,7 @@ func Stats() map[int]ProcStat {
 		if err1 != nil || err2 != nil {
 			continue
 		}
-		stats[pid] = ProcStat{RSS: ws, Age: time.Duration(sec) * time.Second}
+		stats[pid] = ProcStat{Memory: ws, Age: time.Duration(sec) * time.Second}
 	}
 	return stats
 }

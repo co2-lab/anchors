@@ -1,6 +1,6 @@
 <!-- @anchors
   code: PRCSS
-  updated_at: 2026-12-10
+  updated_at: 2026-12-29
   layer: config
 -->
 # Processes — the processes the project starts and may forget, and the machine's limits
@@ -19,7 +19,7 @@ default) or only says so (`clear: never`). The machine's own limits — free mem
 processes:
   watch:
     - name: test workers
-      pattern: 'jest-worker'
+      pattern: '^\S*node( -\S+)* \S*/jest-worker/'
       max_age: 2h
       max_memory: 25%
       max_cpu:
@@ -49,6 +49,7 @@ processes:
 | --- | --- |
 | `PRCSS-B01` | The project names each kind of process by a pattern, with its limits, the window it must stay over a memory or CPU limit before it counts (5 minutes by default), and the machine's limits. (`Processes`, `ProcessWatch`, `MachineLimits`, `SustainedFor`, `MaxAgeFor`, `Regexp`) |
 | `PRCSS-B02` | A process past a limit is closed by default; `clear: never` only says it. (`AutoClose`) |
+| `PRCSS-B03` | A pattern is anchored when every way it matches starts at the beginning of the command line. (`Anchored`) |
 
 ## Errors
 

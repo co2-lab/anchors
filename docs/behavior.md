@@ -1,4 +1,4 @@
-<!-- anchors:generated from doct/behavior.md.tmpl — inputs:d836b1703b59b353 — DO NOT EDIT: run `anchors docs build` -->
+<!-- anchors:generated from doct/behavior.md.tmpl — inputs:0b9d310f5bea7492 — DO NOT EDIT: run `anchors docs build` -->
 
 
 # Behavior
@@ -4488,6 +4488,8 @@ is what the test proves.
 
 - [A process past a limit is closed unless the project says never](layers/config.md#prcss--processes--the-processes-the-project-starts-and-may-forget-and-the-machines-limits) `PRCSS-B02`
 
+- [A pattern is anchored when every way it matches starts the command line](layers/config.md#prcss--processes--the-processes-the-project-starts-and-may-forget-and-the-machines-limits) `PRCSS-B03`
+
 - [A kind that cannot be watched refuses the configuration](layers/config.md#prcss--processes--the-processes-the-project-starts-and-may-forget-and-the-machines-limits) `PRCSS-E01`
 
 - [A gate's status is named by the context](layers/config.md#pbcnp--publishconfig--where-each-gates-commit-status-goes) `PBCNP-B01`
@@ -8422,6 +8424,8 @@ is what the test proves.
 
 - [A process table that cannot be read says nothing of the processes](layers/infra.md#prhlp--processhealth--the-doctor-says-the-projects-processes-past-their-age) `PRHLP-E01`
 
+- [A loose pattern of a kind the monitor closes is observed](layers/infra.md#prhlp--processhealth--the-doctor-says-the-projects-processes-past-their-age) `PRHLP-B03`
+
 - [A plan date that is no date is warned](layers/infra.md#rdhlt--roadmaphealth--the-doctor-warns-of-a-plan-date-that-is-no-date) `RDHLT-B01`
 
 - [An unreadable plan is skipped](layers/infra.md#rdhlt--roadmaphealth--the-doctor-warns-of-a-plan-date-that-is-no-date) `RDHLT-E01`
@@ -9380,6 +9384,8 @@ is what the test proves.
 
 - [The watched processes are said with their limits for this machine](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs) `MNTRS-B28`
 
+- [A shell whose script only cites the pattern is not watched](layers/infra.md#mntrs--runmonitor--reading-the-projects-runs-tick-by-tick-what-started-stalled-died-ended-and-what-runs) `MNTRS-B29`
+
 - [A record is written whole and read back as written](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them) `RNSUX-B01`
 
 - [Finishing a run records how it ended](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them) `RNSUX-B02`
@@ -9405,6 +9411,8 @@ is what the test proves.
 - [The working directories are read with a short PATH too](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them) `RNSUX-B10`
 
 - [A process's memory and age are read, and it is asked to end, then forced](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them) `RNSUX-B11`
+
+- [A process's memory counts what was swapped out](layers/infra.md#rnsux--processruns--the-record-of-the-projects-long-processes-and-the-operating-systems-view-of-them) `RNSUX-B12`
 
 - [The sh on PATH is the shell](layers/infra.md#shlle--shell--the-posix-shell-that-runs-a-projects-commands) `SHLLE-B01`
 

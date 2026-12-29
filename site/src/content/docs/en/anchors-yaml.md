@@ -1127,7 +1127,7 @@ limit unless it says `clear: never`.
 processes:
   watch:
     - name: test workers
-      pattern: 'jest-worker'
+      pattern: '^\S*node( -\S+)* \S*/jest-worker/'
       max_age: 2h
       max_memory: 25%           # of the machine's memory, or a size
       max_cpu:                  # by the machine it runs on
@@ -1141,6 +1141,11 @@ processes:
     warn_free_memory: 10%
     warn_load: 100%             # of the machine's CPUs
 ```
+
+The memory is what the process answers for, compressed and swapped out included (the physical
+footprint on macOS, resident plus swap on Linux). Anchor the pattern at the program: what it matches
+is closed, and a bare `jest-worker` also matches a command that only cites the name. The text a
+shell takes after `-c` is never read; `anchors doctor` observes a pattern left loose.
 
 Every limit — here and in `disk:` — is one value, a share (`50%` of the machine, or of the volume
 for a disk limit), or tiers by the machine's `cpus` and `memory`, the first that holds winning.

@@ -166,10 +166,50 @@ func firstFloat(s string) (float64, bool) {
 	return v, err == nil
 }
 
-// ProcStat is what a process holds: its resident memory and how long it has lived.
+// ProcStat is what a process holds: its memory — the resident one, or its footprint once
+// WithFootprint read it — and how long it has lived.
 type ProcStat struct {
-	RSS int64
-	Age time.Duration
+	Memory int64
+	Age    time.Duration
+}
+
+// WithFootprint puts, for the processes given, the memory each answers for in the place of its
+// resident memory: under pressure the system compresses or swaps a process out, and what is
+// resident shrinks just when it weighs most. Where the system does not say it, the resident
+// memory stays.
+func WithFootprint(stats map[int]ProcStat, pids []int) map[int]ProcStat {
+	for _, pid := range pids {
+		if n, ok := footprint(pid); ok {
+			s := stats[pid]
+			s.Memory = n
+			stats[pid] = s
+		}
+	}
+	return stats
+}
+
+// parseProcStatus reads Linux's `/proc/<pid>/status`: the resident memory (VmRSS) plus what was
+// swapped out (VmSwap), both in kB; false when it says no resident memory.
+func parseProcStatus(s string) (int64, bool) {
+	var kb int64
+	found := false
+	for _, line := range strings.Split(s, "\n") {
+		name, rest, _ := strings.Cut(line, ":")
+		if name != "VmRSS" && name != "VmSwap" {
+			continue
+		}
+		f := strings.Fields(rest)
+		if len(f) == 0 {
+			continue
+		}
+		n, err := strconv.ParseInt(f[0], 10, 64)
+		if err != nil {
+			continue
+		}
+		kb += n
+		found = found || name == "VmRSS"
+	}
+	return kb * 1024, found
 }
 
 // parsePSStats reads `ps -axo pid=,rss=,etime=`: the resident memory in KB and the elapsed time
@@ -186,7 +226,7 @@ func parsePSStats(out string) map[int]ProcStat {
 		if err != nil || err2 != nil {
 			continue
 		}
-		stats[pid] = ProcStat{RSS: kb * 1024, Age: time.Duration(parseCPUTime(f[2]) * float64(time.Second))}
+		stats[pid] = ProcStat{Memory: kb * 1024, Age: time.Duration(parseCPUTime(f[2]) * float64(time.Second))}
 	}
 	return stats
 }

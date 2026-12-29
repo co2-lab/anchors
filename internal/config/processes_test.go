@@ -57,3 +57,15 @@ func TestProcesses_refused(t *testing.T) {
 		}
 	}
 }
+
+func TestProcessWatch_anchored(t *testing.T) {
+	t.Run("PRCSS-B03: A pattern is anchored when every way it matches starts the command line", func(t *testing.T) {})
+	for p, want := range map[string]bool{
+		`^node x`: true, `(^node|^bun) x`: true, `^a|^b`: true, `^\S*node( -\S+)* \S*/jest-worker/`: true,
+		`node x`: false, `^a|b`: false, `.*^a`: false, `(`: false, ``: false,
+	} {
+		if got := (ProcessWatch{Pattern: p}).Anchored(); got != want {
+			t.Errorf("%q anchored = %v, want %v", p, got, want)
+		}
+	}
+}

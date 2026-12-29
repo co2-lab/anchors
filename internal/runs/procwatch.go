@@ -61,8 +61,8 @@ type Closed struct {
 func ClosedFile(root string) string { return filepath.Join(root, ".anchors", "procs-closed.jsonl") }
 
 // WatchProcs finds the watched processes past a limit: a process of the project — its folder
-// under the root or one of its worktrees, read from the system — whose command line a declared
-// pattern matches, that lived past `max_age`, or stayed over `max_memory` or `max_cpu` for the
+// under the root or one of its worktrees, read from the system — whose own command line
+// (ownCommand) a declared pattern matches, that lived past `max_age`, or stayed over `max_memory` or `max_cpu` for the
 // whole `sustained` window. The monitor itself and what it runs under are never watched, nor a
 // process whose folder the system does not say: it cannot be told to be the project's. The
 // limits are read for this machine (Limit).
@@ -101,8 +101,8 @@ func WatchProcs(st *State, p *config.Processes, procs []Proc, stats map[int]Proc
 			reason = fmt.Sprintf("alive %s, past max_age %s", disk.Age(stat.Age), disk.Age(max))
 		}
 		over := ""
-		if lim, tier, ok := w.MaxMemory.Bytes(m, m.Memory); ok && stat.RSS > lim {
-			over = fmt.Sprintf("holds %s, over max_memory %s (%s)", disk.Size(stat.RSS), disk.Size(lim), tier)
+		if lim, tier, ok := w.MaxMemory.Bytes(m, m.Memory); ok && stat.Memory > lim {
+			over = fmt.Sprintf("holds %s, over max_memory %s (%s)", disk.Size(stat.Memory), disk.Size(lim), tier)
 		}
 		if lim, tier, ok := w.MaxCPU.Count(m, m.CPUs); ok && rate > lim {
 			over = fmt.Sprintf("keeps %.1f CPU busy, over max_cpu %.1f (%s)", rate, lim, tier)
@@ -185,7 +185,53 @@ func recordClosed(root string, c Closed) error {
 	return err
 }
 
+// WatchedPIDs are the processes a declared pattern matches, of any project: the ones whose
+// folder and memory are worth asking the system for.
+func WatchedPIDs(p *config.Processes, procs []Proc) []int {
+	if p == nil {
+		return nil
+	}
+	var pids []int
+	for _, pr := range procs {
+		if _, ok := matchWatch(p.Watch, pr.Cmd); ok {
+			pids = append(pids, pr.PID)
+		}
+	}
+	return pids
+}
+
+// commandShells are the shells that take a script as text, after `-c`.
+var commandShells = map[string]bool{"sh": true, "bash": true, "zsh": true, "dash": true, "ksh": true, "fish": true}
+
+// ownCommand is the part of a command line that says what the process itself is: of a shell
+// given its script as text (`zsh -c '…'`), the shell and its options, without the text. What the
+// text names is run by the shell's children, each a process of its own; the shell may be an
+// agent's, only citing the name. A shell running a script file keeps its whole line.
+func ownCommand(cmd string) string {
+	f := strings.Fields(cmd)
+	if len(f) == 0 || !commandShells[strings.TrimPrefix(filepath.Base(f[0]), "-")] {
+		return cmd
+	}
+	for i := 1; i < len(f); i++ {
+		o := f[i]
+		switch {
+		case len(o) < 2 || o[0] != '-' && o[0] != '+':
+			return cmd // the script file
+		case strings.HasPrefix(o, "--"):
+			if o == "--rcfile" || o == "--init-file" {
+				i++ // its file
+			}
+		case o[0] == '-' && strings.Contains(o, "c"):
+			return strings.Join(f[:i+1], " ")
+		case strings.HasSuffix(o, "o") || strings.HasSuffix(o, "O"):
+			i++ // the option's name: -o pipefail
+		}
+	}
+	return cmd
+}
+
 func matchWatch(ws []config.ProcessWatch, cmd string) (config.ProcessWatch, bool) {
+	cmd = ownCommand(cmd)
 	for _, w := range ws {
 		if re := w.Regexp(); re != nil && re.MatchString(cmd) {
 			return w, true
@@ -259,7 +305,8 @@ type ProcRow struct {
 	PID   int
 	Cmd   string
 	Age   time.Duration
-	RSS   int64
+	// Memory is what it answers for: resident, compressed and swapped out.
+	Memory int64
 	// PastAge says it lived past its max_age; Limits says the limits read for this machine.
 	PastAge bool
 	Limits  string
@@ -283,7 +330,7 @@ func ProcRows(p *config.Processes, procs []Proc, stats map[int]ProcStat, dirs []
 			continue
 		}
 		st := stats[pr.PID]
-		out = append(out, ProcRow{Watch: w.Name, PID: pr.PID, Cmd: pr.Cmd, Age: st.Age, RSS: st.RSS,
+		out = append(out, ProcRow{Watch: w.Name, PID: pr.PID, Cmd: pr.Cmd, Age: st.Age, Memory: st.Memory,
 			PastAge: w.MaxAgeFor() > 0 && st.Age >= w.MaxAgeFor(), Limits: LimitsFor(w, m)})
 	}
 	sort.Slice(out, func(a, b int) bool { return out[a].Age > out[b].Age })
@@ -319,12 +366,7 @@ func ReadProcRows(root string, cfg *config.Config, machine config.Machine) ([]Pr
 	if err != nil {
 		return nil, false
 	}
-	var pids []int
-	for _, pr := range procs {
-		if _, ok := matchWatch(cfg.Processes.Watch, pr.Cmd); ok {
-			pids = append(pids, pr.PID)
-		}
-	}
+	pids := WatchedPIDs(cfg.Processes, procs)
 	cwds := Cwds(pids)
 	for i := range procs {
 		if c, ok := cwds[procs[i].PID]; ok {
@@ -335,5 +377,5 @@ func ReadProcRows(root string, cfg *config.Config, machine config.Machine) ([]Pr
 	if cfg.Disk != nil {
 		wt = cfg.Disk.Worktrees
 	}
-	return ProcRows(cfg.Processes, procs, Stats(), disk.WorktreeDirs(root, wt), machine, os.Getpid()), true
+	return ProcRows(cfg.Processes, procs, WithFootprint(Stats(), pids), disk.WorktreeDirs(root, wt), machine, os.Getpid()), true
 }

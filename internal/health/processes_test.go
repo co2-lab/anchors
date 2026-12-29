@@ -47,3 +47,16 @@ func TestProcesses_unreadable(t *testing.T) {
 		t.Errorf("nothing said: %+v", f)
 	}
 }
+
+func TestProcesses_loosePattern(t *testing.T) {
+	t.Run("PRHLP-B03: A loose pattern of a kind the monitor closes is observed", func(t *testing.T) {})
+	withRows(t, nil, true)
+	f := checkProcesses(&config.Config{Processes: &config.Processes{Watch: []config.ProcessWatch{
+		{Name: "loose", Pattern: "jest-worker"},
+		{Name: "said", Pattern: "jest-worker", Clear: "never"},
+		{Name: "tight", Pattern: `^\S*node \S*/jest-worker/`},
+	}}}, t.TempDir())
+	if len(f) != 1 || f[0].Subject != "loose" || f[0].Severity != Info || !strings.Contains(f[0].Detail, `^\S*node`) {
+		t.Errorf("only the loose one the monitor closes: %+v", f)
+	}
+}

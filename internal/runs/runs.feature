@@ -84,3 +84,9 @@ Feature: ProcessRuns — the record of the project's long processes, and the ope
     Given the output of ps with memory and elapsed time, and two processes started for the test
     When the stats are read, the first is asked to end and the second is forced
     Then each process says its memory and age, and both end
+
+  @RNSUX-B12 @unit-level
+  Scenario: A process's memory counts what was swapped out
+    Given a Linux status with resident and swapped memory, and this process holding 64 MB it touched
+    When the memory they answer for is read
+    Then the status gives the sum, this process at least the 64 MB, and a process the system does not say keeps its resident memory

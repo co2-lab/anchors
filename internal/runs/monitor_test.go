@@ -808,9 +808,39 @@ func TestProcRows(t *testing.T) {
 	p := &config.Processes{Watch: []config.ProcessWatch{{Name: "workers", Pattern: "jest-worker", MaxAge: "1h",
 		MaxCPU: config.Limit{Tiers: []config.LimitTier{{When: &config.LimitWhen{CPUs: ">6"}, Value: "4"}, {Value: "2"}}}}}}
 	root := filepath.FromSlash("/p/proj")
-	rows := ProcRows(p, []Proc{{PID: 40, PPID: 1, Cmd: "node jest-worker", Cwd: root}}, map[int]ProcStat{40: {Age: 2 * time.Hour, RSS: 1 << 30}},
+	rows := ProcRows(p, []Proc{{PID: 40, PPID: 1, Cmd: "node jest-worker", Cwd: root}}, map[int]ProcStat{40: {Age: 2 * time.Hour, Memory: 1 << 30}},
 		[]string{root}, config.Machine{CPUs: 8, Memory: 16 << 30}, 99)
-	if len(rows) != 1 || !rows[0].PastAge || rows[0].RSS != 1<<30 || !strings.Contains(rows[0].Limits, "max_cpu 4.0 (cpus >6)") {
+	if len(rows) != 1 || !rows[0].PastAge || rows[0].Memory != 1<<30 || !strings.Contains(rows[0].Limits, "max_cpu 4.0 (cpus >6)") {
 		t.Errorf("the process with its limits for this machine: %+v", rows)
+	}
+}
+
+func TestWatchedPIDs_shellText(t *testing.T) {
+	t.Run("MNTRS-B29: A shell whose script only cites the pattern is not watched", func(t *testing.T) {})
+	p := &config.Processes{Watch: []config.ProcessWatch{{Name: "s", Pattern: "sleep 98765", MaxAge: "1s"}}}
+	for cmd, want := range map[string]bool{
+		"sleep 98765": true,
+		"/bin/zsh -c source x && eval 'sleep 98765'": false,
+		"-zsh -lic sleep 98765":                      false,
+		"bash --norc -eo pipefail -c sleep 98765":    false,
+		"bash --rcfile /etc/rc -c sleep 98765":       false,
+		"/bin/bash /p/sleep 98765":                   true,
+		"bash -x run.sh sleep 98765 -c":              true,
+		"timeout 5 sleep 98765":                      true,
+		"/opt/zshy -c sleep 98765":                   true,
+	} {
+		if got := len(WatchedPIDs(p, []Proc{{PID: 50, Cmd: cmd}})) == 1; got != want {
+			t.Errorf("%q watched = %v, want %v", cmd, got, want)
+		}
+	}
+	root := filepath.FromSlash("/p/proj")
+	procs := []Proc{{PID: 50, PPID: 1, Cmd: "/bin/zsh -c eval 'sleep 98765'", Cwd: root}, {PID: 51, PPID: 50, Cmd: "sleep 98765", Cwd: root}}
+	stats := map[int]ProcStat{50: {Age: time.Hour}, 51: {Age: time.Hour}}
+	found := WatchProcs(&State{}, p, procs, stats, []string{root}, config.Machine{CPUs: 8, Memory: 16 << 30}, 99, time.Now())
+	if len(found) != 1 || found[0].PID != 51 {
+		t.Errorf("the sleep, never the shell that launched it: %+v", found)
+	}
+	if WatchedPIDs(nil, procs) != nil {
+		t.Error("with nothing declared, none is watched")
 	}
 }

@@ -7,6 +7,7 @@ package config
 import (
 	"fmt"
 	"regexp"
+	"regexp/syntax"
 	"strings"
 	"time"
 )
@@ -24,7 +25,8 @@ type Processes struct {
 // ProcessWatch is one kind of process: how it is recognized and the limits it may not pass.
 type ProcessWatch struct {
 	Name string `yaml:"name"`
-	// Pattern is a regular expression on the process's command line.
+	// Pattern is a regular expression on the process's command line; the text a shell takes after
+	// `-c` is not read.
 	Pattern string `yaml:"pattern"`
 	// MaxAge is how long the process may live (`2h`, `1d`).
 	MaxAge string `yaml:"max_age,omitempty"`
@@ -74,6 +76,30 @@ func (p ProcessWatch) MaxAgeFor() time.Duration {
 func (p ProcessWatch) Regexp() *regexp.Regexp {
 	re, _ := regexp.Compile(p.Pattern)
 	return re
+}
+
+// Anchored says whether every way the pattern matches starts at the command line's beginning
+// (`^`). One that does not matches a command that only cites the name — a prompt, a log's path.
+func (p ProcessWatch) Anchored() bool {
+	re, err := syntax.Parse(p.Pattern, syntax.Perl)
+	return err == nil && startsAnchored(re)
+}
+
+func startsAnchored(re *syntax.Regexp) bool {
+	switch re.Op {
+	case syntax.OpBeginText, syntax.OpBeginLine:
+		return true
+	case syntax.OpCapture, syntax.OpConcat:
+		return len(re.Sub) > 0 && startsAnchored(re.Sub[0])
+	case syntax.OpAlternate:
+		for _, s := range re.Sub {
+			if !startsAnchored(s) {
+				return false
+			}
+		}
+		return true
+	}
+	return false
 }
 
 // validateProcesses refuses a kind with no name, a name twice, no pattern or one that does not

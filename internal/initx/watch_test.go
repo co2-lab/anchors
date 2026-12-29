@@ -41,6 +41,31 @@ func TestWatchSuggestion_javascript(t *testing.T) {
 	if len(p.Watch) != 1 || p.Watch[0].Name != "jest workers" || len(p.Watch[0].MaxCPU.Tiers) != 2 {
 		t.Errorf("the jest workers with tiers: %+v", p.Watch)
 	}
+	writeAt(t, root, "package.json", `{"devDependencies":{"jest":"29","vitest":"4"}}`)
+	_, p = WatchSuggestion(root)
+	for cmd, want := range map[string]string{
+		"/opt/node-22/bin/node --max-old-space-size=4096 /p/node_modules/jest-worker/build/workers/processChild.js": "jest workers",
+		"node /p/node_modules/vitest/dist/workers/forks.js":                                                         "vitest workers",
+		"node /p/node_modules/.bin/vitest run":                                                                      "vitest workers",
+		"node (vitest 3)":                                                                                           "vitest workers",
+		"claude -p fix the jest-worker/ and node /p/vitest/ leaks":                                                  "",
+		"tail -f vitest.log":                                                                                        "",
+	} {
+		got := ""
+		for _, w := range p.Watch {
+			if w.Regexp().MatchString(cmd) {
+				got = w.Name
+			}
+		}
+		if got != want {
+			t.Errorf("%q is %q, want %q", cmd, got, want)
+		}
+	}
+	for _, w := range p.Watch {
+		if !w.Anchored() {
+			t.Errorf("a suggested pattern is anchored: %s", w.Pattern)
+		}
+	}
 }
 
 func TestWatchSuggestion_rustPython(t *testing.T) {
